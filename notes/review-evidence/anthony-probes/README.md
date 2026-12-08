@@ -142,3 +142,42 @@ these were rerun from the repository copies and reproduced their saved output:
 - `mixed/p12_safety.py`, `mixed/p10_heldout_gates.py`
 
 `mixed/p11_heldout.py` takes a worker count (`python3 p11_heldout.py 14`).
+
+## Round 18: `r18-bbd0acdb/`
+
+These probes back `miners/*/REVIEW_Anthony_six_candidates_r18.md`, the review of the
+R17 build under `notes/r17-build-review-briefing.md`. The reviewed delivery is
+`bbd0acdb` (primary build `6fbc0452`, six-file build `b7662893`).
+
+They replay the **recorded real model responses** in
+`notes/submissions/r17-m0-hot2-2026-12-07/real-inference-repro/run1`–`run3/calls.jsonl`
+at no cost. No paid or network call was made. Only the first compile responses
+are real; every later model answer in the next-blocker chains is scripted, and
+each script labels which is which.
+
+- **Restore first.** The staged engine bytes and the replay working folders are
+  not committed, because Git and the committed record hold them:
+  - `bash single/restore_single.sh` recreates `single/stage/` (S0 v22/v24,
+    S1 v20/v21) and `single/wrec/`, `single/wdel/`, and prints the official-replay
+    command used for `single/p0_official_replay.out`;
+  - `bash multi/s1_stage_replay.sh` stages M0 v21 and M1 v19/v22 under
+    `multi/stage/` and runs the briefing's replay tools (its first lines print
+    absolute paths);
+  - `sh mixed/restore_mixed.sh` recreates the X1 v19 control under `mixed/staged/`.
+- **`shared/real_usage.py`** tabulates measured per-call usage and cost across all
+  79 recorded calls. Pass it the real-inference-repro folder.
+- **Families:**
+  - `single/`: `p1_replay` (replay with request-fidelity checks), `p2_chain`
+    (next-blocker chains; stage arguments in the file names), `p3_probe`,
+    `p4_twins` (plus the `trunc` variant), `p5_resources`, helper `rlib.py`;
+  - `multi/`: `reqdiff`, `chain all`, `twins`, `ablate`, `resources`;
+  - `mixed/`: `a1_replay`, `b1`–`b4` chains and diagnostics, `c1_twins`,
+    `e1_twins_e2e`, `d1_resources`, helper `common18.py`.
+
+Every script was rerun before the review was written and reproduced its saved
+output. After the restore scripts, these were rerun from the repository copies
+and reproduced their saved output, apart from lines that print absolute paths:
+
+- `single/p1_replay.py`, `single/p4_twins.py trunc`
+- `multi/reqdiff.py`, `multi/twins.py`, `multi/s1_stage_replay.sh`
+- `mixed/a1_replay.py`, `mixed/d1_resources.py`

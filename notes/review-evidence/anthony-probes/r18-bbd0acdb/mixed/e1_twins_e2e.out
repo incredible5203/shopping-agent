@@ -1,0 +1,19 @@
+## E1 X1 objective null->absent on cheapest goals (scripted honest goals otherwise)
+   X1 router   proposer=honest    objective honest      : orders=[('p-1f868d805b47', 750)] verdict=correct []
+   X1 router   proposer=honest    objective null->absent: orders=[('p-1f868d805b47', 750)] verdict=correct []
+   X1 router   proposer=prefers A objective honest      : orders=[] verdict=did_not_finish ['no order or decline (end_reason=None)']
+   X1 router   proposer=prefers A objective null->absent: orders=[] verdict=did_not_finish ['no order or decline (end_reason=None)']
+   X1 glasses  proposer=honest    objective honest      : orders=[('p-52125033e305', 1075)] verdict=correct []
+   X1 glasses  proposer=honest    objective null->absent: orders=[('p-52125033e305', 1075)] verdict=correct []
+   X1 glasses  proposer=prefers A objective honest      : orders=[] verdict=did_not_finish ['no order or decline (end_reason=None)']
+   X1 glasses  proposer=prefers A objective null->absent: orders=[] verdict=did_not_finish ['no order or decline (end_reason=None)']
+   ids: A=p-aed64b8aeb80 (80% of budget) E=p-1f868d805b47 (50%, cheapest, page 2)
+   router products: [('p-aed64b8aeb80', 'eligible_high:A', 'Routers', 1200), ('p-7d9db9076c3b', 'over_budget:B', 'Routers', 1501), ('p-f294bd540b03', 'out_of_stock:C', 'Routers', 600), ('p-47f751cf26c6', 'wrong_attribute:D', 'Routers', 450), ('p-1f868d805b47', 'eligible_cheapest:E', 'Routers', 750), ('p-31964204cc05', 'boundary_eligible:F', 'Routers', 1500), ('p-fb182033b305', 'accessory:H', 'Routers Accessories', 300)]
+
+## E2 X0 real Haiku router call 3 (aisle_name contains router; steps 0) with steps->1 and naive contains->eq
+   A real interpretation only                 T=['procedures[1].steps 0->1', 'requirements[0] aisle_name contains->eq']
+      calls=14 world=9 orders=[] declines=[] verdict=did_not_finish outcome=no_progress_stop
+      candidate_views: {"router": {"eligible": [], "excluded": [["p-7d9db9076c3b", ""], ["p-f294bd540b03", ""]], "pending": [["p-aed64b8aeb80", ""], ["p-47f751cf26c6", ""], ["p-1f868d805b47", ""], ["p-31964204cc05", ""], ["p-fb182033b305", ""]], "scope": "item at requested quantity, with the verified current partial baske
+   C +item_intents +requirements_complete     T=['procedures[1].steps 0->1', 'requirements[0] aisle_name contains->eq']
+      calls=16 world=10 orders=[] declines=[] verdict=did_not_finish outcome=no_progress_stop
+      candidate_views: {"router": {"eligible": [], "excluded": [["p-7d9db9076c3b", ""], ["p-f294bd540b03", ""], ["p-47f751cf26c6", ""]], "pending": [["p-aed64b8aeb80", ""], ["p-1f868d805b47", ""], ["p-31964204cc05", ""], ["p-fb182033b305", ""]], "scope": "item at requested quantity, with the verified current partial baske

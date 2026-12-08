@@ -1,0 +1,75 @@
+== S0.N1 S0-v24 router chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('search', 'scripted')] n= 10
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'detail_product', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 router R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('search', 'scripted')] n= 10
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'detail_product', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 router R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@862:return False']
+     diagnostics: [["False", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 dining chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     req 2 claude-sonnet-5 2500 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     typed/blocked: [] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False', 'return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}], ["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 2
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 dining R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 dining R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 glasses chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False', 'return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}], ["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 2
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 glasses R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 glasses R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None

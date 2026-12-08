@@ -1,0 +1,26 @@
+== S0.N1 S0-v24 router chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 17
+     messages: ["For Qidor Router A (p-aed64b8aeb80), would you say 5V counts as 5?", "For Qidor Router B (p-7d9db9076c3b), would you say 5V counts as 5?", "For Qidor Router D (p-47f751cf26c6), would you say 12V counts as 5?"]
+     replies: ["Yes.", "Yes.", "Yes."]
+     events: [["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'detail_product', 'contact_customer', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 dining chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     req 2 claude-sonnet-5 2500 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +22
+     typed/blocked: [] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False', 'return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}], ["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 2
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N1 S0-v24 glasses chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@827:return False', 'return False@827:return False']
+     diagnostics: [["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}], ["False", {"reason": "unowned_budget_unit", "field": "rules.money_unit"}]]
+     calls: [('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 2
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None

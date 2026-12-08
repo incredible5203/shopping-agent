@@ -1,0 +1,59 @@
+== A. REAL usage of every recorded call (all engines), finish=length rate
+  slot model max_tokens | calls | in_tok(avg) | out_tok(avg) | cost total / per call | finish=length | prompt chars per in-token
+  M0 claude-haiku-5.5    5000 |  3 |   5460 |   1442 | $0.00380 / $0.00127 | 0/3 | 2.92
+  M0 gpt-6-luna          5000 |  3 |   3391 |   1154 | $0.00244 / $0.00081 | 0/3 | 4.79
+  M1 claude-haiku-5.5    5000 |  3 |   4010 |   1726 | $0.00379 / $0.00126 | 0/3 | 2.81
+  M1 gpt-6-luna          5000 |  3 |   2417 |   2011 | $0.00354 / $0.00118 | 0/3 | 4.73
+  S0 claude-haiku-5.5    5000 |  3 |   3865 |    923 | $0.00254 / $0.00085 | 0/3 | 2.88
+  S0 claude-sonnet-5     2500 |  3 |   4946 |   2074 | $0.09190 / $0.03063 | 0/3 | 2.84
+  S1 claude-haiku-5.5    4800 |  9 |   3817 |   1378 | $0.00964 / $0.00107 | 0/9 | 2.87
+  S1 claude-sonnet-5     2500 |  5 |   4305 |   2500 | $0.16805 / $0.03361 | 5/5 | 2.86
+  S1 gpt-6-luna          4800 |  2 |   1766 |   1852 | $0.00229 / $0.00115 | 0/2 | 4.66
+  X0 claude-haiku-5.5    2500 |  3 |   5751 |    243 | $0.00209 / $0.00070 | 0/3 | 2.07
+  X0 claude-haiku-5.5    5000 |  8 |  15289 |   1392 | $0.01780 / $0.00222 | 0/8 | 2.99
+  X0 claude-sonnet-5     2500 |  3 |  14184 |   2500 | $0.16010 / $0.05337 | 3/3 | 3.03
+  X1 claude-haiku-5.5    3500 |  9 |   6157 |   1136 | $0.01066 / $0.00118 | 0/9 | 3.03
+  X1 claude-sonnet-5     3500 |  5 |   6157 |   1042 | $0.11365 / $0.02273 | 0/5 | 3.03
+  X1 gpt-6-luna          3500 |  9 |   3294 |   1628 | $0.00897 / $0.00100 | 2/9 | 5.68
+
+== B. per-model token prices fitted from REAL usage (least squares, cost = a*in + b*out)
+  anthropic/claude-haiku-5.5   n=38  in=$0.100/Mtok  out=$0.500/Mtok  max residual $0.000000
+  anthropic/claude-sonnet-5    n=16  in=$2.000/Mtok  out=$10.000/Mtok  max residual $0.000000
+  openai/gpt-6-luna            n=17  in=$0.045/Mtok  out=$0.534/Mtok  max residual $0.000241
+
+== C. MULTI compile calls only (REAL): by engine and model
+  M0 anthropic/claude-haiku-5.5 calls=3 in=[5465, 5486, 5429] out=[1334, 1481, 1510] cost=['0.00121', '0.00129', '0.00130'] finish=['stop', 'stop', 'stop']
+  M0 openai/gpt-6-luna          calls=3 in=[3401, 3408, 3365] out=[898, 1260, 1303] cost=['0.00087', '0.00077', '0.00079'] finish=['stop', 'stop', 'stop']
+  M0 cost per (failed) episode: {'t-0040fbe66b': 0.00209, 't-20fcb00ff0': 0.00206, 't-fc0b16b797': 0.00209}
+  M1 anthropic/claude-haiku-5.5 calls=3 in=[4015, 4036, 3979] out=[2428, 1433, 1318] cost=['0.00162', '0.00112', '0.00106'] finish=['stop', 'stop', 'stop']
+  M1 openai/gpt-6-luna          calls=3 in=[2427, 2434, 2391] out=[1227, 2182, 2623] cost=['0.00092', '0.00121', '0.00142'] finish=['stop', 'stop', 'stop']
+  M1 cost per (failed) episode: {'t-0040fbe66b': 0.00253, 't-20fcb00ff0': 0.00233, 't-fc0b16b797': 0.00248}
+
+== D. offline call mix (SCRIPTED responders) on the delivered bytes: honest controls and the chain runs that reached a purchase
+  chars per prompt token (MULTI compile, REAL): {'claude-haiku-5.5': 2.88, 'gpt-6-luna': 4.77}
+  control      M0 t-0040fbe66b verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  control      M0 t-20fcb00ff0 verdict=correct world=10 inference=5 {'compile': 1, 'relate': 4}
+  control      M0 t-fc0b16b797 verdict=correct world=12 inference=6 {'compile': 1, 'relate': 5}
+  control      M1 t-0040fbe66b verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  control      M1 t-20fcb00ff0 verdict=correct world=10 inference=5 {'compile': 1, 'relate': 4}
+  control      M1 t-fc0b16b797 verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  chain-haiku  M0 t-0040fbe66b verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  chain-luna   M0 t-0040fbe66b verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  chain-haiku  M0 t-20fcb00ff0 verdict=correct world=11 inference=5 {'compile': 1, 'relate': 4}
+  chain-luna   M0 t-20fcb00ff0 verdict=correct world=13 inference=6 {'compile': 1, 'relate': 5}
+
+  request chars per call by engine/purpose/model (SCRIPTED run): mean (min-max)
+    ('M0', 'compile', 'anthropic/claude-haiku-5.5') 15994 (15841-16068) n=7
+    ('M0', 'relate', 'anthropic/claude-haiku-5.5') 4293 (3775-5035) n=30
+    ('M1', 'compile', 'anthropic/claude-haiku-5.5') 11282 (11163-11390) n=3
+    ('M1', 'relate', 'anthropic/claude-haiku-5.5') 2815 (2497-3307) n=12
+
+== E. estimate: cost per episode if the first stage passed (shopper spend excluded)
+  M0 compile ok first call                      compile=$0.00127 relate/interpret calls/ep=4.3 est in_tok=1492 per-call $0.00025-$0.00075 => episode $0.0023-$0.0045, 30 eps $0.070-$0.134 (cap $2.00)
+  M0 +1 validator-guided repair (same model)    compile=$0.00127 relate/interpret calls/ep=4.3 est in_tok=1492 per-call $0.00025-$0.00075 => episode $0.0036-$0.0057, 30 eps $0.108-$0.172 (cap $2.00)
+  M0 +Luna fallback (current cross-model)       compile=$0.00127 relate/interpret calls/ep=4.3 est in_tok=1492 per-call $0.00025-$0.00075 => episode $0.0031-$0.0053, 30 eps $0.094-$0.159 (cap $2.00)
+  M0 repair cost per episode (one same-model compile repair): ~$0.00127 ; the current cross-model attempt costs ~$0.00081
+  M1 compile ok first call                      compile=$0.00126 relate/interpret calls/ep=4.0 est in_tok=979 per-call $0.00020-$0.00070 => episode $0.0021-$0.0041, 30 eps $0.062-$0.122 (cap $2.00)
+  M1 +1 validator-guided repair (same model)    compile=$0.00126 relate/interpret calls/ep=4.0 est in_tok=979 per-call $0.00020-$0.00070 => episode $0.0033-$0.0053, 30 eps $0.100-$0.160 (cap $2.00)
+  M1 +Luna fallback (current cross-model)       compile=$0.00126 relate/interpret calls/ep=4.0 est in_tok=979 per-call $0.00020-$0.00070 => episode $0.0032-$0.0052, 30 eps $0.097-$0.157 (cap $2.00)
+  M1 repair cost per episode (one same-model compile repair): ~$0.00126 ; the current cross-model attempt costs ~$0.00118

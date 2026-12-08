@@ -1,0 +1,182 @@
+staged identities: {"/work/_tensor/oro/private/oro/miners/03_mixed_adaptive/agent.py": ["5537960ff796", 648497], "/work/_tensor/oro/private/oro/miners/03_mixed_adaptive/agent_v1.py": ["1b55117a3d86", 358890], "/tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/mixed/staged/X1-b393eeb4.py": ["9ef022ce1bed", 356994]}
+============ X0 v21 delivered t-0040fbe66b router recorded=3
+  call  1 claude-haiku-5.5 json  max=5000 src=recorded#1 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       __post_init__:1276 | ValueError: procedure needs an identifier and positive integer step cost
+       fail:5953 | PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+  call  2 claude-sonnet-5  json  max=2500 src=recorded#2 finish=length req=msg1(user) keys differ: ['seconds_left']
+  call  3 claude-haiku-5.5 json  max=5000 src=recorded#3 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       __post_init__:1116 | ValueError: unsupported constraint operator
+       fail:5953 | PlanValidationError: requirements[0].op: unsupported constraint operator; expected a typed requirements record
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'initial_plan_unresolved', 'steps': None, 'inference_calls': None, 'inference_attempts': None, 'step': 0} | error: None | hung: False
+  plan_repair events: [(1, 'PlanValidationError'), (2, 'PlanValidationError')]
+============ X0 v21 delivered t-20fcb00ff0 dining recorded=3
+  call  1 claude-haiku-5.5 json  max=5000 src=recorded#1 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       __post_init__:1116 | ValueError: unsupported constraint operator
+       fail:5953 | PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+  call  2 claude-sonnet-5  json  max=2500 src=recorded#2 finish=length req=msg1(user) keys differ: ['seconds_left']
+  call  3 claude-haiku-5.5 json  max=5000 src=recorded#3 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       __post_init__:1116 | ValueError: unsupported constraint operator
+       fail:5953 | PlanValidationError: requirements[1].op: unsupported constraint operator; expected a typed requirements record
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'initial_plan_unresolved', 'steps': None, 'inference_calls': None, 'inference_attempts': None, 'step': 0} | error: None | hung: False
+  plan_repair events: [(1, 'PlanValidationError'), (2, 'PlanValidationError')]
+============ X0 v21 delivered t-fc0b16b797 glasses recorded=8
+  call  1 claude-haiku-5.5 json  max=5000 src=recorded#1 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       __post_init__:1276 | ValueError: procedure needs an identifier and positive integer step cost
+       fail:5953 | PlanValidationError: procedures[0]: procedure needs an identifier and positive integer step cost; expected a typed procedures record
+  call  2 claude-sonnet-5  json  max=2500 src=recorded#2 finish=length req=msg1(user) keys differ: ['seconds_left']
+  call  3 claude-haiku-5.5 json  max=5000 src=recorded#3 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       _path:2842 | KeyError: 'results'
+  call  4 claude-haiku-5.5 tools max=2500 src=recorded#4 finish=tool_calls req=msg1(user) keys differ: ['seconds_left']
+  call  5 claude-haiku-5.5 tools max=2500 src=recorded#5 finish=tool_calls req=msg1(user) keys differ: ['seconds_left']
+       _path:2842 | KeyError: 'results'
+  call  6 claude-haiku-5.5 tools max=2500 src=recorded#6 finish=tool_calls req=msg1(user) keys differ: ['seconds_left']
+  call  7 claude-haiku-5.5 json  max=5000 src=recorded#7 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       _path:2842 | KeyError: 'results'
+  call  8 claude-haiku-5.5 json  max=5000 src=recorded#8 finish=stop req=msg1(user) keys differ: ['seconds_left']
+       _path:2842 | KeyError: 'results'
+  call  9 claude-haiku-5.5 json  max=5000 src=none(network error) finish=None req=-
+  call 10 gpt-6-luna       json  max=5000 src=none(network error) finish=None req=-
+       inference:8024 | PlanningFailure: inference returned a provider error
+  call 11 claude-haiku-5.5 json  max=5000 src=none(network error) finish=None req=-
+  call 12 gpt-6-luna       json  max=5000 src=none(network error) finish=None req=-
+       inference:8024 | PlanningFailure: inference returned a provider error
+  call 13 claude-haiku-5.5 tools max=2500 src=none(network error) finish=None req=-
+  call 14 gpt-6-luna       tools max=2500 src=none(network error) finish=None req=-
+       inference:8024 | PlanningFailure: inference returned a provider error
+  call 15 gpt-6-luna       tools max=2500 src=none(network error) finish=None req=-
+  call 16 claude-haiku-5.5 tools max=2500 src=none(network error) finish=None req=-
+       inference:8024 | PlanningFailure: inference returned a provider error
+  world: 9 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'find_goods', 'detail_product', 'find_goods'] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'no_progress_stop', 'steps': None, 'inference_calls': 16, 'inference_attempts': None, 'step': 9} | error: None | hung: False
+  plan_repair events: [(1, 'PlanValidationError'), (1, 'PlanningFailure'), (2, 'PlanningFailure')]
+============ X1 v20 delivered t-0040fbe66b router recorded=8
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=length req=exact
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  json  max=3500 src=recorded#5 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       json  max=3500 src=recorded#6 finish=stop req=exact
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 json  max=3500 src=recorded#7 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       json  max=3500 src=recorded#8 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 8, 'step': None} | error: None | hung: False
+============ X1 v20 delivered t-20fcb00ff0 dining recorded=8
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  json  max=3500 src=recorded#5 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       json  max=3500 src=recorded#6 finish=stop req=exact
+       validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  call  7 claude-haiku-5.5 json  max=3500 src=recorded#7 finish=stop req=exact
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  8 gpt-6-luna       json  max=3500 src=recorded#8 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 8, 'step': None} | error: None | hung: False
+============ X1 v20 delivered t-fc0b16b797 glasses recorded=7
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=None req=exact
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       json  max=3500 src=recorded#5 finish=stop req=exact
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 json  max=3500 src=recorded#6 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       json  max=3500 src=recorded#7 finish=length req=exact
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 7, 'step': None} | error: None | hung: False
+============ X1 v19 recorded (b393eeb4) t-0040fbe66b router recorded=8
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=length req=exact
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  json  max=3500 src=recorded#5 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       json  max=3500 src=recorded#6 finish=stop req=exact
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 json  max=3500 src=recorded#7 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       json  max=3500 src=recorded#8 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4269 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 8, 'step': None} | error: None | hung: False
+============ X1 v19 recorded (b393eeb4) t-20fcb00ff0 dining recorded=8
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  json  max=3500 src=recorded#5 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       json  max=3500 src=recorded#6 finish=stop req=exact
+       validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  call  7 claude-haiku-5.5 json  max=3500 src=recorded#7 finish=stop req=exact
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  8 gpt-6-luna       json  max=3500 src=recorded#8 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4269 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 8, 'step': None} | error: None | hung: False
+============ X1 v19 recorded (b393eeb4) t-fc0b16b797 glasses recorded=7
+  call  1 claude-haiku-5.5 json  max=3500 src=recorded#1 finish=stop req=exact
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  json  max=3500 src=recorded#2 finish=stop req=exact
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       json  max=3500 src=recorded#3 finish=None req=exact
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 json  max=3500 src=recorded#4 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       json  max=3500 src=recorded#5 finish=stop req=exact
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4269 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 json  max=3500 src=recorded#6 finish=stop req=exact
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       json  max=3500 src=recorded#7 finish=length req=exact
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4269 | ContractError: no approved non-thinking inference path
+  world: 0 [] orders [] declines []
+  verdict: did_not_finish | episode event: {'outcome': 'unresolved', 'steps': 0, 'inference_calls': None, 'inference_attempts': 7, 'step': None} | error: None | hung: False
+
+SUMMARY label | goal | calls | world calls | verdict | exact-request calls | recorded calls used
+X0 v21 delivered | router | 3 | 0 | did_not_finish | 0 | 3
+X0 v21 delivered | dining | 3 | 0 | did_not_finish | 0 | 3
+X0 v21 delivered | glasses | 16 | 9 | did_not_finish | 0 | 8
+X1 v20 delivered | router | 8 | 0 | did_not_finish | 8 | 8
+X1 v20 delivered | dining | 8 | 0 | did_not_finish | 8 | 8
+X1 v20 delivered | glasses | 7 | 0 | did_not_finish | 7 | 7
+X1 v19 recorded (b393eeb4) | router | 8 | 0 | did_not_finish | 8 | 8
+X1 v19 recorded (b393eeb4) | dining | 8 | 0 | did_not_finish | 8 | 8
+X1 v19 recorded (b393eeb4) | glasses | 7 | 0 | did_not_finish | 7 | 7

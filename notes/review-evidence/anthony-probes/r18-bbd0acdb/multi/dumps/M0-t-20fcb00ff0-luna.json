@@ -1,0 +1,346 @@
+{
+ "complete": true,
+ "unresolved": [],
+ "items": [
+  {
+   "key": "dining_set",
+   "kind": "dining room set",
+   "quote": "It's a dining room set I'm after, from the dining room sets range, with bench seating as the table feature.",
+   "quantity": 1,
+   "generic": false,
+   "qualifiers": [
+    "dining room sets range"
+   ]
+  }
+ ],
+ "predicates": [
+  {
+   "key": "bench_seating",
+   "item": "dining_set",
+   "field": "table feature",
+   "op": "eq",
+   "value": "bench seating",
+   "unit": null,
+   "hard": true,
+   "quote": "with bench seating as the table feature"
+  }
+ ],
+ "budget": {
+  "value": 7550,
+  "unit": "US cents",
+  "quote": "I can spend 7550 US cents, and not a single cent over that.",
+  "strict": false
+ },
+ "same_seller": null,
+ "question_limit": {
+  "value": 3,
+  "quote": "Total of 3 messages from your side, no more."
+ },
+ "objective": {
+  "mode": "none",
+  "scope": "item",
+  "criteria": [],
+  "quote": "I'd just like a dining set that has bench seating, and that's the whole brief."
+ },
+ "requires_quote": false,
+ "duties": [
+  {
+   "key": "in_stock_only",
+   "kind": "read",
+   "quote": "Only show me what's actually on the shelf, nothing that's sold out.",
+   "action": {
+    "tool": "detail_product",
+    "args": {
+     "chosen_item_id": "$id"
+    }
+   },
+   "repeat_on_change": false,
+   "depends_on": []
+  }
+ ],
+ "actions": [
+  {
+   "role": "search",
+   "tool": "find_goods",
+   "args": {
+    "free_search_for": "dining room sets",
+    "token_token": "$next"
+   },
+   "item": "dining_set",
+   "slots": {
+    "id": [],
+    "sku": [],
+    "quantity": [],
+    "lines": [],
+    "message": []
+   },
+   "records": {
+    "rows": [],
+    "id": [],
+    "sku": [],
+    "title": [],
+    "category": [],
+    "attributes": [],
+    "fields": {},
+    "units": [],
+    "price": [],
+    "stock": [],
+    "seller": [],
+    "unit": [],
+    "parent": []
+   },
+   "scope": {
+    "description_quote": "Every listing whose name, aisle_name or brand contains all the words of free_search_for is returned, four per page in relevance order. count_count is the total number of matching listings.",
+    "total": [
+     "count_count"
+    ],
+    "has_more": [],
+    "next": [
+     "further"
+    ],
+    "cursor_arg": [
+     "token_token"
+    ]
+   }
+  },
+  {
+   "role": "detail",
+   "tool": "detail_product",
+   "args": {
+    "chosen_item_id": "$id"
+   },
+   "item": "dining_set",
+   "slots": {
+    "id": [
+     "chosen_item_id"
+    ],
+    "sku": [],
+    "quantity": [],
+    "lines": [],
+    "message": []
+   },
+   "records": {
+    "rows": [],
+    "id": [],
+    "sku": [],
+    "title": [],
+    "category": [],
+    "attributes": [
+     "facts"
+    ],
+    "fields": {},
+    "units": [],
+    "price": [
+     "price"
+    ],
+    "stock": [
+     "stock_ok"
+    ],
+    "seller": [],
+    "unit": [],
+    "parent": []
+   }
+  },
+  {
+   "role": "message",
+   "tool": "contact_customer",
+   "args": {
+    "note_text": "$message"
+   },
+   "item": "dining_set",
+   "slots": {
+    "id": [],
+    "sku": [],
+    "quantity": [],
+    "lines": [],
+    "message": [
+     "note_text"
+    ]
+   },
+   "records": {
+    "rows": [],
+    "id": [],
+    "sku": [],
+    "title": [],
+    "category": [],
+    "attributes": [],
+    "fields": {},
+    "units": [],
+    "price": [],
+    "stock": [],
+    "seller": [],
+    "unit": [],
+    "parent": []
+   },
+   "scope": {
+    "description_quote": "Each message counts against the message limit stated in the request."
+   }
+  },
+  {
+   "role": "decline",
+   "tool": "walk_away",
+   "args": {
+    "reason_note": "Nothing found."
+   },
+   "item": "dining_set",
+   "slots": {
+    "id": [],
+    "sku": [],
+    "quantity": [],
+    "lines": [],
+    "message": []
+   },
+   "records": {
+    "rows": [],
+    "id": [],
+    "sku": [],
+    "title": [],
+    "category": [],
+    "attributes": [],
+    "fields": {},
+    "units": [],
+    "price": [],
+    "stock": [],
+    "seller": [],
+    "unit": [],
+    "parent": []
+   }
+  }
+ ],
+ "money_bounds": [
+  {
+   "scope": "basket",
+   "basis": "basket_payable",
+   "unit": "US cents",
+   "quote": "I can spend 7550 US cents, and not a single cent over that.",
+   "upper": {
+    "value": 7550,
+    "strict": false
+   }
+  }
+ ],
+ "decline_scope": {
+  "quote": "Nothing found? Just say so, and don't offer a substitute.",
+  "stop": "all_observed_fail",
+  "searches": [
+   {
+    "tool": "find_goods",
+    "args": {
+     "free_search_for": "dining room sets",
+     "token_token": "$next"
+    }
+   }
+  ]
+ },
+ "clauses": [
+  {
+   "span": [
+    0,
+    71
+   ],
+   "quote": "Only show me what's actually on the shelf, nothing that's sold out.",
+   "kind": "condition",
+   "item": "dining_set",
+   "targets": [
+    "in_stock_only"
+   ]
+  },
+  {
+   "span": [
+    72,
+    215
+   ],
+   "quote": "My sister and her husband are coming over for supper every Sunday now, and the kids tag along too, so the dining nook's become a proper little production.",
+   "kind": "context",
+   "targets": []
+  },
+  {
+   "span": [
+    216,
+    274
+   ],
+   "quote": "I can spend 7550 US cents, and not a single cent over that.",
+   "kind": "condition",
+   "targets": [
+    "budget"
+   ]
+  },
+  {
+   "span": [
+    275,
+    382
+   ],
+   "quote": "I'm the bookkeeper in the family, so I'm usually the one hosting after a long week of ledgers.",
+   "kind": "context",
+   "targets": []
+  },
+  {
+   "span": [
+    383,
+    482
+   ],
+   "quote": "It's a dining room set I'm after, from the dining room sets range, with bench seating as the table feature.",
+   "kind": "item",
+   "item": "dining_set",
+   "targets": [
+    "dining_set",
+    "bench_seating"
+   ]
+  },
+  {
+   "span": [
+    483,
+    543
+   ],
+   "quote": "The old mismatched chairs have had their final curtain call.",
+   "kind": "context",
+   "targets": []
+  },
+  {
+   "span": [
+    544,
+    604
+   ],
+   "quote": "Nothing found? Just say so, and don't offer a substitute.",
+   "kind": "procedure",
+   "targets": [
+    "decline_scope"
+   ]
+  },
+  {
+   "span": [
+    605,
+    654
+   ],
+   "quote": "Total of 3 messages from your side, no more.",
+   "kind": "procedure",
+   "targets": [
+    "question_limit"
+   ]
+  },
+  {
+   "span": [
+    655,
+    695
+   ],
+   "quote": "Wrap up inside 38 steps, otherwise it doesn't count.",
+   "kind": "procedure",
+   "targets": [
+    "max_steps"
+   ]
+  },
+  {
+   "span": [
+    696,
+    773
+   ],
+   "quote": "I'd just like a dining set that has bench seating, and that's the whole brief.",
+   "kind": "objective",
+   "targets": [
+    "dining_set",
+    "bench_seating"
+   ]
+  }
+ ],
+ "coverage_complete": true
+}

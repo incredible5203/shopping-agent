@@ -1,0 +1,172 @@
+== S1.N2 S1-v21 router chain
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R1 same_user=True finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 recorded+normalised rec=R2 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 2
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R1 same_user=True finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R2(claude-sonnet-5,length, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R2 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R3(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R3 same_user=False finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@521:ValueError: invalid_item_or_conditions', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_item_or_conditions", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R4(claude-sonnet-5,length, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R4 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@521:ValueError: invalid_item_or_conditions', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_item_or_conditions", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R5(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R5 same_user=False finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 router R6(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R6 same_user=False finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 dining chain
+     req 1 claude-haiku-5.5 4800 recorded rec=R1 same_user=True finish=stop norm=['non-json: no benign normalisation'] +0
+     req 2 gpt-6-luna 4800 recorded rec=R2 same_user=True finish=stop norm=[] +0
+     req 3 claude-sonnet-5 2500 recorded+normalised rec=R3 same_user=True finish=length norm=['finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'recorded'), ('request', 'recorded+normalised')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 dining R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded rec=R1 same_user=True finish=stop norm=['non-json: no benign normalisation'] +0
+     req 2 gpt-6-luna 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 4 gpt-6-luna 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 4
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 dining R2(gpt-6-luna,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded rec=R2 same_user=True finish=stop norm=[] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 dining R3(claude-sonnet-5,length, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R3 same_user=False finish=length norm=['finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 dining R4(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded rec=R4 same_user=False finish=stop norm=[] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses chain
+     req 1 claude-haiku-5.5 4800 recorded rec=R1 same_user=True finish=stop norm=['non-json: no benign normalisation'] +0
+     req 2 gpt-6-luna 4800 recorded+normalised rec=R2 same_user=True finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 3 claude-sonnet-5 2500 recorded+normalised rec=R3 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ["raise@131:InvalidOperation: [<class 'decimal.ConversionSyntax'>]", 'raise@543:ValueError: invalid_budget', "raise@131:InvalidOperation: [<class 'decimal.ConversionSyntax'>]"]
+     diagnostics: [["ValueError: invalid_budget", null], ["ValueError: invalid_budget", null]]
+     calls: [('request', 'recorded'), ('request', 'recorded+normalised'), ('request', 'recorded+normalised')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded rec=R1 same_user=True finish=stop norm=['non-json: no benign normalisation'] +0
+     req 2 gpt-6-luna 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 4 gpt-6-luna 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 4
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R2(gpt-6-luna,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R2 same_user=True finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ["raise@131:InvalidOperation: [<class 'decimal.ConversionSyntax'>]", 'raise@543:ValueError: invalid_budget', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_budget", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R3(claude-sonnet-5,length, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R3 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ["raise@131:InvalidOperation: [<class 'decimal.ConversionSyntax'>]", 'raise@543:ValueError: invalid_budget', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_budget", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R4(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R4 same_user=False finish=stop norm=['int order [1] -> criteria precedence'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ["raise@131:InvalidOperation: [<class 'decimal.ConversionSyntax'>]", 'raise@543:ValueError: invalid_budget', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_budget", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R5(claude-sonnet-5,length, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded+normalised rec=R5 same_user=False finish=length norm=['int order [1] -> criteria precedence', 'finish=length with a closed JSON object -> stop (cap-raise emulation)'] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@521:ValueError: invalid_item_or_conditions', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: invalid_item_or_conditions", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S1.N2 S1-v21 glasses R6(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 4800 recorded rec=R6 same_user=False finish=stop norm=[] +0
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 4800 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [] | episode: {'outcome': 'unresolved', 'reason': 'request_compilation_failed', 'error_class': 'ValueError', 'stage': 'configure'}
+     compile rejections: ['raise@513:ValueError: request_incomplete', 'raise@513:ValueError: request_incomplete']
+     diagnostics: [["ValueError: request_incomplete", null], ["ValueError: request_incomplete", null]]
+     calls: [('request', 'recorded'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None

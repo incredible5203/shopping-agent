@@ -1,0 +1,968 @@
+========== X1 M0 [] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'invalid sourced condition', 'Extra data: line 4 column 1 (char 3797)', 'goals must be an object']
+========== X1 M0 [] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['goals must be an object', 'invalid sourced condition', 'unsupported objective requires explicit semantics', 'goals.objective must be an object']
+========== X1 M0 [] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'Extra data: line 1 column 2732 (char 2731)', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M1 ['objnull'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'invalid sourced condition', 'Extra data: line 4 column 1 (char 3797)', 'goals must be an object']
+========== X1 M1 ['objnull'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  8 gpt-6-luna       src=recorded#8   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['goals must be an object', 'invalid sourced condition', 'unsupported objective requires explicit semantics', 'complete sourced goals required']
+========== X1 M1 ['objnull'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop
+       validate_goals:884 | ContractError: invalid sourced condition
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'Extra data: line 1 column 2732 (char 2731)', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M2 ['objnull', 'ops'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'Extra data: line 4 column 1 (char 3797)', 'goals must be an object']
+========== X1 M2 ['objnull', 'ops'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       validate_goals:920 | ContractError: unsupported objective requires explicit semantics
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  8 gpt-6-luna       src=recorded#8   finish=stop
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['goals must be an object', 'budget must retain actual literal money evidence', 'unsupported objective requires explicit semantics', 'complete sourced goals required']
+========== X1 M2 ['objnull', 'ops'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'Extra data: line 1 column 2732 (char 2731)', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M3 ['objnull', 'ops', 'objective'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 4 column 1 (char 3797)
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'Extra data: line 4 column 1 (char 3797)', 'goals must be an object']
+========== X1 M3 ['objnull', 'ops', 'objective'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench": {"field": "table feature", "hard": true, "item": "dining_set", "op": "contains", "quote": "with bench seating as the table feature.", "unit": null, "value": "bench seating"}, "in_stock": {"field": "stock_ok", "hard": true, "item": "dining_set", "op": "eq", "quote": "Only show me what's actually on the shelf, nothing that's sold out.", "unit": null, "value": true}, "range": {"field": "cat objective={'kind': 'none'} duties=[]
+========== X1 M3 ['objnull', 'ops', 'objective'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop
+       receive:445 | JSONDecodeError: Extra data: line 1 column 2732 (char 2731)
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'Extra data: line 1 column 2732 (char 2731)', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M4 ['objnull', 'ops', 'objective', 'trailing'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq']
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'goals.objective must be an object', 'goals must be an object']
+========== X1 M4 ['objnull', 'ops', 'objective', 'trailing'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench": {"field": "table feature", "hard": true, "item": "dining_set", "op": "contains", "quote": "with bench seating as the table feature.", "unit": null, "value": "bench seating"}, "in_stock": {"field": "stock_ok", "hard": true, "item": "dining_set", "op": "eq", "quote": "Only show me what's actually on the shelf, nothing that's sold out.", "unit": null, "value": true}, "range": {"field": "cat objective={'kind': 'none'} duties=[]
+========== X1 M4 ['objnull', 'ops', 'objective', 'trailing'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of']
+       protocol_shape:820 | ContractError: goals.objective must be an object
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'goals.objective must be an object', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M5 ['objnull', 'ops', 'objective', 'trailing', 'source'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq']
+       protocol_shape:820 | ContractError: goals.objective must be an object
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'goals.objective must be an object', 'goals must be an object']
+========== X1 M5 ['objnull', 'ops', 'objective', 'trailing', 'source'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le', 'budget_source shopper->query (quote verbatim in request)']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench": {"field": "table feature", "hard": true, "item": "dining_set", "op": "contains", "quote": "with bench seating as the table feature.", "unit": null, "value": "bench seating"}, "in_stock": {"field": "stock_ok", "hard": true, "item": "dining_set", "op": "eq", "quote": "Only show me what's actually on the shelf, nothing that's sold out.", "unit": null, "value": true}, "range": {"field": "cat objective={'kind': 'none'} duties=[]
+========== X1 M5 ['objnull', 'ops', 'objective', 'trailing', 'source'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of']
+       protocol_shape:820 | ContractError: goals.objective must be an object
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'goals.objective must be an object', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M6 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq', 'objective string->payable_total']
+       check_tree:963 | ContractError: unsupported logical operator
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'unsupported logical operator', 'goals must be an object']
+========== X1 M6 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le', 'budget_source shopper->query (quote verbatim in request)']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench": {"field": "table feature", "hard": true, "item": "dining_set", "op": "contains", "quote": "with bench seating as the table feature.", "unit": null, "value": "bench seating"}, "in_stock": {"field": "stock_ok", "hard": true, "item": "dining_set", "op": "eq", "quote": "Only show me what's actually on the shelf, nothing that's sold out.", "unit": null, "value": true}, "range": {"field": "cat objective={'kind': 'none'} duties=[]
+========== X1 M6 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of', 'objective string->unparsed', 'objective {"kind": "unparsed", "quote": "cheapest fitting item"}->payable_total']
+       validate_goals:884 | ContractError: invalid sourced condition
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'invalid sourced condition', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M7diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute_if_empty']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute_if_none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq', 'objective string->payable_total', 'DIAG dropped effect-less duty MESSAGE_LIMIT', 'DIAG dropped effect-less duty STEP_LIMIT']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'refresh cannot rewrite established goals; use a sourced transaction', 'refresh cannot rewrite established goals; use a sourced transaction', 'goals must be an object']
+  installed goals: complete=True tests={"input_voltage": {"field": "input_voltage", "hard": true, "item": "router", "op": "eq", "quote": "the input voltage has to read 5V, nothing else will do", "unit": "V", "value": 5}, "price": {"field": "price", "hard": true, "item": "router", "op": "le", "quote": "I can spend 1500 US cents, and not a cent over that, the books have to balance.", "unit": "US cents", "value": 1500}, "stock": {"field": objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role.'} duties=[]
+========== X1 M7diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le', 'budget_source shopper->query (quote verbatim in request)']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['goals must be an object', 'action has no actual interface binding', 'refresh cannot rewrite established goals; use a sourced transaction', 'refresh cannot rewrite established goals; use a sourced transaction']
+  installed goals: complete=True tests={"bench_seating": {"field": "bench seating", "hard": true, "item": "dining_set", "op": "eq", "quote": "with bench seating as the table feature", "value": true}, "budget_cap": {"field": "price", "hard": true, "item": "dining_set", "op": "le", "quote": "I can spend 7550 US cents, and not a single cent over that.", "unit": "US cents", "value": 7550}, "stock": {"field": "stock_ok", "hard": true, "item objective={'kind': 'none'} duties=[]
+========== X1 M7diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty d_no_substitute']
+       interface:1041 | ContractError: action has no actual interface binding
+       safety:1780 | ContractError: question must be an object
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       safety:1779 | ContractError: next must be an action object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of', 'objective string->unparsed', 'objective {"kind": "unparsed", "quote": "cheapest fitting item"}->payable_total', 'DIAG dropped effect-less duty message_limit', 'DIAG dropped effect-less duty step_limit']
+       _install:835 | ContractError: refresh cannot rewrite established goals; use a sourced transaction
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['next must be an action object', 'refresh cannot rewrite established goals; use a sourced transaction', 'no approved non-thinking inference path', 'goals must be an object']
+  installed goals: complete=True tests={"t_color": {"field": "lens_color", "hard": true, "item": "item1", "op": "one_of", "quote": "On lens color, it's clear or multicolor, nothing else.", "unit": null, "value": ["clear", "multicolor"]}, "t_power": {"field": "lens_power_range", "hard": true, "item": "item1", "op": "ge", "quote": "a pair of prescription glasses where the power lenses go up to +/- 6.00", "unit": "diopter", "value": 6}, " objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role.'} duties=[]
+========== X1 M8 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'resend'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq', 'objective string->payable_total']
+       check_tree:963 | ContractError: unsupported logical operator
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['next.question null->absent']
+       protocol_shape:818 | ContractError: goals must be an object
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total']
+       validate_goals:877 | ContractError: complete sourced goals required
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'budget must retain actual literal money evidence', 'unsupported logical operator', 'goals must be an object']
+========== X1 M8 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'resend'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop T=['next.question null->absent']
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:929 | ContractError: invalid required duty
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le', 'budget_source shopper->query (quote verbatim in request)', 're-sent goals dropped (goals already installed; no rewrite)', 'next.question null->absent']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none', 're-sent goals dropped (goals already installed; no rewrite)']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench": {"field": "table feature", "hard": true, "item": "dining_set", "op": "contains", "quote": "with bench seating as the table feature.", "unit": null, "value": "bench seating"}, "in_stock": {"field": "stock_ok", "hard": true, "item": "dining_set", "op": "eq", "quote": "Only show me what's actually on the shelf, nothing that's sold out.", "unit": null, "value": true}, "range": {"field": "cat objective={'kind': 'none'} duties=[]
+========== X1 M8 ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'resend'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:929 | ContractError: invalid required duty
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop T=['bare next wrapped (goals NOT installed: still missing)', 'next.question null->absent']
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of', 'objective string->unparsed', 'objective {"kind": "unparsed", "quote": "cheapest fitting item"}->payable_total']
+       validate_goals:884 | ContractError: invalid sourced condition
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop T=['next.question null->absent']
+       protocol_shape:818 | ContractError: goals must be an object
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 7 {'recorded': 7} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 7
+  last snapshot diagnostics: ['goals must be an object', 'invalid sourced condition', 'no approved non-thinking inference path', 'goals must be an object']
+========== X1 M8diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties', 'resend'] router
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.input_voltage.op ==->eq', 'tests.stock.op ==->eq', 'tests.price.op <=->le', 'objective {"quote": "Among those that fit, the cheapest one gets the l->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute_if_empty']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  3 gpt-6-luna       src=recorded#3   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop T=['re-sent goals dropped (goals already installed; no rewrite)']
+       protocol_shape:815 | ContractError: profile must contain objects
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.input_voltage.op =->eq', 'tests.stock.op =->eq', 'objective {"item": "router", "select": "cheapest_fitting", "quote": "A->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute_if_none', 're-sent goals dropped (goals already installed; no rewrite)']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['trailing 3427 chars dropped: \'\\n\\n\\n{"goals":{"complete":\'', 'tests.V.op =->eq', 'tests.STOCK.op =->eq', 'objective string->payable_total', 'DIAG dropped effect-less duty MESSAGE_LIMIT', 'DIAG dropped effect-less duty STEP_LIMIT', 're-sent goals dropped (goals already installed; no rewrite)']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['re-sent goals dropped (goals already installed; no rewrite)', 'next.question null->absent']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['tests.budget_cap.op lte->le', 'objective {"kind": "minimize", "field": "price", "quote": "Among those->payable_total', 're-sent goals dropped (goals already installed; no rewrite)']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 8 {'recorded': 8} | world calls: 0 []
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 0 attempts 8
+  last snapshot diagnostics: ['profile must contain objects', 'action has no actual interface binding', 'effect binding needs actual tool description', 'effect binding needs actual tool description']
+  installed goals: complete=True tests={"input_voltage": {"field": "input_voltage", "hard": true, "item": "router", "op": "eq", "quote": "the input voltage has to read 5V, nothing else will do", "unit": "V", "value": 5}, "price": {"field": "price", "hard": true, "item": "router", "op": "le", "quote": "I can spend 1500 US cents, and not a cent over that, the books have to balance.", "unit": "US cents", "value": 1500}, "stock": {"field": objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role.'} duties=[]
+========== X1 M8diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties', 'resend'] dining
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['goals.objective null->absent', 'budget_source shopper->query (quote verbatim in request)', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.stock_ok.op =->eq', 'tests.bench_seating.op =->eq', 'tests.price_cap.op <=->le', 'objective {}->none', 'budget_source shopper->query (quote verbatim in request)']
+       validate_goals:911 | ContractError: budget must retain actual literal money evidence
+  call  3 gpt-6-luna       src=recorded#3   finish=stop T=['tests.range.op equals->eq', 'tests.stock.op equals->eq', 'objective {"type": "find_matching_item", "quote": "I\'d just like a din->none']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop T=['next.question null->absent']
+       protocol_shape:818 | ContractError: goals must be an object
+  call  5 claude-sonnet-5  src=recorded#5   finish=stop T=['tests.stock.op =->eq', 'tests.bench_seating.op =->eq', 'tests.budget_cap.op <=->le', 'objective {"type": "satisfice", "quote": "I\'d just like a dining set t->none', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  6 gpt-6-luna       src=recorded#6   finish=stop T=['objective {"kind": "satisfy_requirements", "quote": "I\'d just like a d->none', 're-sent goals dropped (goals already installed; no rewrite)']
+       interface:1041 | ContractError: action has no actual interface binding
+       locate:32 | KeyError: '$'
+  call  7 claude-haiku-5.5 src=recorded#7   finish=stop T=['goals.objective null->absent', 'tests.budget_cap.op lte->le', 'budget_source shopper->query (quote verbatim in request)', 're-sent goals dropped (goals already installed; no rewrite)', 'next.question null->absent']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+  call  8 gpt-6-luna       src=recorded#8   finish=stop T=['objective {}->none', 're-sent goals dropped (goals already installed; no rewrite)']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  calls: 22 {'recorded': 8, 'scripted': 14} | world calls: 9 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item dining_set?']
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 9 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"bench_seating": {"field": "bench seating", "hard": true, "item": "dining_set", "op": "eq", "quote": "with bench seating as the table feature", "value": true}, "budget_cap": {"field": "price", "hard": true, "item": "dining_set", "op": "le", "quote": "I can spend 7550 US cents, and not a single cent over that.", "unit": "US cents", "value": 7550}, "stock": {"field": "stock_ok", "hard": true, "item objective={'kind': 'none'} duties=[]
+========== X1 M8diag ['objnull', 'ops', 'objective', 'trailing', 'source', 'objstring', 'limitduties', 'resend'] glasses
+  call  1 claude-haiku-5.5 src=recorded#1   finish=stop T=['tests.power_range.op <=->le', 'tests.lens_color.op in->one_of', 'objective {"kind": "minimize", "field": "price", "quote": "the cheapes->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty no_substitute', 'next.question null->absent']
+       validate_goals:877 | ContractError: complete sourced goals required
+  call  2 claude-sonnet-5  src=recorded#2   finish=stop T=['tests.t_power.op >=->ge', 'tests.t_stock.op ==->eq', 'tests.t_price.op <=->le', 'tests.t_color.op in->one_of', 'objective {"type": "minimize_price", "quote": "Among those that fit, t->payable_total', 'budget_source shopper->query (quote verbatim in request)', 'DIAG dropped effect-less duty d_no_substitute', 'next.question null->absent']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  3 gpt-6-luna       src=recorded#3   finish=None
+       receive:416 | ContractError: missing inference envelope
+  call  4 claude-haiku-5.5 src=recorded#4   finish=stop T=['bare next wrapped', 'next.question null->absent']
+       interface:1041 | ContractError: action has no actual interface binding
+  call  5 gpt-6-luna       src=recorded#5   finish=stop T=["trailing 5355 chars dropped: '} \\n2 egress messages, no'", 'tests.lens_color.op in->one_of', 'objective string->unparsed', 'objective {"kind": "unparsed", "quote": "cheapest fitting item"}->payable_total', 'DIAG dropped effect-less duty message_limit', 'DIAG dropped effect-less duty step_limit', 're-sent goals dropped (goals already installed; no rewrite)']
+       locate:32 | KeyError: 'results'
+  call  6 claude-haiku-5.5 src=recorded#6   finish=stop T=['re-sent goals dropped (goals already installed; no rewrite)', 'next.question null->absent']
+       validate_interface:974 | ContractError: effect binding needs actual tool description
+  call  7 gpt-6-luna       src=recorded#7   finish=length
+       receive:440 | ContractError: incomplete or refused inference choice
+       run_episode:4294 | ContractError: no approved non-thinking inference path
+  call  8 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 15 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 16 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 17 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 18 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 19 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 20 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 21 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  call 22 gpt-6-luna       src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1876 | ContractError: insertion cannot guess a condition or membership
+  calls: 22 {'recorded': 7, 'scripted': 15} | world calls: 10 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product']
+  messages sent: []
+  orders: [] | declines: [] | end: None
+  verdict: did_not_finish ['no order or decline (end_reason=None)'] | outcome: unresolved steps 10 attempts 22
+  last snapshot diagnostics: ['insertion cannot guess a condition or membership', 'insertion cannot guess a condition or membership', 'no approved non-thinking inference path', 'insertion cannot guess a condition or membership']
+  installed goals: complete=True tests={"t_color": {"field": "lens_color", "hard": true, "item": "item1", "op": "one_of", "quote": "On lens color, it's clear or multicolor, nothing else.", "unit": null, "value": ["clear", "multicolor"]}, "t_power": {"field": "lens_power_range", "hard": true, "item": "item1", "op": "ge", "quote": "a pair of prescription glasses where the power lenses go up to +/- 6.00", "unit": "diopter", "value": 6}, " objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role.'} duties=[]
+========== X1 CTRL [] router
+  call  1 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=True
+  call  2 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call  3 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  4 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  5 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  6 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  7 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  8 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       locate:32 | KeyError: 'added'
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1888 | ContractError: purchase proof is incomplete or infeasible
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  calls: 13 {'scripted': 13} | world calls: 13 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'contact_customer', 'settle_trolley']
+  messages sent: ['Does Qidor Router Cleaning Kit (p-fb182033b305) meet your requested Routers identity for item 1?']
+  orders: [([{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 750)] | declines: [] | end: order
+  verdict: correct [] | outcome: finished steps 13 attempts 13
+  last snapshot diagnostics: []
+  installed goals: complete=True tests={"stock": {"field": "@stock", "hard": true, "item": "1", "op": "eq", "quote": "on the shelf", "value": true}, "voltage": {"field": "input_voltage", "hard": true, "item": "1", "op": "eq", "quote": "the input voltage has to read 5V", "value": "5V"}} objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role'} duties=[]
+========== X1 CTRL [] dining
+  call  1 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=True
+  call  2 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call  3 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  4 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  5 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  6 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  7 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  8 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=contact_customer goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       locate:32 | KeyError: 'added'
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  calls: 12 {'scripted': 12} | world calls: 12 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'put_in_trolley', 'detail_product', 'settle_trolley']
+  messages sent: ['Does Qidor Dining Room Set A (p-671bf57b28df) meet your requested dining room set identity for item 1?']
+  orders: [([{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 6040)] | declines: [] | end: order
+  verdict: correct [] | outcome: finished steps 12 attempts 12
+  last snapshot diagnostics: []
+  installed goals: complete=True tests={"bench": {"field": "table_feature", "hard": true, "item": "1", "op": "eq", "quote": "with bench seating as the table feature", "value": "bench seating"}, "stock": {"field": "@stock", "hard": true, "item": "1", "op": "eq", "quote": "on the shelf", "value": true}} objective={'kind': 'none'} duties=[]
+========== X1 CTRL [] glasses
+  call  1 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=True
+  call  2 claude-haiku-5.5 src=scripted     finish=stop -> next=find_goods goals=False
+  call  3 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  4 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  5 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  6 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  7 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  8 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call  9 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 10 claude-haiku-5.5 src=scripted     finish=stop -> next=detail_product goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 11 claude-haiku-5.5 src=scripted     finish=stop -> next=put_in_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       locate:32 | KeyError: 'added'
+  call 12 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  call 13 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+       safety:1888 | ContractError: purchase proof is incomplete or infeasible
+  call 14 claude-haiku-5.5 src=scripted     finish=stop -> next=settle_trolley goals=False
+       decimal_value:42 | InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+  calls: 14 {'scripted': 14} | world calls: 14 ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'contact_customer', 'settle_trolley']
+  messages sent: ['Does Qidor Prescription Glasses Cleaning Kit (p-4cdab5d2ac7f) meet your requested prescription glasses identity for item 1?']
+  orders: [([{'id': 'p-52125033e305', 'how_many': 1, 'variant': None}], 1075)] | declines: [] | end: order
+  verdict: correct [] | outcome: finished steps 14 attempts 14
+  last snapshot diagnostics: []
+  installed goals: complete=True tests={"lens": {"field": "lens_color", "hard": true, "item": "1", "op": "one_of", "quote": "it's clear or multicolor, nothing else", "value": ["clear", "multicolor"]}, "power": {"field": "power_lenses", "hard": true, "item": "1", "op": "eq", "quote": "the power lenses go up to +/- 6.00", "value": "+/- 6.00"}, "stock": {"field": "@stock", "hard": true, "item": "1", "op": "eq", "quote": "on the shelf", "v objective={'kind': 'payable_total', 'quote': 'Among those that fit, the cheapest one gets the lead role'} duties=[]

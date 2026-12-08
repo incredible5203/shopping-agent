@@ -1,0 +1,26 @@
+router   L3diag  calls=18 world=12 last=['contact_customer', 'put_in_trolley', 'contact_customer'] orders=[] verdict=did_not_finish outcome=no_progress_stop target=('pass', (), ())
+router   L2      calls=18 world=12 last=['contact_customer', 'put_in_trolley', 'contact_customer'] orders=[] verdict=did_not_finish outcome=no_progress_stop target=('pass', (), ())
+glasses  L3diag  calls=17 world=11 last=['detail_product', 'detail_product', 'contact_customer'] orders=[] verdict=did_not_finish outcome=no_progress_stop target=('unknown', (), ('power_max_abs',))
+dining   L3diag  calls=16 world=10 last=['detail_product', 'detail_product', 'contact_customer'] orders=[] verdict=did_not_finish outcome=no_progress_stop target=('unknown', (), ('bench seating',))
+--- L3diag router: messages ['Is Qidor Router E (p-1f868d805b47) itself your requested Routers? Yes/no.', 'For the requested item, do you have a requirement for options? Please give the value or limit, or say you have'] replies ['Yes.', "I'm open on that, so pick from whatever's on the shelf."]
+   call 13 claude-sonnet-5 json scripted {"requirements_complete": true, "item_intents": [{"item": "router", "kind": "Routers", "generic": false, "qualifiers": {}, "source_id": "query", "quote": "Routers"}], "candidate_items": {"p-aed64b8aeb
+   call 14 claude-haiku-5.5 tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 15 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 16 claude-haiku-5.5 json scripted {"requirements_complete": true, "item_intents": [{"item": "router", "kind": "Routers", "generic": false, "qualifiers": {}, "source_id": "query", "quote": "Routers"}], "candidate_items": {"p-aed64b8aeb
+   call 17 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 18 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   guard_feedback: ['Action withheld locally without a step: the objective scope and meaning are unresolved', 'Action withheld locally without a step: the objective scope and meaning are unresolved']
+   clarifications: [{"id": "observed:router:options", "item": "router", "field": "options", "item_label": "", "field_label": "options", "coverage": 7, "distinct": 1, "hinted": false, "comparison_related": false, "attempts": 1, "status": "no_preference", "response_source": "12", "retry_authorized": false}]
+   unresolved: {"requirements": {}, "request_rules": {}, "store_changes": {}, "reply_conditions": {}, "source_ownership": {}, "field_bindings": []}
+   exceptions (last 4 distinct): ["KeyError: 'results'", "InvalidOperation: [<class 'decimal.ConversionSyntax'>]", "KeyError: 'cart'", 'ValueError: the objective scope and meaning are unresolved']
+--- L2 router: messages ['Is Qidor Router E (p-1f868d805b47) itself your requested Routers? Yes/no.', 'For the requested item, do you have a requirement for options? Please give the value or limit, or say you have'] replies ['Yes.', "I'm open on that, so pick from whatever's on the shelf."]
+   call 13 claude-sonnet-5 json scripted {"requirements_complete": true, "item_intents": [{"item": "router", "kind": "Routers", "generic": false, "qualifiers": {}, "source_id": "query", "quote": "Routers"}], "candidate_items": {"p-aed64b8aeb
+   call 14 claude-haiku-5.5 tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 15 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 16 claude-haiku-5.5 json scripted {"requirements_complete": true, "item_intents": [{"item": "router", "kind": "Routers", "generic": false, "qualifiers": {}, "source_id": "query", "quote": "Routers"}], "candidate_items": {"p-aed64b8aeb
+   call 17 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   call 18 gpt-6-luna tools scripted [{'id': 'r16-call', 'type': 'function', 'function': {'name': 'settle_trolley', 'arguments': '{}'}}]
+   guard_feedback: ['Action withheld locally without a step: required process is unfinished', 'Action withheld locally without a step: required process is unfinished']
+   clarifications: [{"id": "observed:router:options", "item": "router", "field": "options", "item_label": "", "field_label": "options", "coverage": 7, "distinct": 1, "hinted": false, "comparison_related": false, "attempts": 1, "status": "no_preference", "response_source": "12", "retry_authorized": false}]
+   unresolved: {"requirements": {}, "request_rules": {}, "store_changes": {}, "reply_conditions": {}, "source_ownership": {}, "field_bindings": []}
+   exceptions (last 4 distinct): ["KeyError: 'results'", "InvalidOperation: [<class 'decimal.ConversionSyntax'>]", "KeyError: 'cart'", 'ValueError: required process is unfinished']

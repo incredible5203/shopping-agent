@@ -1,0 +1,26 @@
+recorded calls: 79; total cost $0.6013
+
+model                  calls in tok mean out tok mean out max $/call mean length-stops caps
+claude-haiku-5.5          42        6413         1113    2577      0.0012     0/42    [2500, 3500, 4800, 5000]
+claude-sonnet-5           16        6856         1964    2500      0.0334     8/16    [2500, 3500]
+gpt-6-luna                21        2410         1326    3500      0.0008     2/21    [2500, 3500, 4800, 5000]
+
+slot  calls episodes  $ total $/episode length-stops models
+M0        6        3   0.0062    0.0021            0 {'claude-haiku-5.5': 3, 'gpt-6-luna': 3}
+M1        6        3   0.0073    0.0024            0 {'claude-haiku-5.5': 3, 'gpt-6-luna': 3}
+S0        6        3   0.0944    0.0315            0 {'claude-haiku-5.5': 3, 'claude-sonnet-5': 3}
+S1       16        3   0.1800    0.0600            5 {'claude-haiku-5.5': 9, 'claude-sonnet-5': 5, 'gpt-6-luna': 2}
+X0       22        3   0.1800    0.0600            3 {'claude-haiku-5.5': 15, 'claude-sonnet-5': 3, 'gpt-6-luna': 4}
+X1       23        3   0.1333    0.0444            2 {'claude-haiku-5.5': 9, 'claude-sonnet-5': 5, 'gpt-6-luna': 9}
+
+length-stopped calls: slot/goal/model/out tokens/cap
+  S1 t-0040fbe66b claude-sonnet-5 out=2500 cap=2500
+  S1 t-0040fbe66b claude-sonnet-5 out=2500 cap=2500
+  S1 t-20fcb00ff0 claude-sonnet-5 out=2500 cap=2500
+  S1 t-fc0b16b797 claude-sonnet-5 out=2500 cap=2500
+  S1 t-fc0b16b797 claude-sonnet-5 out=2500 cap=2500
+  X0 t-0040fbe66b claude-sonnet-5 out=2500 cap=2500
+  X0 t-20fcb00ff0 claude-sonnet-5 out=2500 cap=2500
+  X0 t-fc0b16b797 claude-sonnet-5 out=2500 cap=2500
+  X1 t-0040fbe66b gpt-6-luna out=3500 cap=3500
+  X1 t-fc0b16b797 gpt-6-luna out=3500 cap=3500

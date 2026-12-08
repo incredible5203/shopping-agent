@@ -1,0 +1,64 @@
+### wrec run1
+==================== S0:t-0040fbe66b
+enter | compile_checked | 704 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 592 | if task == "single.request" and isinstance(objective, dict) and (not isinstance(objective.get("criteria", []), list) or any(not isinstance(c, dict) or not isinstance(c.get("field"), str) or c.get("direction", "min") not 
+return False | <genexpr> | 747 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 747 | GeneratorExit: 
+raise | <genexpr> | 752 | GeneratorExit: 
+return False | compile_checked | 756 | return False
+### wrec run2
+==================== S0:t-20fcb00ff0
+enter | compile_checked | 704 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 747 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 747 | GeneratorExit: 
+return False | compile_checked | 756 | return False
+==================== S0:t-fc0b16b797
+enter | compile_checked | 704 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 592 | if task == "single.request" and isinstance(objective, dict) and (not isinstance(objective.get("criteria", []), list) or any(not isinstance(c, dict) or not isinstance(c.get("field"), str) or c.get("direction", "min") not 
+return False | <genexpr> | 747 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 747 | GeneratorExit: 
+return False | compile_checked | 756 | return False
+### wrec run3 S1
+================ S1:t-0040fbe66b
+  configure:513 | ValueError: request_incomplete
+================ S1:t-20fcb00ff0
+  obtain:303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  configure:513 | ValueError: request_incomplete
+================ S1:t-fc0b16b797
+  obtain:303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  configure:513 | ValueError: request_incomplete
+### wdel run1
+==================== S0:t-0040fbe66b
+enter | compile_checked | 706 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 594 | if task == "single.request" and isinstance(objective, dict) and (not isinstance(objective.get("criteria", []), list) or any(not isinstance(c, dict) or not isinstance(c.get("field"), str) or c.get("direction", "min") not 
+return False | <genexpr> | 749 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 749 | GeneratorExit: 
+raise | <genexpr> | 754 | GeneratorExit: 
+return False | compile_checked | 758 | return False
+### wdel run2
+==================== S0:t-20fcb00ff0
+enter | compile_checked | 706 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 749 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 749 | GeneratorExit: 
+return False | compile_checked | 758 | return False
+==================== S0:t-fc0b16b797
+enter | compile_checked | 706 | 
+return False | <genexpr> | 365 | if any(number(value) is not None and number(value) > 0 for value in reasoning) or any(message.get(key) for key in ("reasoning", "reasoning_content", "reasoning_details")) or isinstance(content, str) and re.match(r"\s*<(?
+return False | <genexpr> | 594 | if task == "single.request" and isinstance(objective, dict) and (not isinstance(objective.get("criteria", []), list) or any(not isinstance(c, dict) or not isinstance(c.get("field"), str) or c.get("direction", "min") not 
+return False | <genexpr> | 749 | if fixed is None or not isinstance(paths, dict) or any(not isinstance(path, list) or not path or any(type(part) not in {str, int} for part in path) for path in paths.values()) or tool["role"] != "procedure" and any(field
+raise | <genexpr> | 749 | GeneratorExit: 
+return False | compile_checked | 758 | return False
+### wdel run3 S1
+================ S1:t-0040fbe66b
+  configure:513 | ValueError: request_incomplete
+================ S1:t-20fcb00ff0
+  obtain:303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  configure:513 | ValueError: request_incomplete
+================ S1:t-fc0b16b797
+  obtain:303 | JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  configure:513 | ValueError: request_incomplete

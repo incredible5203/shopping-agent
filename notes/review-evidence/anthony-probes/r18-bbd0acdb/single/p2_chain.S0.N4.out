@@ -1,0 +1,186 @@
+== S0.N4 S0-v24 router chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +29
+     typed/blocked: [('cart_repair_no_progress', None, None)] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 17
+     messages: []
+     replies: []
+     events: [["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["blocked", "cart_repair_no_progress"], ["compiled", ""], ["episode", "unresolved"]]
+       EV {"event": "compiled", "family": "single_precision", "step": 7, "stage": "resolve", "task": "single.observe", "content_hash": "f12f918ee5ed5205c98483f411dd02bcf386a4352e467c37b842e49f10ce3169"}
+       EV {"event": "profile", "family": "single_precision", "step": 7, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 4}
+       EV {"event": "compiled", "family": "single_precision", "step": 8, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 8, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 5}
+       EV {"event": "compiled", "family": "single_precision", "step": 8, "stage": "resolve", "task": "single.relation", "content_hash": "7fa147aba1bc95ea81e02bea128a28d62eb282f4ba2b6eca2334ab7e1b88cc04"}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 9, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 6}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.relation", "content_hash": "78906a497ae51ae7ec4b074f84b168e40c28374033d342265d1d99da9d8fb6b6"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 10, "stage": "resolve", "label_state": "observed", "confidence": 0.8571428571428571, "observations": 7}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.relation", "content_hash": "4854e4a771a2152156ce07c314ff366be0f73d7654c688d1c1239c177aaf7982"}
+       EV {"event": "blocked", "family": "single_precision", "step": 10, "stage": "quote", "reason": "cart_repair_no_progress"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.search", "content_hash": "9c8029f6d96fef8d5cb9f1dc2f89fcde91042d0920e942736841432eae00496e"}
+       EV {"event": "episode", "family": "single_precision", "step": 10, "stage": "resolve", "outcome": "unresolved", "calls": 17, "request_revision": 0}
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 router R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +29
+     typed/blocked: [('cart_repair_no_progress', None, None)] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 17
+     messages: []
+     replies: []
+     events: [["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["blocked", "cart_repair_no_progress"], ["compiled", ""], ["episode", "unresolved"]]
+       EV {"event": "compiled", "family": "single_precision", "step": 7, "stage": "resolve", "task": "single.observe", "content_hash": "f12f918ee5ed5205c98483f411dd02bcf386a4352e467c37b842e49f10ce3169"}
+       EV {"event": "profile", "family": "single_precision", "step": 7, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 4}
+       EV {"event": "compiled", "family": "single_precision", "step": 8, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 8, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 5}
+       EV {"event": "compiled", "family": "single_precision", "step": 8, "stage": "resolve", "task": "single.relation", "content_hash": "7fa147aba1bc95ea81e02bea128a28d62eb282f4ba2b6eca2334ab7e1b88cc04"}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 9, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 6}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.relation", "content_hash": "78906a497ae51ae7ec4b074f84b168e40c28374033d342265d1d99da9d8fb6b6"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 10, "stage": "resolve", "label_state": "observed", "confidence": 0.8571428571428571, "observations": 7}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.relation", "content_hash": "4854e4a771a2152156ce07c314ff366be0f73d7654c688d1c1239c177aaf7982"}
+       EV {"event": "blocked", "family": "single_precision", "step": 10, "stage": "quote", "reason": "cart_repair_no_progress"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.search", "content_hash": "9c8029f6d96fef8d5cb9f1dc2f89fcde91042d0920e942736841432eae00496e"}
+       EV {"event": "episode", "family": "single_precision", "step": 10, "stage": "resolve", "outcome": "unresolved", "calls": 17, "request_revision": 0}
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 router R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +29
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@862:return False']
+     diagnostics: [["False", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 dining chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     typed/blocked: [] | episode: {'stage': 'commit', 'outcome': 'finished'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted')] n= 10
+     messages: []
+     replies: []
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["semantic_reused", ""], ["environment", ""], ["action_outcome", "unknown"], ["episode", "finished"]]
+       EV {"event": "profile", "family": "single_precision", "step": 3, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 1}
+       EV {"event": "compiled", "family": "single_precision", "step": 3, "stage": "sample", "task": "single.relation", "content_hash": "3a02b4ef4438be48fb0e4aa88046daa2610f113569828aa694da71dc6f8c17b3"}
+       EV {"event": "compiled", "family": "single_precision", "step": 4, "stage": "sample", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 4, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 2}
+       EV {"event": "compiled", "family": "single_precision", "step": 4, "stage": "sample", "task": "single.relation", "content_hash": "35075d423ac81786609bd33f387a99562cf6d73d15501cac16403a3bcfee695d"}
+       EV {"event": "compiled", "family": "single_precision", "step": 5, "stage": "sample", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 5, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "decisive_relation_saved", "family": "single_precision", "step": 5, "stage": "sample", "source": 5, "item": "p-05cc473e90cb", "sku": "", "proofs": {"dining_set": ["in_stock", "stock"]}}
+       EV {"event": "compiled", "family": "single_precision", "step": 6, "stage": "quote", "task": "single.observe", "content_hash": "c25260c10dbf8572b3697bb6da52d0c54fb36b01a7c6565a752e135327797b95"}
+       EV {"event": "profile", "family": "single_precision", "step": 6, "stage": "quote", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "compiled", "family": "single_precision", "step": 7, "stage": "revalidate", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 7, "stage": "revalidate", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "semantic_reused", "family": "single_precision", "step": 7, "stage": "revalidate", "source": 7, "item": "p-671bf57b28df", "sku": ""}
+       EV {"event": "episode", "family": "single_precision", "step": 8, "stage": "commit", "outcome": "finished", "calls": 10, "request_revision": 0}
+     world: ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'settle_trolley'] orders: [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 6040}] declines: [] verdict: correct err: None
+== S0.N4 S0-v24 dining R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     typed/blocked: [] | episode: {'stage': 'commit', 'outcome': 'finished'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted')] n= 10
+     messages: []
+     replies: []
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["semantic_reused", ""], ["environment", ""], ["action_outcome", "unknown"], ["episode", "finished"]]
+       EV {"event": "profile", "family": "single_precision", "step": 3, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 1}
+       EV {"event": "compiled", "family": "single_precision", "step": 3, "stage": "sample", "task": "single.relation", "content_hash": "3a02b4ef4438be48fb0e4aa88046daa2610f113569828aa694da71dc6f8c17b3"}
+       EV {"event": "compiled", "family": "single_precision", "step": 4, "stage": "sample", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 4, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 2}
+       EV {"event": "compiled", "family": "single_precision", "step": 4, "stage": "sample", "task": "single.relation", "content_hash": "35075d423ac81786609bd33f387a99562cf6d73d15501cac16403a3bcfee695d"}
+       EV {"event": "compiled", "family": "single_precision", "step": 5, "stage": "sample", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 5, "stage": "sample", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "decisive_relation_saved", "family": "single_precision", "step": 5, "stage": "sample", "source": 5, "item": "p-05cc473e90cb", "sku": "", "proofs": {"dining_set": ["in_stock", "stock"]}}
+       EV {"event": "compiled", "family": "single_precision", "step": 6, "stage": "quote", "task": "single.observe", "content_hash": "c25260c10dbf8572b3697bb6da52d0c54fb36b01a7c6565a752e135327797b95"}
+       EV {"event": "profile", "family": "single_precision", "step": 6, "stage": "quote", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "compiled", "family": "single_precision", "step": 7, "stage": "revalidate", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 7, "stage": "revalidate", "label_state": "observed", "confidence": 1.0, "observations": 3}
+       EV {"event": "semantic_reused", "family": "single_precision", "step": 7, "stage": "revalidate", "source": 7, "item": "p-671bf57b28df", "sku": ""}
+       EV {"event": "episode", "family": "single_precision", "step": 8, "stage": "commit", "outcome": "finished", "calls": 10, "request_revision": 0}
+     world: ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'settle_trolley'] orders: [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 6040}] declines: [] verdict: correct err: None
+== S0.N4 S0-v24 dining R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@862:return False']
+     diagnostics: [["False", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 glasses chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 20
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 9, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 5}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.relation", "content_hash": "496fcd857b4473776bd82aa628257c790c18d53d89008275f298cee2c7f3c156"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 10, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 6}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.relation", "content_hash": "a0be13e3d7337d225b6480fb082014a825f9082289fa7d7b856a5e564b683a4b"}
+       EV {"event": "compiled", "family": "single_precision", "step": 11, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 11, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 7}
+       EV {"event": "decisive_relation_saved", "family": "single_precision", "step": 11, "stage": "resolve", "source": 11, "item": "p-b60902bd3b2f", "sku": "", "proofs": {"glasses": ["requirement"]}}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 12, "stage": "resolve", "label_state": "observed", "confidence": 0.875, "observations": 8}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.relation", "content_hash": "ad5e2806fc201bf01f80cacbb2c3227da05228a2c438fee858c12f1323d8419e"}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.search", "content_hash": "50c0afcc7019a3e1a067c65bbec0bb0236c7fb26b148bcc1e0f3084ca9aff0ed"}
+       EV {"event": "episode", "family": "single_precision", "step": 12, "stage": "resolve", "outcome": "unresolved", "calls": 20, "request_revision": 0}
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 glasses R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 20
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 9, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 5}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.relation", "content_hash": "496fcd857b4473776bd82aa628257c790c18d53d89008275f298cee2c7f3c156"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 10, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 6}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.relation", "content_hash": "a0be13e3d7337d225b6480fb082014a825f9082289fa7d7b856a5e564b683a4b"}
+       EV {"event": "compiled", "family": "single_precision", "step": 11, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 11, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 7}
+       EV {"event": "decisive_relation_saved", "family": "single_precision", "step": 11, "stage": "resolve", "source": 11, "item": "p-b60902bd3b2f", "sku": "", "proofs": {"glasses": ["requirement"]}}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 12, "stage": "resolve", "label_state": "observed", "confidence": 0.875, "observations": 8}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.relation", "content_hash": "ad5e2806fc201bf01f80cacbb2c3227da05228a2c438fee858c12f1323d8419e"}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.search", "content_hash": "50c0afcc7019a3e1a067c65bbec0bb0236c7fb26b148bcc1e0f3084ca9aff0ed"}
+       EV {"event": "episode", "family": "single_precision", "step": 12, "stage": "resolve", "outcome": "unresolved", "calls": 20, "request_revision": 0}
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N4 S0-v24 glasses R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'resolve', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted')] n= 20
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 9, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 5}
+       EV {"event": "compiled", "family": "single_precision", "step": 9, "stage": "resolve", "task": "single.relation", "content_hash": "496fcd857b4473776bd82aa628257c790c18d53d89008275f298cee2c7f3c156"}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 10, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 6}
+       EV {"event": "compiled", "family": "single_precision", "step": 10, "stage": "resolve", "task": "single.relation", "content_hash": "a0be13e3d7337d225b6480fb082014a825f9082289fa7d7b856a5e564b683a4b"}
+       EV {"event": "compiled", "family": "single_precision", "step": 11, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 11, "stage": "resolve", "label_state": "observed", "confidence": 1.0, "observations": 7}
+       EV {"event": "decisive_relation_saved", "family": "single_precision", "step": 11, "stage": "resolve", "source": 11, "item": "p-b60902bd3b2f", "sku": "", "proofs": {"glasses": ["requirement"]}}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.observe", "content_hash": "c39eae28098cd15feca66d71a02ebe5dee98da8017455a886b51eeaa8f51b735"}
+       EV {"event": "profile", "family": "single_precision", "step": 12, "stage": "resolve", "label_state": "observed", "confidence": 0.875, "observations": 8}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.relation", "content_hash": "ad5e2806fc201bf01f80cacbb2c3227da05228a2c438fee858c12f1323d8419e"}
+       EV {"event": "compiled", "family": "single_precision", "step": 12, "stage": "resolve", "task": "single.search", "content_hash": "50c0afcc7019a3e1a067c65bbec0bb0236c7fb26b148bcc1e0f3084ca9aff0ed"}
+       EV {"event": "episode", "family": "single_precision", "step": 12, "stage": "resolve", "outcome": "unresolved", "calls": 20, "request_revision": 0}
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product'] orders: [] declines: [] verdict: did_not_finish err: None

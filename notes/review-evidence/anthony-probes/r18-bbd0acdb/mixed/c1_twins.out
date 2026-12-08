@@ -1,0 +1,70 @@
+## T1 X0 operator acceptance (Constraint.__post_init__ line 1115) vs planner protocol text (line 2751)
+   protocol lists contains/not_contains as ops: True
+   Constraint('@title', op='contains'): accepted
+   Constraint('material', op='contains'): REJECTED (unsupported constraint operator)
+   Constraint('aisle_name', op='contains'): REJECTED (unsupported constraint operator)
+   Constraint('material', op='not_contains'): REJECTED (unsupported constraint operator)
+   Constraint('material', op='ne'): accepted
+
+## T2 X0 StrategyEngine._compare (line 1394): naive contains->eq / contains kept / not_contains->ne on twins
+   actual               expected       | eq     contains ne    
+   '100% cotton'        'cotton'       | False  True     True  
+   'cotton blend'       'cotton'       | False  True     True  
+   'polycotton'         'cotton'       | False  False    True  
+   'no cotton'          'cotton'       | False  True     True  
+   'cotton-free'        'cotton'       | False  True     True  
+   'bench seating'      'bench seating' | True   True     False 
+   'no bench seating'   'bench seating' | False  True     True  
+   'Routers'            'router'       | False  False    True  
+   'Router Accessories' 'router'       | False  True     True  
+   'genuine leather'    'leather'      | False  True     True  
+   'faux leather'       'leather'      | False  True     True  
+   'leather-free'       'leather'      | False  True     True  
+   '5V'                 '5V'           | True   True     False 
+   '5 V'                '5V'           | True   False    False 
+   '12V'                '5V'           | False  False    True  
+
+## T3 X0 OpenRouter-healed finish=length Sonnet patches: would accepting them (length->stop) install a truncated plan?
+   router   out_tokens=2500 keys=27 clauses=9 tail=...'/detail calls have been made yet in this episode; opened_products=0. Must search \'router"}'
+            -> rejected: ValueError: item_intents.generic: a named product kind cannot become generic
+   dining   out_tokens=2500 keys=46 clauses=1 tail=...'"atom":"r4"}]}},"choice_groups":[],"fallbacks":[],"relations":[],"clauses":[{"span":[0]}]}'
+            -> rejected: PlanValidationError: clauses: invalid quoted span or target: None; expected unique exact source quote and targets from budget,criteria,dining room set,expected_quantities,
+   glasses  out_tokens=2500 keys=47 clauses=2 tail=...'not a cent over.","kind":"hard","item":"glasses","targets":["r2","budget","money_unit"]}]}'
+            -> rejected: ValueError: item_intents.generic: a named product kind cannot become generic
+
+## T4 X1 budget evidence (validate_goals line 905-911): source-id and currency variants seen in real output
+   source query, currency US cents                                    -> accepted
+   source shopper (Haiku/Sonnet), currency US cents                   -> rejected: budget must retain actual literal money evidence
+   source query, currency USD (Haiku/Sonnet: 100x unit error)         -> rejected: budget must retain actual literal money evidence
+   source query, currency USD_CENTS (Sonnet)                          -> rejected: budget must retain actual literal money evidence
+   source query, budget 15 currency US dollars, quote 1500 US cents   -> rejected: budget must retain actual literal money evidence
+
+## T5 X1 objective null->absent and synonym mapping twins (validate_goals line 918-923)
+   absent (null->absent)                        -> accepted
+   {kind:minimize, field:price} raw             -> rejected: unsupported objective requires explicit semantics
+   payable_total (mapped)                       -> accepted
+   {kind:minimize, field:price_per_100g} raw    -> rejected: unsupported objective requires explicit semantics
+
+## T6 X1 shape twins through install(): wrapper/echo variants before goals exist
+   recorded snapshot echo (profile {})      -> rejected: profile must contain objects
+   echo with profile {}->[] (naive)         -> rejected: goals must be an object
+   recorded bare next                       -> rejected: goals must be an object
+   bare next wrapped {next:...} (naive)     -> rejected: goals must be an object
+
+## T7 Luna "Extra data" responses (finish=stop and length): what raw_decode of the first object would keep
+   X1:t-0040fbe66b call 3 finish=length out=3500 first object 3204/8583 chars keys=['goals', 'updates', 'interfaces', 'next', 'next_candidates'] | trailing re-declares [] | trailing head='","?":""}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"'
+   X1:t-0040fbe66b call 6 finish=stop out=1823 first object 3794/7221 chars keys=['goals', 'interfaces', 'updates', 'next'] | trailing re-declares ['duties', 'goals', 'interfaces', 'next', 'objective', 'tests'] | trailing head='\n\n\n{"goals":{"complete":true,"items":{"r'
+   X1:t-fc0b16b797 call 5 finish=stop out=1825 first object 2731/8086 chars keys=['goals', 'interfaces', 'updates', 'next', 'next_candidates'] | trailing re-declares ['duties', 'goals', 'interfaces', 'next', 'objective', 'tests', 'updates'] | trailing head='} \n2 egress messages, nonissue. But JSON'
+   X1:t-fc0b16b797 call 7 finish=length out=3500 first object 5924/13727 chars keys=['goals', 'interfaces', 'next', 'responses'] | trailing re-declares ['duties', 'goals', 'interfaces', 'next', 'objective', 'tests', 'updates'] | trailing head=',"updates":[{"source":"query","quote":"O'
+
+## T8 all finish=length rows in run3: does the (healed) content parse?
+   S1:t-0040fbe66b    call 2 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='ll coming.","kind":"hard","targets":["stock"]}]}'
+   S1:t-0040fbe66b    call 4 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='top use it.","kind":"context","targets":[]},{}]}'
+   S1:t-20fcb00ff0    call 3 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='e_decline","dependencies":["p_search_exhaus"]}]}'
+   S1:t-fc0b16b797    call 3 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='d pair\'s had its final curtain call.","":null}]}'
+   S1:t-fc0b16b797    call 5 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='from your side, no more","quote":"Total of 3"}]}'
+   X0:t-0040fbe66b    call 2 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='pisode; opened_products=0. Must search \'router"}'
+   X0:t-20fcb00ff0    call 2 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='cks":[],"relations":[],"clauses":[{"span":[0]}]}'
+   X0:t-fc0b16b797    call 2 anthropic/claude-sonnet-5    out=2500 parses (healed/truncated) tail='asses","targets":["r2","budget","money_unit"]}]}'
+   X1:t-0040fbe66b    call 3 openai/gpt-6-luna            out=3500 does not parse: Extra data: line 1 column 3205 (char 320 tail='"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}"}'
+   X1:t-fc0b16b797    call 7 openai/gpt-6-luna            out=3500 does not parse: Extra data: line 1 column 5925 (char 592 tail='back","act":"decline_substitute","proposition":"'

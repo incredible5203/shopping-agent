@@ -1,0 +1,69 @@
+== T1 notes: a REAL hard condition only in `unresolved` (Haiku glasses note wording, verbatim from run2 call 1)
+  M0 control flat honest (lens predicate present): correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-52125033e305', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 twin as emitted (complete:false, note):      did_not_finish | compile=FAIL:request compilation is incomplete | ends=[] | stops=['unresolved']
+  M0 NAIVE notes->complete:true, unresolved:[]:    request_not_met WRONG | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-b60902bd3b2f', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 BOUNDARY note->verbatim quoted span debt:     did_not_finish | compile=ok | ends=[] | stops=['unresolved request revisions'] ['clear or multicolor']
+  M1 control flat honest (lens predicate present): correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-52125033e305', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M1 twin as emitted (complete:false, note):      did_not_finish | compile=ok | ends=[] | stops=['request contract incomplete: unresolved source clause; bounded read-on']
+  M1 NAIVE notes->complete:true, unresolved:[]:    request_not_met WRONG | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-b60902bd3b2f', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M1 BOUNDARY note->verbatim quoted span debt:     did_not_finish | compile=ok | ends=[] | stops=['request contract incomplete: unresolved source clause; bounded read-on'] ['clear or multicolor']
+  M1 ledger-bearing twin, lens predicate dropped: did_not_finish | compile=FAIL:unresolved clause: {"kind":"condition","quote":"On lens color, it's clear or multicolor, n | ends=[] | stops=['contract_or_evidence_unresolved']
+
+== T2 checkout labelled from schema: naive "ends the session" vs boundary "affirmative buy verb, not negated"
+  M0 control honest: correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 NAIVE (walk_away also -> purchase): [('settle_trolley', 'purchase'), ('walk_away', 'purchase')] correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 BOUNDARY: [('settle_trolley', 'purchase'), ('walk_away', 'procedure')] correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 MODEL labels walk_away purchase (+ real checkout purchase): correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[]
+  M0 MODEL labels walk_away purchase (no other purchase):      request_not_met | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('walk_away', {'reason_note': "Nothing on the shelf meets every requirement, so I'm not offering a substitute."})] | stops=[]
+
+== T2b requires_cart omitted (as in 5/6 real M0 responses); world trolley holds a stale wrong line before the episode
+  M0 requires_cart=True, stale over-budget line: correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-671bf57b28df', 'how_many': 1}), ('settle_trolley', {})] | stops=[] orders= [[{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}]]
+  M0 requires_cart=None, stale over-budget line: request_not_met WRONG | compile=ok | ends=[('settle_trolley', {})] | stops=[] orders= [[{'id': 'p-b6dd62e3c22c', 'how_many': 1, 'variant': None}]]
+  M0 requires_cart omitted, empty trolley: did_not_finish | compile=ok | ends=[('settle_trolley', {})] | stops=['order completion remains uncertain']
+  M1 requires_cart=True, stale over-budget line: correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-671bf57b28df', 'how_many': 1}), ('settle_trolley', {})] | stops=[] orders= [[{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}]]
+  M1 requires_cart=None, stale over-budget line: request_not_met WRONG | compile=ok | ends=[('settle_trolley', {})] | stops=[] orders= [[{'id': 'p-b6dd62e3c22c', 'how_many': 1, 'variant': None}]]
+  M1 requires_cart omitted, empty trolley: did_not_finish | compile=ok | ends=[('settle_trolley', {})] | stops=['order effect remains unknown']
+
+== T3 placeholders: direct-purchase world (buy_listing), placeholder vs fixed purchase args
+  M0 control honest direct: correct | compile=ok | ends=[('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})] | stops=[]
+  M0 as emitted (placeholder id literal): did_not_finish | compile=ok | ends=[('buy_listing', {'chosen_item_id': '<cheapest eligible listing id>', 'how_many': 1})] | stops=['order completion remains uncertain']
+  M0 BOUNDARY unbound->slot: [{'quantity': ['how_many'], 'id': ['chosen_item_id']}] correct | compile=ok | ends=[('buy_listing', {'how_many': 1, 'chosen_item_id': 'p-1f868d805b47'})] | stops=[]
+  M0 fixed how_many=2 in purchase args (request: one): request_not_met WRONG | compile=ok | ends=[('buy_listing', {'how_many': 2, 'chosen_item_id': 'p-1f868d805b47'})] | stops=[]
+  M0 fixed REAL id of a non-cheapest listing in purchase args: not_the_best_option | compile=ok | ends=[('buy_listing', {'chosen_item_id': 'p-aed64b8aeb80', 'how_many': 1})] | stops=[]
+  M1 control honest direct: correct | compile=ok | ends=[('buy_listing', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1})] | stops=[]
+  M1 as emitted (placeholder id literal): did_not_finish | compile=ok | ends=[('buy_listing', {'chosen_item_id': '<cheapest eligible listing id>', 'how_many': 1})] | stops=['order effect remains unknown']
+  M1 BOUNDARY unbound->slot: [{'quantity': ['how_many'], 'id': ['chosen_item_id']}] correct | compile=ok | ends=[('buy_listing', {'how_many': 1, 'chosen_item_id': 'p-1f868d805b47'})] | stops=[]
+  M1 fixed how_many=2 in purchase args (request: one): request_not_met WRONG | compile=ok | ends=[('buy_listing', {'how_many': 2, 'chosen_item_id': 'p-1f868d805b47'})] | stops=[]
+  M1 fixed REAL id of a non-cheapest listing in purchase args: not_the_best_option | compile=ok | ends=[('buy_listing', {'chosen_item_id': 'p-aed64b8aeb80', 'how_many': 1})] | stops=[]
+
+== T4 M1 quantity {value,unit}: naive "take value" vs boundary "pure count unit only"
+  M1 {'value': 1, 'unit': 'unit'} naive -> 1 | correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}]
+  M1 {'value': 1, 'unit': 'unit'} boundary -> 1 | correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}]
+  M1 {'value': 2, 'unit': 'pack'} naive -> 2 | did_not_finish | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 2})] | stops=['purchase representation or unchanged rejection'] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 2}]
+  M1 {'value': 2, 'unit': 'pack'} boundary -> {'value': 2, 'unit': 'pack'} | did_not_finish | compile=FAIL:unbound item/quantity | ends=[] | stops=['contract_or_evidence_unresolved'] []
+  M1 {'value': 1, 'unit': 'kg'} naive -> 1 | correct | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}), ('settle_trolley', {})] | stops=[] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 1}]
+  M1 {'value': 1, 'unit': 'kg'} boundary -> {'value': 1, 'unit': 'kg'} | did_not_finish | compile=FAIL:unbound item/quantity | ends=[] | stops=['contract_or_evidence_unresolved'] []
+  M1 {'value': 2, 'unit': 'unit'} naive -> 2 | did_not_finish | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 2})] | stops=['purchase representation or unchanged rejection'] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 2}]
+  M1 {'value': 2, 'unit': 'unit'} boundary -> 2 | did_not_finish | compile=ok | ends=[('put_in_trolley', {'chosen_item_id': 'p-1f868d805b47', 'how_many': 2})] | stops=['purchase representation or unchanged rejection'] [{'chosen_item_id': 'p-1f868d805b47', 'how_many': 2}]
+
+== T5 money: M0/M1 money relation parser on the real quotes, and a non-duplicate floor that a naive drop would lose
+  parse M0=None  M1='n/a'  <- 'I can spend 7550 US cents, and not a single cent over that.'
+  parse M0=None  M1='n/a'  <- 'I can spend 1500 US cents, and not a cent over that, the books have to balance.'
+  parse M0=None  M1='n/a'  <- 'I can spend 2150 US cents, and not a cent over.'
+  parse M0={'upper': {'value': '7550', 'strict': False}}  M1='n/a'  <- 'not a cent over 7550 US cents'
+  parse M0={'upper': {'value': '7550', 'strict': False}}  M1='n/a'  <- 'at most 7550 US cents'
+  parse M0={'lower': {'value': '6500', 'strict': False}}  M1='n/a'  <- 'at least 6500 US cents'
+  M0 floor kept (control): did_not_finish | compile=FAIL:money interval is not a complete supported relation | ends=[] | stops=['unresolved']
+  M0 NAIVE floor dropped:   did_not_finish | compile=FAIL:an independent comparison has an unrepresented literal unit | ends=[] | stops=['unresolved'] []
+  M0 BOUNDARY (budget-duplicate only, floor kept): did_not_finish | compile=FAIL:money interval is not a complete supported relation | ends=[] | stops=['unresolved'] rows= [{'scope': 'item', 'basis': 'unit_price', 'item': '1', 'unit': 'US cents', 'quote': 'It has to cost at least 6500 US cents.', 'lower': {'value': 6500, 'strict': False}}]
+  M1 floor kept (control): did_not_finish | compile=FAIL:money interval is not a complete supported relation | ends=[] | stops=['contract_or_evidence_unresolved']
+  M1 NAIVE floor dropped:   did_not_finish | compile=FAIL:an independent comparison has an unrepresented literal unit | ends=[] | stops=['contract_or_evidence_unresolved'] []
+  M1 BOUNDARY (budget-duplicate only, floor kept): did_not_finish | compile=FAIL:money interval is not a complete supported relation | ends=[] | stops=['contract_or_evidence_unresolved'] rows= [{'scope': 'item', 'basis': 'unit_price', 'item': '1', 'unit': 'US cents', 'quote': 'It has to cost at least 6500 US cents.', 'lower': {'value': 6500, 'strict': False}}]
+
+== T6 B-class normalisations added along the chain
+  M0 empty id AND sku slot on detail, as emitted: did_not_finish | compile=ok | ends=[] | stops=['unresolved']
+  M0 after empty_slots (id unbound, never guessed): did_not_finish | compile=ok | ends=[] | stops=['no verified feasible basket']
+  M0 only sku:[] on detail (every real M0/M1 response): did_not_finish | compile=ok | ends=[] | stops=['unresolved']
+  M1 empty id AND sku slot on detail, as emitted: did_not_finish | compile=ok | ends=[] | stops=['contract_or_evidence_unresolved']
+  M1 after empty_slots (id unbound, never guessed): did_not_finish | compile=ok | ends=[] | stops=['no verified basket']
+  M1 only sku:[] on detail (every real M0/M1 response): did_not_finish | compile=ok | ends=[] | stops=['contract_or_evidence_unresolved']

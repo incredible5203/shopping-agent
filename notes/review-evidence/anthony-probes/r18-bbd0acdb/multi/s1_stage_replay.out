@@ -1,0 +1,86 @@
+== identities
+b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907  /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run1/M0-bbd0acdb.py
+b5690509a773f8343c9b674c21a7a0ee5d81a9efaee50c0e7d11b03bd16e7907  /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run2/M0-bbd0acdb.py
+fc2ea74321c41ee248dae3ecb2a39a1d93216d64e358d66960eac809028a8732  /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run3_v19/M1-b393eeb4.py
+b4faa5896f025f4fb60070451fccd033c8aec9d66af49376230dc85d3565f0d2  /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run3_v22/M1-bbd0acdb.py
+ 487905 /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run1/M0-bbd0acdb.py
+ 487905 /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run2/M0-bbd0acdb.py
+ 408188 /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run3_v19/M1-b393eeb4.py
+ 415195 /tmp/claude-1000/s/355579632359/scratchpad/anthony-r18/multi/stage/run3_v22/M1-bbd0acdb.py
+1799193 total
+M0 delivered == 86830260 (hot2 payload b5690509)
+== replay_trace run1 (M0 delivered)
+==================== M0:t-0040fbe66b
+enter | validate_compilation | 5950 | 
+return False | quoted | 78 | return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))
+raise | <genexpr> | 2332 | GeneratorExit: 
+raise | _validate_contract | 2333 | ValueError: request compilation is incomplete
+raise | __init__ | 2316 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5963 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5970 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5972 | ValueError: request compilation is incomplete
+raise | <genexpr> | 238 | GeneratorExit: 
+return False | bound_strictness | 825 | return comparisons[0] if comparisons else None
+return False | <genexpr> | 2439 | if not any(a['role'] == 'purchase' for a in self.actions):
+raise | _validate_contract | 2440 | ValueError: purchase contract unresolved
+raise | __init__ | 2316 | ValueError: purchase contract unresolved
+raise | validate_compilation | 5963 | ValueError: purchase contract unresolved
+raise | validate_compilation | 5970 | ValueError: purchase contract unresolved
+raise | validate_compilation | 5972 | ValueError: purchase contract unresolved
+== replay_trace run2 (M0 delivered)
+==================== M0:t-20fcb00ff0
+enter | validate_compilation | 5950 | 
+return False | quoted | 78 | return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))
+raise | <genexpr> | 2332 | GeneratorExit: 
+raise | _validate_contract | 2333 | ValueError: request compilation is incomplete
+raise | __init__ | 2316 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5963 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5970 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5972 | ValueError: request compilation is incomplete
+raise | verified_money_bounds | 347 | ValueError: money interval is not a complete supported relation
+raise | _validate_contract | 2359 | ValueError: money interval is not a complete supported relation
+raise | __init__ | 2316 | ValueError: money interval is not a complete supported relation
+raise | validate_compilation | 5963 | ValueError: money interval is not a complete supported relation
+raise | validate_compilation | 5970 | ValueError: money interval is not a complete supported relation
+raise | validate_compilation | 5972 | ValueError: money interval is not a complete supported relation
+==================== M0:t-fc0b16b797
+enter | validate_compilation | 5950 | 
+return False | quoted | 78 | return isinstance(quote, str) and bool(quote.strip()) and quote in (source if isinstance(source, str) else canonical(source))
+raise | <genexpr> | 2332 | GeneratorExit: 
+raise | _validate_contract | 2333 | ValueError: request compilation is incomplete
+raise | __init__ | 2316 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5963 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5970 | ValueError: request compilation is incomplete
+raise | validate_compilation | 5972 | ValueError: request compilation is incomplete
+return False | encloses | 544 | return normalized.count(quote)==1 and normalized.index(quote)<=operand.start() and operand.end()<=normalized.index(quote)+len(quote)
+return False | <genexpr> | 606 | owned=any(row['count']==value and all(part in monetary_source_form(row['quote'],unit,True) for part in local) for row in source_count_limits(source))
+raise | verify_money_coverage | 607 | ValueError: an independent comparison has an unrepresented literal unit
+raise | _validate_contract | 2360 | ValueError: an independent comparison has an unrepresented literal unit
+raise | __init__ | 2316 | ValueError: an independent comparison has an unrepresented literal unit
+raise | validate_compilation | 5963 | ValueError: an independent comparison has an unrepresented literal unit
+== replay_exceptions run3_v22 (M1)
+================ M1:t-0040fbe66b
+  _validate:2126 | ValueError: unbound item/quantity
+  _validate:2246 | ValueError: invalid required procedure
+  infer:3679 | ValueError: bounded inference unresolved: invalid required procedure
+================ M1:t-20fcb00ff0
+  _validate:2126 | ValueError: unbound item/quantity
+  native_price_intervals:423 | ValueError: money interval is not a complete supported relation
+  infer:3679 | ValueError: bounded inference unresolved: money interval is not a complete supported relation
+================ M1:t-fc0b16b797
+  _validate:2126 | ValueError: unbound item/quantity
+  _validate:2249 | ValueError: fixed procedure text not requested
+  infer:3679 | ValueError: bounded inference unresolved: fixed procedure text not requested
+== replay_exceptions run3_v19 (M1)
+================ M1:t-0040fbe66b
+  _validate:2087 | ValueError: unbound item/quantity
+  _validate:2207 | ValueError: invalid required procedure
+  infer:3605 | ValueError: bounded inference unresolved: invalid required procedure
+================ M1:t-20fcb00ff0
+  _validate:2087 | ValueError: unbound item/quantity
+  native_price_intervals:423 | ValueError: money interval is not a complete supported relation
+  infer:3605 | ValueError: bounded inference unresolved: money interval is not a complete supported relation
+================ M1:t-fc0b16b797
+  _validate:2087 | ValueError: unbound item/quantity
+  _validate:2210 | ValueError: fixed procedure text not requested
+  infer:3605 | ValueError: bounded inference unresolved: fixed procedure text not requested

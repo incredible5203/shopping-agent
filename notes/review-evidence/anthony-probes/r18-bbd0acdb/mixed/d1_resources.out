@@ -1,0 +1,63 @@
+## R1 real calls (run3) by engine/model/purpose: n | prompt tok sum, mean | out tok sum, mean, max | cap | finish=length | cost sum, mean
+   X0 claude-haiku-5.5 actor(tools)  n= 3 | in   17254     5751 | out    729    243   335 | cap [2500] | length 0/3 | $0.0021 $0.0007
+   X0 claude-haiku-5.5 json          n= 8 | in  122310    15289 | out  11132   1392  1602 | cap [5000] | length 0/8 | $0.0178 $0.0022
+   X0 claude-sonnet-5  json          n= 3 | in   42551    14184 | out   7500   2500  2500 | cap [2500] | length 3/3 | $0.1601 $0.0534
+   X1 claude-haiku-5.5 json          n= 9 | in   55410     6157 | out  10228   1136  2506 | cap [3500] | length 0/9 | $0.0107 $0.0012
+   X1 claude-sonnet-5  json          n= 5 | in   30784     6157 | out   5208   1042  1264 | cap [3500] | length 0/5 | $0.1136 $0.0227
+   X1 gpt-6-luna       json          n= 8 | in   29648     3706 | out  14655   1832  3500 | cap [3500] | length 2/8 | $0.0090 $0.0011
+
+   per-token prices derived from cost_details (USD per 1M tokens):
+   claude-haiku-5.5 in $0.100/M out $0.500/M (calls total $0.0440)
+   claude-sonnet-5  in $2.000/M out $10.000/M (calls total $0.4418)
+   gpt-6-luna       in $0.065/M out $0.500/M (calls total $0.0148)
+
+## R2 truncation across all six engines in run3: finish=length by model and cap
+   M1 claude-haiku-5.5 length 0/3 cap [5000]
+   M1 gpt-6-luna       length 0/3 cap [5000]
+   S1 claude-haiku-5.5 length 0/9 cap [4800]
+   S1 claude-sonnet-5  length 5/5 cap [2500]
+   S1 gpt-6-luna       length 0/2 cap [4800]
+   X0 claude-haiku-5.5 length 0/11 cap [2500, 5000]
+   X0 claude-sonnet-5  length 3/3 cap [2500]
+   X1 claude-haiku-5.5 length 0/9 cap [3500]
+   X1 claude-sonnet-5  length 0/5 cap [3500]
+   X1 gpt-6-luna       length 2/8 cap [3500]
+   headroom of non-truncated X0/X1 calls (completion/max_tokens): {'X0 claude-haiku-5.5 actor(tools)': 'max 13% mean 10%', 'X0 claude-haiku-5.5 json': 'max 32% mean 28%', 'X1 claude-haiku-5.5 json': 'max 72% mean 32%', 'X1 claude-sonnet-5 json': 'max 36% mean 30%', 'X1 gpt-6-luna json': 'max 52% mean 36%'}
+
+## R3 bytes->prompt-token calibration from the same real calls (request JSON bytes / prompt tokens)
+   X0 claude-haiku-5.5 actor(tools)  bytes/token 2.61 (n=3)
+   X0 claude-haiku-5.5 json          bytes/token 3.00 (n=8)
+   X0 claude-sonnet-5  json          bytes/token 3.04 (n=3)
+   X1 claude-haiku-5.5 json          bytes/token 3.06 (n=9)
+   X1 claude-sonnet-5  json          bytes/token 3.06 (n=5)
+   X1 gpt-6-luna       json          bytes/token 5.09 (n=8)
+   measured mean output tokens of non-truncated real calls: {'X0 claude-haiku-5.5 actor(tools)': 243, 'X0 claude-haiku-5.5 json': 1392, 'X0 claude-sonnet-5 json': None, 'X1 claude-haiku-5.5 json': 1136, 'X1 claude-sonnet-5 json': 1042, 'X1 gpt-6-luna json': 1276}
+
+## R4 offline end-to-end call mix: 30 public goals, r16 LiveWorld, honest scripted responders, delivered bytes
+   X0: verdicts {'correct': 30} | calls/episode mean 11.8 max 14 | per 30: {('claude-haiku-5.5', 'json'): 133, ('claude-haiku-5.5', 'tools'): 183, ('claude-sonnet-5', 'json'): 39}
+      request bytes mean/max by model,shape: {'claude-haiku-5.5 json': (34685, 43420), 'claude-haiku-5.5 tools': (18879, 24964), 'claude-sonnet-5 json': (42486, 46670)}
+   X1: verdicts {'correct': 30} | calls/episode mean 12.5 max 15 | per 30: {('claude-haiku-5.5', 'json'): 374}
+      request bytes mean/max by model,shape: {'claude-haiku-5.5 json': (27244, 37422)}
+
+## R5 measured-run estimate per 30 episodes (inference only; shopper excluded)
+   real recorded spend per episode X0: {'t-0040fbe66b': 0.0577, 't-20fcb00ff0': 0.0575, 't-fc0b16b797': 0.0648}
+   real recorded spend per episode X1: {'t-0040fbe66b': 0.0549, 't-20fcb00ff0': 0.0473, 't-fc0b16b797': 0.0311}
+   X0 clean scripted path (all 30 goals): $2.46 per run, mean $0.0822/episode, Sonnet calls 39
+      X0 Sonnet cap 2500 (Sonnet output = measured: cap): $2.46 per run
+      X0 Sonnet cap 4000 (Sonnet output = 4000): $3.05 per run
+      X0 Sonnet cap 5000 (Sonnet output = 5000): $3.44 per run
+      X0 Sonnet cap 8000 (Sonnet output = 8000): $4.61 per run
+   X0 + measured real first-stage overhead ($0.0576/episode, one failed compile round incl. Sonnet): $4.19 per run
+   X1 clean scripted path (all 30 goals): $0.55 per run, mean $0.0182/episode, Sonnet calls 0
+   X1 + measured real first-stage overhead ($0.0444/episode, one failed compile round incl. Sonnet): $1.88 per run
+   X0 real Sonnet call: prompt 14183 tokens, cost $0.0534 at 2500 output; SPECIALIST_LIMIT=2 per episode
+
+## R6 X0 sensitivity and SPECIALIST_LIMIT-bounded first-stage overhead
+   clean-path Sonnet calls per episode (count of episodes): {1: 21, 2: 9}
+   Sonnet interpretation output    0 tokens -> clean run $1.49
+   Sonnet interpretation output 1000 tokens -> clean run $1.88
+   Sonnet interpretation output 1350 tokens -> clean run $2.02
+   Sonnet interpretation output 2500 tokens -> clean run $2.46
+   Sonnet interpretation output 4000 tokens -> clean run $3.05
+   Sonnet interpretation output 5000 tokens -> clean run $3.44
+   one real failed first compile per episode (Haiku fail $0.0021 + Sonnet repair $0.0534, bounded by SPECIALIST_LIMIT=2): +$1.20 -> $3.67 per run

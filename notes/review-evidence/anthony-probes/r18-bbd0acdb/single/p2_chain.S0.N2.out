@@ -1,0 +1,88 @@
+== S0.N2 S0-v24 router chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('search', 'scripted')] n= 10
+     messages: ["For Qidor Router A (p-aed64b8aeb80), would you say 5V counts as 5?", "For Qidor Router B (p-7d9db9076c3b), would you say 5V counts as 5?", "For Qidor Router D (p-47f751cf26c6), would you say 12V counts as 5?"]
+     replies: ["Yes.", "Yes.", "Yes."]
+     events: [["compiled", ""], ["objective_scope_restored", "ungrounded_local_scope"], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'detail_product', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 router R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('search', 'scripted')] n= 10
+     messages: ["For Qidor Router A (p-aed64b8aeb80), would you say 5V counts as 5?", "For Qidor Router B (p-7d9db9076c3b), would you say 5V counts as 5?", "For Qidor Router D (p-47f751cf26c6), would you say 12V counts as 5?"]
+     replies: ["Yes.", "Yes.", "Yes."]
+     events: [["compiled", ""], ["objective_scope_restored", "ungrounded_local_scope"], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer', 'detail_product', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 router R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +27
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@862:return False']
+     diagnostics: [["False", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 dining chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     typed/blocked: [] | episode: {'stage': 'commit', 'outcome': 'finished'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted')] n= 10
+     messages: []
+     replies: []
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["semantic_reused", ""], ["environment", ""], ["action_outcome", "unknown"], ["episode", "finished"]]
+     world: ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'settle_trolley'] orders: [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 6040}] declines: [] verdict: correct err: None
+== S0.N2 S0-v24 dining R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     typed/blocked: [] | episode: {'stage': 'commit', 'outcome': 'finished'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted')] n= 10
+     messages: []
+     replies: []
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["semantic_reused", ""], ["environment", ""], ["action_outcome", "unknown"], ["episode", "finished"]]
+     world: ['find_goods', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'put_in_trolley', 'detail_product', 'settle_trolley'] orders: [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 6040}] declines: [] verdict: correct err: None
+== S0.N2 S0-v24 dining R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +23
+     req 2 claude-sonnet-5 2500 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     req 3 claude-haiku-5.5 5000 BEYOND_RECORD rec=RNone same_user=None finish=None norm=[] +0
+     typed/blocked: [('typed_extraction_unresolved', 'single.request', ['root'])] | episode: {'stage': 'compile', 'outcome': 'unresolved', 'reason': 'request_compilation_failed'}
+     compile rejections: ['return False@862:return False']
+     diagnostics: [["False", null]]
+     calls: [('request', 'recorded+normalised'), ('request', 'BEYOND_RECORD'), ('request', 'BEYOND_RECORD')] n= 3
+     world: [] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 glasses chain
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('search', 'scripted')] n= 12
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 glasses R1(claude-haiku-5.5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R1 same_user=True finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('search', 'scripted')] n= 12
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None
+== S0.N2 S0-v24 glasses R2(claude-sonnet-5,stop, model-relabelled)
+     req 1 claude-haiku-5.5 5000 recorded+normalised rec=R2 same_user=False finish=stop norm=['drop empty paths.id on find_goods', 'drop empty paths.sku on find_goods', 'drop empty paths.quantity on find_goods'] +28
+     typed/blocked: [] | episode: {'stage': 'coverage', 'outcome': 'unresolved'}
+     compile rejections: []
+     diagnostics: [["ok", null]]
+     calls: [('request', 'recorded+normalised'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('observe', 'scripted'), ('observe', 'scripted'), ('relation', 'scripted'), ('reply', 'scripted'), ('reply', 'scripted'), ('search', 'scripted')] n= 12
+     messages: ["For your request for a pair of prescription glasses, do you have a requirement for the observed property power lenses?", "Do you withdraw the additional condition in 'I'll leave that open; because honestly any option suits me'? Every prior requirement stays."]
+     replies: ["I'll leave that open, because honestly any option suits me.", "I'm open on that, so pick from whatever's on the shelf."]
+     events: [["compiled", ""], ["semantic_contract", ""], ["compiled_request", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["decisive_relation_saved", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["profile", ""], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["environment", ""], ["action_outcome", "unknown"], ["compiled", ""], ["compiled", ""], ["episode", "unresolved"]]
+     world: ['find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer', 'contact_customer'] orders: [] declines: [] verdict: did_not_finish err: None

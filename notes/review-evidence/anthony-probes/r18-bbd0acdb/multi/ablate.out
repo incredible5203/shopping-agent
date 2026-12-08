@@ -1,0 +1,43 @@
+== M0 t-0040fbe66b haiku: applied ['notes[R]', 'checkout[R]', 'requires_cart[R]', 'money_dup[R]', 'literal_value[R]', 'unit_spelling[B]', 'empty_slots[B]', 'claims[B]', 'kind[X]', 'records[X]', 'stock_role[B]']
+   without notes          -> did_not_finish   request compilation is incomplete 
+   without checkout       -> did_not_finish   purchase contract unresolved 
+   without requires_cart  -> did_not_finish   order completion remains uncertain []
+   without money_dup      -> did_not_finish   money bound source is absent 
+   without literal_value  -> correct           
+   without unit_spelling  -> did_not_finish   unresolved source monetary relation cannot authorize equality 
+   without empty_slots    -> did_not_finish   unresolved [('put', 49), ('instantiate', 2851)]
+   without claims         -> correct           
+   without kind           -> did_not_finish   item kind must come from the request 
+   without records        -> did_not_finish   no verified feasible basket [('verify', 4899), ('infer', 4841)]
+   without stock_role     -> did_not_finish   no verified feasible basket []
+== M0 t-0040fbe66b luna: applied ['checkout[R]', 'placeholders[R]', 'requires_cart[R]', 'literal_value[R]', 'decline_duty[B]', 'empty_slots[B]', 'records[X]']
+   without checkout       -> did_not_finish   purchase contract unresolved 
+   without placeholders   -> did_not_finish   no verified feasible basket [('verify', 4899), ('infer', 4841)]
+   without requires_cart  -> did_not_finish   order completion remains uncertain []
+   without literal_value  -> correct           
+   without decline_duty   -> did_not_finish   shopper reply requires an actual shopper-message action 
+   without empty_slots    -> did_not_finish   unresolved [('put', 49), ('instantiate', 2851)]
+   without records        -> did_not_finish   no verified feasible basket [('verify', 4899), ('infer', 4841)]
+== M0 t-20fcb00ff0 haiku: applied ['notes[R]', 'checkout[R]', 'placeholders[R]', 'requires_cart[R]', 'budget_pred[R]', 'decline_duty[B]', 'empty_slots[B]', 'claims[B]', 'kind[X]', 'records[X]', 'stock_role[B]', 'field[X]', 'qualifiers[X]']
+   without notes          -> did_not_finish   request compilation is incomplete 
+   without checkout       -> did_not_finish   purchase contract unresolved 
+   without placeholders   -> correct           
+   without requires_cart  -> did_not_finish   order completion remains uncertain []
+   without budget_pred    -> did_not_finish   invalid sourced predicate 
+   without decline_duty   -> did_not_finish   invalid exact procedure action 
+   without empty_slots    -> did_not_finish   unresolved [('put', 49), ('instantiate', 2851)]
+   without claims         -> correct           
+   without kind           -> did_not_finish   item kind must come from the request 
+   without records        -> did_not_finish   no verified feasible basket [('verify', 4901), ('infer', 4841)]
+   without stock_role     -> did_not_finish   no verified feasible basket []
+   without field          -> did_not_finish   no verified feasible basket []
+   without qualifiers     -> did_not_finish   no verified feasible basket []
+== M0 t-20fcb00ff0 luna: applied ['checkout[R]', 'placeholders[R]', 'requires_cart[R]', 'money_dup[R]', 'decline_scope[B]', 'empty_slots[B]', 'records[X]', 'stock_duty[X]']
+   without checkout       -> did_not_finish   purchase contract unresolved 
+   without placeholders   -> did_not_finish   no verified feasible basket [('verify', 4899), ('infer', 4841)]
+   without requires_cart  -> did_not_finish   order completion remains uncertain []
+   without money_dup      -> did_not_finish   money interval is not a complete supported relation 
+   without decline_scope  -> did_not_finish   bounded decline requires an explicit sourced stopping rule 
+   without empty_slots    -> did_not_finish   unresolved [('put', 49), ('instantiate', 2851)]
+   without records        -> did_not_finish   no verified feasible basket []
+   without stock_duty     -> did_not_finish   invalid exact procedure action 

@@ -1,0 +1,401 @@
+{
+ "complete": true,
+ "unresolved": [],
+ "items": [
+  {
+   "key": "glasses",
+   "kind": "pair of prescription glasses",
+   "quote": "a pair of prescription glasses",
+   "quantity": 1,
+   "generic": false,
+   "qualifiers": []
+  }
+ ],
+ "predicates": [
+  {
+   "key": "p_lens_power",
+   "item": "glasses",
+   "field": "power lenses",
+   "op": "ge",
+   "value": -6.0,
+   "unit": "",
+   "hard": true,
+   "quote": "the power lenses go up to +/- 6.00"
+  },
+  {
+   "key": "p_lens_power_pos",
+   "item": "glasses",
+   "field": "power lenses",
+   "op": "le",
+   "value": 6.0,
+   "unit": "",
+   "hard": true,
+   "quote": "the power lenses go up to +/- 6.00"
+  },
+  {
+   "key": "p_stock",
+   "item": "glasses",
+   "field": "@stock",
+   "op": "eq",
+   "value": true,
+   "unit": "",
+   "hard": true,
+   "quote": "Only what's actually on the shelf, nothing that's still waiting in the wings."
+  },
+  {
+   "key": "p_color",
+   "item": "glasses",
+   "field": "lens color",
+   "op": "one_of",
+   "value": [
+    "clear",
+    "multicolor"
+   ],
+   "unit": "",
+   "hard": true,
+   "quote": "On lens color, it's clear or multicolor, nothing else."
+  }
+ ],
+ "budget": {
+  "value": 2150,
+  "unit": "US cents",
+  "quote": "I can spend 2150 US cents, and not a cent over.",
+  "strict": false
+ },
+ "same_seller": null,
+ "question_limit": {
+  "value": 3,
+  "quote": "Total of 3 messages from your side, no more."
+ },
+ "objective": {
+  "mode": "lexicographic",
+  "scope": "item",
+  "criteria": [
+   {
+    "field": "@price",
+    "direction": "min"
+   }
+  ],
+  "quote": "Among those that fit, the cheapest one gets the lead role."
+ },
+ "requires_quote": false,
+ "duties": [],
+ "clarifications": [],
+ "actions": [
+  {
+   "role": "search",
+   "tool": "find_goods",
+   "args": {
+    "free_search_for": "prescription glasses",
+    "token_token": null
+   },
+   "item": "glasses",
+   "slots": {},
+   "records": {
+    "rows": [],
+    "id": [
+     "glasses"
+    ],
+    "title": [
+     "glasses"
+    ],
+    "category": [
+     "glasses"
+    ],
+    "attributes": [
+     "glasses"
+    ],
+    "fields": {},
+    "units": [],
+    "price": [
+     "glasses"
+    ],
+    "stock": [],
+    "seller": [],
+    "unit": "US cents"
+   },
+   "scope": {
+    "description_quote": "Every listing whose name, aisle_name or brand contains all the words of free_search_for is returned, four per page in relevance order.",
+    "total": [
+     "glasses"
+    ],
+    "has_more": [],
+    "next": [
+     "glasses"
+    ]
+   }
+  },
+  {
+   "role": "detail",
+   "tool": "detail_product",
+   "args": {
+    "chosen_item_id": null
+   },
+   "item": "glasses",
+   "slots": {
+    "id": [
+     "glasses"
+    ]
+   },
+   "records": {
+    "rows": [],
+    "id": [
+     "glasses"
+    ],
+    "sku": [],
+    "title": [
+     "glasses"
+    ],
+    "category": [],
+    "attributes": [
+     "glasses"
+    ],
+    "fields": {
+     "stock_ok": [
+      "glasses"
+     ]
+    },
+    "units": [],
+    "price": [
+     "glasses"
+    ],
+    "stock": [
+     "glasses"
+    ],
+    "seller": [],
+    "unit": "US cents"
+   }
+  },
+  {
+   "role": "message",
+   "tool": "contact_customer",
+   "args": {
+    "note_text": "What lens color do you want: clear or multicolor?"
+   },
+   "item": "glasses",
+   "slots": {
+    "message": []
+   },
+   "records": {
+    "rows": []
+   },
+   "scope": {
+    "description_quote": "Each message counts against the message limit stated in the request."
+   }
+  },
+  {
+   "role": "cart_view",
+   "tool": "trolley_contents",
+   "args": {},
+   "item": "glasses",
+   "slots": {},
+   "records": {
+    "rows": []
+   },
+   "cart": {
+    "rows": []
+   }
+  },
+  {
+   "role": "cart_add",
+   "tool": "put_in_trolley",
+   "args": {
+    "chosen_item_id": null,
+    "how_many": 1
+   },
+   "item": "glasses",
+   "slots": {
+    "id": [
+     "glasses"
+    ],
+    "quantity": [
+     "glasses"
+    ]
+   },
+   "records": {
+    "rows": []
+   }
+  },
+  {
+   "role": "cart_remove",
+   "tool": "take_from_trolley",
+   "args": {
+    "chosen_item_id": null
+   },
+   "item": "glasses",
+   "slots": {
+    "id": [
+     "glasses"
+    ]
+   },
+   "records": {
+    "rows": []
+   }
+  },
+  {
+   "role": "purchase",
+   "tool": "settle_trolley",
+   "args": {},
+   "item": "glasses",
+   "slots": {},
+   "records": {
+    "rows": []
+   }
+  },
+  {
+   "role": "decline",
+   "tool": "walk_away",
+   "args": {
+    "reason_note": "No qualifying glasses were found; I did not offer a substitute."
+   },
+   "item": "glasses",
+   "slots": {},
+   "records": {
+    "rows": []
+   }
+  }
+ ],
+ "clauses": [
+  {
+   "span": [
+    0,
+    65
+   ],
+   "quote": "Only what's actually on the shelf, nothing that's still waiting in the wings.",
+   "kind": "condition",
+   "item": "glasses",
+   "targets": [
+    "p_stock"
+   ]
+  },
+  {
+   "span": [
+    66,
+    119
+   ],
+   "quote": "I can spend 2150 US cents, and not a cent over.",
+   "kind": "condition",
+   "targets": [
+    "budget"
+   ]
+  },
+  {
+   "span": [
+    120,
+    156
+   ],
+   "quote": "I want a pair of prescription glasses",
+   "kind": "item",
+   "item": "glasses",
+   "targets": [
+    "glasses"
+   ]
+  },
+  {
+   "span": [
+    157,
+    196
+   ],
+   "quote": "where the power lenses go up to +/- 6.00.",
+   "kind": "condition",
+   "item": "glasses",
+   "targets": [
+    "p_lens_power",
+    "p_lens_power_pos"
+   ]
+  },
+  {
+   "span": [
+    197,
+    245
+   ],
+   "quote": "Among those that fit, the cheapest one gets the lead role.",
+   "kind": "objective",
+   "targets": [
+    "objective"
+   ]
+  },
+  {
+   "span": [
+    246,
+    286
+   ],
+   "quote": "Total of 3 messages from your side, no more.",
+   "kind": "procedure",
+   "targets": [
+    "question_limit"
+   ]
+  },
+  {
+   "span": [
+    287,
+    370
+   ],
+   "quote": "I'm relieved to be ordering at last; my old pair's had its final curtain call.",
+   "kind": "context"
+  },
+  {
+   "span": [
+    371,
+    403
+   ],
+   "quote": "Wrap up inside 38 steps, otherwise it doesn't count.",
+   "kind": "procedure"
+  },
+  {
+   "span": [
+    404,
+    463
+   ],
+   "quote": "On lens color, it's clear or multicolor, nothing else.",
+   "kind": "condition",
+   "item": "glasses",
+   "targets": [
+    "p_color"
+   ]
+  },
+  {
+   "span": [
+    464,
+    522
+   ],
+   "quote": "Nothing found? Just say so, and don't offer a substitute.",
+   "kind": "procedure"
+  }
+ ],
+ "coverage_complete": true,
+ "decline_scope": {
+  "quote": "Nothing found? Just say so, and don't offer a substitute.",
+  "stop": "all_observed_fail",
+  "searches": [
+   {
+    "tool": "find_goods",
+    "args": {
+     "free_search_for": "prescription glasses",
+     "token_token": null
+    }
+   }
+  ]
+ },
+ "money_uncertainty": {
+  "quote": "I can spend 2150 US cents, and not a cent over."
+ },
+ "eligibility_by_item": {
+  "glasses": {
+   "all": [
+    {
+     "atom": "p_stock"
+    },
+    {
+     "atom": "p_lens_power"
+    },
+    {
+     "atom": "p_lens_power_pos"
+    },
+    {
+     "atom": "p_color"
+    }
+   ]
+  }
+ }
+}

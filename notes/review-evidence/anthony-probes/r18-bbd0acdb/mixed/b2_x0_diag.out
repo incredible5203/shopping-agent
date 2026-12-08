@@ -1,0 +1,96 @@
+======== router L2 A sticky (real interpretation only)
+   calls=15 (recorded=1) world=10 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['For the requested item, do you have a requirement for options? Please give the value or li']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 10
+   target p-1f868d805b47 assessment (last): ('unknown', (), ('requirement plan is unresolved', 'requested product membership is unresolved'))
+   engine refusals: []
+   last guard_feedback: []
+======== router L2 B +item_intents
+   calls=17 (recorded=1) world=11 ['detail_product', 'detail_product', 'contact_customer', 'contact_customer']
+   messages: ['Is Qidor Router E (p-1f868d805b47) itself your requested Routers? Yes/no.', 'For the requested item, do you have a requirement for options? Please give the value or li']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 11
+   target p-1f868d805b47 assessment (last): ('unknown', (), ('requirement plan is unresolved',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== router L2 C +item_intents +requirements_complete
+   calls=18 (recorded=1) world=12 ['detail_product', 'contact_customer', 'put_in_trolley', 'contact_customer']
+   messages: ['Is Qidor Router E (p-1f868d805b47) itself your requested Routers? Yes/no.', 'For the requested item, do you have a requirement for options? Please give the value or li']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 12
+   target p-1f868d805b47 assessment (last): ('pass', (), ())
+   engine refusals: []
+   last guard_feedback: ['Action withheld locally without a step: required process is unfinished', 'Action withheld locally without a step: required process is unfinished']
+======== router L2 D +item_intents +requirements_complete +procedures
+   calls=18 (recorded=1) world=12 ['detail_product', 'contact_customer', 'put_in_trolley', 'contact_customer']
+   messages: ['Is Qidor Router E (p-1f868d805b47) itself your requested Routers? Yes/no.', 'For the requested item, do you have a requirement for options? Please give the value or li']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 12
+   target p-1f868d805b47 assessment (last): ('pass', (), ())
+   engine refusals: []
+   last guard_feedback: ['Action withheld locally without a step: required process is unfinished', 'Action withheld locally without a step: required process is unfinished']
+======== dining L3 A sticky (real interpretation only)
+   calls=14 (recorded=1) world=9 ['detail_product', 'detail_product', 'detail_product', 'detail_product']
+   messages: []
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 9
+   target p-671bf57b28df assessment (last): ('unknown', (), ('requirement plan is unresolved', 'requested product membership is unresolved'))
+   engine refusals: []
+   last guard_feedback: []
+======== dining L3 B +item_intents
+   calls=16 (recorded=1) world=10 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Dining Room Set A (p-671bf57b28df) itself your requested dining room set? Yes/no.']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 10
+   target p-671bf57b28df assessment (last): ('unknown', (), ('requirement plan is unresolved',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== dining L3 C +item_intents +requirements_complete
+   calls=16 (recorded=1) world=10 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Dining Room Set A (p-671bf57b28df) itself your requested dining room set? Yes/no.']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 10
+   target p-671bf57b28df assessment (last): ('unknown', (), ('bench seating',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== dining L3 D +item_intents +requirements_complete +procedures
+   calls=16 (recorded=1) world=10 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Dining Room Set A (p-671bf57b28df) itself your requested dining room set? Yes/no.']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 10
+   target p-671bf57b28df assessment (last): ('unknown', (), ('bench seating',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== glasses L2 A sticky (real interpretation only)
+   calls=15 (recorded=1) world=10 ['detail_product', 'detail_product', 'detail_product', 'detail_product']
+   messages: []
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 10
+   target p-52125033e305 assessment (last): ('unknown', (), ('requirement plan is unresolved', 'requested product membership is unresolved'))
+   engine refusals: []
+   last guard_feedback: []
+======== glasses L2 B +item_intents
+   calls=17 (recorded=1) world=11 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Prescription Glasses E (p-52125033e305) itself your requested prescription glasse']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 11
+   target p-52125033e305 assessment (last): ('unknown', (), ('requirement plan is unresolved',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== glasses L2 C +item_intents +requirements_complete
+   calls=17 (recorded=1) world=11 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Prescription Glasses E (p-52125033e305) itself your requested prescription glasse']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 11
+   target p-52125033e305 assessment (last): ('unknown', (), ('power_max_abs',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== glasses L2 D +item_intents +requirements_complete +procedures
+   calls=17 (recorded=1) world=11 ['detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Prescription Glasses E (p-52125033e305) itself your requested prescription glasse']
+   orders: [] declines: [] | verdict: did_not_finish | outcome: no_progress_stop step 11
+   target p-52125033e305 assessment (last): ('unknown', (), ('power_max_abs',))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
+   last guard_feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+======== glasses L0 (recorded 1-8, then scripted past the cap) A sticky (real interpretation only)
+   calls=17 (recorded=8) world=13 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product']
+   messages: []
+   orders: [] | verdict: did_not_finish | outcome: no_progress_stop step 13
+   target assessment: ('unknown', (), ('requirement plan is unresolved', 'requested product membership is unresolved'))
+   engine refusals: []
+======== glasses L0 (recorded 1-8, then scripted past the cap) C +item_intents +requirements_complete
+   calls=19 (recorded=8) world=14 ['find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'find_goods', 'detail_product', 'find_goods', 'detail_product', 'detail_product', 'detail_product', 'detail_product', 'contact_customer']
+   messages: ['Is Qidor Prescription Glasses E (p-52125033e305) itself your requested prescription glasse']
+   orders: [] | verdict: did_not_finish | outcome: no_progress_stop step 14
+   target assessment: ('unknown', (), ('lens_power', 'stock_ok'))
+   engine refusals: ['an unverified or currently unaffordable item cannot enter the cart']
