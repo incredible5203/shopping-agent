@@ -975,7 +975,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkeys and number of forks | **Up to three fork agents, on `hot`, `hot1` and `hot2`** (wallet `ridge`), one fork per hotkey, fixed once assigned. `hot` is a new hotkey that the user creates and registers. `hot1` and `hot2` are already registered with OpenRouter connected, and their earlier versions (S0 v19; M0 v19/v21) stay as history. No other hotkey carries a fork. |
+| Hotkeys and number of forks | **Up to three fork agents, on `hot0`, `hot1` and `hot2`** (wallet `ridge`), one fork per hotkey, fixed once assigned. `hot0` is a new hotkey that the user creates and registers. `hot1` and `hot2` are already registered with OpenRouter connected, and their earlier versions (S0 v19; M0 v19/v21) stay as history. No other hotkey carries a fork. |
 
 ### Rules
 
@@ -984,7 +984,7 @@ order, before any other check counts:
 
 - **First, size:** strict UTF-8 below 900,000 bytes (the official limit is
   1 MB).
-- **Second, similarity:** at most 0.98 against the forked source, for
+- **Second, similarity:** at most 0.90 against the forked source, for
   reachable code and for prompts.
 
 1. **Source.** Only an agent whose code is public. Confirm `code_available_at`
@@ -1007,14 +1007,19 @@ order, before any other check counts:
    and must not leave unreachable code. Keep the source's strengths unless a
    measured reason says otherwise. Record every decision and its evidence in
    the fork README.
-3. **Similarity: at most 98%.** The fork's similarity to its source must stay at
-   or below 0.98, set by the user. Measure separately:
-   - for code reachable from `agent_main`, with `candidate_structure.py`;
-   - for prompt text.
+3. **Similarity: at most 0.90.** The user lowered the ceiling from 0.98 to 0.90
+   on December 8, 2026. The fork's similarity to its source must stay at or
+   below 0.90. Measure code and prompts separately, with
+   `candidate_structure.py`:
+   - **Code reachable from `agent_main`:** the higher of the structural
+     Jaccard and the share of the source's structure contained in the fork.
+     Counting containment means that keeping the whole source and only adding
+     code cannot pass.
+   - **Prompt text:** the prompt word-shingle Jaccard.
 
-   Also measure against every agent on the team's other hotkeys and every other
-   public agent the team can obtain. ORO publishes no numerical threshold, so
-   0.98 is the team's ceiling, not a guarantee of acceptance. The official
+   Also measure against every agent on the team's other hotkeys and every
+   other public agent the team can obtain. ORO publishes no numerical
+   threshold, so 0.90 is the team's ceiling, not a guarantee of acceptance. The official
    condition must hold as well: substantial new functionality that is
    reachable and exercised.
 4. **What counts as strengthening.**
@@ -1059,15 +1064,16 @@ order, before any other check counts:
       provenance, the selection analysis, the strength and weakness decisions,
       changes, measurements and test results.
     - Never copy fork code or prompts into the six candidates.
-    - Only `hot`, `hot1` and `hot2` carry forks, one fork per hotkey.
+    - Only `hot0`, `hot1` and `hot2` carry forks, one fork per hotkey.
     - **The forks must differ from each other.** Prefer different public
-      sources. Every pair of forks must also stay at or below 0.98 for
-      reachable code and prompts. ORO compares the three hotkeys as separate
+      sources. Every pair of forks must also stay at or below 0.90, for
+      reachable code (the higher of structural Jaccard and containment in
+      either direction) and for prompts. ORO compares the three hotkeys as separate
       miners, so the official "meaningfully different logic" condition
       applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in
    order:
-   1. For `hot`, the user first creates and registers it on subnet 15 and
+   1. For `hot0`, the user first creates and registers it on subnet 15 and
       connects OpenRouter (`oro inference connect`, `set-default`). For
       every fork hotkey, check that OpenRouter is still connected and set as
       the default provider (`oro inference status`). The CLI refuses to submit
@@ -1075,7 +1081,7 @@ order, before any other check counts:
    2. Check that the hotkey can submit: its cooldown has ended and the
       authenticated agent listing reports `can_submit`.
    3. The exact bytes are staged with asserting hash, size and identity checks.
-   4. The fork is submitted on its own hotkey (`hot`, `hot1` or `hot2`), under
+   4. The fork is submitted on its own hotkey (`hot0`, `hot1` or `hot2`), under
       its own agent name.
    5. The receipt is recorded in a new ledger under `notes/submissions/`.
 
@@ -1131,7 +1137,7 @@ runs, X0 was the only engine that completed tasks.
 
    | Hotkey | Agent |
    |---|---|
-   | `hot`, `hot1`, `hot2` | Fork agents, up to three (see the fork track). `hot` is new |
+   | `hot0`, `hot1`, `hot2` | Fork agents, up to three (see the fork track). `hot0` is new |
    | `hot3` | X0 |
    | `hot4` | X1 |
    | `hot5` | X2 |

@@ -73,10 +73,10 @@ requirements or weakening safety in another task.
 ## Submission and evidence boundaries
 
 The current operator wallet is `ridge`. Since December 8, 2026 the
-hotkeys are (final map, corrected the same day): `hot` (new), `hot1` and
+hotkeys are (final map, corrected the same day): `hot0` (new), `hot1` and
 `hot2` for up to three public-winner forks; `hot3` for X0, `hot4` for X1,
 `hot5` for X2, and a newly added hotkey (`hot6` onward) for each later X
-agent. `hot` and `hot4` and above are not registered yet
+agent. `hot0` and `hot4` and above are not registered yet
 ([map](#december-8-2026-x-family-focus-child-agents-and-hotkeys)). Until then
 the hotkeys were single/hot1, multi/hot2 and mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
 as historical instructions rather than rewritten.
@@ -354,11 +354,11 @@ independently of the six-agent cycle. The rules are in
 - A dedicated Wesley session develops the fork.
 - The fork's author decides whether to submit. This delegates the user's
   submission decision for this track only.
-- Forks use `hot`, `hot1` and `hot2` (wallet `ridge`), up to three forks, one
-  per hotkey. `hot` is new and is created and registered by the user. `hot1`
+- Forks use `hot0`, `hot1` and `hot2` (wallet `ridge`), up to three forks, one
+  per hotkey. `hot0` is new and is created and registered by the user. `hot1`
   and `hot2` are registered and have OpenRouter connected.
   The forks must differ from each other: prefer different sources, and keep
-  every pair at or below 0.98. `hot7`, named first, is not used for forks.
+  every pair at or below 0.90. `hot7`, named first, is not used for forks.
   ([hotkey map](#december-8-2026-x-family-focus-child-agents-and-hotkeys))
 
 **Rules.**
@@ -369,11 +369,11 @@ independently of the six-agent cycle. The rules are in
   own structure. Copying their code or prompts is not allowed, because ORO
   treats each hotkey as a separate miner.
 - Acceptance order: size first, then similarity to the source at or below
-  0.98.
+  0.90 (lowered from 0.98 by the user).
 - The source's own model configuration is allowed.
 - No paid evaluation is required.
-- Similarity to the source stays at or below 0.98, measured for code and
-  prompts, together with the official requirement of substantial new
+- Similarity to the source stays at or below 0.90, measured for code (the
+  higher of structural Jaccard and source containment) and for prompts, together with the official requirement of substantial new
   functionality that actually runs.
 - Strict UTF-8 below 900,000 bytes.
 - No task identity.
@@ -401,13 +401,13 @@ rules are in
 
   | Hotkey | Agent |
   |---|---|
-  | `hot`, `hot1`, `hot2` | Up to three fork agents. `hot` is new |
+  | `hot0`, `hot1`, `hot2` | Up to three fork agents. `hot0` is new |
   | `hot3` | X0 (keeps its own hotkey and its v19 history) |
   | `hot4` | X1 |
   | `hot5` | X2 |
   | `hot6`, `hot7`, ... | Later X agents |
 
-  The user creates `hot` and registers it and `hot4` and above as each agent
+  The user creates `hot0` and registers it and `hot4` and above as each agent
   becomes ready.
 
   No X agent is ready to submit yet.

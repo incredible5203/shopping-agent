@@ -254,7 +254,7 @@ The user confirmed every recommendation on December 8, 2026.
 | D3 | Paid budget for R19 | **$30 hard limit for the cycle.** The baseline run and the 10-goal package runs are authorised within it without a separate instruction each time. The 30-goal acceptance runs start on the user's instruction. |
 | D4 | Acceptance threshold | **0.65 on the 30 public goals** (20/30), plus the robustness check (at least 0.55 on 10 perturbed-world goals), 0 wrong orders and a run cost of at most $1.50. |
 | D5 | Per-engine release | **Allowed,** for speed. No gate is removed. |
-| D6 | MULTI engine for hot2 | **Superseded** by the amendment in section 9. M is frozen. X0 stays on `hot3`, X1 goes on `hot4` and X2 on `hot5`; `hot`, `hot1` and `hot2` carry forks. |
+| D6 | MULTI engine for hot2 | **Superseded** by the amendment in section 9. M is frozen. X0 stays on `hot3`, X1 goes on `hot4` and X2 on `hot5`; `hot0`, `hot1` and `hot2` carry forks. |
 
 ## 9. Amendment: X-family focus, child agent X2 and hotkeys
 
@@ -323,7 +323,7 @@ The paid budget stays at $30 (D3). The reviews cover X0, X1 and X2.
 ### Similarity scope
 
 The pairs are X0-X1, X0-X2 and X1-X2, plus each active X agent against the
-forks on `hot`, `hot1` and `hot2`. Before any submission, also check versions already submitted
+forks on `hot0`, `hot1` and `hot2`. Before any submission, also check versions already submitted
 on other hotkeys. The frozen S and M files leave the pair set. P7 (removing
 identical M0-M1 functions) is retired with the freeze.
 
@@ -335,13 +335,13 @@ Final map, corrected by the user on December 8, 2026:
 
 | Hotkey | Agent |
 |---|---|
-| `hot`, `hot1`, `hot2` | Up to three fork agents. `hot` is new |
+| `hot0`, `hot1`, `hot2` | Up to three fork agents. `hot0` is new |
 | `hot3` | X0, on its own hotkey with its v19 history |
 | `hot4` | X1 |
 | `hot5` | X2 |
 | `hot6`, `hot7`, ... | Each later X child |
 
-The user creates `hot` and registers it, and `hot4` and above, when each agent
+The user creates `hot0` and registers it, and `hot4` and above, when each agent
 is ready.
 
 No X agent is ready to submit as of December 8, 2026.
