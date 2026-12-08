@@ -234,7 +234,8 @@ sources and records its inputs and outputs like `run_check.py`:
 5. the unsafe scan of the real-output replay corpus (zero wrong orders and
    zero wrong declines);
 6. the 15-pair structure snapshot against the previous build, applying the
-   similarity tolerance of decision 7.
+   similarity tolerance of decision 7 to every pair, within-family pairs
+   included (see section 6 below).
 
 An engine package counts as done only when this pre-check is clean or every
 remaining failure has a recorded ruling or a recorded plan conflict.
@@ -254,6 +255,29 @@ discovering.
 - Long gates run detached, with a lock file that names the owning session, and
   write their results to files. After a disconnect, the new session checks the
   lock and the process tree before it resumes or restarts any work.
+
+### 6. Within-family similarity is managed too
+
+Added by the user on December 8, 2026. The two engines of a family were
+treated as alternatives for one hotkey, so only cross-family pairs had a
+bound. The M0-M1 pair therefore grew from structural Jaccard 0.035 with 7
+identical normalised functions (first six candidates) to a peak of 0.143 with
+31 (R14). The jump came in R12-R14, when the same findings were implemented
+in both MULTI files by one builder against shared MULTI tests; the fix code
+entered both files under different names (for example
+`money_interval_result` / `interval_vote`). R18 lowered the pair to 0.091
+with 23 identical functions. A family's two engines can end up live on two
+hotkeys of one coldkey, as the submission planning of December 8 showed, so
+from R19:
+- the pre-check's structure snapshot covers all 15 pairs, within-family pairs
+  included, and fails on any identical normalised function new since the
+  previous build in any pair;
+- a finding that applies to both engines of a family is implemented through
+  each engine's own mechanism, separately, never by porting one engine's fix
+  into the other (plan section 9, rule 2);
+- each build removes some of the identical functions that remain between M0
+  and M1 by rewriting one side natively, with behaviour unchanged and every
+  gate rerun, and records the pair's values, until none remain.
 
 These measures change no gate's acceptance rule. They move discovery earlier
 and keep the release chain as a confirmation.
