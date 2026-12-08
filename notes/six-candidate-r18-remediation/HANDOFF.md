@@ -142,9 +142,27 @@ comparators R16 and R15. It holds:
 Smoke runs are control-against-control identical, and the assessment replays reproduce V1/V2
 exactly.
 
-The validation runs (`historical-null-1`, `control-results-55cb2d77`, `tests-null-1`) were
-still finishing at hand-off. Their comparisons and the README's validation and release
-sections follow in a later records commit; nothing has been released against a current tree.
+**Validation, now complete.** Nothing has been released against a current tree.
+
+| Run | Result |
+|---|---|
+| `historical-null-1` | 1275 invocations: 1139 identical, 135 console-only with the same outcome, 1 timeout; 77,573 episodes identical |
+| `control-results-55cb2d77` | 1271 complete, 4 timeouts; the cross-run control comparison is 1270/1275 identical |
+| Fidelity against R17 `release-historical-4` | 1128 shared invocations reproduced exactly |
+| `tests-null-1` | 21,784 common records identical; incomplete, because 6 of 8 shards hit the 2400 s limit under load |
+
+The timed-out and nondeterministic drivers are in `control-reuse-exclusions.json`. For the
+release test run, use `--timeout 7200`.
+
+**Ledger.** `ledger-null-1.json` has 1719 rows, none unreviewed, and an episode denominator of
+66,842.
+
+**Recorded tool defect D1, not fixed.** `build_ledger.py` counts Anthony's per-tree
+current-slot stage copies as historical-only. That understates coverage by 20 invocations;
+the paired comparison is unaffected.
+
+**Resuming.** The README sections "Family --select runs", "Release commands", "R18
+validation records" and "Hand-off" give the commands.
 
 ## Next steps (plan §7, with the R15–R17 gate chain)
 

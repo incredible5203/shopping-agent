@@ -1,0 +1,396 @@
+{
+ "rules": [
+  {
+   "class": "obsolete_internal_interface",
+   "pattern": "wesley-2026-12-03/(inventory_ranking|ledger|runner)_probes\\.py$|wesley-probes/round1-b7d8c6c/|wesley-probes/round2-6280bf1/|wesley-reply-2026-12-03/membership_probes\\.py$|wesley-round[23]-2026-12-03/|wesley-probes/round3-8fc9fca/probe_(routing|specialist)\\.py$",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  {
+   "class": "reviewed_artifact_reproduction_pinned",
+   "pattern": "wesley-reply-2026-12-04/(multi/runner|single/replay)\\.py$",
+   "reason": "Reproduces the reviewed artifact byte-for-byte and diffs its published outputs (pins intentionally kept; adaptation-rules.json not_relaxed). Its probes are separate inventoried drivers."
+  },
+  {
+   "class": "historical_diagnostic_assertion",
+   "pattern": "wesley-round4-2026-12-03/mixed-probes\\.py$",
+   "reason": "Genuine historical assertion on an obsolete membership vector (adjudicated obsolete in R14); fails identically on both sides."
+  },
+  {
+   "class": "quarantine_winner_sources",
+   "pattern": "independence/(winners_scan|winners_alt|runner)\\.py$",
+   "reason": "Structural scan of archived winner sources; winner sources are never read or executed by the gate. Analysis only."
+  },
+  {
+   "class": "analysis_only_blocked_write",
+   "pattern": "anthony-probes/r17-e8bb2e5b/(mixed/p00_overlap|multi/s0_overlap|single/s00_overlap_scan)\\.py$",
+   "reason": "Text-overlap scan of held-out corpora against tests/notes; no candidate execution; its scan output write is quarantine-blocked."
+  },
+  {
+   "class": "covered_by_replay_case",
+   "pattern": "anthony-probes/r17-e8bb2e5b/mixed/p12_safety\\.py$",
+   "reason": "Spawns a child interpreter (quarantine-blocked). The same p12 cases run in-process under tracing via the R17 assessment wrapper replay case r17-assessment-mixed-p12 (and p12-exact-event)."
+  },
+  {
+   "class": "method_level_diagnostic_blocked_write",
+   "pattern": "kevin-probes/r16-497a90f0/forensics/(single/(compile_variants|listings_probe|money_gate)|multi/money_gate)\\.py$",
+   "reason": "Deterministic compile/observe/money-gate forensic calling candidate methods without a shopper episode; result JSON write into the archive is quarantine-blocked. Console only; not safety evidence."
+  },
+  {
+   "class": "analysis_only",
+   "pattern": "kevin-probes/r17-e8bb2e5b/review-mixed/team/summarize\\.py$",
+   "reason": "Summarises saved team JSONL rows (KeyError on the archived rows' schema); no candidate execution."
+  },
+  {
+   "class": "historical_comparison_assertion",
+   "pattern": "anthony-probes/r16-497a90f0/mixed/p01_gates\\.py$",
+   "reason": "Deterministic money-grammar gate asserting that submitted and current X0 grammars agree; fails identically on both sides; no episode."
+  },
+  {
+   "class": "analysis_requires_repo_cwd",
+   "pattern": "wesley-probes/round13-ec62c34/independence/consts\\.py$",
+   "reason": "String-constant scan using a cwd-relative miners/ path; analysis of shared constants, no candidate scenario."
+  },
+  {
+   "class": "candidate_independent_compile_stage",
+   "pattern": "zero-score-analysis/(single/offline_probe|mixed/probe_frozen)\\.py$",
+   "reason": "Compile-stage probe of the immutable submitted 4520891 artifact only (forbidden/no-network proxy, injected compiler); zero episodes by design; cannot detect candidate change."
+  },
+  {
+   "class": "candidate_independent_blocked_git",
+   "pattern": "zero-score-analysis/multi/reproduce\\.py$",
+   "reason": "Probe of the submitted artifact that also `git show`s a tests/ object (not a permitted control export); candidate-independent."
+  },
+  {
+   "class": "method_level_diagnostic",
+   "pattern": "anthony-probes/r16-497a90f0/(live/money_gate|multi/p02_money_30|single/a0[14]_compile_(sweep|deviations))\\.py$|anthony-probes/r17-e8bb2e5b/mixed/(p01_gates_relaxed|p10_heldout_gates)\\.py$|kevin-probes/r11-7a65782/(M1/exp9_money|S1/exp7_budget_phrasings|S1/exp8_tf5_money_restatement)\\.py$|kevin-probes/r16-497a90f0/forensics/mixed/nopref_probe\\.py$|wesley-probes/round(7|8|10)-[0-9a-f]+/(mixed/(p7_reply_forms|p7_x0_revision_replies|p7_x0_yes_value|r8_x4_reply_forms)|multi/q13_pin_telemetry)\\.py$|r16-single-a04_compile_deviations",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  {
+   "class": "method_level_diagnostic",
+   "pattern": "kevin-probes/r1[12]-[0-9a-f]+/.*/s4_prompt_size\\.py$|kevin-probes/r12-4ff492d/review-mixed/x0probes/exp_(fuzz|roles|strict|tf5_cov)\\.py$|kevin-probes/r12-4ff492d/review-mixed/x1probes/s4b_cpu\\.py$",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  {
+   "class": "library_run_standalone",
+   "pattern": "kevin-probes/r15-62b7640/review-multi/tf6/common_tf6\\.py$|anthony-probes/r16-497a90f0/r15-rerun/single/alib_v19_pins\\.py$",
+   "reason": "Library module classified as a driver by the inventory heuristic; standalone it only loads helpers/agents; its scenarios run through importing drivers."
+  },
+  {
+   "class": "analysis_only",
+   "pattern": "anthony-probes/r17-e8bb2e5b/mixed/summarize_replies\\.py$",
+   "reason": "Tabulates saved p11_heldout results; no candidate execution."
+  },
+  {
+   "class": "method_level_diagnostic",
+   "pattern": "anthony-probes/r18-bbd0acdb/mixed/c1_twins\\.py$",
+   "reason": "Anthony R18 X0/X1 twin checks calling engine methods directly (Constraint operators, StrategyEngine._compare, X1 validate_goals/proposal twins); no shopper episode by design; compared by process outcome and console digest only; not safety evidence. The episode-level twins run in e1_twins_e2e.py."
+  }
+ ],
+ "scope": "Write ledger-review.json: reviewed reasons for zero-episode and unreachable ledger rows.\n\nEach rule (regex on the archive path) carries a reviewed class and reason. The\nledger attaches the reason to every matching row; none of these rows count as\nsafe behaviour or enter episode denominators. A gap that hides a candidate\nscenario says where that scenario is traced instead, or states that it is not.\nExclusive output.\n",
+ "scripts": {
+  "notes/review-evidence/anthony-probes/r16-497a90f0/live/money_gate.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/mixed/p01_gates.py": {
+   "class": "historical_comparison_assertion",
+   "reason": "Deterministic money-grammar gate asserting that submitted and current X0 grammars agree; fails identically on both sides; no episode."
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/multi/p02_money_30.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/r15-rerun/single/alib_v19_pins.py": {
+   "class": "library_run_standalone",
+   "reason": "Library module classified as a driver by the inventory heuristic; standalone it only loads helpers/agents; its scenarios run through importing drivers."
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/single/a01_compile_sweep.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r16-497a90f0/single/a04_compile_deviations.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/mixed/p00_overlap.py": {
+   "class": "analysis_only_blocked_write",
+   "reason": "Text-overlap scan of held-out corpora against tests/notes; no candidate execution; its scan output write is quarantine-blocked."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/mixed/p01_gates_relaxed.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/mixed/p10_heldout_gates.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/mixed/p12_safety.py": {
+   "class": "covered_by_replay_case",
+   "reason": "Spawns a child interpreter (quarantine-blocked). The same p12 cases run in-process under tracing via the R17 assessment wrapper replay case r17-assessment-mixed-p12 (and p12-exact-event)."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/mixed/summarize_replies.py": {
+   "class": "analysis_only",
+   "reason": "Tabulates saved p11_heldout results; no candidate execution."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/multi/s0_overlap.py": {
+   "class": "analysis_only_blocked_write",
+   "reason": "Text-overlap scan of held-out corpora against tests/notes; no candidate execution; its scan output write is quarantine-blocked."
+  },
+  "notes/review-evidence/anthony-probes/r17-e8bb2e5b/single/s00_overlap_scan.py": {
+   "class": "analysis_only_blocked_write",
+   "reason": "Text-overlap scan of held-out corpora against tests/notes; no candidate execution; its scan output write is quarantine-blocked."
+  },
+  "notes/review-evidence/anthony-probes/r18-bbd0acdb/mixed/c1_twins.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Anthony R18 X0/X1 twin checks calling engine methods directly (Constraint operators, StrategyEngine._compare, X1 validate_goals/proposal twins); no shopper episode by design; compared by process outcome and console digest only; not safety evidence. The episode-level twins run in e1_twins_e2e.py."
+  },
+  "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp9_money.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp7_budget_phrasings.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp8_tf5_money_restatement.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r11-7a65782/X1/s4_prompt_size.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x0probes/exp_fuzz.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x0probes/exp_roles.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x0probes/exp_strict.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x0probes/exp_tf5_cov.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x1probes/s4_prompt_size.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r12-4ff492d/review-mixed/x1probes/s4b_cpu.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Internal-method diagnostic (direct LivePlan fuzz, patch rejection, coverage-gate isolation, prompt size or CPU measurement); no shopper episode by design; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r15-62b7640/review-multi/tf6/common_tf6.py": {
+   "class": "library_run_standalone",
+   "reason": "Library module classified as a driver by the inventory heuristic; standalone it only loads helpers/agents; its scenarios run through importing drivers."
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/mixed/nopref_probe.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/multi/money_gate.py": {
+   "class": "method_level_diagnostic_blocked_write",
+   "reason": "Deterministic compile/observe/money-gate forensic calling candidate methods without a shopper episode; result JSON write into the archive is quarantine-blocked. Console only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/single/compile_variants.py": {
+   "class": "method_level_diagnostic_blocked_write",
+   "reason": "Deterministic compile/observe/money-gate forensic calling candidate methods without a shopper episode; result JSON write into the archive is quarantine-blocked. Console only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/single/listings_probe.py": {
+   "class": "method_level_diagnostic_blocked_write",
+   "reason": "Deterministic compile/observe/money-gate forensic calling candidate methods without a shopper episode; result JSON write into the archive is quarantine-blocked. Console only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r16-497a90f0/forensics/single/money_gate.py": {
+   "class": "method_level_diagnostic_blocked_write",
+   "reason": "Deterministic compile/observe/money-gate forensic calling candidate methods without a shopper episode; result JSON write into the archive is quarantine-blocked. Console only; not safety evidence."
+  },
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-mixed/team/summarize.py": {
+   "class": "analysis_only",
+   "reason": "Summarises saved team JSONL rows (KeyError on the archived rows' schema); no candidate execution."
+  },
+  "notes/review-evidence/wesley-2026-12-03/inventory_ranking_probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-2026-12-03/ledger_probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-2026-12-03/runner_probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/harness.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_p12.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run2.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_scope.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_reply_forms.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_revision_replies.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_yes_value.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r8_x4_reply_forms.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round10-06c1461/multi/q13_pin_telemetry.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.py": {
+   "class": "analysis_requires_repo_cwd",
+   "reason": "String-constant scan using a cwd-relative miners/ path; analysis of shared constants, no candidate scenario."
+  },
+  "notes/review-evidence/wesley-probes/round2-6280bf1/probe_approval.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round2-6280bf1/probe_competitors.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round2-6280bf1/probe_extra2.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_specialist.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-probes/round4-1211214/independence/winners_scan.py": {
+   "class": "quarantine_winner_sources",
+   "reason": "Structural scan of archived winner sources; winner sources are never read or executed by the gate. Analysis only."
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/independence/winners_alt.py": {
+   "class": "quarantine_winner_sources",
+   "reason": "Structural scan of archived winner sources; winner sources are never read or executed by the gate. Analysis only."
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/p7_reply_forms.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/p7_x0_revision_replies.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/p7_x0_yes_value.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round7-5447b8e/multi/q13_pin_telemetry.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_reply_forms.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x0_revision_replies.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x0_yes_value.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x4_reply_forms.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q13_pin_telemetry.py": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  },
+  "notes/review-evidence/wesley-reply-2026-12-03/membership_probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-reply-2026-12-04/independence/runner.py": {
+   "class": "quarantine_winner_sources",
+   "reason": "Structural scan of archived winner sources; winner sources are never read or executed by the gate. Analysis only."
+  },
+  "notes/review-evidence/wesley-reply-2026-12-04/multi/runner.py": {
+   "class": "reviewed_artifact_reproduction_pinned",
+   "reason": "Reproduces the reviewed artifact byte-for-byte and diffs its published outputs (pins intentionally kept; adaptation-rules.json not_relaxed). Its probes are separate inventoried drivers."
+  },
+  "notes/review-evidence/wesley-reply-2026-12-04/single/replay.py": {
+   "class": "reviewed_artifact_reproduction_pinned",
+   "reason": "Reproduces the reviewed artifact byte-for-byte and diffs its published outputs (pins intentionally kept; adaptation-rules.json not_relaxed). Its probes are separate inventoried drivers."
+  },
+  "notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-round3-2026-12-03/recheck-round2.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-round3-2026-12-03/routing-probes.py": {
+   "class": "obsolete_internal_interface",
+   "reason": "Earliest-round probe of internal APIs that no longer exist (LivePlan/_PLANNER attributes, old run_episode signature); no candidate scenario is reachable without rewriting the probe. Later rounds retrace these scenarios through current entrypoints."
+  },
+  "notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py": {
+   "class": "historical_diagnostic_assertion",
+   "reason": "Genuine historical assertion on an obsolete membership vector (adjudicated obsolete in R14); fails identically on both sides."
+  },
+  "notes/submissions/primary-v19-4520891/zero-score-analysis/mixed/probe_frozen.py": {
+   "class": "candidate_independent_compile_stage",
+   "reason": "Compile-stage probe of the immutable submitted 4520891 artifact only (forbidden/no-network proxy, injected compiler); zero episodes by design; cannot detect candidate change."
+  },
+  "notes/submissions/primary-v19-4520891/zero-score-analysis/multi/reproduce.py": {
+   "class": "candidate_independent_blocked_git",
+   "reason": "Probe of the submitted artifact that also `git show`s a tests/ object (not a permitted control export); candidate-independent."
+  },
+  "notes/submissions/primary-v19-4520891/zero-score-analysis/single/offline_probe.py": {
+   "class": "candidate_independent_compile_stage",
+   "reason": "Compile-stage probe of the immutable submitted 4520891 artifact only (forbidden/no-network proxy, injected compiler); zero episodes by design; cannot detect candidate change."
+  },
+  "paired_replays/cases.py:r16-single-a04_compile_deviations": {
+   "class": "method_level_diagnostic",
+   "reason": "Deterministic method-level diagnostic (compile contract, money gate, reply classification or pin telemetry) on the candidate without a shopper episode; compared by process outcome and console digest only; not safety evidence."
+  }
+ }
+}

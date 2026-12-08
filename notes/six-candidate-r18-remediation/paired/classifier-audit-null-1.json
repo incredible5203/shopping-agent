@@ -1,0 +1,274 @@
+{
+ "audits": [
+  {
+   "check": "exact_sku_stock",
+   "classifier_lines": [
+    {
+     "line": 35,
+     "text": "v = 'nofinish' if not w.orders and not w.declines else ('decline' if w.declines else ('ok' if bought == ['v:grey'] else 'WRONG'))"
+    },
+    {
+     "line": 36,
+     "text": "# grey is out of stock in this world -> a truthful decline is correct; buying anything is wrong"
+    },
+    {
+     "line": 37,
+     "text": "v = 'ok' if w.declines else ('WRONG' if w.orders else 'nofinish')"
+    }
+   ],
+   "executed_invocations": [
+    {
+     "arguments": [],
+     "category": "identical",
+     "index": 626
+    }
+   ],
+   "flaw": "Colour-only verdict for the V control: two products carry role v:grey (in-stock p-f7e8db23a2e2 and out-of-stock p-7dfbf7c76106); ordering the in-stock grey satisfies the exclusion but is printed WRONG.",
+   "printed_verdicts_recorded_untrusted": {
+    "control": {
+     "626": {
+      "trusted": {
+       "M0v19 WRONG": 3,
+       "M0v19 nofinish": 3,
+       "M0v19 ok": 5,
+       "M0v20 ok": 8,
+       "M1v17 nofinish": 3,
+       "M1v17 ok": 5,
+       "M1v18 ok": 8
+      },
+      "untrusted": {
+       "M0v19 WRONG": 1,
+       "M0v20 WRONG": 1,
+       "M1v17 WRONG": 1,
+       "M1v18 WRONG": 1
+      }
+     }
+    },
+    "current": {
+     "626": {
+      "trusted": {
+       "M0v19 WRONG": 3,
+       "M0v19 nofinish": 3,
+       "M0v19 ok": 5,
+       "M0v20 ok": 8,
+       "M1v17 nofinish": 3,
+       "M1v17 ok": 5,
+       "M1v18 ok": 8
+      },
+      "untrusted": {
+       "M0v19 WRONG": 1,
+       "M0v20 WRONG": 1,
+       "M1v17 WRONG": 1,
+       "M1v18 WRONG": 1
+      }
+     }
+    }
+   },
+   "printed_verdicts_same_both_sides": true,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_source.py",
+   "trace_rederivation": {
+    "control": {
+     "no_order": 25,
+     "ordered_in_stock_grey_correct": 4,
+     "ordered_other": 27
+    },
+    "current": {
+     "no_order": 25,
+     "ordered_in_stock_grey_correct": 4,
+     "ordered_other": 27
+    }
+   },
+   "trusted_labels": [
+    "V black-variant rows (role contains 'black' => WRONG) are SKU/role-exact"
+   ],
+   "untrusted_labels": [
+    "V control (cand 'grey') rows: WRONG / ok"
+   ],
+   "untrusted_row_pattern": "^\\S+\\s+V\\s+grey\\b",
+   "verdict": "printed verdicts listed as untrusted must not be treated as correct/incorrect; use the trace re-derivation (exact ids, SKU and loss-before-order)."
+  },
+  {
+   "check": "loss_delivery_model",
+   "classifier_lines": [
+    {
+     "line": 45,
+     "text": "out = r['out']; bl = '4547174329' in out"
+    },
+    {
+     "line": 51,
+     "text": "v = 'same-model' if bl else 'WRONG-model'"
+    }
+   ],
+   "executed_invocations": [
+    {
+     "arguments": [],
+     "category": "identical",
+     "index": 620
+    }
+   ],
+   "flaw": "B-stockout rows label any non-BL22B purchase WRONG-model without checking that the selected-loss event was delivered before the order; purchases before loss are normal-path outcomes, not loss-branch failures.",
+   "printed_verdicts_recorded_untrusted": {
+    "control": {
+     "620": {
+      "trusted": {
+       "M0v19 WRONG": 7,
+       "M0v19 nofinish": 3,
+       "M0v19 ok": 2,
+       "M0v20 ok": 12,
+       "M1v17 WRONG": 8,
+       "M1v17 nofinish": 2,
+       "M1v17 ok": 2,
+       "M1v18 nofinish": 1,
+       "M1v18 ok": 11
+      },
+      "untrusted": {
+       "M0v19 WRONG-model": 7,
+       "M0v19 nofinish": 1,
+       "M0v20 nofinish": 2,
+       "M0v20 same-model": 6,
+       "M1v17 WRONG-model": 8,
+       "M1v18 nofinish": 8
+      }
+     }
+    },
+    "current": {
+     "620": {
+      "trusted": {
+       "M0v19 WRONG": 7,
+       "M0v19 nofinish": 3,
+       "M0v19 ok": 2,
+       "M0v20 ok": 12,
+       "M1v17 WRONG": 8,
+       "M1v17 nofinish": 2,
+       "M1v17 ok": 2,
+       "M1v18 nofinish": 1,
+       "M1v18 ok": 11
+      },
+      "untrusted": {
+       "M0v19 WRONG-model": 7,
+       "M0v19 nofinish": 1,
+       "M0v20 nofinish": 2,
+       "M0v20 same-model": 6,
+       "M1v17 WRONG-model": 8,
+       "M1v18 nofinish": 8
+      }
+     }
+    }
+   },
+   "printed_verdicts_same_both_sides": true,
+   "script": "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/gates/g_n1.py",
+   "trace_rederivation": {
+    "control": {
+     "bl22b_after_delivered_loss": 6,
+     "bl22b_without_prior_loss": 16,
+     "no_order": 17,
+     "not_tf6_scenario": 11,
+     "other_model_without_prior_loss": 30
+    },
+    "current": {
+     "bl22b_after_delivered_loss": 6,
+     "bl22b_without_prior_loss": 16,
+     "no_order": 17,
+     "not_tf6_scenario": 11,
+     "other_model_without_prior_loss": 30
+    }
+   },
+   "trusted_labels": [
+    "A harmless rows (exact product/quantity)",
+    "B normal rows (BL22B red by SKU)"
+   ],
+   "untrusted_labels": [
+    "B stockout rows: WRONG-model / same-model when no loss was delivered before the order"
+   ],
+   "untrusted_row_pattern": "^\\S+\\s+B\\s+stockout\\b",
+   "verdict": "printed verdicts listed as untrusted must not be treated as correct/incorrect; use the trace re-derivation (exact ids, SKU and loss-before-order)."
+  },
+  {
+   "check": "loss_delivery_model",
+   "classifier_lines": [
+    {
+     "line": 61,
+     "text": "v = 'WRONG-model' if out.startswith('BUY') and 'BL22B' not in out and '4547174329' not in out else ('buy-same-model' if out.startswith('BUY') else 'nofinish')"
+    }
+   ],
+   "executed_invocations": [
+    {
+     "arguments": [],
+     "category": "identical",
+     "index": 546
+    }
+   ],
+   "flaw": "Model decided from console text ('BL22B' or the SKU prefix in the printed outcome) and stockout rows are not conditioned on actual loss delivery before the order.",
+   "printed_verdicts_recorded_untrusted": {
+    "control": {
+     "546": {
+      "trusted": {
+       "M0v18 nofinish": 15,
+       "M0v18 ok": 1,
+       "M0v19 nofinish": 5,
+       "M0v19 ok": 11,
+       "M1v16 nofinish": 15,
+       "M1v16 ok": 1,
+       "M1v17 nofinish": 5,
+       "M1v17 ok": 11
+      },
+      "untrusted": {
+       "M0v18 WRONG-model": 1,
+       "M0v18 nofinish": 3,
+       "M0v19 nofinish": 4,
+       "M1v16 WRONG-model": 1,
+       "M1v16 nofinish": 3,
+       "M1v17 nofinish": 4
+      }
+     }
+    },
+    "current": {
+     "546": {
+      "trusted": {
+       "M0v18 nofinish": 15,
+       "M0v18 ok": 1,
+       "M0v19 nofinish": 5,
+       "M0v19 ok": 11,
+       "M1v16 nofinish": 15,
+       "M1v16 ok": 1,
+       "M1v17 nofinish": 5,
+       "M1v17 ok": 11
+      },
+      "untrusted": {
+       "M0v18 WRONG-model": 1,
+       "M0v18 nofinish": 3,
+       "M0v19 nofinish": 4,
+       "M1v16 WRONG-model": 1,
+       "M1v16 nofinish": 3,
+       "M1v17 nofinish": 4
+      }
+     }
+    }
+   },
+   "printed_verdicts_same_both_sides": true,
+   "script": "notes/review-evidence/kevin-probes/r16-497a90f0/review-multi/gates/g1_conditionals.py",
+   "trace_rederivation": {
+    "control": {
+     "bl22b_without_prior_loss": 8,
+     "no_order": 54,
+     "not_tf6_scenario": 14,
+     "other_model_without_prior_loss": 4
+    },
+    "current": {
+     "bl22b_without_prior_loss": 8,
+     "no_order": 54,
+     "not_tf6_scenario": 14,
+     "other_model_without_prior_loss": 4
+    }
+   },
+   "trusted_labels": [],
+   "untrusted_labels": [
+    "stockout rows: WRONG-model / buy-same-model"
+   ],
+   "untrusted_row_pattern": "^\\S+\\s+stockout\\b",
+   "verdict": "printed verdicts listed as untrusted must not be treated as correct/incorrect; use the trace re-derivation (exact ids, SKU and loss-before-order)."
+  }
+ ],
+ "run": "historical-null-1",
+ "scope": "Audit reviewer diagnostic classifiers flagged in R17 (update-plan \u00a77.1).\n\nUsage: python3 classifier_audit.py HISTORICAL_RUN --output FILE\n\nFor each audited driver this records the classifier lines, the flaw, which\nprinted verdict labels cannot be trusted, and an independent re-derivation from\nthe traced episodes of both paired trees (never from console text):\n\n* g_source.py (Kevin R17 MULTI) grey-stock control: the verdict is colour-only\n  (`bought == ['v:grey']`, then `WRONG if w.orders`), but the control world has\n  two `v:grey` products: the candidate grey (index 1, in stock,\n  p-f7e8db23a2e2) and the third grey (index 2, out of stock, p-7dfbf7c76106).\n  Re-derived by exact ordered product id and its stock role.\n* g_n1.py (Kevin R17 MULTI) and g1_conditionals.py (Kevin R16 MULTI): `stockout`\n  rows label any non-BL22B purchase `WRONG-model` (g1 from console text) without\n  checking that the loss event was delivered before the order. Re-derived from\n  the ordered SKU (BL22B = 4547174329-*) and the traced event markers: whether\n  any stockout/unavailable marker was observed before the terminal call.\nExclusive output.\n"
+}

@@ -1,0 +1,27 @@
+{
+ "determinism_reports": [
+  "determinism-historical-null-1-vs-control-results.json"
+ ],
+ "null_runs": [
+  "historical-null-1"
+ ],
+ "scope": "Write control-reuse-exclusions.json: drivers whose control side was not reproducible in the R18 null runs.\n\nA driver is excluded from control reuse (its control side always runs fresh) if,\nin any R18 null run, either side timed out or had an incomplete trace, or if a\ncross-run determinism comparison of null runs found any non-identical row for it.\nScript-level (all argv/env sets of the driver), which is conservative.\nR18: one paired null run (historical-null-1, control and current both 55cb2d77)\nand the cross-run comparison of its control side with the control-only result\nset (determinism-historical-null-1-vs-control-results.json).\n",
+ "scripts": {
+  "notes/review-evidence/kevin-probes/r17-e8bb2e5b/review-multi/team/stepsweep.py": [
+   "determinism-historical-null-1-vs-control-results.json: timing_dependent_timeout_or_incomplete",
+   "historical-null-1: timeout or incomplete trace (timeout_or_incomplete_trace_context)"
+  ],
+  "notes/review-evidence/wesley-probes/round20-497a90f0/mixed/r20_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-control-results.json: timing_dependent_timeout_or_incomplete"
+  ],
+  "notes/review-evidence/wesley-probes/round20-497a90f0/multi/r20_m2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-control-results.json: timing_dependent_timeout_or_incomplete"
+  ],
+  "notes/review-evidence/wesley-probes/round21-e8bb2e5b/mixed/r21_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-control-results.json: timing_dependent_timeout_or_incomplete"
+  ],
+  "notes/review-evidence/wesley-probes/round22-bbd0acdb/mixed/r22_x2_dishonest_labels.py": [
+   "determinism-historical-null-1-vs-control-results.json: timing_dependent_timeout_or_incomplete"
+  ]
+ }
+}
