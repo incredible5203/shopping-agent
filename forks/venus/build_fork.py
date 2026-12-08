@@ -108,9 +108,19 @@ def identities(text: str) -> list[str]:
     return found
 
 
-def compare(rows: list[dict]) -> list[dict]:
-    result = cs.audit(rows, ROOT)
-    return [p for p in result["pairs"] if "fork" in (p["left"], p["right"]) or p["left"].startswith("fork.") or p["right"].startswith("fork.")]
+def features(path: Path):
+    """The per-file fingerprints of candidate_structure.audit, computed for one file."""
+    payload = path.read_bytes()
+    tree = ast.parse(payload.decode("utf-8", errors="strict"))
+    structures = cs.shingles([type(node).__name__ for node in ast.walk(cs.canonical(payload))], 12)
+    functions: dict[str, list[str]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and sum(1 for _ in ast.walk(node)) >= 25:
+            normalized = cs.CanonicalStructure().visit(cs.copy.deepcopy(node))
+            digest = hashlib.sha256(ast.dump(normalized, include_attributes=False).encode()).hexdigest()
+            functions.setdefault(digest, []).append(node.name)
+    prompts = "\n".join(n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and len(n.value) >= 200)
+    return structures, functions, cs.shingles(re.findall(r"\w+", prompts.casefold()), 7)
 
 
 def main() -> None:
@@ -147,16 +157,20 @@ def main() -> None:
             seen.add(path.resolve())
             rows.append({"artifact": str(path.relative_to(ROOT)), "family": "public", "slot": path.parent.name})
     pairs = []
-    fork_key = "fork.venus"
-    result = cs.audit(rows, ROOT)
-    for pair in result["pairs"]:
-        if fork_key not in (pair["left"], pair["right"]):
+    mine = features(ROOT / rows[0]["artifact"])
+    for row in rows[1:]:
+        try:
+            theirs = features(ROOT / row["artifact"])
+        except (SyntaxError, UnicodeDecodeError, ValueError):
             continue
-        other = pair["right"] if pair["left"] == fork_key else pair["left"]
-        pairs.append({"against": other, "structural_jaccard": pair["structural_jaccard"],
-                      "prompt_jaccard": pair["prompt_word_shingle_jaccard"],
-                      "identical_functions": pair["identical_normalized_function_pairs"]})
+        a, fa, pa = mine
+        b, fb, pb = theirs
+        pairs.append({"against": row["family"] + "." + row["slot"],
+                      "structural_jaccard": round(len(a & b) / len(a | b), 6) if a | b else None,
+                      "prompt_jaccard": round(len(pa & pb) / len(pa | pb), 6) if pa | pb else None,
+                      "identical_functions": sum(len(fa[k]) * len(fb[k]) for k in set(fa) & set(fb))})
     pairs.sort(key=lambda p: -(p["structural_jaccard"] or 0))
+    report["compared"] = len(pairs)
     report["similarity"] = pairs[:12]
     worst_code = max(p["structural_jaccard"] or 0 for p in pairs)
     worst_prompt = max(p["prompt_jaccard"] or 0 for p in pairs)
