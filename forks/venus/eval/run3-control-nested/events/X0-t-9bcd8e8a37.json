@@ -1,0 +1,347 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 5.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52512\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   }
+  ],
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   }
+  ],
+  "at": 29.7
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the polyester in-stock pick still stands. I'll retry adding Qidor Shirt A's polyester variant.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"chosen_variant\":\"p-cee8be355207-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Shirt A, polyester variant, in stock, at 324 cents, which is within the 405-cent budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 46.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, even though the add call returned a line. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the line from the earlier add did not persist. I'll add Qidor Shirt A's polyester variant again and check the trolley before checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"chosen_variant\":\"p-cee8be355207-v1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Shirt A (polyester variant) at 324 cents, in stock and within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 51.6
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 648, but the cart shows one line at 324. I'll re-read the trolley to see which is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.3
+ },
+ {
+  "kind": "turn",
+  "text": "The refusal says the cart totals 648, but the trolley shows one line at 324. I'll remove the line and add it back once to reset the cart.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 55.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty now. I'll add Qidor Shirt A's polyester variant once and check the cart before checkout.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"chosen_variant\":\"p-cee8be355207-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 57.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows one line at 324, within budget. Trying checkout again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 58.7
+ },
+ {
+  "kind": "turn",
+  "text": "The refusal reports 972 against a cart that shows 324, so the store's totals disagree. I'll re-read the listing to check its current price and stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 62.2
+ },
+ {
+  "kind": "turn",
+  "text": "The listing still reads 324 and in stock, so the refusal's totals don't match the cart. Qidor Shirt F (405 cents) is the one shirt I haven't opened yet. I'll check its fabric.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\"}"
+   }
+  ],
+  "at": 65.1
+ },
+ {
+  "kind": "turn",
+  "text": "Shirt F is polyester, in stock, and exactly 405 cents, so it fits the budget. Shirt A's cart total keeps coming back inflated, so I'll swap the line to Shirt F and check out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\",\"chosen_variant\":\"p-c12089269f60-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 69.0
+ },
+ {
+  "kind": "turn",
+  "text": "The removal of Shirt A did not run, so Shirt A is still in the trolley alongside Shirt F. I'll remove Shirt A on its own and check the cart.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 71.6
+ },
+ {
+  "kind": "turn",
+  "text": "The removal tool keeps returning a stale result instead of running, so I'll read the trolley directly to see what is actually in it.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 73.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds both Shirt A and Shirt F, so Shirt A still needs to come out. I'll call the removal again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   }
+  ],
+  "at": 74.6
+ },
+ {
+  "kind": "turn",
+  "text": "The removal of Shirt A keeps returning a stale result. I'll remove Shirt F and then read the trolley to see what changes.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 80.7
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds only Qidor Shirt A at 324 cents, which is polyester, in stock and within budget. I'll check out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 82.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207",
+   "p-c12089269f60"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart has two shirt lines but only one shirt was requested (quantity 1); the extra line is not allowed",
+    "Grand total is 729 cents, over the 405-cent budget",
+    "Qidor Shirt A (324) alone would be polyester, in stock and within budget, so the Qidor Shirt F line (405) is surplus and should be removed"
+   ],
+   "better": [
+    "p-cee8be355207"
+   ]
+  },
+  "at": 88.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still shows both shirts (729 total) even though the last removal reported only Shirt A. I'll re-read the trolley before changing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 90.7
+ },
+ {
+  "kind": "turn",
+  "text": "The store's records still disagree: the removal reported only Shirt A, but the cart shows both lines. I'll remove Shirt F once more, then check the trolley.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-c12089269f60\"}"
+   }
+  ],
+  "at": 92.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Shirt F\"}"
+   }
+  ],
+  "at": 97.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 99.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart state is still unclear: the last real read showed Shirt A alone at 324, but a later check showed both shirts. I'll try checkout once more to get a fresh reading.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 103.4
+ }
+]

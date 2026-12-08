@@ -1,0 +1,310 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "turn",
+  "text": "The search reports 6 matches but shows only 2, so I'll fetch the next page and open the listings.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52512\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b6e58555b772\"}"
+   }
+  ],
+  "at": 9.4
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper has no further requirements, so I'll add the square-neck variant of Qidor Shirt A that I already checked.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"chosen_variant\":\"p-27cd6159f800-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-27cd6159f800"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 28.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, which doesn't match the earlier add. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty even though the add returned a 316-cent line, so I'll re-check the listing's stock and re-add it.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"chosen_variant\":\"p-27cd6159f800-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 32.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley still reads empty, and the add call was not run, so I'll check the trolley once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty, and the last add was not executed, so I'll add the square-neck variant again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"chosen_variant\":\"p-27cd6159f800-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still reads empty, and the add keeps returning \"not run\" even though the trolley shows nothing. I'll check Qidor Shirt D, the unchecked 118-cent listing, in case it gives a different route.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d9e1c2da085f\"}"
+   }
+  ],
+  "at": 39.7
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Shirt D is not a square neck, so it doesn't qualify. The cart still shows empty, so I'll try adding Shirt A again without the variant argument.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\",\"how_many\":1}"
+   }
+  ],
+  "at": 41.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley still reads empty, and the add tool keeps refusing with a message that says the item is already in the cart. I'll check the remaining search pages for other square-neck options.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   }
+  ],
+  "at": 43.5
+ },
+ {
+  "kind": "turn",
+  "text": "The last page shows Qidor Shirt F at 396 cents, which is within budget. I'll open it to check its collar.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d3fb8add3499\"}"
+   }
+  ],
+  "at": 47.4
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Shirt F has a square-neck variant at 396 cents, exactly the budget and in stock. Shirt A's add keeps being refused while the trolley shows empty, so I'll try adding Shirt F's square-neck variant.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-d3fb8add3499\",\"chosen_variant\":\"p-d3fb8add3499-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 50.3
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Shirt F is now the only line in the trolley, at 396 cents, which is exactly the budget. I'll check out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-d3fb8add3499"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 54.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reports the trolley as empty again, even though the add returned a 396-cent line. I'll check the trolley contents directly.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 55.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty again after a successful add, so I'll re-add Qidor Shirt F's square-neck variant and check the contents before settling.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-d3fb8add3499\",\"chosen_variant\":\"p-d3fb8add3499-v1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 64.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds only Qidor Shirt F's square-neck variant at 396 cents, which is exactly the budget. I'll check out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 65.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout check reports a total of 792, but the cart view shows one line at 396. I'll re-read the cart to see which is current.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 67.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view shows one line at 396, but checkout counts 792, so the line is probably duplicated somewhere. I'll remove the line and add it once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-d3fb8add3499\"}"
+   }
+  ],
+  "at": 68.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-d3fb8add3499\",\"chosen_variant\":\"p-d3fb8add3499-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 69.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 70.6
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout record shows Qidor Shirt A x1 and Qidor Shirt F x3, which doesn't match the cart view. I'll read the cart directly.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 72.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view shows only Qidor Shirt F at 396, but checkout is counting a phantom Shirt A line and three Shirt F units. I have three steps left, so I'll try to clear the phantom Shirt A line.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   }
+  ],
+  "at": 76.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 78.1
+ }
+]

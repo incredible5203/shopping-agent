@@ -1,0 +1,106 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's polyester sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's polyester cardigan\"}"
+   }
+  ],
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "Both searches came back empty, so I'll try shorter queries.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 9.1
+ },
+ {
+  "kind": "turn",
+  "text": "The searches report 7 matches but show only 2, so I'll page through the rest and open the listings to read their attributes.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\",\"token_token\":\"qa3a892\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-de932f204f16\"}"
+   }
+  ],
+  "at": 12.4
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.6
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cardigan A, polyester variant, arrives before the 15th, in stock, 2600 cents. That fits the budget, so I'm adding it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\",\"chosen_variant\":\"p-bf63fdd59b84-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 20.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Cardigan A (polyester, arrives before the 15th, in stock) at 2600 cents, within the 3250 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bf63fdd59b84"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 24.4
+ }
+]

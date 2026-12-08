@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's cardigan\"}"
+   }
+  ],
+  "at": 6.9
+ },
+ {
+  "kind": "turn",
+  "text": "Searches with all words returned nothing, so I'll try shorter value-first queries.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cleaning kit is an accessory, not a sweater. The in-stock candidates are D (1440), E (2400), A (3840) and F (4800), so I'll open those, starting with the cheapest.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d49714d8f26\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0d36cc7c2e74\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9ca8cf19824f\"}"
+   }
+  ],
+  "at": 12.8
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.8
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Cardigan E (2400, brown, in stock) is the cheapest fitting listing, since D is not brown and C is sold out. I'll add E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan E is in the trolley at 2400, the cheapest brown, in-stock sweater or cardigan found. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-baa1a4f363ca"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 29.1
+ }
+]

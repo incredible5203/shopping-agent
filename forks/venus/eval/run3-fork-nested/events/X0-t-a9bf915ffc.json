@@ -1,0 +1,115 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "offer": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies large\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and\",\"token_token\":\"q4dc922\"}"
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and\",\"token_token\":\"q4dc924\"}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and\",\"token_token\":\"q4dc926\"}"
+   }
+  ],
+  "at": 11.4
+ },
+ {
+  "kind": "turn",
+  "text": "Eight listings across four pages. Opening the in-stock candidates under budget, cheapest first, to check size and sleeve length.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   }
+  ],
+  "at": 15.0
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so I'm carting Hoodie E's large variant now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\",\"chosen_variant\":\"p-e4da7a086c64-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E (large, long sleeve, in stock) is the cheapest listing that fits, and it's in the trolley at 3275 cents, under the 6550 budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e4da7a086c64"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 51.4
+ }
+]

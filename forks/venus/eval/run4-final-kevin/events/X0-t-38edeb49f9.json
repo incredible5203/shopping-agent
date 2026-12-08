@@ -1,0 +1,101 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "add_to_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "checkout_trolley",
+   "refuse": "report_no_match"
+  },
+  "at": 6.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set plastic\"}"
+   }
+  ],
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59175277df38\"}"
+   }
+  ],
+  "at": 9.3
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   }
+  ],
+  "at": 12.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest fitting set is Qidor Dining Room Set E: plastic, in stock, 2550 cents. The cleaning kit is an accessory, not a dining room set. I'll add Set E to the trolley.",
+  "calls": [
+   {
+    "name": "add_to_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   }
+  ],
+  "at": 24.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "checkout_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.8
+ }
+]

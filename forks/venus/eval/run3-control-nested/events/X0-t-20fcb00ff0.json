@@ -1,0 +1,310 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set bench seating\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining set bench\"}"
+   }
+  ],
+  "at": 12.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b6dd62e3c22c\"}"
+   }
+  ],
+  "at": 14.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"chosen_variant\":\"p-671bf57b28df-v1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-671bf57b28df"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 32.9
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley even though the cart showed the set a moment ago. I'll re-read the trolley before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 34.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley check returned the earlier result unchanged, so I'll confirm the listing is still in stock and re-add the line.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"chosen_variant\":\"p-671bf57b28df-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart still shows Set A (bench-seating variant) at 6040, within the 7550 budget. Checking out again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley, which conflicts with the cart readout. I'll read the trolley directly once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart readout and checkout disagree, and the store won't re-add a line it says is already there. I'll remove the line and add it back fresh, then check out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   }
+  ],
+  "at": 43.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"chosen_variant\":\"p-671bf57b28df-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the set, so I'll try checkout again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.5
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout has now refused three times with \"trolley_empty\", even though the cart shows the set. I'll check whether the listing is still live before deciding anything else.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\"}"
+   }
+  ],
+  "at": 51.1
+ },
+ {
+  "kind": "turn",
+  "text": "The set is still listed in stock, but checkout keeps reporting an empty trolley. I'll make one more checkout attempt before deciding whether to stop.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 54.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.2
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty now, so the set is not in the cart. I'll add it again and re-read the cart.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"chosen_variant\":\"p-671bf57b28df-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 58.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty but the add tool still refuses, saying the set is already in it. I'll try adding it without the variant code.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"how_many\":1}"
+   }
+  ],
+  "at": 61.1
+ },
+ {
+  "kind": "turn",
+  "text": "The add tool keeps refusing to add Set A, and the cart is empty. Set D (2265, in stock) is still unchecked, so I'll open it to see whether it has bench seating.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fa36ea7f625f\"}"
+   }
+  ],
+  "at": 68.6
+ },
+ {
+  "kind": "turn",
+  "text": "Set D has no bench seating, and Set B's bench variant costs 7551, one cent over budget. I'll check the last page of the dining room results for any other fitting set.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   }
+  ],
+  "at": 71.1
+ },
+ {
+  "kind": "turn",
+  "text": "Set F is in stock at 7550, exactly on budget. I'll open it to check for bench seating.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-782a580e13c2\"}"
+   }
+  ],
+  "at": 72.3
+ },
+ {
+  "kind": "turn",
+  "text": "Set F's bench-seating variant (v1) is in stock at 7550, exactly on budget. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-782a580e13c2\",\"chosen_variant\":\"p-782a580e13c2-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 73.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 75.6
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout says the cart holds Set A as well as Set F, which would bring the total to 13590. I'll take Set A out, then check out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   }
+  ],
+  "at": 77.0
+ },
+ {
+  "kind": "turn",
+  "text": "The removal tool is no longer allowed with the steps left, so I'll read the cart to see what it actually holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 78.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds only Set F (bench seating, in stock, 7550, exactly on budget). Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 79.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-782a580e13c2"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 82.3
+ }
+]

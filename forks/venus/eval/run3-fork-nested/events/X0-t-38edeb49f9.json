@@ -1,0 +1,146 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining room set\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\"}"
+   }
+  ],
+  "at": 7.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   }
+  ],
+  "at": 27.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 27.0
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so I'll carry on with Set E's plastic variant, the cheapest in-stock fit.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"chosen_variant\":\"p-bcaf23741119-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.8
+ },
+ {
+  "kind": "turn",
+  "text": "A cheaper listing, p-01e877d396b3 at 1020, turned up that I haven't read. I'll open it before settling on Set E.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-01e877d396b3\"}"
+   }
+  ],
+  "at": 39.5
+ },
+ {
+  "kind": "turn",
+  "text": "The Cleaning Kit is under the Accessories label, so it isn't a dining room set. The first search reported 7 matches but I've only seen 6, so I'll check the remaining page.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f6\"}"
+   }
+  ],
+  "at": 42.1
+ },
+ {
+  "kind": "turn",
+  "text": "The full set of 7 is now accounted for. The Cleaning Kit is an accessory, not a dining room set. Set E, at 2550 with a plastic variant in stock, is the cheapest fitting set. I'll confirm the cart holds only that line, then check out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout tool didn't run, and its note suggests more searches for cheaper listings. That fits the cheapest-pick rule, so I'll run a couple of quick searches under other names before checking out.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining table chairs\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining table set\"}"
+   }
+  ],
+  "at": 48.7
+ },
+ {
+  "kind": "turn",
+  "text": "The extra searches found no new listings, and every set priced under 2550 has been checked or is out of stock. Checking out the cart with Set E.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 55.1
+ }
+]

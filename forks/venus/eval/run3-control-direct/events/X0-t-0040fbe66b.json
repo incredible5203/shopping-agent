@@ -1,0 +1,58 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\"}"
+   }
+  ],
+  "at": 6.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-31964204cc05\"}"
+   }
+  ],
+  "at": 10.9
+ },
+ {
+  "kind": "turn",
+  "text": "Router E (750 cents) is the cheapest in-stock router with a 5V input. The cheaper Router D is 12V and Router C is out of stock. Buying Router E now.",
+  "calls": [
+   {
+    "name": "buy_listing",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.0
+ }
+]

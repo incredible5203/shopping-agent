@@ -1,0 +1,76 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart_view": "trolley_contents",
+   "buy": "buy_listing",
+   "refuse": "report_no_match"
+  },
+  "at": 5.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 5.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 7.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   }
+  ],
+  "at": 10.8
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.1
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so Qidor Shirt A (polyester, in stock, 324 cents) still stands. Buying it now.",
+  "calls": [
+   {
+    "name": "buy_listing",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.0
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set bench seating\"}"
+   }
+  ],
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room\",\"token_token\":\"q13c0c4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b6dd62e3c22c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fa36ea7f625f\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so Set A still stands: on the shelf, bench seating, 6040 cents. Adding it to the cart.",
+  "calls": [
+   {
+    "name": "buy_listing",
+    "arguments": "{\"chosen_item_id\":\"p-671bf57b28df\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.2
+ }
+]

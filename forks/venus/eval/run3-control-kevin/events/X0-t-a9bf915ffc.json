@@ -1,0 +1,78 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies large\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59f533411353\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1c8ce98e7b98\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest fitting listing so far is Qidor Hoodie E at 3275: size large, sleeve long, in stock. The only cheaper listing that is in stock is the cleaning kit, which is an accessory, not a sweatshirt or hoodie. The interviewer's answers add no requirements, so I'll cart Hoodie E.",
+  "calls": [
+   {
+    "name": "add_to_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   }
+  ],
+  "at": 21.5
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Hoodie E at 3275, which is under budget. Checking out.",
+  "calls": [
+   {
+    "name": "checkout_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e4da7a086c64"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 27.0
+ }
+]

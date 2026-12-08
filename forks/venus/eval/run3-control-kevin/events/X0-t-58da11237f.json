@@ -1,0 +1,85 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5v\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-228bd979699f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-edbc139d637e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b35c4cd2a228\"}"
+   }
+  ],
+  "at": 11.8
+ },
+ {
+  "kind": "turn",
+  "text": "Router E ($7.50, 5V input, 3-pin plug, in stock) is the cheapest fitting listing. The cheaper Router C is out of stock, Router G1 has a 2-pin plug, Router D is 12V, and the cleaning kit is an accessory, so I'm carting Router E.",
+  "calls": [
+   {
+    "name": "add_to_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\"}"
+   }
+  ],
+  "at": 31.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "checkout_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-4e73429f673d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 34.0
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5v input\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c956\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   }
+  ],
+  "at": 9.5
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 9.8
+ },
+ {
+  "kind": "turn",
+  "text": "Router D is 12v, so it fails. Next I'll check the cheaper candidates, G1 (525) and E (750), then A and F.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-228bd979699f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-edbc139d637e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b35c4cd2a228\"}"
+   }
+  ],
+  "at": 11.7
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Router E (750) is the cheapest fitting listing so far: its 5v variant has a 3-pin plug and is in stock. The cheaper ones fail on voltage, plug type or stock. I'll add its 5v variant to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\",\"chosen_variant\":\"p-4e73429f673d-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "turn",
+  "text": "Router E is the cheapest fitting listing at 750, within the 1500 budget. Its 5v variant has a 3-pin plug and is in stock. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-4e73429f673d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 33.9
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5v\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-228bd979699f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-edbc139d637e\"}"
+   }
+  ],
+  "at": 10.0
+ },
+ {
+  "kind": "turn",
+  "text": "Router E (750 cents) is the cheapest fitting listing so far: 5v input, 3 pin plug, in stock. The cleaning kit is an accessory, not a router, and the cheaper Router D is 12v. Adding Router E to the cart.",
+  "calls": [
+   {
+    "name": "buy_listing",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\",\"how_many\":1}"
+   }
+  ],
+  "at": 28.3
+ }
+]

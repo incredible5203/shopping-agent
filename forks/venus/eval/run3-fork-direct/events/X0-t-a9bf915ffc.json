@@ -1,0 +1,80 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart_view": "trolley_contents",
+   "buy": "buy_listing",
+   "refuse": "report_no_match"
+  },
+  "at": 5.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie large\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt large\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "The combined keyword searches returned nothing, so I'll search on the category label alone.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "The category has 8 listings, and Hoodie C is sold out. I'll open the in-stock candidates from the cheapest up to see their attributes.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   }
+  ],
+  "at": 12.3
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.3
+ },
+ {
+  "kind": "turn",
+  "text": "No new requirements came from the interviewer's answers. Hoodie E is the cheapest in-stock listing that is large and not short-sleeved: Hoodie D is not large, G1 is short-sleeved, and C is sold out. I'll put Hoodie E in the cart.",
+  "calls": [
+   {
+    "name": "buy_listing",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\",\"how_many\":1}"
+   }
+  ],
+  "at": 23.0
+ }
+]

@@ -1,0 +1,148 @@
+# VENUS fork (public-winner fork track)
+
+A strengthened fork of the public agent VENUS v10, built under
+[AGENTS.md, "Public-winner fork submissions"](../../AGENTS.md). Developed in a
+dedicated Wesley session on December 8, 2026. **Not submitted.** The
+submission decision and the fixed fork hotkey are still open (see the end).
+
+| File | Role |
+|---|---|
+| [`dist/agent.py`](dist/agent.py) | **Submission artifact**: 875,454 bytes, SHA-256 `0dfa10327a3691564273afabea71fe6b8712e1834e7f831672792aec31f1215f` |
+| [`agent.py`](agent.py) | Readable fork source (4-space indentation). The artifact is built from it |
+| [`control/agent.py`](control/agent.py) | Unmodified VENUS v10 copy, run as the control |
+| [`build_fork.py`](build_fork.py) | Builds the artifact. Checks size, ORO security rules, task identity and similarity |
+| [`fork_eval.py`](fork_eval.py) | Paid real-output runs through the R18 runner, with `--world` store variants |
+| [`replay.py`](replay.py) | Offline replay of recorded real output: exact until the first changed request |
+| [`scripted_trim.py`](scripted_trim.py) | Scripted offline episode for the remover path (F8) |
+| [`check.json`](check.json) | Final build report, with similarity against every archived public agent |
+| [`eval/`](eval/) | Every paid run: `plan.json`, `calls.jsonl`, `episodes.jsonl`, `events/` and `summary.json` |
+
+## Source and provenance
+
+- **VENUS v10:** `agent_version_id` `06b14521-bc31-7f42-8000-069331c82c0b`,
+  miner hotkey `5EyEmEooFbqLokpWP1GTsYXZJN8vUVVKx7fDHSSXymZeN97A`.
+- **Release:** `released_at` 2026-12-08 01:20:00 UTC on the public
+  agent-version API. Downloaded about 14:57 UTC through
+  `/v1/public/artifacts/download-url`.
+- **Original bytes:** 999,730 bytes, SHA-256
+  `d987470bc3691a268a11897b1cf980e71d35b012490a1b2e051026c7bbf86cb4`.
+  Kept byte-for-byte and never executed at
+  [`winners/agents/06b14521-…/agent.py`](../../winners/agents/06b14521-bc31-7f42-8000-069331c82c0b/agent.py).
+- **Lineage:** VENUS's own header says it is a fork of the public Sarabande v1
+  (`06b048c5-a05b`). The fork keeps that header line and states its own
+  lineage in this README.
+- **Models:** the source's routing is kept, as rule 6 allows:
+  `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5.5` and
+  `openai/gpt-6-luna`.
+
+### Selection analysis (Wesley)
+
+- **Records.** VENUS qualifies every version (0.85 to 0.88). Its race scores
+  are low: v2 0.195, v3 0.183, v4 0.206, v5 0.117, v6 0.211, v7 0.011, with
+  ranks 118 to 267, and it was eliminated in every race. v10 qualified at 0.85
+  for the current race.
+- **Strengths.**
+  - It always reaches a terminal action: buy, rescue, then decline.
+  - Blocked calls cost no step.
+  - It infers tool roles from the store's schema and learns result shapes and
+    paging.
+  - It asks the shopper before committing.
+  - It runs a pre-checkout chain: price recheck, sold-out swap, process gate
+    and final review.
+  - It caches prompts and falls back across models.
+- **Weaknesses.**
+  - Four high-priority defects inherited from Sarabande v1 (see the
+    [Sarabande findings](../../winners/agents/06b048c5-a05b-7694-8000-d7696e869b7a/manual-findings.json)).
+  - 188 `@_soft` wrappers that hide exceptions.
+  - Layered patches.
+  - Suite-specific reading examples in prompts.
+  - A cart model that assumes one cart tool.
+
+## Track rules
+
+| Rule | Status |
+|---|---|
+| 1 Public source, recorded, original kept | Done (above) |
+| 2 Similarity ≤ 0.98, code and prompts, all comparisons | Code 0.969, prompts 0.947 against the source. Every other agent is far lower ([`check.json`](check.json)) |
+| 3 Strengthening that runs, with a trace | F1–F11 below. Each has an execution record |
+| 4 Strict UTF-8 below 900,000 bytes, `agent_main`, no packing | 875,454 bytes. `ast.parse`, `agent_main`, no `exec`/`eval`/`compile` and no encoding imports |
+| 5 No task, race or validator identity | No goal id, goal text or UUID literal (`build_fork.py`) |
+| 6 Inference | Source routing kept, all through ORO's proxy paths |
+| 7 Paid evaluation | Not required. The user instructed it ("execute as planned"). $2.51 in total |
+| 8 Isolation | Developed under `forks/venus/`. Nothing copied to or from the six candidates (structural Jaccard ≤ 0.012 against each) |
+| 9 Submission | Not submitted |
+
+## Changes
+
+| Id | Change | Why (evidence) | Execution record |
+|---|---|---|---|
+| F1 | A spare single-listing tool re-reads offers only when its name and opening words read, never change state | Control run 1: in all 17 unfinished episodes, `reread_offers` used `take_from_trolley` as an "offer view". Each pre-checkout re-read emptied the line and checkout failed `trolley_empty` until the step limit (exact replay, 30/30 identical) | `offer_view` trace entries (75 of the 80 episodes in runs 3 and 4); no spare tool qualified, so re-reads used the open tool |
+| F2 | BRIEF names a separate remover role (`uncart`). Remover calls update the cart state. The runtime open-tool fallback skips the remover | Same as F1. Before F2, a remover reply was also parsed as a search page | `roles` trace (`uncart: take_from_trolley`) |
+| F3 | An adding cart tool tops a line up by the difference, instead of giving up | `cart_calls` returned nothing for add-semantics changes | Unit check (planning) |
+| F4 | A cart review is cached only after a real boolean verdict. A missing verdict gets one spare-model retry and is never an approval | Inherited defect: the key was cached before the call and an empty reply passed | `check` trace entries carry `verdict` (69 true, 2 false in runs 3 and 4) |
+| F5 | Next-page memory is keyed by every argument except the page parameter | Inherited defect: searches with different integer filters shared page state | Reachable on integer paging; not in the local stores |
+| F6 | A failed result-shape guess may be retried once on a later result | Inherited defect: one failure was cached for the episode | Reachable |
+| F7 | Suite-specific reading examples (processor clocks, a colour pair) become a general qualifier rule in GUIDE, CHECK and READING | ORO "No suite-specific content" | Prompt text |
+| F8 | `cart_step`: every helper cart change goes through one step that shapes, acts and books it. `cart_calls` plans drops and reductions through the remover | Swap, trim and quantity helpers gave up on add/remove stores | [`scripted_trim.py`](scripted_trim.py): with two lines of one item, the control buys both (wrong order, 13,591 cents). The fork's `g6_buy_gate` → `cart_step` removes the extra line through `take_from_trolley` and buys correctly (6,040 cents) |
+| F9 | When the brief leaves the role empty, a single unclaimed tool that says it removes a listing becomes the remover | Brief output varies (run 3: `uncart` null in the kevin and direct stores, which have no remover) | `roles` trace |
+| F10 | Guarded helpers record their fault (`kind: fault`) in the trace | Exceptions were invisible | No fault in the 80 fork episodes that carry F10 (runs 3 and 4) |
+| F11 | BRIEF: a value the request names outright stays the must, with its explanation in parentheses | Run 3 kevin: the fork's brief kept only the explanation ("pack type: can or bottle") and declined a goal the control bought | Run 4 kevin: 10/10 |
+| — | Removed an unused flag write and two empty branches | Dead code | — |
+| withdrawn | A category-key preference for named keys over constant columns | Offline replay of run 2: it changed 11 of 30 episodes and 5 ended in orders the judge rejected | Not shipped |
+
+**Build.** The only build transform reduces indentation to one space per block
+level, leaving lines inside multi-line strings untouched. The build asserts
+that the artifact's AST equals the source's. This is a size measure, not
+strengthening.
+
+## Evaluation
+
+All runs use the R16 `LiveWorld` with real model output through OpenRouter,
+via [`fork_eval.py`](fork_eval.py) on the R18 runner. The 10-goal sets are
+every third public goal. Variant stores:
+
+- `kevin`: an add-only cart tool without a remover.
+- `direct`: a direct-buy tool.
+- `nested`: nested listings, a plain search description and two rows per page.
+
+| Run | Correct | Wrong orders | Other | Cost |
+|---|---:|---:|---|---:|
+| run1-control (30 goals) | 11/30 | 0 | did_not_finish 17, request_not_met 2 | $0.655 |
+| run2-fork-f1 (F1–F7) | 30/30 | 0 | – | $0.390 |
+| run3-control-kevin | 10/10 | 0 | – | $0.131 |
+| run3-fork-kevin (F1–F10) | 9/10 | 0 | request_not_met 1 (fixed by F11) | $0.151 |
+| run3-control-direct | 10/10 | 0 | – | $0.105 |
+| run3-fork-direct | 10/10 | 0 | – | $0.101 |
+| run3-control-nested | 8/10 | 0 | did_not_finish 2 | $0.207 |
+| run3-fork-nested | 10/10 | 0 | – | $0.133 |
+| **run4-final-default (artifact bytes)** | **30/30** | **0** | – | $0.383 |
+| **run4-final-kevin** | **10/10** | **0** | – | $0.133 |
+| **run4-final-nested** | **10/10** | **0** | – | $0.125 |
+
+- **Total paid spend:** $2.514.
+- **Final cost:** about $0.013 per episode, against VENUS's own $0.078
+  per-episode hard cap.
+- **Offline check:** replaying run 2 through every change except F11 gives 30
+  of 30 identical requests and results.
+
+## Limitations
+
+- The local worlds are invented stores in the released style. They are not
+  ORO's hidden suites, and 50 final episodes do not measure the race score.
+- ORO publishes no similarity threshold. The 0.98 ceiling is the team's, and
+  local metrics do not predict the server's decision. A rejection keeps the
+  full 18-hour cooldown.
+- F5 and F6 were not exercised by the local stores. F8 is shown by a scripted
+  episode, not by a real-output one.
+- The fork keeps VENUS's 300-second clock budget. The local episodes took
+  20–80 seconds.
+
+## Submission (open)
+
+Per the track, the fork's author decides, and only the fixed fork hotkey may
+carry the fork. That hotkey has not been recorded yet. Before submitting:
+
+1. Stage exactly `dist/agent.py`.
+2. Assert SHA-256 `0dfa1032…1215f`, 875,454 bytes and `agent_main`.
+3. Re-run `python3 -I forks/venus/build_fork.py`.
+4. Record the receipt in a new ledger under `notes/submissions/`.

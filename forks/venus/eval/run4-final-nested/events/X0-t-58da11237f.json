@@ -1,0 +1,109 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5v input\"}"
+   }
+  ],
+  "at": 7.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\"}"
+   }
+  ],
+  "at": 9.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c956\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\"}"
+   }
+  ],
+  "at": 12.5
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.8
+ },
+ {
+  "kind": "turn",
+  "text": "Router D is 12v, so it fails. Router E (750) is 5v with 3 pin. Router G1 (525) is cheaper, so I'll check it next.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-228bd979699f\"}"
+   }
+  ],
+  "at": 14.8
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Router G1 (525) fails because both its variants are 2 pin. Router C (600) is out of stock, and Router D (450) is 12v. Router E (750) is the cheapest fitting listing: 5v, 3 pin, in stock. I'll add its 5v variant to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-4e73429f673d\",\"chosen_variant\":\"p-4e73429f673d-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.5
+ },
+ {
+  "kind": "turn",
+  "text": "Router E is the cheapest fitting listing. The only cheaper options were Router D (12v), Router G1 (2 pin), Router C (out of stock), and a cleaning kit (not a router). I'm checking out the trolley now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-4e73429f673d"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 30.8
+ }
+]

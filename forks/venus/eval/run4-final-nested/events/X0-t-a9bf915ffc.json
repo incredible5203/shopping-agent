@@ -1,0 +1,143 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large sweatshirts hoodies\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie size large\"}"
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   }
+  ],
+  "at": 9.2
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 12.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59f533411353\"}"
+   }
+  ],
+  "at": 19.3
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie D is not large, so it's out. Hoodie E has a large, long-sleeve variant at 3275 in stock, and Hoodie C (2620) is out of stock. Hoodie E is the cheapest fit, so I'll add its large variant to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\",\"chosen_variant\":\"p-e4da7a086c64-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 21.9
+ },
+ {
+  "kind": "turn",
+  "text": "Two listings priced below my current pick (1310 and 2292) haven't been checked yet, so I'll open them before settling.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-148f65ae69e5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   }
+  ],
+  "at": 24.8
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E's large variant is the cheapest listing that fits. The cleaning kit is an accessory, not a sweatshirt or hoodie, and G1 is short-sleeved, so both are out. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.3
+ },
+ {
+  "kind": "turn",
+  "text": "The settle call did not run. Its note says to check for cheaper rows, which matches your cheapest rule. My earlier reads also left two rows unread on the hoodie search, so I'll read the next page of that search.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\",\"token_token\":\"qa5ba56\"}"
+   }
+  ],
+  "at": 31.1
+ },
+ {
+  "kind": "turn",
+  "text": "The hoodie search now shows all 8 listings, and nothing cheaper than Hoodie E fits. Checking out with Hoodie E, large, long sleeve, 3275.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e4da7a086c64"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.8
+ }
+]

@@ -1,0 +1,314 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes brown\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7bde1b52cf7b\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   }
+  ],
+  "at": 11.0
+ },
+ {
+  "kind": "turn",
+  "text": "No new requirements came out of those answers, so the brown suede variant of Qidor Mary Janes A (1040, in stock) still stands. The earlier cart add didn't run, so I'm adding it now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"chosen_variant\":\"p-cd6168feaa07-v1\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds only Qidor Mary Janes A, brown suede variant, in stock, at 1040 total, which is within the 1300 budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 28.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 31.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout came back \"trolley_empty\", although the trolley showed the line a moment ago. I'll re-read the trolley before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.0
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reported empty at checkout, which contradicts the line shown a moment ago. I'll re-add the same item and check out again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"chosen_variant\":\"p-cd6168feaa07-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 36.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows the brown suede line at 1040, and the store's last reply confirms it's there. I'll retry checkout.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley even though the cart shows the line. I'll remove the line and add it back, then check out again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 41.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"chosen_variant\":\"p-cd6168feaa07-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 48.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart again shows only the brown suede line at 1040. I'll confirm the contents, then try checkout once more.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   },
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now reads empty, but the earlier add result still shows the line, so the two disagree. I'll add the item again and then re-read the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"chosen_variant\":\"p-cd6168feaa07-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 52.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart now reads empty, yet the add tool says the item is already in it. I'll try adding the item without the variant code.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 60.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley reads empty and checkout agrees, but the add tool still claims the item is in the cart. I'll re-check the listing's stock and variant before trying again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 64.8
+ },
+ {
+  "kind": "turn",
+  "text": "The cart is empty and the add tool keeps refusing for Listing A, so I'll check the other in-stock candidate, Qidor Mary Janes G1 (454), in case it's a brown, non-leather fit.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-340d03c740da\"}"
+   }
+  ],
+  "at": 68.5
+ },
+ {
+  "kind": "turn",
+  "text": "G1 is leather, so it's out. I'll check the remaining search page and listing F for another brown, non-leather option.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\"}"
+   }
+  ],
+  "at": 71.0
+ },
+ {
+  "kind": "turn",
+  "text": "Listing F is brown suede, in stock, and exactly at the 1300 budget, so it qualifies. I'll try it, since the cart won't hold Listing A.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"chosen_variant\":\"p-25bce3331d3f-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 73.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 74.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-25bce3331d3f"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 76.5
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout reported an empty trolley again, even though the add result showed Listing F in it. I'll read the trolley to see what it actually holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 77.9
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, so Listing F didn't stick either. With six steps left, I'll add it once more and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\",\"chosen_variant\":\"p-25bce3331d3f-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 79.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 81.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart record shows Listing F at 2 units and Listing A at 1, which totals 3640 and is over budget. I'll clear Listing F and re-add it once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\"}"
+   }
+  ],
+  "at": 83.7
+ },
+ {
+  "kind": "turn",
+  "text": "The store says I have too few steps to remove a line. I'll read the trolley to see what it actually holds.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 85.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds only Qidor Mary Janes F, brown suede, 1 unit, 1300 total, which is exactly the budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 86.7
+ }
+]

@@ -1,0 +1,224 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola single can bottle\"}"
+   }
+  ],
+  "at": 6.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be22\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-145f7b277393\"}"
+   }
+  ],
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the pick stands. Qidor Cola A's single-pack variant is in stock at 100 cents, within the 126-cent budget. I'm adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"chosen_variant\":\"p-106efeb789d1-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 32.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-106efeb789d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 39.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, even though the add call returned a line. I'll check the trolley contents.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty, so the earlier line did not hold. I'll add Qidor Cola A's single-pack variant again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"chosen_variant\":\"p-106efeb789d1-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 42.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.9
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported a total of 200, but the cart shows only one line at 100. I'll re-read the trolley to see what is actually there.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds one line at 100 cents, within budget. The earlier 200 figure does not match the cart, so I'll check out again.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.5
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout still reports 200 while the trolley shows 100. I'll clear the line and add it once more to see whether a hidden duplicate is the cause.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   }
+  ],
+  "at": 50.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"chosen_variant\":\"p-106efeb789d1-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 68.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 69.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout keeps reporting an empty trolley or a 200 total, so I'll check another in-stock option, Qidor Cola D at 37 cents, to see whether the problem is specific to Cola A.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-844896d5840d\"}"
+   }
+  ],
+  "at": 73.3
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cola D is a multipack variant, so it does not qualify. Cola A's single variant is the only valid option. I'll add it once more and check out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"chosen_variant\":\"p-106efeb789d1-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 76.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 77.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 79.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again, with 4 steps left. I'll add the single-pack Cola A and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"chosen_variant\":\"p-106efeb789d1-v1\",\"how_many\":1}"
+   }
+  ],
+  "at": 81.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 82.0
+ }
+]
