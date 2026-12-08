@@ -1,0 +1,114 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton sweatshirt\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Qidor hoodies are the candidates. I'll check the cheapest in-stock ones first, starting with Hoodie D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d136a502bac1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\"}"
+   }
+  ],
+  "at": 13.1
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 13.1
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E (4150) is 100% cotton and in stock. Hoodie D is not cotton, Hoodie C is out of stock, and the cleaning kit is an accessory, so E is the cheapest fit. Adding it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\",\"how_many\":1}"
+   }
+  ],
+  "at": 22.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.1
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 24.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-784b3c0b7114"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 28.1
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 28.1
+ }
+]

@@ -1,0 +1,276 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Fall/winter footwear\"}"
+   }
+  ],
+  "at": 11.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Fall/winter footwear\",\"token_token\":\"q6e9c64\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-593c983583bb\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   }
+  ],
+  "at": 14.1
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Footwear I (247) is slip-on and in stock. Checking the cheaper Qidor Footwear D (165) to see if it is cheaper and fits.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a04940994e2a\"}"
+   }
+  ],
+  "at": 16.6
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Footwear A is the only listing I've checked that is both slip-on and round, and it is in stock at 440, under the 550 ceiling. Qidor Footwear I is not round, so it's out. Adding A to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-392cdaba8455"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 34.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, though the cart showed Qidor Footwear A a moment ago. Checking the trolley again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley shows as empty now, so I'll add Qidor Footwear A again and then check the contents.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 38.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Footwear A at 440, which is slip-on, round, in stock and within budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout check reported a total of 880, but the trolley shows one line at 440. I'll re-read the trolley to see which is right.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout counts 880, which suggests a duplicate unit that the trolley view isn't showing. I'll remove the line and add it back once to reset it.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   }
+  ],
+  "at": 44.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 45.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.3
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout is still failing, now with \"trolley_empty\", while the trolley view shows Qidor Footwear A. I'll re-read the trolley before trying again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley has emptied again. I'll add Qidor Footwear A once more and confirm the line before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.7
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout keeps reading the total as a multiple of the 440 line, while the trolley shows just one unit at 440. I'll reset the line once more and check out.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 55.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 58.1
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again with 3 steps left. I'll add Qidor Footwear A once more and check out straight away.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-392cdaba8455\",\"how_many\":1}"
+   }
+  ],
+  "at": 60.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 60.9
+ }
+]

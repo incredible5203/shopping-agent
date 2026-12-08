@@ -1,0 +1,151 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining room set\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining set plastic\"}"
+   }
+  ],
+  "at": 7.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining set\",\"token_token\":\"qfb6e94\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   }
+  ],
+  "at": 9.7
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store reports 7 matching listings but offers no next page after 3: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them"
+  ],
+  "at": 22.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 22.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   }
+  ],
+  "at": 24.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   }
+  ],
+  "at": 37.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 39.6
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 41.7
+ },
+ {
+  "kind": "backstop",
+  "what": "cheapest_hold",
+  "searches": 1,
+  "at": 41.7
+ },
+ {
+  "kind": "turn",
+  "text": "The store says my earlier search showed only 3 of 7 rows, though I counted all 7 across two pages. To be safe, I'll check the category label once more before checking out.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Dining Room Sets\"}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "The full Dining Room Sets label has 7 listings, and I've now seen all of them. Set E (2550) is the cheapest plastic set in stock. The cheaper ones are D (not plastic), C (out of stock), and the cleaning kit (accessories label, not a set). Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 47.1
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 47.1
+ }
+]

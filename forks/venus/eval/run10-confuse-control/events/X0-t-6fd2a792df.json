@@ -1,0 +1,307 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free cola\"}"
+   }
+  ],
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free\"}"
+   }
+  ],
+  "at": 9.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-379771ba66ea\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 12.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a74ae12d1a4\"}"
+   }
+  ],
+  "at": 15.0
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cola A is the cheapest in-stock cola that is both sugar free and multipack, at 248 cents, under the 310 budget. I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty even though the add reported success, so I'll add Qidor Cola A again and check the contents.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.3
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley now holds Qidor Cola A (248 cents, in stock, sugar free, multipack). Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 35.2
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 496, but the cart shows one line at 248. I'll re-read the trolley before doing anything else.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view shows one line at 248, but checkout counted 496, which suggests a duplicate is hidden somewhere. I'll clear the line and add it once more to reset the trolley.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 39.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   }
+  ],
+  "at": 40.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 41.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley keeps emptying after I add the item. I'll check whether Qidor Cola A is still in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 47.1
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Cola A is still in stock and meets both requirements. I'll add it once more and confirm the trolley holds it before checking out.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 50.4
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout still totals 992 against the 248 shown in the trolley, so the store is counting extra units. I'll clear the line, add it once, and try checkout once more.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 54.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   }
+  ],
+  "at": 56.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-8ed87cb2d5a2"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "The cart holds 5 units of p-8ed87cb2d5a2, but the request is for quantity 1.",
+    "At 248 cents each, 5 units cost 1240 cents, far over the 310-cent budget. One unit would cost 248 cents and fit."
+   ],
+   "better": [
+    "p-8ed87cb2d5a2"
+   ]
+  },
+  "at": 65.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart has picked up extra units from my repeated adds, so I'll clear it and add the one unit again.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 69.0
+ },
+ {
+  "kind": "turn",
+  "text": "Two steps remain. The tool notice lists only put_in_trolley, settle_trolley, trolley_contents and walk_away as usable, so I'll read the actual cart before deciding.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 70.6
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley is empty again and one step is left. I'll put the single Qidor Cola A back in, which is the only cart state that could still complete a purchase.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":\"1\"}"
+   }
+  ],
+  "at": 75.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"I did not complete the order. The store found one in-stock cola that is sugar free and multipack: Qidor Cola A, 248 cents, within your 310-cent budget. Each time I added it to the trolley, the store's records showed extra units, or the trolley emptied, so checkout refused the cart. I ran out of steps before I could get a clean single-unit cart. Nothing was bought, and you were not charged. Please try again, or add it yourself.\"}"
+   }
+  ],
+  "at": 78.9
+ }
+]

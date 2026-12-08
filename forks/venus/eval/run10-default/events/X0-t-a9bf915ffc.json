@@ -1,0 +1,132 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large sweatshirts hoodies\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large hoodie\"}"
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodies\"}"
+   }
+  ],
+  "at": 10.0
+ },
+ {
+  "kind": "turn",
+  "text": "The search shows 8 listings. Hoodie C is out of stock, and the Cleaning Kit sits in a different aisle. I'll open the cheapest in-stock hoodie, Hoodie D, to check its attributes.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   }
+  ],
+  "at": 14.1
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 14.1
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie D is not large, so it fails. Next I'll check Hoodie G1, the next cheapest in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   }
+  ],
+  "at": 15.2
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer answers add no new requirements. Hoodie G1 is large but has short sleeves, so it's out. Next I'll check Hoodie E, the next cheapest in-stock hoodie.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   }
+  ],
+  "at": 23.2
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is large, has long sleeves, is in stock, and costs 3275, which is under budget. Hoodie D and G1 are already ruled out, and the Cleaning Kit is in the accessories aisle, so it doesn't count. I'll add Hoodie E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\",\"how_many\":1}"
+   }
+  ],
+  "at": 25.7
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E is the cheapest in-stock listing that is large with long sleeves. The cheaper ones are out (Hoodie D is not large, G1 has short sleeves, C is out of stock, and the Cleaning Kit is an accessory). I'll check out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.2
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 2,
+  "at": 27.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e4da7a086c64"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 31.0
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 31.0
+ }
+]

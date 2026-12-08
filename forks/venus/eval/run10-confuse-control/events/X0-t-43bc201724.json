@@ -1,0 +1,288 @@
+[
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops hard candy jar\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hard candy jar\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops hard\",\"token_token\":\"qc27804\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7286c100a079\"}"
+   }
+  ],
+  "at": 12.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper added no new requirements, so Qidor Lollipops I (jar, in stock, 75 cents) still stands. Adding it to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Lollipops I (jar, in stock) at 75 cents, under the 167-cent budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 29.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-80e0dc371e7c"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "at": 30.9
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout reported an empty trolley, which conflicts with the cart view I just read. I'll re-read the trolley before trying again.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\"}"
+   }
+  ],
+  "at": 34.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley view still shows Qidor Lollipops I at 75 cents, so I'll try checkout once more.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 36.1
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout still reports an empty trolley, although the cart view showed the line. I'll re-add the listing and check the trolley again.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 39.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view shows the line, but checkout still says the trolley is empty. I'll clear the line and add it again, then try checkout once more.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\"}"
+   }
+  ],
+  "at": 43.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.3
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout refusal says the total is 225, but the cart shows one line at 75. I'll re-read the trolley to see which is current.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 48.8
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout check counts 225, which is three times the 75 shown in the cart. I'll clear the line and add it back once more so the cart holds exactly one unit.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\"}"
+   }
+  ],
+  "at": 51.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 52.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checkout is now counting 300 for a cart that shows 75, so the refusals seem to add up my earlier adds. I'll remove the line, confirm the cart is empty, and re-add it once.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\"}"
+   }
+  ],
+  "at": 57.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-80e0dc371e7c\",\"how_many\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 58.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 59.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart view shows one jar at 75 cents, but checkout keeps reporting an empty trolley. I have three steps left, so I'll try checkout once more.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 62.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart shows the jar, but checkout still reports an empty trolley. I'll make one last checkout attempt with my remaining steps.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 63.9
+ },
+ {
+  "kind": "turn",
+  "text": "I have one step left and a fitting jar in the cart, so I'll make the final checkout attempt.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 65.4
+ }
+]
