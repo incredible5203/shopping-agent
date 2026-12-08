@@ -1,0 +1,113 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "add_to_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "checkout_trolley",
+   "refuse": "report_no_match"
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d9e1c2da085f\"}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 10.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "add_to_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 21.8
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds Qidor Shirt A (square neck, in stock) at 316, under the 396 budget. Placing the order now.",
+  "calls": [
+   {
+    "name": "checkout_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 22.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-27cd6159f800"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 24.9
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 24.9
+ }
+]

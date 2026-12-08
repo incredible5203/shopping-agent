@@ -1,0 +1,114 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 4.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's cardigan\"}"
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "Those phrasings returned nothing. I'll try shorter queries.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 7.9
+ },
+ {
+  "kind": "turn",
+  "text": "The sweater and cardigan searches returned the same 7 Qidor listings. The cleaning kit is an accessory, so I'll leave it out. I'll check the in-stock candidates from the lowest price up, starting with Cardigan D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d49714d8f26\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\"}"
+   }
+  ],
+  "at": 11.3
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.3
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Cardigan E is brown, in stock, and at 2400. The cheaper listings are Cardigan D (not brown), Cardigan C (out of stock), and the cleaning kit (an accessory). I'll add E to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-baa1a4f363ca\",\"how_many\":1}"
+   }
+  ],
+  "at": 19.1
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan E is in the trolley at 2400, under the 4800 budget. It is the cheapest brown, in-stock sweater or cardigan. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 20.4
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 21.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-baa1a4f363ca"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 24.5
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 24.5
+ }
+]

@@ -1,0 +1,124 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "offer": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining room set\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining set\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining\"}"
+   }
+  ],
+  "at": 7.9
+ },
+ {
+  "kind": "turn",
+  "text": "The Cleaning Kit sits in the Accessories aisle, so it isn't a dining room set. I'll check the in-stock sets from the cheapest up, starting with Set D.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   }
+  ],
+  "at": 11.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9c0591747f6d\"}"
+   }
+  ],
+  "at": 13.1
+ },
+ {
+  "kind": "turn",
+  "text": "The answers add no new requirements. Set E (2550, plastic, in stock) is the cheapest fitting set so far. I'll cart it, then check the aisle for any cheaper set I missed.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Dining Room Sets\"}"
+   }
+  ],
+  "at": 25.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest in-stock plastic dining room set is Set E at 2550, and it's already in the trolley. Set C is cheaper but out of stock, and Set D is not plastic. The Cleaning Kit is in the accessories aisle, so it isn't a set. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.8
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 28.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-bcaf23741119"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 31.6
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 31.6
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue sweatshirt\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "Both keyword searches came back empty. I'll try the store's category label as written.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   }
+  ],
+  "at": 8.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies\",\"token_token\":\"q6056a4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\",\"token_token\":\"qa5ba54\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "The sweatshirts and hoodies range has five hoodies in stock or out of stock. I'll open the in-stock ones under budget (A, D, F) to check colour.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5db04c4156f5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dc771e0ca0d3\"}"
+   }
+  ],
+  "at": 14.0
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 14.0
+ },
+ {
+  "kind": "turn",
+  "text": "Qidor Hoodie A is blue, in stock, and at 6760 cents, within budget. The shopper's new answers add no requirements, so I'll add it to the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\",\"how_many\":1}"
+   }
+  ],
+  "at": 24.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.1
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 25.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-5ae09e43a1c7"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 28.3
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 28.3
+ }
+]

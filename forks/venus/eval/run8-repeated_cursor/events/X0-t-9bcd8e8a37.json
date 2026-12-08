@@ -1,0 +1,172 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 4.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   }
+  ],
+  "at": 5.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52510\"}"
+   }
+  ],
+  "at": 8.8
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value qa52510 again, so paging on with it shows no new rows"
+  ],
+  "at": 8.8
+ },
+ {
+  "kind": "turn",
+  "text": "The search reports 6 matches but shows only 4, and the next-page token repeats. I'll open the in-stock candidates to check their fabric attributes.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5bef71165c6f\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "Shirt A is polyester, in stock, and 324 cents, within budget. The search reported 6 matches but showed only 4, so I'll check for the two hidden ones before buying.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Shirt\"}"
+   }
+  ],
+  "at": 13.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Shirt\",\"token_token\":\"q896380\"}"
+   }
+  ],
+  "at": 15.3
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value q896380 again, so paging on with it shows no new rows"
+  ],
+  "at": 15.3
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements. Shirt A is the cheapest in-stock polyester listing I've found so far, but the search reported 6 matches and showed only 4. I'll run one more search for polyester listings to check for a cheaper fit.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester\"}"
+   }
+  ],
+  "at": 30.9
+ },
+ {
+  "kind": "turn",
+  "text": "The search keeps returning the same four Qidor shirts, and the polyester-specific search finds nothing. Shirt A is in stock, polyester, and 324 cents, so I'll put it in the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   }
+  ],
+  "at": 32.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 33.1
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 1,
+  "at": 33.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cee8be355207"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 35.1
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 35.1
+ }
+]

@@ -1,0 +1,179 @@
+[
+ {
+  "kind": "roles",
+  "roles": {
+   "search": "find_goods",
+   "open": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "refuse": "walk_away"
+  },
+  "at": 5.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes brown\"}"
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\"}"
+   }
+  ],
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e0\"}"
+   }
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value q99c6e0 again, so paging on with it shows no new rows"
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "turn",
+  "text": "The first page shows 4 of 7 matches, and the next-page token returned the same rows. I'll try a narrower query to reach the rest.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown\"}"
+   }
+  ],
+  "at": 12.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes shoes\"}"
+   }
+  ],
+  "at": 12.9
+ },
+ {
+  "kind": "turn",
+  "text": "The search reports 7 matches but shows only 4, and the next-page token repeats. I'll try a different wording to reach the other three.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Mary Janes\"}"
+   }
+  ],
+  "at": 14.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Mary Janes\",\"token_token\":\"q399960\"}"
+   }
+  ],
+  "at": 16.0
+ },
+ {
+  "kind": "backstop",
+  "what": "page_note",
+  "tool": "find_goods",
+  "notes": [
+   "the store gave the next-page value q399960 again, so paging on with it shows no new rows"
+  ],
+  "at": 16.0
+ },
+ {
+  "kind": "turn",
+  "text": "The paging keeps returning the same four rows, so I'll work with the four I can see. Opening the in-stock ones, A and D, to check colour and material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   }
+  ],
+  "at": 17.7
+ },
+ {
+  "kind": "offer_view",
+  "spare": null,
+  "rejected": [],
+  "at": 17.7
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements. Listing A is brown, suede (not leather), in stock, and at 1040 cents it's within budget, so I'll put it in the trolley.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\",\"how_many\":1}"
+   }
+  ],
+  "at": 29.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 30.8
+ },
+ {
+  "kind": "backstop",
+  "what": "evidence_table",
+  "lines": 2,
+  "at": 31.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "verdict": true,
+  "at": 33.4
+ },
+ {
+  "kind": "backstop",
+  "what": "settle_check",
+  "faults": [],
+  "at": 33.4
+ }
+]

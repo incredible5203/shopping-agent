@@ -863,10 +863,12 @@ class Backstop:
   notes = []
   asked = args.get(param) if param else None
   if token not in (None, '') and (token in book['tokens'] or (asked not in (None, '') and token == asked)):
+   book['short'] = (count if isinstance(count, int) and not isinstance(count, bool) else None, len(book['seen']))
    notes.append(f'the store gave the next-page value {token} again, so paging on with it shows no new rows')
   if token not in (None, ''):
    book['tokens'].append(token)
   if isinstance(count, int) and not isinstance(count, bool) and token in (None, '') and len(book['seen']) < count:
+   book['short'] = (count, len(book['seen']))
    notes.append(f'the store reports {count} matching listings but offers no next page after {len(book["seen"])}: the rest cannot be paged here, so search with other words or a narrower filter when the choice depends on them')
   if not notes:
    return ''
@@ -885,9 +887,20 @@ class Backstop:
   return ('Not run yet (no step used). The cart already holds one in-stock line per requested item within the budget ('
     + ', '.join(f'{i} x{u}' for i, u in lines.items()) + '). If these listings meet every requirement, check out; '
                 'end without a purchase only when a requirement in force rules them out.')
+ def unseen_rows(self):
+  # Searches whose rows the store's paging could not show in full (from page_note).
+  return [(q, b['short']) for q, b in self.__dict__.get('pages', {}).items() if b.get('short')]
  def settle_hold(self):
   # Holds a checkout once per cart state when recorded facts rule the cart out; the planner decides the fix.
   ag = self.agent
+  short = self.unseen_rows() if ag.brief.get('pick') == 'cheapest' and not self.__dict__.get('cheap_held') else []
+  if short and ag.left() >= 4:
+   self.cheap_held = True
+   self.note('cheapest_hold', searches=len(short))
+   told = '; '.join(f'{_dump(q[1])[:80]} showed {seen}' + (f' of {count}' if count else '') for q, (count, seen) in short[:3])
+   return ('Not run yet (no step used). The request asks for the cheapest fitting listing, but the store could not page through every '
+                    'row of these searches: ' + told + '. Search again in other words (the product noun alone, the category label, or a '
+                    'required value with the noun) to see the rows still unseen, then check out the cheapest fitting listing.')
   faults = self.settle_faults()
   mark = ag.cart_mark() + '|' + str(ag.budget) + '|' + ';'.join(faults)
   self.note('settle_check', faults=faults)
