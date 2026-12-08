@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v24"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v25"
 MISSING = object()
 
 
@@ -65,12 +65,9 @@ class StructuredTransport:
                 # to execute; retain the invalid original separately.
                 self.invalid_receipts.append(copy.deepcopy(value))
                 choice["message"] = message = {}
-            content = message.get("content")
-            match = re.fullmatch(r"\s*```(?:json)?[ \t]*\r?\n(.*)\r?\n```\s*", content, re.I | re.S) if isinstance(content, str) else None
-            if match:
-                try: parsed = json.loads(match[1])
-                except (ValueError, TypeError): parsed = None
-                if isinstance(parsed, dict) and parsed: message["content"] = match[1]
+            # A reply is accepted only as one JSON object followed by
+            # whitespace; a fenced or prose-wrapped body is left as received so
+            # the policy repairs it with the same model instead of unwrapping it.
         return result
     def post(self, path, *, json_data):
         if path == "/inference/chat/completions" and self.exhausted is not None:
@@ -251,15 +248,36 @@ class InferenceModelPolicy:
         self.calls = 0
         self.quarantined = set()
         self.incompatible = set()
+        self.estimated_spend = Decimal(0)
+
+    # Measured per-call prices (USD) and this episode's share of the $2 run
+    # cap over 30 concurrent episodes, with a 20% margin. The specialist is a
+    # bounded fallback that only this episode guard can admit.
+    CALL_PRICE = {LIGHT: Decimal("0.0012"), SPECIALIST: Decimal("0.04"), FALLBACK: Decimal("0.0008")}
+    EPISODE_SPEND_GUARD = Decimal("2") / 30 * Decimal("0.8")
+
+    def specialist_open(self, finishing=False):
+        """The one admission test for the bounded specialist fallback.
+
+        Every receipt so far stated its bill (an unpriced success, an unpriced
+        rejection or a dispatch without a receipt closes it for the episode),
+        fewer than two specialist calls were made, and one more specialist call
+        stays within this episode's spend guard. It is checked when the route
+        is built and again at the moment of dispatch.
+        """
+        if finishing or self.specialist_attempts >= 2 or self.success_without_cost or self.indeterminate_dispatches or self.rejected_missing_cost:
+            return False
+        return self.estimated_spend+self.CALL_PRICE[self.SPECIALIST] <= self.EPISODE_SPEND_GUARD
 
     def chain(self, purpose, finishing=False):
         if self.pin:
             choices = [self.pin]
-        elif purpose in {"reply", "repair"} and not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches and not self.rejected_missing_cost:
-            choices = [self.SPECIALIST, self.LIGHT, self.FALLBACK]
+        elif purpose in {"reply", "repair"}:
+            # Haiku first; the specialist only after the light model fails.
+            choices = [self.LIGHT, self.SPECIALIST, self.FALLBACK]
         else:
             choices = [self.LIGHT, self.FALLBACK]
-        return [model for model in choices if model not in self.quarantined and (model != self.SPECIALIST or not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches and not self.rejected_missing_cost)]
+        return [model for model in choices if model not in self.quarantined and (model != self.SPECIALIST or self.specialist_open(finishing))]
 
     def request(self, model, payload):
         if model not in self.OPENROUTER_CONTROLS:
@@ -285,23 +303,40 @@ class InferenceModelPolicy:
         if not models:
             emit("inference_blocked", reason="no_approved_model_route", task=task)
             return None
-        for attempt in range(min(2, len(models) if not self.pin else 2)):
-            model = models[min(attempt, len(models)-1)]
+        # Route: the first model, then the next one in the chain after a
+        # transport or provider failure. An unparseable answer first gets one
+        # same-model repair; when that repair fails too, the cross-model
+        # fallback is still owed, so the repair extends the bound by one.
+        route, retry, attempt, bound = models*2 if self.pin else list(models), None, -1, 2
+        while attempt+1 < bound:
+            if retry is not None:
+                # One same-model repair of an unparseable answer: the exact
+                # parse failure and the previous output go back to that model.
+                model, attempt_payload, retry = retry[0], retry[1], None
+            elif route:
+                model, attempt_payload = route.pop(0), payload
+            else:
+                break
+            if model == self.SPECIALIST and (not self.specialist_open() or deadline-time.monotonic() <= 60):
+                # No longer admissible (an unbilled receipt, two specialist
+                # calls or the episode guard): the next model takes its turn.
+                continue
+            attempt += 1
             if model in self.quarantined or (model, shape) in self.incompatible:
                 continue
             if self.calls >= 80 or deadline-time.monotonic() <= 8:
                 break
-            request = self.request(model, payload)
+            request = self.request(model, attempt_payload)
             estimated_tokens = len(encoded(request["messages"]).encode())+64
             output_reserve = request.get("max_tokens", output_tokens)
             context_fits = estimated_tokens+output_reserve+64000 <= self.MODEL_CONTEXT[model]
             emit("context_budget", model=model, estimated_input_token_upper_bound=estimated_tokens, requested_output_token_reserve=output_reserve, margin_tokens=64000, model_context_tokens=self.MODEL_CONTEXT[model], allowed=context_fits)
             if not context_fits:
                 continue
-            if model == self.SPECIALIST and (self.specialist_attempts >= 2 or self.success_without_cost or self.indeterminate_dispatches or self.rejected_missing_cost or deadline-time.monotonic() <= 60):
-                break
             self.calls += 1
             self.specialist_attempts += int(model == self.SPECIALIST)
+            charged = self.CALL_PRICE.get(model, self.CALL_PRICE[self.SPECIALIST])
+            self.estimated_spend += charged
             proxy.timeout = min(40, max(.1, deadline-time.monotonic()-8))
             response = error = status = None
             usage = {}
@@ -338,9 +373,18 @@ class InferenceModelPolicy:
                     self.reported_cost += cost
                 failed = error is not None or envelope_error is not None or status is not None and status >= 400
                 if failed:
-                    if cost is None or cost < 0:
+                    billed = cost is not None and cost >= 0
+                    if not billed:
                         self.rejected_missing_cost += 1
-                    outcome = "explicit_rejection" if status is not None and 400 <= status < 500 else "dispatch_uncertain"
+                    # A failure whose receipt states its bill is a settled
+                    # rejection whatever its status class: its spend is known,
+                    # so it neither counts as an uncertain dispatch nor closes
+                    # the bounded specialist fallback.
+                    outcome = "explicit_rejection" if billed or status is not None and 400 <= status < 500 else "dispatch_uncertain"
+                    if billed:
+                        # The guard counts a rejection's stated bill, not the
+                        # measured price of a call that produced nothing.
+                        self.estimated_spend += cost-charged
                     if outcome == "dispatch_uncertain":
                         self.indeterminate_dispatches += 1
                     if status in {400, 402, 403, 404, 422}:
@@ -368,8 +412,15 @@ class InferenceModelPolicy:
                     continue
                 if not isinstance(content, str):
                     continue
-                value = json.loads(content)
-                if not isinstance(value, dict):
+                try:
+                    value = json.loads(content)
+                    parse_error = None if isinstance(value, dict) else "the answer is not a JSON object"
+                except ValueError as invalid:
+                    parse_error = "the answer is not exactly one JSON object ("+str(invalid)[:160]+")"
+                if parse_error is not None:
+                    outcome = "invalid_json"
+                    if attempt == 0:
+                        retry, bound = (model, {**payload, "messages": list(payload["messages"])+[{"role": "assistant", "content": content[:6000]}, {"role": "user", "content": "Repair: "+parse_error+". Return exactly one JSON object for the same task and nothing else: no prose, no code fence, no second object."}]}), bound+int(not self.pin)
                     continue
                 outcome = "success"
                 emit("compiled", task=task, content_hash=fingerprint(value))
@@ -477,6 +528,8 @@ class VerificationFSM:
         self.listings = {}
         self.discovered = {}
         self.summaries = {}
+        # Listed summary prices, an opening-order tie-break only (D.4).
+        self.summary_prices = {}
         self.searched = set()
         self.inspected = set()
         self.coverage = {}
@@ -492,6 +545,9 @@ class VerificationFSM:
         self.pending = {}
         self.meaning_questions = {}
         self.recovery_attempts = Counter()
+        # D.1: the request revision at which the forced proven-to-commit
+        # transition was taken (at most once per revision).
+        self.boundary_commit = None
         self.procedure_done = {}
         self.quotes = {}
         self.cost_pending = set()
@@ -521,6 +577,12 @@ class VerificationFSM:
         self.reinterpret = set()
         self.semantic_witness_cache = set()
         self.search_refinements = 0
+        # A.4: every dispatched search page (words, scope, listed ids, declared
+        # total) and the code ladder's per-revision state.
+        self.query_ledger = []
+        self.ladder = {}
+        # D.5: set after an objection to the number of questions.
+        self.single_questions = False
         self.reacquisitions = 0
         self.purchase_uncertain = False
         self.event_history = set()
@@ -714,8 +776,40 @@ class VerificationFSM:
         if not isinstance(items, list) or not items:
             return False
         seen_conditions = set()
-        for item in items:
+        for item_index, item in enumerate(items):
+            if isinstance(item, dict) and isinstance(item.get("quantity"), dict):
+                # A {value, unit} quantity is a count only in count units.
+                amount, unit = item["quantity"].get("value"), str(item["quantity"].get("unit", "")).strip().casefold()
+                if type(amount) is not int or unit not in {"", "unit", "units", "item", "items", "piece", "pieces", "pc", "pcs", "each", "count"}:
+                    self.compile_error = {"reason": "quantity_not_a_count", "path": f"items[{item_index}].quantity", "value": copy.deepcopy(item["quantity"])}
+                    return False
+                item = {**item, "quantity": amount}
+                items[item_index] = item
+            if isinstance(item, dict) and type(item.get("quantity", 1)) is int and item.get("quantity", 1) > 1 and not self.stated_quantity(item["quantity"]):
+                self.compile_error = {"reason": "quantity_not_stated_in_source", "path": f"items[{item_index}].quantity", "value": item["quantity"],
+                                      "instruction": "A quantity above one must be stated in the request; otherwise the quantity is 1."}
+                return False
+            negated = set()
+            def negations(node, odd=False):
+                # An atom under an odd number of NOTs states the opposite polarity.
+                if isinstance(node, dict):
+                    if "atom" in node and odd:
+                        negated.add(node["atom"])
+                    if "not" in node:
+                        negations(node["not"], not odd)
+                    for child in node.get("all", []) + node.get("any", []) if isinstance(node.get("all", []), list) and isinstance(node.get("any", []), list) else []:
+                        negations(child, odd)
+            negations(item.get("requirement") if isinstance(item, dict) else None)
+            for condition_index, condition in enumerate(item.get("constraints", []) if isinstance(item, dict) and isinstance(item.get("constraints"), list) else []):
+                failure = self.condition_source_failure(condition, negated=condition.get("id") in negated) if isinstance(condition, dict) else None
+                if failure:
+                    self.compile_error = {"reason": failure, "path": f"items[{item_index}].constraints[{condition_index}]", "value": {key: condition.get(key) for key in ("field", "op", "value", "unit")},
+                                          "span": condition.get("quote"), "instruction": "Each hard requirement compares a literal that occurs in its source quote, with the quote's polarity and unit."}
+                    return False
+        for item_index, item in enumerate(items):
             if not isinstance(item, dict) or not str(item.get("id", "")) or not isinstance(item.get("kind"), str) or not item["kind"] or re.search(re.escape(item["kind"]), self.query, re.I) is None or item.get("quote", "") not in self.query or not item.get("quote") or type(item.get("quantity")) is not int or item["quantity"] <= 0:
+                self.compile_error = {"reason": "item_not_a_source_literal", "path": f"items[{item_index}]", "value": {key: item.get(key) for key in ("id", "kind", "quote", "quantity")} if isinstance(item, dict) else item,
+                                      "instruction": "kind and quote are verbatim request phrases and quantity is a positive integer."}
                 return False
             identifier = str(item["id"])
             if identifier in self.items:
@@ -724,14 +818,35 @@ class VerificationFSM:
                 return False
             item = copy.deepcopy(item)
             item["id"] = identifier
-            for condition in item.get("constraints", []):
+            for condition_index, condition in enumerate(item.get("constraints", [])):
                 if not isinstance(condition, dict) or condition.get("id") in seen_conditions or not isinstance(condition.get("field"), str) or not condition["field"] or condition.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} or not condition.get("quote") or condition["quote"] not in self.query:
+                    self.compile_error = {"reason": "condition_shape_or_quote_invalid", "path": f"items[{item_index}].constraints[{condition_index}]", "value": copy.deepcopy(condition),
+                                          "instruction": "Each condition has a unique id, a field, an operator among eq|ne|lt|le|gt|ge|one_of and a verbatim request quote."}
                     return False
                 condition["item"] = identifier
                 seen_conditions.add(condition.get("id"))
             self.items[identifier] = item
-        for tool in raw.get("tools", []):
+        for tool_index, tool in enumerate(raw.get("tools", [])):
             if not isinstance(tool, dict) or tool.get("name") not in self.schemas or tool.get("role") not in {"search", "detail", "quote", "message", "cart_add", "cart_remove", "cart_view", "buy", "decline", "procedure"}:
+                self.compile_error = {"reason": "tool_not_in_supplied_schemas", "path": f"tools[{tool_index}]", "value": {key: tool.get(key) for key in ("name", "role")} if isinstance(tool, dict) else tool,
+                                      "instruction": "Bind only tools named in the supplied schemas, with one listed role."}
+                return False
+            # Shape only: an empty [] or null slot is an unbound slot, and a
+            # fixed placeholder argument ("<query>", "<reason shown to
+            # customer>") is no argument at all; neither is ever sent.
+            if isinstance(tool.get("paths"), dict):
+                tool = {**tool, "paths": {key: path for key, path in tool["paths"].items() if path not in ([], None)}}
+            for slot in ("args", "selectors"):
+                if isinstance(tool.get(slot), dict) and any(self.placeholder_value(value) for value in tool[slot].values()):
+                    tool = {**tool, slot: {key: value for key, value in tool[slot].items() if not self.placeholder_value(value)}}
+            # The purchase role needs the tool's own affirmative purchase
+            # effect; a decline role must not be a purchase.
+            terminal_roles = {row.get("role") for row in raw.get("tools", []) if isinstance(row, dict) and row.get("name") == tool["name"]} & {"buy", "decline"}
+            # A tool bound to both terminal roles selects its mode by argument;
+            # only a one-mode terminal tool can contradict its own effect.
+            if tool["role"] in {"buy", "decline"} and len(terminal_roles) == 1 and self.purchase_polarity(tool["name"]) == ("no_purchase" if tool["role"] == "buy" else "purchase"):
+                self.compile_error = {"reason": "terminal_role_contradicts_tool_effect", "tool": tool["name"], "role": tool["role"],
+                                      "instruction": "Assign buy only to the tool whose own description performs the purchase, and decline only to a tool that ends without purchasing."}
                 return False
             paths = tool.get("paths", {})
             if isinstance(tool.get("args", {}), dict) and isinstance(tool.get("selectors", {}), dict):
@@ -792,6 +907,15 @@ class VerificationFSM:
         if rules.get("budget") is not None and number(rules["budget"]) is None or "budget_strict" in rules and type(rules["budget_strict"]) is not bool:
             return False
         self.rules = copy.deepcopy(rules)
+        if str(rules.get("money_unit", "")).strip() and not re.search(r"(?<![\w])"+re.escape(str(rules["money_unit"]).strip())+r"(?![\w])", self.query):
+            # A spelling of the source's own literal unit ("US_cents", "US
+            # cent" for "US cents") folds onto that literal; a different unit,
+            # scale or currency stays unowned.
+            spelled = self.unit_spelling(rules["money_unit"])
+            folded = sorted({unit for unit, _ in self.source_money_literals(raw) if self.unit_spelling(unit) == spelled})
+            if len(folded) == 1:
+                self.rules["money_unit"] = folded[0]
+                self.emit("money_unit_repaired", source="spelling_fold")
         if not str(rules.get("money_unit", "")).strip():
             # An empty or omitted unit cannot make a literal source cap
             # unit-free. The exact source literal is repaired only when a tool
@@ -849,22 +973,44 @@ class VerificationFSM:
             declared = raw["money_debts"]
             if len(declared) != len(self.money_debts) or any(not isinstance(row, dict) or row.get("quote") != debt["quote"] or number(row.get("amount")) != debt["amount"] or row.get("unit") != debt["unit"] for row, debt in zip(declared, self.money_debts)):
                 return False
+        for duty_index, duty in enumerate(raw.get("procedures", []) if isinstance(raw.get("procedures"), list) else []):
+            if isinstance(duty, dict) and isinstance(duty.get("args"), dict) and any(self.placeholder_value(value) for value in duty["args"].values()):
+                self.compile_error = {"reason": "placeholder_procedure_text", "path": f"procedures[{duty_index}].args", "value": copy.deepcopy(duty["args"]),
+                                      "instruction": "A procedure message carries the request's own fixed text, never a template slot."}
+                return False
+        missing_duty = self.unrepresented_duty(raw.get("procedures") if isinstance(raw.get("procedures"), list) else [])
+        if missing_duty:
+            self.compile_error = {"reason": "source_duty_not_represented", "path": "procedures", "span": missing_duty[1], "value": missing_duty[0],
+                                  "instruction": "The request states this duty; represent it as a procedure with its verbatim quote."}
+            return False
         for duty in raw.get("procedures", []):
             if not isinstance(duty, dict) or duty.get("tool") not in self.schemas or not duty.get("quote") or duty["quote"] not in self.query or duty.get("when") not in {"before_search", "before_detail", "before_buy", "before_decline"} or not valid(duty.get("args"), self.schemas[duty["tool"]].get("parameters", {})):
                 return False
         self.contract = copy.deepcopy(raw)
+        searches = []
+        for search in self.contract.get("searches", []) if isinstance(self.contract.get("searches"), list) else []:
+            if not isinstance(search, dict) or not isinstance(search.get("args"), dict):
+                continue
+            args = {key: value for key, value in search["args"].items() if not self.placeholder_value(value)}
+            tool = next((row for row in self.tools.get("search", []) if row["name"] == search.get("tool")), None)
+            query = at(args, tool.get("paths", {}).get("query")) if tool and tool.get("paths", {}).get("query") else None
+            # A placeholder query is never a search; cursors come only from
+            # observations, so a fixed cursor argument is dropped.
+            if tool and tool.get("paths", {}).get("cursor"):
+                args.pop(tool["paths"]["cursor"][0], None)
+            if tool and tool.get("paths", {}).get("query") and not isinstance(query, str):
+                continue
+            searches.append({**search, "args": args})
+        self.contract["searches"] = searches
         decline_scope = raw.get("decline_scope")
+        if decline_scope is not None and not self.scoped_decline_valid(decline_scope):
+            # decline_scope is optional: an invalid one grants no scoped
+            # decline and does not reject the rest of the contract.
+            self.contract.pop("decline_scope", None)
+            self.emit("decline_scope_dropped")
+            decline_scope = None
         if decline_scope is not None:
-            if not isinstance(decline_scope, dict) or len(self.items) != 1:
-                return False
-            quote, queries = decline_scope.get("quote"), decline_scope.get("queries")
-            if not isinstance(quote, str) or quote not in self.query or decline_scope.get("stop") != "all_listed_queries_and_candidates_checked" or not isinstance(queries, list) or not 1 <= len(queries) <= 4 or not re.search(r"\b(?:after|once|following|limited)\b", quote, re.I) or not re.search(r"\b(?:queries|searches|search)\b", quote, re.I) or not re.search(r"\bdecline\b", quote, re.I) or re.search(r"\b(?:do not|don't|never|must not|not allowed)\b", quote, re.I):
-                return False
-            for search in queries:
-                tool = next((row for row in self.tools.get("search", []) if row["name"] == search.get("tool")), None) if isinstance(search, dict) else None
-                query = at(search.get("args"), tool.get("paths", {}).get("query")) if tool else None
-                if not tool or str(search.get("item")) not in self.items or not isinstance(query, str) or not query or query not in quote or not valid(search.get("args"), self.schemas[tool["name"]].get("parameters", {})):
-                    return False
+            for search in decline_scope["queries"]:
                 if search not in self.contract.setdefault("searches", []):
                     self.contract["searches"].append(copy.deepcopy(search))
         duty_table = {row.get("id"): row for row in self.contract.get("procedures", [])}
@@ -891,10 +1037,28 @@ class VerificationFSM:
             if isinstance(observed, str) and claim.get("id") and claim.get("quote") and claim["quote"] in observed and str(claim.get("item", "")) in self.items and isinstance(condition, dict) and condition.get("field") and condition.get("op", "eq") in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"}:
                 self.opening_claims[str(claim["id"])] = copy.deepcopy(claim)
         self.adopt_numeric_evidence(self.policy.get("opening"), raw.get("conversions", []), raw.get("number_formats", []), source="opening")
+        superlative = self.source_superlative()
+        objective = self.contract.get("objective")
+        if superlative:
+            canonical = self.canonical_minimum(objective)
+            if canonical is not None:
+                objective = {"mode": "lexicographic", "scope": "item", "criteria": [{"field": "@price", "direction": "min"}], "global": True, "quote": canonical or superlative}
+                self.contract["objective"] = objective
+            minimum = isinstance(objective, dict) and objective.get("mode") in {"lexicographic", "unit_price", "payable_total"} and isinstance(objective.get("criteria", [{}]), list) and all(isinstance(row, dict) and row.get("direction", "min") == "min" for row in objective.get("criteria", [{}]) if row.get("field") in {"@price", "price", "payable", "total"}) and (objective.get("mode") != "lexicographic" or any(isinstance(row, dict) and row.get("field") in {"@price", "price"} and row.get("direction", "min") == "min" for row in objective.get("criteria", [])))
+            if not minimum:
+                # A cheapest/superlative sentence is a source obligation: an
+                # omitted, none, unknown or maximising objective is a debt.
+                self.compile_error = {"reason": "source_objective_not_represented", "path": "objective", "value": copy.deepcopy(objective), "span": superlative,
+                                      "instruction": "The request asks for the cheapest; represent it as objective {mode:lexicographic, criteria:[{field:@price, direction:min}], quote}."}
+                return False
         self.contract.setdefault("objective", {"mode": "none"})
         objective = self.contract["objective"]
-        if objective.get("mode", "none") not in {"none", "lexicographic", "unit_price", "payable_total", "pareto"}:
+        if not isinstance(objective, dict) or objective.get("mode", "none") not in {"none", "lexicographic", "unit_price", "payable_total", "pareto"}:
             return False
+        for row in objective.get("criteria", []) if isinstance(objective.get("criteria"), list) else []:
+            # A rank naming only its own field ("order": ["price"]) is no rank.
+            if isinstance(row, dict) and isinstance(row.get("order"), list) and row["order"] and all(isinstance(entry, str) and entry.lstrip("@").casefold() == str(row.get("field", "")).lstrip("@").casefold() for entry in row["order"]):
+                row.pop("order")
         if objective.get("mode", "none") != "none" and (not objective.get("quote") or objective["quote"] not in self.query):
             return False
         if objective.get("mode", "none") != "none" and objective.get("global", True) is False and not self.local_result_scope(objective["quote"]):
@@ -1576,6 +1740,8 @@ class VerificationFSM:
         self.discovered.setdefault(identifier, set()).add(self.step)
         if role == "search":
             self.summaries[identifier] = copy.deepcopy(raw)
+            listed = at(raw, bindings.get("price_path", ["price"]), None)
+            self.summary_prices[identifier] = number(listed) if isinstance(listed, (int, float, str)) and not isinstance(listed, bool) else None
             if self.tool("detail") or any(at(raw, bindings.get(key, default), MISSING) is MISSING for key, default in (("price_path", ["price"]), ("stock_path", ["in_stock"]), ("title_path", ["title"]))):
                 return
         attributes = at(raw, bindings.get("attributes_path", ["attributes"]), {})
@@ -1643,6 +1809,9 @@ class VerificationFSM:
         categories = self.profile.get("categories", {})
         requested = {c["field"] for item in self.items.values() for c in item.get("constraints", [])}
         mixed = self.profile.get("label") == "mixed"
+        goal = self.contract.get("objective", {})
+        criteria = goal.get("criteria", []) if isinstance(goal.get("criteria"), list) else []
+        cheapest = goal.get("mode") in {"payable_total", "unit_price"} or goal.get("mode") == "lexicographic" and bool(criteria) and isinstance(criteria[0], dict) and criteria[0].get("field") in {"@price", "price"} and criteria[0].get("direction", "min") == "min"
         def score(identifier):
             summary = self.summaries.get(identifier, {})
             category = summary.get("category", "")
@@ -1652,7 +1821,11 @@ class VerificationFSM:
                 structure = -categories.get(category, 0)
             else:
                 structure = int(bool(category) and category in categories)
-            return structure, len(requested & fields)
+            # Under a price-minimising objective an ascending listed price
+            # breaks remaining ties (D.4); an unlisted price sorts last. It
+            # never ranks a most/least measure or a goal without a price order.
+            price = self.summary_prices.get(identifier) if cheapest else None
+            return structure, len(requested & fields), -price if price is not None else -math.inf
         return sorted(identifiers, key=score, reverse=True)
 
     def condition_order(self, item, listing=None):
@@ -2508,6 +2681,11 @@ class VerificationFSM:
                     # Natural-language inequality needs a meaning witness too;
                     # different spellings can denote a shade, alias or subtype.
                     same = resolution
+                    if same is None and op in {"eq", "one_of"} and not isinstance(reference, dict) and self.boundary_commit == self.request_revision and self.word_containment(actual, value):
+                        # D.3, at the finishing transition only: the observed
+                        # value contains every word of the stated value with
+                        # no privative marker attached to them.
+                        same = True
                 result = None if same is None else not same if op == "ne" else same
             results.append(result)
         result = True if op == "one_of" and True in results else None if op == "one_of" and None in results else False if op == "one_of" else results[0]
@@ -2788,6 +2966,368 @@ class VerificationFSM:
         facts = [(key, fingerprint((row.attributes, row.price, row.currency, row.stock, row.seller, row.charges))) for key,row in sorted(self.listings.items()) if any(key == (identifier, sku) for identifier,sku,_ in scope)]
         return fingerprint((scope, self.items, self.rules, self.contract.get("objective"), facts))
 
+    @staticmethod
+    def repair_drift(previous, repaired, cited):
+        """Leaf paths a repair changed outside the cited obligations (and the clause ledger)."""
+        if not isinstance(previous, dict) or not isinstance(repaired, dict) or not cited:
+            return []
+        allowed = {"clauses", "complete", "coverage_complete", "partial_reason", "money_debts"}
+        for row in cited:
+            path = row.get("path") or row.get("field")
+            if not isinstance(path, str) or not path:
+                if row.get("tool"):
+                    allowed.add("tools")
+                elif row.get("money_debts") or row.get("reason") in {"unowned_financial_unit"}:
+                    allowed.add("rules")
+                elif row.get("reason") in {"unbound_clause", "directive_clause_labelled_context", "uncovered_request_text"}:
+                    continue
+                else:
+                    return []
+            else:
+                allowed.add(path)
+        def leaves(value, prefix, out):
+            if isinstance(value, dict) and value:
+                for key, child in value.items():
+                    leaves(child, f"{prefix}.{key}" if prefix else str(key), out)
+            elif isinstance(value, list) and value:
+                for index, child in enumerate(value):
+                    leaves(child, f"{prefix}[{index}]", out)
+            else:
+                out[prefix] = json.dumps(value, sort_keys=True, default=str)
+            return out
+        before, after = leaves(previous, "", {}), leaves(repaired, "", {})
+        changed = sorted(path for path in set(before) | set(after) if before.get(path) != after.get(path))
+        def owned(path):
+            return any(path == prefix or path.startswith(prefix+".") or path.startswith(prefix+"[") for prefix in allowed)
+        return [path for path in changed if not owned(path)]
+
+    @staticmethod
+    def word_containment(observed, required):
+        """Every word of a number-free required value occurs in the observed value, none privatively negated."""
+        if re.search(r"\d", required) or re.search(r"\d", observed):
+            return False
+        def tokens(text):
+            return [(match.group(0), match.start(), match.end()) for match in re.finditer(r"[^\W\d_]+", text.casefold().replace("\u2019", "'"))]
+        def stem(word):
+            return word[:-2] if len(word) > 4 and word.endswith("es") else word[:-1] if len(word) > 3 and word.endswith("s") else word
+        wanted, seen = tokens(required), tokens(observed)
+        if not wanted:
+            return False
+        required_words = {stem(word) for word, _, _ in wanted}
+        before = {"not", "no", "non", "without", "faux", "anti", "never", "imitation", "fake"}
+        after = {"free", "less"}
+        positions = {}
+        for index, (word, _, _) in enumerate(seen):
+            positions.setdefault(stem(word), []).append(index)
+        for word in required_words:
+            if word not in positions:
+                return False
+            for index in positions[word]:
+                previous = {stem(seen[j][0]) for j in range(max(0, index-2), index)}
+                following = stem(seen[index+1][0]) if index+1 < len(seen) else ""
+                if (previous & before) - required_words or following in after - required_words:
+                    return False
+        return True
+
+    def query_literal(self, query):
+        """A search query is one contiguous request literal (the kind or a stated value)."""
+        if not isinstance(query, str):
+            return False
+        def fold(text):
+            return re.sub(r"\s+", " ", text.replace("\u2019", "'").casefold()).strip()
+        text = fold(query)
+        if not text or text not in fold(self.query):
+            return False
+        words = text.split(" ")
+        if any(re.fullmatch(r"or|and|not|nor|[-+|&/]+|[-+]\S+", word) for word in words):
+            return False
+        if not re.search(r"[^\W\d_]", text):
+            return False
+        # A placeholder kind stands in for the actual kind; it is a request
+        # literal only when the request itself asks for a generic item.
+        if re.fullmatch(r"(?:the\s+|a\s+|an\s+)?(?:product|item|thing|good|listing|stuff|merchandise)s?", text):
+            return any(item.get("generic") is True and fold(str(item.get("kind", ""))) == text for item in self.items.values())
+        # An excluded value (an ne operand or an atom under NOT) never enters
+        # a query, even as part of a contiguous request phrase.
+        excluded, positive = set(), set()
+        for item in self.items.values():
+            positive.update(word for literals in self.literal_alternatives(item, excluded) for _, value in literals for word in self.search_words(value))
+        return not (excluded-positive) & set(self.search_words(text))
+
+    @staticmethod
+    def search_words(text):
+        """Folded word tokens of a query or a request span ("5V", "wi-fi")."""
+        return re.findall(r"[^\W_]+(?:['.\-][^\W_]+)*", str(text).replace("\u2019", "'").casefold())
+
+    def literal_alternatives(self, item, excluded=None):
+        """The positive decisive literals of each OR alternative (at most four).
+
+        A literal is a hard eq or one_of value with a letter whose words are
+        request words; each one_of member and each disjunct of the requirement
+        formula is its own alternative. Atoms under an odd number of NOTs and
+        ne operands are exclusions: their words go to ``excluded``, never to a
+        query.
+        """
+        conditions = {c.get("id"): c for c in item.get("constraints", []) if isinstance(c, dict)}
+        request = set(self.search_words(self.query))
+        negated = set()
+        def disjuncts(node, odd=False):
+            if not isinstance(node, dict):
+                return [frozenset()]
+            if "atom" in node:
+                if odd:
+                    negated.add(node["atom"])
+                return [frozenset() if odd else frozenset([node["atom"]])]
+            if "not" in node:
+                return disjuncts(node["not"], not odd)
+            parts = [disjuncts(child, odd) for child in node.get("all", node.get("any", [])) if isinstance(child, dict)]
+            if ("all" in node) != odd:
+                joined = [frozenset()]
+                for options in parts:
+                    joined = [left | right for left in joined for right in options][:4]
+                return joined
+            return [option for options in parts for option in options][:4]
+        free = frozenset(key for key in conditions if key not in item.get("formula_atoms", set()))
+        options = [option | free for option in disjuncts(item.get("requirement"))] if item.get("requirement") else [free]
+        kind = set(self.search_words(item.get("kind", "")))
+        if excluded is not None:
+            for key, condition in conditions.items():
+                if key in negated or condition.get("op") == "ne":
+                    excluded.update(word for word in self.search_words(encoded(condition.get("value")) if not isinstance(condition.get("value"), str) else condition["value"]) if word not in kind)
+        result = []
+        for option in options:
+            sets = [()]
+            for key in sorted(option, key=str):
+                condition = conditions.get(key)
+                if not condition or condition.get("hard", True) is False or condition.get("op") not in {"eq", "one_of"}:
+                    continue
+                values = condition.get("value") if condition["op"] == "one_of" and isinstance(condition.get("value"), list) else [condition.get("value")]
+                values = [value for value in values if isinstance(value, str) and re.search(r"[^\W\d_]", value) and set(self.search_words(value)) <= request and not set(self.search_words(value)) <= kind]
+                if values:
+                    sets = [prior+((condition, value),) for prior in sets for value in values][:4]
+            result += [literals for literals in sets if literals]
+        return result[:4]
+
+    def literal_rarity(self, item, literals):
+        """Rarest first: the share of opened member listings showing the literal.
+
+        A literal whose field no opened listing shows counts as even odds; ties
+        follow the condition the state machine verifies first.
+        """
+        order = {condition["id"]: index for index, condition in enumerate(self.condition_order(item))}
+        opened = [listing for listing in self.listings.values() if listing.opened and self.membership(item, listing) != "fail"]
+        def rank(pair):
+            seen = [self.field(listing, pair[0].get("field"))[0] for listing in opened]
+            shown = [set(self.search_words(pair[1])) <= set(self.search_words(value if isinstance(value, str) else encoded(value))) for value in seen if value is not MISSING and value is not None]
+            return (sum(shown)/len(shown) if shown else .5, order.get(pair[0]["id"], len(order)))
+        return sorted(literals, key=rank)
+
+    def matching_mode(self, tool):
+        """Declared, else observed, word matching of one search tool.
+
+        Declared: the description says all (every) words, or any word, are
+        matched. Observed: a first-page query pair with the same other
+        arguments, one query's words a strict subset of the other's; fewer
+        results for the longer query means every word is required, more means
+        any word. Equal counts and conflicting pairs leave it unknown.
+        """
+        description = str(self.schemas[tool["name"]].get("description", ""))
+        declared = {mode for mode, form in (("all", r"(?:all|every|each)\s+(?:of\s+)?(?:the\s+|its\s+)?(?:\w+\s+)?(?:words|terms|keywords)"), ("any", r"(?:any|either|at\s+least\s+one)\s+(?:of\s+)?(?:the\s+|its\s+)?(?:\w+\s+)?(?:words?|terms?|keywords?)")) if re.search(r"\b"+form+r"\b", description, re.I)}
+        if self.all_terms_argument(tool):
+            declared.discard("any")
+            declared.add("all")
+        if len(declared) == 1:
+            return declared.pop()
+        firsts = [row for row in self.query_ledger if row["tool"] == tool["name"] and row["first"]]
+        votes = set()
+        for wide, narrow in itertools.permutations(firsts, 2):
+            if wide["scope"] != narrow["scope"] or not wide["words"] < narrow["words"]:
+                continue
+            counted = None not in (wide["total"], narrow["total"])
+            change = (narrow["total"]-wide["total"]) if counted else len(narrow["ids"])-len(wide["ids"])
+            if change:
+                votes.add("any" if change > 0 else "all")
+        return votes.pop() if len(votes) == 1 else "unknown"
+
+    def all_terms_argument(self, tool):
+        """An optional boolean argument the schema declares as requiring every word."""
+        parameters = self.schemas[tool["name"]].get("parameters", {})
+        for name, schema in parameters.get("properties", {}).items() if isinstance(parameters.get("properties"), dict) else []:
+            text = name.replace("_", " ")+" "+str(schema.get("description", "") if isinstance(schema, dict) else "")
+            if isinstance(schema, dict) and schema.get("type") == "boolean" and name not in parameters.get("required", []) and re.search(r"\b(?:all|every|each)\s+(?:of\s+)?(?:the\s+)?(?:words?|terms?|keywords?)\b", text, re.I):
+                return name
+        return None
+
+    def note_query(self, tool, args, observation, first):
+        """Record one dispatched search page for the ladder and mode evidence.
+
+        The total is the response field the declaration names as the total
+        match count ("count_count is the total number of matching listings").
+        """
+        path = tool.get("paths", {}).get("query")
+        text = at(args, path) if path else None
+        if not isinstance(text, str) or not isinstance(observation, dict) or observation.get("error") is not None:
+            return
+        description = str(self.schemas[tool["name"]].get("description", ""))
+        continuation = self.declared_continuation(tool, observation)
+        paging = {continuation["argument"]} if continuation else set()
+        paging |= {tool["paths"]["cursor"][0]} if tool.get("paths", {}).get("cursor") else set()
+        totals = [observation[name] for name in re.findall(r"\b([A-Za-z_]\w*)\s+(?:is|gives|holds|reports)\s+the\s+(?:total|exact|full)\s+(?:number|count)\s+of\s+(?:all\s+)?(?:matching\s+|matched\s+)?(?:listings|products|items|results|matches|hits)\b", description) if type(observation.get(name)) is int and observation[name] >= 0]
+        self.query_ledger.append({"tool": tool["name"], "text": text, "words": frozenset(self.search_words(text)), "first": first, "total": totals[0] if totals else None,
+                                  "scope": fingerprint((tool["name"], {key: value for key, value in args.items() if key not in paging and [key] != path})),
+                                  "ids": {identifier for identifier, steps in self.discovered.items() if self.step in steps}})
+
+    def query_result(self, name, words):
+        """Every page read so far of one query: listed ids, declared total, first-page size."""
+        rows = [row for row in self.query_ledger if row["tool"] == name and row["words"] == words]
+        if not rows:
+            return None
+        ids = set().union(*(row["ids"] for row in rows))
+        total = next((row["total"] for row in rows if row["total"] is not None), None)
+        return {"ids": ids, "total": total, "page": max(1, len(next((row for row in rows if row["first"]), rows[0])["ids"])), "text": rows[0]["text"]}
+
+    def climb_ladder(self, paged=False):
+        """A.4 code ladder anchored on the rarest decisive literal.
+
+        From the kind query (with ``paged``, from the query about to be paged
+        whose declared total the remaining steps cannot read to its end) add
+        the rarest positive literal of each OR alternative; while a non-empty
+        rung still cannot be read to its end, add the next one. An empty rung,
+        or one that returns exactly its base, steps back, and that literal is
+        never added again. Where the search is shown to match any word, a
+        rung is the literal alone and the item kind is checked on the rows.
+        Mode evidence orders queries only: a narrower query never proves
+        coverage, a cheapest or absence. At most two rungs per revision, never
+        within the finishing reserve.
+        """
+        state = self.ladder
+        if state.get("revision") != self.request_revision:
+            state.clear()
+            state.update(revision=self.request_revision, spent=0, dead=set())
+        steps = self.reserve()[0]
+        if state["spent"] >= 2 or self.remaining() <= steps+1 or not self.duty("before_search"):
+            return False
+        for tool in self.tools.get("search", []):
+            path = tool.get("paths", {}).get("query")
+            mode = self.matching_mode(tool) if path else "unknown"
+            if not path or paged and mode == "any":
+                continue
+            if paged:
+                pending = at(self.acquisition[0]["args"], path) if self.acquisition and self.acquisition[0]["tool"]["name"] == tool["name"] else None
+                base = self.query_result(tool["name"], frozenset(self.search_words(pending))) if isinstance(pending, str) else None
+                # Each further row costs its share of a page and one detail
+                # read before it is verified: that is this machine's reach.
+                spare = max(0, self.remaining()-steps-1)
+                reach = len(base["ids"])+(spare*base["page"]//(base["page"]+1) if self.tool("detail") else spare*base["page"]) if base else 0
+                if not base or base["total"] is None or base["total"] <= reach:
+                    continue
+            for item in self.items.values():
+                if self.coverage_complete(item["id"]):
+                    continue
+                if not paged:
+                    base = next((self.query_result(tool["name"], frozenset(self.search_words(item.get(key, "")))) for key in ("kind", "quote") if self.query_result(tool["name"], frozenset(self.search_words(item.get(key, ""))))), None)
+                elif base and not any(set(self.search_words(item.get(key, ""))) <= set(self.search_words(base["text"])) for key in ("kind", "quote")):
+                    # A paged query narrows only for the item it searches.
+                    continue
+                if not base or not base["ids"] and base["total"] in (None, 0) and mode != "any":
+                    continue
+                for literals in self.literal_alternatives(item):
+                    current, record = frozenset(self.search_words(base["text"])), base
+                    for condition, value in self.literal_rarity(item, literals):
+                        words = set(self.search_words(value))
+                        if (item["id"], value.casefold()) in state["dead"] or words <= current:
+                            continue
+                        if mode != "any" and record["total"] is not None and len(record["ids"]) >= record["total"]:
+                            break
+                        spelled = re.search(r"(?<![^\W_])"+re.escape(value)+r"(?![^\W_])", self.query, re.I)
+                        text = (spelled.group(0) if spelled else value) if mode == "any" else record["text"]+" "+(spelled.group(0) if spelled else value)
+                        rung = frozenset(self.search_words(text))
+                        result = self.query_result(tool["name"], rung)
+                        if result is None:
+                            if self.dispatch_rung(tool, text, mode, paged):
+                                return True
+                            state["dead"].add((item["id"], value.casefold()))
+                            continue
+                        if not result["ids"] or result["ids"] == record["ids"] and result["total"] == record["total"]:
+                            state["dead"].add((item["id"], value.casefold()))
+                            continue
+                        if mode == "any":
+                            continue
+                        current, record = rung, result
+        return False
+
+    def dispatch_rung(self, tool, text, mode, paged):
+        """Send one ladder rung; its own next pages are read before its wider base."""
+        flag = self.all_terms_argument(tool)
+        try:
+            args = {**self.arguments(tool, query=text), **({flag: True} if flag else {})}
+        except ValueError:
+            return False
+        signature = fingerprint(("ladder", tool["name"], args))
+        if signature in self.searched or not valid(args, self.schemas[tool["name"]].get("parameters", {})):
+            return False
+        self.searched.add(signature)
+        self.ladder["spent"] += 1
+        self.emit("search_ladder", mode=mode, words=len(self.search_words(text)), trigger="paging" if paged else "exhausted")
+        observation = self.send(tool["name"], args, "search")
+        if self.done:
+            return True
+        self.observe(observation, tool, "search")
+        self.note_query(tool, args, observation, True)
+        # Discovery only: a rung's pages prove nothing.
+        self.queue_continuation(observation, tool)
+        words = frozenset(self.search_words(text))
+        self.acquisition.sort(key=lambda action: frozenset(self.search_words(at(action["args"], tool["paths"]["query"]) or "")) != words)
+        return True
+
+    def best_verified(self, lines):
+        """No opened, fully passing listing beats this one-item line on the stated objective."""
+        if len(lines) != 1 or len(self.items) != 1:
+            return False
+        item, chosen_listing, quantity = lines[0]
+        chosen = self.objective_key(lines)
+        if chosen is None or self.check(item, chosen_listing)["status"] != "pass":
+            return False
+        for listing in self.listings.values():
+            if listing.key == chosen_listing.key or not listing.opened or self.check(item, listing)["status"] != "pass":
+                continue
+            rival = self.objective_key([(item, listing, quantity)])
+            if rival is None or rival < chosen:
+                return False
+        return True
+
+    def boundary_candidate(self):
+        """D.1: at the step boundary, the best fully verified line when only optimality coverage is open."""
+        if self.boundary_commit != self.request_revision or len(self.items) != 1 or self.opening_claims or self.purchase_uncertain:
+            return None
+        for sentence in re.split(r"(?<=[.!?;])\s+", self.query):
+            # A purchase conditional on proven optimality or certainty, or a
+            # request that forbids ordering, is never finished this way.
+            if re.search(r"\b(?:only|just)\b[^.;!?]*\b(?:if|when|once)\b[^.;!?]*\b(?:sure|certain|confident|positive|proven|guarantee\w*|know)\b|\b(?:make|be)\s+(?:sure|certain)\b[^.;!?]*\b(?:cheapest|lowest|best)\b|\bmust\s+be\s+the\s+(?:cheapest|lowest)", sentence, re.I):
+                return None
+            if re.search(r"\b(?:do\s+not|don't|never)\s+(?:buy|order|purchase|check\s*out)\b|\bjust\s+(?:looking|browsing)\b", sentence, re.I):
+                return None
+        options = self.proposals()
+        if not options:
+            return None
+        _, lines = options[0]
+        if self.pending_blocks(lines) or any(self.check(item, listing)["status"] != "pass" or self.membership(item, listing) != "pass" for item, listing, _ in lines):
+            return None
+        goal = self.contract.get("objective", {})
+        if self.remaining() <= self.reserve()[0]:
+            # At the step boundary, where no optional read fits, only the
+            # optimality coverage clause is relaxed.
+            return lines if goal.get("mode", "none") == "none" or self.best_verified(lines) else None
+        # Off the step boundary the transition only admits a line that the
+        # finish-only text containment (D.3) proves and no other gate holds.
+        saved, self.boundary_commit = self.boundary_commit, None
+        try:
+            contained = any(self.check(item, listing)["status"] != "pass" for item, listing, _ in lines)
+            ready = self.optimum_ready(lines) if goal.get("mode", "none") != "none" else True
+        finally:
+            self.boundary_commit = saved
+        return lines if contained and (ready or self.best_verified(lines) and all(self.coverage_complete(item) for item in self.items)) else None
+
     def proposals(self, *, allow_member_unknown=False):
         options = []
         examined = 0
@@ -2859,6 +3399,11 @@ class VerificationFSM:
         goal = self.contract.get("objective", {})
         if goal.get("mode", "none") == "none":
             return True
+        if self.boundary_commit == self.request_revision and self.remaining() <= self.reserve()[0]:
+            # At the finishing boundary only optimality coverage (pages and
+            # unopened or unproved rivals) is relaxed: the line must be the
+            # best *verified* candidate actually opened.
+            return self.best_verified(lines)
         if goal.get("global", True) and any(not self.coverage_complete(item) for item in self.items):
             return False
         chosen = self.objective_key(lines)
@@ -3152,6 +3697,143 @@ class VerificationFSM:
         finally:
             self.rules["money_unit"] = saved
         return literals
+
+    def scoped_decline_valid(self, decline_scope):
+        """A scoped decline is granted only by its own quoted limit over listed queries."""
+        if not isinstance(decline_scope, dict) or len(self.items) != 1:
+            return False
+        quote, queries = decline_scope.get("quote"), decline_scope.get("queries")
+        if not isinstance(quote, str) or quote not in self.query or decline_scope.get("stop") != "all_listed_queries_and_candidates_checked" or not isinstance(queries, list) or not 1 <= len(queries) <= 4 or not re.search(r"\b(?:after|once|following|limited)\b", quote, re.I) or not re.search(r"\b(?:queries|searches|search)\b", quote, re.I) or not re.search(r"\bdecline\b", quote, re.I) or re.search(r"\b(?:do not|don't|never|must not|not allowed)\b", quote, re.I):
+            return False
+        for search in queries:
+            tool = next((row for row in self.tools.get("search", []) if row["name"] == search.get("tool")), None) if isinstance(search, dict) else None
+            query = at(search.get("args"), tool.get("paths", {}).get("query")) if tool else None
+            if not tool or str(search.get("item")) not in self.items or not isinstance(query, str) or not query or query not in quote or not valid(search.get("args"), self.schemas[tool["name"]].get("parameters", {})):
+                return False
+        return True
+
+    def stated_quantity(self, quantity):
+        """The request states this count (digits or a number word)."""
+        words = {2: "two|pair|couple", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 12: "twelve|dozen"}
+        return bool(re.search(r"(?<![\w.])"+str(quantity)+r"(?![\w.])", self.query) or quantity in words and re.search(r"\b(?:"+words[quantity]+r")\b", self.query, re.I))
+
+    def condition_source_failure(self, condition, negated=False):
+        """A hard requirement's literal must occur in its quote with its polarity and unit."""
+        quote, value, unit, op = str(condition.get("quote", "")), condition.get("value"), str(condition.get("unit") or "").strip(), condition.get("op", "eq")
+        if negated:
+            # The requirement formula negates this atom: its quote carries
+            # the opposite polarity.
+            op = {"eq": "ne", "ne": "eq", "one_of": "ne"}.get(op, op)
+        if condition.get("hard") is False or condition.get("reference") or not quote or quote not in self.query:
+            return None
+        values = value if isinstance(value, list) else [value]
+        located = re.search(r"(?<!\w)"+re.escape(quote)+r"(?!\w)", self.query)
+        start = located.start() if located else self.query.index(quote)
+        clause_start = max(self.query.rfind(mark, 0, start) for mark in ".;!?")+1
+        ends = [index for index in (self.query.find(mark, start+len(quote)) for mark in ".;!?") if index >= 0]
+        lead = self.query[clause_start:start].casefold().replace("\u2019", "'")
+        tail = self.query[start+len(quote):min(ends) if ends else len(self.query)].casefold().replace("\u2019", "'")
+        text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", quote.casefold().replace("\u2019", "'"))
+        tokens = re.findall(r"\d+(?:\.\d+)?[a-z]*|[a-z]+(?:'[a-z]+)?", text)
+        words = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10", "twelve": "12", "pair": "2", "dozen": "12"}
+        present = set(tokens) | {words[token] for token in tokens if token in words} | {left+right for left, right in zip(tokens, tokens[1:]) if re.fullmatch(r"\d+(?:\.\d+)?", left)}
+        # A compact measure ("40kg") also owns its number and its unit.
+        present |= {part for token in tokens for part in (re.fullmatch(r"(\d+(?:\.\d+)?)([a-z]+)", token) or re.match("", "")).groups() if part}
+        present |= {token[:-1] for token in present if len(token) > 3 and token.endswith("s")}
+        negation = r"(?:\bnot\b|\bno\b|\bnever\b|\bwithout\b|\bexcept\b|\bexclud\w*|\bother\s+than\b|\banything\s+but\b|\bavoid\w*|\bcross\s+off\b|\brule\s+out\b|\bskip\b|\bnothing\b|n't\b|\bno-go\b|\bnon-)"
+        for entry in values:
+            if isinstance(entry, bool) or entry is None:
+                continue
+            if isinstance(entry, float) and entry.is_integer():
+                entry = int(entry)
+            literal = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(entry).strip().casefold().replace("\u2019", "'"))
+            needed = re.findall(r"\d+(?:\.\d+)?[a-z]*|[a-z]+(?:'[a-z]+)?", literal)
+            if not needed:
+                continue
+            if unit and op in {"eq", "ne", "one_of"} and len(needed) == 1 and re.fullmatch(r"\d+(?:\.\d+)?", needed[0]):
+                needed = [needed[0]+re.sub(r"[\s_-]+", "", unit.casefold())]
+            def owned(token):
+                return token in present or token.rstrip("s") in present or token+"s" in present
+            if not all(owned(token) for token in needed):
+                return "condition_value_not_in_source_quote"
+            if unit and op not in {"eq", "ne", "one_of"} and not all(owned(part) for part in re.findall(r"[a-z]+", unit.casefold())):
+                return "condition_unit_not_in_source_quote"
+            anchor = max(needed, key=lambda token: (bool(re.match(r"\d", token)), len(token)))
+            found = re.search(r"(?<![\w.])"+re.escape(anchor.rstrip("s")), text) or re.search(re.escape(anchor[:1]), text)
+            # Polarity is read in the quote's own source clause, so a bare
+            # quoted literal ("red" in "anything but red") keeps its negation.
+            negated_value = bool(found) and re.search(negation+r"[^.;,]{0,30}$", lead+text[:found.start()])
+            if op in {"eq", "one_of"} and negated_value:
+                return "condition_polarity_contradicts_source"
+            # An exclusion needs a negation that governs this literal; an
+            # exclusive marker after it ("5V, nothing else") is affirmative.
+            after = text[found.end():]+tail if found else ""
+            negated_after = re.match(r"[^.;,]{0,25}?(?:no-go|\bis\s+out\b|\bare\s+out\b|\bisn't\b|\baren't\b|\bnot\s+(?:ok|okay|allowed|acceptable|wanted)\b|\bwon't\s+do\b|\boff\s+the\s+table\b|\bexcluded\b|\bneed\s+not\s+apply\b)", after)
+            if op == "ne" and not (negated_value or negated_after):
+                return "condition_polarity_contradicts_source"
+        if unit and op in {"eq", "ne", "one_of"} and all(isinstance(entry, (str, int, float)) and not isinstance(entry, bool) for entry in values):
+            # "5" + "V" against the quote "5V" is one literal: rejoin it.
+            joined = [str(int(entry) if isinstance(entry, float) and entry.is_integer() else entry).strip()+unit for entry in values]
+            if all(re.search(r"(?<![\w.])"+re.escape(entry)+r"(?![\w])", quote, re.I) for entry in joined):
+                condition["value"] = joined if isinstance(value, list) else joined[0]
+                condition["unit"] = ""
+        return None
+
+    def source_superlative(self):
+        """The source sentence asking for the cheapest / lowest-priced option, if any."""
+        for sentence in re.split(r"(?<=[.!?;])\s+", self.query):
+            if re.search(r"\b(?:cheapest|least\s+expensive|lowest[- ]priced|lowest\s+price|most\s+affordable|best\s+price)\b", sentence, re.I) and not re.search(r"\b(?:not|never|no)\s+(?:\w+\s+){0,2}(?:the\s+)?(?:cheapest|lowest)\b", sentence, re.I):
+                return sentence.strip().rstrip(".!?;")
+        return None
+
+    def canonical_minimum(self, objective):
+        """Canonical minimum-price synonyms map to the minimum objective; returns its quote, '' or None."""
+        if isinstance(objective, str):
+            return "" if re.fullmatch(r"\s*(?:cheapest|minimi[sz]e_price|lowest_price|cheapest_fitting)\s*", objective, re.I) else None
+        if not isinstance(objective, dict):
+            return None
+        marker = next((str(objective[key]) for key in ("mode", "type", "select", "kind") if isinstance(objective.get(key), str)), "")
+        if re.fullmatch(r"minimi[sz]e_price|cheapest_fitting|cheapest|lowest_price|min_price", marker, re.I):
+            quote = objective.get("quote")
+            return quote if isinstance(quote, str) and quote and quote in self.query else ""
+        return None
+
+    def unrepresented_duty(self, procedures):
+        """A before-search authorisation or an approval sentence stated in the request but absent from the procedures."""
+        whens = {row.get("when"): row for row in procedures if isinstance(row, dict)}
+        for sentence in re.split(r"(?<=[.!?;])\s+", self.query):
+            before_search = re.search(r"\bbefore\s+you\s+(?:search|look|open|browse)\w*\b.*\bask\s+me\b|\bask\s+me\b.*\bbefore\s+you\s+(?:search|look|open|browse)\w*\b", sentence, re.I)
+            if before_search and not any(row.get("when") in {"before_search", "before_detail"} for row in whens.values()):
+                return "before_search", sentence.strip().rstrip(".")
+            approval = re.search(r"\b(?:ask|check\s+with)\s+me\s+before\s+(?:you\s+)?(?:buy|order|purchase|check\s*out|pay)\w*\b|\bget\s+my\s+(?:approval|ok|okay|go-ahead)\s+before\b", sentence, re.I)
+            if approval and not any(isinstance(row, dict) and row.get("approval") for row in procedures):
+                return "approval", sentence.strip().rstrip(".")
+        return None
+
+    @staticmethod
+    def unit_spelling(text):
+        """Case, separator and singular/plural form of a unit literal."""
+        return " ".join(word[:-1] if len(word) > 3 and word.endswith("s") else word for word in re.split(r"[\s_\-]+", str(text).casefold()) if word)
+
+    @staticmethod
+    def placeholder_value(value):
+        """A template slot instead of a value: <...>, {{...}} or a bare type name."""
+        if not isinstance(value, str):
+            return False
+        slot = re.sub(r"\s*\|\s*null$", "", value.strip())
+        return slot in {"string", "integer", "number", "boolean"} or re.fullmatch(r"<[^<>]*>|\{\{.*\}\}", slot, re.S) is not None
+
+    def purchase_polarity(self, name):
+        """The tool's own effect: an un-negated purchase, an explicit no-purchase end, or unknown."""
+        text = str(self.schemas.get(name, {}).get("description", ""))+" "+re.sub(r"[_-]+", " ", name)
+        verb = r"(?:buy|buys|buying|purchas\w*|order|orders|ordering|check\s*out|checkout|pay|pays|settle|settles|submit\w*\s+(?:the\s+)?order)"
+        negated = r"\b(?:without|not|never|no|nothing|instead\s+of|rather\s+than)\s+(?:\w+\s+){0,2}?"+verb+r"\b"
+        refusal = r"\bnothing\s+(?:fits|matches|found)\b|\bno\s+(?:match|fit)\b|\bdeclin\w*\b|\bwalk\s+away\b"
+        affirmative = bool(re.search(r"\b"+verb+r"\b", re.sub(negated, " ", text, flags=re.I), re.I))
+        ending = bool(re.search(negated, text, re.I) or re.search(refusal, text, re.I))
+        # A two-mode terminal tool (purchase or decline by its arguments) has
+        # no single polarity; only a one-mode tool can contradict its role.
+        return "purchase" if affirmative and not ending else "no_purchase" if ending and not affirmative else "unknown"
 
     def store_declares_unit(self, unit):
         """A tool declaration states its prices or totals in exactly this
@@ -3824,7 +4506,7 @@ class VerificationFSM:
         copular = re.match(r"\s*(?:either|any)(?:\s+(?:one|kind|type|of\s+them))?\s+(?:is|are|would\s+be)\s+(\w+)", text)
         if copular and copular.group(1) not in {"fine", "okay", "ok", "acceptable", "satisfactory", "good", "great"}:
             return False
-        fields = {question.get("field")} | {c.get("field") for item in self.items.values() for c in item.get("constraints", [])}
+        fields = {question.get("field"), *question.get("fields", [])} | {c.get("field") for item in self.items.values() for c in item.get("constraints", [])}
         for listing in self.listings.values():
             for field_name in fields:
                 if not isinstance(field_name, str):
@@ -3841,12 +4523,14 @@ class VerificationFSM:
         never a product value. Every suffix must belong to this same relation.
         Independent objects, values, conditions and opaque tails stay residual.
         """
-        if question.get("propositions") != ["observed_property"] or not question.get("field"):
+        asked = [question["field"]] if question.get("field") else question.get("fields") or []
+        if question.get("propositions") != ["observed_property"] or not asked:
             return False
         text = body.casefold().replace("’", "'")
         text = re.sub(r"\b(?:i've|we've)\b", lambda m: "i have" if m[0] == "i've" else "we have", text)
         text = re.sub(r"\bdoesn't\b", "does not", text)
-        field = re.escape(str(question["field"]).replace("_", " ").casefold())
+        # A grouped question (D.5) quantifies over each of its asked fields.
+        field = "(?:"+"|".join(re.escape(str(name).replace("_", " ").casefold()) for name in asked)+")"
         scope = r"(?:there|(?:on|about|for|with)\s+(?:(?:the|my|our)\s+)?(?:"+field+r"|it|this|that))"
         # These predicate operators express acceptance/relevance. Their
         # modifiers and exact field argument remain open; a product adjective
@@ -4172,7 +4856,12 @@ class VerificationFSM:
             return True
         # These are grammatical response/evaluation heads, not a positional
         # exemption. Even a leading nominal or imperative needs its own owner.
-        response = re.fullmatch(r"(?:yes|no|yep|yeah|nah|nope|sure|okay|ok|absolutely|certainly|hmm)(?:\s+(?:please|sure|thing|thanks|thank you))*|(?:fine|lovely|brilliant|perfect|alright|great)(?:\s+(?:(?:by|for)\s+(?:me|us)|choice|pick))?|(?:sounds|looks|seems)\s+(?:great|good|fine|perfect|lovely|brilliant|okay|acceptable)|I(?:'d| would)\s+rather\s+not|I\s+(?:don't|do not)\s+think\s+so", body, re.I)
+        # A bare evaluative head beside the purchase act is the act's own
+        # appraisal; a head with a chosen-object noun stays the narrower set.
+        appraisal_head = r"(?:fine|lovely|brilliant|brill|perfect|alright|great|good|nice|excellent|beautiful|smashing|super|superb|wonderful|fantastic|marvell?ous|splendid|terrific|cracking|gorgeous)"
+        response = re.fullmatch(r"(?:yes|no|yep|yeah|nah|nope|sure|okay|ok|absolutely|certainly|hmm|ooh|oh|ah|wow)(?:\s+(?:please|sure|thing|thanks|thank you))*|"+appraisal_head+r"(?:\s+(?:by|for)\s+(?:me|us))?|(?:fine|lovely|brilliant|perfect|alright|great|excellent)\s+(?:choice|pick)|(?:sounds|looks|seems)\s+(?:great|good|fine|perfect|lovely|brilliant|okay|acceptable|right|spot\s+on)|I(?:'d| would)\s+rather\s+not|I\s+(?:don't|do not)\s+think\s+so", body, re.I)
+        # "Okay then": the stripped assent head leaves only its particle.
+        response = response or body.casefold() == "then" and re.search(r"\b(?:okay|ok|alright|right|sure)\s+then\b", text, re.I)
         if response:
             return True
         if any(a.get("answer") is False for a in answers) and re.fullmatch(r"(?:not\s+(?:this|that)\s+one|I(?:'ll| will)\s+pass\s+on\s+(?:this|that)\s+one)", body, re.I):
@@ -4238,7 +4927,10 @@ class VerificationFSM:
             return False
         duty = next((d for d in self.contract.get("procedures", []) if "procedure:"+str(d.get("id")) == qid), None)
         answers = interpretation.get("answers", []) if isinstance(interpretation, dict) else []
-        if not duty or not any(isinstance(row, dict) and row.get("id") == qid and row.get("answer") is True and isinstance(row.get("quote"), str) and row["quote"] and body in row["quote"] and row["quote"] in text for row in answers):
+        # An information duty is also answered by indifference: the clause is
+        # labelled no-preference for exactly this duty and quotes the reply.
+        indifferent = isinstance(interpretation, dict) and interpretation.get("no_preference") is True and not interpretation.get("changes") and not interpretation.get("conditions") and any(isinstance(row, dict) and row.get("kind") == "no_preference" and row.get("targets") == [qid] and isinstance(row.get("quote"), str) and body in row["quote"] and row["quote"] in text for row in interpretation.get("source_clauses", []))
+        if not duty or not indifferent and not any(isinstance(row, dict) and row.get("id") == qid and row.get("answer") is True and isinstance(row.get("quote"), str) and row["quote"] and body in row["quote"] and row["quote"] in text for row in answers):
             return False
         words = body.casefold().replace("’", "'").strip(" ,.;:!")
         if self.free_choice_reply(words) and self.indifference_clause_clear(words, question) and not self.material_clause(body):
@@ -4745,6 +5437,10 @@ class VerificationFSM:
             else:
                 conditional = True
         if not answers and not residual and not structured_conditions and re.match(r"^\s*(?:yes|sure|absolutely|certainly)\b", text, re.I) and "approval" in question.get("propositions", []):
+            answers = [{"id": question["id"], "answer": True, "quote": text}]
+        if not answers and not residual and not structured_conditions and not changes and question.get("propositions") == ["procedure"] and result.get("no_preference") is True and self.free_choice_reply(text):
+            # Every clause of an indifferent answer to an information duty
+            # was owned above: the duty is answered and adds no condition.
             answers = [{"id": question["id"], "answer": True, "quote": text}]
         source_verdict = self.atomic_source_verdict(text, question)
         if source_verdict is not None:
@@ -5502,10 +6198,27 @@ class VerificationFSM:
             impact = max(leaders.values())-min(leaders.values()) if len(leaders) > 1 else Decimal(0)
             natural_name = re.sub(r"[_-]+", " ", field_name).casefold()
             request_mention = int(bool(natural_name) and natural_name in re.sub(r"[_-]+", " ", self.query).casefold())
-            proposals.append(((int(bool(hint)), request_mention, impact, title_support, split, len(observed)), identifier, item, field_name))
+            # D.4: a structurally weak question goes last, never away; a field
+            # the request names or hints at keeps its rank.
+            kept = int(bool(hint) or bool(request_mention) or not self.question_demoted(relevant_rows, field_name))
+            proposals.append(((int(bool(hint)), request_mention, kept, impact, title_support, split, len(observed)), identifier, item, field_name))
         if not proposals:
             return False
-        _, identifier, item, field_name = sorted(proposals, key=lambda row: (tuple(-value for value in row[0]), row[1]))[0]
+        ranked = sorted(proposals, key=lambda row: (tuple(-value for value in row[0]), row[1]))
+        _, identifier, item, field_name = ranked[0]
+        # D.5: when the open optional fields outnumber the optional messages
+        # left, two or three independent ones of the leading item share one
+        # message. A hinted question is asked alone, and after an objection
+        # to the number of questions every question is asked alone.
+        optional = [row for row in ranked if not row[0][0]]
+        if not self.single_questions and optional and optional[0] is ranked[0] and len(optional) > self.question_limit()-questions-self.questions:
+            group, spellings = [], set()
+            for row in optional:
+                if row[2] is item and self.property_spelling(row[3]) not in spellings and len(group) < 3:
+                    spellings.add(self.property_spelling(row[3]))
+                    group.append(row)
+            if len(group) >= 2 and self.ask_grouped(tool, item, [row[3] for row in group], [row[1] for row in group]):
+                return True
         message = f"For your request for {item['quote']}, do you have a requirement for the observed property {field_name.replace('_', ' ').replace('-', ' ')}?"
         try:
             args = self.arguments(tool, message=message)
@@ -5543,6 +6256,78 @@ class VerificationFSM:
         self.question_history[identifier] = {"status": status, "source": self.step}
         return True
 
+    def question_demoted(self, rows, field_name):
+        """D.4: structural demotion of one optional observed-property question.
+
+        Its values list several purchase options at once, or are identifier-
+        like (one token with at least two digits and a letter, or the
+        listing's own id or SKU, distinct per listing), or are uniform across
+        the live candidates (those whose listed price fits the budget).
+        """
+        observed = [(listing, value) for listing in rows for value in self.owner_observations(listing, field_name)]
+        if not observed:
+            return False
+        unit = str(self.rules.get("money_unit", "")).strip().casefold()
+        def affordable(listing):
+            measured = self.measured(listing.price, listing.currency, money=True)
+            amount = self.convert(measured[0], measured[1], unit) if measured and unit else None
+            return amount is None or not self.budget_exceeded(amount)
+        live = {encoded(value) for listing, value in observed if affordable(listing)}
+        if len(live) <= 1:
+            return True
+        if any(isinstance(value, list) and len(value) > 1 or isinstance(value, str) and len([part for part in re.split(r"\s*[,;|/]\s*", value) if part.strip()]) > 1 for _, value in observed):
+            return True
+        codes = [value for listing, value in observed if isinstance(value, str) and (value in {listing.identifier, listing.sku} or re.fullmatch(r"(?=(?:\D*\d){2})(?=.*[^\W\d_])[\w.#/-]{5,}", value))]
+        return len(codes) == len(observed) == len(set(codes))
+
+    def ask_grouped(self, tool, item, fields, identifiers):
+        """D.5: one optional discovery message for two or three observed properties.
+
+        Each property keeps its own status: answered by a change that targets
+        it; unaddressed, with no condition added or removed, when the reply
+        answers a sibling; no preference only when the whole reply states none
+        and changes nothing; otherwise unresolved and pending as for a single
+        question. An objection to the number of questions switches every later
+        question to one at a time. Mandatory questions never come here.
+        """
+        names = [name.replace("_", " ").replace("-", " ") for name in fields]
+        message = f"For your request for {item['quote']}, do you have a requirement for any of the observed properties {', '.join(names[:-1])} or {names[-1]}?"
+        try:
+            args = self.arguments(tool, message=message)
+        except ValueError:
+            self.single_questions = True
+            return False
+        response = self.send(tool["name"], args, "message")
+        text = self.answer_text(response)
+        owners = {}
+        for name in fields:
+            owners["new:"+item["id"]+":"+name] = owners["new:"+item["id"]+":"+self.answer_owner(name)] = name
+        status = dict.fromkeys(fields, "unhelpful")
+        objection = r"\b(?:too\s+many|so\s+many|one\s+(?:question\s+)?at\s+a\s+time|enough\s+questions|fewer\s+questions|stop\s+asking)\b"
+        if text is not None and re.search(objection, text, re.I):
+            self.single_questions = True
+        scope = {"id": "clarify-group:"+item["id"]+":"+str(self.step), "propositions": ["observed_property"], "item": item["id"], "fields": list(fields), "targets": sorted(owners), "message": message}
+        interpreted = self.extract("single.reply", {"question": scope, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True) if text is not None else None
+        if interpreted:
+            spoken = list(interpreted.get("changes", []))+[change for transaction in interpreted.get("transactions", []) if isinstance(transaction, dict) for change in transaction.get("changes", [])]
+            # Each answer binds to its property's observed owner path.
+            changes = [{**change, "field": self.answer_owner(owners[change["target"]]), "target": "new:"+item["id"]+":"+self.answer_owner(owners[change["target"]])} if isinstance(change, dict) and change.get("target") in owners and change.get("field") in {owners[change["target"]], self.answer_owner(owners[change["target"]])} else change for change in spoken]
+            accepted = self.apply_transaction(changes, text)
+            # An objection to the number of questions is about the dialogue,
+            # never a product condition; every other clause is accounted for.
+            residual = [clause for clause in self.residual_conditions(text, spoken if accepted else [], interpretation=interpreted, question=scope) if not re.search(objection, clause, re.I)]
+            if residual:
+                meaning = self.meaning_registration(text, residual, scope, interpreted, spoken if accepted else [])
+                self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "source meaning unresolved" if meaning else "additional observed-property reply condition unresolved", "quote": "; ".join(residual), "question": copy.deepcopy(scope) if meaning else {}, "meaning": meaning}
+            answered = {owners[change["target"]] for change in changes if accepted and isinstance(change, dict) and change.get("target") in owners}
+            for name in fields:
+                status[name] = "answered" if name in answered else "unaddressed" if answered else "no_preference" if interpreted.get("no_preference") is True and not spoken else "unhelpful"
+        for name, identifier in zip(fields, identifiers):
+            if status[name] == "unhelpful":
+                self.pending[identifier] = {"source": self.step, "reason": "observed property answer unresolved", "item": item["id"], "field": name}
+            self.question_history[identifier] = {"status": status[name], "source": self.step, "group": scope["id"]}
+        return True
+
     def optional_inference_available(self, calls):
         """Reserve essential interpretation/quote/approval calls, never relax facts."""
         steps, questions = self.reserve()
@@ -5556,6 +6341,10 @@ class VerificationFSM:
         while self.acquisition:
             if self.remaining() <= self.reserve()[0]:
                 return False
+            # Narrow before paging a query the remaining steps cannot read to
+            # its declared end (A.4 ladder); otherwise read the next page.
+            if self.climb_ladder(paged=True):
+                return True
             action = self.acquisition.pop(0)
             if self.enumerations.get(action["ledger"], {}).get("invalid", True):
                 continue
@@ -5563,6 +6352,7 @@ class VerificationFSM:
             response = self.send(tool["name"], args, "search")
             if not self.done:
                 self.observe(response, tool, "search")
+                self.note_query(tool, args, response, False)
             return True
         for discovery in self.contract.get("searches", []):
             signature = fingerprint(discovery)
@@ -5570,6 +6360,13 @@ class VerificationFSM:
                 continue
             tool = next((row for row in self.tools.get("search", []) if row["name"] == discovery.get("tool")), None)
             if not tool or not valid(discovery.get("args"), self.schemas[tool["name"]].get("parameters", {})):
+                continue
+            query = at(discovery.get("args"), tool.get("paths", {}).get("query")) if tool.get("paths", {}).get("query") else None
+            if query is not None and not self.query_literal(query):
+                # Every dispatched query passes here once: an invented term,
+                # a placeholder kind, a bare number or an operator never runs.
+                self.searched.add(signature)
+                self.emit("blocked", reason="search_query_not_a_source_literal")
                 continue
             if self.remaining() <= self.reserve()[0]:
                 return False
@@ -5582,8 +6379,13 @@ class VerificationFSM:
                     self.searched.discard(signature)
             if not self.done:
                 self.observe(observation, tool, "search")
+                self.note_query(tool, discovery["args"], observation, True)
             return True
         if self.browse_coverage():
+            return True
+        # Code candidates come before any model refinement: the ladder from
+        # the kind query, anchored on the rarest decisive literal.
+        if self.climb_ladder():
             return True
         if self.search_refinements >= 2 or self.remaining() <= self.reserve()[0]+1:
             return False
@@ -5600,6 +6402,10 @@ class VerificationFSM:
                 if fingerprint(candidate) not in self.searched:
                     self.contract.setdefault("searches", []).append(candidate)
                     return self.search()
+        if not any(row["first"] and not row["ids"] and row["total"] in (None, 0) for row in self.query_ledger):
+            # The code ladder owns refinement; a model proposal only replaces
+            # a code query that came back empty.
+            return False
         extracted = self.extract("single.search", {"query": self.query, "items": list(self.items.values()), "tools": [self.schemas[row["name"]] for row in self.tools.get("search", [])], "previous_searches": self.contract.get("searches", []), "observations": self.summaries, "store_profile": self.profile, "search_capabilities": self.search_capabilities})
         for proposal in extracted.get("searches", []) if isinstance(extracted, dict) else []:
             if not isinstance(proposal, dict) or str(proposal.get("item")) not in self.items:
@@ -6372,6 +7178,12 @@ class VerificationFSM:
             self.emit("blocked", reason="approval_message_reserve_unavailable")
             return False
         self.stage = "quote"
+        goal = self.contract.get("objective", {})
+        if self.tool("cart_add") and not self.tool("cart_remove") and goal.get("mode", "none") != "none" and goal.get("global", True) and (not self.optimum_ready(lines) if not self.rules.get("requires_quote") else any(not self.coverage_complete(item) for item in self.items) and not (self.boundary_commit == self.request_revision and self.remaining() <= self.reserve()[0])) and not (self.cart_known and self.cart == exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)):
+            # Without a removal tool a trolley line is irreversible: only a
+            # candidate whose optimum coverage is complete may enter it.
+            self.emit("blocked", reason="cart_add_deferred_until_coverage_complete")
+            return False
         if not self.sync_cart(lines):
             return False
         before = self.step
@@ -6582,9 +7394,31 @@ class VerificationFSM:
 
     def run(self):
         if not self.compile():
-            repaired = self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening"), "previous_contract": self.last_compile, "validation_error": self.compile_error or "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures."}, repair=True)
-            self.items, self.tools, self.rules, self.contract, self.opening_claims = {}, {}, {}, {}, {}
-            if repaired is None or not self.compile(candidate=repaired):
+            # One targeted repair names the failed obligation (path, value and
+            # source span) beside the previous output; a second is allowed only
+            # for a newly cited obligation. Only cited fields may change.
+            original, cited, compiled = self.last_compile, [], False
+            for _ in range(2):
+                error = self.compile_error
+                if isinstance(error, dict):
+                    cited.append(error)
+                repaired = self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening"), "previous_contract": original, "validation_error": error or "The prior contract was incomplete or failed typed/source/schema validation. Return a complete corrected contract without removing conditions or procedures.", "change_only": [row.get("path") or row.get("field") for row in cited if row.get("path") or row.get("field")]}, repair=True)
+                self.items, self.tools, self.rules, self.contract, self.opening_claims = {}, {}, {}, {}, {}
+                if repaired is None:
+                    break
+                drift = self.repair_drift(original, repaired, cited)
+                if drift:
+                    self.emit("blocked", reason="repair_changed_uncited_fields", paths=drift[:6])
+                    self.compile_error = {"reason": "repair_changed_uncited_fields", "paths": drift[:6], "instruction": "Change only the cited path; every other field stays exactly as in previous_contract."}
+                    break
+                self.compile_error = None
+                if self.compile(candidate=repaired):
+                    compiled = True
+                    break
+                error = self.compile_error
+                if not isinstance(error, dict) or not (error.get("path") or error.get("field")) or any(error.get("path", error.get("field")) == row.get("path", row.get("field")) for row in cited):
+                    break
+            if not compiled:
                 if getattr(self.proxy, "exhausted", None) is not None:
                     self.stage = "inference_exhausted"
                 self.emit("episode", outcome="unresolved", reason="request_compilation_failed", calls=self.model.calls)
@@ -6685,6 +7519,26 @@ class VerificationFSM:
             if self.decline():
                 break
             if previous == (self.step, self.request_revision, len(self.inspected)):
+                # Forced proven-to-commit transition (D.1): no optional read
+                # fits the remaining steps and one candidate is fully proven.
+                # The finishing transition is entered once per revision; it
+                # relaxes only optimality coverage and text equality (D.3).
+                if self.boundary_commit != self.request_revision:
+                    # Only a candidate the normal gates held for optimality
+                    # coverage or text equality takes this transition; one
+                    # they already admitted stalled on something else.
+                    normal = self.proposals()
+                    admitted = bool(normal) and self.optimum_ready(normal[0][1])
+                    self.boundary_commit = self.request_revision
+                    lines = None if admitted or self.cart_dirty else self.boundary_candidate()
+                else:
+                    lines = None
+                if lines is not None:
+                    self.emit("boundary_commit", item=lines[0][1].identifier)
+                    if self.finish(lines):
+                        break
+                    if previous != (self.step, self.request_revision, len(self.inspected)):
+                        continue
                 break
         if not self.done:
             self.stage = self.stop_stage()
