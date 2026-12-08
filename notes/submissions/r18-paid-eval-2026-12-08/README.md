@@ -101,3 +101,22 @@ unaffordable item cannot enter the cart" (100).
 the recorded real responses offline, M1 (hot2) in parallel at lower priority,
 re-check them with a paid run, and submit only engines that complete real
 goals with zero wrong orders.
+
+## Run 3: X0 v23 (`da7b2308`, commit `a3321749`), 30 public goals (14:06-14:14 UTC)
+
+Staged from `implementations/mixed_adaptive/agent.py` at `a3321749` (a
+committed source equals its built artifact). Output: [`run3-x0/`](run3-x0/).
+**3 of 30 correct** (was 1 of 10), 27 reach world actions, 0 wrong orders,
+$1.143 for 752 calls (projected $1.14 per 30-episode run, under the $2 cap).
+22 episodes end in `no_progress_stop`: the actor keeps proposing reads the
+guard refuses as repeats (1221 refusals) and the code finish is blocked by
+"an unverified or currently unaffordable item cannot enter the cart" (292).
+
+## Run 4: M1 v24 (`47aca185`, commit `d1270695`), 30 public goals (14:14-14:15 UTC)
+
+Output: [`run4-m1/`](run4-m1/). **0 of 30 correct**, 10 reach world actions,
+0 wrong orders, $0.167 for 155 calls. Stops: coverage 20, unresolved shopper
+update 4, no verified basket 4, other 2. (A first start with a mistyped
+build hash failed at staging before any call and was removed.)
+
+Cumulative paid spend after run 4: about $2.49 of the $15 limit.

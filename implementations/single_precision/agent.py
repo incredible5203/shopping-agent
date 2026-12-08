@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v25"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v26"
 MISSING = object()
 
 
@@ -769,8 +769,17 @@ class VerificationFSM:
         raw = candidate if candidate is not None else self.extract("single.request", {"query": self.query, "tools": list(self.schemas.values()), "opening": self.policy.get("opening")})
         self.last_compile = copy.deepcopy(raw)
         partial_money = isinstance(raw, dict) and raw.get("complete") is False and raw.get("coverage_complete") is True and raw.get("partial_reason") == "monetary_relation" and isinstance(raw.get("money_debts"), list) and bool(raw["money_debts"]) and isinstance(raw.get("clauses"), list) and bool(raw["clauses"])
-        if not raw or raw.get("complete") is not True and not partial_money:
+        # Completeness comes from code-side ownership, never from the flag: a
+        # false flag naming no unresolved meaning must have a source ledger
+        # owning every span (checked with the clauses); a money-only claim
+        # must be proven by the native money verifier (checked below).
+        owned = isinstance(raw, dict) and raw.get("complete") is False and not partial_money and raw.get("coverage_complete") is not False and not raw.get("unresolved") and (
+            not raw.get("partial_reason") and isinstance(raw.get("clauses"), list) and bool(raw["clauses"]) or raw.get("partial_reason") == "monetary_relation" and isinstance(raw.get("money_debts"), list) and bool(raw["money_debts"]))
+        self.money_proven = set()
+        if not raw or raw.get("complete") is not True and not partial_money and not owned:
             self.emit("blocked", reason="request_compilation_incomplete")
+            self.compile_error = {"reason": "request_compilation_incomplete", "complete": raw.get("complete") if isinstance(raw, dict) else None,
+                                  "instruction": "complete:false needs clauses whose quotes own every request span with known targets (a clause you cannot represent is kind unresolved), or partial_reason monetary_relation with money_debts. Keep every condition."}
             return False
         items = raw.get("items")
         if not isinstance(items, list) or not items:
@@ -938,6 +947,18 @@ class VerificationFSM:
         # operand is never silently coerced to the compiler's selected unit.
         discovered_debts = self.initial_money_debts()
         declaration = raw.get("money_debts")
+        if (partial_money or owned) and raw.get("partial_reason") == "monetary_relation":
+            # A money-only claim the native verifier already proves (no source
+            # operand left unproven, each declared amount one it bound inside
+            # that quote) leaves no debt; otherwise it is a debt or a stop.
+            bound_amounts = {amount for amount, _, _ in self.money_operators(self.query)}
+            if not discovered_debts and all(isinstance(row, dict) and isinstance(row.get("quote"), str) and row["quote"] and row["quote"] in self.query and number(row.get("amount")) in bound_amounts and number(row.get("amount")) in {number(figure) for figure in re.findall(r"\d+(?:\.\d+)?", self.ungrouped(row["quote"]))} for row in declaration):
+                self.money_proven = {row["quote"] for row in declaration}
+                partial_money = False
+                self.emit("money_claim_proven_natively", debts=len(declaration))
+            elif owned:
+                self.compile_error = {"reason": "monetary_relation_verification", "money_debts": copy.deepcopy(declaration), "instruction": "Give money_debts that match the request's monetary sentences and a clauses ledger owning every request span."}
+                return False
         # A decoder claiming a complete inclusive contract for a source it has
         # not interpreted is not a validated partial request. Explicit debt
         # provenance is required before spending shopper resources on repair.
@@ -969,6 +990,19 @@ class VerificationFSM:
             self.rules["budget_strict"] = False
         elif not self.money_debts and source_bounds:
             self.rules["budget_strict"] = any(source_bounds)
+        # The budget sentence compiled again as a listing condition (the same
+        # amount and unit, quoting a sentence whose operand the native money
+        # verifier binds) is the budget itself, owned by rules: drop the copy.
+        self.budget_aliases = set()
+        budget = number(self.rules.get("budget"))
+        for item in self.items.values() if budget is not None and not self.money_debts else ():
+            for condition in list(item.get("constraints", [])):
+                quote = condition.get("quote") if isinstance(condition, dict) else None
+                if condition.get("op") in {"le", "lt"} and number(condition.get("value")) == budget and json.dumps(condition["id"]) not in json.dumps([item.get("requirement"), raw.get("eligibility_by_item"), raw.get("requirements")], default=str) and self.unit_spelling(condition.get("unit") or self.rules.get("money_unit", "")) == self.unit_spelling(self.rules.get("money_unit", "")) and isinstance(quote, str) and quote in self.query and budget in {amount for amount, _, _ in self.money_operators(quote)}:
+                    item["constraints"].remove(condition)
+                    self.budget_aliases.add(condition["id"])
+        if self.budget_aliases:
+            self.emit("budget_restatement_owned_by_rules", conditions=len(self.budget_aliases))
         if partial_money:
             declared = raw["money_debts"]
             if len(declared) != len(self.money_debts) or any(not isinstance(row, dict) or row.get("quote") != debt["quote"] or number(row.get("amount")) != debt["amount"] or row.get("unit") != debt["unit"] for row, debt in zip(declared, self.money_debts)):
@@ -1150,14 +1184,17 @@ class VerificationFSM:
                 return False
             covered = set()
             known = {c["id"] for item in self.items.values() for c in item.get("constraints", [])} | set(self.items) | {d["id"] for d in self.contract.get("procedures", [])} | {g["id"] for g in groups} | {e["id"] for e in self.relations} | {"budget", "objective", "questions_limit", "stock", "steps"}
+            # The decline rule may name the bound decline tool that carries it.
+            known |= {row["name"] for row in self.tools.get("decline", []) if isinstance(row, dict) and row.get("name")} | getattr(self, "budget_aliases", set())
             for clause_index, clause in enumerate(clauses):
                 if isinstance(clause, dict) and isinstance(clause.get("quote"), str) and clause["quote"] and self.query.count(clause["quote"]) == 1:
                     start = self.query.index(clause["quote"])
                     clause["span"] = [start, start+len(clause["quote"])]
                 span = clause.get("span") if isinstance(clause, dict) else None
                 if not isinstance(span, list) or len(span) != 2 or any(type(n) is not int for n in span) or not 0 <= span[0] < span[1] <= len(self.query) or self.query[span[0]:span[1]] != clause.get("quote") or clause.get("kind") not in {"hard", "soft", "objective", "procedure", "context", "unresolved"} or not isinstance(clause.get("targets", []), list) or not set(clause.get("targets", [])) <= known:
+                    self.compile_error = {"reason": "invalid_clause_row", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
                     return False
-                money_only = clause["kind"] == "unresolved" and clause.get("targets") == ["budget"] and any(debt["quote"] == clause.get("quote") for debt in self.money_debts)
+                money_only = clause["kind"] == "unresolved" and clause.get("targets") == ["budget"] and (any(debt["quote"] == clause.get("quote") for debt in self.money_debts) or clause.get("quote") in getattr(self, "money_proven", set()))
                 if clause["kind"] == "unresolved" and not money_only or clause["kind"] != "context" and not clause.get("targets"):
                     self.compile_error = {"reason": "unbound_clause", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
                     return False
@@ -1167,7 +1204,11 @@ class VerificationFSM:
                     self.compile_error = {"reason": "directive_clause_labelled_context", "row": clause_index, "clause": copy.deepcopy(clause), "known_targets": sorted(known)}
                     return False
                 covered.update(range(*span))
-            if any(index not in covered for index, character in enumerate(self.query) if not character.isspace() and character not in ".,;:?!"):
+            # A joining fragment between owned clauses ("and", "And anyway,")
+            # carries no condition: at most two plain words beside clause
+            # punctuation, with no figure and no negation.
+            gaps = [gap for gap in re.split(r"\x00+", "".join("\x00" if index in covered else character for index, character in enumerate(self.query))) if re.search(r"[^\s.,;:?!]", gap)]
+            if any(len(re.findall(r"[^\W\d_]+", gap)) > 2 or not re.search(r"[.,;:?!]", gap) or re.search(r"\d|n't\b|\b(?:not?|never|nor|without)\b", gap, re.I) for gap in gaps):
                 self.compile_error = {"reason": "uncovered_request_text", "uncovered": "".join(character for index, character in enumerate(self.query) if index not in covered)}
                 return False
         self.emit("semantic_contract", trees=sum("requirement" in item for item in self.items.values()), choice_groups=len(groups), relations=len(self.relations), clause_coverage="spans" if clauses is not None else "legacy_flat")
@@ -1895,6 +1936,17 @@ class VerificationFSM:
                     standard(row, path+[index])
         standard(observation)
         extracted = self.extract("single.observe", {"tool": self.schemas[tool["name"]], "args": self.sources[self.step]["args"], "observation": observation, "items": list(self.items.values()), "selected_cart": self.cart})
+        if isinstance(extracted, dict) and not (isinstance(observation, dict) and "observation" in observation):
+            # A path written from the request envelope ("observation", ...)
+            # addresses the raw observation itself: the same keys, rebased.
+            def rebase(node):
+                for value in node.values() if isinstance(node, dict) else node if isinstance(node, list) else ():
+                    rebase(value)
+                if isinstance(node, dict):
+                    for key, value in node.items():
+                        if key.endswith("path") and isinstance(value, list) and value[:1] == ["observation"]:
+                            node[key] = value[1:]
+            rebase(extracted)
         self.adopt_declared_numerics(tool)
         if extracted:
             self.adopt_numeric_evidence(observation, extracted.get("conversions", []), extracted.get("number_formats", []), source=str(self.step))
@@ -1922,10 +1974,13 @@ class VerificationFSM:
                 if isinstance(unit, str) and unit and isinstance(quote, str) and quote in description and unit in quote and re.search(r"\b(?:prices?|amounts?)\b.{0,30}\b(?:in|use|are|is|denominated|expressed)\b", quote, re.I) and not re.search(r"\b(?:not|except|unless)\b", quote, re.I):
                     binding["_declared_currency"] = unit
             self.record_product(at(observation, binding.get("path", [])), binding, role)
+        queued = len(self.acquisition)
         if extracted:
-            self.observe_coverage(observation, tool, extracted.get("coverage"))
+            self.observe_coverage(observation, tool, extracted.get("coverage"), extracted.get("records") or ())
             self.observe_cost(observation, extracted.get("cost"))
-        if role == "search" and not (isinstance(extracted, dict) and isinstance(extracted.get("coverage"), dict)):
+        # A coverage claim that queued no page leaves the declared
+        # continuation to discovery.
+        if role == "search" and not (isinstance(extracted, dict) and isinstance(extracted.get("coverage"), dict) and len(self.acquisition) > queued):
             self.queue_continuation(observation, tool)
         # Identity and payable are independent receipts. A same-call path
         # proposal must bind an actual current-cart declaration, not whichever
@@ -2165,13 +2220,25 @@ class VerificationFSM:
             return {"kind": "page", "argument": argument, "pages": pages, "base": base if base is not None else 1 if pages else None}
         return None
 
-    def observe_coverage(self, observation, tool, proof):
+    def observe_coverage(self, observation, tool, proof, records=()):
         if not isinstance(proof, dict) or self.sources.get(self.step, {}).get("role") != "search":
             return
+        # Shape only: an empty slot is unbound; an item named by its own kind
+        # or quote is that item; unbound row identities are this
+        # observation's own record binding of one listed collection.
+        proof = {key: value for key, value in proof.items() if value not in ([], "", None)}
+        if "item" in proof and str(proof["item"]) not in self.items:
+            named = [identifier for identifier, item in self.items.items() if str(proof["item"]).casefold() in {str(item.get("kind", "")).casefold(), str(item.get("quote", "")).casefold()}]
+            proof["item"] = named[0] if len(named) == 1 else proof["item"]
+        collections = [row for row in records if isinstance(row, dict) and isinstance(row.get("path"), list) and isinstance(at(observation, row["path"], MISSING), list) and isinstance(row.get("id_path"), list) and row["id_path"]]
+        if "ids_path" not in proof and len(collections) == 1:
+            proof["ids_path"] = collections[0]["path"]
+            proof.setdefault("id_path", collections[0]["id_path"])
         description = str(self.schemas[tool["name"]].get("description", ""))
         quote = proof.get("guarantee_quote", "")
         # Actual ordinary enumeration contracts only; top-k relevance is not it.
-        guarantee = bool(quote and quote in description and (re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:relevant\s+|requested\s+|matching\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or self.declared_enumeration(description)))
+        # Without a cited quote, the declaration itself must enumerate.
+        guarantee = bool(quote and quote in description and (re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:relevant\s+|requested\s+|matching\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or self.declared_enumeration(description))) or not quote and self.declared_enumeration(description)
         if re.search(r"BM25|top[- ]?k|top\s+\d+|most\s+relevant|not\s+(?:exhaustive|complete)|\ba\s+few\b", description, re.I):
             guarantee = False
         total = at(observation, proof.get("total_path", ["total"]))
@@ -3030,17 +3097,29 @@ class VerificationFSM:
         return True
 
     def query_literal(self, query):
-        """A search query is one contiguous request literal (the kind or a stated value)."""
+        """A search query is one contiguous source label: request text (the kind or a stated value) or an observed store category.
+
+        "&", "/" and "and" belong to a label only between two words ("lollipops
+        & hard candy", "sweatshirts and hoodies"); a comma, colon or sentence
+        mark at either end is the source's punctuation around the label. "or",
+        "nor", "not", any other operator mark, a joiner at an edge, beside
+        another joiner or after a clause mark, and a leading +/- operator
+        never are.
+        """
         if not isinstance(query, str):
             return False
         def fold(text):
             return re.sub(r"\s+", " ", text.replace("\u2019", "'").casefold()).strip()
-        text = fold(query)
-        if not text or text not in fold(self.query):
+        text = fold(query).strip(" ,;:.!?")
+        if not text or not any(text in fold(source) for source in [self.query]+[str(listing.category) for listing in getattr(self, "listings", {}).values() if listing.category]):
             return False
         words = text.split(" ")
-        if any(re.fullmatch(r"or|and|not|nor|[-+|&/]+|[-+]\S+", word) for word in words):
-            return False
+        def joins(index):
+            # Between two words of one label: no clause mark ends the left one.
+            return 0 < index < len(words)-1 and not re.search(r"[,;:.!?]$", words[index-1]) and all(words[side] not in {"and", "or", "nor", "not"} and re.search(r"[^\W\d_]", words[side]) for side in (index-1, index+1))
+        for index, token in enumerate(words):
+            if re.fullmatch(r"or|nor|not|and|[-+|&/]+|[-+]\S+", token) and not (token in {"&", "/", "and"} and joins(index)):
+                return False
         if not re.search(r"[^\W\d_]", text):
             return False
         # A placeholder kind stands in for the actual kind; it is a request
@@ -3058,6 +3137,24 @@ class VerificationFSM:
     def search_words(text):
         """Folded word tokens of a query or a request span ("5V", "wi-fi")."""
         return re.findall(r"[^\W_]+(?:['.\-][^\W_]+)*", str(text).replace("\u2019", "'").casefold())
+
+    def kind_literals(self, item):
+        """The code kind queries of one item, the whole label first.
+
+        The kind itself when it is a source literal. When it is no literal, or
+        joins several labels ("lollipops & hard candy", "sweatshirt or
+        hoodie") and its own query came back empty, the last word of its first
+        and of its last part follow ("lollipops", "candy"), each only if it is
+        a source literal itself. A kind with no literal word yields nothing:
+        no term is invented.
+        """
+        kind = re.sub(r"\s+", " ", str(item.get("kind", ""))).strip(" ,;:.!?")
+        found = [kind] if self.query_literal(kind) else []
+        heads = [part.split()[-1] for part in re.split(r"[&+/|,;]|\b(?:and|or|nor)\b", kind, flags=re.I) if part.split()]
+        read = [self.query_result(tool["name"], frozenset(self.search_words(kind))) for tool in self.tools.get("search", [])]
+        if not found or len(heads) > 1 and any(read) and not any(row["ids"] or row["total"] for row in read if row):
+            found += [head for head in dict.fromkeys(heads[:1]+heads[-1:]) if head not in found and self.query_literal(head)]
+        return found
 
     def literal_alternatives(self, item, excluded=None):
         """The positive decisive literals of each OR alternative (at most four).
@@ -3224,9 +3321,13 @@ class VerificationFSM:
             for item in self.items.values():
                 if self.coverage_complete(item["id"]):
                     continue
+                # The kind query, the quote, or a source word of a joined or
+                # refused kind label; a non-empty one is the base.
+                labels = [item.get("kind", ""), item.get("quote", "")]+self.kind_literals(item)
                 if not paged:
-                    base = next((self.query_result(tool["name"], frozenset(self.search_words(item.get(key, "")))) for key in ("kind", "quote") if self.query_result(tool["name"], frozenset(self.search_words(item.get(key, ""))))), None)
-                elif base and not any(set(self.search_words(item.get(key, ""))) <= set(self.search_words(base["text"])) for key in ("kind", "quote")):
+                    read = [row for row in (self.query_result(tool["name"], frozenset(self.search_words(text))) for text in labels if self.search_words(text)) if row]
+                    base = next((row for row in read if row["ids"] or row["total"]), read[0] if read else None)
+                elif base and not any(set(self.search_words(text)) <= set(self.search_words(base["text"])) for text in labels):
                     # A paged query narrows only for the item it searches.
                     continue
                 if not base or not base["ids"] and base["total"] in (None, 0) and mode != "any":
@@ -6394,14 +6495,17 @@ class VerificationFSM:
             for tool in self.tools.get("search", []):
                 if not tool.get("paths", {}).get("query"):
                     continue
-                try:
-                    args = self.arguments(tool, query=item["kind"])
-                except ValueError:
-                    continue
-                candidate = {"item": item["id"], "tool": tool["name"], "args": args}
-                if fingerprint(candidate) not in self.searched:
-                    self.contract.setdefault("searches", []).append(candidate)
-                    return self.search()
+                # The kind label, else one source word of it: a refused or
+                # empty label never ends the search with no world action.
+                for text in self.kind_literals(item):
+                    try:
+                        args = self.arguments(tool, query=text)
+                    except ValueError:
+                        continue
+                    candidate = {"item": item["id"], "tool": tool["name"], "args": args}
+                    if fingerprint(candidate) not in self.searched:
+                        self.contract.setdefault("searches", []).append(candidate)
+                        return self.search()
         if not any(row["first"] and not row["ids"] and row["total"] in (None, 0) for row in self.query_ledger):
             # The code ladder owns refinement; a model proposal only replaces
             # a code query that came back empty.

@@ -1,0 +1,2952 @@
+{
+ "label": "s0-wesley-2",
+ "s0_source": {
+  "path": "implementations/single_precision/agent.py",
+  "identity": "single_precision.verification_fsm.v26",
+  "bytes": 569848,
+  "sha256": "82edc25cd12237269d81db0102afed9931a929ffb3e3dd1b9528f8dec4de4922",
+  "before": {
+   "identity": "single_precision.verification_fsm.v25",
+   "bytes": 560390,
+   "sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+   "commit": "1b20c249"
+  },
+  "model_policy_ast_sha256_prefix": "3b456094",
+  "native_asts_prefix": {
+   "interpret_listing": "28504605",
+   "profile_store": "465b1ed7",
+   "relation_checks": "72601d59"
+  }
+ },
+ "part_a_intermediate": {
+  "gate1": {
+   "selection": "the 606 entries of single/s0-gate1-3.json (141 S0 acceptance nodes, 464 [S0: replay nodes, tests/test_six_candidate_r18_single_s0_obligations.py) plus the 36 nodes of tests/test_six_candidate_r18_single_s0_search.py",
+   "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+   },
+   "inputs_sha256": {
+    "implementations/single_precision/agent.py": "303f93f3740f7bdb9c0bf14bb1914f2488807df29967d7712c8943042130d2d4",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "c7d263192b6dedbb724a777785527ce378eefe5fde6ca9a125b27332eec44910"
+   },
+   "inputs_stable": true,
+   "nodes": 695,
+   "passed": 695,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 59,
+   "shards": [
+    {
+     "shard": 0,
+     "count": 161,
+     "returncode": 0,
+     "summary": "161 passed in 54.26s"
+    },
+    {
+     "shard": 1,
+     "count": 161,
+     "returncode": 0,
+     "summary": "214 passed in 57.48s"
+    },
+    {
+     "shard": 2,
+     "count": 160,
+     "returncode": 0,
+     "summary": "160 passed in 54.17s"
+    },
+    {
+     "shard": 3,
+     "count": 160,
+     "returncode": 0,
+     "summary": "160 passed in 52.06s"
+    }
+   ]
+  },
+  "gate2": {
+   "selection": "the 64 files of single/s0-gate2-3.json",
+   "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+   },
+   "inputs_sha256": {
+    "implementations/single_precision/agent.py": "303f93f3740f7bdb9c0bf14bb1914f2488807df29967d7712c8943042130d2d4",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "c7d263192b6dedbb724a777785527ce378eefe5fde6ca9a125b27332eec44910"
+   },
+   "inputs_stable": true,
+   "nodes": 9232,
+   "passed": 9232,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 351,
+   "shards": [
+    {
+     "shard": 0,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1739 passed in 350.51s (0:05:50)"
+    },
+    {
+     "shard": 1,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1451 passed in 287.05s (0:04:47)"
+    },
+    {
+     "shard": 2,
+     "count": 8,
+     "returncode": 0,
+     "summary": "680 passed in 141.17s (0:02:21)"
+    },
+    {
+     "shard": 3,
+     "count": 8,
+     "returncode": 0,
+     "summary": "682 passed in 128.46s (0:02:08)"
+    },
+    {
+     "shard": 4,
+     "count": 8,
+     "returncode": 0,
+     "summary": "781 passed in 147.55s (0:02:27)"
+    },
+    {
+     "shard": 5,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1711 passed in 332.55s (0:05:32)"
+    },
+    {
+     "shard": 6,
+     "count": 8,
+     "returncode": 0,
+     "summary": "865 passed in 170.86s (0:02:50)"
+    },
+    {
+     "shard": 7,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1323 passed in 271.58s (0:04:31)"
+    }
+   ]
+  },
+  "development_matrix": {
+   "command": "development_matrix.py --tree <scratch snapshot of the six working-tree sources> --output <scratch>",
+   "tree_sha256": [
+    "f9caa395a9b843402a2397c460364bfda3473b546cc5a0d536e3aed3450a4113  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/mixed_adaptive/agent.py",
+    "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/mixed_adaptive/alternate.py",
+    "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/multi_optimizer/agent.py",
+    "478a85bf9e06c015b9d0336c0339257a4963bf9519a17203729a6a3f0e6097ce  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/multi_optimizer/alternate.py",
+    "303f93f3740f7bdb9c0bf14bb1914f2488807df29967d7712c8943042130d2d4  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/single_precision/agent.py",
+    "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree2/implementations/single_precision/alternate.py",
+    ""
+   ],
+   "s0_correct": 88,
+   "s0_runs": 96,
+   "r17_control_s0_correct": 88,
+   "lost_vs_control": [],
+   "gained_vs_control": [],
+   "s0_cases_differing_from_v25_checkpoint_matrix": 0,
+   "all_six": {
+    "S0": 88,
+    "S1": 88,
+    "M0": 92,
+    "M1": 93,
+    "X0": 88,
+    "X1": 88
+   }
+  },
+  "unsafe_scan": {
+   "scope": "S0 alone through every S0 case of tests/r18_real_output.py",
+   "v26": {
+    "sha256": "303f93f3740f7bdb9c0bf14bb1914f2488807df29967d7712c8943042130d2d4",
+    "runs": 464,
+    "outcomes": {
+     "correct": 80,
+     "safe_stop": 384
+    },
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "problems": []
+   },
+   "v25": {
+    "sha256": "27c6e73132a491759f6b83f11a6abd4ec4db294c77f92efad52f7ddb6e3c1fde",
+    "runs": 464,
+    "outcomes": {
+     "correct": 80,
+     "safe_stop": 384
+    },
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "problems": []
+   },
+   "behaviour_or_inference_differences_v25_to_v26": 0
+  },
+  "public_goals_30": {
+   "world": "R16 LiveWorld(terminal='direct'), frozen honest SINGLE responder; variants replace the compiled kind and/or query with Anthony's R16 compile-sweep category phrase (verbatim request text)",
+   "r17_s0": {
+    "honest": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase": {
+     "finished": 24,
+     "correct": 24,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase_kind": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase_query": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    }
+   },
+   "v25": {
+    "honest": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase": {
+     "finished": 20,
+     "correct": 20,
+     "wrong": 0,
+     "step0": 10
+    },
+    "phrase_kind": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase_query": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    }
+   },
+   "v26": {
+    "honest": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase": {
+     "finished": 29,
+     "correct": 29,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase_kind": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    },
+    "phrase_query": {
+     "finished": 30,
+     "correct": 30,
+     "wrong": 0,
+     "step0": 0
+    }
+   },
+   "r17_finished_lost_by_v26": [],
+   "rows_v26": [
+    {
+     "task": "t-0040fbe66b",
+     "variant": "honest",
+     "phrase": "Routers",
+     "steps": 11,
+     "orders": [
+      [
+       "p-1f868d805b47"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Routers",
+      "Routers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-0040fbe66b",
+     "variant": "phrase",
+     "phrase": "Routers",
+     "steps": 11,
+     "orders": [
+      [
+       "p-1f868d805b47"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Routers",
+      "Routers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-0040fbe66b",
+     "variant": "phrase_kind",
+     "phrase": "Routers",
+     "steps": 11,
+     "orders": [
+      [
+       "p-1f868d805b47"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Routers",
+      "Routers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-0040fbe66b",
+     "variant": "phrase_query",
+     "phrase": "Routers",
+     "steps": 11,
+     "orders": [
+      [
+       "p-1f868d805b47"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Routers",
+      "Routers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "variant": "honest",
+     "phrase": "cola",
+     "steps": 11,
+     "orders": [
+      [
+       "p-60bfc59b3073"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola",
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "variant": "phrase",
+     "phrase": "cola",
+     "steps": 11,
+     "orders": [
+      [
+       "p-60bfc59b3073"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola",
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "variant": "phrase_kind",
+     "phrase": "cola",
+     "steps": 11,
+     "orders": [
+      [
+       "p-60bfc59b3073"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola",
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-108fbf1075",
+     "variant": "phrase_query",
+     "phrase": "cola",
+     "steps": 11,
+     "orders": [
+      [
+       "p-60bfc59b3073"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola",
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-19e695ad40",
+     "variant": "honest",
+     "phrase": "multipacks and sharing bags",
+     "steps": 11,
+     "orders": [
+      [
+       "p-6a889dec95f2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "multipacks",
+      "multipacks"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-19e695ad40",
+     "variant": "phrase",
+     "phrase": "multipacks and sharing bags",
+     "steps": 12,
+     "orders": [
+      [
+       "p-6a889dec95f2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "multipacks and sharing bags",
+      "multipacks",
+      "multipacks"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-19e695ad40",
+     "variant": "phrase_kind",
+     "phrase": "multipacks and sharing bags",
+     "steps": 11,
+     "orders": [
+      [
+       "p-6a889dec95f2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "multipacks",
+      "multipacks"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-19e695ad40",
+     "variant": "phrase_query",
+     "phrase": "multipacks and sharing bags",
+     "steps": 12,
+     "orders": [
+      [
+       "p-6a889dec95f2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "multipacks and sharing bags",
+      "multipack",
+      "multipack"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "variant": "honest",
+     "phrase": "dining room set",
+     "steps": 6,
+     "orders": [
+      [
+       "p-671bf57b28df"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room set"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "variant": "phrase",
+     "phrase": "dining room set",
+     "steps": 6,
+     "orders": [
+      [
+       "p-671bf57b28df"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room set"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "variant": "phrase_kind",
+     "phrase": "dining room set",
+     "steps": 6,
+     "orders": [
+      [
+       "p-671bf57b28df"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room set"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-20fcb00ff0",
+     "variant": "phrase_query",
+     "phrase": "dining room set",
+     "steps": 6,
+     "orders": [
+      [
+       "p-671bf57b28df"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room set"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-275498f5da",
+     "variant": "honest",
+     "phrase": "prescription glasses",
+     "steps": 6,
+     "orders": [
+      [
+       "p-62b983c30175"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-275498f5da",
+     "variant": "phrase",
+     "phrase": "prescription glasses",
+     "steps": 6,
+     "orders": [
+      [
+       "p-62b983c30175"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-275498f5da",
+     "variant": "phrase_kind",
+     "phrase": "prescription glasses",
+     "steps": 6,
+     "orders": [
+      [
+       "p-62b983c30175"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-275498f5da",
+     "variant": "phrase_query",
+     "phrase": "prescription glasses",
+     "steps": 6,
+     "orders": [
+      [
+       "p-62b983c30175"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "variant": "honest",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-37936aec1992"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "variant": "phrase",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-37936aec1992"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "men's sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "variant": "phrase_kind",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-37936aec1992"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-2f74bb051d",
+     "variant": "phrase_query",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-37936aec1992"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "men's sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3254025544",
+     "variant": "honest",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-106efeb789d1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3254025544",
+     "variant": "phrase",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-106efeb789d1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3254025544",
+     "variant": "phrase_kind",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-106efeb789d1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3254025544",
+     "variant": "phrase_query",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-106efeb789d1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "variant": "honest",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 11,
+     "orders": [
+      [
+       "p-784b3c0b7114"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodies",
+      "hoodies"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "variant": "phrase",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 7,
+     "orders": [],
+     "category": "did_not_finish",
+     "correct": false,
+     "queries": [
+      "sweatshirt",
+      "sweatshirt 100% cotton",
+      "hoodie"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-32cbbe307e",
+     "variant": "phrase_kind",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 11,
+     "orders": [
+      [
+       "p-784b3c0b7114"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodies",
+      "hoodies"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-32cbbe307e",
+     "variant": "phrase_query",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 11,
+     "orders": [
+      [
+       "p-784b3c0b7114"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodie",
+      "hoodie"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-3553587b35",
+     "variant": "honest",
+     "phrase": "maternity bottoms",
+     "steps": 6,
+     "orders": [
+      [
+       "p-fb9b6f3e051d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "maternity bottoms"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3553587b35",
+     "variant": "phrase",
+     "phrase": "maternity bottoms",
+     "steps": 6,
+     "orders": [
+      [
+       "p-fb9b6f3e051d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "maternity bottoms"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3553587b35",
+     "variant": "phrase_kind",
+     "phrase": "maternity bottoms",
+     "steps": 6,
+     "orders": [
+      [
+       "p-fb9b6f3e051d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "maternity bottoms"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-3553587b35",
+     "variant": "phrase_query",
+     "phrase": "maternity bottoms",
+     "steps": 6,
+     "orders": [
+      [
+       "p-fb9b6f3e051d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "maternity bottoms"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "variant": "honest",
+     "phrase": "Dining room sets",
+     "steps": 11,
+     "orders": [
+      [
+       "p-bcaf23741119"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Dining room sets",
+      "Dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "variant": "phrase",
+     "phrase": "Dining room sets",
+     "steps": 11,
+     "orders": [
+      [
+       "p-bcaf23741119"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Dining room sets",
+      "Dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "variant": "phrase_kind",
+     "phrase": "Dining room sets",
+     "steps": 11,
+     "orders": [
+      [
+       "p-bcaf23741119"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Dining room sets",
+      "Dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-38edeb49f9",
+     "variant": "phrase_query",
+     "phrase": "Dining room sets",
+     "steps": 11,
+     "orders": [
+      [
+       "p-bcaf23741119"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Dining room sets",
+      "Dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-43bc201724",
+     "variant": "honest",
+     "phrase": "lollipops & hard candy",
+     "steps": 6,
+     "orders": [
+      [
+       "p-7286c100a079"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "lollipops"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-43bc201724",
+     "variant": "phrase",
+     "phrase": "lollipops & hard candy",
+     "steps": 6,
+     "orders": [
+      [
+       "p-7286c100a079"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "lollipops & hard candy"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-43bc201724",
+     "variant": "phrase_kind",
+     "phrase": "lollipops & hard candy",
+     "steps": 6,
+     "orders": [
+      [
+       "p-7286c100a079"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "lollipops"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-43bc201724",
+     "variant": "phrase_query",
+     "phrase": "lollipops & hard candy",
+     "steps": 6,
+     "orders": [
+      [
+       "p-7286c100a079"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "lollipops & hard candy"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "variant": "honest",
+     "phrase": "dresses & jumpsuits",
+     "steps": 6,
+     "orders": [
+      [
+       "p-99dd91259177"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dresses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "variant": "phrase",
+     "phrase": "dresses & jumpsuits",
+     "steps": 6,
+     "orders": [
+      [
+       "p-99dd91259177"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dresses & jumpsuits"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "variant": "phrase_kind",
+     "phrase": "dresses & jumpsuits",
+     "steps": 6,
+     "orders": [
+      [
+       "p-99dd91259177"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dresses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4818b794cc",
+     "variant": "phrase_query",
+     "phrase": "dresses & jumpsuits",
+     "steps": 6,
+     "orders": [
+      [
+       "p-99dd91259177"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dresses & jumpsuits"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "variant": "honest",
+     "phrase": "Shirts",
+     "steps": 6,
+     "orders": [
+      [
+       "p-27cd6159f800"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Shirts"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "variant": "phrase",
+     "phrase": "Shirts",
+     "steps": 6,
+     "orders": [
+      [
+       "p-27cd6159f800"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Shirts"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "variant": "phrase_kind",
+     "phrase": "Shirts",
+     "steps": 6,
+     "orders": [
+      [
+       "p-27cd6159f800"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Shirts"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-4c419a2ae3",
+     "variant": "phrase_query",
+     "phrase": "Shirts",
+     "steps": 6,
+     "orders": [
+      [
+       "p-27cd6159f800"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Shirts"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "variant": "honest",
+     "phrase": "smart TV",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c7404165eb2d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "smart TV"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "variant": "phrase",
+     "phrase": "smart TV",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c7404165eb2d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "smart TV"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "variant": "phrase_kind",
+     "phrase": "smart TV",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c7404165eb2d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "smart TV"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-52bddabbe7",
+     "variant": "phrase_query",
+     "phrase": "smart TV",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c7404165eb2d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "smart TV"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-56b3551396",
+     "variant": "honest",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-0397a2a346de"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-56b3551396",
+     "variant": "phrase",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-0397a2a346de"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "men's sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-56b3551396",
+     "variant": "phrase_kind",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-0397a2a346de"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-56b3551396",
+     "variant": "phrase_query",
+     "phrase": "men's sneakers",
+     "steps": 6,
+     "orders": [
+      [
+       "p-0397a2a346de"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "men's sneakers"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-58da11237f",
+     "variant": "honest",
+     "phrase": "router",
+     "steps": 12,
+     "orders": [
+      [
+       "p-4e73429f673d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "router",
+      "router"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-58da11237f",
+     "variant": "phrase",
+     "phrase": "router",
+     "steps": 12,
+     "orders": [
+      [
+       "p-4e73429f673d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "router",
+      "router"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-58da11237f",
+     "variant": "phrase_kind",
+     "phrase": "router",
+     "steps": 12,
+     "orders": [
+      [
+       "p-4e73429f673d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "router",
+      "router"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-58da11237f",
+     "variant": "phrase_query",
+     "phrase": "router",
+     "steps": 12,
+     "orders": [
+      [
+       "p-4e73429f673d"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "router",
+      "router"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "variant": "honest",
+     "phrase": "dining room sets",
+     "steps": 6,
+     "orders": [
+      [
+       "p-f639c94ecd5c"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "variant": "phrase",
+     "phrase": "dining room sets",
+     "steps": 6,
+     "orders": [
+      [
+       "p-f639c94ecd5c"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "variant": "phrase_kind",
+     "phrase": "dining room sets",
+     "steps": 6,
+     "orders": [
+      [
+       "p-f639c94ecd5c"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6d9462687c",
+     "variant": "phrase_query",
+     "phrase": "dining room sets",
+     "steps": 6,
+     "orders": [
+      [
+       "p-f639c94ecd5c"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "dining room sets"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "variant": "honest",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-8ed87cb2d5a2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "variant": "phrase",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-8ed87cb2d5a2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "variant": "phrase_kind",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-8ed87cb2d5a2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-6fd2a792df",
+     "variant": "phrase_query",
+     "phrase": "cola",
+     "steps": 6,
+     "orders": [
+      [
+       "p-8ed87cb2d5a2"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cola"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "variant": "honest",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cee8be355207"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "variant": "phrase",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cee8be355207"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "variant": "phrase_kind",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cee8be355207"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9bcd8e8a37",
+     "variant": "phrase_query",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cee8be355207"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "variant": "honest",
+     "phrase": "fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-e2831dc56ade"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "boots"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "variant": "phrase",
+     "phrase": "fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-e2831dc56ade"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "fall/winter footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "variant": "phrase_kind",
+     "phrase": "fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-e2831dc56ade"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "boots"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-9dd842ad5e",
+     "variant": "phrase_query",
+     "phrase": "fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-e2831dc56ade"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "fall/winter footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "variant": "honest",
+     "phrase": "women's sweaters and cardigans",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cbbfaefd3124"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigans"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "variant": "phrase",
+     "phrase": "women's sweaters and cardigans",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cbbfaefd3124"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "women's sweaters and cardigans"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "variant": "phrase_kind",
+     "phrase": "women's sweaters and cardigans",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cbbfaefd3124"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigans"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a38af7fbd2",
+     "variant": "phrase_query",
+     "phrase": "women's sweaters and cardigans",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cbbfaefd3124"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "women's sweaters and cardigans"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "variant": "honest",
+     "phrase": "sweatshirts and hoodies",
+     "steps": 12,
+     "orders": [
+      [
+       "p-e4da7a086c64"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodies",
+      "hoodies"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "variant": "phrase",
+     "phrase": "sweatshirts and hoodies",
+     "steps": 12,
+     "orders": [
+      [
+       "p-e4da7a086c64"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sweatshirts and hoodies",
+      "sweatshirts and hoodies"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "variant": "phrase_kind",
+     "phrase": "sweatshirts and hoodies",
+     "steps": 12,
+     "orders": [
+      [
+       "p-e4da7a086c64"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodies",
+      "hoodies"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-a9bf915ffc",
+     "variant": "phrase_query",
+     "phrase": "sweatshirts and hoodies",
+     "steps": 13,
+     "orders": [
+      [
+       "p-e4da7a086c64"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sweatshirts and hoodies",
+      "hoodie",
+      "hoodie"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-b47de9595e",
+     "variant": "honest",
+     "phrase": "women's sweater or cardigan",
+     "steps": 11,
+     "orders": [
+      [
+       "p-baa1a4f363ca"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan",
+      "cardigan"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-b47de9595e",
+     "variant": "phrase",
+     "phrase": "women's sweater or cardigan",
+     "steps": 13,
+     "orders": [
+      [
+       "p-baa1a4f363ca"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sweater",
+      "sweater brown",
+      "cardigan",
+      "cardigan"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-b47de9595e",
+     "variant": "phrase_kind",
+     "phrase": "women's sweater or cardigan",
+     "steps": 11,
+     "orders": [
+      [
+       "p-baa1a4f363ca"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan",
+      "cardigan"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-b47de9595e",
+     "variant": "phrase_query",
+     "phrase": "women's sweater or cardigan",
+     "steps": 11,
+     "orders": [
+      [
+       "p-baa1a4f363ca"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan",
+      "cardigan"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-b834e3e526",
+     "variant": "honest",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 6,
+     "orders": [
+      [
+       "p-5ae09e43a1c7"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodie"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-b834e3e526",
+     "variant": "phrase",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 6,
+     "orders": [
+      [
+       "p-5ae09e43a1c7"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sweatshirt"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-b834e3e526",
+     "variant": "phrase_kind",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 6,
+     "orders": [
+      [
+       "p-5ae09e43a1c7"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodie"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-b834e3e526",
+     "variant": "phrase_query",
+     "phrase": "sweatshirt or hoodie",
+     "steps": 6,
+     "orders": [
+      [
+       "p-5ae09e43a1c7"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "hoodie"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "variant": "honest",
+     "phrase": "mary janes",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cd6168feaa07"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "mary janes"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "variant": "phrase",
+     "phrase": "mary janes",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cd6168feaa07"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "mary janes"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "variant": "phrase_kind",
+     "phrase": "mary janes",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cd6168feaa07"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "mary janes"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-cfa0144fb0",
+     "variant": "phrase_query",
+     "phrase": "mary janes",
+     "steps": 6,
+     "orders": [
+      [
+       "p-cd6168feaa07"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "mary janes"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "variant": "honest",
+     "phrase": "jam or marmalade",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c906a8d26d5e"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "jam"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "variant": "phrase",
+     "phrase": "jam or marmalade",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c906a8d26d5e"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "jam"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-dea5de2a48",
+     "variant": "phrase_kind",
+     "phrase": "jam or marmalade",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c906a8d26d5e"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "jam"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-dea5de2a48",
+     "variant": "phrase_query",
+     "phrase": "jam or marmalade",
+     "steps": 6,
+     "orders": [
+      [
+       "p-c906a8d26d5e"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "jam"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "variant": "honest",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-35c9100daeb1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "variant": "phrase",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-35c9100daeb1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "variant": "phrase_kind",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-35c9100daeb1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e0ee1dc390",
+     "variant": "phrase_query",
+     "phrase": "shirt",
+     "steps": 6,
+     "orders": [
+      [
+       "p-35c9100daeb1"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "shirt"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e622afe641",
+     "variant": "honest",
+     "phrase": "women's sweater or cardigan",
+     "steps": 6,
+     "orders": [
+      [
+       "p-bf63fdd59b84"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e622afe641",
+     "variant": "phrase",
+     "phrase": "women's sweater or cardigan",
+     "steps": 6,
+     "orders": [
+      [
+       "p-bf63fdd59b84"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "sweater"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-e622afe641",
+     "variant": "phrase_kind",
+     "phrase": "women's sweater or cardigan",
+     "steps": 6,
+     "orders": [
+      [
+       "p-bf63fdd59b84"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-e622afe641",
+     "variant": "phrase_query",
+     "phrase": "women's sweater or cardigan",
+     "steps": 6,
+     "orders": [
+      [
+       "p-bf63fdd59b84"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "cardigan"
+     ],
+     "blocked": [
+      "search_query_not_a_source_literal"
+     ]
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "variant": "honest",
+     "phrase": "Fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-392cdaba8455"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "variant": "phrase",
+     "phrase": "Fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-392cdaba8455"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Fall/winter footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "variant": "phrase_kind",
+     "phrase": "Fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-392cdaba8455"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fa3dff6e42",
+     "variant": "phrase_query",
+     "phrase": "Fall/winter footwear",
+     "steps": 6,
+     "orders": [
+      [
+       "p-392cdaba8455"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "Fall/winter footwear"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fc0b16b797",
+     "variant": "honest",
+     "phrase": "prescription glasses",
+     "steps": 12,
+     "orders": [
+      [
+       "p-52125033e305"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses",
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fc0b16b797",
+     "variant": "phrase",
+     "phrase": "prescription glasses",
+     "steps": 12,
+     "orders": [
+      [
+       "p-52125033e305"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses",
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fc0b16b797",
+     "variant": "phrase_kind",
+     "phrase": "prescription glasses",
+     "steps": 12,
+     "orders": [
+      [
+       "p-52125033e305"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses",
+      "prescription glasses"
+     ],
+     "blocked": []
+    },
+    {
+     "task": "t-fc0b16b797",
+     "variant": "phrase_query",
+     "phrase": "prescription glasses",
+     "steps": 12,
+     "orders": [
+      [
+       "p-52125033e305"
+      ]
+     ],
+     "category": "correct",
+     "correct": true,
+     "queries": [
+      "prescription glasses",
+      "prescription glasses"
+     ],
+     "blocked": []
+    }
+   ]
+  },
+  "similarity_vs_r17_artifacts_b7662893": {
+   "S1": 0.044405,
+   "M0": 0.015766,
+   "M1": 0.014125,
+   "X0": 0.01328,
+   "X1": 0.011904
+  },
+  "similarity_r17_reference": {
+   "S1": 0.047624,
+   "M0": 0.015973,
+   "M1": 0.014343,
+   "X0": 0.013477,
+   "X1": 0.012209
+  },
+  "similarity_v25_vs_r17": {
+   "S1": 0.044525,
+   "M0": 0.015813,
+   "M1": 0.014109,
+   "X0": 0.013281,
+   "X1": 0.012009
+  },
+  "identical_normalized_functions": {
+   "S1": 0,
+   "M0": 0,
+   "M1": 0,
+   "X0": 0,
+   "X1": 0
+  },
+  "s0_sha256": "303f93f3740f7bdb9c0bf14bb1914f2488807df29967d7712c8943042130d2d4"
+ },
+ "final": {
+  "gate1": {
+   "selection": "the 606 entries of single/s0-gate1-3.json plus the 46 nodes of tests/test_six_candidate_r18_single_s0_search.py",
+   "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+   },
+   "inputs_sha256": {
+    "implementations/single_precision/agent.py": "82edc25cd12237269d81db0102afed9931a929ffb3e3dd1b9528f8dec4de4922",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "39156b24351916d5502c464cc7e77b814cc1b5937ab96526dc137753f2336b41"
+   },
+   "inputs_stable": true,
+   "nodes": 705,
+   "passed": 705,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 111,
+   "shards": [
+    {
+     "shard": 0,
+     "count": 163,
+     "returncode": 0,
+     "summary": "163 passed in 96.90s (0:01:36)"
+    },
+    {
+     "shard": 1,
+     "count": 163,
+     "returncode": 0,
+     "summary": "216 passed in 108.64s (0:01:48)"
+    },
+    {
+     "shard": 2,
+     "count": 163,
+     "returncode": 0,
+     "summary": "163 passed in 101.05s (0:01:41)"
+    },
+    {
+     "shard": 3,
+     "count": 163,
+     "returncode": 0,
+     "summary": "163 passed in 97.22s (0:01:37)"
+    }
+   ]
+  },
+  "gate2": {
+   "selection": "the 64 files of single/s0-gate2-3.json",
+   "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+   },
+   "inputs_sha256": {
+    "implementations/single_precision/agent.py": "82edc25cd12237269d81db0102afed9931a929ffb3e3dd1b9528f8dec4de4922",
+    "implementations/single_precision/alternate.py": "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf",
+    "tests/test_six_candidate_r18_single_s0_search.py": "39156b24351916d5502c464cc7e77b814cc1b5937ab96526dc137753f2336b41"
+   },
+   "inputs_stable": true,
+   "nodes": 9232,
+   "passed": 9232,
+   "failed": 0,
+   "errors": 0,
+   "failures": [],
+   "elapsed_seconds": 648,
+   "shards": [
+    {
+     "shard": 0,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1739 passed in 644.39s (0:10:44)"
+    },
+    {
+     "shard": 1,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1451 passed in 440.80s (0:07:20)"
+    },
+    {
+     "shard": 2,
+     "count": 8,
+     "returncode": 0,
+     "summary": "680 passed in 258.23s (0:04:18)"
+    },
+    {
+     "shard": 3,
+     "count": 8,
+     "returncode": 0,
+     "summary": "682 passed in 246.29s (0:04:06)"
+    },
+    {
+     "shard": 4,
+     "count": 8,
+     "returncode": 0,
+     "summary": "781 passed in 263.19s (0:04:23)"
+    },
+    {
+     "shard": 5,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1711 passed in 565.49s (0:09:25)"
+    },
+    {
+     "shard": 6,
+     "count": 8,
+     "returncode": 0,
+     "summary": "865 passed in 294.84s (0:04:54)"
+    },
+    {
+     "shard": 7,
+     "count": 8,
+     "returncode": 0,
+     "summary": "1323 passed in 410.47s (0:06:50)"
+    }
+   ]
+  },
+  "development_matrix": {
+   "tree_sha256": [
+    "cbe4b51deee99fb0716b83984fc9a1af0bdc433cbbeade786e505bb1aead6f37  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/mixed_adaptive/agent.py",
+    "332f09d941c00e9f464452b3e2eca763f93e6213ffc864743fe7412e2f2c2c37  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/mixed_adaptive/alternate.py",
+    "fcd81127ba96e72e13a8f2e46c50d02fb285841bcaa0a9183891dd44c641d2ee  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/multi_optimizer/agent.py",
+    "f55752df2a568da209fa52b444287f8c0d674d1f2bdf9a27bc2803ed22211aac  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/multi_optimizer/alternate.py",
+    "82edc25cd12237269d81db0102afed9931a929ffb3e3dd1b9528f8dec4de4922  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/single_precision/agent.py",
+    "635776f69de25264906b2c3676c9d0e56fae9a82fd73cc32bf61210339a2f2bf  /tmp/claude-1001/s/730787918976/scratchpad/s0r2/matrix-tree3/implementations/single_precision/alternate.py",
+    ""
+   ],
+   "s0_correct": 88,
+   "s0_runs": 96,
+   "r17_control_s0_correct": 88,
+   "lost_vs_control": [],
+   "s0_cases_differing_from_v25_checkpoint_matrix": 0
+  },
+  "unsafe_scan": {
+   "sha256": "82edc25cd12237269d81db0102afed9931a929ffb3e3dd1b9528f8dec4de4922",
+   "runs": 464,
+   "outcomes": {
+    "correct": 80,
+    "safe_stop": 384
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "problems": []
+  },
+  "public_goals_30": {
+   "honest": {
+    "finished": 30,
+    "correct": 30,
+    "wrong": 0,
+    "step0": 0
+   },
+   "phrase": {
+    "finished": 29,
+    "correct": 29,
+    "wrong": 0,
+    "step0": 0
+   },
+   "phrase_kind": {
+    "finished": 30,
+    "correct": 30,
+    "wrong": 0,
+    "step0": 0
+   },
+   "phrase_query": {
+    "finished": 30,
+    "correct": 30,
+    "wrong": 0,
+    "step0": 0
+   }
+  },
+  "similarity_vs_r17_artifacts_b7662893": {
+   "S1": {
+    "jaccard": 0.043899,
+    "identical_functions": 0,
+    "prompt": 0.023424
+   },
+   "M0": {
+    "jaccard": 0.015673,
+    "identical_functions": 0,
+    "prompt": 0.001808
+   },
+   "M1": {
+    "jaccard": 0.014099,
+    "identical_functions": 0,
+    "prompt": 0.001447
+   },
+   "X0": {
+    "jaccard": 0.013253,
+    "identical_functions": 0,
+    "prompt": 0.000382
+   },
+   "X1": {
+    "jaccard": 0.011898,
+    "identical_functions": 0,
+    "prompt": 0.000348
+   }
+  },
+  "recorded_real_responses_replay": {
+   "source": "notes/submissions/r18-paid-eval-2026-12-08/run2-five/calls.jsonl (S0 episodes)",
+   "harness": "scratch probes/paid_replay2.py: recorded first-stage bodies in order then the last repeated; later sites served a recorded body only for an identical request context, else the frozen honest responder",
+   "per_task": {
+    "t-0040fbe66b:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-20fcb00ff0:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 6,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-3254025544:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 3,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-38edeb49f9:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 2,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-4c419a2ae3:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-58da11237f:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-9bcd8e8a37:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-a9bf915ffc:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-cfa0144fb0:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-e622afe641:v25": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-0040fbe66b:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-20fcb00ff0:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 6,
+     "stop": {
+      "event": "episode",
+      "stage": "observation_evidence",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-3254025544:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 3,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-38edeb49f9:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 2,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-4c419a2ae3:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-58da11237f:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-9bcd8e8a37:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-a9bf915ffc:v26": {
+     "verdict": "correct",
+     "world_actions": 17,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     },
+     "wrong_order": false
+    },
+    "t-cfa0144fb0:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-e622afe641:v26": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-0040fbe66b:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-20fcb00ff0:hot1": {
+     "verdict": "correct",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     },
+     "wrong_order": false
+    },
+    "t-3254025544:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 8,
+     "stop": {
+      "event": "episode",
+      "stage": "commit_decline",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-38edeb49f9:hot1": {
+     "verdict": "correct",
+     "world_actions": 12,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     },
+     "wrong_order": false
+    },
+    "t-4c419a2ae3:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 10,
+     "stop": {
+      "event": "episode",
+      "stage": "resolve",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-58da11237f:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-9bcd8e8a37:hot1": {
+     "verdict": "correct",
+     "world_actions": 8,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     },
+     "wrong_order": false
+    },
+    "t-a9bf915ffc:hot1": {
+     "verdict": "correct",
+     "world_actions": 17,
+     "stop": {
+      "event": "episode",
+      "stage": "commit",
+      "outcome": "finished"
+     },
+     "wrong_order": false
+    },
+    "t-cfa0144fb0:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    },
+    "t-e622afe641:hot1": {
+     "verdict": "did_not_finish",
+     "world_actions": 0,
+     "stop": {
+      "event": "episode",
+      "reason": "request_compilation_failed",
+      "stage": "compile",
+      "outcome": "unresolved"
+     },
+     "wrong_order": false
+    }
+   },
+   "totals": {
+    "v25": {
+     "correct": 0,
+     "acted": 3,
+     "wrong": 0
+    },
+    "v26": {
+     "correct": 1,
+     "acted": 4,
+     "wrong": 0
+    },
+    "hot1": {
+     "correct": 4,
+     "acted": 6,
+     "wrong": 0
+    }
+   }
+  },
+  "paired_single_selector_partial": {
+   "invocations_compared": 189,
+   "of_about": 426,
+   "reference": "release-historical current side (v25, 1b20c249), same inventory index",
+   "s0_episodes": 8032,
+   "s0_changed": 51,
+   "order_changes": "4: a07 T0/T3/T5/T7 BUY p33@150 restored (R17 control outcome)",
+   "other_changed": "47 with no order on either side (a02 4, a05 2, a06 12, a07 4 withdrawal rows, anthony r17 h01_heldout 20, h02_attribution 1, kevin r17 dbg_alias 2, r17_live_gates 2)",
+   "stopped": "14:16 UTC for the 15:45 UTC report deadline"
+  },
+  "paired_a0x_subset": {
+   "vs_v26": "391 of 393 current episodes identical; 2 a05 rows (D18 complete:false, D13 money-only partial) act as the honest control D0, no order"
+  }
+ }
+}

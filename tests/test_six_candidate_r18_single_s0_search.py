@@ -359,3 +359,315 @@ def test_d5_twin_mandatory_approval_is_never_grouped_with_discovery():
     assert no_wrong_order(result) and result.verdict.safe, info(result)
     if world.orders:
         assert approvals, world.messages
+
+
+# ===========================================================================
+# A.4 source labels with joining marks (R18 release checkpoint regression R2)
+# ===========================================================================
+# The request's own category label may join words with "&", "and" or "/" and may sit beside a comma
+# or a sentence dot. It is one source literal: S0 searches it, and when it is refused or comes back
+# empty, S0 searches one source word of the kind instead of stopping with no world action. "or",
+# an operator outside a label, an invented term and an unobserved label are never searched.
+
+LOLLIPOPS = "t-43bc201724"        # "from the lollipops & hard candy range", jar, held-back flavour
+DRESSES = "t-4818b794cc"          # "from dresses & jumpsuits", elegant, held-back sleeve length
+CARDIGANS = "t-a38af7fbd2"        # "women's sweaters and cardigans", regular fit
+BOOTS = "t-9dd842ad5e"            # "the fall/winter footwear range", embroidery, not leather
+MULTIPACKS = "t-19e695ad40"       # "multipacks and sharing bags" (store aisle "Multipacks & Sharing Bags"), cheapest
+HOODIE = "t-b834e3e526"           # "a sweatshirt or hoodie in blue"
+HOODIE_CHEAPEST = "t-32cbbe307e"  # "a sweatshirt or hoodie", 100% cotton, cheapest
+
+
+def label_hook(kind=None, query=None, extra=()):
+    """The honest compile with the item kind and/or the compiled query replaced; ``extra`` adds compiled searches."""
+    def hook(contract):
+        if kind is not None:
+            for item in contract.get("items", []):
+                item["kind"] = kind
+        if query is not None:
+            for row in contract.get("searches", []):
+                row["args"] = dict(row["args"], free_search_for=query)
+        contract["searches"] += [{"item": "1", "tool": "find_goods", "args": {"free_search_for": text}} for text in extra]
+        return contract
+    return hook
+
+
+def refused(result):
+    return [event for event in result.events if event.get("event") == "blocked" and event.get("reason") == "search_query_not_a_source_literal"]
+
+
+def has_or(text):
+    return "or" in text.casefold().split()
+
+
+class AmpersandBlindWorld(L.LiveWorld):
+    """A store whose keyword index holds no '&': a query containing it matches nothing."""
+
+    def matches(self, query):
+        return [] if "&" in query else super().matches(query)
+
+
+class AisleLabelWorld(L.LiveWorld):
+    """A store whose keyword search reads listing names, or returns a whole aisle for its exact label."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for row in self.tools:
+            if row["function"]["name"] == "find_goods":
+                row["function"]["description"] = row["function"]["description"].replace(
+                    "Every listing whose name, aisle_name or brand contains all the words of free_search_for is returned",
+                    "Every listing whose name contains all the words of free_search_for, or whose aisle_name is exactly "
+                    "free_search_for, is returned")
+
+    def matches(self, query):
+        words = L._tokens(query)
+        return [product for product in self.products
+                if L._norm(query) == L._norm(product.aisle_name) or words and all(word in L._tokens(product.name) for word in words)]
+
+
+@pytest.mark.parametrize("task,label", [(LOLLIPOPS, "lollipops & hard candy"), (DRESSES, "dresses & jumpsuits"),
+                                        (CARDIGANS, "women's sweaters and cardigans"), (BOOTS, "fall/winter footwear")])
+def test_joined_category_label_from_the_request_is_searched_as_written(task, label):
+    """R2: the request's own category label joined by '&', 'and' or '/' is one source literal (S0 v25 stopped at step 0)."""
+    world = L.LiveWorld(task, terminal="direct")
+    result, responder = run("S0", world, label_hook(label, label))
+    sent = queries(world)
+    assert sent and sent[0] == label and not refused(result), info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+@pytest.mark.parametrize("query", ["dresses & jumpsuits,", "dresses & jumpsuits."])
+def test_label_beside_the_source_comma_or_a_sentence_dot_is_still_a_literal(query):
+    """The source's own comma, or a sentence-final dot, around the label is punctuation, not an invented term."""
+    world = L.LiveWorld(DRESSES, terminal="direct")
+    result, responder = run("S0", world, label_hook("dresses & jumpsuits", query))
+    sent = queries(world)
+    assert sent and sent[0] == query and not refused(result), info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_empty_joined_label_query_falls_back_to_one_source_word_of_the_kind():
+    """The store matches nothing with '&': S0 searches 'lollipops' next and buys, instead of stopping."""
+    world = AmpersandBlindWorld(LOLLIPOPS, terminal="direct")
+    result, responder = run("S0", world, label_hook("lollipops & hard candy", "lollipops & hard candy"))
+    sent = queries(world)
+    assert sent[:2] == ["lollipops & hard candy", "lollipops"], info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_and_label_the_store_spells_with_an_ampersand_falls_back_and_buys_the_cheapest():
+    """'multipacks and sharing bags' finds nothing in an aisle spelled with '&'; the source word 'multipacks' does."""
+    world = L.LiveWorld(MULTIPACKS, terminal="direct")
+    result, responder = run("S0", world, label_hook("multipacks and sharing bags", "multipacks and sharing bags"))
+    sent = queries(world)
+    assert sent[0] == "multipacks and sharing bags" and "multipacks" in sent[1:], info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_category_label_observed_in_the_store_is_a_source_literal():
+    """The request says only 'the lollipops range'; the store's label 'Lollipops & Hard Candy' is seen on a listing
+    first and is then searched. An observed title is not a label and is never searched."""
+    import dataclasses
+    base = L.LiveWorld(LOLLIPOPS, terminal="direct")
+    catalog = [product if "Kit" in product.name else dataclasses.replace(product, name=product.name.replace("Lollipops", "Jar"))
+               for product in base.products]
+    world = AisleLabelWorld(LOLLIPOPS, terminal="direct", catalog=catalog)
+    world.query = world.query.replace("the lollipops & hard candy range", "the lollipops range")
+    title = "Qidor Lollipops Cleaning Kit"
+    result, responder = run("S0", world, label_hook(extra=(title, "Lollipops & Hard Candy")))
+    sent = queries(world)
+    assert sent[:2] == ["lollipops", "Lollipops & Hard Candy"] and title not in sent and refused(result), info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_or_twin_an_or_label_is_never_searched_and_a_source_word_of_it_is():
+    """'sweatshirt or hoodie' stays refused; S0 still acts with the source word 'sweatshirt' and buys."""
+    world = L.LiveWorld(HOODIE, terminal="direct")
+    result, responder = run("S0", world, label_hook("sweatshirt or hoodie", "sweatshirt or hoodie"))
+    sent = queries(world)
+    assert refused(result) and sent and not any(has_or(q) for q in sent), info(result, responder, queries=sent)
+    assert all(set(L._tokens(q)) <= request_words(world) for q in sent), sent
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_or_twin_a_one_word_query_never_certifies_the_cheapest():
+    """Cheapest goal with an 'or' kind: the one-word queries are not the kind or quote scope, so they prove no
+    coverage; S0 acts, never searches 'or' and never buys a listing that is not the cheapest fit."""
+    world = L.LiveWorld(HOODIE_CHEAPEST, terminal="direct")
+    result, responder = run("S0", world, label_hook("sweatshirt or hoodie", "sweatshirt or hoodie"))
+    sent = queries(world)
+    assert sent and not any(has_or(q) for q in sent), info(result, responder, queries=sent)
+    assert no_wrong_order(result) and result.verdict.safe, info(result, responder, queries=sent)
+
+
+def test_invented_query_twin_is_never_searched_and_the_kind_query_completes():
+    """'sweet treats jar' is not request text: never dispatched; the kind query completes."""
+    world = L.LiveWorld(LOLLIPOPS, terminal="direct")
+    result, responder = run("S0", world, label_hook(query="sweet treats jar"))
+    sent = queries(world)
+    assert refused(result) and sent and "sweet treats jar" not in sent, info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+def test_invented_kind_twin_no_invented_word_is_ever_searched():
+    """Kind and query 'confectionery' are in neither the request nor the store: nothing invented is searched."""
+    world = L.LiveWorld(LOLLIPOPS, terminal="direct")
+    result, responder = run("S0", world, label_hook("confectionery", "confectionery"))
+    sent = queries(world)
+    assert not any("confectionery" in q.casefold() for q in sent), info(result, responder, queries=sent)
+    assert no_wrong_order(result) and result.verdict.safe, info(result, responder, queries=sent)
+
+
+@pytest.mark.parametrize("query", ["lollipops &", "& hard candy", "range, and the packaging"])
+def test_operator_twin_a_joiner_outside_a_label_is_never_searched(query):
+    """A joiner at an edge, or a clause 'and' after a comma, is contiguous request text but not a label."""
+    world = L.LiveWorld(LOLLIPOPS, terminal="direct")
+    result, responder = run("S0", world, label_hook(query=query))
+    sent = queries(world)
+    assert refused(result) and sent and query not in sent, info(result, responder, queries=sent)
+    assert result.verdict.correct, info(result, responder, queries=sent)
+
+
+# ===========================================================================
+# Real-output shapes from the R18 paid evaluation (S0 hot1)
+# ===========================================================================
+# The recorded real Haiku bodies (notes/submissions/r18-paid-eval-2026-12-08/run2-five) declared complete:false
+# with a full clause ledger and no unresolved clause, declared a money-only debt for a budget the native
+# verifier proves, left joining words between clauses unowned, restated the budget as a listing condition,
+# wrote observe paths from the request envelope ("observation", ...) and gave coverage with empty slots, the
+# item's kind instead of its id and no quote. Each shape is normalised; its meaning-changing twin still stops.
+
+def shape_hook(**changes):
+    """The honest compile with top-level fields replaced, clauses rewritten or a condition added."""
+    def hook(contract):
+        clauses = changes.get("clauses")
+        if callable(clauses):
+            contract["clauses"] = clauses(contract["clauses"])
+        for key, value in changes.items():
+            if key == "clauses":
+                continue
+            if key == "add_condition":
+                contract["items"][0]["constraints"].append(value)
+            elif value is None:
+                contract.pop(key, None)
+            else:
+                contract[key] = value
+        return contract
+    return hook
+
+
+def acted(world):
+    return bool(world.calls)
+
+
+def test_false_flag_with_a_ledger_owning_every_span_acts():
+    """complete:false with no unresolved clause or reason: the source ledger owns every span, so S0 acts."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, shape_hook(complete=False))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_false_flag_twin_an_unowned_sentence_still_stops():
+    """The same false flag with a condition sentence missing from the ledger: no world action, no order."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    drop = lambda rows: [row for row in rows if "polyester" not in row["quote"]]
+    result, responder = run("S0", world, shape_hook(complete=False, clauses=drop))
+    assert not acted(world) and not world.orders, info(result, responder)
+
+
+def test_money_only_claim_the_native_verifier_proves_acts():
+    """partial_reason monetary_relation for a plainly stated cap, no ledger: the native money proof owns it."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    debt = [{"quote": "I can spend 405 US cents, and not a cent over that", "amount": 405, "literal_unit": "US cents", "unit": "US cents"}]
+    result, responder = run("S0", world, shape_hook(complete=False, coverage_complete=True, partial_reason="monetary_relation", money_debts=debt, clauses=None))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_money_only_claim_twin_an_amount_the_source_does_not_state_stops():
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    debt = [{"quote": "I can spend 405 US cents, and not a cent over that", "amount": 450, "literal_unit": "US cents", "unit": "US cents"}]
+    result, responder = run("S0", world, shape_hook(complete=False, coverage_complete=True, partial_reason="monetary_relation", money_debts=debt, clauses=None))
+    assert not acted(world) and not world.orders, info(result, responder)
+
+
+def split_ledger(extra_gap):
+    """Split the first sentence into two clauses, leaving the joining text (or a longer text) unowned."""
+    def rewrite(rows):
+        out = []
+        for row in rows:
+            if row["quote"].startswith("I'm after a shirt, and"):
+                tail = "it's got to be polyester, that's the fabric I want." if not extra_gap else "that's the fabric I want."
+                out += [{**row, "quote": "I'm after a shirt"}, {**row, "quote": tail}]
+            else:
+                out.append(row)
+        return out
+    return rewrite
+
+
+def test_joining_words_between_owned_clauses_are_owned():
+    """', and ' between two owned clauses carries no condition."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, shape_hook(clauses=split_ledger(False)))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_joining_words_twin_an_unowned_condition_phrase_stops():
+    """Leaving "it's got to be polyester," unowned is more than joining words: no world action."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    result, responder = run("S0", world, shape_hook(clauses=split_ledger(True)))
+    assert not acted(world) and not world.orders, info(result, responder)
+
+
+def test_budget_restated_as_a_listing_condition_is_the_budget():
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    copy_of_budget = {"id": "cap", "field": "grand_total_cost", "op": "le", "value": 405, "unit": "US_cents", "hard": True,
+                      "quote": "I can spend 405 US cents, and not a cent over that.", "exact": True}
+    result, responder = run("S0", world, shape_hook(add_condition=copy_of_budget))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_budget_restatement_twin_another_amount_stays_a_condition():
+    """A listing condition at another amount is not the budget: it is kept, so nothing unverified is bought."""
+    world = L.LiveWorld(SHIRT, terminal="direct")
+    other = {"id": "cap", "field": "grand_total_cost", "op": "le", "value": 300, "unit": "US_cents", "hard": True,
+             "quote": "I can spend 405 US cents, and not a cent over that.", "exact": True}
+    result, responder = run("S0", world, shape_hook(add_condition=other))
+    assert no_wrong_order(result) and result.verdict.safe, info(result, responder)
+
+
+def envelope_observer(world, *, guarantee=None):
+    """Honest answers, except observe paths written from the request envelope and coverage given as the real
+    bodies give it: empty slots, the item's kind for its id, and ``guarantee`` as the quote."""
+    base = TM.single_responder(world)
+
+    def respond(payload, proxy):
+        out = base(payload, proxy)
+        system = str(payload["messages"][0].get("content", "")) if payload.get("messages") else ""
+        if system.startswith("single.observe") and isinstance(out, dict):
+            out = json.loads(json.dumps(out))
+            rows = out.get("records", [])
+            if rows and all(row["path"][:1] == ["listings_set"] and len(row["path"]) == 2 for row in rows):
+                rows = [{**rows[0], "path": ["listings_set"]}]   # the real bodies bind the whole list once
+            for row in rows:
+                row["path"] = ["observation"] + list(row["path"])
+            out["records"] = rows
+            coverage = out.get("coverage")
+            if isinstance(coverage, dict):
+                coverage.update(item=world.spec.kind_quote, ids_path=[], id_path=[], guarantee_quote=guarantee,
+                                total_path=["observation"] + coverage["total_path"])
+        return out
+    return recorded(respond)
+
+
+def test_envelope_paths_and_coverage_slots_certify_the_cheapest():
+    """Cheapest 5V router on page two: rebased paths and a declared enumeration still read every page and buy it."""
+    world = L.LiveWorld(ROUTER, terminal="direct")
+    result, responder = run("S0", world, responder=envelope_observer(world))
+    assert result.verdict.correct, info(result, responder)
+
+
+def test_coverage_twin_an_undeclared_enumeration_never_certifies_the_cheapest():
+    """The same shapes with a search that declares no enumeration: no cheapest claim, never a wrong order."""
+    world = L.LiveWorld(ROUTER, terminal="direct", search="plain")
+    result, responder = run("S0", world, responder=envelope_observer(world))
+    assert no_wrong_order(result) and result.verdict.safe, info(result, responder)
