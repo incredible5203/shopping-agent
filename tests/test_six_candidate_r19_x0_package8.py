@@ -17,7 +17,7 @@ from test_six_candidate_r19_x0_package7 import BUDGET, _fold, x0  # noqa: F401  
 
 
 def test_identity_is_v32(x0):
-    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v32'
+    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 32
 
 
 def test_the_fold_is_gone(x0):

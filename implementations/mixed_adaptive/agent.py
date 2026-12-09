@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v32'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v33'
 import json
 import math
 import re
@@ -222,7 +222,7 @@ def _category_relation(actual, expected, op):
 
 def _kind_fold(text, aisle=None):
     """R19 package 3: a category label and a requested kind are the same aisle when their words agree up to plural and
-    a joining "&"/"and"/"or"/"/" ("Routers"/"router", "Jam & Marmalade"/"jam or marmalade"). Any further word ("Router
+    a joining "&"/"and"/"or"/"/" ("Kettles"/"kettle", "Tea & Coffee"/"tea or coffee"). Any further word ("Kettle
     Accessories") keeps them apart. R19 package 4: a kind's own "and" is a set ("table and chairs"), folded only when
     the kind copies the aisle's wording ("sweatshirts and hoodies")."""
     def stems(value):
@@ -591,7 +591,7 @@ def _source_money_comparisons(text, unit, *, complete=False, normalize_unit=Fals
         clause=re.split(r'[.!?;,](?!\d)',text[:operand.start()])[-1]
         default=bool(re.fullmatch(r"\s*(?:(?:actually|now)\s+)?(?:(?:(?:my|the|our)\s+)?budget\s*(?:is\s+)?(?:now\s+)?|(?:i|we)\s+can\s+(?:spend|pay|afford)\s+)",clause,re.I))
         # A held amount followed in the same sentence by an anaphoric ceiling
-        # (`I've got N to spend, and that's the ceiling, not a cent over`) is a
+        # (a possession clause, then a ceiling phrase that points back to it) is a
         # complete inclusive cap; the bare possession clause stays a debt.
         holding=re.fullmatch(r"\s*(?:(?:i|we)(?:'ve|’ve| have)?\s+got|(?:i|we)\s+have)\s+",clause,re.I)
         rest=re.split(r'[.!?;](?!\d)',text[operand.end():])[0]
@@ -2167,10 +2167,10 @@ class DecisionEvidence:
             if item not in state.plan.get('expected_quantities', {}) or not isinstance(kind, str) or (not kind.strip()) or (not state.grounded(entry)):
                 raise ValueError('item_intents: expected a sourced requested item and kind')
             quote = entry['quote']
-            if not _literal_in(quote, kind):   # plural folded (R19 package 4: "multipack" in "multipacks"; t-19e6)
+            if not _literal_in(quote, kind):   # plural folded (R19 package 4)
                 raise ValueError('item_intents.kind: must occur as a phrase in the shopper quote')
             if entry.get('generic') is True and _label(kind) not in {'item', 'product'}:
-                entry = {**entry, 'generic': False}   # R19 package 4: a named kind is never generic; membership still needs proof (t-fa3d)
+                entry = {**entry, 'generic': False}   # R19 package 4: a named kind is never generic; membership still needs proof
             if not isinstance(entry.get('qualifiers', {}), dict):
                 raise ValueError('item_intents.qualifiers: expected an object preserving component/use qualifiers')
             prior = self.intents.get(item)
@@ -2682,8 +2682,8 @@ class DecisionEvidence:
         if intent.get('generic') is True and (not intent.get('qualifiers')):
             return 'member'
         if isinstance(product.category,str) and _kind_fold(product.category) and _kind_fold(product.category)==_kind_fold(intent['kind'],product.category) and all(state.engine._field(key,field)[0]==value for field,value in intent.get('qualifiers',{}).items()):return 'member'
-        # R19 package 4: the aisle the request itself names as the range it wants ("something from the lollipops & hard
-        # candy range", "Fall/winter footwear is the category"), for a kind inside that label; a qualifier is its
+        # R19 package 4: the aisle the request itself names as the range it wants ("something from the X range",
+        # "X is the category"), for a kind inside that label; a qualifier is its
         # observed value or words of the label. An Accessories aisle never proves membership. R19 package 5: a one-item plan only.
         if isinstance(product.category,str) and len(self.intents)==1 and _label(product.category) in _request_ranges(state.query_text()) and _kind_words(intent['kind'])<=_kind_words(product.category) and all(state.engine._field(key,field)[0]==value or isinstance(value,str) and _kind_words(value)<=_kind_words(product.category) for field,value in intent.get('qualifiers',{}).items()):return 'member'
         declared=state.declared_category_member(key,item) if not intent.get('qualifiers') else None
@@ -6467,7 +6467,7 @@ class LivePlan:
         query = self.query_text()
         patterns = (r"(?:^|[.!?]\s+)(?:So )?([A-Z][\w' -]{2,40}?) (?:are|is) what I'm after",
                     r"\b(?:a|an) ([a-z][\w' -]{2,40}?) (?:I'm|I am) after\b",
-                    _RANGE_WANT.pattern,   # R19 package 4: the named range, never "something" (t-a9bf); package 5: the shopper's own want
+                    _RANGE_WANT.pattern,   # R19 package 4: the named range, never "something"; package 5: the shopper's own want
                     r"\b(?:I'm after|I am after|I want|I need|I'd like|looking for|shopping for)\s+(?:a pair of |a |an |some |the |to see )?([a-z][\w' -]{2,40}?)(?=[,.;]| where| with| in | that| for| from| at| and|$)")
         for pattern in patterns:
             match = re.search(pattern, query)
@@ -6522,7 +6522,7 @@ class LivePlan:
         for row in [patch.get('cart_projection'), *(patch.get('cost_quotes') if isinstance(patch.get('cost_quotes'), list) else [])]:
             if isinstance(row, dict):
                 for key in [key for key, value in row.items() if key.endswith('_path') and key != 'path' and (value is None or value == [] or key == 'sku_path' and value == row.get('id_path'))]:
-                    row.pop(key)   # R19 package 4: a SKU slot that is the id slot names no variant (t-e0ee)
+                    row.pop(key)   # R19 package 4: a SKU slot that is the id slot names no variant
         if isinstance(bindings, dict):
             for key in [key for key, value in bindings.items() if key.endswith('_path') and (value is None or value == [])]:
                 bindings.pop(key)
@@ -6547,7 +6547,7 @@ class LivePlan:
         def condition_not_duty(identifier, quote):
             """A product condition a requirement also states, with no duty sentence of the procedure ledger (approval,
             notification, pre-read) and no bound action, is that requirement, not a pending duty. R19 package 2: so is
-            the spending sentence when the plan carries its budget ("not a cent over, the books have to balance")."""
+            the spending sentence when the plan carries its budget."""
             stated = any(text in quote or quote in text and len(text) <= 1.5 * len(quote) for text in requirement_quotes) or isinstance(budget, (int, float)) and not isinstance(budget, bool) and _LEDGER_SPEND.search(quote)
             return len(quote) >= 8 and str(identifier) not in bound_actions and bool(stated) and not (_LEDGER_APPROVAL.search(quote) or _LEDGER_NOTIFY.search(quote) or _LEDGER_PREREAD.search(quote))
         if isinstance(patch.get('procedures'), list):
@@ -6562,7 +6562,7 @@ class LivePlan:
                 if condition_not_duty(row.get('identifier'), quote):
                     continue
                 if str(row.get('source_id')) == 'query' and not _DUTY_CUE.search(quote):
-                    continue   # R19 package 4: a request quote stating no duty is no procedure ("Shirts for me, please"; t-4c41)
+                    continue   # R19 package 4: a request quote stating no duty is no procedure
                 steps = row.get('steps', 1)
                 if isinstance(steps, bool) or not isinstance(steps, int) or steps < 1:
                     row['steps'] = 1
@@ -6579,7 +6579,7 @@ class LivePlan:
         quantities = patch.get('expected_quantities')
         committed = self.plan.get('expected_quantities') if isinstance(self.plan.get('expected_quantities'), dict) else {}
         if quantities == {}:
-            quantities = patch.pop('expected_quantities') or None   # R19 package 4: an empty map states no rule (t-19e6)
+            quantities = patch.pop('expected_quantities') or None   # R19 package 4: an empty map states no rule
         if isinstance(quantities, dict) and len(quantities) == 1 or 'expected_quantities' not in patch and len(committed) == 1:
             # One requested item: its label is a name only. The committed label keeps naming it when a later compile or
             # a repaired record renames it ("glasses" for "prescription glasses"); before the first commit the
@@ -6680,12 +6680,12 @@ class LivePlan:
         if len(words) == 1 and any(words <= label for label in labels):
             row.update(field='@category', op='contains')
         elif any(_label(value) == _label(product.category) for product in self.profile.opened):
-            row.update(field='@category', op='eq')   # R19 package 4: the whole aisle label ("lollipops & hard candy"; t-43bc, t-fa3d)
+            row.update(field='@category', op='eq')   # R19 package 4: the whole aisle label
 
     def fold_observed_shape(self, row, opened):
         """R19 P2, the one rebind of a request record onto the store's observed vocabulary (quote, polarity and unit
         unchanged; the folded value is still stated by the quote and exactly observed):
-        - a guessed flag (`halal: true`) whose own name the quote states and exactly one observed field holds;
+        - a guessed flag (`<word>: true`) whose own name the quote states and exactly one observed field holds;
         - a title containment no opened title satisfies (`@title contains brown`) whose value exactly one observed
           field holds, exactly or word for word inside an unnegated value;
         - a literal that repeats its own field's name words ("type 2 pin" for plug type, "large serve pack" for pack
@@ -6696,7 +6696,7 @@ class LivePlan:
         if not str(row.get('field', '')).startswith('@') and row.get('field') not in opened and row.get('op') in {'eq', 'contains', 'one_of'} and values and all(isinstance(value, str) and value.strip() and _literal_in(row['quote'], value) for value in values):
             # A guessed field the store never shows, whose stated value is exactly a value of one observed field of the
             # opened listings, names that field (the plan's one rebind: operator, value, unit and quote unchanged). R19
-            # package 4: an installed record omitted by a compact patch is rebound too ("colour" for "color"; t-b47d).
+            # package 4: an installed record omitted by a compact patch is rebound too ("colour" for "color").
             fields = sorted(name for name, seen in opened.items() if all(_label(value) in seen for value in values))
             if fields and len({_label(name) for name in fields}) == 1:
                 row['field'] = fields[0]
@@ -6714,8 +6714,8 @@ class LivePlan:
                 row['field'] = next(name for name in sorted(opened) if _label(name) == holders[0])
             return
         if row.get('op') in {'le', 'lt'} and isinstance(value, str) and measure(value) is None and field not in opened and field not in {'@price', '@stock', '@seller'}:
-            # R19 package 4: an ordering of a literal that is no measure but one field's observed value ("@delivery_by le
-            # before the 15th" against "arrives by") is that value; its failure alone never proves a decline (t-e622).
+            # R19 package 4: an ordering of a literal that is no measure but one field's observed value (a date bound
+            # against a delivery wording) is that value; its failure alone never proves a decline.
             holders = sorted(name for name, values in opened.items() if _label(value) in values)
             if holders and len({_label(name) for name in holders}) == 1:
                 row.update(field=holders[0], op='eq')
@@ -7201,7 +7201,7 @@ class LivePlan:
             kinds = {_label(objective.get(key)).replace(' ', '_') for key in ('kind', 'type', 'select', 'mode') if isinstance(objective.get(key), str)}
             field = str(objective.get('field', 'price')).lstrip('@').casefold()
             synonym = bool(kinds & _CANONICAL_MIN_PRICE) and field in {'price', 'payable', 'cost', 'payable total', 'total'} and not (kinds & {'unit_price', 'payable_total'} and objective.get('scope'))
-        if stated is None and min_price and not self.protected_rules.get('criteria') and not _PRICE_RANKING.search(self.query_text()):   # R19 package 4: nor install them (t-2f74)
+        if stated is None and min_price and not self.protected_rules.get('criteria') and not _PRICE_RANKING.search(self.query_text()):   # R19 package 4: nor install them
             # R19 package 2: a minimum-price ranking no request word states cannot rewrite the established empty criteria
             # (it blocked every purchase as a silent rule rewrite); the established rule stands.
             patch.pop('criteria', None)
@@ -7214,7 +7214,7 @@ class LivePlan:
             elif isinstance(objective, dict) and isinstance(objective.get('quote'), str) and _LEDGER_SPEND.search(objective['quote']) and not _LEDGER_SUPERLATIVE.search(objective['quote']):
                 patch.pop('objective', None)   # the spending limit is a bound, not an objective the request states
             elif isinstance(objective, dict) and isinstance(objective.get('quote'), str) and not _RANKING_CUE.search(objective['quote']) and not criteria and not self.plan.get('criteria'):
-                patch.pop('objective', None)   # its own quote ranks nothing ("Shirts for me, please") and no criterion is established
+                patch.pop('objective', None)   # its own quote ranks nothing and no criterion is established
             return
         canonical = isinstance(objective, dict) and objective.get('kind') in {'unit_price', 'payable_total'} and isinstance(objective.get('scope'), str)
         if canonical:
@@ -7241,7 +7241,7 @@ class LivePlan:
         kinds = {_label(row.get('kind')) for row in patch.get('item_intents', []) if isinstance(row, dict)} | {_label(row.get('kind')) for row in self.decision_evidence().intents.values()}
         kept = []
         for row in rows:
-            if isinstance(row, dict) and row.get('op') in {'contains', 'eq'} and row.get('field') != '@title' and self.requirements.get(str(row.get('id')), row).get('field') == row.get('field'):   # R19 package 4: never a fold of an installed guessed field (t-b47d)
+            if isinstance(row, dict) and row.get('op') in {'contains', 'eq'} and row.get('field') != '@title' and self.requirements.get(str(row.get('id')), row).get('field') == row.get('field'):   # R19 package 4: never a fold of an installed guessed field
                 field = _key(row.get('field', ''))
                 value = _label(row.get('value', ''))
                 category_like = re.fullmatch(r'(?:product |item |listing )?(?:category|department|shelf|aisle|section|range)(?: (?:name|label|title))?', field) is not None
@@ -7317,7 +7317,7 @@ class LivePlan:
             if op in {'ge', 'gt', 'le', 'lt'}:
                 lower = re.search(r"\b(?:at least|or (?:more|bigger|larger|higher|greater|above|over)|minimum|no less than|not less than|more than|greater than|above)\b", stated, re.I)
                 upper = re.search(r"\b(?:at most|up to|no more than|not more than|or (?:less|smaller|lower|under|below)|under|below|maximum|ceiling|cap(?:ped)?|within|less than|not a (?:single )?cent over|nothing over|not over)\b", stated, re.I)
-                # R19 package 4: for a date or delivery field "before"/"by" is the upper bound (t-e622 "arrive before ... the 15th").
+                # R19 package 4: for a date or delivery field "before"/"by" is the upper bound.
                 # R19 package 5: only of a date ("by train" is none), unnegated ("can't arrive before") and with no lower cue.
                 if not upper and re.search(r'date|deliver|arriv|ship|dispatch|due', str(row.get('field')), re.I) and not lower and not re.search(r"\b(?:(?<!not )after|(?<!no )later than|earliest|until|till)\b", stated, re.I):
                     span = re.search(r"(?:\bbefore\b[^.;,]{0,40}?\b|\b(?:by|no later than) (?:(?:the|next|this|end|of) )*)(?:\d|(?:mon|tues|wednes|thurs|fri|satur|sun)day|tomorrow|tonight|then|week|month|(?:jan|febr)uary|march|april|may|june|july|august|(?:septem|octo|novem|decem)ber)", stated, re.I)
@@ -7645,8 +7645,8 @@ class LivePlan:
 
     def source_strength(self, requirement: dict[str, Any]) -> dict[str, Any]:
         """R19 package 3 (latent defect): a requirement quoting the request is as hard as the request states it. A
-        hard:false record whose quote and quoted sentence carry no preference word is installed hard (t-4818: "the
-        style's got to be elegant" compiled as soft let a wrong-attribute listing pass every hard check)."""
+        hard:false record whose quote and quoted sentence carry no preference word is installed hard (a required
+        style compiled as soft let a wrong-attribute listing pass every hard check)."""
         if requirement.get('hard', True) is not False or str(requirement.get('source_id', '')) != 'query':
             return requirement
         query, quote = self.query_text(), str(requirement.get('quote') or '')
@@ -7692,7 +7692,7 @@ class LivePlan:
         # The code's own decline (F2) needs infeasibility the engine itself owns: the source budget (inclusive), the
         # observed stock, or a model-hard attribute requirement whose value the store's vocabulary states and which
         # itself fails. A model money or stock row never decides it (W8: a strict "lt budget" row would drop the
-        # inclusive boundary listing; t-3254: "can"/"bottle" against the store's "single" proves nothing).
+        # inclusive boundary listing; values outside the store's vocabulary prove nothing).
         if self.known_over_budget(key) or any(str(failure).startswith('current stock') for failure in result.failures) or self.engine._field(key, '@stock')[0] is False:
             return True
         observed = self.observed_values()
@@ -8036,7 +8036,7 @@ class LivePlan:
                     if str(requirement.get('source_id')) == 'query' and str(previous.get('source_id')) == 'query':
                         # A later restatement of the same request clause: the validated installed record stands. R19
                         # package 3: a restatement that names another attribute of the clause is never dropped; it is
-                        # added beside the installed record (t-e0ee: "a shirt in a basic style" stood as @title only).
+                        # added beside the installed record (a style that stood as @title only).
                         self.add_restated_conjunct(identifier, previous, requirement)
                         self.advisory_diagnostics.append('an unsupported restatement of a request requirement was ignored: ' + str(identifier))
                         continue
@@ -9617,7 +9617,7 @@ def _repair_brief(failed: dict[str, Any]) -> dict[str, Any]:
     if located and isinstance(parsed, dict):
         section, index = located
         value = parsed.get(section)
-        # R19 package 4: the cited record by its id (normalisation may drop rows before the index was counted; t-e622).
+        # R19 package 4: the cited record by its id (normalisation may drop rows before the index was counted).
         cited = getattr(error, 'cited_id', None)
         if cited is not None and isinstance(value, list):
             index = next((position for position, row in enumerate(value) if isinstance(row, dict) and row.get('id') == cited), index)

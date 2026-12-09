@@ -129,6 +129,14 @@
       "new": "def discovered_runs():\n    \"\"\"R19 paid runs present now (relative run folders), sorted. A mixed-world robustness run (``mixed_paid.py\n    --mixed``: its plan carries ``mixed``) builds each task in its own world style, which this LiveWorld replay\n    cannot rebuild; the mixed set has its own offline gate (``tests/test_six_candidate_r19_mixed_worlds.py``).\"\"\"\n    return sorted(str(path.parent.relative_to(SUBMISSIONS)) for path in SUBMISSIONS.glob(R19_GLOB)\n                  if not json.loads((path.parent / \"plan.json\").read_text()).get(\"mixed\") if (path.parent / \"plan.json\").exists())\n",
       "reason": "The first mixed-world paid run (run8-x0v32-mixed, plan section 2 robustness check) is discovered by the R19 glob, but its tasks live in per-task world styles this LiveWorld replay cannot rebuild, so every episode became a harness error. Mixed runs are excluded from the replay; the frozen mixed set keeps its own offline gate.",
       "witness_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package8.py",
+      "function": "test_identity_is_v32",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v32'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 32\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v33 is v32 with task-identifier prefixes and public goal quotes removed from comments and docstrings (submission hygiene); the package-9 test file pins v33 exactly and proves the program equals the paid run-7 bytes.",
+      "witness_commit": "4e87117cd41e0f249b22adf76b33b6825bd5f587"
     }
   ]
 }

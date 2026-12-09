@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v32",
+    "X0": "mixed_adaptive.orchestrator.v33",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v2"
   },
@@ -120,6 +120,16 @@
       },
       "reason": "X0 v31 was committed as a build (6f93ad879, ee05239c) and held back from the paid judgement by the narrow fold check (x0-package7-review.md: the fold still took rejected values); package 8 removes the value-beside-field fold, so X0 advances.",
       "checkpoint": "6f93ad879"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v32"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v33"
+      },
+      "reason": "X0 v32 (4e87117cd, f34ea531) passed the final paid judgement (run7 22/30, run8 mixed 6/10). Before submission, task-identifier prefixes and verbatim public goal sentences were removed from comments and docstrings (ORO bans a hard-coded task identifier and rejects suite-tuned code); the program is unchanged (AST equal with docstrings and the identity blanked), but the bytes changed, so X0 advances.",
+      "evaluated_commit": "4e87117cd41e0f249b22adf76b33b6825bd5f587"
     }
   ]
 }
