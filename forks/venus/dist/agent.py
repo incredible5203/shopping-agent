@@ -797,7 +797,7 @@ class Brief:
             if item.dropped:
                 head += '; no longer required: ' + '; '.join(item.dropped)
             if item.open_props:
-                head += '; shopper does not mind: ' + ', '.join(sorted(item.open_props))
+                head += '; left open by the shopper (this never removes a requirement above): ' + ', '.join(sorted(item.open_props))
             lines.append(head)
         if self.budget is not None:
             edge = 'below' if self.budget_strict else 'at most'

@@ -356,11 +356,13 @@
    "outcome": "rejected: anti-cheating policy"
   },
   {
-   "attempt": "VENUS fork, emerald/hot1, 2026-12-08 (user report)",
-   "artifact_sha256": "b8c32b60... (measured before the attempt)",
-   "structural_jaccard_vs_source": 0.95,
+   "attempt": "VENUS fork R3, emerald/hot1 as 'param', 2026-12-08 (CLI output supplied by the user)",
+   "artifact_sha256": "b8c32b607dc452f3ae470bb83ecada9a1e22f0a3847fc5fd183bcce4de3ef221",
+   "structural_jaccard_vs_source": 0.950129,
    "prompt_jaccard_vs_source": 0.64,
-   "outcome": "failed; CLI output not supplied"
+   "outcome": "rejected: anti-cheating policy (static analysis)",
+   "reported_bytes": 887976,
+   "source_containment_of_fork": 0.966377
   }
  ],
  "conclusion": "Structural similarity to a public source does not predict ORO's decision: cross-miner forks of public code were accepted at 0.91-0.96 structural Jaccard, with identical prompts and with 1,605 identical functions. The cause of the team's rejections is unresolved."

@@ -18,6 +18,23 @@
    "version_uuid": null,
    "cooldown": "Integrity rejection: the full 18-hour cooldown holds from the attempt (official 'Submitting' page). Next attempt on hot1 not before about 2026-12-09T16:03Z (estimate; the output gave no next-allowed time).",
    "hotkey_banned": false
+  },
+  {
+   "reported_at_utc": "2026-12-08 evening (the user pasted the CLI output; the output carries no timestamp)",
+   "wallet": "emerald",
+   "hotkey": "hot1",
+   "hotkey_address": "5FhYk5vJh4EcSC725B4W19rnhmB4Yst38woLorko2ygVNyu4",
+   "agent_name": "param",
+   "agent_file": "forks/venus/dist/agent.py",
+   "reported_bytes": 887976,
+   "local_sha256": "b8c32b607dc452f3ae470bb83ecada9a1e22f0a3847fc5fd183bcce4de3ef221 (R3 build, commit 1d909f2b; bytes match the receipt)",
+   "inference": "connected=openrouter, default=openrouter",
+   "outcome": "REJECTED",
+   "message": "Error: Code failed static analysis checks : Code rejected by anti-cheating policy. See https://docs.oroagents.com/docs/miners/code-requirements (anti-cheating)",
+   "version_uuid": null,
+   "cooldown": "full 18 hours on emerald/hot1 (integrity rejection)",
+   "hotkey_banned": false,
+   "note": "Submitted on another wallet and outside the fork hotkey map, by the user's decision."
   }
  ],
  "local_measurements_at_submission": {

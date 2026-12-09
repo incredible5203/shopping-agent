@@ -36,3 +36,18 @@ The server names only the policy, not the rule. Our local reading:
   substantially more independent structure than the "2%" assumption.
 - Revising the ceiling is Kevin's decision as rule owner. This record only
   reports the evidence.
+
+## Second attempt: R3 as `param` on emerald/hot1 (December 8, 2026)
+
+The user submitted the R3 artifact (`b8c32b60…`, 887,976 bytes, matching
+the receipt) from the `emerald` wallet's `hot1`
+(`5FhYk5vJ…yNyu4`) as `param`, outside the fork hotkey map by the user's
+decision. ORO rejected it with the same anti-cheating message; no version
+was created. R3 measured 0.950 structural and 0.640 prompt Jaccard
+against VENUS v10, inside the range at which other miners' public forks
+were accepted (0.91-0.96; see the
+[calibration](../../fork-similarity-calibration/README.md)). Both
+rejected builds shared things VENUS v10 lacked (a one-space compacted
+layout and a dunder-shaped string constant; R3 also carried phrase lists
+taken from race replies). The fork's next build, R4, is a
+re-implementation without any of them.
