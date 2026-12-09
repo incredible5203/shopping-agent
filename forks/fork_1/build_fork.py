@@ -28,13 +28,30 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-FORK = ROOT / "forks" / "fork_1"
+LINES = {
+    "fork_1": {"describe": "fork_1 (fork of VENUS v10)", "control": "forks/fork_1/control/agent.py", "control_slot": "venus_v10",
+               "ancestor": "winners/agents/06b048c5-a05b-7694-8000-d7696e869b7a/agent.py", "ancestor_slot": "sarabande_v1"},
+    "fork_2": {"describe": "fork_2 (fork of Sasu v1)",
+               "control": "winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py",
+               "control_slot": "sasu_v1", "ancestor": None, "ancestor_slot": None},
+}
+LINE = "fork_1"
+FORK = ROOT / "forks" / LINE
 SOURCE = FORK / "agent.py"
-CONTROL = FORK / "control" / "agent.py"
+CONTROL = ROOT / LINES[LINE]["control"]
 DIST = FORK / "dist" / "agent.py"
 LIMIT = 900_000
 SIMILARITY_CEILING = 0.98
-ANCESTOR = ROOT / "winners" / "agents" / "06b048c5-a05b-7694-8000-d7696e869b7a" / "agent.py"   # Sarabande v1
+ANCESTOR = ROOT / LINES[LINE]["ancestor"]
+
+
+def use_line(name: str) -> None:
+    global LINE, FORK, SOURCE, CONTROL, DIST, ANCESTOR
+    LINE = name
+    FORK = ROOT / "forks" / name
+    SOURCE, DIST = FORK / "agent.py", FORK / "dist" / "agent.py"
+    CONTROL = ROOT / LINES[name]["control"]
+    ANCESTOR = ROOT / LINES[name]["ancestor"] if LINES[name]["ancestor"] else None
 SIX = ROOT / "miners" / "six-candidates.json"
 
 sys.path.insert(0, str(ROOT))
@@ -165,6 +182,14 @@ def team_identity(tree: ast.AST) -> tuple[list[str], list[str]]:
     return sorted(set(failures)), sorted(set(accepted))
 
 
+def new_identity(tree: ast.AST) -> tuple[list[str], list[str]]:
+    """Identity matches the fork adds, and those already present in the unmodified public source (its own names)."""
+    found, _ = team_identity(tree)
+    strip = lambda text: re.sub(r" \(line \d+\)$", "", text)
+    inherited = {strip(t) for t in team_identity(ast.parse(CONTROL.read_text()))[0]} if CONTROL.exists() else set()
+    return sorted({strip(t) for t in found} - inherited), sorted({strip(t) for t in found} & inherited)
+
+
 def identities(text: str) -> list[str]:
     sys.path.insert(0, str(ROOT / "tests"))
     import r16_live_worlds as r16
@@ -203,7 +228,9 @@ def main() -> None:
     parser.add_argument("--json", type=Path, help="Write the report here.")
     parser.add_argument("--freeze", action="store_true", help="After every gate passes, write the next version file and its record.")
     parser.add_argument("--label", help="Build name for the version record, for example R5.2.")
+    parser.add_argument("--line", default="fork_1", choices=sorted(LINES), help="Fork line to build (its directory under forks/).")
     args = parser.parse_args()
+    use_line(args.line)
 
     raw = SOURCE.read_bytes()
     text = raw.decode("utf-8", errors="strict")
@@ -218,15 +245,24 @@ def main() -> None:
         "size_ok": len(payload) < LIMIT,
         "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
         "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
-        "explanatory_text": explanatory_text(payload.decode()), "team_identity": team_identity(tree)[0], "identity_collisions_accepted": team_identity(tree)[1],
+        "explanatory_text": explanatory_text(payload.decode()), "team_identity": new_identity(tree)[0], "identity_inherited_from_source": new_identity(tree)[1],
+        "identity_collisions_accepted": team_identity(tree)[1],
     }
-    rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "fork_1"},
-            {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
-            {"artifact": str(ANCESTOR.relative_to(ROOT)), "family": "public", "slot": "sarabande_v1"}]
+    rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": LINE},
+            {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": LINES[LINE]["control_slot"]}]
+    if ANCESTOR is not None:
+        rows.append({"artifact": str(ANCESTOR.relative_to(ROOT)), "family": "public", "slot": LINES[LINE]["ancestor_slot"]})
+    for other in sorted(LINES):
+        if other == LINE:
+            continue
+        base = ROOT / "forks" / other
+        for path in [base / "dist" / "agent.py"] + sorted(base.glob("agent_v*.py")):
+            if path.exists():
+                rows.append({"artifact": str(path.relative_to(ROOT)), "family": "other_fork", "slot": f"{other}.{path.stem if path.parent == base else 'dist'}"})
     rows += [{"artifact": c["artifact"], "family": "team", "slot": c["family"] + "." + c["slot"]}
              for c in json.loads(SIX.read_text())["candidates"]]
     if args.all_public:
-        seen = {ANCESTOR.resolve(), CONTROL.resolve()}
+        seen = {p.resolve() for p in (ANCESTOR, CONTROL) if p is not None}
         for path in sorted((ROOT / "winners").rglob("agent.py")):
             if path.resolve() in seen or "06b14521-bc31-7f42-8000-069331c82c0b" in str(path):
                 continue
@@ -286,7 +322,7 @@ def freeze(report: dict, args) -> None:
     summary = {k: report[k] for k in ("size_ok", "agent_main", "security_faults", "identity_findings", "team_identity",
                                       "identity_collisions_accepted", "explanatory_text", "similarity_ok", "ok", "compared")}
     record.write_text(json.dumps({
-        "version": version, "line": "fork_1 (fork of VENUS v10)", "build": args.label,
+        "version": version, "line": LINES[LINE]["describe"], "build": args.label,
         "completed": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "build_commit": commit,
         "source": {"path": str(SOURCE.relative_to(ROOT)), "sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
                    "same_bytes_as_artifact": SOURCE.read_bytes() == payload},
