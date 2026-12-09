@@ -630,3 +630,25 @@ Qualifying must be passed in every case, and the basic aim is a high score in th
 section, "Final objective". The running relaxation analysis and the replica build were told to rank by expected
 race score, with qualifying as a gate, and to use released race data (race failures are dominated by process
 requirements, request not met and best option).
+
+## 26. Kevin's rule revisions of December 9 applied to the builder work (about 12:55 UTC)
+
+Kevin recorded the user's standing development guidelines in AGENTS.md (`ca4559f69`, `1648ff345`).
+
+- **Root causes, not failed cases.** R19's X packages 3-8 were framed as "the N run-k failures" and accepted on
+  whether those cases turned green. They were symptom-driven, which the guideline now forbids.
+  - From now on, each X plan states the root cause first: the decision stage and the shared mechanism, checked
+    against passed episodes too. It then states the general design change.
+  - The change is judged on the full task set and store variants, and causes are ranked by expected race effect.
+  - Tests built from analysed cases stay only as guards.
+  - The running relaxation analysis (`notes/r20-relaxation-analysis/`) was re-briefed to this form.
+- **Submitted source explains nothing; no identity strings.**
+  - X0 v33, submitted as `find_goods`, carries a module header, 182 docstrings, 407 comments and its identity
+    constants. It becomes public on 2026-12-14 and cannot be withdrawn.
+  - Before any further X submission, a release step builds the artifact. It strips comments, docstrings and bare
+    strings mechanically, with the AST otherwise unchanged and no renaming or minification. It neutralises identity
+    strings in place.
+  - The release gates fail on any remaining text or identity match, and a behaviour-equivalence check runs against
+    the source. Paid evaluations then measure the release artifact.
+  - The gate is being built (`notes/release-gate/`).
+- **Fork hotkeys:** emerald `hot1` joins the fork track. The X hotkeys (`hot3`, `hot4`, `hot5`) are unchanged.
