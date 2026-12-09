@@ -31,7 +31,7 @@ STRONG_SPEND_LIMIT = 0.045
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
 OBSERVATION_CHARS = 5000
-AUTO_PAGES = 3
+AUTO_PAGES = 6
 FINISH_RESERVE = 2
 
 
@@ -621,7 +621,13 @@ class Shelf:
         if total is not None and token is None and len(book['ids']) < total:
             notes.append(f'the store reports {total} matches but offers no further page after {len(book["ids"])}; search in other words to reach the rest')
             book['short'] = (total, len(book['ids']))
+        elif total is not None and len(book['ids']) >= total:
+            book['short'] = None
         return '; '.join(notes), token, total, len(book['ids'])
+
+    def mark_short(self, tool: str, args: dict[str, Any], page_param: str | None, total: int, seen: int):
+        query = tool + compact({k: v for k, v in sorted(args.items()) if k != page_param})
+        self.pages.setdefault(query, {'tokens': [], 'ids': set(), 'short': None})['short'] = (total, seen)
 
     def short_searches(self) -> list[tuple[str, Any]]:
         return [(q, b['short']) for q, b in self.pages.items() if b.get('short')]
@@ -1101,12 +1107,12 @@ class Checkout:
         if faults and mark not in self.holds:
             self.holds.add(mark)
             return 'Not run yet (no step used). The checkout check found: ' + '; '.join(faults) + '. Fix the cart, then check out again.'
-        if episode.brief.pick == 'cheapest' and episode.shelf.short_searches() and not self.cheap_held and episode.gateway.steps_left() > FINISH_RESERVE + 3:
+        if episode.brief.pick in ('cheapest', 'most', 'least') and episode.shelf.short_searches() and not self.cheap_held and episode.gateway.steps_left() > FINISH_RESERVE + 3:
             self.cheap_held = True
             episode.trace('cheapest_hold')
-            return ('Not run yet (no step used). The request asks for the cheapest fitting listing, but the store could not page through '
-                    'every row of some searches. Search again in other words (the product noun alone, the category label, or one '
-                    'required value with the noun) to see the rows still unseen, then check out the cheapest fitting listing.')
+            return ('Not run yet (no step used). The request asks for the ' + episode.brief.pick + ' fitting listing, but some searches '
+                    'were not seen in full. Page on with the value the store gave, or search again in other words (the product noun '
+                    'alone, the category label, or one required value with the noun), then check out the best fitting listing.')
         verdict = self.review() if episode.gateway.steps_left() > 1 else None
         if verdict and verdict.get('ok') is False:
             mark = 'review|' + compact(sorted(self.lines().items()))
@@ -1335,7 +1341,7 @@ class Episode:
         note, token, total, seen = self.shelf.note_page(name, args, observation, page_param)
         extra, pages = '', 0
         while (self.brief.pick in ('cheapest', 'most', 'least') and token is not None and page_param and total is not None and seen < total
-               and pages < AUTO_PAGES and self.gateway.steps_left() > FINISH_RESERVE + 4):
+               and pages < AUTO_PAGES and self.gateway.steps_left() > FINISH_RESERVE + 8):
             more, problems = self.kit.fit(name, {**args, page_param: token})
             if problems:
                 break
@@ -1348,6 +1354,10 @@ class Episode:
             note, token, total, seen = self.shelf.note_page(name, more, page, page_param)
         if pages:
             self.trace('auto_pages', pages=pages)
+        if self.brief.pick in ('cheapest', 'most', 'least') and token is not None and total is not None and seen < total:
+            self.shelf.mark_short(name, args, page_param, total, seen)
+            rest = f'{seen} of the {total} matches are seen so far; page on with {page_param}={token} (or search narrower) before choosing'
+            note = f'{note}; {rest}' if note else rest
         if note:
             self.trace('page_note', note=note)
             extra += '\n[Tally] Paging check: ' + note + '.'
