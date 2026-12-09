@@ -30,8 +30,8 @@
       "path": "tests/test_six_candidate_r19_x0_package2.py",
       "function": "test_recorded_v25_episode_now_completes",
       "old": "    assert replayed[task]['outcome'] == 'correct', replayed[task]\n",
-      "new": "    assert replayed[task]['outcome'] == 'correct' or task in {'t-38edeb49f9', 't-9bcd8e8a37'} and replayed[task]['outcome'] == 'no_recording', replayed[task]\n",
-      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1/C3/C4 accept the first compiles v26 sent to cited repairs and the category fold skips a recorded identity question, so the recording runs out at the actor; both episodes complete in hybrid replay and the paid run measures them.",
+      "new": "    assert replayed[task]['outcome'] == 'correct' or task in {'t-38edeb49f9', 't-9bcd8e8a37'} and replayed[task]['outcome'] == 'no_recording' and replayed[task]['no_recording']['site'] == 'x0.actor' and 'put_in_trolley' in replayed[task]['world_calls'], replayed[task]\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1/C3/C4 accept the first compiles v26 sent to cited repairs and the category fold skips a recorded identity question, so the recording runs out at the actor; both episodes complete in hybrid replay and the paid run measures them. Narrowed by the independent review (x0-package3-review.md section 1).",
       "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
     }
   ]

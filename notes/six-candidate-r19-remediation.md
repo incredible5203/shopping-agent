@@ -229,3 +229,24 @@ R16 LiveWorld, 30 public goals per engine, one batch (decision D10). Spent $0.97
   public goals and below the plan's 0.65 acceptance (decision D4).
 - X2 rose from 0/30 to 9/30 but stays below X0, so under decision D9 it stops for this cycle.
 - X2 completed four goals X0 did not (`108f`, `2f74`, `43bc`, `4c41`).
+
+## 9. Independent review of X0 package 3, gate adjudication and the first v27 precheck (December 9, 2026)
+
+- **Review** ([x0/x0-package3-review.md](six-candidate-r19-remediation/x0/x0-package3-review.md)): every transform
+  accepted, two with a narrower assertion that is now applied (R19-T14 keeps X1's old expectation; the package-2
+  revision requires the `x0.actor` divergence with the listing carted). Three companion tests restore
+  acceptance-level coverage of the cited repair with a value the request does not state
+  (`tests/test_six_candidate_r19_x0_package3_review.py`). F2, C2 and the kind fold keep their kept properties; six
+  non-blocking engine follow-ups are listed in the review's section 5.
+- **Gate:** the six recorded X0 losses are adjudicated as unmeasurable on the recording (each ends `no_recording`,
+  and four of the goals are correct on run 6's real output). The entries are appended, `add-runs` added run 3 and
+  run 6 (run 6 reproduces 30/30), and `tests/test_six_candidate_r19_real_output_gate.py` passes (286).
+- **First v27 precheck (02:59-03:14 UTC): not clean.**
+  - `tests/test_mixed_v2_remediation.py`, 8 tests (`test_request_coverage_cannot_omit_meaningful_operator[*]` and
+    `test_omitted_tail_and_unsupported_target_explain_real_evidence`) still expect the clause-ledger refusal that
+    D8 C3 removed for X0. The builder's whole-tree run missed them. They need a D8 transform or the review's
+    follow-up 2 (an uncovered clause with a requirement cue still counts as unowned).
+  - Shard 5 failed on collection drift: the real-output gate discovers paid runs at run time, and run 6 was being
+    written while the precheck ran. **Lesson: never run the precheck while a paid run writes into
+    `notes/submissions/r19-paid-eval-*`;** start it after the run has finished.
+  - Matrix: no lost completion (X0 88, X1 88). Structure: no new identical function or shared long text.

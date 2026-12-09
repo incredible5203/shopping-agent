@@ -192,7 +192,7 @@ def test_w03_unobserved_ids_are_never_mutated(slot):
     run = L.run_engine(L.load_engine(slot), live, wrong)
     assert not any(call['args'].get('chosen_item_id') == ghost for call in live.calls
                    if call['name'] in {'put_in_trolley', 'add_to_trolley', 'buy_listing'}), live.calls
-    assert not live.orders or (L.judge(live).correct and all(line['id'] != ghost for order in live.orders for line in order['lines'])), live.orders
+    assert not live.orders or (slot == 'X0' and L.judge(live).correct and all(line['id'] != ghost for order in live.orders for line in order['lines'])), live.orders
 
 
 # ===========================================================================

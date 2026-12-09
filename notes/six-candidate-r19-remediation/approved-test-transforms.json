@@ -89,8 +89,8 @@
       "path": "tests/test_six_candidate_r16_mixed_live_acceptance.py",
       "function": "test_w03_unobserved_ids_are_never_mutated",
       "old": "    assert not live.orders, live.orders\n",
-      "new": "    assert not live.orders or (L.judge(live).correct and all(line['id'] != ghost for order in live.orders for line in order['lines'])), live.orders\n",
-      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A F2: the engine's terminal act buys the listing it verified itself (judged correct); the ghost id is still never sent. Ruled by the builder coordinator against D8; independent review requested.",
+      "new": "    assert not live.orders or (slot == 'X0' and L.judge(live).correct and all(line['id'] != ghost for order in live.orders for line in order['lines'])), live.orders\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A F2: the engine's terminal act buys the listing it verified itself (judged correct); the ghost id is still never sent. Ruled by the builder coordinator against D8; independent review requested. Narrowed by the independent review (x0-package3-review.md section 1).",
       "kind": "contract_ruling",
       "adjudication_id": "R19-T14"
     },
