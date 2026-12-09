@@ -65,6 +65,22 @@
       "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 29\n",
       "reason": "Routine identity advance (R19 plan section 7): X0 v30 carries the v29 recheck's fixes; the package-6 test file pins v30 exactly.",
       "witness_commit": "e38fbf6cacffc9bb8e342f63e4e713dceb5e92ce"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package6.py",
+      "function": "test_identity_is_v30",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v30'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 30\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v31 carries the final v30 check's fold fix; the package-7 test file pins v31 exactly.",
+      "witness_commit": "b944b328ac11f2ba550aa6b7040ef37b2474c9ea"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package6.py",
+      "function": "test_an_unnegated_clause_without_contrast_still_folds",
+      "old": "    \"\"\"Positive twins: the fold itself is unchanged where no contrast or negation is in the clause.\"\"\"\n    state, row = _fold(x0, query + ' I can spend 126 US cents.', 'one can', 'can')\n    assert (row['op'], row['value']) == ('eq', 'single')\n",
+      "new": "    \"\"\"Package 7: no \"I want\" follows \"<value> <field>\", so the model's value is kept, as on v27.\"\"\"\n    state, row = _fold(x0, query + ' I can spend 126 US cents.', 'one can', 'can')\n    assert (row['op'], row['value']) == ('eq', 'can')\n",
+      "reason": "R19 X0 package 7 (final independent check, x0-package6-review.md): the value-beside-field fold now needs the shopper's own want right after the field name; in these two sentences 'single pack type' is followed by ':' or '.', so the model's value is kept as on v27. Not recorded shapes; the cost is at most a completion, never an order.",
+      "witness_commit": "b944b328ac11f2ba550aa6b7040ef37b2474c9ea"
     }
   ]
 }

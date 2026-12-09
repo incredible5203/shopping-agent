@@ -35,7 +35,7 @@ def fresh(x0, query):
 
 
 def test_identity_is_v30(x0):
-    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v30'
+    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 30
 
 
 # ---------------------------------------------------------------------------
@@ -238,6 +238,6 @@ def test_a_contrast_clause_keeps_the_models_value(x0, sentence, whole):
 
 @pytest.mark.parametrize('query', ['I want a cola, the single pack type: one can, not a multipack.', 'I want a cola as one can in the single pack type.'])
 def test_an_unnegated_clause_without_contrast_still_folds(x0, query):
-    """Positive twins: the fold itself is unchanged where no contrast or negation is in the clause."""
+    """Package 7: no "I want" follows "<value> <field>", so the model's value is kept, as on v27."""
     state, row = _fold(x0, query + ' I can spend 126 US cents.', 'one can', 'can')
-    assert (row['op'], row['value']) == ('eq', 'single')
+    assert (row['op'], row['value']) == ('eq', 'can')

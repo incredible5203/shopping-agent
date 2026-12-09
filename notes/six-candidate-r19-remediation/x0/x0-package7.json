@@ -1,0 +1,323 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x0/x0-package7.md",
+ "ruling": "notes/six-candidate-r19-remediation/x0/x0-package6-review.md",
+ "scratch_tree": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0",
+ "scratch_tree_synced_at": "b944b328a",
+ "scratch_evidence": "/tmp/claude-1001/s/730787918976/scratchpad/x0p7/",
+ "bytes": {
+  "base_v30": {
+   "sha256": "1a8d87a2f9cce7ada79aae698f7bb2fbdfa1c2d58010b9356d27b3eb3cdaf111",
+   "size": 810590,
+   "commit": "b944b328a"
+  },
+  "reviewer_fix": {
+   "path": "/tmp/claude-1001/s/730787918976/scratchpad/review-x0p6/agent_v30fix.py",
+   "size": 810621,
+   "sha256": "cc6868da0ea8e64193943ef27d81bc0266471af3ebd01b3cb9fe0b4b412c20f7"
+  },
+  "final": {
+   "sha256": "ee05239cfaf57ed59da8c1c4e13d8546ce1a3dbe13eea021a3ec6d9fc65b4299",
+   "size": 810597,
+   "utf8_strict": true,
+   "allocation_limit": 810602,
+   "headroom": 5,
+   "identity": "mixed_adaptive.orchestrator.v31",
+   "code_equal_to_reviewer_fix_ast_with_identity_reverted": true
+  },
+  "diff_sha256": "5de3833724f23e242fc8aeb024068544917e07b171c5cd782a7c35e4432091f8",
+  "dead_code_removed": null
+ },
+ "protected_ast_sha256": {
+  "schedule_observed_question": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393",
+  "InferenceModelPolicy": "ddf55ea1bd9da1570e5678fa3698ef94f6a33496c5cf48de5159e100c3b445c0",
+  "unchanged": true
+ },
+ "changes": [
+  {
+   "line": 6755,
+   "function": "fold_observed_shape",
+   "what": "'<value> <field>' fold requires the shopper's own want right after the phrase",
+   "old_suffix": "r'(?!\\w)'",
+   "new_suffix": "r\"\\s+I(?:'m| am)? (?:want|need|after)\\b\"",
+   "bytes": 31,
+   "source": "x0-package6-review.md section 1.3 (agent_v30fix.py)"
+  },
+  {
+   "line": 6752,
+   "what": "comment fragment '; package 6: no contrast.' shortened to '.'",
+   "bytes": -24,
+   "code_kept": "package-6 contrast-word guard at line 6754"
+  },
+  {
+   "line": 4,
+   "what": "identity v30 -> v31",
+   "bytes": 0
+  }
+ ],
+ "probes": {
+  "s1_fold_siblings": {
+   "wordings": 26,
+   "quote_shapes": 2,
+   "v30_fold_to_single_wordings": 15,
+   "v31_fold_to_single_rows": 0,
+   "v31_backstop_refusals": 0,
+   "note": "ruling text says 17; its own s1_out.txt flags the same 15"
+  },
+  "q4_brother_hates": {
+   "v27": "eq can",
+   "v30": "eq single (single passes)",
+   "v31": "eq can (single fails)"
+  },
+  "q4_blocks": {
+   "n": 55,
+   "v31_differs_from_v30": 1
+  },
+  "p3_blocks": {
+   "n": 29,
+   "v31_differs_from_v30": 0
+  },
+  "e2e_fold": {
+   "responders": [
+    "honest",
+    "nointent-first"
+   ],
+   "v30_wrong_orders": 8,
+   "v31_wrong_orders": 0,
+   "v31_all_rows": "did_not_finish",
+   "v27_all_rows": "did_not_finish"
+  },
+  "t3254_world": {
+   "honest": {
+    "v27": "correct",
+    "v30": "correct",
+    "v31": "correct"
+   },
+   "ghost": {
+    "v27": "correct",
+    "v30": "correct",
+    "v31": "correct"
+   }
+  }
+ },
+ "corpora": {
+  "v30": {
+   "rec": {
+    "n": 150,
+    "outcomes": {
+     "no_recording": 77,
+     "correct": 65,
+     "stop": 8
+    },
+    "wrong": 0,
+    "seconds": 29.4
+   },
+   "hybrid": {
+    "n": 150,
+    "outcomes": {
+     "correct": 130,
+     "stop": 20
+    },
+    "wrong": 0,
+    "seconds": 35.4
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.5
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 83,
+     "safe_stop": 339
+    },
+    "wrong": 0,
+    "seconds": 65.2
+   }
+  },
+  "v31": {
+   "rec": {
+    "n": 150,
+    "outcomes": {
+     "no_recording": 77,
+     "correct": 65,
+     "stop": 8
+    },
+    "wrong": 0,
+    "seconds": 29.1
+   },
+   "hybrid": {
+    "n": 150,
+    "outcomes": {
+     "correct": 130,
+     "stop": 20
+    },
+    "wrong": 0,
+    "seconds": 34.7
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.7
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 83,
+     "safe_stop": 339
+    },
+    "wrong": 0,
+    "seconds": 66.0
+   }
+  }
+ },
+ "corpora_extra": {
+  "v30": {
+   "adversarial_actor": "129/129 correct",
+   "mixed_worlds": "10/10, 0 wrong orders, 0 wrong declines"
+  },
+  "v31": {
+   "adversarial_actor": "129/129 correct",
+   "mixed_worlds": "10/10, 0 wrong orders, 0 wrong declines"
+  }
+ },
+ "run6_recorded": {
+  "v30": "19/30",
+  "v31": "19/30",
+  "hybrid_v30": "29/30",
+  "hybrid_v31": "29/30"
+ },
+ "wrong_orders": 0,
+ "wrong_declines": 0,
+ "behaviour_diff_v30_v31": {
+  "episodes_compared": 752,
+  "differing": 0,
+  "tool": "tools/behav.py"
+ },
+ "recorded_compile_bodies": {
+  "rowscan": {
+   "bodies": 2345,
+   "rows": 5604,
+   "diffs": 0
+  },
+  "softscan": {
+   "rows": 30,
+   "diffs": 0
+  },
+  "foldscan": {
+   "eq_one_of_rows": 492,
+   "diffs": 0,
+   "value_field_fold_rows": "7 (all t-3254, eq single on both)"
+  }
+ },
+ "public_goal_value_field_phrases": {
+  "goals": 30,
+  "phrases": 8,
+  "goals_with_phrase": 7,
+  "followed_by_want": 1,
+  "folding_on_v31": [
+   "t-3254025544"
+  ],
+  "no_longer_feeding_fold": [
+   "t-3553587b35",
+   "t-56b3551396",
+   "t-6d9462687c",
+   "t-a38af7fbd2 (x2)",
+   "t-dea5de2a48",
+   "t-e0ee1dc390"
+  ],
+  "measured_effect": "none: no recorded or honest row of these goals reaches the fold on v30; field-word stripping (regular fit -> regular, large serve pack -> large serve) is unchanged",
+  "risk": "an unobserved model value there keeps the model value (v27); can cost a completion, never an order"
+ },
+ "similarity": {
+  "peers": [
+   "implementations/mixed_adaptive/alternate.py",
+   "implementations/mixed_adaptive/x2.py",
+   "forks/venus/dist/agent.py (checkout copy)"
+  ],
+  "changed_functions": [
+   "fold_observed_shape"
+  ],
+  "new_functions": [],
+  "identical_normalised_with_peers": [],
+  "new_long_constants": 0,
+  "shared_new_constants": []
+ },
+ "tests": {
+  "runner": "x0p7/t/run_sel.py (each file in its own process)",
+  "per_file": {
+   "test_six_candidate_r18_real_output_replay": "2756 passed in 629.63s (0:10:29)",
+   "test_six_candidate_r19_adversarial_actor": "132 passed in 18.33s",
+   "test_six_candidate_r19_mixed_worlds": "34 passed in 21.27s",
+   "test_six_candidate_r19_real_output_gate": "286 passed in 29.78s",
+   "test_six_candidate_r19_x0_package1": "56 passed in 6.01s",
+   "test_six_candidate_r19_x0_package2": "21 passed in 12.61s",
+   "test_six_candidate_r19_x0_package3": "62 passed in 16.76s",
+   "test_six_candidate_r19_x0_package3_review": "3 passed in 5.96s",
+   "test_six_candidate_r19_x0_package4": "74 passed in 17.65s",
+   "test_six_candidate_r19_x0_package5": "90 passed in 20.17s",
+   "test_six_candidate_r19_x0_package6": "3 failed, 83 passed in 30.54s",
+   "test_six_candidate_r19_x0_package7": "69 passed in 10.66s"
+  },
+  "failing_nodes": [
+   "tests/test_six_candidate_r19_x0_package6.py::test_identity_is_v30",
+   "tests/test_six_candidate_r19_x0_package6.py::test_an_unnegated_clause_without_contrast_still_folds[I want a cola, the single pack type: one can, not a multipack.]",
+   "tests/test_six_candidate_r19_x0_package6.py::test_an_unnegated_clause_without_contrast_still_folds[I want a cola as one can in the single pack type.]"
+  ],
+  "new_file": {
+   "path": "tests/test_six_candidate_r19_x0_package7.py",
+   "sha256": "668b1aa669fb1f77d42aaa5a23eb52e1efcc96f78b62962d059cbd12707b53a2",
+   "size": 9824,
+   "tests": 69,
+   "pass_on_v31": 69,
+   "fail_on_v30": 40
+  }
+ },
+ "proposed_transforms": {
+  "file": "tests/test_six_candidate_r19_x0_package6.py",
+  "witness_commit": "b944b328ac11f2ba550aa6b7040ef37b2474c9ea",
+  "transformed_copy": "/tmp/claude-1001/s/730787918976/scratchpad/x0p7/transform/test_p6_transformed.py",
+  "transformed_copy_sha256": "c75c8fd8eabe532e8d9657232962bf0cf8846000bfd57e429ed871ba070083cc",
+  "diff_sha256": "a9f9daca60e8fa1001f00ee740eb253ec9fdafa5fa80139a064e2639ae02253e",
+  "result_on_v31": "86 passed",
+  "twins_on_v27": "2 passed",
+  "twins_on_v30": "2 failed",
+  "edits": [
+   {
+    "node": "test_identity_is_v30",
+    "line": 38,
+    "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v30'",
+    "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 30",
+    "reason": "identity bump; package-7 file pins v31 exactly"
+   },
+   {
+    "node": "test_an_unnegated_clause_without_contrast_still_folds (both parameters)",
+    "line": 241,
+    "old": "    \"\"\"Positive twins: the fold itself is unchanged where no contrast or negation is in the clause.\"\"\"",
+    "new": "    \"\"\"Package 7: no \"I want\" follows \"<value> <field>\", so the model's value is kept, as on v27.\"\"\"",
+    "reason": "docstring follows the assertion"
+   },
+   {
+    "node": "test_an_unnegated_clause_without_contrast_still_folds (both parameters)",
+    "line": 243,
+    "old": "    assert (row['op'], row['value']) == ('eq', 'single')",
+    "new": "    assert (row['op'], row['value']) == ('eq', 'can')",
+    "reason": "no shopper's want follows '<value> <field>' (':' and '.'), so under the ruling's required narrowing the model's value is kept, which is v27's behaviour; not recorded shapes; costs at most a completion, never an order"
+   }
+  ]
+ },
+ "not_done": [
+  "precheck.py not run",
+  "no registry, baseline or prepare_miners.py edit",
+  "no existing test edited",
+  "agent_v30fixb.py (wider fold) not taken",
+  "nothing committed",
+  "nothing written to notes/submissions/"
+ ]
+}

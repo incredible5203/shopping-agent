@@ -370,3 +370,24 @@ Ruling: [x0/x0-package6-review.md](six-candidate-r19-remediation/x0/x0-package6-
   17 of 26 sibling wordings fold.
 - v31 takes the reviewer's tested fix: the phrase must be followed by the shopper's own want ("single pack type I
   want"). A comment is shortened to keep within the size allocation.
+
+## 16. X0 v31 integrated (December 9, 2026, about 07:05 UTC)
+
+Record: [x0/x0-package7.md](six-candidate-r19-remediation/x0/x0-package7.md). X0 v31
+`mixed_adaptive.orchestrator.v31`, SHA-256 `ee05239cfaf57ed59da8c1c4e13d8546ce1a3dbe13eea021a3ec6d9fc65b4299`,
+810,597 bytes (5 under the allocation); protected ASTs unchanged.
+
+- **The change:** the reviewer's fix verbatim. The "<value> <field>" fold now needs the shopper's own want right after
+  the field name ("single pack type I want"), and the package-6 contrast guard stays. A comment was shortened to
+  stay within the allocation.
+- **Evidence:**
+  - Of the 26 sibling wordings (52 rows), v31 folds none, where v30 folded 15.
+  - The four end-to-end wrong orders are safe stops, as on v27.
+  - t-3254 still folds and completes.
+  - On 752 episodes, behaviour is identical to v30.
+  - The recorded compile bodies show 0 differences (row scan, soft scan, and a new fold scan with listings opened).
+  - On every corpus, 0 wrong orders and 0 wrong declines.
+- **Tests:** two post-freeze revision rows on the package-6 file, for the identity (`>= 30`) and for two
+  constructed "still folds" examples that now keep the model's value as v27 does. Package tests 319, the
+  adversarial actor and mixed worlds 166, and the gate 286 all passed; the checkpoint passes.
+- The v30 precheck was clean.
