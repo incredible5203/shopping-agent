@@ -1,0 +1,182 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.05,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "find_goods": [
+    "search",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "put_in_trolley": [
+    "basket_add",
+    true
+   ],
+   "take_from_trolley": [
+    "basket_remove",
+    true
+   ],
+   "settle_trolley": [
+    "buy",
+    true
+   ],
+   "walk_away": [
+    "decline",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.013326,
+  "cited": false,
+  "cost": 0.0003283
+ },
+ {
+  "event": "brief",
+  "status": "accepted",
+  "calls": 1,
+  "repaired": 0,
+  "usable": true,
+  "items": 1,
+  "musts": 1,
+  "duties": 0,
+  "debts": 0,
+  "unsupported": 0,
+  "unclear": 3,
+  "open_words": 23,
+  "negated_words": 0,
+  "aim": "any"
+ },
+ {
+  "event": "frontier",
+  "decision": 1,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 1,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005546,
+  "cited": false,
+  "cost": 0.0002202
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "status": "accepted",
+  "origins": {
+   "witness": 5
+  },
+  "rows": true
+ },
+ {
+  "event": "rows",
+  "count": 0,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 2,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 2,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 0,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 3,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {}
+ },
+ {
+  "event": "episode",
+  "outcome": "stopped",
+  "reason": "inventory scope incomplete",
+  "stage": "cycling",
+  "steps": 2,
+  "messages": 0,
+  "calls": 2,
+  "spend": 0.000549,
+  "store": {
+   "categories": 0,
+   "outcome": "unknown",
+   "revision": 0
+  },
+  "dropped": 0
+ }
+]

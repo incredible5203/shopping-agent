@@ -1,0 +1,197 @@
+[
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 1,
+  "effect": "discover",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 1,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 2,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 6,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 3,
+  "effect": "inspect",
+  "decision": {
+   "owner": "runtime_progress",
+   "proposal_owner": "model",
+   "reason": "budgeted_initial_observation",
+   "valid_candidates": 2,
+   "selected_rank": 100,
+   "legacy_rank": 0
+  },
+  "inference_attempts": 7,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 4,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 8,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 5,
+  "effect": "cart_read",
+  "decision": {
+   "owner": "runtime_progress",
+   "proposal_owner": "model",
+   "reason": "actual_cart_reconciliation",
+   "valid_candidates": 1,
+   "selected_rank": 90,
+   "legacy_rank": null
+  },
+  "inference_attempts": 12,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 6,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 13,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 7,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 14,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 8,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 17,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 9,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "no_proven_alternative_progress",
+   "valid_candidates": 2
+  },
+  "inference_attempts": 22,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 10,
+  "effect": "ask",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "no_proven_alternative_progress",
+   "valid_candidates": 1
+  },
+  "inference_attempts": 24,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 11,
+  "effect": "ask",
+  "decision": {
+   "owner": "runtime_recovery",
+   "proposal_owner": "model",
+   "reason": "source_bound_recovery",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 25,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 12,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "legacy_next",
+   "valid_candidates": 0
+  },
+  "inference_attempts": 29,
+  "thinking_requested": false
+ },
+ {
+  "event": "transaction",
+  "family": "mixed_adaptive",
+  "step": 13,
+  "effect": "inspect",
+  "decision": {
+   "owner": "model_next",
+   "proposal_owner": "model",
+   "reason": "budgeted_initial_observation",
+   "valid_candidates": 2
+  },
+  "inference_attempts": 31,
+  "thinking_requested": false
+ },
+ {
+  "event": "episode",
+  "family": "mixed_adaptive",
+  "outcome": "unresolved",
+  "steps": 13,
+  "inference_attempts": 39,
+  "reported_cost_usd": "0.126767475",
+  "cost_unknown": false
+ }
+]

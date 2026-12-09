@@ -104,3 +104,31 @@ the R18 checkpoint. Nothing was committed.
   - whitespace: X0 and X1 act before their second request (`log[1] = 1`);
   - truncation: a second first-stage request before any world action (X0 re-asks Luna, X1 Sonnet);
   - multi-object: a cited same-model Haiku repair before any world action.
+
+## 4. Feasibility judgement before further building (user, December 9, 2026)
+
+The user decided to judge first whether each X agent can plausibly pass
+qualifying (0.55 on real output) and not to build agents that cannot. X1
+package work stopped after its first-stage diagnosis. Paid runs (R16
+LiveWorld; records in `submissions/r19-paid-eval-2026-12-08/`):
+
+| Run | Engine and bytes | Goals | Correct | Wrong orders | Projected run cost | Main stop |
+|---|---|---:|---:|---:|---:|---|
+| run1-baseline | X0 v24 `e1b45f36` | 30 | 5 | 0 | $1.09 | no_progress_stop 22 |
+| run1-baseline | X1 v21 `332f09d9` | 30 | 0 | 0 | $1.69 | first stage 30 |
+| run2-x0-p1 | X0 v25 `94aabf86` | 10 (fixed set) | 2 | 0 | $1.17 | no_progress_stop 6 |
+| run3-x0-v25-30 | X0 v25 `94aabf86` | 30 | 7 | 0 | $1.18 | no_progress_stop 16 |
+| run4-x2-v1-30 | X2 v1 `1f52c5ff` | 30 | 0 | 0 | $0.02 | inventory scope incomplete 23, brief debt 5 |
+| run5 | X0 v26 `ee5e0f83` | 10 (fixed set) | **5** | 0 | $0.89 | initial plan 2, no_progress_stop 3 |
+| run5 | X1 v22 `210a7a96` | 10 (fixed set) | 0 | 0 | $3.19 | unresolved 9 |
+
+On the same fixed 10 goals X0 went 3 (v24), 2 (v25), 5 (v26). X2's live
+stops come from shapes the honest offline responders never produce (the
+model's rows path carried an extra `view`/`observation` prefix, so X2 read
+zero rows; a nonsense must "fit includes fit" became a brief debt), the same
+offline-perfect, live-zero pattern seen in S0, M0, M1 and X1 in R18.
+Cycle spend after these runs: $5.74 of $30.
+
+**Decision (user):** an in-depth analysis of over-restriction runs first
+(`notes/r19-overrestriction-analysis/`); every part it shows needs updating
+is updated; only then does the paid judgement restart.
