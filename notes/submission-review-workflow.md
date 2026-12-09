@@ -400,11 +400,7 @@ rules are in
   policy or size) goes into a child agent. Its shared structure is redesigned
   so that the duplicate checks pass.
 - **R19 creates one child, X2,** which carries the M basket strengths.
-- **Hotkeys (wallet `ridge`).**
-
-  | Hotkey | Agent |
-  |---|---|
-  Final map, corrected the same day:
+- **Hotkeys (wallet `ridge`).** Final map, corrected the same day:
 
   | Hotkey | Agent |
   |---|---|
@@ -420,3 +416,26 @@ rules are in
   No X agent is ready to submit yet.
 - **Reviews.** They cover the active X candidates (three in R19), not six
   files.
+
+## December 9, 2026: standing development guidelines
+
+The user set two guidelines for every miner (the X family, the forks and any
+later agent); Wesley relayed them. The rules are in
+[AGENTS.md](../AGENTS.md#standing-development-guidelines-user-december-9-2026).
+
+- **Root causes, not failed cases.** Failures are evidence for locating the
+  decision stage and the shared mechanism behind them. A plan states the root
+  cause and the general design change before any code changes, judges the
+  change on the full task set and store variants, and ranks causes by their
+  expected main-race effect. No plan, package, commit or report is framed as
+  "make these N tasks pass".
+- **Submitted source explains nothing.** No module header, docstring or
+  comment in a submitted file; explanations stay in READMEs, notes
+  and commit messages. Every build gate fails on any docstring, bare string
+  statement or comment, and stripping must leave the AST otherwise unchanged.
+  Stripping never renames, minifies or encodes code, because ORO rejects
+  obfuscation.
+- **In this cycle.** The fork gate already applies the check. The next
+  X-family build adds it to the X gates, and the plan for that build is
+  written in root-cause form. `cruz` v1 and X0 v33, both public from
+  2026-12-14, keep their submitted text.

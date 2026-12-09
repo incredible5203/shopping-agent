@@ -1216,3 +1216,63 @@ The objective is a **high score in the main race**. Qualifying (0.55) must be pa
 gate, not the goal. Plans, acceptance criteria, analyses and paid evaluations rank work by its expected race score,
 with qualifying as a must-pass condition. A change that helps qualifying but costs race performance is flagged as
 such. Race performance covers process requirements, hidden needs, the best option and message limits.
+
+## Standing development guidelines (user, December 9, 2026)
+
+These bind every miner from December 9, 2026 on: the X family, the forks and
+any later agent. Only the user can change them. Wesley relayed them in
+[guideline-proposals-2026-12-09.md](notes/guideline-proposals-2026-12-09.md).
+
+### Updates come from root causes, not from failed cases
+
+- Failed episodes, paid-run failures, released feedback and traces are
+  evidence. Use them to locate where in the agent's decision process each
+  failure arose (reading the request, searching, judging evidence, choosing,
+  dialogue, finishing) and to find the shared mechanism behind them. Check
+  passed episodes for the same latent weakness.
+- State the root cause and the general design change that removes it before
+  any code changes. Never frame a plan, package, commit or report as "make
+  these N tasks pass".
+- Judge a change on the full task set and on store variants. Show that it does
+  more than turn the analysed cases green.
+- Rank root causes by their expected effect on the main-race score, the final
+  objective, not by how many analysed cases they explain.
+- Regression tests built from analysed cases may stay, as guards against the
+  fault returning. They are never the acceptance target of a change.
+
+### Submitted source explains nothing
+
+- ORO publishes every agent's code a few days after submission. A submitted
+  miner carries no text that tells competitors our design or our update
+  direction:
+  - no module header;
+  - no class or function docstrings;
+  - no comments that name lineage or sources, strengths or weaknesses, fixes,
+    or what an update changed.
+- Keep those explanations in the repository: READMEs, notes and commit
+  messages.
+- Prompt text sent to models is functional and stays. Word it as instructions
+  to the model, never as a description of our strategy.
+- Every build gate checks the artifact for docstrings and comments and fails on
+  any. A bare string statement anywhere in the code counts as a docstring.
+  Strip them mechanically and confirm that the AST is otherwise unchanged.
+  `forks/venus/build_fork.py` (`explanatory_text`) is one implementation.
+- Stripping removes text only. It never renames identifiers, minifies, encodes
+  or packs code: ORO's code requirements reject lookalike or bulk-renamed
+  meaningless identifiers and encoded code as integrity violations, with the
+  full 18-hour cooldown. Under the fork rules, stripping is not a
+  strengthening change (rule 4).
+- Code already submitted with such text cannot be withdrawn. Later versions
+  must not carry it. Two such versions become public on 2026-12-14:
+  - fork R4.6 `cruz` v1 (emerald/hot1) has a design header and docstrings;
+  - X0 v33 `find_goods` (ridge/hot3) has a module header, 182 docstrings and
+    407 comments.
+- State on December 9, 2026: the fork gate applies the check. The X-family
+  build gates do not yet. The X files still carry docstrings and comments:
+  - X0 `miners/03_mixed_adaptive/agent.py`: 182 docstrings, 407 comments;
+  - X1 `implementations/mixed_adaptive/alternate.py`: 93 docstrings, 232
+    comments;
+  - X2 `implementations/mixed_adaptive/x2.py`: 127 docstrings, 91 comments.
+
+  The next X-family build adds the check to its gate before any further
+  submission.
