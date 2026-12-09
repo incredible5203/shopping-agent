@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v26'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v27'
 import json
 import math
 import re
@@ -209,11 +209,23 @@ def _category_relation(actual, expected, op):
     if not isinstance(actual, str) or not actual.strip() or not all(isinstance(value, str) for value in values):
         return None
     equal = any(_label(actual) == _label(value) for value in values)
+    if op == 'contains' and not equal:
+        # R19 package 3: one qualifier word the aisle label carries ("men" in "Men's Sneakers") proves it; absence, or a
+        # label of several words in other wording, proves nothing.
+        equal = any(len([word for word in _words(value) if word != 's']) == 1 and set(_words(value)) - {'s'} <= set(_words(actual)) for value in values)
     if op in {'eq', 'contains', 'one_of'}:
         return True if equal else None
     if op in {'ne', 'not_contains'}:
         return False if equal else None
     return None
+
+
+def _kind_fold(text):
+    """R19 package 3: a category label and a requested kind are the same aisle when their words agree up to plural and
+    a joining "&"/"and"/"or"/"/" ("Routers"/"router", "Jam & Marmalade"/"jam or marmalade"). Any further word ("Router
+    Accessories") keeps them apart."""
+    words = [word for word in _words(text) if word not in {'and', 'or'}]
+    return tuple(sorted({word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word for word in words}))
 
 
 def _kind_words(text):
@@ -1182,11 +1194,24 @@ def parse_amount(value: Any, unit: str='', number_format: Mapping[str, Any] | No
             scalar = scalar.replace(group, '')
         number = _decimal(scalar.replace(decimal, '.'))
         observed_unit = _label(observed)
-        if unit and observed_unit and (observed_unit != _label(unit)):
+        if observed_unit in {'+/-', '\u00b1'}:
+            observed_unit = ''   # R19 package 3: "+/- 6.00" states the magnitude 6.00; "+/-" is never a unit
+        if unit and observed_unit and (_unit_fold(observed_unit) != _unit_fold(unit)):
             return None
         return Measure(number, observed_unit or _label(unit)) if number is not None else None
     number = _decimal(value)
     return Measure(number, _label(unit)) if number is not None else None
+
+def _unit_fold(unit: Any) -> str:
+    """R19 package 3: one unit word in singular or plural spelling ("inches"/"inch", "diopters"/"diopter")."""
+    text = _label(unit) if isinstance(unit, str) else ''
+    if len(text) > 3 and re.fullmatch(r'[a-z][a-z ]*[a-z]', text):
+        if re.search(r'(?:ch|sh|x|ss)es$', text):
+            return text[:-2]
+        if text.endswith('s') and not text.endswith('ss'):
+            return text[:-1]
+    return text
+
 
 def measure(value: Any, unit: str='') -> Measure | None:
     """Parse one scalar without unit aliases or an assumed grouping format."""
@@ -1406,7 +1431,7 @@ class StrategyEngine:
         self._cart_keys: set[CandidateKey] = set()
 
     def _aligned(self, left: Measure, right: Measure) -> tuple[Decimal, Decimal] | None:
-        if left.unit == right.unit:
+        if left.unit == right.unit or _unit_fold(left.unit) == _unit_fold(right.unit):
             return (left.amount, right.amount)
         first, second = (self.unit_scales.get(left.unit), self.unit_scales.get(right.unit))
         if first and second and (first[0] == second[0]):
@@ -2645,7 +2670,7 @@ class DecisionEvidence:
             return 'member' if confirmation['member'] else 'nonmember'
         if intent.get('generic') is True and (not intent.get('qualifiers')):
             return 'member'
-        if isinstance(product.category,str) and product.category.casefold().strip()==intent['kind'].casefold().strip() and all(state.engine._field(key,field)[0]==value for field,value in intent.get('qualifiers',{}).items()):return 'member'
+        if isinstance(product.category,str) and _kind_fold(product.category) and _kind_fold(product.category)==_kind_fold(intent['kind']) and all(state.engine._field(key,field)[0]==value for field,value in intent.get('qualifiers',{}).items()):return 'member'
         declared=state.declared_category_member(key,item) if not intent.get('qualifiers') else None
         if declared is not None:return declared
         entry = self.memberships.get((*key, item))
@@ -3190,6 +3215,8 @@ _LEDGER_NOTIFY = re.compile(r"\bbefore (?:you )?(?:walk away|decline|give up|lea
 _LEDGER_APPROVAL = re.compile(r"\b(?:ask|check with|get|seek) (?:me |my )?(?:for )?(?:my )?(?:approval|ok|okay|go-ahead|permission|sign-off|confirmation)\b[^.?!]*\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)|\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)\w*[^.?!]*\b(?:ask|check with) me\b|\b(?:don't|do not) (?:buy|order|purchase) (?:anything )?(?:until|without) (?:I|my)\b", re.I)
 _RANKING_CUE = re.compile(r"\b(?:cheap\w*|pric\w*|cost\w*|expensive|afford\w*|value|best|better|most|least|more|less|lowest|highest|top|rated|rating|fewest|smallest|largest|biggest|longest|shortest|minimi[sz]\w*|maximi[sz]\w*|prefer\w*|rank\w*|first|fastest|newest|lightest|heaviest)\b", re.I)
 _PRICE_RANKING = re.compile(r"\b(?:cheap\w*|inexpensive|least expensive|lowest|low[- ]cost|low[- ]price\w*|bargain\w*|best (?:price|deal|value)|sav(?:e|ing)\w*|minimi[sz]\w*|as little as)\b", re.I)
+# R19 package 3: words that make a request clause a preference rather than a need (the source owns strength).
+_SOFT_CUE = re.compile(r"\b(?:prefer\w*|ideally|if (?:possible|you can|available|there(?:'s| is) one)|nice to have|would be nice|bonus|optional\w*|(?:don't|do not|wouldn't|would not) mind|(?:doesn't|does not|won't|will not) matter|not (?:essential|required|a must|fussed|fussy|a dealbreaker)|no big deal|happy (?:with|either)|either (?:is|would be|works)|maybe|perhaps|rather|if not\b|ok if not|nice if)\b", re.I)
 _NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
 _PLACEHOLDER_VALUE = re.compile(r"^\s*(?:<[^<>]{1,80}>|\{\{[^{}]{1,80}\}\}|\$[A-Za-z_]\w*)\s*$")
 _COUNT_UNITS = {'', 'unit', 'units', 'item', 'items', 'piece', 'pieces', 'count', 'each', 'pc', 'pcs'}
@@ -3218,6 +3245,13 @@ def _ledger_clauses(text: str) -> list[tuple[int, int]]:
     return [(a, b) for a, b in clauses if text[a:b].strip()]
 
 
+def _shared_prefix(left: str, right: str) -> int:
+    size = 0
+    while size < min(len(left), len(right)) and left[size] == right[size]:
+        size += 1
+    return size
+
+
 def _literal_forms(value: Any, unit: str='') -> list[str]:
     if isinstance(value, bool) or value is None:
         return []
@@ -3227,8 +3261,9 @@ def _literal_forms(value: Any, unit: str='') -> list[str]:
         if isinstance(value, float) and value.is_integer():
             texts.add(str(int(value)))
         forms = []
+        units = [unit] + [spelling for spelling in (_unit_fold(unit), _unit_fold(unit) + 's', _unit_fold(unit) + 'es') if unit and spelling != unit and _unit_fold(spelling) == _unit_fold(unit) and spelling.strip() != '+/-']
         for text in texts:
-            forms += [text + unit, text + ' ' + unit] if unit else [text]
+            forms += [form for spelling in units for form in (text + spelling, text + ' ' + spelling)] if unit else [text]
         return [form for form in forms if form]
     return [str(value)]
 
@@ -3598,7 +3633,7 @@ class LivePlan:
         request=' '.join(str(_shopper_text(self.sources.get('query',{}).get('value')) or '').casefold().split())
         def stems(text):return {word[:-1] if len(word)>3 and word.endswith('s') else word for word in _words(text)}
         values={value for value in (raw.get(field) for raw in self.raw.values() if isinstance(raw,dict)) if isinstance(value,str) and value.strip()}
-        named={value for value in values if ' '.join(value.casefold().split())==' '.join(kind.casefold().split()) or
+        named={value for value in values if ' '.join(value.casefold().split())==' '.join(kind.casefold().split()) or _kind_fold(value) and _kind_fold(value)==_kind_fold(kind) or
                (stems(kind)<=stems(value) and re.search(r'(?<!\w)'+re.escape(' '.join(value.casefold().split()))+r'(?!\w)',request))}
         actual=self.raw.get(key[0],{}).get(field) if isinstance(self.raw.get(key[0]),dict) else None
         if len(named)!=1 or not isinstance(actual,str):return None
@@ -4155,7 +4190,13 @@ class LivePlan:
                 patch = {key: value for key, value in patch.items() if key != 'clauses'}
         if 'clauses' in patch:
             rows = patch['clauses']
-            check_clauses(rows)
+            try:
+                check_clauses(rows)
+            except PlanValidationError as error:
+                # R19 package 3 (C3, D8): the model's clause ledger is advisory. An invalid one is noted and not adopted;
+                # it refuses no compile. The code-side ledger (ledger_unowned) still detects a dropped hard clause.
+                self.advisory_diagnostics.append('model clause ledger not adopted: ' + str(error)[:160])
+                rows = self.clauses
             self.clauses = deepcopy(rows)
             self.clause_unresolved = any(row['kind'] == 'unresolved' for row in rows) or patch.get('request_coverage_complete') is False or patch.get('clause_coverage_complete') is False
         if before != _stable((self.eligibility_by_item, self.choice_groups, self.fallbacks, self.relations)):
@@ -4459,8 +4500,6 @@ class LivePlan:
         for additional in (self.relation_assessment(lines), self.fallback_assessment(lines)):
             failed.extend(additional.failures)
             unknown.extend(additional.unknown)
-        if self.clause_unresolved:
-            unknown.append('initial clause intent is unresolved')
         return Assessment('fail' if failed else 'unknown' if unknown else 'pass', tuple(failed), tuple(unknown), tuple(satisfied))
 
     def typed_transaction(self, transaction, step):
@@ -4831,6 +4870,24 @@ class LivePlan:
             if not binding or binding['source_id'] not in self.sources:break
             source_id=binding['source_id'];source=self.sources[source_id]
         return _stable((purpose,source.get('tool'),source.get('args'),self.semantic_role_scope(source_id),self.engine.requirement_revision))
+
+    def holding_reply_conditions(self):
+        """R19 package 3 (L2): the earlier shopper replies that still latch a purchase. A reply that bound nothing and
+        is a whole indifference (the native reading), or a bare Yes/No that the registered identity question binds,
+        no longer latches; a reply that withholds consent, states a condition or argument, or names a value does."""
+        held = []
+        observed = set().union(*(set(_words(key)) | set(_words(value)) for product in self.profile.opened for key, value in product.attributes.items() if isinstance(value, (str, int, float)))) if self.profile.opened else set()
+        for source_id, record in self.pending_reply_conditions.items():
+            text = record.get('text') if isinstance(record, dict) else None
+            source = self.sources.get(str(source_id), {})
+            binding = self.decision_evidence().question_actions.get(_stable((source.get('tool'), source.get('args'))))
+            if isinstance(text, str) and not (isinstance(record, dict) and record.get('units')):
+                if binding and binding.get('kind') == 'membership' and re.fullmatch(r'\s*(?:yes|no)[.!]?\s*', text, re.I):
+                    continue
+                if _reply_polarity(text) is not False and _indifference_reply(text, '', frozenset(observed - {'type', 'kind', 'option', 'options', 'standard', 'not', 'no', 'non', 'a', 'an', 'the', 'and', 'or', 'of', 'for', 'with'})):
+                    continue
+            held.append(source_id)
+        return held
 
     def condition_recovery(self):
         if self.ambiguous_effects or self.confirmed_terminal_effects:return
@@ -6278,7 +6335,7 @@ class LivePlan:
         assessments = self.item_assessments(item, self.plan['expected_quantities'][item])
         for identifier in relevant:
             keys = [key for key in assessments if key[0] == identifier]
-            if not keys or any(assessments[key].status != 'fail' and not self.decision_evidence().hard_excluded(self, key, item) for key in keys):
+            if not keys or any(not self.decline_fail(key, item, assessments[key]) and not self.decision_evidence().hard_excluded(self, key, item) for key in keys):
                 return False
         return True
 
@@ -6590,6 +6647,21 @@ class LivePlan:
                 row['targets'] = ['source_procedure']   # the procedure ledger owns this duty in code
         return patch
 
+    def fold_category_value(self, row, opened):
+        """R19 package 3 (R1 how-fix): a guessed field no opened listing shows (`gender eq men`), whose stated value is
+        no observed field value but is words of an opened listing's category label ("Men's Sneakers"), is that
+        category containing those words. The category relation only ever proves it (never refutes it), and the
+        membership proof is untouched: an "... Accessories" aisle still proves nothing."""
+        if not isinstance(row, dict) or row.get('op') not in {'eq', 'contains'} or str(row.get('field', '')).startswith('@') or row.get('field') in opened:
+            return
+        value, quote = row.get('value'), str(row.get('quote') or '')
+        labels = [set(_words(product.category)) for product in self.profile.opened if isinstance(product.category, str) and product.category.strip()]
+        if not isinstance(value, str) or not value.strip() or not _literal_in(quote, value) or not labels or any(_label(value) in seen for seen in opened.values()):
+            return
+        words = set(_words(value)) - {'s'}
+        if len(words) == 1 and any(words <= label for label in labels):
+            row.update(field='@category', op='contains')
+
     def fold_observed_shape(self, row, opened):
         """R19 P2, the one rebind of a request record onto the store's observed vocabulary (quote, polarity and unit
         unchanged; the folded value is still stated by the quote and exactly observed):
@@ -6600,6 +6672,7 @@ class LivePlan:
           type) is the observed value without them."""
         if not isinstance(row, dict) or not isinstance(row.get('quote'), str):
             return
+        self.fold_category_value(row, opened)
         field, value, quote = str(row.get('field', '')), row.get('value'), row['quote']
         titles = [set(_kind_words(product.title)) for product in self.profile.opened if product.title]
         if row.get('op') == 'eq' and value is True and not field.startswith('@') and field not in opened and _literal_in(quote, _label(field)):
@@ -6607,7 +6680,7 @@ class LivePlan:
             if len(holders) == 1:
                 row.update(field=next(name for name in sorted(opened) if _label(name) == holders[0]), value=_label(field))
             return
-        if field == '@title' and row.get('op') == 'contains' and isinstance(value, str) and value.strip() and _literal_in(quote, value) and titles and not any(_kind_words(value) <= words for words in titles):
+        if field == '@title' and row.get('op') == 'contains' and isinstance(value, str) and value.strip() and (_literal_in(quote, value) or _literal_in(self.query_text(), value)) and titles and not any(_kind_words(value) <= words for words in titles):
             holders = sorted({_label(name) for name, seen in opened.items() if any(_kind_words(value) <= _kind_words(entry) and not ({'not', 'no', 'non'} & set(_words(entry))) for entry in seen)})
             if len(holders) == 1:
                 row['field'] = next(name for name in sorted(opened) if _label(name) == holders[0])
@@ -6822,7 +6895,7 @@ class LivePlan:
         """A.4: a query is one to four source words (request or observed records), never an OR, a placeholder kind or a
         numeric-only literal."""
         words = re.findall(r"[a-z0-9+/.'-]+", value.casefold())
-        if not words or len(words) > 4 or 'or' in words or all(re.fullmatch(r"[0-9+/.,-]+", word) for word in words):
+        if not words or len(words) > 6 or 'or' in words or all(re.fullmatch(r"[0-9+/.,-]+", word) for word in words):
             return False
         if set(words) <= {'product', 'products', 'item', 'items', 'goods', 'thing', 'things'}:
             # A placeholder kind is refused unless it is the request's own stated kind (a generic "one red item").
@@ -6848,10 +6921,23 @@ class LivePlan:
         for row in self.sources.values():
             if row.get('role') == 'environment' and row.get('kind') != 'message_delivery':
                 observed(_decode(row.get('value')))
+        # R19 package 3 (G9): the plan's own sourced values (requirement literals, the requested kind and qualifiers)
+        # are source words too.
+        for row in self.requirements.values():
+            for literal in (row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]):
+                if isinstance(literal, str) and _literal_in(str(row.get('quote') or '') + ' ' + self.query_text(), literal):
+                    source.update(re.findall(r"[a-z0-9+/.'-]+", literal.casefold()))
+        for intent in self.decision_evidence().intents.values():
+            source.update(re.findall(r"[a-z0-9+/.'-]+", ' '.join([str(intent.get('kind') or ''), *map(str, (intent.get('qualifiers') or {}).values())]).casefold()))
         # A sentence-final "item." or "router," is the same source word; inner dots ("6.00") stay intact.
         source |= {word.rstrip(".,'-/+") for word in source}
+        source |= {re.sub(r"'s$", '', word) for word in source}
         folded = source | {word[:-1] for word in source if word.endswith('s')} | {word + 's' for word in source}
-        return all(word in folded for word in words)
+        def near(word):
+            # One word in another inflection ("embroidered" / "embroidery"): a shared stem of six or more letters.
+            word = re.sub(r"'s$", '', word)
+            return word in folded or len(word) >= 6 and any(len(other) >= 6 and _shared_prefix(word, other) >= max(6, max(len(word), len(other)) - 3) for other in source)
+        return all(near(word) for word in words)
 
     def queue_ladder_search(self, name):
         """A.4 code ladder: the request's own kind phrase replaces an unusable model query (first rung)."""
@@ -7001,6 +7087,15 @@ class LivePlan:
         add = next((row for row in roles if row.get('role') == 'cart_add'), None)
         buy = next((row for row in roles if row.get('role') == 'buy'), None)
         row = add if add is not None and not any(line.key == key for line in self.cart) else buy
+        remove = next((row for row in roles if row.get('role') == 'cart_remove'), None)
+        if getattr(self, 'terminal_stop', False) and not minimum:
+            # Without a ranking any passing member fits: a carted one is kept rather than swapped.
+            key = next((line.key for line in self.cart if line.key in passing), key)
+            row = add if add is not None and not any(line.key == key for line in self.cart) else buy
+        extra = [line for line in self.cart if line.key != key]
+        if getattr(self, 'terminal_stop', False) and extra and remove is not None and remove.get('tool') in self.tools:
+            # F2: another carted line would block the purchase; the terminal act takes it out first (reversible).
+            row, key, quantity = remove, extra[0].key, extra[0].quantity
         if row is None or row.get('tool') not in self.tools:
             return None
         # A shared tool is selected by the role's own fixed arguments (a "mode": "buy" discriminator); the guard re-resolves it.
@@ -7022,6 +7117,28 @@ class LivePlan:
         except (ValueError, TypeError, KeyError, AttributeError, IndexError):
             allowed = False
         return {'kind': 'code_commit', 'required': True, 'benefit': 12, 'tool_name': row['tool'], 'args': args} if allowed else None
+
+    def code_decline_task(self, steps_left: int) -> dict[str, Any] | None:
+        """R19 package 3 (F2): at a stop with no fully verified listing, the compiled decline role, only when the guard
+        finds infeasibility proven (scope coverage, every candidate failing or excluded, decline duties met)."""
+        if self.cart or self.cart_dirty or self.process_dirty or self.ambiguous_effects or self.confirmed_terminal_effects:
+            return None
+        row = next((row for row in self.plan.get('roles', []) if row.get('role') == 'decline' and row.get('tool') in self.tools), None)
+        if row is None:
+            return None
+        fixed = row.get('when_args') if isinstance(row.get('when_args'), dict) else {}
+        args = {name: value for name, value in fixed.items() if isinstance(value, (str, int, float, bool))}
+        schema = self.tools[row['tool']]['function'].get('parameters', {})
+        for name in schema.get('required', []):
+            if name not in args and (schema.get('properties', {}).get(name) or {}).get('type') == 'string':
+                args[name] = 'Nothing in the store meets every requirement you stated, so I am not buying anything.'
+        if _schema_errors(args, schema):
+            return None
+        try:
+            allowed, _ = self.guard(row['tool'], args, steps_left=steps_left)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+            allowed = False
+        return {'kind': 'code_decline', 'required': True, 'benefit': 12, 'tool_name': row['tool'], 'args': args} if allowed else None
 
     def description_sentence(self, literal: str) -> str | None:
         """A tool-description sentence that states ``literal`` verbatim (detail/search descriptions first)."""
@@ -7093,7 +7210,9 @@ class LivePlan:
                 value = _label(row.get('value', ''))
                 category_like = re.fullmatch(r'(?:product |item |listing )?(?:category|department|shelf|aisle|section|range)(?: (?:name|label|title))?', field) is not None
                 names_kind = any(value and (value == kind or value.rstrip('s') == kind.rstrip('s') or set(value.split()) <= set(kind.rstrip('s').split()) | set(kind.split())) for kind in kinds)
-                if (row['op'] == 'contains' and (category_like or names_kind)) or (row['op'] == 'eq' and category_like and names_kind):
+                # A qualifier the aisle label carries (`@category contains men`, folded from a guessed field) is no kind.
+                qualifier = row.get('field') == '@category' and row['op'] == 'contains' and not names_kind and len(set(_words(value)) - {'s'}) == 1 and not any(set(_kind_words(value)) & set(_kind_words(kind)) for kind in kinds)
+                if not qualifier and ((row['op'] == 'contains' and (category_like or names_kind)) or (row['op'] == 'eq' and category_like and names_kind)):
                     continue
             kept.append(row)
         patch['requirements'] = kept
@@ -7113,6 +7232,8 @@ class LivePlan:
         requirement-bearing request clause is owned by a represented target; an unowned clause is a debt."""
         query = self.query_text()
         rows = patch.get('requirements') if isinstance(patch.get('requirements'), list) else []
+        # R19 package 3: a request clause's strength is the source's; a hardened record meets every meaning check here.
+        rows[:] = [self.source_strength(row) if isinstance(row, dict) and self.grounded(row) else row for row in rows]
         for index, row in enumerate(rows):
             if not isinstance(row, dict) or str(row.get('source_id', '')) != 'query' or row.get('hard', True) is not True:
                 continue
@@ -7124,6 +7245,7 @@ class LivePlan:
             if str(row.get('field', '')).startswith('@') and isinstance(value, bool):
                 continue
             literals = value if op == 'one_of' and isinstance(value, list) else [value]
+            stated = quote   # where each literal's polarity and relation are read: its quote, else the request clause stating it
             for literal in literals:
                 forms = _literal_forms(literal, unit)
                 words = re.findall(r"[a-z0-9]+", str(literal).casefold()) if isinstance(literal, str) else []
@@ -7133,14 +7255,19 @@ class LivePlan:
                     plain = _literal_forms(literal)
                     if unit and plain and any(_literal_in(quote, form) for form in plain):
                         raise PlanValidationError(f'requirements[{index}].unit', f'unit {unit!r} is not the source unit of this literal', 'the unit the quote states')
-                    raise PlanValidationError(f'requirements[{index}].value', f'compared literal {literal!r} is not in its source quote {quote!r}', 'a value stated verbatim by the quote')
+                    # R19 package 3 (C2, D8): the value may lie outside its own quote when the request itself states it,
+                    # in this unit; its polarity and relation are then read from the request clauses that state it.
+                    clauses = [query[a:b] for a, b in _ledger_clauses(query) if any(_literal_in(query[a:b], form) for form in forms)]
+                    if not clauses:
+                        raise PlanValidationError(f'requirements[{index}].value', f'compared literal {literal!r} is not stated by the request (quote {quote!r})', 'a value the request states')
+                    stated = stated + ' | ' + ' | '.join(clauses)
             if op in {'ge', 'gt', 'le', 'lt'}:
-                lower = re.search(r"\b(?:at least|or (?:more|bigger|larger|higher|greater|above|over)|minimum|no less than|not less than|more than|greater than|above)\b", quote, re.I)
-                upper = re.search(r"\b(?:at most|up to|no more than|not more than|or (?:less|smaller|lower|under|below)|under|below|maximum|ceiling|cap(?:ped)?|within|less than|not a (?:single )?cent over|nothing over|not over)\b", quote, re.I)
+                lower = re.search(r"\b(?:at least|or (?:more|bigger|larger|higher|greater|above|over)|minimum|no less than|not less than|more than|greater than|above)\b", stated, re.I)
+                upper = re.search(r"\b(?:at most|up to|no more than|not more than|or (?:less|smaller|lower|under|below)|under|below|maximum|ceiling|cap(?:ped)?|within|less than|not a (?:single )?cent over|nothing over|not over)\b", stated, re.I)
                 if (op in {'ge', 'gt'} and not lower) or (op in {'le', 'lt'} and not upper):
                     raise PlanValidationError(f'requirements[{index}].op', 'the comparison direction is not the source relation', 'the operator the quote states')
             def negates(window):
-                return any(re.search(r"(?:" + _LEDGER_NEGATION.pattern + r")[\s\w'-]{0," + str(window) + r"}?(?<![\w])" + re.escape(str(literal)), quote, re.I) for literal in literals if isinstance(literal, str) and literal)
+                return any(re.search(r"(?:" + _LEDGER_NEGATION.pattern + r")[\s\w'-]{0," + str(window) + r"}?(?<![\w])" + re.escape(str(literal)), stated, re.I) for literal in literals if isinstance(literal, str) and literal)
             negated = negates(24)
             if op in {'ne', 'not_contains'} and not negates(60):
                 raise PlanValidationError(f'requirements[{index}].op', 'an exclusion needs a negating source quote', 'the source polarity')
@@ -7192,6 +7319,31 @@ class LivePlan:
             self.quarantine_invalid_changes(patch, step)
             raise
         self.__dict__.update(staged.__dict__)
+
+    # R19 package 3 (C4): plan sections whose omission keeps the committed state and only withholds proof (an item kind,
+    # an evidence or coverage certificate, an advisory view). A requirement, budget, quantity, criterion, procedure,
+    # eligibility tree, store change or revision is never dropped; neither is an objective the request ranks by.
+    _PARTIAL_SECTIONS = frozenset({'item_intents', 'objective', 'decline_evidence', 'decline_evidence_by_item', 'decline_scope', 'coverage_evidence', 'coverage_evidence_by_item', 'clauses', 'candidate_views', 'candidate_items', 'labels', 'membership_evidence', 'search_exclusions', 'evidence_questions', 'clarification_candidates'})
+
+    def apply_partial(self, patch: Any, step: int) -> Any:
+        """Apply a compiled patch; a field-specific error in a section that carries no hard condition drops only that
+        section (at most four), and any other error refuses the whole patch as before."""
+        current, dropped = patch, []
+        while True:
+            try:
+                self.apply(current, step)
+            except (ValueError, TypeError, KeyError) as error:
+                located = _cited_location(error)
+                section = located[0] if located else None
+                ranked = section == 'objective' and (_LEDGER_SUPERLATIVE.search(self.query_text()) or _PRICE_RANKING.search(self.query_text()))
+                if len(dropped) >= 4 or not isinstance(current, dict) or section not in current or section not in self._PARTIAL_SECTIONS or ranked:
+                    raise
+                current = {key: value for key, value in current.items() if key != section}
+                dropped.append(section)
+                continue
+            if dropped:
+                self.advisory_diagnostics.append('applied without the invalid section(s): ' + ', '.join(dropped))
+            return current
 
     def clean_advisory(self, patch: Any) -> tuple[Any, list[str]]:
         if not isinstance(patch, dict):
@@ -7438,6 +7590,70 @@ class LivePlan:
             return _label(text) == _label(expected)
         return False
 
+    def source_strength(self, requirement: dict[str, Any]) -> dict[str, Any]:
+        """R19 package 3 (latent defect): a requirement quoting the request is as hard as the request states it. A
+        hard:false record whose quote and quoted sentence carry no preference word is installed hard (t-4818: "the
+        style's got to be elegant" compiled as soft let a wrong-attribute listing pass every hard check)."""
+        if requirement.get('hard', True) is not False or str(requirement.get('source_id', '')) != 'query':
+            return requirement
+        query, quote = self.query_text(), str(requirement.get('quote') or '')
+        if not quote.strip() or quote not in query or _LEDGER_SUPERLATIVE.search(quote) or re.search(r"\b(?:or|either)\b|/", quote, re.I):
+            return requirement   # a quote naming alternatives ("sweater or cardigan") keeps the model's soft records as its either
+        spans = [(match.start(), match.end()) for match in re.finditer(r'(?<!\w)' + re.escape(quote) + r'(?!\w)', query)]
+        sentences = [query[a:b] for a, b in _ledger_sentences(query) if any(a < end and b > start for start, end in spans)]
+        if not spans or any(_SOFT_CUE.search(text) for text in (quote, *sentences)):
+            return requirement
+        self.source_hardened = getattr(self, 'source_hardened', set()) | {str(requirement.get('id'))}
+        return {**requirement, 'hard': True}
+
+    def add_restated_conjunct(self, identifier: str, previous: dict[str, Any], newer: dict[str, Any]) -> None:
+        """A later compile restating one request clause with another positive attribute (a field the installed record
+        does not bind, a value the request states) adds that condition under a derived id; the installed record stays,
+        so a restatement can only narrow, never loosen or invert, the request."""
+        field, op, value = newer.get('field'), newer.get('op', 'eq'), newer.get('value')
+        if newer.get('hard', True) is not True or not isinstance(field, str) or field.startswith('@') or field == previous.get('field') or op not in {'eq', 'contains', 'one_of'}:
+            return
+        values = value if op == 'one_of' and isinstance(value, list) else [value]
+        if not values or not all(isinstance(text, str) and text.strip() and _literal_in(self.query_text(), text) for text in values) or newer.get('reference') is not None:
+            return
+        item = str(newer.get('item', '1'))
+        if any(str(row.get('item', '1')) == item and row.get('field') == field and row.get('hard', True) is True for row in self.requirements.values()):
+            return
+        derived = identifier + '+' + field
+        if derived in self.requirements or derived in getattr(self, 'retired_requirements', {}):
+            return
+        self.requirements[derived] = {**deepcopy(newer), 'id': derived}
+        self.intent_records.setdefault(derived, deepcopy(self.requirements[derived]))
+        self.source_hardened = getattr(self, 'source_hardened', set()) | {derived}
+
+    def decline_fail(self, key, item, result) -> bool:
+        """A failure that proves infeasibility for a decline: a condition the runtime itself made hard (a soft-flagged
+        request clause, a restated conjunct) narrows a purchase but never alone proves that nothing fits."""
+        if result is None or result.status != 'fail':
+            return False
+        hardened = getattr(self, 'source_hardened', set())
+        rows = [row for rid, row in self.requirements.items() if rid not in hardened and str(row.get('item', '1')) == str(item) and row.get('hard', True) is True]
+        if not getattr(self, 'terminal_stop', False):
+            only_hardened = {self.requirements[rid].get('field') for rid in hardened if rid in self.requirements} - {row.get('field') for row in rows}
+            return not set(result.failures) <= only_hardened
+        # The code's own decline (F2) needs infeasibility the engine itself owns: the source budget (inclusive), the
+        # observed stock, or a model-hard attribute requirement whose value the store's vocabulary states and which
+        # itself fails. A model money or stock row never decides it (W8: a strict "lt budget" row would drop the
+        # inclusive boundary listing; t-3254: "can"/"bottle" against the store's "single" proves nothing).
+        if self.known_over_budget(key) or any(str(failure).startswith('current stock') for failure in result.failures) or self.engine._field(key, '@stock')[0] is False:
+            return True
+        observed = self.observed_values()
+        for row in rows:
+            op, value, field = row.get('op', 'eq'), row.get('value'), row.get('field')
+            values = value if isinstance(value, list) else [value]
+            seen = next((labels for name, labels in observed.items() if _label(name) == _label(field)), set())
+            if str(field).startswith('@') or row.get('reference') is not None or op not in {'eq', 'one_of', 'ne'} or not values or not all(isinstance(text, str) and _label(text) in seen for text in values):
+                continue
+            actual, actual_unit = self.engine._field(key, field)
+            if self.compare_requirement(row, actual, actual_unit) is False:
+                return True
+        return False
+
     def field_rebind(self, identifier: str, previous: dict[str, Any], newer: dict[str, Any]) -> bool:
         """One rebind of a guessed, never-observed field to an observed one; operator, value, unit, quote, item,
         strength and source unchanged (the guess named no evidence, so nothing observed is reinterpreted). R19 P2: or
@@ -7457,7 +7673,7 @@ class LivePlan:
             # The title containment folded onto the field that holds it; the compile names that field's exact observed value,
             # which states every word of the original literal and is itself stated by the same quote.
             folded = all(newer.get(key) == previous.get(key) for key in ('quote', 'item', 'hard', 'source_id')) and _kind_words(previous.get('value')) <= _kind_words(newer['value']) and \
-                any(_label(name) == _label(newer['field']) and _label(newer['value']) in values for name, values in observed_values.items()) and _literal_in(str(newer.get('quote', '')), newer['value']) and self.field_is_observed(newer)
+                any(_label(name) == _label(newer['field']) and _label(newer['value']) in values for name, values in observed_values.items()) and (_literal_in(str(newer.get('quote', '')), newer['value']) or _literal_in(self.query_text(), newer['value'])) and self.field_is_observed(newer)
         if not folded:
             same = all(previous.get(key) == newer.get(key) for key in ('op', 'value', 'quote', 'item', 'hard', 'source_id')) and _label(previous.get('unit', '')) == _label(newer.get('unit', ''))
             if not same or str(previous.get('field', '')).startswith('@') or previous.get('field') == newer.get('field'):
@@ -7575,8 +7791,11 @@ class LivePlan:
                 # (`not 100% cotton`) states the opposite and stays decisive.
                 if left and right and (left < right or right < left) and not (left ^ right) <= {'not', 'no', 'non', 'without', 'never'}:
                     result = None
-            if result is None and op in {'eq', 'one_of'} and self.engine.finish_containment and isinstance(actual, str) and isinstance(value, str) and self.engine._contains(actual, value) is True:
-                result = True   # D.3 at the finish: the listing's value states every required word, unnegated
+            if result is None and op in {'eq', 'one_of'} and isinstance(actual, str) and isinstance(value, str) and measure(actual) is None and self.engine._contains(actual, value, title=True) is True:
+                # D.3, and R19 package 3 (G4, D8) before the finish too: the listing's own observed value states every
+                # required word, unnegated, so the wider wording no longer blocks. An absent field or an unaligned unit
+                # stays unknown (the engine's own attribute judgement).
+                result = True
             results.append(result)
         return True if op == 'one_of' and True in results else None if op == 'one_of' and None in results else False if op == 'one_of' else results[0]
 
@@ -7708,6 +7927,7 @@ class LivePlan:
             if not identifier or not self.grounded(requirement):
                 self.constraint_diagnostics.append('ungrounded requirement was not installed')
                 continue
+            requirement = self.source_strength(requirement)
             previous = self.requirements.get(identifier)
             source_id = str(requirement.get('source_id', ''))
             retired = self.retired_requirements.get(identifier)
@@ -7757,7 +7977,10 @@ class LivePlan:
             if previous and self.requirement_decision(previous) != self.requirement_decision(requirement):
                 if not self.revision_allowed(previous, requirement, patch):
                     if str(requirement.get('source_id')) == 'query' and str(previous.get('source_id')) == 'query':
-                        # A later restatement of the same request clause: the validated installed record stands.
+                        # A later restatement of the same request clause: the validated installed record stands. R19
+                        # package 3: a restatement that names another attribute of the clause is never dropped; it is
+                        # added beside the installed record (t-e0ee: "a shirt in a basic style" stood as @title only).
+                        self.add_restated_conjunct(identifier, previous, requirement)
                         self.advisory_diagnostics.append('an unsupported restatement of a request requirement was ignored: ' + str(identifier))
                         continue
                     self.constraint_diagnostics.append('requirement revision lacks evidence for its original field')
@@ -9162,6 +9385,10 @@ class LivePlan:
             carted = self.cart if not self.cart_dirty else self.observed_cart_lines(self.sources.get(self.last_cart_source, {}))
             if carted is not None and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in carted if existing.key == line.key and existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
                 return False, 'the exact line is already carted at the requested quantity'
+            if carted is not None and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in carted if existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
+                # R19 package 3: another listing would exceed the item's requested quantity (a two-line cart for one
+                # unit blocks every purchase); the carted line is removed first.
+                return False, 'the requested quantity of this item is already carted; remove that line before carting another'
             try:
                 voucher = self.voucher_rule()
             except (TypeError, ValueError):
@@ -9190,10 +9417,8 @@ class LivePlan:
                 return (False, 'cart additions need exact item identities and quantities')
         if kind not in {'buy', 'decline'}:
             return (True, 'nonterminal action ready')
-        if self.pending_reply_conditions:
+        if self.holding_reply_conditions():
             return False, 'an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it'
-        if self.clause_unresolved:
-            return False, 'initial request clause coverage or intent remains unresolved'
         if self.constraint_diagnostics or self.plan.get('requirements_complete') is not True:
             return (False, 'the requirement/procedure plan is unresolved')
         if getattr(self, 'pending_revisions', {}) or getattr(self, 'pending_change_sources', {}) or getattr(self, 'pending_rule_revisions', {}):
@@ -9215,7 +9440,7 @@ class LivePlan:
                         continue
                     scoped = {**scoped, 'item': str(item)}
                     assessments = self.item_assessments(str(item), quantity)
-                    if self.coverage_proven(scoped) and not self.decision_evidence().pending_ids(self, str(item)) and all(result.status == 'fail' or self.decision_evidence().hard_excluded(self, key, str(item)) for key, result in assessments.items()):
+                    if self.coverage_proven(scoped) and not self.decision_evidence().pending_ids(self, str(item)) and all(self.decline_fail(key, str(item), result) or self.decision_evidence().hard_excluded(self, key, str(item)) for key, result in assessments.items()):
                         proof = scoped
                         break
             if not isinstance(proof, dict) and len(self.plan.get('expected_quantities', {})) == 1:
@@ -9242,13 +9467,13 @@ class LivePlan:
                     scoped_proof = (self.plan.get('decline_evidence_by_item') or {}).get(alternative_item, self.plan.get('decline_evidence'))
                     scoped_proof = {**scoped_proof, 'item': alternative_item} if isinstance(scoped_proof, dict) else None
                     results = self.item_assessments(alternative_item, quantities[alternative_item])
-                    if not self.coverage_proven(scoped_proof) or self.decision_evidence().pending_ids(self, alternative_item) or any(result.status != 'fail' and not self.decision_evidence().hard_excluded(self, key, alternative_item) for key, result in results.items()):
+                    if not self.coverage_proven(scoped_proof) or self.decision_evidence().pending_ids(self, alternative_item) or any(not self.decline_fail(key, alternative_item, result) and not self.decision_evidence().hard_excluded(self, key, alternative_item) for key, result in results.items()):
                         return False, 'decline must exhaust every required alternative choice'
             if self.decision_evidence().pending_ids(self, scoped_item):
                 self.decline_blocked = self.current_step
                 return (False, 'decline cannot ignore discovered unopened or disputed candidates')
             assessments = self.item_assessments(scoped_item, quantities[scoped_item])
-            if any((result.status != 'fail' and (not self.decision_evidence().hard_excluded(self, key, scoped_item)) for key, result in assessments.items())):
+            if any((not self.decline_fail(key, scoped_item, result) and (not self.decision_evidence().hard_excluded(self, key, scoped_item)) for key, result in assessments.items())):
                 return (False, 'decline cannot replace unknown or feasible candidates')
             return (True, 'decline procedure is ready')
         lines = self.terminal_lines(args, role)
@@ -9297,6 +9522,20 @@ class LivePlan:
         quantities = self.plan.get('expected_quantities', {})
         item = str(proof.get('item', next(iter(quantities)) if len(quantities) == 1 else '')) if isinstance(proof, dict) else ''
         return self.decision_evidence().coverage(self, proof, item)
+
+def _first_json_object(text: str) -> dict[str, Any] | None:
+    """R19 package 3 (C1, D8): the first complete JSON object in a reply, whatever prose, fence or trailing data
+    frames it. A reply cut by the output limit never gets here: finish_reason=length is refused as incomplete."""
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r'\{', text):
+        try:
+            value, _ = decoder.raw_decode(text, match.start())
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
 
 def _cited_location(error: Exception) -> tuple[str, int | None] | None:
     """(top-level plan section, record index) named by a field-specific validation error, if any."""
@@ -9766,6 +10005,33 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
     def plan_evidence_stamp():
         return _stable((state.engine.requirement_revision, state.engine.procedure_revision, len(state.sources), sorted(state.engine.candidates)))
 
+    # R19 package 3 (F2): a stop forfeits the best terminal act. At every stop path the code tries, once, its own
+    # terminal act: cart and buy the cheapest fully verified listing (code_commit_task: membership proven, every hard
+    # requirement passed, stock and money bound), else decline when infeasibility is proven; each action passes the
+    # normal guard (duties, approvals, latches, optimality). Otherwise the stop stands.
+    terminal = {'stage': None, 'outcome': None, 'actions': 0}
+
+    def terminal_task():
+        state.terminal_stop = True
+        try:
+            return state.code_commit_task(max_steps - step) or state.code_decline_task(max_steps - step)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+            return None
+        finally:
+            state.terminal_stop = False
+
+    def terminal_act(outcome):
+        if terminal['stage'] is not None or key_state['exhausted'] or step >= max_steps or deadline - time.monotonic() <= 9:
+            return False
+        terminal['stage'] = 'tried'
+        task = terminal_task()
+        if task is None:
+            return False
+        terminal.update(stage='active', outcome=outcome)
+        state.work.insert(0, task)
+        record_event('terminal_act', step=step, stop=outcome, task=task['kind'])
+        return True
+
     def refresh():
         nonlocal must_refresh, queue_needs_refresh, last_refresh_attempt
         last_refresh_attempt = step
@@ -9789,27 +10055,14 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 if isinstance(content,str):content=content.strip()
                 if not isinstance(content, str):
                     raise ValueError('planner content must be JSON text')
-                if not content.startswith('{'):
-                    # A reply is one JSON object followed by whitespace; fences and prose framing are repaired, not taken.
-                    start = content.find('{')
-                    if start >= 0:
-                        try:
-                            json.JSONDecoder().raw_decode(content[start:])
-                            state.framing_failures = getattr(state, 'framing_failures', 0) + 1
-                        except ValueError:
-                            pass
-                    raise ValueError('planner reply must be a single JSON object with no surrounding text')
-                try:
-                    raw = json.loads(content)
-                except ValueError:
-                    if content.startswith('{'):
-                        state.framing_failures = getattr(state, 'framing_failures', 0) + 1
-                    raise
+                raw = _first_json_object(content)
+                if raw is None:
+                    raise ValueError('planner reply carries no complete JSON object')
                 if failed is not None and isinstance(raw, dict):
                     raw = _lock_uncited(failed['parsed'], raw, failed['error']) if isinstance(failed.get('parsed'), dict) else _repair_answer(raw)
                 compiled = state.normalize_real_output(optional_metadata(raw))
                 state.ledger_backstop(compiled)
-                state.apply(compiled, step)
+                compiled = state.apply_partial(compiled, step)
                 if getattr(state, 'ledger_unowned', None):
                     note('Request clauses not yet owned by any represented requirement (purchase blocked until represented): ' + ' | '.join(state.ledger_unowned)[:500])
                 planned_ok[0] = True
@@ -9892,6 +10145,15 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             state.finishing_work(max_steps - step)
         except (ValueError, TypeError, KeyError, AttributeError, IndexError):
             pass
+        if terminal['stage'] == 'active':
+            # Only the terminal act and the reads its own guard queues run now; no new model proposal is taken.
+            state.work = [task for task in state.work if task.get('kind') in {'code_commit', 'code_decline'}]
+            task = terminal_task() if not state.work and terminal['actions'] < 4 else None
+            if task is not None:
+                state.work.insert(0, task)
+            elif not state.work or terminal['actions'] >= 4:
+                record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
+                return dialogue
         work = state.engine.prioritize_work(state.work)
         if finishing():
 
@@ -9923,6 +10185,9 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 if allowed:
                     chosen = {'id': 'planned_' + str(step + 1), 'type': 'function', 'function': {'name': name, 'arguments': json.dumps(args)}}
                     break
+        if chosen is None and terminal['stage'] == 'active':
+            record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
+            return dialogue
         if chosen is None:
             try:
                 guidance = context()
@@ -9941,11 +10206,15 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 actor_failures += 1
                 record_event('actor_recovery', step=step, consecutive_failures=actor_failures)
                 if actor_failures >= 3 or calls >= 80 or deadline - time.monotonic() <= 9:
+                    if terminal_act('unresolved'):
+                        continue
                     break
                 # No-progress bound per state/revision: a replan of an
                 # unchanged compiled state cannot create a new action.
                 stalled = last_refresh_attempt == step and plan_evidence_stamp() == planned_stamp[0]
                 if stalled and actor_failures >= 2:
+                    if terminal_act('no_progress_stop'):
+                        continue
                     record_event('episode', step=step, inference_calls=calls, outcome='no_progress_stop')
                     return dialogue
                 time.sleep(min(0.5 * actor_failures, max(0, deadline - time.monotonic() - 9)))
@@ -9957,6 +10226,8 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 invalid += 1
                 note('Choose exactly one schema-valid supplied tool; no environment step was used.')
                 if invalid >= 8:
+                    if terminal_act('unresolved'):
+                        continue
                     break
                 continue
             chosen = proposed[0]
@@ -9979,6 +10250,9 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         except (ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
             invalid += 1
             note('Action withheld locally without a step: ' + str(error))
+            if terminal['stage'] == 'active':
+                record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
+                return dialogue
             # A refused model proposal only yields code discovery; a code finish is reserved for an absent proposal,
             # so a model that names unobserved or refused targets never steers the orchestrator into a purchase.
             refused_read = state.role(chosen['function']['name'], {}).get('role') in {'search', 'detail', 'offer', 'compare', 'cart_view'} if isinstance(chosen, dict) and isinstance(chosen.get('function'), dict) else False
@@ -9988,11 +10262,15 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 record_event('code_' + discovery['kind'].split('_')[-1], step=step)
                 continue
             if invalid >= 8:
+                if terminal_act('unresolved'):
+                    continue
                 break
             if invalid % 2 == 0 and (not must_refresh):
                 # Bounded no-progress: an unchanged compiled state already
                 # replanned for this step cannot yield a different action.
                 if last_refresh_attempt == step and plan_evidence_stamp() == planned_stamp[0] and invalid >= 4:
+                    if terminal_act('no_progress_stop'):
+                        continue
                     record_event('episode', step=step, inference_calls=calls, outcome='no_progress_stop')
                     return dialogue
                 refresh()
@@ -10007,6 +10285,8 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         except RuntimeError:
             return dialogue
         step += 1
+        if terminal['stage'] == 'active':
+            terminal['actions'] += 1
         question = state.clarifications.questions.get(state.question_actions.get(_stable((name, args))))
         witness = getattr(state, 'observed_question_choice', {})
         if question and (question.item, question.field) == (witness.get('item'), witness.get('field')):

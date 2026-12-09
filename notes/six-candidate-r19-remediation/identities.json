@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v26",
+    "X0": "mixed_adaptive.orchestrator.v27",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v2"
   },
@@ -59,6 +59,16 @@
         "X2": "mixed_adaptive.joint_frontier.v2"
       },
       "reason": "X2 v1 (2ee28ac71, 1f52c5ff) was paid-evaluated (30-goal run4-x2-v1-30: 0/30, rows read 0); package 2 (D9) fixed the SHAPE envelope binding, two plain brief bindings (joined unit, re-spelled number) and added a guard so an includes cell never passes a negated occurrence, so X2 advances.",
+      "evaluated_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v26"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v27"
+      },
+      "reason": "X0 v26 (2ee28ac71, ee5e0f83) was paid-evaluated (run5-x0v26-x1v22-10: 5/10); package 3 (decision D8: the over-restriction analysis's class A and class B updates) changed its bytes, so X0 advances.",
       "evaluated_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
     }
   ]

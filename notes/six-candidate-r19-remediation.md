@@ -188,3 +188,29 @@ SHA-256 `74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb`, 245,
 - **Next binding rule** (adapted hybrid): the unique code witness for `id` (design 5.2), 6-7 episodes; then the
   deferred wider query (A.4), whole-value cells left open, open-domain words. X2 stays below X0 on the diagnostics;
   per D9 and D10 its 30-goal paid check runs in the same batch as X0 v27 (about $0.02) and decides whether it stops.
+
+## 7. X0 package 3 integrated (December 9, 2026, about 02:55 UTC)
+
+Record: [x0/x0-package3.md](six-candidate-r19-remediation/x0/x0-package3.md). X0 v27
+`mixed_adaptive.orchestrator.v27`, SHA-256 `8d92b15ace520af292894b9981b9e2ee7267e1ecb626e910c12ce28b98eb67f1`,
+799,386 bytes (+21,591 over v26; 11,216 under the plan's allocation); protected ASTs unchanged.
+
+- **Scope (D8):** the latent defect closed (a request condition is never installed soft or dropped); the F2
+  terminal act at every stop path under the full guard; class A (partial patch, reply-condition release for whole
+  indifference and bare Yes/No identity answers, search literal from request, record or plan words); class B (first
+  JSON object, a value outside its quote when the request states it with unit and polarity kept, advisory model
+  clause ledger with code-side dropped-clause detection kept, completeness from code); how-fixes (aisle-only
+  guessed field as a prove-only category relation, plural and conjunction kind fold that never accepts an
+  Accessories aisle, unit spelling folds). G4 was narrowed: only an observed value with wider wording passes.
+- **Corpora against v26 (same harness):** recorded 37 to 39/120 (+12/-10, every loss `no_recording`); hybrid 56 to
+  75/120; run5 hybrid 5 to 7/10; honest 30/30; scan 71 to 83/422; adversarial actor 129/129; mixed worlds 10/10; 0
+  wrong orders and 0 wrong declines on every corpus.
+- **Test transforms:** ten proposals, each a check D8 lets X0 relax, applied with registry rows: approved
+  R19-T11 to R19-T17 (original tests), frozen-fixture R19-F06 (supersedes R19-F05's X0 expectation for the
+  multi-object reply), and two post-freeze revision rows (package-1 plural fold, package-2 recording divergence).
+  Ruled by the coordinator against D8; an independent review is requested.
+- **Integrated checks:** X0 package tests 139 passed; transformed groups 843, 469 and 2,756 passed; adversarial
+  actor and mixed worlds 166 passed; checkpoint passes (X0 v27, X1 v22, X2 v2). The real-output gate has two X0
+  groups awaiting adjudication: R18 run2-five (4 to 2) and R19 run2-x0-p1 (7 to 5), every lost episode ending
+  `no_recording` and correct in hybrid. The 30-goal paid run measures the same goals on real output and is the
+  adjudication evidence.

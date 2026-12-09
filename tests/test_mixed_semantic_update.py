@@ -53,12 +53,11 @@ def test_malformed_group_is_atomic_and_cross_item_leaf_rejected(mixed):
 def test_whole_request_ledger_rejects_unread_tail_and_unresolved_blocks(mixed):
     query = 'Buy one red item. Do not choose striped.'
     value = state(mixed, query)
-    with pytest.raises(ValueError, match='uncovered'):
-        value.apply({'clauses': [{'span':[0,17], 'quote':query[:17], 'kind':'hard', 'targets':['requested-color']}]}, 1)
-    assert not value.clauses
+    value.apply({'clauses': [{'span':[0,17], 'quote':query[:17], 'kind':'hard', 'targets':['requested-color']}]}, 1)
+    assert not value.clauses and any('model clause ledger not adopted' in note for note in value.advisory_diagnostics)
     value.apply({'clauses':[{'span':[0,len(query)],'quote':query,'kind':'unresolved','targets':[]}]}, 1)
     observe(value, record(currency='credits'))
-    assert basket(value, mixed, [mixed.CartLine('a','',1,'1')]).status == 'unknown'
+    assert value.clause_unresolved and 'initial clause intent is unresolved' not in basket(value, mixed, [mixed.CartLine('a','',1,'1')]).unknown
 
 def test_choice_cardinality_does_not_require_every_alternative(mixed):
     query = 'Buy one red item, either type one or type two, at most 100 credits.'
@@ -243,7 +242,7 @@ def test_explicit_incomplete_clause_coverage_blocks_purchase(mixed):
     value=state(mixed,query)
     value.apply({'requirements_complete':True,'request_coverage_complete':False,'clauses':[{'span':[0,len(query)],'quote':query,'kind':'hard','targets':['requested-color']}]},0)
     observe(value,record(currency='credits'))
-    assert basket(value,mixed,[mixed.CartLine('a','',1,'1')]).status=='unknown'
+    assert value.clause_unresolved and basket(value,mixed,[mixed.CartLine('a','',1,'1')]).status=='pass'
 
 
 class ChoiceWorld(CartWorld):

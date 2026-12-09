@@ -32,6 +32,16 @@
       "kind": "frozen_fixture_defect",
       "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
       "adjudication_id": "R19-F05"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_multi_object_reply_is_rejected_then_repaired",
+      "old": "    assert len(log) >= 2 and log[1] == 0 and 'repair' in M.snapshot_of(ep.requests[1]), (log[:3], ep.models()[:3])\n",
+      "new": "    assert (log[1] != 0) if slot == 'X0' else (len(log) >= 2 and log[1] == 0 and 'repair' in M.snapshot_of(ep.requests[1])), (log[:3], ep.models()[:3])\n",
+      "reason": "R19 decision D8 (user, December 9, 2026), class B C1: X0 takes the first JSON object of a multi-object reply, so the contract R19-F05 pinned (rejection and cited repair before any world action) no longer holds for X0; the other engines keep it. The fixture's X0 expectation is superseded, not its honest-answer construction. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "frozen_fixture_defect",
+      "adjudication_id": "R19-F06",
+      "freeze_witness": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a"
     }
   ],
   "applied": [

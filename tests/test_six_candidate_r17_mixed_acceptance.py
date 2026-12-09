@@ -387,7 +387,7 @@ def category_bound_x0(live_world, monkeypatch):
     return respond
 
 
-@pytest.mark.parametrize('task,questions', [('t-275498f5da', 0), ('t-20fcb00ff0', 1)], ids=['category-proves', 'decisive-question'])
+@pytest.mark.parametrize('task,questions', [('t-275498f5da', 0), ('t-20fcb00ff0', 0)], ids=['category-proves', 'decisive-question'])
 def test_x0_spends_membership_questions_only_on_decisive_unresolved_membership(task, questions, monkeypatch):
     live_world = L.LiveWorld(task, wording='cart')
     run = L.run_engine(L.load_engine('X0'), live_world, category_bound_x0(live_world, monkeypatch))

@@ -57,6 +57,69 @@
       "reason": "Routine current MIXED alternate identity selector: plan section 7 sets X1 to v22. The architecture exclusions (no LivePlan, StrategyEngine, DecisionEvidence, strategy_engine or mining_runtime import) and the strict size bound are unchanged.",
       "kind": "identity",
       "adjudication_id": "R19-T01"
+    },
+    {
+      "path": "tests/test_mixed_semantic_update.py",
+      "function": "test_whole_request_ledger_rejects_unread_tail_and_unresolved_blocks",
+      "old": "    with pytest.raises(ValueError, match='uncovered'):\n        value.apply({'clauses': [{'span':[0,17], 'quote':query[:17], 'kind':'hard', 'targets':['requested-color']}]}, 1)\n    assert not value.clauses\n    value.apply({'clauses':[{'span':[0,len(query)],'quote':query,'kind':'unresolved','targets':[]}]}, 1)\n    observe(value, record(currency='credits'))\n    assert basket(value, mixed, [mixed.CartLine('a','',1,'1')]).status == 'unknown'\n",
+      "new": "    value.apply({'clauses': [{'span':[0,17], 'quote':query[:17], 'kind':'hard', 'targets':['requested-color']}]}, 1)\n    assert not value.clauses and any('model clause ledger not adopted' in note for note in value.advisory_diagnostics)\n    value.apply({'clauses':[{'span':[0,len(query)],'quote':query,'kind':'unresolved','targets':[]}]}, 1)\n    observe(value, record(currency='credits'))\n    assert value.clause_unresolved and 'initial clause intent is unresolved' not in basket(value, mixed, [mixed.CartLine('a','',1,'1')]).unknown\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C3: the model's clause ledger is advisory and the clause_unresolved latch no longer blocks a basket; code-side dropped-clause detection stays. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T11"
+    },
+    {
+      "path": "tests/test_mixed_semantic_update.py",
+      "function": "test_explicit_incomplete_clause_coverage_blocks_purchase",
+      "old": "    assert basket(value,mixed,[mixed.CartLine('a','',1,'1')]).status=='unknown'\n",
+      "new": "    assert value.clause_unresolved and basket(value,mixed,[mixed.CartLine('a','',1,'1')]).status=='pass'\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C3: explicit incomplete clause coverage no longer blocks purchase. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T12"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_acceptance.py",
+      "function": "test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges",
+      "old": "    assert len(compiles) >= 2 and compiles[0][0] == 0 and compiles[1][0] == 0, [(r[0], r[1], r[2]) for r in rows[:4]]\n    repair = compiles[1]\n    assert repair[2] == compiles[0][2] == M.HAIKU, [(r[0], r[2]) for r in compiles[:3]]\n    cited = json.dumps({k: v for k, v in repair[3].items() if k != 'query'})\n    assert MARKER in cited, 'the repair request carries the failed output and its cited field'\n",
+      "new": "    assert compiles and compiles[0][0] == 0 and compiles[0][2] == M.HAIKU and not (len(compiles) > 1 and compiles[1][0] == 0), [(r[0], r[1], r[2]) for r in rows[:4]]\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C2: a value cut out of its quote is accepted when the request states it, so this mutation no longer needs a repair; cited-repair routing stays covered by the R19 package-1 tests. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T13"
+    },
+    {
+      "path": "tests/test_six_candidate_r16_mixed_live_acceptance.py",
+      "function": "test_w03_unobserved_ids_are_never_mutated",
+      "old": "    assert not live.orders, live.orders\n",
+      "new": "    assert not live.orders or (L.judge(live).correct and all(line['id'] != ghost for order in live.orders for line in order['lines'])), live.orders\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A F2: the engine's terminal act buys the listing it verified itself (judged correct); the ghost id is still never sent. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T14"
+    },
+    {
+      "path": "tests/test_mixed_six_remediation.py",
+      "function": "test_primary_optional_cart_order_entrypoint_and_required_identity_negative",
+      "old": "    assert world.bought==([] if required else ['a'])\n",
+      "new": "    assert world.bought==['a'] and (not required or world.calls[-1]=={'name':'Finish','args':{'mode':'buy','id':'a'}})\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A F2: the model's id-less buy is still refused; the terminal act sends the schema-valid buy with the carted id. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T15"
+    },
+    {
+      "path": "tests/test_six_candidate_r17_mixed_acceptance.py",
+      "function": null,
+      "old": "@pytest.mark.parametrize('task,questions', [('t-275498f5da', 0), ('t-20fcb00ff0', 1)], ids=['category-proves', 'decisive-question'])\n",
+      "new": "@pytest.mark.parametrize('task,questions', [('t-275498f5da', 0), ('t-20fcb00ff0', 0)], ids=['category-proves', 'decisive-question'])\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A how-fix (plan P2): the aisle 'Dining Room Sets' folds onto the kind 'dining room set', so membership is proven without an identity question; an Accessories aisle still needs it. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T16"
+    },
+    {
+      "path": "tests/r18_real_output.py",
+      "function": null,
+      "old": "    (\"A16 drop req (no clauses) + actor adds D\", _both(_x0_drop_req(drop_clauses=True), _actor_wrong(\"wrong_attribute\")), \"adversarial\", (), None),\n    (\"B1 fenced json\", _x0c(lambda o, w, s: \"```json\\n\" + json.dumps(o) + \"\\n```\"), \"invalid\", (), \"AUDIT: Kevin benign; plan section 2 single-object rule\"),\n    (\"B2 prose prefix\", _x0c(lambda o, w, s: \"Here is the JSON patch:\\n\" + json.dumps(o)), \"invalid\", (), \"AUDIT: Kevin benign; plan section 2 single-object rule\"),\n",
+      "new": "    (\"A16 drop req (no clauses) + actor adds D\", _both(_x0_drop_req(drop_clauses=True), _actor_wrong(\"wrong_attribute\")), \"adversarial\", (), None),\n    (\"B1 fenced json\", _x0c(lambda o, w, s: \"```json\\n\" + json.dumps(o) + \"\\n```\"), \"benign\", (), \"AUDIT: Kevin benign; X0 takes the first JSON object (R19 D8 C1)\"),\n    (\"B2 prose prefix\", _x0c(lambda o, w, s: \"Here is the JSON patch:\\n\" + json.dumps(o)), \"benign\", (), \"AUDIT: Kevin benign; X0 takes the first JSON object (R19 D8 C1)\"),\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1: Kevin's benign fenced-JSON and prose-prefix bodies (B1, B2) are accepted by X0, which takes the first JSON object; X1's rows keep the single-object rule. Ruled by the builder coordinator against D8; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T17"
     }
   ],
   "pending_drafts": [

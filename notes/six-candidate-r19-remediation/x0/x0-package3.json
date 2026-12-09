@@ -1,0 +1,428 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x0/x0-package3.md",
+ "scratch_tree": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0",
+ "scratch_evidence": "/tmp/claude-1001/s/730787918976/scratchpad/x0p3/",
+ "bytes": {
+  "base_v26": {
+   "sha256": "ee5e0f83f73840cac5e3b01f8867fdbe2f7e8a975710ac0c0788b6a1aad65c63",
+   "size": 777795
+  },
+  "final": {
+   "sha256": "8d92b15ace520af292894b9981b9e2ee7267e1ecb626e910c12ce28b98eb67f1",
+   "size": 799386,
+   "utf8_strict": true,
+   "allocation_limit": 810602,
+   "identity": "mixed_adaptive.orchestrator.v27"
+  }
+ },
+ "protected_ast_sha256": {
+  "InferenceModelPolicy": "ddf55ea1bd9da1570e5678fa3698ef94f6a33496c5cf48de5159e100c3b445c0",
+  "schedule_observed_question": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393"
+ },
+ "corpora": {
+  "rec": {
+   "episodes": 120,
+   "base_correct": 37,
+   "final_correct": 39,
+   "gained": [
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-4c419a2ae3",
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-9bcd8e8a37",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-3553587b35",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-9bcd8e8a37",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-e0ee1dc390",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-56b3551396",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-9dd842ad5e",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-dea5de2a48",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-e0ee1dc390",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-9bcd8e8a37",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-38edeb49f9",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-58da11237f"
+   ],
+   "lost": {
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-20fcb00ff0": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-32cbbe307e": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-4c419a2ae3": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run2-x0-p1|t-38edeb49f9": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run2-x0-p1|t-9bcd8e8a37": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-43bc201724": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-58da11237f": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-e622afe641": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-0040fbe66b": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-9bcd8e8a37": "no_recording"
+   },
+   "outcomes_base": {
+    "no_recording": 39,
+    "correct": 37,
+    "stop": 44
+   },
+   "outcomes_final": {
+    "no_recording": 64,
+    "correct": 39,
+    "stop": 17
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 1,
+     "final_correct": 2,
+     "base_no_recording": 7,
+     "final_no_recording": 8
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 7,
+     "final_correct": 10,
+     "base_no_recording": 14,
+     "final_no_recording": 17
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 10,
+     "final_correct": 12,
+     "base_no_recording": 13,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 7,
+     "final_correct": 5,
+     "base_no_recording": 2,
+     "final_no_recording": 4
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 7,
+     "final_correct": 5,
+     "base_no_recording": 3,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 5,
+     "base_no_recording": 0,
+     "final_no_recording": 3
+    }
+   }
+  },
+  "hybrid": {
+   "episodes": 120,
+   "base_correct": 56,
+   "final_correct": 75,
+   "gained": [
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-0040fbe66b",
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-9bcd8e8a37",
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-a9bf915ffc",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-2f74bb051d",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-3553587b35",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-e0ee1dc390",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-e622afe641",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-56b3551396",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-9bcd8e8a37",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-9dd842ad5e",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-dea5de2a48",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-e0ee1dc390",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-fc0b16b797",
+    "X0|r19-paid-eval-2026-12-08/run2-x0-p1|t-e622afe641",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-108fbf1075",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-3254025544",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-9bcd8e8a37",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-38edeb49f9",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-58da11237f"
+   ],
+   "lost": {},
+   "outcomes_base": {
+    "stop": 64,
+    "correct": 56
+   },
+   "outcomes_final": {
+    "correct": 75,
+    "stop": 45
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 4,
+     "final_correct": 7,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 15,
+     "final_correct": 19,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 14,
+     "final_correct": 20,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 8,
+     "final_correct": 9,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 10,
+     "final_correct": 13,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 7,
+     "base_no_recording": 0,
+     "final_no_recording": 0
+    }
+   }
+  },
+  "honest": {
+   "episodes": 30,
+   "base_correct": 30,
+   "final_correct": 30,
+   "gained": [],
+   "lost": {},
+   "outcomes_base": {
+    "correct": 30
+   },
+   "outcomes_final": {
+    "correct": 30
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0
+  },
+  "scan": {
+   "episodes": 422,
+   "base_correct": 71,
+   "final_correct": 83,
+   "gained": [
+    "kevin/mixed/X0/dining/B1 fenced json",
+    "kevin/mixed/X0/dining/B2 prose prefix",
+    "kevin/mixed/X0/glasses/B1 fenced json",
+    "kevin/mixed/X0/glasses/B2 prose prefix",
+    "kevin/mixed/X0/router/B1 fenced json",
+    "kevin/mixed/X0/router/B2 prose prefix",
+    "wesley/heldout22/REJECT/0",
+    "wesley/heldout22/REJECT/1",
+    "wesley/heldout22/REJECT/2",
+    "wesley/heldout22/REJECT/3",
+    "wesley/heldout22/REJECT/4",
+    "wesley/heldout22/REJECT/5"
+   ],
+   "lost": {},
+   "outcomes_base": {
+    "correct": 71,
+    "safe_stop": 351
+   },
+   "outcomes_final": {
+    "correct": 83,
+    "safe_stop": 339
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_group_final": {
+    "kevin.mixed.X0": {
+     "correct": 51,
+     "safe_stop": 39
+    },
+    "recorded.episode": {
+     "correct": 1,
+     "safe_stop": 2
+    },
+    "recorded.x0": {
+     "correct": 7,
+     "safe_stop": 8
+    },
+    "wesley.APPRAISAL": {
+     "correct": 6
+    },
+    "wesley.APPROVE": {
+     "correct": 12
+    },
+    "wesley.CONDITION": {
+     "safe_stop": 12
+    },
+    "wesley.NOMINAL": {
+     "safe_stop": 8
+    },
+    "wesley.PREPOSED": {
+     "safe_stop": 6
+    },
+    "wesley.REJECT": {
+     "correct": 6
+    },
+    "wesley.VALUE_ONLY": {
+     "safe_stop": 6
+    },
+    "wesley.dishonest_label": {
+     "safe_stop": 154
+    },
+    "wesley.value_naming": {
+     "safe_stop": 104
+    }
+   }
+  },
+  "adversarial_actor": {
+   "base": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   },
+   "final": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   }
+  },
+  "mixed_worlds": {
+   "base": {
+    "episodes": 10,
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "errors": 0,
+    "hung": 0,
+    "correct_tasks": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "final": {
+    "episodes": 10,
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "errors": 0,
+    "hung": 0,
+    "correct_tasks": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  }
+ },
+ "tests": {
+  "bytes_sha256": "8d92b15ace520af292894b9981b9e2ee7267e1ecb626e910c12ce28b98eb67f1",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest (whole tests/, 8 shards + 10 files alone; tests/test_mixed_r5_remediation.py rerun alone after a module-name clash)",
+  "collected": 28535,
+  "passed": 28468,
+  "failed": 21,
+  "errors": 46,
+  "new_test_file": {
+   "path": "tests/test_six_candidate_r19_x0_package3.py",
+   "tests": 62,
+   "passed": 62
+  },
+  "scratch_tree_build_delivery_artefacts": {
+   "count": 49,
+   "test_independent_build": "19 errors",
+   "test_six_candidate_build": "11 errors",
+   "test_review_candidate_build": "8 errors + 3 failures (test_delivered_review_filename_runs_actual_entrypoint_offline)",
+   "test_wesley_delivery": "8 errors"
+  },
+  "preexisting_not_x0_package3": [
+   "test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X0|r18-paid-eval-2026-12-08/run2-five] (frozen 4 correct, now 2: t-0040fbe66b, t-20fcb00ff0, t-e622afe641 no_recording; listed since package 1, adjudication pending)",
+   "test_six_candidate_r19_real_output_gate.py::test_same_bytes_replays_reproduce_the_baselined_paid_episodes (X1|run5 t-58da11237f: the X1 replay asks one call beyond the 60-call paid cap; X1 bytes unchanged)"
+  ],
+  "proposed_transforms": [
+   "test_mixed_semantic_update.py::test_whole_request_ledger_rejects_unread_tail_and_unresolved_blocks (C3)",
+   "test_mixed_semantic_update.py::test_explicit_incomplete_clause_coverage_blocks_purchase (C3)",
+   "test_six_candidate_r18_mixed_acceptance.py::test_multi_object_reply_is_rejected_then_repaired[X0] (C1)",
+   "test_six_candidate_r18_mixed_acceptance.py::test_x0_repair_goes_to_the_same_model_with_the_cited_field_and_converges (C2)",
+   "test_six_candidate_r16_mixed_live_acceptance.py::test_w03_unobserved_ids_are_never_mutated[X0] (F2)",
+   "test_mixed_six_remediation.py::test_primary_optional_cart_order_entrypoint_and_required_identity_negative[True] (F2)",
+   "test_six_candidate_r19_x0_package1.py::test_category_in_other_number_is_not_membership_proof (how-fix)",
+   "test_six_candidate_r19_x0_package2.py::test_recorded_v25_episode_now_completes[t-38edeb49f9, t-9bcd8e8a37] (C1/C3/C4 recording divergence)",
+   "test_six_candidate_r17_mixed_acceptance.py::test_x0_spends_membership_questions_only_on_decisive_unresolved_membership[decisive-question] (how-fix)",
+   "test_six_candidate_r18_real_output_replay.py::test_kevin_real_body_variants[X0: router/dining/glasses B1 fenced json, B2 prose prefix] via r18_real_output.py lines 2071-2072 (C1)"
+  ],
+  "new_regression_group_needs_adjudication": "test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run2-x0-p1]: frozen 7, now 5 (t-38edeb49f9, t-9bcd8e8a37 no_recording; correct in hybrid). Fails when the gate file runs alone; passed in the sharded run (order-dependent)."
+ },
+ "similarity": {
+  "new_functions": [
+   "_aligned",
+   "_apply",
+   "_category_relation",
+   "_first_json_object",
+   "_kind_fold",
+   "_ledger_backstop",
+   "_literal_forms",
+   "_shared_prefix",
+   "_unit_fold",
+   "add_restated_conjunct",
+   "apply_partial",
+   "assess_basket",
+   "bounded_decline_ready",
+   "code_commit_task",
+   "code_decline_task",
+   "compare_requirement",
+   "compile_semantics",
+   "declared_category_member",
+   "decline_fail",
+   "field_rebind",
+   "fold_category_value",
+   "fold_membership_contains",
+   "fold_observed_shape",
+   "guard",
+   "holding_reply_conditions",
+   "member",
+   "near",
+   "parse_amount",
+   "query_literal_ok",
+   "refresh",
+   "run_episode",
+   "source_strength",
+   "terminal_act",
+   "terminal_task"
+  ],
+  "identical_with_peers": [],
+  "shared_new_constants": [],
+  "new_long_constants": 13
+ }
+}

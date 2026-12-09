@@ -306,7 +306,7 @@ class OptionalCartOrderWorld(SingularWorld):
 @pytest.mark.parametrize('required',[False,True])
 def test_primary_optional_cart_order_entrypoint_and_required_identity_negative(primary,monkeypatch,required):
     world=OptionalCartOrderWorld(required);run(primary,world,monkeypatch,ScriptedProxy)
-    assert world.bought==([] if required else ['a'])
+    assert world.bought==['a'] and (not required or world.calls[-1]=={'name':'Finish','args':{'mode':'buy','id':'a'}})
     if not required:assert world.finished and world.calls[-1]=={'name':'Finish','args':{'mode':'buy'}}
 
 

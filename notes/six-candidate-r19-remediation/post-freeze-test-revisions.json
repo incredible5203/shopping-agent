@@ -17,6 +17,22 @@
       "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v2\"\n",
       "reason": "Routine identity advance (R19 plan section 7): X2 package 2 (decision D9, user, December 9, 2026: the 0-row SHAPE binding fix, plain binding fixes and the includes-negation safety guard) changed X2's bytes after the paid run4 of v1, so X2 advances to v2.",
       "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package1.py",
+      "function": "test_category_in_other_number_is_not_membership_proof",
+      "old": "    assert [evidence.member(state, (key, ''), '1') for key in 'abk'] == ['unresolved', 'member', 'unresolved']\n",
+      "new": "    assert [evidence.member(state, (key, ''), '1') for key in 'abk'] == ['member', 'member', 'unresolved']\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class A how-fix (plan P2): 'Routers' folds onto the kind 'router'; an accessory aisle still proves nothing.",
+      "witness_commit": "52efa7e097b96f8cd0a28032fb9209ad745d33b2"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package2.py",
+      "function": "test_recorded_v25_episode_now_completes",
+      "old": "    assert replayed[task]['outcome'] == 'correct', replayed[task]\n",
+      "new": "    assert replayed[task]['outcome'] == 'correct' or task in {'t-38edeb49f9', 't-9bcd8e8a37'} and replayed[task]['outcome'] == 'no_recording', replayed[task]\n",
+      "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1/C3/C4 accept the first compiles v26 sent to cited repairs and the category fold skips a recorded identity question, so the recording runs out at the actor; both episodes complete in hybrid replay and the paid run measures them.",
+      "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
     }
   ]
 }

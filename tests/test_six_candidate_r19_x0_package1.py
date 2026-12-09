@@ -403,7 +403,7 @@ def test_category_in_other_number_is_not_membership_proof(x0):
     state = named_listings(x0, {'a': {'title': 'Router A', 'category': 'Routers'}, 'b': {'title': 'Router B', 'category': 'router'},
                                 'k': {'title': 'Router Kit', 'category': 'Routers Accessories'}}, kind='router', category_path=True)
     evidence = state.decision_evidence()
-    assert [evidence.member(state, (key, ''), '1') for key in 'abk'] == ['unresolved', 'member', 'unresolved']
+    assert [evidence.member(state, (key, ''), '1') for key in 'abk'] == ['member', 'member', 'unresolved']
 
 
 def test_last_free_message_names_up_to_three_listings_and_each_answer_binds_its_listing(x0):
