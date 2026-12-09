@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v33",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v4"
+    "X2": "mixed_adaptive.joint_frontier.v5"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -150,6 +150,16 @@
       },
       "reason": "X2 v3 was committed as a build (e4d439863, eb4014c3); the independent review (x2-package3-review.md) found that F3 folded any boolean must inside the stock sentence away, so only stock wording folds now; X2 advances.",
       "checkpoint": "e4d439863"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v4"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v5"
+      },
+      "reason": "X2 v4 (2b35c5f01, 8c4d7272) was paid-evaluated (run9-x2v4-30: 16/30 with one wrong order; run10 mixed 4/10); package 5 (decision D11) closes the dropped-requirement class and fixes the cart line-count witness, so X2 advances.",
+      "evaluated_commit": "2b35c5f010a64aedeba88d5668634e93129f7780"
     }
   ]
 }

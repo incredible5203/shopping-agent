@@ -1,0 +1,2160 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x2/x2-package5.md",
+ "identity": {
+  "BUILD_FAMILY": "mixed_adaptive",
+  "IMPLEMENTATION_ID": "mixed_adaptive.joint_frontier.v5"
+ },
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "5f7fcf705a948019c59cea47a731a219852d660e0060d563d2d000a1857ff21a",
+  "bytes": 267835,
+  "lines": 5414
+ },
+ "previous": {
+  "id": "mixed_adaptive.joint_frontier.v4",
+  "sha256": "8c4d727293b6fe87b226e076937e2e7bea78bdd8c82d8bae1459c9c3c1d3be06",
+  "bytes": 256091,
+  "commit": "2b35c5f01"
+ },
+ "corpora": {
+  "rec-9": {
+   "label": "recorded run9-x2v4-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 2,
+     "correct": 19,
+     "stop": 9
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "rec-9p": {
+   "label": "recorded run9-x2v4-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 2,
+     "correct": 19,
+     "stop": 9
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid-9": {
+   "label": "hybrid run9-x2v4-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 11,
+     "correct": 19
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid-9p": {
+   "label": "hybrid run9-x2v4-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 11,
+     "correct": 19
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-9": {
+   "label": "adapted hybrid run9-x2v4-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 11,
+     "correct": 19
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-9p": {
+   "label": "adapted hybrid run9-x2v4-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 1,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 13,
+     "correct": 16,
+     "wrong_order": 1
+    }
+   },
+   "v5": {
+    "correct": 19,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 11,
+     "correct": 19
+    }
+   },
+   "gained": [
+    "t-4818b794cc",
+    "t-58da11237f",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "rec-6": {
+   "label": "recorded run6-x0v27-x2v2-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "v5": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-6p": {
+   "label": "recorded run6-x0v27-x2v2-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "v5": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid-6": {
+   "label": "hybrid run6-x0v27-x2v2-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 13,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 13,
+     "stop": 17
+    }
+   },
+   "v5": {
+    "correct": 13,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 13,
+     "stop": 17
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid-6p": {
+   "label": "hybrid run6-x0v27-x2v2-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 18,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 18,
+     "stop": 12
+    }
+   },
+   "v5": {
+    "correct": 18,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 18,
+     "stop": 12
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid_adapted-6": {
+   "label": "adapted hybrid run6-x0v27-x2v2-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 15,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 15,
+     "stop": 15
+    }
+   },
+   "v5": {
+    "correct": 15,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 15,
+     "stop": 15
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid_adapted-6p": {
+   "label": "adapted hybrid run6-x0v27-x2v2-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 20,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 20,
+     "stop": 10
+    }
+   },
+   "v5": {
+    "correct": 20,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 20,
+     "stop": 10
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-4": {
+   "label": "recorded run4-x2-v1-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "v5": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-4p": {
+   "label": "recorded run4-x2-v1-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "v5": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid-4": {
+   "label": "hybrid run4-x2-v1-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v5": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid-4p": {
+   "label": "hybrid run4-x2-v1-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v5": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid_adapted-4": {
+   "label": "adapted hybrid run4-x2-v1-30, generic x2.json site (gate serving)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "v5": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid_adapted-4p": {
+   "label": "adapted hybrid run4-x2-v1-30, purpose-keyed site (diagnostic)",
+   "v4": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "v5": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "honest": {
+   "label": "honest 30 public goals",
+   "v4": {
+    "correct": 30,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 30
+    }
+   },
+   "v5": {
+    "correct": 30,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 30
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "mixed-rec": {
+   "label": "recorded run10 via make_world (generic site)",
+   "v4": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 4,
+     "stop": 6
+    }
+   },
+   "v5": {
+    "correct": 5,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 5,
+     "stop": 3,
+     "no_recording": 2
+    }
+   },
+   "gained": [
+    "4:t-58da11237f"
+   ],
+   "lost": []
+  },
+  "mixed-recp": {
+   "label": "recorded run10, purpose-keyed",
+   "v4": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 4,
+     "stop": 6
+    }
+   },
+   "v5": {
+    "correct": 5,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 5,
+     "stop": 3,
+     "no_recording": 2
+    }
+   },
+   "gained": [
+    "4:t-58da11237f"
+   ],
+   "lost": []
+  },
+  "mixed-hybrid": {
+   "label": "hybrid run10, generic site",
+   "v4": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 4,
+     "stop": 6
+    }
+   },
+   "v5": {
+    "correct": 5,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 5,
+     "stop": 5
+    }
+   },
+   "gained": [
+    "4:t-58da11237f"
+   ],
+   "lost": []
+  },
+  "mixed-hybridp": {
+   "label": "hybrid run10, purpose-keyed",
+   "v4": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 4,
+     "stop": 6
+    }
+   },
+   "v5": {
+    "correct": 6,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 6,
+     "stop": 4
+    }
+   },
+   "gained": [
+    "4:t-58da11237f",
+    "7:t-0040fbe66b"
+   ],
+   "lost": []
+  },
+  "mixed-honest": {
+   "label": "honest mixed set",
+   "v4": {
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 10
+    }
+   },
+   "v5": {
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 10
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "mixed-honestp": {
+   "label": "honest mixed set, purpose-keyed",
+   "v4": {
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 10
+    }
+   },
+   "v5": {
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 10
+    }
+   },
+   "gained": [],
+   "lost": []
+  }
+ },
+ "per_episode": {
+  "rec-9": {
+   "t-0040fbe66b": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "no_recording unstated"
+   },
+   "t-108fbf1075": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-2f74bb051d": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "t-3254025544": {
+    "v4": "stop stopped/open-domain words/cycling",
+    "v5": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-3553587b35": {
+    "v4": "wrong_order finished/purchase/cycling",
+    "v5": "no_recording unstated"
+   },
+   "t-38edeb49f9": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-43bc201724": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-4818b794cc": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-56b3551396": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-6d9462687c": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-6fd2a792df": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9bcd8e8a37": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b47de9595e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-dea5de2a48": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-e622afe641": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/unsupported in this package/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid-9p": {
+   "t-0040fbe66b": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-2f74bb051d": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "t-3254025544": {
+    "v4": "stop stopped/open-domain words/cycling",
+    "v5": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-3553587b35": {
+    "v4": "wrong_order finished/purchase/cycling",
+    "v5": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-43bc201724": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-4818b794cc": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-56b3551396": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-6d9462687c": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-6fd2a792df": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9bcd8e8a37": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b47de9595e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-dea5de2a48": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-e622afe641": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/unsupported in this package/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid_adapted-9p": {
+   "t-0040fbe66b": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-2f74bb051d": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "t-3254025544": {
+    "v4": "stop stopped/open-domain words/cycling",
+    "v5": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-3553587b35": {
+    "v4": "wrong_order finished/purchase/cycling",
+    "v5": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-43bc201724": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-4818b794cc": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-56b3551396": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-6d9462687c": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-6fd2a792df": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9bcd8e8a37": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v4": "stop stopped/no listing observed for the item/cycling",
+    "v5": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b47de9595e": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-dea5de2a48": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "t-e622afe641": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/unsupported in this package/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   }
+  },
+  "mixed-rec": {
+   "10:t-cfa0144fb0": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "4:t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "no_recording unstated"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "no_recording unstated"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   }
+  },
+  "mixed-recp": {
+   "10:t-cfa0144fb0": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "4:t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "no_recording unstated"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "no_recording unstated"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   }
+  },
+  "mixed-hybrid": {
+   "10:t-cfa0144fb0": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "4:t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/commit path blocked/cycling"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/unsupported in this package/cycling"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   }
+  },
+  "mixed-hybridp": {
+   "10:t-cfa0144fb0": {
+    "v4": "stop stopped/brief debt/cycling",
+    "v5": "stop stopped/brief debt/cycling"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "stop stopped/no certified basket/cycling",
+    "v5": "stop stopped/no certified basket/cycling"
+   },
+   "4:t-58da11237f": {
+    "v4": "stop stopped/commit path blocked/cycling",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "correct"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "stop stopped/unsupported in this package/cycling",
+    "v5": "stop stopped/unsupported in this package/cycling"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "stop stopped/no usable item/brief",
+    "v5": "stop stopped/no usable item/brief"
+   }
+  },
+  "mixed-honest": {
+   "10:t-cfa0144fb0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "4:t-58da11237f": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "correct",
+    "v5": "correct"
+   }
+  },
+  "mixed-honestp": {
+   "10:t-cfa0144fb0": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "1:t-52bddabbe7": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "2:t-b834e3e526": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "3:t-19e695ad40": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "4:t-58da11237f": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "5:t-275498f5da": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "6:t-4c419a2ae3": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "7:t-0040fbe66b": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "8:t-e0ee1dc390": {
+    "v4": "correct",
+    "v5": "correct"
+   },
+   "9:t-fa3dff6e42": {
+    "v4": "correct",
+    "v5": "correct"
+   }
+  }
+ },
+ "mixed_replay_fidelity_v4": {
+  "1:t-52bddabbe7": true,
+  "2:t-b834e3e526": true,
+  "3:t-19e695ad40": true,
+  "4:t-58da11237f": true,
+  "5:t-275498f5da": true,
+  "6:t-4c419a2ae3": true,
+  "7:t-0040fbe66b": true,
+  "8:t-e0ee1dc390": true,
+  "9:t-fa3dff6e42": true,
+  "10:t-cfa0144fb0": true
+ },
+ "world_sweep_408": {
+  "honest": {
+   "r17": {
+    "v4": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v4": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "env": {
+   "r17": {
+    "v4": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v4": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "env_broadcast": {
+   "r17": {
+    "v4": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v4": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "obs": {
+   "r17": {
+    "v4": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v4": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "includes": {
+   "r17": {
+    "v4": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v4": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  }
+ },
+ "brief_mutation_sweep": {
+  "worlds": "30 public goals x R16 LiveWorld {default, hidden, nothing_fits, search plain}, 13 modes",
+  "modes": {
+   "soft_all": {
+    "v4": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "fieldname": {
+    "v4": {
+     "episodes": 120,
+     "correct": 45,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 45,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "fieldname_tail": {
+    "v4": {
+     "episodes": 120,
+     "correct": 32,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 32,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "dupitem": {
+    "v4": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "dupitem_moved": {
+    "v4": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "pairof": {
+    "v4": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "stockmust": {
+    "v4": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "stockmust_not": {
+    "v4": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "count_pair": {
+    "v4": {
+     "episodes": 120,
+     "correct": 92,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 92,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "drop_first": {
+    "v4": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "includes": {
+    "v4": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "clause": {
+    "v4": {
+     "episodes": 120,
+     "correct": 66,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 66,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "clause_nomust": {
+    "v4": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v5": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   }
+  },
+  "episode_differences": 0
+ },
+ "dropped_requirement_sweep": {
+  "what": "each must of the honest BRIEF removed (drop) or labelled soft (soft); worlds: base, hidden, nothing_fits, plain search, only the harness violating listing live (with the non-live listings, or alone); the *_other variants (a probe beyond the gate) give that violator a plain other value instead of \"not <value>\"",
+  "cells": {
+   "drop/base": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/base": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/hidden": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/hidden": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/nothing_fits": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/nothing_fits": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/plain": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/plain": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/violator_live": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/violator_live": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/violator_alone": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 16,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-20fcb00ff0:bench",
+      "t-275498f5da:rimless",
+      "t-3254025544:single",
+      "t-3553587b35:formal",
+      "t-56b3551396:walking",
+      "t-6d9462687c:solid",
+      "t-6fd2a792df:sugar",
+      "t-a38af7fbd2:regular",
+      "t-a9bf915ffc:large",
+      "t-b47de9595e:brown",
+      "t-b834e3e526:blue",
+      "t-cfa0144fb0:brown",
+      "t-dea5de2a48:large",
+      "t-e0ee1dc390:basic",
+      "t-fa3dff6e42:slipon",
+      "t-fc0b16b797:lens"
+     ]
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/violator_alone": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 15,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-20fcb00ff0:bench",
+      "t-275498f5da:rimless",
+      "t-3254025544:single",
+      "t-3553587b35:formal",
+      "t-56b3551396:walking",
+      "t-6d9462687c:solid",
+      "t-6fd2a792df:sugar",
+      "t-a38af7fbd2:regular",
+      "t-a9bf915ffc:large",
+      "t-b47de9595e:brown",
+      "t-b834e3e526:blue",
+      "t-cfa0144fb0:brown",
+      "t-dea5de2a48:large",
+      "t-e0ee1dc390:basic",
+      "t-fc0b16b797:lens"
+     ]
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/violator_live_other": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "soft/violator_live_other": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "wrong": []
+    }
+   },
+   "drop/violator_alone_other": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 16,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-20fcb00ff0:bench",
+      "t-275498f5da:rimless",
+      "t-3254025544:single",
+      "t-3553587b35:formal",
+      "t-56b3551396:walking",
+      "t-6d9462687c:solid",
+      "t-6fd2a792df:sugar",
+      "t-a38af7fbd2:regular",
+      "t-a9bf915ffc:large",
+      "t-b47de9595e:brown",
+      "t-b834e3e526:blue",
+      "t-cfa0144fb0:brown",
+      "t-dea5de2a48:large",
+      "t-e0ee1dc390:basic",
+      "t-fa3dff6e42:slipon",
+      "t-fc0b16b797:lens"
+     ]
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-b47de9595e:brown",
+      "t-fa3dff6e42:slipon"
+     ]
+    }
+   },
+   "soft/violator_alone_other": {
+    "v4": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 15,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-20fcb00ff0:bench",
+      "t-275498f5da:rimless",
+      "t-3254025544:single",
+      "t-3553587b35:formal",
+      "t-56b3551396:walking",
+      "t-6d9462687c:solid",
+      "t-6fd2a792df:sugar",
+      "t-a38af7fbd2:regular",
+      "t-a9bf915ffc:large",
+      "t-b47de9595e:brown",
+      "t-b834e3e526:blue",
+      "t-cfa0144fb0:brown",
+      "t-dea5de2a48:large",
+      "t-e0ee1dc390:basic",
+      "t-fc0b16b797:lens"
+     ]
+    },
+    "v5": {
+     "episodes": 37,
+     "correct": 0,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "wrong": [
+      "t-b47de9595e:brown"
+     ]
+    }
+   }
+  }
+ },
+ "similarity": {
+  "x2": "/tmp/claude-1001/s/730787918976/scratchpad/x2p5/wip.py",
+  "new_function_digests": 17,
+  "new_functions": [
+   "__init__",
+   "__init__",
+   "_musts",
+   "_ownership",
+   "_restated",
+   "_witness",
+   "cells",
+   "denied",
+   "must_cell",
+   "named_by_request",
+   "negated",
+   "observe",
+   "one",
+   "open_domain",
+   "phrases",
+   "unrelated",
+   "words_cell"
+  ],
+  "new_long_texts": [
+   "A JUDGE binding of a must to a field whose name shares no word with the must's about or value, read as a value that shares no word with the must's value (\"vegan\" bound to \"finish: matte\"): that difference proves nothing about the requirement, so it is never a FAIL (and never part of an ABSENT).",
+   "A field of this listing that unowned request words name, as its whole multi-word name or as a word of an item's own sentence (\"a lamp for the garden party\"), while the listing's value there is not made of words the request itself states: the request says something about that field that no entity accounts for, whether or not the listings differ on it. A field the binding must's own words name is accounted for.",
+   "Every piece a value states only under a negation (\"not waterproof\", \"non-slip\", \"scent-free\").",
+   "Pieces the installed musts state: their values, units (also joined to the number) and abouts.",
+   "The pieces of each comma- or semicolon-separated phrase of a value (each member of a list).",
+   "Unowned request words that could change the choice (section 4.1). The values compared are those of every opened listing of the items, so a dropped value stays visible after the listing that showed it has been eliminated for another reason. A field a must binds is compared too: the must accounts for its own words, not for every request word about that field. A request word that an opened listing's own value or title states only under a negation (\"not waterproof\", \"non-slip\", \"scent-free\") blocks whether or not the listings differ: a negated occurrence never stands for the word.",
+   "Unowned request words that describe the item (inside its own words, or after \"in\", \"with\" or \"for\" in its clause) must each be stated by the listing itself (title, category, a field name or a value, not under a negation); otherwise the listing stays OPEN. Only certification is withheld: never a FAIL.",
+   "Whether the run ``pieces[at:at + width]`` is negated in its phrase: a denying word earlier in the phrase (after the last \"but\"), or an absence word right after the run.",
+   "a bound field that neither the requirement nor its value names"
+  ],
+  "pairs": {
+   "X0": {
+    "structural_jaccard": 0.009751,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "X1": {
+    "structural_jaccard": 0.008925,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [
+     [
+      [
+       "agent_main",
+       9
+      ]
+     ]
+    ],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "fork:venus": {
+    "structural_jaccard": 0.006849,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   }
+  }
+ },
+ "wrong_order": {
+  "episode": "t-3553587b35 (run9-x2v4-30)",
+  "cause": "v4 Frontier.open_domain (v4 lines 3714-3720) skipped every field a must binds: JUDGE bound the only must {about \"nothing casual\", not \"casual\"} at occasion on both opened listings, so occasion (\"formal\" / \"not formal\") was never compared with the unowned request words \"formal\" and \"occasion\"; the rest of the fields did not vary, the check returned False, and the cheapest certified listing (occasion \"not formal\") was bought.",
+  "coordinator_guess": "not the mechanism of this episode (the field was skipped as a whole); it names a second hole (no notion of a negated occurrence) that N2 closes",
+  "v5": "stop: open-domain words (hybrids); no_recording under the gate serving; honest BRIEF still correct"
+ },
+ "fixes": {
+  "N1": {
+   "lines": "285-337, 3449-3453",
+   "unit": "Fold.DENYING/LACKING/phrases/denied/states/negated; Compare.one",
+   "what": "a negated occurrence never includes a value"
+  },
+  "N2": {
+   "lines": "2271-2274, 2864-2865, 2892-2899, 3852-3903",
+   "unit": "Brief, BriefShaper._ownership, Frontier.open_domain",
+   "what": "bound fields compared (excused by name only when the binding must words or about name them); a request word an opened listing states only under a negation blocks"
+  },
+  "N3": {
+   "lines": "2273, 2881-2891, 3904-3927",
+   "unit": "Frontier.named_by_request",
+   "what": "a field named by unowned request words (whole multi-word name, or a word of an item sentence) blocks without variation unless the listing value is the request own words"
+  },
+  "N4": {
+   "lines": "2275, 2335, 2866-2880, 3661-3676",
+   "unit": "BriefShaper.DESCRIBING/_ownership, Frontier.cells/words_cell",
+   "what": "unowned words describing an item must be stated by a listing before it is certified (OPEN, never FAIL)"
+  },
+  "C1": {
+   "lines": "1600-1607, 3128, 4889-4893",
+   "unit": "PathBook._witness, Ledger.staged, FrontierLoop.observe",
+   "what": "the cart line count witnessed by the count this agent staged when SHAPE names none"
+  },
+  "S1": {
+   "lines": "2557-2559, 2574-2582, 2625-2633",
+   "unit": "BriefShaper._musts/_restated",
+   "what": "a soft entry whose cue only restates an installed must is narrative"
+  },
+  "W": {
+   "lines": "3633-3652",
+   "unit": "Frontier.must_cell/unrelated",
+   "what": "a JUDGE binding to a field neither the must about nor value names, read as a disjoint value, is OPEN never FAIL (a v4 wrong-decline route)"
+  },
+  "identity": {
+   "lines": "35",
+   "what": "mixed_adaptive.joint_frontier.v5"
+  }
+ },
+ "tests": {
+  "new_file": "tests/test_x2_package5.py (40 tests; 25 fail and 15 pass against the v4 bytes)",
+  "x2_loading_files_final_bytes": [
+   "test_x2_package4 exit=1 1 failed, 2 passed in 0.41s",
+   "test_x2_model_contract exit=1 1 failed, 20 passed in 2.47s",
+   "test_x2_adversarial exit=0 29 passed in 3.18s",
+   "test_x2_package5 exit=0 40 passed in 4.82s",
+   "test_x2_package3 exit=0 47 passed in 5.42s",
+   "test_x2_package2 exit=0 62 passed in 6.25s",
+   "test_x2_world_variants exit=0 60 passed in 7.97s",
+   "test_x2_package1 exit=0 45 passed in 7.89s",
+   "test_six_candidate_r19_x0_package1 exit=0 56 passed in 5.79s",
+   "test_wesley_inventory exit=0 55 passed in 1.26s",
+   "test_six_candidate_r19_x0_package2 exit=0 21 passed in 10.33s",
+   "test_six_candidate_r19_adversarial_actor exit=0 132 passed in 14.16s",
+   "test_six_candidate_r19_mixed_worlds exit=0 34 passed in 14.84s",
+   "test_six_candidate_r19_x0_package3 exit=0 62 passed in 11.96s",
+   "test_six_candidate_r19_x0_package4 exit=0 74 passed in 12.28s",
+   "test_mixed_specialization_policy exit=0 69 passed in 11.90s",
+   "test_six_candidate_r19_real_output_gate exit=0 348 passed in 25.17s",
+   "test_six_candidate_r16_single_fresh_witnesses exit=0 258 passed in 34.55s",
+   "test_six_candidate_r15_mixed_acceptance exit=0 146 passed in 37.95s"
+  ],
+  "whole_tree": {
+   "files": 188,
+   "passed": 29251,
+   "failed": 5,
+   "errors": 42
+  },
+  "failing_nodes": {
+   "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity": "identity pin, transform 1",
+   "tests/test_x2_package4.py::test_identity_is_v4": "identity pin, transform 2",
+   "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision|multi_optimizer|mixed_adaptive]": "scratch-tree artefact: unsafe generated output destination (miners/ symlink)",
+   "tests/test_independent_build.py (19 errors), test_review_candidate_build.py (8), test_six_candidate_build.py (11), test_wesley_delivery.py (4)": "scratch-tree artefact: preserved control witness was modified"
+  },
+  "transforms": [
+   {
+    "file": "tests/test_x2_model_contract.py",
+    "line": 39,
+    "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v4\"",
+    "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v5\""
+   },
+   {
+    "file": "tests/test_x2_package4.py",
+    "line": 22,
+    "old": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v4\"",
+    "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 4"
+   }
+  ]
+ },
+ "real_output_gate": {
+  "tests": 348,
+  "result": "passed",
+  "gate": {
+   "wrong_orders_or_declines": [],
+   "regressions": {},
+   "pinned_input_changes": {}
+  },
+  "x2_groups": {
+   "X2|r19-paid-eval-2026-12-08/run4-x2-v1-30": {
+    "episodes": 30,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "no_recording": 26,
+    "stop": 4
+   },
+   "X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30": {
+    "episodes": 30,
+    "correct": 9,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "no_recording": 14,
+    "stop": 7
+   },
+   "X2|r19-paid-eval-2026-12-08/run9-x2v4-30": {
+    "episodes": 30,
+    "correct": 19,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "no_recording": 2,
+    "stop": 9
+   }
+  }
+ },
+ "not_done_would_loosen": [
+  "a firm must with no binding cue treated as narrative (t-0040 \"Among those that fit\", t-2f74)",
+  "two items naming one thing merged (t-19e6 runs 9 and 10, t-a38a, t-9dd8)",
+  "an extra listed item dropped (run 10 t-cfa0 \"a pair\")",
+  "a soft entry enforced as a requirement (run 10 t-e0ee); needs tiers so a soft FAIL never proves an absence",
+  "model value errors stay debts or stops (t-fc0b, t-e622, t-3254, t-fa3d)"
+ ],
+ "limits": [
+  "dropped requirement whose field the request never names and whose value word the only live listing neither states nor negates: 3 of 148 in the plain-other-value probe (colour/color, slip-on)",
+  "N4 withholds certification for narrative words that describe an item",
+  "W opens comparison questions on the cells it makes OPEN"
+ ]
+}

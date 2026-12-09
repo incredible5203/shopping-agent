@@ -169,6 +169,22 @@
       "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 3\n",
       "reason": "Routine identity advance (R19 plan section 7): X2 v4; the package-4 test file pins v4 exactly.",
       "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3"
+    },
+    {
+      "path": "tests/test_x2_model_contract.py",
+      "function": "test_build_preflight_model_contract_and_identity",
+      "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v4\"\n",
+      "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v5\"\n",
+      "reason": "Routine identity advance (R19 plan section 7): X2 package 5 (decision D11) advances X2 to v5.",
+      "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_x2_package4.py",
+      "function": "test_identity_is_v4",
+      "old": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v4\"\n",
+      "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 4\n",
+      "reason": "Routine identity advance (R19 plan section 7): X2 v5; the package-5 test file pins v5 exactly.",
+      "witness_commit": "2b35c5f010a64aedeba88d5668634e93129f7780"
     }
   ]
 }

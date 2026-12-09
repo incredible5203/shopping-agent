@@ -565,3 +565,38 @@ D10 batch after the clean v4 precheck: build `2b35c5f01`, X2 v4 `8c4d7272…`.
   submission preparation is unaffected.
 
 **Decision (user, about 10:50 UTC):** continue the X2 improvement with package 5 (D11 continues).
+
+## 24. X2 package 5 integrated (December 9, 2026, about 12:30 UTC)
+
+Record: [x2/x2-package5.md](six-candidate-r19-remediation/x2/x2-package5.md). X2 v5
+`mixed_adaptive.joint_frontier.v5`, SHA-256 `5f7fcf705a948019c59cea47a731a219852d660e0060d563d2d000a1857ff21a`,
+267,835 bytes.
+
+- **The run-9 wrong order, traced.** `Frontier.open_domain` skipped every field a must binds. JUDGE bound
+  "nothing casual" to `occasion`, so the field holding "formal" / "not formal" was never compared, and the cheapest
+  listing D passed. v4 also had no notion of a negated occurrence.
+- **Fixes:**
+  - N1: a negated occurrence never satisfies.
+  - N2: bound fields are compared, and are excused only when the binding must names them.
+  - N3: a field the unowned request words name blocks the finish.
+  - N4: unowned item-describing words must be stated by a listing, as an OPEN cell.
+  - C1: the cart line-count witness reads the count the agent staged.
+  - S1: a soft entry that only restates a must is narrative.
+  - W: a JUDGE binding to an unrelated field is OPEN, not FAIL; this closes a v4 wrong-decline route.
+- **Corpora against v4** (0 wrong orders and declines on every corpus, nothing lost):
+  - Run 9 recorded: 16 to **19/30** (+4818, 58da, e0ee); the wrong order is now a stop.
+  - Run 10 mixed: recorded 4 to 5/10, purpose-keyed hybrid 4 to 6.
+  - Runs 6 and 4 are unchanged.
+  - Honest 30/30; mixed honest 10/10.
+  - The 408-world sweep and the Brief-mutation sweep are identical to v4.
+  - A new dropped-requirement sweep (444 episodes) goes from 31 wrong to 0.
+  - An extra probe where the violator holds a plain "other" value goes from 31 to 3 wrong. That is the design's
+    known limit; in the R16 and R17 worlds violators read "not X".
+- **Not done (would loosen a backstop):**
+  - a firm cue-free must treated as narrative;
+  - merging duplicate items;
+  - dropping an extra item;
+  - enforcing a soft entry.
+- **Tests:** `tests/test_x2_package5.py` (40) and two post-freeze identity rows. X2 suites 218, variants and
+  adversarial 89, mixed and actor 166, and the gate 348 all pass; the gate's X2 wrong-order failure is cleared.
+  The checkpoint passes.

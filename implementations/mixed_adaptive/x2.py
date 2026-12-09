@@ -32,7 +32,7 @@ at any x2.shape, x2.judge or x2.reply site shows that it was accepted.
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v4'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v5'
 
 import heapq
 import json
@@ -282,6 +282,59 @@ class Fold:
     TYPOGRAPHY = {'‘': "'", '’': "'", '‛': "'", '′': "'", '“': '"', '”': '"',
                   '–': '-', '—': '-', '−': '-', ' ': ' ', ' ': ' '}
     PRIVATIVE = frozenset(('not', 'no', 'non', 'without'))
+    DENYING = PRIVATIVE | frozenset(('nothing', 'never', 'none', 'nor', 'neither', 'cannot'))
+    LACKING = frozenset(('free', 'less'))   # "scent free", "cord-less": the word before it is absent
+
+    @classmethod
+    def phrases(cls, value):
+        """The pieces of each comma- or semicolon-separated phrase of a value (each member of a list)."""
+        out = []
+        for member in (value if isinstance(value, list) else [value]):
+            if not isinstance(member, str):
+                continue
+            cuts = [index for index, char in enumerate(member) if char == ';' or (char == ',' and not (
+                0 < index < len(member) - 1 and member[index - 1].isdigit() and member[index + 1].isdigit()))]
+            for start, end in zip([-1] + cuts, cuts + [len(member)]):
+                pieces = cls.parts(member[start + 1:end])
+                if pieces:
+                    out.append(pieces)
+        return out
+
+    @classmethod
+    def denied(cls, pieces, at, width=1):
+        """Whether the run ``pieces[at:at + width]`` is negated in its phrase: a denying word earlier in the
+        phrase (after the last "but"), or an absence word right after the run."""
+        for piece in reversed(pieces[:at]):
+            if piece == 'but':
+                break
+            if piece in cls.DENYING:
+                return True
+        return at + width < len(pieces) and pieces[at + width] in cls.LACKING
+
+    @classmethod
+    def states(cls, value, want):
+        """Whether ``value`` holds the run of pieces ``want`` outside a negation (the run may cross a comma)."""
+        flat, phrase = [], []
+        for number, pieces in enumerate(cls.phrases(value) if isinstance(value, str) else [cls.parts(value)]):
+            flat.extend(pieces)
+            phrase.extend([number] * len(pieces))
+        at = cls.find_run(flat, want)
+        while at >= 0:
+            start, end = phrase.index(phrase[at]), at + len(want)
+            own = flat[start:end] + ([flat[end]] if end < len(flat) and phrase[end] == phrase[end - 1] else [])
+            if not cls.denied(own, at - start, len(want)):
+                return True
+            at = cls.find_run(flat, want, at + 1)
+        return False
+
+    @classmethod
+    def negated(cls, value):
+        """Every piece a value states only under a negation ("not waterproof", "non-slip", "scent-free")."""
+        out, kept = set(), set()
+        for pieces in cls.phrases(value):
+            for index, piece in enumerate(pieces):
+                (out if cls.denied(pieces, index) else kept).add(piece)
+        return out - kept
 
     @classmethod
     def typeset(cls, text):
@@ -1544,6 +1597,14 @@ class PathBook:
         held = {route.keys[0] for other, route in entry.fields.items()
                 if other != slot and len(route.keys) == 1 and other in ShapeRoutes.LISTING + ShapeRoutes.LINE}
         shared -= held   # one key reads one slot: a key verified for another slot is not this slot's witness
+        if slot == 'line_count':
+            # the count this agent itself staged for a line: the one shared key that reads it on every staged line
+            staged, route = context.get('staged') or {}, entry.fields.get('line_id')
+            lines = [(line, staged[str(route.read(line))]) for line in scope
+                     if route is not None and str(route.read(line)) in staged]
+            fits = {key for key in shared if lines and all(
+                type(line.get(key)) is int and line.get(key) == count for line, count in lines)}
+            return Route((fits.pop(),)) if len(fits) == 1 else None
         fitting = []
         for key in sorted(shared, key=str):
             values = [document[key] for document in scope]
@@ -2207,6 +2268,11 @@ class Brief:
         self.unclear = []
         self.open_words = set()
         self.negated_words = set()
+        self.affirmed = set()   # pieces the request states at least once outside a negation
+        self.loose = {}         # unowned content token index -> (its sentence, its pieces)
+        self.runs = []          # the pieces of each run of adjacent unowned tokens inside one sentence
+        self.item_sentences = set()
+        self.describing = {}    # item ref -> unowned words that describe it ("a kettle for camping trips")
         self.unsupported = []
 
     def item(self, ref):
@@ -2266,6 +2332,7 @@ class BriefShaper:
                 ('or', 'below'), ('at', 'most'), ('maximum',), ('max',), ('no', 'more', 'than'), ('up', 'to'))
     STRICT_UP = (('more', 'than'), ('over',), ('above',), ('bigger', 'than'), ('larger', 'than'), ('higher', 'than'))
     STRICT_DOWN = (('less', 'than'), ('under',), ('below',), ('fewer', 'than'), ('smaller', 'than'), ('cheaper', 'than'))
+    DESCRIBING = frozenset(('in', 'with', 'for'))   # "a lamp in green", "a kettle with a glass body"
     NUMBER_WORDS = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9,
                     'ten': 10, 'couple': 2, 'dozen': 12}   # "a pair" is one unit of a paired good as often as two
 
@@ -2487,7 +2554,9 @@ class BriefShaper:
 
     def _musts(self, raw, brief, cites):
         source = self.source
-        for number, row in enumerate(self._rows(raw, 'musts'), 1):
+        # soft entries are read after the firm ones, so a soft entry can see which words the musts already state
+        rows = sorted(enumerate(self._rows(raw, 'musts'), 1), key=lambda pair: pair[1].get('firm') is False)
+        for number, row in rows:
             ref = self._text(row.get('ref')) or 'm%d' % number
             path = 'musts/' + ref
             words = self._text(row.get('words'))
@@ -2503,9 +2572,12 @@ class BriefShaper:
                 brief.debts.append(Debt(path, 'must names no item', words))
                 continue
             if row.get('firm') is False and span is not None and \
-                    not any(source.tokens[k].binding or source.tokens[k].kind == 'negation' for k in range(*span)):
+                    all(set(source.tokens[k].pieces) <= self._restated(brief) for k in range(*span)
+                        if source.tokens[k].binding or source.tokens[k].kind == 'negation'):
                 # a soft entry whose own words carry no binding cue is narrative (R3 rule 4): it owns nothing,
-                # so its words stay visible to the open-domain check and their clause to the source-debt check
+                # so its words stay visible to the open-domain check and their clause to the source-debt check.
+                # A cue that only restates what an installed must states ("so the 12V plug" beside the must
+                # "12V") binds nothing new, so it does not make the entry a requirement.
                 brief.unclear.append(words)
                 continue
             test = self._test(row.get('test'))
@@ -2548,6 +2620,17 @@ class BriefShaper:
                 continue
             must = Must(ref, item, about, test, value, unit, words, span, True, tokens)
             brief.musts.append(must)
+
+    @staticmethod
+    def _restated(brief):
+        """Pieces the installed musts state: their values, units (also joined to the number) and abouts."""
+        out = set()
+        for must in brief.musts:
+            for member in must.members():
+                out.update(Fold.parts(member))
+                out.update(Fold.parts(str(member) + str(must.unit)) if must.unit else ())
+            out.update(Fold.parts(must.unit or '') + Fold.parts(must.about or ''))
+        return out
 
     def _charter_restatement(self, row, about, span):
         """Stock, limit and budget spellings fold onto the Charter fact whose cue tokens lie in their words."""
@@ -2778,6 +2861,42 @@ class BriefShaper:
                     brief.negated_words.update(source.tokens[governed].pieces)
             elif token.kind == 'content':
                 brief.open_words.update(piece for piece in token.pieces if len(piece) > 1)
+                brief.loose[token.index] = (token.sentence, tuple(token.pieces))
+        brief.item_sentences = {source.tokens[item.span[0]].sentence for item in brief.items if item.span}
+        for item in brief.items:
+            if not item.span:
+                continue
+            words = {piece for k in range(*item.span) if k in brief.loose for piece in brief.loose[k][1]}
+            after = item.span[1]
+            if after < len(source.tokens) and source.tokens[after].norm in self.DESCRIBING and \
+                    source.tokens[after].clause == source.tokens[item.span[0]].clause:
+                for token in source.tokens[after + 1:]:
+                    if token.clause != source.tokens[after].clause:
+                        break
+                    if token.index in brief.loose:
+                        words.update(brief.loose[token.index][1])
+            words = {piece for piece in words if len(piece) > 1}
+            if words:
+                brief.describing[item.ref] = words
+        run, last = [], None
+        for token in source.tokens:
+            if source.owners[token.index] or (last is not None and token.sentence != last):
+                if run:
+                    brief.runs.append(run)
+                run = []
+            if not source.owners[token.index]:
+                run.extend(token.pieces)
+            last = token.sentence
+        if run:
+            brief.runs.append(run)
+        governed = {source.governed(token.index) for token in source.tokens if token.kind == 'negation'}
+        clauses = {}
+        for token in source.tokens:
+            clauses.setdefault(token.clause, []).extend((piece, token.index) for piece in token.pieces)
+        for members in clauses.values():
+            pieces = [piece for piece, _ in members]
+            brief.affirmed.update(piece for at, (piece, index) in enumerate(members)
+                                  if index not in governed and not Fold.denied(pieces, at))
         loose = {}
         for token in source.unowned(('number', 'unit', 'cue')):
             loose.setdefault(token.clause, []).append(token.index)
@@ -3006,6 +3125,7 @@ class Ledger:
         self.verdicts = {}
         self.quotes = {}
         self.cart_changes = 0
+        self.staged = {}   # raw listing id -> units this agent put in the cart (a witness for the line count)
         self.noted = set()
         self.sketch = StoreSketch()
         self.changes = 0
@@ -3327,13 +3447,9 @@ class Compare:
                      'at_least': seen[0] >= want[0]}[test]
             return Grade.PASS if holds else Grade.FAIL
         if test == 'includes':
-            want = Fold.parts(must.value)
-            seen = Fold.parts(observed)
-            at = Fold.find_run(seen, want)
-            while at >= 0:
-                if not (at and seen[at - 1] in Fold.PRIVATIVE):   # "not halal" does not include "halal"
-                    return Grade.PASS
-                at = Fold.find_run(seen, want, at + 1)
+            # a negated occurrence never includes the value: "not vegan", "not very warm", "scent free"
+            if Fold.states(observed, Fold.parts(must.value)):
+                return Grade.PASS
             relation = cls.relation(must.value, observed, must.unit)
             return Grade.FAIL if relation == 'differ' else Grade.OPEN
         relations = [cls.relation(member, observed, must.unit) for member in must.members()]
@@ -3514,7 +3630,26 @@ class Frontier:
             bare = Compare.unnamed(must, self.loop.bound_field(offer, must), value)
             if bare is not None:
                 return Cell(Compare.decide(bare, value), 'code', note='whole value, field name aside')
+        if grade == Grade.FAIL and self.unrelated(offer, must, value):
+            return Cell(Grade.OPEN, 'code', note='a bound field that neither the requirement nor its value names')
         return Cell(grade, 'code', note='whole value')
+
+    def unrelated(self, offer, must, value):
+        """A JUDGE binding of a must to a field whose name shares no word with the must's about or value, read
+        as a value that shares no word with the must's value ("vegan" bound to "finish: matte"): that
+        difference proves nothing about the requirement, so it is never a FAIL (and never part of an ABSENT)."""
+        held = self.ledger.bindings.get((offer.key, must.ref))
+        if held is None:
+            return False
+        wanted = set(Fold.parts(must.about or ''))
+        for member in must.members():
+            wanted.update(Fold.parts(member))
+        wanted -= SourceText.FUNCTION
+        name = set(Fold.parts(str(held[-1]).replace('_', ' ')))
+        seen = set()
+        for member in (value if isinstance(value, list) else [value]):
+            seen.update(Fold.parts(member))
+        return not (name & wanted) and not (seen & wanted)
 
     def cells(self, offer, item):
         out = [('member', self.membership(offer, item)), ('stock', self.stock_cell(offer, item)),
@@ -3523,7 +3658,21 @@ class Frontier:
             out.append(('variant', Cell(Grade.OPEN, 'code', note='nested variants are unsupported in this package')))
         for must in self.brief.musts_for(item.ref):
             out.append((must.ref, self.must_cell(offer, must)))
+        if item.ref in self.brief.describing:
+            out.append(('words', self.words_cell(offer, item)))
         return out
+
+    def words_cell(self, offer, item):
+        """Unowned request words that describe the item (inside its own words, or after "in", "with" or "for"
+        in its clause) must each be stated by the listing itself (title, category, a field name or a value, not
+        under a negation); otherwise the listing stays OPEN. Only certification is withheld: never a FAIL."""
+        stated = set(Fold.parts(offer.title or '')) | set(Fold.parts(offer.category or ''))
+        for key, value in offer.fields.items():
+            stated.update(Fold.parts(str(key).replace('_', ' ')))
+            stated.update(set(Fold.parts(value)) - Fold.negated(value))
+        if self.brief.describing[item.ref] <= stated:
+            return Cell(Grade.PASS, 'code')
+        return Cell(Grade.OPEN, 'code' if offer.opened else 'unread', note='request words about the item unstated')
 
     # -- search -------------------------------------------------------------------
     def domains(self):
@@ -3703,33 +3852,78 @@ class Frontier:
     def open_domain(self, domains):
         """Unowned request words that could change the choice (section 4.1). The values compared are those of
         every opened listing of the items, so a dropped value stays visible after the listing that showed it
-        has been eliminated for another reason."""
+        has been eliminated for another reason. A field a must binds is compared too: the must accounts for its
+        own words, not for every request word about that field. A request word that an opened listing's own
+        value or title states only under a negation ("not waterproof", "non-slip", "scent-free") blocks whether
+        or not the listings differ: a negated occurrence never stands for the word."""
         brief = self.brief
         if not brief.open_words and not brief.negated_words:
             return False
         live = [offer for item in brief.items for offer in self.ledger.candidates(item.ref) if offer.opened]
         if len(live) < 1:
             return False
+        stated = brief.open_words & brief.affirmed
+        named = set()   # a field a must binds whose name that must's own words or about state is accounted for
+        for (_, ref), held in self.ledger.bindings.items():
+            must = brief.must(ref)
+            if must is None or not held:
+                continue
+            spelled = ' '.join(Fold.parts(str(held[-1]).replace('_', ' ')))
+            says = set(Fold.parts(must.about or ''))
+            if must.span is not None:
+                says.update(piece for token in self.loop.source.tokens[must.span[0]:must.span[1]]
+                            for piece in token.pieces)
+            content = set(spelled.split()) - SourceText.FUNCTION
+            if content and content <= says:
+                named.add(spelled)
         names, varying, every = {}, set(), set()
-        bound = {held[-1] for (_, _), held in self.ledger.bindings.items()}
-        spelled = {tuple(Fold.parts(str(key).replace('_', ' '))) for key in bound}   # one field, any spelling
         for offer in live:
+            if stated & (Fold.negated(offer.title or '') | Fold.negated(offer.category or '')):
+                return True
             for key, value in offer.fields.items():
-                if key in bound or key in self.loop.identity_keys or \
-                        tuple(Fold.parts(str(key).replace('_', ' '))) in spelled:
+                if key in self.loop.identity_keys:
                     continue
-                names.setdefault(key, set()).add(' '.join(Fold.words(value)))
+                if stated & Fold.negated(value):
+                    return True
+                spelled = ' '.join(Fold.parts(str(key).replace('_', ' ')))   # one field, any spelling
+                names.setdefault(spelled, set()).add(' '.join(Fold.words(value)))
                 every.update(Fold.parts(value))
         for key, values in names.items():
             if len(values) > 1:
                 for value in values:
                     varying.update(value.split())
                     varying.update(Fold.parts(value))
-                if set(Fold.parts(key.replace('_', ' '))) & brief.open_words:
+                if key not in named and set(key.split()) & brief.open_words:
                     return True
         if brief.open_words & varying:
             return True
-        return bool(brief.negated_words & every)
+        if bool(brief.negated_words & every):
+            return True
+        return any(self.named_by_request(offer, named) for offer in live)
+
+    def named_by_request(self, offer, named):
+        """A field of this listing that unowned request words name, as its whole multi-word name or as a word of
+        an item's own sentence ("a lamp for the garden party"), while the listing's value there is not made of
+        words the request itself states: the request says something about that field that no entity accounts
+        for, whether or not the listings differ on it. A field the binding must's own words name is accounted
+        for."""
+        brief = self.brief
+        near = {piece for sentence, pieces in brief.loose.values() if sentence in brief.item_sentences
+                for piece in pieces}
+        for key, value in offer.fields.items():
+            if key in self.loop.identity_keys:
+                continue
+            name = Fold.parts(str(key).replace('_', ' '))
+            if not name or ' '.join(name) in named:
+                continue
+            phrase = len(name) > 1 and set(name) & brief.open_words and \
+                any(Fold.find_run(pieces, name) >= 0 for pieces in brief.runs)
+            if not phrase and not {piece for piece in name if piece not in SourceText.FUNCTION} & near:
+                continue
+            words = [piece for piece in Fold.parts(value) if piece not in SourceText.FUNCTION]
+            if not words or Fold.negated(value) or not set(words) <= brief.open_words & brief.affirmed:
+                return True
+        return False
 
     def covered(self, item):
         face = self.toolbox.first('search')
@@ -4692,7 +4886,11 @@ class FrontierLoop:
         if gap.kind in ('stage_add', 'stage_remove', 'measure'):
             known = {offer.key for offer in ledger.offers.values()}
             known |= {str(offer.raw_id) for offer in ledger.offers.values()}
-            shape = self.learn(face, observation, {'expect_lines': True, 'known_ids': known})
+            if gap.kind != 'measure':
+                raw = str(ledger.offers[gap.offers[0]].raw_id)
+                ledger.staged[raw] = ledger.staged.get(raw, 0) + gap.args['count'] if gap.kind == 'stage_add' else 0
+            staged = {key: count for key, count in ledger.staged.items() if count}
+            shape = self.learn(face, observation, {'expect_lines': True, 'known_ids': known, 'staged': staged})
             if not ledger.ingest_cart(face, shape, observation, self.wire.sent):
                 if shape.fields.get('lines') is None:
                     ledger.cart = None
