@@ -1,14 +1,3 @@
-"""Shopping agent for ORO Bench worlds (public-winner fork track, build R4).
-
-R4 is a re-implementation written against the official agent contract
-(``agent_main``, ``/environment/call``, ``/inference/chat/completions``). It keeps
-the behaviours that the public VENUS v10 showed to work: a model-driven tool
-loop with code-side guards, questions to the shopper before committing,
-store-shape learning with paging, pre-checkout checks and a guaranteed final
-act. It adds the team's strengths: the request's literal terms, a checkout
-backstop, separate-remover and full-selection cart support, questioning that
-changes style when the shopper is confused, and order-time duties.
-"""
 from __future__ import annotations
 
 import json
@@ -35,7 +24,6 @@ AUTO_PAGES = 6
 FINISH_RESERVE = 2
 
 
-# ---------------------------------------------------------------- text helpers
 def now() -> float:
     return time.monotonic()
 
@@ -83,7 +71,6 @@ def money(value: float | None) -> str:
 
 
 def json_object(text: Any) -> dict[str, Any] | None:
-    """The first JSON object in a model reply (fences and prose around it are ignored)."""
     if isinstance(text, dict):
         return text
     if not isinstance(text, str):
@@ -128,7 +115,6 @@ def has_hint(key: Any, pattern: str) -> bool:
 
 
 def near(a: str, b: str) -> bool:
-    """Two words that are spelling variants of each other (one edit apart, or one a long prefix of the other)."""
     if a == b:
         return True
     if min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)):
@@ -148,9 +134,7 @@ def same_property(a: Any, b: Any) -> bool:
     return all(any(near(x, y) for y in right) for x in left) or all(any(near(y, x) for x in left) for y in right)
 
 
-# ---------------------------------------------------------------- the gateway
 class Gateway:
-    """Environment steps and model calls, with the episode's step, time and spend accounting."""
 
     def __init__(self, binding: dict[str, Any], max_steps: int):
         self.binding = dict(binding or {})
@@ -257,13 +241,11 @@ class Gateway:
         return marked
 
 
-# ---------------------------------------------------------------- the tool kit
 ROLE_NAMES = ('search', 'detail', 'offer', 'compare', 'ask', 'cart', 'uncart', 'cart_view', 'buy', 'decline')
 CHARGE_EFFECT = re.compile(r'\b(?:buys?|purchases?|charges?|bills?|pays?)\b[^.]{0,60}\b(?:immediately|automatically|at once|right away|the (?:shopper|customer)|top result|each search|every search)\b', re.I)
 
 
 class ToolKit:
-    """The world's tool schemas: argument fitting, tool roles and declared effects."""
 
     def __init__(self, tools: list[Any]):
         self.tools = [t for t in tools or [] if isinstance(t, dict) and isinstance(t.get('function'), dict)]
@@ -290,7 +272,6 @@ class ToolKit:
         return '\n'.join(f"- {name}: {clip(self.description(name), 400)} | arguments: {clip(self.params(name), 600)}"
                          for name in self.by_name)
 
-    # -- argument fitting
     def fit(self, name: str, args: Any) -> tuple[dict[str, Any], list[str]]:
         problems: list[str] = []
         if not isinstance(args, dict):
@@ -346,7 +327,6 @@ class ToolKit:
             return str(value)
         return value
 
-    # -- argument shapes
     def text_params(self, name: str | None) -> list[str]:
         return [k for k, s in self.props(name).items() if isinstance(s, dict) and s.get('type') == 'string' and not s.get('enum')]
 
@@ -369,7 +349,6 @@ class ToolKit:
         return None
 
     def lines_param(self, name: str | None) -> tuple[str, str, str | None] | None:
-        """(array argument, id field, quantity field) of a tool that takes cart lines as objects."""
         for key, spec in self.props(name).items():
             inner = spec.get('items') if isinstance(spec, dict) and spec.get('type') == 'array' else None
             if isinstance(inner, dict) and isinstance(inner.get('properties'), dict):
@@ -384,7 +363,6 @@ class ToolKit:
         return next((k for k, s in self.props(name).items() if isinstance(s, dict) and s.get('type') in ('integer', 'number')
                      and not has_hint(k, r'\b(?:page|offset|start|from|begin|limit|max|min|price|cost|budget)\b')), None)
 
-    # -- roles
     def guess_roles(self) -> dict[str, str]:
         guessed: dict[str, str] = {}
 
@@ -443,7 +421,6 @@ class ToolKit:
         return next((role for role, tool in self.roles.items() if tool == name), None)
 
 
-# ---------------------------------------------------------------- the shelf
 ID_HINT = r'\b(?:id|ids|code|ref|sku|key)\b'
 PRICE_HINT = r'\b(?:price|cost|amount|fee)\b'
 TOTAL_HINT = r'\b(?:total|due|sum|subtotal|grand|line)\b'
@@ -520,7 +497,6 @@ class Listing:
 
 
 class Shelf:
-    """What the store has shown: listings, paging values and the cart."""
 
     def __init__(self):
         self.listings: dict[str, Listing] = {}
@@ -540,7 +516,6 @@ class Shelf:
         return None
 
     def records(self, observation: Any, depth: int = 0) -> list[tuple[dict[str, Any], bool]]:
-        """Listing-like dictionaries in an observation, with whether each sits in a list."""
         found: list[tuple[dict[str, Any], bool]] = []
         if depth > 4:
             return found
@@ -560,7 +535,7 @@ class Shelf:
         seen = []
         for record, listed in self.records(observation):
             if any(has_hint(k, UNITS_HINT) for k in record) and not any(has_hint(k, NAME_HINT + '|' + LABEL_HINT) for k in record if not has_hint(k, ID_HINT)):
-                continue  # a cart line, not a listing
+                continue
             ident = self.ident_of(record)
             if not ident:
                 continue
@@ -577,7 +552,6 @@ class Shelf:
         return seen
 
     def read_cart(self, observation: Any, step: int) -> bool:
-        """Cart lines from a cart-shaped result; returns whether the result described the cart."""
         if not isinstance(observation, dict):
             return False
         for key, value in observation.items():
@@ -599,7 +573,6 @@ class Shelf:
         return False
 
     def note_page(self, tool: str, args: dict[str, Any], observation: Any, page_param: str | None) -> tuple[str, Any, int | None, int]:
-        """Paging facts of a search result: (message, next value, reported total, rows seen for this query)."""
         if not isinstance(observation, dict):
             return '', None, None, 0
         rows = next((v for v in observation.values() if isinstance(v, list) and v and all(isinstance(x, dict) for x in v)), [])
@@ -633,7 +606,6 @@ class Shelf:
         return [(q, b['short']) for q, b in self.pages.items() if b.get('short')]
 
 
-# ---------------------------------------------------------------- the brief
 MONEY_TERM = re.compile(r'(?P<cur>[$€£])\s*(?P<lead>\d[\d,]*(?:\.\d+)?)|(?P<num>\d[\d,]*(?:\.\d+)?)\s*(?P<unit>(?:us\s+)?cents?|dollars?|usd|euros?|eur|pounds?|gbp)\b', re.I)
 SPEND_WORDS = re.compile(r'\b(?:budget|spend|spending|pay|afford|cap|limit|ceiling|at most|up to|no more than|maximum|max|over|under|below|less than|within|total)\b', re.I)
 STRICT_WORDS = re.compile(r'\b(?:under|below|less than|strictly)\b', re.I)
@@ -701,7 +673,6 @@ class Item:
 
 
 class Brief:
-    """The request as the agent works with it: items, needs, budget, pick rule, limits and duties."""
 
     def __init__(self, request: str):
         self.request = request
@@ -760,7 +731,6 @@ class Brief:
         return [s.strip() for s in re.split(r'(?<=[.!?;])\s+|\n+', self.request) if s.strip()]
 
     def read_literal_terms(self):
-        """The request's own money and message terms, checked against what the plan read."""
         amounts = []
         for sentence in self.sentences():
             if not SPEND_WORDS.search(sentence):
@@ -816,13 +786,11 @@ class Brief:
         return '\n'.join('- ' + line for line in lines)
 
 
-# ---------------------------------------------------------------- the interviewer
 UNCLEAR_CUE = re.compile(r"\b(?:again|repeat|simpler|simply|shorter|plainer|plain words|understand|follow(?:ing)?|confus\w*|lost|meaning|catch|another way|what was that|pardon)\b", re.I)
 PACING_CUE = re.compile(r"\b(?:one at a time|one by one|one (?:question|thing|query) (?:at a time|per|each)|in turns?|separately|the first (?:one|question|thing|bit|part)|first (?:one|question|thing) only|too many|fewer questions)\b", re.I)
 
 
 class Interviewer:
-    """Questions to the shopper: few properties per message, one when the shopper struggles, plain words after confusion."""
 
     def __init__(self, episode: 'Episode'):
         self.episode = episode
@@ -840,7 +808,6 @@ class Interviewer:
         return sum(1 for d in self.episode.brief.duties if d['when'] in ('order', 'end') and d['kind'] in ('approval', 'tell', 'ask'))
 
     def early_duties(self) -> str:
-        """Questions the request wants asked before choosing (or before any search), sent before any store action."""
         episode = self.episode
         lines = []
         for duty in episode.brief.duties:
@@ -859,7 +826,6 @@ class Interviewer:
         return "Tally asked the shopper first, as the request requires:\n" + '\n'.join(lines)
 
     def open_properties(self, index: int, item: Item) -> list[str]:
-        """Properties the item's listings carry that the request leaves open, most varied first."""
         settled_names = [n.split(':', 1)[0] for n in item.live_needs()] + list(item.open_props)
         values: dict[str, set[str]] = {}
         names: dict[str, str] = {}
@@ -885,7 +851,6 @@ class Interviewer:
         return f"For the {item.name}, do you need a particular {', '.join(props[:-1])} or {props[-1]}? Tell me only the ones that matter."
 
     def run(self) -> str:
-        """Ask before the first commitment; returns a summary for the planner."""
         self.done = True
         episode = self.episode
         if not episode.kit.roles.get('ask') or not episode.kit.text_params(episode.kit.roles.get('ask')):
@@ -961,7 +926,6 @@ class Interviewer:
         return episode.gateway.ask_json(prompt, [FAST_MODEL, BACKUP_MODEL], 900) or {}
 
     def apply(self, heard: dict[str, Any], index: int, changes: bool = False) -> bool:
-        """Adds what a reply established. Only a reply to a proposal (changes=True) may change the request."""
         brief = self.episode.brief
         gained = False
         for entry in as_list(heard.get('needs')):
@@ -986,9 +950,7 @@ class Interviewer:
         return gained
 
 
-# ---------------------------------------------------------------- checkout
 class Checkout:
-    """What happens between the planner's checkout call and the store: backstop, review and order-time duties."""
 
     def __init__(self, episode: 'Episode'):
         self.episode = episode
@@ -1090,7 +1052,6 @@ class Checkout:
         return None
 
     def hold(self) -> str:
-        """A reason to hold the planner's checkout back, or '' to go ahead."""
         episode = self.episode
         if not self.direct_buy() and episode.gateway.step > episode.shelf.cart_step and episode.gateway.steps_left() > FINISH_RESERVE + 1:
             episode.refresh_cart()
@@ -1126,7 +1087,6 @@ class Checkout:
         return ''
 
     def duties(self, when: str) -> str:
-        """Order-time or end-time duties that need a message: approval and telling the shopper."""
         episode = self.episode
         pending = [d for d in episode.brief.duties if d['when'] == when and d['kind'] in ('approval', 'tell', 'ask') and d['what'] not in self.duties_done]
         interviewer = episode.interviewer
@@ -1158,7 +1118,6 @@ class Checkout:
         return ''
 
 
-# ---------------------------------------------------------------- the episode
 class Episode:
     def __init__(self, problem_data: dict[str, Any]):
         environment = (problem_data or {}).get('environment') or {}
@@ -1182,7 +1141,6 @@ class Episode:
     def trace(self, kind: str, **detail: Any):
         self.events.append({'kind': kind, 'step': self.gateway.step, **detail})
 
-    # -- reading the request
     def plan(self):
         prompt = PLAN_PROMPT + '\nTOOLS:\n' + self.kit.catalogue() + '\n\nREQUEST:\n' + self.brief.request
         if self.view.get('opening') is not None:
@@ -1198,7 +1156,6 @@ class Episode:
         self.trace('plan', roles=dict(self.kit.roles), items=len(self.brief.items), literal=dict(self.brief.literal),
                    charging=sorted(self.kit.charging))
 
-    # -- environment steps with bookkeeping
     def step(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
         if name in self.kit.charging and name != self.kit.roles.get('buy'):
             self.trace('blocked_charging_tool', tool=name)
@@ -1236,7 +1193,6 @@ class Episode:
             return True
         return not any(label & (key_words(i.category) | key_words(i.name)) for i in items if i is not items[index - 1])
 
-    # -- what the planner sees
     def status(self) -> str:
         brief, gateway = self.brief, self.gateway
         parts = [f'[Tally] step {gateway.step} of {gateway.max_steps} used, {gateway.steps_left()} left.']
@@ -1264,7 +1220,6 @@ class Episode:
                         lines.append(f'[evidence] {ident} | {need} | ' + '; '.join(f'{k} = {clip(str(facts[k]), 60)}' for k in keys[:2]))
         return '\n'.join(lines[:12])
 
-    # -- the planner's calls
     def dispatch(self, call: dict[str, Any], batch: int) -> str:
         fn = call.get('function') or {}
         name = str(fn.get('name') or '')
@@ -1387,7 +1342,6 @@ class Episode:
             args = {**args, text_param: wording}
         return args
 
-    # -- the loop
     def opening(self, asked: str = '') -> str:
         intro = "SHOPPER'S REQUEST:\n" + self.brief.request
         if self.view.get('opening') is not None:
@@ -1446,7 +1400,6 @@ class Episode:
         return self.result()
 
     def finish(self):
-        """The guaranteed final act: check out a sound cart, else end without buying."""
         kit, gateway = self.kit, self.gateway
         if gateway.finished or gateway.steps_left() <= 0:
             return
@@ -1481,7 +1434,7 @@ def agent_main(problem_data: dict[str, Any]) -> list[dict[str, Any]]:
     try:
         episode = Episode(problem_data)
         return episode.run()
-    except Exception as error:  # the episode must still end with a final act
+    except Exception as error:
         if episode is not None:
             try:
                 episode.trace('error', error=f'{type(error).__name__}: {error}'[:300])

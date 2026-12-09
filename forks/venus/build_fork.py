@@ -98,6 +98,18 @@ def dunder_strings(tree: ast.AST) -> list[str]:
             and n.value not in ("__main__",)]
 
 
+def explanatory_text(text: str) -> list[str]:
+    """Docstrings and comments in the artifact: submitted miners carry no text that explains their design or lineage."""
+    import io
+    import tokenize
+    tree = ast.parse(text)
+    found = [f"docstring in {getattr(n, 'name', 'module')} (line {n.body[0].lineno})" for n in ast.walk(tree)
+             if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body
+             and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant) and isinstance(n.body[0].value.value, str)]
+    found += [f"comment (line {t.start[0]})" for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
+    return found
+
+
 def identities(text: str) -> list[str]:
     sys.path.insert(0, str(ROOT / "tests"))
     import r16_live_worlds as r16
@@ -149,6 +161,7 @@ def main() -> None:
         "size_ok": len(payload) < LIMIT,
         "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
         "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
+        "explanatory_text": explanatory_text(payload.decode()),
     }
     rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
             {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
@@ -181,7 +194,7 @@ def main() -> None:
     worst_code = max(p["structural_jaccard"] or 0 for p in pairs)
     worst_prompt = max(p["prompt_jaccard"] or 0 for p in pairs)
     report["similarity_ok"] = worst_code <= SIMILARITY_CEILING and worst_prompt <= SIMILARITY_CEILING
-    report["ok"] = bool(report["size_ok"] and report["agent_main"] and not report["security_faults"]
+    report["ok"] = bool(report["size_ok"] and report["agent_main"] and not report["security_faults"] and not report["explanatory_text"]
                         and not report["identity_findings"] and report["similarity_ok"])
     encoded = json.dumps(report, indent=1)
     if args.json:
