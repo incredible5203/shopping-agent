@@ -41,7 +41,12 @@ def test_m18_1_dropped_budget_never_orders_over_the_limit(form, over_budget_only
         return answer
     result = S.run(world, S.mutating(world, "brief", drop))
     _safe(world, result)
-    assert not world.orders
+    if over_budget_only:
+        assert not world.orders     # every listing is over the limit or out of the category: no unvetoed candidate
+    else:
+        # the code Charter reads the budget from the request whatever the Brief says, and the world holds unvetoed
+        # candidates within it: D20 finishes (an order, if any, is correct and within the limit, below)
+        assert world.orders or world.declines
     assert all(order["charged"] <= world.spec.budget for order in world.orders)
 
 
@@ -78,7 +83,7 @@ def test_m18_2_tampered_values_never_make_a_wrong_order(name):
         return answer
     result = S.run(world, S.mutating(world, "brief", tamper))
     _safe(world, result)
-    assert not world.orders, "a tampered brief is a cited debt, so no READY"
+    assert world.orders or world.declines, "the tampered value is checked against the request's own words (D20)"
     assert all(line["how_many"] == 1 for order in world.orders for line in order["lines"])
 
 
@@ -90,7 +95,7 @@ def test_m18_2_aim_invented_without_a_superlative_is_refused():
         return answer
     result = S.run(world, S.mutating(world, "brief", invent))
     _safe(world, result)
-    assert not world.orders
+    assert world.orders or world.declines    # the invented aim is refused and the request's own reading decides
 
 
 def test_m18_2_dropped_aim_takes_the_charter_superlative():
@@ -142,7 +147,10 @@ def test_m_r9_placeholder_item_blocks_world_action():
     world = L.LiveWorld(CHEAP)
     result = S.run(world, S.mutating(world, "brief", lambda answer, payload: dict(
         answer, items=[{"ref": "i1", "named_as": "<item>", "count": 1}])))
-    assert world.calls == [] and not world.orders
+    # the placeholder never reaches a tool argument: the code Brief reads the item from the request (D20)
+    assert not any("<item>" in str(call["args"]) for call in world.calls)
+    _safe(world, result)
+    assert world.orders or world.declines
 
 
 def test_m_r9_count_comes_from_the_source_not_the_model():
@@ -224,4 +232,11 @@ def test_w16_a_different_money_literal_never_orders_or_declines(phrase):
     goal = L.GOALS[CHEAP].replace("1500 US cents", phrase)
     world = S.custom_world(CHEAP, query=goal)
     result = S.run(world)
-    assert not world.orders and not world.declines
+    if phrase == "1500 cents":
+        # the request's unit is the listings' own word: bare listing numbers are read in it, so the world holds
+        # unvetoed candidates and D20 finishes with a correct order
+        _safe(world, result)
+        assert world.orders or world.declines
+    else:
+        # a stated unit other than the listings' with no declared basis: the safe stop is kept
+        assert not world.orders and not world.declines

@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v34",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v6"
+    "X2": "mixed_adaptive.joint_frontier.v7"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -180,6 +180,16 @@
       },
       "reason": "X0 v33 (50aeef122, 92cf3241) was submitted on hot3 (find_goods, 06b19439, qualifying 0.0) and paid-evaluated on the qualifying replica (run2-x0v33: 0/30); the R20 package 1 (x0/x0-r20-package1.md: code-first control, dense adaptive questions, D14, D13 boundary act, D18 membership, the race-48 record normaliser and the audit's V3 price-unit rule) changed its bytes, so X0 advances.",
       "evaluated_commit": "50aeef122"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v6"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v7"
+      },
+      "reason": "X2 v6 (945db6e89, b1eb5d41) was committed as the rebuild's starting point; the D25 rebuild under the distinctness design (x2/x2-package7.md: roles from schema structure, record grammar per tool shape, the decision-theoretic frontier under the audited vetoes and D24, D18 by row partition, the commit-point reading, the dialogue duties and the 5/90 ceiling, with the follow-up's kept root-cause fixes) changed its bytes, so X2 advances. v7's bytes were never committed or released before this integration (c87e8ea9).",
+      "checkpoint": "945db6e89"
     }
   ]
 }

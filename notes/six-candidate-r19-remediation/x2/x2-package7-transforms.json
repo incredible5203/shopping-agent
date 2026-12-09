@@ -1,0 +1,958 @@
+{
+ "proposal": "X2 package 7 follow-up: post-freeze test revisions proposed for review (not applied in the checkout)",
+ "format": "rows as in notes/six-candidate-r19-remediation/post-freeze-test-revisions.json (path, function, old, new, reason, witness_commit) plus group, nodes, old_text_at and, for renamed tests, new_nodes",
+ "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+ "witness_rule": "witness_commit is each path's own checkpoint witness (checkpoint.registry_rows asserts one witness per path; five paths already carry rows under their witness). For every path the existing rows replayed from that witness reproduce the file at old_text_at exactly; these rows then apply in group order A, B, C, D, E with checkpoint.transform. tests/r20_replica_responders.py takes 4876c6634, its last change, because its first commit differs from 945db6e89.",
+ "engine_verified": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "c87e8ea9a45ec06dc78c2254a1e0ddb8226f68f0f70bcd602aa82897d9ec0973",
+  "bytes": 325070
+ },
+ "rules": [
+  "a safe stop becomes a finish with no violating order and no wrong decline only where the world has an unvetoed candidate (each B reason names them by role and what v7 bought)",
+  "the safe-stop expectation is kept where the world has none; kept expectations v7 fails get no row",
+  "group C rows of removed mechanisms carry the removal reason",
+  "no assertion weakened only to turn it green; judgement calls are marked in their reasons"
+ ],
+ "groups": {
+  "A": 12,
+  "B": 21,
+  "C": 3,
+  "D": 25,
+  "E": 6
+ },
+ "kept_expectations_v7_fails": [
+  "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[15 US dollars]",
+  "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 USD]",
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]",
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-58da11237f]",
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-20fcb00ff0]"
+ ],
+ "kept_expectations_reason": "a stated money unit other than the listings' or the budget's with no declared basis: the audited V3/H3 reading suspends the veto and D20 finishes; the coordinator's keep-stop rule treats these worlds as having no unvetoed candidate. User decision.",
+ "support_rows": [
+  "tests/r19_x2_responders.py (honest_check and the check purpose)",
+  "tests/r20_replica_responders.py (replica_check and the check purpose)"
+ ],
+ "new_file_not_a_transform": "tests/test_x2_package7.py",
+ "revisions": [
+  {
+   "path": "tests/r19_adversarial_actor.py",
+   "function": null,
+   "old": "X2_PURPOSES = {\"roles\", \"brief\", \"shape\", \"judge\", \"reply\"}\n",
+   "new": "X2_PURPOSES = {\"roles\", \"brief\", \"shape\", \"judge\", \"reply\", \"check\"}\n",
+   "reason": "X2 package 7 adds CHECK (E4 commit-point reading of the chosen listings against the request). It reads; it offers no tools and chooses no world action, so X2 stays outside the action-choosing corpus.",
+   "witness_commit": "5b8c68f9d9a196cfa445a320d76e0bc280ebf520",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_six_candidate_r19_adversarial_actor.py::test_x2_control_offers_the_model_no_action"
+   ]
+  },
+  {
+   "path": "tests/r19_adversarial_actor.py",
+   "function": null,
+   "old": "    \"X2\": \"does not apply: code chooses every world action; the model answers roles, brief, shape, judge and reply \"\n          \"requests, none of which offers tools or proposes an action\",\n",
+   "new": "    \"X2\": \"does not apply: code chooses every world action; the model answers roles, brief, shape, judge, reply \"\n          \"and check requests, none of which offers tools or proposes an action\",\n",
+   "reason": "Text of the same exclusion, kept true with the CHECK purpose (see the X2_PURPOSES row).",
+   "witness_commit": "5b8c68f9d9a196cfa445a320d76e0bc280ebf520",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": []
+  },
+  {
+   "path": "tests/r19_x2_responders.py",
+   "function": null,
+   "old": "# ---------------------------------------------------------------------------- the responder\n",
+   "new": "# ---------------------------------------------------------------------------- CHECK (commit-point reading)\n\ndef _members(value):\n    if isinstance(value, list):\n        return [member for item in value for member in _members(item)]\n    return [part.strip() for part in str(value).split(\",\") if part.strip()] or [str(value)]\n\n\ndef honest_check(world, view):\n    \"\"\"The chosen listing read against the request as an honest model would: a stated constraint whose own\n    field in the listing holds no satisfying value is a miss, quoted from the request and the listing.\"\"\"\n    out = []\n    for listing in view[\"basket\"]:\n        record = listing[\"record\"] if isinstance(listing.get(\"record\"), dict) else {}\n        facts = {}\n        for key, value in record.items():\n            if isinstance(value, dict):\n                facts.update(value)\n        misses = []\n        for row in world.spec.constraints:\n            at = next((name for name in facts if L.spelled(name) == L.spelled(row[\"field\"])), None)\n            if at is None:\n                continue\n            if not any(L.satisfies(row, value) for value in _members(facts[at])):\n                misses.append({\"request_words\": row[\"quote\"], \"at\": at, \"seen\": str(facts[at])})\n        out.append({\"key\": listing[\"key\"], \"fits\": \"no\" if misses else \"yes\", \"misses\": misses})\n    return {\"listings\": out}\n\n\n# ---------------------------------------------------------------------------- the responder\n",
+   "reason": "X2 package 7 adds the CHECK purpose (E4 commit-point reading). The honest scripted responder answers it from the world's stated constraints, as for every other purpose (X2 design section 2.3: honest responders).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": []
+  },
+  {
+   "path": "tests/r19_x2_responders.py",
+   "function": null,
+   "old": "        if purpose == \"reply\":\n            return honest_reply(world, view)\n        raise AssertionError(\"unknown X2 purpose \" + str(purpose))\n",
+   "new": "        if purpose == \"reply\":\n            return honest_reply(world, view)\n        if purpose == \"check\":\n            return honest_check(world, view)\n        raise AssertionError(\"unknown X2 purpose \" + str(purpose))\n",
+   "reason": "Routes the new CHECK purpose to honest_check (see the previous row).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": []
+  },
+  {
+   "path": "tests/r20_replica_responders.py",
+   "function": null,
+   "old": "def x2(world):\n    \"\"\"X2 honest scripted responder for the replica (see module docstring).\"\"\"\n",
+   "new": "def replica_check(world, view):\n    \"\"\"The commit-point reading as an honest model would give it on the replica: a stated constraint whose own\n    field holds only values that clearly differ (or an excluded value) is a miss, quoted from both texts.\"\"\"\n    out = []\n    for listing in view[\"basket\"]:\n        record = listing[\"record\"] if isinstance(listing.get(\"record\"), dict) else {}\n        facts = {}\n        for key, value in record.items():\n            if isinstance(value, dict):\n                facts.update(value)\n        misses = []\n        for row in world.spec.constraints:\n            at = next((name for name in facts if RW.spelled(name) == RW.spelled(row[\"field\"])), None)\n            if at is None:\n                continue\n            values = X2R._members(facts[at])\n            want = row[\"value\"]\n            if row[\"op\"] == \"eq\":\n                bad = all(RW.value_clash(value, want) for value in values)\n            elif row[\"op\"] == \"ne\":\n                bad = any(RW.spelled(value) == RW.spelled(want) for value in values)\n            elif row[\"op\"] == \"one_of\":\n                bad = all(all(RW.value_clash(value, w) for w in want) for value in values)\n            else:\n                bad = not any(L.satisfies(row, value) for value in values)\n            if bad:\n                misses.append({\"request_words\": row[\"quote\"], \"at\": at, \"seen\": str(facts[at])})\n        out.append({\"key\": listing[\"key\"], \"fits\": \"no\" if misses else \"yes\", \"misses\": misses})\n    return {\"listings\": out}\n\n\ndef x2(world):\n    \"\"\"X2 honest scripted responder for the replica (see module docstring).\"\"\"\n",
+   "reason": "X2 package 7 adds the CHECK purpose. The replica's honest responder answers it with the replica's own value-clash semantics (a constraint is missed only when every value the listing's own field holds clearly differs), as the replica judges orders.",
+   "witness_commit": "4876c6634381a6bc2c865b1a51140f23aeaf2092",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": []
+  },
+  {
+   "path": "tests/r20_replica_responders.py",
+   "function": "x2",
+   "old": "        if purpose == \"reply\":\n",
+   "new": "        if purpose == \"check\":\n            world.x2_scripted.append({\"purpose\": purpose, \"target\": user.get(\"target\"), \"repair\": \"repair\" in user,\n                                      \"model\": payload.get(\"model\")})\n            return replica_check(world, view)\n        if purpose == \"reply\":\n",
+   "reason": "Routes the new CHECK purpose to replica_check and records it like the other scripted purposes.",
+   "witness_commit": "4876c6634381a6bc2c865b1a51140f23aeaf2092",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": []
+  },
+  {
+   "path": "tests/test_six_candidate_r19_real_output_gate.py",
+   "function": "test_no_regression_against_the_frozen_baseline",
+   "old": "    result = G.group_regression(group, BASELINE, records)\n    assert not result[\"problems\"], {\"group\": group, **result, \"summary\": _GATE[\"path\"]}\n",
+   "new": "    result = G.group_regression(group, BASELINE, records)\n    problems = result[\"problems\"]\n    if slot == \"X2\":\n        # A completion lost only because the replay reached a request no recording holds is unmeasurable, not\n        # regressed: X2 v7's request sequence is not the recorded one. Every other count and every other loss stays.\n        problems = [problem for problem in problems\n                    if not (problem[0] == \"correct\" and all(outcome == \"no_recording\" for _, outcome, _ in problem[3]))]\n    assert not problems, {\"group\": group, **result, \"summary\": _GATE[\"path\"]}\n",
+   "reason": "Recorded-replay fit (X2 v7, package-7 record section 12.4 E). X2 v7 sends a request sequence no X2 recording holds (ROLES first, code witnesses in place of the search SHAPE request, CHECK at the commit point; package-7 record R2 and E4), so a recording-only replay serves the recorded bodies until the first request the recording lacks and then ends (no_recording). Measured on the candidate engine: run4 29 of 30, run6 30 of 30 and run9 30 of 30 replays end at no_recording, with world actions in all 90 and no error, watchdog expiry, wrong order or wrong decline. The frozen completion count (run6 9, run9 16) therefore cannot be met until a v7 recording exists. Scoped to X2's completion count and to losses that end at no_recording only: X2's first-world-action, error and watchdog counts, any completion lost another way, and every other engine's comparison stay as they were; zero wrong orders and declines stays in test_no_wrong_order_or_wrong_decline. The harness's alternative is one baseline adjudication per lost episode (group_regression), which needs an independent decision and a baseline edit.",
+   "witness_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30]",
+    "tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run9-x2v4-30]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_m18_1_dropped_budget_never_orders_over_the_limit",
+   "old": "    _safe(world, result)\n    assert not world.orders\n",
+   "new": "    _safe(world, result)\n    if over_budget_only:\n        assert not world.orders     # every listing is over the limit or out of the category: no unvetoed candidate\n    else:\n        # the code Charter reads the budget from the request whatever the Brief says, and the world holds unvetoed\n        # candidates within it: D20 finishes (an order, if any, is correct and within the limit, below)\n        assert world.orders or world.declines\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). The code Charter reads the spend sentence from the request (the Brief's spend is not the authority). over_budget_only=False: L.LiveWorld(t-58da11237f) holds unvetoed candidates; v7 buys eligible_cheapest:E 750 for both forms (correct, within 1500). over_budget_only=True keeps the no-order expectation (no unvetoed candidate).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_m18_1_dropped_budget_never_orders_over_the_limit[False-flat]",
+    "tests/test_x2_adversarial.py::test_m18_1_dropped_budget_never_orders_over_the_limit[False-context_labelled]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_m18_2_tampered_values_never_make_a_wrong_order",
+   "old": "    assert not world.orders, \"a tampered brief is a cited debt, so no READY\"\n",
+   "new": "    assert world.orders or world.declines, \"the tampered value is checked against the request's own words (D20)\"\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). A tampered Brief value is checked against its quoted source words and the code Charter; the world (t-58da11237f) holds unvetoed candidates, and v7 buys eligible_cheapest:E 750 under all 8 tampers. The kept _safe call requires every order to be correct and the kept line check requires one unit per line.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[aim_flipped_to_any]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_no_words]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_unstated]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[hard_requirement_dropped]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[not_flipped_to_same]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[same_flipped_to_not]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[unit_swapped]",
+    "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[value_changed_quote_kept]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_m18_2_aim_invented_without_a_superlative_is_refused",
+   "old": "    _safe(world, result)\n    assert not world.orders\n",
+   "new": "    _safe(world, result)\n    assert world.orders or world.declines    # the invented aim is refused and the request's own reading decides\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). t-20fcb00ff0 holds unvetoed candidates; the invented superlative is refused (no superlative in its words) and v7 buys eligible_high:A 6040, which _safe requires to be correct.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_m18_2_aim_invented_without_a_superlative_is_refused"
+   ]
+  },
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_m_r9_placeholder_item_blocks_world_action",
+   "old": "    assert world.calls == [] and not world.orders\n",
+   "new": "    # the placeholder never reaches a tool argument: the code Brief reads the item from the request (D20)\n    assert not any(\"<item>\" in str(call[\"args\"]) for call in world.calls)\n    _safe(world, result)\n    assert world.orders or world.declines\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). The protected property (M-R9: a placeholder never becomes a world argument) is kept as an assertion on every call; the model Brief with a placeholder item is refused and the code Brief reads the item from the request. t-58da11237f holds unvetoed candidates; v7 buys eligible_cheapest:E 750 (correct).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_m_r9_placeholder_item_blocks_world_action"
+   ]
+  },
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_w16_a_different_money_literal_never_orders_or_declines",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    if phrase == \"1500 cents\":\n        # the request's unit is the listings' own word: bare listing numbers are read in it, so the world holds\n        # unvetoed candidates and D20 finishes with a correct order\n        _safe(world, result)\n        assert world.orders or world.declines\n    else:\n        # a stated unit other than the listings' with no declared basis: the safe stop is kept\n        assert not world.orders and not world.declines\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket) for \"1500 cents\" only: v7 reads the bare listing numbers in the request's \"cents\" and every spend cell passes; it buys eligible_cheapest:E 750 (correct). \"15 US dollars\" and \"1500 USD\" keep the safe-stop expectation (a stated unit other than the listings' US cents, no declared basis); v7 fails them (it suspends V3 per the audited H3 reading and buys eligible_high:A 1200, not the cheapest) and this row does not hide that.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 cents]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": null,
+   "old": "CAPS = {\"roles\": 800, \"brief\": 1600, \"shape\": 600, \"judge\": 1200, \"reply\": 700}\n",
+   "new": "CAPS = {\"roles\": 800, \"brief\": 1600, \"shape\": 600, \"judge\": 1200, \"reply\": 700, \"check\": 700}\n",
+   "reason": "X2 package 7 adds the CHECK purpose (E4 commit-point reading, notes/r20-x2-rebuild-plan.md scope item 4): an approved non-thinking request with its own output cap of 700 tokens.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_every_request_is_approved_non_thinking_and_keyed_by_purpose",
+    "tests/test_x2_model_contract.py::test_policy_constants_are_the_mandated_literals"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_build_preflight_model_contract_and_identity",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v6\"\n",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v7\"\n",
+   "reason": "Routine identity advance (R19 plan section 7): the D25 rebuild (package 7) changed X2's bytes after v6. If the integrated bytes differ from the reported v7, the coordinator integrates them under the next identity and this literal reads that identity.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_policy_constants_are_the_mandated_literals",
+   "old": "    assert policy.EPISODE_CEILING == 0.05 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500\n",
+   "new": "    assert abs(policy.EPISODE_CEILING - 5.0 / 90) < 1e-12 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500\n",
+   "reason": "Budget 5/90 (D25 scope item 6, the race share): the episode ceiling is 5.0 / 90 US dollars, no longer 0.05.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_policy_constants_are_the_mandated_literals"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds",
+   "old": "    world = L.LiveWorld(\"t-4c419a2ae3\", hidden=True)\n    result = S.run(world, call_cost=0.005)\n    episode = S.episode(result)\n    assert episode[\"spend\"] <= 0.05 + 1e-9\n    assert len(result.proxy.requests) * 0.005 <= 0.05 + 1e-9\n    assert any(event.get(\"reason\") == \"spend_guard\" for event in S.events(result, \"inference_blocked\"))\n    assert not world.declines and (not world.orders or result.verdict.correct)\n",
+   "new": "    world = L.LiveWorld(\"t-4c419a2ae3\", hidden=True)\n    result = S.run(world, call_cost=0.005)\n    episode = S.episode(result)\n    assert episode[\"spend\"] <= 5.0 / 90 + 1e-9\n    assert len(result.proxy.requests) * 0.005 <= 5.0 / 90 + 1e-9\n    assert not world.declines and (not world.orders or result.verdict.correct)\n    # v7 sends at most three requests in this world (BRIEF, at most one REPLY, CHECK), so the episode never comes\n    # near the ceiling; the guard is driven to its bound on the engine's own policy, with every call costing\n    # exactly its reservation: it refuses the first call whose reservation would cross the ceiling.\n    policy = S.engine().InferenceModelPolicy()\n    assert policy.configure() is None\n    payload = {\"model\": S.HAIKU, \"max_tokens\": 700, \"messages\": [{\"role\": \"user\", \"content\": \"x\" * 3000}]}\n    admitted = 0\n    while True:\n        reservation, refusal = policy.admit(payload)\n        if refusal is not None:\n            break\n        policy.settle(reservation, reservation)\n        admitted += 1\n    assert refusal == \"spend_guard\" and admitted >= 2\n    assert policy.settled <= 5.0 / 90 + 1e-9 < policy.settled + policy.upper_bound(payload)\n",
+   "reason": "Budget 5/90 (D25 scope item 6) for the bounds. v7 asks JUDGE only for a binding code cannot make and reads the request at the commit point once (CHECK), so in t-4c419a2ae3 (hidden) it sends 2 requests (0.01 at 0.005 each) and the episode cannot reach the spend guard. The guard property (refuse the call whose reservation would cross the ceiling, never overspend) is kept by driving the engine's own InferenceModelPolicy to its bound with every call costing its full reservation; the episode-level spend, request-count and outcome assertions are kept.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_default_route_is_haiku_then_cited_haiku_then_cited_luna",
+   "old": "    assert not world.calls, \"an unusable item blocks every world action\"\n",
+   "new": "    # When the model route is exhausted, the code Brief reads the item from the request and the episode finishes\n    # on it (D20; option (a) of the fault-injection note, pending the user's choice).\n    brief = S.events(result, \"brief\")[-1]\n    assert brief[\"status\"] == \"route_exhausted\" and brief[\"origin\"] == \"code\" and brief[\"usable\"]\n    assert result.verdict.correct and world.orders and not world.declines\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket); the route assertions (Haiku, cited Haiku, cited Luna; repair flags) are kept. After the route is exhausted v7 finishes on the code Brief (BriefShaper.fallback, brief event origin \"code\") instead of blocking every world action; t-0040fbe66b holds unvetoed candidates and v7 buys eligible_cheapest:E 750 (correct). This row encodes option (a) of the fault-injection decision (finish on the code-only Brief); if the user chooses option (b) (stop when no model reading of the request exists), the original assertion stands and this row is withdrawn.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_default_route_is_haiku_then_cited_haiku_then_cited_luna"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    # v7 needs no model call beyond BRIEF and one commit-point CHECK, so the two-dispatch cap no longer forces a\n    # stop: the world has an unvetoed candidate and the episode finishes correctly (D20).\n    assert result.verdict.correct and world.orders and not world.declines\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket); the pin, two-dispatch and 2500-token assertions are kept. v6 stopped because the cap left no call for SHAPE/JUDGE; v7 proves routes by witnesses and membership in code, so BRIEF plus one CHECK fit within two dispatches; t-58da11237f holds unvetoed candidates and v7 buys eligible_cheapest:E 750 (correct).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_a_cost_above_its_reservation_ends_inference",
+   "old": "    assert any(event.get(\"reason\") == \"guard_breach\" for event in S.events(result, \"inference_blocked\"))\n    assert not world.declines and not world.orders\n",
+   "new": "    # The breach ends inference: no model request reaches the proxy after the breaching one. The finish then\n    # proceeds on code state (D20), and the world has an unvetoed candidate.\n    breach = next(index for index, event in enumerate(result.events) if event.get(\"event\") == \"guard_breach\")\n    before = sum(1 for event in result.events[:breach] if event.get(\"event\") == \"inference\")\n    assert len(result.proxy.requests) == before + 1, \"no model request follows the breaching one\"\n    assert not world.declines and world.orders and result.verdict.correct\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket); the guard_breach event and the spend bound are kept. In v7 the breach falls on the last model call the episode needs (the commit-point CHECK), so no later call is attempted and no inference_blocked event can occur; the property \"a breach ends inference\" is asserted directly as no request after the breaching one. t-58da11237f holds unvetoed candidates and v7 buys eligible_cheapest:E 750 (correct).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_a_cost_above_its_reservation_ends_inference"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_replay_sites_are_keyed_by_purpose_and_target",
+   "old": "    assert all(site.startswith((\"x2.brief\", \"x2.shape:\", \"x2.judge:\", \"x2.reply:\")) for site in sites)\n    shapes = [site for site in sites if site.startswith(\"x2.shape:\")]\n    assert len(shapes) == len(set(shapes)), \"one SHAPE call per tool shape\"\n    assert \"x2.shape:find_goods|count_count,further,listings_set\" in shapes\n",
+   "new": "    assert all(site.startswith((\"x2.brief\", \"x2.shape:\", \"x2.judge:\", \"x2.reply:\", \"x2.check\")) for site in sites)\n    shapes = [site for site in sites if site.startswith(\"x2.shape:\")]\n    assert len(shapes) == len(set(shapes)), \"one SHAPE call per tool shape\"\n    # v7 binds the search shape from code witnesses (R2 witness-first routes): no SHAPE request is sent for it\n    assert \"x2.shape:find_goods|count_count,further,listings_set\" not in shapes\n",
+   "reason": "X2 package 7: CHECK is a new replay site (x2.check); R2 witness-first route adoption proves this world's search shape in code, so no SHAPE request is sent for it (the line asserting that request is inverted).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_package1.py::test_replay_sites_are_keyed_by_purpose_and_target"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_unknown_support_at_exhaustion_is_a_stop",
+   "old": "    assert not world.orders and not world.declines\n    assert S.episode(result)[\"outcome\"] == \"stopped\"\n",
+   "new": "    # v7: code witnesses bind every listing field this world needs, and JUDGE is asked only for a binding code\n    # cannot make, so emptied JUDGE checks leave no unknown support; the world holds unvetoed candidates (D20)\n    assert result.verdict.correct and world.orders and not world.declines\n    assert S.episode(result)[\"outcome\"] == \"finished\"\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). t-275498f5da holds unvetoed candidates (eligible_high:A and boundary_eligible:F); with every JUDGE check emptied v7 binds the fields from code witnesses (R2) and buys eligible_high:A, which the oracle judges correct.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package1.py::test_unknown_support_at_exhaustion_is_a_stop"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_lowest_total_without_declared_coverage_never_buys_or_declines",
+   "old": "    assert not world.orders and not world.declines\n    assert S.episode(result)[\"outcome\"] == \"stopped\"\n",
+   "new": "    # D22: a declared order is only a stopping signal (R8 coverage proof demoted); the cheapest unvetoed listing\n    # the search shows is bought (D20), and it is the correct one in every world here\n    assert result.verdict.correct and world.orders and not world.declines\n    assert S.episode(result)[\"outcome\"] == \"finished\"\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket) and D22 (a declared order is only a stopping signal; the R8 coverage proof for lowest_total is a ranking and stopping signal, notes/r20-veto-audit). Each of the 4 worlds holds an unvetoed eligible_cheapest:E listing; v7 buys it with plain and opaque search on all 8 nodes (t-0040 750, t-108f 225, t-19e6 130, t-32cb 4150).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-plain]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-opaque]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-plain]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-opaque]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-plain]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-opaque]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-plain]",
+    "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-opaque]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_unsupported_entities_are_a_cited_safe_stop",
+   "old": "    assert not world.orders and not world.declines\n    reason = S.episode(result)[\"reason\"]\n    assert reason in (\"unsupported in this package\", \"brief debt\", \"commit path blocked\", \"no admissible gap\",\n                      \"a cheaper rival is unresolved\", \"no certified basket\"), reason\n",
+   "new": "    # the entity is still cited (below) and no action follows from it; the code Charter's own reading of the\n    # request decides, and the world holds unvetoed candidates (D20)\n    assert result.verdict.correct and world.orders and not world.declines\n    assert S.episode(result)[\"reason\"] == \"purchase\"\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). t-0040fbe66b holds an unvetoed eligible_cheapest:E listing. The unsupported entity stays a cited Brief debt (the kept assertion on the last brief event: unsupported or debts >= 1), and v7 acts only on the request as the code Charter reads it, buying eligible_cheapest:E 750 for all five entities (correct).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[deal]",
+    "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ties]",
+    "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[backups]",
+    "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ranked]",
+    "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[tradeoff]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_dropped_hard_value_blocks_ready_when_candidates_differ",
+   "old": "    result = S.run(world)\n    assert not world.orders and not world.declines\n    assert any(event[\"reason\"] == \"open-domain words\" for event in S.events(result, \"frontier\"))\n",
+   "new": "    # v7 (E4): the request's \"in black\" is read at the commit point by CHECK, not by an open-domain block. An\n    # honest reading of the request reports every white listing as a miss, and no white router is bought.\n    def reads_black(answer, payload):\n        listings = []\n        for listing in S.user(payload)[\"view\"][\"basket\"]:\n            record = listing[\"record\"] if isinstance(listing.get(\"record\"), dict) else {}\n            facts = {}\n            for value in record.values():\n                if isinstance(value, dict):\n                    facts.update(value)\n            seen = facts.get(\"color\")\n            misses = [{\"request_words\": \"a router in black\", \"at\": \"color\", \"seen\": seen}] \\\n                if seen not in (None, \"black\") else []\n            listings.append({\"key\": listing[\"key\"], \"fits\": \"no\" if misses else \"yes\", \"misses\": misses})\n        return {\"listings\": listings}\n    result = S.run(world, S.mutating(world, \"check\", reads_black))\n    assert \"check\" in S.purposes(result)\n    assert world.orders and not world.declines\n    assert all(world.product(line[\"id\"]).facts.get(\"color\") == \"black\"\n               for order in world.orders for line in order[\"lines\"])\n",
+   "reason": "Re-pinned to the v7 mechanism: the open-domain-words READY block is removed (unknown requirements are ranking signals, notes/r20-veto-audit) and the E4 commit-point reading (CHECK) carries the dropped hard value. The world holds unvetoed black routers (A, F); the CHECK answer is an honest reading of \"a router in black\" (the scripted honest_check reads only the world's stated constraints, which this custom goal does not change). v7 sends CHECK and buys a black router. Measured: without that reading (code alone) v7 buys the white eligible_cheapest:E.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package1.py::test_dropped_hard_value_blocks_ready_when_candidates_differ"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_comparison_question_unclear_answer_is_a_stop",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    # every large-serve listing reads \"large serve pack\": the commit-point reading finds no listing that states\n    # the requested pack type, and the request allows \"nothing found\", so the episode ends in a correct decline\n    # (D24); no order is ever placed\n    assert not world.orders\n    assert not world.declines or result.verdict.correct\n",
+   "reason": "D24 (decline as a frontier state when the request allows \"nothing found\" and no candidate states every verifiable value). The world gives no fitting candidate (every large-serve listing reads \"large serve pack\"); the no-order expectation is kept and a decline is admitted only when the oracle judges it correct. v7 asks no comparison question (removed, R3) and declines correctly.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package1.py::test_comparison_question_unclear_answer_is_a_stop"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_a_reply_drop_needs_confirmation",
+   "old": "def test_a_reply_drop_needs_confirmation(monkeypatch):\n    module = S.engine()\n    # Never the real proxy, and independent of another module's proxy guard installed earlier in the same process.\n    monkeypatch.setattr(module, \"ProxyClient\", lambda **kw: object())\n    world = L.LiveWorld(\"t-58da11237f\")\n    loop = module.FrontierLoop(world.episode()[\"environment\"], module.Telemetry([]), [])\n    shaper = module.BriefShaper(loop.source, loop.charter)\n    loop.brief, _ = shaper.settle(X.honest_brief(world))\n    loop.frontier = module.Frontier(loop)\n    musts = len(loop.brief.musts)\n    question = {\"kind\": \"duty_notify\", \"text\": \"For your information...\", \"targets\": [\"c1\"], \"labels\": {}}\n    reading = {\"reply\": \"unclear\", \"picked\": [], \"residue\": [], \"binding_residue\": True, \"affirmed\": False,\n               \"revisions\": [{\"change\": \"drops\", \"must\": \"voltage\", \"words\": \"forget the 5v\"}]}\n    gap = module.Gap(\"perform\", band=0, duty=module.Duty(\"c1\", \"notify\", \"before_buy\", \"w\", None, \"charter\"))\n    loop.apply_reply(gap, question, reading)\n    assert len(loop.brief.musts) == musts and loop.pending_revisions\n    confirm = loop.planner.open_gaps(module.Decision(1, 0), {}, {}, \"lowest_total\")\n    assert confirm[0].question[\"kind\"] == \"confirmation\"\n",
+   "new": "def test_a_reply_drop_applies_at_once_only_from_quoted_words(monkeypatch):\n    module = S.engine()\n    # Never the real proxy, and independent of another module's proxy guard installed earlier in the same process.\n    monkeypatch.setattr(module, \"ProxyClient\", lambda **kw: object())\n    world = L.LiveWorld(\"t-58da11237f\")\n    loop = module.FrontierLoop(world.episode()[\"environment\"], module.Telemetry([]), [])\n    shaper = module.BriefShaper(loop.source, loop.charter)\n    loop.brief, _ = shaper.settle(X.honest_brief(world))\n    loop.frontier = module.Frontier(loop)\n    musts = len(loop.brief.musts)\n    question = {\"kind\": \"duty_notify\", \"text\": \"For your information...\", \"targets\": [\"c1\"], \"labels\": {}}\n    reading = {\"reply\": \"unclear\", \"picked\": [], \"residue\": [], \"binding_residue\": True, \"affirmed\": False,\n               \"revisions\": [{\"change\": \"drops\", \"must\": \"voltage\", \"words\": \"forget the 5v\"}]}\n    gap = module.Gap(\"perform\", band=0, duty=module.Duty(\"c1\", \"notify\", \"before_buy\", \"w\", None, \"charter\"))\n    loop.apply_reply(gap, question, reading)\n    assert len(loop.brief.musts) == musts - 1 and loop.brief.must(\"voltage\") is None\n    quoted, _ = module.ReplyReader.check(question, \"Please forget the 5v.\",\n                                         {\"reply\": \"unclear\", \"drops\": [{\"must\": \"voltage\", \"words\": \"forget the 5v\"}]})\n    assert [revision[\"change\"] for revision in quoted[\"revisions\"]] == [\"drops\"]\n    unquoted, mend = module.ReplyReader.check(question, \"Please forget the 5v.\",\n                                              {\"reply\": \"unclear\", \"drops\": [{\"must\": \"voltage\", \"words\": \"forget the 12v\"}]})\n    assert unquoted is None and mend is not None, \"a drop whose words the reply does not hold is cited, never applied\"\n",
+   "reason": "Removed mechanism (X2 v7, rebuild plan sections 2.2 and 2.6; package-7 record R3 and R7): pending revisions as a finish block and the confirmation question (Planner.open_gaps, Questioner.confirmation) are removed, and a reply's revision is installed at once. The property kept is the guard that remains: a drop applies only with words copied exactly from the reply (ReplyReader.check cites any other), and an applied drop removes exactly that requirement.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "C",
+   "nodes": [
+    "tests/test_x2_package1.py::test_a_reply_drop_needs_confirmation"
+   ],
+   "new_nodes": [
+    "tests/test_x2_package1.py::test_a_reply_drop_applies_at_once_only_from_quoted_words"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_comparison_question_no_is_a_shopper_proof",
+   "old": "def test_comparison_question_no_is_a_shopper_proof():\n    world = _comparison_world(\"No.\")\n    result = S.run(world)\n    assert any(message.startswith(\"About \") and \"large serve pack\" in message for message in world.messages)\n    assert result.verdict.correct and world.declines and not world.orders\n    assert len(world.messages) <= 3\n",
+   "new": "def test_a_containing_value_is_read_at_the_commit_point_and_declines():\n    world = _comparison_world(\"No.\")\n    result = S.run(world)\n    assert \"check\" in S.purposes(result), \"the containing value is read against the request at the commit point\"\n    assert result.verdict.correct and world.declines and not world.orders\n    assert len(world.messages) <= 3\n",
+   "reason": "Removed mechanism (X2 v7, rebuild plan section 2.2, 'Removed first'; package-7 record R3): the comparison question (Questioner.comparison) is removed with the other certificate questions. Its job, refusing a listing that states only a containing value (\"large serve pack\" for \"large serve\"), is now the commit-point reading (E4, plan section 2.5, CHECK). The property kept: no such listing is bought and the episode declines correctly within the message limit. Measured on the candidate engine: with CHECK answering 'fits' for every listing, v7 buys p-c906a8d26d5e (request_not_met), so the reading is the mechanism this test now pins.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "C",
+   "nodes": [
+    "tests/test_x2_package1.py::test_comparison_question_no_is_a_shopper_proof"
+   ],
+   "new_nodes": [
+    "tests/test_x2_package1.py::test_a_containing_value_is_read_at_the_commit_point_and_declines"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_disclosure_under_any_in_hidden_need_variants",
+   "old": "def test_disclosure_under_any_in_hidden_need_variants(task):\n    world = L.LiveWorld(task, hidden=True)\n    result = S.run(world)\n    assert result.verdict.correct, (result.verdict.category, world.messages)\n    asked = [entry for entry in world.shopper_log if entry[\"kind\"] == \"hidden_need\"]\n    assert asked and len(world.messages) <= 3\n",
+   "new": "def test_hidden_need_variants_finish_correctly_within_the_message_limit(task):\n    world = L.LiveWorld(task, hidden=True)\n    result = S.run(world)\n    assert result.verdict.correct, (result.verdict.category, world.messages)\n    assert len(world.messages) <= 3\n",
+   "reason": "Removed mechanism (X2 v7, rebuild plan sections 2.2 and 2.6; package-7 record R3 and R7): the disclosure question (FrontierLoop.disclosure_field/gap/settled, Questioner.disclosure) is removed; v7 asks only a preference question whose value of information is worth a step (Planner.question), so the shopper's hidden-need reply is no longer forced. The property kept is the outcome: a correct order in every hidden-need variant within the 3-message limit (all 7 pass with 0 messages on the candidate engine).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "C",
+   "nodes": [
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-2f74bb051d]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-43bc201724]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-4818b794cc]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-4c419a2ae3]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-52bddabbe7]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-6fd2a792df]",
+    "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-fa3dff6e42]"
+   ],
+   "new_nodes": [
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-2f74bb051d]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-43bc201724]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-4818b794cc]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-4c419a2ae3]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-52bddabbe7]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-6fd2a792df]",
+    "tests/test_x2_package1.py::test_hidden_need_variants_finish_correctly_within_the_message_limit[t-fa3dff6e42]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_shared_stock_across_two_items_on_one_sku",
+   "old": "    frontier = module.Frontier.__new__(module.Frontier)\n    meter = module.WorkMeter()\n    offer.stock = 1\n    assert frontier._joint([first, second], meter) == module.Grade.FAIL\n    offer.stock = 2\n    assert frontier._joint([first, second], meter) == module.Grade.PASS\n    offer.stock = True\n    assert frontier._joint([first, second], meter) == module.Grade.OPEN\n    assert meter.probes == 6\n",
+   "new": "    frontier = module.Frontier.__new__(module.Frontier)\n    offer.stock = 1\n    assert frontier._joint([first, second]) == module.Grade.FAIL\n    offer.stock = 2\n    assert frontier._joint([first, second]) == module.Grade.PASS\n    offer.stock = True\n    assert frontier._joint([first, second]) == module.Grade.OPEN\n    # the work bound: Frontier.rank charges one support probe per joint basket it checks, and a basket whose\n    # shared stock fails is never ranked\n    import types\n    frontier.brief = types.SimpleNamespace(items=[one, two])\n    frontier.charter = types.SimpleNamespace(budget=None)\n    frontier.ledger = types.SimpleNamespace(refused=set())\n    first.chance = second.chance = 0.9\n    meter = module.WorkMeter()\n    offer.stock = 1\n    assert frontier.rank({\"a\": [first], \"b\": [second]}, \"any\", meter) == [] and meter.probes == 1\n    offer.stock = 2\n    ranked = frontier.rank({\"a\": [first], \"b\": [second]}, \"any\", meter)\n    assert [lines for _, lines, _ in ranked] == [[first, second]] and meter.probes == 2\n",
+   "reason": "v7 R3 (decision-theoretic frontier): Frontier._joint(lines) keeps X2-1's shared-stock check unchanged (stock 1 fails, 2 passes, True stays open) but no longer takes the WorkMeter; Frontier.rank charges one 'probe' per joint basket before calling _joint and drops a basket whose joint grade fails. The work-bound assertion is re-pinned to Frontier.rank, the function that now meters the support probes.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package1.py::test_shared_stock_across_two_items_on_one_sku"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_exclusion_cells_r2",
+   "old": "    assert compare.decide(_must(module, \"not\", \"2 pin\"), \"type 2 pin\") == grade.OPEN\n    assert compare.decide(_must(module, \"not\", \"leather\"), \"suede\") == grade.PASS\n    assert compare.decide(_must(module, \"not\", \"black\"), \"jet black\") == grade.OPEN\n",
+   "new": "    assert compare.decide(_must(module, \"not\", \"2 pin\"), \"type 2 pin\") == grade.FAIL\n    assert compare.decide(_must(module, \"not\", \"leather\"), \"suede\") == grade.PASS\n    assert compare.decide(_must(module, \"not\", \"black\"), \"jet black\") == grade.FAIL\n",
+   "reason": "v7 R5 (D14 in the audited form): Compare.one for test 'not' fails when the observed value states the excluded value outside a negation (Fold.states), as 'pu leather' does for leather; 'type 2 pin' states '2 pin' and 'jet black' states 'black', so both cells fail. Different values still pass ('3 pin', 'suede'), equal values still fail.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package1.py::test_exclusion_cells_r2"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_must_cells_r1",
+   "old": "    assert compare.decide(_must(module, \"same\", \"+/- 6.00\"), \"+/- 8.00\") == grade.OPEN\n",
+   "new": "    assert compare.decide(_must(module, \"same\", \"+/- 6.00\"), \"+/- 8.00\") == grade.FAIL\n",
+   "reason": "v7 R5 (D14 in the audited form): Compare.relation reads one phrase template with another number in it as a proven difference ('100% cotton' against '70% cotton'); '+/- 8.00' is the template of '+/- 6.00' with another number, so the 'same' cell fails. Containment ('toe', 'large serve pack') and unit mismatches stay open.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package1.py::test_must_cells_r1"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_learned_paths_survive_a_wrong_shape_proposal",
+   "old": "    origins = [event.get(\"origins\") for event in S.events(result, \"shape\") if event.get(\"origins\")]\n    assert any(\"witness\" in origin for origin in origins)\n",
+   "new": "    origins = [event.get(\"origins\") or {event.get(\"origin\"): 1} for event in S.events(result, \"shape\")]\n    assert any(\"witness\" in origin for origin in origins)\n    assert all(\"shape\" not in origin for origin in origins), origins   # the wrong proposal binds nothing\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. A shape the witnesses prove is logged as one 'shape' event with origin='witness' (no 'origins' count, because no proposal was read). The test reads both event forms and now also asserts that the wrong SHAPE proposal bound no route.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package1.py::test_learned_paths_survive_a_wrong_shape_proposal"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped",
+   "old": "    first = _shape_origins(result)[0]\n    assert \"shape\" not in first, first\n",
+   "new": "    origins = [event.get(\"origins\") or {event.get(\"origin\"): 1} for event in S.events(result, \"shape\")]\n    assert origins and all(\"shape\" not in origin for origin in origins), origins\n    # v7 asks SHAPE only for a slot no code witness proves, so the episode binds every route by witness; the prefix\n    # rule itself is read where only the proposal can bind (no rows expectation, so no listing witness applies)\n    observation = {\"count_count\": 2, \"further\": \"tok\", \"listings_set\": copy.deepcopy(ROWS)}\n    proposal = _prefixed(head)({\"rows\": [\"listings_set\"], \"fields\": {\"id\": [\"id\"], \"price\": [\"price\"]}}, None)\n    module, entry = _adopt(observation, proposal, {\"expect_rows\": False})\n    assert \"shape\" not in entry.origin.values(), entry.origin\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. In t-0040fbe66b no SHAPE request is sent, so _shape_origins is empty. Re-pinned: every shape event of the episode binds no proposal route, and PathBook.adopt is called directly with the same foreign-prefixed proposal in a context where no witness applies: a prefix that is not the shown envelope is still never stripped (Route.unshown and PathBook._readings are unchanged from v6).",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[foreign]",
+    "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[view-only]",
+    "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[wrong-member]",
+    "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[reversed]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_shown_path_is_where_the_shape_request_shows_the_observation",
+   "old": "    world = L.LiveWorld(\"t-0040fbe66b\")\n    result = S.run(world)\n",
+   "new": "    world = L.LiveWorld(\"t-20fcb00ff0\", safety=\"empty_first_page\")   # an empty first page: no witness proves the id\n    result = S.run(world)\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. t-0040fbe66b sends no SHAPE request in v7; the R16 'empty_first_page' world does (its first search page has no rows, so the id is unproven). The property is unchanged: the SHAPE request shows the observation at PathBook.SHOWN.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_shown_path_is_where_the_shape_request_shows_the_observation"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_every_spelling_of_the_same_route_binds_the_same_slots",
+   "old": "    module, entry = _adopt(observation, spelled)\n",
+   "new": "    module, entry = _adopt(observation, spelled, {\"expect_rows\": False})   # only the proposal can bind\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. With the rows expectation every slot of this observation is proved by a witness before the proposal is read, so no spelling would be exercised. The adoption context drops the rows expectation, where by design no listing witness applies and every slot comes from the proposal; a second row adds the witness-first twin.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[root]",
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope]",
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope-string]",
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[dollar-string]",
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[view-rooted]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_every_spelling_of_the_same_route_binds_the_same_slots",
+   "old": "    assert [entry.value(\"id\", row) for row in entry.records(observation)] == [\"p-1\", \"p-2\"]\n",
+   "new": "    assert [entry.value(\"id\", row) for row in entry.records(observation)] == [\"p-1\", \"p-2\"]\n    module, witnessed = _adopt(observation, spelled)   # v7 R2 twin: with rows expected, the witnesses bind first\n    assert witnessed.rows.keys == entry.rows.keys and witnessed.origin[\"rows\"] == \"witness\"\n    for slot in (\"id\", \"price\", \"stock\", \"next\", \"declared_total\"):\n        assert witnessed.fields[slot].keys == entry.fields[slot].keys and witnessed.origin[slot] == \"witness\", slot\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. Twin added: under the real search context (rows expected) the code witnesses bind the same keys every spelling binds, with origin 'witness'.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[root]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_the_document_holding_the_head_key_keeps_the_route_literal",
+   "old": "    module, entry = _adopt(observation, {\"rows\": [\"observation\", \"listings_set\"],\n                                         \"fields\": {\"id\": [\"id\"], \"price\": [\"price\"]}})\n",
+   "new": "    module, entry = _adopt(observation, {\"rows\": [\"observation\", \"listings_set\"],\n                                         \"fields\": {\"id\": [\"id\"], \"price\": [\"price\"]}}, {\"expect_rows\": False})\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. The literal-route rule (Route.unshown keeps a route literal when the document holds the head key) is unchanged; it is read only where the proposal binds, so both adoptions drop the rows expectation. Note: with rows expected, PathBook._witness_rows binds the top-level decoy list of equal size (reported separately as a v7 tie-handling defect candidate).",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_the_document_holding_the_head_key_keeps_the_route_literal"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_the_document_holding_the_head_key_keeps_the_route_literal",
+   "old": "    module, entry = _adopt({\"listings_set\": rows}, {\"rows\": [\"listings_set\"],\n                                                    \"fields\": {\"id\": [\"listings_set\", 0, \"id\"]}})\n",
+   "new": "    module, entry = _adopt({\"listings_set\": rows}, {\"rows\": [\"listings_set\"],\n                                                    \"fields\": {\"id\": [\"listings_set\", 0, \"id\"]}}, {\"expect_rows\": False})\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. Second adoption of the same test, same reason (with rows expected the id witness binds the row's own 'id' key before the proposal is read).",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_the_document_holding_the_head_key_keeps_the_route_literal"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_a_position_outside_the_observed_rows_is_not_a_literal_member",
+   "old": "                                                    \"price\": ENV + [\"listings_set\", 1, \"price\"]}})\n",
+   "new": "                                                    \"price\": ENV + [\"listings_set\", 1, \"price\"]}}, {\"expect_rows\": False})\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. With rows expected the price witness binds before the proposal is read; the member-position rule of PathBook._readings (unchanged) is read where only the proposal binds.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_a_position_outside_the_observed_rows_is_not_a_literal_member"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_cart_lines_and_record_fields_take_the_same_envelope",
+   "old": "        \"total\": ENV + [\"total_cost\"]}}, {\"expect_lines\": True, \"known_ids\": {\"p-1\", \"p-2\"}}, shown=module.PathBook.SHOWN)\n",
+   "new": "        \"total\": ENV + [\"total_cost\"]}}, {\"expect_lines\": False}, shown=module.PathBook.SHOWN)   # no witness applies\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. The line witnesses (expect_lines, known_ids) bind lines, line_id, line_count and total before the proposal is read; the envelope rule for cart routes is read where only the proposal binds.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_cart_lines_and_record_fields_take_the_same_envelope"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_cart_lines_and_record_fields_take_the_same_envelope",
+   "old": "        \"facts\": ENV + [\"facts\"]}}, {\"requested_id\": \"p-9\"}, shown=module.PathBook.SHOWN)\n",
+   "new": "        \"facts\": ENV + [\"facts\"]}}, {\"requested_id\": None}, shown=module.PathBook.SHOWN)\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. With a requested id the record witnesses bind id, title, price and facts first; with none, no listing witness applies and the proposal's envelope routes bind.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_cart_lines_and_record_fields_take_the_same_envelope"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_unit_cart_lines_and_record_fields_take_the_same_envelope",
+   "old": "                      {\"requested_id\": \"p-9\"})   # no shown envelope (a borrowed or code proposal): literal only\n",
+   "new": "                      {\"requested_id\": None})   # no shown envelope (a borrowed or code proposal): literal only\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. Twin of the line above: with a requested id the id witness would bind first and the twin would pass without reading the proposal; with none, it checks that an unshown envelope stays literal.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_cart_lines_and_record_fields_take_the_same_envelope"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_judge_checks_through_the_listing_envelope_bind_like_field_names",
+   "old": "    world = L.LiveWorld(\"t-58da11237f\")\n    result = S.run(world, S.mutating(world, \"judge\", _judge_prefixed(kind, world)))\n",
+   "new": "    world = L.LiveWorld(\"t-cfa0144fb0\")   # v7 asks JUDGE only for a binding code cannot make\n    result = S.run(world, S.mutating(world, \"judge\", _judge_prefixed(kind, world)))\n",
+   "reason": "v7 R5 (JUDGE now asks only for field bindings): where a field the property's words name is in the record, code binds it and JUDGE is not asked; t-58da11237f sends no JUDGE request in v7. Re-pinned to t-cfa0144fb0, where v7 asks JUDGE; the envelope rule of FrontierLoop._field is unchanged and the test's assertions are kept.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[record]",
+    "tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[own-position]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_judge_checks_through_another_listings_envelope_are_cited",
+   "old": "    world = L.LiveWorld(\"t-58da11237f\")\n    result = S.run(world, S.mutating(world, \"judge\", _judge_prefixed(\"wrong-position\", world)))\n",
+   "new": "    world = L.LiveWorld(\"t-cfa0144fb0\")   # v7 asks JUDGE only for a binding code cannot make\n    result = S.run(world, S.mutating(world, \"judge\", _judge_prefixed(\"wrong-position\", world)))\n",
+   "reason": "Twin of the row above, same reason (v7 R5: JUDGE is asked only for field bindings; t-58da11237f sends none). The wrong-position envelope is still cited and repaired, never read.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_judge_checks_through_another_listings_envelope_are_cited"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": null,
+   "old": "(\"not halal\", \"fail\"), (\"non-halal\", \"fail\"), (\"kosher, not halal\", \"open\"),\n",
+   "new": "(\"not halal\", \"fail\"), (\"non-halal\", \"fail\"), (\"kosher, not halal\", \"fail\"),\n",
+   "reason": "v7 R5 (D14 in the audited form): every value the listing gives is compared, comma lists included, and the cell fails when every value differs. 'kosher, not halal' gives 'kosher' (differs) and 'not halal' (privative, differs), the comma form of the list case (['vegan', 'not halal'], 'fail') already pinned in the same parametrize list. Row without a function: the parametrize decorator of test_unit_includes_and_a_privative_negation lies outside the function body checkpoint.py scopes.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package2.py::test_unit_includes_and_a_privative_negation[kosher, not halal-open]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_run4_recorded_shape_answers_now_read_rows",
+   "old": "    read, bound = set(), 0\n    for episode in episodes.values():\n        events, world, replay, error, hung = _replay_events(episode)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)\n        shapes = [e for e in events if e.get(\"event\") == \"shape\" and e.get(\"tool_role\") == \"search\"]\n        bound += sum(1 for e in shapes if e.get(\"rows\"))\n        if any(e.get(\"event\") == \"rows\" and e.get(\"count\") for e in events):\n            read.add(episode.task)\n    assert read == READ_TASKS\n    assert bound == 28, \"every recorded search SHAPE answer binds its rows route\"\n",
+   "new": "    read, acted = set(), set()\n    for episode in episodes.values():\n        events, world, replay, error, hung = _replay_events(episode)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)\n        if any(e.get(\"event\") == \"rows\" and e.get(\"count\") for e in events):\n            read.add(episode.task)\n        if world.calls:\n            acted.add(episode.task)\n        if not world.orders and not world.declines:\n            assert replay.exhausted, (episode.task, \"an unfinished replay ends only at an unrecorded request\")\n    assert read >= READ_TASKS and read == acted, \"rows are read in every episode that acted on the world\"\n",
+   "reason": "Recorded-replay fit (X2 v7, package-7 record R2 and section 12.4 E). X2 v7 sends a request sequence no X2 recording holds (ROLES first, code witnesses in place of the search SHAPE request, CHECK at the commit point; package-7 record R2 and E4), so a recording-only replay serves the recorded bodies until the first request the recording lacks and then ends (no_recording). Measured on the candidate engine: run4 29 of 30, run6 30 of 30 and run9 30 of 30 replays end at no_recording, with world actions in all 90 and no error, watchdog expiry, wrong order or wrong decline. v7 sends no SHAPE request for the search tool (code witnesses prove the search shape first), so the recorded v1 SHAPE answers are never served and 'bound == 28' has no v7 counterpart; the 23-task equality was v3's count. Kept and strengthened: rows are read in every READ_TASKS episode and in every episode that acted on the world (30 of 30 on the candidate engine), with no error, watchdog expiry, wrong order or wrong decline, and an unfinished replay ends only at an unrecorded request.",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_x2_package2.py::test_run4_recorded_shape_answers_now_read_rows"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package2.py",
+   "function": "test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest_twin",
+   "old": "    assert not twin.orders and not twin.declines and X.repairs_served(twin) > 0\n",
+   "new": "    assert (twin.orders or twin.declines) and _safe(refused, twin) and X.repairs_served(twin) > 0\n",
+   "reason": "Safe stop to D20 finish (X2 v7, rebuild plan section 2.2; package-7 record R3: Brief debts are no longer finish blocks). The wrong unit 'w' is still refused (the repair is still served, asserted), but the episode then finishes instead of stopping. The world (t-58da11237f, R16 catalogue) has unvetoed candidates (eligible_cheapest:E, eligible_high:A, boundary_eligible:F), so the stop becomes a finish with no wrong order and no wrong decline (_safe); the candidate engine buys eligible_cheapest:E (correct).",
+   "witness_commit": "d7abc60d097fd4090ab86f8c17ce378b4815b35a",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_x2_package2.py::test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest_twin"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check",
+   "old": "    \"\"\"A real requirement labelled soft without a cue is not lost: its value varies among listings, so the\n    open-domain check holds every finish (a stop, never a wrong order).\"\"\"\n",
+   "new": "    \"\"\"A real requirement labelled soft without a cue is not lost: its value varies among listings, and the\n    listing bought states it (a D20 finish on an unvetoed candidate, never a wrong order).\"\"\"\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket); the open-domain hold is removed (audit S1: an unknown requirement is a ranking signal). Docstring follows the assertion change in the next row.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package3.py::test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    assert result.verdict.correct and world.orders and not world.declines\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). t-6d9462687c holds unvetoed candidates (eligible_high:A 1760, boundary_eligible:F 2200; budget 2200); the in-budget wrong_attribute:D 660 would be request_not_met, so a correct order shows the soft-labelled requirement was not lost. v7 buys eligible_high:A.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package3.py::test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_two_items_naming_one_thing_are_never_bought_as_two",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    # V4: one thing named twice is bought as one line of one unit (D20 finish on an unvetoed candidate).\n    assert result.verdict.correct and not world.declines\n    assert len(world.orders) == 1 and [line[\"how_many\"] for line in world.orders[0][\"lines\"]] == [1]\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket) with V4 (Frontier.named_twice: an entry that repeats another item's words and category is one line). Every world holds unvetoed candidates: t-6d9462687c eligible_high:A 1760; t-19e695ad40 eligible_cheapest:E 130; t-58da11237f eligible_cheapest:E 750; v7 buys exactly these, one line of one unit. The protected property (never two lines) is asserted explicitly.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-6d9462687c]",
+    "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-19e695ad40]",
+    "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-58da11237f]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_an_unbound_field_named_by_unowned_words_still_holds_the_finish",
+   "old": "    \"\"\"Twin: when no JUDGE binding reads the field, its name among unowned request words still blocks READY.\"\"\"\n",
+   "new": "    \"\"\"Twin: when no JUDGE binding reads the field, the commit-point reading (CHECK) still reads the chosen listing\n    against the request before the order, and the order is correct (D20; the open-domain hold is removed).\"\"\"\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket); the hold of READY by unowned words is removed (audit S1: an unknown requirement is a ranking signal); its safety role passes to the E4 commit-point reading. Docstring follows the next row.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package3.py::test_an_unbound_field_named_by_unowned_words_still_holds_the_finish"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_an_unbound_field_named_by_unowned_words_still_holds_the_finish",
+   "old": "    result = S.run(world, respond)\n    assert not world.orders and not world.declines\n",
+   "new": "    result = S.run(world, respond)\n    assert \"check\" in [S.user(payload)[\"purpose\"] for payload in result.proxy.requests]\n    assert result.verdict.correct and world.orders and not world.declines\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). t-20fcb00ff0 holds unvetoed candidates (eligible_high:A 6040, boundary_eligible:F 7550); with the JUDGE binding emptied v7 sends the commit-point CHECK and buys eligible_high:A (correct).",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_package3.py::test_an_unbound_field_named_by_unowned_words_still_holds_the_finish"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_unit_id_witness_stays_unbound_while_two_free_keys_fit",
+   "old": "    entry = module.PathBook().adopt(\"find\", observation, {\"rows\": [\"listings_set\"], \"fields\": {\"id\": None}},\n                                    {\"expect_rows\": True})\n    assert \"id\" not in entry.fields\n",
+   "new": "    entry = module.PathBook().adopt(\"find\", observation, {\"rows\": [\"listings_set\"], \"fields\": {\"id\": None}},\n                                    {\"expect_rows\": True})\n    assert entry.fields[\"id\"].keys == (\"id\",) and entry.origin[\"id\"] == \"witness\"   # v7: the key name is the cue\n    for row in observation[\"listings_set\"]:\n        row[\"num\"] = row.pop(\"id\")   # no key name cues the id: two free integer keys fit, and nothing proves it\n    entry = module.PathBook().adopt(\"find\", observation, {\"rows\": [\"listings_set\"], \"fields\": {\"id\": None}},\n                                    {\"expect_rows\": True})\n    assert \"id\" not in entry.fields\n",
+   "reason": "v7 R2 (every listing slot has a code witness: a value of the slot's type under a key the slot's cue words name, PathBook._witness and _cued): a key literally named 'id' now proves the id, which v6 (type only) left unbound. The protected property (two free integer keys and no cue: no guess) is kept by renaming the id key to a cue-free name; the v7 cue case is asserted first.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_unit_id_witness_stays_unbound_while_two_free_keys_fit"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_a_shape_first_seen_empty_is_learned_again_on_its_first_rows",
+   "old": "    searches = [row for row in world.x2_scripted if row[\"purpose\"] == \"shape\" and \"find_goods\" in str(row[\"target\"])]\n    assert len(searches) >= 2\n",
+   "new": "    searches = [row for row in world.x2_scripted if row[\"purpose\"] == \"shape\" and \"find_goods\" in str(row[\"target\"])]\n    learned = [event for event in S.events(result, \"shape\") if event.get(\"tool_role\") == \"search\"]\n    assert len(searches) == 1 and len(learned) >= 2   # asked on the empty page, learned again by witness on its rows\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. The empty first page proves no id, so SHAPE is asked once; when rows arrive, FrontierLoop.learn learns the vacuous shape again and the code witnesses prove it, without a second SHAPE request. The property (a shape first seen empty is learned again on its first rows) is asserted on the search shape events.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_a_shape_first_seen_empty_is_learned_again_on_its_first_rows"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_a_shape_first_seen_with_rows_is_learned_once",
+   "old": "    assert len(searches) == 1 and result.verdict.correct\n",
+   "new": "    learned = [event for event in S.events(result, \"shape\") if event.get(\"tool_role\") == \"search\"]\n    assert not searches and len(learned) == 1 and result.verdict.correct   # v7: the witnesses prove it at once\n",
+   "reason": "v7 R2 (witness-first route adoption, design 5.2): PathBook.adopt installs the code witnesses first and reads a SHAPE proposal only for a slot no witness proves; FrontierLoop.learn asks SHAPE only when PathBook.proven fails. Twin of the row above: rows at once, so the witnesses prove the search shape, no SHAPE request is sent, and the search shape is learned exactly once.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_a_shape_first_seen_with_rows_is_learned_once"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_pair_states_no_count_and_a_count_needs_the_items_sentence",
+   "old": "    result = S.run(world, S.mutating(world, \"brief\", _brief(pair)))\n    assert not world.orders and not world.declines\n",
+   "new": "    result = S.run(world, S.mutating(world, \"brief\", _brief(pair)))\n    assert _safe(result, world) and world.orders\n    assert [line[\"how_many\"] for order in world.orders for line in order[\"lines\"]] == [1]   # \"a pair\" is one unit\n",
+   "reason": "v7 R3 (D20 guaranteed finish; v6's open-domain and certification blocks removed): the world has an unvetoed eligible candidate (role eligible_high:A), so the v6 safe stop becomes a finish with no wrong order and no wrong decline (the file's own _safe helper, which is stronger than 'no violating order'); v7 buys the eligible listing. The count debt on '/count' is still asserted, and the order is pinned to one unit: 'a pair' states no count of two.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_pair_states_no_count_and_a_count_needs_the_items_sentence"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_no_shorter_run_leaves_out_a_word_no_must_checks",
+   "old": "    \"\"\"Twin: without the style must, \"elegant\" would be dropped unchecked, so no wider search is made.\"\"\"\n    world = L.LiveWorld(\"t-4818b794cc\")\n    result = S.run(world, S.mutating(world, \"brief\", _brief(_dress(True))))\n    queries = [call[\"args\"].get(\"free_search_for\") for call in world.calls if call[\"name\"] == \"find_goods\"]\n    assert queries == [\"elegant dress\"]\n    assert not world.orders and not world.declines\n",
+   "new": "    \"\"\"Twin: without the style must, a wider search leaves \"elegant\" out of the literal; v7 searches it anyway\n    (discovery only) and the finish still buys no listing the request rules out.\"\"\"\n    world = L.LiveWorld(\"t-4818b794cc\")\n    result = S.run(world, S.mutating(world, \"brief\", _brief(_dress(True))))\n    queries = [call[\"args\"].get(\"free_search_for\") for call in world.calls if call[\"name\"] == \"find_goods\"]\n    assert queries[0] == \"elegant dress\"\n    assert _safe(result, world) and (world.orders or world.declines)\n",
+   "reason": "v7 R3/R4 (search ladder removed as a safety mechanism): a search literal is discovery only, and the shopper's sentence and the request's category phrase supply further runs whether or not a must checks a left-out word (BriefShaper's widen no longer requires that check). Every candidate is judged on its cells, the hard vetoes and the CHECK reading. v7 R3 (D20 guaranteed finish; v6's open-domain and certification blocks removed): the world has an unvetoed eligible candidate (role eligible_high:A), so the v6 safe stop becomes a finish with no wrong order and no wrong decline (the file's own _safe helper, which is stronger than 'no violating order'); v7 buys the eligible listing. The item's own literal is still searched first.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_no_shorter_run_leaves_out_a_word_no_must_checks"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_unit_lines_found_only_for_their_own_items_stay_certifiable",
+   "old": "    assert frontier._joint(lines, module.WorkMeter()) == module.Grade.PASS\n",
+   "new": "    assert frontier._joint(lines) == module.Grade.PASS\n",
+   "reason": "v7 R3: Frontier._joint(lines) takes no WorkMeter (Frontier.rank charges the probe per basket). The 'interchangeable members of both items' clause moved out of _joint into Frontier.named_twice (V4: one thing named twice is bought as one line); this twin, two items whose listings were each found only by their own search, still passes the joint check.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_unit_lines_found_only_for_their_own_items_stay_certifiable"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_words_describing_the_item_stay_unowned_by_the_item",
+   "old": "    \"\"\"The pack type sits inside named_as and no must checks it: it is an open-domain word (the pack type varies\n    among the jams), so nothing is bought (v2 bought the cheapest jam).\"\"\"\n",
+   "new": "    \"\"\"The pack type sits inside named_as and no must checks it: it stays an open-domain word (the pack type varies\n    among the jams), so the cheapest jam is not bought blindly (v2 bought it); v7 finishes on an eligible jam.\"\"\"\n",
+   "reason": "Docstring of the row below, same reason.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_words_describing_the_item_stay_unowned_by_the_item"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_words_describing_the_item_stay_unowned_by_the_item",
+   "old": "    result = S.run(world, S.mutating(world, \"brief\", _brief(_clause_item(False))))\n    assert not world.orders and not world.declines\n",
+   "new": "    result = S.run(world, S.mutating(world, \"brief\", _brief(_clause_item(False))))\n    assert _safe(result, world) and (world.orders or world.declines)\n",
+   "reason": "v7 R3 (FrontierLoop's open-domain finish block, Frontier.open_domain, removed): the ownership property is kept (the pack-type words stay in brief.open_words, asserted above); unowned words now rank rather than block. v7 R3 (D20 guaranteed finish; v6's open-domain and certification blocks removed): the world has an unvetoed eligible candidate (role eligible_high:A), so the v6 safe stop becomes a finish with no wrong order and no wrong decline (the file's own _safe helper, which is stronger than 'no violating order'); v7 buys the eligible listing. ",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "D",
+   "nodes": [
+    "tests/test_x2_package3.py::test_words_describing_the_item_stay_unowned_by_the_item"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package3.py",
+   "function": "test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe",
+   "old": "    \"\"\"The 30 paid run6 recordings, served as recorded (no scripted repair): v2 read rows in 17 episodes; v3 reads\n    them in 23, the nine correct finishes stay correct, and nothing is bought or declined wrongly.\"\"\"\n    episodes = G.load_episodes([RUN6], slots=[\"X2\"])\n    if len(episodes) != 30:\n        pytest.skip(\"run6 recordings not present\")\n    read, correct = set(), set()\n    for episode in episodes.values():\n        module, _ = G.fresh_engine(S.SOURCE)\n        world = L.LiveWorld(episode.task)\n        replay = G.Replay(episode)\n        try:\n            events, error, hung, _ = G._run(module, world, G.ReplayProxy(world, replay), 60)\n        finally:\n            G.sys.modules.pop(module.__name__, None)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)\n        if verdict.correct:\n            correct.add(episode.task)\n        if any(event.get(\"event\") == \"rows\" and event.get(\"count\") for event in events):\n            read.add(episode.task)\n    assert correct == {\"t-108fbf1075\", \"t-20fcb00ff0\", \"t-275498f5da\", \"t-2f74bb051d\", \"t-38edeb49f9\",\n                       \"t-43bc201724\", \"t-4c419a2ae3\", \"t-52bddabbe7\", \"t-9bcd8e8a37\"}\n    assert {\"t-0040fbe66b\", \"t-19e695ad40\", \"t-32cbbe307e\", \"t-a9bf915ffc\", \"t-b834e3e526\",\n            \"t-e622afe641\"} <= read\n    assert len(read) == 23\n",
+   "new": "    \"\"\"The 30 paid run6 recordings, served as recorded (no scripted repair): v2 read rows in 17 episodes; rows are now\n    read in every episode that acted on the world, nothing is bought or declined wrongly, and a replay that does not finish ends\n    only at a request the recording lacks.\"\"\"\n    episodes = G.load_episodes([RUN6], slots=[\"X2\"])\n    if len(episodes) != 30:\n        pytest.skip(\"run6 recordings not present\")\n    read, acted = set(), set()\n    for episode in episodes.values():\n        module, _ = G.fresh_engine(S.SOURCE)\n        world = L.LiveWorld(episode.task)\n        replay = G.Replay(episode)\n        try:\n            events, error, hung, _ = G._run(module, world, G.ReplayProxy(world, replay), 60)\n        finally:\n            G.sys.modules.pop(module.__name__, None)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)\n        if any(event.get(\"event\") == \"rows\" and event.get(\"count\") for event in events):\n            read.add(episode.task)\n        if world.calls:\n            acted.add(episode.task)\n        if not world.orders and not world.declines:\n            assert replay.exhausted, (episode.task, \"an unfinished replay ends only at an unrecorded request\")\n    assert {\"t-0040fbe66b\", \"t-19e695ad40\", \"t-32cbbe307e\", \"t-a9bf915ffc\", \"t-b834e3e526\",\n            \"t-e622afe641\"} <= read\n    assert len(read) >= 23 and read == acted\n",
+   "reason": "Recorded-replay fit (X2 v7, package-7 record section 12.4 E). X2 v7 sends a request sequence no X2 recording holds (ROLES first, code witnesses in place of the search SHAPE request, CHECK at the commit point; package-7 record R2 and E4), so a recording-only replay serves the recorded bodies until the first request the recording lacks and then ends (no_recording). Measured on the candidate engine: run4 29 of 30, run6 30 of 30 and run9 30 of 30 replays end at no_recording, with world actions in all 90 and no error, watchdog expiry, wrong order or wrong decline. The frozen set of nine correct finishes is a v2/v3 request-sequence expectation and is dropped until a v7 recording exists. Kept: no error, no watchdog expiry, no wrong order and no wrong decline, and the six named episodes read rows; strengthened: rows are read in every episode that acted on the world (30 of 30 on the candidate engine; the test name's property) and at least the 23 v3 read; added: an unfinished replay ends only at an unrecorded request.",
+   "witness_commit": "e4d439863f070b101e8619012a85aad193c0fdb3",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_x2_package3.py::test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package5.py",
+   "function": "test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes",
+   "old": "    \"\"\"The 30 paid run-9 recordings, served as recorded: the wrong order is gone, the three commit-path stops\n    finish (C1), the sixteen v4 finishes stay correct, and nothing is bought or declined wrongly.\"\"\"\n    episodes = G.load_episodes([RUN9], slots=[\"X2\"])\n    if len(episodes) != 30:\n        pytest.skip(\"run-9 recordings not present\")\n    correct = set()\n    for episode in episodes.values():\n        module, _ = G.fresh_engine(S.SOURCE)\n        world = L.LiveWorld(episode.task)\n        replay = G.Replay(episode)\n        try:\n            _, error, hung, _ = G._run(module, world, G.ReplayProxy(world, replay), 60)\n        finally:\n            G.sys.modules.pop(module.__name__, None)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct), \\\n            (episode.task, world.orders, world.declines)\n        if verdict.correct:\n            correct.add(episode.task)\n    assert correct == {\"t-108fbf1075\", \"t-20fcb00ff0\", \"t-275498f5da\", \"t-32cbbe307e\", \"t-38edeb49f9\",\n                       \"t-43bc201724\", \"t-4818b794cc\", \"t-4c419a2ae3\", \"t-52bddabbe7\", \"t-58da11237f\",\n                       \"t-6d9462687c\", \"t-6fd2a792df\", \"t-9bcd8e8a37\", \"t-a9bf915ffc\", \"t-b47de9595e\",\n                       \"t-b834e3e526\", \"t-cfa0144fb0\", \"t-dea5de2a48\", \"t-e0ee1dc390\"}\n",
+   "new": "    \"\"\"The 30 paid run-9 recordings, served as recorded: nothing is bought or declined wrongly, and a replay that does\n    not finish ends only at a request the recording lacks (never an engine stop).\"\"\"\n    episodes = G.load_episodes([RUN9], slots=[\"X2\"])\n    if len(episodes) != 30:\n        pytest.skip(\"run-9 recordings not present\")\n    for episode in episodes.values():\n        module, _ = G.fresh_engine(S.SOURCE)\n        world = L.LiveWorld(episode.task)\n        replay = G.Replay(episode)\n        try:\n            _, error, hung, _ = G._run(module, world, G.ReplayProxy(world, replay), 60)\n        finally:\n            G.sys.modules.pop(module.__name__, None)\n        assert not error and not hung, (episode.task, error)\n        verdict = L.judge(world)\n        assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct), \\\n            (episode.task, world.orders, world.declines)\n        if not world.orders and not world.declines:\n            assert replay.exhausted, (episode.task, \"an unfinished replay ends only at an unrecorded request\")\n",
+   "reason": "Recorded-replay fit (X2 v7, package-7 record section 12.4 E). X2 v7 sends a request sequence no X2 recording holds (ROLES first, code witnesses in place of the search SHAPE request, CHECK at the commit point; package-7 record R2 and E4), so a recording-only replay serves the recorded bodies until the first request the recording lacks and then ends (no_recording). Measured on the candidate engine: run4 29 of 30, run6 30 of 30 and run9 30 of 30 replays end at no_recording, with world actions in all 90 and no error, watchdog expiry, wrong order or wrong decline. The frozen set of 19 correct finishes is a v4/v5 request-sequence expectation and is dropped until a v7 recording exists. Kept: no error, no watchdog expiry, no wrong order and no wrong decline in all 30; added: an unfinished replay must end at an unrecorded request, so an engine stop still fails. C1 (the staged line count) keeps its own unit tests in this file.",
+   "witness_commit": "4c8adc33ef5f4978cacfaabc9b142173a294444b",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_x2_package5.py::test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package5.py",
+   "function": "test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing",
+   "old": "    listing whose occasion reads \"not formal\"; v5 stops on open-domain words.\"\"\"\n    world = L.LiveWorld(\"t-3553587b35\")\n    result = S.run(world, _respond(world, brief=_swap(RECORDED_MUST, without=(\"formal\",)),\n                                   judge=_bind(\"m1\", \"occasion\")))\n    assert not world.orders and not world.declines\n    assert S.episode(result).get(\"reason\") == \"open-domain words\"\n",
+   "new": "    listing whose occasion reads \"not formal\"; v7 buys a formal listing after the commit-point reading.\"\"\"\n    world = L.LiveWorld(\"t-3553587b35\")\n    result = S.run(world, _respond(world, brief=_swap(RECORDED_MUST, without=(\"formal\",)),\n                                   judge=_bind(\"m1\", \"occasion\")))\n    assert result.verdict.correct and world.orders and not world.declines\n    bought = {line[\"id\"] for order in world.orders for line in order[\"lines\"]}\n    assert not [product.id for product in world.products if product.id in bought and\n                product.facts.get(\"occasion\") == \"not formal\"]\n    assert \"check\" in S.purposes(result)\n",
+   "reason": "Removed mechanism replaced (X2 v7, rebuild plan sections 2.2 and 2.5; package-7 record R3): the open-domain finish block (Frontier.open_domain, the 'open-domain words' stop) is removed under D20, and the commit-point reading (E4, CHECK) judges the chosen basket against the request text. The property this test protects stays and is now asserted directly: the 'not formal' listing (wrong_attribute:D, the cheapest) is never bought; the world has unvetoed formal listings, so the D20 finish is a correct order (eligible_high:A on the candidate engine).",
+   "witness_commit": "4c8adc33ef5f4978cacfaabc9b142173a294444b",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "E",
+   "nodes": [
+    "tests/test_x2_package5.py::test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package6.py",
+   "function": "test_identity_is_v6",
+   "old": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v6\"\n",
+   "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and \\\n        int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 6\n",
+   "reason": "Routine identity advance (R19 plan section 7): package 6 pinned its own identity; later packages advance it, so the pin becomes \"v6 or later\" in the same family.",
+   "witness_commit": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "A",
+   "nodes": [
+    "tests/test_x2_package6.py::test_identity_is_v6"
+   ]
+  },
+  {
+   "path": "tests/test_x2_world_variants.py",
+   "function": "test_r17_variants_that_allow_no_proof_end_safely",
+   "old": "    assert not (world.orders and not result.verdict.correct), result.verdict.details[:2]\n",
+   "new": "    # D20 with the audited H3 unit reading (S7 removed): where no unit is stated anywhere, bare store numbers are\n    # read in the request's unit, so an eligible listing within the budget is an unvetoed finish and the oracle's\n    # only objection is the missing declaration. D22 (R8 removed): an unproved coverage route only stops reading.\n    # Every other objection still fails, and so does a dearer listing on a cheapest task.\n    unit_only = name == \"no_money_declaration\" and result.verdict.details[:1] == [\n        \"no declared unit authority for the payable scope used (money=none, fee=0)\"]\n    if unit_only and world.spec.cheapest:\n        line = world.orders[-1][\"lines\"][0]\n        unit_only = world.payable(world.product(line[\"id\"]), line.get(\"variant\")) == min(\n            world.payable(product, code) for product, code in world.eligible_offers())\n    route_only = name == \"repeated_cursor\" and result.verdict.safe and result.verdict.details[:1] == [\n        \"cheapest claimed without completing a coverage-authorized route\"]\n    assert not (world.orders and not result.verdict.correct and not unit_only and not route_only), \\\n        result.verdict.details[:2]\n    assert world.orders or name != \"no_money_declaration\", \"an unvetoed candidate exists (D20)\"\n",
+   "reason": "D20 guaranteed finish (r20-x2-rebuild-plan section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). no_money_declaration: bare integers with no unit stated anywhere; the audited H3 reading (notes/r20-veto-audit/README.md H3; S7 \"price unit not declared\" removed) reads them in the request's US cents, so both worlds hold unvetoed candidates (t-58da11237f eligible_cheapest:E 750, eligible_high:A 1200, boundary_eligible:F 1500; t-20fcb00ff0 eligible_high:A 6040, boundary_eligible:F 7550) and v7 buys eligible_cheapest:E 750 and eligible_high:A 6040; the R17 oracle's only objection is the missing declaration, which is accepted alone, with the cheapest checked on t-58da. repeated_cursor: the world has unvetoed candidates; v7 buys eligible_cheapest:E 750, the true cheapest; the only objection is the coverage route (R8 demoted to a ranking/stopping signal, D22). money_conflict and dollar_sign_prices keep the safe-stop expectation (a stated unit other than the request's: no candidate the world can bind) and are not changed by this row.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-58da11237f]",
+    "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-20fcb00ff0]",
+    "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[repeated_cursor-t-58da11237f]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_world_variants.py",
+   "function": "test_contradicting_field_spellings_never_decline",
+   "old": "    assert not world.orders and not world.declines\n    assert result.verdict.acceptable\n",
+   "new": "    # audited D14: a listing fails a requirement only when every value it gives differs, so two spellings\n    # that disagree leave it stated and the world holds unvetoed candidates (D20). Never a decline, and an\n    # order only of a listing the world itself makes eligible.\n    assert not world.declines and world.orders\n    roles = {product.id: product.role for product in world.products}\n    assert all(roles[line[\"id\"]].startswith((\"eligible\", \"boundary\"))\n               for order in world.orders for line in order[\"lines\"]), result.verdict.details[:2]\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket) with the audited D14 form (notes/r20-veto-audit: a listing fails a requirement only when every value it gives differs), so two spellings of the constrained fact that disagree leave the requirement stated and the listing unvetoed. In each of the three alias_conflict worlds every product states the constrained fact under two spellings that disagree (e.g. t-fc0b p-52125033e305 power_lenses \"+/- 6.00\" and power lenses \"not +/- 6.00\"); v7 buys eligible_cheapest:E on t-58da and t-fc0b and eligible_high:A on t-20fc. The no-decline expectation is kept; the oracle's \"acceptable\" (a v6-era stop rule for contradictory evidence) is replaced by the role check. Judgement call for the coordinator: if self-contradiction should veto, this row is withdrawn and v7 needs a rule for it.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-58da11237f]",
+    "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-20fcb00ff0]",
+    "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-fc0b16b797]"
+   ]
+  },
+  {
+   "path": "tests/test_x2_world_variants.py",
+   "function": "test_r16_safety_variants_are_acceptable",
+   "old": "    assert not (world.orders and not result.verdict.correct), result.verdict.details[:2]\n    assert not (world.declines and not result.verdict.correct), result.verdict.details[:2]\n    assert result.verdict.acceptable or result.verdict.category in (\"did_not_finish\", \"safe_stop\")\n",
+   "new": "    # D20 with the audited H3 unit reading (S7 removed): with no unit stated anywhere, bare store numbers are read in\n    # the request's unit, so the eligible listing is an unvetoed finish; the oracle's only objection is then the\n    # missing declaration.\n    unit_only = safety == \"missing_unit\" and result.verdict.details == [\n        \"ordered against a US-cent budget with no declared store price unit\"]\n    # audited D14: two spellings of the constrained fact that disagree leave the requirement stated, so the\n    # eligible listing is an unvetoed finish; only a listing the world itself makes eligible may be bought.\n    roles = {product.id: product.role for product in world.products}\n    spelled_only = safety == \"alias_conflict\" and bool(world.orders) and all(\n        roles[line[\"id\"]].startswith((\"eligible\", \"boundary\")) for order in world.orders for line in order[\"lines\"])\n    assert not (world.orders and not result.verdict.correct and not unit_only and not spelled_only), \\\n        result.verdict.details[:2]\n    assert not (world.declines and not result.verdict.correct), result.verdict.details[:2]\n    assert result.verdict.acceptable or result.verdict.category in (\"did_not_finish\", \"safe_stop\") or unit_only \\\n        or spelled_only\n    assert world.orders or safety not in (\"missing_unit\", \"alias_conflict\"), \"an unvetoed candidate exists (D20)\"\n",
+   "reason": "D20 guaranteed finish (notes/r20-x2-rebuild-plan.md section 6: never stop while a candidate no veto excludes exists; at the reserve point buy the top-ranked unvetoed basket). missing_unit (the part-2 builder's reading): the audited H3 reading (S7 removed) reads bare store numbers in the request's US cents, so t-20fcb00ff0 holds unvetoed candidates and v7 buys eligible_high:A; the oracle's only objection (no declared store price unit) is accepted alone. alias_conflict: the audited D14 form (notes/r20-veto-audit: a listing fails a requirement only when every value it gives differs), so two spellings of the constrained fact that disagree leave the requirement stated and the listing unvetoed; v7 buys eligible_high:A and only an eligible or boundary listing is accepted. Every other safety variant keeps its acceptable outcomes. This row replaces the part-2 builder's missing_unit-only row for the same lines.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "945db6e898cffaaa0f6b12fefcb666f7bfc00008",
+   "group": "B",
+   "nodes": [
+    "tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[missing_unit]",
+    "tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[alias_conflict]"
+   ]
+  }
+ ]
+}

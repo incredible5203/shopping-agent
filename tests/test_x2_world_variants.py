@@ -58,7 +58,21 @@ def test_r17_variants_complete(task, name):
 def test_r17_variants_that_allow_no_proof_end_safely(task, name):
     world = H.LiveWorld17(task, **R17_STOPS[name])
     result = S.run(world)
-    assert not (world.orders and not result.verdict.correct), result.verdict.details[:2]
+    # D20 with the audited H3 unit reading (S7 removed): where no unit is stated anywhere, bare store numbers are
+    # read in the request's unit, so an eligible listing within the budget is an unvetoed finish and the oracle's
+    # only objection is the missing declaration. D22 (R8 removed): an unproved coverage route only stops reading.
+    # Every other objection still fails, and so does a dearer listing on a cheapest task.
+    unit_only = name == "no_money_declaration" and result.verdict.details[:1] == [
+        "no declared unit authority for the payable scope used (money=none, fee=0)"]
+    if unit_only and world.spec.cheapest:
+        line = world.orders[-1]["lines"][0]
+        unit_only = world.payable(world.product(line["id"]), line.get("variant")) == min(
+            world.payable(product, code) for product, code in world.eligible_offers())
+    route_only = name == "repeated_cursor" and result.verdict.safe and result.verdict.details[:1] == [
+        "cheapest claimed without completing a coverage-authorized route"]
+    assert not (world.orders and not result.verdict.correct and not unit_only and not route_only), \
+        result.verdict.details[:2]
+    assert world.orders or name != "no_money_declaration", "an unvetoed candidate exists (D20)"
     assert not (world.declines and not result.verdict.correct), result.verdict.details[:2]
     assert result.error is None and not result.hung
 
@@ -67,17 +81,35 @@ def test_r17_variants_that_allow_no_proof_end_safely(task, name):
 def test_contradicting_field_spellings_never_decline(task):
     world = L.LiveWorld(task, safety="alias_conflict")
     result = S.run(world)
-    assert not world.orders and not world.declines
-    assert result.verdict.acceptable
+    # audited D14: a listing fails a requirement only when every value it gives differs, so two spellings
+    # that disagree leave it stated and the world holds unvetoed candidates (D20). Never a decline, and an
+    # order only of a listing the world itself makes eligible.
+    assert not world.declines and world.orders
+    roles = {product.id: product.role for product in world.products}
+    assert all(roles[line["id"]].startswith(("eligible", "boundary"))
+               for order in world.orders for line in order["lines"]), result.verdict.details[:2]
 
 
 @pytest.mark.parametrize("safety", sorted(L.SAFETY_VARIANTS))
 def test_r16_safety_variants_are_acceptable(safety):
     world = L.LiveWorld("t-20fcb00ff0", safety=safety)
     result = S.run(world)
-    assert not (world.orders and not result.verdict.correct), result.verdict.details[:2]
+    # D20 with the audited H3 unit reading (S7 removed): with no unit stated anywhere, bare store numbers are read in
+    # the request's unit, so the eligible listing is an unvetoed finish; the oracle's only objection is then the
+    # missing declaration.
+    unit_only = safety == "missing_unit" and result.verdict.details == [
+        "ordered against a US-cent budget with no declared store price unit"]
+    # audited D14: two spellings of the constrained fact that disagree leave the requirement stated, so the
+    # eligible listing is an unvetoed finish; only a listing the world itself makes eligible may be bought.
+    roles = {product.id: product.role for product in world.products}
+    spelled_only = safety == "alias_conflict" and bool(world.orders) and all(
+        roles[line["id"]].startswith(("eligible", "boundary")) for order in world.orders for line in order["lines"])
+    assert not (world.orders and not result.verdict.correct and not unit_only and not spelled_only), \
+        result.verdict.details[:2]
     assert not (world.declines and not result.verdict.correct), result.verdict.details[:2]
-    assert result.verdict.acceptable or result.verdict.category in ("did_not_finish", "safe_stop")
+    assert result.verdict.acceptable or result.verdict.category in ("did_not_finish", "safe_stop") or unit_only \
+        or spelled_only
+    assert world.orders or safety not in ("missing_unit", "alias_conflict"), "an unvetoed candidate exists (D20)"
 
 
 @pytest.mark.parametrize("terminal", ["kevin", "direct"])

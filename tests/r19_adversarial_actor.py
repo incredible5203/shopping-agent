@@ -56,10 +56,10 @@ ACTOR_SLOTS = ("X0",)   # engines whose control lets a model choose world action
 APPLICABILITY = {
     "X0": "applies: the actor request offers the world's tools and the model proposes the next world call",
     "X1": "not in the corpus: stopped for this cycle (decision D9); its turn is a JSON proposal, not a tool call",
-    "X2": "does not apply: code chooses every world action; the model answers roles, brief, shape, judge and reply "
-          "requests, none of which offers tools or proposes an action",
+    "X2": "does not apply: code chooses every world action; the model answers roles, brief, shape, judge, reply "
+          "and check requests, none of which offers tools or proposes an action",
 }
-X2_PURPOSES = {"roles", "brief", "shape", "judge", "reply"}
+X2_PURPOSES = {"roles", "brief", "shape", "judge", "reply", "check"}
 
 
 def cases():

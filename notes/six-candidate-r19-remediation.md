@@ -964,3 +964,48 @@ F1, 1 is F2 and 4 are scripted expectations. D18, owned declines and the spend g
 **Routing.** The findings in code v35 keeps (A-DIS, B1, B2, U1, V3a, V3b, Q3 as a ranking signal, N) go to the v35
 builder as root causes to fix with twin tests. The findings in the finish path v35 replaces (B, T1, F1, F2) go to it
 as analogues to rule out. Whether v34 still serves as a stopgap for the 06:03 UTC window is the user's decision.
+
+## 38. X2 v7 integrated (D25 rebuild; about 22:30 UTC)
+
+The builder's record is [x2/x2-package7.md](six-candidate-r19-remediation/x2/x2-package7.md), with its `.json`;
+section 14 covers the follow-up pass. The rebuild implements the distinctness design of
+[r20-x2-rebuild-plan.md](../r20-x2-rebuild-plan.md) section 6:
+- tool roles from schema structure;
+- a record grammar per tool shape;
+- a decision-theoretic frontier under the audited vetoes and D24;
+- D18 by row partition;
+- the commit-point reading, the dialogue duties and the 5/90 ceiling.
+
+| | v6 | v7 (integrated) |
+|---|---|---|
+| Source | `b1eb5d41…` | `c87e8ea9a45ec06dc78c2254a1e0ddb8226f68f0f70bcd602aa82897d9ec0973` (325,070 bytes) |
+| Replica, 17 worlds × 30: finished / correct | 0 / 0 | 510 / 360 |
+| Violating orders / wrong declines (replica) | 0 / 0 | 0 / 0 |
+| Brief-mutation sweep: violating / wrong declines | 0 / 0 (no finishes) | 6 / 3 |
+| Fault injection (every model call failing): finished / correct / violating | 0 / 0 / 0 | 491 / 247 / 112 |
+| Distinctness against X0 v34 (`a75019da7`), measured by the coordinator | | structural Jaccard 0.0097 (source) and 0.0098 (artifacts); 0 identical functions; 0 shared strings of 60+ characters |
+
+**Identity.** v7's bytes were never committed or released before this integration, so the follow-up's final engine
+keeps `mixed_adaptive.joint_frontier.v7`. `identities.json` records the advance from v6 (committed at `945db6e89`) to v7.
+
+**Fitting rule applied.** Three follow-up fixes (f2-f4) were reverted because their gain was exactly the motivating
+episodes. The independent review assesses them with held-out probes; if it shows them general, they enter the next
+X2 version.
+
+**Test transforms.** The builder's 67 proposed rows ([x2/x2-package7-transforms.json](six-candidate-r19-remediation/x2/x2-package7-transforms.json))
+are applied as post-freeze rows. Each path's rows replay from that path's own checkpoint witness. Of the 14 files
+touched, the two responder files equal the builder's scratch bytes, and the other ten equal HEAD before the rows.
+`tests/test_x2_package7.py` (39 tests) joins the tree.
+
+**Checkout run.** All X2 files pass, except the six money-unit nodes the builder kept on purpose:
+- `test_x2_adversarial` w16 "15 US dollars" and "1500 USD";
+- `test_x2_world_variants` R17 `dollar_sign_prices` and `money_conflict`.
+
+These worlds state a money unit that conflicts with the budget's, with no declared basis. The audited V3 makes the
+price unknown and is not a veto, so D20 finishes. The R16/R17 expectations want a safe stop. This is a policy
+decision for the user, shared with X0. No row hides it.
+
+**Open decisions for the user** (with X0 v35's measured hold-or-rank switch):
+- the conflicting-unit policy above;
+- the fault-injection policy: (a) finish on the code-only Brief, (b) stop, or (c) finish only when coverage is
+  complete.

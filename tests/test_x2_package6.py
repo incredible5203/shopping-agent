@@ -22,7 +22,8 @@ def test_identity_is_v6():
     tree = ast.parse(S.SOURCE.read_text(encoding="utf-8"))
     values = {node.targets[0].id: node.value.value for node in tree.body
               if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and isinstance(node.value, ast.Constant)}
-    assert values["IMPLEMENTATION_ID"] == "mixed_adaptive.joint_frontier.v6"
+    assert values["IMPLEMENTATION_ID"].startswith("mixed_adaptive.joint_frontier.v") and \
+        int(values["IMPLEMENTATION_ID"].rsplit(".v", 1)[1]) >= 6
 
 
 def _bind_every_must_at(field):

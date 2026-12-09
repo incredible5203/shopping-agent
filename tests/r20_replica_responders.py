@@ -368,6 +368,37 @@ X2_ROLES = {"find_goods": ("search", {"query": "free_search_for", "cursor": "tok
             "decline": ("decline", {"text": "explanation_note"})}
 
 
+def replica_check(world, view):
+    """The commit-point reading as an honest model would give it on the replica: a stated constraint whose own
+    field holds only values that clearly differ (or an excluded value) is a miss, quoted from both texts."""
+    out = []
+    for listing in view["basket"]:
+        record = listing["record"] if isinstance(listing.get("record"), dict) else {}
+        facts = {}
+        for key, value in record.items():
+            if isinstance(value, dict):
+                facts.update(value)
+        misses = []
+        for row in world.spec.constraints:
+            at = next((name for name in facts if RW.spelled(name) == RW.spelled(row["field"])), None)
+            if at is None:
+                continue
+            values = X2R._members(facts[at])
+            want = row["value"]
+            if row["op"] == "eq":
+                bad = all(RW.value_clash(value, want) for value in values)
+            elif row["op"] == "ne":
+                bad = any(RW.spelled(value) == RW.spelled(want) for value in values)
+            elif row["op"] == "one_of":
+                bad = all(all(RW.value_clash(value, w) for w in want) for value in values)
+            else:
+                bad = not any(L.satisfies(row, value) for value in values)
+            if bad:
+                misses.append({"request_words": row["quote"], "at": at, "seen": str(facts[at])})
+        out.append({"key": listing["key"], "fits": "no" if misses else "yes", "misses": misses})
+    return {"listings": out}
+
+
 def x2(world):
     """X2 honest scripted responder for the replica (see module docstring)."""
     base = X2R.x2_responder(world)
@@ -384,6 +415,10 @@ def x2(world):
                 words = " ".join(str(tool.get("description") or "").split()[:4]).rstrip(".;:,")
                 tools.append({"name": tool["name"], "does": does, "words": words, "args": dict(args)})
             return {"tools": tools}
+        if purpose == "check":
+            world.x2_scripted.append({"purpose": purpose, "target": user.get("target"), "repair": "repair" in user,
+                                      "model": payload.get("model")})
+            return replica_check(world, view)
         if purpose == "reply":
             found = read_reveal(view.get("reply", ""))
             if found:

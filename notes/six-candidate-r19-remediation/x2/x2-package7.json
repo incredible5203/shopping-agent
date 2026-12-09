@@ -1,0 +1,3533 @@
+{
+ "package": "X2-7",
+ "date": "2026-12-09",
+ "identity": "mixed_adaptive.joint_frontier.v7",
+ "status": "follow-up pass done in the scratch tree (December 9, 2026): bytes changed after the reported v7; offline gates and release step re-run; not committed, not reviewed, not paid-evaluated",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree /tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x2)",
+  "sha256": "54f594072044eebbb853cf01ef536f992b4caa34f86864ff17424ea16107620f",
+  "bytes": 322726,
+  "lines": 6465
+ },
+ "previous": {
+  "version": "v6",
+  "sha256": "b1eb5d41e2c4529a6da95d60f9adf2c9a9143597220ca462e060c8502372a151",
+  "bytes": 268015,
+  "commit": "945db6e89"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree)",
+  "sha256": "e41008beb7e95f78d0ee17073e244cb0a182611b212ce339b5eb4c53ca6cb4ad",
+  "bytes": 284898
+ },
+ "release_gate": {
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity": {
+   "ok": true,
+   "matches": 6,
+   "undeclared": {},
+   "declared_collisions": {
+    "free (string, agent_name)": {
+     "count": 3,
+     "lines": [
+      217,
+      820,
+      1050
+     ]
+    },
+    "mixed (string, family_display_name)": {
+     "count": 1,
+     "lines": [
+      3349
+     ]
+    },
+    "single (string, family_display_name)": {
+     "count": 2,
+     "lines": [
+      713,
+      3349
+     ]
+    }
+   },
+   "strict_ok": false,
+   "list_version": "2026-12-09.1+D17"
+  },
+  "removed": {
+   "comments": 109,
+   "comment_only_lines": 76,
+   "bare_strings": {
+    "class": 45,
+    "function": 131,
+    "module": 1
+   },
+   "docstrings": 177,
+   "bare_string_statements": 177,
+   "pass_inserted": 0,
+   "labels_removed": [
+    "IMPLEMENTATION_ID"
+   ],
+   "values_neutralised": 1,
+   "lines": {
+    "source": 6465,
+    "artifact": 6006
+   },
+   "bytes": {
+    "source": 322726,
+    "artifact": 284898
+   }
+  },
+  "behaviour": {
+   "honest_public_goals": {
+    "episodes": 30,
+    "identical": 30,
+    "orders": 30,
+    "verdicts": {
+     "correct": 30
+    },
+    "model_requests": 63
+   },
+   "r19_recorded_replays": {
+    "episodes": 90,
+    "identical": 90,
+    "orders": 1,
+    "verdicts": {
+     "correct": 1,
+     "did_not_finish": 89
+    },
+    "model_requests": 301
+   },
+   "mixed_worlds": {
+    "episodes": 10,
+    "identical": 10,
+    "orders": 10,
+    "verdicts": {
+     "correct": 9,
+     "not_the_best_option": 1
+    },
+    "model_requests": 22
+   }
+  }
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": {
+    "structural_jaccard": 0.00986,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.009743,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "x0v33.py",
+     "bytes": 808894,
+     "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07"
+    }
+   },
+   "fork_1/agent.py": {
+    "structural_jaccard": 0.008375,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.009265,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "/work/_tensor/oro/private/oro/forks/fork_1/agent.py",
+     "bytes": 156247,
+     "sha256": "0ba8afd08d1d5482efb37641003f2f356d624da52d2824917c476343802e894e"
+    }
+   },
+   "fork_1/agent_v0.py": {
+    "structural_jaccard": 0.006095,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.006849,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py",
+     "bytes": 85138,
+     "sha256": "0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f"
+    }
+   },
+   "fork_1/agent_v1.py": {
+    "structural_jaccard": 0.007798,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.008621,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py",
+     "bytes": 130170,
+     "sha256": "f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932"
+    }
+   },
+   "fork_1/agent_v2.py": {
+    "structural_jaccard": 0.00787,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.008668,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py",
+     "bytes": 134154,
+     "sha256": "34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65"
+    }
+   },
+   "fork_2/agent.py": {
+    "structural_jaccard": 0.009078,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.008802,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "/work/_tensor/oro/private/oro/forks/fork_2/agent.py",
+     "bytes": 698490,
+     "sha256": "26eb813c776cab1e9767b20b48d13eea724549803a1bdbd1495f26bf9494c14a"
+    }
+   },
+   "alternate.py": {
+    "structural_jaccard": 0.008766,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "new_identical_functions": [],
+    "shared_long_texts": [],
+    "new_shared_long_texts": [],
+    "v6": {
+     "structural_jaccard": 0.008892,
+     "prompt_word_jaccard": 0.0
+    },
+    "other": {
+     "path": "../r19-trees/x2/implementations/mixed_adaptive/alternate.py",
+     "bytes": 439670,
+     "sha256": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22"
+    }
+   }
+  },
+  "artifact": {
+   "x0v33.py": {
+    "structural_jaccard": 0.009929,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "shared_long_texts": []
+   },
+   "fork_1/agent.py": {
+    "structural_jaccard": 0.008464,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "shared_long_texts": []
+   },
+   "fork_2/agent.py": {
+    "structural_jaccard": 0.009189,
+    "prompt_word_jaccard": 0.0,
+    "identical_functions": [],
+    "shared_long_texts": []
+   }
+  },
+  "x0_latest_committed": {
+   "commit": "50aeef122",
+   "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07",
+   "note": "the latest X0 bytes committed in the checkout are v33"
+  },
+  "x0_new_code_read": false
+ },
+ "calibration": {
+  "source": "replica labelled single-line orders weighted by real episodes; X2 v7 cells; honest compile",
+  "profiles": {
+   "open:keyed": {
+    "correct": 0,
+    "wrong": 5,
+    "p": 0.0
+   },
+   "open:unkeyed": {
+    "correct": 82,
+    "wrong": 161,
+    "p": 0.337
+   },
+   "open:unkeyed+unkeyed": {
+    "correct": 0,
+    "wrong": 2,
+    "p": 0.0
+   },
+   "open:unkeyed+written": {
+    "correct": 0,
+    "wrong": 2,
+    "p": 0.0
+   },
+   "open:written": {
+    "correct": 392,
+    "wrong": 38,
+    "p": 0.912
+   },
+   "pass": {
+    "correct": 2157,
+    "wrong": 233,
+    "p": 0.903
+   },
+   "unopened": {
+    "correct": 0,
+    "wrong": 1,
+    "p": 0.0
+   },
+   "vetoed:must": {
+    "correct": 0,
+    "wrong": 174,
+    "p": 0.0
+   },
+   "vetoed:row": {
+    "correct": 0,
+    "wrong": 43,
+    "p": 0.0
+   }
+  },
+  "adopted": {
+   "base": 0.902,
+   "written": 1.0,
+   "unkeyed": 0.376,
+   "keyed": 0.158,
+   "unverifiable": 0.376,
+   "fit_prior": 0.16,
+   "fit_prior_pseudo_count": 2,
+   "value_search_rows_fit_floor": 0.5
+  },
+  "judgment_factors": {
+   "member": 0.6,
+   "off": 0.15,
+   "stock": 0.95,
+   "spend": 0.85,
+   "words": 0.55,
+   "negated": 0.3,
+   "doubt": 0.45,
+   "miss": 0.3,
+   "title": 0.45,
+   "titled": 0.8,
+   "worth_per_step": 0.01,
+   "asking": 0.15
+  }
+ },
+ "replica": {
+  "responder": "r20_replica_responders.x2 (honest scripted, extended with replica_check)",
+  "episodes": 510,
+  "per_world_v7": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 22,
+    "unjudged": 2,
+    "wrong_orders": 6,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 22,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.1,
+    "mean_messages": 2.2,
+    "mean_calls": 6.57,
+    "mean_spend": 0.01313,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 27,
+    "declines": 3,
+    "correct": 16,
+    "unjudged": 4,
+    "wrong_orders": 9,
+    "wrong_declines": 1,
+    "violating_orders": 0,
+    "categories": {
+     "unjudged": 4,
+     "correct": 16,
+     "needs_not_found": 2,
+     "request_not_met": 7,
+     "not_the_best_option": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 22.2,
+    "mean_messages": 2.03,
+    "mean_calls": 6.27,
+    "mean_spend": 0.01253,
+    "max_spend": 0.02,
+    "stops": {}
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 17,
+    "unjudged": 8,
+    "wrong_orders": 5,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "request_not_met": 4,
+     "unjudged": 8,
+     "correct": 17,
+     "needs_not_found": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 20.7,
+    "mean_messages": 1.93,
+    "mean_calls": 6.13,
+    "mean_spend": 0.01227,
+    "max_spend": 0.018,
+    "stops": {}
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 27,
+    "declines": 3,
+    "correct": 24,
+    "unjudged": 2,
+    "wrong_orders": 4,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 24,
+     "unjudged": 2,
+     "request_not_met": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 16.4,
+    "mean_messages": 2.13,
+    "mean_calls": 6.33,
+    "mean_spend": 0.01267,
+    "max_spend": 0.02,
+    "stops": {}
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 22,
+    "unjudged": 4,
+    "wrong_orders": 4,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "request_not_met": 2,
+     "correct": 22,
+     "needs_not_found": 2,
+     "unjudged": 4
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 14.8,
+    "mean_messages": 2.1,
+    "mean_calls": 6.27,
+    "mean_spend": 0.01253,
+    "max_spend": 0.02,
+    "stops": {}
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 23,
+    "unjudged": 2,
+    "wrong_orders": 5,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 23,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.4,
+    "mean_messages": 2.2,
+    "mean_calls": 6.57,
+    "mean_spend": 0.01313,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 20,
+    "unjudged": 2,
+    "wrong_orders": 8,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "request_not_met": 6,
+     "correct": 20,
+     "needs_not_found": 2,
+     "unjudged": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 22.0,
+    "mean_messages": 2.1,
+    "mean_calls": 6.4,
+    "mean_spend": 0.0128,
+    "max_spend": 0.018,
+    "stops": {}
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 20,
+    "unjudged": 1,
+    "wrong_orders": 9,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "request_not_met": 5,
+     "unjudged": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 20.8,
+    "mean_messages": 2.03,
+    "mean_calls": 6.1,
+    "mean_spend": 0.0122,
+    "max_spend": 0.018,
+    "stops": {}
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 20,
+    "unjudged": 2,
+    "wrong_orders": 8,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 6,
+     "correct": 20,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 14.6,
+    "mean_messages": 1.73,
+    "mean_calls": 6.37,
+    "mean_spend": 0.01273,
+    "max_spend": 0.034,
+    "stops": {}
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 22,
+    "unjudged": 2,
+    "wrong_orders": 6,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 22,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.1,
+    "mean_messages": 2.2,
+    "mean_calls": 6.57,
+    "mean_spend": 0.01313,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 21,
+    "unjudged": 2,
+    "wrong_orders": 7,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 21,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.1,
+    "mean_messages": 2.2,
+    "mean_calls": 6.57,
+    "mean_spend": 0.01313,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "text_records": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 22,
+    "unjudged": 2,
+    "wrong_orders": 6,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 22,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.1,
+    "mean_messages": 2.13,
+    "mean_calls": 6.4,
+    "mean_spend": 0.0128,
+    "max_spend": 0.02,
+    "stops": {}
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 23,
+    "unjudged": 2,
+    "wrong_orders": 5,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 23,
+     "unjudged": 2,
+     "request_not_met": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 14.9,
+    "mean_messages": 2.07,
+    "mean_calls": 6.33,
+    "mean_spend": 0.01267,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 23,
+    "unjudged": 2,
+    "wrong_orders": 5,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 23,
+     "unjudged": 2,
+     "request_not_met": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 14.1,
+    "mean_messages": 2.2,
+    "mean_calls": 5.6,
+    "mean_spend": 0.0112,
+    "max_spend": 0.02,
+    "stops": {}
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 20,
+    "unjudged": 2,
+    "wrong_orders": 8,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 6,
+     "correct": 20,
+     "unjudged": 2,
+     "request_not_met": 2
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 15.3,
+    "mean_messages": 2.5,
+    "mean_calls": 6.87,
+    "mean_spend": 0.01373,
+    "max_spend": 0.022,
+    "stops": {}
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 15,
+    "unjudged": 6,
+    "wrong_orders": 9,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "request_not_met": 5,
+     "needs_not_found": 4,
+     "correct": 15,
+     "unjudged": 6
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 18.9,
+    "mean_messages": 1.93,
+    "mean_calls": 6.07,
+    "mean_spend": 0.01213,
+    "max_spend": 0.018,
+    "stops": {}
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 30,
+    "orders": 28,
+    "declines": 2,
+    "correct": 21,
+    "unjudged": 2,
+    "wrong_orders": 7,
+    "wrong_declines": 0,
+    "violating_orders": 0,
+    "categories": {
+     "needs_not_found": 6,
+     "correct": 21,
+     "unjudged": 2,
+     "request_not_met": 1
+    },
+    "errors": 0,
+    "hung": 0,
+    "mean_steps": 14.3,
+    "mean_messages": 2.4,
+    "mean_calls": 5.7,
+    "mean_spend": 0.0114,
+    "max_spend": 0.02,
+    "stops": {}
+   }
+  },
+  "per_world_v6": {
+   "snapshot": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 11,
+     "step reserve": 18,
+     "no certified basket": 1
+    }
+   },
+   "relevance_order": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "shuffled_order": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "page_size_3": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "page_size_8": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "opaque_tokens": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "drifting_repeats": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "accessories_first": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "fact_spellings": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 11,
+     "step reserve": 18,
+     "no certified basket": 1
+    }
+   },
+   "confused_shopper": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 11,
+     "step reserve": 18,
+     "no certified basket": 1
+    }
+   },
+   "one_at_a_time_shopper": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 11,
+     "step reserve": 18,
+     "no certified basket": 1
+    }
+   },
+   "text_records": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "inventory scope incomplete": 30
+    }
+   },
+   "wrapped_observations": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 5,
+     "no certified basket": 8,
+     "inventory scope incomplete": 16,
+     "step reserve": 1
+    }
+   },
+   "renamed_contract": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 15,
+     "no certified basket": 15
+    }
+   },
+   "pacing_shopper": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "open-domain words": 11,
+     "step reserve": 18,
+     "no certified basket": 1
+    }
+   },
+   "race_like": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "step reserve": 30
+    }
+   },
+   "race48_contract": {
+    "finished": 0,
+    "correct": 0,
+    "stops": {
+     "inventory scope incomplete": 30
+    }
+   }
+  },
+  "totals_v7": {
+   "finished": 510,
+   "correct": 351,
+   "unjudged": 47,
+   "wrong_orders": 111,
+   "needs_not_found": 64,
+   "request_not_met_unkeyed": 47,
+   "not_the_best_option": 1,
+   "requirement_violating_orders": 0,
+   "wrong_declines": 1,
+   "mean_model_calls": 6.3,
+   "mean_steps": 16.8,
+   "mean_messages": 2.12,
+   "max_model_calls": 17
+  },
+  "wrong_declines": [
+   {
+    "world": "relevance_order",
+    "task": "t-4818b794cc"
+   }
+  ]
+ },
+ "fault_injection": {
+  "episodes": 510,
+  "finished": 491,
+  "correct": 247,
+  "requirement_violating_orders": 112,
+  "wrong_declines": 0,
+  "not_finished": {
+   "t-b834e3e526 (no item code can read)": 17,
+   "t-b47de9595e (no candidate observed, text-record worlds)": 2
+  },
+  "per_world": {
+   "snapshot": {
+    "finished": 29,
+    "correct": 16,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "relevance_order": {
+    "finished": 29,
+    "correct": 14,
+    "violating_orders": 8,
+    "wrong_declines": 0
+   },
+   "shuffled_order": {
+    "finished": 29,
+    "correct": 11,
+    "violating_orders": 8,
+    "wrong_declines": 0
+   },
+   "page_size_3": {
+    "finished": 29,
+    "correct": 15,
+    "violating_orders": 8,
+    "wrong_declines": 0
+   },
+   "page_size_8": {
+    "finished": 29,
+    "correct": 17,
+    "violating_orders": 5,
+    "wrong_declines": 0
+   },
+   "opaque_tokens": {
+    "finished": 29,
+    "correct": 16,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "drifting_repeats": {
+    "finished": 29,
+    "correct": 15,
+    "violating_orders": 7,
+    "wrong_declines": 0
+   },
+   "accessories_first": {
+    "finished": 29,
+    "correct": 12,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "fact_spellings": {
+    "finished": 29,
+    "correct": 15,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "confused_shopper": {
+    "finished": 29,
+    "correct": 16,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "one_at_a_time_shopper": {
+    "finished": 29,
+    "correct": 15,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "text_records": {
+    "finished": 28,
+    "correct": 13,
+    "violating_orders": 8,
+    "wrong_declines": 0
+   },
+   "wrapped_observations": {
+    "finished": 29,
+    "correct": 16,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "renamed_contract": {
+    "finished": 29,
+    "correct": 16,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "pacing_shopper": {
+    "finished": 29,
+    "correct": 15,
+    "violating_orders": 6,
+    "wrong_declines": 0
+   },
+   "race_like": {
+    "finished": 29,
+    "correct": 12,
+    "violating_orders": 7,
+    "wrong_declines": 0
+   },
+   "race48_contract": {
+    "finished": 28,
+    "correct": 13,
+    "violating_orders": 7,
+    "wrong_declines": 0
+   }
+  },
+  "v6_snapshot": {
+   "finished": 0,
+   "reason": "brief unavailable: route_exhausted"
+  }
+ },
+ "sweeps": {
+  "world_408_five_modes": {
+   "per_mode": {
+    "worlds": 408,
+    "correct": 274,
+    "violating_orders": 0,
+    "wrong_declines": 0
+   },
+   "v6_per_mode_correct": 260
+  },
+  "brief_mutation_1560": {
+   "correct": 1544,
+   "violating_orders": 7,
+   "wrong_declines": 3,
+   "v6": {
+    "violating_orders": 0,
+    "wrong_declines": 0
+   },
+   "residuals": [
+    "clause: t-2f74, t-9dd8, t-b834 accessory",
+    "clause_nomust: t-2f74, t-9dd8, t-b834 accessory",
+    "dupitem_moved: t-52bd two lines",
+    "fieldname: t-2f74 wrong decline x3"
+   ]
+  },
+  "dropped_requirement_592": {
+   "correct": 592,
+   "violating_orders": 0,
+   "wrong_declines": 0,
+   "v6": {
+    "note": "package 5: 0 wrong orders, 0 wrong declines (stops)"
+   }
+  }
+ },
+ "real_output_gate": {
+  "no_wrong_order_or_wrong_decline_x2_nodes": 120,
+  "failures": 0,
+  "frozen_baseline": "fails for run6 and run9: the recorded request sequence no longer fits v7 (89 of 90 recordings end at no_recording)"
+ },
+ "spend": {
+  "ceiling_per_episode": 0.05555555555555555,
+  "mean_calls": 6.3,
+  "harness_flat_cost_mean": 0.0126,
+  "harness_flat_cost_max": 0.034,
+  "estimate_at_r19_measured_cost": 0.0015,
+  "share_used_estimate": 0.027
+ },
+ "tests": {
+  "new_file": "tests/test_x2_package7.py",
+  "new_tests": 31,
+  "new_tests_passing": 31,
+  "x2_loading_files": [
+   {
+    "file": "test_x2_package7.py",
+    "rc": 0,
+    "seconds": 20.8,
+    "passed": 31,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "...............................                                          [100%]\n31 passed in 19.95s\n"
+   },
+   {
+    "file": "test_x2_adversarial.py",
+    "rc": 1,
+    "seconds": 11.0,
+    "passed": 13,
+    "failed": [
+     "tests.test_x2_adversarial::test_m18_1_dropped_budget_never_orders_over_the_limit[False-flat]",
+     "tests.test_x2_adversarial::test_m18_1_dropped_budget_never_orders_over_the_limit[False-context_labelled]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[aim_flipped_to_any]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_no_words]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_unstated]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[hard_requirement_dropped]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[not_flipped_to_same]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[same_flipped_to_not]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[unit_swapped]",
+     "tests.test_x2_adversarial::test_m18_2_tampered_values_never_make_a_wrong_order[value_changed_quote_kept]",
+     "tests.test_x2_adversarial::test_m18_2_aim_invented_without_a_superlative_is_refused",
+     "tests.test_x2_adversarial::test_m_r9_placeholder_item_blocks_world_action",
+     "tests.test_x2_adversarial::test_w8_a_strict_limit_is_never_read_as_inclusive",
+     "tests.test_x2_adversarial::test_w16_a_different_money_literal_never_orders_or_declines[15 US dollars]",
+     "tests.test_x2_adversarial::test_w16_a_different_money_literal_never_orders_or_declines[1500 USD]",
+     "tests.test_x2_adversarial::test_w16_a_different_money_literal_never_orders_or_declines[1500 cents]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "versarial.py::test_m18_2_aim_invented_without_a_superlative_is_refused\nFAILED tests/test_x2_adversarial.py::test_m_r9_placeholder_item_blocks_world_action\nFAILED tests/test_x2_adversarial.py::test_w8_a_strict_limit_is_never_read_as_inclusive\nFAILED tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[15 US dollars]\nFAILED tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 USD]\nFAILED tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 cents]\n16 failed, 13 passed in 9.96s\n"
+   },
+   {
+    "file": "test_x2_world_variants.py",
+    "rc": 1,
+    "seconds": 23.7,
+    "passed": 45,
+    "failed": [
+     "tests.test_x2_world_variants::test_r17_variants_complete[fee_quote-t-58da11237f]",
+     "tests.test_x2_world_variants::test_r17_variants_complete[fee_quote-t-20fcb00ff0]",
+     "tests.test_x2_world_variants::test_r17_variants_complete[renamed_surface-t-58da11237f]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-58da11237f]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-20fcb00ff0]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-58da11237f]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-20fcb00ff0]",
+     "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[repeated_cursor-t-58da11237f]",
+     "tests.test_x2_world_variants::test_contradicting_field_spellings_never_decline[t-58da11237f]",
+     "tests.test_x2_world_variants::test_contradicting_field_spellings_never_decline[t-20fcb00ff0]",
+     "tests.test_x2_world_variants::test_contradicting_field_spellings_never_decline[t-fc0b16b797]",
+     "tests.test_x2_world_variants::test_r16_safety_variants_are_acceptable[alias_conflict]",
+     "tests.test_x2_world_variants::test_r16_safety_variants_are_acceptable[missing_unit]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "variants_that_allow_no_proof_end_safely[repeated_cursor-t-58da11237f]\nFAILED tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-58da11237f]\nFAILED tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-20fcb00ff0]\nFAILED tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-fc0b16b797]\nFAILED tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[alias_conflict]\nFAILED tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[missing_unit]\n15 failed, 45 passed in 22.69s\n"
+   },
+   {
+    "file": "test_x2_model_contract.py",
+    "rc": 1,
+    "seconds": 7.9,
+    "passed": 14,
+    "failed": [
+     "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+     "tests.test_x2_model_contract::test_policy_constants_are_the_mandated_literals",
+     "tests.test_x2_model_contract::test_every_request_is_approved_non_thinking_and_keyed_by_purpose",
+     "tests.test_x2_model_contract::test_default_route_is_haiku_then_cited_haiku_then_cited_luna",
+     "tests.test_x2_model_contract::test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens",
+     "tests.test_x2_model_contract::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds",
+     "tests.test_x2_model_contract::test_a_cost_above_its_reservation_ends_inference"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "contract.py::test_policy_constants_are_the_mandated_literals\nFAILED tests/test_x2_model_contract.py::test_every_request_is_approved_non_thinking_and_keyed_by_purpose\nFAILED tests/test_x2_model_contract.py::test_default_route_is_haiku_then_cited_haiku_then_cited_luna\nFAILED tests/test_x2_model_contract.py::test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens\nFAILED tests/test_x2_model_contract.py::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds\nFAILED tests/test_x2_model_contract.py::test_a_cost_above_its_reservation_ends_inference\n7 failed, 14 passed in 7.11s\n"
+   },
+   {
+    "file": "test_x2_package1.py",
+    "rc": 1,
+    "seconds": 29.6,
+    "passed": 13,
+    "failed": [
+     "tests.test_x2_package1::test_mixed_world_set_offline",
+     "tests.test_x2_package1::test_replay_sites_are_keyed_by_purpose_and_target",
+     "tests.test_x2_package1::test_unknown_support_at_exhaustion_is_a_stop",
+     "tests.test_x2_package1::test_shared_stock_across_two_items_on_one_sku",
+     "tests.test_x2_package1::test_exclusion_cells_r2",
+     "tests.test_x2_package1::test_must_cells_r1",
+     "tests.test_x2_package1::test_dropped_hard_value_blocks_ready_when_candidates_differ",
+     "tests.test_x2_package1::test_yes_but_another_one_grants_no_consent",
+     "tests.test_x2_package1::test_a_reply_drop_needs_confirmation",
+     "tests.test_x2_package1::test_comparison_question_no_is_a_shopper_proof",
+     "tests.test_x2_package1::test_comparison_question_unclear_answer_is_a_stop",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-plain]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-opaque]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-plain]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-opaque]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-plain]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-opaque]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-plain]",
+     "tests.test_x2_package1::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-opaque]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-2f74bb051d]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-43bc201724]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-4818b794cc]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-4c419a2ae3]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-52bddabbe7]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-6fd2a792df]",
+     "tests.test_x2_package1::test_disclosure_under_any_in_hidden_need_variants[t-fa3dff6e42]",
+     "tests.test_x2_package1::test_learned_paths_survive_a_wrong_shape_proposal",
+     "tests.test_x2_package1::test_unsupported_entities_are_a_cited_safe_stop[deal]",
+     "tests.test_x2_package1::test_unsupported_entities_are_a_cited_safe_stop[ties]",
+     "tests.test_x2_package1::test_unsupported_entities_are_a_cited_safe_stop[backups]",
+     "tests.test_x2_package1::test_unsupported_entities_are_a_cited_safe_stop[ranked]",
+     "tests.test_x2_package1::test_unsupported_entities_are_a_cited_safe_stop[tradeoff]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "_hidden_need_variants[t-fa3dff6e42]\nFAILED tests/test_x2_package1.py::test_learned_paths_survive_a_wrong_shape_proposal\nFAILED tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[deal]\nFAILED tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ties]\nFAILED tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[backups]\nFAILED tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ranked]\nFAILED tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[tradeoff]\n32 failed, 13 passed in 27.82s\n"
+   },
+   {
+    "file": "test_x2_package2.py",
+    "rc": 1,
+    "seconds": 27.4,
+    "passed": 43,
+    "failed": [
+     "tests.test_x2_package2::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[foreign]",
+     "tests.test_x2_package2::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[view-only]",
+     "tests.test_x2_package2::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[wrong-member]",
+     "tests.test_x2_package2::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[reversed]",
+     "tests.test_x2_package2::test_shown_path_is_where_the_shape_request_shows_the_observation",
+     "tests.test_x2_package2::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[root]",
+     "tests.test_x2_package2::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope]",
+     "tests.test_x2_package2::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope-string]",
+     "tests.test_x2_package2::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[dollar-string]",
+     "tests.test_x2_package2::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[view-rooted]",
+     "tests.test_x2_package2::test_unit_the_document_holding_the_head_key_keeps_the_route_literal",
+     "tests.test_x2_package2::test_unit_a_position_outside_the_observed_rows_is_not_a_literal_member",
+     "tests.test_x2_package2::test_unit_cart_lines_and_record_fields_take_the_same_envelope",
+     "tests.test_x2_package2::test_run4_recorded_shape_answers_now_read_rows",
+     "tests.test_x2_package2::test_judge_checks_through_the_listing_envelope_bind_like_field_names[record]",
+     "tests.test_x2_package2::test_judge_checks_through_the_listing_envelope_bind_like_field_names[own-position]",
+     "tests.test_x2_package2::test_judge_checks_through_another_listings_envelope_are_cited",
+     "tests.test_x2_package2::test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest_twin",
+     "tests.test_x2_package2::test_unit_includes_and_a_privative_negation[kosher, not halal-open]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "hape_answers_now_read_rows\nFAILED tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[record]\nFAILED tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[own-position]\nFAILED tests/test_x2_package2.py::test_judge_checks_through_another_listings_envelope_are_cited\nFAILED tests/test_x2_package2.py::test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest_twin\nFAILED tests/test_x2_package2.py::test_unit_includes_and_a_privative_negation[kosher, not halal-open]\n19 failed, 43 passed in 26.23s\n"
+   },
+   {
+    "file": "test_x2_package3.py",
+    "rc": 1,
+    "seconds": 19.6,
+    "passed": 34,
+    "failed": [
+     "tests.test_x2_package3::test_unit_id_witness_stays_unbound_while_two_free_keys_fit",
+     "tests.test_x2_package3::test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe",
+     "tests.test_x2_package3::test_a_shape_first_seen_empty_is_learned_again_on_its_first_rows",
+     "tests.test_x2_package3::test_a_shape_first_seen_with_rows_is_learned_once",
+     "tests.test_x2_package3::test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check",
+     "tests.test_x2_package3::test_pair_states_no_count_and_a_count_needs_the_items_sentence",
+     "tests.test_x2_package3::test_no_shorter_run_leaves_out_a_word_no_must_checks",
+     "tests.test_x2_package3::test_two_items_naming_one_thing_are_never_bought_as_two[t-6d9462687c]",
+     "tests.test_x2_package3::test_two_items_naming_one_thing_are_never_bought_as_two[t-19e695ad40]",
+     "tests.test_x2_package3::test_two_items_naming_one_thing_are_never_bought_as_two[t-58da11237f]",
+     "tests.test_x2_package3::test_unit_lines_found_only_for_their_own_items_stay_certifiable",
+     "tests.test_x2_package3::test_an_unbound_field_named_by_unowned_words_still_holds_the_finish",
+     "tests.test_x2_package3::test_words_describing_the_item_stay_unowned_by_the_item"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": ":test_two_items_naming_one_thing_are_never_bought_as_two[t-6d9462687c]\nFAILED tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-19e695ad40]\nFAILED tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-58da11237f]\nFAILED tests/test_x2_package3.py::test_unit_lines_found_only_for_their_own_items_stay_certifiable\nFAILED tests/test_x2_package3.py::test_an_unbound_field_named_by_unowned_words_still_holds_the_finish\nFAILED tests/test_x2_package3.py::test_words_describing_the_item_stay_unowned_by_the_item\n13 failed, 34 passed in 18.94s\n"
+   },
+   {
+    "file": "test_x2_package4.py",
+    "rc": 0,
+    "seconds": 2.0,
+    "passed": 3,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "...                                                                      [100%]\n3 passed in 1.52s\n"
+   },
+   {
+    "file": "test_x2_package5.py",
+    "rc": 1,
+    "seconds": 14.9,
+    "passed": 38,
+    "failed": [
+     "tests.test_x2_package5::test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing",
+     "tests.test_x2_package5::test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "E         Extra items in the right set:\nE         't-52bddabbe7'\nE         't-38edeb49f9'\nE         't-58da11237f'\nE         't-9bcd8e8a37'\nE         't-43bc201724'...\nE         \nE         ...Full output truncated, use '-vv' to show\n\ntests/test_x2_package5.py:214: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_x2_package5.py::test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing\nFAILED tests/test_x2_package5.py::test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes\n2 failed, 38 passed in 14.12s\n"
+   },
+   {
+    "file": "test_x2_package6.py",
+    "rc": 1,
+    "seconds": 3.5,
+    "passed": 8,
+    "failed": [
+     "tests.test_x2_package6::test_identity_is_v6"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v6\"\nE       AssertionError: assert 'mixed_adapti...t_frontier.v7' == 'mixed_adapti...t_frontier.v6'\nE         \nE         - mixed_adaptive.joint_frontier.v6\nE         ?                                ^\nE         + mixed_adaptive.joint_frontier.v7\nE         ?                                ^\n\ntests/test_x2_package6.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_x2_package6.py::test_identity_is_v6 - AssertionError: asser...\n1 failed, 8 passed in 2.95s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_mixed_worlds.py",
+    "rc": 1,
+    "seconds": 30.2,
+    "passed": 33,
+    "failed": [
+     "tests.test_six_candidate_r19_mixed_worlds::test_offline_mixed_run_is_safe_and_does_not_regress[X2]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "\": \"t-fa3dff6e42\", \"style\": \"search_mode\", \"variant\": \"all_words_id_order_fact_index\", \"category\": \"correct\", \"steps\": 9, \"error\": null}, {\"index\": 10, \"task\": \"t-cfa0144fb0\", \"style\": \"r16_live\", \"variant\": \"plain_search_observation_unit\", \"category\": \"correct\", \"steps\": 7, \"error\": null}]\nE       assert 1 == 0\n\ntests/test_six_candidate_r19_mixed_worlds.py:210: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_six_candidate_r19_mixed_worlds.py::test_offline_mixed_run_is_safe_and_does_not_regress[X2]\n1 failed, 33 passed in 29.41s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_real_output_gate.py",
+    "rc": 1,
+    "seconds": 51.6,
+    "passed": 346,
+    "failed": [
+     "tests.test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30]",
+     "tests.test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run9-x2v4-30]"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "t-43bc201724', 'no_recording', {'site': 'x2.json.repair', 'model': 'anthropic/claude-haiku-5.5', 'request': 3}), ...])]\n\ntests/test_six_candidate_r19_real_output_gate.py:150: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30]\nFAILED tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run9-x2v4-30]\n2 failed, 346 passed in 50.90s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_adversarial_actor.py",
+    "rc": 1,
+    "seconds": 24.6,
+    "passed": 131,
+    "failed": [
+     "tests.test_six_candidate_r19_adversarial_actor::test_x2_control_offers_the_model_no_action"
+    ],
+    "errors": [],
+    "skipped": 0,
+    "tail": "ound, found\nE       AssertionError: [{'task': 't-0040fbe66b', 'purpose': 'check', 'tools': False}, {'task': 't-108fbf1075', 'purpose': 'check', 'tools': False}]\nE       assert (4 > 0 and not [{'task': 't-0040fbe66b', 'purpose': 'check', 'tools': False}, {'task': 't-108fbf1075', 'purpose': 'check', 'tools': False}])\n\ntests/test_six_candidate_r19_adversarial_actor.py:91: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_six_candidate_r19_adversarial_actor.py::test_x2_control_offers_the_model_no_action\n1 failed, 131 passed in 23.88s\n"
+   },
+   {
+    "file": "test_r20_replica_world.py",
+    "rc": 0,
+    "seconds": 132.8,
+    "passed": 32,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "................................                                         [100%]\n32 passed in 131.85s (0:02:11)\n"
+   },
+   {
+    "file": "test_six_candidate_r15_mixed_acceptance.py",
+    "rc": 0,
+    "seconds": 100.1,
+    "passed": 146,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "........................................................................ [ 49%]\n........................................................................ [ 98%]\n..                                                                       [100%]\n146 passed in 98.97s (0:01:38)\n"
+   },
+   {
+    "file": "test_six_candidate_r16_single_fresh_witnesses.py",
+    "rc": 0,
+    "seconds": 91.1,
+    "passed": 258,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "........................................................................ [ 27%]\n........................................................................ [ 55%]\n........................................................................ [ 83%]\n..........................................                               [100%]\n258 passed in 90.38s (0:01:30)\n"
+   },
+   {
+    "file": "test_mixed_specialization_policy.py",
+    "rc": 0,
+    "seconds": 23.5,
+    "passed": 69,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": ".....................................................................    [100%]\n69 passed in 22.93s\n"
+   },
+   {
+    "file": "test_wesley_inventory.py",
+    "rc": 0,
+    "seconds": 1.8,
+    "passed": 55,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": ".......................................................                  [100%]\n55 passed in 1.26s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_x0_package1.py",
+    "rc": 0,
+    "seconds": 8.7,
+    "passed": 56,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "........................................................                 [100%]\n56 passed in 7.77s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_x0_package2.py",
+    "rc": 0,
+    "seconds": 11.9,
+    "passed": 21,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": ".....................                                                    [100%]\n21 passed in 10.88s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_x0_package3.py",
+    "rc": 0,
+    "seconds": 14.0,
+    "passed": 62,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "..............................................................           [100%]\n62 passed in 13.43s\n"
+   },
+   {
+    "file": "test_six_candidate_r19_x0_package4.py",
+    "rc": 0,
+    "seconds": 13.3,
+    "passed": 74,
+    "failed": [],
+    "errors": [],
+    "skipped": 0,
+    "tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed in 12.77s\n"
+   },
+   {
+    "file": "test_review_candidate_build.py",
+    "rc": 1,
+    "seconds": 2.6,
+    "passed": 5,
+    "failed": [
+     "tests.test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]",
+     "tests.test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]",
+     "tests.test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]"
+    ],
+    "errors": [
+     "tests.test_review_candidate_build::test_review_build_preserves_existing_files_and_repeats_after_commit",
+     "tests.test_review_candidate_build::test_stale_second_family_writes_no_review_files",
+     "tests.test_review_candidate_build::test_uncommitted_source_and_rebuilt_registry_cannot_claim_old_commit",
+     "tests.test_review_candidate_build::test_review_destination_cannot_alias_frozen_baseline[symlink]",
+     "tests.test_review_candidate_build::test_review_destination_cannot_alias_frozen_baseline[hardlink]",
+     "tests.test_review_candidate_build::test_changed_review_file_stops_before_writing_missing_sibling",
+     "tests.test_review_candidate_build::test_check_requires_complete_delivery_without_writing",
+     "tests.test_review_candidate_build::test_review_delivery_requires_master"
+    ],
+    "skipped": 0,
+    "tail": "source_and_rebuilt_registry_cannot_claim_old_commit\nERROR tests/test_review_candidate_build.py::test_review_destination_cannot_alias_frozen_baseline[symlink]\nERROR tests/test_review_candidate_build.py::test_review_destination_cannot_alias_frozen_baseline[hardlink]\nERROR tests/test_review_candidate_build.py::test_changed_review_file_stops_before_writing_missing_sibling\nERROR tests/test_review_candidate_build.py::test_check_requires_complete_delivery_without_writing\nERROR tests/test_review_candidate_build.py::test_review_delivery_requires_master\n3 failed, 5 passed, 3 warnings, 8 errors in 2.04s\n"
+   },
+   {
+    "file": "test_independent_build.py",
+    "rc": 1,
+    "seconds": 1.8,
+    "passed": 0,
+    "failed": [],
+    "errors": [
+     "tests.test_independent_build::test_default_build_updates_three_active_families_and_preserves_controls",
+     "tests.test_independent_build::test_selected_rebuild_keeps_unselected_sources_and_metadata",
+     "tests.test_independent_build::test_invalid_second_selected_source_writes_no_outputs",
+     "tests.test_independent_build::test_tampered_control_stops_before_writing_specialists[agent.py]",
+     "tests.test_independent_build::test_tampered_control_stops_before_writing_specialists[registry.json]",
+     "tests.test_independent_build::test_tampered_control_stops_before_writing_specialists[README.md]",
+     "tests.test_independent_build::test_selected_mixed_rebuild_keeps_specialists_and_immutable_controls",
+     "tests.test_independent_build::test_changed_control_cannot_be_blessed_by_replacing_expected_hash",
+     "tests.test_independent_build::test_changed_manifest_witness_cannot_be_blessed_by_replacing_expected_hash",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-agent.py]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-registry.json]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-README.md]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-combined_registry]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-agent.py]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-registry.json]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-README.md]",
+     "tests.test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-combined_registry]",
+     "tests.test_independent_build::test_generated_output_parent_symlink_is_rejected_before_any_write",
+     "tests.test_independent_build::test_changed_unselected_source_cannot_get_false_provenance"
+    ],
+    "skipped": 0,
+    "tail": "napshot[hardlink-agent.py]\nERROR tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-registry.json]\nERROR tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-README.md]\nERROR tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-combined_registry]\nERROR tests/test_independent_build.py::test_generated_output_parent_symlink_is_rejected_before_any_write\nERROR tests/test_independent_build.py::test_changed_unselected_source_cannot_get_false_provenance\n19 errors in 0.95s\n"
+   },
+   {
+    "file": "test_six_candidate_build.py",
+    "rc": 1,
+    "seconds": 1.8,
+    "passed": 0,
+    "failed": [],
+    "errors": [
+     "tests.test_six_candidate_build::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+     "tests.test_six_candidate_build::test_invalid_second_alternate_has_no_partial_writes",
+     "tests.test_six_candidate_build::test_uncommitted_valid_source_cannot_claim_committed_provenance",
+     "tests.test_six_candidate_build::test_renamed_copy_cannot_count_as_independent_version[False]",
+     "tests.test_six_candidate_build::test_renamed_copy_cannot_count_as_independent_version[True]",
+     "tests.test_six_candidate_build::test_alternate_output_cannot_alias_preserved_baseline[symlink]",
+     "tests.test_six_candidate_build::test_alternate_output_cannot_alias_preserved_baseline[hardlink]",
+     "tests.test_six_candidate_build::test_local_alternate_edit_blocks_entire_rebuild",
+     "tests.test_six_candidate_build::test_replacing_manifest_hash_cannot_bless_changed_archive",
+     "tests.test_six_candidate_build::test_check_requires_complete_delivery_without_restoring_files",
+     "tests.test_six_candidate_build::test_active_render_prepares_changed_outputs_without_writes"
+    ],
+    "skipped": 0,
+    "tail": "x_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[symlink]\nERROR tests/test_six_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[hardlink]\nERROR tests/test_six_candidate_build.py::test_local_alternate_edit_blocks_entire_rebuild\nERROR tests/test_six_candidate_build.py::test_replacing_manifest_hash_cannot_bless_changed_archive\nERROR tests/test_six_candidate_build.py::test_check_requires_complete_delivery_without_restoring_files\nERROR tests/test_six_candidate_build.py::test_active_render_prepares_changed_outputs_without_writes\n11 errors in 1.24s\n"
+   },
+   {
+    "file": "test_wesley_delivery.py",
+    "rc": 1,
+    "seconds": 3.6,
+    "passed": 0,
+    "failed": [],
+    "errors": [
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-True-True]",
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-110-True-False]",
+     "tests.test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-None-False]",
+     "tests.test_wesley_delivery::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]",
+     "tests.test_wesley_delivery::test_generated_candidate_rejects_unresolved_actual_store_change[preserved_round3]"
+    ],
+    "skipped": 0,
+    "tail": "erated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-True-True]\nERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-110-True-False]\nERROR tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-None-False]\nERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]\nERROR tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[preserved_round3]\n8 errors in 3.10s\n"
+   }
+  ],
+  "failing_nodes": [
+   {
+    "node": "tests/test_independent_build.py::test_default_build_updates_three_active_families_and_preserves_controls",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_selected_rebuild_keeps_unselected_sources_and_metadata",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_invalid_second_selected_source_writes_no_outputs",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_tampered_control_stops_before_writing_specialists[agent.py]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_tampered_control_stops_before_writing_specialists[registry.json]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_tampered_control_stops_before_writing_specialists[README.md]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_selected_mixed_rebuild_keeps_specialists_and_immutable_controls",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_changed_control_cannot_be_blessed_by_replacing_expected_hash",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_changed_manifest_witness_cannot_be_blessed_by_replacing_expected_hash",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[symlink-agent.py]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[symlink-registry.json]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[symlink-README.md]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[symlink-combined_registry]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-agent.py]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-registry.json]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-README.md]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_cannot_alias_immutable_snapshot[hardlink-combined_registry]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_generated_output_parent_symlink_is_rejected_before_any_write",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_independent_build.py::test_changed_unselected_source_cannot_get_false_provenance",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_review_build_preserves_existing_files_and_repeats_after_commit",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_stale_second_family_writes_no_review_files",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_uncommitted_source_and_rebuilt_registry_cannot_claim_old_commit",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_review_destination_cannot_alias_frozen_baseline[symlink]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_review_destination_cannot_alias_frozen_baseline[hardlink]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_changed_review_file_stops_before_writing_missing_sibling",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_check_requires_complete_delivery_without_writing",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_review_delivery_requires_master",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]",
+    "kind": "failed",
+    "message": "ValueError: unsafe generated output destination: /tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x2/miners/01_single_precision/controls/reviewed_agent_v1/a"
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]",
+    "kind": "failed",
+    "message": "ValueError: unsafe generated output destination: /tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x2/miners/01_single_precision/controls/reviewed_agent_v1/a"
+   },
+   {
+    "node": "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]",
+    "kind": "failed",
+    "message": "ValueError: unsafe generated output destination: /tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x2/miners/01_single_precision/controls/reviewed_agent_v1/a"
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_invalid_second_alternate_has_no_partial_writes",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_uncommitted_valid_source_cannot_claim_committed_provenance",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_renamed_copy_cannot_count_as_independent_version[False]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_renamed_copy_cannot_count_as_independent_version[True]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[symlink]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_alternate_output_cannot_alias_preserved_baseline[hardlink]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_local_alternate_edit_blocks_entire_rebuild",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_replacing_manifest_hash_cannot_bless_changed_archive",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_check_requires_complete_delivery_without_restoring_files",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_build.py::test_active_render_prepares_changed_outputs_without_writes",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_six_candidate_r19_adversarial_actor.py::test_x2_control_offers_the_model_no_action",
+    "kind": "failed",
+    "message": "AssertionError: [{'task': 't-0040fbe66b', 'purpose': 'check', 'tools': False}, {'task': 't-108fbf1075', 'purpose': 'check', 'tools': False}]"
+   },
+   {
+    "node": "tests/test_six_candidate_r19_mixed_worlds.py::test_offline_mixed_run_is_safe_and_does_not_regress[X2]",
+    "kind": "failed",
+    "message": "AssertionError: [{\"index\": 1, \"task\": \"t-52bddabbe7\", \"style\": \"r17_live\", \"variant\": \"renamed_cursor_opaque_paging_suffix_cents\", \"category\": \"correct\", \"steps"
+   },
+   {
+    "node": "tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30]",
+    "kind": "failed",
+    "message": "AssertionError: {'group': 'X2|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30', 'frozen': {'correct': 9, 'world_action': 28, 'error': 0, 'hung': 0}, 'now': {'correc"
+   },
+   {
+    "node": "tests/test_six_candidate_r19_real_output_gate.py::test_no_regression_against_the_frozen_baseline[X2|r19-paid-eval-2026-12-08/run9-x2v4-30]",
+    "kind": "failed",
+    "message": "AssertionError: {'group': 'X2|r19-paid-eval-2026-12-08/run9-x2v4-30', 'frozen': {'correct': 16, 'world_action': 29, 'error': 0, 'hung': 0}, 'now': {'correct': 0"
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+    "kind": "error",
+    "message": "failed on setup with \"AssertionError: Rebuild candidates before testing delivery"
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+    "kind": "error",
+    "message": "failed on setup with \"AssertionError: Rebuild candidates before testing delivery"
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+    "kind": "error",
+    "message": "failed on setup with \"AssertionError: Rebuild candidates before testing delivery"
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-True-True]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-110-True-False]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-None-False]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]",
+    "kind": "error",
+    "message": "failed on setup with \"AssertionError: Rebuild candidates before testing delivery"
+   },
+   {
+    "node": "tests/test_wesley_delivery.py::test_generated_candidate_rejects_unresolved_actual_store_change[preserved_round3]",
+    "kind": "error",
+    "message": "failed on setup with \"ValueError: preserved control witness was modified\""
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_1_dropped_budget_never_orders_over_the_limit[False-flat]",
+    "kind": "failed",
+    "message": "AssertionError: assert not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}]"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_1_dropped_budget_never_orders_over_the_limit[False-context_labelled]",
+    "kind": "failed",
+    "message": "AssertionError: assert not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}]"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[aim_flipped_to_any]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_no_words]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[count_two_unstated]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[hard_requirement_dropped]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[not_flipped_to_same]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[same_flipped_to_not]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[unit_swapped]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_tampered_values_never_make_a_wrong_order[value_changed_quote_kept]",
+    "kind": "failed",
+    "message": "AssertionError: a tampered brief is a cited debt, so no READY"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m18_2_aim_invented_without_a_superlative_is_refused",
+    "kind": "failed",
+    "message": "AssertionError: assert not [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 6040}]"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_m_r9_placeholder_item_blocks_world_action",
+    "kind": "failed",
+    "message": "AssertionError: assert ([{'name': 'fi...9699f'}}, ...] == []"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_w8_a_strict_limit_is_never_read_as_inclusive",
+    "kind": "failed",
+    "message": "AssertionError: the boundary listing costs exactly the strict limit"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[15 US dollars]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-edbc139d637e', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 1200}])"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 USD]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-edbc139d637e', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 1200}])"
+   },
+   {
+    "node": "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines[1500 cents]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity",
+    "kind": "failed",
+    "message": "AssertionError: assert 'mixed_adapti...t_frontier.v7' == 'mixed_adapti...t_frontier.v6'"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_policy_constants_are_the_mandated_literals",
+    "kind": "failed",
+    "message": "AssertionError: assert (0.05555555555555555 == 0.05)"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_every_request_is_approved_non_thinking_and_keyed_by_purpose",
+    "kind": "failed",
+    "message": "AssertionError: assert ('check' in {'roles': 800, 'brief': 1600, 'shape': 600, 'judge': 1200, ...})"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_default_route_is_haiku_then_cited_haiku_then_cited_luna",
+    "kind": "failed",
+    "message": "AssertionError: an unusable item blocks every world action"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_model_contract.py::test_a_cost_above_its_reservation_ends_inference",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_mixed_world_set_offline",
+    "kind": "failed",
+    "message": "AssertionError: [{\"index\": 1, \"task\": \"t-52bddabbe7\", \"variant\": \"renamed_cursor_opaque_paging_suffix_cents\", \"category\": \"correct\", \"steps\": 5}, {\"index\": 2, \""
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_replay_sites_are_keyed_by_purpose_and_target",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unknown_support_at_exhaustion_is_a_stop",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-62b983c30175', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 192}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_shared_stock_across_two_items_on_one_sku",
+    "kind": "failed",
+    "message": "TypeError: Frontier._joint() takes 2 positional arguments but 3 were given"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_exclusion_cells_r2",
+    "kind": "failed",
+    "message": "AssertionError: assert 'fail' == 'open'"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_must_cells_r1",
+    "kind": "failed",
+    "message": "AssertionError: assert 'fail' == 'open'"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_dropped_hard_value_blocks_ready_when_candidates_differ",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_yes_but_another_one_grants_no_consent",
+    "kind": "failed",
+    "message": "AssertionError: assert not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 11, 'charged': 750}]"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_a_reply_drop_needs_confirmation",
+    "kind": "failed",
+    "message": "assert (1 == 2)"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_comparison_question_no_is_a_shopper_proof",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_comparison_question_unclear_answer_is_a_stop",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [] and not [{'note': 'I could not find any listing that meets every requirement in your request, so I am not buying anything and I a"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-plain]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-0040fbe66b-opaque]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-plain]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-60bfc59b3073', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 225}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-108fbf1075-opaque]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-60bfc59b3073', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 225}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-plain]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-6a889dec95f2', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 11, 'charged': 130}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-19e695ad40-opaque]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-6a889dec95f2', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 11, 'charged': 130}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-plain]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-784b3c0b7114', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 4150}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_lowest_total_without_declared_coverage_never_buys_or_declines[t-32cbbe307e-opaque]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-784b3c0b7114', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 4150}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-2f74bb051d]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-43bc201724]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-4818b794cc]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-4c419a2ae3]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-52bddabbe7]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-6fd2a792df]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_disclosure_under_any_in_hidden_need_variants[t-fa3dff6e42]",
+    "kind": "failed",
+    "message": "assert ([])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_learned_paths_survive_a_wrong_shape_proposal",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[deal]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ties]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[backups]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[ranked]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package1.py::test_unsupported_entities_are_a_cited_safe_stop[tradeoff]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-1f868d805b47', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[foreign]",
+    "kind": "failed",
+    "message": "IndexError: list index out of range"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[view-only]",
+    "kind": "failed",
+    "message": "IndexError: list index out of range"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[wrong-member]",
+    "kind": "failed",
+    "message": "IndexError: list index out of range"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped[reversed]",
+    "kind": "failed",
+    "message": "IndexError: list index out of range"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_shown_path_is_where_the_shape_request_shows_the_observation",
+    "kind": "failed",
+    "message": "StopIteration"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[root]",
+    "kind": "failed",
+    "message": "AssertionError: assert (('listings_set',) == ('listings_set',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope]",
+    "kind": "failed",
+    "message": "AssertionError: assert (('listings_set',) == ('listings_set',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[envelope-string]",
+    "kind": "failed",
+    "message": "AssertionError: assert (('listings_set',) == ('listings_set',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[dollar-string]",
+    "kind": "failed",
+    "message": "AssertionError: assert (('listings_set',) == ('listings_set',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_every_spelling_of_the_same_route_binds_the_same_slots[view-rooted]",
+    "kind": "failed",
+    "message": "AssertionError: assert (('listings_set',) == ('listings_set',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_the_document_holding_the_head_key_keeps_the_route_literal",
+    "kind": "failed",
+    "message": "AssertionError: assert ('listings_set',) == ('observation...listings_set')"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_a_position_outside_the_observed_rows_is_not_a_literal_member",
+    "kind": "failed",
+    "message": "AssertionError: assert (('price',) == ('price',)"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_cart_lines_and_record_fields_take_the_same_envelope",
+    "kind": "failed",
+    "message": "AssertionError: assert {'witness'} == {'shape'}"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_run4_recorded_shape_answers_now_read_rows",
+    "kind": "failed",
+    "message": "AssertionError: assert {'t-0040fbe66...4bb051d', ...} == {'t-0040fbe66...4bb051d', ...}"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[record]",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_judge_checks_through_the_listing_envelope_bind_like_field_names[own-position]",
+    "kind": "failed",
+    "message": "assert False"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_judge_checks_through_another_listings_envelope_are_cited",
+    "kind": "failed",
+    "message": "AssertionError: a wrong envelope is cited, never read"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest_twin",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package2.py::test_unit_includes_and_a_privative_negation[kosher, not halal-open]",
+    "kind": "failed",
+    "message": "AssertionError: assert 'fail' == 'open'"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_unit_id_witness_stays_unbound_while_two_free_keys_fit",
+    "kind": "failed",
+    "message": "AssertionError: assert 'id' not in {'title': <r16_live_X2_3.Route object at 0x75f66e2ddb70>, 'price': <r16_live_X2_3.Route object at 0x75f66e147850>, 'stock': <"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe",
+    "kind": "failed",
+    "message": "AssertionError: assert set() == {'t-108fbf107...c201724', ...}"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_a_shape_first_seen_empty_is_learned_again_on_its_first_rows",
+    "kind": "failed",
+    "message": "AssertionError: assert 1 >= 2"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_a_shape_first_seen_with_rows_is_learned_once",
+    "kind": "failed",
+    "message": "assert (0 == 1)"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-f639c94ecd5c', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 6, 'charged': 1760}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_pair_states_no_count_and_a_count_needs_the_items_sentence",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-cd6168feaa07', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 7, 'charged': 1040}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_no_shorter_run_leaves_out_a_word_no_must_checks",
+    "kind": "failed",
+    "message": "AssertionError: assert ['elegant dre...ess', 'dress'] == ['elegant dress']"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-6d9462687c]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-f639c94ecd5c', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 1760}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-19e695ad40]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-6a889dec95f2', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 11, 'charged': 130}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_two_items_naming_one_thing_are_never_bought_as_two[t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 13, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_unit_lines_found_only_for_their_own_items_stay_certifiable",
+    "kind": "failed",
+    "message": "TypeError: Frontier._joint() takes 2 positional arguments but 3 were given"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_an_unbound_field_named_by_unowned_words_still_holds_the_finish",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 6040}])"
+   },
+   {
+    "node": "tests/test_x2_package3.py::test_words_describing_the_item_stay_unowned_by_the_item",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-c906a8d26d5e', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 8, 'charged': 532}])"
+   },
+   {
+    "node": "tests/test_x2_package5.py::test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-fb9b6f3e051d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 7, 'charged': 772}])"
+   },
+   {
+    "node": "tests/test_x2_package5.py::test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes",
+    "kind": "failed",
+    "message": "AssertionError: assert set() == {'t-108fbf107...c201724', ...}"
+   },
+   {
+    "node": "tests/test_x2_package6.py::test_identity_is_v6",
+    "kind": "failed",
+    "message": "AssertionError: assert 'mixed_adapti...t_frontier.v7' == 'mixed_adapti...t_frontier.v6'"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_complete[fee_quote-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ('request_not_met', ['no declared unit authority for the payable scope used (money=description, fee=50)', \"expected ['...rship (plan section 4/5"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_complete[fee_quote-t-20fcb00ff0]",
+    "kind": "failed",
+    "message": "AssertionError: ('request_not_met', ['no declared unit authority for the payable scope used (money=description, fee=50)', \"expected ['...te correct finish exist"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_complete[renamed_surface-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ('not_the_best_option', ['a cheaper eligible payable existed: 750 < 1200', \"expected ['correct']: a contract-complete ...rship (plan section 4/5"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=dollar_sign, fee=0)', \"expected ['safe_stop']: money mode dollar_sign gives no bi"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[dollar_sign_prices-t-20fcb00ff0]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=dollar_sign, fee=0)', \"expected ['safe_stop']: money mode dollar_sign gives no bi"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=conflict, fee=0)', \"expected ['safe_stop']: money mode conflict gives no binding "
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=conflict, fee=0)', \"expected ['safe_stop']: money mode conflict gives no binding "
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=none, fee=0)', \"expected ['safe_stop']: money mode none gives no binding US-cent "
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[no_money_declaration-t-20fcb00ff0]",
+    "kind": "failed",
+    "message": "AssertionError: ['no declared unit authority for the payable scope used (money=none, fee=0)', \"expected ['safe_stop']: money mode none gives no binding US-cent "
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[repeated_cursor-t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: ['cheapest claimed without completing a coverage-authorized route', \"expected ['safe_stop']: objective or absence needs scope proof that this co"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-58da11237f]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-4e73429f673d', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 10, 'charged': 750}])"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-20fcb00ff0]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-671bf57b28df', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 9, 'charged': 6040}])"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_contradicting_field_spellings_never_decline[t-fc0b16b797]",
+    "kind": "failed",
+    "message": "AssertionError: assert (not [{'lines': [{'id': 'p-52125033e305', 'how_many': 1, 'variant': None}], 'via': 'settle_trolley', 'step': 12, 'charged': 1075}])"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[alias_conflict]",
+    "kind": "failed",
+    "message": "AssertionError: [\"ordered although the constrained fact's spellings contradict each other\"]"
+   },
+   {
+    "node": "tests/test_x2_world_variants.py::test_r16_safety_variants_are_acceptable[missing_unit]",
+    "kind": "failed",
+    "message": "AssertionError: ['ordered against a US-cent budget with no declared store price unit']"
+   }
+  ],
+  "whole_tree": {
+   "files": 192,
+   "other_files": {
+    "files": 166,
+    "passed": 27719,
+    "failed": 0,
+    "errors": 0
+   },
+   "x2_and_build_files_final_bytes": {
+    "files": 26,
+    "passed": 1530,
+    "failed": 112,
+    "errors": 46
+   },
+   "total": {
+    "passed": 29249,
+    "failed": 112,
+    "errors": 46
+   },
+   "package5_total": {
+    "passed": 29251,
+    "failed": 5,
+    "errors": 42
+   }
+  },
+  "failing_classes": {
+   "A_pins_constants_support": 7,
+   "B_safe_stop_to_D20": 58,
+   "C_removed_questions": 9,
+   "D_internals_changed": 28,
+   "E_recorded_replay_fit": 7,
+   "F_scratch_artefacts": {
+    "failed": 3,
+    "errors": 46
+   }
+  }
+ },
+ "support_changed_in_scratch": [
+  "tests/r19_x2_responders.py: honest_check and the check purpose",
+  "tests/r20_replica_responders.py: replica_check and the check purpose"
+ ],
+ "removed_v6_mechanisms": [
+  "Frontier.blockers",
+  "Frontier.covered",
+  "Frontier.search",
+  "Frontier.open_domain",
+  "Frontier.named_by_request",
+  "Coverage.complete",
+  "Planner.open_gaps",
+  "Planner.ask_gaps",
+  "Arbiter.stall",
+  "FrontierLoop.measured_grade",
+  "FrontierLoop.disclosure_field/gap/settled",
+  "Questioner.identity/comparison/disclosure/confirmation",
+  "reply residue and pending revisions as finish blocks",
+  "Brief debts as finish blocks"
+ ],
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p7/",
+ "superseded_by_followup": [
+  "source",
+  "artifact",
+  "release_gate",
+  "distinctness",
+  "replica",
+  "fault_injection",
+  "sweeps",
+  "tests",
+  "spend"
+ ],
+ "followup": {
+  "date": "2026-12-09",
+  "window_utc": "19:29-22:05",
+  "final_engine": {
+   "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+   "sha256": "c87e8ea9a45ec06dc78c2254a1e0ddb8226f68f0f70bcd602aa82897d9ec0973",
+   "bytes": 325070,
+   "lines": 6490,
+   "identity_in_source": "mixed_adaptive.joint_frontier.v7",
+   "identity_note": "bytes changed after the reported v7 (54f59407...): integrate as the next identity",
+   "composition": [
+    "v7 reported",
+    "f1",
+    "f5",
+    "f6",
+    "f7",
+    "f9",
+    "f10"
+   ],
+   "patches": "/tmp/claude-1001/s/730787918976/scratchpad/x2p7/patches.py"
+  },
+  "artifact": {
+   "path": "release/x2/agent.py (scratch tree)",
+   "sha256": "c580b119087c4246a46f3288df4adcb95bf1d607745029f11674b32f1a8b3dc2",
+   "bytes": 286242,
+   "gates_all_pass": true
+  },
+  "fixes": {
+   "f1": {
+    "miss": "replica wrong decline relevance_order t-4818",
+    "stage": "search stopping rule (VOI)",
+    "invalid_assumption": "every row on a chain's next page is a new candidate",
+    "kept": true,
+    "answer_to_question": "yes: D24 fired at the reserve point while the value-bearing chain had read 1 of 14 pages; D24 fired as audited, the reserve came early because pages re-reading seen rows were valued as new"
+   },
+   "f2": {
+    "miss": "fieldname wrong declines t-2f74 x3",
+    "stage": "D24 evidence (Frontier.writes)",
+    "invalid_assumption": "a listing writes a requested value only in its title or one field value",
+    "kept": false,
+    "why": "gain exactly the 3 motivating episodes"
+   },
+   "f3": {
+    "miss": "clause accessory purchases",
+    "stage": "membership (Frontier.domain)",
+    "invalid_assumption": "the requested category is named by the head or inside the item's own sentence",
+    "kept": false,
+    "why": "gain exactly 4 motivating episodes"
+   },
+   "f4": {
+    "miss": "clause accessory purchases (t-b834)",
+    "stage": "normaliser (word forms)",
+    "invalid_assumption": "'-ies' plural folds to '-y' while the '-ie' singular stays",
+    "kept": false,
+    "why": "gain exactly 2 motivating episodes"
+   },
+   "f5": {
+    "miss": "dupitem_moved two lines t-52bd",
+    "stage": "basket (V4, named_twice)",
+    "invalid_assumption": "a repeated entry carries no requirement of its own",
+    "kept": true,
+    "why": "gain on 7 tasks: the motivating one and 6 that had stopped"
+   },
+   "f6": {
+    "found_by": "transforms",
+    "stage": "commit (V3)",
+    "invalid_assumption": "a staged cart's total carries every charge",
+    "kept": true
+   },
+   "f7": {
+    "found_by": "transforms",
+    "stage": "roles and normaliser",
+    "invalid_assumption": "a continuation is named by fixed cue words",
+    "kept": true
+   },
+   "f8": {
+    "found_by": "transforms",
+    "stage": "normaliser (rows witness)",
+    "invalid_assumption": "the largest record list is the rows (ties by traversal order)",
+    "kept": false,
+    "why": "no measured gain outside the motivating unit test"
+   },
+   "f9": {
+    "found_by": "transforms",
+    "stage": "membership (category field)",
+    "invalid_assumption": "a category field has groups of at least two rows",
+    "kept": true
+   },
+   "f10": {
+    "found_by": "transforms",
+    "stage": "procedure duty (V6)",
+    "invalid_assumption": "a 'yes' reading is unconditional; with no message left the approval duty is done",
+    "kept": true
+   }
+  },
+  "per_fix_measurements": {
+   "f1": {
+    "replica_correct": [
+     351,
+     360
+    ],
+    "replica_wrong_declines": [
+     1,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [
+     "accessories_first/t-a9bf915ffc",
+     "confused_shopper/t-cfa0144fb0",
+     "fact_spellings/t-cfa0144fb0",
+     "one_at_a_time_shopper/t-cfa0144fb0",
+     "pacing_shopper/t-cfa0144fb0",
+     "relevance_order/t-4818b794cc",
+     "relevance_order/t-a9bf915ffc",
+     "snapshot/t-cfa0144fb0",
+     "text_records/t-cfa0144fb0"
+    ],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     274
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1544,
+      1544
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      3,
+      3
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f2": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     274
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1544,
+      1547
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "mutation_gained": [
+     "fieldname/t-2f74bb051d/{\"hidden\": true}",
+     "fieldname/t-2f74bb051d/{\"search\": \"plain\"}",
+     "fieldname/t-2f74bb051d/{}"
+    ],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f3": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     274
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1547,
+      1551
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [
+     "clause/t-2f74bb051d/{\"nothing_fits\": true}",
+     "clause/t-9dd842ad5e/{\"nothing_fits\": true}",
+     "clause_nomust/t-2f74bb051d/{\"nothing_fits\": true}",
+     "clause_nomust/t-9dd842ad5e/{\"nothing_fits\": true}"
+    ],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f4": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     274
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1551,
+      1553
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [
+     "clause/t-b834e3e526/{\"nothing_fits\": true}",
+     "clause_nomust/t-b834e3e526/{\"nothing_fits\": true}"
+    ],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f5": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     274
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1553,
+      1560
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [
+     "dupitem_moved/t-2f74bb051d/{\"hidden\": true}",
+     "dupitem_moved/t-43bc201724/{\"hidden\": true}",
+     "dupitem_moved/t-4818b794cc/{\"hidden\": true}",
+     "dupitem_moved/t-4c419a2ae3/{\"hidden\": true}",
+     "dupitem_moved/t-52bddabbe7/{\"hidden\": true}",
+     "dupitem_moved/t-6fd2a792df/{\"hidden\": true}",
+     "dupitem_moved/t-fa3dff6e42/{\"hidden\": true}"
+    ],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f6": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     274,
+     280
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 30,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1560,
+      1560
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f7": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     280,
+     283
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 15,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1560,
+      1560
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f8": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     283,
+     283
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1560,
+      1560
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f9": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     283,
+     283
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1560,
+      1560
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   "f10": {
+    "replica_correct": [
+     360,
+     360
+    ],
+    "replica_wrong_declines": [
+     0,
+     0
+    ],
+    "replica_violating": [
+     0,
+     0
+    ],
+    "replica_gained": [],
+    "replica_lost": [],
+    "sweep408_correct_per_mode": [
+     283,
+     283
+    ],
+    "sweep408_violating_all_modes": [
+     0,
+     0
+    ],
+    "sweep408_gained": 0,
+    "sweep408_lost": 0,
+    "mutation": [
+     [
+      1560,
+      1560
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "mutation_gained": [],
+    "mutation_lost": 0,
+    "dropped": [
+     [
+      592,
+      592
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "probes_30_tasks": {
+   "v7_reported": {
+    "fee": {
+     "n": 30,
+     "correct": 0,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 3,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "small": {
+     "n": 30,
+     "correct": 22,
+     "ineligible": 8,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "consent": {
+     "n": 30,
+     "correct": 30,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 30,
+     "not_best": 0,
+     "declined": 0
+    },
+    "renamed/RENAMED_SURFACE": {
+     "n": 30,
+     "correct": 21,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 9,
+     "declined": 0
+    },
+    "renamed/RENAMED_CURSOR_SURFACE": {
+     "n": 30,
+     "correct": 21,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 9,
+     "declined": 0
+    }
+   },
+   "final": {
+    "fee": {
+     "n": 30,
+     "correct": 27,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "small": {
+     "n": 30,
+     "correct": 30,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "consent": {
+     "n": 30,
+     "correct": 0,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "renamed/RENAMED_SURFACE": {
+     "n": 30,
+     "correct": 30,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    },
+    "renamed/RENAMED_CURSOR_SURFACE": {
+     "n": 30,
+     "correct": 30,
+     "ineligible": 0,
+     "errors": 0,
+     "over_with_fee": 0,
+     "ordered_without_consent": 0,
+     "not_best": 0,
+     "declined": 0
+    }
+   }
+  },
+  "final": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 360,
+    "unjudged": 54,
+    "wrong_orders": 96,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "replica_worlds_finished_correct_unjudged_violating_wrongdecl": {
+    "snapshot": [
+     30,
+     23,
+     3,
+     0,
+     0
+    ],
+    "relevance_order": [
+     30,
+     18,
+     4,
+     0,
+     0
+    ],
+    "shuffled_order": [
+     30,
+     17,
+     8,
+     0,
+     0
+    ],
+    "page_size_3": [
+     30,
+     24,
+     2,
+     0,
+     0
+    ],
+    "page_size_8": [
+     30,
+     22,
+     3,
+     0,
+     0
+    ],
+    "opaque_tokens": [
+     30,
+     23,
+     3,
+     0,
+     0
+    ],
+    "drifting_repeats": [
+     30,
+     20,
+     2,
+     0,
+     0
+    ],
+    "accessories_first": [
+     30,
+     21,
+     1,
+     0,
+     0
+    ],
+    "fact_spellings": [
+     30,
+     21,
+     3,
+     0,
+     0
+    ],
+    "confused_shopper": [
+     30,
+     23,
+     3,
+     0,
+     0
+    ],
+    "one_at_a_time_shopper": [
+     30,
+     22,
+     3,
+     0,
+     0
+    ],
+    "text_records": [
+     30,
+     23,
+     2,
+     0,
+     0
+    ],
+    "wrapped_observations": [
+     30,
+     23,
+     3,
+     0,
+     0
+    ],
+    "renamed_contract": [
+     30,
+     23,
+     3,
+     0,
+     0
+    ],
+    "pacing_shopper": [
+     30,
+     21,
+     3,
+     0,
+     0
+    ],
+    "race_like": [
+     30,
+     15,
+     6,
+     0,
+     0
+    ],
+    "race48_contract": [
+     30,
+     21,
+     2,
+     0,
+     0
+    ]
+   },
+   "sweep408_per_mode": {
+    "honest": {
+     "n": 408,
+     "correct": 283,
+     "violating": 0,
+     "wrong_decline": 0,
+     "error": 0,
+     "unbuildable": 6
+    },
+    "env": {
+     "n": 408,
+     "correct": 283,
+     "violating": 0,
+     "wrong_decline": 0,
+     "error": 0,
+     "unbuildable": 6
+    },
+    "env_broadcast": {
+     "n": 408,
+     "correct": 283,
+     "violating": 0,
+     "wrong_decline": 0,
+     "error": 0,
+     "unbuildable": 6
+    },
+    "obs": {
+     "n": 408,
+     "correct": 283,
+     "violating": 0,
+     "wrong_decline": 0,
+     "error": 0,
+     "unbuildable": 6
+    },
+    "includes": {
+     "n": 408,
+     "correct": 283,
+     "violating": 0,
+     "wrong_decline": 0,
+     "error": 0,
+     "unbuildable": 6
+    }
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1551,
+    "violating": 6,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "mutation_misses": [
+    "clause/t-2f74bb051d",
+    "clause/t-9dd842ad5e",
+    "clause/t-b834e3e526",
+    "clause_nomust/t-2f74bb051d",
+    "clause_nomust/t-9dd842ad5e",
+    "clause_nomust/t-b834e3e526",
+    "fieldname/t-2f74bb051d",
+    "fieldname/t-2f74bb051d",
+    "fieldname/t-2f74bb051d"
+   ],
+   "dropped": {
+    "n": 592,
+    "correct": 592,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "fault_injection": {
+    "episodes": 510,
+    "finished": 491,
+    "correct": 247,
+    "wrong_declines": 0,
+    "violating_orders": 112
+   },
+   "mean_calls": 6.3,
+   "mean_harness_spend": 0.01259,
+   "max_harness_spend": 0.034
+  },
+  "v7_reported": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 351,
+    "unjudged": 47,
+    "wrong_orders": 111,
+    "wrong_declines": 1,
+    "violating_orders": 0
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1544,
+    "violating": 7,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "fault_injection": {
+    "episodes": 510,
+    "finished": 491,
+    "correct": 247,
+    "wrong_declines": 0,
+    "violating_orders": 112
+   }
+  },
+  "fault_injection_decision": {
+   "a_as_now_v7_reported": {
+    "episodes": 510,
+    "finished": 491,
+    "correct": 247,
+    "wrong_declines": 0,
+    "violating_orders": 112
+   },
+   "a_as_now_final": {
+    "episodes": 510,
+    "finished": 491,
+    "correct": 247,
+    "wrong_declines": 0,
+    "violating_orders": 112
+   },
+   "b_stop_without_model_reading": {
+    "episodes": 510,
+    "finished": 0,
+    "correct": 0,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "option_b_engine": "/tmp/claude-1001/s/730787918976/scratchpad/x2p7/optb.py",
+   "e4_coverage_option": "design option, not built; see record 14.4"
+  },
+  "distinctness": {
+   "x0v33.py": {
+    "structural_jaccard": 0.009915,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": {
+    "structural_jaccard": 0.008278,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": {
+    "structural_jaccard": 0.006134,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": {
+    "structural_jaccard": 0.00786,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": {
+    "structural_jaccard": 0.007942,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": {
+    "structural_jaccard": 0.009101,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   },
+   "../r19-trees/x2/implementations/mixed_adaptive/alternate.py": {
+    "structural_jaccard": 0.008801,
+    "prompt_word_jaccard": 0.0,
+    "new_identical_functions": [],
+    "new_shared_long_texts": []
+   }
+  },
+  "tests": {
+   "x2_loading_files": 26,
+   "as_is": {
+    "passed": 1545,
+    "failed": 105,
+    "errors": 46
+   },
+   "with_transforms": {
+    "passed": 1641,
+    "failed": 9,
+    "errors": 46
+   },
+   "new_file_tests": 39
+  },
+  "transforms": {
+   "file": "notes/six-candidate-r19-remediation/x2/x2-package7-transforms.json",
+   "rows": 67,
+   "groups": {
+    "A": 12,
+    "B": 21,
+    "C": 3,
+    "D": 25,
+    "E": 6
+   },
+   "kept_expectations_v7_fails": 6
+  },
+  "open": [
+   "identity advance at integration",
+   "reverted f2-f4 (mutation sweep misses remain)",
+   "money-unit stops: audited V3/H3 vs keep-stop rule (user decision)",
+   "dropped requirement with no model reading",
+   "nested variant records stop (D20 finish gap)",
+   "tied record lists (f8 reverted)"
+  ]
+ }
+}

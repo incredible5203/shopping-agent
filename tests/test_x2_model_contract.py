@@ -25,7 +25,7 @@ import x2_test_support as S
 
 SOURCE_BYTES = S.SOURCE.read_bytes()
 CONTROLS = {S.HAIKU: {"enabled": False}, S.SONNET: {"enabled": False}, S.LUNA: {"effort": "none"}}
-CAPS = {"roles": 800, "brief": 1600, "shape": 600, "judge": 1200, "reply": 700}
+CAPS = {"roles": 800, "brief": 1600, "shape": 600, "judge": 1200, "reply": 700, "check": 700}
 
 
 def test_build_preflight_model_contract_and_identity():
@@ -36,7 +36,7 @@ def test_build_preflight_model_contract_and_identity():
     policy = build.validate_model_contract(SOURCE_BYTES)
     assert policy["roles"] == build.APPROVED_MODEL_ROLES
     assert six.literal(SOURCE_BYTES, "BUILD_FAMILY") == "mixed_adaptive"
-    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v6"
+    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v7"
 
 
 def test_no_rejected_class_names_and_no_forbidden_calls():
@@ -55,7 +55,7 @@ def test_policy_constants_are_the_mandated_literals():
     policy = module.InferenceModelPolicy
     assert (policy.LIGHT, policy.SPECIALIST, policy.FALLBACK) == (S.HAIKU, S.SONNET, S.LUNA)
     assert policy.OPENROUTER_CONTROLS == CONTROLS
-    assert policy.EPISODE_CEILING == 0.05 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500
+    assert abs(policy.EPISODE_CEILING - 5.0 / 90) < 1e-12 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500
     assert policy.SPECIALIST_DISPATCHES == 2 and policy.OUTPUT_TOKENS == CAPS
     assert policy.BRIEF_LEAD == "LIGHT"
     assert callable(module.agent_main) and callable(module.run_episode)
@@ -83,7 +83,11 @@ def test_default_route_is_haiku_then_cited_haiku_then_cited_luna():
     briefs = [payload for payload in result.proxy.requests if S.user(payload)["purpose"] == "brief"]
     assert [payload["model"] for payload in briefs] == [S.HAIKU, S.HAIKU, S.LUNA]
     assert ["repair" in S.user(payload) for payload in briefs] == [False, True, True]
-    assert not world.calls, "an unusable item blocks every world action"
+    # When the model route is exhausted, the code Brief reads the item from the request and the episode finishes
+    # on it (D20; option (a) of the fault-injection note, pending the user's choice).
+    brief = S.events(result, "brief")[-1]
+    assert brief["status"] == "route_exhausted" and brief["origin"] == "code" and brief["usable"]
+    assert result.verdict.correct and world.orders and not world.declines
 
 
 @pytest.mark.parametrize("pin", [S.HAIKU, S.LUNA])
@@ -100,7 +104,9 @@ def test_sonnet_pin_is_capped_at_two_dispatches_and_2500_tokens():
     models = [payload["model"] for payload in result.proxy.requests]
     assert models and set(models) == {S.SONNET} and len(models) <= 2
     assert all(payload["max_tokens"] <= 2500 for payload in result.proxy.requests)
-    assert not world.orders and not world.declines
+    # v7 needs no model call beyond BRIEF and one commit-point CHECK, so the two-dispatch cap no longer forces a
+    # stop: the world has an unvetoed candidate and the episode finishes correctly (D20).
+    assert result.verdict.correct and world.orders and not world.declines
 
 
 @pytest.mark.parametrize("env", [{"ORO_MINER_MODEL_PIN": "deepseek/deepseek-v3.2"},
@@ -138,10 +144,24 @@ def test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds()
     world = L.LiveWorld("t-4c419a2ae3", hidden=True)
     result = S.run(world, call_cost=0.005)
     episode = S.episode(result)
-    assert episode["spend"] <= 0.05 + 1e-9
-    assert len(result.proxy.requests) * 0.005 <= 0.05 + 1e-9
-    assert any(event.get("reason") == "spend_guard" for event in S.events(result, "inference_blocked"))
+    assert episode["spend"] <= 5.0 / 90 + 1e-9
+    assert len(result.proxy.requests) * 0.005 <= 5.0 / 90 + 1e-9
     assert not world.declines and (not world.orders or result.verdict.correct)
+    # v7 sends at most three requests in this world (BRIEF, at most one REPLY, CHECK), so the episode never comes
+    # near the ceiling; the guard is driven to its bound on the engine's own policy, with every call costing
+    # exactly its reservation: it refuses the first call whose reservation would cross the ceiling.
+    policy = S.engine().InferenceModelPolicy()
+    assert policy.configure() is None
+    payload = {"model": S.HAIKU, "max_tokens": 700, "messages": [{"role": "user", "content": "x" * 3000}]}
+    admitted = 0
+    while True:
+        reservation, refusal = policy.admit(payload)
+        if refusal is not None:
+            break
+        policy.settle(reservation, reservation)
+        admitted += 1
+    assert refusal == "spend_guard" and admitted >= 2
+    assert policy.settled <= 5.0 / 90 + 1e-9 < policy.settled + policy.upper_bound(payload)
 
 
 def test_a_cost_above_its_reservation_ends_inference():
@@ -149,8 +169,12 @@ def test_a_cost_above_its_reservation_ends_inference():
     result = S.run(world, call_cost=0.012)
     assert S.events(result, "guard_breach")
     assert S.episode(result)["spend"] <= 0.05 + 1e-9
-    assert any(event.get("reason") == "guard_breach" for event in S.events(result, "inference_blocked"))
-    assert not world.declines and not world.orders
+    # The breach ends inference: no model request reaches the proxy after the breaching one. The finish then
+    # proceeds on code state (D20), and the world has an unvetoed candidate.
+    breach = next(index for index, event in enumerate(result.events) if event.get("event") == "guard_breach")
+    before = sum(1 for event in result.events[:breach] if event.get("event") == "inference")
+    assert len(result.proxy.requests) == before + 1, "no model request follows the breaching one"
+    assert not world.declines and world.orders and result.verdict.correct
 
 
 def test_a_missing_cost_settles_at_the_upper_bound():

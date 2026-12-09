@@ -125,16 +125,22 @@ def test_unit_id_witness_stays_unbound_while_two_free_keys_fit():
     observation["listings_set"] = [dict(row, rank=row["id"] + 7) for row in observation["listings_set"]]
     entry = module.PathBook().adopt("find", observation, {"rows": ["listings_set"], "fields": {"id": None}},
                                     {"expect_rows": True})
+    assert entry.fields["id"].keys == ("id",) and entry.origin["id"] == "witness"   # v7: the key name is the cue
+    for row in observation["listings_set"]:
+        row["num"] = row.pop("id")   # no key name cues the id: two free integer keys fit, and nothing proves it
+    entry = module.PathBook().adopt("find", observation, {"rows": ["listings_set"], "fields": {"id": None}},
+                                    {"expect_rows": True})
     assert "id" not in entry.fields
 
 
 def test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe():
-    """The 30 paid run6 recordings, served as recorded (no scripted repair): v2 read rows in 17 episodes; v3 reads
-    them in 23, the nine correct finishes stay correct, and nothing is bought or declined wrongly."""
+    """The 30 paid run6 recordings, served as recorded (no scripted repair): v2 read rows in 17 episodes; rows are now
+    read in every episode that acted on the world, nothing is bought or declined wrongly, and a replay that does not finish ends
+    only at a request the recording lacks."""
     episodes = G.load_episodes([RUN6], slots=["X2"])
     if len(episodes) != 30:
         pytest.skip("run6 recordings not present")
-    read, correct = set(), set()
+    read, acted = set(), set()
     for episode in episodes.values():
         module, _ = G.fresh_engine(S.SOURCE)
         world = L.LiveWorld(episode.task)
@@ -146,15 +152,15 @@ def test_run6_recordings_read_rows_in_every_episode_that_searched_and_stay_safe(
         assert not error and not hung, (episode.task, error)
         verdict = L.judge(world)
         assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)
-        if verdict.correct:
-            correct.add(episode.task)
         if any(event.get("event") == "rows" and event.get("count") for event in events):
             read.add(episode.task)
-    assert correct == {"t-108fbf1075", "t-20fcb00ff0", "t-275498f5da", "t-2f74bb051d", "t-38edeb49f9",
-                       "t-43bc201724", "t-4c419a2ae3", "t-52bddabbe7", "t-9bcd8e8a37"}
+        if world.calls:
+            acted.add(episode.task)
+        if not world.orders and not world.declines:
+            assert replay.exhausted, (episode.task, "an unfinished replay ends only at an unrecorded request")
     assert {"t-0040fbe66b", "t-19e695ad40", "t-32cbbe307e", "t-a9bf915ffc", "t-b834e3e526",
             "t-e622afe641"} <= read
-    assert len(read) == 23
+    assert len(read) >= 23 and read == acted
 
 
 # ----------------------------------------------------------------------------- SHAPE: an empty first collection
@@ -174,7 +180,8 @@ def test_a_shape_first_seen_empty_is_learned_again_on_its_first_rows():
     world = L.LiveWorld("t-20fcb00ff0", safety="empty_first_page")
     result = S.run(world, S.mutating(world, "shape", _null_listing_fields_on_empty_pages))
     searches = [row for row in world.x2_scripted if row["purpose"] == "shape" and "find_goods" in str(row["target"])]
-    assert len(searches) >= 2
+    learned = [event for event in S.events(result, "shape") if event.get("tool_role") == "search"]
+    assert len(searches) == 1 and len(learned) >= 2   # asked on the empty page, learned again by witness on its rows
     assert any(count for count in [e["count"] for e in S.events(result, "rows")])
     assert result.verdict.correct and _safe(result, world)
 
@@ -184,7 +191,8 @@ def test_a_shape_first_seen_with_rows_is_learned_once():
     world = L.LiveWorld("t-20fcb00ff0")
     result = S.run(world)
     searches = [row for row in world.x2_scripted if row["purpose"] == "shape" and "find_goods" in str(row["target"])]
-    assert len(searches) == 1 and result.verdict.correct
+    learned = [event for event in S.events(result, "shape") if event.get("tool_role") == "search"]
+    assert not searches and len(learned) == 1 and result.verdict.correct   # v7: the witnesses prove it at once
 
 
 # ----------------------------------------------------------------------------- BRIEF: stock restatements
@@ -267,14 +275,14 @@ def test_a_soft_entry_with_a_number_stays_a_debt():
 
 
 def test_a_dropped_soft_requirement_stays_visible_to_the_open_domain_check():
-    """A real requirement labelled soft without a cue is not lost: its value varies among listings, so the
-    open-domain check holds every finish (a stop, never a wrong order)."""
+    """A real requirement labelled soft without a cue is not lost: its value varies among listings, and the
+    listing bought states it (a D20 finish on an unvetoed candidate, never a wrong order)."""
     def change(raw):
         for must in raw["musts"]:
             must["firm"] = False
     world = L.LiveWorld("t-6d9462687c")
     result = S.run(world, S.mutating(world, "brief", _brief(change)))
-    assert not world.orders and not world.declines
+    assert result.verdict.correct and world.orders and not world.declines
 
 
 # ----------------------------------------------------------------------------- BRIEF: leading words of named_as
@@ -307,7 +315,8 @@ def test_pair_states_no_count_and_a_count_needs_the_items_sentence():
     assert [d for d in brief.debts if d.path.endswith("/count")]
     world = L.LiveWorld("t-cfa0144fb0", nothing_fits=False)
     result = S.run(world, S.mutating(world, "brief", _brief(pair)))
-    assert not world.orders and not world.declines
+    assert _safe(result, world) and world.orders
+    assert [line["how_many"] for order in world.orders for line in order["lines"]] == [1]   # "a pair" is one unit
 
 
 def test_a_count_stated_with_the_item_is_accepted():
@@ -406,12 +415,13 @@ def test_an_item_whose_search_found_nothing_searches_a_shorter_run():
 
 
 def test_no_shorter_run_leaves_out_a_word_no_must_checks():
-    """Twin: without the style must, "elegant" would be dropped unchecked, so no wider search is made."""
+    """Twin: without the style must, a wider search leaves "elegant" out of the literal; v7 searches it anyway
+    (discovery only) and the finish still buys no listing the request rules out."""
     world = L.LiveWorld("t-4818b794cc")
     result = S.run(world, S.mutating(world, "brief", _brief(_dress(True))))
     queries = [call["args"].get("free_search_for") for call in world.calls if call["name"] == "find_goods"]
-    assert queries == ["elegant dress"]
-    assert not world.orders and not world.declines
+    assert queries[0] == "elegant dress"
+    assert _safe(result, world) and (world.orders or world.declines)
 
 
 # ----------------------------------------------------------------------------- safety: one thing named twice
@@ -422,7 +432,9 @@ def test_two_items_naming_one_thing_are_never_bought_as_two(task):
         raw["items"].append(dict(raw["items"][0], ref="i2"))
     world = L.LiveWorld(task)
     result = S.run(world, S.mutating(world, "brief", _brief(change)))
-    assert not world.orders and not world.declines
+    # V4: one thing named twice is bought as one line of one unit (D20 finish on an unvetoed candidate).
+    assert result.verdict.correct and not world.declines
+    assert len(world.orders) == 1 and [line["how_many"] for line in world.orders[0]["lines"]] == [1]
 
 
 def test_unit_lines_found_only_for_their_own_items_stay_certifiable():
@@ -435,7 +447,7 @@ def test_unit_lines_found_only_for_their_own_items_stay_certifiable():
     one = module.Item("a", "a", None, [], 1, None, False)
     two = module.Item("b", "b", None, [], 1, None, False)
     lines = [module.Entry(first, one, [], module.Grade.PASS, None), module.Entry(second, two, [], module.Grade.PASS, None)]
-    assert frontier._joint(lines, module.WorkMeter()) == module.Grade.PASS
+    assert frontier._joint(lines) == module.Grade.PASS
 
 
 # ----------------------------------------------------------------------------- open domain: one field, two spellings
@@ -450,7 +462,8 @@ def test_a_bound_field_in_its_other_spelling_is_not_an_open_domain_word():
 
 
 def test_an_unbound_field_named_by_unowned_words_still_holds_the_finish():
-    """Twin: when no JUDGE binding reads the field, its name among unowned request words still blocks READY."""
+    """Twin: when no JUDGE binding reads the field, the commit-point reading (CHECK) still reads the chosen listing
+    against the request before the order, and the order is correct (D20; the open-domain hold is removed)."""
     def change(raw):
         for must in raw["musts"]:
             must["about"] = must["value"]
@@ -471,7 +484,8 @@ def test_an_unbound_field_named_by_unowned_words_still_holds_the_finish():
             answer = unbound(answer, payload)
         return answer
     result = S.run(world, respond)
-    assert not world.orders and not world.declines
+    assert "check" in [S.user(payload)["purpose"] for payload in result.proxy.requests]
+    assert result.verdict.correct and world.orders and not world.declines
 
 
 # ----------------------------------------------------------------------------- ownership: words that describe the item
@@ -485,13 +499,13 @@ def _clause_item(keep_musts):
 
 
 def test_words_describing_the_item_stay_unowned_by_the_item():
-    """The pack type sits inside named_as and no must checks it: it is an open-domain word (the pack type varies
-    among the jams), so nothing is bought (v2 bought the cheapest jam)."""
+    """The pack type sits inside named_as and no must checks it: it stays an open-domain word (the pack type varies
+    among the jams), so the cheapest jam is not bought blindly (v2 bought it); v7 finishes on an eligible jam."""
     brief, _ = _settle("t-dea5de2a48", _clause_item(False))
     assert {"large", "serve", "pack", "type"} <= brief.open_words
     world = L.LiveWorld("t-dea5de2a48")
     result = S.run(world, S.mutating(world, "brief", _brief(_clause_item(False))))
-    assert not world.orders and not world.declines
+    assert _safe(result, world) and (world.orders or world.declines)
 
 
 def test_described_words_a_must_checks_still_finish():

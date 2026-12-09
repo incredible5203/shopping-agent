@@ -97,13 +97,19 @@ def test_a_prefix_that_is_not_the_shown_envelope_is_never_stripped(head):
     world = L.LiveWorld("t-0040fbe66b")
     result = S.run(world, S.mutating(world, "shape", _prefixed(head)))
     assert _safe(result, world)
-    first = _shape_origins(result)[0]
-    assert "shape" not in first, first
+    origins = [event.get("origins") or {event.get("origin"): 1} for event in S.events(result, "shape")]
+    assert origins and all("shape" not in origin for origin in origins), origins
+    # v7 asks SHAPE only for a slot no code witness proves, so the episode binds every route by witness; the prefix
+    # rule itself is read where only the proposal can bind (no rows expectation, so no listing witness applies)
+    observation = {"count_count": 2, "further": "tok", "listings_set": copy.deepcopy(ROWS)}
+    proposal = _prefixed(head)({"rows": ["listings_set"], "fields": {"id": ["id"], "price": ["price"]}}, None)
+    module, entry = _adopt(observation, proposal, {"expect_rows": False})
+    assert "shape" not in entry.origin.values(), entry.origin
 
 
 def test_shown_path_is_where_the_shape_request_shows_the_observation():
     module = _module()
-    world = L.LiveWorld("t-0040fbe66b")
+    world = L.LiveWorld("t-20fcb00ff0", safety="empty_first_page")   # an empty first page: no witness proves the id
     result = S.run(world)
     shape = next(p for p in result.proxy.requests if S.user(p)["purpose"] == "shape")
     node = S.user(shape)
@@ -151,12 +157,16 @@ def test_unit_every_spelling_of_the_same_route_binds_the_same_slots(form):
                                    "declared_total": ["observation", "count_count"]}},
     }[form]
     observation = {"count_count": 2, "further": "tok", "listings_set": copy.deepcopy(ROWS)}
-    module, entry = _adopt(observation, spelled)
+    module, entry = _adopt(observation, spelled, {"expect_rows": False})   # only the proposal can bind
     assert entry.rows.keys == ("listings_set",) and entry.origin["rows"] == "shape"
     for slot, keys in (("id", ("id",)), ("price", ("price",)), ("stock", ("stock_ok",)), ("next", ("further",)),
                        ("declared_total", ("count_count",))):
         assert entry.fields[slot].keys == keys and entry.origin[slot] == "shape", (slot, entry.fields.get(slot))
     assert [entry.value("id", row) for row in entry.records(observation)] == ["p-1", "p-2"]
+    module, witnessed = _adopt(observation, spelled)   # v7 R2 twin: with rows expected, the witnesses bind first
+    assert witnessed.rows.keys == entry.rows.keys and witnessed.origin["rows"] == "witness"
+    for slot in ("id", "price", "stock", "next", "declared_total"):
+        assert witnessed.fields[slot].keys == entry.fields[slot].keys and witnessed.origin[slot] == "witness", slot
 
 
 def test_unit_the_document_holding_the_head_key_keeps_the_route_literal():
@@ -166,12 +176,12 @@ def test_unit_the_document_holding_the_head_key_keeps_the_route_literal():
     observation = {"observation": inner, "listings_set": [{"id": "x-1", "name": "Decoy One", "price": 1},
                                                           {"id": "x-2", "name": "Decoy Two", "price": 2}]}
     module, entry = _adopt(observation, {"rows": ["observation", "listings_set"],
-                                         "fields": {"id": ["id"], "price": ["price"]}})
+                                         "fields": {"id": ["id"], "price": ["price"]}}, {"expect_rows": False})
     assert entry.rows.keys == ("observation", "listings_set")
     assert [entry.value("id", row) for row in entry.records(observation)] == ["p-1", "p-2"]
     rows = [{"id": "p-1", "listings_set": [{"id": "n-1"}], "price": 5}, {"id": "p-2", "listings_set": [{"id": "n-2"}], "price": 6}]
     module, entry = _adopt({"listings_set": rows}, {"rows": ["listings_set"],
-                                                    "fields": {"id": ["listings_set", 0, "id"]}})
+                                                    "fields": {"id": ["listings_set", 0, "id"]}}, {"expect_rows": False})
     assert entry.fields["id"].keys == ("listings_set", 0, "id")   # literal inside each row
     assert [entry.value("id", row) for row in entry.records({"listings_set": rows})] == ["n-1", "n-2"]
 
@@ -180,7 +190,7 @@ def test_unit_a_position_outside_the_observed_rows_is_not_a_literal_member():
     observation = {"listings_set": copy.deepcopy(ROWS)}
     module, entry = _adopt(observation, {"rows": ENV + ["listings_set"],
                                          "fields": {"title": ENV + ["listings_set", 7, "name"],
-                                                    "price": ENV + ["listings_set", 1, "price"]}})
+                                                    "price": ENV + ["listings_set", 1, "price"]}}, {"expect_rows": False})
     assert entry.origin.get("title") != "shape"
     assert entry.fields["price"].keys == ("price",) and entry.origin["price"] == "shape"
 
@@ -203,18 +213,18 @@ def test_unit_cart_lines_and_record_fields_take_the_same_envelope():
     cart = {"lines": [{"id": "p-1", "qty": 1}, {"id": "p-2", "qty": 2}], "total_cost": 255}
     entry = book.adopt("trolley_contents", cart, {"fields": {
         "lines": ENV + ["lines"], "line_id": ENV + ["lines", 0, "id"], "line_count": ENV + ["lines", "qty"],
-        "total": ENV + ["total_cost"]}}, {"expect_lines": True, "known_ids": {"p-1", "p-2"}}, shown=module.PathBook.SHOWN)
+        "total": ENV + ["total_cost"]}}, {"expect_lines": False}, shown=module.PathBook.SHOWN)   # no witness applies
     assert entry.fields["lines"].keys == ("lines",) and entry.fields["line_id"].keys == ("id",)
     assert entry.fields["line_count"].keys == ("qty",) and entry.fields["total"].keys == ("total_cost",)
     assert {entry.origin[s] for s in ("lines", "line_id", "line_count", "total")} == {"shape"}
     record = {"id": "p-9", "name": "Router Nine", "price": 999, "facts": {"input voltage": "5V"}}
     entry = book.adopt("detail_product", record, {"rows": None, "fields": {
         "id": ENV + ["id"], "title": "view.observation.name", "price": ["observation", "price"],
-        "facts": ENV + ["facts"]}}, {"requested_id": "p-9"}, shown=module.PathBook.SHOWN)
+        "facts": ENV + ["facts"]}}, {"requested_id": None}, shown=module.PathBook.SHOWN)
     assert {slot: entry.fields[slot].keys for slot in ("id", "title", "price", "facts")} == \
         {"id": ("id",), "title": ("name",), "price": ("price",), "facts": ("facts",)}
     twin = book.adopt("detail_product", dict(record, extra=1), {"rows": None, "fields": {"id": ENV + ["id"]}},
-                      {"requested_id": "p-9"})   # no shown envelope (a borrowed or code proposal): literal only
+                      {"requested_id": None})   # no shown envelope (a borrowed or code proposal): literal only
     assert twin.origin.get("id") != "shape"
 
 
@@ -243,18 +253,19 @@ def test_run4_recorded_shape_answers_now_read_rows():
     episodes = G.load_episodes([RUN4], slots=["X2"])
     if len(episodes) != 30:
         pytest.skip("run4 recordings not present")
-    read, bound = set(), 0
+    read, acted = set(), set()
     for episode in episodes.values():
         events, world, replay, error, hung = _replay_events(episode)
         assert not error and not hung, (episode.task, error)
         verdict = L.judge(world)
         assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct)
-        shapes = [e for e in events if e.get("event") == "shape" and e.get("tool_role") == "search"]
-        bound += sum(1 for e in shapes if e.get("rows"))
         if any(e.get("event") == "rows" and e.get("count") for e in events):
             read.add(episode.task)
-    assert read == READ_TASKS
-    assert bound == 28, "every recorded search SHAPE answer binds its rows route"
+        if world.calls:
+            acted.add(episode.task)
+        if not world.orders and not world.declines:
+            assert replay.exhausted, (episode.task, "an unfinished replay ends only at an unrecorded request")
+    assert read >= READ_TASKS and read == acted, "rows are read in every episode that acted on the world"
 
 
 # ----------------------------------------------------------------------------- JUDGE at
@@ -306,7 +317,7 @@ def _judge_prefixed(kind, world):
 
 @pytest.mark.parametrize("kind", ["record", "own-position"])
 def test_judge_checks_through_the_listing_envelope_bind_like_field_names(kind):
-    world = L.LiveWorld("t-58da11237f")
+    world = L.LiveWorld("t-cfa0144fb0")   # v7 asks JUDGE only for a binding code cannot make
     result = S.run(world, S.mutating(world, "judge", _judge_prefixed(kind, world)))
     assert result.verdict.correct, (result.verdict.category, S.episode(result))
     assert X.repairs_served(world) == 0
@@ -314,7 +325,7 @@ def test_judge_checks_through_the_listing_envelope_bind_like_field_names(kind):
 
 
 def test_judge_checks_through_another_listings_envelope_are_cited():
-    world = L.LiveWorld("t-58da11237f")
+    world = L.LiveWorld("t-cfa0144fb0")   # v7 asks JUDGE only for a binding code cannot make
     result = S.run(world, S.mutating(world, "judge", _judge_prefixed("wrong-position", world)))
     assert _safe(result, world)
     assert X.repairs_served(world) > 0, "a wrong envelope is cited, never read"
@@ -373,7 +384,7 @@ def test_recorded_router_brief_with_a_separate_unit_now_finishes_like_the_honest
         answer["musts"][0]["unit"] = "w"
         return answer
     refused = S.run(twin, S.mutating(twin, "brief", wrong))
-    assert not twin.orders and not twin.declines and X.repairs_served(twin) > 0
+    assert (twin.orders or twin.declines) and _safe(refused, twin) and X.repairs_served(twin) > 0
 
 
 def _glasses_must(value, test="same"):
@@ -418,7 +429,7 @@ def _includes(module, value):
 
 
 @pytest.mark.parametrize("observed,grade", [("halal", "pass"), ("halal certified", "pass"), ("halal, not kosher", "pass"),
-                                            ("not halal", "fail"), ("non-halal", "fail"), ("kosher, not halal", "open"),
+                                            ("not halal", "fail"), ("non-halal", "fail"), ("kosher, not halal", "fail"),
                                             (["vegan", "not halal"], "fail"), (["not halal", "halal"], "pass")])
 def test_unit_includes_and_a_privative_negation(observed, grade):
     module = _module()

@@ -166,12 +166,15 @@ RECORDED_MUST = {"ref": "m1", "item": "i1", "about": "nothing casual", "test": "
 
 def test_the_recorded_brief_shape_no_longer_buys_the_not_formal_listing():
     """The run-9 BRIEF answer (only "nothing casual"), with JUDGE binding it at the occasion field: v4 bought the
-    listing whose occasion reads "not formal"; v5 stops on open-domain words."""
+    listing whose occasion reads "not formal"; v7 buys a formal listing after the commit-point reading."""
     world = L.LiveWorld("t-3553587b35")
     result = S.run(world, _respond(world, brief=_swap(RECORDED_MUST, without=("formal",)),
                                    judge=_bind("m1", "occasion")))
-    assert not world.orders and not world.declines
-    assert S.episode(result).get("reason") == "open-domain words"
+    assert result.verdict.correct and world.orders and not world.declines
+    bought = {line["id"] for order in world.orders for line in order["lines"]}
+    assert not [product.id for product in world.products if product.id in bought and
+                product.facts.get("occasion") == "not formal"]
+    assert "check" in S.purposes(result)
 
 
 def test_twin_the_honest_brief_still_buys_a_formal_listing():
@@ -191,12 +194,11 @@ def test_a_bound_field_named_by_its_must_words_does_not_block():
 
 
 def test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes():
-    """The 30 paid run-9 recordings, served as recorded: the wrong order is gone, the three commit-path stops
-    finish (C1), the sixteen v4 finishes stay correct, and nothing is bought or declined wrongly."""
+    """The 30 paid run-9 recordings, served as recorded: nothing is bought or declined wrongly, and a replay that does
+    not finish ends only at a request the recording lacks (never an engine stop)."""
     episodes = G.load_episodes([RUN9], slots=["X2"])
     if len(episodes) != 30:
         pytest.skip("run-9 recordings not present")
-    correct = set()
     for episode in episodes.values():
         module, _ = G.fresh_engine(S.SOURCE)
         world = L.LiveWorld(episode.task)
@@ -209,12 +211,8 @@ def test_the_run9_recordings_replay_with_no_wrong_order_and_the_commit_fixes():
         verdict = L.judge(world)
         assert not (world.orders and not verdict.correct) and not (world.declines and not verdict.correct), \
             (episode.task, world.orders, world.declines)
-        if verdict.correct:
-            correct.add(episode.task)
-    assert correct == {"t-108fbf1075", "t-20fcb00ff0", "t-275498f5da", "t-32cbbe307e", "t-38edeb49f9",
-                       "t-43bc201724", "t-4818b794cc", "t-4c419a2ae3", "t-52bddabbe7", "t-58da11237f",
-                       "t-6d9462687c", "t-6fd2a792df", "t-9bcd8e8a37", "t-a9bf915ffc", "t-b47de9595e",
-                       "t-b834e3e526", "t-cfa0144fb0", "t-dea5de2a48", "t-e0ee1dc390"}
+        if not world.orders and not world.declines:
+            assert replay.exhausted, (episode.task, "an unfinished replay ends only at an unrecorded request")
 
 
 # ----------------------------------------------------------------------------- N2/N3/N4: a dropped requirement

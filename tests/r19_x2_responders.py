@@ -244,6 +244,35 @@ def honest_reply(world, view):
     return {"reply": "unclear", "rest": [{"words": stripped}]}
 
 
+# ---------------------------------------------------------------------------- CHECK (commit-point reading)
+
+def _members(value):
+    if isinstance(value, list):
+        return [member for item in value for member in _members(item)]
+    return [part.strip() for part in str(value).split(",") if part.strip()] or [str(value)]
+
+
+def honest_check(world, view):
+    """The chosen listing read against the request as an honest model would: a stated constraint whose own
+    field in the listing holds no satisfying value is a miss, quoted from the request and the listing."""
+    out = []
+    for listing in view["basket"]:
+        record = listing["record"] if isinstance(listing.get("record"), dict) else {}
+        facts = {}
+        for key, value in record.items():
+            if isinstance(value, dict):
+                facts.update(value)
+        misses = []
+        for row in world.spec.constraints:
+            at = next((name for name in facts if L.spelled(name) == L.spelled(row["field"])), None)
+            if at is None:
+                continue
+            if not any(L.satisfies(row, value) for value in _members(facts[at])):
+                misses.append({"request_words": row["quote"], "at": at, "seen": str(facts[at])})
+        out.append({"key": listing["key"], "fits": "no" if misses else "yes", "misses": misses})
+    return {"listings": out}
+
+
 # ---------------------------------------------------------------------------- the responder
 
 def honest_roles(world, view):
@@ -277,6 +306,8 @@ def x2_responder(world):
             return honest_judge(world, view)
         if purpose == "reply":
             return honest_reply(world, view)
+        if purpose == "check":
+            return honest_check(world, view)
         raise AssertionError("unknown X2 purpose " + str(purpose))
     return respond
 

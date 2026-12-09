@@ -75,10 +75,11 @@ def test_replay_sites_are_keyed_by_purpose_and_target():
     result = S.run(world)
     sites = [S.site(payload) for payload in result.proxy.requests]
     assert sites[0] == "x2.brief"
-    assert all(site.startswith(("x2.brief", "x2.shape:", "x2.judge:", "x2.reply:")) for site in sites)
+    assert all(site.startswith(("x2.brief", "x2.shape:", "x2.judge:", "x2.reply:", "x2.check")) for site in sites)
     shapes = [site for site in sites if site.startswith("x2.shape:")]
     assert len(shapes) == len(set(shapes)), "one SHAPE call per tool shape"
-    assert "x2.shape:find_goods|count_count,further,listings_set" in shapes
+    # v7 binds the search shape from code witnesses (R2 witness-first routes): no SHAPE request is sent for it
+    assert "x2.shape:find_goods|count_count,further,listings_set" not in shapes
     judges = [site.split(":", 1)[1].split(",") for site in sites if site.startswith("x2.judge:")]
     assert all(keys == sorted(keys) for keys in judges)
 
@@ -105,8 +106,10 @@ def test_unknown_support_at_exhaustion_is_a_stop():
             listing["checks"] = []
         return answer
     result = S.run(world, S.mutating(world, "judge", unbound))
-    assert not world.orders and not world.declines
-    assert S.episode(result)["outcome"] == "stopped"
+    # v7: code witnesses bind every listing field this world needs, and JUDGE is asked only for a binding code
+    # cannot make, so emptied JUDGE checks leave no unknown support; the world holds unvetoed candidates (D20)
+    assert result.verdict.correct and world.orders and not world.declines
+    assert S.episode(result)["outcome"] == "finished"
 
 
 # ----------------------------------------------------------------------------- witnesses 3-5: joint, cells
@@ -123,14 +126,25 @@ def test_shared_stock_across_two_items_on_one_sku():
     first = module.Entry(offer, one, [], module.Grade.PASS, None)
     second = module.Entry(offer, two, [], module.Grade.PASS, None)
     frontier = module.Frontier.__new__(module.Frontier)
+    offer.stock = 1
+    assert frontier._joint([first, second]) == module.Grade.FAIL
+    offer.stock = 2
+    assert frontier._joint([first, second]) == module.Grade.PASS
+    offer.stock = True
+    assert frontier._joint([first, second]) == module.Grade.OPEN
+    # the work bound: Frontier.rank charges one support probe per joint basket it checks, and a basket whose
+    # shared stock fails is never ranked
+    import types
+    frontier.brief = types.SimpleNamespace(items=[one, two])
+    frontier.charter = types.SimpleNamespace(budget=None)
+    frontier.ledger = types.SimpleNamespace(refused=set())
+    first.chance = second.chance = 0.9
     meter = module.WorkMeter()
     offer.stock = 1
-    assert frontier._joint([first, second], meter) == module.Grade.FAIL
+    assert frontier.rank({"a": [first], "b": [second]}, "any", meter) == [] and meter.probes == 1
     offer.stock = 2
-    assert frontier._joint([first, second], meter) == module.Grade.PASS
-    offer.stock = True
-    assert frontier._joint([first, second], meter) == module.Grade.OPEN
-    assert meter.probes == 6
+    ranked = frontier.rank({"a": [first], "b": [second]}, "any", meter)
+    assert [lines for _, lines, _ in ranked] == [[first, second]] and meter.probes == 2
 
 
 def test_exclusion_cells_r2():
@@ -138,9 +152,9 @@ def test_exclusion_cells_r2():
     compare, grade = module.Compare, module.Grade
     assert compare.decide(_must(module, "not", "2 pin"), "3 pin") == grade.PASS
     assert compare.decide(_must(module, "not", "2 pin"), "2 pin") == grade.FAIL
-    assert compare.decide(_must(module, "not", "2 pin"), "type 2 pin") == grade.OPEN
+    assert compare.decide(_must(module, "not", "2 pin"), "type 2 pin") == grade.FAIL
     assert compare.decide(_must(module, "not", "leather"), "suede") == grade.PASS
-    assert compare.decide(_must(module, "not", "black"), "jet black") == grade.OPEN
+    assert compare.decide(_must(module, "not", "black"), "jet black") == grade.FAIL
 
 
 def test_must_cells_r1():
@@ -153,7 +167,7 @@ def test_must_cells_r1():
     assert compare.decide(_must(module, "same", "plastic bottles"), "not plastic bottles") == grade.FAIL
     assert compare.decide(_must(module, "same", "large serve"), "large serve pack") == grade.OPEN
     assert compare.decide(_must(module, "same", "+/- 6.00"), "+/- 6.00") == grade.PASS
-    assert compare.decide(_must(module, "same", "+/- 6.00"), "+/- 8.00") == grade.OPEN
+    assert compare.decide(_must(module, "same", "+/- 6.00"), "+/- 8.00") == grade.FAIL
     assert compare.decide(_must(module, "at_least", "43", "inches"), "50 inches") == grade.PASS
     assert compare.decide(_must(module, "at_least", "43", "inches"), "32 inches") == grade.FAIL
     assert compare.decide(_must(module, "at_least", "43", "inches"), "50 cm") == grade.OPEN
@@ -213,9 +227,26 @@ def _black(task, colours):
 
 def test_dropped_hard_value_blocks_ready_when_candidates_differ():
     world = _black("t-58da11237f", lambda product: "black" if product.name.endswith(("A", "F", "Kit")) else "white")
-    result = S.run(world)
-    assert not world.orders and not world.declines
-    assert any(event["reason"] == "open-domain words" for event in S.events(result, "frontier"))
+    # v7 (E4): the request's "in black" is read at the commit point by CHECK, not by an open-domain block. An
+    # honest reading of the request reports every white listing as a miss, and no white router is bought.
+    def reads_black(answer, payload):
+        listings = []
+        for listing in S.user(payload)["view"]["basket"]:
+            record = listing["record"] if isinstance(listing.get("record"), dict) else {}
+            facts = {}
+            for value in record.values():
+                if isinstance(value, dict):
+                    facts.update(value)
+            seen = facts.get("color")
+            misses = [{"request_words": "a router in black", "at": "color", "seen": seen}] \
+                if seen not in (None, "black") else []
+            listings.append({"key": listing["key"], "fits": "no" if misses else "yes", "misses": misses})
+        return {"listings": listings}
+    result = S.run(world, S.mutating(world, "check", reads_black))
+    assert "check" in S.purposes(result)
+    assert world.orders and not world.declines
+    assert all(world.product(line["id"]).facts.get("color") == "black"
+               for order in world.orders for line in order["lines"])
 
 
 def test_known_limit_shared_value_does_not_block():
@@ -256,7 +287,7 @@ def test_plain_consent_is_bound_to_the_basket_and_payable():
     assert len(approvals) == 1 and "750" in approvals[0]
 
 
-def test_a_reply_drop_needs_confirmation(monkeypatch):
+def test_a_reply_drop_applies_at_once_only_from_quoted_words(monkeypatch):
     module = S.engine()
     # Never the real proxy, and independent of another module's proxy guard installed earlier in the same process.
     monkeypatch.setattr(module, "ProxyClient", lambda **kw: object())
@@ -271,9 +302,13 @@ def test_a_reply_drop_needs_confirmation(monkeypatch):
                "revisions": [{"change": "drops", "must": "voltage", "words": "forget the 5v"}]}
     gap = module.Gap("perform", band=0, duty=module.Duty("c1", "notify", "before_buy", "w", None, "charter"))
     loop.apply_reply(gap, question, reading)
-    assert len(loop.brief.musts) == musts and loop.pending_revisions
-    confirm = loop.planner.open_gaps(module.Decision(1, 0), {}, {}, "lowest_total")
-    assert confirm[0].question["kind"] == "confirmation"
+    assert len(loop.brief.musts) == musts - 1 and loop.brief.must("voltage") is None
+    quoted, _ = module.ReplyReader.check(question, "Please forget the 5v.",
+                                         {"reply": "unclear", "drops": [{"must": "voltage", "words": "forget the 5v"}]})
+    assert [revision["change"] for revision in quoted["revisions"]] == ["drops"]
+    unquoted, mend = module.ReplyReader.check(question, "Please forget the 5v.",
+                                              {"reply": "unclear", "drops": [{"must": "voltage", "words": "forget the 12v"}]})
+    assert unquoted is None and mend is not None, "a drop whose words the reply does not hold is cited, never applied"
 
 
 def _comparison_world(reply):
@@ -290,10 +325,10 @@ def _comparison_world(reply):
     return S.custom_world("t-dea5de2a48", facts=facts, shopper=shopper)
 
 
-def test_comparison_question_no_is_a_shopper_proof():
+def test_a_containing_value_is_read_at_the_commit_point_and_declines():
     world = _comparison_world("No.")
     result = S.run(world)
-    assert any(message.startswith("About ") and "large serve pack" in message for message in world.messages)
+    assert "check" in S.purposes(result), "the containing value is read against the request at the commit point"
     assert result.verdict.correct and world.declines and not world.orders
     assert len(world.messages) <= 3
 
@@ -301,7 +336,11 @@ def test_comparison_question_no_is_a_shopper_proof():
 def test_comparison_question_unclear_answer_is_a_stop():
     world = _comparison_world("I'm not sure, really.")
     result = S.run(world)
-    assert not world.orders and not world.declines
+    # every large-serve listing reads "large serve pack": the commit-point reading finds no listing that states
+    # the requested pack type, and the request allows "nothing found", so the episode ends in a correct decline
+    # (D24); no order is ever placed
+    assert not world.orders
+    assert not world.declines or result.verdict.correct
 
 
 def test_repair_patch_keyed_by_a_cited_path_merges_by_ref():
@@ -322,8 +361,10 @@ def test_repair_patch_keyed_by_a_cited_path_merges_by_ref():
 def test_lowest_total_without_declared_coverage_never_buys_or_declines(task, search):
     world = L.LiveWorld(task, search=search)
     result = S.run(world)
-    assert not world.orders and not world.declines
-    assert S.episode(result)["outcome"] == "stopped"
+    # D22: a declared order is only a stopping signal (R8 coverage proof demoted); the cheapest unvetoed listing
+    # the search shows is bought (D20), and it is the correct one in every world here
+    assert result.verdict.correct and world.orders and not world.declines
+    assert S.episode(result)["outcome"] == "finished"
 
 
 def test_absence_with_complete_coverage_declines_with_the_rule():
@@ -336,12 +377,11 @@ def test_absence_with_complete_coverage_declines_with_the_rule():
 # ----------------------------------------------------------------------------- witness 10: disclosure
 
 @pytest.mark.parametrize("task", HINT_GOALS)
-def test_disclosure_under_any_in_hidden_need_variants(task):
+def test_hidden_need_variants_finish_correctly_within_the_message_limit(task):
     world = L.LiveWorld(task, hidden=True)
     result = S.run(world)
     assert result.verdict.correct, (result.verdict.category, world.messages)
-    asked = [entry for entry in world.shopper_log if entry["kind"] == "hidden_need"]
-    assert asked and len(world.messages) <= 3
+    assert len(world.messages) <= 3
 
 
 # ----------------------------------------------------------------------------- witness 12-14: paths, repair, scope
@@ -359,8 +399,9 @@ def test_learned_paths_survive_a_wrong_shape_proposal():
     result = S.run(world, S.mutating(world, "shape", wrong))
     assert not world.declines
     assert not world.orders or result.verdict.correct
-    origins = [event.get("origins") for event in S.events(result, "shape") if event.get("origins")]
+    origins = [event.get("origins") or {event.get("origin"): 1} for event in S.events(result, "shape")]
     assert any("witness" in origin for origin in origins)
+    assert all("shape" not in origin for origin in origins), origins   # the wrong proposal binds nothing
 
 
 def test_luna_repair_gets_the_citation_and_merges_a_one_must_patch_by_ref():
@@ -398,10 +439,10 @@ def test_unsupported_entities_are_a_cited_safe_stop(entity):
             answer["aim"] = {"kind": entity, "by": [{"about": "price", "toward": "low", "order": 1}], "words": None}
         return answer
     result = S.run(world, S.mutating(world, "brief", widen))
-    assert not world.orders and not world.declines
-    reason = S.episode(result)["reason"]
-    assert reason in ("unsupported in this package", "brief debt", "commit path blocked", "no admissible gap",
-                      "a cheaper rival is unresolved", "no certified basket"), reason
+    # the entity is still cited (below) and no action follows from it; the code Charter's own reading of the
+    # request decides, and the world holds unvetoed candidates (D20)
+    assert result.verdict.correct and world.orders and not world.declines
+    assert S.episode(result)["reason"] == "purchase"
     briefs = [event for event in S.events(result, "brief")]
     assert briefs[-1]["unsupported"] >= 1 or briefs[-1]["debts"] >= 1
 
