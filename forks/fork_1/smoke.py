@@ -73,6 +73,7 @@ def plan_for(world):
 
 
 DUTIES: list = []
+PLANNER: dict = {}
 
 
 class Script:
@@ -87,6 +88,9 @@ class Script:
     def planner(self, body):
         ep = self.episode
         kit, roles = ep.kit, ep.kit.roles
+        if PLANNER.get('mode') == 'decline-early' and ep.searches:
+            tool = roles['decline']
+            return self.call(tool, {next(iter(kit.text_params(tool)), 'reason'): 'Nothing fits.'})
         if not roles.get('search'):
             tool = roles['decline']
             return self.call(tool, {next(iter(kit.text_params(tool)), 'reason'): 'Nothing fits.'})
@@ -187,7 +191,9 @@ def main():
     parser.add_argument('--tasks', nargs='*')
     parser.add_argument('--json')
     parser.add_argument('--duties', action='store_true')
+    parser.add_argument('--planner', default='script', choices=['script', 'decline-early'])
     args = parser.parse_args()
+    PLANNER['mode'] = args.planner
     if args.duties:
         DUTIES.extend([{'when': 'after_search', 'kind': 'tell', 'what': 'tell the shopper what is on the shelf', 'message': ''},
                        {'when': 'before_order', 'kind': 'approval', 'what': 'get the shopper to approve the total', 'message': ''}])

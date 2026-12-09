@@ -1804,6 +1804,7 @@ class Checkout:
         self.holds: set[str] = set()
         self.reviewed: dict[str, bool] = {}
         self.cheap_held: set[str] = set()
+        self.refused = False
         self.duties_done: set[str] = set()
         self.direct: dict[str, int] = {}
 
@@ -2000,6 +2001,8 @@ class Checkout:
             return ''
         heard = interviewer.understand(text, reply)
         episode.trace('duty', when=when, approved=heard.get('approved'))
+        if heard.get('approved') is False:
+            self.refused = True
         changed = interviewer.apply(heard, 1, changes=True)
         if when == 'after_search':
             return f'\nThe shopper was told: "{text}" The shopper replied: "{reply}".'
@@ -2423,7 +2426,7 @@ class Episode:
             summary = self.interviewer.run()
             if summary:
                 return 'Not run (no step used): the shopper was asked first.\n' + summary
-        if not finishing and role not in ('cart', 'uncart', 'cart_view', 'detail', 'offer', 'compare') and self.gateway.steps_left() <= FINISH_RESERVE:
+        if not finishing and role not in ('cart', 'uncart', 'cart_view') and self.gateway.steps_left() <= self.terminal_reserve():
             return 'Not run (no step used): the last steps are kept for the cart and the checkout.'
         if role in ('detail', 'offer', 'compare'):
             earlier = self.reads.get(name + compact(sorted(args.items())))
@@ -2440,7 +2443,12 @@ class Episode:
             if held:
                 return held + '\nCart now: ' + (', '.join(f'{i} x{u}' for i, u in self.checkout.lines().items()) or 'empty')
         if role == 'decline':
-            held = self.decline_hold() or self.checkout.duties('before_end')
+            held = self.decline_hold()
+            if held:
+                return held
+            if not self.declinable() and self.terminal_act():
+                return '[status] Not ended without buying: listings that are not ruled out exist, so the best one per item was bought instead.'
+            held = self.checkout.duties('before_end')
             if held:
                 return held
             args = self.decline_args(name, args)
@@ -2606,6 +2614,115 @@ class Episode:
             self.finish()
         return self.result()
 
+    def terminal_reserve(self) -> int:
+        return max(FINISH_RESERVE, len(self.brief.items) + 1)
+
+    def best_candidate(self, index: int) -> Listing | None:
+        fallback = None
+        for listing in self.candidates(index):
+            state = self.assessor.standing(listing, index)[0]
+            if state == 'eligible':
+                return listing
+            if state == 'open' and fallback is None:
+                fallback = listing
+        return fallback
+
+    def declinable(self) -> bool:
+        if self.checkout.refused:
+            return True
+        for index in range(1, len(self.brief.items) + 1):
+            if self.best_candidate(index) is not None:
+                return False
+        return True
+
+    def cart_line(self, ident: str, units: int) -> bool:
+        kit = self.kit
+        tool = kit.roles.get('cart')
+        if not tool:
+            return False
+        lines = kit.lines_param(tool)
+        if lines:
+            key, id_field, amount_field = lines
+            row = {id_field: ident, **({amount_field: units} if amount_field else {})}
+            args = {key: [row]}
+        else:
+            target, count = kit.target_param(tool), kit.count_param(tool)
+            if not target:
+                return False
+            args = {target: ident, **({count: units} if count else {})}
+            variant = self.variants.get(ident)
+            listing = self.shelf.listings.get(ident)
+            if not variant and listing is not None and listing.parts:
+                index = self.item_of(listing)
+                reasons = self.assessor.standing(listing, index)[1] if index else []
+                variant = reasons[0].split()[1] if reasons and reasons[0].startswith('variant ') else None
+            spare = next((k for k in kit.text_params(tool) if k != target and has_hint(k, r'\b(?:variant|variants|option|version|edition|sku|code)\b')), None)
+            if variant and spare:
+                args[spare] = variant
+        fitted, problems = kit.fit(tool, args)
+        return not problems and self.step(tool, fitted) is not None
+
+    def uncart_line(self, ident: str) -> bool:
+        kit = self.kit
+        tool = kit.roles.get('uncart')
+        if tool and kit.target_param(tool):
+            fitted, problems = kit.fit(tool, {kit.target_param(tool): ident})
+            return not problems and self.step(tool, fitted) is not None
+        tool = kit.roles.get('cart')
+        target, count = kit.target_param(tool), kit.count_param(tool)
+        spec = kit.props(tool).get(count or '') or {}
+        if tool and target and count and (number(spec.get('minimum')) or 0) <= 0:
+            fitted, problems = kit.fit(tool, {target: ident, count: 0})
+            return not problems and self.step(tool, fitted) is not None
+        return False
+
+    def terminal_act(self) -> bool:
+        kit, gateway = self.kit, self.gateway
+        buy = kit.roles.get('buy')
+        if not buy or gateway.finished or gateway.steps_left() <= 0:
+            return False
+        unread = []
+        for index in range(1, len(self.brief.items) + 1):
+            listing = self.best_candidate(index)
+            if listing is not None and not self.assessor.is_read(listing):
+                unread.append(listing.ident)
+        room = gateway.steps_left() - self.terminal_reserve()
+        if unread and room > 0:
+            self.read_many(unread, room)
+        basket = {}
+        for index in range(1, len(self.brief.items) + 1):
+            listing = self.best_candidate(index)
+            if listing is not None:
+                basket[listing.ident] = self.brief.items[index - 1].quantity
+        if not basket:
+            return False
+        self.trace('terminal_act', basket=sorted(basket))
+        fixed = dict(kit.fixed_args.get(buy, {}))
+        if self.checkout.direct_buy():
+            ident, units = next(iter(basket.items()))
+            target, count = kit.target_param(buy), kit.count_param(buy)
+            fitted, problems = kit.fit(buy, {**fixed, target: ident, **({count: units} if count else {})})
+            if problems:
+                return False
+            self.step(buy, fitted)
+        else:
+            lines = self.checkout.lines()
+            for ident in [i for i in lines if i not in basket]:
+                if gateway.steps_left() > sum(1 for i in basket if lines.get(i) != basket[i]) + 1:
+                    self.uncart_line(ident)
+            for ident, units in basket.items():
+                if self.checkout.lines().get(ident) != units and gateway.steps_left() > 1:
+                    self.cart_line(ident, units)
+            if not self.checkout.lines() or gateway.steps_left() <= 0:
+                return False
+            fitted, problems = kit.fit(buy, fixed)
+            if problems:
+                return False
+            self.step(buy, fitted)
+        if gateway.finished:
+            self.ending = 'bought'
+        return gateway.finished
+
     def finish(self):
         kit, gateway = self.kit, self.gateway
         if gateway.finished or gateway.steps_left() <= 0:
@@ -2621,6 +2738,8 @@ class Episode:
                 if gateway.finished:
                     self.ending = 'bought'
                     return
+        if not gateway.finished and not self.declinable() and self.terminal_act():
+            return
         if decline and gateway.steps_left() > 0 and not gateway.finished:
             args, problems = kit.fit(decline, self.decline_args(decline, dict(kit.fixed_args.get(decline, {}))))
             if not problems:
