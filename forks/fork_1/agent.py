@@ -1041,6 +1041,7 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 "budget": the most the shopper will pay as a number in the request's unit, or null. "budget_unit": that unit in words, or null. "budget_scope": "total", "each" or null.
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
 "messages": how many messages the shopper allows the agent to send, or null.
+"one_at_a_time": true when the request asks for one question per message or to be asked singly, else false.
 "steps": how many steps or tool calls the request allows, or null.
 "duties": steps the request requires besides finding and buying, each {"when": "before_search" (before looking at the store), "after_search" (once listings are found, such as telling the shopper what is on offer), "before_order" (right before checking out, such as an approval or telling the total) or "before_end" (just before ending without a purchase), "kind": "approval" (get the shopper's OK), "tell" (tell the shopper something), "ask" (check something with the shopper), "read" (look at something first) or "other", "what": at most 15 words, "message": for a "before_search" step that messages the shopper, the short plain message that carries it out, else ""}. [] when there are none. Requirements, budget, limits and how to end when nothing fits are not duties.
 "quiet_decline": true when the request says not to suggest or name alternatives if nothing fits, false when it asks for them, else null.
@@ -1070,6 +1071,9 @@ Answer with ONE compact JSON object and nothing else: {"verdicts": ["meets" or "
 """
 
 AISLE_PROMPT = """A shopper wants the product below. The store shelves its listings under the category labels listed. Which labels hold that kind of product itself, not parts, accessories or refills for it and not other products? Answer with ONE compact JSON object and nothing else: {"labels": [labels copied exactly]}, [] when none does.
+"""
+
+WORDING_PROMPT = """For each product attribute below, write how a shop assistant would name it to a shopper in everyday words (at most four words, no codes or abbreviations), and pick the two listed values a shopper would recognise most easily. Copy the values exactly as listed. Answer with ONE compact JSON object and nothing else: {"<attribute as given>": {"words": "...", "examples": ["...", "..."]}, ...}
 """
 
 COMPOSE_PROMPT = """Write the message a shopping assistant sends the shopper to carry out the step below, which the shopper's request requires. Use only the listings shown, with their names and prices as given. Plain words, at most 70 words, no question unless the step asks one. Answer with ONE compact JSON object and nothing else: {"message": "..."}
@@ -1140,6 +1144,7 @@ class Brief:
         self.wishes: list[str] = []
         self.notes: list[str] = []
         self.literal: dict[str, Any] = {}
+        self.pacing = False
 
     def adopt(self, plan: dict[str, Any]):
         for entry in as_list(plan.get('items')):
@@ -1173,6 +1178,7 @@ class Brief:
         words_given = plan.get('decline_words')
         self.decline_words = words_given.strip() if isinstance(words_given, str) and words_given.strip() else None
         self.wishes = [str(w) for w in as_list(plan.get('wishes')) if str(w).strip()]
+        self.pacing = plan.get('one_at_a_time') is True
         self.read_literal_terms()
 
     def sentences(self) -> list[str]:
@@ -1200,6 +1206,8 @@ class Brief:
             for match in MESSAGE_TERM.finditer(sentence):
                 word = match.group('n').lower()
                 counts.append(int(word) if word.isdigit() else SMALL_NUMBERS.get(word))
+        if PACING_CUE.search(self.request):
+            self.pacing = self.literal['pacing'] = True
         counts = [c for c in counts if c is not None]
         if len(set(counts)) == 1:
             self.literal['messages'] = counts[0]
@@ -1546,6 +1554,7 @@ class Interviewer:
         self.one_each = False
         self.plain = False
         self.asked: set[tuple[int, str]] = set()
+        self.words: dict[tuple[int, str], tuple[str, list[str]]] = {}
 
     def messages_left(self) -> int:
         limit = self.episode.brief.message_limit
@@ -1575,7 +1584,7 @@ class Interviewer:
             return ''
         return 'The shopper was asked first, as the request requires:\n' + '\n'.join(lines)
 
-    def open_properties(self, index: int, item: Item) -> list[tuple[str, list[str]]]:
+    def open_properties(self, index: int, item: Item) -> list[tuple[str, list[str], float]]:
         episode = self.episode
         assessor = episode.assessor
         listings = [l for l in episode.pool(index) if assessor.is_read(l)]
@@ -1605,66 +1614,89 @@ class Interviewer:
             examples = sorted(entry['values'], key=lambda v: -entry['values'][v])[:12]
             ranked.append((-evenness, -entry['count'], name, examples))
         ranked.sort()
-        return [(name, examples) for _, _, name, examples in ranked if (index, keyform(name)) not in self.asked]
+        return [(name, examples, -score) for score, _, name, examples in ranked if (index, keyform(name)) not in self.asked]
 
-    def question(self, item: Item, props: list[tuple[str, list[str]]]) -> str:
+    def phrase(self, queue: list[tuple[int, str, list[str], float]]):
+        episode = self.episode
+        missing = [(i, n, v) for i, n, v, _ in queue[:10] if n and (i, n) not in self.words]
+        answer = None
+        if missing and episode.gateway.can_think():
+            lines = '\n'.join(f'- item: {episode.brief.items[i - 1].name} | attribute: {n} | values: ' + ' | '.join(clip(x, 40) for x in v[:8])
+                              for i, n, v in missing)
+            answer = episode.gateway.ask_json(WORDING_PROMPT + '\nATTRIBUTES:\n' + lines, [FAST_MODEL, BACKUP_MODEL], 700)
+        for index, name, values in missing:
+            given = answer.get(name) if isinstance(answer, dict) else None
+            words = str(given.get('words') or '').strip() if isinstance(given, dict) else ''
+            examples = [str(e) for e in as_list(given.get('examples')) if str(e).strip().lower() in values] if isinstance(given, dict) else []
+            self.words[(index, name)] = (words if 0 < len(words) <= 40 else name, (examples or values)[:2])
+
+    def question(self, item: Item, props: list[tuple[str, list[str]]], again: bool = False, index: int = 1) -> str:
         if not props:
+            if again:
+                return f'Sorry, let me ask more simply: is there anything else you need in the {item.name}?'
             return f'Is there anything else the {item.name} must have that you have not mentioned yet?'
-        if self.plain:
-            return f'Simple question: which {props[0][0]} do you want for the {item.name}?'
-        if len(props) == 1:
-            name, examples = props[0]
-            hint = f' (for example {" or ".join(clip(e, 30) for e in examples[:2])})' if len(examples) >= 2 else ''
-            return f'For the {item.name}, do you need a particular {name}{hint}? If so, which?'
-        names = [p[0] for p in props]
-        return f"For the {item.name}, do you need a particular {', '.join(names[:-1])} or {names[-1]}? Tell me only the ones that matter."
+        parts = []
+        for name, values in props:
+            words, examples = self.words.get((index, name), (name, values[:2]))
+            parts.append((words, ' or '.join(clip(e, 30) for e in examples[:2])))
+        if again:
+            words, examples = parts[0]
+            return f'Sorry, let me ask more simply. What {words} would you like for the {item.name}?' + (f' For example {examples}.' if examples else '')
+        if len(parts) == 1:
+            words, examples = parts[0]
+            return f'For the {item.name}, which {words} would you like?' + (f' For example {examples}.' if examples else '') + " Or tell me if you don't mind."
+        first, second = parts[0], parts[1]
+        return (f'For the {item.name}: which {first[0]}' + (f' (for example {first[1]})' if first[1] else '')
+                + f' and which {second[0]}' + (f' (for example {second[1]})' if second[1] else '') + " would you like? Tell me if you don't mind either.")
 
     def run(self) -> str:
         self.done = True
         episode = self.episode
         if not episode.kit.roles.get('ask') or not episode.kit.text_params(episode.kit.roles.get('ask')):
             return ''
-        queue: list[tuple[int, list[tuple[str, list[str]]]]] = []
+        queue: list[tuple[int, str, list[str], float]] = []
         for index, item in enumerate(episode.brief.items, 1):
-            queue.append((index, self.open_properties(index, item)))
+            found = [(index, name, values, score) for name, values, score in self.open_properties(index, item)]
+            queue += found or [(index, '', [], -1.0)]
+        queue.sort(key=lambda entry: -entry[3])
+        self.phrase(queue)
         lines: list[str] = []
         retried: set[tuple[int, str]] = set()
+        again = False
         while queue and self.messages_left() - self.reserve() > 0 and episode.gateway.steps_left() > FINISH_RESERVE + 3 and not episode.gateway.finished:
-            index, props = queue[0]
+            index = queue[0][0]
             item = episode.brief.items[index - 1]
             budget = self.messages_left() - self.reserve()
-            remaining = sum(max(1, len(p)) for _, p in queue)
-            size = 1 if self.one_each or self.plain else max(1, min(5, math.ceil(remaining / max(1, budget))))
-            chosen = props[:size]
-            text = self.question(item, chosen)
+            alone = again or self.one_each or self.plain or episode.brief.pacing
+            size = 1 if alone else max(1, min(2, math.ceil(len(queue) / max(1, budget))))
+            chosen = [entry for entry in queue if entry[0] == index][:size]
+            text = self.question(item, [(name, values) for _, name, values, _ in chosen if name], again, index)
             reply = self.send(text)
             if reply is None:
                 break
-            for prop, _ in chosen:
-                self.asked.add((index, keyform(prop)))
-            heard = self.understand(text, reply, {name: values for name, values in chosen})
-            gained = self.apply(heard, index)
+            for _, name, _, _ in chosen:
+                self.asked.add((index, keyform(name)))
+            heard = self.understand(text, reply, {name: values for _, name, values, _ in chosen})
+            unclear = bool(heard.get('unclear')) or (not heard.get('needs') and bool(UNCLEAR_CUE.search(reply)))
+            self.apply(heard, index, settle=not unclear)
             lines.append(f'Q: {text}\nA: {reply}')
-            unclear = bool(heard.get('unclear')) or (not gained and bool(UNCLEAR_CUE.search(reply)))
             pacing = bool(heard.get('one_at_a_time')) or bool(PACING_CUE.search(reply))
-            rest = [p for p in props if p not in chosen]
-            if unclear and chosen:
-                self.one_each, self.plain = True, True
+            again = False
+            if unclear:
+                self.plain = True
                 episode.trace('interview_unclear', size=len(chosen))
-                if (index, chosen[0][0]) not in retried:
-                    retried.add((index, chosen[0][0]))
-                    self.asked.discard((index, keyform(chosen[0][0])))
-                    queue[0] = (index, [chosen[0]] + rest)
+                if (index, chosen[0][1]) not in retried:
+                    retried.add((index, chosen[0][1]))
+                    self.asked.discard((index, keyform(chosen[0][1])))
+                    queue = [chosen[0]] + [entry for entry in queue if entry not in chosen]
+                    again = True
                     continue
             elif pacing and len(chosen) > 1:
                 self.one_each = True
                 episode.trace('interview_single', size=len(chosen))
-                queue[0] = (index, chosen[1:] + rest)
+                queue = [entry for entry in queue if entry is not chosen[0]]
                 continue
-            if rest:
-                queue[0] = (index, rest)
-            else:
-                queue.pop(0)
+            queue = [entry for entry in queue if entry not in chosen]
         if not lines:
             return ''
         summary = 'The shopper was asked (each message used one step):\n' + '\n'.join(lines)
@@ -1697,7 +1729,7 @@ class Interviewer:
                        'means that one, else keep the reply\'s words):\n' + '\n'.join(f'- {k}: ' + ' | '.join(clip(v, 40) for v in vs) for k, vs in values.items()))
         return episode.gateway.ask_json(prompt, [FAST_MODEL, BACKUP_MODEL], 900) or {}
 
-    def apply(self, heard: dict[str, Any], index: int, changes: bool = False) -> bool:
+    def apply(self, heard: dict[str, Any], index: int, changes: bool = False, settle: bool = True) -> bool:
         brief = self.episode.brief
         gained = False
         for entry in as_list(heard.get('needs')):
@@ -1708,7 +1740,7 @@ class Interviewer:
             if brief.items[slot].add(make_need(entry)):
                 gained = True
         item = brief.items[index - 1]
-        for prop in as_list(heard.get('no_preference')):
+        for prop in as_list(heard.get('no_preference')) if settle else []:
             name = str(prop).strip().lower()
             if name and not any(same_property(name, n.prop) for n in item.needs):
                 item.open_props.add(name)
@@ -1725,8 +1757,8 @@ class Interviewer:
         return gained
 
 
-UNCLEAR_CUE = re.compile(r"\b(?:again|repeat|simpler|simply|shorter|plainer|plain words|understand|follow(?:ing)?|confus\w*|lost|meaning|catch|another way|what was that|pardon)\b", re.I)
-PACING_CUE = re.compile(r"\b(?:one at a time|one by one|one (?:question|thing|query) (?:at a time|per|each)|in turns?|separately|the first (?:one|question|thing|bit|part)|first (?:one|question|thing) only|too many|fewer questions)\b", re.I)
+UNCLEAR_CUE = re.compile(r"\b(?:again|repeat|simpler|simply|shorter|plainer|plainly|plain words|clearer|understand|follow(?:ing)?|confus\w*|lost|meaning|catch|another way|what was that|pardon|jargon|technical|decode|did not land|flew past|over my head)\b", re.I)
+PACING_CUE = re.compile(r"\b(?:one at a time|one by one|singly|single question|one (?:question|thing|query|topic) (?:at a time|per|each)|in turns?|separately|the first (?:one|question|thing|bit|part)|first (?:one|question|thing) only|too many|fewer questions)\b", re.I)
 
 
 class Checkout:

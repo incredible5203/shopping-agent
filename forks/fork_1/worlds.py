@@ -68,6 +68,27 @@ class ContractWorld:
         return result
 
 
+CONFUSED = 'Jargon has me in the ditch, so kindly pull me out with a clearer version.'
+PACING = 'Ask me singly, please, one thing at a time.'
+
+
+def shopper_for(kind: str, base):
+    state = {'n': 0}
+
+    def reply(text, world):
+        state['n'] += 1
+        if kind == 'confused' and state['n'] == 1:
+            return CONFUSED
+        if kind == 'pacing' and state['n'] == 1 and (' and which ' in text or ',' in text):
+            return PACING
+        return base(text, world)
+    return reply
+
+
 def split_options(options: dict) -> tuple[dict, dict]:
     contract = {k: options.pop(k) for k in ('records', 'wrap') if k in options}
+    kind = options.pop('shopper', None)
+    if kind:
+        import r16_live_worlds as r16
+        options['shopper'] = shopper_for(kind, r16.default_shopper)
     return options, contract

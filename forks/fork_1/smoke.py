@@ -134,7 +134,12 @@ class Script:
             return {'ok': True, 'problems': [], 'better': []}
         if prompt.startswith(m.COMPOSE_PROMPT[:40]):
             return {'message': 'Here is what I found on the shelf.'}
-        return {'needs': [], 'no_preference': ['anything else'], 'unclear': False, 'one_at_a_time': False,
+        if prompt.startswith(m.WORDING_PROMPT[:40]):
+            return {}
+        reply = prompt.split('REPLY:\n', 1)[-1].split('\n\nVALUES', 1)[0]
+        unclear = bool(m.UNCLEAR_CUE.search(reply)) and 'ditch' in reply
+        pacing = bool(m.PACING_CUE.search(reply))
+        return {'needs': [], 'no_preference': [] if unclear or pacing else ['anything else'], 'unclear': unclear, 'one_at_a_time': pacing,
                 'approved': True, 'budget': None, 'changes': []}
 
     def handle(self, route, body):
@@ -172,7 +177,7 @@ def run(path, task, world_args):
             kinds[e['kind']] = kinds.get(e['kind'], 0) + 1
     return {'task': task, 'verdict': verdict.category, 'correct': verdict.correct, 'wrong_order': bool(world.orders) and not verdict.correct,
             'steps': len(world.calls), 'messages': len(world.messages), 'errors': errors, 'events': kinds,
-            'end': out[-1].get('ending')}
+            'end': out[-1].get('ending'), 'sent': list(world.messages), 'replies': list(world.replies), 'refused_messages': len(world.refused_messages)}
 
 
 def main():
