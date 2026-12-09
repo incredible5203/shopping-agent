@@ -1,0 +1,77 @@
+{
+ "version": "2026-12-09.1",
+ "purpose": "The team's identity strings for the X-family release gate (AGENTS.md, 'Standing development guidelines', 'No identity strings'). release_x.py matches every entry against the artifact's string values and identifiers as whole strings (case-insensitive) and fails on any match that is not a declared collision. Entries with token=true are also matched as delimited tokens inside longer strings and identifiers. A used value is replaced, in place, by its neutral value; a label the code never reads is removed.",
+ "sources": [
+  "families and implementation ids: prepare_miners.py IMPLEMENTATIONS, miners/registry.json, IMPLEMENTATION_ID constants of implementations/*",
+  "agent names: notes/submissions/*/ledger.json and README.md (free, win, mind, kai, param, cruz, find_goods)",
+  "source and fork names: prepare_miners.py FAMILIES donors and FEATURE_SOURCES, forks/venus/README.md, forks/venus/build_fork.py ANCESTOR",
+  "wallets and hotkeys: AGENTS.md fork hotkey map and notes/submissions"
+ ],
+ "entries": [
+  {"value": "mixed_adaptive", "category": "family", "token": true, "neutral": "refresh_first"},
+  {"value": "single_precision", "category": "family", "token": true, "neutral": "verify_first"},
+  {"value": "multi_optimizer", "category": "family", "token": true, "neutral": "compare_first"},
+  {"value": "mixed", "category": "family_display_name"},
+  {"value": "single", "category": "family_display_name"},
+  {"value": "multi", "category": "family_display_name"},
+
+  {"value": "orchestrator", "category": "engine"},
+  {"value": "transaction_workflow", "category": "engine", "token": true},
+  {"value": "joint_frontier", "category": "engine", "token": true},
+  {"value": "verification_fsm", "category": "engine", "token": true},
+  {"value": "constraint_table", "category": "engine", "token": true},
+  {"value": "obligation_graph", "category": "engine", "token": true},
+  {"value": "basket_frontier", "category": "engine", "token": true},
+  {"value": "preserved_round3", "category": "engine", "token": true},
+  {"value": "repaired_primary", "category": "engine", "token": true},
+  {"value": "independent_alternative", "category": "engine", "token": true},
+  {"value": "child_x2", "category": "engine", "token": true},
+
+  {"value": "find_goods", "category": "agent_name"},
+  {"value": "mind", "category": "agent_name"},
+  {"value": "kai", "category": "agent_name"},
+  {"value": "cruz", "category": "agent_name"},
+  {"value": "param", "category": "agent_name"},
+  {"value": "free", "category": "agent_name"},
+  {"value": "win", "category": "agent_name"},
+
+  {"value": "venus", "category": "fork"},
+  {"value": "sarabande", "category": "fork_source", "token": true},
+  {"value": "reign", "category": "source"},
+  {"value": "ken", "category": "source"},
+  {"value": "c.ronaldo", "category": "source", "token": true},
+  {"value": "hioro", "category": "source", "token": true},
+  {"value": "destroyer", "category": "source"},
+  {"value": "child", "category": "source"},
+  {"value": "claims", "category": "source"},
+
+  {"value": "x0", "category": "slot"}, {"value": "x1", "category": "slot"}, {"value": "x2", "category": "slot"},
+  {"value": "s0", "category": "slot"}, {"value": "s1", "category": "slot"},
+  {"value": "m0", "category": "slot"}, {"value": "m1", "category": "slot"},
+
+  {"value": "ridge", "category": "wallet"}, {"value": "emerald", "category": "wallet"},
+  {"value": "hot0", "category": "hotkey"}, {"value": "hot1", "category": "hotkey"}, {"value": "hot2", "category": "hotkey"},
+  {"value": "hot3", "category": "hotkey"}, {"value": "hot4", "category": "hotkey"}, {"value": "hot5", "category": "hotkey"},
+
+  {"value": "wesley", "category": "team"}, {"value": "kevin", "category": "team"}, {"value": "anthony", "category": "team"}
+ ],
+ "patterns": [
+  {"name": "implementation_id", "regex": "(?:single_precision|multi_optimizer|mixed_adaptive)\\.[a-z0-9_]+(?:\\.v[0-9]+)?", "token": true},
+  {"name": "version_tag", "regex": "v[0-9]{1,2}", "token": false},
+  {"name": "round_tag", "regex": "r[0-9]{1,2}(?:\\.[0-9]+)?", "token": false},
+  {"name": "uuid", "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "token": true}
+ ],
+ "remove_unused_labels": true,
+ "collisions": [
+  {"value": "free", "kinds": ["string", "identifier"], "status": "proposed 2026-12-09, pending the coordinator's decision",
+   "reason": "Agent name collides with an English word the code uses for meaning: X0 negation marker set ('free' as in sugar-free), X2 word lists ('free' in LACKING, ('feel', 'free') in OPTIONAL, query-argument name hints in QUERY_NAMES), and X0's local variable 'free' (free question slots). Renaming is forbidden and the words are functional."},
+  {"value": "mind", "kinds": ["string"], "status": "proposed 2026-12-09, pending the coordinator's decision",
+   "reason": "Agent name collides with the English word in X0's shopper-reply indifference vocabulary ('don't mind'). Functional."},
+  {"value": "child", "kinds": ["identifier"], "status": "proposed 2026-12-09, pending the coordinator's decision",
+   "reason": "Source name (public agent 'child') collides with X0's loop variable over child expressions. Renaming is forbidden."},
+  {"value": "mixed", "kinds": ["string"], "status": "proposed 2026-12-09, pending the coordinator's decision",
+   "reason": "Family display name collides with the store-catalogue classification value ('mixed' against a dominant or 'single' catalogue) in X0 and X2. Functional; it describes the observed store, not the family."},
+  {"value": "single", "kinds": ["string"], "status": "proposed 2026-12-09, pending the coordinator's decision",
+   "reason": "Family display name collides with X2's catalogue classification value ('single') and its budget-phrase grammar ('not a single cent over'). Functional."}
+ ]
+}
