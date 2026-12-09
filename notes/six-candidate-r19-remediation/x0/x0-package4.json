@@ -1,0 +1,484 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x0/x0-package4.md",
+ "scratch_tree": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0",
+ "scratch_evidence": "/tmp/claude-1001/s/730787918976/scratchpad/x0p4/",
+ "bytes": {
+  "base_v27": {
+   "sha256": "8d92b15ace520af292894b9981b9e2ee7267e1ecb626e910c12ce28b98eb67f1",
+   "size": 799386
+  },
+  "final": {
+   "sha256": "78ccbdb0d20310ee7b0120e6302330fe8ef3c29f7f3774c0eabb88ce5e2dccb1",
+   "size": 807727,
+   "utf8_strict": true,
+   "allocation_limit": 810602,
+   "identity": "mixed_adaptive.orchestrator.v28"
+  }
+ },
+ "protected_ast_sha256": {
+  "InferenceModelPolicy": "ddf55ea1bd9da1570e5678fa3698ef94f6a33496c5cf48de5159e100c3b445c0",
+  "schedule_observed_question": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393"
+ },
+ "corpora": {
+  "rec": {
+   "episodes": 150,
+   "base_correct": 57,
+   "final_correct": 65,
+   "gained": [
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-4818b794cc",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-6d9462687c",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-9dd842ad5e",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-fc0b16b797",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-b47de9595e",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-2f74bb051d",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-e0ee1dc390",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-43bc201724",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-a38af7fbd2",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-a9bf915ffc"
+   ],
+   "lost": {
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-6fd2a792df": "no_recording",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-9dd842ad5e": "no_recording"
+   },
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 2,
+     "final_correct": 2,
+     "final_no_recording": 8
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 10,
+     "final_correct": 14,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 12,
+     "final_correct": 13,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 5,
+     "final_no_recording": 5
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 5,
+     "final_correct": 7,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 5,
+     "final_no_recording": 5
+    },
+    "r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30": {
+     "episodes": 30,
+     "base_correct": 18,
+     "final_correct": 19,
+     "final_no_recording": 11
+    }
+   }
+  },
+  "hybrid": {
+   "episodes": 150,
+   "base_correct": 93,
+   "final_correct": 130,
+   "gained": [
+    "X0|r18-paid-eval-2026-12-08/run2-five|t-3254025544",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-4818b794cc",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-6d9462687c",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-a38af7fbd2",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-a9bf915ffc",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-b47de9595e",
+    "X0|r18-paid-eval-2026-12-08/run3-x0|t-fc0b16b797",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-2f74bb051d",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-3254025544",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-4818b794cc",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-6d9462687c",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-6fd2a792df",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-a38af7fbd2",
+    "X0|r19-paid-eval-2026-12-08/run1-baseline|t-b47de9595e",
+    "X0|r19-paid-eval-2026-12-08/run2-x0-p1|t-3254025544",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-2f74bb051d",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-4818b794cc",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-6d9462687c",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-6fd2a792df",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-9dd842ad5e",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-a9bf915ffc",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-b47de9595e",
+    "X0|r19-paid-eval-2026-12-08/run3-x0-v25-30|t-e0ee1dc390",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-3254025544",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-4c419a2ae3",
+    "X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10|t-e622afe641",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-108fbf1075",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-19e695ad40",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-2f74bb051d",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-3254025544",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-43bc201724",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-4c419a2ae3",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-a38af7fbd2",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-a9bf915ffc",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-e622afe641",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-fa3dff6e42",
+    "X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30|t-fc0b16b797"
+   ],
+   "lost": {},
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 7,
+     "final_correct": 8,
+     "final_no_recording": 0
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 19,
+     "final_correct": 25,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 20,
+     "final_correct": 27,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 9,
+     "final_correct": 10,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 13,
+     "final_correct": 21,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 7,
+     "final_correct": 10,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30": {
+     "episodes": 30,
+     "base_correct": 18,
+     "final_correct": 29,
+     "final_no_recording": 0
+    }
+   }
+  },
+  "honest": {
+   "n": 30,
+   "outcomes": {
+    "correct": 30
+   },
+   "wrong": 0
+  },
+  "scan": {
+   "n": 422,
+   "outcomes": {
+    "correct": 83,
+    "safe_stop": 339
+   },
+   "wrong": 0
+  },
+  "mixed_worlds": {
+   "episodes": 10,
+   "correct": 10,
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "errors": 0,
+   "hung": 0,
+   "correct_tasks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "adversarial_actor": {
+   "n": 129,
+   "categories": {
+    "correct": 129
+   },
+   "wrong": 0
+  }
+ },
+ "run6_recorded": {
+  "correct": 19,
+  "of": 30,
+  "base_correct": 18,
+  "per_task": {
+   "t-0040fbe66b": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-108fbf1075": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.plan",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 13
+    },
+    "hybrid": "correct"
+   },
+   "t-19e695ad40": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.plan",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 13
+    },
+    "hybrid": "correct"
+   },
+   "t-20fcb00ff0": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-275498f5da": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-2f74bb051d": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 2
+    },
+    "hybrid": "correct"
+   },
+   "t-3254025544": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 12
+    },
+    "hybrid": "correct"
+   },
+   "t-32cbbe307e": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-3553587b35": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-38edeb49f9": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-43bc201724": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-4818b794cc": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-4c419a2ae3": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.plan",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 30
+    },
+    "hybrid": "correct"
+   },
+   "t-52bddabbe7": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-56b3551396": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-58da11237f": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-6d9462687c": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-6fd2a792df": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.plan.repair",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 23
+    },
+    "hybrid": "correct"
+   },
+   "t-9bcd8e8a37": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-9dd842ad5e": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.actor",
+     "model": "openai/gpt-6-luna",
+     "request": 16
+    },
+    "hybrid": "correct"
+   },
+   "t-a38af7fbd2": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-a9bf915ffc": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-b47de9595e": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-b834e3e526": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-cfa0144fb0": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-dea5de2a48": {
+    "rec": "correct",
+    "no_recording": null,
+    "hybrid": "correct"
+   },
+   "t-e0ee1dc390": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 27
+    },
+    "hybrid": "stop"
+   },
+   "t-e622afe641": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.compile",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 2
+    },
+    "hybrid": "correct"
+   },
+   "t-fa3dff6e42": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.plan",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 15
+    },
+    "hybrid": "correct"
+   },
+   "t-fc0b16b797": {
+    "rec": "no_recording",
+    "no_recording": {
+     "site": "x0.actor",
+     "model": "anthropic/claude-haiku-5.5",
+     "request": 22
+    },
+    "hybrid": "correct"
+   }
+  }
+ },
+ "similarity": {
+  "new_functions": [
+   "_category_relation",
+   "_kind_fold",
+   "_ledger_backstop",
+   "_repair_brief",
+   "_request_ranges",
+   "check_clauses",
+   "compile",
+   "compile_semantics",
+   "declared_category_member",
+   "field_rebind",
+   "fold_category_value",
+   "fold_membership_contains",
+   "fold_observed_shape",
+   "ledger_requested_kind",
+   "member",
+   "normalize_objective",
+   "normalize_real_output",
+   "stems"
+  ],
+  "identical_with_peers": [],
+  "shared_new_constants": [],
+  "new_long_constants": 6
+ },
+ "tests": {
+  "runner": "one pytest process per tests/test_*.py (x0p4/t/run.py), source mode",
+  "v27_same_runner": {
+   "collected": 28795,
+   "passed": 28738,
+   "failed": 11,
+   "errors": 46
+  },
+  "final": {
+   "collected": 28869,
+   "passed": 28811,
+   "failed": 12,
+   "errors": 46
+  },
+  "artefacts_49_identical_to_v27": true,
+  "failing_nodes_not_artefacts": [
+   "tests/test_mixed_v2_remediation.py::test_omitted_tail_and_unsupported_target_explain_real_evidence (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[<] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[>] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[=] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[|] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[&] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[+] (also v27; D8 C3 transform)",
+   "tests/test_mixed_v2_remediation.py::test_request_coverage_cannot_omit_meaningful_operator[-] (also v27; D8 C3 transform)",
+   "tests/test_six_candidate_r19_x0_package3.py::test_identity_is_v27 (identity bump transform)"
+  ],
+  "new_file": {
+   "path": "tests/test_six_candidate_r19_x0_package4.py",
+   "passed": 74
+  },
+  "real_output_gate": "286 passed; X0 run6 19/30, no regression group, no wrong act",
+  "adversarial_actor_file": "132 passed",
+  "mixed_worlds_file": "34 passed"
+ }
+}

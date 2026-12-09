@@ -33,6 +33,14 @@
       "new": "    assert replayed[task]['outcome'] == 'correct' or task in {'t-38edeb49f9', 't-9bcd8e8a37'} and replayed[task]['outcome'] == 'no_recording' and replayed[task]['no_recording']['site'] == 'x0.actor' and 'put_in_trolley' in replayed[task]['world_calls'], replayed[task]\n",
       "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1/C3/C4 accept the first compiles v26 sent to cited repairs and the category fold skips a recorded identity question, so the recording runs out at the actor; both episodes complete in hybrid replay and the paid run measures them. Narrowed by the independent review (x0-package3-review.md section 1).",
       "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package3.py",
+      "function": "test_identity_is_v27",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v27'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 27\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 package 4 advances X0 to v28; the package-4 test file pins v28 exactly.",
+      "witness_commit": "50da0991bc4ae6fceb3797cb7743bd0435993653"
     }
   ]
 }

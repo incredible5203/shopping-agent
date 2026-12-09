@@ -250,3 +250,39 @@ R16 LiveWorld, 30 public goals per engine, one batch (decision D10). Spent $0.97
     written while the precheck ran. **Lesson: never run the precheck while a paid run writes into
     `notes/submissions/r19-paid-eval-*`;** start it after the run has finished.
   - Matrix: no lost completion (X0 88, X1 88). Structure: no new identical function or shared long text.
+
+## 10. X0 package 4 integrated (user: improve with package 4, then the final judgement; December 9, 2026)
+
+Record: [x0/x0-package4.md](six-candidate-r19-remediation/x0/x0-package4.md). X0 v28
+`mixed_adaptive.orchestrator.v28`, SHA-256 `78ccbdb0d20310ee7b0120e6302330fe8ef3c29f7f3774c0eabb88ce5e2dccb1`,
+807,727 bytes (2,875 under the allocation, after removing code D8 made dead); protected ASTs unchanged.
+
+- **Scope:** the first block of each of run 6's 12 failures, and the review's six follow-ups.
+  - Guessed fields are rebound to the observed field the quote names.
+  - An empty quantity map is not a rule, and plural kind phrases are accepted.
+  - A value stated beside the field name is read as that field's value.
+  - Aisle labels and request-named ranges prove membership; Accessories aisles never do.
+  - A quote stating no duty installs no procedure.
+  - A SKU slot equal to the id slot is unbound.
+  - "before" is read as a date bound.
+  - The repair brief cites the failed row by id.
+  - C2 refuses a cross-clause swap.
+  - C3 keeps an uncovered exclusion sentence as a debt.
+  - A kind's own "and" is a set.
+- **Corpora against v27 (same harness):** 0 wrong orders and declines on every corpus.
+
+  | Corpus | v27 | v28 |
+  |---|---|---|
+  | Run 6 on its own recording | 18/30 | **19/30** (+43bc, a38a, a9bf; -6fd2 and 9dd8 end `no_recording` with a correct listing carted) |
+  | All X0 recordings | 57/150 | 65/150 |
+  | Hybrid | 93/150 | 130/150 (run 6 alone 29/30) |
+  | Honest goals | 30/30 | 30/30 |
+  | Scan | 83 | 83 |
+  | Adversarial actor | 129/129 | 129/129 |
+  | Mixed worlds | 10/10 | 10/10 |
+  | Real-output gate | | 286 passed |
+
+- **Test transforms:**
+  - R19-T18 and R19-T19, `tests/test_mixed_v2_remediation.py`, the 8 nodes the first v27 precheck found. These are D8 C3, the same ruling as R19-T11. The omitted operator is still detected and the model ledger is still not adopted; only the refusal is gone.
+  - One post-freeze revision row for the package-3 identity test.
+- **Integrated checks:** package tests 216, transformed groups 887, 469 and 2,756, adversarial actor and mixed worlds 166, and real-output gate 286, all passed. The checkpoint passes with X0 v28.

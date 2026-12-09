@@ -120,6 +120,24 @@
       "reason": "R19 decision D8 (user, December 9, 2026): X0 takes the over-restriction analysis's class A and class B updates; class B C1: Kevin's benign fenced-JSON and prose-prefix bodies (B1, B2) are accepted by X0, which takes the first JSON object; X1's rows keep the single-object rule. Ruled by the builder coordinator against D8; independent review requested.",
       "kind": "contract_ruling",
       "adjudication_id": "R19-T17"
+    },
+    {
+      "path": "tests/test_mixed_v2_remediation.py",
+      "function": "test_omitted_tail_and_unsupported_target_explain_real_evidence",
+      "old": "    with pytest.raises(ValueError,match='uncovered'):\n        value.apply({'clauses':[{'quote':'Buy one red item.','kind':'hard','targets':['requested-color']}]},1)\n    with pytest.raises(ValueError,match='valid|targets|source quote'):\n        value.apply({'clauses':[{'quote':query,'kind':'hard','targets':['fabricated-rule']}]},1)\n    assert not value.clauses\n",
+      "new": "    value.apply({'clauses':[{'quote':'Buy one red item.','kind':'hard','targets':['requested-color']}]},1)\n    assert not value.clauses and value.ledger_unowned==['Do not select stripes.'] and value.plan['requirements_complete'] is False\n    value.apply({'clauses':[{'quote':query,'kind':'hard','targets':['fabricated-rule']}]},1)\n    assert not value.clauses and any('model clause ledger not adopted' in note and 'invalid quoted span or target' in note for note in value.advisory_diagnostics)\n",
+      "reason": "R19 decision D8 (user, December 9, 2026), class B C3: the model clause ledger is advisory (no refusal, no latch), the same ruling as R19-T11; X0 package 4 keeps an uncovered exclusion sentence as a code-side debt, which the new text pins, and the omitted operator is still detected and the ledger not adopted. Ruled by the builder coordinator; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T18"
+    },
+    {
+      "path": "tests/test_mixed_v2_remediation.py",
+      "function": "test_request_coverage_cannot_omit_meaningful_operator",
+      "old": "    with pytest.raises(ValueError,match='uncovered'):\n        value.apply({'clauses':[{'quote':query[:-2],'kind':'hard','targets':['requested-color']}]},1)\n",
+      "new": "    value.apply({'clauses':[{'quote':query[:-2],'kind':'hard','targets':['requested-color']}]},1)\n    assert not value.clauses and any('model clause ledger not adopted' in note and 'uncovered' in note for note in value.advisory_diagnostics)\n",
+      "reason": "R19 decision D8 (user, December 9, 2026), class B C3: the model clause ledger is advisory (no refusal, no latch), the same ruling as R19-T11; X0 package 4 keeps an uncovered exclusion sentence as a code-side debt, which the new text pins, and the omitted operator is still detected and the ledger not adopted. Ruled by the builder coordinator; independent review requested.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T19"
     }
   ],
   "pending_drafts": [

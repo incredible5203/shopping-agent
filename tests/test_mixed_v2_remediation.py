@@ -23,11 +23,10 @@ def test_unique_quote_offsets_inventory_namespace_and_runtime_targets(mixed):
 def test_omitted_tail_and_unsupported_target_explain_real_evidence(mixed):
     query='Buy one red item. Do not select stripes.'
     value=state(mixed,query=query)
-    with pytest.raises(ValueError,match='uncovered'):
-        value.apply({'clauses':[{'quote':'Buy one red item.','kind':'hard','targets':['requested-color']}]},1)
-    with pytest.raises(ValueError,match='valid|targets|source quote'):
-        value.apply({'clauses':[{'quote':query,'kind':'hard','targets':['fabricated-rule']}]},1)
-    assert not value.clauses
+    value.apply({'clauses':[{'quote':'Buy one red item.','kind':'hard','targets':['requested-color']}]},1)
+    assert not value.clauses and value.ledger_unowned==['Do not select stripes.'] and value.plan['requirements_complete'] is False
+    value.apply({'clauses':[{'quote':query,'kind':'hard','targets':['fabricated-rule']}]},1)
+    assert not value.clauses and any('model clause ledger not adopted' in note and 'invalid quoted span or target' in note for note in value.advisory_diagnostics)
 
 
 @pytest.mark.parametrize('reply', ['Yes, please proceed.', 'No problem, but please hurry.', 'No worries, go ahead.', 'No need to ask again, just buy it.'])
@@ -228,8 +227,8 @@ def test_same_context_read_bound_preserves_refresh_after_actual_change(mixed):
 def test_request_coverage_cannot_omit_meaningful_operator(mixed,operator):
     query='Buy one red item '+operator
     value=state(mixed,query=query)
-    with pytest.raises(ValueError,match='uncovered'):
-        value.apply({'clauses':[{'quote':query[:-2],'kind':'hard','targets':['requested-color']}]},1)
+    value.apply({'clauses':[{'quote':query[:-2],'kind':'hard','targets':['requested-color']}]},1)
+    assert not value.clauses and any('model clause ledger not adopted' in note and 'uncovered' in note for note in value.advisory_diagnostics)
 
 
 from test_mixed_semantic_update import AcceptedUnfinishedWorld

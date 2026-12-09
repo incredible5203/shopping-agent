@@ -55,7 +55,7 @@ def compile_recorded(state, body, step=0):
 
 
 def test_identity_is_v27(x0):
-    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v27'
+    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 27
 
 
 # ---------------------------------------------------------------------------
