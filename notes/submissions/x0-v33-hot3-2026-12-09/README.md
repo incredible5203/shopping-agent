@@ -46,6 +46,7 @@ public goal sentences. v33 removes them.
 | Similarity to public winners | 336 files (`winners/agents`, `winners/research/raw-leaders`) and VENUS v10: at most 0.0122 structural, 0 identical functions, prompt 0 |
 | Similarity to this hotkey's own earlier version (X0 v19) | 0.579 structural, 217 identical functions, prompt 0.63. This is an update of the same miner, not another miner's code |
 | Task identifiers / quoted goal text | None (package-9 tests) |
+| `verify_strategy_delivery.py` (all three families) | Fails on `single_precision` only: the frozen S0 source is v27 (R18) while its built artifact and manifest are v25. This predates R19 and does not involve X0; the `mixed_adaptive` manifest equals the v33 source |
 | Full precheck on build commit `50aeef122` (07:50-08:09 UTC) | **Clean.** 29,173 tests, 0 failures; matrix loses no completion (X0 88); structure X0-X1 0.0269, X0-X2 0.0095, X0-fork 0.0048, no identical function or new shared long text |
 
 The X1 (`agent_v1.py`) and X2 artifacts are not built, because X1 and X2 stopped for this cycle (decision D9). The

@@ -566,7 +566,7 @@ D10 batch after the clean v4 precheck: build `2b35c5f01`, X2 v4 `8c4d7272…`.
 
 **Decision (user, about 10:50 UTC):** continue the X2 improvement with package 5 (D11 continues).
 
-## 24. X2 package 5 integrated (December 9, 2026, about 12:30 UTC)
+## 24. X2 package 5 integrated (December 9, 2026, about 11:50 UTC)
 
 Record: [x2/x2-package5.md](six-candidate-r19-remediation/x2/x2-package5.md). X2 v5
 `mixed_adaptive.joint_frontier.v5`, SHA-256 `5f7fcf705a948019c59cea47a731a219852d660e0060d563d2d000a1857ff21a`,
