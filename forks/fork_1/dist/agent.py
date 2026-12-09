@@ -1440,6 +1440,14 @@ class Assessor:
                 return 'eligible', [f'variant {view.ident} meets every requirement'], found[2]
         return next((found for _, found in results if found[0] == 'open'), results[0][1])
 
+    def scope_of(self, need: Need) -> str:
+        brief = self.episode.brief
+        if not need.quote:
+            return brief.request if len(brief.items) == 1 else ''
+        want = content(words(need.quote))
+        found = [s for s in brief.sentences() if want and sum(1 for w in want if any(alike(w, h) for h in words(s))) >= max(1, int(0.8 * len(want)))]
+        return ' '.join(found) if found else need.quote
+
     def ground(self, index: int, aisle: str):
         episode = self.episode
         item = episode.brief.items[index - 1]
@@ -1458,8 +1466,11 @@ class Assessor:
             values = {v for kf in bound for v in found[kf]['values']}
             if any(meets(need, v, key) is True for v in values):
                 continue
+            scope = self.scope_of(need)
+            if not scope:
+                continue
             members = {m.strip() for v in values for m in SPLITTER.split(v) + [v] if len(m.strip()) > 2}
-            named = sorted(m for m in members if named_in(episode.brief.request, need.prop, m))
+            named = sorted(m for m in members if named_in(scope, need.prop, m))
             if len(named) == 1:
                 item.needs[slot] = Need(need.prop, 'eq', named[0], '', need.quote)
                 self.grounded.add((index, aisle, item.needs[slot].text()))
@@ -1467,7 +1478,8 @@ class Assessor:
 
     def standing_one(self, listing: Listing, index: int) -> tuple[str, list[str], list[tuple[Need, str, str]]]:
         episode = self.episode
-        self.ground(index, self.aisle_of(listing))
+        if episode.on_aisle(listing, index):
+            self.ground(index, self.aisle_of(listing))
         item = episode.brief.items[index - 1]
         out, waiting, rows = [], [], []
         if not episode.on_aisle(listing, index):
@@ -2120,15 +2132,22 @@ class Episode:
         items = self.brief.items
         if len(items) <= 1:
             return True
-        label = key_words(listing.label()) | key_words(listing.name())
-        own = key_words(items[index - 1].category) | key_words(items[index - 1].name)
+        sense = lambda text: key_words(text) - STOP_WORDS
+        label = sense(listing.label()) | sense(listing.name())
+        own = sense(items[index - 1].category) | sense(items[index - 1].name)
         if label & own:
             return True
-        return not any(label & (key_words(i.category) | key_words(i.name)) for i in items if i is not items[index - 1])
+        return not any(label & (sense(i.category) | sense(i.name)) for i in items if i is not items[index - 1])
 
     def on_aisle(self, listing: Listing, index: int) -> bool:
         aisles = self.assessor.aisles(index)
         if aisles is None:
+            if len(self.brief.items) > 1 and listing.label():
+                mine = self.assessor.aisle_of(listing)
+                for other in range(1, len(self.brief.items) + 1):
+                    theirs = self.assessor.aisles(other) if other != index else None
+                    if theirs and mine in theirs:
+                        return False
             return self.belongs(listing, index)
         return bool(listing.label()) and self.assessor.aisle_of(listing) in aisles
 
@@ -2532,6 +2551,8 @@ class Episode:
         self.decline_checked = True
         found = []
         for index in range(1, len(self.brief.items) + 1):
+            if not self.pool(index):
+                self.cover(index, max(0, self.spare()))
             if index not in self.swept and self.assessor.labels_for(index):
                 self.sweep(index, ANY_PAGES if self.brief.pick == 'any' else SWEEP_PAGES)
             best = self.verify(index, 8)
@@ -2676,11 +2697,38 @@ class Episode:
             return not problems and self.step(tool, fitted) is not None
         return False
 
+    def cover(self, index: int, room: int) -> int:
+        tool = self.kit.roles.get('search')
+        if not tool or room <= 0 or self.pool(index):
+            return 0
+        item = self.brief.items[index - 1]
+        query_param = self.query_param(tool)
+        label_param = next((k for k in self.kit.props(tool) if has_hint(k, LABEL_HINT) and not has_hint(k, PAGE_HINT)), None)
+        args = {k: v for k, v in (self.last_search.get(tool) or {}).items() if k != self.page_param(tool)}
+        if label_param and item.category:
+            args[label_param] = item.category
+        if query_param:
+            args[query_param] = item.name if label_param and item.category else (item.category or item.name)
+        fitted, problems = self.kit.fit(tool, args)
+        if problems:
+            return 0
+        result = self.step(tool, fitted)
+        if result is None:
+            return 0
+        self.searches += 1
+        self.shelf.note_page(tool, fitted, result.get('view'), self.page_param(tool), self.numbered(tool))
+        self.trace('cover', item=index)
+        return 1 + (self.read_many([l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:3], room - 1) if room > 1 else 0)
+
     def terminal_act(self) -> bool:
         kit, gateway = self.kit, self.gateway
         buy = kit.roles.get('buy')
         if not buy or gateway.finished or gateway.steps_left() <= 0:
             return False
+        for index in range(1, len(self.brief.items) + 1):
+            room = gateway.steps_left() - self.terminal_reserve() - 1
+            if self.best_candidate(index) is None and room > 0:
+                self.cover(index, room)
         unread = []
         for index in range(1, len(self.brief.items) + 1):
             listing = self.best_candidate(index)
