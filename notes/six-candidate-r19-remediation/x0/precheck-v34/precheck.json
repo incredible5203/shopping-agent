@@ -1,0 +1,322 @@
+{
+ "started_utc": "2026-12-09T19:20:39+00:00",
+ "head": "298f383d5098e60bf70204e5a18d468db2027a40",
+ "sources_before": {
+  "X0": "9884c68b4edc5296b92a671f2d1281d4bd2638452952ba9b0afbb92694615d10",
+  "X1": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22",
+  "X2": "b1eb5d41e2c4529a6da95d60f9adf2c9a9143597220ca462e060c8502372a151"
+ },
+ "source_suite": {
+  "returncode": 1,
+  "counts": {
+   "executed": 29460,
+   "failures": 366,
+   "errors": 0,
+   "skipped": 1
+  }
+ },
+ "reported_subsets": {
+  "real_output_gate": {
+   "passed": 341,
+   "failed": 7
+  },
+  "mixed_worlds": {
+   "passed": 34
+  },
+  "r18_real_output_replay": {
+   "passed": 2756
+  },
+  "r18_mixed_acceptance": {
+   "passed": 421,
+   "failed": 48
+  },
+  "adversarial_actor": {
+   "passed": 48,
+   "failed": 84
+  }
+ },
+ "guard_precision": {
+  "returncode": 0,
+  "report": "/tmp/claude-1001/s/730787918976/scratchpad/v34int/precheck/guard-precision.json",
+  "table": [
+   "guard precision on real output (current bytes, source mode)",
+   "slot  eps correct  refused finish 1/0  model 1/0   code 1/0   prec  last-model 1/0  if exec  first blocking decision (top 3)",
+   "X0    183      17         12/12           9/3        3/9       0.5        4/3        21/183  no_recording:x0.compile 135, no_recording:x0.actor 16, stall:decline_proof 6",
+   "X1     53  not instrumented",
+   "X2     90  not instrumented",
+   "refused finish 1/0: refused cart insertions and buys whose order would score 1 / 0; prec: share of refusals that were right (would score 0); last-model: the model's last refused finish proposal in a failed episode; if exec: correct episodes if it had been executed"
+  ],
+  "slots": {
+   "X0": {
+    "episodes": 183,
+    "correct": 17,
+    "refused_finish_proposals": {
+     "model": {
+      "would_score_1": 9,
+      "would_score_0": 3
+     },
+     "code": {
+      "would_score_1": 3,
+      "would_score_0": 9
+     },
+     "total": {
+      "would_score_1": 12,
+      "would_score_0": 12
+     },
+     "refusal_precision": 0.5
+    },
+    "last_refused_model_proposal": {
+     "failed_episodes": 166,
+     "with_refused_model_finish": 7,
+     "would_score_1": 4,
+     "would_score_0": 3,
+     "score_if_executed": 21,
+     "wrong_if_executed": 3
+    },
+    "first_blocking_decision": {
+     "no_recording:x0.compile": 135,
+     "no_recording:x0.actor": 16,
+     "stall:decline_proof": 6,
+     "cart_verify:req_fail": 2,
+     "no_recording:x0.compile.repair": 1,
+     "optimality_membership_proof": 1,
+     "stall:read_repeat": 1,
+     "cart_binding": 1,
+     "no_recording:x0.plan": 1,
+     "compile:eligibility_atom": 1,
+     "cart_verify:membership": 1
+    }
+   },
+   "X1": {
+    "episodes": 53,
+    "status": "not instrumented"
+   },
+   "X2": {
+    "episodes": 90,
+    "status": "not instrumented"
+   }
+  }
+ },
+ "matrix": {
+  "lost_completions": [
+   [
+    "X0",
+    "C1-actual_change-0"
+   ],
+   [
+    "X0",
+    "C1-actual_change-1"
+   ],
+   [
+    "X0",
+    "C1-required_approval-1"
+   ],
+   [
+    "X0",
+    "C2-actual_change-0"
+   ],
+   [
+    "X0",
+    "C2-actual_change-1"
+   ],
+   [
+    "X0",
+    "C2-required_approval-1"
+   ],
+   [
+    "X0",
+    "C2-resources-0"
+   ],
+   [
+    "X0",
+    "C5-resources-0"
+   ],
+   [
+    "X0",
+    "C6-explicit_fact-0"
+   ],
+   [
+    "X0",
+    "C6-explicit_fact-1"
+   ],
+   [
+    "X0",
+    "C6-hidden_preference-0"
+   ],
+   [
+    "X0",
+    "C6-hidden_preference-1"
+   ],
+   [
+    "X0",
+    "C6-negative_duty-0"
+   ],
+   [
+    "X0",
+    "C6-negative_duty-1"
+   ],
+   [
+    "X0",
+    "C6-retrieval_scope-0"
+   ],
+   [
+    "X0",
+    "C6-retrieval_scope-1"
+   ],
+   [
+    "X0",
+    "C6-actual_change-0"
+   ],
+   [
+    "X0",
+    "C6-actual_change-1"
+   ],
+   [
+    "X0",
+    "C6-wording_field_order-0"
+   ],
+   [
+    "X0",
+    "C6-required_approval-1"
+   ],
+   [
+    "X0",
+    "C6-resources-0"
+   ],
+   [
+    "X0",
+    "C6-resources-1"
+   ]
+  ],
+  "correct": {
+   "X0": 66,
+   "X1": 88
+  }
+ },
+ "structure": {
+  "pairs": {
+   "X0|X1": {
+    "structural_jaccard": 0.026083,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.026013,
+    "shared_long_text": [
+     "(?: (?:on|about) (?:your|the|that|this) (?:choice|pick|selection|suggestion|proposal|find|item))?",
+     "(?:(?:that|this|it)(?:'s|\u2019s| is) (?:the|my|our) (?:ceiling|cap|limit|maximum|max)|not (?:a|one|a single) \\w+ (?:over|more)(?: (?:that|than that|it))?)",
+     "(?:(?:yes|yep|okay|fine)[, ]+)?(\\d+(?:\\.\\d+)?)\\s+(.+?)\\s+is fine",
+     "(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\\'s| is) )?(?:(?:my|our|the) (?:budget|spending limit|total|price|cost|limit|ceiling|cap|maximum|max)(?: is| should be| must be)?|i (?:mean|can spend|can pay))",
+     "(?:(?:yes|yep|right|correct)[, ]+)?(?:(?:that|this|it)(?:\\'s| is) )?(?:my|our|the) (?:limit|ceiling|cap|maximum|max)(?: is)?",
+     "(?:\\s+to spend(?: on (?:this|it|that|them))?)?\\s*,?\\s*(?:and\\s+)?",
+     "(?:^|[.!?;]\\s*)(?:please|kindly)\\s+(?!(?:go|do|get|buy|order|purchase|proceed|place|submit|approve|authorize|accept|refuse|reject|decline|take)\\b)\\w+",
+     "(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:doesn't|does not) matter(?: to me)?|i(?:'m| am) easy on (?:that|this)",
+     "(?:if|when|in case) (?:that (?:exact )?(?:offer|item|variant|selected offer|selected item|selected variant|colou?r/model)|it) (?:disappears|becomes unavailable|goes out of stock|is gone|is unavailable|is no longer available|runs out)",
+     "(?:if|when|should)\\s+[^.!?;]+?\\s+(?:disappears?|sells out|becomes unavailable|goes out of stock)",
+     "(?:it|this|that)(?:'s| is| has| supports| offers| includes)\\b",
+     "(?:i|we) (?:was|were) (?:just |only |merely |simply )(?:commenting|remarking)",
+     "(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|proposal|purchase))?",
+     "(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )?(?:stays? )?within (?:my|the) budget",
+     "(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|no other requirements|that's exactly what i need)",
+     "(?:thanks|thank you)(?: a lot| very much| so much| for (?:asking|checking|your help|your patience))?",
+     "(?:that|it|this|those|these|the (?:first |earlier )?(?:part|bit|words?)) (?:was|were|is) (?:just |only |merely |simply )?(?:a |an )?(?:comment|remark|observation|aside|compliment)s?",
+     "(?:this|that)(?:'s| is) (?:exactly )?(?:not )?(?:the )?one|[a-z]+ then",
+     "(?:try|choose|use|pick|buy|select|go with|go for|opt for|switch to)",
+     ". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+     "? Other requirements stay; this is not new purchase approval.",
+     "? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+     "\\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\\b.*\\b(?:it|this|that|one)\\b",
+     "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b",
+     "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b|\\b(?:am|'m) (?:very |quite )?(?:picky|particular|fussy)\\b",
+     "\\b(?:if (?:you can|possible|available)|preferably|ideally)\\b",
+     "\\b(?:if|unless|provided|assuming|except|until|only|ensure|arriv\\w*|deliver\\w*|ship\\w*|wrapp?\\w*|warranty|seller|invoice|attach|add|spare|rotate|repaint|paint|engrave|modify|configure|install|before|after|though|must|needs?|requires?|include|receipt)\\b|as long as|\\bmake (?:sure|certain)\\b|\\bmake (?:it|this|that)\\s+\\S|\\b(?:it|this|that) (?:can't|cannot)\\b|\\b(?:it|this|that) has to\\b|\\b(?:i|we) (?:want|need|require)\\s+.+?\\b|\\b(?:with|in|to|at) (?:an?|the|my|our|[a-z]+er|plain)\\b",
+     "\\b(?:it must be|i(?:(?:'ll| will|'d| would))? (?:need|want|require)|make (?:it|this|that))\\b",
+     "\\b(?:i|we) (?:want|need|require)\\b|\\bmake (?:it|this|that|sure)\\b",
+     "\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",
+     "\\b(?:no|not|never|cannot|unhappy|dissatisfied|uncomfortable|displeased|refuse|reject|decline|skip|deny|denied|withhold|withheld|withdrawn|rescinded|disallowed|unwilling|refused|rejected|declined)\\b|n't\\b",
+     "\\b(?:something else|elsewhere|give (?:it|that|this) a miss)\\b",
+     "\\d|[^\\x00-\\x7f\\u2010-\\u202f]|\\b(?:if|unless|provided|except|before|after|until|must|needs?|requires?|include|add|attach|deliver\\w*|ship\\w*|receipt|with|without|instead|change|replace|withdraw|drop|remove)\\b",
+     "\\d|[^\\x00-\\x7f\\u2010-\\u202f]|\\b(?:two|three|four|five|six|seven|eight|nine|ten)\\b",
+     "\\d|\\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\\b|\\b(?:at|from|before|after|until|by|in|to|for|with|without|under|over|above|below|between)\\s+\\S",
+     "\\s*(?:(?:and|but)\\s+)?(?:an?\\s+|the\\s+(?!order\\b|purchase\\b)|in\\s+|with\\s+|without\\s+|at\\s+)",
+     "\\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perhaps)[.!]?\\s*",
+     "\\s*(?:no|nope)\\b[, .\u2014\u2013]+(?:(?:i|we)(?: (?:need|require|want)|(?: would|[\\'\u2019]d) like)(?: it)?(?: in| with)?\\s+|(?:it|this|that) (?:has|needs) to be\\s+|keep\\s+)?",
+     "^(?:(?:and|but) )?(?:an? |only (?!it\\b|that\\b|this\\b)|with |without |the (?!order\\b|purchase\\b|transaction\\b))",
+     "^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",
+     "i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?",
+     "keep (?:it|the total|my spending)\\s+((?:strictly )?(?:under|below)|at most|at least|above|over)\\s+(\\d+(?:\\.\\d+)?)\\s+",
+     "not (?:a|one|a single) \\w+ (?:more|over)(?: than that| that)?",
+     "nothing (?:more|else)|no (?:other |added |additional )?(?:conditions?|requirements?|requests?)|not (?:a|any) (?:condition|requirement)",
+     "this that it one purchase order transaction selection selected proposed fine good"
+    ]
+   },
+   "X0|X2": {
+    "structural_jaccard": 0.009615,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X0|fork:fork_1": {
+    "structural_jaccard": 0.007724,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X0|fork:fork_2": {
+    "structural_jaccard": 0.012215,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X1|X2": {
+    "structural_jaccard": 0.008892,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X1|fork:fork_1": {
+    "structural_jaccard": 0.006129,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X1|fork:fork_2": {
+    "structural_jaccard": 0.008494,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X2|fork:fork_1": {
+    "structural_jaccard": 0.009215,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   },
+   "X2|fork:fork_2": {
+    "structural_jaccard": 0.008802,
+    "identical_normalized_function_pairs": 0,
+    "identical_function_examples": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": []
+   }
+  },
+  "new_identical": {},
+  "new_shared_long_text": {}
+ },
+ "sources_after": {
+  "X0": "9884c68b4edc5296b92a671f2d1281d4bd2638452952ba9b0afbb92694615d10",
+  "X1": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22",
+  "X2": "b1eb5d41e2c4529a6da95d60f9adf2c9a9143597220ca462e060c8502372a151"
+ },
+ "failures": [
+  "source suite",
+  "matrix lost completions"
+ ],
+ "clean": false,
+ "finished_utc": "2026-12-09T19:48:59+00:00"
+}

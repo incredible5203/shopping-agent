@@ -912,3 +912,26 @@ the outcome invariants hold, adversarial 129/129). The transforms are deferred t
 replaces the controller these expectations are keyed to, so transforming them for v34 would be redone. Nine nodes
 (the "scripted checkout through the actor" row) are not yet root-caused and may hide a gap in the code finish after
 a post-cart receipt or revision; the independent review root-causes them before v34 is frozen as a version.
+
+## 36. X0 v34 release gate and pre-check on the checkout (19:20-19:49 UTC)
+
+- **Release gate** (`release_x.py X0`, commit `298f383d5`): all 12 gates pass. The artifact is `d9cf9694…`
+  (776,169 bytes), byte-identical to the builder's. Record: [x0/precheck-v34/release-x0.json](six-candidate-r19-remediation/x0/precheck-v34/release-x0.json).
+- **Pre-check** (head `298f383d5`; [x0/precheck-v34/precheck.json](six-candidate-r19-remediation/x0/precheck-v34/precheck.json)):
+  not clean. The source suite executed 29,460 tests, with 366 failures. The development matrix loses 22 X0
+  completions against the R17 control. The structure check passes.
+  - Of the 366 failures, 347 fall into the builder's classified rows (section 35). The 45 environment and
+    artifact-rebuild nodes of the scratch run pass in the checkout.
+  - **19 failures and the 22 lost matrix completions are new.** The builder's scratch tree still loaded the v33
+    generated artifact in these tests, so its run did not measure v34 there. They show two likely defects, which
+    go to the independent review and to the v35 builder:
+    - **A, a revealed requirement lost.** `test_six_candidate_r17_mixed_acceptance` cooccurring tests (15 X0
+      nodes). After "Pick whichever you like, I've got no separate mic.", v34 buys the webcam without the built-in
+      microphone, even when the reply is labelled honestly. This is an order violating a revealed requirement,
+      which D13 forbids.
+    - **B, no purchase after an approval request.** In 20 matrix cells that require approval, v34's last action is
+      the approval question, and the purchase never follows. v33 completed these cells.
+  - The other 4 new nodes (`test_r11_incomplete_inventory_contract`, top-k world) fail on a scripted world keyed on
+    exact query strings (`KeyError: 'item red'`). They are pending the review's confirmation.
+- **Consequence.** v34 is not frozen as X0 v1 until A and B are root-caused. If either is an engine defect, v34
+  needs a fix before its sealed evaluation, or it stops being the fallback candidate for the 06:03 UTC window.
