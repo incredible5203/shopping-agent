@@ -1,0 +1,180 @@
+{
+ "candidate": {
+  "path": "forks/fork_1/agent_v4.py",
+  "bytes": 156775,
+  "sha256": "7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e",
+  "freeze_commit": "0ff206721"
+ },
+ "measured_utc": "2026-12-09T23:05Z",
+ "method": "build_fork.features (structural 12-gram Jaccard, identical normalised functions, prompt 7-gram Jaccard) and team_check.paragraphs (long prompt paragraphs), whole files",
+ "against_versions_and_sources": [
+  {
+   "against": "emerald/hot1 cruz (fork_1 v0, same line, same hotkey)",
+   "source": "HEAD:forks/fork_1/agent_v0.py",
+   "bytes": 85138,
+   "structural_jaccard": 0.226,
+   "containment_of_candidate": 0.2704,
+   "containment_of_other": 0.5791,
+   "identical_functions": 57,
+   "prompt_jaccard": 0.2711,
+   "shared_prompt_paragraphs": 14
+  },
+  {
+   "against": "ridge/hot1: S0 v19 free",
+   "source": "4520891:miners/01_single_precision/agent.py",
+   "bytes": 402632,
+   "structural_jaccard": 0.0069,
+   "containment_of_candidate": 0.0211,
+   "containment_of_other": 0.0101,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot2: M0 v19 win",
+   "source": "4520891:miners/02_multi_optimizer/agent.py",
+   "bytes": 418296,
+   "structural_jaccard": 0.0078,
+   "containment_of_candidate": 0.0255,
+   "containment_of_other": 0.0112,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot2: M0 v21",
+   "source": "86830260:miners/02_multi_optimizer/agent.py",
+   "bytes": 487905,
+   "structural_jaccard": 0.0075,
+   "containment_of_candidate": 0.0265,
+   "containment_of_other": 0.0103,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot3: X0 v19 mind",
+   "source": "4520891:miners/03_mixed_adaptive/agent.py",
+   "bytes": 562631,
+   "structural_jaccard": 0.0083,
+   "containment_of_candidate": 0.0317,
+   "containment_of_other": 0.011,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot3: X0 v33 find_goods",
+   "source": "50aeef122:miners/03_mixed_adaptive/agent.py",
+   "bytes": 808894,
+   "structural_jaccard": 0.0078,
+   "containment_of_candidate": 0.0394,
+   "containment_of_other": 0.0097,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "team unpublished: release/x0 (HEAD)",
+   "source": "HEAD:release/x0/agent.py",
+   "bytes": 776169,
+   "structural_jaccard": 0.0077,
+   "containment_of_candidate": 0.0409,
+   "containment_of_other": 0.0094,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "team unpublished: release/x2 (HEAD)",
+   "source": "HEAD:release/x2/agent.py",
+   "bytes": 238850,
+   "structural_jaccard": 0.0093,
+   "containment_of_candidate": 0.0223,
+   "containment_of_other": 0.0157,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "team unpublished: xfamily/X0 v0 (HEAD)",
+   "source": "HEAD:xfamily/X0/agent_v0.py",
+   "bytes": 808894,
+   "structural_jaccard": 0.0078,
+   "containment_of_candidate": 0.0394,
+   "containment_of_other": 0.0097,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "team unpublished: xfamily/X2 v0 (HEAD)",
+   "source": "HEAD:xfamily/X2/agent_v0.py",
+   "bytes": 238850,
+   "structural_jaccard": 0.0093,
+   "containment_of_candidate": 0.0223,
+   "containment_of_other": 0.0157,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "team: fork_2 working source (Sasu v1, public)",
+   "source": "HEAD:forks/fork_2/agent.py",
+   "bytes": 698490,
+   "structural_jaccard": 0.0076,
+   "containment_of_candidate": 0.0419,
+   "containment_of_other": 0.0092,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0075,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "source: VENUS v10 (public)",
+   "source": "HEAD:forks/fork_1/control/agent.py",
+   "bytes": 999730,
+   "structural_jaccard": 0.0069,
+   "containment_of_candidate": 0.0517,
+   "containment_of_other": 0.0079,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0061,
+   "shared_prompt_paragraphs": 0
+  }
+ ],
+ "public_binding_check": {
+  "tool": "build_fork.py --line fork_1 --all-public",
+  "compared": 349,
+  "ok": true,
+  "similarity_ok": true,
+  "top": [
+   {
+    "against": "public.06ae7117-da3e-790e-8000-b5a6bd34251d",
+    "structural_jaccard": 0.010139,
+    "prompt_jaccard": 0.01053,
+    "identical_functions": 1
+   },
+   {
+    "against": "public.06ae8b85-fa05-7749-8000-df05b7932623",
+    "structural_jaccard": 0.009898,
+    "prompt_jaccard": 0.011984,
+    "identical_functions": 0
+   },
+   {
+    "against": "public.06aeca7f-6345-71ed-8000-108dfc636797",
+    "structural_jaccard": 0.00983,
+    "prompt_jaccard": 0.00973,
+    "identical_functions": 0
+   }
+  ],
+  "team_identity": [],
+  "explanatory_text": [],
+  "security_faults": []
+ },
+ "team_check": {
+  "artifact": "forks/fork_1/dist/agent.py",
+  "max_structural_jaccard": 0.008278,
+  "identical_functions": 0,
+  "shared_prompt_paragraphs": 0,
+  "ok": true
+ }
+}
