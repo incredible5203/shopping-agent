@@ -1,7 +1,7 @@
 # X0 rebuild plan: one controller, an expected-score decision rule, sealed acceptance (December 9, 2026)
 
 Written by Wesley's builder session after the user approved U1-U4 of
-[Kevin's essential-defects review](x-family-essential-defects-2026-12-09.md) (about 16:50 UTC). This plan supersedes
+[Kevin's essential-defects review](x-family-essential-defects-2026-12-09.md) (about 16:10 UTC). This plan supersedes
 the control part of the [R20 X0 update plan](r20-x0-update-plan.md). That plan's D14 semantics, D18 membership,
 race-48 normaliser and adaptive dialogue carry over unchanged. It follows the standing development guidelines: each
 defect is the failing design assumption with its stage, and each change says why it removes the cause and how it is

@@ -814,7 +814,7 @@ It asks the user for four decisions: U1 (decision rule), U2 (single controller, 
 its architecture-independent parts separable (normaliser, D14, D18, dialogue, coverage check) until the user
 decides.
 
-## 32. Decisions D20-D23: Kevin's U1-U4 approved as recommended (user, about 16:50 UTC)
+## 32. Decisions D20-D23: Kevin's U1-U4 approved as recommended (user, about 16:10 UTC)
 
 - D20 replaces the decision rule with expected score under audited hard vetoes and a guaranteed finish.
 - D21 rebuilds X0 as one plan-and-execute controller.
@@ -825,7 +825,7 @@ The plan is [r20-x0-rebuild-plan.md](r20-x0-rebuild-plan.md). v34 completes its 
 candidate. The AGENTS.md wording is relayed to Kevin in
 [guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
 
-**Practice-world runner ready (D23), about 17:30 UTC.** The record is
+**Practice-world runner ready (D23), about 16:30 UTC.** The record is
 [practice-world/README.md](practice-world/README.md).
 
 - **The runner.** ORO's public runner is copied at `6b1342b`, outside the repositories
@@ -842,7 +842,7 @@ candidate. The AGENTS.md wording is relayed to Kevin in
   independent evidence for category membership. It remains independent for everything else.
 - **Cost.** About $1.8-2.3 per 30-task run.
 
-## 33. D24 and the X2 distinctness re-check (user, about 18:00 UTC)
+## 33. D24 and the X2 distinctness re-check (user, about 16:50 UTC)
 
 - **D24:** the decline extension is adopted as recommended, subject to sealed confirmation. At the reserve point
   X0 declines when the request allows "nothing found", no read candidate fits on evidence, and no live candidate
@@ -856,7 +856,7 @@ candidate. The AGENTS.md wording is relayed to Kevin in
   - Distinctness gates: the duplicate check against X0's latest bytes in both directions, Jaccard at most 0.02, a
     logic-diversity report, and separate builders.
 
-## 34. Decision D25: X2 resumes with the distinctness design (user, about 18:20 UTC)
+## 34. Decision D25: X2 resumes with the distinctness design (user, about 16:55 UTC)
 
 The user approved X2's resumption on `hot5` (X2-a reverses D15), with X2-b and X2-c in the distinctness form of
 [r20-x2-rebuild-plan.md](r20-x2-rebuild-plan.md) section 6:
