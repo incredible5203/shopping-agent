@@ -151,3 +151,7 @@ Gate updates that need no decision (standing "earlier detection" instruction): g
 joins the offline real-output gate, and the 129-episode adversarial actor corpus moves into `tests/` as a
 zero-wrong-order gate. The paid judgement restarts after these updates.
 
+**Decision (user, about 01:40 UTC, plan D10):** the restarted paid judgement runs on the 30 public goals, without a
+separate 10-goal stage, and starts only when nothing before it still has to be repeated: X0 v27 and X2 v2
+integrated, their own gates and the integrated fast checks green. Both engines run in one batch.
+
