@@ -1,0 +1,88 @@
+# X0 v33 prepared for submission on hot3 (December 9, 2026)
+
+**Status:** prepared and not submitted. The user decides whether and when to submit, and the agent name. No key,
+wallet secret or authentication session is recorded here.
+
+## Artifact
+
+| Field | Value |
+|---|---|
+| Artifact | `miners/03_mixed_adaptive/agent.py` at build commit `50aeef122` (byte-equal to `implementations/mixed_adaptive/agent.py`) |
+| Identity | `mixed_adaptive.orchestrator.v33` |
+| Bytes / SHA-256 | 808894 / `92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07` |
+| Wallet / hotkey | `ridge` / `hot3` (the X family's hotkey; its earlier version X0 v19 was submitted as `mind` on December 7, 2026) |
+| Agent name | The user's choice at submission |
+| Models | OpenRouter; Haiku 5.5 (light), Sonnet 5 (specialist), GPT-6 Luna (fallback); reasoning disabled or effort none |
+
+## Why this program
+
+The R19 paid judgement measured X0 v32 (`f34ea531…`, build `4e87117cd`) as one batch (decision D10):
+
+| Run | Goals | Correct | Wrong orders / declines | Errors / hung | Projected run cost |
+|---|---:|---:|---:|---:|---:|
+| [run7-x0v32-30](../r19-paid-eval-2026-12-08/run7-x0v32-30/) (R16 LiveWorld, the 30 public goals) | 30 | 22 (0.733) | 0 / 0 | 0 / 0 | $0.93 |
+| [run8-x0v32-mixed](../r19-paid-eval-2026-12-08/run8-x0v32-mixed/) (three world styles) | 10 | 6 (0.60) | 0 / 0 | 0 / 0 | $0.94 |
+
+v33 is v32 with submission hygiene only. ORO bans a hotkey for a hard-coded task identifier and rejects code it
+reads as tuned to the task suite. The VENUS fork was rejected twice on December 8 under the anti-cheating policy.
+R19 comments and docstrings in v32 carried 16 task-identifier prefixes ("t-" plus four hex digits) and verbatim
+public goal sentences. v33 removes them.
+
+- The AST, with docstrings and the identity literal blanked, equals run 7's paid artifact
+  (`run7-x0v32-30/artifacts/X0-f34ea531.py`). No code statement changed.
+- `tests/test_six_candidate_r19_x0_package9.py` pins this equality. It also checks that no task-identifier pattern
+  appears anywhere in the source, and that no six-word sequence of a public goal request appears in a comment or a
+  docstring.
+- ORO accepted the earlier hot3 version (X0 v19), which contained neither.
+
+## Checks
+
+| Check | Result |
+|---|---|
+| R19 checkpoint (source stage) | Passes. X0 artifact equals source; frozen S and M sources and artifacts are byte-identical; the miner registry's S and M rows are unchanged |
+| Builder preflight | UTF-8, single entry point, 808,894 bytes (under the 900,000 builder limit and the 1 MB rule) |
+| Model contract | Approved roles only, non-thinking controls, model override restricted to approved roles |
+| Similarity to other hotkeys' submitted agents ([similarity.json](similarity.json)) | S0 v19 (hot1) 0.0126 structural, 0 identical functions; M0 v19 (hot2) 0.0140, 1; M0 R17 (hot2) 0.0144, 1; prompt Jaccard at most 0.0006 |
+| Similarity to public winners | 336 files (`winners/agents`, `winners/research/raw-leaders`) and VENUS v10: at most 0.0122 structural, 0 identical functions, prompt 0 |
+| Similarity to this hotkey's own earlier version (X0 v19) | 0.579 structural, 217 identical functions, prompt 0.63. This is an update of the same miner, not another miner's code |
+| Task identifiers / quoted goal text | None (package-9 tests) |
+| Full precheck on build commit `50aeef122` (07:50-08:09 UTC) | **Clean.** 29,173 tests, 0 failures; matrix loses no completion (X0 88); structure X0-X1 0.0269, X0-X2 0.0095, X0-fork 0.0048, no identical function or new shared long text |
+
+The X1 (`agent_v1.py`) and X2 artifacts are not built, because X1 and X2 stopped for this cycle (decision D9). The
+checkpoint's `final` stage requires every X artifact, so the source stage is the applicable release check for this
+X0-only submission.
+
+**Build note.** `prepare_miners.py` refuses a partial build while an unselected family's source differs from its
+artifact. S0's source is v27 from R18, while its frozen artifact is v25. The X0 build therefore presented the frozen
+S and M families to the builder as their existing registry rows and artifact bytes. The build script is recorded in
+the R19 remediation record, section 19. It asserts that only the mixed family's files and the registry's mixed rows
+change.
+
+## Staging (stops on any mismatch before `oro submit` runs)
+
+```bash
+set -euo pipefail
+cd /work/_tensor/oro/private/oro
+COMMIT=50aeef122
+ARTIFACT=miners/03_mixed_adaptive/agent.py
+SHA256=92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07
+BYTES=808894
+IDENTITY=mixed_adaptive.orchestrator.v33
+STAGE=/tmp/oro-stage-x0-v33
+mkdir -p "$STAGE"
+git -c safe.directory="$PWD" show "$COMMIT:$ARTIFACT" > "$STAGE/agent.py"
+echo "$SHA256  $STAGE/agent.py" | sha256sum -c -
+test "$(wc -c < "$STAGE/agent.py")" -eq "$BYTES"
+grep -q "^IMPLEMENTATION_ID = .$IDENTITY.$" "$STAGE/agent.py"
+```
+
+Then submit `$STAGE/agent.py` with the ORO CLI, using wallet `ridge` and hotkey `hot3`. Check that the CLI reports
+808,894 bytes. Before submitting, confirm the current race state and qualifying deadline; earlier rounds closed
+qualifying at 19:00 UTC.
+
+## Risks still open
+
+- The score comes from the public goals on the local R16 LiveWorld and from the frozen mixed set. ORO's live proxy
+  and worlds may behave differently. An earlier zero-step live failure (R17 M0) was never reproduced offline.
+- ORO's static-analysis rules are not published. The checks above follow what the fork rejections taught. They
+  cannot prove acceptance.

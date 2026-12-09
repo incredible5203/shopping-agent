@@ -433,3 +433,34 @@ structure clean). Build `4e87117cd`, X0 v32 SHA-256 `f34ea531fe23dcd5926f9428534
 - **Next, the user's decision:** whether and when to submit X0 v32 on `hot3`. Before any submission (plan section
   0.4), the release checkpoint, the built artifact and the similarity check against the versions already submitted
   on other hotkeys are run.
+
+## 19. Submission preparation: X0 v33 on hot3 (user: "proceed with the submission preparation"; December 9, 2026, 07:30-08:10 UTC)
+
+Record: [submissions/x0-v33-hot3-2026-12-09/README.md](submissions/x0-v33-hot3-2026-12-09/README.md).
+
+- **Hygiene (X0 v33):**
+  - ORO bans a hotkey for a hard-coded task identifier and rejected the VENUS fork twice under its anti-cheating
+    policy. X0 v32's R19 comments and docstrings held 16 task-identifier prefixes and verbatim public goal sentences.
+    v33 removes them.
+  - The program equals run 7's paid artifact: the AST is equal once docstrings and the identity literal are blanked.
+  - `tests/test_six_candidate_r19_x0_package9.py` pins the equality, the absence of task identifiers and the absence
+    of quoted goal sentences.
+  - X0 advances to v33 in the identity registry. One post-freeze revision row covers the package-8 identity pin.
+- **Build:**
+  - `miners/03_mixed_adaptive/agent.py` equals the source: 808,894 bytes, SHA-256 `92cf3241…`, commit `50aeef122`.
+  - [build_x0_only.py](six-candidate-r19-remediation/build_x0_only.py) presents the frozen S and M families to
+    `prepare_miners.py` as their existing rows and bytes. The builder otherwise refuses a partial build, because S0's
+    source (v27) differs from its frozen artifact (v25). The script asserts that only the mixed files and the mixed
+    registry rows change.
+  - The builder preflight and the model contract pass.
+- **Similarity** ([similarity.json](submissions/x0-v33-hot3-2026-12-09/similarity.json)):
+  - The other hotkeys' submitted agents (S0 v19, M0 v19, M0 R17) are at most 0.0144 structural, with at most 1
+    identical function.
+  - 336 public winners and VENUS v10 are at most 0.0122, with 0 identical functions.
+  - hot3's own earlier X0 v19 is 0.579. That is the same miner.
+- **Checks:**
+  - The checkpoint passes at source stage. The `final` stage needs X1 and X2 artifacts, which are not built because
+    both engines stopped (D9).
+  - The full precheck on `50aeef122` is clean: 29,173 tests, 0 failures, no lost completion, structure clean.
+- **Status:** prepared, not submitted. The record gives the staging commands. The submission, its timing and the
+  agent name are the user's decision.
