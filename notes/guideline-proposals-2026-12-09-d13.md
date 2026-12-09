@@ -22,3 +22,13 @@ analysis. The text below is ready to append.
 - **D15.** X2 (hot5) stops for this cycle.
 - **Withdrawn as world-fitting:** a cheapest certificate based on the observed price order of search pages. The
   tool contract does not declare that order, and race search is unsorted.
+
+## Identity-string rule: declared collisions (user, December 9, 2026, decision D17)
+
+Proposed addition to the "No identity strings" bullet:
+
+- Some identity strings are also ordinary words that the code uses for meaning: `free`, `mind`, `child`, `mixed`
+  and `single`. Each such word is declared in the build's identity list (`release/identity-list.json`,
+  `collisions`) with its reason and the kind of match it covers. The gate accepts only declared collisions, reports
+  every accepted match per build, and fails on any undeclared match. A declared collision is never renamed; that
+  would change behaviour, and bulk renaming is forbidden anyway.

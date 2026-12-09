@@ -712,3 +712,11 @@ X0's 60 KB of growth, were planning aids for future updates and must not over-re
   runs.
 
 The checkpoint's allocation check stays report-only.
+
+**Decision D17 (user, about 13:45 UTC): the release gate's collision register is approved as recommended.**
+`free`, `mind`, `child`, `mixed` and `single` are agent, source or family names, and they are also ordinary words
+the code uses for meaning: "don't mind", "not a single cent over", "sugar-free", a loop variable, a catalogue
+class. They are declared in `release/identity-list.json`, each with its reason. The gate reports every accepted
+match per build and still fails on every undeclared identity match. Renaming them would change behaviour and is
+forbidden anyway. This interprets Kevin's identity-string rule, so it is relayed to him in
+[guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
