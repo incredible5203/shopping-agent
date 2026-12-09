@@ -188,11 +188,13 @@ Checked at `0ab38a71c` and in the working tree at the time of writing:
 
 ## 4. Open items, awaiting the user
 
-- **Release-gate decisions 2-6** in
+- **Release-gate decisions 2, 3, 4 and 6** in
   [release-gate/README.md](release-gate/README.md#decisions-needed): neutral
-  values, the X0 prompt headings, list scope, the submission path through
-  `release/<slot>/agent.py`, and the precheck on release artifacts. Decision 1
-  is settled by D17.
+  values, the X0 prompt headings, list scope, and the precheck on release
+  artifacts.
+  - Decision 1 is settled by D17.
+  - Decision 5 is settled by the version-directory rule: a submission stages
+    `xfamily/<agent>/agent_vN.py`, as the user confirmed.
 - **D13-D17: recorded.** They are in AGENTS.md, following your proposal and
   the remediation record:
   - D13: the X0 order rule narrowed;

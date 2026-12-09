@@ -514,3 +514,10 @@ The user set a version layout for every line. The rules are in
 - **Timing.** Wesley moves each line when the version he is building for it
   completes
   ([briefing](wesley-version-directories-briefing-2026-12-09.md)).
+- **Confirmed.** The user confirmed the proposed points the same day:
+  - the `xfamily/` parent directory;
+  - the version-0 rule (the latest submitted version, or the latest completed
+    one);
+  - the X working sources staying in place;
+  - the version mapping;
+  - submission from the version file, which settles release-gate decision 5.

@@ -1520,6 +1520,16 @@ with their commits and records.
   tests read them: `implementations/`, `miners/`, `release_x.py` and the R19
   checkpoint. Moving them would break the protected gates. Any move is a
   separate, planned change.
+- **Confirmed by the user (December 9, 2026).** The user confirmed these
+  points, all proposed in the briefing:
+  - the `xfamily/` parent directory;
+  - the version-0 rule;
+  - the X working sources staying in place;
+  - the version mapping.
+
+  Staging a submission from the version file settles release-gate decision
+  5: an X submission stages `xfamily/<agent>/agent_vN.py`, not
+  `release/<slot>/agent.py` and not the `miners/` file.
 
 **Reorganisation.** Wesley moves the existing lines into this layout one
 line at a time. Each line moves when the version he is building for it

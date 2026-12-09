@@ -7,8 +7,18 @@ The rule is in
 [AGENTS.md, "Version directories for forks and X agents"](../AGENTS.md#version-directories-for-forks-and-x-agents-user-december-9-2026).
 This briefing gives three things:
 - the order of the reorganisation;
-- a proposed version mapping, which you confirm in each README;
+- the version mapping;
 - the steps for each line.
+
+**Update, later on December 9:** the user confirmed what this briefing
+proposed:
+- the `xfamily/` parent directory;
+- the version-0 rule;
+- the X working sources staying in place;
+- the version mapping in section 3;
+- the submission path through the version file.
+
+Release-gate decision 5 is therefore settled.
 
 ## 1. Target layout
 
@@ -73,19 +83,20 @@ under a running build.
    organised at any time, for example together with step 1 or step 2.
 4. **X1.** Gets its directory when it resumes (D9).
 
-## 3. Proposed version mapping
+## 3. Version mapping (confirmed by the user)
 
 Rule from AGENTS.md: version 0 is the line's latest submitted version when
 the directory is created. A line never submitted starts from its latest
 completed version. Earlier builds go in the README's history section.
 
-Confirm or correct the mapping when you write each README.
+The user confirmed this mapping. Fork_1's v2 is the R5.x that completes. If a
+later fact changes a row, record the reason in the README.
 
 | Line | Version | Build | Commit | Bytes | SHA-256 | Status |
 |---|---|---|---|---|---|---|
 | fork_1 | v0 | R4.6, `cruz` v1 | `2688d8cd` | 85,138 | `0b255e63…` | Submitted and accepted; public from 2026-12-14. Carries its design header and docstrings, as submitted. |
 | fork_1 | v1 | R5 | `724365c03` | 130,170 | `f8247ff8…` | Frozen and paid-evaluated (run 19: 28/30, one wrong order); not submitted. |
-| fork_1 | v2 | R5.1, or the R5.x that completes | `aa9ca40bc` for R5.1 | 134,154 for R5.1 | `34b5e97f…` for R5.1 | Current candidate. |
+| fork_1 | v2 | R5.1, or the R5.x that completes | `aa9ca40bc` for R5.1 | 134,154 for R5.1 | `34b5e97f…` for R5.1 | Current candidate; R5.1 paid run 20: 30/30, no wrong order (`8cac09510`). |
 | X0 | v0 | v33 as submitted, `find_goods` (version `06b19439…`) | `50aeef122`, `miners/03_mixed_adaptive/agent.py` | 808,894 | `92cf3241…` | Submitted and accepted; public from 2026-12-14. Carries its header, docstrings, comments and identity constants, as submitted. |
 | X0 | v1 | The next completed X0 release artifact | | | | Pending. |
 | X2 | v0 | v5, release artifact (`release/x2/agent.py`; source `x2.py` `5f7fcf70…` at `4c8adc33`) | `d92fb60b9` | 238,850 | `c2301f05…` | Completed, never submitted; stopped by D15. |
@@ -141,7 +152,7 @@ Not versions:
    `agent_vN.json`. Record in the README whether `release/x0/` stays as
    working output or is retired.
 3. **Submission path.** Submission staging reads `xfamily/X0/agent_vN.py`.
-   This settles the substance of your release-gate decision 5.
+   The user confirmed this, which settles your release-gate decision 5.
 4. **What does not move.** `implementations/`, `miners/` and the R19
    checkpoint files stay where they are.
 
