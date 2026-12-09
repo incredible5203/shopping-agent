@@ -500,6 +500,16 @@ def normalise(value: Any, listed: bool = False, depth: int = 0) -> Any:
     return value
 
 
+COMPAT_LIST = re.compile(r'(?i)\b(?:compatible with|fits)\s*:\s*([^.|;\n]{2,240})')
+ALSO_FITS = re.compile(r'(?i)\bpart\s+([A-Z0-9][A-Z0-9-]{3,})\s+also fits\s*:\s*([^.|;\n]{2,240})')
+OWN_CODE = re.compile(r'\[([A-Z]{2,4}\d{3,6})\]|\(part ([A-Z0-9][A-Z0-9-]{3,})\)', re.I)
+CODE_TOKEN = re.compile(r'[A-Za-z]{2,}[- ]?\d{2,}|\d{2,}[- ]?[A-Za-z]{2,}')
+
+
+def models_in(text: str) -> list[str]:
+    return [m.strip() for m in re.split(r',|\band\b', text) if m.strip() and re.search(r'\d', m) and len(m.strip()) <= 40]
+
+
 class Listing:
     def __init__(self, ident: str):
         self.ident = ident
@@ -580,6 +590,7 @@ class Shelf:
         self.cart_step = 0
         self.gone: set[str] = set()
         self.pages: dict[str, dict[str, Any]] = {}
+        self.also_fits: dict[str, set[str]] = {}
         self.version = 0
 
     @staticmethod
@@ -619,6 +630,9 @@ class Shelf:
                 listing = self.listings[ident] = Listing(ident)
                 self.order.append(ident)
             listing.merge(record, full_view and not listed, step)
+            for text in [v for v in record.values() if isinstance(v, str) and 'also fits' in v.lower()]:
+                for code, models in ALSO_FITS.findall(text):
+                    self.also_fits.setdefault(code.upper(), set()).update(models_in(models))
             if listing.in_stock() is False:
                 self.gone.add(ident)
             elif listing.in_stock() is True:
@@ -1275,7 +1289,25 @@ class Assessor:
         return self.view_cache[slot]
 
     def facts(self, listing: Listing) -> dict[str, Any]:
-        return {k: v for k, v in listing.all_facts().items() if not has_hint(k, FACT_SKIP) and flat(v).strip()}
+        found = {k: v for k, v in listing.all_facts().items() if not has_hint(k, FACT_SKIP) and flat(v).strip()}
+        models = self.compatible(listing)
+        if models:
+            found['compatible models'] = ', '.join(models)
+        return found
+
+    def compatible(self, listing: Listing) -> list[str]:
+        texts = [v for v in listing.fields.values() if isinstance(v, str)] + [v for v in listing.facts.values() if isinstance(v, str)]
+        models: list[str] = []
+        codes: set[str] = set()
+        for text in texts:
+            for match in OWN_CODE.finditer(text):
+                codes.add((match.group(1) or match.group(2)).upper())
+            own = ALSO_FITS.sub(' ', text)
+            for found in COMPAT_LIST.findall(own):
+                models += [m for m in models_in(found) if m not in models]
+        for code in codes:
+            models += [m for m in sorted(self.episode.shelf.also_fits.get(code, ())) if m not in models]
+        return models
 
     def is_read(self, listing: Listing) -> bool:
         return listing.full or not self.episode.readable()
@@ -1313,6 +1345,10 @@ class Assessor:
         exact = {k for k in found if same_key(k, need.prop)}
         if exact:
             return exact
+        if 'compatible model' in found and need.op in ('eq', 'one_of') and CODE_TOKEN.search(flat(need.value)):
+            named = ' , '.join(found['compatible model']['values'])
+            if any(holds(named, option) for option in as_list(need.value)):
+                return {'compatible model'}
         slot = (aisle, keyform(need.prop))
         known = self.bound.get(slot)
         if known is None or (known[0] < len(found) and self.binds.get(aisle, 0) < 3):
