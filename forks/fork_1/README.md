@@ -34,8 +34,11 @@ table and to their own ledgers, which name the version file.
 | A. Record normaliser (text records, wrapper keys, numbered pages, cart quantities) | `08438ede8` | Done. Race-48 replay: 88,581 of 88,581 text listings and 924 of 924 carts read (v2: 0 and 78); identity on 11,047 JSON observations; text and wrapped local worlds 30/30 |
 | B. Questions under confusion and pacing | `12a0bfb95` | Done. Pacing from the request; one property per message by default (two when short of messages); everyday wording with store examples per item; a confused reply is unanswered and the same property is asked again once; messages ranked across items |
 | E. Compatibility and part references | `9cd50d0bc` | Done. Derived "compatible models" from listing text and "also fits" pointers; binds only to models the category names |
-| D. Budgets for multi-item, long tasks | | Waits for cruz's race-49 evidence. Known gap: the interview runs once, at the first cart, so a later item's pool may still be empty then |
-| C. Duties in the new worlds | | Waits for cruz's race-49 evidence |
+| G3. Code terminal act (Kevin's review) | `3c7e0869b` | Done. No decline while a candidate exists; an early-declining planner now ends 30/30 correct (v2: 0/30) |
+| G2/D. Basket-first decomposition (Kevin's review) | `a8255d9d4`, `50627059d` | Done in large part: items kept apart, code covers unsearched items, per-item budgets and picks, per-item interview timing, per-item code judgement, caps by basket size. Basket world (`basket_world.py`): 2 goals 15/15, 3 goals 10/10 |
+| Veto audit | `551ac4c3c` | Unstated rules out only when most of the aisle states the property; otherwise not proven, a lower tier |
+| A+. Decision invariance under renamed contracts | `23aa56bcf` | Done; fixed a cart shape with totals but no price |
+| C. Duties | | From race-48 within-task contrasts (H1-H3), no longer waiting for race 49 |
 
 Test tooling added: `worlds.py` (`--world records=text`, `wrap=KEY`, `shopper=confused|pacing` for `smoke.py` and
 `fork_eval.py`), `analysis/tools/parse_replay.py`, `checks/` (value, interview, multi-item, compatibility cases).
