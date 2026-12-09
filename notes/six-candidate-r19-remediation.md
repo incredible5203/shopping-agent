@@ -824,3 +824,20 @@ decides.
 The plan is [r20-x0-rebuild-plan.md](r20-x0-rebuild-plan.md). v34 completes its gates and is kept as a fallback
 candidate. The AGENTS.md wording is relayed to Kevin in
 [guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
+
+**Practice-world runner ready (D23), about 17:30 UTC.** The record is
+[practice-world/README.md](practice-world/README.md).
+
+- **The runner.** ORO's public runner is copied at `6b1342b`, outside the repositories
+  (`/work/_tensor/oro/practice-runner/`), with the verified pack. Its four images are built and pinned
+  (`runner.lock`).
+- **The wrapper.** `notes/practice-world/run_practice.sh` writes `.env` from the key file only at run time and
+  shreds it afterwards. It reports aggregates only and scans the outputs for key material. Its Docker-only
+  self-check passed, and no model call has been made.
+- **Host note.** The Docker default bridge `docker0` is missing on this host. The images were built on the host
+  network, and the run uses custom bridge networks.
+- **Sealed policy.** One run per build; aggregate results only; the practice tasks and answers are never used for
+  patching. The extracted answers in scratch were deleted.
+- **Disclosure.** The practice answers were read once for the D18 membership check, so the practice world is not
+  independent evidence for category membership. It remains independent for everything else.
+- **Cost.** About $1.8-2.3 per 30-task run.

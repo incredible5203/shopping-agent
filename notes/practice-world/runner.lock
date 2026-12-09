@@ -1,0 +1,14 @@
+# Practice runner record, written 2026-12-09 (UTC) by Wesley's builder session. Read by run_practice.sh.
+# Format: key=value, one per line. Rebuilding the images changes the image.* lines (see README.md).
+runner_dir=/work/_tensor/oro/practice-runner/oro-6b1342b
+commit=6b1342b52d5172bfa4e04e4ab7aa8f81a12b7e7a
+tree=be160243755300fe55ba6c3ff96b070bc3084b60
+pack_path=data/local-test/env-pack.tar.gz
+pack_sha256=deea6de0ba52834e6853f7fee913c5b29679a2792561f81b50050df16f3f2dc4
+pack_size=4404969
+image.oro-local-test:local=sha256:313b1c74f3a045f71edc825eef84ff835e27933a4402cd1adb2d0dfb17c2f700
+image.ghcr.io/oro-ai/oro/proxy:stable=sha256:289ac5514ceb1bec26b69c7a3d88f77bf718eee8d2f031a6c47bc8a539302ae0
+image.oro-local-search:local=sha256:a2ee3f24ac768d328ed344bb29731bff91003d5f33c52104a3400103aae2ed93
+image.ghcr.io/oro-ai/oro/sandbox:stable=sha256:1fe4030d5e96266c131aa2e447fb6c62f82225c4350805b31ce7c1c92df81f9d
+build_log=/work/_tensor/oro/practice-runner/build-logs/compose-build-20261209T161855Z.log
+bake_definition=/work/_tensor/oro/practice-runner/build-logs/bake-definition.json
