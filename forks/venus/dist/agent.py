@@ -1321,8 +1321,8 @@ class Assessor:
             if exact:
                 self.aisle_cache[index] = (signature, exact)
                 return exact
-        fits = {k for k in labels if k.split() and all(any(alike(w, x) for x in kind) for w in k.split())}
-        related = {k for k in labels if any(alike(w, x) for w in k.split() for x in kind)}
+        fits = {k for k in labels if content(k.split()) and all(any(alike(w, x) for x in kind) for w in content(k.split()))}
+        related = {k for k in labels if any(alike(w, x) for w in content(k.split()) for x in kind)}
         if len(fits) == 1 and related == fits:
             self.aisle_cache[index] = (signature, fits)
             return fits
@@ -1374,7 +1374,7 @@ class Interviewer:
         self.episode = episode
         self.sent = 0
         self.done = False
-        self.single = False
+        self.one_each = False
         self.plain = False
         self.asked: set[tuple[int, str]] = set()
 
@@ -1433,7 +1433,7 @@ class Interviewer:
             if entry['count'] < 2 or len(entry['values']) < 2:
                 continue
             evenness = 1 - max(entry['values'].values()) / max(1, sum(entry['values'].values()))
-            examples = sorted(entry['values'], key=lambda v: -entry['values'][v])[:2]
+            examples = sorted(entry['values'], key=lambda v: -entry['values'][v])[:12]
             ranked.append((-evenness, -entry['count'], name, examples))
         ranked.sort()
         return [(name, examples) for _, _, name, examples in ranked if (index, keyform(name)) not in self.asked]
@@ -1445,7 +1445,7 @@ class Interviewer:
             return f'Simple question: which {props[0][0]} do you want for the {item.name}?'
         if len(props) == 1:
             name, examples = props[0]
-            hint = f' (for example {" or ".join(clip(e, 30) for e in examples)})' if len(examples) == 2 else ''
+            hint = f' (for example {" or ".join(clip(e, 30) for e in examples[:2])})' if len(examples) >= 2 else ''
             return f'For the {item.name}, do you need a particular {name}{hint}? If so, which?'
         names = [p[0] for p in props]
         return f"For the {item.name}, do you need a particular {', '.join(names[:-1])} or {names[-1]}? Tell me only the ones that matter."
@@ -1465,7 +1465,7 @@ class Interviewer:
             item = episode.brief.items[index - 1]
             budget = self.messages_left() - self.reserve()
             remaining = sum(max(1, len(p)) for _, p in queue)
-            size = 1 if self.single or self.plain else max(1, min(5, math.ceil(remaining / max(1, budget))))
+            size = 1 if self.one_each or self.plain else max(1, min(5, math.ceil(remaining / max(1, budget))))
             chosen = props[:size]
             text = self.question(item, chosen)
             reply = self.send(text)
@@ -1473,14 +1473,14 @@ class Interviewer:
                 break
             for prop, _ in chosen:
                 self.asked.add((index, keyform(prop)))
-            heard = self.understand(text, reply)
+            heard = self.understand(text, reply, {name: values for name, values in chosen})
             gained = self.apply(heard, index)
             lines.append(f'Q: {text}\nA: {reply}')
             unclear = bool(heard.get('unclear')) or (not gained and bool(UNCLEAR_CUE.search(reply)))
             pacing = bool(heard.get('one_at_a_time')) or bool(PACING_CUE.search(reply))
             rest = [p for p in props if p not in chosen]
             if unclear and chosen:
-                self.single, self.plain = True, True
+                self.one_each, self.plain = True, True
                 episode.trace('interview_unclear', size=len(chosen))
                 if (index, chosen[0][0]) not in retried:
                     retried.add((index, chosen[0][0]))
@@ -1488,7 +1488,7 @@ class Interviewer:
                     queue[0] = (index, [chosen[0]] + rest)
                     continue
             elif pacing and len(chosen) > 1:
-                self.single = True
+                self.one_each = True
                 episode.trace('interview_single', size=len(chosen))
                 queue[0] = (index, chosen[1:] + rest)
                 continue
@@ -1519,10 +1519,13 @@ class Interviewer:
             return observation['value']
         return compact(observation)
 
-    def understand(self, question: str, reply: str) -> dict[str, Any]:
+    def understand(self, question: str, reply: str, values: dict[str, list[str]] | None = None) -> dict[str, Any]:
         episode = self.episode
         items = '\n'.join(f'item {n}: {i.name}; requirements so far: ' + ('; '.join(x.text() for x in i.needs) or 'none') for n, i in enumerate(episode.brief.items, 1))
         prompt = REPLY_PROMPT + '\nITEMS:\n' + items + '\n\nMESSAGE:\n' + question + '\n\nREPLY:\n' + reply
+        if values:
+            prompt += ('\n\nVALUES THE STORE USES FOR THE ASKED PROPERTIES (write a value as the store writes it when the reply clearly '
+                       'means that one, else keep the reply\'s words):\n' + '\n'.join(f'- {k}: ' + ' | '.join(clip(v, 40) for v in vs) for k, vs in values.items()))
         return episode.gateway.ask_json(prompt, [FAST_MODEL, BACKUP_MODEL], 900) or {}
 
     def apply(self, heard: dict[str, Any], index: int, changes: bool = False) -> bool:
@@ -1621,10 +1624,10 @@ class Checkout:
             listing = episode.shelf.listings.get(ident)
             if listing is None or not episode.assessor.is_read(listing):
                 continue
-            index = episode.item_of(listing)
+            variant = episode.variants.get(ident)
+            index = episode.item_of(listing, variant)
             if index is None:
                 continue
-            variant = episode.variants.get(ident)
             state, reasons, _ = episode.assessor.standing(listing, index, variant)
             if state == 'open' and any('undecided' in r for r in reasons):
                 episode.assessor.settle([listing], index)
@@ -1889,12 +1892,15 @@ class Episode:
             return self.belongs(listing, index)
         return bool(listing.label()) and self.assessor.aisle_of(listing) in aisles
 
-    def item_of(self, listing: Listing | None) -> int | None:
+    def item_of(self, listing: Listing | None, variant: str | None = None) -> int | None:
         if listing is None:
             return None
-        for index in range(1, len(self.brief.items) + 1):
-            if self.on_aisle(listing, index):
-                return index
+        fitting = [i for i in range(1, len(self.brief.items) + 1) if self.on_aisle(listing, i)]
+        if len(fitting) > 1:
+            rank = {'eligible': 0, 'open': 1, 'out': 2}
+            fitting.sort(key=lambda i: rank[self.assessor.standing(listing, i, variant)[0]])
+        if fitting:
+            return fitting[0]
         return 1 if len(self.brief.items) == 1 else None
 
     def pool(self, index: int) -> list[Listing]:
@@ -2052,10 +2058,9 @@ class Episode:
 
     def fit_lines(self, idents: list[str]) -> str:
         lines = []
-        for ident in idents[:6]:
-            listing = self.shelf.listings.get(ident)
-            if listing is None:
-                continue
+        labelled = any(l.label() for l in self.shelf.listings.values())
+        for ident in [i for i in idents if i in self.shelf.listings and (self.shelf.listings[i].label() or not labelled)][:6]:
+            listing = self.shelf.listings[ident]
             index = self.item_of(listing)
             if index is None:
                 lines.append(f'[fit] {ident}: not the kind of product requested (category "{listing.label()}")')
@@ -2122,7 +2127,9 @@ class Episode:
             listing = self.shelf.listings.get(ident)
             if listing is None:
                 continue
-            index = self.item_of(listing)
+            if not self.assessor.is_read(listing) and self.spare() > 0:
+                self.read_many([ident])
+            index = self.item_of(listing, variant)
             if index is None:
                 continue
             if not self.assessor.is_read(listing) and self.spare() > 0:

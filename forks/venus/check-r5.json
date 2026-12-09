@@ -1,0 +1,234 @@
+{
+ "source_bytes": 130170,
+ "artifact": "forks/venus/dist/agent.py",
+ "artifact_bytes": 130170,
+ "artifact_sha256": "f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932",
+ "limit_bytes": 900000,
+ "size_ok": true,
+ "agent_main": true,
+ "security_faults": [],
+ "identity_findings": [],
+ "explanatory_text": [],
+ "team_identity": [],
+ "identity_collisions_accepted": [
+  "string 'free' matches 'free' (line 624)"
+ ],
+ "compared": 341,
+ "similarity": [
+  {
+   "against": "public.06ae7117-da3e-790e-8000-b5a6bd34251d",
+   "structural_jaccard": 0.00964,
+   "prompt_jaccard": 0.011031,
+   "identical_functions": 1
+  },
+  {
+   "against": "public.06ae8b85-fa05-7749-8000-df05b7932623",
+   "structural_jaccard": 0.009328,
+   "prompt_jaccard": 0.012584,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06aeca7f-6345-71ed-8000-108dfc636797",
+   "structural_jaccard": 0.009301,
+   "prompt_jaccard": 0.010167,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ae8bc6-0d30-79f8-8000-247eb2ae4848",
+   "structural_jaccard": 0.009165,
+   "prompt_jaccard": 0.010964,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ae76fd-9f77-7c57-8000-e1a43c9e5c1f",
+   "structural_jaccard": 0.009083,
+   "prompt_jaccard": 0.01131,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ae7239-14de-74d9-8000-263e78622c43",
+   "structural_jaccard": 0.00904,
+   "prompt_jaccard": 0.012439,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ae3865-3cdc-7ce7-8000-220bd4158d7c",
+   "structural_jaccard": 0.009039,
+   "prompt_jaccard": 0.012371,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06af18f9-f11d-7eaa-8000-9c247c900eea",
+   "structural_jaccard": 0.008917,
+   "prompt_jaccard": 0.010197,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06af0b2a-a8c5-796c-8000-26222a9ba040",
+   "structural_jaccard": 0.008813,
+   "prompt_jaccard": 0.007922,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06aef3d7-bf0f-779c-8000-ee9b2a46ce76",
+   "structural_jaccard": 0.00881,
+   "prompt_jaccard": 0.008153,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06adf529-2c2b-7da5-8000-2c998b125270",
+   "structural_jaccard": 0.00877,
+   "prompt_jaccard": 0.00057,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06af6034-e54c-7bce-8000-3d5bb4a3a778",
+   "structural_jaccard": 0.008766,
+   "prompt_jaccard": 0.007403,
+   "identical_functions": 0
+  }
+ ],
+ "similarity_ok": true,
+ "ok": true,
+ "source_venus_v10": {
+  "against": "source.venus_v10",
+  "structural_jaccard": 0.006016,
+  "prompt_jaccard": 0.00634,
+  "identical_functions": 0
+ },
+ "team_unpublished": {
+  "artifact": "forks/venus/dist/agent.py",
+  "rows": [
+   {
+    "against": "submitted/hot1-S0v19 (free)",
+    "bytes": 402632,
+    "structural_jaccard": 0.00612,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "submitted/hot2-M0v19",
+    "bytes": 418296,
+    "structural_jaccard": 0.006978,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "submitted/hot3-X0v19 (mind)",
+    "bytes": 562631,
+    "structural_jaccard": 0.007157,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "submitted/hot2-M0v21",
+    "bytes": 487905,
+    "structural_jaccard": 0.006688,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "submitted/hot3-X0v33 (find_goods)",
+    "bytes": 808894,
+    "structural_jaccard": 0.006908,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/mixed_adaptive/agent.py",
+    "bytes": 808894,
+    "structural_jaccard": 0.006908,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/mixed_adaptive/alternate.py",
+    "bytes": 439670,
+    "structural_jaccard": 0.005164,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/mixed_adaptive/x2.py",
+    "bytes": 267835,
+    "structural_jaccard": 0.008623,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/multi_optimizer/agent.py",
+    "bytes": 566904,
+    "structural_jaccard": 0.006413,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/multi_optimizer/alternate.py",
+    "bytes": 486088,
+    "structural_jaccard": 0.006231,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/single_precision/agent.py",
+    "bytes": 574160,
+    "structural_jaccard": 0.005441,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/implementations/single_precision/alternate.py",
+    "bytes": 465057,
+    "structural_jaccard": 0.005363,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/01_single_precision/agent.py",
+    "bytes": 560390,
+    "structural_jaccard": 0.005528,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/01_single_precision/agent_v1.py",
+    "bytes": 465057,
+    "structural_jaccard": 0.005363,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/02_multi_optimizer/agent.py",
+    "bytes": 566904,
+    "structural_jaccard": 0.006413,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/02_multi_optimizer/agent_v1.py",
+    "bytes": 475029,
+    "structural_jaccard": 0.006327,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/03_mixed_adaptive/agent.py",
+    "bytes": 808894,
+    "structural_jaccard": 0.006908,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   },
+   {
+    "against": "HEAD/miners/03_mixed_adaptive/agent_v1.py",
+    "bytes": 417102,
+    "structural_jaccard": 0.005263,
+    "identical_functions": 0,
+    "shared_prompt_paragraphs": 0
+   }
+  ],
+  "max_structural_jaccard": 0.008623,
+  "identical_functions": 0,
+  "shared_prompt_paragraphs": 0,
+  "ok": true
+ }
+}

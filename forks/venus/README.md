@@ -6,11 +6,93 @@ dedicated Wesley session on December 8, 2026. **Submitted as `kai` on
 `hot1` at about 16:03 UTC and rejected by ORO's anti-cheating policy**; see
 the [submission record](../../notes/submissions/fork-venus-hot1-2026-12-08/README.md).
 
-## Current candidate: R4.6 (December 9, 2026)
+## Development candidate: R5 (December 9, 2026; not submitted)
+
+R5 implements [design-r5-2026-12-09.md](analysis/design-r5-2026-12-09.md),
+which follows the root-cause analysis of cruz v1's qualifying failures
+([rca-2026-12-09.md](analysis/rca-2026-12-09.md)). It changes the decision
+process; it does not target the analysed tasks. Helpers, `Gateway`,
+`ToolKit`, `Listing` and `Shelf` are kept; the requirement model, evidence
+judgement, interviewer, checkout and episode control are rewritten.
 
 | | |
 |---|---|
-| Artifact | `dist/agent.py` = `agent.py`, 85,138 bytes, SHA-256 `0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f`, commit `2688d8cd` |
+| Artifact | `dist/agent.py` = `agent.py`, 130,170 bytes, SHA-256 `f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932` |
+| Build gate | `build_fork.py`: size, `agent_main`, security, task identity, no docstrings, bare string statements or comments, and team identity strings from the approved list `release/identity-list.json` (version `2026-12-09.1+D17`) plus the earlier persona name: all pass. One approved collision is reported: the string "free" (negation suffix) |
+| Originality ([check-r5.json](check-r5.json)) | VENUS v10: structural Jaccard 0.006, prompt Jaccard 0.006, no identical function. 341 archived public agents: at most 0.0096 (one identical function with one public agent, as for R4.6). Team, by [team_check.py](analysis/tools/team_check.py): the five versions submitted on other hotkeys (read from Git at their build commits) and the 13 current unpublished sources, at most 0.0086, no identical function, no shared prompt paragraph |
+| Status | Offline gates passed. No paid evaluation yet. |
+
+**Changes by root cause.**
+- RC1, evidence standard: needs are objects (`property`, `op`, `value`,
+  `unit`, `quote`). Each category keeps an inventory of attribute keys.
+  A need binds to the exact or spelling-variant key, otherwise to the keys one
+  cached model call chooses, with neighbouring properties excluded. Values are
+  judged by word roots, list members, negation and numbers whose units match in
+  text (no unit tables); a model call decides only what words cannot.
+  Verdicts are stated, contradicted, unstated (the category states the
+  property elsewhere) or uncheckable (no listing states it); a category with
+  fewer than three records read is widened by reading more before a property
+  counts as uncheckable. The fit table is code-owned and the cart and checkout
+  gates refuse an ineligible line. The R4.1 review rules that widened evidence
+  are withdrawn; the model review remains for reference needs and multi-item
+  carts. Products whose attributes sit in variant sub-records are judged per
+  variant, and a variant chosen in the cart call is judged itself. When two
+  requested items share a category, a listing is judged against the item it
+  fits best.
+- RC2, coverage: for cheapest, most or least, the category is fetched by its
+  label after the first labelled rows (up to 10 pages), and the cart and
+  checkout gates walk the pool in price (or measure) order, reading in batches,
+  so a cheaper eligible listing replaces a dearer one. Unseen rows still
+  produce a hold that asks for other search words when the category could not
+  be fully seen.
+- RC3, declines: a decline is held once while the pool is not proven; the
+  agent fetches the category and reads remaining candidates first, then names
+  any eligible listing. Uncheckable needs never make the store "have
+  nothing".
+- RC4, messages: duties carry timing (`before_search`, `after_search`,
+  `before_order`, `before_end`); content duties are composed from the pool's
+  real listings once it exists. Questions use properties that vary across the
+  pooled listings, ranked by how evenly they split the pool, bundled up to five
+  per message by the message budget, with the store's own values given to the
+  reply reader.
+- The persona name and bracketed persona tags were replaced by neutral text.
+  Two local identifiers that equal identity-list entries were renamed in
+  place (`param`, `single`).
+
+**Gate changes.** `build_fork.py` now fails on bare string statements anywhere
+(an open item in Kevin's December 9 briefing) and on the approved team
+identity list, matched as whole strings and delimited tokens in string values
+and identifiers, with the list's declared collisions accepted and reported.
+
+**Validation so far (no paid calls).**
+- [engine_check.py](analysis/tools/engine_check.py) replays the released
+  qualifying observations of cruz v1 and VENUS v10 (120 episodes) with model
+  calls disabled: 85 of 86 passed purchases are eligible (the other is open
+  only because the fabric-to-material binding needs the model call); 12 of 21
+  failed purchases are ruled out, and the other 9 failed for reasons outside
+  fit (4 not the cheapest, 3 hidden needs, 2 process). In 3 of the 4
+  not-cheapest episodes a cheaper eligible listing had already been seen.
+- [smoke.py](smoke.py) runs the full loop on the R16 local worlds with a
+  scripted stand-in for every model, which checks code paths, not model
+  quality ([results](eval/smoke-r5/)). Default, nothing-fits, hidden-need,
+  two-row pages, kevin and direct terminals, nested variants, two-page
+  superior, cart acknowledgement id, empty first page, conflicting totals,
+  unknown continuation, before-search duty and the duty set: 30/30 each, no
+  wrong order. Cursor loss (repeated or missing): 21/30, the 9 cheapest goals
+  bought from page one because the stand-in cannot search in other words
+  after the hold (R4's real planner did so, 5/5 in run13). Purchase-bearing
+  search and no read tool: safe ends. Missing unit: the local oracle requires
+  a stop, as for R4.6; the real qualifying store declares no unit and its
+  purchases passed.
+
+**Next.** One paid judgement on the 30 public goals, as the standing
+instructions require, before any submission decision.
+
+## Submitted candidate: R4.6 (December 9, 2026)
+
+| | |
+|---|---|
+| Artifact | `dist/agent.py` at commit `2688d8cd`, 85,138 bytes, SHA-256 `0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f` |
 | Against VENUS v10 | structural Jaccard 0.004, containment of the fork 0.062, prompt Jaccard 0.008, identical functions 0 |
 | Against other agents | 341 archived public agents at most 0.009; the team's unpublished sources and submitted versions (16 files) at most 0.007, no identical function, no shared prompt paragraph ([check.json](check.json)) |
 | Static checks | no prohibited import or call, no dunder-shaped strings, no task identity, plain four-space layout, no build transform |

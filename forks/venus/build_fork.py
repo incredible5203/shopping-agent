@@ -99,53 +99,71 @@ def dunder_strings(tree: ast.AST) -> list[str]:
 
 
 def explanatory_text(text: str) -> list[str]:
-    """Docstrings and comments in the artifact: submitted miners carry no text that explains their design or lineage."""
+    """Docstrings, bare string statements and comments: submitted miners carry no text that explains their design or lineage."""
     import io
     import tokenize
     tree = ast.parse(text)
     found = [f"docstring in {getattr(n, 'name', 'module')} (line {n.body[0].lineno})" for n in ast.walk(tree)
              if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body
              and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant) and isinstance(n.body[0].value.value, str)]
+    firsts = {id(n.body[0]) for n in ast.walk(tree) if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body}
+    found += [f"bare string statement (line {n.lineno})" for n in ast.walk(tree)
+              if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant) and isinstance(n.value.value, str) and id(n) not in firsts]
     found += [f"comment (line {t.start[0]})" for t in tokenize.generate_tokens(io.StringIO(text).readline) if t.type == tokenize.COMMENT]
     return found
 
 
-TEAM_IDENTITY = {
-    "single_precision", "multi_optimizer", "mixed_adaptive", "orchestrator", "transaction_workflow", "joint_frontier",
-    "venus", "sarabande", "claims", "reign", "kai", "cruz", "find_goods", "tally",
-}
-GENERIC_NAMES = {"param", "mind", "win", "free"}
-VERSION_TAG = re.compile(r"(?i)(?:v\d+(?:\.\d+)*|r\d+(?:\.\d+)?|[sxm]\d)")
+IDENTITY_LIST = ROOT / "release" / "identity-list.json"
+FORK_EXTRA = ("tally",)
 
 
-def team_identity(tree: ast.AST) -> list[str]:
-    """Whole-string matches of the team's identity strings (AGENTS.md, December 9 rule).
+def team_identity(tree: ast.AST) -> tuple[list[str], list[str]]:
+    """Whole-string and token matches of the approved team identity list (AGENTS.md, December 9 rule).
 
-    Distinctive names fail in any string value or identifier. Agent names that are
-    ordinary English words fail as identifiers only: as string values they are
-    functional vocabulary (for example "free" in "BPA-free").
+    Uses release/identity-list.json, the list the X release gate uses, plus this fork's earlier persona
+    name. Returns (failures, accepted collisions); a collision counts only for the kinds the list declares.
     """
-    found = []
+    data = json.loads(IDENTITY_LIST.read_text())
+    entries = {e["value"].casefold(): e for e in data["entries"]}
+    for extra in FORK_EXTRA:
+        entries.setdefault(extra, {"value": extra, "category": "fork persona", "token": True})
+    patterns = [(p["name"], re.compile(p["regex"], re.I), p.get("token")) for p in data.get("patterns", [])]
+    collisions = {(c["value"].casefold(), kind) for c in data.get("collisions", []) for kind in c["kinds"]}
+    failures, accepted = [], []
+
+    def matches(value: str):
+        key = value.casefold()
+        found = [entries[key]["value"]] if key in entries else []
+        found += [name for name, rx, _ in patterns if rx.fullmatch(value)]
+        for entry in entries.values():
+            if entry.get("token") and entry["value"].casefold() != key and re.search(
+                    r"(?<![A-Za-z0-9])" + re.escape(entry["value"]) + r"(?![A-Za-z0-9])", value, re.I):
+                found.append(entry["value"])
+        for name, rx, token in patterns:
+            if token and re.search(r"(?<![A-Za-z0-9])(?:" + rx.pattern + r")(?![A-Za-z0-9])", value, re.I) and not rx.fullmatch(value):
+                found.append(name)
+        return found
+
     for node in ast.walk(tree):
+        items = []
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            value = node.value.strip().lower()
-            if value in TEAM_IDENTITY or VERSION_TAG.fullmatch(value):
-                found.append(f"string {value!r} (line {node.lineno})")
-        names = []
-        if isinstance(node, ast.Name):
-            names.append(node.id)
+            items.append(("string", node.value.strip()))
+        elif isinstance(node, ast.Name):
+            items.append(("identifier", node.id))
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            names.append(node.name)
+            items.append(("identifier", node.name))
         elif isinstance(node, ast.Attribute):
-            names.append(node.attr)
+            items.append(("identifier", node.attr))
         elif isinstance(node, ast.arg):
-            names.append(node.arg)
+            items.append(("identifier", node.arg))
         elif isinstance(node, ast.keyword) and node.arg:
-            names.append(node.arg)
-        for name in names:
-            if name.lower() in TEAM_IDENTITY | GENERIC_NAMES or VERSION_TAG.fullmatch(name):
-                found.append(f"identifier {name} (line {getattr(node, 'lineno', '?')})")
-    return sorted(set(found))
+            items.append(("identifier", node.arg))
+        for kind, value in items:
+            for hit in matches(value):
+                line = getattr(node, "lineno", "?")
+                text = f"{kind} {value[:40]!r} matches {hit!r} (line {line})"
+                (accepted if (hit.casefold(), kind) in collisions else failures).append(text)
+    return sorted(set(failures)), sorted(set(accepted))
 
 
 def identities(text: str) -> list[str]:
@@ -199,7 +217,7 @@ def main() -> None:
         "size_ok": len(payload) < LIMIT,
         "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
         "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
-        "explanatory_text": explanatory_text(payload.decode()), "team_identity": team_identity(tree),
+        "explanatory_text": explanatory_text(payload.decode()), "team_identity": team_identity(tree)[0], "identity_collisions_accepted": team_identity(tree)[1],
     }
     rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
             {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
