@@ -93,3 +93,35 @@ qualifying at 19:00 UTC.
   and worlds may behave differently. An earlier zero-step live failure (R17 M0) was never reproduced offline.
 - ORO's static-analysis rules are not published. The checks above follow what the fork rejections taught. They
   cannot prove acceptance.
+
+## Qualifying outcome (observed 12:07 UTC): final score 0.0
+
+Raw public responses are in [raw/](raw/): status, runs, problems with the 30 qualifying goal texts, and the 60
+episode feedback files.
+
+| Run | Validator score | Inference calls / failures | Episodes |
+|---|---:|---:|---|
+| `06b19439-f2e7…` | 0.0 | 963 / 0 | 30 completed, all `did_not_finish` |
+| `06b1943a-0a5f…` | 0.0 | 933 / 0 | 30 completed, all `did_not_finish` |
+
+- The agent ran. It made about 31 model calls and 18-32 world steps per episode, and asked the shopper questions.
+- Every one of the 60 episodes ended `agent_stopped` with `termination_code=no_final_order`. None put an item in the
+  trolley or checked out. None ended near its step limit: X0 stopped itself.
+- **Cause: the qualifying world is not the world our paid evaluation used.** The qualifying runtime is ORO-Bench
+  (`oro.world.contract.8`, runtime 4.0.0, catalogue epoch `w-2385fe7c5e6d`).
+  - **Catalogue size.** It searches a large real catalogue. Searches returned a median of 52 listings and up to 750
+    ("router": 750; "prescription glasses": 653), and 39% returned 100 or more.
+  - **Listing quality.** Listings are real, noisy product records: near-duplicate titles, facts such as
+    `power_lenses: 0.1-0.4` and `options: yellow / -400°`, and accessories filed under the product's own aisle (the
+    "Routers" aisle holds wall mounts, antennas and restart cables).
+  - **The shopper.** It reveals hidden needs ("I've ruled out everything but 100-499 mbps under maximum download
+    speed").
+  - **Our local world.** The R16 `LiveWorld`, used by every R19 paid run, builds about 7 clean synthetic listings per
+    goal (7 for t-0040) with labelled trap roles. It used real model output but not the real environment, so 22/30
+    there did not predict qualifying.
+- **Why X0 stops there.** X0 buys only what it can prove: membership, every attribute, and a cheapest-choice
+  certificate over the search's full scope. On hundreds of noisy listings, with aisles that mix accessories, those
+  proofs do not close within the step budget, so every episode ends in a stop.
+- **Contrast.** The VENUS fork (model judgement plus code backstops) was recorded as eligible at 0.70 in this
+  environment on the same day.
+
