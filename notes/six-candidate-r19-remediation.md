@@ -132,3 +132,22 @@ Cycle spend after these runs: $5.74 of $30.
 **Decision (user):** an in-depth analysis of over-restriction runs first
 (`notes/r19-overrestriction-analysis/`); every part it shows needs updating
 is updated; only then does the paid judgement restart.
+
+## 5. Over-restriction analysis and the decisions on it (December 9, 2026)
+
+The analysis is in [r19-overrestriction-analysis/](r19-overrestriction-analysis/README.md) (commit `017140ad5`):
+a differential against the VENUS fork and an exact-bytes census with 26 ablation variants. X0 refused 247
+would-score-1 finish proposals against 29 would-score-0; the blocks are stacked; the real safety rules are the
+membership proof, the attribute judgement against the model, the repeated-read refusal and the message reserves;
+a latent defect (a hard condition installed soft or dropped) is masked by unrelated gates.
+
+The user decided (plan decisions D8 and D9, about 01:30 UTC):
+
+- X0 takes class A and class B; the source-owned backstop rule is narrowed for X0 only (AGENTS.md updated).
+- X1 stops for this cycle.
+- X2 gets only the 0-row binding fix, then one paid 10-goal check.
+
+Gate updates that need no decision (standing "earlier detection" instruction): guard precision on real output
+joins the offline real-output gate, and the 129-episode adversarial actor corpus moves into `tests/` as a
+zero-wrong-order gate. The paid judgement restarts after these updates.
+

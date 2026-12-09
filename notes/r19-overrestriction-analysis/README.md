@@ -1,6 +1,6 @@
 # R19 over-restriction analysis: synthesis and the updates it calls for
 
-Written December 9, 2026 (01:30-02:00 UTC) by Wesley's builder session, after the user's instruction: "if the
+Written December 9, 2026 (about 01:10-01:25 UTC) by Wesley's builder session, after the user's instruction: "if the
 paid evaluation fails again, our agents have some excessively restricting defect; analyse it in depth", then
 "after the analysis, update every part that needs updating, and only then restart the paid judgement".
 
@@ -121,3 +121,16 @@ Then the paid judgement restarts: X0 on the fixed 10 goals against v26's 5/10 (a
 (about $0.01). A 30-goal run still needs the user's instruction (decision D3).
 
 Class B and class C change binding rules and are the user's decision.
+
+## 5. Decisions (user, December 9, 2026, about 01:30 UTC)
+
+- **D8, X0 scope: class A and class B.** The standing "source-owned backstops: none removed or loosened" is narrowed
+  for X0 only: the class B shape-level checks (value inside its own quote, clause-ledger refusal and latch,
+  overriding `requirements_complete:false`, prose around the JSON object, an unknown attribute blocking) may be
+  relaxed. Kept unchanged: zero wrong orders and zero wrong declines on every corpus, the membership proof, the
+  engine's attribute judgement against the model, the repeated-read refusal, the message reserves, and the
+  budget, objective, quantity, procedure, argument and terminal-role backstops of R18 section 1. Class C is not
+  adopted.
+- **D9, X1 and X2.** X1 stops for this cycle (no further package or paid run). X2 gets only the fix for its
+  0-row binding defect, then one paid check on the fixed 10 goals; it stops if it does not reach X0's level.
+
