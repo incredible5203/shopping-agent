@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v33",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v5"
+    "X2": "mixed_adaptive.joint_frontier.v6"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -160,6 +160,16 @@
       },
       "reason": "X2 v4 (2b35c5f01, 8c4d7272) was paid-evaluated (run9-x2v4-30: 16/30 with one wrong order; run10 mixed 4/10); package 5 (decision D11) closes the dropped-requirement class and fixes the cart line-count witness, so X2 advances.",
       "evaluated_commit": "2b35c5f010a64aedeba88d5668634e93129f7780"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v5"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v6"
+      },
+      "reason": "X2 v5 (4c8adc33e, 5f7fcf70) was committed and independently reviewed (x2-package5-review.md); v6 adds the review's tested guard so an unrelated binding is never asked about, and X2 resumes under D25, so X2 advances.",
+      "checkpoint": "4c8adc33e"
     }
   ]
 }

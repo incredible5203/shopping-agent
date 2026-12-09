@@ -32,7 +32,7 @@ at any x2.shape, x2.judge or x2.reply site shows that it was accepted.
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v5'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v6'
 
 import heapq
 import json
@@ -4172,6 +4172,8 @@ class Planner:
                 value = loop.frontier.bound_value(offer, must)
                 if value is NOTHING or isinstance(value, (dict, list)) or value == 'conflict':
                     continue
+                if loop.frontier.unrelated(offer, must, value):
+                    continue   # a field that neither the requirement nor its value names: an answer proves nothing
                 if opened['member'].grade == Grade.FAIL:
                     continue
                 field = loop.bound_field(offer, must)

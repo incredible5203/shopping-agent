@@ -263,6 +263,29 @@ def verify_structured(freeze, path):
     return True
 
 
+RULES_DOCUMENT = "AGENTS.md"
+
+
+def verify_rules_document(freeze, path):
+    """AGENTS.md is the rule document. Its owner (Kevin, another operator) edits it anywhere; the implementer only
+    adds. Every line an implementer commit removes must have been added earlier by an implementer commit, so the
+    implementer never rewrites another operator's rule text. Added on December 9, 2026, after Kevin restructured
+    the rules mid-file (the earlier append-only test assumed nobody else edits the file)."""
+    commits = git("log", "--reverse", "--format=%H %an", freeze + "..HEAD", "--", path).decode().split("\n")
+    own_added, report = [], []
+    for line in filter(None, commits):
+        commit, author = line.split(" ", 1)
+        diff = git("show", "--format=", "--unified=0", commit, "--", path).decode(errors="replace").split("\n")
+        added = [d[1:] for d in diff if d.startswith("+") and not d.startswith("+++")]
+        removed = [d[1:] for d in diff if d.startswith("-") and not d.startswith("---")]
+        if author in IMPLEMENTER_AUTHORS:
+            foreign = [text for text in removed if text.strip() and text not in own_added]
+            assert not foreign, ("Implementer rewrote rule text", commit, foreign[:3])
+            own_added.extend(added)
+        report.append({"commit": commit[:12], "author": author, "added": len(added), "removed": len(removed)})
+    return {"path": path, "rules_document": True, "commits": report}
+
+
 def other_operator(freeze, path):
     authors = set(git("log", "--format=%an", freeze + "..HEAD", "--", path).decode().split("\n")) - {""}
     assert authors and not authors & IMPLEMENTER_AUTHORS, "Protected original changed: " + path
@@ -409,6 +432,8 @@ def main():
             changed.append(path)
         elif state is not None and path in APPEND_ONLY and verify_append_only(freeze, path):
             appended.append(path)
+        elif state is not None and path == RULES_DOCUMENT:
+            appended.append(verify_rules_document(freeze, path))
         elif state is not None and path in (LEDGER, REAL_BASELINE) and verify_structured(freeze, path):
             structured.append(path)
         elif state is not None and path in TOOLING:

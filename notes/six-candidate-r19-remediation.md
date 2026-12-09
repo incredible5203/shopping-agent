@@ -855,3 +855,21 @@ candidate. The AGENTS.md wording is relayed to Kevin in
   - No X0 function is ported.
   - Distinctness gates: the duplicate check against X0's latest bytes in both directions, Jaccard at most 0.02, a
     logic-diversity report, and separate builders.
+
+## 34. Decision D25: X2 resumes with the distinctness design (user, about 18:20 UTC)
+
+The user approved X2's resumption on `hot5` (X2-a reverses D15), with X2-b and X2-c in the distinctness form of
+[r20-x2-rebuild-plan.md](r20-x2-rebuild-plan.md) section 6:
+- X2 shares only the scoring policy with X0;
+- it decides by its own decision-theoretic frontier;
+- no code is shared, and separate builders build the two lines.
+
+**X2 v6 integrated as the starting point.** It is v5 plus the package-5 review's tested guard: an unrelated
+binding is never asked about.
+- Two post-freeze rows cover the identity pins.
+- The X2 suites pass (209 tests).
+
+**Checkpoint tooling.** The checkpoint assumed AGENTS.md is append-only, but Kevin, the rule owner, now restructures
+it mid-file. AGENTS.md is therefore checked as the rule document: the implementer may only add, and every line an
+implementer commit removes must have been added earlier by an implementer commit. This was checked on all ten
+post-freeze commits, and the checkpoint passes.
