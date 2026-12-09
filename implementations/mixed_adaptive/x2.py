@@ -32,7 +32,7 @@ at any x2.shape, x2.judge or x2.reply site shows that it was accepted.
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v3'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v4'
 
 import heapq
 import json
@@ -2562,7 +2562,7 @@ class BriefShaper:
             value is True or value == 1 and 'stock' in label
         if 'charter:stock' in owners and stocky:
             return True
-        if value is True or self._stock_worded(value):
+        if self._stock_worded(value):
             # the words lie wholly inside a sentence the Charter read as the stock clause, and the value is
             # stock wording: the Charter's own stock rule already decides it (its cue tokens may lie outside)
             sentences = {number for kind, _, number in self.charter.facts if kind == 'stock'}

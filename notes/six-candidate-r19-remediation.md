@@ -516,3 +516,23 @@ Record: [x2/x2-package3.md](six-candidate-r19-remediation/x2/x2-package3.md). X2
   - membership grounded on the shorter literal;
   - a must bound to the category by value;
   - merging two items that name one thing.
+
+## 22. Independent review of X2 v3, and X2 v4 (December 9, 2026, about 10:30 UTC)
+
+- **v3 precheck** (`e4d439863`, 10:06-10:23 UTC) was clean: 29,220 tests with 0 failures, no lost completion, and a
+  clean structure check.
+- **Review** ([x2/x2-package3-review.md](six-candidate-r19-remediation/x2/x2-package3-review.md)): v3 may go to the
+  paid judgement. With an honest model, no v3 change gives a wrong order or a wrong decline. F4, F6 and F7 are sound,
+  and the safety fixes F8, F9 and F11 hold. Two routes open only on model output that breaks the BRIEF prompt; v2
+  stops safely on that same output:
+  - **F3:** any `value: true` must inside the stock sentence was folded away, whatever it named. Closed in v4 by the
+    reviewer's tested one-line narrowing: only stock wording folds.
+  - **F5:** a cue-free requirement the model labels `firm: false` is dropped. Only the open-domain check guards it,
+    and it is blind when every live listing shares one value. No real model labelled a constraint soft in runs 4 or
+    6. This stays an open risk; reverting F5 would lose t-0040 and t-e0ee.
+- **X2 v4** `mixed_adaptive.joint_frontier.v4`: v3 plus that one line.
+  - `tests/test_x2_package4.py` adds the identity pin, a boolean must that is never folded away, and its stock-wording
+    twin.
+  - Two post-freeze rows cover the identity lines.
+  - X2 suites 178, variants and adversarial 89, mixed and actor 166, and the gate 317 all pass. The checkpoint
+    passes.
