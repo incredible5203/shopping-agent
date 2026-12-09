@@ -464,3 +464,17 @@ Record: [submissions/x0-v33-hot3-2026-12-09/README.md](submissions/x0-v33-hot3-2
   - The full precheck on `50aeef122` is clean: 29,173 tests, 0 failures, no lost completion, structure clean.
 - **Status:** prepared, not submitted. The record gives the staging commands. The submission, its timing and the
   agent name are the user's decision.
+
+## 20. Decision D11: X2 resumes (user, December 9, 2026, about 08:20 UTC)
+
+The user asked whether X2 was ready for submission (it is not: v2 scored 9/30 in run 6 and stopped under D9), then
+instructed: "start the X2 improvement". D11 replaces D9 for X2:
+
+- X2 (hot5) gets an improvement package on the same pattern that worked for X0. The 21 run-6 failures are
+  diagnosed offline from the real recordings, then fixed within X2's own mechanism.
+- The standing instructions apply unchanged. D8's narrowing is X0-only; any fix that would loosen a source-owned
+  backstop for X2 needs the user's decision first.
+- The gates are zero wrong orders and declines on every corpus, X2's distinct structure (similarity to X0, X1 and the
+  forks), and submission hygiene (no task identifier, no quoted goal sentence).
+- An independent review comes before the paid run. The paid judgement then runs once (D10): 30 goals plus the mixed
+  world set. The plan's acceptance stays 0.65 on 30 goals and 0.55 on the mixed set.
