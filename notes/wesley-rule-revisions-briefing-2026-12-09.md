@@ -5,6 +5,21 @@ Kevin's session, for the user, who asked that it be shared with you. It covers
 the rules and the known facts only. It does not decide the open items in the
 last section.
 
+**Update, later on December 9.** The user removed every wallet and hotkey
+assignment from the rules. Point 6 of section 1 and point 3 of section 3 no
+longer bind as hotkey rules.
+- Each submission's wallet and hotkey are now chosen after a check and a
+  recommendation, made before the upload
+  ([rules](../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026)).
+- The check starts with the proposed coldkey:
+  - its hotkey inventory;
+  - each hotkey's line, source, agent name, structure, prompts and model
+    configuration;
+  - duplicate measurements against the versions on its other hotkeys.
+- ORO's documented facts are unchanged:
+  - a hotkey's own earlier versions are never compared;
+  - the same agent from several hotkeys is flagged.
+
 ## 1. What changed in AGENTS.md
 
 | Commit | Change |

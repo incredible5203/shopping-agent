@@ -883,7 +883,7 @@ three are preserved, not accepted:
 - the second, at `f0141365`: artifacts `cf1bee0a`, with S0 v23 and M1 v20;
 - the third, at `bbd7a3bd`: artifacts `b77471f0`, with M1 v21.
 
-Every engine whose bytes changed after a checkpoint advanced its identity. M0 v21 is also the hot2 submitted payload.
+Every engine whose bytes changed after a checkpoint advanced its identity. M0 v21 is also a submitted payload ([record](notes/submissions/r17-m0-hot2-2026-12-07/)).
 The controls are the reviewed `e8bb2e5b` artifacts, built from sources
 `4519e72f`. Retain everything the R16 section
 requires, unchanged: model-policy and native-method ASTs, OpenRouter-only
@@ -939,8 +939,8 @@ plan or builds; only the user can change them. Details:
   engine change, early paired runs per family, isolated parallel work and
   detached long runs, and similarity managed for every pair of active
   candidates, within-family pairs included. Since December 8, 2026 these are
-  the active X-family candidates and the fork; see "X-family focus, child
-  agents and hotkeys".
+  the active X-family candidates and the fork; see "X-family focus and child
+  agents".
 
 ## Public-winner fork submissions (user, December 8, 2026)
 
@@ -975,7 +975,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkeys and number of forks | **Up to three fork agents**, one fork per hotkey, fixed once assigned. **Fork hotkeys: `hot0`, `hot1` and `hot2` on wallet `ridge`, and `hot1` on wallet `emerald`** (added by the user on December 9, 2026). A hotkey named without a wallet is on `ridge`. `hot0` is a new hotkey that the user creates and registers. Ridge `hot1` and `hot2` are already registered with OpenRouter connected, and their earlier versions (S0 v19; M0 v19/v21) stay as history. Emerald `hot1` carries the VENUS fork (`cruz`, accepted December 9, 2026), so that fork is fixed there; the rejected R3 attempt `param` (December 8) created no version. No other hotkey carries a fork. |
+| Number of forks | **Up to three fork agents.** No wallet or hotkey is assigned by rule: each submission's wallet and hotkey are chosen after the checks of "Submission wallet and hotkey: check, then recommend". |
 
 ### Rules
 
@@ -1102,34 +1102,35 @@ order, before any other check counts:
       provenance, the selection analysis, the strength and weakness decisions,
       changes, measurements and test results.
     - Never copy fork code or prompts into the six candidates.
-    - Only ridge `hot0`, `hot1` and `hot2` and emerald `hot1` carry forks,
-      one fork per hotkey.
+    - The wallet and hotkey of each fork submission are chosen after the
+      checks of "Submission wallet and hotkey: check, then recommend".
     - **The forks must differ from each other.** Prefer different public
       sources. A fork's own code is unpublished until its release, so
       binding check 2 of rule 3 applies between forks. Code the team adds to
       one fork is never copied into another fork or into an X agent;
       re-implement it instead. Record the forks' structural metrics as
-      well. ORO compares the fork hotkeys as separate
-      miners, so the official "meaningfully different logic" condition
+      well. ORO compares every hotkey as a separate
+      miner, so the official "meaningfully different logic" condition
       applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in
    order:
-   1. For `hot0`, the user first creates and registers it on subnet 15 and
-      connects OpenRouter (`oro inference connect`, `set-default`). For
-      every fork hotkey, check that OpenRouter is still connected and set as
-      the default provider (`oro inference status`). The CLI refuses to submit
-      without a connected provider. Ridge `hot1` and `hot2` and emerald
-      `hot1` are already registered.
-   2. Check that the hotkey can submit: its cooldown has ended and the
+   1. The author proposes a wallet and hotkey. The submitting session runs
+      the checks of "Submission wallet and hotkey: check, then recommend" and
+      records its recommendation. The author decides.
+   2. A new hotkey is first created and registered on subnet 15 by the user,
+      with OpenRouter connected (`oro inference connect`, `set-default`). For
+      every hotkey, check that OpenRouter is still connected and set as the
+      default provider (`oro inference status`). The CLI refuses to submit
+      without a connected provider.
+   3. Check that the hotkey can submit: its cooldown has ended and the
       authenticated agent listing reports `can_submit`.
-   3. The exact bytes are staged with asserting hash, size and identity checks.
-   4. The fork is submitted on its own hotkey (ridge `hot0`, `hot1` or `hot2`,
-      or emerald `hot1`), under its own agent name.
-   5. The receipt is recorded in a new ledger under `notes/submissions/`.
+   4. The exact bytes are staged with asserting hash, size and identity checks.
+   5. The fork is submitted on the chosen hotkey, under its own agent name.
+   6. The receipt is recorded in a new ledger under `notes/submissions/`.
 
    Never store keys or wallet secrets.
 
-## X-family focus, child agents and hotkeys (user, December 8, 2026)
+## X-family focus and child agents (user, December 8, 2026)
 
 The user chose to concentrate the team's own development on the X family.
 
@@ -1173,32 +1174,15 @@ runs, X0 was the only engine that completed tasks.
 
    More children may be added when a later strength meets the same
    conflicts.
-5. **Hotkeys (wallet `ridge` unless named).**
-
-   Final map, corrected by the user on December 8, 2026 and extended on
-   December 9, 2026:
-
-   | Hotkey | Agent |
-   |---|---|
-   | `hot0`, `hot1`, `hot2` | Fork agents, up to three (see the fork track). `hot0` is new |
-   | emerald `hot1` | Fork hotkey added on December 9, 2026; it carries the VENUS fork (`cruz`), one of the three forks |
-   | `hot3` | X0 |
-   | `hot4` | X1 |
-   | `hot5` | X2 |
-   | `hot6`, `hot7`, ... | Each later X agent gets a newly added hotkey |
-
-   `hot3` is registered; it holds X0 v19 ("mind") as history, so X0 stays on
-   its own hotkey and is not compared with that version as another miner's
-   work. `hot4` and above are not registered yet; the user registers each one
-   when its X agent is ready. No X agent is ready to submit as of December 8,
-   2026. An intermediate map that moved X0 to another hotkey, and its lineage
-   measurement (`notes/x0-lineage-similarity-2026-12-08.json`), are superseded.
+5. **Hotkeys.** Withdrawn on December 9, 2026: the rules assign no wallet or
+   hotkey to an X agent. See "Submission wallet and hotkey: check, then
+   recommend".
 6. **Similarity scope.** The early-detection pre-check and the similarity gate
    cover all pairs among the active X-family candidates: X0-X1, X0-X2 and
    X1-X2 in R19, and more as children are added. They also cover each active
-   candidate against every fork. Check versions already submitted on other
-   hotkeys before any submission, because ORO compares submissions across
-   hotkeys. The frozen S and M files leave the pair set. This replaces
+   candidate against every fork. Before any submission, the checks of
+   "Submission wallet and hotkey: check, then recommend" also compare the
+   candidate with every version on the other hotkeys of the chosen coldkey. The frozen S and M files leave the pair set. This replaces
    "all 15 pairs" in the standing instruction, as the user decided.
 
 ## Standing build instructions narrowed for X0 (user, December 9, 2026)
@@ -1291,9 +1275,9 @@ any later agent. Only the user can change them. Wesley relayed them in
     values and identifiers, as whole strings, and fails on any match.
 - Code already submitted with such text cannot be withdrawn. Later versions
   must not carry it. Two such versions become public on 2026-12-14:
-  - fork R4.6 `cruz` v1 (emerald/hot1) has a design header and docstrings;
-  - X0 v33 `find_goods` (ridge/hot3) has a module header, 182 docstrings and
-    407 comments.
+  - fork R4.6 `cruz` v1 has a design header and docstrings;
+  - X0 v33 `find_goods` has a module header, 182 docstrings and 407
+    comments.
 - State on December 9, 2026: the fork gate applies the check. The X-family
   build gates do not yet. The X files still carry docstrings and comments:
   - X0 `miners/03_mixed_adaptive/agent.py`: 182 docstrings, 407 comments;
@@ -1303,3 +1287,91 @@ any later agent. Only the user can change them. Wesley relayed them in
 
   The next X-family build adds the check to its gate before any further
   submission.
+
+## Submission wallet and hotkey: check, then recommend (user, December 9, 2026)
+
+The rules assign no wallet or hotkey to any agent. The hotkey maps of
+December 8 and 9, 2026 are withdrawn: forks on `hot0`-`hot2` and emerald
+`hot1`, X agents from `hot3`. They remain in the dated workflow entries as
+history. Whoever decides a submission also decides its wallet and hotkey:
+the user, or the fork's author on the fork track.
+
+Once a wallet and hotkey are proposed, the submitting session runs the checks
+below and gives a recommendation before the upload. The recommendation is
+advice; the decision stays with whoever decides the submission. A **line** is
+one agent and its successive versions: an X agent, an X child, or one fork.
+
+**Basis.**
+- ORO's [code requirements](https://oroagents.com/docs/miners/code-requirements):
+  - every hotkey is a separate miner, including hotkeys on the same coldkey;
+  - submitting the same agent from multiple hotkeys is flagged;
+  - a hotkey's own earlier versions are never compared;
+  - a discarded agent counts for nothing;
+  - unpublished code shared by several miners is still unpublished.
+- ORO publishes no threshold. It returns no violation detail on an
+  anti-cheating rejection.
+- The user's understanding (December 9, 2026): ORO applies an especially
+  strict duplicate check within one coldkey, to stop one owner from running
+  several miners of the same line. The checks therefore start with the
+  proposed coldkey.
+
+**Checks, in order.** Run them on the exact bytes to be uploaded, the release
+artifact.
+1. **Coldkey inventory.** List every hotkey of the proposed wallet's coldkey,
+   from the local wallet names and public addresses and the authenticated
+   agent listing. For each hotkey record:
+   - its submitted versions: agent name, version, line and source, state,
+     `code_available_at`, and the SHA-256 where the team holds the bytes;
+   - its rejected attempts, which created no version and count for nothing;
+   - registration, cooldown, `can_submit` and the inference provider state.
+
+   Never read or record keys or wallet secrets.
+2. **Submission form per hotkey.** Compare the candidate with what each other
+   hotkey of the same coldkey carries:
+   - line and source: the same fork source, or the same X agent, its parent
+     or its child;
+   - agent name;
+   - reachable code structure, prompts and model configuration.
+3. **Duplicate measurements within the coldkey.** Measure the candidate
+   against every version on the other hotkeys of the same coldkey, beyond
+   what both inherit from public code, on reachable code where the tool
+   supports it, and record the values:
+   - structural Jaccard, and containment in both directions;
+   - identical normalised functions;
+   - prompt word-shingle Jaccard and shared long prompt paragraphs.
+4. **The proposed hotkey's own history.** Record which line its earlier
+   versions belong to. A new version of the same line on the same hotkey is
+   never compared with them.
+5. **Outside the coldkey.** The checks that already bind still apply. ORO
+   compares every miner, so they do not depend on the wallet:
+   - the fork track's binding originality checks;
+   - the X-family similarity scope;
+   - comparison with the team's other coldkeys and with public agents.
+
+**Recommendation.** Record one of these, with the evidence each judgement
+rests on. ORO's thresholds are unknown, so no measurement guarantees
+acceptance.
+- **Recommended.** The line is not active on another hotkey of the coldkey.
+  The candidate shares no identical normalised function and no long prompt
+  paragraph with another hotkey's version, beyond public code.
+- **Recommended with cautions.** List the cautions, for example high
+  structural values without identical functions.
+- **Not recommended.** The same line or a near copy is on another hotkey of
+  the coldkey, or functions or prompt paragraphs are shared. Name the remedy:
+  - submit the candidate as the next version on the hotkey that already
+    carries its line; or
+  - change the code until it is genuinely different.
+
+**Boundary.** A wallet, coldkey or hotkey is never recommended as a way
+around a duplicate check. A candidate that is too close to an agent on another
+hotkey is fixed in code, or submitted on that agent's own hotkey. Moving it to
+another coldkey does not make it original, because ORO compares every miner.
+
+**Records.** The submission ledger under `notes/submissions/` records:
+- the proposed and the final wallet and hotkey;
+- the coldkey inventory and the measurements;
+- the recommendation, and whether it was followed.
+
+The existing submission steps still apply: registration, the provider
+connected and set as default, cooldown and `can_submit`, and staging with
+asserted hash, size and identity.

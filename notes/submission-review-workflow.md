@@ -72,17 +72,14 @@ requirements or weakening safety in another task.
 
 ## Submission and evidence boundaries
 
-The current operator wallet is `ridge`. Since December 8, 2026 the
-hotkeys are (final map, corrected the same day): `hot0` (new), `hot1` and
-`hot2` for up to three public-winner forks; `hot3` for X0, `hot4` for X1,
-`hot5` for X2, and a newly added hotkey (`hot6` onward) for each later X
-agent. `hot0` and `hot4` and above are not registered yet
-([map](#december-8-2026-x-family-focus-child-agents-and-hotkeys)). Until then
-the hotkeys were single/hot1, multi/hot2 and mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
-as historical instructions rather than rewritten. Since December 9, 2026 wallet `emerald`
-hotkey `hot1` is also a fork hotkey: it carries the VENUS fork (`cruz`), one
-of the three forks
-([entry](#december-9-2026-emerald-hot1-joins-the-fork-hotkeys)).
+Since December 9, 2026 the rules assign no wallet or hotkey to any agent.
+Each submission's wallet and hotkey are chosen after the checks and the
+recommendation in
+[AGENTS.md](../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026)
+([entry](#december-9-2026-wallet-and-hotkey-chosen-per-submission)). The
+earlier hotkey maps stay in the dated entries below as history. Older
+`emerald` examples in the historical CLI guide are preserved as historical
+instructions rather than rewritten.
 
 The operator submitted the three primary v19 files before Anthony's final
 validation finished because the competition-entry window was closing. Preserve
@@ -394,7 +391,7 @@ independently of the six-agent cycle. The rules are in
 
 The user chose to concentrate the team's own development on the X family. The
 rules are in
-[AGENTS.md](../AGENTS.md#x-family-focus-child-agents-and-hotkeys-user-december-8-2026).
+[AGENTS.md](../AGENTS.md#x-family-focus-and-child-agents-user-december-8-2026).
 
 - **S and M are frozen.** S0, S1, M0 and M1 get no development, builds, reviews
   or gates. Their strengths may move into X agents, re-implemented natively.
@@ -455,3 +452,31 @@ carries the VENUS fork (`cruz`, accepted on December 9, 2026), which is fixed
 there. The number of forks stays at most three, one per hotkey, over ridge
 `hot0`, `hot1`, `hot2` and emerald `hot1`
 ([rules](../AGENTS.md#public-winner-fork-submissions-user-december-8-2026)).
+
+Withdrawn later the same day, with every other hotkey assignment; see the next
+entry.
+
+## December 9, 2026: wallet and hotkey chosen per submission
+
+The user removed every wallet and hotkey assignment from the rules. The rules
+are in
+[AGENTS.md](../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026).
+- **Who decides.** Whoever decides a submission also decides its wallet and
+  hotkey: the user, or the fork's author on the fork track.
+- **Check, then recommend.** The submitting session checks before the upload
+  and recommends; the recommendation is advice.
+  - Coldkey inventory.
+  - Submission form per hotkey of the same coldkey: line, source, agent name,
+    structure, prompts, model configuration.
+  - Duplicate measurements against the other hotkeys' versions.
+  - The proposed hotkey's own history.
+  - The checks outside the coldkey that already bind.
+- **Why the coldkey comes first.** The user's understanding is that ORO
+  checks duplicates especially strictly within one coldkey, to stop one owner
+  from running several miners of the same line. ORO's documentation treats
+  every hotkey as a separate miner, even on one coldkey, and flags the same
+  agent submitted from several hotkeys.
+- **Boundary.** A wallet or coldkey is never recommended as a way around a
+  duplicate check.
+- The fork track keeps its limit of three forks. The earlier maps (forks on
+  `hot0`-`hot2` and emerald `hot1`, X agents from `hot3`) are withdrawn.
