@@ -1277,8 +1277,9 @@ any later agent. Only the user can change them. Wesley relayed them in
   - A label the code never uses is removed. A value the code uses is replaced
     by the plain value or a neutral name, changed in that place only; this is
     not a bulk rename.
-  - Log, error and diagnostic text that the agent emits follows the same
-    rule. Prompt text follows the prompt rule above.
+  - The rule covers every string in the artifact: prompt text and the log,
+    error and diagnostic text the agent emits included. Prompt text also
+    follows the prompt rule above.
   - Identity lives outside the artifact: in `miners/registry.json`, the
     submission ledger and the README, bound by SHA-256. A source may keep its
     identity constants when the build strips them. Then every check that
