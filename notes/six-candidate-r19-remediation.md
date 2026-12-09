@@ -691,3 +691,16 @@ world, not the cause.
   - Analysis briefs no longer ask how many episodes a change unblocks.
   - The replica build was told to add store variants that break each observed regularity, and to record which
     regularities are contract and which are only observed.
+
+## 28. Decisions D13-D15 (user, about 13:20 UTC)
+
+- **D13:** at the budget boundary, X0 buys the best code-verified candidate. Requirement violations stay
+  forbidden; "not the best option" is measured, not forbidden. For X0 the zero-wrong-order gate narrows to zero
+  requirement-violating orders and zero wrong declines.
+- **D14:** attribute evidence is decided by meaning (held-property lists against variant lists, unverifiable
+  clauses, merged key spellings).
+- **D15:** X2 stops for this cycle.
+
+The X0 plan in root-cause form is [r20-x0-update-plan.md](r20-x0-update-plan.md). D13 narrows the standing
+"zero wrong orders" strength for X0, so it is relayed to Kevin for AGENTS.md in
+[guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
