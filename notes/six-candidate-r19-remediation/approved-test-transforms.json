@@ -48,20 +48,18 @@
       "reason": "Plan decision D1 (confirmed by the user): when Haiku's cited repair fails, the repair goes to Luna; plan 4.1 X0 P1: the cited repair goes to Luna inside the convergent guard_feedback loop and interpretation and repair move off Sonnet as first choice. The old assertions pin R18's Sonnet-first cross-model fallback for short contracts and the [Haiku, Sonnet, Luna] repair order. The draft requires Luna as the cross-model fallback at every contract length and Luna before any Sonnet in the repair candidates. Every other assertion of the test is unchanged: Luna once the specialist limit or the episode's spend share closes Sonnet, no call at all when nothing is affordable, and Sonnet's 2500-token output cap.",
       "kind": "contract_ruling",
       "adjudication_id": "R19-T06"
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
+      "old": "    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v21'",
+      "new": "    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v22'",
+      "reason": "Routine current MIXED alternate identity selector: plan section 7 sets X1 to v22. The architecture exclusions (no LivePlan, StrategyEngine, DecisionEvidence, strategy_engine or mining_runtime import) and the strict size bound are unchanged.",
+      "kind": "identity",
+      "adjudication_id": "R19-T01"
     }
   ],
   "pending_drafts": [
-    {
-      "id": "R19-T01",
-      "ruling": "a",
-      "package": "X1 identity v22 (any X1 package; plan section 7)",
-      "condition": "when X1's bytes first change in R19",
-      "path": "tests/test_mixed_alternate_contracts.py",
-      "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
-      "nodes": [
-        "tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports"
-      ]
-    },
     {
       "id": "R19-T07",
       "ruling": "a",

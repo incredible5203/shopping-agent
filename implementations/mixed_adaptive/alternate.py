@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v21'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v22'
 
 import copy
 import itertools
@@ -747,6 +747,43 @@ def inference_json_envelope(body):
     return body
 
 
+# What a reply may carry besides its own proposal: the per-step input snapshot it was shown and the repair envelope
+# it was asked with. Neither is ever a proposal field, so an echo of them is dropped, never read as meaning.
+STEP_INPUT_ECHO=frozenset('request tools sources listings actual_cart pending transaction_debts money_bounds store_profile current_approval steps_left questions_used reserve order_effect diagnostics repair instruction previous expected'.split())
+PLACEHOLDER_KINDS=frozenset('item items product products thing things goods something anything generic'.split())
+# Completeness from clause ownership: a request clause carrying one of these binding cues must be owned by a goal
+# row (a condition, the budget, a duty, the objective, a choice, relation or fallback), or hold a condition's own
+# value; narrative and joining fragments carry none and are owned as they are. The item quote never owns a cue.
+BINDING_CUE=re.compile(r"\b(?:has to|have to|must|needs? to|got to|should be|nothing else)\b|\bwith\b[^,;]*\bas the\b|\bthat has\b|\bwhere the [\w' ]{1,30}? (?:is|are)\b|\bcross (?:off|out)\b|\brule out\b|\banything (?:but|except)\b|\bthat counts\b|\bthat's the [\w ]{1,20}\bI (?:want|need)\b|\bit's the\b[^,;]*\bI (?:want|need)\b|\bnothing (?:fancy|casual)\b|\bnot an? (?!cent\b)\w+",re.I)
+WANT_CLAUSE=re.compile(r"\bI(?:'d| would)? (?:want|need|like)\b|\bI'm (?:after|wanting|looking for)\b|\bI'll take\b",re.I)
+# The on-shelf precondition is owned natively: no purchase without current stock for the exact quantity.
+SHELF_CLAUSE=re.compile(r"\bon the shelf\b|\bin stock\b|\bout of stock\b|\bback ?order\b|\bsold out\b",re.I)
+PROCEDURE_CUE=re.compile(r"\b(?:ask|asks|tell|message|messages|messaging|notify|contact|check with|confirm|approv\w*|permission|consent|go-ahead|let me know|before|after|first|send|reply)\b",re.I)
+EXCLUSION_QUOTE=re.compile(r"^\W*(?:cross (?:off|out)|rule out|exclude|leave out|strike)\b[^.!?]*\b(?:anything|everything|any|all)\b",re.I)
+
+
+def cited_remainder(document, route):
+    """A copy of ``document`` without the node a cited repair may change (the comparison basis of its diff check).
+
+    The budget is one proposition over four goal keys, so a citation of any of them frees all four."""
+    document=copy.deepcopy(document)
+    holder=document
+    for step in route[:-1]:
+        holder=holder.get(step) if isinstance(holder,dict) else None
+    if isinstance(holder,dict):
+        for key in ('budget','currency','budget_quote','budget_source') if route in (['budget'],['currency']) else ('tests','logic') if route==['tests'] else route[-1:]:holder.pop(key,None)
+    return document
+
+
+def laid_over(base, patch, route):
+    """A repair patch laid over the previous value key by key, descending only along the cited route."""
+    if not isinstance(base,dict) or not isinstance(patch,dict):return copy.deepcopy(patch)
+    merged=copy.deepcopy(base)
+    for key,value in patch.items():
+        merged[key]=laid_over(base[key],value,route[1:]) if route and key==route[0] and key in base else copy.deepcopy(value)
+    return merged
+
+
 class TransactionWorkflow:
     """A transaction reducer over source documents, rather than a planner engine."""
     def __init__(self, policy):
@@ -810,13 +847,57 @@ class TransactionWorkflow:
     def own(self, source):
         return self.documents.get(str(source),{}).get('role') == 'shopper'
 
+    def reply_shape(self, proposal, repair=None):
+        """One reply read as its own proposal; shape only, never meaning.
+
+        The step input and the repair envelope a reply echoes are dropped (a snapshot ``profile`` or
+        ``financial_unknown`` keeps the snapshot's dict shape and is never a proposal list), and an omitted
+        optional question or lines list is absent. A reply to a cited repair is a patch: the cited value alone,
+        or partial goals, is laid over the previous proposal along the cited path, fields it leaves out keep
+        their previous value, and the diff check and every validation then judge the whole.
+        """
+        if not isinstance(proposal,dict):return proposal
+        shaped={key:copy.deepcopy(value) for key,value in proposal.items() if key not in STEP_INPUT_ECHO and not (key in {'profile','financial_unknown'} and isinstance(value,dict))}
+        if 'next' not in shaped and isinstance(shaped.get('tool'),str) and isinstance(shaped.get('args'),dict):
+            # The action's own fields written at the top level are that action, not a second proposal.
+            shaped['next']={key:shaped.pop(key) for key in ('tool','args','purpose','lines','question','optional','duty') if key in shaped}
+        if self.goals is None and isinstance(shaped.get('updates'),list):
+            # An update of the initial request that changes nothing is an omitted update.
+            shaped['updates']=[row for row in shaped['updates'] if not (isinstance(row,dict) and str(row.get('source',''))=='query' and row.get('changes')==[])]
+        menu=shaped.get('next_candidates') if isinstance(shaped.get('next_candidates'),list) else []
+        for action in [shaped.get('next'),*menu]:
+            for name in ('question','lines'):
+                if isinstance(action,dict) and name in action and action[name] is None:action.pop(name)
+        previous=repair.get('proposal') if isinstance(repair,dict) else None
+        route=list(repair.get('path') or []) if isinstance(repair,dict) else []
+        if not isinstance(previous,dict) or len(route)<2:return shaped
+        if route[0]=='goals' and 'goals' not in shaped and route[-1] in shaped and not {'interfaces','next','updates'}&set(shaped):
+            patch=shaped.setdefault('goals',{})
+            for step in route[1:-1]:patch=patch.setdefault(step,{})
+            patch[route[-1]]=shaped.pop(route[-1])
+        if route[0]=='goals' and isinstance(shaped.get('goals'),dict) and isinstance(previous.get('goals'),dict):
+            shaped['goals']=laid_over(previous['goals'],shaped['goals'],route[1:])
+        for key in ('goals','interfaces','next','next_candidates','updates'):
+            if key not in shaped and key in previous and key!=route[0]:shaped[key]=copy.deepcopy(previous[key])
+        return shaped
+
     def install(self, proposal):
         proposal = copy.deepcopy(proposal)
         # Null may mean an absent optional envelope, never a missing goal/duty.
         if isinstance(proposal, dict):
             for name in ('updates','profile','members','dispositions'):
                 if proposal.get(name, False) is None:proposal[name] = []
-            if 'goals' in proposal:proposal['goals']=self.normalise_goal_shape(proposal['goals'])
+            if 'goals' in proposal and self.goals is not None:
+                # Established goals change only through sourced updates. A step reply that re-emits them is an
+                # echo when it matches, and otherwise is not applied: the installed goals keep governing every
+                # check, and the rest of the reply is judged against them.
+                try:echoed=self.normalise_goal_shape(proposal['goals'])
+                except ContractError:echoed=None
+                if echoed is not None and (same_goal_value(echoed,self.goals) or same_goal_value(echoed,getattr(self,'claimed_goals',None))):proposal['goals']=echoed
+                else:
+                    proposal.pop('goals');note='goals not applied: established goals change only through sourced updates'
+                    if note not in self.diagnostics[-1:]:self.diagnostics.append(note)
+            elif 'goals' in proposal:proposal['goals']=self.normalise_goal_shape(proposal['goals'])
         self.protocol_shape(proposal)
         staged=copy.deepcopy(self)
         staged._installing_batch = True
@@ -850,6 +931,7 @@ class TransactionWorkflow:
         if self.goals is None:
             goals = copy.deepcopy(proposal.get('goals'))
             claimed = copy.deepcopy(goals)
+            self.spell_kind(goals,proposal.get('next'))
             self.step_checklist(goals)
             self.validate_goals(goals)
             self.goals = goals;self.claimed_goals=claimed
@@ -862,6 +944,13 @@ class TransactionWorkflow:
                     self.validate_interface(interface)
                     # A fixed argument is an actual value, never a template placeholder.
                     if any(isinstance(value,str) and re.fullmatch(r'\s*(?:<[^<>]*>|\{\{.*\}\}|\$[A-Za-z_]\w*)\s*',value) for value in interface.get('when',{}).values()):raise ContractError('a fixed argument names a template placeholder')
+                    # A null or blank path slot is unbound; a bound path is a list of keys (the empty list is the
+                    # observation itself), never a bare string, so a binding that writes one gives way to the tool's
+                    # derived step.
+                    for part in ('read','slots'):
+                        paths=interface.get(part)
+                        for key in [key for key,value in paths.items() if value is None or value==''] if isinstance(paths,dict) else []:paths.pop(key)
+                        if isinstance(paths,dict) and any(not isinstance(value,(list,dict)) for value in paths.values()):raise ContractError('a bound path is a list of keys')
                 except ContractError as error:
                     # A failed binding gives way to the tool's derived step; with none, section 3 cites the one
                     # failed binding, never a generic exception.
@@ -879,6 +968,7 @@ class TransactionWorkflow:
             raise error
         for update in proposal.get('updates',[]):
             source=str(update.get('source',''))
+            if first_stage and self.restates_request(update,claimed):continue
             # A claimed change whose quote is absent from the delivered shopper
             # source has no provenance and can never become valid. It is not
             # applied; the source keeps its own unaccounted clauses pending.
@@ -908,6 +998,65 @@ class TransactionWorkflow:
             if self.own(certificate.get('source')) and isinstance(value,dict) and value == {'item':item,'id':key[0],'sku':key[1],'member':True} and self.quoted(certificate.get('quote'),certificate.get('source')):
                 self.membership[item,key] = (self.membership_stamp(key), True)
 
+    def first_stage_coverage(self, proposal):
+        """The episode's first-stage gate after every install check: completeness from code-side clause ownership,
+        whatever the model's flag says (plan section 2). The proposal is installed on a trial copy; a binding
+        request clause that no goal owns is a cited debt at the goals' tests, with its exact source span."""
+        trial=copy.deepcopy(self);trial.install(proposal)
+        uncovered=trial.uncovered_requirement(trial.goals)
+        if uncovered:
+            error=ContractError('a binding request clause has no goal');error.repair={'path':['goals','tests'],'value':copy.deepcopy(proposal['goals'].get('tests')),'source':{'id':'query','start':uncovered[0],'end':uncovered[0]+len(uncovered[1]),'text':uncovered[1]},'expected':'keep every test and add the hard test this request clause states: item, field, op, value and its exact quote'}
+            raise error
+
+    def uncovered_requirement(self, goals):
+        """The first request clause that carries a binding cue and that no goal row owns, or None."""
+        rows=[row for name in ('tests',) for row in (goals.get(name) or {}).values() if isinstance(row,dict)]
+        rows+=[row for name in ('duties','choices','relations','fallbacks') for row in goals.get(name) or [] if isinstance(row,dict)]
+        quotes=[row.get('quote') for row in rows]+[goals.get('budget_quote'),(goals.get('objective') or {}).get('quote') if isinstance(goals.get('objective'),dict) else None]
+        spans=[(found.start(),found.end()) for quote in quotes if isinstance(quote,str) and quote.strip() for found in re.finditer(re.escape(quote.strip()),self.query)]
+        values=[str(value).casefold() for row in rows for value in (row.get('value') if isinstance(row.get('value'),list) else [row.get('value')]) if not isinstance(value,bool) and value is not None and len(str(value).strip())>1]
+        fields=[words for row in rows if isinstance(row.get('field'),str) for words in [[word for word in re.split(r'[\s_]+',row['field'].lstrip('@').casefold()) if len(word)>2]] if words]
+        for found in re.finditer(r'[^.!?;]+[.!?;]*',self.query):
+            clause=found[0]
+            cue=BINDING_CUE.search(clause) or WANT_CLAUSE.search(clause) and re.search(r'\b(?:in|with) (?:a |an |the )?(?!whatever\b|any\w*\b)[a-z]|\bonly\b',clause,re.I)
+            if not cue or NONPRODUCT_CLAUSE.search(clause) or SHELF_CLAUSE.search(clause):continue
+            if any(start<found.end() and found.start()<end for start,end in spans) or any(value in clause.casefold() for value in values) or any(all(re.search(r'\b'+re.escape(word),clause,re.I) for word in words) for words in fields):continue
+            return found.start()+len(clause)-len(clause.lstrip()),clause.strip()
+        return None
+
+    def restates_request(self, update, claimed):
+        """At the first stage an update on the initial request is a restatement, never a revision, when every
+        change names a part the goals already hold (a budget change only at the same amount); anything else
+        keeps the revision checks."""
+        changes=update.get('changes') if isinstance(update,dict) else None
+        if str(update.get('source',''))!='query' or self.documents['query'].get('step',0)>0 or not isinstance(changes,list) or not changes or not isinstance(claimed,dict):return False
+        for change in changes:
+            target=str(change.get('target','')) if isinstance(change,dict) else ''
+            part,_,name=target.partition(':')
+            held=self.goals.get({'test':'tests','quantity':'items','logic':'logic'}.get(part,''),{})
+            if part=='duty':held={row.get('id') for row in claimed.get('duties') or [] if isinstance(row,dict)}
+            if target=='budget':
+                if self.goals.get('budget') is None or isinstance(change.get('value'),(int,float)) and decimal_value(change['value'])!=decimal_value(self.goals['budget']):return False
+            elif target in {'objective','choices','relations','fallbacks'}:
+                if self.goals.get(target) in (None,[],{}):return False
+            elif not name or not isinstance(held,(dict,set)) or name not in held:return False
+        return True
+
+    def spell_kind(self, goals, action):
+        """A placeholder kind beside the model's own discover phrase for the single item takes that phrase as its
+        spelling when the phrase is a contiguous span of the item's quote (a plural tolerated) and names no
+        condition value. Membership is still proved per listing; any other placeholder stays a cited kind debt."""
+        items=goals.get('items') if isinstance(goals,dict) else None
+        if not isinstance(items,dict) or len(items)!=1 or not isinstance(action,dict) or not isinstance(action.get('args'),dict):return
+        record=next(iter(items.values()))
+        phrase=[value.strip() for value in action['args'].values() if isinstance(value,str) and value.strip()]
+        words=phrase[0].split() if len(phrase)==1 else []
+        values=[str(test.get('value')).casefold() for test in goals['tests'].values() if isinstance(test,dict) and isinstance(test.get('value'),str)] if isinstance(goals.get('tests'),dict) else []
+        if not isinstance(record,dict) or str(record.get('kind','')).strip().casefold() not in PLACEHOLDER_KINDS or not isinstance(record.get('quote'),str) or not 1<=len(words)<=4 or 'or' in [word.casefold() for word in words]:return
+        self.goals=goals   # the staged copy: the declared steps read the goal's unit and items
+        if self.declared_steps().get(action.get('tool'),{}).get('effect')=='discover' and re.search(r'(?<!\w)'+r'\s+'.join(map(re.escape,words))+r'(?:e?s)?(?!\w)',record['quote'],re.I) and not any(value and value in phrase[0].casefold() for value in values):
+            record.update(kind=phrase[0],generic=False)
+
     def step_checklist(self, goals):
         """Compact per-step debt checklist read from the shopper's own sentences.
 
@@ -929,7 +1078,19 @@ class TransactionWorkflow:
             words=[re.sub(r'(?<=\w\w)s$','',word) for word in fold(unit).split()]
             found=re.search(r'(?<![\w])'+r'[\s_-]+'.join(re.escape(word)+'s?' for word in words)+r'(?![\w])',quote,re.I) if words else None
             if found:goals['currency']=found[0]
+        # Literal source precision: when the request's own money parse owns the whole budget proposition at the
+        # model's amount (a resolved upper bound: amount, operator and the unit literal written beside it), that
+        # literal is the budget's unit ("1500 US cents" is US cents, never USD). The amount is never changed; an
+        # unresolved relation, or two literals at that amount, owns nothing and the model's unit stays refused.
+        amount=decimal_value(goals.get('budget')) if type(goals.get('budget')) in {int,float} else None
+        if amount is not None and not (isinstance(goals.get('currency'),str) and goals['currency'] and re.search(r'(?<![\w])'+re.escape(goals['currency'])+r'(?![\w])',self.query)):
+            written={found['unit'] for found in re.finditer(r'(?P<amount>'+NUMERIC_LITERAL+r')\s+(?P<unit>(?:[A-Z]{2,3} )?'+MONEY_DENOMINATION+r'|[A-Z]{3})(?!\w)',self.query) if decimal_value(literal_amount(found['amount']))==amount}
+            owned=[unit for unit in written if any(not rule['unresolved'] and not rule['minimum'] and decimal_value(rule['amount'])==amount for rule in monetary_restrictions(self.query,unit))]
+            if len(owned)==1:goals['currency']=owned[0]
         for test in goals.get('tests',{}).values() if isinstance(goals.get('tests'),dict) else []:
+            # Strength is owned by the source: a condition whose own quote states a requirement and no optional
+            # cue is hard whatever the model's flag says (stricter, never looser).
+            if isinstance(test,dict) and test.get('hard') is False and isinstance(test.get('quote'),str) and (REQUIREMENT_CLAUSE.search(test['quote']) or re.search(r"\bI(?:'d| would)? (?:want|need)\b|\bonly\b",test['quote'],re.I)) and not re.search(r'\b(?:prefer\w*|ideally|if (?:possible|you can)|would be nice|nice to have|rather|bonus|optional|not essential|either way)\b',test['quote'],re.I):test['hard']=True
             # Only an equality compares the rejoined literal; an ordering keeps its number and unit.
             if not isinstance(test,dict) or test.get('op','eq') not in {'eq','ne'} or type(test.get('value')) not in {int,float} or not isinstance(test.get('unit'),str) or not isinstance(test.get('quote'),str):continue
             literal=next((text for text in (str(test['value'])+test['unit'],str(test['value'])+' '+test['unit']) if re.search(r'(?<![\w.])'+re.escape(text)+r'(?![\w])',test['quote'])),None)
@@ -941,6 +1102,11 @@ class TransactionWorkflow:
                 text=row.get('quote') if isinstance(row,dict) else None
                 limit=isinstance(text,str) and re.search(r'\b(?:no more|at most|within|inside|fewer|under|less than|maximum|limit|total|up to)\b',text,re.I) and re.search(r'\b(\d+)\s+(steps?|messages?|times|questions?|turns?)\b',text,re.I)
                 terminal=isinstance(text,str) and re.search(r"\b(?:don't|do not|never|no|without)\b[^.!?]*\b(?:substitut\w*|alternatives?)\b",text,re.I) and not re.search(r'\b(?:message|tell|notify|explain)\b',text,re.I)
+                # A row with no effect and no tool, quoting a sentence that asks for no message, approval or read,
+                # is a note (a restated condition or background), never a procedure; the checklist above still
+                # owns the approval and message-me-first sentences of the request itself.
+                note=isinstance(row,dict) and row.get('effect') is None and row.get('tool') is None and isinstance(text,str) and not PROCEDURE_CUE.search(text)
+                if note:continue
                 if limit and limit[2].casefold() in {'message','messages','times','question','questions'} and goals.get('questions_limit') is None:
                     goals['questions_limit']=int(limit[1])-(1 if re.search(r'\b(?:fewer|less|under|below)\b',text,re.I) else 0)
                 if not (limit or terminal):kept.append(row)
@@ -1086,7 +1252,7 @@ class TransactionWorkflow:
         """
         if not isinstance(goals,dict):return goals
         goals=copy.deepcopy(goals)
-        symbols={'==':'eq','=':'eq','equals':'eq','equal':'eq','!=':'ne','<':'lt','<=':'le','lte':'le','>':'gt','>=':'ge','gte':'ge','in':'one_of'}
+        symbols={'==':'eq','=':'eq','equals':'eq','equal':'eq','!=':'ne','neq':'ne','not_equals':'ne','not_equal':'ne','<':'lt','<=':'le','lte':'le','>':'gt','>=':'ge','gte':'ge','in':'one_of'}
         rows=list(goals['tests'].values()) if isinstance(goals.get('tests'),dict) else []
         rows+=goals['relations'] if isinstance(goals.get('relations'),list) else []
         for row in rows:
@@ -1106,6 +1272,13 @@ class TransactionWorkflow:
             # relation stays unresolved is not owned by a goal, so the model's own incompleteness claim stands.
             currency=goals.get('currency')
             if not isinstance(currency,str) or not currency or not any(rule.get('unresolved') for rule in monetary_restrictions(self.query,currency)):goals['complete']=True
+        for record in goals['items'].values() if isinstance(goals.get('items'),dict) else []:
+            # `generic` is a flag: only an unspecified item skips membership. A kind spelled into the flag, or a
+            # named kind beside a true flag, is a named item; the kind spelling moves only from the item's quote.
+            if not isinstance(record,dict) or record.get('generic') in (None,False):continue
+            spelled=record['generic'].strip() if isinstance(record['generic'],str) else ''
+            if spelled and str(record.get('kind','')).strip().casefold() in PLACEHOLDER_KINDS|{''} and spelled.casefold() in str(record.get('quote','')).casefold():record['kind']=spelled
+            if record['generic'] is not True or str(record.get('kind','')).strip().casefold() not in PLACEHOLDER_KINDS:record['generic']=False
         def cheapest(text):
             text=re.sub(r'[\s_-]+',' ',str(text).casefold())
             found=re.search(r'\b(?:cheapest|least expensive|lowest(?: priced?| cost)|minimi[sz]e (?:the )?(?:price|cost)|min(?:imum)? price)\b',text)
@@ -1122,34 +1295,64 @@ class TransactionWorkflow:
             quote=objective.get('quote')
         else:
             synonym=False;quote=None
-        if synonym and clause:
+        if clause:
+            # Literal source precision: the request's own canonical minimum-price clause owns the objective, and a
+            # model quote is kept only inside that clause. An omitted, empty, `none` or unknown objective is the
+            # checklist's objective debt, paid from that clause and never read as `none` (X18-1).
             text=clause[1]
             goals['objective']={'kind':'payable_total','quote':next((value for value in (quote,quote.rstrip('.')) if value and value in text),text) if isinstance(quote,str) else text,'source':'query'}
-        elif clause:
-            error=ContractError('objective debt: the request asks for the cheapest fitting offer')
-            error.repair={'path':['goals','objective'],'value':objective,'source':{'id':'query','start':clause[0],'end':clause[0]+len(clause[1]),'text':clause[1]}}
-            raise error
         elif synonym:
-            raise ContractError('objective lacks source intent')
+            error=ContractError('objective lacks source intent');error.repair={'path':['goals','objective'],'value':objective,'expected':'{kind:none}: the request states no minimum-price ordering'}
+            raise error
         else:
             named=objective if isinstance(objective,str) else ' '.join(str(objective.get(key,'')) for key in ('kind','type','select','mode')) if isinstance(objective,dict) else ''
-            if objective is None or isinstance(objective,(str,dict)) and kind!='none' and not (isinstance(objective,dict) and any(key in objective for key in ('criteria','field','direction'))) and not re.search(r'max|min|best|most|least|high|low|cheap|expens|rank|sort|top|price',named.casefold()):
+            # Without a source superlative, "maximise the fit to the request" orders nothing: it is no objective.
+            fit=re.fullmatch(r'\W*(?:maxim[iu][sz]e|best)\W+(?:(?:the|overall|requirement|request)\W+)*(?:fit|match)(?:\W+(?:to|with)\W+(?:the\W+)?(?:request|requirements?|criteria|brief))?\W*',re.sub(r'[_-]+',' ',named.casefold()))
+            if objective is None or isinstance(objective,(str,dict)) and kind!='none' and not (isinstance(objective,dict) and any(key in objective for key in ('criteria','field','direction'))) and (fit or not re.search(r'max|min|best|most|least|high|low|cheap|expens|rank|sort|top|price',named.casefold())):
                 goals['objective']={'kind':'none'}
+            elif 'objective' in goals and not isinstance(goals['objective'],dict):
+                error=ContractError('goals.objective must be an object');error.repair={'path':['goals','objective'],'value':objective,'expected':'{kind:none} unless the request states an ordering; an ordering the request states is {kind,criteria,quote} with its exact quote'}
+                raise error
         return goals
 
     def validate_goals(self, goals):
         self.protocol_shape({'goals':goals})
         if not isinstance(goals,dict) or goals.get('complete') is not True or not isinstance(goals.get('items'),dict) or not goals['items']:
             raise ContractError('complete sourced goals required')
+        def cited(message, route, value, expected):
+            # Section 3 / D1: every first-stage refusal names the exact path, the value and what the source needs.
+            error=ContractError(message);error.repair={'path':['goals',*route],'value':copy.deepcopy(value),'expected':expected}
+            return error
         for item,record in goals['items'].items():
             if type(record.get('quantity')) is not int or record['quantity'] < 1 or not self.intent(record.get('quote')) or not isinstance(record.get('kind'),str) or record.get('generic') is True and record['kind'] not in {'item','product'}:
-                raise ContractError('invalid item scope/quantity/kind')
+                raise cited('invalid item scope/quantity/kind',['items',item],record,'quantity: a whole number of units the shopper asks for; quote: the exact request span naming the item; kind: the product kind as that quote names it')
+            # A generic placeholder skips membership, so it stands only where the shopper names no kind. A model
+            # whose own item id spells a word of the item's quote has named that kind itself: its generic claim
+            # contradicts its own output and is a cited kind debt (the quote-owned placeholder stays generic).
+            placeholder=record['kind'].strip().casefold()
+            named={word for word in re.findall(r'[a-z]{3,}',str(item).casefold()) if word not in PLACEHOLDER_KINDS}
+            if placeholder in PLACEHOLDER_KINDS and record.get('generic') is True and not re.search(r'(?<!\w)'+re.escape(placeholder)+r's?(?!\w)',record['quote'],re.I) and any(re.search(r'(?<![a-z])'+re.escape(word.rstrip('s'))+r'(?:e?s)?(?![a-z])',record['quote'],re.I) for word in named):
+                raise cited('placeholder kind is not the item the shopper named',['items',item],record,'kind: the product kind exactly as the item quote names it, with generic:false; a placeholder kind only where the shopper names none')
         tests = goals.get('tests',{})
         for identifier,test in tests.items():
             if str(test.get('item')) not in goals['items'] or test.get('op','eq') not in {'eq','ne','lt','le','gt','ge','one_of','contains','not_contains','all_of','any_of'} or type(test.get('hard',True)) is not bool or not isinstance(test.get('field'),str) or not self.intent(test.get('quote'),test.get('source','query')):
-                raise ContractError('invalid sourced condition')
+                raise cited('invalid sourced condition',['tests',identifier],test,'item: an item id of goals.items; op: eq/ne/lt/le/gt/ge/one_of/contains/not_contains; hard: true or false; field: the property name; quote: an exact span of the request')
         for item,tree in goals.get('logic',{}).items():
-            self.check_tree(tree,str(item),tests)
+            try:self.check_tree(tree,str(item),tests)
+            except ContractError as error:raise cited(str(error),['logic',item],tree,'a tree of {all:[...]}, {any:[...]}, {not:node} or {atom:test id}, each atom a hard test of this item') from None
+        # Polarity is owned by the source: a test quoting an exclusion ("Cross off anything with ...") excludes,
+        # counting its own operator and every NOT above it.
+        negations={}
+        def walk(node,depth):
+            for operator,payload in node.items():
+                if operator=='atom':negations.setdefault(str(payload),set()).add(depth%2)
+                elif operator=='not':walk(payload,depth+1)
+                else:
+                    for child in payload:walk(child,depth)
+        for tree in goals.get('logic',{}).values():walk(tree,0)
+        for identifier,test in tests.items():
+            if EXCLUSION_QUOTE.search(test['quote']) and any((test.get('op','eq') in {'ne','not_contains'})==bool(odd) for odd in negations.get(identifier,{0})):
+                raise cited('exclusion quote compiled as a requirement',['tests',identifier],test,'this quote excludes: op ne (or not_contains) on the excluded value, with no NOT above its atom')
         used = set()
         for group in goals.get('choices',[]):
             entries = group.get('items',[])
@@ -1174,7 +1377,9 @@ class TransactionWorkflow:
             source = goals.get('budget_source', 'query')
             numbers = whole_numbers(quote)
             if not self.intent(quote, source) or decimal_value(goals['budget']) not in numbers or goals.get('currency', '') not in quote:
-                raise ContractError('budget must retain actual literal money evidence')
+                text=quote if self.intent(quote,source) else self.query
+                written=sorted({found['unit'] for found in re.finditer(r'(?P<amount>'+NUMERIC_LITERAL+r')\s+(?P<unit>(?:[A-Z]{2,3} )?'+MONEY_DENOMINATION+r'|[A-Z]{3})(?!\w)',text) if decimal_value(literal_amount(found['amount']))==decimal_value(goals['budget'])})
+                raise cited('budget must retain actual literal money evidence',['budget'],{key:goals.get(key) for key in ('budget','currency','budget_quote','budget_source')},'budget: the amount as the request writes it; currency: the literal money unit written beside that amount'+(' ('+' or '.join(repr(unit) for unit in written)+' is written there; a different unit is a different amount)' if written else '')+'; budget_quote: the exact request span holding both; budget_source: query')
         if goals.get('same_seller') and not re.search(r'\bsame seller|one seller\b', self.query, re.I):
             raise ContractError('same-seller rule lacks source intent')
         if goals.get('voucher'):
@@ -1190,9 +1395,9 @@ class TransactionWorkflow:
             raise ContractError('objective requires grounded comparison axes')
         if goals.get('questions_limit') is not None and (type(goals['questions_limit']) is not int or goals['questions_limit'] < 0):
             raise ContractError('invalid message budget')
-        for duty in goals.get('duties',[]):
+        for index,duty in enumerate(goals.get('duties',[])):
             if not self.intent(duty.get('quote'),duty.get('source','query')) or duty.get('effect') not in {'message','read'} or not isinstance(duty.get('id'),str) or duty.get('phase','initial') not in {'initial','selection','cart','quote','approval'}:
-                raise ContractError('invalid required duty')
+                raise cited('invalid required duty',['duties'],goals.get('duties'),'a shopper-required message or read: id, effect message|read, phase, and quote: the exact request span; limits and no-substitute rules are not duties')
             if duty.get('tool') is not None and (duty['tool'] not in self.tools or not accepts(duty.get('args',{}),self.tools[duty['tool']].get('parameters',{}))):raise ContractError('duty binding violates actual interface')
             if duty.get('fixed_text') is not None and not self.intent(duty['fixed_text'],duty.get('source','query')):raise ContractError('fixed duty wording is not actual shopper text')
             if duty.get('effect')=='read' and duty.get('tool') is None:raise ContractError('required read needs an exact action binding')
@@ -4099,7 +4304,9 @@ class TransactionWorkflow:
         if record.get('generic') or not isinstance(record.get('kind'),str):return proposed
         sent={encoded((document['action'].get('args') or {}).get(name)) for document in self.documents.values() if isinstance(document.get('action'),dict) and document['action'].get('tool')==proposed['tool']}
         ladder=[]
-        for alternative in re.split(r'\s+or\s+|\s*/\s*|\s*,\s*',record['kind'].casefold()):
+        # "&", "/" and "and" between two words belong to the label ("fall/winter footwear"); only "or", a comma or
+        # a spaced slash separates alternatives.
+        for alternative in re.split(r'\s+or\s+|\s+/\s+|\s*,\s*',record['kind'].casefold()):
             words=alternative.split()
             if not words:continue
             head=words[-1]
@@ -4913,23 +5120,25 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
     errors=0;answered=0;share=Decimal(2)/30;streak=0
     while workflow.step<workflow.limit and time.monotonic()<deadline-8 and models.attempts<80:
         action=None
-        attempted={};primary=repair=None
+        attempted={};repair=None
         for retry in range(4):
             if models.attempts-streak>=9:break
-            proposal=reply=None
+            proposal=reply=raw=None
             try:
-                eligible=models.options(urgent=deadline-time.monotonic()<60,repair=retry>0)
-                # Sections 3 and 5: Haiku first; the first model of this decision repairs its own reply once when
-                # the defect can be cited exactly. Otherwise the policy's cross-model fallback follows, with Sonnet
-                # bounded by its call limit and by this episode's share of the run cap at reported cost.
-                if repair and repair['model']==primary and attempted.get(primary)==1 and primary in eligible:model=primary
+                eligible=[model for model in models.options(urgent=deadline-time.monotonic()<60,repair=retry>0) if model!=models.SPECIALIST or models.cost<share]
+                # D1 (R19): Haiku first. The model whose reply failed repairs it once at the cited path; when that
+                # repair fails too, the cited repair, with the previous output and the exact path, goes to Luna. A
+                # loop or multi-object reply is refused and repaired the same way. Sonnet stays a bounded last
+                # fallback: its call limit and this episode's share of the run cap at reported cost.
+                owner=repair.get('model') if repair else None
+                if owner in eligible and owner!=models.SPECIALIST and attempted.get(owner)==1:model=owner
                 else:
-                    ranked=[model for model in eligible if model not in attempted and (model!=models.SPECIALIST or models.cost<share)]
+                    ranked=[model for model in (models.LIGHT,models.FALLBACK,models.SPECIALIST) if model in eligible and model not in attempted]
                     if not ranked:raise ContractError('no approved non-thinking inference path')
                     model=ranked[0]
-                primary=primary or model;attempted[model]=attempted.get(model,0)+1
+                attempted[model]=attempted.get(model,0)+1
                 view=workflow.snapshot()
-                if repair:view['repair']={key:value for key,value in repair.items() if key not in {'model','baseline'}}
+                if repair:view['repair']={key:value for key,value in repair.items() if key not in {'model','proposal'}}
                 request=models.request(model,{'messages':[{'role':'system','content':INSTRUCTIONS},{'role':'user','content':encoded(view)}],'response_format':{'type':'json_object'},'max_tokens':3500})
                 if len(encoded(request).encode())>450000:raise ContractError('bounded inference context exceeded')
                 body,error=fetch('/inference/chat/completions',request)
@@ -4950,12 +5159,17 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
                 checked=inference_json_envelope(body)
                 choice=checked.get('choices',[{}])[0] if isinstance(checked,dict) else {}
                 reply=choice.get('message',{}).get('content') if isinstance(choice,dict) and isinstance(choice.get('message'),dict) else None
-                proposal=models.receive(model,checked,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
+                raw=models.receive(model,checked,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
                 answered+=1
-                if repair and model==primary and repair.get('baseline') is not None and isinstance(proposal.get('goals'),dict):
-                    field=repair['path'][-1]
-                    if not same_goal_value({key:value for key,value in proposal['goals'].items() if key!=field},{key:value for key,value in repair['baseline'].items() if key!=field}):
-                        raise ContractError('repair changed goal fields outside the cited path')
+                proposal=workflow.reply_shape(raw,repair)
+                basis=repair.get('proposal') if repair else None
+                if workflow.goals is None and isinstance(basis,dict) and isinstance(basis.get('goals'),dict) and isinstance(proposal.get('goals'),dict) and repair['path']!=['goals']:
+                    # Diff check: a repair changes only its cited part of the goals.
+                    route=repair['path'][1:] if repair['path'][:1]==['goals'] else []
+                    if not same_goal_value(cited_remainder(proposal['goals'],route),cited_remainder(basis['goals'],route)):
+                        error=ContractError('repair changed goal fields outside the cited path');error.pending=True
+                        raise error
+                if workflow.goals is None and isinstance(proposal.get('goals'),dict):workflow.first_stage_coverage(proposal)
                 workflow.install(proposal)
                 action,decision=workflow.choose_action(proposal)
                 # Preview validation owns no effects. Recheck the selected
@@ -4970,10 +5184,14 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
                 cited=getattr(exc,'repair',None)
                 framing=choice.get('framing') if reply is not None and isinstance(choice,dict) else None
                 echo=isinstance(proposal,dict) and workflow.goals is None and proposal.get('goals') is None
-                copied=echo and bool({'request','tools','sources','listings','steps_left'}&set(proposal))
-                if cited:repair={**cited,'baseline':copy.deepcopy(proposal.get('goals')) if isinstance(proposal,dict) else None}
-                elif framing:repair={'path':[],'value':framing,'expected':'exactly one JSON object followed only by whitespace'}
+                copied=echo and isinstance(raw,dict) and bool({'request','tools','sources','listings','steps_left'}&set(raw))
+                if getattr(exc,'pending',False):
+                    repair['model']=model   # a failed cited repair: the same citation, basis and previous output go on
+                    continue
+                if cited:repair={**cited,'proposal':copy.deepcopy(proposal) if isinstance(proposal,dict) else None}
+                elif framing:repair={'path':[],'value':framing,'expected':'exactly one JSON object followed only by whitespace: no repetition, no second object, no text after it'}
                 elif echo:repair={'path':['goals'],'value':None,'expected':'your own proposal (goals, interfaces, next), never a copy of the input snapshot' if copied else 'the goals object of the request'}
+                elif reply is None and repair:continue   # nothing was answered: the pending citation goes to the next model
                 else:repair=None
                 if repair:
                     repair.update(model=model,instruction='Your previous reply was rejected at the cited path. Return the whole proposal again as one JSON object, changing only that path so it matches the cited source.',previous='(the input snapshot)' if copied else reply[:6000] if isinstance(reply,str) else None)

@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v25'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v26'
 import json
 import math
 import re
@@ -1204,7 +1204,7 @@ class Constraint:
     hard: bool = True
 
     def __post_init__(self) -> None:
-        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of', 'contains'}:
+        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of', 'contains', 'not_contains'}:
             raise ValueError('unsupported constraint operator')
         if not isinstance(self.field, str) or not self.field.strip() or (not isinstance(self.item, (str, int))) or isinstance(self.item, bool) or (not str(self.item)):
             raise ValueError('a constraint requires an observed field binding and item scope')
@@ -1509,6 +1509,11 @@ class StrategyEngine:
             return None
         if op == 'contains':
             return self._contains(actual, expected, title=True)
+        if op == 'not_contains':
+            # The protocol's exclusion by containment (R19 package 2: it was advertised but refused as an operator): the
+            # value fails only when it states every excluded word unnegated; unknown containment stays unknown.
+            contained = self._contains(actual, expected, title=True)
+            return None if contained is None else not contained
         if op == 'eq' and self.finish_containment and isinstance(actual, str) and isinstance(expected, str) and _label(actual) != _label(expected) and measure(actual) is None and measure(expected) is None:
             return self._contains(actual, expected) is True   # D.3: a text value stated by word containment, at the finish only
         if op == 'one_of':
@@ -3183,6 +3188,8 @@ _LEDGER_NEGATION = re.compile(r"\b(?:cross off|not|no|non|without|except|exclude
 _LEDGER_PREREAD = re.compile(r"\bbefore (?:you )?(?:search|look|browse|open|read|check)\w*\b[^.?!]*\b(?:ask|tell|message|check with)\b|\b(?:ask|tell|message) me\b[^.?!]*\bbefore (?:you )?(?:search|look|browse|open|read)\w*\b", re.I)
 _LEDGER_NOTIFY = re.compile(r"\bbefore (?:you )?(?:walk away|decline|give up|leave|stop|end)\w*\b[^.?!]*\b(?:message|tell|let me know|explain)\b", re.I)
 _LEDGER_APPROVAL = re.compile(r"\b(?:ask|check with|get|seek) (?:me |my )?(?:for )?(?:my )?(?:approval|ok|okay|go-ahead|permission|sign-off|confirmation)\b[^.?!]*\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)|\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)\w*[^.?!]*\b(?:ask|check with) me\b|\b(?:don't|do not) (?:buy|order|purchase) (?:anything )?(?:until|without) (?:I|my)\b", re.I)
+_RANKING_CUE = re.compile(r"\b(?:cheap\w*|pric\w*|cost\w*|expensive|afford\w*|value|best|better|most|least|more|less|lowest|highest|top|rated|rating|fewest|smallest|largest|biggest|longest|shortest|minimi[sz]\w*|maximi[sz]\w*|prefer\w*|rank\w*|first|fastest|newest|lightest|heaviest)\b", re.I)
+_PRICE_RANKING = re.compile(r"\b(?:cheap\w*|inexpensive|least expensive|lowest|low[- ]cost|low[- ]price\w*|bargain\w*|best (?:price|deal|value)|sav(?:e|ing)\w*|minimi[sz]\w*|as little as)\b", re.I)
 _NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
 _PLACEHOLDER_VALUE = re.compile(r"^\s*(?:<[^<>]{1,80}>|\{\{[^{}]{1,80}\}\}|\$[A-Za-z_]\w*)\s*$")
 _COUNT_UNITS = {'', 'unit', 'units', 'item', 'items', 'piece', 'pieces', 'count', 'each', 'pc', 'pcs'}
@@ -3714,6 +3721,23 @@ class LivePlan:
             binding=actions.get(_stable((source.get('tool'),source.get('args')))) if source.get('role')=='shopper' else None
             if binding and str(binding.get('item'))==str(item) and (tuple(binding.get('key') or ())==tuple(key) or binding.get('kind')=='membership_batch' and tuple(key) in [tuple(row[0]) for row in binding['named']]):
                 return True
+        return False
+
+    def adopt_identity_text(self, name, args):
+        """An actor message that is word for word the runtime identity question for one opened listing whose membership
+        is unresolved is that question: it is registered with the listing's snapshot, so its answer binds the listing."""
+        texts = [value for value in args.values() if isinstance(value, str)] if isinstance(args, dict) else []
+        if len(texts) != 1 or 'itself your requested' not in texts[0]:
+            return False
+        evidence = self.decision_evidence()
+        for item in list(evidence.intents):
+            for key in self.active_keys(item):
+                product = self.profile.products.get(key[0])
+                if key[0] not in texts[0] or product is None or not product.opened or evidence.member(self, key, item) != 'unresolved':
+                    continue
+                for question in (self.membership_question(key, item), self.identity_question(item, [key])):
+                    if question and question[0] == name and _stable(question[1]) == _stable(args):
+                        return True
         return False
 
     def identity_question(self, item, keys):
@@ -6426,6 +6450,11 @@ class LivePlan:
             if row.get('when_args') == {}:
                 row.pop('when_args')
         bindings = patch.get('record_bindings')
+        # An empty or null path slot is unbound (R19 package 2: an empty cart sku_path read each whole cart row as the SKU).
+        for row in [patch.get('cart_projection'), *(patch.get('cost_quotes') if isinstance(patch.get('cost_quotes'), list) else [])]:
+            if isinstance(row, dict):
+                for key in [key for key, value in row.items() if key.endswith('_path') and key != 'path' and (value is None or value == [])]:
+                    row.pop(key)
         if isinstance(bindings, dict):
             for key in [key for key, value in bindings.items() if key.endswith('_path') and (value is None or value == [])]:
                 bindings.pop(key)
@@ -6445,10 +6474,14 @@ class LivePlan:
             except (TypeError, ValueError, IndexError, KeyError):
                 bound_actions.add(str(identifier))
 
+        budget = patch.get('budget', self.plan.get('budget'))
+
         def condition_not_duty(identifier, quote):
             """A product condition a requirement also states, with no duty sentence of the procedure ledger (approval,
-            notification, pre-read) and no bound action, is that requirement, not a pending duty."""
-            return len(quote) >= 8 and str(identifier) not in bound_actions and any(text in quote or quote in text and len(text) <= 1.5 * len(quote) for text in requirement_quotes) and not (_LEDGER_APPROVAL.search(quote) or _LEDGER_NOTIFY.search(quote) or _LEDGER_PREREAD.search(quote))
+            notification, pre-read) and no bound action, is that requirement, not a pending duty. R19 package 2: so is
+            the spending sentence when the plan carries its budget ("not a cent over, the books have to balance")."""
+            stated = any(text in quote or quote in text and len(text) <= 1.5 * len(quote) for text in requirement_quotes) or isinstance(budget, (int, float)) and not isinstance(budget, bool) and _LEDGER_SPEND.search(quote)
+            return len(quote) >= 8 and str(identifier) not in bound_actions and bool(stated) and not (_LEDGER_APPROVAL.search(quote) or _LEDGER_NOTIFY.search(quote) or _LEDGER_PREREAD.search(quote))
         if isinstance(patch.get('procedures'), list):
             kept = []
             for row in patch['procedures']:
@@ -6513,7 +6546,7 @@ class LivePlan:
                 continue
             unit, value, quote = row.get('unit'), row.get('value'), str(row.get('quote') or '')
             # "5" + "V" -> "5V" is a literal for equality and containment; an ordering bound keeps its number and unit.
-            literal_op = str(row.get('op') or 'eq') in {'eq', 'ne', 'one_of', 'contains'}
+            literal_op = str(row.get('op') or 'eq') in {'eq', 'ne', 'one_of', 'contains', 'not_contains'}
             if literal_op and isinstance(unit, str) and unit.strip() and unit.strip() != '+/-' and not isinstance(value, (bool, list, dict)) and value is not None:
                 for form in (f'{value}{unit}', f'{value} {unit}'):
                     if re.search(r'(?<![\w.])' + re.escape(form) + r'(?![\w])', quote):
@@ -6588,7 +6621,7 @@ class LivePlan:
             if unit and unit != '+/-' and re.fullmatch(r'[a-z][a-z ]*', unit) and any(re.search(r'(?<![\w.])' + re.escape(form) + r'\s*' + re.escape(unit) + r'\b', quote, re.I) for form in _literal_forms(value)):
                 row['unit'] = unit
             return
-        if row.get('op') not in {'eq', 'ne', 'one_of', 'contains'} or field.startswith('@'):
+        if row.get('op') not in {'eq', 'ne', 'one_of', 'contains', 'not_contains'} or field.startswith('@'):
             return
         names = set(_words(field))
         def stripped(literal):
@@ -7015,6 +7048,11 @@ class LivePlan:
             kinds = {_label(objective.get(key)).replace(' ', '_') for key in ('kind', 'type', 'select', 'mode') if isinstance(objective.get(key), str)}
             field = str(objective.get('field', 'price')).lstrip('@').casefold()
             synonym = bool(kinds & _CANONICAL_MIN_PRICE) and field in {'price', 'payable', 'cost', 'payable total', 'total'} and not (kinds & {'unit_price', 'payable_total'} and objective.get('scope'))
+        if stated is None and min_price and isinstance(self.protected_rules.get('criteria'), list) and not self.protected_rules['criteria'] and not _PRICE_RANKING.search(self.query_text()):
+            # R19 package 2: a minimum-price ranking no request word states cannot rewrite the established empty criteria
+            # (it blocked every purchase as a silent rule rewrite); the established rule stands.
+            patch.pop('criteria', None)
+            criteria, min_price = [], False
         if stated is None:
             if synonym and isinstance(objective, (str, dict)) and not (isinstance(objective, dict) and objective.get('scope')):
                 patch.pop('objective', None)   # no superlative in the request: no objective is acquired
@@ -7022,6 +7060,8 @@ class LivePlan:
                 patch.pop('objective', None)   # a record with no criterion (e.g. kind "attributes" quoting a requirement) ranks nothing
             elif isinstance(objective, dict) and isinstance(objective.get('quote'), str) and _LEDGER_SPEND.search(objective['quote']) and not _LEDGER_SUPERLATIVE.search(objective['quote']):
                 patch.pop('objective', None)   # the spending limit is a bound, not an objective the request states
+            elif isinstance(objective, dict) and isinstance(objective.get('quote'), str) and not _RANKING_CUE.search(objective['quote']) and not criteria and not self.plan.get('criteria'):
+                patch.pop('objective', None)   # its own quote ranks nothing ("Shirts for me, please") and no criterion is established
             return
         canonical = isinstance(objective, dict) and objective.get('kind') in {'unit_price', 'payable_total'} and isinstance(objective.get('scope'), str)
         if canonical:
@@ -7102,7 +7142,7 @@ class LivePlan:
             def negates(window):
                 return any(re.search(r"(?:" + _LEDGER_NEGATION.pattern + r")[\s\w'-]{0," + str(window) + r"}?(?<![\w])" + re.escape(str(literal)), quote, re.I) for literal in literals if isinstance(literal, str) and literal)
             negated = negates(24)
-            if op == 'ne' and not negates(60):
+            if op in {'ne', 'not_contains'} and not negates(60):
                 raise PlanValidationError(f'requirements[{index}].op', 'an exclusion needs a negating source quote', 'the source polarity')
             if op in {'eq', 'one_of', 'contains'} and negated:
                 raise PlanValidationError(f'requirements[{index}].op', 'the source quote negates this value', 'the source polarity')
@@ -8438,12 +8478,10 @@ class LivePlan:
                 # carries membership; an exact match proves it, anything else stays for a membership question.
                 named = [key for key in raw if re.fullmatch(r'(?:product |item |listing )?(?:category|department|shelf|aisle|section)(?: (?:name|label|title))?', _key(key))]
                 path = named if len(named) == 1 else None
-            category_bound = False
             if isinstance(path, list) and path and all(isinstance(part, str) for part in path):
                 bound = _path(raw, path)
                 if isinstance(bound, str) and bound.strip():
                     product.category = bound
-                    category_bound = True
             kwargs = {}
             for output, path_name in (('price', 'price_path'), ('in_stock', 'stock_path'), ('seller', 'seller_path')):
                 path = bindings.get(path_name)
@@ -8476,8 +8514,10 @@ class LivePlan:
             fresh_full = not product.stale and self.full_steps.get(product.identifier, -1) >= self.event_floor
             base_attributes = {name: value for name, value in product.attributes.items() if fresh_full and self.full_steps.get(product.identifier, -1) >= self.fact_floor(product.identifier, '', name)}
             if fresh_full and product.title:base_attributes['@title']=product.title
-            if fresh_full and category_bound:
-                base_attributes['@category'] = product.category   # the bound category field, compared only by _category_relation
+            if fresh_full and isinstance(product.category, str) and product.category.strip():
+                # The record's category, compared only by _category_relation; kept whatever a later compile binds, so a
+                # membership snapshot never flips with the binding (R19 package 2).
+                base_attributes['@category'] = product.category
             self.engine.upsert_candidate(product.identifier, base_attributes, replace=fresh_full and all(name in base_attributes for name in product.attributes), **kwargs)
             variants = self.plan.get('variant_bindings')
             seen_skus = set()
@@ -9049,6 +9089,8 @@ class LivePlan:
             # R19 P3 (D7), whoever proposed it: a value every live candidate shares waits for spare messages.
             return False, 'a property every live candidate shares is asked only from spare messages'
         registered = (self.question_actions, self.revision_questions, self.reply_condition_questions, self.money_questions, self.binding_question_actions, self.decision_evidence().question_actions, getattr(self, 'ledger_tasks', {}))
+        if kind == 'message' and not procedure_id and not any(signature in table for table in registered):
+            self.adopt_identity_text(name, args)   # the runtime's own identity question, written out by the actor
         if kind == 'message' and not procedure_id and questions_left is not None and not any(signature in table for table in registered) and not self.spare_question_budget():
             # R19 P3: the actor's own free-form message is optional; it counts against the messages approval, decisive
             # identity, withdrawal and separating questions still need, and is sent only from spare messages.
@@ -9115,7 +9157,10 @@ class LivePlan:
             if not role.get('quantity_path') and any(line.quantity != 1 or any(existing.key == line.key for existing in self.cart) for line in lines):
                 return False, 'quantity-less insertion cannot repeat or accumulate an unverified physical allocation'
             wanted = self.plan.get('expected_quantities', {})
-            if not self.cart_dirty and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in self.cart if existing.key == line.key and existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
+            # Before a cart receipt is compiled, the store's own unambiguous cart rows are the cart (R19 package 2: a
+            # second insertion of the carted line doubled the quantity and blocked every purchase).
+            carted = self.cart if not self.cart_dirty else self.observed_cart_lines(self.sources.get(self.last_cart_source, {}))
+            if carted is not None and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in carted if existing.key == line.key and existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
                 return False, 'the exact line is already carted at the requested quantity'
             try:
                 voucher = self.voucher_rule()
