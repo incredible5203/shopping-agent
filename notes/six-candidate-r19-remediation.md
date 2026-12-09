@@ -841,3 +841,17 @@ candidate. The AGENTS.md wording is relayed to Kevin in
 - **Disclosure.** The practice answers were read once for the D18 membership check, so the practice world is not
   independent evidence for category membership. It remains independent for everything else.
 - **Cost.** About $1.8-2.3 per 30-task run.
+
+## 33. D24 and the X2 distinctness re-check (user, about 18:00 UTC)
+
+- **D24:** the decline extension is adopted as recommended, subject to sealed confirmation. At the reserve point
+  X0 declines when the request allows "nothing found", no read candidate fits on evidence, and no live candidate
+  states every verifiable requested value.
+- **X2:** the user asked that X2-b and X2-c be re-checked so that X2 avoids duplication with X0. The X2 plan gains
+  section 6.
+  - Both lines share only the scoring policy: the six hard vetoes and D24.
+  - X2 decides by a decision-theoretic frontier with value-of-information stopping. It finds the category from the
+    search contract and the result structure, and learns record grammars per tool shape.
+  - No X0 function is ported.
+  - Distinctness gates: the duplicate check against X0's latest bytes in both directions, Jaccard at most 0.02, a
+    logic-diversity report, and separate builders.

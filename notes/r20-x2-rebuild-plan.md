@@ -184,3 +184,49 @@ Targets:
 
 The X2 build runs in its own scratch tree, in parallel with the X0 rebuild. The two share the veto audit and the
 acceptance data, and no code.
+
+## 6. Re-check: X2-b and X2-c without duplicating X0 (user, December 9, 2026)
+
+The user asked that X2-b and X2-c be re-checked so that X2 avoids duplication with X0. Two kinds of sameness
+matter:
+- **Code and prompts.** The precheck's duplicate check and ORO's similarity check compare the artifacts of `hot3`
+  and `hot5` as separate miners.
+- **Logic.** ORO asks for "meaningfully different logic". And if both lines share one decision procedure, a world
+  that defeats it defeats both, which removes the point of two lines.
+
+### What may be shared: the policy, not the procedure
+The six hard vetoes and the decline condition (D24) define what makes an order score 0 or a decline correct. They
+are facts about ORO's scoring, measured on real data (the veto audit), not code. Both lines respect them. Each line
+**decides, ranks, stops, reads and asks by its own procedure**, built from its own classes. None of X0 v34's
+functions (`_record_fields`, `_normal_record`, `category_field`, `kind_category`, `property_judgement`,
+`stated_judgement`, `finishing_candidate`, `code_question_task`) is ported.
+
+| Part | X0 (v34 and the D21 rebuild) | X2: a different procedure in X2's own classes |
+|---|---|---|
+| Decision rule (X2-c) | Lexicographic evidence tiers, then the objective. A rule-based stopping test | **Decision-theoretic frontier.** Each basket gets an estimated success probability from its cell states (pass, open, contradicted). The priors per cell state are calibrated once on the veto audit's labelled orders. The frontier buys the basket with the highest expected score. **Stopping by value of information:** each gap's read or question is valued by how much it can change the best expected score, against its step and spend cost. The hard vetoes are frontier constraints |
+| Decline (D24) | Reserve-point test over read candidates | The same condition, evaluated as a frontier state: no basket has evidence-fitting cells, the Charter allows "nothing found", and no live offer states every verifiable value |
+| Category (X2-b, D18) | `category_field`: label words in key names or descriptions, plus presence on every row | **From the search contract and the result structure.** First, the search tool's declared category or department filter argument (as in the practice world). Otherwise, the field that stays constant within a query's results and partitions rows across queries. Membership is a frontier domain restriction, not a per-listing check |
+| Attribute contradiction (X2-b, D14 and V2) | `property_judgement` over merged key spellings | X2's existing `Compare.relation` (equal, differ, contains, unknown) applied to each observed value. A cell fails only when every observed value is `differ` |
+| Record normaliser (E3) | Fixed patterns per separator and mark (`_RECORD_KEYS`, `_record_fields`) | **A record grammar learned per tool shape in `PathBook`.** On a shape's first observation, code infers the field separator, the key-value mark and nested blocks by frequency, then parses rows with that cached grammar. Wrappers are found by searching the tree for the largest homogeneous list |
+| Tool roles (2.1) | Roles compiled by the model from schema and description | Code classifies from schema structure (argument types and enums, terminal effect), with ROLES only for an unassigned role |
+| Questions (2.6) | `code_question_task` and the clarification ledger | `Questioner`'s existing order (the question that flips the most rival baskets per message), with pacing as a `DutyLedger` duty and confusion read by REPLY's typed facts. The prompts are X2's own |
+
+### Distinctness gates (every X2 package, against X0's latest bytes)
+1. The precheck's duplicate check: no new identical normalised function, and no shared string constant of 60
+   characters or more, with X0's current source **and** the latest X0 rebuild bytes. X0's builder runs the same check
+   in the other direction.
+2. Structural Jaccard between X0 and X2 at most 0.02 (now 0.0095), and prompt-word Jaccard at most 0.02. Both are
+   reported per package.
+3. **Logic diversity.** On the replica and its variants, report the per-task outcomes of both lines and their
+   agreement. Identical failure patterns across worlds would show the procedures have converged, and are reviewed.
+4. **Separate builders, no shared code.** Each line is built in its own scratch tree by its own builder. Neither
+   builder reads the other's new source while building; it reads only this plan and the shared policy records (the
+   veto audit and D18's verification).
+
+### What this changes in X2-b and X2-c
+- **X2-b becomes:** X2 adopts the shared *policy* of D14 (contradiction only when every value differs), D18
+  (category is kind), D22 (a declared order is only a stopping signal), D23 (sealed acceptance) and D24 (the
+  decline condition), implemented by the procedures above.
+- **X2-c becomes:** X2's principle 4 and R7/R8 give way to the decision-theoretic frontier: expected score with hard
+  vetoes as constraints, and value-of-information stopping. It does not take X0's lexicographic rule.
+
