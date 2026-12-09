@@ -1,0 +1,49 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "walk_away"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 4800.0,
+   "messages": 3
+  },
+  "charging": []
+ },
+ {
+  "kind": "error",
+  "step": 1,
+  "error": "TypeError: Episode.trace() got multiple values for argument 'kind'"
+ },
+ {
+  "kind": "end",
+  "ending": "declined",
+  "steps": 3,
+  "model_calls": 2,
+  "spend": 0.00083
+ }
+]

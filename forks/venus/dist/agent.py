@@ -720,7 +720,8 @@ class Brief:
             if not isinstance(entry, dict):
                 continue
             quantity = number(entry.get('quantity'))
-            needs = [str(n).strip() for n in as_list(entry.get('needs')) if str(n).strip()]
+            needs = [str(n).strip() for n in as_list(entry.get('needs')) if str(n).strip()
+                     and not has_hint(str(n).split(':', 1)[0], r'\b(?:stock|availability|available|price|budget|cost|quantity|qty)\b')]
             self.items.append(Item(str(entry.get('name') or '').strip(), str(entry.get('category') or '').strip(),
                                    int(quantity) if quantity and quantity > 0 else 1, needs))
         if not self.items:
@@ -845,7 +846,7 @@ class Interviewer:
                 break
             heard = self.understand(text, reply)
             self.apply(heard, 1)
-            episode.trace('early_duty', kind=duty['kind'])
+            episode.trace('early_duty', duty=duty['kind'])
             lines.append(f'Q: {text}\nA: {reply}')
         if not lines:
             return ''
