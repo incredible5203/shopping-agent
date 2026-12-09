@@ -975,7 +975,7 @@ read December 8, 2026):
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
 | Development | A dedicated Wesley session. It is separate from his R19 builder work and from his reviewer sessions. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. |
-| Hotkeys and number of forks | **Up to three fork agents, on `hot0`, `hot1` and `hot2`** (wallet `ridge`), one fork per hotkey, fixed once assigned. `hot0` is a new hotkey that the user creates and registers. `hot1` and `hot2` are already registered with OpenRouter connected, and their earlier versions (S0 v19; M0 v19/v21) stay as history. No other hotkey carries a fork. |
+| Hotkeys and number of forks | **Up to three fork agents**, one fork per hotkey, fixed once assigned. **Fork hotkeys: `hot0`, `hot1` and `hot2` on wallet `ridge`, and `hot1` on wallet `emerald`** (added by the user on December 9, 2026). A hotkey named without a wallet is on `ridge`. `hot0` is a new hotkey that the user creates and registers. Ridge `hot1` and `hot2` are already registered with OpenRouter connected, and their earlier versions (S0 v19; M0 v19/v21) stay as history. Emerald `hot1` carries the VENUS fork (`cruz`, accepted December 9, 2026), so that fork is fixed there; the rejected R3 attempt `param` (December 8) created no version. No other hotkey carries a fork. |
 
 ### Rules
 
@@ -1102,13 +1102,14 @@ order, before any other check counts:
       provenance, the selection analysis, the strength and weakness decisions,
       changes, measurements and test results.
     - Never copy fork code or prompts into the six candidates.
-    - Only `hot0`, `hot1` and `hot2` carry forks, one fork per hotkey.
+    - Only ridge `hot0`, `hot1` and `hot2` and emerald `hot1` carry forks,
+      one fork per hotkey.
     - **The forks must differ from each other.** Prefer different public
       sources. A fork's own code is unpublished until its release, so
       binding check 2 of rule 3 applies between forks. Code the team adds to
       one fork is never copied into another fork or into an X agent;
       re-implement it instead. Record the forks' structural metrics as
-      well. ORO compares the three hotkeys as separate
+      well. ORO compares the fork hotkeys as separate
       miners, so the official "meaningfully different logic" condition
       applies between forks too.
 11. **Submission.** When the author decides to submit, these steps follow in
@@ -1117,12 +1118,13 @@ order, before any other check counts:
       connects OpenRouter (`oro inference connect`, `set-default`). For
       every fork hotkey, check that OpenRouter is still connected and set as
       the default provider (`oro inference status`). The CLI refuses to submit
-      without a connected provider. `hot1` is already registered.
+      without a connected provider. Ridge `hot1` and `hot2` and emerald
+      `hot1` are already registered.
    2. Check that the hotkey can submit: its cooldown has ended and the
       authenticated agent listing reports `can_submit`.
    3. The exact bytes are staged with asserting hash, size and identity checks.
-   4. The fork is submitted on its own hotkey (`hot0`, `hot1` or `hot2`), under
-      its own agent name.
+   4. The fork is submitted on its own hotkey (ridge `hot0`, `hot1` or `hot2`,
+      or emerald `hot1`), under its own agent name.
    5. The receipt is recorded in a new ledger under `notes/submissions/`.
 
    Never store keys or wallet secrets.
@@ -1171,13 +1173,15 @@ runs, X0 was the only engine that completed tasks.
 
    More children may be added when a later strength meets the same
    conflicts.
-5. **Hotkeys (wallet `ridge`).**
+5. **Hotkeys (wallet `ridge` unless named).**
 
-   Final map, corrected by the user on December 8, 2026:
+   Final map, corrected by the user on December 8, 2026 and extended on
+   December 9, 2026:
 
    | Hotkey | Agent |
    |---|---|
    | `hot0`, `hot1`, `hot2` | Fork agents, up to three (see the fork track). `hot0` is new |
+   | emerald `hot1` | Fork hotkey added on December 9, 2026; it carries the VENUS fork (`cruz`), one of the three forks |
    | `hot3` | X0 |
    | `hot4` | X1 |
    | `hot5` | X2 |
@@ -1262,6 +1266,28 @@ any later agent. Only the user can change them. Wesley relayed them in
   meaningless identifiers and encoded code as integrity violations, with the
   full 18-hour cooldown. Under the fork rules, stripping is not a
   strengthening change (rule 4).
+- **No identity strings.** The submitted artifact carries no identifier value
+  or string that names our families, engines, versions, sources or forks.
+  The X files on December 9, 2026 carry, for example,
+  `BUILD_FAMILY = 'mixed_adaptive'`,
+  `IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v33'` (X1
+  `...transaction_workflow.v22`, X2 `...joint_frontier.v5`) and family keys
+  such as `'single_precision'` and `'multi_optimizer'` in X0's settings
+  table. The user added this rule on December 9, 2026.
+  - A label the code never uses is removed. A value the code uses is replaced
+    by the plain value or a neutral name, changed in that place only; this is
+    not a bulk rename.
+  - Log, error and diagnostic text that the agent emits follows the same
+    rule. Prompt text follows the prompt rule above.
+  - Identity lives outside the artifact: in `miners/registry.json`, the
+    submission ledger and the README, bound by SHA-256. A source may keep its
+    identity constants when the build strips them. Then every check that
+    compares a source with its artifact compares after the same strip, and
+    every check that reads an identity reads the build record.
+  - Each build keeps a list of the team's identity strings: family names,
+    implementation ids, version tags, engine names, and source, fork and
+    agent names. The gate matches the list against the artifact's string
+    values and identifiers, as whole strings, and fails on any match.
 - Code already submitted with such text cannot be withdrawn. Later versions
   must not carry it. Two such versions become public on 2026-12-14:
   - fork R4.6 `cruz` v1 (emerald/hot1) has a design header and docstrings;

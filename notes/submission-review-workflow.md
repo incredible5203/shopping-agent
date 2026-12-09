@@ -79,7 +79,10 @@ hotkeys are (final map, corrected the same day): `hot0` (new), `hot1` and
 agent. `hot0` and `hot4` and above are not registered yet
 ([map](#december-8-2026-x-family-focus-child-agents-and-hotkeys)). Until then
 the hotkeys were single/hot1, multi/hot2 and mixed/hot3. Older `emerald` examples in the historical CLI guide are preserved
-as historical instructions rather than rewritten.
+as historical instructions rather than rewritten. Since December 9, 2026 wallet `emerald`
+hotkey `hot1` is also a fork hotkey: it carries the VENUS fork (`cruz`), one
+of the three forks
+([entry](#december-9-2026-emerald-hot1-joins-the-fork-hotkeys)).
 
 The operator submitted the three primary v19 files before Anthony's final
 validation finished because the competition-entry window was closing. Preserve
@@ -439,3 +442,16 @@ later agent); Wesley relayed them. The rules are in
   X-family build adds it to the X gates, and the plan for that build is
   written in root-cause form. `cruz` v1 and X0 v33, both public from
   2026-12-14, keep their submitted text.
+- **No identity strings** (added by the user the same day). A submitted file
+  carries no value or string naming our families, engines, versions, sources
+  or forks, such as `BUILD_FAMILY` and `IMPLEMENTATION_ID`. Identity lives in
+  the registry, ledger and README by SHA-256, and each gate fails on any
+  string from the build's identity list.
+
+## December 9, 2026: emerald hot1 joins the fork hotkeys
+
+The user added wallet `emerald` hotkey `hot1` to the fork hotkey map. It
+carries the VENUS fork (`cruz`, accepted on December 9, 2026), which is fixed
+there. The number of forks stays at most three, one per hotkey, over ridge
+`hot0`, `hot1`, `hot2` and emerald `hot1`
+([rules](../AGENTS.md#public-winner-fork-submissions-user-december-8-2026)).
