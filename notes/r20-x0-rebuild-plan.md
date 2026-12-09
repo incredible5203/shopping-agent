@@ -111,3 +111,68 @@ window, if it passes sealed acceptance before the rebuild does. It does not coun
 | 4 | The rebuild (v35): E2, then E1 with the audited vetoes, then the E3 gate and E4, removing old paths first | Builder, after v34 |
 | 5 | Independent review, precheck, release gate, then sealed acceptance (practice world, paid, once) | |
 | 6 | Submission decision by the user | |
+
+## Audited decision rule (filled in from the veto audit, December 9, 2026)
+
+The source is [r20-veto-audit/README.md](r20-veto-audit/README.md) (commit `d097c6ecf`): 3,292 real labelled orders
+from 75 agents, the R19 census and released race episodes.
+
+**Hard vetoes.** Only these six blocked no correct order on real data:
+
+| Veto | Condition |
+|---|---|
+| V1 | Out of the requested store category (D18). An unresolved category never vetoes. |
+| V2 | A stated requirement contradicted, in the audited form. Every value the listing gives for the property is collected: merged key spellings, held lists and variant lists. The requirement is contradicted only if every value is comparable and differs. Word forms and stems do not count as a difference, and a missing key is unknown. |
+| V3 | Over budget, inclusive. A bare listing price is read in the request's money unit; only an explicitly stated conflicting unit makes the price unknown. This also fixes S7: the qualifying tools declare no price unit, and v33 refused every cart insertion. |
+| V4 | Wrong quantity or lines. |
+| V5 | Out of stock. |
+| V6 | A due duty not done. It is a precondition: do the duty, then finish. It never causes a stop. |
+
+**Ranking order.**
+1. Fewer requirements without positive evidence (unverifiable clauses drop out).
+2. More of the unknown values written in the listing's own text.
+3. Category member before unresolved.
+4. The declared objective, price ascending for cheapest goals.
+5. Tie-breaks.
+
+An E4 disagreement only ranks a candidate down. Evidence before price measured 3,373 correct against 3,081 for price
+first.
+
+**Stopping rule.** Read while the best read still fits above the finish reserve and the call reserve. Stop when the
+top candidate fits on evidence and either there is no ranking objective or the declared-order certificate holds
+(D22: declared order only, never a purchase condition).
+
+**Guaranteed finish.** At the reserve point, buy the top unvetoed candidate, and try the next one on any refusal.
+No model call is needed. Never stop while an unvetoed candidate exists.
+
+**Baskets.** Each item is ranked in its own category. V3, V4 and V6 apply to the whole basket. There is no
+single-item restriction.
+
+**Demoted or removed:**
+- as ranking or stopping signals: R8 optimality, unknown requirements, the kind fold, and D14's clause that a
+  variant list counts only when the variant is chosen (S3: 191 correct against 3 wrong blocked; relayed to Kevin);
+- as finish blocks, removed: latches, reserves and the dirty plan.
+
+**Pending user decision: the decline condition.**
+- D20's literal form declines only when every candidate of a category read to its end is vetoed. It permits 51 of
+  240 correct declines, because unknown candidates always remain.
+- **The proposed extension.** At the reserve point, decline when:
+  - the request allows "nothing found";
+  - no read candidate fits on evidence; and
+  - no live candidate states every verifiable requested value.
+- It permits 229 of 240 correct declines and turns 9 of 2,631 correct orders into declines.
+- Applied at each real episode's decision point:
+
+  | | Score |
+  |---|---:|
+  | The agents themselves | 0.720 |
+  | D20 literal | 0.779 |
+  | With the extension | 0.848 |
+
+- **Thin spots:**
+  - the extension was fitted after seeing qualifying declines;
+  - race declines are rarely correct (27 of 1,622);
+  - stock has no graded evidence;
+  - budget and quantity rest on few orders.
+
+  All of these need sealed confirmation.

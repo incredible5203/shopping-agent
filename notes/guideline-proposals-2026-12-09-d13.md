@@ -51,3 +51,10 @@ Proposed replacement for the X0 strength wording (D8 and D13):
   purchase condition; no global-optimality claim is made.
 - **D23.** Acceptance uses sealed data the team did not write, with a target of at least 0.70: ORO's practice world,
   at about $2 per engine, and released race episodes.
+
+## D14 refinement from the veto audit (for Kevin)
+
+The veto audit (`notes/r20-veto-audit/`, check S3) found that D14's clause "a list of selectable variants counts
+only when that variant is chosen" blocked 191 correct orders against 3 wrong ones on real labelled data: the judge
+accepted listings whose colour or size list included the requested value. Under D20 that clause is a ranking signal,
+not a veto. D14's other clauses stand.
