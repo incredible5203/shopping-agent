@@ -10,6 +10,7 @@ Stages (each resumable; an existing file is never re-fetched):
   index     leaderboard pages, top, top/history, races/current, races/history, races/{id}
   versions  status, runs and problems?phase=QUALIFYING for the selected agent versions
   race      problems?race_id for the winner and agents spread over the ranking of races 48 and 47
+  race-extend  add agents of one race at given ranks (--race-number 48 --ranks 2,3,... --top-scores 2)
   feedback  episode-results/{id}/feedback for every released qualifying and selected race episode
 
 Usage:
@@ -17,7 +18,7 @@ Usage:
   python3 -I collect.py --raw RAW select --max-versions 260
   python3 -I collect.py --raw RAW versions
   python3 -I collect.py --raw RAW race
-  python3 -I collect.py --raw RAW feedback [--deadline-utc 2026-12-09T17:00]
+  python3 -I collect.py --raw RAW feedback [--deadline-utc 2026-12-09T17:00] [--race-only]
 """
 from __future__ import annotations
 
@@ -286,6 +287,36 @@ def stage_race_select(raw: Path) -> None:
     print("race agents", len(chosen), flush=True)
 
 
+def stage_race_extend(raw: Path, race_number: int, ranks: list[int], top_scores: int, include=()) -> None:
+    """Add agents of one race at the given race ranks (and the best raw race scores, and named versions such as our
+    own qualifiers) to race-selection.json."""
+    sel_path = raw / "race-selection.json"
+    sel = json.loads(sel_path.read_text()) if sel_path.exists() else {"agents": []}
+    have = {(a["race_id"], a["agent_version_id"]) for a in sel["agents"]}
+    for path in sorted((raw / "index/races").glob("*.json.gz")):
+        body = load(raw, "index/races/" + path.name)["body"] or {}
+        race = body.get("race") or {}
+        if race.get("race_number") != race_number:
+            continue
+        ranked = sorted([q for q in body.get("qualifiers") or [] if q.get("race_rank")], key=lambda q: q["race_rank"])
+        wanted = [q for q in ranked if q["race_rank"] in set(ranks)]
+        wanted += sorted(ranked, key=lambda q: -(q.get("race_score") or 0))[:top_scores]
+        wanted += [q for q in body.get("qualifiers") or [] if q.get("agent_version_id") in set(include)]
+        for q in wanted:
+            key = (race["race_id"], q["agent_version_id"])
+            if key in have:
+                continue
+            have.add(key)
+            sel["agents"].append({"race_id": race["race_id"], "race_number": race_number,
+                                  "agent_version_id": q["agent_version_id"], "agent_name": q.get("agent_name"),
+                                  "race_rank": q.get("race_rank"), "race_score": q.get("race_score"),
+                                  "qualifying_score": q.get("qualifying_score"), "added": "race-extend " + now_utc()})
+            fetch(raw, f"race/{race['race_id']}/{q['agent_version_id']}/problems.json.gz",
+                  f"/agent-versions/{q['agent_version_id']}/problems?race_id={race['race_id']}")
+    sel_path.write_text(json.dumps(sel, indent=1))
+    print("race agents now", len(sel["agents"]), flush=True)
+
+
 def race_episodes(raw: Path):
     sel = raw / "race-selection.json"
     if not sel.exists():
@@ -303,9 +334,10 @@ def race_episodes(raw: Path):
     return out
 
 
-def stage_feedback(raw: Path, deadline: str | None) -> None:
-    """Pinned qualifying versions first, then the first 40 selected versions, then race episodes, then the rest."""
-    sel = json.loads((raw / "selection.json").read_text())["versions"]
+def stage_feedback(raw: Path, deadline: str | None, race_only: bool = False) -> None:
+    """Pinned qualifying versions first, then the first 40 selected versions, then race episodes, then the rest.
+    With race_only (decision D19: broad qualifying harvesting stopped), race episodes only."""
+    sel = [] if race_only else json.loads((raw / "selection.json").read_text())["versions"]
     head, tail = [], []
     for index, item in enumerate(sel):
         bucket = head if item["reason"].startswith("pinned") or index < 48 else tail
@@ -325,7 +357,12 @@ def stage_feedback(raw: Path, deadline: str | None) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
-    ap.add_argument("stage", choices=["index", "select", "versions", "race", "feedback"])
+    ap.add_argument("stage", choices=["index", "select", "versions", "race", "race-extend", "feedback"])
+    ap.add_argument("--race-number", type=int)
+    ap.add_argument("--ranks", default="")
+    ap.add_argument("--top-scores", type=int, default=0)
+    ap.add_argument("--race-only", action="store_true")
+    ap.add_argument("--include-versions", default="", help="comma-separated agent version ids to add (race-extend)")
     ap.add_argument("--max-versions", type=int, default=260)
     ap.add_argument("--deadline-utc", default=None)
     args = ap.parse_args(argv)
@@ -339,8 +376,11 @@ def main(argv=None) -> int:
         stage_versions(raw)
     elif args.stage == "race":
         stage_race_select(raw)
+    elif args.stage == "race-extend":
+        stage_race_extend(raw, args.race_number, [int(x) for x in args.ranks.split(",") if x], args.top_scores,
+                          [v for v in args.include_versions.split(",") if v])
     else:
-        stage_feedback(raw, args.deadline_utc)
+        stage_feedback(raw, args.deadline_utc, args.race_only)
     return 0
 
 

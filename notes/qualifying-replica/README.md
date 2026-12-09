@@ -41,8 +41,8 @@ had released details), so one replica covers every harvested qualifying episode 
 | Qualifying episodes harvested (full interaction) | 4453 |
 | Products (exact search row) / with exact detail record | 2750 / 1453 |
 | Recorded search pages (query, token) / distinct query strings | 5986 / 3311 |
-| Race episodes (races 47 and 48 harvested; 33 and 42 from repository archives) | 2520 |
-| Derived data, all files | 3.7 MB; largest 2.4 MB (limit 40 MB) |
+| Race episodes (races 47 and 48 harvested; 33 and 42 from repository archives) | 5400 |
+| Derived data, all files | 4.0 MB; largest 2.4 MB (limit 40 MB) |
 <!-- END COUNTS -->
 
 **Provenance.** Every episode row keeps `episode_result_id`, `agent_version_id`, `eval_run_id`,
@@ -348,8 +348,9 @@ Empirical race judge, leave one episode out within each race task: 1090 of 1796 
 <!-- END RACETABLE -->
 
 <!-- BEGIN RACENOTES -->
-**Harvested.** Races 47 and 48 (the latest complete suite-160 races; race 49 is still in qualifying): the winner and
-five more agents spread over each race's ranking, both validators, 180 episodes each. The repository already held two
+**Harvested.** Races 47 and 48 (the latest complete suite-160 races; race 49 is still in qualifying): first the
+winner and five more agents spread over each race's ranking, both validators, 180 episodes each; race 48 was then
+extended to 22 agents under D19 (see "Race 48 harvest" below). The repository already held two
 earlier public race archives, child in race 33 and REIGN in race 42 (180 each); they are included with their
 provenance. Every race is suite 160 with 90 tasks; races 33, 42 and 47 label every task family `world`, race 48 labels
 each task with one of its two world ids.
@@ -382,6 +383,158 @@ show (unsorted pages, 8-listing pages, opaque tokens, confused shoppers) are ava
 the race catalogues beyond what the sampled agents saw, the race tool descriptions, and when and why the mid-episode
 changes fire. The qualifying replica has no mid-episode changes because none was observed in qualifying.
 <!-- END RACENOTES -->
+
+## Membership verification (D18), race 48 harvest and ORO's practice world (D19)
+
+Added after decisions D18 and D19 (basis: `notes/r20-membership-and-harvest-2026-12-09.md`). Script:
+`python3 -I notes/qualifying-replica/membership.py --raw RAW --practice EXTRACTED` (writes `membership.json`).
+
+**Claim under test.** In ORO's worlds a listing's kind is its store category: (a) every accepted order of a task lies
+in one category (for a multi-item race task: every accepted order uses the same set of categories); (b) an order with
+a line outside that category fails, whatever its name says; (c) inside the category, names do not decide.
+
+**How the category field was found.** Per world, over every listing record seen in that world (search rows, detail
+and comparison records, text-serialized rows parsed as `key: value | ...`), a field qualifies when it is non-empty on
+every listing, never changes for a listing, splits the listings into 2 to n/2 groups, and its key is labelled as a
+category, aisle, department, section, shelf or group. Fields that partition but carry another label (brand, seller,
+price) are rejected and listed below. No key name is assumed: qualifying gave `aisle_name`, race 47 `item_shelf`,
+race 48's two worlds `product_department` and `group_name`, the practice world `category` (whose search tool also
+filters by `department_label`, matched against that field in the world's code).
+
+**Grouping and limits.** Race goal texts are hidden, so race orders are grouped by `task_id` within each world (race
+48 tasks carry their world id as family). A race task with no passed episode cannot test (a) or (b). Where the
+requested kind is unknown (races, practice), check (c) uses the category label's own words as the stand-in for the
+kind's words; in qualifying it uses the goal's kind word.
+
+<!-- BEGIN MEMBERSHIP -->
+| World | Category field found (other partitioning fields) | Tasks | (a) accepted orders | (b) outside the accepted categories | (c) inside: do names decide? |
+|---|---|---|---|---|---|
+| qualifying | `aisle_name` | 27 with an accepted order (27 with 2+), 3 without | 27 one category, 0 the same multi-category set, 0 differing | 22 orders with a line outside: 0 passed; failed: request_not_met 22; 6 of those lines named like the kind | 3118 orders inside: 2631 passed; failed: request_not_met 252, needs_not_found 178, not_the_best_option 57; accepted lines without the kind's words 1252 (with: 1379); failed lines with them 192 |
+| race 47 world | `item_shelf` (rejected: seller_name) | 50 with an accepted order (45 with 2+), 36 without | 26 one category, 24 the same multi-category set, 0 differing | 7 orders with a line outside: 0 passed; failed: request_not_met 5, process_requirement_missed 2; 0 of those lines named like the kind | 455 orders inside: 327 passed; failed: process_requirement_missed 77, request_not_met 38, not_the_best_option 13; accepted lines without the kind's words 94 (with: 452); failed lines with them 235 |
+| race 48 w-3cf4caadefab | `product_department` (rejected: product_marque) | 15 with an accepted order (15 with 2+), 30 without | 11 one category, 4 the same multi-category set, 0 differing | 0 orders with a line outside: 0 passed; failed: none; 0 of those lines named like the kind | 485 orders inside: 296 passed; failed: process_requirement_missed 149, request_not_met 29, not_the_best_option 11; accepted lines without the kind's words 99 (with: 245); failed lines with them 250 |
+| race 48 w-a0fda4381e47 | `group_name` (rejected: in_stock, list_price, manufacturer_name, seller) | 20 with an accepted order (16 with 2+), 25 without | 12 one category, 8 the same multi-category set, 0 differing | 0 orders with a line outside: 0 passed; failed: none; 0 of those lines named like the kind | 716 orders inside: 201 passed; failed: process_requirement_missed 343, request_not_met 81, not_the_best_option 76, needs_not_found 15; accepted lines without the kind's words 61 (with: 181); failed lines with them 550 |
+| practice w-095308155916 | `category` | 30 tasks | 95/95 accepted sets and 100/100 stated-requirement sets lie in one category (5 empty: decline is correct) | 11286 (task, listing) pairs outside the category carry the requested kind's words; 0 accepted | accepted in-category listings without the kind's words 417 (with: 1478); in-category listings with the words but not accepted 15638 |
+
+Out-of-category listings whose names look like the kind:
+
+- qualifying, t-108fbf1075: "Anri Popping Candy Cola Flavor with Lollipop 13.8g - (Mickey & Friends)" in Lollipops & Hard Candy (accepted: Cola) failed: request_not_met
+- qualifying, t-a38af7fbd2: "【1935 Favorites】 Heavy-Duty Boutique Quality Knit Lace Short-Sleeve Cardigan - Womens Summ" in Shirts (accepted: Women's Sweaters and Cardigans) failed: request_not_met
+- qualifying, t-b47de9595e: "Cozy Up Chinese style Japan Men Linen Embroidery Robes Tang Suit Sleeves Coat Loose Wind B" in Shirts (accepted: Women's Sweaters and Cardigans) failed: request_not_met
+- qualifying, t-b834e3e526: "Slim Fit Short Sleeve Hoodie T-Shirt Womens Summer Korean Style Versatile Base Layer Shirt" in Shirts (accepted: Sweatshirts and Hoodies) failed: request_not_met
+- practice w-095308155916, t-069a67a0c4: "clu Black Shadow Milk Biscuit‌ Hoodie Anime Cookie Run Kingdo Sweatshirt Unisex Long Sleev" in Hoodies & Sweatshirts (accepted category UHT Milk(Ready to Drink)) not accepted
+- practice w-095308155916, t-069a67a0c4: "Cute Childrens Watch Girl Student Simple Forest System High Aesthetic Value Milk Call Girl" in Casual & Fashion Watches (accepted category UHT Milk(Ready to Drink)) not accepted
+
+Counterexamples to (a) or (b): none in any world.
+<!-- END MEMBERSHIP -->
+
+<!-- BEGIN MEMBERSHIPNOTES -->
+**Result per world.** No counterexample to (a), (b) or (c) in any world.
+
+| World | (a) | (b) | (c) | Verdict |
+|---|---|---|---|---|
+| Qualifying | 27 of 27 tasks, all with 2+ accepted orders | 22 of 22 outside orders failed, 6 of them named like the kind | names neither required nor sufficient | supports |
+| Race 47 | 50 tasks (45 with 2+), 0 differing | 7 of 7 outside orders failed (graphics cards for a desktop task) | supports | supports |
+| Race 48, world `w-3cf4caadefab` | 15 tasks (15 with 2+), 0 differing | no order ever left the accepted departments: untested | supports | supports (a), (c); (b) inconclusive |
+| Race 48, world `w-a0fda4381e47` | 20 tasks (16 with 2+), 0 differing | no order ever left the accepted groups: untested | supports | supports (a), (c); (b) inconclusive |
+| Practice world | 95 of 95 accepted sets, 100 of 100 stated-requirement sets | no out-of-category listing accepted on any task | supports | supports |
+
+Out-of-category listings named like the kind that failed or were not accepted include a "Popping Candy Cola Flavor"
+lollipop (cola task), a "Knit Lace Short-Sleeve Cardigan" filed under Shirts (two cardigan tasks), a "Hoodie T-Shirt"
+under Shirts (hoodie task), "Denim Skirt Pants" under Jeans (practice skirt task) and "unisex hoodies" jackets under
+Bomber Jackets (practice hoodie task). Accepted listings without the kind's words include "Thums up Cold Drink India"
+(cola), running and walking shoes (sneakers), "palda" school skirts (practice, skirts) and hooded jackets (practice,
+hoodies). Inside the category, failures come from attributes, hidden needs, the cheapest choice and, in races,
+process requirements.
+
+**Limits of the evidence.** Race goal texts are hidden, so a race task's kind is known only through its accepted
+orders: tasks with no passed episode (36 of 86 in race 47; 30 and 25 of 45 in race 48's worlds) test nothing.
+Race 48 cannot test (b), because no agent in the sample ordered outside the accepted categories of a task that had
+a pass. The practice world's answers come from ORO's world generator; they show how ORO computes accepted sets, not how
+a race judge behaves. In the practice world the category is also declared by the contract: `find_products` filters
+by `department_label`, which its world code matches exactly against the catalogue's `category`.
+
+**Race 48 harvest (D19).** Race 48 now has 22 agents: the original 6 (ranks 1, 35, 69, 102, 136, 170) plus 16 at
+ranks 2, 3, 5, 7, 8, 15, 30, 45, 55, 75, 90, 115, 130, 145, 160 and 168, from the top, the middle and the bottom of
+the ranking, with race scores of 0.006-0.195. That is 3,960 episodes. Every agent runs all 90 tasks, so both
+task families are covered: 45 tasks each in `w-3cf4caadefab` and `w-a0fda4381e47`, 1,980 episodes each. 497 passed.
+Failures: `request_not_met` 1,475, `process_requirement_missed` 1,422, `did_not_finish` 302, `not_the_best_option`
+249, `needs_not_found` 15. Notes were injected into tool results in 1,102 episodes. `race.json.gz` now holds 5,400
+race episodes in 435 KB. On race finishes that another agent's episode had repeated, the leave-one-episode-out race
+judge agrees on 2,671 of the 2,675 covered.
+
+**Race 49.** Qualifying closes at 19:00 UTC today; 161 qualifiers were listed at 14:45 UTC. Races 45-48 started at
+qualifying close and completed between 01:20 and 02:02 UTC the next day, so race 49 should complete around
+01:20-02:05 UTC on December 10. Proposed harvest once `races/current` shows `RACE_COMPLETE` and details are
+released:
+
+```bash
+cd /tmp/claude-1001/s/730787918976/scratchpad/replica   # or any raw folder
+C=/work/_tensor/oro/private/oro/notes/qualifying-replica/collect.py
+python3 -I $C --raw $PWD/raw index
+python3 -I $C --raw $PWD/raw race-extend --race-number 49 --top-scores 3 \
+  --ranks 1,2,3,5,8,12,20,30,40,50,60,70,80,90,100,110,120,130,140,150,155,160 \
+  --include-versions 06b193ab-a24d-7710-8000-63ad31080bf3        # our fork, a race-49 qualifier
+python3 -I $C --raw $PWD/raw feedback --race-only                # about 26 x 180 GETs, about 70 minutes at 0.9 s
+python3 -I /work/_tensor/oro/private/oro/notes/qualifying-replica/build_data.py --raw $PWD/raw --race-only
+python3 -I /work/_tensor/oro/private/oro/notes/qualifying-replica/membership.py --raw $PWD/raw --races 47 48 49
+```
+
+**ORO's practice world.** The Git LFS object for `public/oro/data/local-test/env-pack.tar.gz` (oid
+`deea6de0…3f2dc4`, size 4,404,969) was fetched with one public GET from
+`media.githubusercontent.com/media/ORO-AI/oro/6b1342b…/data/local-test/env-pack.tar.gz` (the media endpoint of
+GitHub's LFS storage for the checkout's commit). Its SHA-256 and size match the pointer. The tarball was extracted
+into `/tmp/claude-1001/s/730787918976/scratchpad/practice-world/extracted/`. The extractor refused absolute paths,
+`..`, links and devices (none were present; 70 regular files) and made nothing executable. No code from it was run.
+The `public/oro` checkout was not touched. Structure:
+
+- **Delivery.** `w-095308155916-practice`, kind `practice`, pack `p-84d13032297e`, pack format 1, runtime contract 8,
+  signed (ed25519, key `oro-world-pack-v1`). The world logic is a Starlark program (`world/code/main.star`,
+  `starlark-pyo3` 2026.1.3, generator `oro-env-gen 0.1.0`). Limits: 38 steps, 78 turns, 3 messages (a message budget
+  of 3), 4,096 argument bytes.
+- **Catalogue.** 12,441 listings (`id`, `title`, `brand`, `category`, `price`, `in_stock`, `facts`, `description`),
+  16 categories (Pants & Jeans 959, Clocks 932, Hoodies & Sweatshirts 929, …), 7 out of stock. Three search indexes
+  ship with it: BM25 over titles (`jasu`), category (`nemogi`) and brand (`kojefe`).
+- **Tools (8, randomized names).**
+  - `find_products(search_using=typed|fields, free_text, department_label, product_maker, spend_cap, page_no_index ≤ 3)`;
+  - `datasheet_for_item(target_id)` and `view_listing(id)`;
+  - `keep_to_bag(cart_step=include|discard, chosen_product, how_many ≤ 5)`, `review_cart_contents()` and
+    `settle_purchase()`;
+  - `give_up_task(remark_text)` and `write_customer(note_body)`.
+
+  Search results are sorted by listing id, not by price. Pages hold 7 listings, and at most 3 pages can be read.
+- **Tasks (30).** A request text, 2-4 hidden-need properties per task, and 0-3 "situations" per task: mid-episode
+  stock-outs announced by the shopper, triggered by a step number or a cart action. The shopper's message classifier
+  is LLM-based (`model_decide` with `google/gemma-4-31b-it`, `openai/gpt-oss-120b`, `meta-llama/llama-4-maverick`,
+  `typesafe/jev-1.13`).
+- **Answers and grading.** Each task has 1-8 answer variants, one per combination of situations. Each variant has one
+  item (quantity 1) with:
+  - the accepted listings;
+  - the listings that meet only the stated requirements;
+  - prices, the budget and the best-price bound;
+  - a decline-is-correct flag (5 of 100 variants).
+
+  The world's `grade()` checks these and returns `did not finish`, `needs not found`, `process requirement missed`
+  (a decline note that names a catalogue id, i.e. offers a substitute), `changes missed`, `not the best option` or
+  `request not met`.
+
+**What a practice-world run of our engines would need** (not run: the agent's and the shopper's model calls are
+paid and need the user's approval).
+
+1. A separate copy of `public/oro` at commit `6b1342b`, for example `git clone` or `git worktree` into the scratch
+   folder, so the checkout stays untouched. Place the verified pack at `data/local-test/env-pack.tar.gz` there, or set
+   `LOCAL_ENV_PACK_PATH` to its path inside the copy, which the runner mounts at `/workspace`.
+2. `.env` with `OPENROUTER_API_KEY` (the user's key). The proxy checks each model against the live allowlist. X0's
+   models are allowlisted; the shopper classifier models are run by the world.
+3. `docker compose build test test-proxy test-search-server sandbox` in the copy. Docker 29.9 is installed, this user
+   is in the `docker` group, and 131 GB is free against the 16 GB the guide asks for.
+4. Copy the agent file into the copy (it must be under `/workspace`), for example X0 v33 bytes. Then run
+   `docker compose run test --agent-file <file> [--problems N --seed S]`, and afterwards
+   `docker compose --profile test down`.
+5. Cost: about one qualifying run per engine (X0 v33 spent $1.90-1.93 per 30 qualifying tasks), plus the
+   shopper-classifier calls. Note that the practice tools differ from qualifying (`find_products` with
+   `search_using`, `keep_to_bag` with `cart_step`). The guide warns not to tune to them: the run checks protocol
+   handling and generality, not race performance.
+<!-- END MEMBERSHIPNOTES -->
 
 ## Known gaps
 

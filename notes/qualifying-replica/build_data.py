@@ -692,19 +692,18 @@ def race_role(name, args, obs):
 
 
 def race_order(row_steps):
-    """Final cart as [(id, qty)] from a race episode: the last observation that lists cart lines."""
+    """Final cart as [(id, qty)] from a race episode: the last observation that lists cart lines (also inside a
+    result nested under an injected-note key, as in race 48)."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import membership as M  # noqa: E402  (the generic cart reader shared with the membership checks)
     last = None
     for step in row_steps:
-        obs = step["obs"]
-        if isinstance(obs, dict):
-            for value in obs.values():
-                if isinstance(value, list) and value and all(isinstance(v, dict) for v in value):
-                    ids = [next((v[k] for k in v if k in ("id", "item_id_code", "idCode", "item_id", "sku_code")), None)
-                           for v in value]
-                    qtys = [next((v[k] for k in v if k in ("item_count", "units_total", "qty", "quantity", "how_many",
-                                                            "count", "line_pieces")), None) for v in value]
-                    if all(ids) and all(isinstance(q, int) for q in qtys) and step["role"] != "search":
-                        last = sorted([[i, q] for i, q in zip(ids, qtys) if q > 0])
+        if step["role"] == "search":
+            continue
+        lines = M.cart_lines(step["obs"])
+        if lines is not None:
+            last = sorted([[i, q] for i, q in lines if q > 0])
     return last
 
 
@@ -865,9 +864,20 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out", default=str(HERE / "data"))
+    ap.add_argument("--race-only", action="store_true",
+                    help="rebuild race.json.gz only and update its manifest entry (qualifying files untouched)")
     args = ap.parse_args(argv)
     raw, out = Path(args.raw), Path(args.out)
     report = {}
+    if args.race_only:
+        manifest = json.loads((out / "manifest.json").read_text())
+        race = build_race(raw, report)
+        manifest["files"]["race.json.gz"] = write_gz(out / "race.json.gz", race)
+        manifest["counts"]["race_episodes"] = race["counts"]["episodes"]
+        manifest["report"]["race"] = report["race"]
+        (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str) + "\n")
+        print(json.dumps(report["race"], indent=1))
+        return 0
     goals, versions, catalogue, page_table, episodes = build_qualifying(raw, out, report)
     check_terminal(episodes, report)
     tasks, generic = build_tasks(goals, episodes, catalogue, report)

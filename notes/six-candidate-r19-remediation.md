@@ -747,3 +747,43 @@ model output.
 
 The spend was $2.26 of the $4.5 cap; with the R19 runs the cycle total is $10.26. Both anchors fall within the
 replica's acceptance (±0.15), so the replica is used to judge the next X0 build.
+
+## 30. D18 verified and adopted; the fork session's race-48 contract check for the X family (about 16:30 UTC)
+
+- **Membership verification** ([r20-membership-and-harvest-2026-12-09.md](r20-membership-and-harvest-2026-12-09.md),
+  "Verification"; `notes/qualifying-replica/membership.json`). The category field was found generically in every
+  world: `aisle_name`, `item_shelf`, `product_department`, `group_name`, `category`. The three checks found no
+  counterexample anywhere:
+
+  | World | (a) one category per task | (b) out-of-category orders fail | (c) names do not decide |
+  |---|---|---|---|
+  | Qualifying | 27/27 | 22/22 | yes |
+  | Race 47 | 50 tasks, 0 differing | 7/7 | yes |
+  | ORO's practice world | 95/95 | 0 of 11,286 out-of-category look-alikes accepted | yes |
+  | Race 48 (two worlds) | supports | untested: no case arose | supports |
+
+  In the practice world, the category is also part of the declared contract: search filters by
+  `department_label`, which the world matches exactly against `category`. The adoption rule approved with D18
+  ("adopt if both independent worlds agree") is met by race 47 and the practice world, so **D18 is adopted** for
+  the X0 build. Race 49 will test (b) again once it has run.
+- **Harvest (D19).**
+  - Race 48 now covers 22 agents, ranks 1-170, with 3,960 episodes over all 90 tasks.
+  - The practice world was fetched from ORO's public LFS (SHA-256 and size verified) and is held as data. Running
+    engines there needs Docker and paid model calls (about $2 per engine), which awaits the user.
+  - Race 49 is expected to finish around 01:20-02:05 UTC on December 10; its harvest follows.
+- **Race-48 contract check, flagged by the fork session**
+  ([winners/notes/2026-12-09-consistency-selection.md](../winners/notes/2026-12-09-consistency-selection.md),
+  sections 1 and 7). Race-48 worlds:
+  - serialise listings as text records (`key: value | …`, `details: a=b; c=d`);
+  - wrap observations under random keys;
+  - rename tools and arguments per world;
+  - have shoppers who demand pacing or reply confused.
+
+  fork_1 read 0 listings in 1,522 such observations. X0 binds JSON paths and has no text-record reading.
+  - **Root cause for the race:** the observation-reading stage assumes JSON records at bound paths.
+  - **General change, added to the running X0 build:** a format-agnostic record normaliser, structural unwrapping,
+    merged key-spelling twins, tool roles read from schema and description, pacing as a procedural duty, and a
+    re-ask after a confused reply. X0 writes these in its own mechanism; nothing is copied from public agents or
+    forks.
+  - The replica is adding race-48 contract variants: text records, wrapped observations, a renamed contract, a
+    pacing shopper, and their combination.

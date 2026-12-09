@@ -235,6 +235,56 @@ def hidden_needs(manifest):
             ", ".join(f"{k} {v}" for k, v in rates.items()) + " (`none`: no property word shared).")
 
 
+def fmt(counts):
+    return ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])) if counts else "none"
+
+
+def membership_tables(m):
+    rows = []
+    worlds = [m["qualifying"]] + m["races"] + ([m["practice"]] if m.get("practice") else [])
+    for w in worlds:
+        c, f = w.get("counts", {}), w.get("category_field", {})
+        rejected = ", ".join(x["field"] for x in f.get("partitioning_fields", []) if x["field"] != f.get("chosen"))
+        if w["world"].startswith("practice"):
+            a = f"{c.get('lita_one_category', 0)}/{c.get('lita_sets', 0)} accepted sets and {c.get('reza_one_category', 0)}/" \
+                f"{c.get('reza_sets', 0)} stated-requirement sets lie in one category ({c.get('lita_empty', 0)} empty: decline is correct)"
+            b = f"{c.get('b_outside_named_like_category', 0)} (task, listing) pairs outside the category carry the requested " \
+                f"kind's words; {c.get('b_outside_named_like_category_accepted', 0)} accepted"
+            cc = f"accepted in-category listings without the kind's words {c.get('c_inside_accepted_unnamed', 0)} " \
+                 f"(with: {c.get('c_inside_accepted_named', 0)}); in-category listings with the words but not accepted " \
+                 f"{c.get('c_inside_not_accepted_named', 0)}"
+            tasks = f"{w.get('tasks')} tasks"
+        else:
+            fails = {k[len('b_outside_failed_'):]: v for k, v in c.items() if k.startswith("b_outside_failed_") and v}
+            inside_fail = {k[len('c_inside_failed_'):]: v for k, v in c.items() if k.startswith("c_inside_failed_") and v}
+            tasks = (f"{c.get('tasks_with_accepted_order', 0)} with an accepted order ({c.get('tasks_with_2plus_accepted_orders', 0)} "
+                     f"with 2+), {c.get('tasks_without_accepted_order', 0)} without")
+            a = (f"{c.get('a_tasks_one_category', 0)} one category, {c.get('a_tasks_same_multi_category_set', 0)} the same "
+                 f"multi-category set, {c.get('a_tasks_with_differing_category_sets', 0)} differing")
+            b = (f"{c.get('b_orders_outside', 0)} orders with a line outside: {c.get('b_outside_passed', 0)} passed; failed: "
+                 f"{fmt(fails)}; {c.get('b_outside_lines_named_like_the_kind', 0)} of those lines named like the kind")
+            cc = (f"{c.get('c_orders_inside', 0)} orders inside: {c.get('c_inside_passed', 0)} passed; failed: {fmt(inside_fail)}; "
+                  f"accepted lines without the kind's words {c.get('c_lines_passed_unnamed', 0)} (with: "
+                  f"{c.get('c_lines_passed_named', 0)}); failed lines with them {c.get('c_lines_failed_named', 0)}")
+        rows.append((w["world"], f"`{f.get('chosen')}`" + (f" (rejected: {rejected})" if rejected else ""), tasks, a, b, cc))
+    out = [table(["World", "Category field found (other partitioning fields)", "Tasks", "(a) accepted orders",
+                  "(b) outside the accepted categories", "(c) inside: do names decide?"], rows), ""]
+    examples = []
+    for w in worlds:
+        for row in (w.get("b_examples_named_like_kind_but_outside") or [])[:4]:
+            examples.append(f"{w['world']}, {row['task']}: \"{row['name']}\" in {row['category']} (accepted: "
+                            f"{', '.join(map(str, row['accepted_categories']))}) {'passed' if row['passed'] else 'failed: ' + str(row['failure'])}")
+        for row in (w.get("b_examples_named_like_category_but_outside") or [])[:2]:
+            examples.append(f"{w['world']}, {row['task']}: \"{row['title']}\" in {row['category']} (accepted category "
+                            f"{row['accepted_category']}) not accepted")
+    if examples:
+        out += ["Out-of-category listings whose names look like the kind:", ""] + [f"- {e}" for e in examples] + [""]
+    counter = [f"{w['world']}: {json.dumps(w.get('counterexamples_a_or_b') or w.get('a_counterexamples'))}"
+               for w in worlds if (w.get("counterexamples_a_or_b") or w.get("a_counterexamples"))]
+    out += ["Counterexamples to (a) or (b): " + ("; ".join(counter) if counter else "none in any world.")]
+    return "\n".join(out)
+
+
 def replace_block(text, name, body):
     begin, end = f"<!-- BEGIN {name} -->", f"<!-- END {name} -->"
     block = f"{begin}\n{body}\n{end}"
@@ -255,6 +305,9 @@ def main():
         text = replace_block(text, "RACETABLE", race_table(v))
         text = replace_block(text, "REGULARITIES", regularity_table(v))
     text = replace_block(text, "ENGINETABLE", engines_tables())
+    m = load("membership.json")
+    if m:
+        text = replace_block(text, "MEMBERSHIP", membership_tables(m))
     readme.write_text(text)
     return 0
 
