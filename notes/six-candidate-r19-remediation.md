@@ -813,3 +813,14 @@ It asks the user for four decisions: U1 (decision rule), U2 (single controller, 
 (RC-C as a stopping signal) and U4 (sealed evaluation in the practice world). The running X0 build was told to keep
 its architecture-independent parts separable (normaliser, D14, D18, dialogue, coverage check) until the user
 decides.
+
+## 32. Decisions D20-D23: Kevin's U1-U4 approved as recommended (user, about 16:50 UTC)
+
+- D20 replaces the decision rule with expected score under audited hard vetoes and a guaranteed finish.
+- D21 rebuilds X0 as one plan-and-execute controller.
+- D22 uses a declared result order only as a search stopping signal.
+- D23 approves sealed evaluation in ORO's practice world.
+
+The plan is [r20-x0-rebuild-plan.md](r20-x0-rebuild-plan.md). v34 completes its gates and is kept as a fallback
+candidate. The AGENTS.md wording is relayed to Kevin in
+[guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).

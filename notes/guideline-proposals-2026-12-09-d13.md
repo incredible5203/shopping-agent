@@ -32,3 +32,22 @@ Proposed addition to the "No identity strings" bullet:
   `collisions`) with its reason and the kind of match it covers. The gate accepts only declared collisions, reports
   every accepted match per build, and fails on any undeclared match. A declared collision is never renamed; that
   would change behaviour, and bulk renaming is forbidden anyway.
+
+## X0 decision rule replaced (user, December 9, 2026, decisions D20-D23 on Kevin's U1-U4)
+
+Proposed replacement for the X0 strength wording (D8 and D13):
+
+- **D20.** X0 decides by the expected-score rule under audited hard vetoes, with a guaranteed finish.
+  - **Hard vetoes** are only conditions that make an order score 0 and that the listing itself evidences: out of
+    category, a stated requirement contradicted by the listing's own key and value, over budget, wrong quantity or
+    out of stock, and a due procedure duty not done.
+  - **The veto audit.** A veto stays hard only if, on graded real output, the finishes it blocks are mostly ones
+    that would have scored 0. Every other check ranks candidates and blocks none.
+  - **The finish.** Never stop while a candidate that no veto excludes exists. Decline only when the vetoes exclude
+    every candidate of the category read to its end.
+  - **The strength gate.** Zero requirement-violating orders and zero wrong declines.
+- **D21.** X0 is rebuilt as a single plan-and-execute controller with a code-only finish for baskets of any size.
+- **D22.** A result order the world's contract declares is used only as a search stopping signal, never as a
+  purchase condition; no global-optimality claim is made.
+- **D23.** Acceptance uses sealed data the team did not write, with a target of at least 0.70: ORO's practice world,
+  at about $2 per engine, and released race episodes.
