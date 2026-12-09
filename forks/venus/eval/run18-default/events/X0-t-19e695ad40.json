@@ -1,0 +1,216 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "walk_away"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 2,
+  "literal": {
+   "budget": 260.0,
+   "messages": 3
+  },
+  "charging": []
+ },
+ {
+  "kind": "auto_pages",
+  "step": 4,
+  "pages": 1
+ },
+ {
+  "kind": "auto_pages",
+  "step": 6,
+  "pages": 1
+ },
+ {
+  "kind": "auto_pages",
+  "step": 12,
+  "pages": 1
+ },
+ {
+  "kind": "auto_pages",
+  "step": 16,
+  "pages": 1
+ },
+ {
+  "kind": "settle_check",
+  "step": 25,
+  "faults": [
+   "1 cart line(s) for 2 requested item(s); hold exactly one line per item"
+  ]
+ },
+ {
+  "kind": "auto_pages",
+  "step": 27,
+  "pages": 1
+ },
+ {
+  "kind": "page_note",
+  "step": 28,
+  "note": "4 of the 7 matches are seen so far; page on with token_token=q2ea1f4 (or search narrower) before choosing"
+ },
+ {
+  "kind": "end",
+  "ending": "declined",
+  "steps": 30,
+  "model_calls": 16,
+  "spend": 0.01419
+ }
+]

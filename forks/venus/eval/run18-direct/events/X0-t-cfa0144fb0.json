@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "buy_listing"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart_view": "trolley_contents",
+   "buy": "buy_listing",
+   "decline": "report_no_match"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 1300.0,
+   "messages": 3
+  },
+  "charging": []
+ },
+ {
+  "kind": "settle_check",
+  "step": 7,
+  "faults": []
+ },
+ {
+  "kind": "review",
+  "step": 7,
+  "ok": true
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 8,
+  "model_calls": 8,
+  "spend": 0.00582
+ }
+]

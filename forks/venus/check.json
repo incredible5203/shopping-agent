@@ -1,8 +1,8 @@
 {
- "source_bytes": 80825,
+ "source_bytes": 85138,
  "artifact": "forks/venus/dist/agent.py",
- "artifact_bytes": 80825,
- "artifact_sha256": "b1046e7f4be08cb756a27d7a112b30f74c8fa4ad7edf3b286d67b94e434296cc",
+ "artifact_bytes": 85138,
+ "artifact_sha256": "0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f",
  "limit_bytes": 900000,
  "size_ok": true,
  "agent_main": true,
@@ -12,77 +12,187 @@
  "similarity": [
   {
    "against": "public.06ae7117-da3e-790e-8000-b5a6bd34251d",
-   "structural_jaccard": 0.008937,
-   "prompt_jaccard": 0.014057,
+   "structural_jaccard": 0.009343,
+   "prompt_jaccard": 0.013717,
    "identical_functions": 1
   },
   {
    "against": "public.06ae3865-3cdc-7ce7-8000-220bd4158d7c",
-   "structural_jaccard": 0.008419,
-   "prompt_jaccard": 0.015793,
+   "structural_jaccard": 0.008768,
+   "prompt_jaccard": 0.015369,
    "identical_functions": 0
   },
   {
    "against": "public.06ae8bc6-0d30-79f8-8000-247eb2ae4848",
-   "structural_jaccard": 0.008289,
-   "prompt_jaccard": 0.014525,
+   "structural_jaccard": 0.008679,
+   "prompt_jaccard": 0.014175,
    "identical_functions": 0
   },
   {
    "against": "public.06ae8b85-fa05-7749-8000-df05b7932623",
-   "structural_jaccard": 0.008234,
-   "prompt_jaccard": 0.015981,
+   "structural_jaccard": 0.008512,
+   "prompt_jaccard": 0.015574,
    "identical_functions": 0
   },
   {
    "against": "public.06adb60e-c845-77e5-8000-2c1d5390a8e8",
-   "structural_jaccard": 0.00821,
-   "prompt_jaccard": 0.000167,
-   "identical_functions": 0
-  },
-  {
-   "against": "public.06ada570-ceba-733a-8000-913d7b31db8e",
-   "structural_jaccard": 0.008093,
-   "prompt_jaccard": 0.001744,
+   "structural_jaccard": 0.008446,
+   "prompt_jaccard": 0.000162,
    "identical_functions": 0
   },
   {
    "against": "public.06adcf26-4e80-7bf2-8000-65c6b0bb6fb2",
-   "structural_jaccard": 0.008012,
-   "prompt_jaccard": 0.000743,
+   "structural_jaccard": 0.008232,
+   "prompt_jaccard": 0.000579,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ada570-ceba-733a-8000-913d7b31db8e",
+   "structural_jaccard": 0.008228,
+   "prompt_jaccard": 0.001669,
    "identical_functions": 0
   },
   {
    "against": "public.06ae76fd-9f77-7c57-8000-e1a43c9e5c1f",
-   "structural_jaccard": 0.007844,
-   "prompt_jaccard": 0.014387,
+   "structural_jaccard": 0.008138,
+   "prompt_jaccard": 0.014035,
    "identical_functions": 0
   },
   {
    "against": "public.06adc9ac-6769-7656-8000-e2c576a28fb5",
-   "structural_jaccard": 0.007686,
-   "prompt_jaccard": 0.000558,
+   "structural_jaccard": 0.008118,
+   "prompt_jaccard": 0.00054,
    "identical_functions": 0
   },
   {
    "against": "public.06aeca7f-6345-71ed-8000-108dfc636797",
-   "structural_jaccard": 0.007639,
-   "prompt_jaccard": 0.012989,
-   "identical_functions": 0
-  },
-  {
-   "against": "public.06ae7239-14de-74d9-8000-263e78622c43",
-   "structural_jaccard": 0.007584,
-   "prompt_jaccard": 0.015883,
+   "structural_jaccard": 0.007971,
+   "prompt_jaccard": 0.012692,
    "identical_functions": 0
   },
   {
    "against": "public.06adb7ae-1f0b-7a04-8000-2637a933387d",
-   "structural_jaccard": 0.007458,
-   "prompt_jaccard": 0.000487,
+   "structural_jaccard": 0.007899,
+   "prompt_jaccard": 0.000473,
+   "identical_functions": 0
+  },
+  {
+   "against": "public.06ae7239-14de-74d9-8000-263e78622c43",
+   "structural_jaccard": 0.007898,
+   "prompt_jaccard": 0.015454,
    "identical_functions": 0
   }
  ],
  "similarity_ok": true,
- "ok": true
+ "ok": true,
+ "source_venus_v10": {
+  "structural_jaccard": 0.004156,
+  "containment_of_fork": 0.062198,
+  "prompt_jaccard": 0.008223,
+  "identical_functions": 0
+ },
+ "team_unpublished": [
+  {
+   "against": "submitted/hot1-S0v19.py",
+   "structural_jaccard": 0.004866,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "submitted/hot2-M0v19.py",
+   "structural_jaccard": 0.005104,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "submitted/hot2-M0v21.py",
+   "structural_jaccard": 0.005014,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "submitted/hot3-X0v19.py",
+   "structural_jaccard": 0.005352,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/mixed_adaptive/agent.py",
+   "structural_jaccard": 0.004891,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/mixed_adaptive/alternate.py",
+   "structural_jaccard": 0.004143,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/mixed_adaptive/x2.py",
+   "structural_jaccard": 0.006945,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/multi_optimizer/agent.py",
+   "structural_jaccard": 0.004736,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/multi_optimizer/alternate.py",
+   "structural_jaccard": 0.004396,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/single_precision/agent.py",
+   "structural_jaccard": 0.004312,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "implementations/single_precision/alternate.py",
+   "structural_jaccard": 0.004272,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/01_single_precision/agent.py",
+   "structural_jaccard": 0.00445,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/01_single_precision/agent_v1.py",
+   "structural_jaccard": 0.004272,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/02_multi_optimizer/agent.py",
+   "structural_jaccard": 0.004736,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/02_multi_optimizer/agent_v1.py",
+   "structural_jaccard": 0.004404,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/03_mixed_adaptive/agent.py",
+   "structural_jaccard": 0.005066,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "miners/03_mixed_adaptive/agent_v1.py",
+   "structural_jaccard": 0.004187,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  }
+ ]
 }

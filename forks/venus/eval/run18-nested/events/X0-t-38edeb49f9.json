@@ -1,0 +1,134 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "settle_trolley"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 5100.0,
+   "messages": 3
+  },
+  "charging": []
+ },
+ {
+  "kind": "auto_pages",
+  "step": 5,
+  "pages": 3
+ },
+ {
+  "kind": "auto_pages",
+  "step": 9,
+  "pages": 3
+ },
+ {
+  "kind": "settle_check",
+  "step": 15,
+  "faults": []
+ },
+ {
+  "kind": "review",
+  "step": 15,
+  "ok": false
+ },
+ {
+  "kind": "settle_check",
+  "step": 15,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 16,
+  "model_calls": 10,
+  "spend": 0.0093
+ }
+]
