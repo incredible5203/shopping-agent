@@ -18,6 +18,27 @@ version).
   Sasu is the most consistent line over races 40-48: mean percentile 0.15, top quarter in 8 of 9 races, top 5% in
   both shock races. Its race-48 version, `sasu_v8`, is hidden until about December 13.
 
+## Unpublished code: a `sasu_v8` copy (not used)
+
+- **Receipt.** An untracked file `forks/fork_2/sasu_v8.py` (713,705 bytes, SHA-256
+  `707b95125eee7ff5959c8b92a2da4d8e255c0061e7f930a5b9a184ad7e3cde12`, owner root) appeared in the working tree at
+  16:31 UTC on 2026-12-09. Per the user, a colleague provided it as Sasu's race-48 version, whose code is not yet
+  public (release expected around December 13).
+- **Handling** (Kevin's review, U6; the user's instruction at 16:50 UTC):
+  - It was moved out of the repository working tree, unopened, to
+    `/work/_tensor/oro/quarantine-unpublished/sasu_v8-707b9512.py` (directory mode 700). Its hash was checked
+    unchanged after the move.
+  - It is never committed.
+  - It is not a base, reference or control for fork_2 before its public release.
+- **Sessions that opened it.** The fork session has not opened it. It computed the SHA-256 only, as Kevin's review
+  did.
+- **Binding check 2.** The fork session tried to make `team_check.py` compare candidates with this file. That would
+  have meant programmatically reading another miner's unpublished code, and the session's permission check refused
+  it. The comparison is therefore not in place. Whether and how a gate may read the file is the user's decision.
+  Until then, the clean-room rule is the safeguard: no fork_2 code is written from it.
+- **After release.** Download v8 through the public API and record its release observation. Compare the public bytes
+  with the pinned hash, and only then decide the re-base, from the public bytes.
+
 ## Versions
 
 None yet.
