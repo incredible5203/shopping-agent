@@ -1,0 +1,151 @@
+{
+ "caps": {
+  "source": "notes/cli-registration-and-submission.md (ORO inference-providers page): $2 per qualifying run, $5 per race run",
+  "qualifying_per_episode": 0.0667,
+  "race_per_episode_90_tasks": 0.0556
+ },
+ "x0_code": {
+  "RUN_SHARE_USD": "2.0 / 30 (implementations/mixed_adaptive/agent.py:3106-3108)",
+  "MEASURED_CALL_USD": {
+   "light": 0.0022,
+   "specialist": 0.0534,
+   "fallback": 0.0011
+  },
+  "skip_rule": "inference() skips a model that is not affordable (agent.py:9835-9837) and raises PlanningFailure (agent.py:9945)",
+  "deadline_seconds": "270 (agent.py:9721)",
+  "call_cap": "80 (agent.py:9840)"
+ },
+ "qualifying_runs": [
+  {
+   "agent": "X0 v33",
+   "eval_run_id": "06b1943a-0a5f-7325-8000-13c6e6363b01",
+   "score": 0.0,
+   "inference_calls": 933,
+   "inference_cost_usd": 1.9045,
+   "cost_per_episode": 0.0635,
+   "calls_per_episode": 31.1,
+   "cost_per_call": 0.00204,
+   "duration_seconds": 163.9
+  },
+  {
+   "agent": "X0 v33",
+   "eval_run_id": "06b19439-f2e7-7c9a-8000-079a286b045b",
+   "score": 0.0,
+   "inference_calls": 963,
+   "inference_cost_usd": 1.9261,
+   "cost_per_episode": 0.0642,
+   "calls_per_episode": 32.1,
+   "cost_per_call": 0.002,
+   "duration_seconds": 144.1
+  },
+  {
+   "agent": "VENUS fork R4.6",
+   "eval_run_id": "06b193ac-561b-767e-8000-a73acf72ac73",
+   "score": 0.7,
+   "inference_calls": 428,
+   "inference_cost_usd": 0.4972,
+   "cost_per_episode": 0.0166,
+   "calls_per_episode": 14.3,
+   "cost_per_call": 0.00116,
+   "duration_seconds": 83.6
+  },
+  {
+   "agent": "VENUS fork R4.6",
+   "eval_run_id": "06b193ab-e170-797a-8000-d9c7e66c9542",
+   "score": 0.7,
+   "inference_calls": 445,
+   "inference_cost_usd": 0.5299,
+   "cost_per_episode": 0.0177,
+   "calls_per_episode": 14.8,
+   "cost_per_call": 0.00119,
+   "duration_seconds": 91.4
+  }
+ ],
+ "x0_share_used": [
+  0.952,
+  0.963
+ ],
+ "local_reference": "R19 run 7 (local LiveWorld, X0 v32): $0.93 per 30 episodes, 25-26 calls per episode (notes/submissions/x0-v33-hot3-2026-12-09/README.md; venus-differential.md)",
+ "venus_v10_race_runs": [
+  {
+   "phase": "RACE",
+   "race_number": 48,
+   "validator_score": 0.0667,
+   "inference_calls": 1798,
+   "inference_cost_usd": 5.022,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 48,
+   "validator_score": 0.0889,
+   "inference_calls": 1917,
+   "inference_cost_usd": 5.082,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 47,
+   "validator_score": 0.4556,
+   "inference_calls": 1888,
+   "inference_cost_usd": 4.925,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 47,
+   "validator_score": 0.4333,
+   "inference_calls": 1924,
+   "inference_cost_usd": 5.038,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 46,
+   "validator_score": 0.2889,
+   "inference_calls": 1932,
+   "inference_cost_usd": 4.253,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 46,
+   "validator_score": 0.2778,
+   "inference_calls": 1906,
+   "inference_cost_usd": 4.166,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 45,
+   "validator_score": 0.3333,
+   "inference_calls": 2003,
+   "inference_cost_usd": 4.525,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 45,
+   "validator_score": 0.3556,
+   "inference_calls": 2015,
+   "inference_cost_usd": 4.432,
+   "tasks": 90
+  },
+  {
+   "phase": "QUALIFYING",
+   "race_number": null,
+   "validator_score": 0.8667,
+   "inference_calls": 452,
+   "inference_cost_usd": 0.637,
+   "tasks": 30
+  },
+  {
+   "phase": "QUALIFYING",
+   "race_number": null,
+   "validator_score": 0.8333,
+   "inference_calls": 439,
+   "inference_cost_usd": 0.544,
+   "tasks": 30
+  }
+ ]
+}

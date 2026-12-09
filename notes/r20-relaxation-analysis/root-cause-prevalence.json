@@ -1,0 +1,127 @@
+{
+ "purpose": "How widespread each mechanism is. Counts are evidence of prevalence only. They are not targets or acceptance criteria (standing development guidelines, AGENTS.md, December 9, 2026).",
+ "x0_live_episodes": 60,
+ "x0_known_answer_episodes": 44,
+ "mechanisms": {
+  "RC-A model budget ends before a code finish (proximate stop)": {
+   "x0_episodes": 60,
+   "note": "Inferred from run cost (95-96% of 30 shares) and 31-32 calls per episode; see spend.json",
+   "known_answer_episodes_with_every_visible_obligation_met": [
+    "t-275498f5da/A",
+    "t-275498f5da/B",
+    "t-2f74bb051d/A",
+    "t-2f74bb051d/B",
+    "t-38edeb49f9/A",
+    "t-38edeb49f9/B",
+    "t-52bddabbe7/A",
+    "t-52bddabbe7/B",
+    "t-56b3551396/A",
+    "t-56b3551396/B",
+    "t-6d9462687c/A",
+    "t-6d9462687c/B",
+    "t-9bcd8e8a37/A",
+    "t-9bcd8e8a37/B",
+    "t-dea5de2a48/A",
+    "t-dea5de2a48/B",
+    "t-e0ee1dc390/A",
+    "t-e0ee1dc390/B"
+   ]
+  },
+  "RC-B attribute evidence standard (exact single value against lists, stems, variant keys, units)": {
+   "x0_episodes_with_blocker": [
+    "t-108fbf1075/A",
+    "t-108fbf1075/B",
+    "t-6fd2a792df/A",
+    "t-6fd2a792df/B",
+    "t-9dd842ad5e/A",
+    "t-9dd842ad5e/B",
+    "t-a38af7fbd2/A",
+    "t-a38af7fbd2/B",
+    "t-b834e3e526/A",
+    "t-b834e3e526/B"
+   ],
+   "fork_wrong_orders_from_loose_reading": [
+    "t-3254025544 x2",
+    "t-3553587b35 x2",
+    "t-a9bf915ffc x2",
+    "t-fc0b16b797 x2"
+   ],
+   "fork_passing_orders_on_non_exact_evidence": "12 of 39 (7 list-valued, 2 stem or multi-word, 2 number with unit, plus 1 multi-word colour); see README section 3"
+  },
+  "RC-C optimality certificate demands the whole result chain": {
+   "cheapest_goals": 9,
+   "x0_episodes_with_blocker": [
+    "t-0040fbe66b/A",
+    "t-0040fbe66b/B",
+    "t-108fbf1075/A",
+    "t-108fbf1075/B",
+    "t-32cbbe307e/A",
+    "t-32cbbe307e/B",
+    "t-58da11237f/B",
+    "t-fc0b16b797/A",
+    "t-fc0b16b797/B"
+   ],
+   "fork_not_best": [
+    "t-32cbbe307e x2",
+    "t-b47de9595e x2"
+   ]
+  },
+  "RC-D questions carry little information and ignore confusion": {
+   "tasks_with_revealed_hidden_needs": 7,
+   "x0_tasks_where_needs_were_revealed": 3,
+   "fork_tasks_where_needs_were_revealed": 6,
+   "x0_episodes_with_blocker": [
+    "t-0040fbe66b/A",
+    "t-0040fbe66b/B",
+    "t-108fbf1075/A",
+    "t-108fbf1075/B",
+    "t-20fcb00ff0/A",
+    "t-20fcb00ff0/B",
+    "t-3254025544/A",
+    "t-3254025544/B",
+    "t-4c419a2ae3/A",
+    "t-4c419a2ae3/B",
+    "t-6fd2a792df/A",
+    "t-6fd2a792df/B",
+    "t-e622afe641/A",
+    "t-e622afe641/B"
+   ],
+   "race_venus_v10": "299 of 526 episodes had a confused or pacing reply; 123 of 176 process misses had one"
+  },
+  "RC-E search and screening follow coverage, not price order": {
+   "x0_episodes_correct_listing_never_opened": [
+    "t-0040fbe66b/B",
+    "t-58da11237f/A",
+    "t-cfa0144fb0/A",
+    "t-cfa0144fb0/B"
+   ],
+   "answer_on_page_1_of_a_value_query": "19 of 20 known-answer tasks",
+   "x0_median_listings_opened": 11,
+   "fork_median_listings_opened": 2
+  },
+  "RC-F membership folds miss aisle labels": {
+   "x0_episodes_with_blocker": [
+    "t-4818b794cc/A",
+    "t-4818b794cc/B",
+    "t-9dd842ad5e/A",
+    "t-9dd842ad5e/B"
+   ],
+   "fork_wrong_aisle_orders": [
+    "t-19e695ad40 run B"
+   ]
+  },
+  "RC-G declines without proof, and unverifiable clauses": {
+   "x0_episodes_decline_proof_missing": [
+    "t-19e695ad40/A",
+    "t-19e695ad40/B",
+    "t-43bc201724/A",
+    "t-43bc201724/B"
+   ],
+   "fork_wrong_declines": [
+    "t-e622afe641 x2 (unverifiable arrival clause)",
+    "t-fa3dff6e42 x2 (search failures)"
+   ],
+   "race_venus_v10_wrong_declines": "124 of 526"
+  }
+ }
+}

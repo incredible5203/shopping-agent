@@ -1,0 +1,185 @@
+{
+ "source": "GET /v1/public/agent-versions/06b14521-bc31-7f42-8000-069331c82c0b/problems?race_id=... and /episode-results/{id}/feedback, 2026-12-09 ~12:30-13:00 UTC; 526 of 540 episodes fetched (14 refused with HTTP 429)",
+ "agent": "VENUS v10 (public winner; race 47 winner)",
+ "races": {
+  "46": {
+   "episodes": 180,
+   "outcome_by_category_and_termination": {
+    "process_requirement_missed/placed_order": 76,
+    "passed/placed_order": 48,
+    "request_not_met/declined": 24,
+    "not_the_best_option/placed_order": 22,
+    "request_not_met/placed_order": 7,
+    "passed/declined": 3
+   },
+   "passed": 51,
+   "steps_median": 43.0,
+   "steps_max": 128,
+   "episodes_over_38_steps": 116,
+   "episodes_with_confused_or_pacing_reply": 121,
+   "process_missed_with_confused_reply": 58,
+   "tools": [
+    "AbstainRequest",
+    "FinalizeSelection",
+    "MatchUpOptions",
+    "SayShopper",
+    "Seek",
+    "ShowOffer",
+    "Specs",
+    "StashSelection"
+   ]
+  },
+  "47": {
+   "episodes": 166,
+   "outcome_by_category_and_termination": {
+    "passed/placed_order": 73,
+    "request_not_met/declined": 41,
+    "process_requirement_missed/placed_order": 32,
+    "not_the_best_option/placed_order": 9,
+    "request_not_met/placed_order": 8,
+    "passed/declined": 3
+   },
+   "passed": 76,
+   "steps_median": 41.0,
+   "steps_max": 107,
+   "episodes_over_38_steps": 90,
+   "episodes_with_confused_or_pacing_reply": 78,
+   "process_missed_with_confused_reply": 25,
+   "tools": [
+    "abstainNow",
+    "askBuyer",
+    "bagList",
+    "checkout",
+    "holdSelection",
+    "listShelf",
+    "lookup",
+    "matchUpOptions",
+    "showDetails"
+   ]
+  },
+  "48": {
+   "episodes": 180,
+   "outcome_by_category_and_termination": {
+    "process_requirement_missed/placed_order": 67,
+    "request_not_met/declined": 59,
+    "did_not_finish/no_final_order": 22,
+    "passed/placed_order": 14,
+    "not_the_best_option/placed_order": 9,
+    "request_not_met/placed_order": 8,
+    "process_requirement_missed/declined": 1
+   },
+   "passed": 14,
+   "steps_median": 38.0,
+   "steps_max": 101,
+   "episodes_over_38_steps": 86,
+   "episodes_with_confused_or_pacing_reply": 100,
+   "process_missed_with_confused_reply": 40,
+   "tools": [
+    "ConcludeTask",
+    "LookupItems",
+    "MatchUpOptions",
+    "MessageUser",
+    "ReadOffer",
+    "SetToCart",
+    "StatusNow",
+    "ask_buyer",
+    "line_up_options",
+    "locate_listings",
+    "open",
+    "order_item",
+    "pass_request",
+    "sift_listings",
+    "stash_to_cart"
+   ]
+  }
+ },
+ "runs": [
+  {
+   "phase": "RACE",
+   "race_number": 48,
+   "validator_score": 0.0667,
+   "inference_calls": 1798,
+   "inference_cost_usd": 5.022,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 48,
+   "validator_score": 0.0889,
+   "inference_calls": 1917,
+   "inference_cost_usd": 5.082,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 47,
+   "validator_score": 0.4556,
+   "inference_calls": 1888,
+   "inference_cost_usd": 4.925,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 47,
+   "validator_score": 0.4333,
+   "inference_calls": 1924,
+   "inference_cost_usd": 5.038,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 46,
+   "validator_score": 0.2889,
+   "inference_calls": 1932,
+   "inference_cost_usd": 4.253,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 46,
+   "validator_score": 0.2778,
+   "inference_calls": 1906,
+   "inference_cost_usd": 4.166,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 45,
+   "validator_score": 0.3333,
+   "inference_calls": 2003,
+   "inference_cost_usd": 4.525,
+   "tasks": 90
+  },
+  {
+   "phase": "RACE",
+   "race_number": 45,
+   "validator_score": 0.3556,
+   "inference_calls": 2015,
+   "inference_cost_usd": 4.432,
+   "tasks": 90
+  },
+  {
+   "phase": "QUALIFYING",
+   "race_number": null,
+   "validator_score": 0.8667,
+   "inference_calls": 452,
+   "inference_cost_usd": 0.637,
+   "tasks": 30
+  },
+  {
+   "phase": "QUALIFYING",
+   "race_number": null,
+   "validator_score": 0.8333,
+   "inference_calls": 439,
+   "inference_cost_usd": 0.544,
+   "tasks": 30
+  }
+ ],
+ "race_search_order": {
+  "note": "share of multi-row result pages whose prices are non-decreasing (see scripts/raceorder.py)",
+  "46 Seek": "370 of 4593",
+  "47 lookup": "223 of 3053",
+  "47 listShelf": "0 of 264",
+  "qualifying find_goods (X0 + fork)": "959 of 959"
+ }
+}
