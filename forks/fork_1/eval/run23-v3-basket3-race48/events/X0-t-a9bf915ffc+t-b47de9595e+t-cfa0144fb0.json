@@ -1,0 +1,253 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "settle_trolley"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 3,
+  "literal": {
+   "messages": 3
+  },
+  "needs": [
+   [
+    "size: large",
+    "sleeve length: not short"
+   ],
+   [
+    "colour: brown"
+   ],
+   [
+    "colour: brown",
+    "material: not leather"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "sweep",
+  "step": 3,
+  "item": 1,
+  "notes": [
+   "\"Sweatshirts and Hoodies\": 8 of 8 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 7,
+  "steps": 4
+ },
+ {
+  "kind": "aisle",
+  "step": 7,
+  "item": 2,
+  "labels": []
+ },
+ {
+  "kind": "aisle",
+  "step": 7,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "sweep",
+  "step": 10,
+  "item": 2,
+  "notes": [
+   "\"Women's Sweaters and Cardigans\": 7 of 7 listings seen"
+  ]
+ },
+ {
+  "kind": "aisle",
+  "step": 10,
+  "item": 2,
+  "labels": [
+   "women s sweater and cardigan"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 14,
+  "steps": 4
+ },
+ {
+  "kind": "aisle",
+  "step": 14,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "widen",
+  "step": 25,
+  "reads": 0
+ },
+ {
+  "kind": "settle_check",
+  "step": 29,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 30,
+  "model_calls": 15,
+  "spend": 0.01659
+ }
+]

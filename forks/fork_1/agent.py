@@ -847,8 +847,10 @@ def unit_alike(a: str, b: str) -> bool:
     return long.startswith(short) and (len(short) >= 2 or long[1:2] in 'aeiou')
 
 
-def scan(text: Any, wanted: Any) -> str:
+def scan(text: Any, wanted: Any, ignore: frozenset = frozenset()) -> str:
     want = content(words(wanted))
+    kept = [w for w in want if not any(alike(w, d) for d in ignore)]
+    want = kept or want
     if not want:
         return 'no'
     whole = flat(text)
@@ -872,8 +874,8 @@ def scan(text: Any, wanted: Any) -> str:
     return 'negated' if negated else 'no'
 
 
-def holds(text: Any, wanted: Any) -> bool:
-    return scan(text, wanted) == 'yes'
+def holds(text: Any, wanted: Any, ignore: frozenset = frozenset()) -> bool:
+    return scan(text, wanted, ignore) == 'yes'
 
 
 def gauge(text: Any, key: str, unit: str) -> tuple[list[float], bool]:
@@ -889,15 +891,17 @@ def gauge(text: Any, key: str, unit: str) -> tuple[list[float], bool]:
     return [v for v, u in found if not u], False
 
 
-def matches(wanted: Any, value: Any, key: str = '', unit: str = '') -> bool | None:
+def matches(wanted: Any, value: Any, key: str = '', unit: str = '', ignore: frozenset = frozenset()) -> bool | None:
     text = flat(value)
     want = content(words(wanted))
+    kept = [w for w in want if not any(alike(w, d) for d in ignore)]
+    want = kept or want
     if not want:
         return None
     have = words(text)
     if have and set(have) <= {'yes', 'no'} and not set(want) & {'yes', 'no'}:
         return (have[0] == 'yes') == (not set(want) & NEGATORS)
-    found = scan(text, wanted)
+    found = scan(text, wanted, ignore)
     if found != 'no':
         return found == 'yes'
     target = figures(wanted)
@@ -916,15 +920,16 @@ def matches(wanted: Any, value: Any, key: str = '', unit: str = '') -> bool | No
 def meets(need: 'Need', value: Any, key: str) -> bool | None:
     if need.op == 'ref':
         return None
+    ignore = frozenset(words(key)) | frozenset(words(need.prop))
     if need.op == 'eq':
-        return matches(need.value, value, key, need.unit)
+        return matches(need.value, value, key, need.unit, ignore)
     if need.op == 'one_of':
-        results = [matches(option, value, key, need.unit) for option in as_list(need.value)]
+        results = [matches(option, value, key, need.unit, ignore) for option in as_list(need.value)]
         if any(r is True for r in results):
             return True
         return False if results and all(r is False for r in results) else None
     if need.op == 'ne':
-        return not any(holds(value, option) for option in as_list(need.value))
+        return not any(holds(value, option, ignore) for option in as_list(need.value))
     stated = content(words(value))
     if stated and stated[0] in NEGATORS:
         return False
@@ -1052,7 +1057,7 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 "items": one entry per distinct product to buy: {"name": the product in the request's words, "category": the store's category label for it if the request or a tool names one (copy it exactly), else "", "quantity": units of that one listing (1 if not stated; a pair or set sold as one listing is 1), "needs": the firm requirements on that product}.
   Each need is {"property": the request's own word for the property, "op": "eq" (must be this value), "ne" (must not be this value or any of these values), "one_of" (any of these values), "min" (at least), "max" (at most), "above" (more than), "below" (less than), "range" (between two numbers, edges included) or "ref" (the value must be read from another listing the request describes), "value": the value in the request's words (a list for "one_of" and "ne", a number for "min", "max", "above" and "below", [low, high] for "range", the description of the other listing for "ref"), "unit": the unit of a number, else "", "quote": the request's words for this need}.
   Examples: "a 12-inch blade" -> {"property": "blade length", "op": "eq", "value": "12 inch", "unit": "inch"}; "anything but red" -> {"property": "colour", "op": "ne", "value": ["red"]}; "steel or brass" -> {"property": "material", "op": "one_of", "value": ["steel", "brass"]}; "holds at least 2 litres" -> {"property": "capacity", "op": "min", "value": 2, "unit": "litres"}.
-  Use "min", "max", "above", "below" or "range" only when the request compares an amount with words such as at least, at most, or more, or bigger, no more than, under, over or between; a value the product states, even one written with "up to", signs or a range, is "eq" with its exact text. When the request names a value outright and then explains it, the named value is the rule and the explanation is not a need: "the compact size, small enough for a handbag" -> {"property": "size", "op": "eq", "value": "compact"}. Never put price, budget, stock or quantity into needs. Background story (who it is for, why, where it will be used) is not a need unless it states a property's value.
+  Use "min", "max", "above", "below" or "range" only when the request compares an amount with words such as at least, at most, or more, or bigger, no more than, under, over or between; a value the product states, even one written with "up to", signs or a range, is "eq" with its exact text. The value holds the value only, without the property's own words ("arrive before the 15th" for a delivery property is "before the 15th"). When the request names a value outright and then explains it, the named value is the rule and the explanation is not a need: "the compact size, small enough for a handbag" -> {"property": "size", "op": "eq", "value": "compact"}. Never put price, budget, stock or quantity into needs. Background story (who it is for, why, where it will be used) is not a need unless it states a property's value.
 "budget": the most the shopper will pay as a number in the request's unit, or null. "budget_unit": that unit in words, or null. "budget_scope": "total", "each" or null.
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
   When the request asks for several products, each item may also carry "budget" (the most the shopper will pay for that item alone, when the request gives a separate amount per item, else null) and "pick" (that item's own rule, when the pick rule applies to some items only, else null).

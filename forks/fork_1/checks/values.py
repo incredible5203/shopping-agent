@@ -52,3 +52,15 @@ extra = [
 for need, value, key, want in extra:
     got = a.meets(need, value, key)
     print('ok ' if got == want else 'BAD', need.text(), '|', value, '->', got)
+property_words = [
+ (N('delivery', 'eq', 'arrive before the 15th'), 'before the 15th', 'arrives_by', True),
+ (N('delivery', 'eq', 'arrive before the 15th'), 'not before the 15th', 'arrives_by', False),
+ (N('pack type', 'eq', 'single pack'), 'single', 'pack_type', True),
+ (N('pack type', 'eq', 'single pack'), 'multipack', 'pack_type', False),
+ (N('color', 'eq', 'blue color'), 'navy blue', 'color', True),
+ (N('sleeve length', 'ne', ['short sleeve']), 'short', 'sleeve_length', False),
+ (N('pattern', 'eq', 'pattern'), 'plain', 'pattern', False),
+]
+for need, value, key, want in property_words:
+    got = a.meets(need, value, key)
+    print('ok ' if got == want else 'BAD', need.text(), '|', value, '->', got)

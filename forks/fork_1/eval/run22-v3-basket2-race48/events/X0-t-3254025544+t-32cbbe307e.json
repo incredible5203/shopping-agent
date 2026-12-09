@@ -1,0 +1,211 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "settle_trolley"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 2,
+  "literal": {
+   "messages": 3
+  },
+  "needs": [
+   [
+    "pack type: single can or single bottle"
+   ],
+   [
+    "material: 100% cotton"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "sweep",
+  "step": 3,
+  "item": 1,
+  "notes": [
+   "\"Cola\": 6 of 6 listings seen"
+  ]
+ },
+ {
+  "kind": "aisle",
+  "step": 3,
+  "item": 1,
+  "labels": [
+   "cola"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 6,
+  "steps": 3
+ },
+ {
+  "kind": "ground",
+  "step": 6,
+  "item": 1,
+  "was": "pack type: single can or single bottle",
+  "now": "pack type: single"
+ },
+ {
+  "kind": "aisle",
+  "step": 6,
+  "item": 2,
+  "labels": []
+ },
+ {
+  "kind": "sweep",
+  "step": 9,
+  "item": 2,
+  "notes": [
+   "\"Sweatshirts and Hoodies\": 7 of 7 listings seen"
+  ]
+ },
+ {
+  "kind": "aisle",
+  "step": 9,
+  "item": 2,
+  "labels": [
+   "sweatshirt and hoodie"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 13,
+  "steps": 4
+ },
+ {
+  "kind": "settle_check",
+  "step": 22,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 23,
+  "model_calls": 11,
+  "spend": 0.01439
+ }
+]
