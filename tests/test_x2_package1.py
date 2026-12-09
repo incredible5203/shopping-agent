@@ -256,8 +256,10 @@ def test_plain_consent_is_bound_to_the_basket_and_payable():
     assert len(approvals) == 1 and "750" in approvals[0]
 
 
-def test_a_reply_drop_needs_confirmation():
+def test_a_reply_drop_needs_confirmation(monkeypatch):
     module = S.engine()
+    # Never the real proxy, and independent of another module's proxy guard installed earlier in the same process.
+    monkeypatch.setattr(module, "ProxyClient", lambda **kw: object())
     world = L.LiveWorld("t-58da11237f")
     loop = module.FrontierLoop(world.episode()["environment"], module.Telemetry([]), [])
     shaper = module.BriefShaper(loop.source, loop.charter)
