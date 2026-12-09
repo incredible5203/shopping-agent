@@ -720,3 +720,19 @@ class. They are declared in `release/identity-list.json`, each with its reason. 
 match per build and still fails on every undeclared identity match. Renaming them would change behaviour and is
 forbidden anyway. This interprets Kevin's identity-string rule, so it is relayed to him in
 [guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
+
+## 29. Calibration approved; membership and harvest recommendations approved (user, about 14:40 UTC)
+
+- **Paid calibration on the replica** is approved and was started at 14:37 UTC: the fork R4.6 (cap $2.5) and X0 v33
+  (cap $2), with a separate ledger (`notes/qualifying-replica/paid-ledger.json`).
+- **Membership (D18).** The recommendation in
+  [r20-membership-and-harvest-2026-12-09.md](r20-membership-and-harvest-2026-12-09.md) is approved: membership by
+  the store category, with the category field located generically per world.
+  - The change is adopted only after the three category checks agree on two independent worlds: released race 47
+    and 48 episodes, and ORO's official practice world.
+- **Harvesting (D19).**
+  - Broad qualifying harvesting stops; only listings that our engines order and that are still unjudged are
+    harvested.
+  - Released race 48 episodes are harvested across the ranking, and race 49 once it has run, for root-cause
+    analysis.
+  - ORO's official practice world is set up as an independent second world.
