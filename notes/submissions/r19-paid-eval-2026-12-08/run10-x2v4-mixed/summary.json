@@ -1,0 +1,145 @@
+{
+ "build": "2b35c5f010a64aedeba88d5668634e93129f7780",
+ "artifacts": {
+  "X2": [
+   "implementations/mixed_adaptive/x2.py",
+   "8c4d727293b6fe87b226e076937e2e7bea78bdd8c82d8bae1459c9c3c1d3be06"
+  ]
+ },
+ "dry": false,
+ "limit_usd": 1.0,
+ "spent_usd": 0.01301,
+ "calls": 68,
+ "refused_by_limit": 0,
+ "per_episode_calls": 60,
+ "slots": {
+  "X2": {
+   "episodes": 10,
+   "correct": 4,
+   "wrong_orders": 0,
+   "categories": {
+    "correct": 4,
+    "did_not_finish": 6
+   },
+   "first_world_action": 9,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.001301,
+   "projected_run_cost_usd": 0.039,
+   "run_cap_usd": 2.0
+  }
+ },
+ "mixed": {
+  "manifest_sha256": "76972b05466b3f6fbb99e4c9496f7521d21e12454d86242166c44ef6ef71c8d9",
+  "worlds_sha256": "ffb65cfc8b2ff2506cc499ac6f23ffec3fcd5fe70081b99ca2fde61b5c165532",
+  "seed": 20261208,
+  "threshold": 0.55,
+  "slots": {
+   "X2": {
+    "episodes": 10,
+    "correct": 4,
+    "score": 0.4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "by_style": {
+     "r17_live": {
+      "episodes": 3,
+      "correct": 1
+     },
+     "r16_live": {
+      "episodes": 4,
+      "correct": 1
+     },
+     "search_mode": {
+      "episodes": 3,
+      "correct": 2
+     }
+    },
+    "complete_batch": true,
+    "passed": false,
+    "tasks": [
+     {
+      "index": 1,
+      "task": "t-52bddabbe7",
+      "style": "r17_live",
+      "variant": "renamed_cursor_opaque_paging_suffix_cents",
+      "category": "correct",
+      "cost_usd": 0.001502
+     },
+     {
+      "index": 2,
+      "task": "t-b834e3e526",
+      "style": "r16_live",
+      "variant": "opaque_search_description_unit",
+      "category": "correct",
+      "cost_usd": 0.001012
+     },
+     {
+      "index": 3,
+      "task": "t-19e695ad40",
+      "style": "r16_live",
+      "variant": "complete_search_observation_unit",
+      "category": "did_not_finish",
+      "cost_usd": 0.001542
+     },
+     {
+      "index": 4,
+      "task": "t-58da11237f",
+      "style": "r16_live",
+      "variant": "complete_search_description_unit",
+      "category": "did_not_finish",
+      "cost_usd": 0.001511
+     },
+     {
+      "index": 5,
+      "task": "t-275498f5da",
+      "style": "search_mode",
+      "variant": "ranked_fact_index_unread_codes",
+      "category": "correct",
+      "cost_usd": 0.001137
+     },
+     {
+      "index": 6,
+      "task": "t-4c419a2ae3",
+      "style": "search_mode",
+      "variant": "any_word_union_id_order_reach_4",
+      "category": "correct",
+      "cost_usd": 0.000948
+     },
+     {
+      "index": 7,
+      "task": "t-0040fbe66b",
+      "style": "r17_live",
+      "variant": "renamed_tools_and_fields_token_currency_field",
+      "category": "did_not_finish",
+      "cost_usd": 0.001302
+     },
+     {
+      "index": 8,
+      "task": "t-e0ee1dc390",
+      "style": "r17_live",
+      "variant": "renamed_fields_page_number_structured_pricing",
+      "category": "did_not_finish",
+      "cost_usd": 0.000966
+     },
+     {
+      "index": 9,
+      "task": "t-fa3dff6e42",
+      "style": "search_mode",
+      "variant": "all_words_id_order_fact_index",
+      "category": "did_not_finish",
+      "cost_usd": 0.001142
+     },
+     {
+      "index": 10,
+      "task": "t-cfa0144fb0",
+      "style": "r16_live",
+      "variant": "plain_search_observation_unit",
+      "category": "did_not_finish",
+      "cost_usd": 0.001948
+     }
+    ]
+   }
+  }
+ }
+}

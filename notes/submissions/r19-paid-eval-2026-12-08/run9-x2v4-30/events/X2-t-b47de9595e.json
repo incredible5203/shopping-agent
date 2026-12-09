@@ -1,0 +1,545 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.05,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "find_goods": [
+    "search",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "put_in_trolley": [
+    "basket_add",
+    true
+   ],
+   "take_from_trolley": [
+    "basket_remove",
+    true
+   ],
+   "settle_trolley": [
+    "buy",
+    true
+   ],
+   "walk_away": [
+    "decline",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.01331,
+  "cited": false,
+  "cost": 0.0003374
+ },
+ {
+  "event": "brief",
+  "status": "accepted",
+  "calls": 1,
+  "repaired": 0,
+  "usable": true,
+  "items": 1,
+  "musts": 1,
+  "duties": 0,
+  "debts": 0,
+  "unsupported": 0,
+  "unclear": 3,
+  "open_words": 18,
+  "negated_words": 0,
+  "aim": "lowest_total"
+ },
+ {
+  "event": "frontier",
+  "decision": 1,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 1,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005274,
+  "cited": false,
+  "cost": 0.0001229
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "status": "accepted",
+  "origins": {
+   "shape": 2,
+   "witness": 1
+  },
+  "rows": true
+ },
+ {
+  "event": "rows",
+  "count": 0,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 2,
+  "revision": 1,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 2,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005577,
+  "cited": false,
+  "cost": 0.0002132
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "status": "accepted",
+  "origins": {
+   "shape": 8,
+   "witness": 3
+  },
+  "rows": true
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 3,
+  "revision": 2,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "discover": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 3,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 3,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 4,
+  "revision": 3,
+  "expansions": 6,
+  "probes": 5,
+  "work": 11,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 5,
+  "certified": 0,
+  "gaps": {
+   "open": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 4,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005398,
+  "cited": false,
+  "cost": 0.0001463
+ },
+ {
+  "event": "shape",
+  "tool_role": "inspect",
+  "status": "accepted",
+  "origins": {
+   "shape": 7,
+   "witness": 1
+  },
+  "rows": false
+ },
+ {
+  "event": "frontier",
+  "decision": 5,
+  "revision": 4,
+  "expansions": 6,
+  "probes": 5,
+  "work": 11,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 5,
+  "certified": 0,
+  "gaps": {
+   "open": 4
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009902,
+  "cited": false,
+  "cost": 0.0001214
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 6,
+  "revision": 5,
+  "expansions": 6,
+  "probes": 5,
+  "work": 11,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 5,
+  "certified": 0,
+  "gaps": {
+   "open": 4,
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 5,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 7,
+  "revision": 6,
+  "expansions": 6,
+  "probes": 5,
+  "work": 11,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 5,
+  "certified": 0,
+  "gaps": {
+   "open": 3,
+   "ask": 1
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009893,
+  "cited": false,
+  "cost": 0.0001178
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 8,
+  "revision": 7,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 4,
+  "certified": 0,
+  "gaps": {
+   "open": 3,
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 6,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 9,
+  "revision": 8,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 4,
+  "certified": 0,
+  "gaps": {
+   "open": 2,
+   "ask": 1
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009891,
+  "cited": false,
+  "cost": 0.0001145
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 10,
+  "revision": 9,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "a cheaper rival is unresolved",
+  "rivals": 1,
+  "certified": 1,
+  "gaps": {
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "ask",
+  "band": 3,
+  "step": 7,
+  "question": "identity"
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005246,
+  "cited": false,
+  "cost": 0.0001073
+ },
+ {
+  "event": "shape",
+  "tool_role": "message",
+  "status": "accepted",
+  "origins": {
+   "shape": 1
+  },
+  "rows": false
+ },
+ {
+  "event": "reply",
+  "kind": "identity",
+  "literal": true,
+  "outcome": "no",
+  "residue": 0,
+  "revisions": 0
+ },
+ {
+  "event": "frontier",
+  "decision": 11,
+  "revision": 10,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "READY",
+  "reason": "cheapest certified basket",
+  "rivals": 0,
+  "certified": 1,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "stage_add",
+  "band": 0,
+  "step": 8,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005321,
+  "cited": false,
+  "cost": 0.0001308
+ },
+ {
+  "event": "shape",
+  "tool_role": "basket_add",
+  "status": "accepted",
+  "origins": {
+   "witness": 1,
+   "shape": 4
+  },
+  "rows": false
+ },
+ {
+  "event": "frontier",
+  "decision": 12,
+  "revision": 11,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "READY",
+  "reason": "cheapest certified basket",
+  "rivals": 0,
+  "certified": 1,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "refresh",
+  "band": 0,
+  "step": 9,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 13,
+  "revision": 11,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "READY",
+  "reason": "cheapest certified basket",
+  "rivals": 0,
+  "certified": 1,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "buy",
+  "band": 0,
+  "step": 10,
+  "question": null
+ },
+ {
+  "event": "episode",
+  "outcome": "finished",
+  "reason": "purchase",
+  "stage": "cycling",
+  "steps": 10,
+  "messages": 1,
+  "calls": 9,
+  "spend": 0.001412,
+  "store": {
+   "categories": 2,
+   "outcome": "mixed",
+   "revision": 7
+  },
+  "dropped": 0
+ }
+]

@@ -1,0 +1,566 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.05,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "find_goods": [
+    "search",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "put_in_trolley": [
+    "basket_add",
+    true
+   ],
+   "take_from_trolley": [
+    "basket_remove",
+    true
+   ],
+   "settle_trolley": [
+    "buy",
+    true
+   ],
+   "walk_away": [
+    "decline",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.013366,
+  "cited": false,
+  "cost": 0.0003507
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 1,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.014379,
+  "cited": true,
+  "cost": 0.0004226
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 2,
+  "model": "openai/gpt-6-luna",
+  "reservation": 0.022365,
+  "cited": true,
+  "cost": 0.000274675
+ },
+ {
+  "event": "repair_refused",
+  "purpose": "brief",
+  "stage": 2,
+  "paths": 2
+ },
+ {
+  "event": "brief",
+  "status": "route_exhausted",
+  "calls": 3,
+  "repaired": 2,
+  "usable": true,
+  "items": 1,
+  "musts": 1,
+  "duties": 0,
+  "debts": 3,
+  "unsupported": 1,
+  "unclear": 2,
+  "open_words": 24,
+  "negated_words": 1,
+  "aim": "any"
+ },
+ {
+  "event": "frontier",
+  "decision": 1,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 1,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005577,
+  "cited": false,
+  "cost": 0.0002039
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "status": "accepted",
+  "origins": {
+   "shape": 8,
+   "witness": 3
+  },
+  "rows": true
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 2,
+  "revision": 1,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "discover": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 2,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 3,
+  "revision": 2,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 3,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005428,
+  "cited": false,
+  "cost": 0.0001448
+ },
+ {
+  "event": "shape",
+  "tool_role": "inspect",
+  "status": "accepted",
+  "origins": {
+   "shape": 6,
+   "witness": 1
+  },
+  "rows": false
+ },
+ {
+  "event": "frontier",
+  "decision": 4,
+  "revision": 3,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "open": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 4,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 5,
+  "revision": 4,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 0,
+  "gaps": {
+   "discover": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 5,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 3,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 6,
+  "revision": 5,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 4,
+  "certified": 0,
+  "gaps": {
+   "open": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 6,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 7,
+  "revision": 6,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 4,
+  "certified": 0,
+  "gaps": {}
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.010125,
+  "cited": false,
+  "cost": 0.0001909
+ },
+ {
+  "event": "judge",
+  "listings": 2,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 2
+ },
+ {
+  "event": "frontier",
+  "decision": 8,
+  "revision": 7,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 2,
+  "certified": 2,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 7,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 9,
+  "revision": 8,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 2,
+  "certified": 2,
+  "gaps": {}
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009931,
+  "cited": false,
+  "cost": 0.0001165
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 10,
+  "revision": 9,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 3,
+  "gaps": {
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "ask",
+  "band": 5,
+  "step": 8,
+  "question": "disclosure"
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005274,
+  "cited": false,
+  "cost": 0.0001104
+ },
+ {
+  "event": "shape",
+  "tool_role": "message",
+  "status": "accepted",
+  "origins": {
+   "witness": 1,
+   "shape": 1
+  },
+  "rows": false
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "reply",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.006013,
+  "cited": false,
+  "cost": 9.95e-05
+ },
+ {
+  "event": "reply",
+  "kind": "disclosure",
+  "literal": false,
+  "outcome": "unclear",
+  "residue": 0,
+  "revisions": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 11,
+  "revision": 10,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 3,
+  "gaps": {
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "ask",
+  "band": 1,
+  "step": 9,
+  "question": "confirmation"
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "reply",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005965,
+  "cited": false,
+  "cost": 9.26e-05
+ },
+ {
+  "event": "reply",
+  "kind": "confirmation",
+  "literal": false,
+  "outcome": "unclear",
+  "residue": 0,
+  "revisions": 0
+ },
+ {
+  "event": "frontier",
+  "decision": 12,
+  "revision": 11,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 3,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 10,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 13,
+  "revision": 12,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 3,
+  "gaps": {}
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009938,
+  "cited": false,
+  "cost": 0.0001203
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 14,
+  "revision": 13,
+  "expansions": 5,
+  "probes": 4,
+  "work": 9,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "unsupported in this package",
+  "rivals": 1,
+  "certified": 3,
+  "gaps": {}
+ },
+ {
+  "event": "episode",
+  "outcome": "stopped",
+  "reason": "unsupported in this package",
+  "stage": "cycling",
+  "steps": 10,
+  "messages": 2,
+  "calls": 11,
+  "spend": 0.002127,
+  "store": {
+   "categories": 2,
+   "outcome": "mixed",
+   "revision": 7
+  },
+  "dropped": 0
+ }
+]

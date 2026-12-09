@@ -1,0 +1,295 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.05,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "find_goods": [
+    "search",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "put_in_trolley": [
+    "basket_add",
+    true
+   ],
+   "take_from_trolley": [
+    "basket_remove",
+    true
+   ],
+   "settle_trolley": [
+    "buy",
+    true
+   ],
+   "walk_away": [
+    "decline",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.013483,
+  "cited": false,
+  "cost": 0.000304
+ },
+ {
+  "event": "brief",
+  "status": "accepted",
+  "calls": 1,
+  "repaired": 0,
+  "usable": true,
+  "items": 1,
+  "musts": 2,
+  "duties": 0,
+  "debts": 0,
+  "unsupported": 0,
+  "unclear": 0,
+  "open_words": 45,
+  "negated_words": 0,
+  "aim": "any"
+ },
+ {
+  "event": "frontier",
+  "decision": 1,
+  "revision": 0,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "inventory scope incomplete",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 1,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.00553,
+  "cited": false,
+  "cost": 0.000218
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "status": "accepted",
+  "origins": {
+   "shape": 9,
+   "witness": 2
+  },
+  "rows": true
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 2,
+  "revision": 1,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 2,
+  "question": null
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "shape",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.005388,
+  "cited": false,
+  "cost": 0.0001554
+ },
+ {
+  "event": "shape",
+  "tool_role": "inspect",
+  "status": "accepted",
+  "origins": {
+   "shape": 7,
+   "witness": 1
+  },
+  "rows": false
+ },
+ {
+  "event": "frontier",
+  "decision": 3,
+  "revision": 2,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "no certified basket",
+  "rivals": 1,
+  "certified": 0,
+  "gaps": {
+   "open": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 3,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 4,
+  "revision": 3,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "open-domain words",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {
+   "discover": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 4,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 2,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 5,
+  "revision": 4,
+  "expansions": 3,
+  "probes": 2,
+  "work": 5,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "open-domain words",
+  "rivals": 2,
+  "certified": 0,
+  "gaps": {
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 5,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 6,
+  "revision": 5,
+  "expansions": 2,
+  "probes": 1,
+  "work": 3,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "open-domain words",
+  "rivals": 1,
+  "certified": 0,
+  "gaps": {
+   "open": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 2,
+  "step": 6,
+  "question": null
+ },
+ {
+  "event": "frontier",
+  "decision": 7,
+  "revision": 6,
+  "expansions": 1,
+  "probes": 0,
+  "work": 1,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "open-domain words",
+  "rivals": 0,
+  "certified": 0,
+  "gaps": {}
+ },
+ {
+  "event": "episode",
+  "outcome": "stopped",
+  "reason": "open-domain words",
+  "stage": "cycling",
+  "steps": 6,
+  "messages": 0,
+  "calls": 3,
+  "spend": 0.000677,
+  "store": {
+   "categories": 2,
+   "outcome": "mixed",
+   "revision": 6
+  },
+  "dropped": 0
+ }
+]

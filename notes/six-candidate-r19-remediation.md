@@ -536,3 +536,30 @@ Record: [x2/x2-package3.md](six-candidate-r19-remediation/x2/x2-package3.md). X2
   - Two post-freeze rows cover the identity lines.
   - X2 suites 178, variants and adversarial 89, mixed and actor 166, and the gate 317 all pass. The checkpoint
     passes.
+
+## 23. Paid judgement of X2 v4: not accepted, one wrong order (December 9, 2026, 10:42 UTC)
+
+D10 batch after the clean v4 precheck: build `2b35c5f01`, X2 v4 `8c4d7272…`.
+
+| Run | Goals | Correct | Wrong orders / declines | Projected run cost | Acceptance |
+|---|---:|---:|---:|---:|---|
+| [run9-x2v4-30](submissions/r19-paid-eval-2026-12-08/run9-x2v4-30/) | 30 | 16 (0.533) | **1** / 0 | $0.04 | fails (0.65 and 0 wrong) |
+| [run10-x2v4-mixed](submissions/r19-paid-eval-2026-12-08/run10-x2v4-mixed/) | 10 | 4 (0.40) | 0 / 0 | $0.04 | fails (0.55) |
+
+- X2 rose from 9/30 to 16/30. Spend was $0.05, and the cycle total is $8.00 of $30.
+- **The wrong order, `t-3553587b35`** (maternity bottoms for a formal occasion, "nothing casual"):
+  - The BRIEF answer entered only `not casual` as a must. "For a formal occasion" was not entered as a must.
+  - Listing D (occasion "not formal", the cheapest) passed `not casual` and was bought.
+  - The open-domain check that should catch a dropped requirement did not stop it. The likely reason is that the
+    unowned word "formal" occurs inside D's own value "not formal"; this has not yet been traced in code.
+  - v2 had stopped this episode earlier, on a stock-entry debt that F3 removed, so the gap was hidden there.
+  - The independent review had flagged this class (a dropped requirement where the open-domain check is blind) for
+    F5 under prompt-breaking output; here it occurred on an ordinary answer.
+- **Gate:** run 9 joined the real-output baseline. `test_no_wrong_order_or_wrong_decline` now fails for this X2
+  episode, as it must: the current X2 bytes reproduce the wrong order. The precheck stays red until X2 is fixed or
+  retired.
+- Other stops in run 9: no certified basket 3, commit path blocked 3, brief debt 2, no listing observed 2,
+  open-domain words 1, unsupported 1, no usable item 1.
+- **Decision for the user:** continue X2 with a package that fixes the open-domain check (negated occurrences never
+  count as the word) and the remaining stops, then one more paid judgement; or stop X2 for this cycle. X0 v33's
+  submission preparation is unaffected.

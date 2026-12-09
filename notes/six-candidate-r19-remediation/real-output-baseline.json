@@ -222,6 +222,20 @@
    "episodes": {
     "X0": 30
    }
+  },
+  "r19-paid-eval-2026-12-08/run9-x2v4-30": {
+   "sha256": {
+    "calls.jsonl": "7041a408b150288810be255cc3328410cf4f432623b198ed29ef1db67b174ed9",
+    "episodes.jsonl": "e13bf2bbfef895028d571f0ebdec7de28ef2b9b5bb344b323d3abdafc9015bc4",
+    "plan.json": "12044a8dd60121b9a3bad330f6759ca16fcca7544930a40d886ff91e7abec294",
+    "summary.json": "d22e67e957011df8269b12593c2d54d8822b109cc942b58d12da680f3e140017"
+   },
+   "recording_engines": {
+    "X2": "8c4d727293b6fe87b226e076937e2e7bea78bdd8c82d8bae1459c9c3c1d3be06"
+   },
+   "episodes": {
+    "X2": 30
+   }
   }
  },
  "slots": {
@@ -635,6 +649,31 @@
    "stops_by_reason": {
     "no_progress_stop": 6,
     "unresolved": 2
+   },
+   "no_recording_by_site": {}
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30": {
+   "episodes": 30,
+   "first_stage": 29,
+   "world_action": 29,
+   "correct": 16,
+   "wrong_order": 1,
+   "wrong_decline": 0,
+   "no_recording": 0,
+   "stop": 13,
+   "error": 0,
+   "hung": 0,
+   "first_stage_paths": {
+    "n/a": 30
+   },
+   "stops_by_reason": {
+    "stopped/commit path blocked/cycling": 3,
+    "stopped/no certified basket/cycling": 3,
+    "stopped/brief debt/cycling": 2,
+    "stopped/no listing observed for the item/cycling": 2,
+    "stopped/no usable item/brief": 1,
+    "stopped/open-domain words/cycling": 1,
+    "stopped/unsupported in this package/cycling": 1
    },
    "no_recording_by_site": {}
   }
@@ -3744,6 +3783,306 @@
    "verdict": "correct",
    "stop_reason": null,
    "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-0040fbe66b": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no certified basket/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-108fbf1075": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-19e695ad40": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no certified basket/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-20fcb00ff0": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-275498f5da": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-2f74bb051d": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/brief debt/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-3254025544": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/open-domain words/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-32cbbe307e": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-3553587b35": {
+   "outcome": "wrong_order",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "request_not_met",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-38edeb49f9": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-43bc201724": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-4818b794cc": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/commit path blocked/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-4c419a2ae3": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-52bddabbe7": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-56b3551396": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no listing observed for the item/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-58da11237f": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/commit path blocked/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-6d9462687c": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-6fd2a792df": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-9bcd8e8a37": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-9dd842ad5e": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no listing observed for the item/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-a38af7fbd2": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no certified basket/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-a9bf915ffc": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-b47de9595e": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-b834e3e526": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-cfa0144fb0": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-dea5de2a48": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-e0ee1dc390": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/commit path blocked/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-e622afe641": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/unsupported in this package/cycling",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-fa3dff6e42": {
+   "outcome": "stop",
+   "first_stage": false,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": false,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/no usable item/brief",
+   "no_recording": null
+  },
+  "X2|r19-paid-eval-2026-12-08/run9-x2v4-30|t-fc0b16b797": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "n/a",
+   "first_stage_model": null,
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "stopped/brief debt/cycling",
+   "no_recording": null
   }
  },
  "runtime_seconds": 12.2,
@@ -3818,6 +4157,31 @@
     "X2": {
      "path": "implementations/mixed_adaptive/x2.py",
      "sha256": "74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb"
+    }
+   },
+   "mode": "source",
+   "harness": {
+    "path": "tests/r19_real_replay.py",
+    "sha256": "bd6db04a10ac079ee6f91f7c00349eb1f084851316e179926dfec65b74156938"
+   }
+  },
+  {
+   "written_utc": "2026-12-09T10:43:24+00:00",
+   "runs": [
+    "r19-paid-eval-2026-12-08/run9-x2v4-30"
+   ],
+   "engines": {
+    "X0": {
+     "path": "implementations/mixed_adaptive/agent.py",
+     "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07"
+    },
+    "X1": {
+     "path": "implementations/mixed_adaptive/alternate.py",
+     "sha256": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22"
+    },
+    "X2": {
+     "path": "implementations/mixed_adaptive/x2.py",
+     "sha256": "8c4d727293b6fe87b226e076937e2e7bea78bdd8c82d8bae1459c9c3c1d3be06"
     }
    },
    "mode": "source",
