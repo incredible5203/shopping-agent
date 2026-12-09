@@ -27,6 +27,20 @@ table and to their own ledgers, which name the version file.
 | [v1](agent_v1.py) ([record](agent_v1.json)) | 2026-12-09 | R5 | `724365c03` | 130,170 | `f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932` | `check-r5.json` at `724365c03`: pass | run19: default 28/30, 1 wrong order | none | Not submitted; superseded by v2 |
 | [v2](agent_v2.py) ([record](agent_v2.json)) | 2026-12-09 | R5.1 | `aa9ca40bc` | 134,154 | `34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65` | `check-r5.json` at `aa9ca40bc`: pass | run20: default 30/30, 0 wrong orders ($0.326) | none | Not submitted; current candidate |
 
+## Version 3 in progress (plan: [plan-v3-2026-12-09.md](plan-v3-2026-12-09.md))
+
+| Step | Commit | State |
+|---|---|---|
+| A. Record normaliser (text records, wrapper keys, numbered pages, cart quantities) | `08438ede8` | Done. Race-48 replay: 88,581 of 88,581 text listings and 924 of 924 carts read (v2: 0 and 78); identity on 11,047 JSON observations; text and wrapped local worlds 30/30 |
+| B. Questions under confusion and pacing | `12a0bfb95` | Done. Pacing from the request; one property per message by default (two when short of messages); everyday wording with store examples per item; a confused reply is unanswered and the same property is asked again once; messages ranked across items |
+| E. Compatibility and part references | `9cd50d0bc` | Done. Derived "compatible models" from listing text and "also fits" pointers; binds only to models the category names |
+| D. Budgets for multi-item, long tasks | | Waits for cruz's race-49 evidence. Known gap: the interview runs once, at the first cart, so a later item's pool may still be empty then |
+| C. Duties in the new worlds | | Waits for cruz's race-49 evidence |
+
+Test tooling added: `worlds.py` (`--world records=text`, `wrap=KEY`, `shopper=confused|pacing` for `smoke.py` and
+`fork_eval.py`), `analysis/tools/parse_replay.py`, `checks/` (value, interview, multi-item, compatibility cases).
+Not supported by the test transform: text records combined with nested variants (not seen in race 48).
+
 ## History: builds without a version file
 
 | Build | Commit | Outcome and record |
