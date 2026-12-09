@@ -338,7 +338,7 @@ Ruling: [x0/x0-package5-review.md](six-candidate-r19-remediation/x0/x0-package5-
   - contrast words ("instead of", "rather than", "nothing in") never supplying the "<value> <field>" fold.
 - The remaining notes (duty, cheapest, date, soft paraphrase) can cost a message or a stop, never an order.
 
-## 14. X0 v30 integrated: the candidate for the final paid judgement (December 9, 2026, about 06:35 UTC)
+## 14. X0 v30 integrated: the candidate for the final paid judgement (December 9, 2026, about 06:25 UTC)
 
 Record: [x0/x0-package6.md](six-candidate-r19-remediation/x0/x0-package6.md). X0 v30
 `mixed_adaptive.orchestrator.v30`, SHA-256 `1a8d87a2f9cce7ada79aae698f7bb2fbdfa1c2d58010b9356d27b3eb3cdaf111`,
@@ -357,3 +357,16 @@ Record: [x0/x0-package6.md](six-candidate-r19-remediation/x0/x0-package6.md). X0
   - The v29 precheck was clean.
   - On integrated v30: package tests 315, adversarial actor and mixed worlds 166, and gate 286, all passed; the checkpoint passes.
   - The package-5 identity pin is a post-freeze revision row (`>= 29`).
+
+## 15. Final independent check of v30: the value-beside-field fold still folds (December 9, 2026, about 06:30 UTC)
+
+Ruling: [x0/x0-package6-review.md](six-candidate-r19-remediation/x0/x0-package6-review.md).
+
+- v30 closes every route the two earlier rulings found, and the kind-path fix holds. The "anything"/"something"
+  kind fallback cannot reach an order or a decline.
+- **The "<value> <field>" fold still folds an unwanted value with an honest model.** Clauses split only at `,`, `;`
+  and ` - `, so wordings joined by "because", "but", "since" or "and now" keep two values in one clause. An example
+  is "I want a six-pack cola because the single pack type is too small.": v27 stops; v29 and v30 buy a single.
+  17 of 26 sibling wordings fold.
+- v31 takes the reviewer's tested fix: the phrase must be followed by the shopper's own want ("single pack type I
+  want"). A comment is shortened to keep within the size allocation.
