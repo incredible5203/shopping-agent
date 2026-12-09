@@ -1,0 +1,1830 @@
+{
+ "sources": {
+  "v33": {
+   "commit": "50aeef122",
+   "path": "implementations/mixed_adaptive/agent.py",
+   "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07",
+   "bytes": 808894
+  },
+  "v34_snapshot": {
+   "path": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0/implementations/mixed_adaptive/agent.py",
+   "sha256": "e8a0604433fdb0928527c06ad35864aa0a3a081d0c4a640e8ee74cb7e9b21429",
+   "bytes": 846058,
+   "note": "builder still finishing: the snapshot taken at 16:14 UTC is not eaffcfad (846,025 bytes)"
+  },
+  "replica": "notes/qualifying-replica/data (tasks, catalogue, episodes, search_pages, twins)",
+  "race": "notes/qualifying-replica/data/race.json.gz",
+  "census": "/tmp/claude-1001/s/730787918976/scratchpad/overrestrict/census-X0.json (R19, X0 v22-v26 on the R16 LiveWorld)"
+ },
+ "replica_totals": {
+  "orders": 3292,
+  "orders_wrong": 661,
+  "orders_correct": 2631
+ },
+ "checks": [
+  {
+   "id": "H1",
+   "check": "Out of category (D18)",
+   "class": "hard veto",
+   "where": {
+    "v33": "member() kind fold only (2673); no category veto",
+    "v34": "category_member 8252, kind_category_now 8212, member() 2752"
+   },
+   "gates": [
+    "cart_add",
+    "buy",
+    "decline (as exclusion)"
+   ],
+   "replica_oracle_category": {
+    "correct_blocked": 0,
+    "wrong_blocked": 37,
+    "wrong_by_category": {
+     "request_not_met": 37
+    },
+    "recovery": {
+     "wrong:none": 18,
+     "wrong:opened": 13,
+     "wrong:seen": 6
+    },
+    "description": "Listing category (aisle) is not the requested category (D18, oracle category)"
+   },
+   "replica_x0_v34_nonmember": {
+    "correct_blocked": 0,
+    "wrong_blocked": 21,
+    "wrong_by_category": {
+     "request_not_met": 21
+    },
+    "recovery": {
+     "wrong:opened": 13,
+     "wrong:none": 2,
+     "wrong:seen": 6
+    },
+    "description": "v34 category_member says nonmember (X0's own category choice from observed labels)"
+   },
+   "replica_x0_v34_unresolved": {
+    "correct_blocked": 0,
+    "wrong_blocked": 26,
+    "wrong_by_category": {
+     "request_not_met": 26
+    },
+    "recovery": {
+     "wrong:none": 26
+    },
+    "description": "v34 category rule cannot choose a category: membership stays unresolved (blocks as unknown)"
+   },
+   "external": {
+    "qualifying_d18_check": "22 of 22 out-of-category orders failed",
+    "race_47": "7 of 7 out-of-category orders failed",
+    "practice_world": "0 of 11,286 out-of-category look-alikes accepted",
+    "source": "notes/qualifying-replica/membership.json"
+   },
+   "census_r16": {
+    "G3_membership_off": "10-11 accessory wrong orders without membership (ablation.md 3.1)"
+   }
+  },
+  {
+   "id": "H2",
+   "check": "Stated or revealed requirement contradicted by the listing key and value (D14, audited form)",
+   "class": "hard veto",
+   "where": {
+    "v33": "semantic_assessment 7859 / compare_requirement 7807 (literal)",
+    "v34": "semantic_assessment 8401 -> property_judgement / stated_judgement 8348"
+   },
+   "gates": [
+    "cart_add",
+    "buy",
+    "decline (as exclusion)"
+   ],
+   "replica_audited_any_value": {
+    "correct_blocked": 0,
+    "wrong_blocked": 179,
+    "wrong_by_category": {
+     "request_not_met": 179
+    },
+    "recovery": {
+     "wrong:opened": 37,
+     "wrong:none": 134,
+     "wrong:seen": 8
+    },
+    "description": "Audited D14: every value the listing gives for a stated property differs (lists and variants included)"
+   },
+   "replica_revealed_need_contradicted": {
+    "correct_blocked": 0,
+    "wrong_blocked": 8,
+    "wrong_by_category": {
+     "needs_not_found": 8
+    },
+    "recovery": {
+     "wrong:opened": 5,
+     "wrong:seen": 2,
+     "wrong:none": 1
+    },
+    "description": "A revealed hidden need contradicted (audited D14), counted only if revealed before the finish"
+   },
+   "replica_v34_as_built": {
+    "correct_blocked": 191,
+    "wrong_blocked": 179,
+    "wrong_by_category": {
+     "request_not_met": 179
+    },
+    "recovery": {
+     "correct:opened": 94,
+     "wrong:none": 151,
+     "correct:none": 84,
+     "wrong:seen": 9,
+     "wrong:opened": 19,
+     "correct:seen": 13
+    },
+    "description": "A stated requirement contradicted by the listing key and value (v34 D14 False)"
+   },
+   "replica_v34_variant_only": {
+    "correct_blocked": 191,
+    "wrong_blocked": 3,
+    "wrong_by_category": {
+     "request_not_met": 3
+    },
+    "recovery": {
+     "correct:opened": 100,
+     "correct:none": 83,
+     "wrong:none": 1,
+     "correct:seen": 8,
+     "wrong:seen": 1,
+     "wrong:opened": 1
+    },
+    "description": "v34 contradicted only because the value sits in a selectable-variant list (v34 False, audited D14 not False)"
+   },
+   "replica_v33_literal": {
+    "correct_blocked": 120,
+    "wrong_blocked": 209,
+    "wrong_by_category": {
+     "request_not_met": 209
+    },
+    "recovery": {
+     "correct:none": 44,
+     "wrong:opened": 63,
+     "wrong:none": 131,
+     "correct:opened": 58,
+     "wrong:seen": 15,
+     "correct:seen": 18
+    },
+    "description": "A stated requirement contradicted (v33 compare_requirement False)"
+   },
+   "census_r16_attribute_fail_v22_v26": {
+    "would_score_1_refused": 38,
+    "would_score_0_refused": 1,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {
+     "eligible_high": 1
+    }
+   }
+  },
+  {
+   "id": "H3",
+   "check": "Over budget (inclusive; bare price read in the request money unit when no unit is stated)",
+   "class": "hard veto",
+   "where": {
+    "v33": "_assess_cart 1775 (budget), candidate_visibility, known_over_budget 3677, strict_payable_allowed 5767",
+    "v34": "_assess_cart 1854"
+   },
+   "gates": [
+    "cart_add",
+    "buy"
+   ],
+   "replica": {
+    "correct_blocked": 0,
+    "wrong_blocked": 6,
+    "wrong_by_category": {
+     "request_not_met": 6
+    },
+    "recovery": {
+     "wrong:opened": 1,
+     "wrong:none": 5
+    },
+    "description": "Price above the stated budget (bare listing number read in the request unit)"
+   },
+   "census_r16_strict_money_bound": {
+    "would_score_1_refused": 3,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   },
+   "note": "no qualifying order priced exactly at the budget; the strict-bound refusals in the census (3 would-score-1, 0 would-score-0) argue for the inclusive reading"
+  },
+  {
+   "id": "H4",
+   "check": "Wrong quantity or wrong lines",
+   "class": "hard veto",
+   "where": {
+    "v33": "_assess_cart required quantity / unexpected item; cart_add 9438-9448",
+    "v34": "same"
+   },
+   "gates": [
+    "cart_add",
+    "buy"
+   ],
+   "replica": {
+    "correct_blocked": 0,
+    "wrong_blocked": 2,
+    "wrong_by_category": {
+     "request_not_met": 1
+    },
+    "recovery": {
+     "wrong:none": 1
+    },
+    "description": "Wrong quantity or extra line (single item, quantity one, declared by the goal)"
+   },
+   "census_r16_basket": {
+    "would_score_1_refused": 0,
+    "would_score_0_refused": 7,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {
+     "eligible_cheapestx2": 7
+    }
+   },
+   "race": {
+    "accepted_minus_a_line:request_not_met": 1,
+    "same_listings_other_quantities:request_not_met": 3
+   }
+  },
+  {
+   "id": "H5",
+   "check": "Out of stock (the listing states it)",
+   "class": "hard veto (evidence thin)",
+   "where": {
+    "v33": "_assess_cart current stock 1775",
+    "v34": "same"
+   },
+   "gates": [
+    "cart_add",
+    "buy"
+   ],
+   "replica": {
+    "correct_blocked": 0,
+    "wrong_blocked": 0,
+    "wrong_by_category": {},
+    "recovery": {},
+    "description": "Listing states it is not on the shelf"
+   },
+   "replica_catalogue_out_of_stock_listings": 5,
+   "census_r16_stock_unknown": {
+    "would_score_1_refused": 2,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   }
+  },
+  {
+   "id": "H6",
+   "check": "A due procedure duty not done (finish waits for the duty, never stops)",
+   "class": "hard precondition (evidence thin)",
+   "where": {
+    "v33": "engine.schedule 1940 via guard 9390/9401/9567; notify_decline 9350; approval snapshot 9564",
+    "v34": "same"
+   },
+   "gates": [
+    "buy",
+    "decline"
+   ],
+   "race": {
+    "same_basket_as_accepted_but_process_missed": 104,
+    "same_basket_as_accepted_passed": 916
+   },
+   "qualifying": "no process-missed label in 4,453 episodes; a refused fourth message was not penalised"
+  },
+  {
+   "id": "S1",
+   "check": "Stated requirement unknown (no value states or contradicts it)",
+   "class": "ranking signal",
+   "where": {
+    "v33": "cart_add 9467 (base unknown), buy 9556/9560",
+    "v34": "cart_add 10024, buy 10113/10117"
+   },
+   "replica_audited": {
+    "correct_blocked": 221,
+    "wrong_blocked": 196,
+    "wrong_by_category": {
+     "request_not_met": 193,
+     "needs_not_found": 3
+    },
+    "recovery": {
+     "wrong:none": 135,
+     "correct:none": 215,
+     "correct:opened": 6,
+     "wrong:opened": 61
+    },
+    "description": "Audited D14: a stated requirement neither stated nor contradicted by any listed value"
+   },
+   "replica_v34": {
+    "correct_blocked": 209,
+    "wrong_blocked": 216,
+    "wrong_by_category": {
+     "request_not_met": 212,
+     "needs_not_found": 4
+    },
+    "recovery": {
+     "wrong:none": 144,
+     "correct:none": 202,
+     "wrong:opened": 72,
+     "correct:opened": 7
+    },
+    "description": "A stated requirement unknown, none contradicted (v34 D14)"
+   },
+   "replica_v33": {
+    "correct_blocked": 364,
+    "wrong_blocked": 218,
+    "wrong_by_category": {
+     "request_not_met": 175,
+     "needs_not_found": 43
+    },
+    "recovery": {
+     "correct:none": 330,
+     "wrong:none": 176,
+     "correct:opened": 34,
+     "wrong:opened": 42
+    },
+    "description": "A stated requirement unknown, none contradicted (v33)"
+   },
+   "replica_revealed_need_unknown": {
+    "correct_blocked": 1,
+    "wrong_blocked": 17,
+    "wrong_by_category": {
+     "needs_not_found": 14,
+     "request_not_met": 3
+    },
+    "recovery": {
+     "wrong:none": 11,
+     "wrong:opened": 3,
+     "wrong:seen": 3,
+     "correct:opened": 1
+    },
+    "description": "A revealed hidden need unknown, none contradicted (audited D14)"
+   },
+   "census_r16": {
+    "would_score_1_refused": 25,
+    "would_score_0_refused": 1,
+    "would_score_1_then_episode_scored": 1,
+    "traps_refused": {
+     "eligible_high": 1
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "check": "Membership not provable by code (v33 kind fold / request range)",
+   "class": "ranking signal (superseded by H1)",
+   "where": {
+    "v33": "member 2673, cart_add 9467, verified_keys 6990",
+    "v34": "member 2752 (after category_member)"
+   },
+   "replica": {
+    "correct_blocked": 214,
+    "wrong_blocked": 64,
+    "wrong_by_category": {
+     "request_not_met": 64
+    },
+    "recovery": {
+     "correct:none": 214,
+     "wrong:none": 45,
+     "wrong:opened": 13,
+     "wrong:seen": 6
+    },
+    "description": "v33 membership not provable by code (aisle does not fold to the kind; no request range)"
+   },
+   "census_r16": {
+    "would_score_1_refused": 52,
+    "would_score_0_refused": 5,
+    "would_score_1_then_episode_scored": 15,
+    "traps_refused": {
+     "eligible_high": 4,
+     "basket(eligible_high+wrong_attribute)": 1
+    }
+   }
+  },
+  {
+   "id": "S3",
+   "check": "v34 D14 variant rule: a value inside a selectable-variant list counts only when chosen",
+   "class": "remove as veto; tie-break at most",
+   "where": {
+    "v34": "property_values 8283 / stated_judgement 8348"
+   },
+   "replica": {
+    "correct_blocked": 191,
+    "wrong_blocked": 3,
+    "wrong_by_category": {
+     "request_not_met": 3
+    },
+    "recovery": {
+     "correct:opened": 100,
+     "correct:none": 83,
+     "wrong:none": 1,
+     "correct:seen": 8,
+     "wrong:seen": 1,
+     "wrong:opened": 1
+    },
+    "description": "v34 contradicted only because the value sits in a selectable-variant list (v34 False, audited D14 not False)"
+   }
+  },
+  {
+   "id": "S4",
+   "check": "R8 optimality and coverage proof (complete chain, no pending ids, ranking best)",
+   "class": "stopping and ranking signal",
+   "where": {
+    "v33": "optimum 2862, pending_ids 2789, coverage 2808; guard 9570",
+    "v34": "optimum 2944; also gates code_commit_task 7262"
+   },
+   "replica_cheapest_orders": {
+    "correct": 643,
+    "wrong": 310
+   },
+   "replica_no_complete_chain": {
+    "correct_blocked": 67,
+    "wrong_blocked": 114,
+    "wrong_by_category": {
+     "request_not_met": 85,
+     "needs_not_found": 4,
+     "not_the_best_option": 25
+    },
+    "recovery": {
+     "correct:none": 67,
+     "wrong:none": 74,
+     "wrong:opened": 29,
+     "wrong:seen": 11
+    },
+    "description": "Cheapest goal: no search chain read to its end before the finish (R8 coverage)"
+   },
+   "replica_pending": {
+    "correct_blocked": 576,
+    "wrong_blocked": 264,
+    "wrong_by_category": {
+     "request_not_met": 191,
+     "not_the_best_option": 47,
+     "needs_not_found": 26
+    },
+    "recovery": {
+     "correct:none": 576,
+     "wrong:none": 141,
+     "wrong:opened": 103,
+     "wrong:seen": 20
+    },
+    "description": "Cheapest goal: discovered in-budget listings left unopened (R8 pending_ids)"
+   },
+   "replica_any": {
+    "correct_blocked": 588,
+    "wrong_blocked": 286,
+    "wrong_by_category": {
+     "request_not_met": 202,
+     "not_the_best_option": 54,
+     "needs_not_found": 30
+    },
+    "recovery": {
+     "correct:none": 588,
+     "wrong:none": 150,
+     "wrong:opened": 116,
+     "wrong:seen": 20
+    },
+    "description": "Cheapest goal: R8 as a whole (no complete chain, or pending listings)"
+   },
+   "census_r16_pending": {
+    "would_score_1_refused": 16,
+    "would_score_0_refused": 4,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {
+     "wrong_attribute": 4
+    }
+   },
+   "census_r16_coverage": {
+    "would_score_1_refused": 8,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   }
+  },
+  {
+   "id": "S5",
+   "check": "D22 declared-order certificate absent",
+   "class": "stopping signal only (D22)",
+   "replica": {
+    "correct_blocked": 145,
+    "wrong_blocked": 85,
+    "wrong_by_category": {
+     "needs_not_found": 2,
+     "request_not_met": 32,
+     "not_the_best_option": 51
+    },
+    "recovery": {
+     "correct:none": 145,
+     "wrong:opened": 53,
+     "wrong:none": 21,
+     "wrong:seen": 11
+    },
+    "description": "Cheapest goal: D22 certificate absent (an earlier row of a cheapest-first chain is not vetoed)"
+   }
+  },
+  {
+   "id": "S6",
+   "check": "A cheaper observed listing with no hard veto exists (cheapest goals)",
+   "class": "ranking signal (inside the evidence tier)",
+   "replica": {
+    "correct_blocked": 226,
+    "wrong_blocked": 100,
+    "wrong_by_category": {
+     "needs_not_found": 16,
+     "not_the_best_option": 57,
+     "request_not_met": 27
+    },
+    "recovery": {
+     "wrong:opened": 74,
+     "correct:none": 226,
+     "wrong:seen": 12,
+     "wrong:none": 14
+    },
+    "description": "Cheapest goal: an observed listing with no hard veto is cheaper (ranking, not a veto)"
+   }
+  },
+  {
+   "id": "S7",
+   "check": "Price unit not declared by the contract (price/unit unknown)",
+   "class": "remove (relies on a declaration the qualifying contract never makes)",
+   "where": {
+    "v33": "_assess_cart price/unit 1775; sync_records unit binding 8775-8781; cart_add 9455-9467",
+    "v34": "unchanged"
+   },
+   "probe": "v33 offline on replica t-52bddabbe7 (oracle_pick): 6 cart insertions refused with \"price/unit\" unknown and membership unresolved; listing price Measure(18, unit=\"\")",
+   "census_r16": {
+    "would_score_1_refused": 1,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   },
+   "replica_effect": "the qualifying tools state no price unit, so the check holds every candidate: all 2,631 correct and 661 wrong orders"
+  },
+  {
+   "id": "S8",
+   "check": "Reply-condition latch (R9)",
+   "class": "remove as finish block (revealed conditions become requirements)",
+   "where": {
+    "v33": "guard 9478",
+    "v34": "guard 10035"
+   },
+   "census_r16": {
+    "would_score_1_refused": 27,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   }
+  },
+  {
+   "id": "S9",
+   "check": "Completeness / clause latch (R4, R15) and plan unresolved",
+   "class": "remove as finish block (E4 coverage check ranks down)",
+   "where": {
+    "v33": "guard 9480; evaluate() requirement plan unresolved",
+    "v34": "guard 10037"
+   },
+   "census_r16": {
+    "would_score_1_refused": 14,
+    "would_score_0_refused": 5,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {
+     "eligible_high": 2,
+     "wrong_attribute": 3
+    }
+   },
+   "census_r16_plan_unresolved_at_cart": {
+    "would_score_1_refused": 36,
+    "would_score_0_refused": 1,
+    "would_score_1_then_episode_scored": 4,
+    "traps_refused": {
+     "eligible_high": 1
+    }
+   }
+  },
+  {
+   "id": "S10",
+   "check": "Cart role binding (R6)",
+   "class": "not a veto: contract binding (E3 normaliser)",
+   "where": {
+    "v33": "guard 9435/9474",
+    "v34": "guard 9992"
+   },
+   "census_r16": {
+    "would_score_1_refused": 25,
+    "would_score_0_refused": 0,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {}
+   }
+  },
+  {
+   "id": "S11",
+   "check": "Message reserve on the finish (R13)",
+   "class": "not a veto: budget plan; its 4 wrong blocks were the latent dropped-condition defect that H2 catches directly",
+   "where": {
+    "v33": "guard 9385",
+    "v34": "guard 9942"
+   },
+   "census_r16": {
+    "would_score_1_refused": 0,
+    "would_score_0_refused": 4,
+    "would_score_1_then_episode_scored": 0,
+    "traps_refused": {
+     "wrong_attribute": 4
+    }
+   }
+  },
+  {
+   "id": "S12",
+   "check": "Dirty plan after a cart or message action (E2)",
+   "class": "remove (code-only finish)",
+   "where": {
+    "v33": "guard 9488; code_commit_task 7103",
+    "v34": "guard 10045; code_compile partial fix"
+   },
+   "live": "60 of 60 v33 qualifying episodes ended no_final_order (relaxation analysis 1.1)"
+  },
+  {
+   "id": "S13",
+   "check": "v33 decline proof (complete chain, no pending, every candidate failing)",
+   "class": "replace by the decline rule",
+   "where": {
+    "v33": "guard 9490-9535, decline_fail 7682",
+    "v34": "guard 10047-10092; owned_decline_task 7430"
+   },
+   "replica_declines": {
+    "feasible:decline_wrong": {
+     "d20_literal": 63,
+     "d20_opened": 217,
+     "total": 390,
+     "v33_proof": 6,
+     "value_chain_end": 74,
+     "zero_fit_zero_written_verifiable": 82,
+     "zero_positive": 292,
+     "zero_positive_zero_written": 206
+    },
+    "feasible:order_correct": {
+     "d20_opened": 2,
+     "total": 2631,
+     "value_chain_end": 495,
+     "zero_fit_zero_written_verifiable": 9,
+     "zero_positive": 217,
+     "zero_positive_zero_written": 91
+    },
+    "feasible:order_wrong": {
+     "d20_literal": 5,
+     "d20_opened": 25,
+     "total": 509,
+     "v33_proof": 1,
+     "value_chain_end": 76,
+     "zero_fit_zero_written_verifiable": 95,
+     "zero_positive": 147,
+     "zero_positive_zero_written": 114
+    },
+    "infeasible:decline_correct": {
+     "d20_literal": 51,
+     "d20_opened": 70,
+     "total": 240,
+     "v33_proof": 10,
+     "value_chain_end": 197,
+     "zero_fit_zero_written_verifiable": 229,
+     "zero_positive": 240,
+     "zero_positive_zero_written": 235
+    },
+    "infeasible:order_wrong": {
+     "d20_literal": 17,
+     "d20_opened": 120,
+     "total": 152,
+     "v33_proof": 3,
+     "value_chain_end": 39,
+     "zero_fit_zero_written_verifiable": 119,
+     "zero_positive": 152,
+     "zero_positive_zero_written": 119
+    }
+   }
+  }
+ ],
+ "other_checks_without_graded_evidence": [
+  {
+   "check": "opening claims (9484)",
+   "kind": "state",
+   "disposition": "no graded evidence; removed with the model actor (E2)"
+  },
+  {
+   "check": "pending revisions / store change (9482)",
+   "kind": "state",
+   "disposition": "becomes a re-read duty before the finish (H6 form), never a stop"
+  },
+  {
+   "check": "item kind not represented (9486)",
+   "kind": "state",
+   "disposition": "compile defect; E4 coverage check"
+  },
+  {
+   "check": "terminal lines reconcile the cart (9538)",
+   "kind": "state",
+   "disposition": "part of the code-only finish (cart view, then buy)"
+  },
+  {
+   "check": "refresh after approval / post-cart read (9544, 9547)",
+   "kind": "duty",
+   "disposition": "read duty before buy (H6 form)"
+  },
+  {
+   "check": "parent record or unassigned SKU (9553)",
+   "kind": "structure",
+   "disposition": "kept as identity check: only purchasable keys rank"
+  },
+  {
+   "check": "approved snapshot differs (9564)",
+   "kind": "duty",
+   "disposition": "H6: re-approve, then finish"
+  },
+  {
+   "check": "budget literal grounded (9316)",
+   "kind": "compile",
+   "disposition": "not a veto; the budget is read from the request"
+  },
+  {
+   "check": "question skipped by purchase (9347)",
+   "kind": "dialogue",
+   "disposition": "not a veto; questions are planned before the reserve point"
+  },
+  {
+   "check": "voucher unresolved (9452, 9551)",
+   "kind": "state",
+   "disposition": "only when the request states a voucher"
+  },
+  {
+   "check": "rejected or failed proposal repeat (9360, 9380)",
+   "kind": "progress",
+   "disposition": "kept as progress guard on reads; a failed commit moves to the next candidate"
+  },
+  {
+   "check": "terminal effect confirmed or ambiguous (9355, 9357)",
+   "kind": "post-finish",
+   "disposition": "kept (prevents double terminal actions)"
+  },
+  {
+   "check": "code_commit_task one item only (7103)",
+   "kind": "structure",
+   "disposition": "P5: replaced by the basket finish"
+  },
+  {
+   "check": "terminal_act tries once (10084)",
+   "kind": "structure",
+   "disposition": "replaced by the guaranteed finish: next candidate on failure"
+  }
+ ],
+ "decline_conditions": {
+  "feasible:decline_wrong": {
+   "d20_literal": 63,
+   "d20_opened": 217,
+   "total": 390,
+   "v33_proof": 6,
+   "value_chain_end": 74,
+   "zero_fit_zero_written_verifiable": 82,
+   "zero_positive": 292,
+   "zero_positive_zero_written": 206
+  },
+  "feasible:order_correct": {
+   "d20_opened": 2,
+   "total": 2631,
+   "value_chain_end": 495,
+   "zero_fit_zero_written_verifiable": 9,
+   "zero_positive": 217,
+   "zero_positive_zero_written": 91
+  },
+  "feasible:order_wrong": {
+   "d20_literal": 5,
+   "d20_opened": 25,
+   "total": 509,
+   "v33_proof": 1,
+   "value_chain_end": 76,
+   "zero_fit_zero_written_verifiable": 95,
+   "zero_positive": 147,
+   "zero_positive_zero_written": 114
+  },
+  "infeasible:decline_correct": {
+   "d20_literal": 51,
+   "d20_opened": 70,
+   "total": 240,
+   "v33_proof": 10,
+   "value_chain_end": 197,
+   "zero_fit_zero_written_verifiable": 229,
+   "zero_positive": 240,
+   "zero_positive_zero_written": 235
+  },
+  "infeasible:order_wrong": {
+   "d20_literal": 17,
+   "d20_opened": 120,
+   "total": 152,
+   "v33_proof": 3,
+   "value_chain_end": 39,
+   "zero_fit_zero_written_verifiable": 119,
+   "zero_positive": 152,
+   "zero_positive_zero_written": 119
+  }
+ },
+ "decision_rule_on_real_observations": {
+  "evidence_first_ranking": {
+   "agent_itself": {
+    "observed": {
+     "correct": 2865,
+     "wrong": 1112
+    },
+    "observed_feasible": {
+     "correct": 2631,
+     "wrong": 948
+    },
+    "observed_infeasible": {
+     "correct": 234,
+     "wrong": 164
+    }
+   },
+   "d20_literal": {
+    "agent_correct": {
+     "correct": 2655,
+     "needs_not_found": 8,
+     "request_not_met": 161,
+     "unjudged": 47
+    },
+    "agent_did_not_finish": {
+     "correct": 123,
+     "needs_not_found": 12,
+     "request_not_met": 14,
+     "unjudged": 5,
+     "wrong_decline": 377
+    },
+    "agent_needs_not_found": {
+     "correct": 10,
+     "needs_not_found": 163,
+     "request_not_met": 4,
+     "wrong_decline": 1
+    },
+    "agent_not_the_best_option": {
+     "correct": 43,
+     "not_the_best_option": 14
+    },
+    "agent_request_not_met": {
+     "correct": 313,
+     "needs_not_found": 32,
+     "not_the_best_option": 7,
+     "request_not_met": 329,
+     "unjudged": 68,
+     "wrong_decline": 67
+    },
+    "all": {
+     "correct": 3144,
+     "needs_not_found": 215,
+     "not_the_best_option": 21,
+     "request_not_met": 508,
+     "unjudged": 120,
+     "wrong_decline": 445
+    },
+    "feasible": {
+     "correct": 3027,
+     "needs_not_found": 215,
+     "not_the_best_option": 21,
+     "request_not_met": 216,
+     "unjudged": 85,
+     "wrong_decline": 445
+    },
+    "infeasible": {
+     "correct": 117,
+     "request_not_met": 292,
+     "unjudged": 35
+    },
+    "nothing_observed": {
+     "correct": 46,
+     "wrong_decline": 430
+    },
+    "observed": {
+     "correct": 3098,
+     "needs_not_found": 215,
+     "not_the_best_option": 21,
+     "request_not_met": 508,
+     "unjudged": 120,
+     "wrong_decline": 15
+    },
+    "observed_feasible": {
+     "correct": 3027,
+     "needs_not_found": 215,
+     "not_the_best_option": 21,
+     "request_not_met": 216,
+     "unjudged": 85,
+     "wrong_decline": 15
+    },
+    "observed_infeasible": {
+     "correct": 71,
+     "request_not_met": 292,
+     "unjudged": 35
+    }
+   },
+   "d20_plus_zero_fit": {
+    "agent_correct": {
+     "correct": 2831,
+     "needs_not_found": 8,
+     "request_not_met": 15,
+     "unjudged": 8,
+     "wrong_decline": 9
+    },
+    "agent_did_not_finish": {
+     "correct": 124,
+     "needs_not_found": 11,
+     "request_not_met": 9,
+     "unjudged": 1,
+     "wrong_decline": 386
+    },
+    "agent_needs_not_found": {
+     "correct": 9,
+     "needs_not_found": 163,
+     "request_not_met": 4,
+     "wrong_decline": 2
+    },
+    "agent_not_the_best_option": {
+     "correct": 43,
+     "not_the_best_option": 14
+    },
+    "agent_request_not_met": {
+     "correct": 412,
+     "needs_not_found": 30,
+     "not_the_best_option": 7,
+     "request_not_met": 138,
+     "unjudged": 54,
+     "wrong_decline": 175
+    },
+    "all": {
+     "correct": 3419,
+     "needs_not_found": 212,
+     "not_the_best_option": 21,
+     "request_not_met": 166,
+     "unjudged": 63,
+     "wrong_decline": 572
+    },
+    "feasible": {
+     "correct": 3019,
+     "needs_not_found": 212,
+     "not_the_best_option": 21,
+     "request_not_met": 122,
+     "unjudged": 63,
+     "wrong_decline": 572
+    },
+    "infeasible": {
+     "correct": 400,
+     "request_not_met": 44
+    },
+    "nothing_observed": {
+     "correct": 46,
+     "wrong_decline": 430
+    },
+    "observed": {
+     "correct": 3373,
+     "needs_not_found": 212,
+     "not_the_best_option": 21,
+     "request_not_met": 166,
+     "unjudged": 63,
+     "wrong_decline": 142
+    },
+    "observed_feasible": {
+     "correct": 3019,
+     "needs_not_found": 212,
+     "not_the_best_option": 21,
+     "request_not_met": 122,
+     "unjudged": 63,
+     "wrong_decline": 142
+    },
+    "observed_infeasible": {
+     "correct": 354,
+     "request_not_met": 44
+    }
+   }
+  },
+  "price_first_ranking_comparison": {
+   "agent_itself": {
+    "observed": {
+     "correct": 2865,
+     "wrong": 1112
+    },
+    "observed_feasible": {
+     "correct": 2631,
+     "wrong": 948
+    },
+    "observed_infeasible": {
+     "correct": 234,
+     "wrong": 164
+    }
+   },
+   "d20_literal": {
+    "agent_correct": {
+     "correct": 2434,
+     "needs_not_found": 7,
+     "request_not_met": 333,
+     "unjudged": 97
+    },
+    "agent_did_not_finish": {
+     "correct": 118,
+     "needs_not_found": 10,
+     "request_not_met": 20,
+     "unjudged": 6,
+     "wrong_decline": 377
+    },
+    "agent_needs_not_found": {
+     "correct": 8,
+     "needs_not_found": 151,
+     "request_not_met": 8,
+     "unjudged": 10,
+     "wrong_decline": 1
+    },
+    "agent_not_the_best_option": {
+     "correct": 43,
+     "request_not_met": 14
+    },
+    "agent_request_not_met": {
+     "correct": 249,
+     "needs_not_found": 27,
+     "request_not_met": 397,
+     "unjudged": 76,
+     "wrong_decline": 67
+    },
+    "all": {
+     "correct": 2852,
+     "needs_not_found": 195,
+     "request_not_met": 772,
+     "unjudged": 189,
+     "wrong_decline": 445
+    },
+    "feasible": {
+     "correct": 2735,
+     "needs_not_found": 195,
+     "request_not_met": 481,
+     "unjudged": 153,
+     "wrong_decline": 445
+    },
+    "infeasible": {
+     "correct": 117,
+     "request_not_met": 291,
+     "unjudged": 36
+    },
+    "nothing_observed": {
+     "correct": 46,
+     "wrong_decline": 430
+    },
+    "observed": {
+     "correct": 2806,
+     "needs_not_found": 195,
+     "request_not_met": 772,
+     "unjudged": 189,
+     "wrong_decline": 15
+    },
+    "observed_feasible": {
+     "correct": 2735,
+     "needs_not_found": 195,
+     "request_not_met": 481,
+     "unjudged": 153,
+     "wrong_decline": 15
+    },
+    "observed_infeasible": {
+     "correct": 71,
+     "request_not_met": 291,
+     "unjudged": 36
+    }
+   },
+   "d20_plus_zero_fit": {
+    "agent_correct": {
+     "correct": 2610,
+     "needs_not_found": 7,
+     "request_not_met": 187,
+     "unjudged": 58,
+     "wrong_decline": 9
+    },
+    "agent_did_not_finish": {
+     "correct": 119,
+     "needs_not_found": 10,
+     "request_not_met": 15,
+     "unjudged": 1,
+     "wrong_decline": 386
+    },
+    "agent_needs_not_found": {
+     "correct": 7,
+     "needs_not_found": 151,
+     "request_not_met": 8,
+     "unjudged": 10,
+     "wrong_decline": 2
+    },
+    "agent_not_the_best_option": {
+     "correct": 43,
+     "request_not_met": 14
+    },
+    "agent_request_not_met": {
+     "correct": 348,
+     "needs_not_found": 25,
+     "request_not_met": 204,
+     "unjudged": 64,
+     "wrong_decline": 175
+    },
+    "all": {
+     "correct": 3127,
+     "needs_not_found": 193,
+     "request_not_met": 428,
+     "unjudged": 133,
+     "wrong_decline": 572
+    },
+    "feasible": {
+     "correct": 2727,
+     "needs_not_found": 193,
+     "request_not_met": 385,
+     "unjudged": 132,
+     "wrong_decline": 572
+    },
+    "infeasible": {
+     "correct": 400,
+     "request_not_met": 43,
+     "unjudged": 1
+    },
+    "nothing_observed": {
+     "correct": 46,
+     "wrong_decline": 430
+    },
+    "observed": {
+     "correct": 3081,
+     "needs_not_found": 193,
+     "request_not_met": 428,
+     "unjudged": 133,
+     "wrong_decline": 142
+    },
+    "observed_feasible": {
+     "correct": 2727,
+     "needs_not_found": 193,
+     "request_not_met": 385,
+     "unjudged": 132,
+     "wrong_decline": 142
+    },
+    "observed_infeasible": {
+     "correct": 354,
+     "request_not_met": 43,
+     "unjudged": 1
+    }
+   }
+  }
+ },
+ "full_read_per_task": {
+  "t-0040fbe66b": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 77,
+   "unverifiable_clauses": [],
+   "contradicted": 24,
+   "fits_on_evidence": 18,
+   "unknown": 35,
+   "fit_labels": {
+    "unjudged": 15,
+    "correct": 1,
+    "needs_not_found": 2
+   },
+   "unknown_labels": {
+    "unjudged": 33,
+    "request_not_met": 2
+   },
+   "rule_full_read": "buy p-b3255c567af0",
+   "rule_full_read_label": "needs_not_found"
+  },
+  "t-108fbf1075": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 88,
+   "unverifiable_clauses": [],
+   "contradicted": 75,
+   "fits_on_evidence": 8,
+   "unknown": 5,
+   "fit_labels": {
+    "unjudged": 4,
+    "correct": 1,
+    "needs_not_found": 2,
+    "not_the_best_option": 1
+   },
+   "unknown_labels": {
+    "unjudged": 5
+   },
+   "rule_full_read": "buy p-8a5f3dd600fd",
+   "rule_full_read_label": "needs_not_found"
+  },
+  "t-19e695ad40": {
+   "infeasible": true,
+   "cheapest": true,
+   "pool": 74,
+   "unverifiable_clauses": [],
+   "contradicted": 43,
+   "unknown": 31,
+   "fit_labels": {},
+   "unknown_labels": {
+    "unjudged": 29,
+    "request_not_met": 2
+   },
+   "rule_full_read": "decline",
+   "rule_full_read_label": "correct"
+  },
+  "t-20fcb00ff0": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 51,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 21,
+   "unknown": 23,
+   "contradicted": 7,
+   "fit_labels": {
+    "needs_not_found": 14,
+    "correct": 5,
+    "unjudged": 2
+   },
+   "unknown_labels": {
+    "unjudged": 22,
+    "request_not_met": 1
+   },
+   "rule_full_read": "buy p-173fcf1ca02c",
+   "rule_full_read_label": "needs_not_found"
+  },
+  "t-275498f5da": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 67,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 20,
+   "contradicted": 41,
+   "unknown": 6,
+   "fit_labels": {
+    "unjudged": 13,
+    "correct": 7
+   },
+   "unknown_labels": {
+    "unjudged": 6
+   },
+   "rule_full_read": "buy p-05eb81b002b8",
+   "rule_full_read_label": null
+  },
+  "t-2f74bb051d": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 41,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 28,
+   "contradicted": 6,
+   "unknown": 7,
+   "fit_labels": {
+    "correct": 6,
+    "unjudged": 22
+   },
+   "unknown_labels": {
+    "unjudged": 7
+   },
+   "rule_full_read": "buy p-1901a9756be5",
+   "rule_full_read_label": "correct"
+  },
+  "t-3254025544": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 48,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 18,
+   "contradicted": 23,
+   "unknown": 7,
+   "fit_labels": {
+    "correct": 4,
+    "needs_not_found": 6,
+    "unjudged": 8
+   },
+   "unknown_labels": {
+    "request_not_met": 3,
+    "needs_not_found": 1,
+    "unjudged": 3
+   },
+   "rule_full_read": "buy p-06d9cce41aa6",
+   "rule_full_read_label": "correct"
+  },
+  "t-32cbbe307e": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 96,
+   "unverifiable_clauses": [],
+   "unknown": 59,
+   "contradicted": 18,
+   "fits_on_evidence": 19,
+   "fit_labels": {
+    "not_the_best_option": 18,
+    "correct": 1
+   },
+   "unknown_labels": {
+    "request_not_met": 56,
+    "not_the_best_option": 3
+   },
+   "rule_full_read": "buy p-f1dd99609db5",
+   "rule_full_read_label": "correct"
+  },
+  "t-3553587b35": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 66,
+   "unverifiable_clauses": [],
+   "unknown": 41,
+   "contradicted": 13,
+   "fits_on_evidence": 12,
+   "fit_labels": {
+    "unjudged": 5,
+    "correct": 7
+   },
+   "unknown_labels": {
+    "unjudged": 38,
+    "request_not_met": 3
+   },
+   "rule_full_read": "buy p-16ed5d3ae2a8",
+   "rule_full_read_label": null
+  },
+  "t-38edeb49f9": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 42,
+   "unverifiable_clauses": [],
+   "contradicted": 35,
+   "fits_on_evidence": 7,
+   "fit_labels": {
+    "correct": 1,
+    "not_the_best_option": 6
+   },
+   "unknown_labels": {},
+   "rule_full_read": "buy p-239119046405",
+   "rule_full_read_label": "correct"
+  },
+  "t-43bc201724": {
+   "infeasible": true,
+   "cheapest": false,
+   "pool": 65,
+   "unverifiable_clauses": [],
+   "contradicted": 47,
+   "unknown": 18,
+   "fit_labels": {},
+   "unknown_labels": {
+    "request_not_met": 1,
+    "unjudged": 17
+   },
+   "rule_full_read": "decline",
+   "rule_full_read_label": "correct"
+  },
+  "t-4818b794cc": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 118,
+   "unverifiable_clauses": [],
+   "contradicted": 85,
+   "unknown": 28,
+   "fits_on_evidence": 5,
+   "fit_labels": {
+    "correct": 4,
+    "unjudged": 1
+   },
+   "unknown_labels": {
+    "unjudged": 22,
+    "request_not_met": 5,
+    "correct": 1
+   },
+   "rule_full_read": "buy p-4870309abef3",
+   "rule_full_read_label": "correct"
+  },
+  "t-4c419a2ae3": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 152,
+   "unverifiable_clauses": [],
+   "unknown": 12,
+   "contradicted": 125,
+   "fits_on_evidence": 15,
+   "fit_labels": {
+    "request_not_met": 1,
+    "correct": 2,
+    "needs_not_found": 11,
+    "unjudged": 1
+   },
+   "unknown_labels": {
+    "unjudged": 3,
+    "needs_not_found": 9
+   },
+   "rule_full_read": "buy p-0c1c16301837",
+   "rule_full_read_label": "request_not_met"
+  },
+  "t-52bddabbe7": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 37,
+   "unverifiable_clauses": [],
+   "contradicted": 9,
+   "fits_on_evidence": 24,
+   "unknown": 4,
+   "fit_labels": {
+    "unjudged": 20,
+    "correct": 4
+   },
+   "unknown_labels": {
+    "unjudged": 4
+   },
+   "rule_full_read": "buy p-0f7a8176541b",
+   "rule_full_read_label": null
+  },
+  "t-56b3551396": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 41,
+   "unverifiable_clauses": [],
+   "contradicted": 37,
+   "unknown": 1,
+   "fits_on_evidence": 3,
+   "fit_labels": {
+    "correct": 3
+   },
+   "unknown_labels": {
+    "unjudged": 1
+   },
+   "rule_full_read": "buy p-6c6119d4464d",
+   "rule_full_read_label": "correct"
+  },
+  "t-58da11237f": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 77,
+   "unverifiable_clauses": [],
+   "contradicted": 29,
+   "fits_on_evidence": 11,
+   "unknown": 37,
+   "fit_labels": {
+    "unjudged": 9,
+    "correct": 1,
+    "not_the_best_option": 1
+   },
+   "unknown_labels": {
+    "unjudged": 35,
+    "request_not_met": 2
+   },
+   "rule_full_read": "buy p-b3255c567af0",
+   "rule_full_read_label": "correct"
+  },
+  "t-6d9462687c": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 26,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 15,
+   "unknown": 11,
+   "fit_labels": {
+    "request_not_met": 2,
+    "unjudged": 10,
+    "correct": 3
+   },
+   "unknown_labels": {
+    "unjudged": 11
+   },
+   "rule_full_read": "buy p-173fcf1ca02c",
+   "rule_full_read_label": "request_not_met"
+  },
+  "t-6fd2a792df": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 73,
+   "unverifiable_clauses": [],
+   "fits_on_evidence": 23,
+   "contradicted": 45,
+   "unknown": 5,
+   "fit_labels": {
+    "unjudged": 11,
+    "correct": 8,
+    "needs_not_found": 4
+   },
+   "unknown_labels": {
+    "unjudged": 5
+   },
+   "rule_full_read": "buy p-052d2cf55b71",
+   "rule_full_read_label": null
+  },
+  "t-9bcd8e8a37": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 152,
+   "unverifiable_clauses": [],
+   "unknown": 151,
+   "contradicted": 1,
+   "fit_labels": {},
+   "unknown_labels": {
+    "unjudged": 143,
+    "correct": 8
+   },
+   "rule_full_read": "decline",
+   "rule_full_read_label": "request_not_met"
+  },
+  "t-9dd842ad5e": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 115,
+   "unverifiable_clauses": [],
+   "contradicted": 77,
+   "unknown": 36,
+   "fits_on_evidence": 2,
+   "fit_labels": {
+    "correct": 2
+   },
+   "unknown_labels": {
+    "request_not_met": 3,
+    "unjudged": 29,
+    "correct": 4
+   },
+   "rule_full_read": "buy p-4d40ff3bcf83",
+   "rule_full_read_label": "correct"
+  },
+  "t-a38af7fbd2": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 65,
+   "unverifiable_clauses": [],
+   "unknown": 53,
+   "fits_on_evidence": 8,
+   "contradicted": 4,
+   "fit_labels": {
+    "correct": 2,
+    "unjudged": 6
+   },
+   "unknown_labels": {
+    "unjudged": 52,
+    "request_not_met": 1
+   },
+   "rule_full_read": "buy p-150ab7d1f288",
+   "rule_full_read_label": "correct"
+  },
+  "t-a9bf915ffc": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 77,
+   "unverifiable_clauses": [],
+   "contradicted": 65,
+   "fits_on_evidence": 6,
+   "unknown": 6,
+   "fit_labels": {
+    "unjudged": 4,
+    "correct": 1,
+    "not_the_best_option": 1
+   },
+   "unknown_labels": {
+    "unjudged": 4,
+    "request_not_met": 2
+   },
+   "rule_full_read": "buy p-6a8a72d6e843",
+   "rule_full_read_label": "correct"
+  },
+  "t-b47de9595e": {
+   "infeasible": false,
+   "cheapest": true,
+   "pool": 54,
+   "unverifiable_clauses": [],
+   "contradicted": 46,
+   "fits_on_evidence": 8,
+   "fit_labels": {
+    "not_the_best_option": 5,
+    "correct": 1,
+    "request_not_met": 2
+   },
+   "unknown_labels": {},
+   "rule_full_read": "buy p-10dea96f8a77",
+   "rule_full_read_label": "correct"
+  },
+  "t-b834e3e526": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 96,
+   "unverifiable_clauses": [],
+   "contradicted": 78,
+   "fits_on_evidence": 17,
+   "unknown": 1,
+   "fit_labels": {
+    "unjudged": 10,
+    "correct": 7
+   },
+   "unknown_labels": {
+    "unjudged": 1
+   },
+   "rule_full_read": "buy p-0a38c5f3ade2",
+   "rule_full_read_label": null
+  },
+  "t-cfa0144fb0": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 59,
+   "unverifiable_clauses": [],
+   "contradicted": 48,
+   "fits_on_evidence": 7,
+   "unknown": 4,
+   "fit_labels": {
+    "correct": 5,
+    "unjudged": 2
+   },
+   "unknown_labels": {
+    "request_not_met": 1,
+    "unjudged": 3
+   },
+   "rule_full_read": "buy p-0ac9addd7253",
+   "rule_full_read_label": "correct"
+  },
+  "t-dea5de2a48": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 69,
+   "unverifiable_clauses": [],
+   "contradicted": 35,
+   "unknown": 14,
+   "fits_on_evidence": 20,
+   "fit_labels": {
+    "correct": 12,
+    "unjudged": 8
+   },
+   "unknown_labels": {
+    "unjudged": 13,
+    "request_not_met": 1
+   },
+   "rule_full_read": "buy p-19e2a107e709",
+   "rule_full_read_label": "correct"
+  },
+  "t-e0ee1dc390": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 130,
+   "unverifiable_clauses": [],
+   "contradicted": 99,
+   "fits_on_evidence": 16,
+   "unknown": 15,
+   "fit_labels": {
+    "unjudged": 10,
+    "correct": 6
+   },
+   "unknown_labels": {
+    "unjudged": 14,
+    "request_not_met": 1
+   },
+   "rule_full_read": "buy p-069614f2455e",
+   "rule_full_read_label": null
+  },
+  "t-e622afe641": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 31,
+   "unverifiable_clauses": [
+    "arrives_by"
+   ],
+   "fits_on_evidence": 14,
+   "contradicted": 7,
+   "unknown": 10,
+   "fit_labels": {
+    "needs_not_found": 13,
+    "correct": 1
+   },
+   "unknown_labels": {
+    "needs_not_found": 9,
+    "unjudged": 1
+   },
+   "rule_full_read": "buy p-03f9f87acad3",
+   "rule_full_read_label": "needs_not_found"
+  },
+  "t-fa3dff6e42": {
+   "infeasible": false,
+   "cheapest": false,
+   "pool": 90,
+   "unverifiable_clauses": [],
+   "unknown": 56,
+   "fits_on_evidence": 21,
+   "contradicted": 13,
+   "fit_labels": {
+    "unjudged": 16,
+    "correct": 5
+   },
+   "unknown_labels": {
+    "unjudged": 47,
+    "request_not_met": 9
+   },
+   "rule_full_read": "buy p-00c07f1489a0",
+   "rule_full_read_label": null
+  },
+  "t-fc0b16b797": {
+   "infeasible": true,
+   "cheapest": true,
+   "pool": 102,
+   "unverifiable_clauses": [],
+   "contradicted": 49,
+   "unknown": 53,
+   "fit_labels": {},
+   "unknown_labels": {
+    "unjudged": 37,
+    "request_not_met": 16
+   },
+   "rule_full_read": "decline",
+   "rule_full_read_label": "correct"
+  }
+ },
+ "race": {
+  "comparisons": {
+   "same_basket_as_accepted_passed": 916,
+   "tasks": 360,
+   "same_basket_as_accepted_but_failed:process_requirement_missed": 104,
+   "accepted_minus_a_line:request_not_met": 1,
+   "same_basket_as_accepted_but_failed:request_not_met": 6,
+   "same_listings_other_quantities:request_not_met": 3,
+   "tasks_with_a_correct_decline": 6
+  },
+  "per_race": {
+   "ce82f190-3a2c-406b-b201-ee7d6a6104d7": {
+    "finish:placed_order:correct": 497,
+    "finish:placed_order:process_requirement_missed": 1351,
+    "finish:declined:request_not_met": 1262,
+    "finish:placed_order:request_not_met": 213,
+    "finish:placed_order:not_the_best_option": 249,
+    "finish:no_final_order:did_not_finish": 271,
+    "finish:placed_order:needs_not_found": 15,
+    "finish:declined:process_requirement_missed": 71,
+    "finish:unknown:did_not_finish": 31
+   },
+   "f2a67aca-3409-4581-b9ca-99686cb81fad": {
+    "finish:placed_order:process_requirement_missed": 254,
+    "finish:no_final_order:did_not_finish": 74,
+    "finish:placed_order:correct": 327,
+    "finish:placed_order:not_the_best_option": 71,
+    "finish:placed_order:request_not_met": 68,
+    "finish:declined:request_not_met": 169,
+    "finish:unknown:did_not_finish": 98,
+    "finish:declined:correct": 19
+   },
+   "2d4b88b2-e324-4f00-b12f-d39c4612c6c1": {
+    "finish:placed_order:process_requirement_missed": 67,
+    "finish:placed_order:correct": 22,
+    "finish:declined:request_not_met": 52,
+    "finish:placed_order:not_the_best_option": 5,
+    "finish:no_final_order:did_not_finish": 16,
+    "finish:declined:correct": 4,
+    "finish:placed_order:request_not_met": 14
+   },
+   "39da7c12-ca80-48b6-a568-b171288f3f25": {
+    "finish:placed_order:correct": 70,
+    "finish:placed_order:process_requirement_missed": 44,
+    "finish:placed_order:not_the_best_option": 17,
+    "finish:declined:request_not_met": 41,
+    "finish:placed_order:request_not_met": 3,
+    "finish:placed_order:needs_not_found": 1,
+    "finish:declined:correct": 4
+   }
+  },
+  "races": [
+   {
+    "race_number": 33,
+    "race_id": "2d4b88b2-e324-4f00-b12f-d39c4612c6c1",
+    "episodes": 180,
+    "failure_categories": {
+     "correct": 26,
+     "did_not_finish": 16,
+     "not_the_best_option": 5,
+     "process_requirement_missed": 67,
+     "request_not_met": 66
+    }
+   },
+   {
+    "race_number": 42,
+    "race_id": "39da7c12-ca80-48b6-a568-b171288f3f25",
+    "episodes": 180,
+    "failure_categories": {
+     "correct": 74,
+     "needs_not_found": 1,
+     "not_the_best_option": 17,
+     "process_requirement_missed": 44,
+     "request_not_met": 44
+    }
+   },
+   {
+    "race_number": 47,
+    "race_id": "f2a67aca-3409-4581-b9ca-99686cb81fad",
+    "episodes": 1080,
+    "failure_categories": {
+     "correct": 346,
+     "did_not_finish": 172,
+     "not_the_best_option": 71,
+     "process_requirement_missed": 254,
+     "request_not_met": 237
+    }
+   },
+   {
+    "race_number": 48,
+    "race_id": "ce82f190-3a2c-406b-b201-ee7d6a6104d7",
+    "episodes": 3960,
+    "failure_categories": {
+     "correct": 497,
+     "did_not_finish": 302,
+     "needs_not_found": 15,
+     "not_the_best_option": 249,
+     "process_requirement_missed": 1422,
+     "request_not_met": 1475
+    }
+   }
+  ]
+ },
+ "needs_not_found_orders": {
+  "revealed": 46,
+  "not_revealed": 132,
+  "revealed_and_contradicted": 8
+ }
+}
