@@ -15,8 +15,8 @@ BACKUP_MODEL = 'openai/gpt-6-luna'
 EPISODE_SECONDS = 285.0
 LOOP_SECONDS = 235.0
 LLM_CALL_CAP = 58
-SPEND_CAP = 0.075
-STRONG_SPEND_LIMIT = 0.045
+SPEND_CAP = 0.05
+STRONG_SPEND_LIMIT = 0.03
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
 OBSERVATION_CHARS = 5000
@@ -145,6 +145,7 @@ class Gateway:
         self.calls = 0
         self.spent = 0.0
         self.no_credit = False
+        self.call_cap = LLM_CALL_CAP
         self.clients: dict[str, Any] = {}
         self.log: list[dict[str, Any]] = []
 
@@ -224,7 +225,7 @@ class Gateway:
         return None
 
     def can_think(self) -> bool:
-        return (not self.no_credit and self.calls < LLM_CALL_CAP and self.spent < SPEND_CAP
+        return (not self.no_credit and self.calls < self.call_cap and self.spent < SPEND_CAP
                 and self.elapsed() < EPISODE_SECONDS - 12)
 
     def strong_first(self) -> list[str]:
@@ -1054,6 +1055,7 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
   Use "min", "max", "above", "below" or "range" only when the request compares an amount with words such as at least, at most, or more, or bigger, no more than, under, over or between; a value the product states, even one written with "up to", signs or a range, is "eq" with its exact text. When the request names a value outright and then explains it, the named value is the rule and the explanation is not a need: "the compact size, small enough for a handbag" -> {"property": "size", "op": "eq", "value": "compact"}. Never put price, budget, stock or quantity into needs. Background story (who it is for, why, where it will be used) is not a need unless it states a property's value.
 "budget": the most the shopper will pay as a number in the request's unit, or null. "budget_unit": that unit in words, or null. "budget_scope": "total", "each" or null.
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
+  When the request asks for several products, each item may also carry "budget" (the most the shopper will pay for that item alone, when the request gives a separate amount per item, else null) and "pick" (that item's own rule, when the pick rule applies to some items only, else null).
 "messages": how many messages the shopper allows the agent to send, or null.
 "one_at_a_time": true when the request asks for one question per message or to be asked singly, else false.
 "steps": how many steps or tool calls the request allows, or null.
@@ -1129,6 +1131,8 @@ class Item:
         self.quantity = max(1, quantity)
         self.needs: list[Need] = []
         self.open_props: set[str] = set()
+        self.budget: float | None = None
+        self.pick: str | None = None
         for need in needs:
             self.add(need)
 
@@ -1168,6 +1172,9 @@ class Brief:
             needs = [make_need(n) for n in as_list(entry.get('needs'))]
             self.items.append(Item(str(entry.get('name') or '').strip(), str(entry.get('category') or '').strip(),
                                    int(quantity) if quantity and quantity > 0 else 1, [n for n in needs if n]))
+            own = number(entry.get('budget'))
+            self.items[-1].budget = own if own and own > 0 else None
+            self.items[-1].pick = entry.get('pick') if entry.get('pick') in ('cheapest', 'most', 'least', 'any') else None
         if not self.items:
             self.items.append(Item('requested product', '', 1, []))
         figure = number(plan.get('budget'))
@@ -1232,6 +1239,10 @@ class Brief:
         lines = []
         for index, item in enumerate(self.items, 1):
             head = f'item {index}: {item.name}' + (f' (category {item.category})' if item.category else '') + f', quantity {item.quantity}'
+            if item.budget is not None:
+                head += f', its own budget at most {money(item.budget)} {self.budget_unit}'.rstrip()
+            if item.pick:
+                head += f', pick {item.pick}'
             head += '; requirements: ' + ('; '.join(n.text() for n in item.needs) if item.needs else 'none beyond the kind of product')
             if item.open_props:
                 head += '; the shopper does not mind (this never removes a requirement above): ' + ', '.join(sorted(item.open_props))
@@ -1421,6 +1432,10 @@ class Assessor:
     def over_budget(self, listing: Listing, item: Item) -> str:
         brief = self.episode.brief
         price = listing.price()
+        if price is not None and item.budget is not None:
+            cost = price * item.quantity
+            if cost > item.budget + 1e-9 or (brief.budget_strict and cost >= item.budget - 1e-9):
+                return f'price {money(price)} is over the item budget'
         if brief.budget is None or price is None:
             return ''
         cost = price if brief.budget_scope == 'each' else price * item.quantity
@@ -1603,6 +1618,7 @@ class Interviewer:
         self.plain = False
         self.asked: set[tuple[int, str]] = set()
         self.words: dict[tuple[int, str], tuple[str, list[str]]] = {}
+        self.done_items: set[int] = set()
 
     def messages_left(self) -> int:
         limit = self.episode.brief.message_limit
@@ -1698,20 +1714,30 @@ class Interviewer:
                 + f' and which {second[0]}' + (f' (for example {second[1]})' if second[1] else '') + " would you like? Tell me if you don't mind either.")
 
     def run(self) -> str:
-        self.done = True
         episode = self.episode
         if not episode.kit.roles.get('ask') or not episode.kit.text_params(episode.kit.roles.get('ask')):
+            self.done = True
             return ''
+        total = len(episode.brief.items)
+        pending = [i for i in range(1, total + 1) if i not in self.done_items]
+        ready = [i for i in pending if total == 1 or episode.pool(i)]
+        if not ready:
+            return ''
+        budget_all = self.messages_left() - self.reserve()
+        share = budget_all if len(ready) == len(pending) else max(1, budget_all * len(ready) // len(pending))
+        limit = self.sent + share
         queue: list[tuple[int, str, list[str], float]] = []
-        for index, item in enumerate(episode.brief.items, 1):
-            found = [(index, name, values, score) for name, values, score in self.open_properties(index, item)]
+        for index in ready:
+            found = [(index, name, values, score) for name, values, score in self.open_properties(index, episode.brief.items[index - 1])]
             queue += found or [(index, '', [], -1.0)]
         queue.sort(key=lambda entry: -entry[3])
         self.phrase(queue)
+        self.done_items.update(ready)
+        self.done = len(self.done_items) == total
         lines: list[str] = []
         retried: set[tuple[int, str]] = set()
         again = False
-        while queue and self.messages_left() - self.reserve() > 0 and episode.gateway.steps_left() > FINISH_RESERVE + 3 and not episode.gateway.finished:
+        while queue and self.sent < limit and self.messages_left() - self.reserve() > 0 and episode.gateway.steps_left() > FINISH_RESERVE + 3 and not episode.gateway.finished:
             index = queue[0][0]
             item = episode.brief.items[index - 1]
             budget = self.messages_left() - self.reserve()
@@ -1860,6 +1886,12 @@ class Checkout:
             over = [i for i, p in prices.items() if p is not None and p > brief.budget + 1e-9]
             if over:
                 found.append('over the per-item budget: ' + ', '.join(over))
+        for ident, units in lines.items():
+            listing = shelf.listings.get(ident)
+            index = episode.item_of(listing) if listing else None
+            item = brief.items[index - 1] if index else None
+            if item and item.budget is not None and prices.get(ident) is not None and prices[ident] * units > item.budget + 1e-9:
+                found.append(f'{ident} costs more than its item budget {money(item.budget)}')
         if episode.kit.roles.get('detail') or episode.kit.roles.get('compare'):
             for ident in lines:
                 listing = shelf.listings.get(ident)
@@ -1915,7 +1947,7 @@ class Checkout:
 
     def needs_review(self) -> bool:
         episode = self.episode
-        if len(episode.brief.items) > 1 or any(n.op == 'ref' for item in episode.brief.items for n in item.needs):
+        if any(n.op == 'ref' for item in episode.brief.items for n in item.needs):
             return True
         for ident in self.lines():
             listing = episode.shelf.listings.get(ident)
@@ -1945,11 +1977,11 @@ class Checkout:
         better = self.better_choice()
         if better:
             return better
-        uncovered = [i for i in range(1, len(episode.brief.items) + 1) if i not in episode.covered]
-        if episode.brief.pick != 'any' and uncovered and episode.shelf.short_searches() and 'short' not in self.holds and episode.spare() > 3:
+        uncovered = [i for i in range(1, len(episode.brief.items) + 1) if i not in episode.covered and episode.pick_of(i) != 'any']
+        if uncovered and episode.shelf.short_searches() and 'short' not in self.holds and episode.spare() > 3:
             self.holds.add('short')
             episode.trace('short_hold')
-            return ('Not run yet (no step used). The request asks for the ' + episode.brief.pick + ' fitting listing, but some searches '
+            return ('Not run yet (no step used). The request asks for the ' + episode.pick_of(uncovered[0]) + ' fitting listing, but some searches '
                     'were not seen in full and the store offers no way to page on. Search again in other words (the product noun '
                     'alone, the category label, or one required value with the noun), then check out the best eligible listing.')
         verdict = self.review() if self.needs_review() and episode.gateway.steps_left() > 1 else None
@@ -1966,17 +1998,15 @@ class Checkout:
 
     def better_choice(self) -> str:
         episode = self.episode
-        if episode.brief.pick == 'any':
-            return ''
         notes = []
         for ident in self.lines():
             listing = episode.shelf.listings.get(ident)
             index = episode.item_of(listing) if listing else None
-            if listing is None or index is None:
+            if listing is None or index is None or episode.pick_of(index) == 'any':
                 continue
             best = episode.verify(index, 6)
             mark = f'{ident}>{best.ident if best else ""}'
-            if best is None or best.ident == ident or mark in self.cheap_held or not episode.beats(best, listing):
+            if best is None or best.ident == ident or mark in self.cheap_held or not episode.beats(best, listing, index):
                 continue
             self.cheap_held.add(mark)
             notes.append(f'{best.ident} ({money(best.price())}) meets every requirement of item {index} and beats {ident} ({money(listing.price())})')
@@ -2165,26 +2195,31 @@ class Episode:
     def pool(self, index: int) -> list[Listing]:
         return [self.shelf.listings[i] for i in self.shelf.order if self.on_aisle(self.shelf.listings[i], index)]
 
+    def pick_of(self, index: int) -> str:
+        return self.brief.items[index - 1].pick or self.brief.pick
+
     def candidates(self, index: int) -> list[Listing]:
         item = self.brief.items[index - 1]
+        pick = self.pick_of(index)
         found = [l for l in self.pool(index) if l.ident not in self.shelf.gone and l.in_stock() is not False
                  and not self.assessor.over_budget(l, item)]
-        if self.brief.pick == 'cheapest':
+        if pick == 'cheapest':
             found.sort(key=lambda l: (l.price() is None, l.price() or 0))
-        elif self.brief.pick in ('most', 'least'):
-            sign = -1 if self.brief.pick == 'most' else 1
+        elif pick in ('most', 'least'):
+            sign = -1 if pick == 'most' else 1
             found.sort(key=lambda l: (self.assessor.measure(l) is None, sign * (self.assessor.measure(l) or 0), l.price() or 0))
         return found
 
-    def beats(self, better: Listing, other: Listing) -> bool:
-        if self.brief.pick == 'cheapest':
+    def beats(self, better: Listing, other: Listing, index: int = 1) -> bool:
+        pick = self.pick_of(index)
+        if pick == 'cheapest':
             return (better.price() or 0) < (other.price() or float('inf')) - 1e-9
         a, b = self.assessor.measure(better), self.assessor.measure(other)
         if a is None:
             return False
         if b is None:
             return True
-        return a > b if self.brief.pick == 'most' else a < b
+        return a > b if pick == 'most' else a < b
 
     def verify(self, index: int, budget: int) -> Listing | None:
         chosen = None
@@ -2198,7 +2233,7 @@ class Episode:
                     break
                 if state == 'open':
                     blocking.append(listing)
-            if (self.brief.pick == 'any' and chosen is not None) or not blocking:
+            if (self.pick_of(index) == 'any' and chosen is not None) or not blocking:
                 return chosen
             unread = [l.ident for l in blocking if not self.assessor.is_read(l)]
             undecided = [l for l in blocking if self.assessor.is_read(l)]
@@ -2403,10 +2438,10 @@ class Episode:
             if state == 'out':
                 notes.append(f'{ident} does not fit item {index}: ' + '; '.join(reasons[:4]))
                 continue
-            if self.brief.pick != 'any':
+            if self.pick_of(index) != 'any':
                 best = self.verify(index, 6)
                 mark = f'{ident}>{best.ident if best else ""}'
-                if best is not None and best.ident != ident and self.beats(best, listing) and mark not in self.checkout.cheap_held:
+                if best is not None and best.ident != ident and self.beats(best, listing, index) and mark not in self.checkout.cheap_held:
                     self.checkout.cheap_held.add(mark)
                     notes.append(f'{best.ident} ({money(best.price())}) meets every requirement of item {index} and beats {ident} ({money(listing.price())})')
         if not notes:
@@ -2508,7 +2543,7 @@ class Episode:
                 extra += f'\n[status] The first page was empty; next page ({page_param}={token}):\n' + clip(result.get('observation'), OBSERVATION_CHARS // 2)
                 note, token, total, seen = self.shelf.note_page(name, more, result.get('view'), page_param, numbered)
                 self.trace('empty_page_follow')
-        best = self.brief.pick != 'any'
+        best = any(self.pick_of(i) != 'any' for i in range(1, len(self.brief.items) + 1))
         labelled = any(self.shelf.listings[i].label() for i in self.shelf.order)
         if best and not labelled:
             pages = 0
@@ -2532,7 +2567,7 @@ class Episode:
             extra += '\n[status] Paging check: ' + note + '.'
         if best:
             for index in range(1, len(self.brief.items) + 1):
-                if index not in self.swept and self.assessor.labels_for(index):
+                if self.pick_of(index) != 'any' and index not in self.swept and self.assessor.labels_for(index):
                     extra += self.sweep(index, SWEEP_PAGES // len(self.brief.items) or 1)
                     extra += self.choice_note(index)
         if any(d['when'] == 'after_search' and d['what'] not in self.checkout.duties_done for d in self.brief.duties) and any(self.candidates(i) for i in range(1, len(self.brief.items) + 1)):
@@ -2554,7 +2589,7 @@ class Episode:
             if not self.pool(index):
                 self.cover(index, max(0, self.spare()))
             if index not in self.swept and self.assessor.labels_for(index):
-                self.sweep(index, ANY_PAGES if self.brief.pick == 'any' else SWEEP_PAGES)
+                self.sweep(index, ANY_PAGES if self.pick_of(index) == 'any' else SWEEP_PAGES)
             best = self.verify(index, 8)
             if best is not None:
                 found.append((index, best))
@@ -2602,7 +2637,9 @@ class Episode:
         asked = self.interviewer.early_duties()
         self.chat = [{'role': 'system', 'content': GUIDE}, {'role': 'user', 'content': self.opening(asked)}]
         idle = turns = 0
-        while (not self.gateway.finished and self.gateway.steps_left() > 0 and turns < PLANNER_TURNS
+        extra = 16 * (len(self.brief.items) - 1)
+        self.gateway.call_cap = LLM_CALL_CAP + extra
+        while (not self.gateway.finished and self.gateway.steps_left() > 0 and turns < PLANNER_TURNS + extra
                and self.gateway.elapsed() < LOOP_SECONDS and self.gateway.can_think()):
             turns += 1
             self.trim()
@@ -2729,6 +2766,8 @@ class Episode:
             room = gateway.steps_left() - self.terminal_reserve() - 1
             if self.best_candidate(index) is None and room > 0:
                 self.cover(index, room)
+        if not self.interviewer.done and kit.roles.get('ask') and gateway.steps_left() > self.terminal_reserve() + 3:
+            self.interviewer.run()
         unread = []
         for index in range(1, len(self.brief.items) + 1):
             listing = self.best_candidate(index)

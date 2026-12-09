@@ -71,9 +71,10 @@ def plan_for(world):
     parts = getattr(world, 'parts', None)
     if parts:
         specs = [part.spec for part in parts]
-        return {'items': [{'name': s.kind, 'category': s.aisle, 'quantity': 1, 'needs': needs_of(s)} for s in specs],
-                'budget': max(s.budget for s in specs), 'budget_unit': 'US cents', 'budget_scope': 'each',
-                'pick': 'cheapest' if any(s.cheapest for s in specs) else 'any', 'pick_measure': '', 'messages': 3, 'steps': world.max_steps,
+        return {'items': [{'name': s.kind, 'category': s.aisle, 'quantity': 1, 'needs': needs_of(s), 'budget': s.budget,
+                           'pick': 'cheapest' if s.cheapest else 'any'} for s in specs],
+                'budget': None, 'budget_unit': 'US cents', 'budget_scope': 'each',
+                'pick': 'any', 'pick_measure': '', 'messages': 3, 'steps': world.max_steps,
                 'duties': [], 'quiet_decline': True, 'decline_words': None, 'wishes': [], 'roles': None, 'buy_args': {}, 'decline_args': {}}
     spec = world.spec
     needs = needs_of(spec)
