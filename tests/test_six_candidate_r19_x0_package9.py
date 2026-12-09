@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "implementations/mixed_adaptive/agent.py"
 PAID = ROOT / "notes/submissions/r19-paid-eval-2026-12-08/run7-x0v32-30/artifacts/X0-f34ea531.py"
 TEXT = SOURCE.read_text(encoding="utf-8")
+V33 = (ROOT / "xfamily/X0/agent_v0.py").read_text(encoding="utf-8")
 
 
 def _program(source: str) -> str:
@@ -40,11 +41,12 @@ def _program(source: str) -> str:
 
 
 def test_identity_is_v33():
-    assert re.search(r"^IMPLEMENTATION_ID = 'mixed_adaptive\.orchestrator\.v33'$", TEXT, re.M)
+    assert int(re.search(r"^IMPLEMENTATION_ID = 'mixed_adaptive\.orchestrator\.v(\d+)'$", TEXT, re.M).group(1)) >= 33
+    assert re.search(r"^IMPLEMENTATION_ID = 'mixed_adaptive\.orchestrator\.v33'$", V33, re.M)
 
 
 def test_program_is_the_one_the_final_paid_judgement_measured():
-    assert _program(TEXT) == _program(PAID.read_text(encoding="utf-8"))
+    assert _program(V33) == _program(PAID.read_text(encoding="utf-8"))
 
 
 def test_no_task_identifier_or_prefix_anywhere_in_the_source():

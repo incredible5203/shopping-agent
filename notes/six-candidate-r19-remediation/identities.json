@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v33",
+    "X0": "mixed_adaptive.orchestrator.v34",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v6"
   },
@@ -170,6 +170,16 @@
       },
       "reason": "X2 v5 (4c8adc33e, 5f7fcf70) was committed and independently reviewed (x2-package5-review.md); v6 adds the review's tested guard so an unrelated binding is never asked about, and X2 resumes under D25, so X2 advances.",
       "checkpoint": "4c8adc33e"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v33"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v34"
+      },
+      "reason": "X0 v33 (50aeef122, 92cf3241) was submitted on hot3 (find_goods, 06b19439, qualifying 0.0) and paid-evaluated on the qualifying replica (run2-x0v33: 0/30); the R20 package 1 (x0/x0-r20-package1.md: code-first control, dense adaptive questions, D14, D13 boundary act, D18 membership, the race-48 record normaliser and the audit's V3 price-unit rule) changed its bytes, so X0 advances.",
+      "evaluated_commit": "50aeef122"
     }
   ]
 }

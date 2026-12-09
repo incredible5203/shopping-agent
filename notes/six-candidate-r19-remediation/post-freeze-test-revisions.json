@@ -201,6 +201,30 @@
       "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 5\n",
       "reason": "Routine identity advance (R19 plan section 7): X2 v6; the package-6 test file pins v6 exactly.",
       "witness_commit": "4c8adc33ef5f4978cacfaabc9b142173a294444b"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package9.py",
+      "function": "test_identity_is_v33",
+      "old": "def test_identity_is_v33():\n    assert re.search(r\"^IMPLEMENTATION_ID = 'mixed_adaptive\\.orchestrator\\.v33'$\", TEXT, re.M)\n",
+      "new": "def test_identity_is_v33():\n    assert int(re.search(r\"^IMPLEMENTATION_ID = 'mixed_adaptive\\.orchestrator\\.v(\\d+)'$\", TEXT, re.M).group(1)) >= 33\n    assert re.search(r\"^IMPLEMENTATION_ID = 'mixed_adaptive\\.orchestrator\\.v33'$\", V33, re.M)\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v34. The current source pins v34 or later; the v33 pin moves to the immutable v33 version file xfamily/X0/agent_v0.py (the submitted bytes), so the package-9 claim is still checked on v33.",
+      "witness_commit": "50aeef122"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package9.py",
+      "function": "test_program_is_the_one_the_final_paid_judgement_measured",
+      "old": "def test_program_is_the_one_the_final_paid_judgement_measured():\n    assert _program(TEXT) == _program(PAID.read_text(encoding=\"utf-8\"))\n",
+      "new": "def test_program_is_the_one_the_final_paid_judgement_measured():\n    assert _program(V33) == _program(PAID.read_text(encoding=\"utf-8\"))\n",
+      "reason": "The claim is about v33: its program equals the one run7-x0v32-30 measured. v34 changes the program by design (R20 package 1), so the check reads v33's immutable version file instead of the working source.",
+      "witness_commit": "50aeef122"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package9.py",
+      "function": "<module>",
+      "old": "TEXT = SOURCE.read_text(encoding=\"utf-8\")\n",
+      "new": "TEXT = SOURCE.read_text(encoding=\"utf-8\")\nV33 = (ROOT / \"xfamily/X0/agent_v0.py\").read_text(encoding=\"utf-8\")\n",
+      "reason": "Loads v33's immutable version file for the two revised package-9 checks above.",
+      "witness_commit": "50aeef122"
     }
   ]
 }

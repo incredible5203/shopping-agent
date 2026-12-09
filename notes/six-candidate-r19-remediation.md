@@ -873,3 +873,42 @@ binding is never asked about.
 it mid-file. AGENTS.md is therefore checked as the rule document: the implementer may only add, and every line an
 implementer commit removes must have been added earlier by an implementer commit. This was checked on all ten
 post-freeze commits, and the checkpoint passes.
+
+## 35. X0 v34 integrated (R20 package 1; about 19:30 UTC)
+
+The builder's report is [x0/x0-r20-package1.md](six-candidate-r19-remediation/x0/x0-r20-package1.md), with its
+`.json`. v34 is the **fallback candidate** of the [X0 rebuild plan](../r20-x0-rebuild-plan.md) (step 3); the
+plan-and-execute rebuild (v35, D21) does not continue its code-first grafting as the design.
+
+| | v33 | v34 |
+|---|---|---|
+| Source SHA-256 | `92cf3241…` | `9884c68b4edc5296b92a671f2d1281d4bd2638452952ba9b0afbb92694615d10` |
+| Source bytes | 808,894 | 848,030 |
+| `InferenceModelPolicy` AST | `ddf55ea1…` | `08422cdc2037854f519c6ce992528cc63f7924b3755170e84d9828c9ae6d7951` (X0 is an authorised source) |
+| Replica, faithful worlds (1,020 episodes): finished / correct | 0 / 0 | 791 / 602 |
+| Requirement-violating orders / wrong declines | 0 / 0 | 4 `request_not_met` (one listing, relevance_order t-6d94; also without D18) / 0 |
+
+**What changed, by root cause** (builder's section 1): code-first control and the per-episode share
+`min(2/30, 5/90)`; dense adaptive questions with pacing and a re-ask after confusion; D14 attribute semantics; the
+D13 boundary act and budget-aware evidence; owned declines; D18 store-category membership; the race-48 record
+normaliser; and the veto audit's V3 rule, under which a bare listing price is read in the request's money unit
+unless a record, the contract or the cart tools state another unit (S7: on the qualifying contract v33 and the
+pre-fix v34 inserted nothing into any cart).
+
+**Integration.**
+- `implementations/mixed_adaptive/agent.py` and the rebuilt `miners/03_mixed_adaptive/agent.py` are v34
+  (`build_x0_only.py`; S and M stay as built). `prepare_miners.py` pins v34; `identities.json` advances X0 v33 to
+  v34 (v33 submitted and paid-evaluated on the replica).
+- `tests/test_six_candidate_r20_x0_package1.py` (86 tests) joins the tree. With the replica tests and package 9:
+  122 passed in the checkout.
+- Package 9's two v33 pins now read v33's immutable version file `xfamily/X0/agent_v0.py` (the submitted bytes);
+  three post-freeze rows record the change.
+
+**The whole tree is not green, and this is recorded, not hidden.** The builder's run (record section 6.2) found 398
+failing nodes: 45 also fail with v33 (environment of the scratch tree) and 353 are expectation conflicts with
+v34's design, each with a proposed transform. The largest rows are scripted shoppers keyed on v33's
+single-property question text (173) and the adversarial actor that code-first control no longer consults (95;
+the outcome invariants hold, adversarial 129/129). The transforms are deferred to the controller rebuild: v35
+replaces the controller these expectations are keyed to, so transforming them for v34 would be redone. Nine nodes
+(the "scripted checkout through the actor" row) are not yet root-caused and may hide a gap in the code finish after
+a post-cart receipt or revision; the independent review root-causes them before v34 is frozen as a version.

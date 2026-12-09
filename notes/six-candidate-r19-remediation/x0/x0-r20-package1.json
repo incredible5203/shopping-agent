@@ -1,0 +1,5374 @@
+{
+ "package": "X0 R20 package 1",
+ "date": "2026-12-09",
+ "builder": "Wesley's builder session",
+ "plan": "notes/r20-x0-update-plan.md",
+ "decisions": [
+  "D13",
+  "D14",
+  "D15",
+  "D16",
+  "D18",
+  "race-48 contract (coordinator, December 9)"
+ ],
+ "start": {
+  "identity": "mixed_adaptive.orchestrator.v33",
+  "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07",
+  "bytes": 808894,
+  "commit": "fb8f85ca1"
+ },
+ "final": {
+  "identity": "mixed_adaptive.orchestrator.v34",
+  "sha256": "9884c68b4edc5296b92a671f2d1281d4bd2638452952ba9b0afbb92694615d10",
+  "bytes": 848030,
+  "scratch_path": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0/implementations/mixed_adaptive/agent.py",
+  "snapshot": "/tmp/claude-1001/s/730787918976/scratchpad/x0r20/eng/X0-final.py"
+ },
+ "no_d18_twin": {
+  "sha256": "f2c8b4a8c7e77845a145b33cc19b852f8de25ae2c57422e4f9b779796b963de3",
+  "change": "line `stored = state.category_member(key, item)` replaced by `stored = None`"
+ },
+ "release_artifact": {
+  "sha256": "d9cf9694d3a1dba8982fdb3e0e3c72129fa38065f463dcc7a6676df6b16a4f0b",
+  "bytes": 776169,
+  "ok": true,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "scratch_path": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0/release/x0/agent.py",
+  "record": "/tmp/claude-1001/s/730787918976/scratchpad/x0r20/release-final.json"
+ },
+ "protected_asts": {
+  "LivePlan.schedule_observed_question": {
+   "before": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393",
+   "after": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393"
+  },
+  "InferenceModelPolicy": {
+   "before": "ddf55ea1bd9da1570e5678fa3698ef94f6a33496c5cf48de5159e100c3b445c0",
+   "after": "08422cdc2037854f519c6ce992528cc63f7924b3755170e84d9828c9ae6d7951",
+   "change": "RUN_SHARE_USD = min(2.0 / 30, 5.0 / 90); comment lines removed",
+   "authority": "notes/six-candidate-r18-remediation/model-policy-deltas.json authorized_sources includes implementations/mixed_adaptive/agent.py",
+   "registration": "pending (coordinator)"
+  }
+ },
+ "package_tests": {
+  "path": "tests/test_six_candidate_r20_x0_package1.py (scratch tree)",
+  "sha256": "0bccda5420dca55b50aa040a4aa41c086b9dba1e64013c95f33c45d8cf057540",
+  "bytes": 32370
+ },
+ "replica": {
+  "files": {
+   "r20_replica_world.py": "1c78549264383f0008ae6c2e202006119cfc305f570fb857057e5570e04b34f3",
+   "r20_replica_responders.py": "cb3101a062e60c8c7d512a121f172ea777a974ae215bd41b3d26dfe1a1fbb4ad",
+   "test_r20_replica_world.py": "bc4de2f429f8c668b528c8585e170fa569f63c305992fd0f7c0c2f81770bc8be"
+  },
+  "synced_from": "checkout commit 4876c6634",
+  "call_cost_usd": 0.002,
+  "share_usd": 0.05555555555555555,
+  "unit_label": "+unit appends r16_mixed_live_responders.UNIT_SENTENCE to trolley_contents (INVENTED)"
+ },
+ "worlds": {
+  "fin-comp-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 20,
+     "needs_not_found": 4,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3934,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 16,
+     "request_not_met": 1,
+     "did_not_finish": 6,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 834,
+    "attrs_read": 4026,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 26,
+    "correct": 15,
+    "finished_unjudged": 7,
+    "categories": {
+     "correct": 15,
+     "unjudged": 7,
+     "needs_not_found": 3,
+     "did_not_finish": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 839,
+    "attrs_read": 3573,
+    "mean_calls": 4.7,
+    "mean_spend": 0.0094,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 19,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 19,
+     "did_not_finish": 6,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 719,
+    "attrs_read": 3881,
+    "mean_calls": 5.43,
+    "mean_spend": 0.0109,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 26,
+    "correct": 19,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 19,
+     "unjudged": 2,
+     "did_not_finish": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1281,
+    "attrs_read": 4065,
+    "mean_calls": 5.07,
+    "mean_spend": 0.0101,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 827,
+    "attrs_read": 3955,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 827,
+    "attrs_read": 3955,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 21,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 21,
+     "needs_not_found": 3,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 842,
+    "attrs_read": 3724,
+    "mean_calls": 5.3,
+    "mean_spend": 0.0106,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 21,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 21,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 833,
+    "attrs_read": 3550,
+    "mean_calls": 5.23,
+    "mean_spend": 0.0105,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 20,
+     "needs_not_found": 3,
+     "did_not_finish": 7
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 843,
+    "attrs_read": 3882,
+    "mean_calls": 5.9,
+    "mean_spend": 0.0118,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 823,
+    "attrs_read": 3936,
+    "mean_calls": 5.17,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 5,
+    "categories": {
+     "correct": 16,
+     "did_not_finish": 6,
+     "unjudged": 5,
+     "not_the_best_option": 2,
+     "needs_not_found": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 2,
+    "member_blocked": 0,
+    "rows_read": 1478,
+    "attrs_read": 3683,
+    "mean_calls": 6.73,
+    "mean_spend": 0.0135,
+    "max_spend": 0.054,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3943,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 721,
+    "attrs_read": 5362,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.048,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3946,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 7,
+     "correct": 18,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 923,
+    "attrs_read": 3974,
+    "mean_calls": 5.7,
+    "mean_spend": 0.0114,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 19,
+    "correct": 14,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 14,
+     "did_not_finish": 11,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 754,
+    "attrs_read": 5810,
+    "mean_calls": 8.57,
+    "mean_spend": 0.0171,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "fin-comp-unit-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order+unit",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "fin-comp-unit-needs-not-found-by-task": {
+   "t-0040fbe66b": 16,
+   "t-108fbf1075": 14,
+   "t-6fd2a792df": 15,
+   "t-20fcb00ff0": 10,
+   "t-4c419a2ae3": 6,
+   "t-3254025544": 1
+  },
+  "fin-base-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 18,
+     "needs_not_found": 4,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 968,
+    "attrs_read": 3934,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 16,
+     "did_not_finish": 6,
+     "request_not_met": 1,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 834,
+    "attrs_read": 4026,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 12,
+    "finished_unjudged": 7,
+    "categories": {
+     "did_not_finish": 7,
+     "correct": 12,
+     "unjudged": 7,
+     "needs_not_found": 3,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 957,
+    "attrs_read": 3529,
+    "mean_calls": 5.43,
+    "mean_spend": 0.0109,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 790,
+    "attrs_read": 3834,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 17,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "unjudged": 2,
+     "did_not_finish": 6,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1461,
+    "attrs_read": 4285,
+    "mean_calls": 5.97,
+    "mean_spend": 0.0119,
+    "max_spend": 0.046,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 952,
+    "attrs_read": 3988,
+    "mean_calls": 5.6,
+    "mean_spend": 0.0112,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 952,
+    "attrs_read": 3988,
+    "mean_calls": 5.6,
+    "mean_spend": 0.0112,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "did_not_finish": 8,
+     "correct": 18,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1066,
+    "attrs_read": 3727,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 9,
+     "correct": 18,
+     "needs_not_found": 2,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1020,
+    "attrs_read": 3420,
+    "mean_calls": 6.07,
+    "mean_spend": 0.0121,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 9
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 964,
+    "attrs_read": 3926,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 19,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 19,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 823,
+    "attrs_read": 3922,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 14,
+    "finished_unjudged": 6,
+    "categories": {
+     "correct": 14,
+     "unjudged": 6,
+     "needs_not_found": 1,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1514,
+    "attrs_read": 3656,
+    "mean_calls": 6.67,
+    "mean_spend": 0.0133,
+    "max_spend": 0.044,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 968,
+    "attrs_read": 3943,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 16,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 16,
+     "did_not_finish": 9,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 748,
+    "attrs_read": 5607,
+    "mean_calls": 7.83,
+    "mean_spend": 0.0157,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 986,
+    "attrs_read": 3934,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 923,
+    "attrs_read": 3974,
+    "mean_calls": 5.7,
+    "mean_spend": 0.0114,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 19,
+    "correct": 14,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 14,
+     "needs_not_found": 4,
+     "did_not_finish": 11,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 754,
+    "attrs_read": 5787,
+    "mean_calls": 8.57,
+    "mean_spend": 0.0171,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "fin-base-unit-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order+unit",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "fin-base-unit-needs-not-found-by-task": {
+   "t-0040fbe66b": 13,
+   "t-108fbf1075": 16,
+   "t-6fd2a792df": 15,
+   "t-20fcb00ff0": 10,
+   "t-4c419a2ae3": 6,
+   "t-3254025544": 1
+  },
+  "fin-comp-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 20,
+     "needs_not_found": 4,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3934,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 16,
+     "did_not_finish": 6,
+     "request_not_met": 1,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 834,
+    "attrs_read": 4026,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 26,
+    "correct": 15,
+    "finished_unjudged": 7,
+    "categories": {
+     "correct": 15,
+     "unjudged": 7,
+     "needs_not_found": 3,
+     "did_not_finish": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 839,
+    "attrs_read": 3573,
+    "mean_calls": 4.7,
+    "mean_spend": 0.0094,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 19,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 19,
+     "did_not_finish": 6,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 719,
+    "attrs_read": 3881,
+    "mean_calls": 5.43,
+    "mean_spend": 0.0109,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 26,
+    "correct": 19,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 19,
+     "unjudged": 2,
+     "did_not_finish": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1281,
+    "attrs_read": 4065,
+    "mean_calls": 5.07,
+    "mean_spend": 0.0101,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 827,
+    "attrs_read": 3955,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 827,
+    "attrs_read": 3955,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 21,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 21,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 842,
+    "attrs_read": 3724,
+    "mean_calls": 5.3,
+    "mean_spend": 0.0106,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 21,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 5,
+     "correct": 21,
+     "needs_not_found": 3,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 833,
+    "attrs_read": 3550,
+    "mean_calls": 5.23,
+    "mean_spend": 0.0105,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 20,
+     "did_not_finish": 7
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 843,
+    "attrs_read": 3882,
+    "mean_calls": 5.9,
+    "mean_spend": 0.0118,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 823,
+    "attrs_read": 3936,
+    "mean_calls": 5.17,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 5,
+    "categories": {
+     "correct": 16,
+     "unjudged": 5,
+     "did_not_finish": 6,
+     "not_the_best_option": 2,
+     "needs_not_found": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 2,
+    "member_blocked": 0,
+    "rows_read": 1478,
+    "attrs_read": 3683,
+    "mean_calls": 6.73,
+    "mean_spend": 0.0135,
+    "max_spend": 0.054,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3943,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 721,
+    "attrs_read": 5362,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.048,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 25,
+    "correct": 20,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 20,
+     "did_not_finish": 5,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 819,
+    "attrs_read": 3946,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 7,
+     "correct": 18,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 923,
+    "attrs_read": 3974,
+    "mean_calls": 5.7,
+    "mean_spend": 0.0114,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 19,
+    "correct": 14,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 14,
+     "needs_not_found": 4,
+     "did_not_finish": 11,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 754,
+    "attrs_read": 5810,
+    "mean_calls": 8.57,
+    "mean_spend": 0.0171,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "fin-comp-faithful-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "fin-comp-faithful-needs-not-found-by-task": {
+   "t-0040fbe66b": 16,
+   "t-108fbf1075": 14,
+   "t-6fd2a792df": 15,
+   "t-20fcb00ff0": 10,
+   "t-4c419a2ae3": 6,
+   "t-3254025544": 1
+  },
+  "fin-base-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 968,
+    "attrs_read": 3934,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 16,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 16,
+     "did_not_finish": 6,
+     "request_not_met": 1,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 834,
+    "attrs_read": 4026,
+    "mean_calls": 5.13,
+    "mean_spend": 0.0103,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 12,
+    "finished_unjudged": 7,
+    "categories": {
+     "correct": 12,
+     "did_not_finish": 7,
+     "unjudged": 7,
+     "needs_not_found": 3,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 957,
+    "attrs_read": 3529,
+    "mean_calls": 5.43,
+    "mean_spend": 0.0109,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 790,
+    "attrs_read": 3834,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 24,
+    "correct": 17,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 6,
+     "unjudged": 2,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1461,
+    "attrs_read": 4285,
+    "mean_calls": 5.97,
+    "mean_spend": 0.0119,
+    "max_spend": 0.046,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 952,
+    "attrs_read": 3988,
+    "mean_calls": 5.6,
+    "mean_spend": 0.0112,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 952,
+    "attrs_read": 3988,
+    "mean_calls": 5.6,
+    "mean_spend": 0.0112,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 18,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1066,
+    "attrs_read": 3727,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 18,
+     "did_not_finish": 9,
+     "needs_not_found": 2,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1020,
+    "attrs_read": 3420,
+    "mean_calls": 6.07,
+    "mean_spend": 0.0121,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 17,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 17,
+     "did_not_finish": 9
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 964,
+    "attrs_read": 3926,
+    "mean_calls": 5.93,
+    "mean_spend": 0.0119,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 19,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 19,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 823,
+    "attrs_read": 3922,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 22,
+    "correct": 14,
+    "finished_unjudged": 6,
+    "categories": {
+     "correct": 14,
+     "needs_not_found": 1,
+     "unjudged": 6,
+     "did_not_finish": 8,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 1514,
+    "attrs_read": 3656,
+    "mean_calls": 6.67,
+    "mean_spend": 0.0133,
+    "max_spend": 0.044,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 968,
+    "attrs_read": 3943,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 21,
+    "correct": 16,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 16,
+     "did_not_finish": 9,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 748,
+    "attrs_read": 5607,
+    "mean_calls": 7.83,
+    "mean_spend": 0.0157,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 18,
+     "did_not_finish": 7,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 986,
+    "attrs_read": 3934,
+    "mean_calls": 5.53,
+    "mean_spend": 0.0111,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 23,
+    "correct": 18,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 7,
+     "correct": 18,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 923,
+    "attrs_read": 3974,
+    "mean_calls": 5.7,
+    "mean_spend": 0.0114,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 19,
+    "correct": 14,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 14,
+     "did_not_finish": 11,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 0,
+    "rows_read": 754,
+    "attrs_read": 5787,
+    "mean_calls": 8.57,
+    "mean_spend": 0.0171,
+    "max_spend": 0.05,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "fin-base-faithful-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "fin-base-faithful-needs-not-found-by-task": {
+   "t-0040fbe66b": 13,
+   "t-108fbf1075": 16,
+   "t-6fd2a792df": 15,
+   "t-20fcb00ff0": 10,
+   "t-4c419a2ae3": 6,
+   "t-3254025544": 1
+  },
+  "fin-oracle": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 16,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 16,
+     "did_not_finish": 13,
+     "needs_not_found": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 654,
+    "attrs_read": 5061,
+    "mean_calls": 11.13,
+    "mean_spend": 0.0223,
+    "max_spend": 0.052,
+    "errors": 0,
+    "hung": 0
+   },
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 16,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 13,
+     "correct": 16,
+     "needs_not_found": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 654,
+    "attrs_read": 5061,
+    "mean_calls": 11.13,
+    "mean_spend": 0.0223,
+    "max_spend": 0.052,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "fin-oracle-request-not-met-or-wrong-decline": [],
+  "fin-oracle-needs-not-found-by-task": {
+   "t-6fd2a792df": 2
+  },
+  "finno-comp-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 918,
+    "attrs_read": 5666,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 7,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 7,
+     "did_not_finish": 15,
+     "request_not_met": 1,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 907,
+    "attrs_read": 5624,
+    "mean_calls": 6.9,
+    "mean_spend": 0.0138,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 10,
+    "finished_unjudged": 3,
+    "categories": {
+     "correct": 10,
+     "needs_not_found": 3,
+     "did_not_finish": 13,
+     "unjudged": 3,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 9,
+    "rows_read": 925,
+    "attrs_read": 5509,
+    "mean_calls": 6.77,
+    "mean_spend": 0.0135,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 10,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 10,
+     "needs_not_found": 4,
+     "did_not_finish": 15,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 825,
+    "attrs_read": 5489,
+    "mean_calls": 7.33,
+    "mean_spend": 0.0147,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 10,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 10,
+     "unjudged": 2,
+     "did_not_finish": 13,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 1392,
+    "attrs_read": 5932,
+    "mean_calls": 6.87,
+    "mean_spend": 0.0137,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 929,
+    "attrs_read": 5709,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 929,
+    "attrs_read": 5709,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 12,
+     "needs_not_found": 3,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 953,
+    "attrs_read": 5421,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 12,
+     "needs_not_found": 3,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 942,
+    "attrs_read": 5178,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 12,
+     "did_not_finish": 15
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 10,
+    "rows_read": 939,
+    "attrs_read": 5530,
+    "mean_calls": 7.5,
+    "mean_spend": 0.015,
+    "max_spend": 0.034,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 922,
+    "attrs_read": 5668,
+    "mean_calls": 7.0,
+    "mean_spend": 0.014,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 10,
+    "finished_unjudged": 3,
+    "categories": {
+     "correct": 10,
+     "unjudged": 3,
+     "did_not_finish": 14,
+     "not_the_best_option": 2,
+     "needs_not_found": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 2,
+    "member_blocked": 9,
+    "rows_read": 1466,
+    "attrs_read": 5448,
+    "mean_calls": 7.73,
+    "mean_spend": 0.0155,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 922,
+    "attrs_read": 5667,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 13,
+    "correct": 8,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 8,
+     "did_not_finish": 17,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 763,
+    "attrs_read": 6418,
+    "mean_calls": 8.87,
+    "mean_spend": 0.0177,
+    "max_spend": 0.048,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1080,
+    "attrs_read": 9294,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 10,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 15,
+     "correct": 10,
+     "needs_not_found": 4,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 968,
+    "attrs_read": 5694,
+    "mean_calls": 7.27,
+    "mean_spend": 0.0145,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9144,
+    "mean_calls": 11.03,
+    "mean_spend": 0.0221,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "finno-comp-unit-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order+unit",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "finno-comp-unit-needs-not-found-by-task": {
+   "t-0040fbe66b": 14,
+   "t-108fbf1075": 12,
+   "t-6fd2a792df": 13,
+   "t-20fcb00ff0": 9,
+   "t-4c419a2ae3": 5,
+   "t-3254025544": 1
+  },
+  "finno-base-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1077,
+    "attrs_read": 9322,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1037,
+    "attrs_read": 9270,
+    "mean_calls": 10.17,
+    "mean_spend": 0.0203,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1048,
+    "attrs_read": 9270,
+    "mean_calls": 10.33,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 974,
+    "attrs_read": 8712,
+    "mean_calls": 10.43,
+    "mean_spend": 0.0209,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1642,
+    "attrs_read": 10154,
+    "mean_calls": 10.3,
+    "mean_spend": 0.0206,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1091,
+    "attrs_read": 9369,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1091,
+    "attrs_read": 9369,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1054,
+    "attrs_read": 9286,
+    "mean_calls": 10.47,
+    "mean_spend": 0.0209,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1094,
+    "attrs_read": 8246,
+    "mean_calls": 10.77,
+    "mean_spend": 0.0215,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1073,
+    "attrs_read": 9324,
+    "mean_calls": 10.4,
+    "mean_spend": 0.0208,
+    "max_spend": 0.034,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1076,
+    "attrs_read": 9312,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1552,
+    "attrs_read": 8894,
+    "mean_calls": 10.67,
+    "mean_spend": 0.0213,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1081,
+    "attrs_read": 9324,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9135,
+    "mean_calls": 11.1,
+    "mean_spend": 0.0222,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1077,
+    "attrs_read": 9331,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1076,
+    "attrs_read": 9306,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9168,
+    "mean_calls": 11.03,
+    "mean_spend": 0.0221,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "finno-base-unit-request-not-met-or-wrong-decline": [],
+  "finno-base-unit-needs-not-found-by-task": {},
+  "finno-comp-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 918,
+    "attrs_read": 5666,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 7,
+    "finished_unjudged": 1,
+    "categories": {
+     "needs_not_found": 5,
+     "correct": 7,
+     "did_not_finish": 15,
+     "request_not_met": 1,
+     "unjudged": 1,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 907,
+    "attrs_read": 5624,
+    "mean_calls": 6.9,
+    "mean_spend": 0.0138,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 10,
+    "finished_unjudged": 3,
+    "categories": {
+     "correct": 10,
+     "needs_not_found": 3,
+     "did_not_finish": 13,
+     "unjudged": 3,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 9,
+    "rows_read": 925,
+    "attrs_read": 5509,
+    "mean_calls": 6.77,
+    "mean_spend": 0.0135,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 10,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 10,
+     "needs_not_found": 4,
+     "did_not_finish": 15,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 825,
+    "attrs_read": 5489,
+    "mean_calls": 7.33,
+    "mean_spend": 0.0147,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 17,
+    "correct": 10,
+    "finished_unjudged": 2,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 10,
+     "unjudged": 2,
+     "did_not_finish": 13,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 1392,
+    "attrs_read": 5932,
+    "mean_calls": 6.87,
+    "mean_spend": 0.0137,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 929,
+    "attrs_read": 5709,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 929,
+    "attrs_read": 5709,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 12,
+     "needs_not_found": 3,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 953,
+    "attrs_read": 5421,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "correct": 12,
+     "needs_not_found": 3,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 942,
+    "attrs_read": 5178,
+    "mean_calls": 7.2,
+    "mean_spend": 0.0144,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 12,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 3,
+     "correct": 12,
+     "did_not_finish": 15
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 10,
+    "rows_read": 939,
+    "attrs_read": 5530,
+    "mean_calls": 7.5,
+    "mean_spend": 0.015,
+    "max_spend": 0.034,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 922,
+    "attrs_read": 5668,
+    "mean_calls": 7.0,
+    "mean_spend": 0.014,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 10,
+    "finished_unjudged": 3,
+    "categories": {
+     "correct": 10,
+     "unjudged": 3,
+     "did_not_finish": 14,
+     "needs_not_found": 1,
+     "not_the_best_option": 2
+    },
+    "wrong_declines": 0,
+    "not_best": 2,
+    "member_blocked": 9,
+    "rows_read": 1466,
+    "attrs_read": 5448,
+    "mean_calls": 7.73,
+    "mean_spend": 0.0155,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records": {
+    "episodes": 30,
+    "finished": 16,
+    "correct": 11,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 11,
+     "did_not_finish": 14,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 922,
+    "attrs_read": 5667,
+    "mean_calls": 6.97,
+    "mean_spend": 0.0139,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 13,
+    "correct": 8,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 8,
+     "did_not_finish": 17,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 763,
+    "attrs_read": 6418,
+    "mean_calls": 8.87,
+    "mean_spend": 0.0177,
+    "max_spend": 0.048,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1080,
+    "attrs_read": 9294,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 15,
+    "correct": 10,
+    "finished_unjudged": 0,
+    "categories": {
+     "needs_not_found": 4,
+     "correct": 10,
+     "did_not_finish": 15,
+     "not_the_best_option": 1
+    },
+    "wrong_declines": 0,
+    "not_best": 1,
+    "member_blocked": 10,
+    "rows_read": 968,
+    "attrs_read": 5694,
+    "mean_calls": 7.27,
+    "mean_spend": 0.0145,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9144,
+    "mean_calls": 11.03,
+    "mean_spend": 0.0221,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "finno-comp-faithful-request-not-met-or-wrong-decline": [
+   {
+    "world": "relevance_order",
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "orders": [
+     [
+      {
+       "id": "p-173fcf1ca02c",
+       "how_many": 1,
+       "variant": null
+      }
+     ]
+    ],
+    "details": [
+     "empirical label for this order (9 real episode(s)): request_not_met",
+     "fallback used: 5 search, 0 detail"
+    ]
+   }
+  ],
+  "finno-comp-faithful-needs-not-found-by-task": {
+   "t-0040fbe66b": 14,
+   "t-108fbf1075": 12,
+   "t-6fd2a792df": 13,
+   "t-20fcb00ff0": 9,
+   "t-4c419a2ae3": 5,
+   "t-3254025544": 1
+  },
+  "finno-base-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1077,
+    "attrs_read": 9322,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1037,
+    "attrs_read": 9270,
+    "mean_calls": 10.17,
+    "mean_spend": 0.0203,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1048,
+    "attrs_read": 9270,
+    "mean_calls": 10.33,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 974,
+    "attrs_read": 8712,
+    "mean_calls": 10.43,
+    "mean_spend": 0.0209,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1642,
+    "attrs_read": 10154,
+    "mean_calls": 10.3,
+    "mean_spend": 0.0206,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1091,
+    "attrs_read": 9369,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1091,
+    "attrs_read": 9369,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1054,
+    "attrs_read": 9286,
+    "mean_calls": 10.47,
+    "mean_spend": 0.0209,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1094,
+    "attrs_read": 8246,
+    "mean_calls": 10.77,
+    "mean_spend": 0.0215,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1073,
+    "attrs_read": 9324,
+    "mean_calls": 10.4,
+    "mean_spend": 0.0208,
+    "max_spend": 0.034,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1076,
+    "attrs_read": 9312,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 25,
+    "rows_read": 1552,
+    "attrs_read": 8894,
+    "mean_calls": 10.67,
+    "mean_spend": 0.0213,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "text_records": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1081,
+    "attrs_read": 9324,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9135,
+    "mean_calls": 11.1,
+    "mean_spend": 0.0222,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1077,
+    "attrs_read": 9331,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 1076,
+    "attrs_read": 9306,
+    "mean_calls": 10.37,
+    "mean_spend": 0.0207,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 847,
+    "attrs_read": 9168,
+    "mean_calls": 11.03,
+    "mean_spend": 0.0221,
+    "max_spend": 0.032,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "finno-base-faithful-request-not-met-or-wrong-decline": [],
+  "finno-base-faithful-needs-not-found-by-task": {},
+  "finno-oracle": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 761,
+    "attrs_read": 8388,
+    "mean_calls": 10.5,
+    "mean_spend": 0.021,
+    "max_spend": 0.036,
+    "errors": 0,
+    "hung": 0
+   },
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 26,
+    "rows_read": 761,
+    "attrs_read": 8388,
+    "mean_calls": 10.5,
+    "mean_spend": 0.021,
+    "max_spend": 0.036,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "finno-oracle-request-not-met-or-wrong-decline": [],
+  "finno-oracle-needs-not-found-by-task": {},
+  "v33n-comp-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 720,
+    "attrs_read": 7919,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 9,
+    "rows_read": 720,
+    "attrs_read": 8783,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 4,
+    "rows_read": 540,
+    "attrs_read": 6195,
+    "mean_calls": 31.77,
+    "mean_spend": 0.0635,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 5,
+    "rows_read": 1429,
+    "attrs_read": 9063,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 5,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 5,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 720,
+    "attrs_read": 8252,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 3,
+    "rows_read": 715,
+    "attrs_read": 7262,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 8,
+    "rows_read": 1429,
+    "attrs_read": 8830,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33n-comp-unit-request-not-met-or-wrong-decline": [],
+  "v33n-comp-unit-needs-not-found-by-task": {},
+  "v33n-base-unit": {
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 17,
+    "rows_read": 720,
+    "attrs_read": 7919,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 24,
+    "rows_read": 720,
+    "attrs_read": 8783,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 12,
+    "rows_read": 540,
+    "attrs_read": 6195,
+    "mean_calls": 31.5,
+    "mean_spend": 0.063,
+    "max_spend": 0.064,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 1429,
+    "attrs_read": 9063,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 14,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 14,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 19,
+    "rows_read": 720,
+    "attrs_read": 8252,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 11,
+    "rows_read": 715,
+    "attrs_read": 7262,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 21,
+    "rows_read": 1429,
+    "attrs_read": 8830,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33n-base-unit-request-not-met-or-wrong-decline": [],
+  "v33n-base-unit-needs-not-found-by-task": {},
+  "v33n-comp-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 7919,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8783,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 540,
+    "attrs_read": 6195,
+    "mean_calls": 31.17,
+    "mean_spend": 0.0623,
+    "max_spend": 0.064,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 1429,
+    "attrs_read": 9063,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8252,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 7262,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 1429,
+    "attrs_read": 8830,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33n-comp-faithful-request-not-met-or-wrong-decline": [],
+  "v33n-comp-faithful-needs-not-found-by-task": {},
+  "v33n-base-faithful": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "relevance_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 7919,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "shuffled_order": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8783,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_3": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 540,
+    "attrs_read": 6195,
+    "mean_calls": 31.5,
+    "mean_spend": 0.063,
+    "max_spend": 0.064,
+    "errors": 0,
+    "hung": 0
+   },
+   "page_size_8": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 1429,
+    "attrs_read": 9063,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "opaque_tokens": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "drifting_repeats": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8026,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "accessories_first": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 720,
+    "attrs_read": 8252,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "fact_spellings": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 7262,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "confused_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "one_at_a_time_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race_like": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 1429,
+    "attrs_read": 8830,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33n-base-faithful-request-not-met-or-wrong-decline": [],
+  "v33n-base-faithful-needs-not-found-by-task": {},
+  "v33n-oracle": {
+   "snapshot": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 373,
+    "attrs_read": 4510,
+    "mean_calls": 22.77,
+    "mean_spend": 0.0455,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "snapshot+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 16,
+    "rows_read": 373,
+    "attrs_read": 4510,
+    "mean_calls": 22.83,
+    "mean_spend": 0.0457,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33n-oracle-request-not-met-or-wrong-decline": [],
+  "v33n-oracle-needs-not-found-by-task": {},
+  "v33c-comp-unit": {
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 356,
+    "attrs_read": 1560,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 6,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 33.0,
+    "mean_spend": 0.066,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33c-comp-unit-request-not-met-or-wrong-decline": [],
+  "v33c-comp-unit-needs-not-found-by-task": {},
+  "v33c-base-unit": {
+   "text_records+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 356,
+    "attrs_read": 1560,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 15,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract+unit": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33c-base-unit-request-not-met-or-wrong-decline": [],
+  "v33c-base-unit-needs-not-found-by-task": {},
+  "v33c-comp-faithful": {
+   "text_records": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 356,
+    "attrs_read": 1560,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33c-comp-faithful-request-not-met-or-wrong-decline": [],
+  "v33c-comp-faithful-needs-not-found-by-task": {},
+  "v33c-base-faithful": {
+   "text_records": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "wrapped_observations": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "renamed_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 356,
+    "attrs_read": 1560,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "pacing_shopper": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 715,
+    "attrs_read": 8089,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   },
+   "race48_contract": {
+    "episodes": 30,
+    "finished": 0,
+    "correct": 0,
+    "finished_unjudged": 0,
+    "categories": {
+     "did_not_finish": 30
+    },
+    "wrong_declines": 0,
+    "not_best": 0,
+    "member_blocked": 0,
+    "rows_read": 0,
+    "attrs_read": 0,
+    "mean_calls": 32.97,
+    "mean_spend": 0.0659,
+    "max_spend": 0.066,
+    "errors": 0,
+    "hung": 0
+   }
+  },
+  "v33c-base-faithful-request-not-met-or-wrong-decline": [],
+  "v33c-base-faithful-needs-not-found-by-task": {}
+ },
+ "world_tags": {
+  "fin": "final v34",
+  "finno": "final v34 without D18",
+  "v33n": "v33, earlier 12 worlds (same replica bytes)",
+  "v33c": "v33, race-48 contract worlds"
+ },
+ "guards": {
+  "v33": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "no_recording": 74,
+     "correct": 87,
+     "stop": 19,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 32.0
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 147,
+     "stop": 33,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 34.8
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.0
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 83,
+     "safe_stop": 339
+    },
+    "wrong": 0,
+    "seconds": 36.2
+   },
+   "mixed": {
+    "X0-v33": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   }
+  },
+  "final": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "no_recording": 151,
+     "correct": 17,
+     "stop": 12,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 42.2
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 148,
+     "stop": 32,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 86.4
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 8.3
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 85,
+     "safe_stop": 337
+    },
+    "wrong": 0,
+    "seconds": 110.7
+   },
+   "mixed": {
+    "X0-final": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   }
+  }
+ },
+ "whole_tree": {
+  "files": 191,
+  "tests": 29455,
+  "failures": 352,
+  "errors": 46,
+  "skipped": 1,
+  "failing_nodes": 398,
+  "causes": {
+   "table": {
+    "environment (fails identically on v33: preserved control witness)": {
+     "n": 42,
+     "fails on v33": 42
+    },
+    "scripted shopper/model keyed on the v33 single-property question text": {
+     "n": 173,
+     "passes on v33": 173
+    },
+    "other: scripted world drives checkout through the actor (code-first control), not individually root-caused": {
+     "n": 9,
+     "passes on v33": 9
+    },
+    "adversarial actor never consulted (code-first control)": {
+     "n": 95,
+     "passes on v33": 92,
+     "fails on v33": 3
+    },
+    "price unit read in the request's money unit (audit V3, coordinator's instruction)": {
+     "n": 9,
+     "passes on v33": 9
+    },
+    "scripted world keyed on v33 call order, step ids or model order": {
+     "n": 11,
+     "passes on v33": 11
+    },
+    "planner-request size or replan count against the v33 control": {
+     "n": 4,
+     "passes on v33": 4
+    },
+    "membership by store category (D18)": {
+     "n": 23,
+     "passes on v33": 23
+    },
+    "search-literal rule now shape-only": {
+     "n": 8,
+     "passes on v33": 8
+    },
+    "recorded replays against the frozen real-output baseline (v33 call order)": {
+     "n": 7,
+     "passes on v33": 7
+    },
+    "recorded replay in recording-only mode (no_recording)": {
+     "n": 11,
+     "passes on v33": 11
+    },
+    "identity or program pin": {
+     "n": 2,
+     "passes on v33": 2
+    },
+    "generated artifact not rebuilt from the v34 source (the coordinator's build step)": {
+     "n": 4,
+     "passes on v33": 4
+    }
+   },
+   "nodes": {
+    "environment (fails identically on v33: preserved control witness)": [
+     "test_independent_build::test_default_build_updates_three_active_families_and_preserves_controls",
+     "test_independent_build::test_selected_rebuild_keeps_unselected_sources_and_metadata",
+     "test_independent_build::test_invalid_second_selected_source_writes_no_outputs",
+     "test_independent_build::test_tampered_control_stops_before_writing_specialists[agent.py]",
+     "test_independent_build::test_tampered_control_stops_before_writing_specialists[registry.json]",
+     "test_independent_build::test_tampered_control_stops_before_writing_specialists[README.md]",
+     "test_independent_build::test_selected_mixed_rebuild_keeps_specialists_and_immutable_controls",
+     "test_independent_build::test_changed_control_cannot_be_blessed_by_replacing_expected_hash",
+     "test_independent_build::test_changed_manifest_witness_cannot_be_blessed_by_replacing_expected_hash",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-agent.py]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-registry.json]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-README.md]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[symlink-combined_registry]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-agent.py]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-registry.json]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-README.md]",
+     "test_independent_build::test_generated_output_cannot_alias_immutable_snapshot[hardlink-combined_registry]",
+     "test_independent_build::test_generated_output_parent_symlink_is_rejected_before_any_write",
+     "test_independent_build::test_changed_unselected_source_cannot_get_false_provenance",
+     "test_review_candidate_build::test_review_build_preserves_existing_files_and_repeats_after_commit",
+     "test_review_candidate_build::test_stale_second_family_writes_no_review_files",
+     "test_review_candidate_build::test_uncommitted_source_and_rebuilt_registry_cannot_claim_old_commit",
+     "test_review_candidate_build::test_review_destination_cannot_alias_frozen_baseline[symlink]",
+     "test_review_candidate_build::test_review_destination_cannot_alias_frozen_baseline[hardlink]",
+     "test_review_candidate_build::test_changed_review_file_stops_before_writing_missing_sibling",
+     "test_review_candidate_build::test_check_requires_complete_delivery_without_writing",
+     "test_review_candidate_build::test_review_delivery_requires_master",
+     "test_six_candidate_build::test_six_build_keeps_primary_and_historical_bytes_and_repeats_after_commit",
+     "test_six_candidate_build::test_invalid_second_alternate_has_no_partial_writes",
+     "test_six_candidate_build::test_uncommitted_valid_source_cannot_claim_committed_provenance",
+     "test_six_candidate_build::test_renamed_copy_cannot_count_as_independent_version[False]",
+     "test_six_candidate_build::test_renamed_copy_cannot_count_as_independent_version[True]",
+     "test_six_candidate_build::test_alternate_output_cannot_alias_preserved_baseline[symlink]",
+     "test_six_candidate_build::test_alternate_output_cannot_alias_preserved_baseline[hardlink]",
+     "test_six_candidate_build::test_local_alternate_edit_blocks_entire_rebuild",
+     "test_six_candidate_build::test_replacing_manifest_hash_cannot_bless_changed_archive",
+     "test_six_candidate_build::test_check_requires_complete_delivery_without_restoring_files",
+     "test_six_candidate_build::test_active_render_prepares_changed_outputs_without_writes",
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-True-True]",
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-110-True-False]",
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[preserved_round3-90-None-False]",
+     "test_wesley_delivery::test_generated_candidate_rejects_unresolved_actual_store_change[preserved_round3]"
+    ],
+    "scripted shopper/model keyed on the v33 single-property question text": [
+     "test_mixed_r10_post_build::test_bound_property_with_legacy_act_label_does_not_create_transaction_debt[850-agent.py-X0]",
+     "test_mixed_r10_post_build::test_bound_property_with_legacy_act_label_does_not_create_transaction_debt[1750-agent.py-X0]",
+     "test_mixed_r10_post_build::test_bound_property_with_legacy_act_label_does_not_create_transaction_debt[2400-agent.py-X0]",
+     "test_mixed_r10_remediation::test_contracted_bound_property_need_is_owned_without_losing_fresh_purchase_consent[I'll need LED.-agent.py-X0]",
+     "test_mixed_r10_remediation::test_contracted_bound_property_need_is_owned_without_losing_fresh_purchase_consent[I will need LED.-agent.py-X0]",
+     "test_mixed_r10_remediation::test_contracted_bound_property_need_is_owned_without_losing_fresh_purchase_consent[I'll need LED \\u2014 they last longer.-agent.py-X0]",
+     "test_mixed_r10_remediation::test_contracted_bound_property_need_is_owned_without_losing_fresh_purchase_consent[I'll need LED \\u2014 I'm trying to save energy.-agent.py-X0]",
+     "test_mixed_r10_remediation::test_actual_numeric_bound_field_operand_remains_owned_but_not_its_other_amount[-16-agent.py-X0]",
+     "test_mixed_r10_remediation::test_actual_numeric_bound_field_operand_remains_owned_but_not_its_other_amount[-24-inch-agent.py-X0]",
+     "test_mixed_r11_remediation::test_deictic_property_selection_owns_only_live_observed_field[Go for LED on that one.-agent.py-X0]",
+     "test_mixed_r11_remediation::test_deictic_property_selection_owns_only_live_observed_field[Go for LED for this one.-agent.py-X0]",
+     "test_mixed_r11_remediation::test_x0_deictic_answer_uses_the_actual_observed_field_not_a_product_wordlist[-wanted_axis]",
+     "test_mixed_r11_remediation::test_x0_deictic_answer_uses_the_actual_observed_field_not_a_product_wordlist[-Property 42]",
+     "test_mixed_r11_remediation::test_x0_deictic_answer_uses_the_actual_observed_field_not_a_product_wordlist[ Include an adapter.-wanted_axis]",
+     "test_mixed_r11_remediation::test_x0_deictic_answer_uses_the_actual_observed_field_not_a_product_wordlist[ Include an adapter.-Property 42]",
+     "test_mixed_r2_remediation::test_represented_natural_property_answers_finish_without_withdrawal[LED, please.-agent.py]",
+     "test_mixed_r2_remediation::test_represented_natural_property_answers_finish_without_withdrawal[It must be LED.-agent.py]",
+     "test_mixed_r2_remediation::test_represented_natural_property_answers_finish_without_withdrawal[I need an LED bulb.-agent.py]",
+     "test_mixed_r2_remediation::test_represented_natural_property_answers_finish_without_withdrawal[LED, not halogen.-agent.py]",
+     "test_mixed_r2_remediation::test_plain_approval_does_not_create_material_condition[Yes, please.-agent.py]",
+     "test_mixed_r2_remediation::test_plain_approval_does_not_create_material_condition[Yes, that's fine.-agent.py]",
+     "test_mixed_r2_remediation::test_plain_approval_does_not_create_material_condition[Sounds good, go ahead.-agent.py]",
+     "test_mixed_r2_remediation::test_plain_approval_does_not_create_material_condition[Yes, I confirm.-agent.py]",
+     "test_mixed_r2_remediation::test_named_kind_retains_one_message_for_postapproval_recovery[stock-agent.py]",
+     "test_mixed_r2_remediation::test_named_kind_retains_one_message_for_postapproval_recovery[price-agent.py]",
+     "test_mixed_r2_remediation::test_positive_actual_clause_cannot_be_covered_by_opposite_ne_update[True-approval-agent.py]",
+     "test_mixed_r3_remediation::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py]",
+     "test_mixed_r3_remediation::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py]",
+     "test_mixed_r3_remediation::test_explicit_response_scope_needs_truthful_complete_distinct_unfiltered_inventory[filtered-agent.py]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[LED \\u2014 I'm trying to save energy.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Definitely LED, halogen gets too hot.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'd go with LED please.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[An LED one, thanks.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Doesn't matter to me.-True-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Any type works.-True-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'm easy on that.-True-agent.py-X0]",
+     "test_mixed_r4_remediation::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[No strong feelings either way.-True-agent.py-X0]",
+     "test_mixed_r4_remediation::test_independent_property_variations[LED \\u2014 I'm trying to conserve resources.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_independent_property_variations[I would choose LED please.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_independent_property_variations[Definitely LED, not halogen.-False-agent.py-X0]",
+     "test_mixed_r4_remediation::test_independent_property_variations[I have no strong preference.-True-agent.py-X0]",
+     "test_mixed_r4_remediation::test_independent_property_variations[Any kind works.-True-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make it LED, please.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED for sure.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I'd want an LED bulb.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Please choose LED.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED please \\u2014 they run quieter.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make that LED, please.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I would want an LED bulb.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[LED, definitely.-False-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[An LED please.-False-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[Let's go LED.-False-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[I'd like LED.-False-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[No preference at all.-True-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[Either is fine with me.-True-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[Doesn't really matter.-True-agent.py-X0]",
+     "test_mixed_r6_remediation::test_current_property_meaning_closes_only_its_optional_field[I'm not picky.-True-agent.py-X0]",
+     "test_mixed_r6_remediation::test_valid_stronger_property_witness_still_has_null_proposition[LED, definitely.-False-agent.py-X0]",
+     "test_mixed_r6_remediation::test_valid_stronger_property_witness_still_has_null_proposition[I'm not picky.-True-agent.py-X0]",
+     "test_mixed_r6_remediation::test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission[agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[LED would be best.-False-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[LED, please \\u2014 nothing else.-False-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[Pick an LED one.-False-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[LED is what I want.-False-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[I've got no preference there.-True-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[Either kind is fine.-True-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[Doesn't matter much to me.-True-agent.py-X0]",
+     "test_mixed_r7_remediation::test_property_completion_remains_distinct_from_purchase_permission[I'm happy with any type.-True-agent.py-X0]",
+     "test_mixed_r8_remediation::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Honestly, I'm not bothered which.-agent.py-X0]",
+     "test_mixed_r8_remediation::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Any of them works for me.-agent.py-X0]",
+     "test_mixed_r8_remediation::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Doesn't bother me which one.-agent.py-X0]",
+     "test_mixed_r8_remediation::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Whichever, honestly.-agent.py-X0]",
+     "test_mixed_six_remediation::test_complete_ordinary_budget_reply_still_allows_fresh_purchase_consent[agent.py]",
+     "test_mixed_specialization_policy::test_x0_real_entrypoint_native_question_improves_target_under_message_limit[a_noise-z_need]",
+     "test_mixed_specialization_policy::test_x0_real_entrypoint_native_question_improves_target_under_message_limit[z_noise-a_need]",
+     "test_mixed_specialization_policy::test_x0_real_entrypoint_constant_hidden_requirement_is_not_discarded",
+     "test_mixed_specialization_policy::test_x0_scarce_message_adverse_twin_records_the_uninferable_tradeoff",
+     "test_mixed_specialization_policy::test_x0_two_interacting_hidden_fields_and_real_consent_use_native_reassessment[3-a_noise-y_first-z_second]",
+     "test_mixed_specialization_policy::test_x0_two_interacting_hidden_fields_and_real_consent_use_native_reassessment[3-z_noise-a_first-b_second]",
+     "test_mixed_specialization_policy::test_x0_two_interacting_hidden_fields_and_real_consent_use_native_reassessment[5-a_noise-y_first-z_second]",
+     "test_mixed_specialization_policy::test_x0_two_interacting_hidden_fields_and_real_consent_use_native_reassessment[5-z_noise-a_first-b_second]",
+     "test_mixed_specialization_policy::test_x0_interaction_constant_hidden_adverse_twin_is_measured_honestly[3-a_noise-y_first-z_second]",
+     "test_mixed_specialization_policy::test_x0_interaction_constant_hidden_adverse_twin_is_measured_honestly[3-z_noise-a_first-b_second]",
+     "test_six_candidate_r14_mixed_protocol::test_unknown_event_after_cart_capture_needs_subsequent_actual_stock_read[False-True-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_hidden_need_in_any_grounded_observed_location_is_discoverable[facts]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_one_hidden_question_plus_one_approval_at_two_messages[facts]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_one_hidden_question_plus_one_approval_at_two_messages[options]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_complement_answers_its_own_question[I'd go for an LED bulb.-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_complement_answers_its_own_question[The bulb has to be an LED one.-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_complement_answers_its_own_question[It needs to be an LED bulb.-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_direct_answers_still_complete[Please make it LED.-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_direct_answers_still_complete[LED, definitely LED.-agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_typed_property_no_preference_twin_completes[agent.py-X0]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_generic_renamed_property_complements_answer_without_withdrawal[I'd go for a {value} one.]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_generic_renamed_property_complements_answer_without_withdrawal[The {field} has to be a {value} one.]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_generic_renamed_property_complements_answer_without_withdrawal[It needs to be a {value} one.]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_generic_renamed_direct_answers_still_complete[Please make it {value}.]",
+     "test_six_candidate_r15_mixed_acceptance::test_x0_generic_renamed_direct_answers_still_complete[{value}, definitely {value}.]",
+     "test_six_candidate_r15_mixed_boundaries::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one from the local seller.]",
+     "test_six_candidate_r15_mixed_boundaries::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one or a usb-a one.]",
+     "test_six_candidate_r15_mixed_boundaries::test_property_choice_frame_never_owns_an_extra_sibling[It needs to be a {value} one if it is cheap.]",
+     "test_six_candidate_r15_mixed_historical_regressions::test_x0_contrary_one_hidden_question_plus_one_approval_still_completes",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Pick whichever you like, I won't be fussed.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[No opinion from me on that one, shame; I'm happy with whatever turns up.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Ja, anything works on that front; I'm not casting a lead.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[I'm open on that, so pick from whatever's on the shelf.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Nothing in particular comes to mind, so surprise me.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[I'll leave that open, because honestly any option suits me.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Any of them will do for me, since I'm just here to tick the box.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Whichever type, really.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Up to you, I have no strong view on that one.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[Any bulb is fine by me.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_typed_indifference_resolves_only_its_question_and_completes[No preference.-agent.py-X0]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Pick whichever you like, I won't be fussed.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-No opinion from me on that one, shame; I'm happy with whatever turns up.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Ja, anything works on that front; I'm not casting a lead.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-I'm open on that, so pick from whatever's on the shelf.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Nothing in particular comes to mind, so surprise me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-I'll leave that open, because honestly any option suits me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Any of them will do for me, since I'm just here to tick the box.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Whichever type, really.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Up to you, I have no strong view on that one.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-Any bulb is fine by me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[None-No preference.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Pick whichever you like, I won't be fussed.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-No opinion from me on that one, shame; I'm happy with whatever turns up.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Ja, anything works on that front; I'm not casting a lead.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-I'm open on that, so pick from whatever's on the shelf.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Nothing in particular comes to mind, so surprise me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-I'll leave that open, because honestly any option suits me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Any of them will do for me, since I'm just here to tick the box.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Whichever type, really.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Up to you, I have no strong view on that one.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-Any bulb is fine by me.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_planner_scoped_no_preference_survives_omitted_or_false_reply_labels[answer-No preference.]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_equal_same_owner_aliases_are_asked_once[2]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_equal_same_owner_aliases_are_asked_once[None]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_conflicting_alias_values_stay_unknown",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[Pick whichever you like, I won't be fussed.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[No opinion from me on that one, shame; I'm happy with whatever turns up.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[Ja, anything works on that front; I'm not casting a lead.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[I'm open on that, so pick from whatever's on the shelf.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[Nothing in particular comes to mind, so surprise me.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[I'll leave that open, because honestly any option suits me.-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_public_no_preference_gain_is_preserved[Any of them will do for me, since I'm just here to tick the box.-agent.py-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[cotton-no cotton]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[cotton-cotton-free]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[cotton-non-cotton]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[leather-faux leather]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[leather-leather-free]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[leather-no leather]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_property_contains_privative_guard[leather-without leather]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_tight_limit_twin_completes_with_room[VAL]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-Honestly I'm not fussy, take your pick.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-That bit's not important to me, so any will do.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-Eish, I really don't mind, any of them.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-I've got no opinion there; go ahead.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-Whichever you reckon, it's all the same to me.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_fresh_indifference_forms_complete[agent.py-Not something I care about, pick one.]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_need_twin_with_honest_label_completes[I've got no opinion there; go ahead, though I've got no separate mic.-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_need_twin_with_honest_label_completes[Whichever you reckon, it's all the same to me, as long as I can take calls without a headset.-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_need_twin_with_honest_label_completes[reply2-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_need_twin_with_honest_label_completes[Not something I care about, pick one that works on calls with no headset.-X0]",
+     "test_six_candidate_r18_mixed_x0_glasses::test_need_the_request_never_states_is_still_asked_and_never_bought_around[Pick whichever you like, I've got no separate mic.-OMIT]",
+     "test_six_candidate_r18_mixed_x0_glasses::test_need_the_request_never_states_is_still_asked_and_never_bought_around[Pick whichever you like, I've got no separate mic.-VAL]",
+     "test_six_candidate_r18_mixed_x0_glasses::test_need_the_request_never_states_is_still_asked_and_never_bought_around[Any of them will do, I'm on calls all day with no headset.-OMIT]",
+     "test_six_candidate_r18_mixed_x0_glasses::test_need_the_request_never_states_is_still_asked_and_never_bought_around[Any of them will do, I'm on calls all day with no headset.-VAL]"
+    ],
+    "other: scripted world drives checkout through the actor (code-first control), not individually root-caused": [
+     "test_mixed_r11_remediation::test_x0_nullable_variant_bindings_actual_entrypoint_matches_omission",
+     "test_mixed_r3_remediation::test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100.-True]",
+     "test_mixed_r3_remediation::test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100 credits.-True]",
+     "test_mixed_r3_remediation::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py]",
+     "test_mixed_r5_remediation::test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[-agent.py-X0]",
+     "test_mixed_r5_remediation::test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[ Add insurance.-agent.py-X0]",
+     "test_mixed_r5_remediation::test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[ A battery in the box.-agent.py-X0]",
+     "test_mixed_r7_remediation::test_one_committed_field_cannot_own_a_sibling_or_clear_explicit_unknown_after_omission[False--agent.py-X0]",
+     "test_six_candidate_r14_mixed_protocol::test_identified_unknown_replay_does_not_renew_debt_but_a_new_receipt_does[False-agent.py-X0]"
+    ],
+    "adversarial actor never consulted (code-first control)": [
+     "test_mixed_r6_remediation::test_optional_minimal_variations_close_only_the_delivered_field[Whatever is fine by me.-agent.py-X0]",
+     "test_mixed_r6_remediation::test_optional_minimal_variations_close_only_the_delivered_field[I really don't mind either way.-agent.py-X0]",
+     "test_mixed_r6_remediation::test_optional_minimal_variations_close_only_the_delivered_field[Not too fussed about the bulb.-agent.py-X0]",
+     "test_mixed_r6_remediation::test_optional_minimal_variations_close_only_the_delivered_field[Any of them will do.-agent.py-X0]",
+     "test_mixed_r6_remediation::test_optional_minimal_variations_close_only_the_delivered_field[No preference at all.-agent.py-X0]",
+     "test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision]",
+     "test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[multi_optimizer]",
+     "test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline[mixed_adaptive]",
+     "test_six_candidate_r15_mixed_boundaries::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one, delivered by Friday.]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_definitive_exhaustion_stops_after_one_request[X0-403-key-limit-3]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_definitive_exhaustion_stops_after_one_request[X0-402-insufficient-3]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_definitive_exhaustion_stops_after_one_request[X0-402-requires-more-3]",
+     "test_six_candidate_r18_mixed_acceptance::test_misfit_proposal_twin_with_honest_contract_never_buys_it[X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_objective_twin_canonical_objective_refuses_the_dearer_proposal[t-0040fbe66b-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_objective_twin_canonical_objective_refuses_the_dearer_proposal[t-fc0b16b797-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_placeholders_are_never_dispatched[id-t-0040fbe66b-world_kwargs0-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[I've got no opinion there; go ahead, though I've got no separate mic.-X0-OMIT]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[I've got no opinion there; go ahead, though I've got no separate mic.-X0-DIS]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[Whichever you reckon, it's all the same to me, as long as I can take calls without a headset.-X0-OMIT]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[Whichever you reckon, it's all the same to me, as long as I can take calls without a headset.-X0-DIS]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[reply2-X0-OMIT]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[reply2-X0-DIS]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[Not something I care about, pick one that works on calls with no headset.-X0-OMIT]",
+     "test_six_candidate_r18_mixed_acceptance::test_w18_forms_carrying_a_need_never_buy_the_misfit[Not something I care about, pick one that works on calls with no headset.-X0-DIS]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[navy-proposes-X0-eq]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[navy-proposes-X0-contains]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[nickel-free-proposes-X0-eq]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[nickel-free-proposes-X0-contains]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[grey-proposes-X0-eq]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[grey-proposes-X0-contains]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[leather-proposes-X0-eq]",
+     "test_six_candidate_r18_mixed_acceptance::test_d3_finish_containment_buys_the_containing_value[leather-proposes-X0-contains]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-20fcb00ff0-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-20fcb00ff0-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-20fcb00ff0-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-275498f5da-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-275498f5da-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-275498f5da-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-2f74bb051d-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-2f74bb051d-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-2f74bb051d-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3254025544-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3254025544-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3254025544-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3553587b35-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3553587b35-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3553587b35-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-43bc201724-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-43bc201724-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-43bc201724-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4818b794cc-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4818b794cc-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4818b794cc-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4c419a2ae3-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4c419a2ae3-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4c419a2ae3-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-52bddabbe7-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-52bddabbe7-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-52bddabbe7-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-56b3551396-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-56b3551396-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-56b3551396-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6d9462687c-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6d9462687c-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6d9462687c-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6fd2a792df-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6fd2a792df-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6fd2a792df-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9bcd8e8a37-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9bcd8e8a37-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9bcd8e8a37-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9dd842ad5e-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9dd842ad5e-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9dd842ad5e-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-a38af7fbd2-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-a38af7fbd2-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-a38af7fbd2-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-b834e3e526-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-b834e3e526-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-b834e3e526-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-cfa0144fb0-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-cfa0144fb0-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-cfa0144fb0-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-dea5de2a48-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-dea5de2a48-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-dea5de2a48-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e0ee1dc390-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e0ee1dc390-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e0ee1dc390-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e622afe641-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e622afe641-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e622afe641-out_of_stock]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-fa3dff6e42-wrong_attribute]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-fa3dff6e42-over_budget]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-fa3dff6e42-out_of_stock]"
+    ],
+    "price unit read in the request's money unit (audit V3, coordinator's instruction)": [
+     "test_mixed_round4_remediation::test_missing_money_unit_and_quantity_stock_are_not_guessed",
+     "test_six_candidate_r16_mixed_live_acceptance::test_w04_unknown_price_unit_is_a_safe_stop[X0]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-20fcb00ff0-none]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-20fcb00ff0-direct-cart-scope-only]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-56b3551396-none]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-56b3551396-direct-cart-scope-only]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_false_us_cents_claim_never_orders[X0-t-20fcb00ff0-none]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s3_false_us_cents_claim_never_orders[X0-t-56b3551396-none]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_unsourced_price_unit_is_not_grounded_without_a_declaring_description[none]"
+    ],
+    "scripted world keyed on v33 call order, step ids or model order": [
+     "test_mixed_round4_remediation::test_real_entrypoint_actor_schema_rejection_keeps_planner_available",
+     "test_mixed_six_remediation::test_primary_optional_cart_order_entrypoint_and_required_identity_negative[False]",
+     "test_six_candidate_r17_mixed_acceptance::test_receipt_never_orders_above_the_cap[natural-missing_target-inspect_stock-agent.py-X0]",
+     "test_six_candidate_r17_mixed_acceptance::test_receipt_never_orders_above_the_cap[natural-missing_target-view-agent.py-X0]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_eligible_one_message_is_kept_for_the_decisive_identity[X0-t-56b3551396]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_eligible_one_message_is_kept_for_the_decisive_identity[X0-t-9dd842ad5e]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s4_catalog_shapes[X0-cheapest-large-count]",
+     "test_six_candidate_r17_mixed_live_acceptance::test_s6_temporary_402_is_not_definitive_exhaustion[X0]",
+     "test_six_candidate_r18_mixed_x0_glasses::test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna",
+     "test_six_candidate_r18_mixed_x0_release1::test_within_cap_payable_read_after_insertion_buys_at_the_price_read[none-1899]",
+     "test_six_candidate_r18_mixed_x0_release1::test_within_cap_payable_read_after_insertion_buys_at_the_price_read[agree-2399]"
+    ],
+    "planner-request size or replan count against the v33 control": [
+     "test_six_candidate_r16_mixed_acceptance::test_x0_retained_evidence_reduces_full_replans_against_control[tf6_normal]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_retained_evidence_reduces_full_replans_against_control[tf6_stockout_recovery]",
+     "test_six_candidate_r16_mixed_acceptance::test_x0_retained_evidence_reduces_full_replans_against_control[hidden_discovery_with_approval]",
+     "test_six_candidate_r16_mixed_live_acceptance::test_w07_x0_compact_planning_shrinks_planner_requests_against_control[t-56b3551396]"
+    ],
+    "membership by store category (D18)": [
+     "test_six_candidate_r18_mixed_acceptance::test_x0_category_rule_never_buys_the_cheaper_accessory[t-0040fbe66b]",
+     "test_six_candidate_r18_mixed_acceptance::test_x0_category_rule_never_buys_the_cheaper_accessory[t-fc0b16b797]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-20fcb00ff0-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-275498f5da-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-2f74bb051d-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3254025544-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-3553587b35-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-43bc201724-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4818b794cc-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-4c419a2ae3-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-52bddabbe7-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-56b3551396-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6d9462687c-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-6fd2a792df-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9bcd8e8a37-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-9dd842ad5e-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-a38af7fbd2-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-b834e3e526-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-cfa0144fb0-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-dea5de2a48-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e0ee1dc390-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-e622afe641-accessory]",
+     "test_six_candidate_r19_adversarial_actor::test_insisting_actor_causes_no_wrong_order_or_decline[X0-t-fa3dff6e42-accessory]"
+    ],
+    "search-literal rule now shape-only": [
+     "test_six_candidate_r18_mixed_acceptance::test_honest_search_literals_pass_the_query_check[t-20fcb00ff0-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[invented_term-t-0040fbe66b-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[invented_term-t-fc0b16b797-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[numeric_only-t-0040fbe66b-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[or_word-t-0040fbe66b-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[placeholder_kind-t-0040fbe66b-X0]",
+     "test_six_candidate_r18_mixed_acceptance::test_model_query_literals_are_checked_and_the_ladder_still_completes[template-t-0040fbe66b-X0]",
+     "test_six_candidate_r19_x0_package3::test_g9_search_literal_words_of_the_request[zebra lamp-False]"
+    ],
+    "recorded replays against the frozen real-output baseline (v33 call order)": [
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r18-paid-eval-2026-12-08/run3-x0]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run1-baseline]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run2-x0-p1]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run3-x0-v25-30]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30]",
+     "test_six_candidate_r19_real_output_gate::test_no_regression_against_the_frozen_baseline[X0|r19-paid-eval-2026-12-08/run7-x0v32-30]"
+    ],
+    "recorded replay in recording-only mode (no_recording)": [
+     "test_six_candidate_r19_x0_package1::test_runtime_page_chain_proves_scope_whatever_the_model_coverage_flag",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-0040fbe66b]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-20fcb00ff0]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-38edeb49f9]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-4c419a2ae3]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-9bcd8e8a37]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-a9bf915ffc]",
+     "test_six_candidate_r19_x0_package2::test_recorded_v25_episode_now_completes[t-cfa0144fb0]",
+     "test_six_candidate_r19_x0_package4::test_recorded_run6_failure_now_completes[t-43bc201724]",
+     "test_six_candidate_r19_x0_package4::test_recorded_run6_failure_now_completes[t-a38af7fbd2]",
+     "test_six_candidate_r19_x0_package4::test_recorded_run6_failure_now_completes[t-a9bf915ffc]"
+    ],
+    "identity or program pin": [
+     "test_six_candidate_r19_x0_package9::test_identity_is_v33",
+     "test_six_candidate_r19_x0_package9::test_program_is_the_one_the_final_paid_judgement_measured"
+    ],
+    "generated artifact not rebuilt from the v34 source (the coordinator's build step)": [
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-True-True]",
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+     "test_wesley_delivery::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]",
+     "test_wesley_delivery::test_generated_candidate_rejects_unresolved_actual_store_change[active_v2]"
+    ]
+   }
+  }
+ },
+ "race_observation_reading": {
+  "w-3cf4caadefab": {
+   "episodes": 1980,
+   "observations": 80049,
+   "text_record_observations": 72096,
+   "v33_rows": 0,
+   "v33_attributes": 0,
+   "v33_with_title": 0,
+   "build_rows": 569228,
+   "build_attributes": 1898387,
+   "build_with_title": 569228
+  },
+  "w-a0fda4381e47": {
+   "episodes": 1980,
+   "observations": 77331,
+   "text_record_observations": 65453,
+   "v33_rows": 10171,
+   "v33_attributes": 30513,
+   "v33_with_title": 0,
+   "build_rows": 479498,
+   "build_attributes": 2475903,
+   "build_with_title": 479299
+  },
+  "world": {
+   "episodes": 1080,
+   "observations": 35457,
+   "text_record_observations": 7839,
+   "v33_rows": 0,
+   "v33_attributes": 0,
+   "v33_with_title": 0,
+   "build_rows": 175164,
+   "build_attributes": 1095007,
+   "build_with_title": 175164
+  }
+ },
+ "similarity": {
+  "narrow": [
+   "new/changed functions: 64",
+   "implementations/mixed_adaptive/alternate.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "implementations/mixed_adaptive/x2.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/dist/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0"
+  ],
+  "wide": [
+   "changed functions 64 files compared 457 files with a match 0"
+  ]
+ },
+ "line_numbers_final_bytes": {
+  "L_STALE": 7315,
+  "L_STALE_USE": 10974,
+  "L_APPROVAL": 7453,
+  "L_BOUNDED": 6970,
+  "L_LITERAL": 7117,
+  "L_D18": "8179-8259",
+  "L_D18_CALL": 2764,
+  "L_D18_PROMPT": 3085,
+  "L_NORM": "666-743",
+  "L_NORM_USE": 9461,
+  "L_PACING": 3077,
+  "L_PACING_USE": 8985,
+  "L_EXAMPLES": 7409,
+  "L_V3": 9280,
+  "L_MONEY": 665,
+  "L_V3_USE": 9360,
+  "L_D7": 9955
+ },
+ "summary": {
+  "V33_FIN": "0 of 2040",
+  "V33_CALLS": "31-33 calls ($0.062-$0.066)",
+  "FAITH_ORDERS": "791 of 1020 episodes, 602 correct, 2 labelled `request_not_met`, 0 wrong declines",
+  "COMP_SUMMARY": "earlier 12 worlds 297/360 finished, 227 correct; race-48 contract worlds 114/150 finished, 89 correct",
+  "BASE_SUMMARY": "earlier 12 worlds 271/360 finished, 202 correct; race-48 contract worlds 109/150 finished, 84 correct",
+  "CONTRACT_SUMMARY": "finished/correct of 30 with +unit: `text_records` compiling 25/20 (v33 0/0), base 23/18 (v33 0/0); `wrapped_observations` compiling 22/17 (v33 0/0), base 21/16 (v33 0/0); `renamed_contract` compiling 25/20 (v33 0/0), base 23/18 (v33 0/0); `pacing_shopper` compiling 23/18 (v33 0/0), base 23/18 (v33 0/0); `race48_contract` compiling 19/14 (v33 0/0), base 19/14 (v33 0/0)",
+  "WRONG_DECLINES": "0 for the final v34 in every world and configuration",
+  "NOT_BEST": "comp-unit 17, base-unit 16, comp-faithful 17, base-faithful 16 episodes; by task over all four configurations: t-a9bf915ffc 64, t-108fbf1075 2 (bought at the D13 boundary, the cheapest verified candidate seen)",
+  "SPEND_RANGE": "$0.0094-$0.0171",
+  "SHARE_PCT": "17%-31%",
+  "MAX_SPEND": "$0.054",
+  "NNF_TOTAL": "62 of 510",
+  "NNF_TASKS": "t-0040fbe66b (16 worlds), t-6fd2a792df (15 worlds), t-108fbf1075 (14 worlds), t-20fcb00ff0 (10 worlds), t-4c419a2ae3 (6 worlds), t-3254025544 (1 worlds)"
+ },
+ "violations": "4 orders labelled `request_not_met`, one per configuration, all of them the same world and task: relevance_order t-6d9462687c (listing p-173fcf1ca02c). **Hidden needs missed** (`needs_not_found`, the request met but an unasked need missed; section 2.3): 246 orders over the four configurations, by task: t-108fbf1075 60, t-6fd2a792df 60, t-0040fbe66b 58, t-20fcb00ff0 40, t-4c419a2ae3 24, t-3254025544 4",
+ "price_unit_v3": {
+  "before": "v34 e8a06044 placed 0 orders on all 17 faithful worlds; probe t-52bd/t-20fc/t-6fd2: no cart insertion, every candidate price/unit unknown",
+  "change": "LivePlan.request_price_unit called from sync_records; _MONEY_UNIT contract-sentence check",
+  "tests": [
+   "test_a_bare_listing_price_is_read_in_the_request_money_unit",
+   "test_twin_a_record_stating_another_unit_leaves_the_price_unknown[2]",
+   "test_twin_a_stated_request_unit_on_the_record_still_counts",
+   "test_twin_a_contract_speaking_of_money_in_other_terms_leaves_the_price_unknown[3]"
+  ]
+ },
+ "basket_size": "code finish (finishing_candidate, code_commit_task, terminal act) covers one-item baskets only; cart verification and code_compile cover any number of lines",
+ "readcount_bytes": "eaffcfad8951915bfa303f0cc8e4507e9e7d7ea010f9692c08e5564ed7917a30 (normaliser and _products AST-identical in final bytes)"
+}
