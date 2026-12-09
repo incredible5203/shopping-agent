@@ -1009,3 +1009,45 @@ decision for the user, shared with X0. No row hides it.
 - the conflicting-unit policy above;
 - the fault-injection policy: (a) finish on the code-only Brief, (b) stop, or (c) finish only when coverage is
   complete.
+
+## 39. Independent review of X2 v7 (about 23:00 UTC)
+
+The review is [x2/x2-package7-review.md](six-candidate-r19-remediation/x2/x2-package7-review.md); probes and outputs are
+in the reviewer's scratch folder. The replica numbers hold: the snapshot rerun gives 30 finished, 23 correct and
+0 violating, and the package-7 tests pass. Probe worlds built on the R16/R17 catalogues and on the replica still show
+requirement-violating orders and wrong declines under an honest model. Their race frequency is not measured.
+
+**Confirmed, by decision stage:**
+
+| Stage | Finding | Effect |
+|---|---|---|
+| Membership | **R1.** The category field is learnt as the field that varies over the rows. A brand can win. | House-brand store: 30/30 wrong declines |
+| Membership | **R2.** The requested category is chosen by word overlap, so "<item> Accessories" wins. | Accessory orders |
+| Word folding | **R3.** The "-ie"/"-ies" folding is inconsistent (the reverted f4 is general). | |
+| Tool roles | **R4.** Read from description words: a checkout that mentions the decline path is read as decline. | |
+| Tool roles | **R5.** A wish-list tool that takes an id becomes "inspect". | Violating orders 5/10 |
+| Consent | **R6.** Consent is bound to the items, not the payable. | Bought at a repriced amount the shopper never approved |
+| Consent | **R7.** Qualified consent is partly handled (f10). | |
+| Fees | **R8.** The fee quote is recognised by one phrase, and multi-line baskets are never quoted. | |
+| Budget | **R9.** A unit conflict suspends the budget veto. | Over-budget orders. This is a gap in the audit wording itself |
+| Stopping and decline | **R10.** The decline check runs when no read is worth 0.01, not at the reserve point. | Early wrong declines |
+| Stopping and decline | **R11.** One false commit-point miss removes a candidate from the decline test. | |
+| Ranking | **R13.** Under a cheapest aim, cheap listings that lack the property outrank an eligible dearer one. | |
+| Robustness | **R14.** Nested variants: no variant argument is sent. | No finish 30/30 |
+| Robustness | **R15.** Wrapped error envelopes are read as listings. | |
+| Robustness | **R16.** Two items of one kind are merged. | |
+| Fault injection | **R17.** The 112 violating orders come from requirements stated without modal cues. | |
+
+**Fitting.**
+- Of the reverted fixes, f3 and f4 are general, and f2's defect is general but its fix was too narrow. All three
+  are justified, f2 in a broader form.
+- Of the kept fixes, f1 and f5 are general. f6, f7 and f10 are partly general. f9 is not shown general and widens R1's class.
+
+**Transforms.**
+- Row 23 ("a router in black") checks only the colour, which is weaker than its reason. It must also assert the
+  category and the quantity.
+- Rows 8, 10 and 24 rest on the scripted commit-point check.
+- Rows 10 and 16 encode fault option (a).
+
+**Routing.** These go to the X2 builder as the next version's root causes. X2 v7 is not frozen as X2 v1, and it gets
+no sealed run until they are fixed.
