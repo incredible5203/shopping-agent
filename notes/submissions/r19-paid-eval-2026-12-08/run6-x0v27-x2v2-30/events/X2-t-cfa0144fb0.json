@@ -1,0 +1,104 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.05,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "find_goods": [
+    "search",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "put_in_trolley": [
+    "basket_add",
+    true
+   ],
+   "take_from_trolley": [
+    "basket_remove",
+    true
+   ],
+   "settle_trolley": [
+    "buy",
+    true
+   ],
+   "walk_away": [
+    "decline",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.013352,
+  "cited": false,
+  "cost": 0.0003711
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 1,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.014475,
+  "cited": true,
+  "cost": 0.0004471
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 2,
+  "model": "openai/gpt-6-luna",
+  "reservation": 0.022493,
+  "cited": true,
+  "cost": 0.00026905
+ },
+ {
+  "event": "repair_refused",
+  "purpose": "brief",
+  "stage": 2,
+  "paths": 3
+ },
+ {
+  "event": "brief",
+  "status": "route_exhausted",
+  "usable": false
+ },
+ {
+  "event": "episode",
+  "outcome": "stopped",
+  "reason": "no usable item",
+  "stage": "brief",
+  "steps": 0,
+  "messages": 0,
+  "calls": 3,
+  "spend": 0.001087,
+  "store": {
+   "categories": 0,
+   "outcome": "unknown",
+   "revision": 0
+  },
+  "dropped": 0
+ }
+]

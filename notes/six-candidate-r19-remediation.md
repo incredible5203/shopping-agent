@@ -214,3 +214,18 @@ Record: [x0/x0-package3.md](six-candidate-r19-remediation/x0/x0-package3.md). X0
   groups awaiting adjudication: R18 run2-five (4 to 2) and R19 run2-x0-p1 (7 to 5), every lost episode ending
   `no_recording` and correct in hybrid. The 30-goal paid run measures the same goals on real output and is the
   adjudication evidence.
+
+## 8. Paid judgement restarted: run 6, 30 goals (December 9, 2026, 02:59-03:04 UTC)
+
+Folder: [run6-x0v27-x2v2-30](submissions/r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30/), build `50da0991b`, the
+R16 LiveWorld, 30 public goals per engine, one batch (decision D10). Spent $0.974; cycle $6.71 of $30.
+
+| Engine | Correct | Wrong orders | Wrong declines | Errors / hung | Projected run cost | Stops |
+|---|---:|---:|---:|---:|---:|---|
+| X0 v27 `8d92b15a` | **18/30 (0.60)** | 0 | 0 | 0 / 0 | $0.94 | `no_progress_stop` 10, `initial_plan_unresolved` 2 |
+| X2 v2 `74e86303` | 9/30 (0.30) | 0 | 0 | 0 / 0 | $0.03 | inventory scope 5, no listing observed 4, no certified basket 4, brief debt 3, other 5 |
+
+- X0 rose from 5/30 (v24) and 7/30 (v25) to 18/30 with zero wrong orders; it is above the qualifying 0.55 on the
+  public goals and below the plan's 0.65 acceptance (decision D4).
+- X2 rose from 0/30 to 9/30 but stays below X0, so under decision D9 it stops for this cycle.
+- X2 completed four goals X0 did not (`108f`, `2f74`, `43bc`, `4c41`).
