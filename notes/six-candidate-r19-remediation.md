@@ -624,3 +624,9 @@ until then.
 but relaxation measures are needed. A concrete analysis runs first (`notes/r20-relaxation-analysis/`): where X0
 stopped in each of the 60 live episodes, the real world's decision points, and middle-ground relaxations that keep
 code ownership, with their gains and risks per engine. The update direction is decided after it.
+
+**Objective corrected by the user (about 12:20 UTC):** the final objective is not passing qualifying at 0.55.
+Qualifying must be passed in every case, and the basic aim is a high score in the main race. AGENTS.md has a new
+section, "Final objective". The running relaxation analysis and the replica build were told to rank by expected
+race score, with qualifying as a gate, and to use released race data (race failures are dominated by process
+requirements, request not met and best option).

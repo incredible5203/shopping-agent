@@ -1209,3 +1209,10 @@ orders and declines, the membership proof, the engine's attribute judgement
 against the model, the repeated-read refusal, the message reserves and every
 other source-owned backstop stay. Decision D10: the paid judgement runs on
 the 30 public goals, once, when nothing before it still has to be repeated.
+
+## Final objective (user, December 9, 2026)
+
+The objective is a **high score in the main race**. Qualifying (0.55) must be passed in every case, but it is a
+gate, not the goal. Plans, acceptance criteria, analyses and paid evaluations rank work by its expected race score,
+with qualifying as a must-pass condition. A change that helps qualifying but costs race performance is flagged as
+such. Race performance covers process requirements, hidden needs, the best option and message limits.
