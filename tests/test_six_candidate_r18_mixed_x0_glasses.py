@@ -189,13 +189,14 @@ def x0(monkeypatch):
 def test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna(x0):
     policy = x0.InferenceModelPolicy()
     sonnet, luna, haiku = policy.SPECIALIST, policy.FALLBACK, policy.LIGHT
-    assert policy.candidates('specialist_fallback', finishing=False) == [sonnet]
-    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=200) == [sonnet]
-    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=999) == [sonnet]
-    for tokens in (1000, 1291, 1572):   # a recorded first-stage contract Sonnet truncated at 2500 tokens
+    # R19 plan P1 / decision D1 (user, December 8, 2026): when Haiku's own cited repair fails, the cross-model repair
+    # goes to Luna whatever the contract length, and Sonnet is never the first fallback of a repair. The spend guard,
+    # the specialist call limit and Sonnet's 2500-token cap (asserted below) are unchanged.
+    for tokens in (None, 200, 999, 1000, 1291, 1572):   # 1000-1572: recorded contracts Sonnet truncated at 2500
         assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=tokens) == [luna]
     assert policy.candidates('specialist_fallback', finishing=True) == [luna]
-    assert policy.candidates('plan_repair', finishing=False) == [haiku, sonnet, luna]
+    repair = policy.candidates('plan_repair', finishing=False)
+    assert repair[:2] == [haiku, luna] and set(repair) <= {haiku, luna, sonnet}, repair
     policy.specialist_calls = policy.SPECIALIST_LIMIT
     assert policy.candidates('specialist_fallback', finishing=False) == [luna]
     policy.specialist_calls = 0

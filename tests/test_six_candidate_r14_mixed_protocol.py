@@ -222,5 +222,12 @@ def test_frozen_policy_and_native_specialization_body_preserved(filename,name):
         # R18 plan section 5: only InferenceModelPolicy of a source authorised in model-policy-deltas.json may change
         # (checkpoint.py reports it); the native specialisation methods stay exactly preserved.
         authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']
+        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's
+        # native method changes only through its own mechanism when a measurement shows the need. Either change is
+        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.
+        deltas=Path(__file__).resolve().parents[1]/'notes/six-candidate-r19-remediation/native-method-deltas.json'
+        recorded={row['after_ast_sha256'] for row in (__import__('json').loads(deltas.read_text())['deltas'] if deltas.is_file() else [])
+                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==key}
+        authorised=authorised or bool(node(current)) and all(__import__('hashlib').sha256(dump.encode()).hexdigest() in recorded for dump in node(current))
         assert node(old) and node(current) and (authorised or node(old)==node(current)),key
     assert len(current.encode())<900000

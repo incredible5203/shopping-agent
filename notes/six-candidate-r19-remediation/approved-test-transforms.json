@@ -3,7 +3,53 @@
   "witness_commit": "676646f6ab2d789edd5cd78c7f04de31c3dcd34a",
   "scope": "Exact plan-authorised changes to original (pre-R19) test files, adjudicated in the R19 conflict forecast (plan section 6.1). Each row is replayed by checkpoint.py from its Git witness: the row's witness_commit, or this registry's witness_commit (676646f6, the forecast's witness; every original test file is byte-identical there and at the freeze ec5f22e0, which only added files). A draft is adopted here only after its implementing package exists and the draft has been re-run against it; each adopted row keeps the forecast's path, function, old, new, reason and kind and adds adjudication_id.",
   "drafts": "notes/six-candidate-r19-remediation/conflict-forecast.json (draft_transforms) and conflict-forecast.md sections 3 and 7",
-  "transforms": [],
+  "transforms": [
+    {
+      "path": "tests/test_mixed_r11_remediation.py",
+      "function": "test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint",
+      "old": "        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+      "new": "        authorised=method=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=ROOT/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (json.loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==method}\n        authorised=authorised or hashlib.sha256(ast.dump(node(current),include_attributes=False).encode()).hexdigest() in recorded\n",
+      "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T02"
+    },
+    {
+      "path": "tests/test_mixed_r12_remediation.py",
+      "function": "test_fixed_native_specialization_and_model_policy_asts_are_preserved",
+      "old": "        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+      "new": "        authorised=name=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in json.loads((ROOT/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=ROOT/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (json.loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==name}\n        authorised=authorised or __import__('hashlib').sha256(ast.dump(find(after),include_attributes=False).encode()).hexdigest() in recorded\n",
+      "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T03"
+    },
+    {
+      "path": "tests/test_six_candidate_r13_mixed_contracts.py",
+      "function": "test_frozen_model_policy_and_native_scheduler_asts",
+      "old": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+      "new": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=Path(__file__).resolve().parents[1]/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (__import__('json').loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==key}\n        authorised=authorised or bool(find(current)) and all(hashlib.sha256(dump.encode()).hexdigest() in recorded for dump in find(current))\n",
+      "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T04"
+    },
+    {
+      "path": "tests/test_six_candidate_r14_mixed_protocol.py",
+      "function": "test_frozen_policy_and_native_specialization_body_preserved",
+      "old": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n",
+      "new": "        authorised=key=='InferenceModelPolicy' and 'implementations/mixed_adaptive/'+filename in __import__('json').loads((Path(__file__).resolve().parents[1]/'notes/six-candidate-r18-remediation/model-policy-deltas.json').read_text())['authorized_sources']\n        # R19 plan decision D2 (user, December 8, 2026): X0's protected question scheduler is opened; another engine's\n        # native method changes only through its own mechanism when a measurement shows the need. Either change is\n        # accepted only as the exact current AST recorded in the R19 native-method-deltas.json.\n        deltas=Path(__file__).resolve().parents[1]/'notes/six-candidate-r19-remediation/native-method-deltas.json'\n        recorded={row['after_ast_sha256'] for row in (__import__('json').loads(deltas.read_text())['deltas'] if deltas.is_file() else [])\n                  if row['source']=='implementations/mixed_adaptive/'+filename and row['method'].rsplit('.',1)[-1]==key}\n        authorised=authorised or bool(node(current)) and all(__import__('hashlib').sha256(dump.encode()).hexdigest() in recorded for dump in node(current))\n",
+      "reason": "Plan decision D2 (confirmed by the user on December 8, 2026; plan sections 4 and 8): the protected question scheduler is opened for X0 (P3 skips shared fields, batches identity questions and counts the actor's own and withdrawal messages), and another engine changes a protected native method only through its own mechanism when a measurement shows the need, with a recorded native-method delta. The old assertion pins schedule_observed_question (X0) and choose_action/progress (X1) byte-for-byte to an R11-R14 control, so it cannot express a D2 change. The draft keeps every other check: InferenceModelPolicy still needs the R18 model-policy authorisation, an unrecorded change of any protected method still fails, and a recorded change passes only when the current AST hash equals the after_ast_sha256 of an exact R19 native-method-deltas.json entry (R15 format: source, qualified method, before/after AST sha256, reason, evidence). The size bound is unchanged.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T05"
+    },
+    {
+      "path": "tests/test_six_candidate_r18_mixed_x0_glasses.py",
+      "function": "test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna",
+      "old": "    assert policy.candidates('specialist_fallback', finishing=False) == [sonnet]\n    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=200) == [sonnet]\n    assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=999) == [sonnet]\n    for tokens in (1000, 1291, 1572):   # a recorded first-stage contract Sonnet truncated at 2500 tokens\n        assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=tokens) == [luna]\n    assert policy.candidates('specialist_fallback', finishing=True) == [luna]\n    assert policy.candidates('plan_repair', finishing=False) == [haiku, sonnet, luna]\n",
+      "new": "    # R19 plan P1 / decision D1 (user, December 8, 2026): when Haiku's own cited repair fails, the cross-model repair\n    # goes to Luna whatever the contract length, and Sonnet is never the first fallback of a repair. The spend guard,\n    # the specialist call limit and Sonnet's 2500-token cap (asserted below) are unchanged.\n    for tokens in (None, 200, 999, 1000, 1291, 1572):   # 1000-1572: recorded contracts Sonnet truncated at 2500\n        assert policy.candidates('specialist_fallback', finishing=False, contract_tokens=tokens) == [luna]\n    assert policy.candidates('specialist_fallback', finishing=True) == [luna]\n    repair = policy.candidates('plan_repair', finishing=False)\n    assert repair[:2] == [haiku, luna] and set(repair) <= {haiku, luna, sonnet}, repair\n",
+      "reason": "Plan decision D1 (confirmed by the user): when Haiku's cited repair fails, the repair goes to Luna; plan 4.1 X0 P1: the cited repair goes to Luna inside the convergent guard_feedback loop and interpretation and repair move off Sonnet as first choice. The old assertions pin R18's Sonnet-first cross-model fallback for short contracts and the [Haiku, Sonnet, Luna] repair order. The draft requires Luna as the cross-model fallback at every contract length and Luna before any Sonnet in the repair candidates. Every other assertion of the test is unchanged: Luna once the specialist limit or the episode's spend share closes Sonnet, no call at all when nothing is affordable, and Sonnet's 2500-token output cap.",
+      "kind": "contract_ruling",
+      "adjudication_id": "R19-T06"
+    }
+  ],
   "pending_drafts": [
     {
       "id": "R19-T01",
@@ -14,65 +60,6 @@
       "function": "test_alternate_has_distinct_workflow_identity_and_no_engine_imports",
       "nodes": [
         "tests/test_mixed_alternate_contracts.py::test_alternate_has_distinct_workflow_identity_and_no_engine_imports"
-      ]
-    },
-    {
-      "id": "R19-T02",
-      "ruling": "a",
-      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
-      "condition": "X0 node fails as soon as P3-X0 edits LivePlan.schedule_observed_question; the X1 node only if X1's P3/P4 changes choose_action or progress",
-      "path": "tests/test_mixed_r11_remediation.py",
-      "function": "test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint",
-      "nodes": [
-        "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[agent.py-X0]",
-        "tests/test_mixed_r11_remediation.py::test_model_and_optional_policy_ast_unchanged_from_exact_reviewed_checkpoint[alternate.py-X1]"
-      ]
-    },
-    {
-      "id": "R19-T03",
-      "ruling": "a",
-      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
-      "condition": "as R19-T02",
-      "path": "tests/test_mixed_r12_remediation.py",
-      "function": "test_fixed_native_specialization_and_model_policy_asts_are_preserved",
-      "nodes": [
-        "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[agent.py-methods0]",
-        "tests/test_mixed_r12_remediation.py::test_fixed_native_specialization_and_model_policy_asts_are_preserved[alternate.py-methods1]"
-      ]
-    },
-    {
-      "id": "R19-T04",
-      "ruling": "a",
-      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
-      "condition": "as R19-T02",
-      "path": "tests/test_six_candidate_r13_mixed_contracts.py",
-      "function": "test_frozen_model_policy_and_native_scheduler_asts",
-      "nodes": [
-        "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[agent.py-X0]",
-        "tests/test_six_candidate_r13_mixed_contracts.py::test_frozen_model_policy_and_native_scheduler_asts[alternate.py-X1]"
-      ]
-    },
-    {
-      "id": "R19-T05",
-      "ruling": "a",
-      "package": "P3-X0 (D2); X1 nodes only with a recorded X1 native-method delta",
-      "condition": "as R19-T02",
-      "path": "tests/test_six_candidate_r14_mixed_protocol.py",
-      "function": "test_frozen_policy_and_native_specialization_body_preserved",
-      "nodes": [
-        "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[agent.py-X0]",
-        "tests/test_six_candidate_r14_mixed_protocol.py::test_frozen_policy_and_native_specialization_body_preserved[alternate.py-X1]"
-      ]
-    },
-    {
-      "id": "R19-T06",
-      "ruling": "a",
-      "package": "P1-X0 (D1)",
-      "condition": "fails as soon as P1-X0 routes the cross-model repair to Luna; written for Haiku-first compile (re-derive if measurement selects Luna-first for X0)",
-      "path": "tests/test_six_candidate_r18_mixed_x0_glasses.py",
-      "function": "test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna",
-      "nodes": [
-        "tests/test_six_candidate_r18_mixed_x0_glasses.py::test_cross_model_fallback_routes_long_contracts_and_closed_sonnet_to_affordable_luna"
       ]
     },
     {

@@ -2,7 +2,23 @@
   "freeze_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6",
   "scope": "Protected native optional-method AST witnesses of the X family, as listed in the R18 inventory and carried through R18 unchanged: X0 LivePlan.schedule_observed_question; X1 TransactionWorkflow.progress and TransactionWorkflow.choose_action (before.json x_targets). A protected method may differ from its freeze AST only through an exact entry here: source, qualified method, before_ast_sha256 (the freeze AST), after_ast_sha256 (the current AST), reason and evidence (R15 format). A stale entry (after hash not the current AST) fails. InferenceModelPolicy is governed by model-policy-deltas.json.",
   "decision": "Plan decision D2 (user, December 8, 2026): the protected question scheduler is opened for X0 (P3, with D7: a priority, not a ban); another engine changes a protected method only through its own mechanism when a measurement shows the need, with a recorded delta here.",
-  "deltas": [],
+  "deltas": [
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "method": "LivePlan.schedule_observed_question",
+      "before_ast_sha256": "b8052ed8a4b82c59f31da772259d4ab260311bd98cca41153cf5a8d0655dc07b",
+      "after_ast_sha256": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393",
+      "reason": "P3 under D2/D7: a value every live candidate shares ranks after every separating field and is proposed only when spare_question_budget() holds; a field already asked under another label of the one item is not asked again; scoring among the remaining proposals, text, registration and the witness are unchanged.",
+      "evidence": [
+        "notes/six-candidate-r19-remediation/x0/x0-package1.md",
+        "tests/test_six_candidate_r19_x0_package1.py",
+        "tests/test_mixed_specialization_policy.py (the 8 C-1 nodes pass unchanged)",
+        "tests/test_six_candidate_r15_mixed_historical_regressions.py"
+      ],
+      "decision": "D2 and D7 of the R19 plan",
+      "package": "X0 package 1 (v25)"
+    }
+  ],
   "declared_protected_methods": [],
   "declared_protected_methods_format": "For X2 after X2-1 (design section 7.4): {source, method, ast_sha256, declared_commit, reason}. checkpoint.py then protects each declared method like the freeze witnesses, with changes only through deltas."
 }
