@@ -1,7 +1,13 @@
-# X0 v33 prepared for submission on hot3 (December 9, 2026)
+# X0 v33 submitted on hot3 (December 9, 2026)
 
-**Status:** prepared and not submitted. The user decides whether and when to submit, and the agent name. No key,
-wallet secret or authentication session is recorded here.
+**Status: submitted and ACCEPTED** at 12:03:37 UTC as `find_goods`, version `06b19439-9274-763b-8000-f3946ec62b13`
+(suite 160, version number 1). The next submission on hot3 is allowed from 2026-12-10 06:03:42 UTC. The CLI reported
+808,894 bytes and `connected=openrouter, default=openrouter`. The exact attempt is in [ledger.json](ledger.json).
+At 12:04 UTC the public status was `RUNNING`, with 2 required successes, 0 successes and 2 runs active. No key, wallet
+secret or authentication session is recorded here.
+
+`ACCEPTED` means the submission was admitted, not that it qualified. The qualifying outcome is added below when
+known.
 
 ## Artifact
 
