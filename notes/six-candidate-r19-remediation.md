@@ -563,3 +563,5 @@ D10 batch after the clean v4 precheck: build `2b35c5f01`, X2 v4 `8c4d7272…`.
 - **Decision for the user:** continue X2 with a package that fixes the open-domain check (negated occurrences never
   count as the word) and the remaining stops, then one more paid judgement; or stop X2 for this cycle. X0 v33's
   submission preparation is unaffected.
+
+**Decision (user, about 10:50 UTC):** continue the X2 improvement with package 5 (D11 continues).
