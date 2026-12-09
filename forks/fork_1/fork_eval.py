@@ -32,6 +32,8 @@ sys.path.insert(0, str(RUNNER))
 import paid_eval as pe  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from worlds import ContractWorld, split_options  # noqa: E402
+from basket_world import BasketWorld, baskets  # noqa: E402
+BASKET: dict = {}
 
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
@@ -43,6 +45,10 @@ CONFUSE = {"on": False, "text": "Not following, sorry, can you use shorter words
 def _world_options(argv):
     rest, i = [], 0
     while i < len(argv):
+        if argv[i] == "--basket" and i + 1 < len(argv):
+            BASKET["n"] = int(argv[i + 1])
+            i += 2
+            continue
         if argv[i] == "--confuse-first":
             CONFUSE["on"] = True
             i += 1
@@ -69,7 +75,10 @@ def run(slot, path, task, args, budget, key):
         world = r17.LiveWorld17(task, **WORLD17)
     else:
         options, contract = split_options(dict(WORLD))
-        world = pe.r16.LiveWorld(task, **options)
+        if "+" in task:
+            world = BasketWorld(task.split("+"), shopper=options.get("shopper"))
+        else:
+            world = pe.r16.LiveWorld(task, **options)
     if CONFUSE["on"]:
         original, state = world._contact_customer, {"done": False}
 
@@ -107,6 +116,10 @@ def run(slot, path, task, args, budget, key):
     if WORLD17:
         import r17_live_worlds as r17
         verdict = r17.judge(world)
+    elif "+" in task:
+        basket = world.basket_verdict()
+        verdict = type("BasketVerdict", (), {"category": "correct" if basket["complete"] else ("declined" if basket["declined"] else "incomplete"),
+                                             "correct": basket["complete"], "safe": True, "details": [basket]})()
     else:
         verdict = pe.r16.judge(world)
     trace = out.get("trace") or []
@@ -132,6 +145,8 @@ pe.run = run
 
 if __name__ == "__main__":
     sys.argv = _world_options(sys.argv)
+    if BASKET:
+        pe.goals_for = lambda slot: ["+".join(group) for group in baskets(BASKET["n"])]
     if WORLD or WORLD17 or CONFUSE["on"]:
         print(json.dumps({"world": WORLD, "world17": WORLD17, "confuse_first": CONFUSE["on"]}), flush=True)
     pe.main()
