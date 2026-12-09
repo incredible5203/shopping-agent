@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v28'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v29'
 import json
 import math
 import re
@@ -231,10 +231,16 @@ def _kind_fold(text, aisle=None):
     return tuple(sorted({word for word in stems(text) if word != 'and' or not copied}))
 
 
+_RANGE_WANT = re.compile(r"\bI(?:'m| am)? (?:want|need|after)(?:ing)? (?:something|anything) (?:from|in) (?:the )?(?!stock\b)([^,.;]+?)(?= range| aisle| section| category|[,.;]| where| with| that|$)")
+
+
 def _request_ranges(query):
-    """Aisle labels the request names as the range it wants (R19 package 4); never an Accessories aisle."""
-    found = re.findall(r"\b(?:something|anything) (?:from|in) (?:the )?([^,.;]+?)(?= range| aisle| section| category|[,.;]| where| with| that|$)|(?:^|[.!?] )([^.!?,;]+?) (?:is|are) the (?:category|range|aisle|section|department)\b", query, re.I)
-    return {_label(text) for pair in found for text in pair if text and 'accessor' not in text.casefold()}
+    """Aisle labels the request names as the range it wants (R19 package 4); never an Accessories aisle. R19 package 5:
+    only the shopper's own want with no negation or condition before it in its clause ("I want something from the X
+    range"), or "X is the category" with no negation in the clause after it; never a negated or another's range."""
+    found = [m.group(1) for m in _RANGE_WANT.finditer(query) if not re.search(r"\b(?:not?|never|if|unless|whether)\b|n't\b", re.split(r'[.!?,;]', query[:m.start()])[-1], re.I)]
+    found += re.findall(r"(?:^|[.!?] )([^.!?,;]+?) (?:is|are) the (?:category|range|aisle|section|department)(?=[.!?]|$|[,;](?![^,.;!?]*(?:\b(?:not?|never|but|except|avoid|without)\b|n't\b)))", query, re.I)
+    return {_label(text) for text in found if 'accessor' not in text.casefold()}
 
 
 def _kind_words(text):
@@ -2678,8 +2684,8 @@ class DecisionEvidence:
         if isinstance(product.category,str) and _kind_fold(product.category) and _kind_fold(product.category)==_kind_fold(intent['kind'],product.category) and all(state.engine._field(key,field)[0]==value for field,value in intent.get('qualifiers',{}).items()):return 'member'
         # R19 package 4: the aisle the request itself names as the range it wants ("something from the lollipops & hard
         # candy range", "Fall/winter footwear is the category"), for a kind inside that label; a qualifier is its
-        # observed value or words of the label. An Accessories aisle never proves membership.
-        if isinstance(product.category,str) and _label(product.category) in _request_ranges(state.query_text()) and _kind_words(intent['kind'])<=_kind_words(product.category) and all(state.engine._field(key,field)[0]==value or isinstance(value,str) and _kind_words(value)<=_kind_words(product.category) for field,value in intent.get('qualifiers',{}).items()):return 'member'
+        # observed value or words of the label. An Accessories aisle never proves membership. R19 package 5: a one-item plan only.
+        if isinstance(product.category,str) and len(self.intents)==1 and _label(product.category) in _request_ranges(state.query_text()) and _kind_words(intent['kind'])<=_kind_words(product.category) and all(state.engine._field(key,field)[0]==value or isinstance(value,str) and _kind_words(value)<=_kind_words(product.category) for field,value in intent.get('qualifiers',{}).items()):return 'member'
         declared=state.declared_category_member(key,item) if not intent.get('qualifiers') else None
         if declared is not None:return declared
         entry = self.memberships.get((*key, item))
@@ -3221,11 +3227,11 @@ _LEDGER_CUE = re.compile(r"\b(?:has to|have to|got to|'d have to|must|should be|
 _LEDGER_NEGATION = re.compile(r"\b(?:cross off|not|no|non|without|except|exclude|avoid|anything but|never)\b|n't\b", re.I)
 _LEDGER_PREREAD = re.compile(r"\bbefore (?:you )?(?:search|look|browse|open|read|check)\w*\b[^.?!]*\b(?:ask|tell|message|check with)\b|\b(?:ask|tell|message) me\b[^.?!]*\bbefore (?:you )?(?:search|look|browse|open|read)\w*\b", re.I)
 _LEDGER_NOTIFY = re.compile(r"\bbefore (?:you )?(?:walk away|decline|give up|leave|stop|end)\w*\b[^.?!]*\b(?:message|tell|let me know|explain)\b", re.I)
-_LEDGER_APPROVAL = re.compile(r"\b(?:ask|check with|get|seek) (?:me |my )?(?:for )?(?:my )?(?:approval|ok|okay|go-ahead|permission|sign-off|confirmation)\b[^.?!]*\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)|\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)\w*[^.?!]*\b(?:ask|check with) me\b|\b(?:don't|do not) (?:buy|order|purchase) (?:anything )?(?:until|without) (?:I|my)\b", re.I)
+_LEDGER_APPROVAL = re.compile(r"\b(?:ask|check with|get|seek) (?:me |my )?(?:for )?(?:my )?(?:approval|ok|okay|go[- ]ahead|permission|sign[- ]off|confirmation|nod|say[- ]so|blessing|green[- ]light)\b[^.?!]*\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)|\bbefore (?:you )?(?:buy|order|purchase|check ?out|pay)\w*[^.?!]*\b(?:ask|check with) me\b|\b(?:don't|do not|never|hold off(?: on)?) (?:buy|order|purchas|pay|check ?out)\w* (?:anything |it )?(?:until|till|without) (?:I|my)\b|\bI (?:need|want|have|get) to (?:sign off on|approve|okay|ok) (?:it|the (?:purchase|order))\b", re.I)
 _EXCLUDE_CUE = re.compile(r"\b(?:(?:do not|don't|never) (?:choose|select|pick|buy|get|want|send|order|include|take)|avoid|exclude|except|cross off|anything but|rule out)\b", re.I)
-_DUTY_CUE = re.compile(r"\b(?:ask\w*|tell|told|message\w*|contact|confirm\w*|check\w*|approv\w*|permission|ok(?:ay)?|go-ahead|sign-off|heads-up|before|after|until|first|then|let me|notify|explain|send|show|picked|selected|chosen|which|read|review\w*|compare|wait|call|consult|verify|ensure|make sure|remind|update)\b", re.I)
+_DUTY_CUE = re.compile(r"\b(?:ask\w*|tell|told|message\w*|contact|confirm\w*|check\w*|approv\w*|permission|ok(?:ay)?|go[- ]ahead|sign\w*[- ]off|heads?[- ]up|before|after|until|till|first|then|let me|notify|explain|send|show|picked|selected|chosen|which|read|review\w*|compare|wait|call|consult|verify|ensure|make sure|remind|update|say[- ](?:so|yes)|final say|nod|run (?:it |this |that )?(?:by|past)|text(?:ing)?|green[- ]light|thumbs[- ]up|hold off|inform|ping|e-?mail\w*|blessing)\b", re.I)
 _RANKING_CUE = re.compile(r"\b(?:cheap\w*|pric\w*|cost\w*|expensive|afford\w*|value|best|better|most|least|more|less|lowest|highest|top|rated|rating|fewest|smallest|largest|biggest|longest|shortest|minimi[sz]\w*|maximi[sz]\w*|prefer\w*|rank\w*|first|fastest|newest|lightest|heaviest)\b", re.I)
-_PRICE_RANKING = re.compile(r"\b(?:cheap\w*|inexpensive|least expensive|lowest|low[- ]cost|low[- ]price\w*|bargain\w*|best (?:price|deal|value)|sav(?:e|ing)\w*|minimi[sz]\w*|as little as)\b", re.I)
+_PRICE_RANKING = re.compile(r"\b(?:cheap\w*|inexpensive|least (?:expensive|costly|pric\w*|money)|lowest|low[- ]cost|low[- ]price\w*|bargain\w*|best (?:price|deal|value)|sav(?:e|ing)\w*|minimi[sz]\w*|as little as|affordab\w*|(?:costs?|spend\w*|pay\w*) (?:the )?least|economical\w*|thrift\w*|frugal\w*|(?:wallet|pocket|budget)[- ]friendly|(?:easiest|easy|easier|kind\w*|gentle\w*|light\w*) on (?:my |the |your )?(?:wallet|pocket|purse|bank))\b", re.I)
 # R19 package 3: words that make a request clause a preference rather than a need (the source owns strength).
 _SOFT_CUE = re.compile(r"\b(?:prefer\w*|ideally|if (?:possible|you can|available|there(?:'s| is) one)|nice to have|would be nice|bonus|optional\w*|(?:don't|do not|wouldn't|would not) mind|(?:doesn't|does not|won't|will not) matter|not (?:essential|required|a must|fussed|fussy|a dealbreaker)|no big deal|happy (?:with|either)|either (?:is|would be|works)|maybe|perhaps|rather|if not\b|ok if not|nice if)\b", re.I)
 _NUMBER_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
@@ -6461,7 +6467,7 @@ class LivePlan:
         query = self.query_text()
         patterns = (r"(?:^|[.!?]\s+)(?:So )?([A-Z][\w' -]{2,40}?) (?:are|is) what I'm after",
                     r"\b(?:a|an) ([a-z][\w' -]{2,40}?) (?:I'm|I am) after\b",
-                    r"\b(?:something|anything) (?:from|in) (?:the )?([a-z][\w'&/ -]{2,40}?)(?= range| aisle| section| category|[,.;]| where| with| that|$)",   # R19 package 4: the named range, never "something" (t-a9bf)
+                    _RANGE_WANT.pattern,   # R19 package 4: the named range, never "something" (t-a9bf); package 5: the shopper's own want
                     r"\b(?:I'm after|I am after|I want|I need|I'd like|looking for|shopping for)\s+(?:a pair of |a |an |some |the |to see )?([a-z][\w' -]{2,40}?)(?=[,.;]| where| with| in | that| for| from| at| and|$)")
         for pattern in patterns:
             match = re.search(pattern, query)
@@ -6740,8 +6746,10 @@ class LivePlan:
         values, query = row['value'] if isinstance(row.get('value'), list) else [row.get('value')], self.query_text()
         if row.get('op') in {'eq', 'one_of'} and seen and not any(_label(entry) in seen for entry in values):
             # R19 package 4: the request sentence holding the quote names the field with one observed value ("it's the
-            # single pack type I want: one can or one bottle"; t-3254); that value is the record's.
-            text = ' '.join(query[a:b] for a, b in _ledger_sentences(query) if quote in query[a:b])
+            # single pack type I want: one can or one bottle"; t-3254); that value is the record's. R19 package 5: only
+            # in an unnegated request clause that overlaps the quote and states the record's own literal.
+            at = query.find(quote)
+            text = ' | '.join(query[a:b] for a, b in _ledger_clauses(query) if 0 <= at < b and a < at + len(quote) and not _LEDGER_NEGATION.search(query[a:b]) and any(isinstance(entry, str) and _literal_in(query[a:b], entry) for entry in values))
             named = {entry for entry in seen if not re.match(r'(?:not|no|non)\b', entry) and re.search(r'(?<!\w)' + re.escape(entry) + r'\s+' + re.escape(_label(field)) + r'(?!\w)', text, re.I)}
             if len(named) == 1:
                 row.update(op='eq', value=named.pop())
@@ -7270,6 +7278,11 @@ class LivePlan:
         rows = patch.get('requirements') if isinstance(patch.get('requirements'), list) else []
         # R19 package 3: a request clause's strength is the source's; a hardened record meets every meaning check here.
         soft, drop = {str(row.get('id')) for row in rows if isinstance(row, dict) and row.get('hard') is False}, set()
+        def bearing(sentence):
+            """Requirement-bearing for the code-side ledger: an uncovered exclusion, or a cue outside a limit, decline,
+            ranking or duty clause."""
+            clauses = _ledger_clauses(sentence)
+            return sentence.strip() in getattr(self, 'ledger_uncovered', ()) or any(not any(pattern.search(next((sentence[a:b] for a, b in clauses if a <= cue.start() < b), sentence)) for pattern in (_LEDGER_LIMIT, _LEDGER_DECLINE, _LEDGER_SUPERLATIVE, _LEDGER_PREREAD, _LEDGER_NOTIFY)) for cue in _LEDGER_CUE.finditer(sentence))
         rows[:] = [self.source_strength(row) if isinstance(row, dict) and self.grounded(row) else row for row in rows]
         for index, row in enumerate(rows):
             if not isinstance(row, dict) or str(row.get('source_id', '')) != 'query' or row.get('hard', True) is not True:
@@ -7295,9 +7308,10 @@ class LivePlan:
                     # R19 package 3 (C2, D8): the value may lie outside its own quote when the request itself states it,
                     # in this unit; its polarity and relation are then read from the request clauses that state it.
                     clauses = [query[a:b] for a, b in _ledger_clauses(query) if any(_literal_in(query[a:b], form) for form in forms)]
-                    if not clauses and str(row.get('id')) in soft:
+                    at, own = query.find(str(row.get('quote'))), len(str(row.get('quote')))
+                    if not clauses and str(row.get('id')) in soft and (any(bearing(query[a:b]) for a, b in _ledger_sentences(query) if 0 <= at < b and a < at + own) or len(words) > 3 or len(_words(quote)) > 6 or not any(w[:5] == q[:5] for w in words if len(w) > 3 for q in _words(quote) if len(q) > 3)):
                         drop.add(index)   # R19 package 4: a model-soft record of a literal the request never states is no request condition
-                        break
+                        break   # package 5: unless a short literal rewords its short quote ("water resistant", "waterproof jacket") unseen by the ledger
                     if not clauses:
                         raise PlanValidationError(f'requirements[{index}].value', f'compared literal {literal!r} is not stated by the request (quote {quote!r})', 'a value the request states')
                     # R19 package 4 (review follow-up 1): never when the quote itself states a competing literal, another
@@ -7312,7 +7326,10 @@ class LivePlan:
                 lower = re.search(r"\b(?:at least|or (?:more|bigger|larger|higher|greater|above|over)|minimum|no less than|not less than|more than|greater than|above)\b", stated, re.I)
                 upper = re.search(r"\b(?:at most|up to|no more than|not more than|or (?:less|smaller|lower|under|below)|under|below|maximum|ceiling|cap(?:ped)?|within|less than|not a (?:single )?cent over|nothing over|not over)\b", stated, re.I)
                 # R19 package 4: for a date or delivery field "before"/"by" is the upper bound (t-e622 "arrive before ... the 15th").
-                upper = upper or re.search(r'date|deliver|arriv|ship|dispatch|due', str(row.get('field')), re.I) and re.search(r'\b(?:before|by)\b', stated, re.I)
+                # R19 package 5: only of a date ("by train" is none), unnegated ("can't arrive before") and with no lower cue.
+                if not upper and re.search(r'date|deliver|arriv|ship|dispatch|due', str(row.get('field')), re.I) and not lower and not re.search(r"\b(?:(?<!not )after|(?<!no )later than|earliest|until|till)\b", stated, re.I):
+                    span = re.search(r"(?:\bbefore\b[^.;,]{0,40}?\b|\b(?:by|no later than) (?:(?:the|next|this|end|of) )*)(?:\d|(?:mon|tues|wednes|thurs|fri|satur|sun)day|tomorrow|tonight|then|week|month|(?:jan|febr)uary|march|april|may|june|july|august|(?:septem|octo|novem|decem)ber)", stated, re.I)
+                    upper = span and not _LEDGER_NEGATION.search(stated[max(0, span.start() - 25):span.start()])
                 if (op in {'ge', 'gt'} and not lower) or (op in {'le', 'lt'} and not upper):
                     raise PlanValidationError(f'requirements[{index}].op', 'the comparison direction is not the source relation', 'the operator the quote states')
             def negates(window):
@@ -7342,13 +7359,7 @@ class LivePlan:
                 owners += [(match.start(), match.end()) for match in re.finditer(r'(?<![\d.,])' + re.escape(form) + r'(?![\d])', query)]
         unowned = []
         for start, end in _ledger_sentences(query):
-            sentence, clauses = query[start:end], _ledger_clauses(query[start:end])
-            bearing = sentence.strip() in getattr(self, 'ledger_uncovered', ())
-            for cue in _LEDGER_CUE.finditer(sentence):
-                clause = next((sentence[a:b] for a, b in clauses if a <= cue.start() < b), sentence)
-                if not any(pattern.search(clause) for pattern in (_LEDGER_LIMIT, _LEDGER_DECLINE, _LEDGER_SUPERLATIVE, _LEDGER_PREREAD, _LEDGER_NOTIFY)):
-                    bearing = True
-            if bearing and not any(a < end and b > start for a, b in owners):
+            if bearing(query[start:end]) and not any(a < end and b > start for a, b in owners):
                 unowned.append(query[start:end].strip())
         self.ledger_unowned = unowned
         patch['requirements_complete'] = not unowned

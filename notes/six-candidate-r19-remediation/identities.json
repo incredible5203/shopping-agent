@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v28",
+    "X0": "mixed_adaptive.orchestrator.v29",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v2"
   },
@@ -80,6 +80,16 @@
       },
       "reason": "X0 v27 (50da0991b, 8d92b15a) was paid-evaluated (run6-x0v27-x2v2-30: 18/30); package 4 (within D8: the twelve run-6 failures and the review follow-ups) changed its bytes, so X0 advances.",
       "evaluated_commit": "50da0991bc4ae6fceb3797cb7743bd0435993653"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v28"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v29"
+      },
+      "reason": "X0 v28 was committed as a build (37374617d, 78ccbdb0) and held back from the paid judgement by the independent review (x0-package4-review.md: two wrong-order routes); package 5 closes them and takes three review follow-ups, so X0 advances.",
+      "checkpoint": "37374617d"
     }
   ]
 }

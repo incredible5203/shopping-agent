@@ -49,6 +49,14 @@
       "new": "def test_a_reply_drop_needs_confirmation(monkeypatch):\n    module = S.engine()\n    # Never the real proxy, and independent of another module's proxy guard installed earlier in the same process.\n    monkeypatch.setattr(module, \"ProxyClient\", lambda **kw: object())\n",
       "reason": "Test-order independence (first v28 precheck, shard 5): the test built a FrontierLoop whose Wire constructs the module's ProxyClient; when another module's proxy guard (a dummy that raises) was installed earlier in the same process the test failed. The test now stubs the module's ProxyClient itself; no engine change and no change to what it asserts.",
       "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package4.py",
+      "function": "test_identity_is_v28",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v28'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 28\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v29 carries the independent review's fixes to v28; the package-5 test file pins v29 exactly.",
+      "witness_commit": "37374617d233ee3f44af9d1ffd9c942874118f4e"
     }
   ]
 }

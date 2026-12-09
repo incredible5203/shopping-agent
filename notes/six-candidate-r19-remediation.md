@@ -301,3 +301,24 @@ Because the paid judgement runs once (D10), the fixes land first as v29. The sam
 follow-ups 1, 3 and 4: duty wordings, "cheapest" wordings, and the direction cues for "before"/"by". Transforms
 R19-T18 and R19-T19 and the package-3 identity revision are accepted as written. The v28 precheck runs to
 completion only to surface failures outside the engine.
+
+## 12. X0 v29 integrated: the review's fixes to v28 (December 9, 2026, about 05:55 UTC)
+
+Record: [x0/x0-package5.md](six-candidate-r19-remediation/x0/x0-package5.md). X0 v29
+`mixed_adaptive.orchestrator.v29`, SHA-256 `06828c1f369178fd8c107054a1777370ab088f7c777d72079b498fbfc5a86f5d`,
+810,317 bytes (285 under the allocation); protected ASTs unchanged.
+
+- **Blocking fixes:**
+  - A range proves membership only when the shopper wants something from it, in a one-item plan; negation and conditions in the clause cancel it.
+  - A "<value> <field>" phrase counts only in a non-negated clause that overlaps the record's quote and states one of its literals.
+- **Follow-ups:**
+  - More duty wordings, so that a real approval or notification duty is never dropped.
+  - More "cheapest" wordings.
+  - "before"/"by" is an upper bound only for a date, with no negation or lower-bound cue.
+  - The v27 refusal (and repair) is kept for a short soft paraphrase that the code ledger cannot see.
+- **Evidence:**
+  - Every wrong order in the review's probes is closed (7 membership proofs, 9 end-to-end failures, plus 4 added variants).
+  - The 2,345 recorded compile bodies are unchanged from v28.
+  - Every corpus is identical to v28: run 6 recorded 19/30, hybrid 130/150, honest 30/30, scan 83 with 0 wrong, adversarial actor 129/129, mixed worlds 10/10, gate 286.
+  - Whole tree: only the 49 scratch-tree artefacts and the package-4 identity pin failed. The pin is now a post-freeze revision row with a `>= 28` form.
+- **Integrated checks:** package tests 306, adversarial actor and mixed worlds 166, gate 286, clause-ledger and X2 package-1 89, all passed; the checkpoint passes with X0 v29.
