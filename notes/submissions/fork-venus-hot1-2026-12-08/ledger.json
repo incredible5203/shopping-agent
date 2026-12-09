@@ -34,7 +34,8 @@
    "version_uuid": null,
    "cooldown": "full 18 hours on emerald/hot1 (integrity rejection)",
    "hotkey_banned": false,
-   "note": "Submitted on another wallet and outside the fork hotkey map, by the user's decision."
+   "note": "Submitted on another wallet and outside the fork hotkey map, by the user's decision.",
+   "attempt_utc_inferred": "2026-12-08T17:01:39Z (next_allowed_at minus 18 hours)"
   }
  ],
  "local_measurements_at_submission": {
@@ -42,5 +43,14 @@
   "prompt_jaccard_vs_source": 0.947111,
   "team_ceiling": 0.98,
   "accepted_reference": "VENUS v10 vs its public parent Sarabande v1: structural 0.540, prompt 0.513 (accepted by ORO)"
- }
+ },
+ "observations": [
+  {
+   "observed_utc": "2026-12-09 (user-run read-only GET /v1/miner/agents, before 11:01 UTC)",
+   "wallet": "emerald",
+   "hotkey": "hot1",
+   "can_submit": false,
+   "next_allowed_at": "2026-12-09T11:01:39Z"
+  }
+ ]
 }

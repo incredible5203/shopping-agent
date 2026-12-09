@@ -51,3 +51,12 @@ rejected builds shared things VENUS v10 lacked (a one-space compacted
 layout and a dunder-shaped string constant; R3 also carried phrase lists
 taken from race replies). The fork's next build, R4, is a
 re-implementation without any of them.
+
+## emerald/hot1 cooldown (observed December 9, 2026)
+
+A read-only authenticated `GET /v1/miner/agents`, run by the user, reported
+`can_submit: false` and `next_allowed_at: 2026-12-09T11:01:39Z` for
+emerald/hot1. The rejected `param` attempt therefore started at about
+2026-12-08T17:01:39Z. The R4.6 candidate (`0b255e63…`) may be submitted on
+this hotkey from that time; the hotkey is outside the AGENTS.md fork map by
+the user's decision.
