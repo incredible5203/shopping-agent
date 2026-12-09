@@ -644,7 +644,7 @@ class Shelf:
     @staticmethod
     def units_of(row: dict[str, Any]) -> float | None:
         units = next((number(v) for k, v in row.items() if has_hint(k, UNITS_HINT) and number(v) is not None), None)
-        if units is not None or not any(has_hint(k, PRICE_HINT) and not has_hint(k, r'\bamount\b') for k in row):
+        if units is not None or not any((has_hint(k, PRICE_HINT) and not has_hint(k, r'\bamount\b')) or has_hint(k, TOTAL_HINT) for k in row):
             return units
         counts = [v for k, v in row.items() if isinstance(v, int) and not isinstance(v, bool) and 0 < v < 1000
                   and not has_hint(k, ID_HINT + '|' + NAME_HINT + r'|\b(?:total|due|sum|subtotal|grand)\b') and (has_hint(k, r'\bamount\b') or not has_hint(k, PRICE_HINT))]

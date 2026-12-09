@@ -90,6 +90,11 @@ DUTIES: list = []
 PLANNER: dict = {}
 
 
+def m_hint(key):
+    import re
+    return bool(re.search(r'(?i)variant|version|option|edition', key))
+
+
 class Script:
     def __init__(self, module, world):
         self.module, self.world, self.turn, self.reads = module, world, 0, 0
@@ -119,8 +124,9 @@ class Script:
             tool = roles.get('cart') or roles.get('buy')
             args = {kit.target_param(tool): eligible[0].ident}
             reasons = ep.assessor.standing(eligible[0], 1)[1]
-            if reasons and reasons[0].startswith('variant ') and 'chosen_variant' in kit.props(tool):
-                args['chosen_variant'] = reasons[0].split()[1]
+            spare = next((k for k in kit.text_params(tool) if k != kit.target_param(tool) and m_hint(k)), None)
+            if reasons and reasons[0].startswith('variant ') and spare:
+                args[spare] = reasons[0].split()[1]
             count = kit.count_param(tool)
             if count:
                 args[count] = ep.brief.items[0].quantity
