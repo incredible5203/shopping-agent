@@ -787,3 +787,29 @@ replica's acceptance (±0.15), so the replica is used to judge the next X0 build
     forks.
   - The replica is adding race-48 contract variants: text records, wrapped observations, a renamed contract, a
     pacing shopper, and their combination.
+
+## 31. Kevin's review of the X family's essential defects (received about 16:10 UTC)
+
+[x-family-essential-defects-2026-12-09.md](x-family-essential-defects-2026-12-09.md) states five defects as failing
+assumptions:
+
+| Defect | Failing assumption | Stage |
+|---|---|---|
+| E1 | Act only on proof, else stop | Decision rule |
+| E2 | The model chooses each step and the finish waits on it | Control |
+| E3 | Observations are JSON at compiled paths | Perception |
+| E4 | The compiled specification is the request | Understanding |
+| E5 | The team's own worlds predict the live world | Validation |
+
+It measures the R20 X0 plan against them:
+- P1: "stop" stays the default;
+- P2: grafting code control onto the model actor is a control conflict;
+- P3: RC-C is open;
+- P4: acceptance happens on development data;
+- P5: race gaps (single-item code finish, $2/30 share);
+- P6: size.
+
+It asks the user for four decisions: U1 (decision rule), U2 (single controller, X0 rebuilt or X2 revived), U3
+(RC-C as a stopping signal) and U4 (sealed evaluation in the practice world). The running X0 build was told to keep
+its architecture-independent parts separable (normaliser, D14, D18, dialogue, coverage check) until the user
+decides.
