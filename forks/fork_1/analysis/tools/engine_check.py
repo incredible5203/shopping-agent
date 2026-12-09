@@ -82,6 +82,8 @@ for label, path in (('cruz', S + '/cruz/feedback-problems.json'), ('venus', S + 
             rows.append((label, rr['item'], outcome, 'bought-unknown', None, [], eligible_seen))
             continue
         state, reasons, cells = ep.assessor.standing(listing, 1)
+        if state == 'weak':
+            state = 'weak+proven' if ep.proven_choice(1, listing.ident) is not None else 'weak-only'
         rows.append((label, rr['item'], outcome, 'bought', state, reasons, eligible_seen))
 
 table = collections.Counter()

@@ -1106,17 +1106,18 @@ How the episode is scored: 1 only when it ends right, otherwise 0. It ends right
 
 How to work:
 1. Find candidates with the search tool. Short queries work best: the product noun, or the category label exactly as rows show it. A filtered search that returns nothing usually means the label or parameter is wrong: retry with the label exactly as rows show it. When the pick is cheapest, most or least, the listings of the requested category are fetched for you once rows show their category label; do not page through them yourself.
-2. Open the full record of anything you may buy: result rows are summaries. Fit is decided by the [fit] lines that follow records. For every requirement they show the attribute named for that property and whether its value meets it. "meets" counts; "contradicted" and "unstated here" (other listings in the category state that property, this one does not) rule the listing out; "no listing states it" counts against no listing. Trust these lines over titles and descriptions.
+2. Open the full record of anything you may buy: result rows are summaries. Fit is decided by the [fit] lines that follow records. For every requirement they show the attribute named for that property and whether its value meets it. "meets" counts; "contradicted" and "unstated here (most listings ... state it)" rule the listing out; "unstated here (only some listings ... state it)" makes it NOT PROVEN: take it only when no listing that states the property fits; "no listing states it" counts against no listing. Trust these lines over titles and descriptions.
 3. Keep each requirement's form: an exclusion stays hard, any option of an either/or list is enough, a closed list allows only its members. Wishes only break ties. A requirement that takes its value from another listing is resolved first by opening that listing's page (and any page it sends you on to).
 4. Choose: for cheapest, the lowest-priced eligible listing; for most or least, the extreme one on the stated measure; otherwise the first eligible listing. The status lists the eligible listings found so far.
 5. Cart early: once a listing is eligible, put it in the cart at the requested quantity. One line per requested item and nothing else.
 6. Questions to the shopper are asked for you; do not message the shopper yourself. Steps the request requires before ordering or ending (an approval, telling the total) are done for you when you call the checkout or the ending.
 7. Changes arrive inside tool results: a new budget, an added requirement, a price change, a listing gone, a refused checkout or ending. Apply them (the ledger shows what is in force), fix the cart and finish again.
-8. Finish with the checkout call on its own. End without buying only when every listing of the requested kind is ruled out; running low on steps is not such a reason. Keep any closing remark short and name no listing.
+8. Finish with the checkout call on its own. End without buying only when every listing of the requested kind is ruled out; running low on steps is not such a reason. With several items, buy the whole basket: one line per item. Keep any closing remark short and name no listing.
 Every reply must call at least one tool. Keep your text to a sentence or two: what you know and what you do next.
 """
 
-VERDICT_WORDS = {'stated': 'meets', 'contradicted': 'contradicted', 'unstated': 'unstated here (other listings in the category state it)',
+VERDICT_WORDS = {'stated': 'meets', 'contradicted': 'contradicted', 'unstated': 'unstated here (most listings in the category state it)',
+                 'sparse': 'unstated here (only some listings in the category state it)',
                  'uncheckable': 'no listing states it', 'unread': 'record not read', 'pending': 'undecided',
                  'thin': 'too few records of the category read to tell', 'review': 'compared with the other listing at checkout'}
 DUTY_TIMES = ('before_search', 'after_search', 'before_order', 'before_end')
@@ -1326,6 +1327,9 @@ class Assessor:
     def aisle_read(self, aisle: str) -> bool:
         return any(self.is_read(l) and self.aisle_of(l) == aisle for l in self.episode.shelf.listings.values())
 
+    def aisle_size(self, aisle: str) -> int:
+        return sum(1 for l in self.episode.shelf.listings.values() for v in self.views(l) if self.is_read(v) and self.aisle_of(v) == aisle)
+
     def thin(self, aisle: str) -> bool:
         if aisle in self.widened:
             return False
@@ -1413,7 +1417,11 @@ class Assessor:
         facts = self.facts(listing)
         present = [k for k in facts if keyform(k) in bound]
         if not present:
-            return ('unstated' if self.is_read(listing) else 'unread'), ''
+            if not self.is_read(listing):
+                return 'unread', ''
+            found = self.inventory(aisle)
+            stating = max((found[kf]['count'] for kf in bound if kf in found), default=0)
+            return ('unstated' if stating >= 0.5 * max(1, self.aisle_size(aisle)) else 'sparse'), ''
         exact = [k for k in present if same_key(k, need.prop)]
         deciding = exact or present
         if need.op == 'ref':
@@ -1453,7 +1461,7 @@ class Assessor:
         for view, found in results:
             if found[0] == 'eligible':
                 return 'eligible', [f'variant {view.ident} meets every requirement'], found[2]
-        return next((found for _, found in results if found[0] == 'open'), results[0][1])
+        return next((found for _, found in results if found[0] == 'weak'), next((found for _, found in results if found[0] == 'open'), results[0][1]))
 
     def scope_of(self, need: Need) -> str:
         brief = self.episode.brief
@@ -1496,7 +1504,7 @@ class Assessor:
         if episode.on_aisle(listing, index):
             self.ground(index, self.aisle_of(listing))
         item = episode.brief.items[index - 1]
-        out, waiting, rows = [], [], []
+        out, waiting, weak, rows = [], [], [], []
         if not episode.on_aisle(listing, index):
             out.append(f'its category "{listing.label()}" is not the requested kind')
         if listing.ident in episode.shelf.gone or listing.in_stock() is False:
@@ -1508,10 +1516,13 @@ class Assessor:
             verdict, shown = self.check(listing, index, need)
             rows.append((need, verdict, shown))
             if verdict in ('contradicted', 'unstated'):
-                out.append(f'{need.prop} {"contradicted" if verdict == "contradicted" else "unstated"}' + (f' ({shown})' if shown else ''))
+                out.append(f'{need.prop} {verdict}' + (f' ({shown})' if shown else ''))
+            elif verdict == 'sparse':
+                weak.append(f'{need.prop} unstated here')
             elif verdict in ('unread', 'pending', 'thin'):
                 waiting.append(f'{need.prop} ' + {'unread': 'not read yet', 'pending': 'undecided', 'thin': 'not yet known for the category'}[verdict])
-        return ('out' if out else 'open' if waiting else 'eligible'), (out or waiting), rows
+        state = 'out' if out else 'open' if waiting else 'weak' if weak else 'eligible'
+        return state, (out or waiting or weak), rows
 
     def settle(self, listings: list[Listing], index: int) -> bool:
         episode = self.episode
@@ -1917,6 +1928,9 @@ class Checkout:
             reasons = [r for r in reasons if r != 'not in stock' and not r.startswith('price ')]
             if state == 'out' and reasons:
                 found.append(f'{ident} does not fit item {index}: ' + '; '.join(reasons))
+            proven = episode.proven_choice(index, ident) if state == 'weak' else None
+            if proven is not None:
+                found.append(f'{ident} does not fit item {index}: it leaves {", ".join(r.split(" unstated")[0] for r in reasons[:3])} unstated while {proven.ident} states it and meets every requirement')
         return found
 
     def review(self) -> dict[str, Any] | None:
@@ -2186,7 +2200,7 @@ class Episode:
             return None
         fitting = [i for i in range(1, len(self.brief.items) + 1) if self.on_aisle(listing, i)]
         if len(fitting) > 1:
-            rank = {'eligible': 0, 'open': 1, 'out': 2}
+            rank = {'eligible': 0, 'weak': 1, 'open': 2, 'out': 3}
             fitting.sort(key=lambda i: rank[self.assessor.standing(listing, i, variant)[0]])
         if fitting:
             return fitting[0]
@@ -2368,7 +2382,7 @@ class Episode:
                 self.assessor.settle([listing], index)
                 state, reasons, rows = self.assessor.standing(listing, index)
             cells = '; '.join(f'{need.prop}: {VERDICT_WORDS[v]}' + (f' ({shown})' if shown else '') for need, v, shown in rows)
-            head = {'eligible': 'ELIGIBLE', 'out': 'RULED OUT', 'open': 'OPEN'}[state]
+            head = {'eligible': 'ELIGIBLE', 'out': 'RULED OUT', 'open': 'OPEN', 'weak': 'NOT PROVEN'}[state]
             if reasons:
                 head += ' (' + '; '.join(reasons[:4]) + ')'
             lines.append(f'[fit] {ident} for item {index}: {head}' + (f' | {cells}' if cells else ''))
@@ -2437,6 +2451,10 @@ class Episode:
             state, reasons, _ = self.assessor.standing(listing, index, variant)
             if state == 'out':
                 notes.append(f'{ident} does not fit item {index}: ' + '; '.join(reasons[:4]))
+                continue
+            proven = self.proven_choice(index, ident) if state == 'weak' else None
+            if proven is not None:
+                notes.append(f'{ident} leaves {", ".join(r.split(" unstated")[0] for r in reasons[:3])} unstated while {proven.ident} states it and meets every requirement of item {index}')
                 continue
             if self.pick_of(index) != 'any':
                 best = self.verify(index, 6)
@@ -2676,14 +2694,19 @@ class Episode:
         return max(FINISH_RESERVE, len(self.brief.items) + 1)
 
     def best_candidate(self, index: int) -> Listing | None:
-        fallback = None
+        weak = fallback = None
         for listing in self.candidates(index):
             state = self.assessor.standing(listing, index)[0]
             if state == 'eligible':
                 return listing
+            if state == 'weak' and weak is None:
+                weak = listing
             if state == 'open' and fallback is None:
                 fallback = listing
-        return fallback
+        return weak or fallback
+
+    def proven_choice(self, index: int, ident: str) -> Listing | None:
+        return next((l for l in self.candidates(index) if l.ident != ident and self.assessor.standing(l, index)[0] == 'eligible'), None)
 
     def declinable(self) -> bool:
         if self.checkout.refused:
