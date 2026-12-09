@@ -465,7 +465,7 @@ Record: [submissions/x0-v33-hot3-2026-12-09/README.md](submissions/x0-v33-hot3-2
 - **Status:** prepared, not submitted. The record gives the staging commands. The submission, its timing and the
   agent name are the user's decision.
 
-## 20. Decision D11: X2 resumes (user, December 9, 2026, about 08:20 UTC)
+## 20. Decision D11: X2 resumes (user, December 9, 2026, about 09:15 UTC)
 
 The user asked whether X2 was ready for submission (it is not: v2 scored 9/30 in run 6 and stopped under D9), then
 instructed: "start the X2 improvement". D11 replaces D9 for X2:
