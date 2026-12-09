@@ -6,7 +6,7 @@ dedicated Wesley session on December 8, 2026. **Submitted as `kai` on
 `hot1` at about 16:03 UTC and rejected by ORO's anti-cheating policy**; see
 the [submission record](../../notes/submissions/fork-venus-hot1-2026-12-08/README.md).
 
-## Development candidate: R5 (December 9, 2026; not submitted)
+## Development candidate: R5.1 (December 9, 2026; not submitted)
 
 R5 implements [design-r5-2026-12-09.md](analysis/design-r5-2026-12-09.md),
 which follows the root-cause analysis of cruz v1's qualifying failures
@@ -17,10 +17,42 @@ judgement, interviewer, checkout and episode control are rewritten.
 
 | | |
 |---|---|
-| Artifact | `dist/agent.py` = `agent.py`, 130,170 bytes, SHA-256 `f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932` |
+| Artifact | `dist/agent.py` = `agent.py`, 134,154 bytes, SHA-256 `34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65` (R5.1; R5 was 130,170 bytes, `f8247ff8…`, commit `724365c03`) |
 | Build gate | `build_fork.py`: size, `agent_main`, security, task identity, no docstrings, bare string statements or comments, and team identity strings from the approved list `release/identity-list.json` (version `2026-12-09.1+D17`) plus the earlier persona name: all pass. One approved collision is reported: the string "free" (negation suffix) |
-| Originality ([check-r5.json](check-r5.json)) | VENUS v10: structural Jaccard 0.006, prompt Jaccard 0.006, no identical function. 341 archived public agents: at most 0.0096 (one identical function with one public agent, as for R4.6). Team, by [team_check.py](analysis/tools/team_check.py): the five versions submitted on other hotkeys (read from Git at their build commits) and the 13 current unpublished sources, at most 0.0086, no identical function, no shared prompt paragraph |
-| Status | Offline gates passed. No paid evaluation yet. |
+| Originality ([check-r5.json](check-r5.json), R5.1) | VENUS v10: structural Jaccard 0.006, prompt Jaccard 0.006, no identical function. 341 archived public agents: at most 0.0096 (one identical function with one public agent, as for R4.6). Team, by [team_check.py](analysis/tools/team_check.py): the five versions submitted on other hotkeys (read from Git at their build commits) and the 13 current unpublished sources, at most 0.0087, no identical function, no shared prompt paragraph |
+| Status | R5: paid run 19, 28/30 with one wrong order. R5.1 fixes its two root causes; offline gates passed; not paid-evaluated yet. |
+
+**Run 19 (R5, paid, 30 public goals, default store; $0.089, $0.003 per
+episode against R4.6's $0.007).** 28/30. Two failures, both in turning the
+request into needs, which R5's code-owned gates now trust:
+- `t-fc0b16b797`, **wrong order**: the plan read "the power lenses go up to
+  +/- 6.00" as a numeric limit (at most 6). In the real store this attribute
+  holds text such as "up to +/- 6.00", "0.1-0.4" and "600, 50", so the limit
+  reading also admits wrong listings there; locally the violating value "not
+  +/- 6.00" passed because limit judgement ignored negation.
+- `t-3254025544`, wrong decline: "it's the single pack type I want: one can or
+  one bottle, not a multipack" became `pack type: can or bottle`; the request
+  names the value and then explains it.
+
+R4.6 passed both locally; both had failed for cruz v1 in the real qualifying
+runs.
+
+**R5.1 changes (general, not per task).**
+- Limit typing is code-owned: a numeric limit is kept only when the
+  request's own words compare an amount (at least, or bigger, no more than,
+  under, between and the like). Otherwise the need is the exact value the
+  request writes, taken from its words ("+/- 6.00"). Of the public goals, the
+  one real limit says "43 inches or bigger".
+- Store-vocabulary grounding: when a positive need matches none of the
+  category's values for its attribute, and the request names exactly one of
+  those store values right next to the property name (not negated), the need
+  is re-based on that value. The change is traced and shown in the ledger.
+- A value written as a negation never meets a positive limit.
+- The plan prompt states both rules with neutral examples, and the plan call
+  uses the strong model first: the plan is now authoritative for the gates.
+- [plan_replay.py](analysis/tools/plan_replay.py) reruns run 19's recorded
+  plans through the agent offline: 30/30, no wrong order (R5: 28/30 with the
+  same two failures). The engine check and the smoke matrix are unchanged.
 
 **Changes by root cause.**
 - RC1, evidence standard: needs are objects (`property`, `op`, `value`,
@@ -85,8 +117,8 @@ and identifiers, with the list's declared collisions accepted and reported.
   a stop, as for R4.6; the real qualifying store declares no unit and its
   purchases passed.
 
-**Next.** One paid judgement on the 30 public goals, as the standing
-instructions require, before any submission decision.
+**Next.** A paid judgement of R5.1 on the 30 public goals before any
+submission decision (the user decides whether to run it).
 
 ## Submitted candidate: R4.6 (December 9, 2026)
 

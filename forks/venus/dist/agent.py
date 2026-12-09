@@ -630,6 +630,10 @@ ASK_SKIP = FACT_SKIP + r'|\b(?:option|options|variant|variants|warranty|shipping
 QUERY_HINT = r'\b(?:q|query|text|keyword|keywords|search|term|terms|words|phrase|string|find|look|lookup)\b'
 PAGE_HINT = r'\b(?:token|cursor|page|offset|start|from|after|further|next|continuation|begin)\b'
 SPLITTER = re.compile(r'[,;|\n]|(?<![+\-])/(?![+\-])|\band\b|\bor\b|\bwith\b', re.I)
+COMPARISON = re.compile(r'[<>≤≥]|\b(?:at least|at most|or (?:more|less|fewer|bigger|larger|smaller|higher|lower|longer|shorter|greater|above|below|under|over|better|newer)|'
+                        r'minimum|maximum|min|max|no (?:more|less|fewer|bigger|larger|smaller|higher|lower|longer|shorter) than|'
+                        r'not (?:more|less|over|under|above|below)|(?:more|less|fewer|greater|bigger|larger|smaller|higher|lower|longer|shorter|heavier|lighter|wider|narrower) than|'
+                        r'under|over|below|above|exceed\w*|within|between|range|plus)\b', re.I)
 SWEEP_PAGES = 10
 ANY_PAGES = 3
 
@@ -800,6 +804,9 @@ def meets(need: 'Need', value: Any, key: str) -> bool | None:
         return False if results and all(r is False for r in results) else None
     if need.op == 'ne':
         return not any(holds(value, option) for option in as_list(need.value))
+    stated = content(words(value))
+    if stated and stated[0] in NEGATORS:
+        return False
     low, high = need.limits()
     values, sure = gauge(value, key, need.unit)
     if not values or not sure:
@@ -847,6 +854,31 @@ class Need:
         return f'{self.prop}: {rule}'
 
 
+def named_in(text: str, prop: str, value: str) -> bool:
+    have, want, said = words(text), content(words(prop)), content(words(value))
+    if not want or not said:
+        return False
+    for i, token in enumerate(have):
+        spots = [next((j for j in range(i, min(len(have), i + len(want) + 1)) if alike(w, have[j])), None) for w in want]
+        if not any(alike(w, token) for w in want) or None in spots:
+            continue
+        end = max(spots) + 1
+        for start in list(range(max(0, i - 4), i)) + list(range(end, min(len(have), end + 4))):
+            if all(alike(a, b) for a, b in zip(said, have[start:start + len(said)])) and len(have[start:start + len(said)]) == len(said):
+                if not set(have[max(0, start - 2):start]) & NEGATORS:
+                    return True
+    return False
+
+
+def literal_of(quote: str, value: Any) -> str:
+    targets = [f for f, _ in figures(value)] or ([number(value)] if number(value) is not None else [])
+    for match in re.finditer(r'(?:[+\-±/~]\s*)*\d[\d,]*(?:\.\d+)?(?:\s?(?:%|"|[a-z]+\b))?', quote, re.I):
+        found = figures(match.group(0))
+        if found and any(abs(found[0][0] - t) < 1e-9 for t in targets if t is not None):
+            return match.group(0).strip()
+    return ''
+
+
 def make_need(entry: Any) -> Need | None:
     if isinstance(entry, str):
         prop, _, rule = entry.partition(':')
@@ -867,6 +899,10 @@ def make_need(entry: Any) -> Need | None:
     value, unit, quote = entry.get('value'), str(entry.get('unit') or '').strip(), str(entry.get('quote') or '').strip()
     if not prop or has_hint(prop, NOT_A_NEED):
         return None
+    if op in ('min', 'max', 'above', 'below', 'range') and quote and not COMPARISON.search(quote):
+        written = literal_of(quote, value)
+        if written:
+            return Need(prop, 'eq', written, '', quote)
     if op in ('min', 'max', 'above', 'below'):
         found = figures(value)
         figure = number(value) if number(value) is not None else (found[0][0] if found else None)
@@ -895,7 +931,7 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 "items": one entry per distinct product to buy: {"name": the product in the request's words, "category": the store's category label for it if the request or a tool names one (copy it exactly), else "", "quantity": units of that one listing (1 if not stated; a pair or set sold as one listing is 1), "needs": the firm requirements on that product}.
   Each need is {"property": the request's own word for the property, "op": "eq" (must be this value), "ne" (must not be this value or any of these values), "one_of" (any of these values), "min" (at least), "max" (at most), "above" (more than), "below" (less than), "range" (between two numbers, edges included) or "ref" (the value must be read from another listing the request describes), "value": the value in the request's words (a list for "one_of" and "ne", a number for "min", "max", "above" and "below", [low, high] for "range", the description of the other listing for "ref"), "unit": the unit of a number, else "", "quote": the request's words for this need}.
   Examples: "a 12-inch blade" -> {"property": "blade length", "op": "eq", "value": "12 inch", "unit": "inch"}; "anything but red" -> {"property": "colour", "op": "ne", "value": ["red"]}; "steel or brass" -> {"property": "material", "op": "one_of", "value": ["steel", "brass"]}; "holds at least 2 litres" -> {"property": "capacity", "op": "min", "value": 2, "unit": "litres"}.
-  When the request names a value outright and then explains it, the named value is the rule. Never put price, budget, stock or quantity into needs. Background story (who it is for, why, where it will be used) is not a need unless it states a property's value.
+  Use "min", "max", "above", "below" or "range" only when the request compares an amount with words such as at least, at most, or more, or bigger, no more than, under, over or between; a value the product states, even one written with "up to", signs or a range, is "eq" with its exact text. When the request names a value outright and then explains it, the named value is the rule and the explanation is not a need: "the compact size, small enough for a handbag" -> {"property": "size", "op": "eq", "value": "compact"}. Never put price, budget, stock or quantity into needs. Background story (who it is for, why, where it will be used) is not a need unless it states a property's value.
 "budget": the most the shopper will pay as a number in the request's unit, or null. "budget_unit": that unit in words, or null. "budget_scope": "total", "each" or null.
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
 "messages": how many messages the shopper allows the agent to send, or null.
@@ -1101,6 +1137,7 @@ class Assessor:
         self.inventories: dict[str, tuple[int, dict[str, dict[str, Any]]]] = {}
         self.widened: set[str] = set()
         self.view_cache: dict[tuple[str, int], list[Listing]] = {}
+        self.grounded: set[tuple[int, str, str]] = set()
 
     def aisle_of(self, listing: Listing) -> str:
         return keyform(listing.label())
@@ -1253,8 +1290,34 @@ class Assessor:
                 return 'eligible', [f'variant {view.ident} meets every requirement'], found[2]
         return next((found for _, found in results if found[0] == 'open'), results[0][1])
 
+    def ground(self, index: int, aisle: str):
+        episode = self.episode
+        item = episode.brief.items[index - 1]
+        if not self.aisle_read(aisle) or self.thin(aisle):
+            return
+        for slot, need in enumerate(list(item.needs)):
+            mark = (index, aisle, need.text())
+            if need.op not in ('eq', 'one_of') or mark in self.grounded:
+                continue
+            self.grounded.add(mark)
+            found = self.inventory(aisle)
+            bound = self.bind(aisle, need)
+            if not bound:
+                continue
+            key = sorted(found[next(iter(bound))]['keys'])[0]
+            values = {v for kf in bound for v in found[kf]['values']}
+            if any(meets(need, v, key) is True for v in values):
+                continue
+            members = {m.strip() for v in values for m in SPLITTER.split(v) + [v] if len(m.strip()) > 2}
+            named = sorted(m for m in members if named_in(episode.brief.request, need.prop, m))
+            if len(named) == 1:
+                item.needs[slot] = Need(need.prop, 'eq', named[0], '', need.quote)
+                self.grounded.add((index, aisle, item.needs[slot].text()))
+                episode.trace('ground', item=index, was=need.text(), now=item.needs[slot].text())
+
     def standing_one(self, listing: Listing, index: int) -> tuple[str, list[str], list[tuple[Need, str, str]]]:
         episode = self.episode
+        self.ground(index, self.aisle_of(listing))
         item = episode.brief.items[index - 1]
         out, waiting, rows = [], [], []
         if not episode.on_aisle(listing, index):
@@ -1807,7 +1870,7 @@ class Episode:
         prompt = PLAN_PROMPT + '\nTOOLS:\n' + self.kit.catalogue() + '\n\nREQUEST:\n' + self.brief.request
         if self.view.get('opening') is not None:
             prompt += '\n\nWHAT THE STORE SHOWS FIRST:\n' + clip(self.view.get('opening'), 1500)
-        plan = self.gateway.ask_json(prompt, [FAST_MODEL, STRONG_MODEL, BACKUP_MODEL], 3000) or {}
+        plan = self.gateway.ask_json(prompt, [STRONG_MODEL, FAST_MODEL, BACKUP_MODEL], 3000) or {}
         self.brief.adopt(plan)
         self.kit.adopt_roles(plan.get('roles'))
         for role, key in (('buy', 'buy_args'), ('decline', 'decline_args')):
