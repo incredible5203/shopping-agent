@@ -162,10 +162,12 @@ three needs: `power lenses: up to +/- 6.00` to the store's `+/- 6.00`,
 `pack type: large serve pack` to `large serve`. The local worlds are invented
 stores in the released style; the result is not a qualifying or race score.
 
-**Next.** The submission decision is the author's on this track; the
-wallet and hotkey are chosen after the check and recommendation that AGENTS.md
-now requires. Emerald `hot1` (cruz) can submit again from 2026-12-10 05:25:47
-UTC.
+**Next.** Version 3 follows [plan-v3-2026-12-09.md](plan-v3-2026-12-09.md): race 48's
+new store contract (listings as text records, wrapper keys), confused and pacing
+replies, process duties, multi-item budgets and pointer requirements, ranked by
+root cause. Its submission waits for a later race; the wallet and hotkey are
+chosen after the check and recommendation that AGENTS.md requires. Emerald `hot1`
+(cruz) can submit again from 2026-12-10 05:25:47 UTC.
 
 ## Submitted candidate: R4.6 (December 9, 2026)
 
