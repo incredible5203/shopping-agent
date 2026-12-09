@@ -288,7 +288,7 @@ PACK = [{'id': 'p-1', 'aisle': 'Cola', 'facts': {'pack type': 'single'}}, {'id':
 
 
 @pytest.mark.parametrize('query,value', [
-    ("I want a cola, and it's the single pack type I want: one can or one bottle, not a multipack.", 'single'),
+    ("I want a cola, and it's the single pack type I want: one can or one bottle, not a multipack.", ['can', 'bottle']),
     ('I want a cola: one can or one bottle, not a multipack.', ['can', 'bottle']),     # the request does not name the field's value
 ])
 def test_value_stated_beside_the_field_name(x0, query, value):

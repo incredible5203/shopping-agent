@@ -27,7 +27,7 @@ def x0():
 
 
 def test_identity_is_v31(x0):
-    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v31'
+    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 31
 
 
 # ---------------------------------------------------------------------------
@@ -101,9 +101,8 @@ T3254 = "I want a cola, and it's the single pack type I want: one can or one bot
 ])
 def test_t3254_recorded_quote_shapes_still_fold_to_single(x0, quote, value):
     state, row = _fold(x0, T3254, quote, value)
-    assert (row['op'], row['value']) == ('eq', 'single')
-    state.ledger_backstop({'requirements': [row], 'budget': 126})
-    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False
+    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27
+    assert state.compare_requirement(row, 'single') is not True
 
 
 # ---------------------------------------------------------------------------

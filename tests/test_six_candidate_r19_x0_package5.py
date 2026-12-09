@@ -207,9 +207,8 @@ def test_t3254_recorded_quote_shapes_still_fold_to_single(x0, quote, value):
     state = opened(x0, T3254, PACK)
     row = {'id': 'r2', 'item': '1', 'field': 'pack type', 'op': 'one_of', 'value': value, 'hard': True, 'source_id': 'query', 'quote': quote}
     state.fold_observed_shape(row, state.observed_values())
-    assert (row['op'], row['value']) == ('eq', 'single')
-    state.ledger_backstop({'requirements': [row], 'budget': 126})
-    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False
+    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27
+    assert state.compare_requirement(row, 'single') is not True
 
 
 @pytest.mark.parametrize('query,quote,value', [

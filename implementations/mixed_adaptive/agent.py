@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v31'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v32'
 import json
 import math
 import re
@@ -6745,16 +6745,6 @@ class LivePlan:
             return core if core and core in seen and _literal_in(quote, core) else literal
         if seen:
             row['value'] = [stripped(entry) for entry in value] if isinstance(value, list) else stripped(value)
-        values, query = row['value'] if isinstance(row.get('value'), list) else [row.get('value')], self.query_text()
-        if row.get('op') in {'eq', 'one_of'} and seen and not any(_label(entry) in seen for entry in values):
-            # R19 package 4: the request sentence holding the quote names the field with one observed value ("it's the
-            # single pack type I want: one can or one bottle"; t-3254); that value is the record's. R19 package 5: only
-            # in an unnegated request clause that overlaps the quote and states the record's own literal.
-            at = query.find(quote)
-            text = ' | '.join(query[a:b] for a, b in _ledger_clauses(query) if 0 <= at < b and a < at + len(quote) and not re.search(_LEDGER_NEGATION.pattern + r"|\b(?:instead|rather|over|unlike|opposed|versus|than|place of|n(?:either|or|othing|one))\b", query[a:b], re.I) and any(isinstance(entry, str) and _literal_in(query[a:b], entry) for entry in values))
-            named = {entry for entry in seen if not re.match(r'(?:not|no|non)\b', entry) and re.search(r'(?<!\w)' + re.escape(entry) + r'\s+' + re.escape(_label(field)) + r"\s+I(?:'m| am)? (?:want|need|after)\b", text, re.I)}
-            if len(named) == 1:
-                row.update(op='eq', value=named.pop())
 
     def ledger_approval(self, patch: dict[str, Any]) -> None:
         """A purchase-approval sentence the plan leaves without a procedure becomes a required code-owned approval;

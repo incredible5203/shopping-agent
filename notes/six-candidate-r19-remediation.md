@@ -371,7 +371,7 @@ Ruling: [x0/x0-package6-review.md](six-candidate-r19-remediation/x0/x0-package6-
 - v31 takes the reviewer's tested fix: the phrase must be followed by the shopper's own want ("single pack type I
   want"). A comment is shortened to keep within the size allocation.
 
-## 16. X0 v31 integrated (December 9, 2026, about 07:05 UTC)
+## 16. X0 v31 integrated (December 9, 2026, about 06:50 UTC)
 
 Record: [x0/x0-package7.md](six-candidate-r19-remediation/x0/x0-package7.md). X0 v31
 `mixed_adaptive.orchestrator.v31`, SHA-256 `ee05239cfaf57ed59da8c1c4e13d8546ce1a3dbe13eea021a3ec6d9fc65b4299`,
@@ -391,3 +391,23 @@ Record: [x0/x0-package7.md](six-candidate-r19-remediation/x0/x0-package7.md). X0
   constructed "still folds" examples that now keep the model's value as v27 does. Package tests 319, the
   adversarial actor and mixed worlds 166, and the gate 286 all passed; the checkpoint passes.
 - The v30 precheck was clean.
+
+## 17. Narrow check of v31, and X0 v32: the value-beside-field fold removed (December 9, 2026, about 07:00 UTC)
+
+- **Check of v31** ([x0/x0-package7-review.md](six-candidate-r19-remediation/x0/x0-package7-review.md)):
+  - v31 closes the 26 package-6 siblings.
+  - The want suffix stops after the verb, so "V <field> I want" still folds when the shopper rejects V, for example "the single pack type I want to quit", "My brother thinks the single pack type I want…" and "You might guess the single pack type I want…".
+  - That is 18 of 25 wordings, with 9 end-to-end wrong orders where v27 stops.
+- **Decision (coordinator):** after three reviews in a row, each found a new wording where this fold took a value the shopper rejects. It is a free-text heuristic added in package 4 for one goal (t-3254). It is deleted, which returns this path to v27's behaviour; the reviewer named deletion as the safest alternative.
+- **X0 v32:**
+  - `mixed_adaptive.orchestrator.v32`, SHA-256 `f34ea531fe23dcd5…`, 809,315 bytes. The 10-line fold block is removed; nothing else changed.
+  - Corpora against v31 (package-7 harness):
+    - Recorded: 65/150, unchanged. Run 6 stays at 19/30. Three t-3254 episodes now end `stop` instead of `no_recording`.
+    - Hybrid: 125/150. The 5 lost episodes are all t-3254.
+    - Honest: 30/30. The unmodified t-3254 world stays correct.
+    - Scan: 83 correct, 0 wrong.
+    - Adversarial actor: 129/129.
+    - Mixed worlds: 10/10.
+  - 0 wrong orders and declines everywhere.
+- **Tests:** a new file, `tests/test_six_candidate_r19_x0_package8.py`, pins v32, checks that the fold is gone, and covers 13 rejecting wordings under two quotes. Five post-freeze revision rows cover the t-3254 fold expectations in the package 4-7 files, which now expect the model's value as on v27, and the package-7 identity pin (`>= 31`). All package, adversarial, mixed and gate tests pass (941), and the checkpoint passes.
+- No further review is run on v32: deleting the fold can only return behaviour to v27, the reference every review used, and the reviews ruled every other path non-blocking.

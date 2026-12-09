@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v31",
+    "X0": "mixed_adaptive.orchestrator.v32",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v2"
   },
@@ -110,6 +110,16 @@
       },
       "reason": "X0 v30 was committed as a build (b944b328a, 1a8d87a2) and held back from the paid judgement by the final independent check (x0-package6-review.md: the value-beside-field fold still folded an unwanted value); package 7 requires the shopper's own want after the field name, so X0 advances.",
       "checkpoint": "b944b328a"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v31"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v32"
+      },
+      "reason": "X0 v31 was committed as a build (6f93ad879, ee05239c) and held back from the paid judgement by the narrow fold check (x0-package7-review.md: the fold still took rejected values); package 8 removes the value-beside-field fold, so X0 advances.",
+      "checkpoint": "6f93ad879"
     }
   ]
 }

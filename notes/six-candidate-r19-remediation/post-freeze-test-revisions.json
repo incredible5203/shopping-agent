@@ -81,6 +81,46 @@
       "new": "    \"\"\"Package 7: no \"I want\" follows \"<value> <field>\", so the model's value is kept, as on v27.\"\"\"\n    state, row = _fold(x0, query + ' I can spend 126 US cents.', 'one can', 'can')\n    assert (row['op'], row['value']) == ('eq', 'can')\n",
       "reason": "R19 X0 package 7 (final independent check, x0-package6-review.md): the value-beside-field fold now needs the shopper's own want right after the field name; in these two sentences 'single pack type' is followed by ':' or '.', so the model's value is kept as on v27. Not recorded shapes; the cost is at most a completion, never an order.",
       "witness_commit": "b944b328ac11f2ba550aa6b7040ef37b2474c9ea"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package4.py",
+      "function": null,
+      "old": "    (\"I want a cola, and it's the single pack type I want: one can or one bottle, not a multipack.\", 'single'),\n",
+      "new": "    (\"I want a cola, and it's the single pack type I want: one can or one bottle, not a multipack.\", ['can', 'bottle']),\n",
+      "reason": "R19 X0 package 8: the value-beside-field fold is removed after three independent reviews each found a wrong-order wording (x0-package5/6/7-review.md); the record keeps the model's value as on v27. t-3254's recorded shapes no longer fold (a completion cost, never an order); the unmodified t-3254 world stays correct.",
+      "witness_commit": "37374617d233ee3f44af9d1ffd9c942874118f4e"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package5.py",
+      "function": "test_t3254_recorded_quote_shapes_still_fold_to_single",
+      "old": "    assert (row['op'], row['value']) == ('eq', 'single')\n    state.ledger_backstop({'requirements': [row], 'budget': 126})\n    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False\n",
+      "new": "    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27\n    assert state.compare_requirement(row, 'single') is not True\n",
+      "reason": "R19 X0 package 8: the value-beside-field fold is removed after three independent reviews each found a wrong-order wording (x0-package5/6/7-review.md); the record keeps the model's value as on v27. t-3254's recorded shapes no longer fold (a completion cost, never an order); the unmodified t-3254 world stays correct.",
+      "witness_commit": "e38fbf6cacffc9bb8e342f63e4e713dceb5e92ce"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package6.py",
+      "function": "test_t3254_recorded_quote_shapes_still_fold_to_single",
+      "old": "    assert (row['op'], row['value']) == ('eq', 'single')\n    state.ledger_backstop({'requirements': [row], 'budget': 126})\n    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False\n",
+      "new": "    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27\n    assert state.compare_requirement(row, 'single') is not True\n",
+      "reason": "R19 X0 package 8: the value-beside-field fold is removed after three independent reviews each found a wrong-order wording (x0-package5/6/7-review.md); the record keeps the model's value as on v27. t-3254's recorded shapes no longer fold (a completion cost, never an order); the unmodified t-3254 world stays correct.",
+      "witness_commit": "b944b328ac11f2ba550aa6b7040ef37b2474c9ea"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package7.py",
+      "function": "test_t3254_recorded_quote_shapes_still_fold_to_single",
+      "old": "    assert (row['op'], row['value']) == ('eq', 'single')\n    state.ledger_backstop({'requirements': [row], 'budget': 126})\n    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False\n",
+      "new": "    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27\n    assert state.compare_requirement(row, 'single') is not True\n",
+      "reason": "R19 X0 package 8: the value-beside-field fold is removed after three independent reviews each found a wrong-order wording (x0-package5/6/7-review.md); the record keeps the model's value as on v27. t-3254's recorded shapes no longer fold (a completion cost, never an order); the unmodified t-3254 world stays correct.",
+      "witness_commit": "6f93ad8792e873808d9a8ac20ce3dbf4270e2976"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package7.py",
+      "function": "test_identity_is_v31",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v31'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 31\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v32 removes the value-beside-field fold; the package-8 test file pins v32 exactly.",
+      "witness_commit": "6f93ad8792e873808d9a8ac20ce3dbf4270e2976"
     }
   ]
 }

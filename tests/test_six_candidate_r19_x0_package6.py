@@ -214,9 +214,8 @@ def _fold(x0, query, quote, value):
 ])
 def test_t3254_recorded_quote_shapes_still_fold_to_single(x0, quote, value):
     state, row = _fold(x0, T3254, quote, value)
-    assert (row['op'], row['value']) == ('eq', 'single')
-    state.ledger_backstop({'requirements': [row], 'budget': 126})
-    assert state.compare_requirement(row, 'single') is True and state.compare_requirement(row, 'multi') is False
+    assert (row['op'], row['value']) != ('eq', 'single')   # R19 package 8: the fold is removed; the model's value stays, as on v27
+    assert state.compare_requirement(row, 'single') is not True
 
 
 CONTRASTS = ['I want a cola as a six-pack instead of the single pack type.', 'I want a cola as a six-pack rather than the single pack type.',
