@@ -12,6 +12,10 @@ This version replaces the earlier one, which `556b56c74` committed and
 `d73eb60f3` amended; Git keeps both. The only change of substance since then:
 the rules no longer assign wallets or hotkeys.
 
+**Update, later on December 9:** decisions D13-D17 are now recorded in
+AGENTS.md ([section](../AGENTS.md#decisions-d13-d17-user-december-9-2026)).
+Section 1.3 and section 4 below reflect this.
+
 ## 1. Rules in force
 
 | Commit | AGENTS.md section |
@@ -64,10 +68,18 @@ the rules no longer assign wallets or hotkeys.
   - Checks that need an identity read the build record.
 - **The gate.** It matches the build's identity list against string values
   and identifiers, as whole strings.
-- **D17 collisions.** The user approved declared collisions in
-  `release/identity-list.json`: `free`, `mind`, `child`, `mixed` and
-  `single`, each a word the code also uses with its ordinary meaning.
-  AGENTS.md does not carry D17 yet (section 4).
+- **D17 collisions,** now in AGENTS.md. The user approved declared
+  collisions in `release/identity-list.json`: `free`, `mind`, `child`,
+  `mixed` and `single`, each a word the code also uses with its ordinary
+  meaning.
+  - The gate accepts only declared collisions, reports every accepted match,
+    and fails on any undeclared match. A declared collision is never
+    renamed.
+  - AGENTS.md adds one point: a declaration covers the word only where it
+    carries its ordinary meaning. A use as a family, agent or source name,
+    such as "Mixed v2 runtime protocol", is an identity string and must not
+    be submitted. The release record's list of accepted matches is where
+    this is checked (section 3, item 1).
 
 ### 1.4 Wallet and hotkey: check, then recommend
 
@@ -181,14 +193,20 @@ Checked at `0ab38a71c` and in the working tree at the time of writing:
   values, the X0 prompt headings, list scope, the submission path through
   `release/<slot>/agent.py`, and the precheck on release artifacts. Decision 1
   is settled by D17.
-- **Recording D13-D17 in AGENTS.md.** These are your proposal
-  [guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md)
-  (D13-D15 and D17), and D16. Kevin's session records them when the user
-  confirms. Until then, AGENTS.md still reads as follows:
-  - the X0 section says "zero wrong orders and declines" (D13 narrows it);
-  - the identity rule has no collision register (D17 adds it);
-  - the size rules give 900,000 bytes (D16 binds the release artifact at
-    1,000,000 and keeps 900,000 for the source).
+- **D13-D17: recorded.** They are in AGENTS.md, following your proposal and
+  the remediation record:
+  - D13: the X0 order rule narrowed;
+  - D14: attribute evidence decided by meaning;
+  - the withdrawn price-order certificate;
+  - D15: X2 stopped;
+  - D16: the size limits;
+  - D17: declared collisions.
+
+  Two points go beyond your wording:
+  - D16 is recorded for the X family. The fork track's size rule (below
+    900,000 bytes) is unchanged.
+  - With D9 (X1 stopped) and D15, X0 is the only active X candidate this
+    cycle. The X pairs of the similarity scope wait until X1 or X2 resumes.
 
 ## 5. ORO's similarity check: what is known
 

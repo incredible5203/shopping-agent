@@ -1174,6 +1174,8 @@ runs, X0 was the only engine that completed tasks.
 
    More children may be added when a later strength meets the same
    conflicts.
+
+   D15 (December 9, 2026) stops X2 for this cycle; see "Decisions D13-D17".
 5. **Hotkeys.** Withdrawn on December 9, 2026: the rules assign no wallet or
    hotkey to an X agent. See "Submission wallet and hotkey: check, then
    recommend".
@@ -1197,6 +1199,7 @@ orders and declines, the membership proof, the engine's attribute judgement
 against the model, the repeated-read refusal, the message reserves and every
 other source-owned backstop stay. Decision D10: the paid judgement runs on
 the 30 public goals, once, when nothing before it still has to be repeated.
+D13 narrows "zero wrong orders" further for X0; see "Decisions D13-D17".
 
 ## Final objective (user, December 9, 2026)
 
@@ -1272,7 +1275,23 @@ any later agent. Only the user can change them. Wesley relayed them in
   - Each build keeps a list of the team's identity strings: family names,
     implementation ids, version tags, engine names, and source, fork and
     agent names. The gate matches the list against the artifact's string
-    values and identifiers, as whole strings, and fails on any match.
+    values and identifiers, as whole strings, and fails on any match that
+    is not a declared collision.
+  - **Declared collisions (decision D17).**
+    - Some identity strings are also ordinary words that the code uses for
+      their meaning: `free`, `mind`, `child`, `mixed` and `single`.
+    - Each such word is declared in the build's identity list
+      (`release/identity-list.json`, `collisions`), with its reason and the
+      kind of match it covers.
+    - The gate accepts only declared collisions. It reports every accepted
+      match per build and fails on any undeclared match.
+    - A declared collision is never renamed: that would change behaviour,
+      and bulk renaming is forbidden anyway.
+    - A declaration covers the word only where it carries its ordinary
+      meaning. A use as a family, agent or source name, such as the prompt
+      heading "Mixed v2 runtime protocol", is an identity string and must
+      not be submitted. The release record lists every accepted match so
+      that this can be checked.
 - Code already submitted with such text cannot be withdrawn. Later versions
   must not carry it. Two such versions become public on 2026-12-14:
   - fork R4.6 `cruz` v1 has a design header and docstrings;
@@ -1375,3 +1394,53 @@ another coldkey does not make it original, because ORO compares every miner.
 The existing submission steps still apply: registration, the provider
 connected and set as default, cooldown and `can_submit`, and staging with
 asserted hash, size and identity.
+
+## Decisions D13-D17 (user, December 9, 2026)
+
+The user decided these after the R20 relaxation analysis and the release-gate
+work. Wesley relayed them in
+[guideline-proposals-2026-12-09-d13.md](notes/guideline-proposals-2026-12-09-d13.md)
+and the [R19 remediation record](notes/six-candidate-r19-remediation.md).
+D17 is recorded in the identity-string rule above.
+
+- **D13, X0 only: zero wrong orders narrowed.**
+  - "Keep the current strengths: zero wrong orders", in the standing build
+    instructions and in "Standing build instructions narrowed for X0",
+    narrows for X0 to two conditions:
+    - zero orders that violate a stated or revealed requirement (attribute,
+      membership, budget, stock or procedure);
+    - zero wrong declines.
+  - At the budget boundary, when complete evidence such as a full cheapest
+    certificate is still missing, X0 buys the best code-verified candidate.
+  - A "not the best option" outcome is measured, not forbidden.
+  - **Reason:** ORO's scoring. A stop and a non-best order both score 0, and
+    live qualifying showed that X0's requirement for complete evidence ended
+    every episode in a stop.
+- **D14, X0: attribute evidence decided by meaning.**
+  - A value under a key named for the property counts.
+  - A list of properties the product holds at once counts.
+  - A list of selectable variants counts only when that variant is chosen.
+  - A clause that no listing can evidence is asked once if the message budget
+    allows. Otherwise it does not block.
+  - Key spellings of one property merge.
+- **Withdrawn as world-fitting:** a cheapest certificate based on the observed
+  price order of search pages. The tool contract does not declare that order,
+  and race search is unsorted.
+- **D15: X2 stops for this cycle.**
+  - X1 already stopped for this cycle under R19 decision D9, recorded in the
+    remediation record. X0 is therefore the only active X candidate.
+  - The X pairs of the similarity scope wait until X1 or X2 resumes. X0 is
+    still compared with every fork and with the versions on other hotkeys of
+    the chosen coldkey.
+- **D16, X family: only the real size limit binds.**
+  - R19's allocations, such as X0's 60 KB of growth, were planning aids and
+    must not over-restrict a change. The checkpoint's allocation check stays
+    report-only.
+  - Binding:
+    - the submitted release artifact stays under ORO's 1,000,000 bytes;
+    - the source stays under the builder's 900,000-byte preflight and the
+      checkpoint's hard cap, so the internal build runs.
+  - The fork track's own size rule (rule 5, below 900,000 bytes) is
+    unchanged.
+- **D17: declared collisions in the identity list.** See the "No identity
+  strings" bullet of the standing development guidelines.

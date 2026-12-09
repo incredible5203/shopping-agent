@@ -480,3 +480,21 @@ are in
   duplicate check.
 - The fork track keeps its limit of three forks. The earlier maps (forks on
   `hot0`-`hot2` and emerald `hot1`, X agents from `hot3`) are withdrawn.
+
+## December 9, 2026: decisions D13-D17 recorded
+
+The user's decisions D13-D17, relayed by Wesley, are recorded in
+[AGENTS.md](../AGENTS.md#decisions-d13-d17-user-december-9-2026).
+- **D13 (X0).** Zero requirement-violating orders and zero wrong declines.
+  At the budget boundary X0 buys the best code-verified candidate; "not the
+  best option" is measured, not forbidden.
+- **D14 (X0).** Attribute evidence is decided by meaning.
+- **Withdrawn.** The cheapest certificate from observed search-page price
+  order is withdrawn as world-fitting.
+- **D15.** X2 stops for this cycle. With D9 (X1 stopped), X0 is the only
+  active X candidate.
+- **D16 (X family).** The release artifact stays under 1,000,000 bytes and
+  the source under the 900,000-byte preflight. R19 allocations are report
+  only.
+- **D17.** Declared identity collisions (`free`, `mind`, `child`, `mixed`,
+  `single`) pass only where the word carries its ordinary meaning.
