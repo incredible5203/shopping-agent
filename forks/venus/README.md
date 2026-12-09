@@ -14,7 +14,7 @@ the [submission record](../../notes/submissions/fork-venus-hot1-2026-12-08/READM
 | Against VENUS v10 | structural Jaccard 0.004, containment of the fork 0.062, prompt Jaccard 0.008, identical functions 0 |
 | Against other agents | 341 archived public agents at most 0.009; the team's unpublished sources and submitted versions (16 files) at most 0.007, no identical function, no shared prompt paragraph ([check.json](check.json)) |
 | Static checks | no prohibited import or call, no dunder-shaped strings, no task identity, plain four-space layout, no build transform |
-| Status | Not submitted |
+| Status | **Accepted** on emerald/hot1 as `cruz`, version `06b193ab-a24d-7710-8000-63ad31080bf3`, 2026-12-09 11:25:46 UTC ([record](../../notes/submissions/fork-venus-r4-emerald-hot1-2026-12-09/README.md)); qualifying was running at 11:26 UTC |
 
 **Why a re-implementation.** R1 (ridge/hot1) and R3 (emerald/hot1,
 `param`) were rejected by ORO's anti-cheating policy. Other miners' public

@@ -22,3 +22,10 @@ ORO's decision. The cause of the team's rejections is unresolved.
 **Updates.** Add each newly released public pair and every team attempt, with
 the same metrics and the parent's `code_available_at` against the child's
 `submitted_at`.
+
+**Team acceptance (December 9, 2026).** The VENUS fork R4.6, a
+re-implementation at structural Jaccard 0.004 against its source, was accepted
+on emerald/hot1 as `cruz` (version `06b193ab…`), the hotkey that had rejected
+R3 the day before. It removed the layout, string and phrase-list suspects at
+the same time as the similarity, so the cause of the earlier rejections stays
+unresolved.

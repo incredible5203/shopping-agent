@@ -365,5 +365,19 @@
    "source_containment_of_fork": 0.966377
   }
  ],
- "conclusion": "Structural similarity to a public source does not predict ORO's decision: cross-miner forks of public code were accepted at 0.91-0.96 structural Jaccard, with identical prompts and with 1,605 identical functions. The cause of the team's rejections is unresolved."
+ "conclusion": "Structural similarity to a public source does not predict ORO's decision: cross-miner forks of public code were accepted at 0.91-0.96 structural Jaccard, with identical prompts and with 1,605 identical functions. The cause of the team's rejections is unresolved.",
+ "team_acceptances": [
+  {
+   "attempt": "VENUS fork R4.6 (re-implementation), emerald/hot1 as 'cruz', 2026-12-09T11:25:46Z",
+   "artifact_sha256": "0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f",
+   "bytes": 85138,
+   "version": "06b193ab-a24d-7710-8000-63ad31080bf3",
+   "structural_jaccard_vs_source": 0.004156,
+   "source_containment_of_fork": 0.062198,
+   "prompt_jaccard_vs_source": 0.008223,
+   "identical_functions_vs_source": 0,
+   "layout": "four-space, no build transform; no dunder-shaped strings; no reply-derived phrase lists",
+   "outcome": "accepted"
+  }
+ ]
 }
