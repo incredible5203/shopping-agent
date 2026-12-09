@@ -27,7 +27,7 @@ table and to their own ledgers, which name the version file.
 | [v1](agent_v1.py) ([record](agent_v1.json)) | 2026-12-09 | R5 | `724365c03` | 130,170 | `f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932` | `check-r5.json` at `724365c03`: pass | run19: default 28/30, 1 wrong order | none | Not submitted; superseded by v2 |
 | [v2](agent_v2.py) ([record](agent_v2.json)) | 2026-12-09 | R5.1 | `aa9ca40bc` | 134,154 | `34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65` | `check-r5.json` at `aa9ca40bc`: pass | run20: default 30/30, 0 wrong orders ($0.326) | none | Not submitted; superseded by v3 |
 | [v3](agent_v3.py) ([record](agent_v3.json)) | 2026-12-09 | R6 | `416572b4b` | 156,247 | `0ba8afd08d1d5482efb37641003f2f356d624da52d2824917c476343802e894e` | `check-v3.json` at `416572b4b`: pass | run21: default 30/30, 0 wrong orders ($0.340); run22: 2-goal baskets 15/15 ($0.249); run23: 3-goal baskets 9/10, 1 incomplete ($0.198) | none | Not submitted; superseded by v4 |
-| [v4](agent_v4.py) ([record](agent_v4.json)) | 2026-12-09 | R6.1 | `85faa294f` (source of `4223addc2`) | 156,775 | `7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e` | record: pass | run24: 3-goal baskets 10/10, 0 wrong orders ($0.203) | none | Not submitted; current candidate |
+| [v4](agent_v4.py) ([record](agent_v4.json)) | 2026-12-09 | R6.1 | `85faa294f` (source of `4223addc2`) | 156,775 | `7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e` | record: pass | run24: 3-goal baskets 10/10, 0 wrong orders ($0.203); run25: default 30/30, 0 wrong orders ($0.339) | none | Not submitted; current candidate |
 
 ## Version 3 (plan: [plan-v3-2026-12-09.md](plan-v3-2026-12-09.md))
 
@@ -44,6 +44,7 @@ table and to their own ledgers, which name the version file.
 | Freeze and paid judgement | `2c2c29f33`, `4223addc2` | v3 frozen. Qualifying form 30/30 ($0.0113 per episode); 2-goal baskets 15/15 ($0.0166); 3-goal baskets 9/10 ($0.0198, p90 $0.0250); no declines in 55 episodes |
 | Value words that restate the property | `4223addc2` | Done in the working source (next version). The run-23 miss: "arrive before the 15th" against a key "arrives by" holding "before the 15th" contradicted every listing; matching now ignores words that restate the key or property |
 | Freeze v4 and paid re-run | `0ff206721` | v4 = v3 plus the value fix. run24, the same ten 3-goal baskets as run23: 10/10 ($0.0203 per episode, p90 $0.0253, max $0.0264; v3: 9/10, max $0.0370) |
+| Qualifying form on v4 | `run25` | 30/30, 0 wrong orders, $0.0113 per episode (p90 $0.0121, max $0.0145); v3 run21 30/30 at $0.0113, v2 run20 30/30 at $0.0109 |
 | C. Duties | | Pending; from race-48 within-task contrasts, no longer waiting for race 49 |
 
 Test tooling added: `worlds.py` (`--world records=text`, `wrap=KEY`, `shopper=confused|pacing` for `smoke.py` and
