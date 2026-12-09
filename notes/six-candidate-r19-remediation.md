@@ -478,3 +478,41 @@ instructed: "start the X2 improvement". D11 replaces D9 for X2:
   forks), and submission hygiene (no task identifier, no quoted goal sentence).
 - An independent review comes before the paid run. The paid judgement then runs once (D10): 30 goals plus the mixed
   world set. The plan's acceptance stays 0.65 on 30 goals and 0.55 on the mixed set.
+
+## 21. X2 package 3 integrated (December 9, 2026, about 10:10 UTC)
+
+Record: [x2/x2-package3.md](six-candidate-r19-remediation/x2/x2-package3.md). X2 v3
+`mixed_adaptive.joint_frontier.v3`, SHA-256 `eb4014c35990c7de9baa934e2719589e2b0714b7ad2837238e7318901be6332c`,
+256,108 bytes.
+
+- **Diagnosis:** the exact v2 bytes reproduce run 6 30/30. No failure came from a source-owned backstop. The
+  blocks were:
+  - the ambiguous `id` witness (0 rows read);
+  - a shape learned on an empty page;
+  - stock entries not folded onto the Charter;
+  - field names at the edges of a value leaving cells open;
+  - soft narrative entries counted as debts;
+  - named_as spans;
+  - the deferred wider query.
+- **Fixes F1-F11**, none taking a value from free text and none ported from X0. Three of them are safety fixes:
+  - F8: interchangeable items are never certified as two;
+  - F9: "pair" is not a count of 2;
+  - F11: an item owns the words that name it.
+
+  Together they close 54 wrong orders and 5 wrong declines that v2 made on a new 1,560-episode Brief-mutation sweep.
+- **Corpora (v2 to v3):**
+  - Run 6 recorded: 9 to 9 (14 of the 21 failures now leave their recording).
+  - Hybrid: 9 to 13 under the gate's serving, and 9 to 18 with purpose-keyed serving.
+  - Adapted hybrid: 9 to 15 under the gate's serving, and 9 to 20 with purpose-keyed serving.
+  - Honest 30/30, mixed worlds 10/10, the 408-world sweep identical world by world.
+  - 0 wrong orders and declines on every corpus.
+- **Similarity:** X2-X0 0.0095, X2-X1 0.0088 and X2-fork 0.0066, with no new identical function and no shared long
+  text. **Hygiene:** no task identifier and no goal sentence, pinned by a test.
+- **Tests:** `tests/test_x2_package3.py` (47). Two post-freeze rows: the X2 identity line, and the package-2 run-4
+  read set (seven more episodes read rows). X2 suites 175, variants and adversarial 89, mixed worlds and actor 166,
+  and the gate 317 all passed. The checkpoint passes with X2 v3.
+- **Not done (would loosen a backstop; the user's decision if wanted):**
+  - a firm must with no binding cue treated as narrative;
+  - membership grounded on the shorter literal;
+  - a must bound to the category by value;
+  - merging two items that name one thing.

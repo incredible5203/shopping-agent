@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v33",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v2"
+    "X2": "mixed_adaptive.joint_frontier.v3"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -130,6 +130,16 @@
       },
       "reason": "X0 v32 (4e87117cd, f34ea531) passed the final paid judgement (run7 22/30, run8 mixed 6/10). Before submission, task-identifier prefixes and verbatim public goal sentences were removed from comments and docstrings (ORO bans a hard-coded task identifier and rejects suite-tuned code); the program is unchanged (AST equal with docstrings and the identity blanked), but the bytes changed, so X0 advances.",
       "evaluated_commit": "4e87117cd41e0f249b22adf76b33b6825bd5f587"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v2"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v3"
+      },
+      "reason": "X2 v2 (d7abc60d0, 74e86303) was paid-evaluated (run6-x0v27-x2v2-30: 9/30); package 3 (decision D11) changed its bytes, so X2 advances.",
+      "evaluated_commit": "50da0991bc4ae6fceb3797cb7743bd0435993653"
     }
   ]
 }

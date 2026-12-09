@@ -220,9 +220,10 @@ def test_unit_cart_lines_and_record_fields_take_the_same_envelope():
 
 # ----------------------------------------------------------------------------- the run4 recordings themselves
 
-READ_TASKS = {"t-108fbf1075", "t-20fcb00ff0", "t-275498f5da", "t-2f74bb051d", "t-3254025544", "t-3553587b35",
-              "t-38edeb49f9", "t-43bc201724", "t-4c419a2ae3", "t-58da11237f", "t-6d9462687c", "t-9bcd8e8a37",
-              "t-a38af7fbd2", "t-dea5de2a48", "t-e0ee1dc390", "t-fc0b16b797"}
+READ_TASKS = {"t-0040fbe66b", "t-108fbf1075", "t-19e695ad40", "t-20fcb00ff0", "t-275498f5da", "t-2f74bb051d",
+              "t-3254025544", "t-32cbbe307e", "t-3553587b35", "t-38edeb49f9", "t-43bc201724", "t-4c419a2ae3",
+              "t-52bddabbe7", "t-58da11237f", "t-6d9462687c", "t-9bcd8e8a37", "t-a38af7fbd2", "t-a9bf915ffc",
+              "t-b834e3e526", "t-dea5de2a48", "t-e0ee1dc390", "t-e622afe641", "t-fc0b16b797"}   # R19 X2 package 3 (F1): the id witness reads rows in 7 more
 
 
 def _replay_events(episode):

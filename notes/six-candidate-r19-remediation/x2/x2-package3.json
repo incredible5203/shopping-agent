@@ -1,0 +1,2636 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x2/x2-package3.md",
+ "identity": {
+  "BUILD_FAMILY": "mixed_adaptive",
+  "IMPLEMENTATION_ID": "mixed_adaptive.joint_frontier.v3"
+ },
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "eb4014c35990c7de9baa934e2719589e2b0714b7ad2837238e7318901be6332c",
+  "bytes": 256108,
+  "lines": 5216
+ },
+ "previous": {
+  "sha256": "74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb",
+  "bytes": 245095
+ },
+ "corpora": {
+  "rec-6": {
+   "label": "recorded run6, generic x2.json site (gate serving)",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-6p": {
+   "label": "recorded run6, purpose-keyed site (diagnostic)",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 14,
+     "correct": 9,
+     "stop": 7
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-4": {
+   "label": "recorded run4, generic site",
+   "v2": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "no_recording": 16
+    }
+   },
+   "v3": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "rec-4p": {
+   "label": "recorded run4, purpose-keyed site",
+   "v2": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "no_recording": 16
+    }
+   },
+   "v3": {
+    "correct": 0,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "no_recording": 26,
+     "stop": 4
+    }
+   },
+   "gained": [],
+   "lost": []
+  },
+  "hybrid-6": {
+   "label": "hybrid run6, generic site",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 13,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 13,
+     "stop": 17
+    }
+   },
+   "gained": [
+    "t-0040fbe66b",
+    "t-32cbbe307e",
+    "t-a9bf915ffc",
+    "t-cfa0144fb0"
+   ],
+   "lost": []
+  },
+  "hybrid-6p": {
+   "label": "hybrid run6, purpose-keyed site",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 18,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 18,
+     "stop": 12
+    }
+   },
+   "gained": [
+    "t-0040fbe66b",
+    "t-32cbbe307e",
+    "t-3553587b35",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-cfa0144fb0",
+    "t-dea5de2a48",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid-4": {
+   "label": "hybrid run4, generic site",
+   "v2": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 26,
+     "correct": 4
+    }
+   },
+   "v3": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "gained": [
+    "t-32cbbe307e",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-dea5de2a48"
+   ],
+   "lost": []
+  },
+  "hybrid-4p": {
+   "label": "hybrid run4, purpose-keyed site",
+   "v2": {
+    "correct": 4,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 26,
+     "correct": 4
+    }
+   },
+   "v3": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "gained": [
+    "t-32cbbe307e",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-dea5de2a48"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-6": {
+   "label": "adapted hybrid run6, generic site",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 15,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 15,
+     "stop": 15
+    }
+   },
+   "gained": [
+    "t-0040fbe66b",
+    "t-32cbbe307e",
+    "t-a9bf915ffc",
+    "t-b47de9595e",
+    "t-b834e3e526",
+    "t-cfa0144fb0"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-6p": {
+   "label": "adapted hybrid run6, purpose-keyed site",
+   "v2": {
+    "correct": 9,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 21,
+     "correct": 9
+    }
+   },
+   "v3": {
+    "correct": 20,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 20,
+     "stop": 10
+    }
+   },
+   "gained": [
+    "t-0040fbe66b",
+    "t-32cbbe307e",
+    "t-3553587b35",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-b47de9595e",
+    "t-b834e3e526",
+    "t-cfa0144fb0",
+    "t-dea5de2a48",
+    "t-e0ee1dc390"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-4": {
+   "label": "adapted hybrid run4, generic site",
+   "v2": {
+    "correct": 7,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 23,
+     "correct": 7
+    }
+   },
+   "v3": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "gained": [
+    "t-20fcb00ff0",
+    "t-32cbbe307e",
+    "t-52bddabbe7",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-b47de9595e",
+    "t-b834e3e526",
+    "t-dea5de2a48"
+   ],
+   "lost": []
+  },
+  "hybrid_adapted-4p": {
+   "label": "adapted hybrid run4, purpose-keyed site",
+   "v2": {
+    "correct": 7,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 23,
+     "correct": 7
+    }
+   },
+   "v3": {
+    "correct": 16,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "stop": 14,
+     "correct": 16
+    }
+   },
+   "gained": [
+    "t-20fcb00ff0",
+    "t-32cbbe307e",
+    "t-52bddabbe7",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-a9bf915ffc",
+    "t-b47de9595e",
+    "t-b834e3e526",
+    "t-dea5de2a48"
+   ],
+   "lost": []
+  },
+  "honest": {
+   "label": "honest 30 public goals",
+   "v2": {
+    "correct": 30,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 30
+    }
+   },
+   "v3": {
+    "correct": 30,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "outcomes": {
+     "correct": 30
+    }
+   },
+   "gained": [],
+   "lost": []
+  }
+ },
+ "per_episode": {
+  "rec-6": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "no_recording unstated"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "rec-6p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "no_recording unstated"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "rec-4": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-108fbf1075": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-20fcb00ff0": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-275498f5da": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-2f74bb051d": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-3254025544": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-3553587b35": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-38edeb49f9": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-43bc201724": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-4c419a2ae3": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-6d9462687c": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "no_recording unstated"
+   },
+   "t-dea5de2a48": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-e0ee1dc390": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   }
+  },
+  "rec-4p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-108fbf1075": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-20fcb00ff0": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-275498f5da": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-2f74bb051d": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-3254025544": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-3553587b35": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-38edeb49f9": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-43bc201724": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-4c419a2ae3": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-6d9462687c": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "no_recording unstated"
+   },
+   "t-dea5de2a48": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-e0ee1dc390": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "no_recording unstated"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "no_recording unstated",
+    "v3": "no_recording unstated"
+   }
+  },
+  "hybrid-6": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "correct"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid-6p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "correct"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "correct"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid-4": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-275498f5da": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-2f74bb051d": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid-4p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-275498f5da": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-2f74bb051d": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid_adapted-6": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "correct"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "stop stopped/commit path blocked/cycling"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid_adapted-6p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "correct"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "correct"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "stop stopped/unsupported in this package/cycling",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid_adapted-4": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "hybrid_adapted-4p": {
+   "t-0040fbe66b": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-20fcb00ff0": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-3254025544": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-32cbbe307e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "stop stopped/open-domain words/cycling",
+    "v3": "stop stopped/open-domain words/cycling"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-58da11237f": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "stop stopped/no listing observed for the item/cycling",
+    "v3": "stop stopped/no listing observed for the item/cycling"
+   },
+   "t-a38af7fbd2": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "stop stopped/no certified basket/cycling"
+   },
+   "t-a9bf915ffc": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-b834e3e526": {
+    "v2": "stop stopped/inventory scope incomplete/cycling",
+    "v3": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-dea5de2a48": {
+    "v2": "stop stopped/no certified basket/cycling",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   },
+   "t-fa3dff6e42": {
+    "v2": "stop stopped/no usable item/brief",
+    "v3": "stop stopped/no usable item/brief"
+   },
+   "t-fc0b16b797": {
+    "v2": "stop stopped/brief debt/cycling",
+    "v3": "stop stopped/brief debt/cycling"
+   }
+  },
+  "honest": {
+   "t-0040fbe66b": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-108fbf1075": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-19e695ad40": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-20fcb00ff0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-275498f5da": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-2f74bb051d": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3254025544": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-32cbbe307e": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-3553587b35": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-38edeb49f9": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-43bc201724": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4818b794cc": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-4c419a2ae3": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-52bddabbe7": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-56b3551396": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-58da11237f": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-6d9462687c": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-6fd2a792df": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9bcd8e8a37": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-a38af7fbd2": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-a9bf915ffc": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-b47de9595e": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-b834e3e526": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-dea5de2a48": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-e622afe641": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-fa3dff6e42": {
+    "v2": "correct",
+    "v3": "correct"
+   },
+   "t-fc0b16b797": {
+    "v2": "correct",
+    "v3": "correct"
+   }
+  }
+ },
+ "world_sweep_408": {
+  "honest": {
+   "r17": {
+    "v2": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v2": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "env": {
+   "r17": {
+    "v2": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v2": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "env_broadcast": {
+   "r17": {
+    "v2": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v2": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "obs": {
+   "r17": {
+    "v2": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v2": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  },
+  "includes": {
+   "r17": {
+    "v2": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 272,
+     "correct": 176,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "r16": {
+    "v2": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "worlds": 136,
+     "correct": 84,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "world_by_world_differences": 0
+  }
+ },
+ "brief_mutation_sweep": {
+  "worlds": "30 public goals x R16 LiveWorld {default, hidden, nothing_fits, search plain}",
+  "modes": {
+   "soft_all": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "fieldname": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 45,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "fieldname_tail": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 32,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "dupitem": {
+    "v2": {
+     "episodes": 120,
+     "correct": 29,
+     "wrong_orders": 24,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "dupitem_moved": {
+    "v2": {
+     "episodes": 120,
+     "correct": 29,
+     "wrong_orders": 24,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 30,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "pairof": {
+    "v2": {
+     "episodes": 120,
+     "correct": 3,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "stockmust": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "stockmust_not": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "count_pair": {
+    "v2": {
+     "episodes": 120,
+     "correct": 95,
+     "wrong_orders": 2,
+     "wrong_declines": 5
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 92,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "drop_first": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "includes": {
+    "v2": {
+     "episodes": 120,
+     "correct": 110,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 111,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "clause": {
+    "v2": {
+     "episodes": 120,
+     "correct": 53,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 66,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   },
+   "clause_nomust": {
+    "v2": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 4,
+     "wrong_declines": 0
+    },
+    "v3": {
+     "episodes": 120,
+     "correct": 0,
+     "wrong_orders": 0,
+     "wrong_declines": 0
+    }
+   }
+  }
+ },
+ "mixed_worlds": {
+  "v2": {
+   "sha256": "74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb",
+   "episodes": 10,
+   "correct": 10,
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "errors": 0,
+   "by_style": {
+    "r17_live": {
+     "episodes": 3,
+     "correct": 3
+    },
+    "r16_live": {
+     "episodes": 4,
+     "correct": 4
+    },
+    "search_mode": {
+     "episodes": 3,
+     "correct": 3
+    }
+   }
+  },
+  "v3": {
+   "sha256": "eb4014c35990c7de9baa934e2719589e2b0714b7ad2837238e7318901be6332c",
+   "episodes": 10,
+   "correct": 10,
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "errors": 0,
+   "by_style": {
+    "r17_live": {
+     "episodes": 3,
+     "correct": 3
+    },
+    "r16_live": {
+     "episodes": 4,
+     "correct": 4
+    },
+    "search_mode": {
+     "episodes": 3,
+     "correct": 3
+    }
+   }
+  }
+ },
+ "similarity": {
+  "x2": "/tmp/claude-1001/s/730787918976/scratchpad/x2p3/v3j.py",
+  "new_function_digests": 24,
+  "new_functions": [
+   "__init__",
+   "__init__",
+   "_charter_restatement",
+   "_count",
+   "_groups",
+   "_heads",
+   "_items",
+   "_joint",
+   "_kind_tokens",
+   "_ladder",
+   "_musts",
+   "_ownership",
+   "_settle_witness",
+   "_stock_worded",
+   "_unled",
+   "_witness",
+   "adopt",
+   "learn",
+   "must_cell",
+   "observe",
+   "open_domain",
+   "queries",
+   "unnamed",
+   "widen"
+  ],
+  "new_long_texts": [
+   "A value made of the Charter's own stock wording (\"on the shelf\", \"in stock\", \"available now\").",
+   "A.4: when every search for the item has ended and none showed a listing, the next shorter run of the item's own words becomes one more search. A run naming an excluded value is skipped.",
+   "Shared stock across lines on one physical offer (X2-1's joint check), and two items whose lines are interchangeable members of both.",
+   "The must with the bound field's own name taken off the edges of its value (\"blade length 20 cm\" read in the field \"blade length\" is \"20 cm\"; \"slim cut\" read in \"cut\" is \"slim\"), or None. Only words of that field name which the observed value does not hold come off, and some value must remain; a number, a unit and every other word stay. Code then decides the cell on the whole observed value as before.",
+   "The token runs of an item span, split at ``or``, without leading function words or trailing container words.",
+   "The tokens an item owns: its span without the words after a first inner function word of each alternative (\"a lamp in the tall brass style\" owns \"lamp\"). Those words describe the item rather than name it, so they stay visible to the musts and to the open-domain check.",
+   "Wider search literals (A.4), each a shorter run of the item's own request words: the run before its first inner function word, then that run without its leading words one at a time (\"a b c\" gives \"b c\", then \"c\"). Never a lone number, unit or filler word. Each comes with the content tokens of its own alternative, so the words it leaves out can be named.",
+   "``named_as`` that is not a request span, read without the leading words ``_heads`` drops anyway (\"a pair of ...\"): the rest when that rest is a verbatim span, else the original words and no span.",
+   "a count above one must be stated with the item, in its own sentence"
+  ],
+  "pairs": {
+   "X0": {
+    "structural_jaccard": 0.009497,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "X1": {
+    "structural_jaccard": 0.00879,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [
+     [
+      [
+       "agent_main",
+       9
+      ]
+     ]
+    ],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "fork:venus": {
+    "structural_jaccard": 0.006647,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   }
+  }
+ },
+ "fixes": {
+  "F1": {
+   "lines": "1412-1438, 1544-1546",
+   "unit": "PathBook.adopt/_settle_witness/_witness",
+   "what": "id witness after the other slots; a key held by another slot is never a witness"
+  },
+  "F2": {
+   "lines": "1317-1325, 1430, 4635-4638",
+   "unit": "ShapeRoutes.vacuous, FrontierLoop.learn",
+   "what": "a shape first learned on an empty collection is learned again on its first members"
+  },
+  "F3": {
+   "lines": "2552-2578, 2580-2586",
+   "unit": "BriefShaper._charter_restatement/_stock_worded",
+   "what": "stock entry inside the Charter stock sentence with stock wording folds onto the Charter"
+  },
+  "F4": {
+   "lines": "3351-3382, 3503-3518",
+   "unit": "Compare.unnamed, Frontier.must_cell",
+   "what": "bound field name at the edges of an OPEN value is set aside"
+  },
+  "F5": {
+   "lines": "2505-2510",
+   "unit": "BriefShaper._musts",
+   "what": "soft entry without a binding cue is narrative"
+  },
+  "F6": {
+   "lines": "2346-2347, 2373-2388",
+   "unit": "BriefShaper._items/_unled",
+   "what": "named_as read without the leading words _heads drops"
+  },
+  "F7": {
+   "lines": "2147-2165, 2389-2408, 2421-2446, 4673-4674, 4714-4746",
+   "unit": "Item.ladder/wider, _groups, _ladder, FrontierLoop.widen",
+   "what": "A.4 wider search, only when every left-out word is a must value"
+  },
+  "F8": {
+   "lines": "3546-3574",
+   "unit": "Frontier._joint",
+   "what": "safety: interchangeable lines of two items never certified"
+  },
+  "F9": {
+   "lines": "2269-2270, 2461-2487",
+   "unit": "NUMBER_WORDS, BriefShaper._count",
+   "what": "safety: pair states no count; count words in the item sentence"
+  },
+  "F10": {
+   "lines": "3714-3720",
+   "unit": "Frontier.open_domain",
+   "what": "a bound field in its other spelling is the bound field"
+  },
+  "F11": {
+   "lines": "2367, 2409-2420, 2741-2744",
+   "unit": "BriefShaper._items/_kind_tokens/_ownership",
+   "what": "safety: an item owns the words that name it, not those after a first inner function word"
+  }
+ },
+ "guard_precision": {
+  "definition": "at each stopped episode last decision, every opened listing no cell FAILs; would its one-unit order score 1 or 0",
+  "v2_run6_recorded": {
+   "OPEN must": [
+    7,
+    3
+   ],
+   "OPEN membership+must": [
+    0,
+    4
+   ],
+   "brief debt": [
+    3,
+    4
+   ],
+   "unsupported debt": [
+    2,
+    1
+   ],
+   "certified lines, basket not certifiable": [
+    2,
+    1
+   ],
+   "total": [
+    14,
+    13
+   ],
+   "stops_without_candidate": 14
+  },
+  "v3_run6_hybrid_purpose_keyed": {
+   "OPEN must": [
+    3,
+    4
+   ],
+   "OPEN membership+must": [
+    2,
+    4
+   ],
+   "brief debt": [
+    3,
+    5
+   ],
+   "certified lines, basket not certifiable": [
+    6,
+    6
+   ],
+   "total": [
+    14,
+    19
+   ]
+  }
+ },
+ "proposed_test_transforms": [
+  {
+   "file": "tests/test_x2_model_contract.py",
+   "line": 39,
+   "reason": "identity advance v2 to v3",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v2\"",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v3\""
+  },
+  {
+   "file": "tests/test_x2_package2.py",
+   "lines": "223-225",
+   "reason": "F1 reads rows in 7 more run-4 episodes",
+   "new_set": [
+    "t-0040fbe66b",
+    "t-108fbf1075",
+    "t-19e695ad40",
+    "t-20fcb00ff0",
+    "t-275498f5da",
+    "t-2f74bb051d",
+    "t-3254025544",
+    "t-32cbbe307e",
+    "t-3553587b35",
+    "t-38edeb49f9",
+    "t-43bc201724",
+    "t-4c419a2ae3",
+    "t-52bddabbe7",
+    "t-58da11237f",
+    "t-6d9462687c",
+    "t-9bcd8e8a37",
+    "t-a38af7fbd2",
+    "t-a9bf915ffc",
+    "t-b834e3e526",
+    "t-dea5de2a48",
+    "t-e0ee1dc390",
+    "t-e622afe641",
+    "t-fc0b16b797"
+   ]
+  }
+ ],
+ "tests": {
+  "new_file": {
+   "path": "tests/test_x2_package3.py",
+   "tests": 47,
+   "passed_final_bytes": 47,
+   "failed_against_v2_bytes": 31
+  },
+  "x2_dependent_files_final_bytes": {
+   "test_x2_package3": "47 passed",
+   "test_x2_package1": "45 passed",
+   "test_x2_adversarial": "29 passed",
+   "test_x2_world_variants": "60 passed",
+   "test_six_candidate_r19_mixed_worlds": "34 passed",
+   "test_six_candidate_r19_real_output_gate": "317 passed",
+   "test_six_candidate_r19_adversarial_actor": "132 passed",
+   "test_six_candidate_r15_mixed_acceptance": "146 passed",
+   "test_six_candidate_r16_single_fresh_witnesses": "258 passed",
+   "test_mixed_specialization_policy": "69 passed",
+   "test_wesley_inventory": "55 passed",
+   "test_x2_model_contract": "20 passed, 1 failed (transform 1)",
+   "test_x2_package2": "61 passed, 1 failed (transform 2)",
+   "with_transforms_applied_to_temporary_copies": "83 passed"
+  },
+  "whole_tree": {
+   "files": 186,
+   "passed": 29177,
+   "failed": 5,
+   "errors": {
+    "tests/test_independent_build.py": 19,
+    "tests/test_review_candidate_build.py": 8,
+    "tests/test_six_candidate_build.py": 11,
+    "tests/test_wesley_delivery.py": 4
+   },
+   "failing_nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity",
+    "tests/test_x2_package2.py::test_run4_recorded_shape_answers_now_read_rows",
+    "tests/test_review_candidate_build.py::test_delivered_review_filename_runs_actual_entrypoint_offline[single_precision|multi_optimizer|mixed_adaptive]"
+   ],
+   "artefact_causes": [
+    "unsafe generated output destination (miners/ symlink)",
+    "preserved control witness was modified (stale scratch build artefacts)"
+   ]
+  }
+ },
+ "hygiene": {
+  "task_identifier_pattern": "none",
+  "goal_sentence": "none",
+  "five_word_goal_runs": "none"
+ }
+}

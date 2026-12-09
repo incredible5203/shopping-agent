@@ -32,7 +32,7 @@ at any x2.shape, x2.judge or x2.reply site shows that it was accepted.
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v2'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v3'
 
 import heapq
 import json
@@ -1314,7 +1314,7 @@ class ShapeRoutes:
     TOP = ('lines', 'total', 'next', 'more', 'declared_total', 'page', 'pages', 'reply')
     SLOTS = LISTING + ('lines',) + LINE + TOP[1:]
 
-    __slots__ = ('key', 'tool', 'rows', 'fields', 'origin')
+    __slots__ = ('key', 'tool', 'rows', 'fields', 'origin', 'vacuous')
 
     def __init__(self, key, tool):
         self.key = key
@@ -1322,6 +1322,7 @@ class ShapeRoutes:
         self.rows = None
         self.fields = {}
         self.origin = {}
+        self.vacuous = False   # learned on an empty collection: its listing routes are unproven
 
     def records(self, observation):
         if self.rows is not None:
@@ -1408,6 +1409,7 @@ class PathBook:
             witness = self._witness_rows(observation)
             if witness is not None:
                 entry.rows, entry.origin['rows'] = witness, 'witness'
+        late = []
         for slot in ShapeRoutes.SLOTS:
             placed = None
             raw = fields.get(slot)
@@ -1417,14 +1419,22 @@ class PathBook:
                     break
             if placed is not None:
                 entry.fields[slot], entry.origin[slot] = placed, origin
-                continue
-            witness = self._witness(entry, slot, observation, context)
-            if witness is not None:
-                entry.fields[slot], entry.origin[slot] = witness, 'witness'
+            elif slot == 'id':
+                late.append(slot)   # its witness waits until the other slots hold their keys
+            else:
+                self._settle_witness(entry, slot, observation, context)
+        for slot in late:
+            self._settle_witness(entry, slot, observation, context)
         if entry.fields.get('unit') is not None and entry.fields.get('unit') == entry.fields.get('price'):
             entry.fields.pop('unit')
+        entry.vacuous = entry.rows is not None and not entry.records(observation)
         self.entries[entry.key] = entry
         return entry
+
+    def _settle_witness(self, entry, slot, observation, context):
+        witness = self._witness(entry, slot, observation, context)
+        if witness is not None:
+            entry.fields[slot], entry.origin[slot] = witness, 'witness'
 
     def _readings(self, entry, slot, raw, observation, shown):
         """Readings of one proposed route, most literal first, without the shown envelope. A slot read inside
@@ -1531,6 +1541,9 @@ class PathBook:
         shared = set(scope[0])
         for document in scope[1:]:
             shared &= set(document)
+        held = {route.keys[0] for other, route in entry.fields.items()
+                if other != slot and len(route.keys) == 1 and other in ShapeRoutes.LISTING + ShapeRoutes.LINE}
+        shared -= held   # one key reads one slot: a key verified for another slot is not this slot's witness
         fitting = []
         for key in sorted(shared, key=str):
             values = [document[key] for document in scope]
@@ -2132,9 +2145,9 @@ class Interpreter:
 
 
 class Item:
-    __slots__ = ('ref', 'named_as', 'span', 'heads', 'count', 'count_words', 'optional')
+    __slots__ = ('ref', 'named_as', 'span', 'heads', 'count', 'count_words', 'optional', 'ladder', 'wider')
 
-    def __init__(self, ref, named_as, span, heads, count, count_words, optional):
+    def __init__(self, ref, named_as, span, heads, count, count_words, optional, ladder=()):
         self.ref = ref
         self.named_as = named_as
         self.span = span
@@ -2142,10 +2155,12 @@ class Item:
         self.count = count
         self.count_words = count_words
         self.optional = optional
+        self.ladder = list(ladder)   # (shorter run of the item's own words, its alternative's content tokens)
+        self.wider = []              # the runs already searched; they widen discovery, never membership
 
     @property
     def queries(self):
-        return [query for query, _ in self.heads]
+        return [query for query, _ in self.heads] + self.wider
 
 
 class Must:
@@ -2252,7 +2267,7 @@ class BriefShaper:
     STRICT_UP = (('more', 'than'), ('over',), ('above',), ('bigger', 'than'), ('larger', 'than'), ('higher', 'than'))
     STRICT_DOWN = (('less', 'than'), ('under',), ('below',), ('fewer', 'than'), ('smaller', 'than'), ('cheaper', 'than'))
     NUMBER_WORDS = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9,
-                    'ten': 10, 'pair': 2, 'couple': 2, 'dozen': 12}
+                    'ten': 10, 'couple': 2, 'dozen': 12}   # "a pair" is one unit of a paired good as often as two
 
     def __init__(self, source, charter):
         self.source = source
@@ -2328,13 +2343,15 @@ class BriefShaper:
             path = 'items/' + ref
             named = self._text(row.get('named_as'))
             span = self.source.find(named) if named else None
+            if span is None and named:
+                named, span = self._unled(named)
             heads = self._heads(span) if span else []
             if not heads:
                 cites.append(Citation(path + '/named_as', named, None, 'named_as must be the words of the request '
                                       'that name the item, copied exactly'))
                 brief.debts.append(Debt(path, 'unusable item', named, blocks='world'))
                 continue
-            count, count_words, problem = self._count(row)
+            count, count_words, problem = self._count(row, span)
             if problem:
                 cites.append(Citation(path + '/count', row.get('count'), count_words, problem))
                 brief.debts.append(Debt(path + '/count', problem, count_words))
@@ -2346,31 +2363,92 @@ class BriefShaper:
             if optional:
                 brief.unsupported.append('optional')
                 brief.debts.append(Debt(path + '/optional', 'optional items are unsupported in this package'))
-            brief.items.append(Item(ref, named, span, heads, count, count_words, optional))
-            self.source.claim(range(*span), path)
+            brief.items.append(Item(ref, named, span, heads, count, count_words, optional, self._ladder(span)))
+            self.source.claim(self._kind_tokens(span), path)
             if count_words:
                 found = self.source.find(count_words)
                 if found:
                     self.source.claim(range(*found), path)
 
-    def _heads(self, span):
-        """The item's own source literals: ``or`` alternatives without leading function words or trailing
-        container words (the X2-1 query rule, C10)."""
-        tokens = self.source.tokens[span[0]:span[1]]
+    def _unled(self, named):
+        """``named_as`` that is not a request span, read without the leading words ``_heads`` drops anyway ("a
+        pair of ..."): the rest when that rest is a verbatim span, else the original words and no span."""
+        typed = Fold.typeset(named)
+        spans = Fold.scan(typed)
+        cut = 0
+        while cut < len(spans) and Fold.plain(typed[spans[cut][0]:spans[cut][1]]).strip("'") in \
+                (self.LEADING | SourceText.FUNCTION):
+            cut += 1
+        if 0 < cut < len(spans):
+            rest = named[spans[cut][0]:].strip()
+            found = self.source.find(rest)
+            if found is not None:
+                return rest, found
+        return named, None
+
+    def _groups(self, span):
+        """The token runs of an item span, split at ``or``, without leading function words or trailing container
+        words."""
         groups, current = [], []
-        for token in tokens:
+        for token in self.source.tokens[span[0]:span[1]]:
             if token.norm == 'or':
                 groups.append(current)
                 current = []
             else:
                 current.append(token)
         groups.append(current)
-        heads = []
+        out = []
         for group in groups:
             while group and (group[0].norm.strip("'") in self.LEADING or group[0].kind == 'function'):
                 group = group[1:]
             while group and (Fold.singular(group[-1].norm) in self.TRAILING or group[-1].kind == 'function'):
                 group = group[:-1]
+            out.append(group)
+        return out
+
+    def _kind_tokens(self, span):
+        """The tokens an item owns: its span without the words after a first inner function word of each
+        alternative ("a lamp in the tall brass style" owns "lamp"). Those words describe the item
+        rather than name it, so they stay visible to the musts and to the open-domain check."""
+        released = set()
+        for group in self._groups(span):
+            for index in range(1, len(group)):
+                if group[index].kind == 'function' and group[index].norm != 'and':
+                    released.update(token.index for token in group[index:])
+                    break
+        return [index for index in range(*span) if index not in released]
+
+    def _ladder(self, span):
+        """Wider search literals (A.4), each a shorter run of the item's own request words: the run before
+        its first inner function word, then that run without its leading words one at a time ("a b c" gives
+        "b c", then "c"). Never a lone number, unit or filler word. Each comes with the content tokens of its own
+        alternative, so the words it leaves out can be named."""
+        out = []
+        for group in self._groups(span):
+            base = group
+            for index in range(1, len(group)):
+                if group[index].kind == 'function':
+                    base = group[:index]
+                    break
+            runs = [base] if base is not group else []
+            runs += [base[index:] for index in range(1, len(base))]
+            for run in runs:
+                while run and run[-1].kind == 'function':
+                    run = run[:-1]
+                content = [token for token in run if token.kind == 'content' and
+                           token.norm.strip("'") not in self.LEADING and Fold.singular(token.norm) not in self.TRAILING]
+                if not run or run[0].kind == 'function' or not content:
+                    continue
+                text = self.source.snippet(run[0].index, run[-1].index + 1)
+                if text.casefold() not in [literal.casefold() for literal, _ in out]:
+                    out.append((text, [token for token in group if token.kind == 'content']))
+        return out
+
+    def _heads(self, span):
+        """The item's own source literals: ``or`` alternatives without leading function words or trailing
+        container words (the X2-1 query rule, C10)."""
+        heads = []
+        for group in self._groups(span):
             if not group or all(token.kind in ('number', 'unit') for token in group):
                 continue
             text = self.source.snippet(group[0].index, group[-1].index + 1)
@@ -2380,7 +2458,7 @@ class BriefShaper:
             heads.append((text, pieces))
         return heads
 
-    def _count(self, row):
+    def _count(self, row, item_span=None):
         raw = row.get('count')
         if isinstance(raw, dict):
             raw = raw.get('value')
@@ -2398,6 +2476,9 @@ class BriefShaper:
         span = self.source.find(words) if words else None
         if span is None:
             return raw, words, 'a count above one must be stated in the request; quote the words that state it'
+        if item_span is not None and self.source.tokens[span[0]].sentence not in \
+                {self.source.tokens[k].sentence for k in range(*item_span)}:
+            return raw, words, 'a count above one must be stated with the item, in its own sentence'
         stated = [token for token in self.source.tokens[span[0]:span[1]]
                   if token.text == str(raw) or self.NUMBER_WORDS.get(token.norm) == raw]
         if not stated:
@@ -2420,6 +2501,12 @@ class BriefShaper:
             if brief.item(item) is None:
                 cites.append(Citation(path + '/item', item, words, 'item must be the ref of a listed item'))
                 brief.debts.append(Debt(path, 'must names no item', words))
+                continue
+            if row.get('firm') is False and span is not None and \
+                    not any(source.tokens[k].binding or source.tokens[k].kind == 'negation' for k in range(*span)):
+                # a soft entry whose own words carry no binding cue is narrative (R3 rule 4): it owns nothing,
+                # so its words stay visible to the open-domain check and their clause to the source-debt check
+                brief.unclear.append(words)
                 continue
             test = self._test(row.get('test'))
             value = row.get('value')
@@ -2475,6 +2562,12 @@ class BriefShaper:
             value is True or value == 1 and 'stock' in label
         if 'charter:stock' in owners and stocky:
             return True
+        if value is True or self._stock_worded(value):
+            # the words lie wholly inside a sentence the Charter read as the stock clause, and the value is
+            # stock wording: the Charter's own stock rule already decides it (its cue tokens may lie outside)
+            sentences = {number for kind, _, number in self.charter.facts if kind == 'stock'}
+            if sentences and {self.source.tokens[k].sentence for k in range(*span)} <= sentences:
+                return True
         if owners & {'charter:step_limit', 'charter:message_limit', 'charter:decline_rule'}:
             return True
         if 'charter:budget' in owners and self.charter.budget is not None:
@@ -2482,6 +2575,14 @@ class BriefShaper:
             if quantity and quantity[0] == self.charter.budget.amount:
                 return True
         return False
+
+    @staticmethod
+    def _stock_worded(value):
+        """A value made of the Charter's own stock wording ("on the shelf", "in stock", "available now")."""
+        if not isinstance(value, str):
+            return False
+        pieces = Fold.parts(value)
+        return bool(pieces) and any(Fold.find_run(pieces, list(run)) >= 0 for run in Charter.STOCK)
 
     def _spelled(self, raw, span):
         """A value as text. A JSON number carries no spelling of its own, so it takes the spelling of the first
@@ -2638,8 +2739,9 @@ class BriefShaper:
         source = self.source
         owned_pieces = set()
         for item in brief.items:
-            for _, pieces in item.heads:
-                owned_pieces.update(pieces)
+            label = 'items/' + item.ref
+            owned_pieces.update(piece for index in range(*item.span) if label in source.owners[index]
+                                for piece in source.tokens[index].pieces)
         for must in brief.musts:
             label = 'must:' + must.ref
             source.claim(must.value_tokens, label)
@@ -3245,6 +3347,39 @@ class Compare:
             return Grade.FAIL if all(relation == 'differ' for relation in relations) else Grade.OPEN
         return Grade.OPEN
 
+    @staticmethod
+    def unnamed(must, field, observed):
+        """The must with the bound field's own name taken off the edges of its value ("blade length 20 cm" read in
+        the field "blade length" is "20 cm"; "slim cut" read in "cut" is "slim"), or None. Only words of that
+        field name which the observed value does not hold come off, and some value must remain; a number, a
+        unit and every other word stay. Code then decides the cell on the whole observed value as before."""
+        if must.test not in ('same', 'not', 'among', 'includes') or not field:
+            return None
+        name = set(Fold.parts(str(field).replace('_', ' ')))
+        seen = set()
+        for member in (observed if isinstance(observed, list) else [observed]):
+            seen.update(Fold.parts(member) if isinstance(member, str) else [])
+        name -= seen
+        if not name:
+            return None
+        kept, changed = [], False
+        for member in must.members():
+            pieces = Fold.parts(member) if isinstance(member, str) else []
+            low, high = 0, len(pieces)
+            while low < high and pieces[low] in name:
+                low += 1
+            while high > low and pieces[high - 1] in name:
+                high -= 1
+            if pieces and low < high and (low, high) != (0, len(pieces)):
+                kept.append(' '.join(pieces[low:high]))
+                changed = True
+            else:
+                kept.append(member)
+        if not changed:
+            return None
+        return Must(must.ref, must.item, must.about, must.test, kept if isinstance(must.value, list) else kept[0],
+                    must.unit, must.words, must.span, must.firm, must.value_tokens)
+
     @classmethod
     def decide(cls, must, observed):
         if observed is NOTHING or observed is None or observed == '':
@@ -3374,7 +3509,12 @@ class Frontier:
             return Cell(Grade.OPEN, 'unbound')
         if isinstance(value, str) and value == 'conflict':
             return Cell(Grade.OPEN, 'code', note='field spellings disagree')
-        return Cell(Compare.decide(must, value), 'code', note='whole value')
+        grade = Compare.decide(must, value)
+        if grade == Grade.OPEN:
+            bare = Compare.unnamed(must, self.loop.bound_field(offer, must), value)
+            if bare is not None:
+                return Cell(Compare.decide(bare, value), 'code', note='whole value, field name aside')
+        return Cell(grade, 'code', note='whole value')
 
     def cells(self, offer, item):
         out = [('member', self.membership(offer, item)), ('stock', self.stock_cell(offer, item)),
@@ -3404,14 +3544,22 @@ class Frontier:
         return domains
 
     def _joint(self, lines, meter):
-        """Shared stock across lines on one physical offer (X2-1's joint check)."""
+        """Shared stock across lines on one physical offer (X2-1's joint check), and two items whose lines are
+        interchangeable members of both."""
         totals = {}
         for entry in lines:
             totals[entry.offer.key] = totals.get(entry.offer.key, 0) + entry.item.count
         grade = Grade.PASS
-        for entry in lines:
+        for index, entry in enumerate(lines):
             if not meter.charge('probe'):
                 return Grade.OPEN
+            for other in lines[:index]:
+                if other.item.ref in entry.offer.items and entry.item.ref in other.offer.items and \
+                        self.membership(entry.offer, other.item).grade != Grade.FAIL and \
+                        self.membership(other.offer, entry.item).grade != Grade.FAIL:
+                    # each line's listing was also found for the other item and is not proven to be something
+                    # else: the Brief may name one thing twice, so this basket is never certified
+                    grade = Grade.meet((grade, Grade.OPEN))
             need = totals[entry.offer.key]
             stock = entry.offer.stock
             if need <= entry.item.count:
@@ -3564,9 +3712,11 @@ class Frontier:
             return False
         names, varying, every = {}, set(), set()
         bound = {held[-1] for (_, _), held in self.ledger.bindings.items()}
+        spelled = {tuple(Fold.parts(str(key).replace('_', ' '))) for key in bound}   # one field, any spelling
         for offer in live:
             for key, value in offer.fields.items():
-                if key in bound or key in self.loop.identity_keys:
+                if key in bound or key in self.loop.identity_keys or \
+                        tuple(Fold.parts(str(key).replace('_', ' '))) in spelled:
                     continue
                 names.setdefault(key, set()).add(' '.join(Fold.words(value)))
                 every.update(Fold.parts(value))
@@ -4483,8 +4633,9 @@ class FrontierLoop:
     # -- observations ------------------------------------------------------------------
     def learn(self, face, observation, context):
         entry = self.pathbook.known(face.name, observation)
-        if entry is not None:
+        if entry is not None and not (entry.vacuous and entry.records(observation)):
             return entry
+        # a shape first seen with an empty collection is learned again on its first members (one SHAPE call)
         group = {'basket_add': 'cart', 'basket_remove': 'cart', 'basket_view': 'cart', 'buy': 'cart'}
         siblings = [other.name for other in self.toolbox.faces
                     if group.get(other.role) == group.get(face.role) and group.get(face.role) and other is not face]
@@ -4519,6 +4670,8 @@ class FrontierLoop:
             if grew or pages[1:] != (chain.ended, chain.anomaly, bool(chain.next_args)):
                 ledger.bump()
             self.telemetry.emit('rows', count=len(ids), ended=chain.ended, proof=chain.proof, anomaly=chain.anomaly)
+            if self.widen(item):
+                ledger.bump()
             return
         if gap.kind in ('open', 'refresh'):
             offer = ledger.offers[gap.offers[0]]
@@ -4557,6 +4710,38 @@ class FrontierLoop:
             self.hear(gap, question, reply if isinstance(reply, str) else None)
             ledger.bump()
             return
+
+    def widen(self, item):
+        """A.4: when every search for the item has ended and none showed a listing, the next shorter run of the
+        item's own words becomes one more search. A run naming an excluded value is skipped."""
+        if self.ledger.candidates(item.ref):
+            return False
+        for query in item.queries:
+            chain = self.ledger.chains.get((item.ref, query.casefold()))
+            if chain is None or not chain.started or chain.next_args:
+                return False
+        musts = self.brief.musts_for(item.ref)
+        excluded = [Fold.parts(member) for must in musts if must.test == 'not' for member in must.members()]
+        held = set()
+        for must in musts:
+            for member in must.members():
+                held.update(Fold.parts(member))
+        taken = {query.casefold() for query in item.queries}
+        while item.ladder:
+            literal, whole = item.ladder.pop(0)
+            kept = set(Fold.parts(literal))
+            dropped = [token for token in whole if not set(token.pieces) <= kept and
+                       token.norm.strip("'") not in BriefShaper.LEADING and
+                       Fold.singular(token.norm) not in BriefShaper.TRAILING]
+            # a word the shorter search leaves out must still be checked by a must of the item, so a listing it
+            # finds is never certified on fewer of the item's own words
+            if literal.casefold() in taken or Fold.parts(literal) in excluded or \
+                    any(not set(token.pieces) <= held for token in dropped):
+                continue
+            item.wider.append(literal)
+            self.telemetry.emit('wider', rung=len(item.wider))
+            return True
+        return False
 
     # -- interpretation: JUDGE ---------------------------------------------------------------
     def awaits_judge(self, entry):
