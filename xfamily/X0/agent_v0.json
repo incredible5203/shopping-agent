@@ -1,0 +1,48 @@
+{
+ "version": 0,
+ "line": "X0 (mixed_adaptive orchestrator: dialogue and evidence)",
+ "build": "v33",
+ "identity": "mixed_adaptive.orchestrator.v33",
+ "completed": "2026-12-09",
+ "build_commit": "50aeef122",
+ "source": {
+  "path_at_commit": "implementations/mixed_adaptive/agent.py",
+  "same_bytes_as_artifact": true
+ },
+ "artifact": {
+  "path_at_commit": "miners/03_mixed_adaptive/agent.py",
+  "bytes": 808894,
+  "sha256": "92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07"
+ },
+ "gates": {
+  "note": "Built before the X-family release gate existed: the submitted bytes carry a module header, 182 docstrings, 407 comments and identity constants (AGENTS.md, 'Submitted source explains nothing'). release/x0/agent.py (841b1c48) is a later release build of v33 that was never submitted; it is not a version.",
+  "records": [
+   "notes/six-candidate-r19-remediation.md (package 9)",
+   "tests/test_six_candidate_r19_x0_package9.py"
+  ]
+ },
+ "paid_evaluations": [
+  {
+   "run": "notes/submissions/r19-paid-eval-2026-12-08/run7-x0v32-30/",
+   "note": "measured v32; v33 has the same program (package 9 checks the AST equality against xfamily/X0/agent_v0.py)"
+  },
+  {
+   "run": "notes/qualifying-replica/paid/run2-x0v33/",
+   "note": "replica calibration run: 0/30, matching the real qualifying score 0.0"
+  }
+ ],
+ "submissions": [
+  {
+   "ledger": "notes/submissions/x0-v33-hot3-2026-12-09/ledger.json",
+   "wallet": "ridge",
+   "hotkey": "hot3",
+   "agent_name": "find_goods",
+   "version_uuid": "06b19439-9274-763b-8000-f3946ec62b13",
+   "outcome": "ACCEPTED",
+   "qualifying_score": 0.0,
+   "code_available_at": "2026-12-14T12:03:37Z"
+  }
+ ],
+ "status": "submitted and accepted; qualifying 0.0; superseded",
+ "version_file": "xfamily/X0/agent_v0.py"
+}

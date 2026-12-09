@@ -1,0 +1,40 @@
+# X0: the dialogue and evidence orchestrator
+
+X0 is the X family's first agent (`mixed_adaptive`). It reads the shopper's request, searches and opens listings,
+asks the shopper about observed properties, judges evidence and finishes with an order or a decline. It has no
+parent.
+
+**Working source and build.** These stay where the gates and tests read them (AGENTS.md, "Version directories for
+forks and X agents"):
+- working source: `implementations/mixed_adaptive/agent.py`;
+- build artifact: `miners/03_mixed_adaptive/agent.py`, written by `prepare_miners.py` or, while S and M are frozen,
+  `notes/six-candidate-r19-remediation/build_x0_only.py`;
+- release step: `release_x.py X0` writes `release/x0/agent.py` and `release/x0/release.json`. `release/x0/` stays as
+  the release step's working output. When a version completes, its release artifact is copied here as the next
+  `agent_vN.py`, and `release.json` feeds `agent_vN.json`.
+- identity: registry-owned (`miners/registry.json`, `notes/six-candidate-r19-remediation/identities.json`); the
+  release artifact carries none.
+
+**Former paths.** None: this directory was created on December 9, 2026. Submissions stage `xfamily/X0/agent_vN.py`
+by hash, never `release/x0/agent.py` or the `miners/` file.
+
+## Versions
+
+| Version | Completed | Build commit | Identity | Bytes | SHA-256 | Gates | Paid evaluations | Submissions | Status |
+|---|---|---|---|---:|---|---|---|---|---|
+| v0 | 2026-12-09 | `50aeef122` | `mixed_adaptive.orchestrator.v33` | 808,894 | `92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07` | built before the release gate; carries a module header, 182 docstrings, 407 comments and identity constants, as submitted | R19 run7-x0v32-30 (same program); replica run2-x0v33: 0/30 | ridge/hot3, `find_goods`, `06b19439-9274-763b-8000-f3946ec62b13`, ACCEPTED, qualifying 0.0 ([ledger](../../notes/submissions/x0-v33-hot3-2026-12-09/)) | submitted and accepted; superseded |
+
+**Next.** v34 (R20 package 1, integrated at `a75019da7`) becomes v1 when its review, pre-check and release gate are
+done and its release artifact is frozen as the candidate for its sealed evaluation. It is the fallback candidate of
+the [X0 rebuild plan](../../notes/r20-x0-rebuild-plan.md); the plan-and-execute rebuild (v35) follows.
+
+## History (builds without a version file)
+
+- **Not a version:** `release/x0/agent.py` at `d92fb60b9` (`841b1c48…`), a release build of v33 that was never
+  submitted; it also fails the prompt identity rule.
+- **v19 `mind`:** submitted on ridge/hot3 on December 6, 2026 (`06b15a90-6e9f-76a1-8000-a4a644aeddb0`, 562,631
+  bytes; [ledger](../../notes/submissions/primary-v19-4520891/)).
+- **R19 internal builds v24-v32:** recorded in the
+  [R19 remediation record](../../notes/six-candidate-r19-remediation.md) and its `x0/` package records; v25, v26,
+  v27 and v32 were paid-evaluated (`notes/submissions/r19-paid-eval-2026-12-08/`).
+- Earlier identities (v11-v23) are in the R10-R18 remediation records listed in AGENTS.md.
