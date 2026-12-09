@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "line": "fork_1 (fork of VENUS v10)",
+ "build": "R5",
+ "completed": "2026-12-09",
+ "build_commit": "724365c037819dc52fa07b7ca16cb474742399c4",
+ "source": {
+  "path_at_commit": "forks/venus/agent.py",
+  "same_bytes_as_artifact": true
+ },
+ "artifact": {
+  "path_at_commit": "forks/venus/dist/agent.py",
+  "bytes": 130170,
+  "sha256": "f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932"
+ },
+ "gates": {
+  "record": {
+   "commit": "724365c037819dc52fa07b7ca16cb474742399c4",
+   "path": "forks/venus/check-r5.json"
+  },
+  "ok": true,
+  "size_ok": true,
+  "agent_main": true,
+  "security_faults": [],
+  "task_identity_findings": [],
+  "team_identity_findings": [],
+  "identity_collisions_accepted": [
+   "string 'free' matches 'free' (line 624)"
+  ],
+  "explanatory_text": [],
+  "vs_source_venus_v10": {
+   "structural_jaccard": 0.006016,
+   "prompt_jaccard": 0.00634,
+   "identical_functions": 0
+  },
+  "public_agents_compared": 341,
+  "max_public_structural_jaccard": 0.00964,
+  "team_unpublished": {
+   "files": 18,
+   "max_structural_jaccard": 0.008623,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  }
+ },
+ "offline_evidence": {
+  "smoke": {
+   "commit": "724365c037819dc52fa07b7ca16cb474742399c4",
+   "path": "forks/venus/eval/smoke-r5/"
+  }
+ },
+ "paid_evaluations": [
+  {
+   "run": "forks/fork_1/eval/run19-r5-default/summary.json",
+   "note": "28/30, 1 wrong order; root causes fixed in version 2"
+  }
+ ],
+ "submissions": [],
+ "status": "not submitted; superseded by version 2",
+ "version_file": "forks/fork_1/agent_v1.py"
+}

@@ -7,7 +7,7 @@ keeps one line per item; with F8 it drops the extra line through the remover
 (``cart_step`` with an UNCART entry). The control has no remover path and
 leaves both lines, so its checkout buys both.
 
-Usage: python3 -I forks/venus/scripted_trim.py AGENT_PATH [AGENT_PATH ...]
+Usage: python3 -I forks/fork_1/scripted_trim.py AGENT_PATH [AGENT_PATH ...]
 """
 from __future__ import annotations
 

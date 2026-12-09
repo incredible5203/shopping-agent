@@ -18,7 +18,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
-FORK = ROOT / 'forks' / 'venus'
+FORK = ROOT / 'forks' / 'fork_1'
 spec = importlib.util.spec_from_file_location('build_fork', FORK / 'build_fork.py')
 bf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bf)

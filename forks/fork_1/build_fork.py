@@ -1,11 +1,10 @@
-"""Build and check the VENUS fork artifact.
+"""Build and check the fork_1 artifact (the fork of VENUS v10; formerly forks/venus/).
 
-Reads the readable fork source ``forks/venus/agent.py`` and writes the
-submission artifact ``forks/venus/dist/agent.py``. The only build transform is
-indentation: four spaces per block level become one. Lines inside multi-line
-string literals are left alone, and the build asserts that the artifact's AST
-equals the source's AST, so behaviour is unchanged. This is a size measure,
-not strengthening.
+Reads the working source ``forks/fork_1/agent.py`` and writes the working
+artifact ``forks/fork_1/dist/agent.py`` with no transform. With --freeze, after
+every gate passes and the source is committed, it writes the line's next
+version file ``agent_vN.py`` and its record ``agent_vN.json`` (AGENTS.md,
+"Version directories for forks and X agents"). Version files are never edited.
 
 Checks (AGENTS.md, "Public-winner fork submissions"):
   * strict UTF-8, ``ast.parse``, an ``agent_main`` entry point;
@@ -16,7 +15,7 @@ Checks (AGENTS.md, "Public-winner fork submissions"):
     source, the source's own public ancestor, the six candidates and (with
     --all-public) every public agent archived under winners/.
 
-Usage: python3 -I forks/venus/build_fork.py [--all-public] [--json PATH]
+Usage: python3 -I forks/fork_1/build_fork.py [--all-public] [--json PATH] [--freeze --label BUILD]
 """
 from __future__ import annotations
 
@@ -29,7 +28,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-FORK = ROOT / "forks" / "venus"
+FORK = ROOT / "forks" / "fork_1"
 SOURCE = FORK / "agent.py"
 CONTROL = FORK / "control" / "agent.py"
 DIST = FORK / "dist" / "agent.py"
@@ -202,6 +201,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all-public", action="store_true", help="Also compare against every archived public agent.")
     parser.add_argument("--json", type=Path, help="Write the report here.")
+    parser.add_argument("--freeze", action="store_true", help="After every gate passes, write the next version file and its record.")
+    parser.add_argument("--label", help="Build name for the version record, for example R5.2.")
     args = parser.parse_args()
 
     raw = SOURCE.read_bytes()
@@ -219,7 +220,7 @@ def main() -> None:
         "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
         "explanatory_text": explanatory_text(payload.decode()), "team_identity": team_identity(tree)[0], "identity_collisions_accepted": team_identity(tree)[1],
     }
-    rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
+    rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "fork_1"},
             {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
             {"artifact": str(ANCESTOR.relative_to(ROOT)), "family": "public", "slot": "sarabande_v1"}]
     rows += [{"artifact": c["artifact"], "family": "team", "slot": c["family"] + "." + c["slot"]}
@@ -256,6 +257,45 @@ def main() -> None:
     if args.json:
         args.json.write_text(encoded + "\n")
     print(encoded)
+    if args.freeze:
+        freeze(report, args)
+
+
+def freeze(report: dict, args) -> None:
+    import datetime
+    import subprocess
+    if not report["ok"]:
+        raise SystemExit("freeze refused: a gate failed")
+    if not args.label:
+        raise SystemExit("freeze refused: give --label with the build name")
+    git = ["git", "-c", f"safe.directory={ROOT}", "-C", str(ROOT)]
+    if subprocess.run(git + ["status", "--porcelain", "--", str(SOURCE)], capture_output=True, text=True, check=True).stdout.strip():
+        raise SystemExit("freeze refused: commit the working source first")
+    commit = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    payload = DIST.read_bytes()
+    digest = hashlib.sha256(payload).hexdigest()
+    numbers = sorted(int(p.stem[len("agent_v"):]) for p in FORK.glob("agent_v*.py") if p.stem[len("agent_v"):].isdigit())
+    for n in numbers:
+        if hashlib.sha256((FORK / f"agent_v{n}.py").read_bytes()).hexdigest() == digest:
+            raise SystemExit(f"freeze refused: these bytes are already version {n}")
+    version = numbers[-1] + 1 if numbers else 0
+    target, record = FORK / f"agent_v{version}.py", FORK / f"agent_v{version}.json"
+    if target.exists() or record.exists():
+        raise SystemExit(f"freeze refused: version {version} exists")
+    target.write_bytes(payload)
+    summary = {k: report[k] for k in ("size_ok", "agent_main", "security_faults", "identity_findings", "team_identity",
+                                      "identity_collisions_accepted", "explanatory_text", "similarity_ok", "ok", "compared")}
+    record.write_text(json.dumps({
+        "version": version, "line": "fork_1 (fork of VENUS v10)", "build": args.label,
+        "completed": datetime.datetime.now(datetime.timezone.utc).date().isoformat(), "build_commit": commit,
+        "source": {"path": str(SOURCE.relative_to(ROOT)), "sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
+                   "same_bytes_as_artifact": SOURCE.read_bytes() == payload},
+        "artifact": {"bytes": len(payload), "sha256": digest}, "version_file": str(target.relative_to(ROOT)),
+        "gates": dict(summary, report=str(args.json) if args.json else None),
+        "paid_evaluations": [], "submissions": [], "status": "not submitted",
+        "notes": "This record is never edited. Later paid evaluations and submissions are listed in README.md and in their own records, which name this version file.",
+    }, indent=1) + "\n")
+    print(f"frozen as version {version}: {target.relative_to(ROOT)} ({len(payload)} bytes, {digest})")
 
 
 if __name__ == "__main__":

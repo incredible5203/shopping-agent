@@ -1,0 +1,107 @@
+{
+ "version": 0,
+ "line": "fork_1 (fork of VENUS v10)",
+ "build": "R4.6",
+ "completed": "2026-12-09",
+ "build_commit": "2688d8cd006064cf2a3a87ce66c2901cfb71c744",
+ "source": {
+  "path_at_commit": "forks/venus/agent.py",
+  "same_bytes_as_artifact": true
+ },
+ "artifact": {
+  "path_at_commit": "forks/venus/dist/agent.py",
+  "bytes": 85138,
+  "sha256": "0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f"
+ },
+ "gates": {
+  "record": {
+   "commit": "e1b9a43ff7cf9534379bc0f6c8d4055a3800f952",
+   "path": "forks/venus/check.json"
+  },
+  "ok": true,
+  "size_ok": true,
+  "agent_main": true,
+  "security_faults": [],
+  "task_identity_findings": [],
+  "team_identity_findings": "not checked at the time",
+  "identity_collisions_accepted": "not checked at the time",
+  "explanatory_text": "not checked at the time",
+  "vs_source_venus_v10": {
+   "structural_jaccard": 0.004156,
+   "prompt_jaccard": 0.008223,
+   "identical_functions": 0
+  },
+  "public_agents_compared": 341,
+  "max_public_structural_jaccard": 0.009343,
+  "team_unpublished": {
+   "files": 17,
+   "max_structural_jaccard": 0.006945,
+   "identical_functions": 0,
+   "shared_prompt_paragraphs": 0
+  }
+ },
+ "gates_today": {
+  "applied": "2026-12-09, current build_fork.py functions, for the record only",
+  "explanatory_text_findings": 39,
+  "team_identity_findings": [
+   "identifier 'param' matches 'param' (line 1223)",
+   "identifier 'param' matches 'param' (line 1224)",
+   "identifier 'param' matches 'param' (line 1225)",
+   "identifier 'param' matches 'param' (line 942)",
+   "identifier 'param' matches 'param' (line 943)",
+   "identifier 'param' matches 'param' (line 945)",
+   "identifier 'single' matches 'single' (line 831)",
+   "identifier 'single' matches 'single' (line 903)",
+   "identifier 'single' matches 'single' (line 918)",
+   "identifier 'single' matches 'single' (line 926)",
+   "string \"Tally's interviewer asked the shopper (e\" matches 'tally' (line 936)",
+   "string 'Not run (no step used): this tool says i' matches 'tally' (line 1280)",
+   "string 'Not run yet. Tally told the shopper: \"' matches 'tally' (line 1157)",
+   "string 'Tally asked the shopper first, as the re' matches 'tally' (line 859)",
+   "string 'You are Tally, a shopping assistant work' matches 'tally' (line 673)",
+   "string '[Tally] Next page (' matches 'tally' (line 1353)",
+   "string '[Tally] Paging check:' matches 'tally' (line 1363)",
+   "string '[Tally] That did not end the episode. Re' matches 'tally' (line 1336)",
+   "string '[Tally] step' matches 'tally' (line 1242)"
+  ],
+  "identity_collisions_accepted": []
+ },
+ "paid_evaluations": [
+  {
+   "run": "forks/fork_1/eval/run18-default/summary.json",
+   "note": "default 29/30, 0 wrong orders"
+  },
+  {
+   "run": "forks/fork_1/eval/run18-direct/summary.json",
+   "note": "direct 10/10"
+  },
+  {
+   "run": "forks/fork_1/eval/run18-nested/summary.json",
+   "note": "nested 10/10"
+  },
+  {
+   "run": "forks/fork_1/eval/run18-second_page/summary.json",
+   "note": "second page 5/5"
+  },
+  {
+   "run": "forks/fork_1/eval/run18-confuse/summary.json",
+   "note": "confused first reply 6/7, 1 wrong order"
+  }
+ ],
+ "submissions": [
+  {
+   "ledger": "notes/submissions/fork-venus-r4-emerald-hot1-2026-12-09/ledger.json",
+   "wallet": "emerald",
+   "hotkey": "hot1",
+   "agent_name": "cruz",
+   "version_uuid": "06b193ab-a24d-7710-8000-63ad31080bf3",
+   "submitted_at": "2026-12-09T11:25:46Z",
+   "outcome": "ACCEPTED",
+   "qualifying": "ELIGIBLE, 0.70 (21/30 in each of two runs)",
+   "code_available_at": "2026-12-14T11:25:46Z"
+  }
+ ],
+ "status": "submitted and accepted",
+ "notes": "Carries its design header and docstrings, as submitted; they become public on 2026-12-14.",
+ "version_file": "forks/fork_1/agent_v0.py"
+}

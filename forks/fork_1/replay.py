@@ -8,7 +8,7 @@ point, and later responses are only an approximation of what a model would
 have said.
 
 Usage:
-  python3 -I forks/venus/replay.py --calls RUN/calls.jsonl --agent PATH [--tasks t-...] [--trace-tool NAME]
+  python3 -I forks/fork_1/replay.py --calls RUN/calls.jsonl --agent PATH [--tasks t-...] [--trace-tool NAME]
 """
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ class ReplayProxy(r16.HarnessProxy):
 
 
 def run(agent: Path, task: str, rows: list[dict], trace_tool: str | None, watchdog: float = 120.0) -> dict:
-    name = f"venus_replay_{abs(hash((str(agent), task)))}"
+    name = f"fork_replay_{abs(hash((str(agent), task)))}"
     spec = importlib.util.spec_from_file_location(name, agent)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module

@@ -1,10 +1,45 @@
-# VENUS fork (public-winner fork track)
+# fork_1: fork of VENUS v10
 
-A strengthened fork of the public agent VENUS v10, built under
-[AGENTS.md, "Public-winner fork submissions"](../../AGENTS.md). Developed in a
-dedicated Wesley session on December 8, 2026. **Submitted as `kai` on
-`hot1` at about 16:03 UTC and rejected by ORO's anti-cheating policy**; see
-the [submission record](../../notes/submissions/fork-venus-hot1-2026-12-08/README.md).
+| | |
+|---|---|
+| Forked miner | VENUS v10, agent version `06b14521-bc31-7f42-8000-069331c82c0b` (miner hotkey `5EyEmEooFbqLokpWP1GTsYXZJN8vUVVKx7fDHSSXymZeN97A`) |
+| Source bytes | 999,730 bytes, SHA-256 `d987470bc3691a268a11897b1cf980e71d35b012490a1b2e051026c7bbf86cb4` |
+| Release observation | `released_at` 2026-12-08 01:20:00 UTC on the public agent-version API; downloaded about 14:57 UTC that day through `/v1/public/artifacts/download-url` |
+| Unmodified original | [`winners/agents/06b14521-bc31-7f42-8000-069331c82c0b/agent.py`](../../winners/agents/06b14521-bc31-7f42-8000-069331c82c0b/agent.py), kept byte-for-byte and never executed by the fork |
+| Working source | `forks/fork_1/agent.py`. `build_fork.py` writes the working artifact `dist/agent.py` (no transform) and runs the gates; with `--freeze --label BUILD`, after every gate passes and the source is committed, it writes the next `agent_vN.py` and `agent_vN.json`. `dist/` stays as working output only: submissions and paid evaluations stage a version file by hash. |
+| Former path | `forks/venus/` until 2026-12-09. Historical records (submission ledgers, earlier analyses, run plans and summaries under `eval/`) keep that path; read it as this directory. |
+
+Rules: [AGENTS.md, "Version directories for forks and X agents"](../../AGENTS.md#version-directories-for-forks-and-x-agents-user-december-9-2026)
+and ["Public-winner fork submissions"](../../AGENTS.md); mapping confirmed in the
+[version-directory briefing](../../notes/wesley-version-directories-briefing-2026-12-09.md).
+
+## Versions
+
+Each `agent_vN.py` holds the exact deliverable bytes of one completed version;
+`agent_vN.json` records its build commit, source, bytes, SHA-256, gates and the
+evaluations and submissions known when it was written. Version files and their
+records are never edited; later evaluations and submissions are added to this
+table and to their own ledgers, which name the version file.
+
+| Version | Completed | Build | Commit | Bytes | SHA-256 | Gates | Paid evaluations | Submissions | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| [v0](agent_v0.py) ([record](agent_v0.json)) | 2026-12-09 | R4.6 | `2688d8cd0` | 85,138 | `0b255e6361e36e428523f49221b06c26a97949bfef97b95583da5d099c02c14f` | `check.json` at `e1b9a43ff`: pass (rules of the time) | run18: default 29/30 (0 wrong orders), direct 10/10, nested 10/10, second page 5/5, confusion 6/7 | emerald/hot1, agent `cruz`, version `06b193ab-a24d-7710-8000-63ad31080bf3`, 2026-12-09 11:25:46 UTC, accepted; qualifying ELIGIBLE 0.70 ([ledger](../../notes/submissions/fork-venus-r4-emerald-hot1-2026-12-09/ledger.json)) | Submitted, accepted. Public from 2026-12-14. Carries its design header and docstrings, as submitted. |
+| [v1](agent_v1.py) ([record](agent_v1.json)) | 2026-12-09 | R5 | `724365c03` | 130,170 | `f8247ff8156675f6fa9bd9faa2b61be03c9e216f86dc0481acdccf26ba497932` | `check-r5.json` at `724365c03`: pass | run19: default 28/30, 1 wrong order | none | Not submitted; superseded by v2 |
+| [v2](agent_v2.py) ([record](agent_v2.json)) | 2026-12-09 | R5.1 | `aa9ca40bc` | 134,154 | `34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65` | `check-r5.json` at `aa9ca40bc`: pass | run20: default 30/30, 0 wrong orders ($0.326) | none | Not submitted; current candidate |
+
+## History: builds without a version file
+
+| Build | Commit | Outcome and record |
+|---|---|---|
+| R1, patched VENUS | `037fa1fee` (artifact `forks/venus/dist/agent.py` at that commit) | Submitted as `kai` on ridge/hot1 on 2026-12-08 about 16:03 UTC; rejected by ORO's anti-cheating policy, no version created ([record](../../notes/submissions/fork-venus-hot1-2026-12-08/README.md)) |
+| R2 | `af35fff33` to `8ed86e2e8` | Not submitted; runs 5-9 below |
+| R3 | `1d909f2b0` (887,976 bytes, `b8c32b60…`) | Submitted as `param` on emerald/hot1 on 2026-12-08; rejected by ORO's anti-cheating policy, no version created ([record](../../notes/submissions/fork-venus-emerald-hot1-2026-12-08/README.md)) |
+| R4 to R4.5 | `5626b2680`, `bf8685ed2`, `ace1e5eea`, `fc01e19e0`, `804a8c102`, `31e0c398e` | Not submitted; runs 11-17 in the R4 table below |
+
+`scripted_trim.py` belongs to the R1-R3 code structure and does not run on
+R4 and later builds.
+
+## Development record
 
 ## Development candidate: R5.1 (December 9, 2026; not submitted)
 
