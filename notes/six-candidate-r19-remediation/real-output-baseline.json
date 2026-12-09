@@ -208,6 +208,20 @@
     "X0": 30,
     "X2": 30
    }
+  },
+  "r19-paid-eval-2026-12-08/run7-x0v32-30": {
+   "sha256": {
+    "calls.jsonl": "59cd78be23c990e71badd505f3088c28e9d463af7ef918dd351557ad6f72e7bd",
+    "episodes.jsonl": "d07c56925ca33589492aa0d3d9ec89386c8afb83add932dc30e813299f005cf0",
+    "plan.json": "c4afa771c944d7086d289657d6a1a1d728f5b5939a7a68d7407c37ee64a43577",
+    "summary.json": "f9e627c456a968860d012a57426384a17fa09ae4a60088415481e22165891b76"
+   },
+   "recording_engines": {
+    "X0": "f34ea531fe23dcd5926f9428534d09ebf24e911bbee99968c6394c818b3764b3"
+   },
+   "episodes": {
+    "X0": 30
+   }
   }
  },
  "slots": {
@@ -599,6 +613,28 @@
     "stopped/no usable item/brief": 2,
     "stopped/unsupported in this package/cycling": 2,
     "stopped/open-domain words/cycling": 1
+   },
+   "no_recording_by_site": {}
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30": {
+   "episodes": 30,
+   "first_stage": 30,
+   "world_action": 30,
+   "correct": 22,
+   "wrong_order": 0,
+   "wrong_decline": 0,
+   "no_recording": 0,
+   "stop": 8,
+   "error": 0,
+   "hung": 0,
+   "first_stage_paths": {
+    "as_is": 17,
+    "repaired": 1,
+    "retried": 12
+   },
+   "stops_by_reason": {
+    "no_progress_stop": 6,
+    "unresolved": 2
    },
    "no_recording_by_site": {}
   }
@@ -3408,6 +3444,306 @@
    "verdict": "did_not_finish",
    "stop_reason": "stopped/brief debt/cycling",
    "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-0040fbe66b": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-108fbf1075": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-19e695ad40": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "unresolved",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-20fcb00ff0": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-275498f5da": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-2f74bb051d": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-3254025544": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-32cbbe307e": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-3553587b35": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-38edeb49f9": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-43bc201724": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "unresolved",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-4818b794cc": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-4c419a2ae3": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-52bddabbe7": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-56b3551396": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-58da11237f": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-6d9462687c": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-6fd2a792df": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-9bcd8e8a37": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-9dd842ad5e": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-a38af7fbd2": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-a9bf915ffc": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-b47de9595e": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-b834e3e526": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-cfa0144fb0": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-dea5de2a48": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-e0ee1dc390": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-e622afe641": {
+   "outcome": "stop",
+   "first_stage": true,
+   "first_stage_path": "retried",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "did_not_finish",
+   "stop_reason": "no_progress_stop",
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-fa3dff6e42": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "as_is",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
+  },
+  "X0|r19-paid-eval-2026-12-08/run7-x0v32-30|t-fc0b16b797": {
+   "outcome": "correct",
+   "first_stage": true,
+   "first_stage_path": "repaired",
+   "first_stage_model": "anthropic/claude-haiku-5.5",
+   "world_action": true,
+   "verdict": "correct",
+   "stop_reason": null,
+   "no_recording": null
   }
  },
  "runtime_seconds": 12.2,
@@ -3463,6 +3799,31 @@
    "harness": {
     "path": "tests/r19_real_replay.py",
     "sha256": "f148896b95cdc7092dd214ec8f2beda7f12ab9fc2cc2a75a379ab9a0362df69c"
+   }
+  },
+  {
+   "written_utc": "2026-12-09T07:28:41+00:00",
+   "runs": [
+    "r19-paid-eval-2026-12-08/run7-x0v32-30"
+   ],
+   "engines": {
+    "X0": {
+     "path": "implementations/mixed_adaptive/agent.py",
+     "sha256": "f34ea531fe23dcd5926f9428534d09ebf24e911bbee99968c6394c818b3764b3"
+    },
+    "X1": {
+     "path": "implementations/mixed_adaptive/alternate.py",
+     "sha256": "210a7a9661fc3049507ff55762beab88ce939a5be80b8991e8d4efa5f9ee5f22"
+    },
+    "X2": {
+     "path": "implementations/mixed_adaptive/x2.py",
+     "sha256": "74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb"
+    }
+   },
+   "mode": "source",
+   "harness": {
+    "path": "tests/r19_real_replay.py",
+    "sha256": "bd6db04a10ac079ee6f91f7c00349eb1f084851316e179926dfec65b74156938"
    }
   }
  ],

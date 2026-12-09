@@ -411,3 +411,25 @@ Record: [x0/x0-package7.md](six-candidate-r19-remediation/x0/x0-package7.md). X0
   - 0 wrong orders and declines everywhere.
 - **Tests:** a new file, `tests/test_six_candidate_r19_x0_package8.py`, pins v32, checks that the fold is gone, and covers 13 rejecting wordings under two quotes. Five post-freeze revision rows cover the t-3254 fold expectations in the package 4-7 files, which now expect the model's value as on v27, and the package-7 identity pin (`>= 31`). All package, adversarial, mixed and gate tests pass (941), and the checkpoint passes.
 - No further review is run on v32: deleting the fold can only return behaviour to v27, the reference every review used, and the reviews ruled every other path non-blocking.
+
+## 18. Final paid judgement: X0 v32 passes the R19 acceptance (December 9, 2026, 07:19-07:27 UTC)
+
+Decision D10: one batch, after the clean v32 precheck (29,138 tests, 0 failures, matrix with no lost completion,
+structure clean). Build `4e87117cd`, X0 v32 SHA-256 `f34ea531fe23dcd5926f9428534d09ebf24e911bbee99968c6394c818b3764b3`.
+
+| Run | Goals | Correct | Wrong orders / declines | Errors / hung | Projected run cost | Acceptance (D4 and plan section 2) |
+|---|---:|---:|---:|---:|---:|---|
+| [run7-x0v32-30](submissions/r19-paid-eval-2026-12-08/run7-x0v32-30/) (R16 LiveWorld) | 30 | **22 (0.733)** | 0 / 0 | 0 / 0 | $0.93 | 0.65, 0 wrong, at most $1.50: **passed** |
+| [run8-x0v32-mixed](submissions/r19-paid-eval-2026-12-08/run8-x0v32-mixed/) (seed 20261208, three world styles) | 10 | **6 (0.60)** | 0 / 0 | 0 / 0 | $0.94 | 0.55, 0 wrong: **passed** |
+
+- Spent $1.24; cycle $7.95 of $30.
+- X0 on the 30 goals: v24 5, v25 7, v27 18, v32 22.
+- Run 7 failures: `no_progress_stop` 6 (0040, 3254, 56b3, 9dd8, b834, e622) and `unresolved` 2 (19e6, 43bc).
+- Mixed by style: search_mode 3/3, r16_live 2/4, r17_live 1/3.
+- **Gate:** run 7 joined the real-output gate baseline (the gate passes, 317). The gate's run discovery now skips
+  mixed-world runs. Their per-task world styles cannot be rebuilt by the LiveWorld replay, and the frozen mixed set
+  has its own offline gate. This is recorded as a post-freeze revision row. The checkpoint passes.
+- **X1** stopped (D9). **X2** stopped at v2 (9/30, below X0; D9).
+- **Next, the user's decision:** whether and when to submit X0 v32 on `hot3`. Before any submission (plan section
+  0.4), the release checkpoint, the built artifact and the similarity check against the versions already submitted
+  on other hotkeys are run.

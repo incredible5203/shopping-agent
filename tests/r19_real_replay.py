@@ -151,8 +151,11 @@ R17_RECORDING_ENGINES = {"X0": "5537960ff796c077df0492497cbdb56ba5d24cbd4e758842
 
 
 def discovered_runs():
-    """R19 paid runs present now (relative run folders), sorted."""
-    return sorted(str(path.parent.relative_to(SUBMISSIONS)) for path in SUBMISSIONS.glob(R19_GLOB))
+    """R19 paid runs present now (relative run folders), sorted. A mixed-world robustness run (``mixed_paid.py
+    --mixed``: its plan carries ``mixed``) builds each task in its own world style, which this LiveWorld replay
+    cannot rebuild; the mixed set has its own offline gate (``tests/test_six_candidate_r19_mixed_worlds.py``)."""
+    return sorted(str(path.parent.relative_to(SUBMISSIONS)) for path in SUBMISSIONS.glob(R19_GLOB)
+                  if not json.loads((path.parent / "plan.json").read_text()).get("mixed") if (path.parent / "plan.json").exists())
 
 
 def all_runs():

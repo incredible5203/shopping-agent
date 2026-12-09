@@ -121,6 +121,14 @@
       "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 31\n",
       "reason": "Routine identity advance (R19 plan section 7): X0 v32 removes the value-beside-field fold; the package-8 test file pins v32 exactly.",
       "witness_commit": "6f93ad8792e873808d9a8ac20ce3dbf4270e2976"
+    },
+    {
+      "path": "tests/r19_real_replay.py",
+      "function": null,
+      "old": "def discovered_runs():\n    \"\"\"R19 paid runs present now (relative run folders), sorted.\"\"\"\n    return sorted(str(path.parent.relative_to(SUBMISSIONS)) for path in SUBMISSIONS.glob(R19_GLOB))\n",
+      "new": "def discovered_runs():\n    \"\"\"R19 paid runs present now (relative run folders), sorted. A mixed-world robustness run (``mixed_paid.py\n    --mixed``: its plan carries ``mixed``) builds each task in its own world style, which this LiveWorld replay\n    cannot rebuild; the mixed set has its own offline gate (``tests/test_six_candidate_r19_mixed_worlds.py``).\"\"\"\n    return sorted(str(path.parent.relative_to(SUBMISSIONS)) for path in SUBMISSIONS.glob(R19_GLOB)\n                  if not json.loads((path.parent / \"plan.json\").read_text()).get(\"mixed\") if (path.parent / \"plan.json\").exists())\n",
+      "reason": "The first mixed-world paid run (run8-x0v32-mixed, plan section 2 robustness check) is discovered by the R19 glob, but its tasks live in per-task world styles this LiveWorld replay cannot rebuild, so every episode became a harness error. Mixed runs are excluded from the replay; the frozen mixed set keeps its own offline gate.",
+      "witness_commit": "ec5f22e01642c1d2a6a3e4d7f11117f88e6e8ae6"
     }
   ]
 }
