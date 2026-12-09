@@ -20,7 +20,7 @@ judgement, interviewer, checkout and episode control are rewritten.
 | Artifact | `dist/agent.py` = `agent.py`, 134,154 bytes, SHA-256 `34b5e97f28672f605d1f2617c0604972d753460eb784d592cc172c598a241e65` (R5.1; R5 was 130,170 bytes, `f8247ff8…`, commit `724365c03`) |
 | Build gate | `build_fork.py`: size, `agent_main`, security, task identity, no docstrings, bare string statements or comments, and team identity strings from the approved list `release/identity-list.json` (version `2026-12-09.1+D17`) plus the earlier persona name: all pass. One approved collision is reported: the string "free" (negation suffix) |
 | Originality ([check-r5.json](check-r5.json), R5.1) | VENUS v10: structural Jaccard 0.006, prompt Jaccard 0.006, no identical function. 341 archived public agents: at most 0.0096 (one identical function with one public agent, as for R4.6). Team, by [team_check.py](analysis/tools/team_check.py): the five versions submitted on other hotkeys (read from Git at their build commits) and the 13 current unpublished sources, at most 0.0087, no identical function, no shared prompt paragraph |
-| Status | R5: paid run 19, 28/30 with one wrong order. R5.1 fixes its two root causes; offline gates passed; not paid-evaluated yet. |
+| Status | R5: paid run 19, 28/30 with one wrong order. **R5.1: paid run 20, 30/30, no wrong order**, $0.011 per episode. Not submitted. |
 
 **Run 19 (R5, paid, 30 public goals, default store; $0.089, $0.003 per
 episode against R4.6's $0.007).** 28/30. Two failures, both in turning the
@@ -117,8 +117,20 @@ and identifiers, with the list's declared collisions accepted and reported.
   a stop, as for R4.6; the real qualifying store declares no unit and its
   purchases passed.
 
-**Next.** A paid judgement of R5.1 on the 30 public goals before any
-submission decision (the user decides whether to run it).
+**Run 20 (R5.1, paid, 30 public goals, default store; $0.326, $0.011 per
+episode).** 30/30, no wrong order, no error or hang; 11.9 steps on average,
+17 at most. The plan call used the strong model in all 30 episodes. The
+category sweep ran for the 9 cheapest goals, batch reads in 11 episodes, the
+model alias binding in 7, the thin-category widening in 2. Grounding re-based
+three needs: `power lenses: up to +/- 6.00` to the store's `+/- 6.00`,
+`pack type: one can or one bottle, not a multipack` to `single`, and
+`pack type: large serve pack` to `large serve`. The local worlds are invented
+stores in the released style; the result is not a qualifying or race score.
+
+**Next.** The submission decision is the author's on this track; the
+wallet and hotkey are chosen after the check and recommendation that AGENTS.md
+now requires. Emerald `hot1` (cruz) can submit again from 2026-12-10 05:25:47
+UTC.
 
 ## Submitted candidate: R4.6 (December 9, 2026)
 

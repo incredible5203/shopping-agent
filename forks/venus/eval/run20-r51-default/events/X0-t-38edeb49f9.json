@@ -1,0 +1,125 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "put_in_trolley"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "settle_trolley"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "ask": "contact_customer",
+   "cart": "put_in_trolley",
+   "uncart": "take_from_trolley",
+   "cart_view": "trolley_contents",
+   "buy": "settle_trolley",
+   "decline": "walk_away"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 5100.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "material: plastic"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "sweep",
+  "step": 3,
+  "item": 1,
+  "notes": [
+   "\"Dining Room Sets\": 7 of 7 listings seen"
+  ]
+ },
+ {
+  "kind": "aisle",
+  "step": 3,
+  "item": 1,
+  "labels": [
+   "dining room set"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 7,
+  "steps": 4
+ },
+ {
+  "kind": "settle_check",
+  "step": 12,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 13,
+  "model_calls": 8,
+  "spend": 0.00952
+ }
+]
