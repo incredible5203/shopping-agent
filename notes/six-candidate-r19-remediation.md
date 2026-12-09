@@ -600,3 +600,22 @@ Record: [x2/x2-package5.md](six-candidate-r19-remediation/x2/x2-package5.md). X2
 - **Tests:** `tests/test_x2_package5.py` (40) and two post-freeze identity rows. X2 suites 218, variants and
   adversarial 89, mixed and actor 166, and the gate 348 all pass; the gate's X2 wrong-order failure is cleared.
   The checkpoint passes.
+
+## 25. X0 v33 scored 0.0 in qualifying; decision D12: a qualifying-world replica first (December 9, 2026, about 12:15 UTC)
+
+X0 v33's qualifying (record: [submissions/x0-v33-hot3-2026-12-09](submissions/x0-v33-hot3-2026-12-09/README.md))
+scored 0.0. All 60 episodes stopped without an order after 18-32 steps; no episode inserted into the trolley. The
+qualifying world (ORO-Bench, catalogue epoch `w-2385fe7c5e6d`) differs from the R16 `LiveWorld` that every R19 paid
+run used:
+
+- searches return a median of 52 and up to 750 real, noisy listings, where the local world has about 7 clean
+  synthetic ones per goal;
+- accessories sit inside product aisles;
+- the shopper reveals hidden needs.
+
+The paid evaluation measured real model output, not the real environment. The VENUS fork scored 0.70 in the same
+qualifying world on the same day.
+
+**Decision D12 (user, about 12:15 UTC):** build an evaluation environment that resembles the real qualifying world
+before anything else. X2's paid judgement is on hold, and X2 v6 (the review's guard on W) stays in the scratch tree
+until then.
