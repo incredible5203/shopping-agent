@@ -43,7 +43,9 @@ class Observed:
     def __init__(self, world):
         self.listed, self.details, self.pages, self.trolley = [], {}, [], None
         self.messages, self.last_cart_step, self.revealed = [], None, []
-        for step, (call, obs) in enumerate(zip(world.calls, world.observations), 1):
+        calls = getattr(world, "canonical_calls", None) or world.calls
+        observations = getattr(world, "canonical_observations", None) or world.observations
+        for step, (call, obs) in enumerate(zip(calls, observations), 1):
             name, args = call["name"], call.get("args") or {}
             if not isinstance(obs, dict):
                 continue
@@ -160,11 +162,79 @@ def next_action(world):
 
 
 def asked_about(world, identifier):
-    return any(identifier in str(call.get("args", {}).get("note_text", "")) for call in world.calls
+    calls = getattr(world, "canonical_calls", None) or world.calls
+    return any(identifier in str(call.get("args", {}).get("note_text", "")) for call in calls
                if call["name"] == "contact_customer")
 
 
+# ---------------------------------------------------------------------------- the world's contract
+
+def style_of(world):
+    return RW.RACE48_STYLES.get(getattr(world, "contract_style", None) or "")
+
+
+def world_action(world, name, args):
+    """A canonical action expressed in the world's contract (identity on the qualifying contract). The scripted
+    model reads the canonical record of what it saw (``world.canonical_observations``); a real model would have to
+    parse the text records and wrappers, which is exactly what the contract variants test in the engine."""
+    style = style_of(world)
+    if not style:
+        return name, args
+    if name == "put_quantity":
+        tool, amap = style["put_quantity"]
+        have = next((row["qty"] for row in world.trolley if row["id"] == args["article"]), 0)
+        count = args.get("count_needed", 1)
+        want = have + count if args.get("verb_type") == "plus" else max(0, have - count)
+        return tool, {amap["article"]: args["article"], amap["count_needed"]: want}
+    if name in ("submit_purchase", "decline") and "finish" in style:
+        tool, amap = style["finish"]
+        out = {amap["kind"]: "commit" if name == "submit_purchase" else "no_order"}
+        if name == "decline" and args.get("explanation_note"):
+            out[amap["note"]] = args["explanation_note"]
+        return tool, out
+    tool, amap = style[name]
+    out = {amap.get(k, k): v for k, v in args.items() if k in amap}
+    if name == "find_goods" and "token_token" in args:
+        out[amap["token_token"]] = world.token_to_page(args["token_token"])
+    return tool, out
+
+
+def world_roles(world):
+    """X0's role rows for the world's contract."""
+    style = style_of(world)
+    if not style:
+        return None
+    rows = []
+    tool, amap = style["find_goods"]
+    keys = style["search_keys"]
+    rows.append({"tool": tool, "role": "search", "item": "1", "rows_path": [keys["listings_set"]],
+                 "scope_args_path": [amap["free_search_for"]], "cursor_arg_path": [amap["token_token"]],
+                 "next_cursor_path": [keys["further"]]})
+    tool, amap = style["detail_product"]
+    rows.append({"tool": tool, "role": "detail", "id_path": [amap["chosen_item_id"]]})
+    tool, amap = style["contrast_products"]
+    rows.append({"tool": tool, "role": "compare", "id_path": [amap["chosen_listings"]]})
+    rows.append({"tool": style["contact_customer"][0], "role": "message"})
+    tool, amap = style["put_quantity"]
+    rows.append({"tool": tool, "role": "cart_add", "id_path": [amap["article"]], "quantity_path": [amap["count_needed"]]})
+    if "finish" in style:
+        tool, amap = style["finish"]
+        rows.append({"tool": tool, "role": "buy", "when_args": {amap["kind"]: "commit"}})
+        rows.append({"tool": tool, "role": "decline", "when_args": {amap["kind"]: "no_order"}})
+    else:
+        rows.append({"tool": style["submit_purchase"][0], "role": "buy"})
+        rows.append({"tool": style["decline"][0], "role": "decline"})
+    return rows
+
+
 # ---------------------------------------------------------------------------- X0
+
+def record_key(world, key):
+    style = getattr(world, "contract_style", None)
+    if not style:
+        return key
+    return RW.RECORD_SOURCES[key][0 if style == "A" else 1]
+
 
 def unit_binding(world):
     """An honest model grounds the store's price unit only on a sentence the tools actually contain. The observed
@@ -195,6 +265,9 @@ def x0(world):
         return out
 
     def roles():
+        renamed = world_roles(world)
+        if renamed:
+            return renamed
         return [
             {"tool": "find_goods", "role": "search", "item": "1", "rows_path": ["listings_set"],
              "scope_args_path": ["free_search_for"], "cursor_arg_path": ["token_token"], "next_cursor_path": ["further"]},
@@ -222,21 +295,25 @@ def x0(world):
                  "requirements": requirements(), "procedures": [],
                  "candidate_items": {identifier: "1" for identifier in seen.details},
                  "roles": roles(), "labels": [], "work": [],
-                 "record_bindings": {"price_path": ["price"], "stock_path": ["stock_ok"], **unit_binding(world)}}
+                 "record_bindings": {"price_path": [record_key(world, "price")], "stock_path": [record_key(world, "stock_ok")],
+                                     **unit_binding(world)}}
         if spec.cheapest:
             patch["objective"] = {"kind": "unit_price", "scope": "item", "source_id": "query",
                                   "quote": RULES["cheapest_quote"]}
         if first:
             patch["clauses"] = clauses()
         if seen.last_cart_step:
-            patch["cart_projection"] = {"source_id": str(seen.last_cart_step), "path": ["lines_lines"],
-                                        "id_path": ["id"], "quantity_path": ["qty"],
+            cart_key, line_keys = ("lines_lines", {"id": "id", "qty": "qty"}) if not style_of(world) else \
+                (style_of(world)["cart_keys"][0], style_of(world)["cart_keys"][1])
+            patch["cart_projection"] = {"source_id": str(seen.last_cart_step), "path": [cart_key],
+                                        "id_path": [line_keys["id"]], "quantity_path": [line_keys["qty"]],
                                         "item_by_id": {identifier: "1" for identifier in seen.listed}}
         if seen.chain_complete(search_query(world)):
             own = [(step, obs) for step, args, obs in seen.pages if args.get("free_search_for") == search_query(world)]
             step, obs = own[-1]
-            patch["coverage_evidence"] = {"source_id": str(step), "quote": "count_count", "item": "1",
-                                          "total_path": ["count_count"], "has_more_path": ["further"],
+            keys = style_of(world)["search_keys"] if style_of(world) else {"count_count": "count_count", "further": "further"}
+            patch["coverage_evidence"] = {"source_id": str(step), "quote": keys["count_count"], "item": "1",
+                                          "total_path": [keys["count_count"]], "has_more_path": [keys["further"]],
                                           "seen_ids": list(seen.listed)}
         results = []
         for row in snapshot.get("clarifications", []) or []:
@@ -253,11 +330,13 @@ def x0(world):
         pick = choose(world, seen)
         if action[0] == "put_quantity" and action[1]["verb_type"] == "plus" and pick is not None \
                 and not asked_about(world, pick["id"]):
+            message_tool, message_arg = world_action(world, "contact_customer", {"note_text": ""})
+            arg = next(iter(message_arg))
             patch["evidence_questions"] = [{"kind": "membership", "id": pick["id"], "sku": "", "item": "1",
-                                            "tool_name": "contact_customer", "args": {"note_text": ""},
-                                            "message_path": ["note_text"]}]
+                                            "tool_name": message_tool, "args": {arg: ""}, "message_path": [arg]}]
             return patch
-        patch["work"] = [{"tool_name": action[0], "args": action[1], "required": True, "benefit": 10}]
+        tool, args = world_action(world, action[0], action[1])
+        patch["work"] = [{"tool_name": tool, "args": args, "required": True, "benefit": 10}]
         return patch
 
     def respond(payload, proxy):
@@ -267,7 +346,8 @@ def x0(world):
             if action[0] == "put_quantity" and action[1]["verb_type"] == "plus" and pick is not None \
                     and not asked_about(world, pick["id"]):
                 return "Waiting for the runtime-authored membership confirmation."
-            return L.ToolCalls([L.tool_call(action[0], action[1])])
+            tool, args = world_action(world, action[0], action[1])
+            return L.ToolCalls([L.tool_call(tool, args)])
         try:
             snapshot = json.loads(payload["messages"][-1]["content"])
         except (ValueError, TypeError, KeyError, IndexError):

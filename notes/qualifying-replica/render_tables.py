@@ -213,8 +213,16 @@ def regularity_table(v):
          "not the kind (a charger-plate tray as a dining room set, a blouse as a cardigan; see Verdicts above)",
          "Only observed (judge behaviour; nothing in the goal or tools says the aisle defines the kind)",
          "not varied: the replica's judge is empirical and inherits it; a design must not rest on it"),
-        ("Tool names and order fixed (`find_goods`, `put_quantity`, ...)", "all qualifying episodes",
-         "Declared by the policy view; race worlds rename tools and result keys", "not varied here: `r17_live_worlds` renamed surfaces"),
+        ("Tool names, argument names, result keys and order fixed (`find_goods`, `put_quantity`, ...)", "all qualifying episodes",
+         "Declared by the policy view; race 48 renamed them per world (`locate_listings`, `LookupItems{Words,PagenoNum}`, "
+         "`SetToCart{ChosenListingId,AmountTotal}`, `ConcludeTask{KindType}`)", "renamed_contract (race-48 styles A and B)"),
+        ("Listings and details are JSON objects with fixed keys", "all qualifying observations",
+         "Only observed; race 48 serialised them as text ('sku_code: … | price: 68 | … | details: a=b; c=d')", "text_records"),
+        ("Observations arrive unwrapped", "all qualifying observations",
+         "Only observed; race 48 nested results under random keys (`pefe`, `tido`, `tebafu`, `kapu`)", "wrapped_observations"),
+        ("Shopper answers a question that lists several properties", "qualifying replies",
+         "Only observed; race-48 shoppers asked for one question at a time (\"Ask me singly, please, …\")",
+         "pacing_shopper, one_at_a_time_shopper"),
         ("No price unit in the tools; budget in US cents in the goal", "observed descriptions", "Goal declares the budget unit; "
          "no tool declares a price unit", "not varied here: `r17_live_worlds` money variants"),
         ("No mid-episode changes: prices, stock and the shopper's needs stay fixed", "no extra keys in any qualifying "
@@ -285,6 +293,22 @@ def membership_tables(m):
     return "\n".join(out)
 
 
+def contract_table(d):
+    rows = []
+    for key, v in d["by_variant"].items():
+        variant, engine = key.split("|")
+        rows.append((variant, "fork R4.6 (recorded responses)" if engine == "fork_replay" else "X0 v33 (scripted)",
+                     v["episodes"], v["harness_errors"], v["engine_errors"], v["hung"], v["finished"], v["correct"],
+                     fmt(v["categories"]), v["recording_ran_out"] if engine == "fork_replay" else "-", v["mean_steps"],
+                     fmt(v["contract_styles"])))
+    snap = d.get("snapshot_replay_matches_paid_run") or {}
+    out = [table(["Variant", "Engine", "Episodes", "Harness errors", "Engine errors", "Hung", "Finished", "Correct",
+                  "Categories", "Recording ran out", "Mean steps", "Contract style"], rows), "",
+           f"On the snapshot the replay reproduces the paid run's verdict in {snap.get('same_category')} of "
+           f"{snap.get('episodes')} episodes."]
+    return "\n".join(out)
+
+
 def replace_block(text, name, body):
     begin, end = f"<!-- BEGIN {name} -->", f"<!-- END {name} -->"
     block = f"{begin}\n{body}\n{end}"
@@ -305,6 +329,9 @@ def main():
         text = replace_block(text, "RACETABLE", race_table(v))
         text = replace_block(text, "REGULARITIES", regularity_table(v))
     text = replace_block(text, "ENGINETABLE", engines_tables())
+    dc = load("dry-check-contracts.json")
+    if dc:
+        text = replace_block(text, "CONTRACTCHECK", contract_table(dc))
     m = load("membership.json")
     if m:
         text = replace_block(text, "MEMBERSHIP", membership_tables(m))

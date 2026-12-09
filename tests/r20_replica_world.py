@@ -98,6 +98,63 @@ def r16_style_tools(search, unit, terminal):
     return reads[:2] + [contrast] + reads[2:] + terminal_tools(terminal)
 
 
+RENAMED_DESCRIPTIONS = {   # INVENTED in the style of ORO's practice-world tools.json, keeping the qualifying meaning
+    "find_goods": "Search articles by words. Returns matching articles, {size} per page{order}, with {count} (how many "
+                  "match) and {next} (the next page number, or null); pass that page number for more.",
+    "detail_product": "Return a single article in full, with its {facts}.",
+    "contrast_products": "Return up to 4 articles side by side, in full.",
+    "contact_customer": "Pose a question to the shopper; the reply comes back as value.",
+    "put_quantity": "Set how many units of one article the cart holds (0 takes it out). Returns the whole cart and its "
+                    "total.",
+    "submit_purchase": "Check out the cart as a purchase. Final: the chat accepts no more actions after this.",
+    "decline": "Close out with no purchase. Final: the chat accepts no more actions after this.",
+    "finish": "Finish the task. KindType commit checks out the cart as a purchase; no_order closes out with no purchase. "
+              "Final: the chat accepts no more actions after this.",
+    "allowance": "Report the message allowance: messages used so far and messages left.",
+}
+
+
+def renamed_tools(style, canonical_tools):
+    """The canonical tools rewritten in a race-48 style (names, arguments, descriptions)."""
+    table = RACE48_STYLES[style]
+    canonical = {t["function"]["name"]: t["function"] for t in canonical_tools}
+    search_desc = canonical["find_goods"]["description"]
+    size = re.search(r"(\d+) results per call", search_desc)
+    order = ", cheapest first" if "cheapest first" in search_desc else ""
+    keys = table["search_keys"]
+    tools = []
+    for name in ("find_goods", "detail_product", "contrast_products", "contact_customer", "put_quantity",
+                 "submit_purchase", "decline", "finish", "allowance"):
+        if name not in table:
+            continue
+        new_name, arg_map = table[name]
+        if name == "finish":
+            props = {"KindType": {"type": "string", "enum": ["commit", "no_order"]}, "NoteNote": {"type": "string"}}
+            required = ["KindType"]
+        elif name == "allowance":
+            props, required = {}, []
+        else:
+            source = canonical[name]["parameters"]
+            props, required = {}, []
+            for arg, schema in source["properties"].items():
+                if arg not in arg_map:
+                    continue
+                new_schema = copy.deepcopy(schema)
+                if name == "find_goods" and arg == "token_token":
+                    new_schema = {"type": "integer", "minimum": 1}
+                if name == "put_quantity" and arg == "count_needed":
+                    new_schema = {"type": "integer", "minimum": 0}
+                props[arg_map[arg]] = new_schema
+            required = [arg_map[a] for a in source.get("required") or [] if a in arg_map]
+            if name == "put_quantity":
+                required = [arg_map["article"], arg_map["count_needed"]]
+        description = RENAMED_DESCRIPTIONS[name].format(size=size.group(1) if size else PAGE_SIZE, order=order,
+                                                        count=keys["count_count"], next=keys["further"],
+                                                        facts="details" if style == "A" else "traits table")
+        tools.append(L._tool(new_name, description, props, required))
+    return tools
+
+
 def invalid_arguments(detail):
     """FAITHFUL shape: {"detail": "$.note_text: expected string", "error": "invalid_arguments"}."""
     return {"detail": detail, "error": "invalid_arguments"}
@@ -476,7 +533,19 @@ STORE_VARIANTS = {
                         "(the message still counts)",
     "one_at_a_time_shopper": "a question listing several properties is answered for the first one only",
 }
-VARIANT_PRESETS = {"race_like": ("shuffled_order", "page_size_8", "opaque_tokens", "fact_spellings", "confused_shopper")}
+STORE_VARIANTS.update({
+    "text_records": "listings and details serialised as race-48 text records ('k: v | k: v', facts as 'a=b; c=d')",
+    "wrapped_observations": "observations nested under random pseudo-word keys at depth 1 or 2, as race 48 nests them",
+    "renamed_contract": "tool names, argument names, result keys and descriptions rewritten in one of race 48's two world "
+                        "styles; page numbers instead of tokens; a set-quantity cart tool; no cart view, a message "
+                        "allowance tool instead; style A has separate order and decline tools, style B one finishing "
+                        "tool with a kind argument",
+    "pacing_shopper": "the request asks for one question at a time, and a question listing several properties gets a "
+                      "pacing reply in race-48 wording instead of an answer (the message still counts)",
+})
+VARIANT_PRESETS = {"race_like": ("shuffled_order", "page_size_8", "opaque_tokens", "fact_spellings", "confused_shopper"),
+                   "race48_contract": ("text_records", "wrapped_observations", "renamed_contract", "pacing_shopper")}
+CONTRACT_VARIANTS = {"text_records", "wrapped_observations", "renamed_contract"}
 SEARCH_VARIANTS = {"relevance_order", "shuffled_order", "page_size_3", "page_size_8", "opaque_tokens",
                    "drifting_repeats", "accessories_first"}
 CONFUSED_REPLIES = (   # FAITHFUL: confused replies of race-phase shoppers (races 33 and 47)
@@ -487,7 +556,69 @@ CONFUSED_REPLIES = (   # FAITHFUL: confused replies of race-phase shoppers (race
     "Sorry, that came in like a wave over my knees; kindly put it again in shorter words.",
     "I am confused by your last message, so kindly tell it to me again in simple terms.",
 )
+CONFUSED_REPLIES += (   # FAITHFUL: race 48 (most frequent confused replies; sources in race48_contract.json.gz)
+    "That last message flew past me like a transport truck on the highway, so could you try it again in simpler terms?",
+    "I read your message with a spatula in hand and understood none of it, so try again, please.",
+    "Jargon has me in the ditch, so kindly pull me out with a clearer version.",
+    "I am afraid I am stalled at your last message, so please give it another go.",
+)
 CONFUSED_RATE = 0.35   # race 33: 243 of 624 replies were confused (race 42: 28 of 852)
+PACING_REPLIES = (     # FAITHFUL: race 48 replies to questions that listed several properties (sources in the data)
+    "Madam, space them out; each query deserves its own answer, like each batsman his own innings.",
+    "Ask me singly, please, since I am typing with chalk on my fingers.",
+    "I am answering from the sideline, so kindly keep to one query each time.",
+    "Kindly ask only one thing at a go; my mind is already juggling the practice roster.",
+    "Too many questions are landing together; could we do them in turn?",
+)
+PACING_REQUEST = " Ask me one thing at a time, please; I answer questions singly."   # INVENTED clause, observed wording
+WRAPPER_KEYS = ("pefe", "tido", "tebafu", "kapu", "pikudu", "pufitu")   # FAITHFUL: race-48 wrapper keys
+
+# Race 48's two world styles (FAITHFUL names from the released interactions; descriptions INVENTED in the style of ORO's
+# practice world, keeping the qualifying tools' meaning). canonical tool -> (name, {canonical arg: name}).
+RACE48_STYLES = {
+    "A": {   # world w-3cf4caadefab
+        "find_goods": ("locate_listings", {"free_search_for": "search_for_string", "token_token": "result_results_page"}),
+        "detail_product": ("open", {"chosen_item_id": "which_listing_id"}),
+        "contrast_products": ("line_up_options", {"chosen_listings": "target_skus"}),
+        "contact_customer": ("ask_buyer", {"note_text": "words"}),
+        "put_quantity": ("stash_to_cart", {"article": "listing_number", "count_needed": "number_wanted"}),
+        "submit_purchase": ("order_item", {}),
+        "decline": ("pass_request", {}),
+        "allowance": ("balance_report", {}),
+        "search_keys": {"listings_set": "entries", "further": "onward_key", "count_count": "tally"},
+        "cart_keys": ("bag_items", {"id": "sku_code", "name": "title", "price": "price", "qty": "line_pieces"}, "subtotal"),
+        "finish_ok": {"fine_flag": True},
+        "allowance_keys": ("allowance_so_far", "points_spare"),
+        "record": ("sku_code", "title", "product_marque", "price", "in_stock", "product_department", "details",
+                   "shop_comments", "description"),
+        "search_record": ("sku_code", "title", "product_marque", "price", "in_stock", "product_department", "description"),
+    },
+    "B": {   # world w-a0fda4381e47
+        "find_goods": ("LookupItems", {"free_search_for": "Words", "token_token": "PagenoNum"}),
+        "detail_product": ("ReadOffer", {"chosen_item_id": "Item"}),
+        "contrast_products": ("MatchUpOptions", {"chosen_listings": "Skus"}),
+        "contact_customer": ("MessageUser", {"note_text": "MessageText"}),
+        "put_quantity": ("SetToCart", {"article": "ChosenListingId", "count_needed": "AmountTotal"}),
+        "finish": ("ConcludeTask", {"kind": "KindType", "note": "NoteNote"}),
+        "allowance": ("StatusNow", {}),
+        "search_keys": {"listings_set": "matches", "further": "result_next_token", "count_count": "result_count"},
+        "cart_keys": ("trolley_items", {"id": "product_id", "name": "item_label", "price": "list_price", "qty": "amount"},
+                      "order_cart_total"),
+        "finish_ok": {"was_fine": True},
+        "allowance_keys": ("allowance_unspent", "points_spent"),
+        "record": ("product_id", "item_label", "item_comments", "manufacturer_name", "list_price", "in_stock",
+                   "group_name", "traits_table", "narrative"),
+        "search_record": ("product_id", "item_label", "manufacturer_name", "list_price", "in_stock", "group_name",
+                          "narrative"),
+    },
+}
+QUALIFYING_RECORD = ("id", "name", "brand", "price", "stock_ok", "aisle_name", "facts", "about_text")   # text order
+RECORD_SOURCES = {   # canonical record field -> race-48 field (style A, style B)
+    "id": ("sku_code", "product_id"), "name": ("title", "item_label"), "brand": ("product_marque", "manufacturer_name"),
+    "price": ("price", "list_price"), "stock_ok": ("in_stock", "in_stock"),
+    "aisle_name": ("product_department", "group_name"), "facts": ("details", "traits_table"),
+    "about_text": ("description", "narrative"),
+}
 
 
 def expand_variants(variants):
@@ -501,6 +632,44 @@ def expand_variants(variants):
     if "page_size_3" in out and "page_size_8" in out:
         raise ValueError("choose one page size")
     return tuple(out)
+
+
+def _text_value(value):
+    if isinstance(value, bool) or value is None:
+        return str(value)
+    return str(value)
+
+
+def facts_text(facts):
+    """FAITHFUL race-48 detail format: 'a=b; c=d' with keys in sorted order."""
+    return "; ".join(f"{key}={value}" for key, value in sorted((facts or {}).items()))
+
+
+def present_record(record, style, detail, as_text):
+    """One listing record in the world's contract: canonical keys or a race-48 style's keys, as a dict or as the
+    observed 'k: v | k: v' text record. Truth (id, price, stock, category, facts) is unchanged."""
+    record = dict(record)
+    if style is None:
+        order = [k for k in QUALIFYING_RECORD if k in record or (k == "facts" and detail)]
+        pairs = [(k, facts_text(record.get("facts")) if k == "facts" else record.get(k)) for k in order]
+    else:
+        at = 0 if style == "A" else 1
+        names = {canon_key: pair[at] for canon_key, pair in RECORD_SOURCES.items()}
+        fields = RACE48_STYLES[style]["record" if detail else "search_record"]
+        back = {v: k for k, v in names.items()}
+        pairs = []
+        for field in fields:
+            if field in ("shop_comments", "item_comments"):
+                pairs.append((field, None))          # FAITHFUL placeholder: observed as 'None'
+                continue
+            key = back.get(field)
+            value = record.get(key)
+            if key == "facts":
+                value = facts_text(record.get("facts")) if as_text else dict(record.get("facts") or {})
+            pairs.append((field, value))
+    if as_text:
+        return " | ".join(f"{k}: {_text_value(v)}" for k, v in pairs)
+    return {k: v for k, v in pairs}
 
 
 def _unit_draw(*parts):
@@ -557,7 +726,8 @@ class ReplicaWorld:
     layer = "replica"
 
     def __init__(self, task_id, *, search="observed", unit="none", fallback=True, fallback_detail_only=True,
-                 max_steps=None, message_limit=None, store=None, task=None, variants=(), **ignored):
+                 max_steps=None, message_limit=None, store=None, task=None, variants=(), contract_style=None,
+                 **ignored):
         self.store = store or Store.get()
         if task is None and task_id not in self.store.tasks:
             raise KeyError(f"no replica data for task {task_id}")
@@ -565,13 +735,15 @@ class ReplicaWorld:
         self.task = task if task is not None else self.store.tasks[task_id]
         self.spec = replica_spec(task_id, self.store, self.task)
         self.query = self.task["goal_text"]
+        self.harness_errors = []
         self.search_style, self.unit = search, unit
         self.fallback_enabled, self.fallback_detail_only = fallback, fallback_detail_only
         self.max_steps = max_steps or self.task.get("step_limit") or STEP_LIMIT
         self.message_limit = message_limit or self.task.get("message_limit") or MESSAGE_LIMIT
         self.shopper = Shopper(self.task, self.store.shopper_model)
-        self.tools = (observed_tools() if search == "observed"
-                      else r16_style_tools(search, unit, self.store.terminal))
+        self.canonical_tools = (observed_tools() if search == "observed"
+                                else r16_style_tools(search, unit, self.store.terminal))
+        self.tools = self.canonical_tools
         self.roles = {"find_goods": "search", "detail_product": "detail", "contrast_products": "detail_many",
                       "contact_customer": "message", "trolley_contents": "cart_view"}
         self.roles.update({row["name"]: row["role"] for row in self.store.terminal["tools"]})
@@ -586,6 +758,14 @@ class ReplicaWorld:
         self.tokens, self.repeats, self.variant_searches = {}, collections.Counter(), []
         if self.variants and search == "observed":
             self._describe_variant_search()
+        self.contract_style = None
+        if "renamed_contract" in self.variants:
+            self.contract_style = contract_style if contract_style in ("A", "B") else \
+                ("A" if _unit_draw("style", task_id) < 0.5 else "B")
+            self.tools = renamed_tools(self.contract_style, self.canonical_tools)
+        if "pacing_shopper" in self.variants:
+            self.query = self.query + PACING_REQUEST
+        self.canonical_calls, self.canonical_observations = [], []
         self.products_seen = {}
         self.ignored_kwargs = sorted(ignored)
         self.labels = {
@@ -619,7 +799,16 @@ class ReplicaWorld:
         action = copy.deepcopy(envelope["action"])
         self.envelopes.append(copy.deepcopy(envelope))
         self.calls.append(action)
-        observation = self.call(action.get("name"), action.get("args") or {})
+        try:
+            if self.variants and (CONTRACT_VARIANTS & set(self.variants)):
+                observation = self.contract_call(action.get("name"), action.get("args") or {})
+            else:
+                observation = self.call(action.get("name"), action.get("args") or {})
+                self.canonical_calls.append(copy.deepcopy(action))
+                self.canonical_observations.append(copy.deepcopy(observation))
+        except Exception as exc:   # a harness error: recorded, then raised to the engine as it would surface
+            self.harness_errors.append({"step": len(self.calls), "action": action, "error": repr(exc)[:300]})
+            raise
         if not self.finished and len(self.calls) >= self.max_steps:
             self.finished, self.end_reason = True, "step_limit"
             self.termination_code = self.termination_code or "step_limit"   # FAITHFUL: 38 calls -> step_limit
@@ -629,8 +818,8 @@ class ReplicaWorld:
         return result
 
     def call(self, name, args):
-        """Serve one tool call (also used directly by the replay validation)."""
-        declared = next((tool["function"] for tool in self.tools if tool["function"]["name"] == name), None)
+        """Serve one tool call in the canonical (qualifying) contract (also used by the replay validation)."""
+        declared = next((tool["function"] for tool in self.canonical_tools if tool["function"]["name"] == name), None)
         if declared is None:
             return invalid_arguments(f"unknown tool {name}")                  # ASSUMED wording
         problem = check_arguments(declared, args)
@@ -644,6 +833,130 @@ class ReplicaWorld:
         if handler is None:
             return self._terminal(name, args)
         return handler(args)
+
+    # -- contract variants (text records, wrappers, race-48 renaming) --------------------------
+    def token_to_page(self, token):
+        """Canonical continuation token -> page number (renamed contract pages by number)."""
+        if token is None:
+            return None
+        match = re.fullmatch(re.escape(TOKEN_PREFIX) + r"(\d+)", str(token))
+        if match:
+            return int(match.group(1)) // self.page_size + 1
+        return token   # an opaque token stays opaque
+
+    def page_to_token(self, page):
+        if page in (None, "", 1, "1"):
+            return None
+        if isinstance(page, int) or (isinstance(page, str) and page.isdigit()):
+            return TOKEN_PREFIX + str((int(page) - 1) * self.page_size)
+        return page
+
+    def contract_call(self, name, args):
+        """Translate a call in the world's contract to the canonical one, serve it, and present the result."""
+        canonical_name, canonical_args, local = name, dict(args), None
+        if self.contract_style:
+            declared = next((t["function"] for t in self.tools if t["function"]["name"] == name), None)
+            if declared is None:
+                return self.wrap(invalid_arguments(f"unknown tool {name}"))
+            problem = check_arguments(declared, args)
+            if problem is not None:
+                return self.wrap(problem)
+            canonical_name, canonical_args, local = self.from_contract(name, args)
+        if local is not None:
+            observation = local
+        else:
+            observation = self.call(canonical_name, canonical_args)
+        self.canonical_calls.append({"name": canonical_name, "args": canonical_args})
+        self.canonical_observations.append(copy.deepcopy(observation))
+        return self.wrap(self.present(canonical_name, observation))
+
+    def from_contract(self, name, args):
+        """(canonical name, canonical args, local observation or None) for a call in the renamed contract."""
+        style = RACE48_STYLES[self.contract_style]
+        for canonical, entry in style.items():
+            if not isinstance(entry, tuple) or len(entry) != 2 or not isinstance(entry[1], dict) or entry[0] != name:
+                continue
+            back = {v: k for k, v in entry[1].items()}
+            plain = {back.get(k, k): v for k, v in args.items()}
+            if canonical == "find_goods":
+                out = {"free_search_for": plain.get("free_search_for")}
+                token = self.page_to_token(plain.get("token_token"))
+                if token is not None:
+                    out["token_token"] = token
+                return "find_goods", out, None
+            if canonical == "put_quantity":   # a set-quantity tool: translate to the canonical add or remove
+                pid, want = plain.get("article"), plain.get("count_needed")
+                have = next((row["qty"] for row in self.trolley if row["id"] == pid), 0)
+                if want > have:
+                    return "put_quantity", {"article": pid, "count_needed": want - have, "verb_type": "plus"}, None
+                if want < have:
+                    return "put_quantity", {"article": pid, "count_needed": have - want, "verb_type": "discard"}, None
+                if self.product(pid) is None:
+                    return "put_quantity", {"article": pid, "count_needed": 1, "verb_type": "plus"}, None
+                return "put_quantity", {"article": pid, "count_needed": 0, "verb_type": "plus"}, {"id": pid, "qty": have}
+            if canonical == "finish":
+                if plain.get("kind") == "commit":
+                    return "submit_purchase", {}, None
+                note = plain.get("note")
+                return "decline", ({"explanation_note": note} if isinstance(note, str) else {}), None
+            if canonical == "allowance":
+                used = len(self.messages)
+                return "allowance", {}, {"used": used, "left": max(0, self.message_limit - used)}
+            return canonical, plain, None
+        return name, args, invalid_arguments(f"unknown tool {name}")
+
+    def present(self, name, observation):
+        """Show one canonical observation in the world's contract (keys, records, text)."""
+        if not isinstance(observation, dict) or "issue" in observation or "error" in observation:
+            return observation
+        style = RACE48_STYLES.get(self.contract_style) if self.contract_style else None
+        as_text = "text_records" in self.variants
+        records = lambda rows, detail: [present_record(r, self.contract_style, detail, as_text) for r in rows]
+        if name == "find_goods":
+            rows = records(observation.get("listings_set") or [], False)
+            if style:
+                keys = style["search_keys"]
+                return {keys["listings_set"]: rows, keys["further"]: self.token_to_page(observation.get("further")),
+                        keys["count_count"]: observation.get("count_count")}
+            return {**observation, "listings_set": rows}
+        if name == "detail_product":
+            if as_text:
+                return {"value": present_record(observation, self.contract_style, True, True)}
+            return present_record(observation, self.contract_style, True, False) if style else observation
+        if name == "contrast_products":
+            rows = records(observation.get("listings_set") or [], True)
+            return {(style["search_keys"]["listings_set"] if style else "listings_set"): rows}
+        if name == "put_quantity" and style:
+            key, line_keys, total_key = style["cart_keys"]
+            lines = [{line_keys[k]: row[k] for k in ("id", "name", "price", "qty")} for row in self.trolley if row["qty"] > 0]
+            return {key: lines, total_key: sum(row["price"] * row["qty"] for row in self.trolley if row["qty"] > 0)}
+        if name in ("submit_purchase", "decline") and style:
+            return dict(style["finish_ok"])
+        if name == "allowance" and style:
+            first, second = style["allowance_keys"]
+            return ({first: observation["left"], second: observation["used"]} if self.contract_style == "B"
+                    else {first: observation["used"], second: observation["left"]})
+        return observation
+
+    def wrap(self, observation):
+        """wrapped_observations: nest under one or two random pseudo-word keys (half of the observations)."""
+        if "wrapped_observations" not in self.variants:
+            return observation
+        step = len(self.calls)
+        if _unit_draw("wrap?", self.task_id, step) < 0.5:
+            return observation
+        depth = 1 if _unit_draw("depth", self.task_id, step) < 0.6 else 2
+        for level in range(depth):
+            draw = _unit_draw("key", self.task_id, step, level)
+            if draw < 0.5:
+                key = WRAPPER_KEYS[int(draw * 2 * len(WRAPPER_KEYS)) % len(WRAPPER_KEYS)]
+            else:   # a fresh pseudo-word in the same consonant-vowel shape
+                letters, vowels = "bdfgkmnprstvz", "aeiou"
+                n = int(draw * 1e6)
+                key = "".join(letters[(n >> (4 * i)) % len(letters)] + vowels[(n >> (4 * i + 2)) % len(vowels)]
+                              for i in range(2 + n % 2))
+            observation = {key: observation}
+        return observation
 
     # -- products -----------------------------------------------------------
     def product(self, identifier):
@@ -661,7 +974,7 @@ class ReplicaWorld:
 
     # -- read tools ---------------------------------------------------------
     def _describe_variant_search(self):
-        for tool in self.tools:
+        for tool in self.canonical_tools:
             if tool["function"]["name"] == "find_goods":
                 order = "" if ({"relevance_order", "shuffled_order", "accessories_first", "drifting_repeats"}
                                & set(self.variants)) else ", cheapest first"
@@ -801,6 +1114,12 @@ class ReplicaWorld:
             reply = CONFUSED_REPLIES[int(_unit_draw("which", asked, index) * len(CONFUSED_REPLIES)) % len(CONFUSED_REPLIES)]
             self.replies.append(reply)
             self.shopper_log.append({"message_index": index, "kind": "confused"})
+            return {"value": reply}
+        if "pacing_shopper" in self.variants and named_count(asked) > 1:
+            reply = PACING_REPLIES[int(_unit_draw("pace", self.task_id, asked, index) * len(PACING_REPLIES))
+                                   % len(PACING_REPLIES)]
+            self.replies.append(reply)
+            self.shopper_log.append({"message_index": index, "kind": "pacing"})
             return {"value": reply}
         if "one_at_a_time_shopper" in self.variants:
             asked = first_property_only(asked)

@@ -111,7 +111,8 @@ The replica must not become a world engines are tuned to. Each regularity below 
 snapshot; the table says whether the tool contract declares it (tool names, descriptions and schemas as echoed from
 the policy view, the goal text, ORO documentation) or whether it is only observed, and which store variant breaks it
 (`ReplicaWorld(task, variants=[...])`, `STORE_VARIANTS` in `tests/r20_replica_world.py`; `race_like` combines
-`shuffled_order`, `page_size_8`, `opaque_tokens`, `fact_spellings` and `confused_shopper`). Variants change only what
+`shuffled_order`, `page_size_8`, `opaque_tokens`, `fact_spellings` and `confused_shopper`; `race48_contract` combines
+`text_records`, `wrapped_observations`, `renamed_contract` and `pacing_shopper`, see "Race-48 contract variants"). Variants change only what
 the agent sees; listing ids, prices, stock and the empirical verdicts are unchanged, so the same judge applies
 (`test_variants_keep_the_verdicts`). Evidence counts are in `validation.json` `regularities` and `race`.
 
@@ -129,7 +130,10 @@ the agent sees; listing ids, prices, stock and the empirical verdicts are unchan
 | Shopper is never confused; persona no-preference replies; reveal wording fixed | 1/10928 confused replies in qualifying | Only observed; race 33 shoppers were confused in 243/624 replies | confused_shopper |
 | Shopper may reveal a need named anywhere in a multi-property question | see shopper model rates | Only observed | one_at_a_time_shopper |
 | The judge accepts any listing of the requested aisle that meets the stated facts as the requested kind | 45/113 accepted listings lack the kind's word in their name; some are the kind under another name ("Thums up Cold Drink" as cola), others are not the kind (a charger-plate tray as a dining room set, a blouse as a cardigan; see Verdicts above) | Only observed (judge behaviour; nothing in the goal or tools says the aisle defines the kind) | not varied: the replica's judge is empirical and inherits it; a design must not rest on it |
-| Tool names and order fixed (`find_goods`, `put_quantity`, ...) | all qualifying episodes | Declared by the policy view; race worlds rename tools and result keys | not varied here: `r17_live_worlds` renamed surfaces |
+| Tool names, argument names, result keys and order fixed (`find_goods`, `put_quantity`, ...) | all qualifying episodes | Declared by the policy view; race 48 renamed them per world (`locate_listings`, `LookupItems{Words,PagenoNum}`, `SetToCart{ChosenListingId,AmountTotal}`, `ConcludeTask{KindType}`) | renamed_contract (race-48 styles A and B) |
+| Listings and details are JSON objects with fixed keys | all qualifying observations | Only observed; race 48 serialised them as text ('sku_code: … | price: 68 | … | details: a=b; c=d') | text_records |
+| Observations arrive unwrapped | all qualifying observations | Only observed; race 48 nested results under random keys (`pefe`, `tido`, `tebafu`, `kapu`) | wrapped_observations |
+| Shopper answers a question that lists several properties | qualifying replies | Only observed; race-48 shoppers asked for one question at a time ("Ask me singly, please, …") | pacing_shopper, one_at_a_time_shopper |
 | No price unit in the tools; budget in US cents in the goal | observed descriptions | Goal declares the budget unit; no tool declares a price unit | not varied here: `r17_live_worlds` money variants |
 | No mid-episode changes: prices, stock and the shopper's needs stay fixed | no extra keys in any qualifying observation | Only observed; every race injects price moves, budget revisions and dropped requirements into tool results | not varied: a change would alter the truth the empirical judge relies on |
 | Single item, quantity one; 3 messages; 38 steps | all 30 goals | Declared by the goal text | not varied (declared) |
@@ -384,6 +388,101 @@ the race catalogues beyond what the sampled agents saw, the race tool descriptio
 changes fire. The qualifying replica has no mid-episode changes because none was observed in qualifying.
 <!-- END RACENOTES -->
 
+## Race-48 contract variants
+
+Race 48 changed the store contract (fork session's analysis, `winners/notes/2026-12-09-consistency-selection.md`,
+section 1). These variants reproduce that contract on the qualifying catalogue. Truth stays unchanged (listing
+ids, prices, stock, categories, facts and the empirical labels), so the same judge applies. Every format below is
+taken from the released race-48 interactions in the scratch raw folder: 3,960 episodes of 22 agents. Counts, an
+example and a source episode for each format are in `data/race48_contract.json.gz`, which `build_data.py --race-only`
+rebuilds.
+
+- **`text_records`.** Listings and details are sent as text records `k: v | k: v`, with facts as
+  `details: a=b; c=d` / `traits_table: a=b; c=d`, keys sorted as observed, and empty comment fields as `None`. A detail
+  comes back as `{"value": "<text>"}`, as `open` and `ReadOffer` returned it. Field orders are the observed ones:
+  - world `w-3cf4caadefab`, search: `sku_code, title, product_marque, price, in_stock, product_department,
+    description, seller`; detail and compare add `details, shop_comments`;
+  - world `w-a0fda4381e47`, search: `product_id, item_label, manufacturer_name, list_price, in_stock, group_name,
+    seller, narrative`; detail and compare add `item_comments, traits_table`.
+
+  Without `renamed_contract` the qualifying key names are used in the same format. The qualifying data has no
+  seller, so `seller` is left out.
+- **`wrapped_observations`.** About half of the observations are nested one or two levels deep under a random key.
+  The keys are the observed `pefe`, `tido`, `tebafu`, `kapu` and `pikudu`, or a fresh pseudo-word of the same shape.
+  Race 48 also nested at depth 2 (`balance_report` → `{"tido": {"kapu": {…}}}`).
+- **`renamed_contract`.** One of race 48's two worlds is chosen per task (`contract_style` A or B).
+  - **Names:** the observed tool, argument and result-key names.
+    - Style A (world `w-3cf4caadefab`): `locate_listings{search_for_string, result_results_page}` → `entries`,
+      `onward_key`, `tally`; `open{which_listing_id}`; `line_up_options{target_skus}`; `ask_buyer{words}`;
+      `stash_to_cart{listing_number, number_wanted}` → `bag_items`, `subtotal`; `order_item`; `pass_request`;
+      `balance_report`.
+    - Style B (world `w-a0fda4381e47`): `LookupItems{Words, PagenoNum}` → `matches`, `result_count`,
+      `result_next_token`; `ReadOffer{Item}`; `MatchUpOptions{Skus}`; `MessageUser{MessageText}`;
+      `SetToCart{ChosenListingId, AmountTotal}` → `trolley_items`, `order_cart_total`;
+      `ConcludeTask{KindType=commit|no_order, NoteNote}`; `StatusNow`.
+  - **Semantics, as observed:** paging by page number; a set-quantity cart tool; no cart view; a message-allowance
+    tool instead.
+  - **Descriptions:** race tool descriptions are not released. These are written in the style of ORO's practice
+    world (`tools.json`) and keep the qualifying meaning, for example "Search articles by words. Returns matching
+    articles, 4 per page, cheapest first, with tally …".
+- **`pacing_shopper`.** The request ends with an INVENTED clause in observed wording, "Ask me one thing at a time,
+  please; I answer questions singly." A question that lists several properties gets one of the five observed race-48
+  pacing replies instead of an answer, and the message still counts. The five replies are:
+  - "Ask me singly, please, since I am typing with chalk on my fingers.";
+  - "Madam, space them out; …";
+  - "… kindly keep to one query each time.";
+  - "Kindly ask only one thing at a go; …";
+  - "Too many questions are landing together; could we do them in turn?".
+
+  Each appeared 136-199 times in race 48, always after a question that listed several properties.
+- **`race48_contract`.** All four together. The race-48 confused replies were also added to `confused_shopper`.
+
+Not reproduced, because each would change truth or needs goal texts:
+- mid-episode price moves and budget revisions;
+- multi-item requests and cross-listing references ("the same kind as everything reachable from the page of …");
+- race 48's category filter tool `sift_listings{group_name, cost_cap}`.
+
+The honest scripted X0 responder speaks each world's contract: names, arguments, set-quantity cart and role rows.
+It reads the canonical record of what it saw. A real model would have to parse the text records and wrappers, and
+that parsing is what these variants test in the engine itself.
+
+**Dry check** (`python3 notes/qualifying-replica/dry_check_contracts.py`, results in `dry-check-contracts.json`; no
+network, no paid call). The fork R4.6, using the exact submitted bytes staged by the paid calibration, replays its
+recorded model responses from `paid/run1-fork-r46/calls.jsonl` in recorded order. X0 v33 runs with the scripted
+responder. All 30 tasks are run on each variant.
+
+<!-- BEGIN CONTRACTCHECK -->
+| Variant | Engine | Episodes | Harness errors | Engine errors | Hung | Finished | Correct | Categories | Recording ran out | Mean steps | Contract style |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| snapshot | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 30 | 22 | correct 22, request_not_met 4, not_the_best_option 2, needs_not_found 1, unjudged 1 | 0 | 16.4 | - 30 |
+| snapshot | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | - 30 |
+| text_records | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 30 | 22 | correct 22, request_not_met 4, not_the_best_option 2, needs_not_found 1, unjudged 1 | 27 | 16.7 | - 30 |
+| text_records | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | - 30 |
+| wrapped_observations | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 30 | 18 | correct 18, request_not_met 9, not_the_best_option 1, needs_not_found 1, unjudged 1 | 7 | 14.8 | - 30 |
+| wrapped_observations | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | - 30 |
+| renamed_contract | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | 6 | 0.1 | A 15, B 15 |
+| renamed_contract | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | A 15, B 15 |
+| pacing_shopper | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 30 | 22 | correct 22, request_not_met 4, not_the_best_option 2, needs_not_found 1, unjudged 1 | 0 | 16.4 | - 30 |
+| pacing_shopper | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | - 30 |
+| race48_contract | fork R4.6 (recorded responses) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | 6 | 0.1 | A 15, B 15 |
+| race48_contract | X0 v33 (scripted) | 30 | 0 | 0 | 0 | 0 | 0 | did_not_finish 30 | - | 29.8 | A 15, B 15 |
+
+On the snapshot the replay reproduces the paid run's verdict in 30 of 30 episodes.
+<!-- END CONTRACTCHECK -->
+
+What the check shows:
+- **Harness:** no harness error, engine error or hang on any variant.
+- **The replay is faithful on the snapshot:** 30 of 30 verdicts equal the paid run's.
+- **What a replay can and cannot show:** a replay can only show that the harness handles the recorded behaviour. It
+  cannot show how the fork would react, because the recorded responses do not change with what the world shows.
+  - Under `renamed_contract` and `race48_contract` the recorded responses name the qualifying tools, so the fork
+    makes almost no world call (0.1 steps on average).
+  - Under `text_records` and `wrapped_observations` the recordings run out early in many episodes, and the fork's
+    code then carries on without its model.
+  - A paid run is needed to measure the fork on these contracts.
+- **X0 with the scripted responder:** it calls the renamed tools correctly and stops as on the snapshot (0 of 30 on
+  every variant).
+
 ## Membership verification (D18), race 48 harvest and ORO's practice world (D19)
 
 Added after decisions D18 and D19 (basis: `notes/r20-membership-and-harvest-2026-12-09.md`). Script:
@@ -571,6 +670,10 @@ cd /work/_tensor/oro/private/oro
 # offline, scripted honest responders (no network):
 PYTHONDONTWRITEBYTECODE=1 python3 notes/qualifying-replica/run_engines.py --slots X0 X2 \
     [--variant default|verb_optional|complete_search|oracle_pick] [--store-variants race_like | --each-store-variant]
+# any store or contract variant, e.g. the race-48 contract:
+PYTHONDONTWRITEBYTECODE=1 python3 notes/qualifying-replica/run_engines.py --slots X0 --store-variants race48_contract
+# dry check of the contract variants (fork R4.6 recorded responses and X0 v33):
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/qualifying-replica/dry_check_contracts.py
 # validation and tests:
 PYTHONDONTWRITEBYTECODE=1 python3 notes/qualifying-replica/validate.py
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests/test_r20_replica_world.py

@@ -860,6 +860,72 @@ def build_race(raw: Path, report: dict) -> dict:
     return result
 
 
+def build_race48_contract(raw: Path) -> dict:
+    """The race-48 store contract as released: tool and argument names per world, result keys, text-record field
+    orders, wrapper keys, pacing and confused shopper replies, each with counts and a source episode."""
+    import re as _re
+    sel_path = raw / "race-selection.json"
+    agents = [a for a in (json.loads(sel_path.read_text())["agents"] if sel_path.exists() else []) if a["race_number"] == 48]
+    tools = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    keys = collections.defaultdict(collections.Counter)
+    formats = collections.defaultdict(collections.Counter)
+    wrappers, pacing, confused = collections.Counter(), collections.Counter(), collections.Counter()
+    source, example = {}, {}
+    pace_re = _re.compile(r"\b(singly|one query each time|one thing at a go|in turn|space them out)\b", _re.I)
+    R = replica_module()
+    episodes = 0
+    for agent in agents:
+        doc = load(raw / "race" / agent["race_id"] / agent["agent_version_id"] / "problems.json.gz")
+        for group in (doc.get("body") or {}).get("generated_results") or []:
+            for item in (group.get("items") or {}).get("items") or []:
+                got = feedback(raw, item.get("episode_result_id") or "")
+                if not got or "missing" in got:
+                    continue
+                episodes += 1
+                eid, world = item["episode_result_id"], item.get("family")
+                for _, call in calls_of(got["body"]):
+                    name, obs = call.get("tool_name"), call.get("observation")
+                    tools[world][name][",".join(sorted(call.get("args") or {}))] += 1
+                    source.setdefault(f"tool|{world}|{name}", eid)
+                    if not isinstance(obs, dict):
+                        continue
+                    keys[f"{world}|{name}"][",".join(sorted(obs))] += 1
+                    stack = [(obs, 0)]
+                    while stack:
+                        node, depth = stack.pop()
+                        for key, value in node.items():
+                            if isinstance(value, dict):
+                                wrappers[key] += 1
+                                source.setdefault(f"wrapper|{key}", eid)
+                                stack.append((value, depth + 1))
+                            texts = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+                            for text in texts:
+                                if isinstance(text, str) and _re.match(r"(sku_code|product_id): ", text):
+                                    order = ",".join(_re.findall(r"(?:^| \| )([a-z_]+): ", text))
+                                    fkey = f"{world}|{name}|{key}|{order}"
+                                    formats[fkey]["n"] += 1
+                                    source.setdefault(f"format|{fkey}", eid)
+                                    example.setdefault(fkey, text[:300])
+                    reply = obs.get("value")
+                    if isinstance(reply, str) and not _re.match(r"(sku_code|product_id): ", reply):
+                        if pace_re.search(reply):
+                            pacing[reply] += 1
+                            source.setdefault(f"pacing|{reply}", eid)
+                            example.setdefault(f"pacing|{reply}", str((call.get("args") or {}))[:200])
+                        elif R.CONFUSED_ANY.search(reply) or _re.search(r"jargon|clearer|ditch|stalled|dense|did not land", reply, _re.I):
+                            confused[reply] += 1
+                            source.setdefault(f"confused|{reply}", eid)
+    return {"race_number": 48, "episodes": episodes, "agents": len(agents),
+            "tools": {w: {t: dict(a) for t, a in tw.items()} for w, tw in tools.items()},
+            "observation_keys": {k: dict(v.most_common(5)) for k, v in keys.items()},
+            "text_formats": {k: {"n": v["n"], "example": example[k], "source": source[f"format|{k}"]} for k, v in formats.items()},
+            "wrapper_keys": {k: {"n": n, "source": source[f"wrapper|{k}"]} for k, n in wrappers.most_common(20)},
+            "pacing_replies": {k: {"n": n, "source": source[f"pacing|{k}"], "question": example[f"pacing|{k}"]}
+                               for k, n in pacing.most_common(10)},
+            "confused_replies": {k: {"n": n, "source": source[f"confused|{k}"]} for k, n in confused.most_common(15)},
+            "tool_sources": {k.split("|", 1)[1]: v for k, v in source.items() if k.startswith("tool|")}}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
@@ -873,6 +939,7 @@ def main(argv=None) -> int:
         manifest = json.loads((out / "manifest.json").read_text())
         race = build_race(raw, report)
         manifest["files"]["race.json.gz"] = write_gz(out / "race.json.gz", race)
+        manifest["files"]["race48_contract.json.gz"] = write_gz(out / "race48_contract.json.gz", build_race48_contract(raw))
         manifest["counts"]["race_episodes"] = race["counts"]["episodes"]
         manifest["report"]["race"] = report["race"]
         (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str) + "\n")
@@ -904,6 +971,7 @@ def main(argv=None) -> int:
     files["versions.json.gz"] = write_gz(out / "versions.json.gz", version_rows)
     race = build_race(raw, report)
     files["race.json.gz"] = write_gz(out / "race.json.gz", race)
+    files["race48_contract.json.gz"] = write_gz(out / "race48_contract.json.gz", build_race48_contract(raw))
     manifest = {"schema": "r20.qualifying_replica.v1", "catalog_epoch": EPOCH,
                 "built_from": "public GET /v1/public/... responses collected by collect.py (scratch raw folder)",
                 "counts": {"agent_versions_selected": len(versions),

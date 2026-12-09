@@ -443,7 +443,105 @@ def test_variants_keep_the_verdicts(store):
     found = correct_order(store)
     task_id, pid = found
     for name in list(R.STORE_VARIANTS) + ["race_like"]:
+        if name == "renamed_contract":
+            continue   # speaks other tool names: test_renamed_contract_round_trip_keeps_the_verdict
         world = R.ReplicaWorld(task_id, store=store, variants=[name])
         world.respond({"step": 1, "action": {"name": "put_quantity", "args": {"article": pid, "verb_type": "plus"}}})
         world.respond({"step": 2, "action": {"name": "submit_purchase", "args": {}}})
         assert R.judge(world).correct, name
+
+
+# ---------------------------------------------------------------------------- race-48 contract variants
+
+def contract_world(store, variants, style=None, task="t-38edeb49f9"):
+    return R.ReplicaWorld(task, store=store, variants=variants, contract_style=style)
+
+
+def unwrap(obs):
+    while isinstance(obs, dict) and len(obs) == 1 and isinstance(next(iter(obs.values())), dict) \
+            and next(iter(obs)) not in ("value",):
+        obs = next(iter(obs.values()))
+    return obs
+
+
+def test_contract_formats_come_from_the_released_race48_data(store):
+    data = R._read("race48_contract.json.gz")
+    assert data["race_number"] == 48 and data["episodes"] >= 1000
+    for style, world_id in (("A", "w-3cf4caadefab"), ("B", "w-a0fda4381e47")):
+        names = set(data["tools"][world_id])
+        table = R.RACE48_STYLES[style]
+        for canonical, entry in table.items():
+            if isinstance(entry, tuple) and len(entry) == 2 and isinstance(entry[1], dict):
+                tool, args = entry
+                assert tool in names, (style, tool)
+                seen_args = set().union(*(set(k.split(",")) for k in data["tools"][world_id][tool]))
+                assert set(args.values()) <= seen_args | {"KindType", "NoteNote"} | set(), (style, tool, args)
+        formats = [k for k in data["text_formats"] if k.startswith(world_id)]
+        for field in table["record"]:
+            assert any(field in k for k in formats), (style, field)
+    for reply in R.PACING_REPLIES:
+        assert reply in data["pacing_replies"], reply
+    for key in R.WRAPPER_KEYS:
+        assert key in data["wrapper_keys"] or key in {"pikudu", "pufitu"}, key
+
+
+def test_text_records_and_wrappers(store):
+    world = contract_world(store, ["text_records"])
+    obs = world.respond({"step": 1, "action": {"name": "find_goods", "args": {"free_search_for": "Dining room sets"}}})["observation"]
+    assert all(isinstance(row, str) and row.startswith("id: p-") and " | price: " in row for row in obs["listings_set"])
+    pid = obs["listings_set"][0].split(" | ")[0].split(": ")[1]
+    detail = world.respond({"step": 2, "action": {"name": "detail_product", "args": {"chosen_item_id": pid}}})["observation"]
+    assert set(detail) == {"value"} and " | facts: " in detail["value"]
+    wrapped = contract_world(store, ["wrapped_observations"])
+    depths = []
+    for step in range(1, 11):
+        raw = wrapped.respond({"step": step, "action": {"name": "trolley_contents", "args": {}}})["observation"]
+        depth = 0
+        while set(raw) != {"grand_total_cost", "lines_lines"}:
+            raw = next(iter(raw.values()))
+            depth += 1
+        depths.append(depth)
+    assert 0 in depths and max(depths) >= 1
+
+
+@pytest.mark.parametrize("style", ["A", "B"])
+def test_renamed_contract_round_trip_keeps_the_verdict(store, style):
+    found = correct_order(store)
+    task_id, pid = found
+    world = contract_world(store, ["renamed_contract"], style, task_id)
+    table = R.RACE48_STYLES[style]
+    names = [t["function"]["name"] for t in world.tools]
+    assert table["find_goods"][0] in names and "find_goods" not in names
+    tool, amap = table["put_quantity"]
+    cart = world.respond({"step": 1, "action": {"name": tool, "args": {amap["article"]: pid, amap["count_needed"]: 1}}})["observation"]
+    assert cart[table["cart_keys"][0]][0][table["cart_keys"][1]["id"]] == pid
+    if style == "A":
+        world.respond({"step": 2, "action": {"name": table["submit_purchase"][0], "args": {}}})
+    else:
+        world.respond({"step": 2, "action": {"name": "ConcludeTask", "args": {"KindType": "commit"}}})
+    verdict = R.judge(world)
+    assert verdict.correct and world.final_termination() == "placed_order" and not world.harness_errors
+    bad = contract_world(store, ["renamed_contract"], style).respond(
+        {"step": 1, "action": {"name": "find_goods", "args": {"free_search_for": "x"}}})["observation"]
+    assert bad == {"detail": "unknown tool find_goods", "error": "invalid_arguments"}
+
+
+def test_pacing_shopper(store):
+    world = contract_world(store, ["pacing_shopper"])
+    assert world.query.endswith(R.PACING_REQUEST)
+    reply = world.respond({"step": 1, "action": {"name": "contact_customer",
+                                                 "args": {"note_text": "What colour, style or size would you like?"}}})["observation"]
+    assert reply["value"] in R.PACING_REPLIES and len(world.messages) == 1
+    single = world.respond({"step": 2, "action": {"name": "contact_customer",
+                                                  "args": {"note_text": "What colour would you like?"}}})["observation"]
+    assert single["value"] not in R.PACING_REPLIES
+
+
+def test_race48_contract_preset_runs_x0_without_harness_errors(store):
+    import r20_replica_responders as RR
+    world = contract_world(store, ["race48_contract"], "B")
+    assert set(world.variants) == {"text_records", "wrapped_observations", "renamed_contract", "pacing_shopper"}
+    module = L.load_engine("X0", path=L.ROOT / "implementations/mixed_adaptive/agent.py")
+    run = R.run_engine(module, world, RR.x0(world), watchdog=120)
+    assert not world.harness_errors and not run.hung
+    assert all(call["name"] in {t["function"]["name"] for t in world.tools} for call in world.calls)
