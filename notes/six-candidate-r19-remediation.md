@@ -155,3 +155,15 @@ zero-wrong-order gate. The paid judgement restarts after these updates.
 separate 10-goal stage, and starts only when nothing before it still has to be repeated: X0 v27 and X2 v2
 integrated, their own gates and the integrated fast checks green. Both engines run in one batch.
 
+
+**Where D8-D10 are recorded.** The R19 plan is a protected original of its author (Kevin); the checkpoint refuses
+an implementer's change to it after the freeze. Decisions D8, D9 and D10 are therefore recorded here, in
+[r19-overrestriction-analysis/README.md](r19-overrestriction-analysis/README.md) section 5 and in the appended
+AGENTS.md section "Standing build instructions narrowed for X0"; the plan's own table is left for its author to
+update. The rows as the user gave them:
+
+| # | Decision (user, December 9, 2026) |
+|---|---|
+| D8 | X0 takes the analysis's class A and class B updates. For X0 only, the class B shape-level checks may be relaxed (a value inside its own quote, the clause-ledger refusal and latch, overriding `requirements_complete:false`, prose around the JSON object, an unknown attribute blocking). Zero wrong orders and declines, the membership proof, the attribute judgement against the model, the repeated-read refusal, the message reserves and the R18 section 1 backstops stay. |
+| D9 | X1 stops for this cycle. X2 gets only the fix for its 0-row binding defect, then a paid check, and stops if it does not reach X0's level. |
+| D10 | Amends D3 and D9: the paid judgement runs on the 30 public goals with no 10-goal stage, started once nothing before it still has to be repeated. |

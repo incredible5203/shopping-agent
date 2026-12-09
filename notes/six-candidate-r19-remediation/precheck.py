@@ -6,8 +6,14 @@ sources (about 20 minutes):
 1. the whole `tests/` directory in six shards, in source mode, minus the
    evidenced R18 source-gate exclusions (R18 `run_source_suite.py`); this
    includes the R19 offline real-output gate, the mixed-world set, the
-   honest 30-goal clean-path runs and the unsafe real-output scans, which are
-   also reported separately from the shard JUnit results;
+   adversarial actor gate (129 episodes per engine whose model chooses world
+   actions), the honest 30-goal clean-path runs and the unsafe real-output
+   scans, which are also reported separately from the shard JUnit results;
+   then, reported only (never a failure), the guard precision on real output
+   (`tests/r19_guard_precision.py`, written to `guard-precision.json` in the
+   output folder): per engine, refused finish proposals that would have
+   scored 1 against 0, the last-refused-model-proposal counterfactual and the
+   first blocking decision of every failed recorded episode;
 2. the development matrix against the bound R17 control rerun: an X engine
    may not lose a completion the control has;
 3. the structure snapshot of every pair among the active X agents and of each
@@ -58,7 +64,9 @@ REPORTED_FILES = {   # separately reported subsets of the whole-suite run
     "mixed_worlds": "tests/test_six_candidate_r19_mixed_worlds.py",
     "r18_real_output_replay": "tests/test_six_candidate_r18_real_output_replay.py",
     "r18_mixed_acceptance": "tests/test_six_candidate_r18_mixed_acceptance.py",
+    "adversarial_actor": "tests/test_six_candidate_r19_adversarial_actor.py",
 }
+GUARD_PRECISION = ROOT / "tests/r19_guard_precision.py"
 
 
 def sha(path):
@@ -161,6 +169,24 @@ def main():
         report["reported_subsets"] = {name: outcomes.get(path) for name, path in REPORTED_FILES.items()}
         if suite.returncode != 0 or (summary.get("counts") or {}).get("failures") or (summary.get("counts") or {}).get("errors"):
             failures.append("source suite")
+        # 1b. guard precision on real output: a report, never a failure
+        precision_out = output / "guard-precision.json"
+        precision = subprocess.run([sys.executable, str(GUARD_PRECISION), str(precision_out)], cwd=ROOT,
+                                   capture_output=True, text=True)
+        (output / "guard-precision.log").write_text(precision.stdout + precision.stderr)
+        report["guard_precision"] = {"returncode": precision.returncode, "report": str(precision_out),
+                                     "table": [line for line in precision.stdout.splitlines() if not line.startswith("{")]}
+        try:
+            slots = json.loads(precision_out.read_text())["slots"]
+            report["guard_precision"]["slots"] = {
+                slot: ({"episodes": row["episodes"], "correct": row["correct"],
+                        "refused_finish_proposals": row["refused_finish_proposals"],
+                        "last_refused_model_proposal": row["last_refused_model_proposal"],
+                        "first_blocking_decision": row["first_blocking_decision"]["counts"]}
+                       if row["instrumented"] else {"episodes": row["episodes"], "status": row["status"]})
+                for slot, row in slots.items()}
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            report["guard_precision"]["summary_error"] = repr(exc)[:300]
         # 2. development matrix against the bound control
         matrix_out = output / "matrix-results.json"
         matrix = subprocess.run([sys.executable, str(MATRIX), "--output", str(matrix_out)], cwd=ROOT, capture_output=True, text=True)

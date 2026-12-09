@@ -934,11 +934,6 @@ plan or builds; only the user can change them. Details:
   run-cost bound, safe stops on adversarial input, and distinct native
   mechanisms with low cross-engine similarity. The list and the evidence are
   in [six-candidate-r19-proposal.md](notes/six-candidate-r19-proposal.md).
-  **Narrowed for X0 by the user on December 9, 2026** (R19 decision D8): the
-  shape-level checks listed there (value inside its own quote, clause-ledger
-  refusal and latch, overriding `requirements_complete:false`, prose around
-  the JSON object, an unknown attribute blocking) may be relaxed; zero wrong
-  orders and every other backstop stay.
 - **Earlier detection.** A conflict forecast when the plan is confirmed, a
   fixture feasibility check before the freeze, the fast pre-check after every
   engine change, early paired runs per family, isolated parallel work and
@@ -1201,3 +1196,16 @@ runs, X0 was the only engine that completed tasks.
    hotkeys before any submission, because ORO compares submissions across
    hotkeys. The frozen S and M files leave the pair set. This replaces
    "all 15 pairs" in the standing instruction, as the user decided.
+
+## Standing build instructions narrowed for X0 (user, December 9, 2026)
+
+R19 decision D8, after the
+[over-restriction analysis](notes/r19-overrestriction-analysis/README.md):
+for **X0 only**, "Keep the current strengths" no longer forbids relaxing the
+shape-level checks of the analysis's class B (a value inside its own quote,
+the clause-ledger refusal and latch, overriding `requirements_complete:false`,
+prose around the JSON object, an unknown attribute blocking). Zero wrong
+orders and declines, the membership proof, the engine's attribute judgement
+against the model, the repeated-read refusal, the message reserves and every
+other source-owned backstop stay. Decision D10: the paid judgement runs on
+the 30 public goals, once, when nothing before it still has to be repeated.
