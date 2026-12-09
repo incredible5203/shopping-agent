@@ -322,3 +322,18 @@ Record: [x0/x0-package5.md](six-candidate-r19-remediation/x0/x0-package5.md). X0
   - Every corpus is identical to v28: run 6 recorded 19/30, hybrid 130/150, honest 30/30, scan 83 with 0 wrong, adversarial actor 129/129, mixed worlds 10/10, gate 286.
   - Whole tree: only the 49 scratch-tree artefacts and the package-4 identity pin failed. The pin is now a post-freeze revision row with a `>= 28` form.
 - **Integrated checks:** package tests 306, adversarial actor and mixed worlds 166, gate 286, clause-ledger and X2 package-1 89, all passed; the checkpoint passes with X0 v29.
+
+## 13. Independent recheck of v29: one sibling route still open (December 9, 2026, about 05:55 UTC)
+
+Ruling: [x0/x0-package5-review.md](six-candidate-r19-remediation/x0/x0-package5-review.md).
+
+- v29 closes every reproduction of the package-4 ruling and opens no new route.
+- **The first held-back route is still open through the code-derived kind** (`ledger_requested_kind`). That path
+  uses the narrowed want form but not the clause-negation check. With "Not that I'm after anything from the router
+  parts range." (also "Unless I need…", "If I need…", "I wouldn't say I need…") and a first compile without
+  `item_intents`, the normal real shape (122 of 150 recorded episodes), v29 buys a router part; v27 stops safely.
+- v30 therefore takes:
+  - the reviewer's tested two-line fix: a kind from a range want only if the range is one `_request_ranges` accepts;
+  - only a connective before "I" in the want's clause, which closes other-speaker and habitual wordings;
+  - contrast words ("instead of", "rather than", "nothing in") never supplying the "<value> <field>" fold.
+- The remaining notes (duty, cheapest, date, soft paraphrase) can cost a message or a stop, never an order.
