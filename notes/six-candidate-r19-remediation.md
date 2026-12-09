@@ -286,3 +286,18 @@ Record: [x0/x0-package4.md](six-candidate-r19-remediation/x0/x0-package4.md). X0
   - R19-T18 and R19-T19, `tests/test_mixed_v2_remediation.py`, the 8 nodes the first v27 precheck found. These are D8 C3, the same ruling as R19-T11. The omitted operator is still detected and the model ledger is still not adopted; only the refusal is gone.
   - One post-freeze revision row for the package-3 identity test.
 - **Integrated checks:** package tests 216, transformed groups 887, 469 and 2,756, adversarial actor and mixed worlds 166, and real-output gate 286, all passed. The checkpoint passes with X0 v28.
+
+## 11. Independent review of v28: not released to the paid judgement (December 9, 2026, about 05:05 UTC)
+
+Ruling: [x0/x0-package4-review.md](six-candidate-r19-remediation/x0/x0-package4-review.md). Two v28 relaxations
+each open a wrong order that v27 did not have:
+
+- **A range the shopper names but does not want proves membership** (`_request_ranges` with `member`). An example
+  is "I don't want anything from the router parts range": v28 then buys the parts listing in a router world.
+- **A "<value> <field>" phrase from another clause becomes the record's value** (`fold_observed_shape`). In "a
+  cola as a six-pack; my brother likes the single pack type", v28 buys a single pack.
+
+Because the paid judgement runs once (D10), the fixes land first as v29. The same build takes non-blocking
+follow-ups 1, 3 and 4: duty wordings, "cheapest" wordings, and the direction cues for "before"/"by". Transforms
+R19-T18 and R19-T19 and the package-3 identity revision are accepted as written. The v28 precheck runs to
+completion only to surface failures outside the engine.
