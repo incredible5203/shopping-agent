@@ -746,25 +746,53 @@ NEAR_CONDITION = '\\b(?:unless|except|only if|if the|if it|if its|when the|in ca
 NEAR_LINKED = '\\b(?:same as|unlike|good fit|fit for|fits|suits?|goes? with|go together|matches up|match(?:es|ing)? the|listed|chosen|picked)\\b'
 NEAR_NEGATED = '^(?:not|no|never|anything but|anything except|other than)\\b'
 NEAR_YES_NO = ('yes', 'true', 'no', 'false')
+HELD_NOT = frozenset({'not', 'no', 'non', 'without', 'never'})
 
 def _near_words(text: str, camel: bool=True) -> list[str]:
     text = (_words(str(text)) if camel else str(text).lower()).replace('&', ' and ')
     return [_singular(w) for w in re.sub('[^a-z0-9.]+', ' ', text).split() if w.strip('.') and w not in NEAR_SMALL]
 
-def _near_holds(want: str, have: str) -> bool:
+def _near_holds(want: str, have: str, ignore: frozenset[str]=frozenset()) -> bool:
     forms = (_near_words(have), _near_words(have, False))
     h = set(forms[0]) | set(forms[1])
-    return _words_held(want, h, forms)
+    return _words_held(_bare_value(want), h, forms, ignore)
 
-def _words_held(want, h, forms):
+def _words_held(want, h, forms, ignore=frozenset()):
     for w in (_near_words(want), _near_words(want, False)):
+        w = [x for x in w if not any((_word_alike(x, d) for d in ignore))] or w
         if not w:
             continue
-        if all((x in h or (len(x) >= 4 and any((y.startswith(x) for y in h))) for x in w)):
+        if _negated_in(w, forms):
+            continue
+        if all((x in h or (len(x) >= 4 and any((y.startswith(x) or _word_alike(x, y) for y in h))) for x in w)):
             return True
         if len(w) >= 2 and any((''.join(w) in ''.join(f) for f in forms)):
             return True
     return False
+
+def _negated_in(want: list[str], forms: Any) -> bool:
+    if HELD_NOT & set(want):
+        return False
+    for f in forms:
+        for i, y in enumerate(f):
+            if any((y == x or (len(x) >= 4 and (y.startswith(x) or _word_alike(x, y))) for x in want)) and HELD_NOT & set(f[max(0, i - 2):i]):
+                return True
+    return False
+
+def _word_alike(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    n = 0
+    while n < min(len(a), len(b)) and a[n] == b[n]:
+        n += 1
+    return n >= 5 and len(a) - n <= 2 and len(b) - n <= 3
+
+def _bare_value(text: Any) -> str:
+    bare = re.sub('\\s*\\([^)]*\\)', ' ', str(text)).strip()
+    return bare if re.search('[a-z0-9]', bare, re.I) else str(text)
+
+def _ignored(prop: str, key: str='') -> frozenset[str]:
+    return frozenset(_near_words(prop)) | frozenset(_near_words(key))
 
 def _near_within(limit: str, value: str) -> bool | None:
     mine = _limits(limit)
@@ -5230,10 +5258,12 @@ class SearchRank:
             if owner != number or need in pointed or need in self.ref_values or (self.price_limit(need) is not None):
                 continue
             prop, _, value = need.partition(':')
-            prop, value = (prop.strip(), value.strip())
+            prop, value = (prop.strip(), _bare_value(value).strip())
             if not prop or not value or re.search(NEAR_CONDITION, value, re.I) or re.search(POINTING, value, re.I) or re.search(NEAR_LINKED, value, re.I) or re.search(NEAR_NEGATED, value, re.I) or re.search(FIT_CODE, value):
                 continue
             named = {k: str(v) for k, v in block.items() if _names(_spelled(prop), _spelled(k))}
+            if own:
+                named = {k: v for k, v in named.items() if _spelled(k) == _spelled(prop)} or named
             if value.lower() in NEAR_YES_NO:
                 if not named and (not _near_holds(prop, _dump(record))):
                     near = [f'{k}={v}' for k, v in block.items() if set(_near_words(prop)) & set(_near_words(k))]
@@ -5250,7 +5280,7 @@ class SearchRank:
             ways = [w for w in re.split('\\s+or\\s+', plain, flags=re.I) if w.strip()]
             if not ways or any((re.search(OPEN_NOT, w, re.I) and (not re.fullmatch('[\\w\\s.&/-]+', w)) for w in ways)):
                 continue
-            if not any((_near_holds(w, str(v)) for w in ways for v in (named.values() if own else block.values()))):
+            if not any((_near_holds(w, str(v), _ignored(prop, k)) for w in ways for k, v in (named.items() if own else block.items()))):
                 return (need, '; '.join((f'{k}={v}' for k, v in list(named.items())[:2])))
         return None
 
@@ -10471,7 +10501,6 @@ class CartFit:
         return min(fits, key=lambda i: self.price_of(i) or 0.0) if fits else None
 
     def states_needs(self, ident: str, number: int) -> bool:
-        block = _fact_block(self.full.get(ident) or {}) or {}
         for owner, need in self.needs_now():
             if owner != number:
                 continue
@@ -10483,26 +10512,42 @@ class CartFit:
                 if self.states_value(ident, prop, self.ref_values[need]) is False:
                     continue
                 return False
-            split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
-            barred = {'not', 'no', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}
-            if split(value) & barred:
-                return False
-            ways = [split(way) for way in re.split('\\s+or\\s+', value.strip(), flags=re.I)]
-            ways = [way for way in ways if way and (not way & STATED_LOOSE)]
-            if not ways:
-                return False
-            if not any((_names(_spelled(prop), _spelled(k)) and any((way <= split(str(v)) for way in ways)) for k, v in block.items())):
+            if not self.need_stated(ident, prop.strip(), _bare_value(value).strip()):
                 return False
         return True
 
-    def states_value(self, ident: str, prop: str, value: str) -> bool | None:
-        block = _fact_block(self.full.get(ident) or {}) or {}
+    def need_stated(self, ident: str, prop: str, value: str) -> bool:
+        pairs = self.prop_pairs(ident, prop)
+        if not pairs or not value:
+            return False
+        if re.match(NEAR_NEGATED, value, re.I):
+            barred = re.sub(NEAR_NEGATED, '', value, count=1, flags=re.I).strip()
+            options = [o for o in re.split('\\s*,\\s*|\\s+or\\s+|\\s+nor\\s+', barred) if o.strip()]
+            return bool(options) and (not any((_near_holds(o, v, _ignored(prop, k)) for o in options for k, v in pairs)))
+        if re.search('\\d', value) and _limits(value):
+            return any((_near_within(value, v) is True for _, v in pairs))
         split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
-        want = split(value)
-        held = [v for k, v in block.items() if _names(_spelled(prop), _spelled(k))]
-        if not want or not held:
+        barred = {'not', 'no', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}
+        if split(value) & barred:
+            return False
+        ways = [w for w in re.split('\\s+or\\s+', value, flags=re.I) if w.strip() and (not split(w) & STATED_LOOSE)]
+        return any((_near_holds(w, v, _ignored(prop, k)) for w in ways for k, v in pairs))
+
+    def prop_pairs(self, ident: str, prop: str, exact: bool=False) -> list[tuple[str, str]]:
+        record = self.full.get(ident) or {}
+        block = _fact_block(record) or {}
+        pool = {**{k: v for k, v in record.items() if isinstance(v, (str, int, float)) and (not isinstance(v, bool))}, **block}
+        want = _spelled(prop)
+        equal = [(k, str(v)) for k, v in pool.items() if want and _spelled(k) == want and str(v).strip()]
+        if equal or exact:
+            return equal
+        return [(k, str(v)) for k, v in block.items() if _names(want, _spelled(k)) and str(v).strip()]
+
+    def states_value(self, ident: str, prop: str, value: str) -> bool | None:
+        pairs = self.prop_pairs(ident, prop)
+        if not pairs or not _bare_value(value).strip():
             return None
-        return any((want <= split(str(v)) for v in held))
+        return any((_near_holds(value, v, _ignored(prop, k)) for k, v in pairs))
 
     def fuller_label(self, number: int, label: str) -> str:
         cat_key = self.category_key()
@@ -11029,7 +11074,7 @@ class CartFill:
                     return need
                 continue
             prop, _, value = need.partition(':')
-            prop, value = (prop.strip(), value.strip())
+            prop, value = (prop.strip(), _bare_value(value).strip())
             if need in self.ref_values:
                 if self.negated_ref(need) and self.states_value(ident, prop, self.ref_values[need]):
                     return need
@@ -11042,18 +11087,16 @@ class CartFill:
             if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
                 return need
             own = self.own_values(ident, prop)
-            if own and value and (not any((_near_holds(value, v) for v in own))) and self.shelf_says(number, prop, value):
+            if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
                 return need
         gap = self.near_need(ident, number, True)
         return gap[0] if gap else ''
 
     def own_values(self, ident: str, prop: str) -> list[str]:
-        record = self.full.get(ident) or {}
-        pairs = {**{k: v for k, v in record.items() if isinstance(v, (str, int, float)) and (not isinstance(v, bool))}, **(_fact_block(record) or {})}
-        return [str(v) for k, v in pairs.items() if prop and _names(_spelled(prop), _spelled(k)) and str(v).strip()]
+        return [v for _, v in self.prop_pairs(ident, prop)]
 
     def shelf_says(self, number: int, prop: str, value: str) -> bool:
-        return any((_near_holds(value, v) for i in self.named_ids(number) if i in self.full for v in self.own_values(i, prop)))
+        return any((_near_holds(value, v, _ignored(prop)) for i in self.named_ids(number) if i in self.full for v in self.own_values(i, prop)))
 
     def shelf_states(self, number: int, prop: str) -> bool:
         read = [i for i in self.named_ids(number) if i in self.full]
