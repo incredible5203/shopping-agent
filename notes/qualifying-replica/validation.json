@@ -1,0 +1,1512 @@
+{
+ "data_manifest_counts": {
+  "agent_versions_selected": 240,
+  "agent_versions_with_episodes": 75,
+  "qualifying_episodes": 4453,
+  "products": 2750,
+  "products_with_detail": 1453,
+  "search_page_keys": 5986,
+  "distinct_queries": 3311,
+  "race_episodes": 2520
+ },
+ "observation_fidelity": {
+  "episodes": 4453,
+  "episodes_fully_exact": 2629,
+  "per_tool": {
+   "contact_customer": {
+    "steps": 10991,
+    "exact": 8300,
+    "rate": 0.7552
+   },
+   "contrast_products": {
+    "steps": 9343,
+    "exact": 9343,
+    "rate": 1.0
+   },
+   "decline": {
+    "steps": 630,
+    "exact": 630,
+    "rate": 1.0
+   },
+   "detail_product": {
+    "steps": 8648,
+    "exact": 8648,
+    "rate": 1.0
+   },
+   "find_goods": {
+    "steps": 30415,
+    "exact": 30415,
+    "rate": 1.0
+   },
+   "put_quantity": {
+    "steps": 4014,
+    "exact": 4014,
+    "rate": 1.0
+   },
+   "submit_purchase": {
+    "steps": 3315,
+    "exact": 3315,
+    "rate": 1.0
+   },
+   "trolley_contents": {
+    "steps": 3492,
+    "exact": 3492,
+    "rate": 1.0
+   }
+  },
+  "search_detail_trolley_exact": {
+   "exact": 51898,
+   "steps": 51898,
+   "rate": 1.0
+  },
+  "termination_code": {
+   "match": 4453
+  },
+  "mismatch_examples": {
+   "contact_customer": [
+    {
+     "episode": "00021949-ae9a-4d93-80a2-42b65686dd03",
+     "step": 6,
+     "args": {
+      "note_text": "What closure would you like for the men's sneakers?"
+     },
+     "why": null
+    },
+    {
+     "episode": "00021949-ae9a-4d93-80a2-42b65686dd03",
+     "step": 7,
+     "args": {
+      "note_text": "What material would you like for the men's sneakers?"
+     },
+     "why": null
+    },
+    {
+     "episode": "00336066-cd12-4dd1-96e6-688463ec0a3b",
+     "step": 4,
+     "args": {
+      "note_text": "What style or closure would you like for the men's sneakers?"
+     },
+     "why": null
+    }
+   ]
+  }
+ },
+ "shopper_held_out": {
+  "messages": 10928,
+  "class_match": 10431,
+  "exact_text": 1057,
+  "true_reveals": 862,
+  "reveals_recovered": 578,
+  "predicted_reveals": 800,
+  "predicted_reveals_right": 578,
+  "unrecorded_questions": 6622,
+  "unrecorded_true_reveals": 499,
+  "unrecorded_replica_reveals": 433,
+  "class_rate": 0.9545,
+  "exact_rate": 0.0967,
+  "reveal_recall": 0.6705,
+  "reveal_precision": 0.7225,
+  "confusion(true,predicted)": {
+   "reveal->reveal": 588,
+   "generic->generic": 9853,
+   "generic->reveal": 212,
+   "reveal->generic": 274,
+   "other->generic": 1
+  }
+ },
+ "fallback_search": {
+  "held_out": {
+   "queries": 1180,
+   "nonempty": 845,
+   "aisle_right": 691,
+   "true_empty": 335,
+   "empty_agree": 326,
+   "aisle_accuracy": 0.8178,
+   "first_page_overlap_mean": 0.7345,
+   "complete_chain_recall_of_reachable_mean": 0.8593,
+   "complete_chain_precision_mean": 0.9141,
+   "count_ratio_median": 0.6,
+   "catalogue_products": 2256
+  },
+  "held_out_detail_only": {
+   "queries": 1180,
+   "nonempty": 845,
+   "aisle_right": 693,
+   "true_empty": 335,
+   "empty_agree": 326,
+   "aisle_accuracy": 0.8201,
+   "first_page_overlap_mean": 0.7227,
+   "complete_chain_recall_of_reachable_mean": 0.9021,
+   "complete_chain_precision_mean": 0.9348,
+   "count_ratio_median": 0.5,
+   "catalogue_products": 1348
+  },
+  "in_sample": {
+   "queries": 3215,
+   "true_empty": 892,
+   "empty_agree": 871,
+   "nonempty": 2323,
+   "aisle_right": 1919,
+   "aisle_accuracy": 0.8261,
+   "first_page_overlap_mean": 0.7631,
+   "complete_chain_recall_of_reachable_mean": 0.8497,
+   "complete_chain_precision_mean": 0.9266,
+   "count_ratio_median": 0.6349,
+   "catalogue_products": 2750
+  },
+  "in_sample_detail_only": {
+   "queries": 3215,
+   "true_empty": 892,
+   "empty_agree": 871,
+   "nonempty": 2323,
+   "aisle_right": 1909,
+   "aisle_accuracy": 0.8218,
+   "first_page_overlap_mean": 0.7456,
+   "complete_chain_recall_of_reachable_mean": 0.9129,
+   "complete_chain_precision_mean": 0.9531,
+   "count_ratio_median": 0.5439,
+   "catalogue_products": 1453
+  }
+ },
+ "verdict_agreement_leave_one_version_out": {
+  "episodes": 4453,
+  "all_episodes_category_agreement": 0.9724,
+  "final_orders_and_declines": 3922,
+  "judgeable": 3801,
+  "coverage": 0.9691,
+  "category_agreement_on_judged": 0.9995,
+  "passed_agreement_on_judged": 1.0,
+  "by_basis(basis,agree)": {
+   "empirical:True": 3769,
+   "rule:True": 30,
+   "rule:False": 2
+  },
+  "unjudged_real_categories": {
+   "needs_not_found": 5,
+   "request_not_met": 64,
+   "correct": 50,
+   "not_the_best_option": 2
+  },
+  "false_correct": 0,
+  "false_wrong": 0,
+  "orders_only": {
+   "n": 3292,
+   "judged": 3171,
+   "agree": 3169
+  },
+  "declines_only": {
+   "n": 630,
+   "judged": 630,
+   "agree": 630
+  }
+ },
+ "calibration": {
+  "versions": 75,
+  "versions_with_50plus_episodes": 74,
+  "spearman_replica_vs_real": 0.9922,
+  "spearman_upper_vs_real": 0.9947,
+  "mean_abs_error": 0.0113,
+  "named": [
+   {
+    "version": "06b15a8f-5d86-7c97-8000-1191fc298807",
+    "name": "win",
+    "reason": "pinned: M0 v19 (hot2, win)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b14521-bc31-7f42-8000-069331c82c0b",
+    "name": "VENUS",
+    "reason": "pinned: VENUS v10 (public winner source of the fork)",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.85,
+    "unjudged": 0
+   },
+   {
+    "version": "06b193ab-a24d-7710-8000-63ad31080bf3",
+    "name": "cruz",
+    "reason": "pinned: VENUS fork R4.6 (emerald/hot1, cruz)",
+    "episodes": 60,
+    "real_final_score": 0.7,
+    "harvested_real_pass_rate": 0.7,
+    "replica_score": 0.7,
+    "replica_upper": 0.7,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a90-6e9f-76a1-8000-a4a644aeddb0",
+    "name": "mind",
+    "reason": "pinned: X0 v19 (hot3, mind)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b19439-9274-763b-8000-f3946ec62b13",
+    "name": "find_goods",
+    "reason": "pinned: X0 v33 (hot3, find_goods)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16db3-6e83-76b5-8000-28d7ab406c2b",
+    "name": "win",
+    "reason": "pinned: M0 R17 (hot2, win)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a8d-a3e6-7b9b-8000-30a38726712f",
+    "name": "free",
+    "reason": "pinned: S0 v19 (hot1, free)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b04862-d027-72e3-8000-e940138627b3",
+    "name": "child",
+    "reason": "pinned: child v4 (public leader)",
+    "episodes": 60,
+    "real_final_score": 0.9333,
+    "harvested_real_pass_rate": 0.9333,
+    "replica_score": 0.9167,
+    "replica_upper": 0.9333,
+    "unjudged": 1
+   }
+  ],
+  "table": [
+   {
+    "version": "06b087f8-8325-7018-8000-ee1de54ba385",
+    "name": "child",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.95,
+    "harvested_real_pass_rate": 0.95,
+    "replica_score": 0.95,
+    "replica_upper": 0.95,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16fc5-9808-7481-8000-f3b2b3d29918",
+    "name": "KONAMI",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.9334,
+    "harvested_real_pass_rate": 0.9333,
+    "replica_score": 0.9333,
+    "replica_upper": 0.9333,
+    "unjudged": 0
+   },
+   {
+    "version": "06b095e1-ff56-79a9-8000-07f604177521",
+    "name": "Happy",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.9333,
+    "harvested_real_pass_rate": 0.9333,
+    "replica_score": 0.9333,
+    "replica_upper": 0.9333,
+    "unjudged": 0
+   },
+   {
+    "version": "06b04862-d027-72e3-8000-e940138627b3",
+    "name": "child",
+    "reason": "pinned: child v4 (public leader)",
+    "episodes": 60,
+    "real_final_score": 0.9333,
+    "harvested_real_pass_rate": 0.9333,
+    "replica_score": 0.9167,
+    "replica_upper": 0.9333,
+    "unjudged": 1
+   },
+   {
+    "version": "06b18b95-1f4e-7af9-8000-2d42a95fe1e7",
+    "name": "Heron",
+    "reason": "leaderboard bin 0.9",
+    "episodes": 60,
+    "real_final_score": 0.9333,
+    "harvested_real_pass_rate": 0.9333,
+    "replica_score": 0.8667,
+    "replica_upper": 0.9333,
+    "unjudged": 4
+   },
+   {
+    "version": "06b1824f-5c5e-7492-8000-bdcb9375f5c1",
+    "name": "PSG",
+    "reason": "leaderboard bin 0.9",
+    "episodes": 60,
+    "real_final_score": 0.9167,
+    "harvested_real_pass_rate": 0.9167,
+    "replica_score": 0.8667,
+    "replica_upper": 0.9167,
+    "unjudged": 3
+   },
+   {
+    "version": "06b17eff-7dd3-7cd8-8000-a292c2e2e8f3",
+    "name": "RED",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.9167,
+    "harvested_real_pass_rate": 0.9167,
+    "replica_score": 0.9167,
+    "replica_upper": 0.9167,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16df3-c0d9-7183-8000-11c463fdc0b9",
+    "name": "ORO2",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.9167,
+    "harvested_real_pass_rate": 0.9167,
+    "replica_score": 0.9167,
+    "replica_upper": 0.9167,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16fe7-27ae-7fa2-8000-0a13bb984503",
+    "name": "rabbit",
+    "reason": "leaderboard bin 0.9",
+    "episodes": 60,
+    "real_final_score": 0.9,
+    "harvested_real_pass_rate": 0.9,
+    "replica_score": 0.9,
+    "replica_upper": 0.9167,
+    "unjudged": 1
+   },
+   {
+    "version": "06b16617-e940-75a5-8000-b1737eb90d9c",
+    "name": "Great Circle",
+    "reason": "leaderboard bin 0.9",
+    "episodes": 60,
+    "real_final_score": 0.9,
+    "harvested_real_pass_rate": 0.9,
+    "replica_score": 0.9,
+    "replica_upper": 0.9167,
+    "unjudged": 1
+   },
+   {
+    "version": "06b14366-33f8-7454-8000-af0cdef2d606",
+    "name": "Wonderful Way",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8834,
+    "harvested_real_pass_rate": 0.8833,
+    "replica_score": 0.8833,
+    "replica_upper": 0.8833,
+    "unjudged": 0
+   },
+   {
+    "version": "06b0dbda-c888-7dfe-8000-097d0d4edda1",
+    "name": "K.MBAPPE",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8834,
+    "harvested_real_pass_rate": 0.8833,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8833,
+    "unjudged": 1
+   },
+   {
+    "version": "06b19033-f294-765b-8000-332e011e94c1",
+    "name": "Sextant Arc",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8834,
+    "harvested_real_pass_rate": 0.8833,
+    "replica_score": 0.8833,
+    "replica_upper": 0.8833,
+    "unjudged": 0
+   },
+   {
+    "version": "06b193b5-9295-79f2-8000-f5132dc3e963",
+    "name": "VENUS",
+    "reason": "leaderboard bin 0.8",
+    "episodes": 60,
+    "real_final_score": 0.8834,
+    "harvested_real_pass_rate": 0.8833,
+    "replica_score": 0.8833,
+    "replica_upper": 0.8833,
+    "unjudged": 0
+   },
+   {
+    "version": "06b030a1-c7ea-749f-8000-63533d7bcc1b",
+    "name": "SP",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8834,
+    "harvested_real_pass_rate": 0.8833,
+    "replica_score": 0.8833,
+    "replica_upper": 0.8833,
+    "unjudged": 0
+   },
+   {
+    "version": "06b18ea0-011a-7542-8000-fc0fb1b3b73f",
+    "name": "YOLO",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b184df-937f-7535-8000-9a1d81325c3f",
+    "name": "student",
+    "reason": "leaderboard bin 0.8",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b09c68-4be1-7bd5-8000-3f16526eaf37",
+    "name": "CanCanCan",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b11b89-0442-7502-8000-a2c2a2f0399f",
+    "name": "Green",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b1849f-e62f-73ed-8000-dfdd62749b50",
+    "name": "Verity",
+    "reason": "leaderboard bin 0.8",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b157a0-ae73-7b83-8000-13aa654ae644",
+    "name": "Lecoo",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b0ed8d-097f-7439-8000-841396346028",
+    "name": "Friend",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.8667,
+    "unjudged": 0
+   },
+   {
+    "version": "06af605b-cf74-7e68-8000-1fbbc47fbffe",
+    "name": "nino",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8667,
+    "replica_score": 0.8667,
+    "replica_upper": 0.9,
+    "unjudged": 2
+   },
+   {
+    "version": "06b15948-b952-77b0-8000-830d417d3a99",
+    "name": "I Just Cant Wait To Be King",
+    "reason": "race 49 qualifier",
+    "episodes": 13,
+    "real_final_score": 0.8667,
+    "harvested_real_pass_rate": 0.8462,
+    "replica_score": 0.8462,
+    "replica_upper": 0.8462,
+    "unjudged": 0
+   },
+   {
+    "version": "06b104f9-24b4-799b-8000-f6c5a688ceb2",
+    "name": "seraphine",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.8333,
+    "replica_upper": 0.85,
+    "unjudged": 1
+   },
+   {
+    "version": "06b18535-f9a0-7a43-8000-965290ec5bd9",
+    "name": "A",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.85,
+    "unjudged": 0
+   },
+   {
+    "version": "06b14521-bc31-7f42-8000-069331c82c0b",
+    "name": "VENUS",
+    "reason": "pinned: VENUS v10 (public winner source of the fork)",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.85,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16a5d-26e2-71d5-8000-385c91832fe5",
+    "name": "sword",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.8333,
+    "replica_upper": 0.85,
+    "unjudged": 1
+   },
+   {
+    "version": "06b0d234-56a5-7c1e-8000-b4d72e43f00a",
+    "name": "shame",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.8333,
+    "replica_upper": 0.85,
+    "unjudged": 1
+   },
+   {
+    "version": "06b172ff-64f5-7760-8000-418fb5571c40",
+    "name": "sedge_v5",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.85,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15608-c806-7930-8000-6a4451eb9eeb",
+    "name": "MyMother",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.8667,
+    "unjudged": 1
+   },
+   {
+    "version": "06b105ae-7172-74b7-8000-55560959112a",
+    "name": "REIGN",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.85,
+    "unjudged": 0
+   },
+   {
+    "version": "06b182a6-61d8-7001-8000-4eeb2c4d5f3e",
+    "name": "Shearwater",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.85,
+    "harvested_real_pass_rate": 0.85,
+    "replica_score": 0.85,
+    "replica_upper": 0.8667,
+    "unjudged": 1
+   },
+   {
+    "version": "06b0db2f-9b63-76bf-8000-eebc51ae5f2f",
+    "name": "Elon",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8334,
+    "harvested_real_pass_rate": 0.8333,
+    "replica_score": 0.8333,
+    "replica_upper": 0.8333,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a9c-1c1f-78c4-8000-211b626749af",
+    "name": "hiro",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8333,
+    "harvested_real_pass_rate": 0.8333,
+    "replica_score": 0.8333,
+    "replica_upper": 0.85,
+    "unjudged": 1
+   },
+   {
+    "version": "06b096ed-734c-71d2-8000-5a47f4a3736c",
+    "name": "Ledger",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8167,
+    "harvested_real_pass_rate": 0.8167,
+    "replica_score": 0.8167,
+    "replica_upper": 0.8167,
+    "unjudged": 0
+   },
+   {
+    "version": "06b18142-bb04-741f-8000-a68626e5158f",
+    "name": "Meridian",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8167,
+    "harvested_real_pass_rate": 0.8167,
+    "replica_score": 0.8167,
+    "replica_upper": 0.8333,
+    "unjudged": 1
+   },
+   {
+    "version": "06b18456-2b58-7267-8000-7f18c4d60a18",
+    "name": "emerald",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8167,
+    "harvested_real_pass_rate": 0.8167,
+    "replica_score": 0.8167,
+    "replica_upper": 0.8333,
+    "unjudged": 1
+   },
+   {
+    "version": "06b184b0-3e10-7f1a-8000-c98145501ce8",
+    "name": "KISAME",
+    "reason": "leaderboard bin 0.8",
+    "episodes": 60,
+    "real_final_score": 0.8167,
+    "harvested_real_pass_rate": 0.8167,
+    "replica_score": 0.8167,
+    "replica_upper": 0.8167,
+    "unjudged": 0
+   },
+   {
+    "version": "06b184c6-b1ba-7a3f-8000-813ebb25a1c9",
+    "name": "cairn-sweep",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8,
+    "harvested_real_pass_rate": 0.8,
+    "replica_score": 0.7833,
+    "replica_upper": 0.8,
+    "unjudged": 1
+   },
+   {
+    "version": "06ae7427-c0fe-7b02-8000-b57d1ebbb989",
+    "name": "Orochimaru",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.8,
+    "harvested_real_pass_rate": 0.8,
+    "replica_score": 0.7333,
+    "replica_upper": 0.8167,
+    "unjudged": 5
+   },
+   {
+    "version": "06b130ad-e708-75e3-8000-553517b677ba",
+    "name": "Elon",
+    "reason": "leaderboard bin 0.7",
+    "episodes": 60,
+    "real_final_score": 0.7834,
+    "harvested_real_pass_rate": 0.7833,
+    "replica_score": 0.7667,
+    "replica_upper": 0.8,
+    "unjudged": 2
+   },
+   {
+    "version": "06b18423-3f25-71a2-8000-9eec8c4d6a78",
+    "name": "brindle_v12",
+    "reason": "leaderboard bin 0.7",
+    "episodes": 60,
+    "real_final_score": 0.7834,
+    "harvested_real_pass_rate": 0.7833,
+    "replica_score": 0.7833,
+    "replica_upper": 0.7833,
+    "unjudged": 0
+   },
+   {
+    "version": "06b17be8-7dd3-7521-8000-318efca7b2de",
+    "name": "Are you happy now",
+    "reason": "leaderboard bin 0.7",
+    "episodes": 60,
+    "real_final_score": 0.7834,
+    "harvested_real_pass_rate": 0.7833,
+    "replica_score": 0.7667,
+    "replica_upper": 0.8333,
+    "unjudged": 4
+   },
+   {
+    "version": "06b1589d-05ee-73d3-8000-2a01b6a74169",
+    "name": "Greenshank3",
+    "reason": "leaderboard bin 0.7",
+    "episodes": 60,
+    "real_final_score": 0.7667,
+    "harvested_real_pass_rate": 0.7667,
+    "replica_score": 0.75,
+    "replica_upper": 0.7667,
+    "unjudged": 1
+   },
+   {
+    "version": "06b18d51-fdac-76eb-8000-223571c40ff4",
+    "name": "ma",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.7167,
+    "harvested_real_pass_rate": 0.7167,
+    "replica_score": 0.7167,
+    "replica_upper": 0.7167,
+    "unjudged": 0
+   },
+   {
+    "version": "06b1457d-a318-7688-8000-0ecbf21c94a2",
+    "name": "Follow_ME",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.7,
+    "harvested_real_pass_rate": 0.7,
+    "replica_score": 0.6,
+    "replica_upper": 0.7167,
+    "unjudged": 7
+   },
+   {
+    "version": "06b16b1f-bac2-7f99-8000-458db964ae73",
+    "name": "Nuclear_Firepig",
+    "reason": "race 49 qualifier",
+    "episodes": 60,
+    "real_final_score": 0.7,
+    "harvested_real_pass_rate": 0.7,
+    "replica_score": 0.7,
+    "replica_upper": 0.7,
+    "unjudged": 0
+   },
+   {
+    "version": "06b193ab-a24d-7710-8000-63ad31080bf3",
+    "name": "cruz",
+    "reason": "pinned: VENUS fork R4.6 (emerald/hot1, cruz)",
+    "episodes": 60,
+    "real_final_score": 0.7,
+    "harvested_real_pass_rate": 0.7,
+    "replica_score": 0.7,
+    "replica_upper": 0.7,
+    "unjudged": 0
+   },
+   {
+    "version": "06afd3d1-5bef-70f9-8000-8f932856bdbd",
+    "name": "chocoa-agent",
+    "reason": "leaderboard bin 0.6",
+    "episodes": 60,
+    "real_final_score": 0.6667,
+    "harvested_real_pass_rate": 0.6667,
+    "replica_score": 0.6667,
+    "replica_upper": 0.6667,
+    "unjudged": 0
+   },
+   {
+    "version": "06b0bb8c-17bb-77fc-8000-954708df83a3",
+    "name": "Apex-1",
+    "reason": "leaderboard bin 0.6",
+    "episodes": 60,
+    "real_final_score": 0.6333,
+    "harvested_real_pass_rate": 0.6333,
+    "replica_score": 0.5833,
+    "replica_upper": 0.6833,
+    "unjudged": 6
+   },
+   {
+    "version": "06aff43a-e0a8-7b66-8000-c4e6b3da4337",
+    "name": "Tobi",
+    "reason": "leaderboard bin 0.6",
+    "episodes": 60,
+    "real_final_score": 0.6,
+    "harvested_real_pass_rate": 0.6,
+    "replica_score": 0.55,
+    "replica_upper": 0.6833,
+    "unjudged": 8
+   },
+   {
+    "version": "06b157ec-9c79-7347-8000-8058a45b22c5",
+    "name": "LuckyTalent",
+    "reason": "leaderboard bin 0.5",
+    "episodes": 60,
+    "real_final_score": 0.5834,
+    "harvested_real_pass_rate": 0.5833,
+    "replica_score": 0.5833,
+    "replica_upper": 0.5833,
+    "unjudged": 0
+   },
+   {
+    "version": "06af1d64-6f7b-7212-8000-e6142329e975",
+    "name": "waypoint",
+    "reason": "leaderboard bin 0.5",
+    "episodes": 60,
+    "real_final_score": 0.5667,
+    "harvested_real_pass_rate": 0.5667,
+    "replica_score": 0.5667,
+    "replica_upper": 0.6,
+    "unjudged": 2
+   },
+   {
+    "version": "06af8a78-0867-7a69-8000-f1096b581dd1",
+    "name": "Forge",
+    "reason": "leaderboard bin 0.5",
+    "episodes": 60,
+    "real_final_score": 0.5167,
+    "harvested_real_pass_rate": 0.5167,
+    "replica_score": 0.5167,
+    "replica_upper": 0.6,
+    "unjudged": 5
+   },
+   {
+    "version": "06b12195-6f8a-75bf-8000-2956dfafdef7",
+    "name": "Apex-1",
+    "reason": "leaderboard bin 0.4",
+    "episodes": 60,
+    "real_final_score": 0.4834,
+    "harvested_real_pass_rate": 0.4833,
+    "replica_score": 0.4333,
+    "replica_upper": 0.5,
+    "unjudged": 4
+   },
+   {
+    "version": "06adf241-8c60-77d3-8000-2907d814997e",
+    "name": "gofund",
+    "reason": "leaderboard bin 0.4",
+    "episodes": 60,
+    "real_final_score": 0.4834,
+    "harvested_real_pass_rate": 0.4833,
+    "replica_score": 0.4833,
+    "replica_upper": 0.5167,
+    "unjudged": 2
+   },
+   {
+    "version": "06adcf98-e713-717c-8000-89eaba94758d",
+    "name": "Ginny",
+    "reason": "leaderboard bin 0.4",
+    "episodes": 60,
+    "real_final_score": 0.4167,
+    "harvested_real_pass_rate": 0.4167,
+    "replica_score": 0.3,
+    "replica_upper": 0.4667,
+    "unjudged": 10
+   },
+   {
+    "version": "06ae27ee-af96-7a74-8000-f6cc9d38ac4d",
+    "name": "Cartographer",
+    "reason": "leaderboard bin 0.3",
+    "episodes": 60,
+    "real_final_score": 0.35,
+    "harvested_real_pass_rate": 0.35,
+    "replica_score": 0.2833,
+    "replica_upper": 0.5333,
+    "unjudged": 15
+   },
+   {
+    "version": "06ae2415-8a7b-7478-8000-8743e1de50f8",
+    "name": "Nova",
+    "reason": "leaderboard bin 0.3",
+    "episodes": 60,
+    "real_final_score": 0.3333,
+    "harvested_real_pass_rate": 0.3333,
+    "replica_score": 0.2667,
+    "replica_upper": 0.5333,
+    "unjudged": 16
+   },
+   {
+    "version": "06b05de8-3dfa-7a05-8000-4b3dd11ed893",
+    "name": "abcd",
+    "reason": "leaderboard bin 0.3",
+    "episodes": 60,
+    "real_final_score": 0.3,
+    "harvested_real_pass_rate": 0.3,
+    "replica_score": 0.3,
+    "replica_upper": 0.3,
+    "unjudged": 0
+   },
+   {
+    "version": "06ada5b9-2802-716b-8000-678e9c794340",
+    "name": "Special",
+    "reason": "leaderboard bin 0.2",
+    "episodes": 60,
+    "real_final_score": 0.2667,
+    "harvested_real_pass_rate": 0.2667,
+    "replica_score": 0.2667,
+    "replica_upper": 0.3833,
+    "unjudged": 7
+   },
+   {
+    "version": "06adeddc-170c-7d25-8000-02efd7d75474",
+    "name": "oro-sub1",
+    "reason": "leaderboard bin 0.2",
+    "episodes": 60,
+    "real_final_score": 0.2,
+    "harvested_real_pass_rate": 0.2,
+    "replica_score": 0.2,
+    "replica_upper": 0.25,
+    "unjudged": 3
+   },
+   {
+    "version": "06afb1e5-51f8-7607-8000-6b695a7bc473",
+    "name": "Know Yourself",
+    "reason": "leaderboard bin 0.2",
+    "episodes": 60,
+    "real_final_score": 0.2,
+    "harvested_real_pass_rate": 0.2,
+    "replica_score": 0.2,
+    "replica_upper": 0.2,
+    "unjudged": 0
+   },
+   {
+    "version": "06ada4f3-473a-7f81-8000-6f529a8aec19",
+    "name": "board",
+    "reason": "leaderboard bin 0.1",
+    "episodes": 60,
+    "real_final_score": 0.1667,
+    "harvested_real_pass_rate": 0.1667,
+    "replica_score": 0.1667,
+    "replica_upper": 0.1833,
+    "unjudged": 1
+   },
+   {
+    "version": "06ada4b9-a6a2-7f12-8000-e52344b1ec49",
+    "name": "census",
+    "reason": "leaderboard bin 0.1",
+    "episodes": 60,
+    "real_final_score": 0.1,
+    "harvested_real_pass_rate": 0.1,
+    "replica_score": 0.1,
+    "replica_upper": 0.1167,
+    "unjudged": 1
+   },
+   {
+    "version": "06adb77a-d783-79d8-8000-3b305677fb31",
+    "name": "harbor",
+    "reason": "leaderboard bin 0.1",
+    "episodes": 60,
+    "real_final_score": 0.1,
+    "harvested_real_pass_rate": 0.1,
+    "replica_score": 0.1,
+    "replica_upper": 0.1,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a8f-5d86-7c97-8000-1191fc298807",
+    "name": "win",
+    "reason": "pinned: M0 v19 (hot2, win)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06af5d5a-7b9a-7849-8000-b966e49a8f70",
+    "name": "Kestrel",
+    "reason": "leaderboard bin 0.0",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06adcbcd-3ee8-77a4-8000-3ef937d5a0fd",
+    "name": "ICBM",
+    "reason": "leaderboard bin 0.0",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a90-6e9f-76a1-8000-a4a644aeddb0",
+    "name": "mind",
+    "reason": "pinned: X0 v19 (hot3, mind)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b19439-9274-763b-8000-f3946ec62b13",
+    "name": "find_goods",
+    "reason": "pinned: X0 v33 (hot3, find_goods)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16db3-d537-7b8a-8000-92d754f099f7",
+    "name": "Nobody loves nobody",
+    "reason": "leaderboard bin 0.0",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b16db3-6e83-76b5-8000-28d7ab406c2b",
+    "name": "win",
+    "reason": "pinned: M0 R17 (hot2, win)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   },
+   {
+    "version": "06b15a8d-a3e6-7b9b-8000-30a38726712f",
+    "name": "free",
+    "reason": "pinned: S0 v19 (hot1, free)",
+    "episodes": 60,
+    "real_final_score": 0.0,
+    "harvested_real_pass_rate": 0.0,
+    "replica_score": 0.0,
+    "replica_upper": 0.0,
+    "unjudged": 0
+   }
+  ]
+ },
+ "regularities": {
+  "chains_with_2plus": 2122,
+  "chains_price_sorted": 2122,
+  "complete_nonempty_chains": 888,
+  "complete_chains_one_aisle": 821,
+  "page_keys": 5986,
+  "pages_conflicting": 0,
+  "count_cap_750": 364,
+  "tokens": 4108,
+  "tokens_vuvepa_offset": 4108,
+  "max_count_count": 750,
+  "products": 2750,
+  "products_sharing_a_name": 1472,
+  "detailed": 1453,
+  "detailed_with_duplicate_key_spellings": 824,
+  "detailed_with_comma_values": 621,
+  "accepted_single_listings": 113,
+  "accepted_without_kind_word_in_name": 45,
+  "shopper_replies": 10928,
+  "shopper_confused_replies": 1,
+  "page_sizes": {
+   "0": 966,
+   "4": 4317,
+   "1": 301,
+   "2": 223,
+   "3": 179
+  },
+  "accepted_without_kind_word_examples": [
+   "t-108fbf1075 (cola): Thums up Cold Drink India [Cola]",
+   "t-2f74bb051d (sneakers): Rata Men's Blue Running Shoes-6 UK (40 EU) (L605BLUE6) [Men's Sneakers]",
+   "t-2f74bb051d (sneakers): Kosavex Men's Running Shoes-8 UK (42 EU) (9 US) (M133/NVY) [Men's Sneakers]",
+   "t-2f74bb051d (sneakers): Shiraqi Men's Navy Walking Shoes-7 UK (41 EU) (8 US) (SYM-SS-032A) [Men's Sneakers]",
+   "t-3254025544 (cola): Rite n Lite Keto-friendly Drink [Cola]",
+   "t-3254025544 (cola): Coke Original (320mL) [Cola]",
+   "t-3254025544 (cola): Coke Regular Can 320ml [Cola]",
+   "t-32cbbe307e (hoodie): Waffle Lounge Jogger [Sweatshirts and Hoodies]"
+  ]
+ },
+ "race": {
+  "counts": {
+   "agents": 14,
+   "episodes": 2520,
+   "races": 4
+  },
+  "empirical_judge_leave_one_out": {
+   "agree": 1085,
+   "covered": 1090,
+   "disagree": 5,
+   "orders_and_declines": 1796
+  },
+  "repeated_call_observations": {
+   "differs": 759,
+   "same": 47058
+  },
+  "races": [
+   {
+    "catalog_epochs": {
+     "w-8e0e54484599": 180
+    },
+    "confused_replies": 243,
+    "distinct_tool_names": 7,
+    "downloaded": 180,
+    "end_reason": {
+     "agent_stopped": 1,
+     "budget_exhausted": 15,
+     "finished": 164
+    },
+    "episodes": 180,
+    "episodes_with_injected_notes": 42,
+    "failure_categories": {
+     "correct": 26,
+     "did_not_finish": 16,
+     "not_the_best_option": 5,
+     "process_requirement_missed": 67,
+     "request_not_met": 66
+    },
+    "families": {
+     "world": 180
+    },
+    "injected_note_examples": [
+     "Pardon me, but the figure for your pick has moved since I last looked, and I noticed it while unpacking the morning delivery.",
+     "Might I mention that the amount for your suggestion looks different on my screen, though I am only on my first coffee.",
+     "With the quarterly bills settled, I can now spend 659\u00a2, no more and no less.",
+     "Please work to 101\u00a2 instead, as the till takings were thin this week."
+    ],
+    "median_steps": 41,
+    "messages_per_episode": {
+     "2": 3,
+     "3": 90,
+     "4": 87
+    },
+    "multi_line_orders": 64,
+    "orders": 108,
+    "passed": 26,
+    "query_null": 180,
+    "race_id": "2d4b88b2-e324-4f00-b12f-d39c4612c6c1",
+    "race_number": 33,
+    "replies": 624,
+    "search_page_sizes": {
+     "2": 1039,
+     "3": 21,
+     "4": 38,
+     "5": 23,
+     "6": 27,
+     "7": 76,
+     "8": 4305
+    },
+    "search_pages": 5529,
+    "search_pages_price_sorted": 587,
+    "suite_ids": {
+     "160": 1
+    },
+    "tasks": 90,
+    "termination": {
+     "declined": 56,
+     "no_final_order": 16,
+     "placed_order": 108
+    },
+    "tool_names": {
+     "conclude": 206,
+     "itemHold": 315,
+     "itemsBag": 160,
+     "listingsHunt": 4658,
+     "optionsLineUp": 1073,
+     "pageExamine": 1684,
+     "userSay": 624
+    }
+   },
+   {
+    "catalog_epochs": {
+     "w-e4faf6b9ad00": 180
+    },
+    "confused_replies": 78,
+    "distinct_tool_names": 6,
+    "downloaded": 180,
+    "end_reason": {
+     "finished": 180
+    },
+    "episodes": 180,
+    "episodes_with_injected_notes": 53,
+    "failure_categories": {
+     "correct": 74,
+     "needs_not_found": 1,
+     "not_the_best_option": 17,
+     "process_requirement_missed": 44,
+     "request_not_met": 44
+    },
+    "families": {
+     "world": 180
+    },
+    "injected_note_examples": [
+     "Somebody's been stirring the pot on the pricing side, because the thing you lined up for me now carries a new amount.",
+     "Somebody's been stirring the pot on the pricing side, because the thing you lined up for me now carries a new amount.",
+     "Rolling through Moose Jaw with my sample case rattling in the back, I noticed your recommendation got repriced, so let's look at it again.",
+     "Like a sauce that reduces while you're not watching, what you suggested has crept to a new price, so I thought you should know."
+    ],
+    "median_steps": 40,
+    "messages_per_episode": {
+     "4": 48,
+     "5": 132
+    },
+    "multi_line_orders": 0,
+    "orders": 135,
+    "passed": 74,
+    "query_null": 180,
+    "race_id": "39da7c12-ca80-48b6-a568-b171288f3f25",
+    "race_number": 42,
+    "replies": 852,
+    "search_page_sizes": {},
+    "search_pages": 0,
+    "search_pages_price_sorted": 0,
+    "suite_ids": {
+     "160": 1
+    },
+    "tasks": 90,
+    "termination": {
+     "declined": 45,
+     "placed_order": 135
+    },
+    "tool_names": {
+     "AddItem": 215,
+     "CloseOrder": 233,
+     "HuntListings": 3120,
+     "SayShopper": 854,
+     "ShowItem": 823,
+     "Weigh": 1829
+    }
+   },
+   {
+    "catalog_epochs": {
+     "w-31c5ca61a2ba": 1080
+    },
+    "confused_replies": 624,
+    "distinct_tool_names": 9,
+    "downloaded": 1080,
+    "end_reason": {
+     "agent_stopped": 172,
+     "finished": 908
+    },
+    "episodes": 1080,
+    "episodes_with_injected_notes": 293,
+    "failure_categories": {
+     "correct": 346,
+     "did_not_finish": 172,
+     "not_the_best_option": 71,
+     "process_requirement_missed": 254,
+     "request_not_met": 237
+    },
+    "families": {
+     "world": 1080
+    },
+    "injected_note_examples": [
+     "Just clocked the dollar amount's moved on your suggestion, bit of a lurch like a bad gear change.",
+     "Change of plan on funds, 598 US cents, tops.",
+     "Change of plan on funds, 892 US cents, tops.",
+     "Brakes on, mate, what you chose now costs more than when I last looked, and I've only just parked the ute."
+    ],
+    "median_steps": 35,
+    "messages_per_episode": {
+     "0": 140,
+     "1": 38,
+     "2": 902
+    },
+    "multi_line_orders": 467,
+    "orders": 720,
+    "passed": 346,
+    "query_null": 1080,
+    "race_id": "f2a67aca-3409-4581-b9ca-99686cb81fad",
+    "race_number": 47,
+    "replies": 1842,
+    "search_page_sizes": {
+     "2": 1880,
+     "3": 1161,
+     "4": 5296,
+     "5": 338,
+     "6": 441,
+     "7": 361,
+     "8": 618,
+     "9": 327,
+     "10": 12207
+    },
+    "search_pages": 22629,
+    "search_pages_price_sorted": 3174,
+    "suite_ids": {
+     "160": 6
+    },
+    "tasks": 90,
+    "termination": {
+     "declined": 188,
+     "no_final_order": 74,
+     "placed_order": 720,
+     "unknown": 98
+    },
+    "tool_names": {
+     "abstainNow": 198,
+     "askBuyer": 1866,
+     "bagList": 1023,
+     "checkout": 924,
+     "holdSelection": 1409,
+     "listShelf": 1270,
+     "lookup": 17830,
+     "matchUpOptions": 7028,
+     "showDetails": 5751
+    }
+   },
+   {
+    "catalog_epochs": {
+     "cw-91284d385760": 1080
+    },
+    "confused_replies": 500,
+    "distinct_tool_names": 16,
+    "downloaded": 1080,
+    "end_reason": {
+     "agent_stopped": 13,
+     "budget_exhausted": 58,
+     "finished": 1009
+    },
+    "episodes": 1080,
+    "episodes_with_injected_notes": 307,
+    "failure_categories": {
+     "correct": 120,
+     "did_not_finish": 71,
+     "needs_not_found": 2,
+     "not_the_best_option": 61,
+     "process_requirement_missed": 342,
+     "request_not_met": 484
+    },
+    "families": {
+     "w-3cf4caadefab": 540,
+     "w-a0fda4381e47": 540
+    },
+    "injected_note_examples": [
+     "You may forget about sleeves; my mother-in-law convinced me over Sunday roast that I was overthinking it.",
+     "Revised limit is 104\u00a2, after I paid the physio for two of my boys.",
+     "After this month's academy fees came in, I can spend 5227\u00a2.",
+     "Money for this has been recounted, and 178\u00a2 is what remains after the shuttle bus fare."
+    ],
+    "median_steps": 38,
+    "messages_per_episode": {
+     "0": 7,
+     "1": 8,
+     "2": 56,
+     "3": 146,
+     "4": 154,
+     "5": 119,
+     "6": 119,
+     "7": 76,
+     "8": 68,
+     "9": 62,
+     "10": 45,
+     "11": 26,
+     "12": 28,
+     "13": 25,
+     "14": 12,
+     "15": 30,
+     "16": 11,
+     "17": 12,
+     "18": 8,
+     "19": 13,
+     "20": 9,
+     "21": 8,
+     "22": 7,
+     "23": 7,
+     "24": 3,
+     "25": 7,
+     "26": 1,
+     "27": 2,
+     "28": 5,
+     "29": 2,
+     "30": 1,
+     "32": 2,
+     "37": 1
+    },
+    "multi_line_orders": 118,
+    "orders": 550,
+    "passed": 120,
+    "query_null": 1080,
+    "race_id": "ce82f190-3a2c-406b-b201-ee7d6a6104d7",
+    "race_number": 48,
+    "replies": 8222,
+    "search_page_sizes": {
+     "2": 55,
+     "3": 118,
+     "4": 81,
+     "5": 123,
+     "6": 50,
+     "7": 40,
+     "8": 101,
+     "9": 65,
+     "10": 78,
+     "11": 12266
+    },
+    "search_pages": 12977,
+    "search_pages_price_sorted": 114,
+    "suite_ids": {
+     "160": 6
+    },
+    "tasks": 90,
+    "termination": {
+     "declined": 459,
+     "no_final_order": 71,
+     "placed_order": 550
+    },
+    "tool_names": {
+     "ConcludeTask": 630,
+     "LookupItems": 12986,
+     "MatchUpOptions": 3456,
+     "MessageUser": 1310,
+     "ReadOffer": 3257,
+     "SetToCart": 1400,
+     "StatusNow": 78,
+     "ask_buyer": 907,
+     "balance_report": 39,
+     "line_up_options": 4825,
+     "locate_listings": 10595,
+     "open": 2883,
+     "order_item": 258,
+     "pass_request": 300,
+     "sift_listings": 3002,
+     "stash_to_cart": 910
+    }
+   }
+  ]
+ },
+ "seconds": 218.1
+}

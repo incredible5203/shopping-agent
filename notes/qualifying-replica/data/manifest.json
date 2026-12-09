@@ -1,0 +1,569 @@
+{
+ "schema": "r20.qualifying_replica.v1",
+ "catalog_epoch": "w-2385fe7c5e6d",
+ "built_from": "public GET /v1/public/... responses collected by collect.py (scratch raw folder)",
+ "counts": {
+  "agent_versions_selected": 240,
+  "agent_versions_with_episodes": 75,
+  "qualifying_episodes": 4453,
+  "products": 2750,
+  "products_with_detail": 1453,
+  "search_page_keys": 5986,
+  "distinct_queries": 3311,
+  "race_episodes": 2520
+ },
+ "files": {
+  "catalogue.jsonl.gz": {
+   "bytes": 687435,
+   "sha256": "5af7e00bfb3241d08bfd1b9b6fe14247c13534801a01ee53d0bf1c88ee3db3bd"
+  },
+  "search_pages.jsonl.gz": {
+   "bytes": 193773,
+   "sha256": "b3ac519dceede13214bdeffe116a748ff1e55aa9c4ec95fb95905367758b7efe"
+  },
+  "episodes.jsonl.gz": {
+   "bytes": 2435099,
+   "sha256": "2fa26b280f5a3b01177793c5d528a1aaf6407657b4c9406b4251cd79426cff7f"
+  },
+  "tasks.json.gz": {
+   "bytes": 168483,
+   "sha256": "0db269377964641fd34a428163674005e4236aa2697e20870b002868e36f22d3"
+  },
+  "terminal.json.gz": {
+   "bytes": 1086,
+   "sha256": "33caa4a0701868d6ef872278e9983666a8598e7c927f30c9732fc8ed8c1d77a7"
+  },
+  "search_model.json.gz": {
+   "bytes": 17732,
+   "sha256": "9de2c1a14e7ed8e25085090c4ff6672061da1657563edf0d81520e3ab270369a"
+  },
+  "twins.json.gz": {
+   "bytes": 80,
+   "sha256": "c7fcab0556fdb498b813a73e88790c3ea592460e050a2ea633c0d34785563497"
+  },
+  "shopper_model.json.gz": {
+   "bytes": 264,
+   "sha256": "263b53565cbc63ffa0f58ea0c2ef368c3e325f744f46d0a938f9dd5860fad461"
+  },
+  "versions.json.gz": {
+   "bytes": 44111,
+   "sha256": "4a98c3d6742f1b4fbe5e850da4c2dd431ba480e76b908a91e31ffbc2cce762c5"
+  },
+  "race.json.gz": {
+   "bytes": 193335,
+   "sha256": "a60feececd4fc5dceda8e858825a86a89196e3808109e9538cd4202582b062f3"
+  }
+ },
+ "report": {
+  "qualifying_feedback_missing": {
+   "not_downloaded": 9947
+  },
+  "qualifying_stats": {},
+  "catalogue": {
+   "products": 2750,
+   "with_detail": 1453,
+   "row_conflicts": 0,
+   "detail_conflicts": 0
+  },
+  "search_pages": {
+   "keys": 5986,
+   "conflicting_keys": 0,
+   "distinct_queries": 3311
+  },
+  "episodes": {
+   "qualifying": 4453,
+   "inline_observations": {
+    "contact_customer": 10991,
+    "put_quantity": 4014,
+    "submit_purchase": 3315,
+    "trolley_contents": 3492,
+    "contrast_products": 1900,
+    "find_goods": 667,
+    "decline": 630,
+    "detail_product": 107
+   }
+  },
+  "terminal": {
+   "calls": {
+    "put_quantity": 4014,
+    "submit_purchase": 3315,
+    "decline": 630
+   },
+   "mismatches": {
+    "submit_purchase:obs:{\"issue\":\"nothing selected\"}": 23,
+    "put_quantity:obs:{\"issue\":\"no article has that id\"}": 1
+   }
+  },
+  "shopper": {
+   "generic_pool": [
+    "Any of them will do for me, since I'm just here to tick the box.",
+    "I haven't a favourite there, so go ahead and choose.",
+    "I'll leave that open, because honestly any option suits me.",
+    "I'm open on that, so pick from whatever's on the shelf.",
+    "I've no real opinion there, so choose for the both of us.",
+    "Ja, anything works on that front; I'm not casting a lead.",
+    "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+    "Nothing in particular comes to mind, so surprise me.",
+    "Pick whichever you like, I won't be fussed.",
+    "That's a blank page for me, so fill it in as you see fit."
+   ],
+   "unparsed_specific_replies": {},
+   "hidden_needs": {
+    "t-0040fbe66b": [
+     [
+      "maximum download speed",
+      "100-499 mbps"
+     ],
+     [
+      "network",
+      "wireless n"
+     ]
+    ],
+    "t-108fbf1075": [
+     [
+      "pack type",
+      "single"
+     ]
+    ],
+    "t-20fcb00ff0": [
+     [
+      "table base",
+      "trestle"
+     ]
+    ],
+    "t-3254025544": [
+     [
+      "packaging type",
+      "cans"
+     ]
+    ],
+    "t-4c419a2ae3": [
+     [
+      "style",
+      "basic"
+     ]
+    ],
+    "t-6fd2a792df": [
+     [
+      "pack type",
+      "single"
+     ]
+    ],
+    "t-e622afe641": [
+     [
+      "neckline",
+      "boat neck"
+     ]
+    ]
+   }
+  },
+  "labels": {
+   "order_labels": 3292,
+   "decline_labels": 630,
+   "conflicts": []
+  },
+  "rules": {
+   "t-0040fbe66b": {
+    "agree": 2,
+    "disagree": 2,
+    "abstain": 1,
+    "validated": false
+   },
+   "t-108fbf1075": {
+    "agree": 5,
+    "disagree": 2,
+    "abstain": 0,
+    "validated": false
+   },
+   "t-19e695ad40": {
+    "agree": 2,
+    "disagree": 0,
+    "abstain": 7,
+    "validated": true
+   },
+   "t-20fcb00ff0": {
+    "agree": 3,
+    "disagree": 0,
+    "abstain": 6,
+    "validated": true
+   },
+   "t-275498f5da": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 7,
+    "validated": true
+   },
+   "t-2f74bb051d": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 6,
+    "validated": false
+   },
+   "t-3254025544": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 7,
+    "validated": true
+   },
+   "t-32cbbe307e": {
+    "agree": 5,
+    "disagree": 0,
+    "abstain": 1,
+    "validated": true
+   },
+   "t-3553587b35": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 10,
+    "validated": true
+   },
+   "t-38edeb49f9": {
+    "agree": 4,
+    "disagree": 0,
+    "abstain": 1,
+    "validated": true
+   },
+   "t-43bc201724": {
+    "agree": 2,
+    "disagree": 0,
+    "abstain": 2,
+    "validated": true
+   },
+   "t-4818b794cc": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 10,
+    "validated": true
+   },
+   "t-4c419a2ae3": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 3,
+    "validated": true
+   },
+   "t-52bddabbe7": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 4,
+    "validated": false
+   },
+   "t-56b3551396": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 3,
+    "validated": false
+   },
+   "t-58da11237f": {
+    "agree": 3,
+    "disagree": 1,
+    "abstain": 1,
+    "validated": false
+   },
+   "t-6d9462687c": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 5,
+    "validated": false
+   },
+   "t-6fd2a792df": {
+    "agree": 0,
+    "disagree": 1,
+    "abstain": 11,
+    "validated": false
+   },
+   "t-9bcd8e8a37": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 8,
+    "validated": false
+   },
+   "t-9dd842ad5e": {
+    "agree": 2,
+    "disagree": 4,
+    "abstain": 5,
+    "validated": false
+   },
+   "t-a38af7fbd2": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 7,
+    "validated": false
+   },
+   "t-a9bf915ffc": {
+    "agree": 5,
+    "disagree": 1,
+    "abstain": 1,
+    "validated": false
+   },
+   "t-b47de9595e": {
+    "agree": 9,
+    "disagree": 0,
+    "abstain": 1,
+    "validated": true
+   },
+   "t-b834e3e526": {
+    "agree": 0,
+    "disagree": 1,
+    "abstain": 8,
+    "validated": false
+   },
+   "t-cfa0144fb0": {
+    "agree": 1,
+    "disagree": 0,
+    "abstain": 9,
+    "validated": true
+   },
+   "t-dea5de2a48": {
+    "agree": 3,
+    "disagree": 0,
+    "abstain": 13,
+    "validated": true
+   },
+   "t-e0ee1dc390": {
+    "agree": 3,
+    "disagree": 0,
+    "abstain": 7,
+    "validated": true
+   },
+   "t-e622afe641": {
+    "agree": 3,
+    "disagree": 0,
+    "abstain": 4,
+    "validated": true
+   },
+   "t-fa3dff6e42": {
+    "agree": 0,
+    "disagree": 0,
+    "abstain": 16,
+    "validated": false
+   },
+   "t-fc0b16b797": {
+    "agree": 12,
+    "disagree": 0,
+    "abstain": 1,
+    "validated": true
+   }
+  },
+  "field_spellings": {
+   "t-0040fbe66b": {
+    "input_voltage": "input_voltage"
+   },
+   "t-108fbf1075": {
+    "dietary_needs": "dietary_needs"
+   },
+   "t-19e695ad40": {
+    "packaging_type": "packaging_type"
+   },
+   "t-20fcb00ff0": {
+    "table_feature": "table_feature"
+   },
+   "t-275498f5da": {
+    "frame_type": "frame type"
+   },
+   "t-2f74bb051d": {
+    "toe_style": "toe style"
+   },
+   "t-3254025544": {
+    "pack_type": "pack_type"
+   },
+   "t-32cbbe307e": {
+    "material": "material"
+   },
+   "t-3553587b35": {
+    "occasion": "occasion"
+   },
+   "t-38edeb49f9": {
+    "material": "material"
+   },
+   "t-43bc201724": {
+    "packaging_type": "packaging_type"
+   },
+   "t-4818b794cc": {
+    "style": "style"
+   },
+   "t-4c419a2ae3": {
+    "collar_type": "collar_type"
+   },
+   "t-52bddabbe7": {
+    "screen_size": "screen size"
+   },
+   "t-56b3551396": {
+    "style": "style",
+    "color": "color"
+   },
+   "t-58da11237f": {
+    "input_voltage": "input_voltage",
+    "plug_type": "plug_type"
+   },
+   "t-6d9462687c": {
+    "table_base": "table_base"
+   },
+   "t-6fd2a792df": {
+    "dietary_needs": "dietary_needs"
+   },
+   "t-9bcd8e8a37": {
+    "fabric": "fabric"
+   },
+   "t-9dd842ad5e": {
+    "pattern": "pattern",
+    "material": "material"
+   },
+   "t-a38af7fbd2": {
+    "fit": "fit"
+   },
+   "t-a9bf915ffc": {
+    "size": "size",
+    "sleeve_length": "sleeve length"
+   },
+   "t-b47de9595e": {
+    "color": "color"
+   },
+   "t-b834e3e526": {
+    "color": "color"
+   },
+   "t-cfa0144fb0": {
+    "color": "color",
+    "material": "material"
+   },
+   "t-dea5de2a48": {
+    "pack_type": "pack_type"
+   },
+   "t-e0ee1dc390": {
+    "style": "style"
+   },
+   "t-e622afe641": {
+    "material": "material"
+   },
+   "t-fa3dff6e42": {
+    "closure": "closure"
+   },
+   "t-fc0b16b797": {
+    "power_lenses": "power_lenses",
+    "lens_color": "lens color"
+   }
+  },
+  "issues": [
+   {
+    "tool": "contrast_products",
+    "observation": "{\"issue\":\"too many items, remove some\"}",
+    "n": 1899,
+    "example": {
+     "args": {
+      "chosen_listings": [
+       "p-ae616979bfe8",
+       "p-8a1e961fc50a",
+       "p-b015bb8aa16a",
+       "p-7a5e062c6e28",
+       "p-63588f714e46"
+      ]
+     },
+     "episode": "001bf675-a0eb-4cb0-90d9-126d1d02bbf2",
+     "step": 5
+    }
+   },
+   {
+    "tool": "find_goods",
+    "observation": "{\"issue\":\"no article has that id\"}",
+    "n": 539,
+    "example": {
+     "args": {
+      "free_search_for": "prescription glasses rimless",
+      "token_token": "2"
+     },
+     "episode": "003467b9-5baf-44a8-89e1-784bdd51dbbd",
+     "step": 3
+    }
+   },
+   {
+    "tool": "find_goods",
+    "observation": "error_code=invalid_arguments",
+    "n": 128,
+    "example": null
+   },
+   {
+    "tool": "detail_product",
+    "observation": "{\"issue\":\"no article has that id\"}",
+    "n": 107,
+    "example": {
+     "args": {
+      "chosen_item_id": "[]"
+     },
+     "episode": "4a2ce2bf-cb2d-4e85-88ca-54efe7984fc6",
+     "step": 2
+    }
+   },
+   {
+    "tool": "contact_customer",
+    "observation": "error_code=invalid_arguments",
+    "n": 60,
+    "example": null
+   },
+   {
+    "tool": "submit_purchase",
+    "observation": "{\"issue\":\"nothing selected\"}",
+    "n": 23,
+    "example": {
+     "args": {},
+     "episode": "2c0d0fe9-4f0b-4f4c-8ee1-ce397becf633",
+     "step": 34
+    }
+   },
+   {
+    "tool": "contact_customer",
+    "observation": "error_code=budget_exceeded",
+    "n": 3,
+    "example": null
+   },
+   {
+    "tool": "put_quantity",
+    "observation": "{\"issue\":\"no article has that id\"}",
+    "n": 1,
+    "example": {
+     "args": {
+      "article": "p-06d9cce088ba4",
+      "count_needed": 1,
+      "verb_type": "plus"
+     },
+     "episode": "7fe5b591-1ba4-43fe-baac-75c8e06a9c68",
+     "step": 5
+    }
+   }
+  ],
+  "shopper_model": {
+   "reveal_rate": {
+    "full_few": 0.7437,
+    "full_many": 0.522,
+    "partial": 0.2782,
+    "none": 0.0832
+   },
+   "evidence": {
+    "partial:n": 417,
+    "partial:reveal": 116,
+    "full_many:n": 751,
+    "full_many:reveal": 392,
+    "none:n": 1431,
+    "none:reveal": 119,
+    "full_few:n": 316,
+    "full_few:reveal": 235
+   },
+   "rule": "a new question touching a hidden need's property reveals it at its band's observed rate; the 'none' band never reveals in the replica"
+  },
+  "race": {
+   "counts": {
+    "races": 4,
+    "agents": 14,
+    "episodes": 2520
+   },
+   "empirical_judge_leave_one_out": {
+    "orders_and_declines": 1796,
+    "covered": 1090,
+    "agree": 1085,
+    "disagree": 5
+   },
+   "repeated_call_observations": {
+    "same": 47058,
+    "differs": 759
+   }
+  }
+ }
+}
