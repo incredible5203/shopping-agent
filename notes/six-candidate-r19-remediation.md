@@ -619,3 +619,8 @@ qualifying world on the same day.
 **Decision D12 (user, about 12:15 UTC):** build an evaluation environment that resembles the real qualifying world
 before anything else. X2's paid judgement is on hold, and X2 v6 (the review's guard on W) stays in the scratch tree
 until then.
+
+**User direction on X0 and X2 (about 12:25 UTC):** X0 and X2 cannot rely on the model alone as the VENUS fork does,
+but relaxation measures are needed. A concrete analysis runs first (`notes/r20-relaxation-analysis/`): where X0
+stopped in each of the 60 live episodes, the real world's decision points, and middle-ground relaxations that keep
+code ownership, with their gains and risks per engine. The update direction is decided after it.
