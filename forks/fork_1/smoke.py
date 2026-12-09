@@ -21,6 +21,8 @@ import types
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tests'))
 import r16_live_worlds as r16  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from worlds import ContractWorld, split_options  # noqa: E402
 
 
 class Reply:
@@ -147,7 +149,10 @@ class Script:
 
 def run(path, task, world_args):
     module, client = load(path)
+    world_args, contract = split_options(dict(world_args))
     world = r16.LiveWorld(task, **world_args)
+    if contract:
+        world = ContractWorld(world, **contract)
     script = Script(module, world)
     client.handler = script.handle
     original = module.Episode.__init__
@@ -158,6 +163,7 @@ def run(path, task, world_args):
     module.Episode.__init__ = capture
     module.time.sleep = lambda seconds: None
     out = module.agent_main(world.episode())
+    world = getattr(world, 'world', world)
     verdict = r16.judge(world)
     errors = [e for e in out if e.get('kind') == 'error']
     kinds = {}

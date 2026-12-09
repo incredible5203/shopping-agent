@@ -430,6 +430,76 @@ NAME_HINT = r'\b(?:name|title|label|headline)\b'
 UNITS_HINT = r'\b(?:qty|quantity|units|held|wanted|how many|n|count)\b'
 
 
+RECORD_KEY = re.compile(r'^\s*([A-Za-z][A-Za-z0-9 _\-/().]{0,40}?)\s*:\s(.*)$', re.S)
+BLOCK_PAIR = re.compile(r'^\s*([^=;|]{1,50}?)\s*=\s*(.*)$', re.S)
+
+
+def typed(text: str) -> Any:
+    value = text.strip()
+    if value in ('True', 'true', 'False', 'false'):
+        return value.lower() == 'true'
+    if value in ('None', 'null'):
+        return None
+    if re.fullmatch(r'-?\d+', value):
+        return int(value)
+    if re.fullmatch(r'-?\d+\.\d+', value):
+        return float(value)
+    return value
+
+
+def block_of(text: str) -> dict[str, Any] | None:
+    found: dict[str, Any] = {}
+    last = None
+    for part in re.split(r';\s*', text):
+        if not part.strip():
+            continue
+        pair = BLOCK_PAIR.match(part)
+        if pair and pair.group(1).strip() and pair.group(1).strip() not in found:
+            last = pair.group(1).strip()
+            found[last] = typed(pair.group(2))
+        elif last is not None:
+            found[last] = f'{found[last]}; {part.strip()}'
+        else:
+            return None
+    return found if len(found) >= 2 else None
+
+
+def record_of(text: str) -> dict[str, Any] | None:
+    if ' | ' in text:
+        segments = text.split(' | ')
+    elif text.strip().count('\n') >= 2:
+        segments = text.strip().split('\n')
+    else:
+        return None
+    found: dict[str, Any] = {}
+    last = None
+    for segment in segments:
+        pair = RECORD_KEY.match(segment)
+        if pair and pair.group(1).strip() not in found:
+            last = pair.group(1).strip()
+            value = pair.group(2).strip()
+            found[last] = (block_of(value) if '=' in value and ';' in value else None) or typed(value)
+        elif last is not None and isinstance(found[last], str):
+            found[last] = f'{found[last]} | {segment.strip()}'
+        elif last is None:
+            return None
+    return found if len(found) >= 3 else None
+
+
+def normalise(value: Any, listed: bool = False, depth: int = 0) -> Any:
+    if depth > 8:
+        return value
+    if isinstance(value, dict):
+        return {k: normalise(v, False, depth + 1) for k, v in value.items()}
+    if isinstance(value, list):
+        return [normalise(v, True, depth + 1) for v in value]
+    if isinstance(value, str) and len(value) > 12:
+        record = record_of(value)
+        if record is not None and (listed or any(has_hint(k, ID_HINT) for k in record)):
+            return record
+    return value
+
+
 class Listing:
     def __init__(self, ident: str):
         self.ident = ident
@@ -556,20 +626,30 @@ class Shelf:
             seen.append(ident)
         return seen
 
+    @staticmethod
+    def units_of(row: dict[str, Any]) -> float | None:
+        units = next((number(v) for k, v in row.items() if has_hint(k, UNITS_HINT) and number(v) is not None), None)
+        if units is not None or not any(has_hint(k, PRICE_HINT) and not has_hint(k, r'\bamount\b') for k in row):
+            return units
+        counts = [v for k, v in row.items() if isinstance(v, int) and not isinstance(v, bool) and 0 < v < 1000
+                  and not has_hint(k, ID_HINT + '|' + NAME_HINT + r'|\b(?:total|due|sum|subtotal|grand)\b') and (has_hint(k, r'\bamount\b') or not has_hint(k, PRICE_HINT))]
+        return float(counts[0]) if len(counts) == 1 else None
+
     def read_cart(self, observation: Any, step: int) -> bool:
+        observation = self.page_root(observation)
         if not isinstance(observation, dict):
             return False
         for key, value in observation.items():
             if not isinstance(value, list) or not all(isinstance(v, dict) for v in value):
                 continue
-            if value and not all(any(has_hint(k, UNITS_HINT) for k in row) for row in value):
+            if value and not all(self.units_of(row) is not None for row in value):
                 continue
             if not value and not has_hint(key, r'\b(?:line|lines|selection|cart|contents|items|trolley|basket|bag)\b'):
                 continue
             cart: dict[str, int] = {}
             for row in value:
                 ident = self.ident_of(row)
-                units = next((number(v) for k, v in row.items() if has_hint(k, UNITS_HINT) and number(v) is not None), None)
+                units = self.units_of(row)
                 if ident:
                     cart[ident] = int(units) if units else 1
             self.cart, self.cart_known, self.cart_step = cart, True, step
@@ -577,18 +657,44 @@ class Shelf:
             return True
         return False
 
-    def note_page(self, tool: str, args: dict[str, Any], observation: Any, page_param: str | None) -> tuple[str, Any, int | None, int]:
-        if not isinstance(observation, dict):
+    @staticmethod
+    def page_root(observation: Any) -> dict[str, Any] | None:
+        for _ in range(5):
+            if not isinstance(observation, dict):
+                return None
+            if any(isinstance(v, list) for v in observation.values()):
+                return observation
+            inner = [v for v in observation.values() if isinstance(v, dict)]
+            if len(inner) != 1:
+                return observation
+            observation = inner[0]
+        return observation if isinstance(observation, dict) else None
+
+    def note_page(self, tool: str, args: dict[str, Any], observation: Any, page_param: str | None,
+                  numbered: dict[str, Any] | None = None) -> tuple[str, Any, int | None, int]:
+        observation = self.page_root(observation)
+        if observation is None:
             return '', None, None, 0
         rows = next((v for v in observation.values() if isinstance(v, list) and v and all(isinstance(x, dict) for x in v)), [])
-        token = next((v for k, v in observation.items() if has_hint(k, r'\b(?:next|further|token|cursor|more|continuation)\b')
+        token = next((v for k, v in observation.items() if has_hint(k, r'\b(?:next|further|token|cursor|more|continuation|onward|forward|resume)\b')
                       and isinstance(v, (str, int)) and not isinstance(v, bool) and v != ''), None)
         total = next((int(v) for k, v in observation.items() if isinstance(v, int) and not isinstance(v, bool)
                       and has_hint(k, r'\b(?:count|total|matches|found|hits)\b')), None)
+        if total is None:
+            counts = [v for k, v in observation.items() if isinstance(v, int) and not isinstance(v, bool) and v >= 0
+                      and k != page_param and not has_hint(k, PAGE_HINT + '|' + PRICE_HINT)]
+            total = counts[0] if len(counts) == 1 else None
         query = tool + compact({k: v for k, v in sorted(args.items()) if k != page_param})
         book = self.pages.setdefault(query, {'tokens': [], 'ids': set(), 'short': None})
         book['total'] = total if total is not None else book.get('total')
+        before = len(book['ids'])
         book['ids'].update(i for i in (self.ident_of(r) for r in rows) if i)
+        if token is None and numbered is not None and page_param and len(book['ids']) > before and (total is None or len(book['ids']) < total):
+            first = number(numbered.get('default'))
+            first = first if first is not None else number(numbered.get('minimum'))
+            current = number(args.get(page_param))
+            current = current if current is not None else (first if first is not None else 1)
+            token = int(current) + 1
         notes = []
         asked = args.get(page_param) if page_param else None
         if token is not None and (token in book['tokens'] or (asked is not None and token == asked)):
@@ -628,7 +734,7 @@ NOT_A_NEED = r'\b(?:stock|availability|available|price|prices|budget|cost|quanti
 FACT_SKIP = ID_HINT + '|' + PRICE_HINT + '|' + STOCK_HINT + '|' + NAME_HINT + '|' + LABEL_HINT + r'|\b(?:qty|quantity|how many|held|wanted|chosen|selected)\b|\b(?:about|description|desc|text|summary|blurb|overview|url|image|images|link)\b'
 ASK_SKIP = FACT_SKIP + r'|\b(?:option|options|variant|variants|warranty|shipping|delivery|condition|origin|seller|shop|store|rating|ratings|review|reviews|sold|policy)\b'
 QUERY_HINT = r'\b(?:q|query|text|keyword|keywords|search|term|terms|words|phrase|string|find|look|lookup)\b'
-PAGE_HINT = r'\b(?:token|cursor|page|offset|start|from|after|further|next|continuation|begin)\b'
+PAGE_HINT = r'\b(?:token|cursor|page|pageno|pagenum|offset|start|from|after|further|next|continuation|begin|onward)\b'
 SPLITTER = re.compile(r'[,;|\n]|(?<![+\-])/(?![+\-])|\band\b|\bor\b|\bwith\b', re.I)
 COMPARISON = re.compile(r'[<>≤≥]|\b(?:at least|at most|or (?:more|less|fewer|bigger|larger|smaller|higher|lower|longer|shorter|greater|above|below|under|over|better|newer)|'
                         r'minimum|maximum|min|max|no (?:more|less|fewer|bigger|larger|smaller|higher|lower|longer|shorter) than|'
@@ -1888,11 +1994,11 @@ class Episode:
         result = self.gateway.act(name, args)
         if result is None:
             return None
-        observation = result.get('observation')
         role = self.kit.role_of(name)
-        self.shelf.absorb(observation, self.gateway.step, role in ('detail', 'offer', 'compare') or role is None)
+        view = result['view'] = normalise(result.get('observation')) if role != 'ask' else result.get('observation')
+        self.shelf.absorb(view, self.gateway.step, role in ('detail', 'offer', 'compare') or role is None)
         if role in ('cart', 'uncart', 'cart_view', 'buy'):
-            self.shelf.read_cart(observation, self.gateway.step)
+            self.shelf.read_cart(view, self.gateway.step)
         return result
 
     def refresh_cart(self):
@@ -2037,6 +2143,10 @@ class Episode:
     def page_param(self, tool: str) -> str | None:
         return next((k for k in self.kit.props(tool) if has_hint(k, PAGE_HINT)), None)
 
+    def numbered(self, tool: str) -> dict[str, Any] | None:
+        spec = self.kit.props(tool).get(self.page_param(tool) or '')
+        return spec if isinstance(spec, dict) and spec.get('type') in ('integer', 'number') else None
+
     def search_through(self, tool: str, args: dict[str, Any], pages: int) -> tuple[int, int | None, int]:
         page_param = self.page_param(tool)
         query = tool + compact({k: v for k, v in sorted(args.items()) if k != page_param})
@@ -2049,7 +2159,7 @@ class Episode:
             used += 1
             self.searches += 1
             self.reads[tool + compact(sorted(args.items()))] = (self.gateway.step, result.get('observation'))
-            self.shelf.note_page(tool, args, result.get('observation'), page_param)
+            self.shelf.note_page(tool, args, result.get('view'), page_param, self.numbered(tool))
             book = self.shelf.pages.get(query) or {}
         while (book.get('next') is not None and page_param and used < pages and self.spare() > 2
                and (book.get('total') is None or len(book.get('ids') or ()) < book['total'])):
@@ -2060,7 +2170,7 @@ class Episode:
             if result is None:
                 break
             used += 1
-            self.shelf.note_page(tool, more, result.get('observation'), page_param)
+            self.shelf.note_page(tool, more, result.get('view'), page_param, self.numbered(tool))
         return len(book.get('ids') or ()), book.get('total'), used
 
     def sweep(self, index: int, pages: int) -> str:
@@ -2272,15 +2382,16 @@ class Episode:
         if role == 'ask':
             self.interviewer.sent += 1
         observation = result.get('observation')
+        view = result.get('view', observation)
         text = clip(observation, OBSERVATION_CHARS)
         if role in ('search', 'detail', 'offer', 'compare'):
             self.reads[name + compact(sorted(args.items()))] = (self.gateway.step, observation)
         if role == 'search':
             self.searches += 1
             self.last_search[name] = dict(args)
-            text += self.after_search(name, args, observation)
+            text += self.after_search(name, args, view)
         if role in ('detail', 'offer', 'compare'):
-            fit = self.fit_lines([i for i in (self.shelf.ident_of(r) for r, _ in self.shelf.records(observation)) if i])
+            fit = self.fit_lines([i for i in (self.shelf.ident_of(r) for r, _ in self.shelf.records(view)) if i])
             if fit:
                 text += '\n' + fit
         if finishing and self.gateway.finished:
@@ -2292,15 +2403,15 @@ class Episode:
 
     def after_search(self, name: str, args: dict[str, Any], observation: Any) -> str:
         page_param = self.page_param(name)
-        note, token, total, seen = self.shelf.note_page(name, args, observation, page_param)
+        numbered = self.numbered(name)
+        note, token, total, seen = self.shelf.note_page(name, args, observation, page_param, numbered)
         extra = ''
         if not self.shelf.records(observation) and token is not None and page_param and total and self.spare() > 4:
             more, problems = self.kit.fit(name, {**args, page_param: token})
             result = None if problems else self.step(name, more)
             if result is not None:
-                page = result.get('observation')
-                extra += f'\n[status] The first page was empty; next page ({page_param}={token}):\n' + clip(page, OBSERVATION_CHARS // 2)
-                note, token, total, seen = self.shelf.note_page(name, more, page, page_param)
+                extra += f'\n[status] The first page was empty; next page ({page_param}={token}):\n' + clip(result.get('observation'), OBSERVATION_CHARS // 2)
+                note, token, total, seen = self.shelf.note_page(name, more, result.get('view'), page_param, numbered)
                 self.trace('empty_page_follow')
         best = self.brief.pick != 'any'
         labelled = any(self.shelf.listings[i].label() for i in self.shelf.order)
@@ -2315,9 +2426,8 @@ class Episode:
                 if result is None:
                     break
                 pages += 1
-                page = result.get('observation')
-                extra += f'\n[status] Next page ({page_param}={token}):\n' + clip(page, OBSERVATION_CHARS // 2)
-                note, token, total, seen = self.shelf.note_page(name, more, page, page_param)
+                extra += f'\n[status] Next page ({page_param}={token}):\n' + clip(result.get('observation'), OBSERVATION_CHARS // 2)
+                note, token, total, seen = self.shelf.note_page(name, more, result.get('view'), page_param, numbered)
             if pages:
                 self.trace('auto_pages', pages=pages)
         if best and token is not None and total is not None and seen < total:

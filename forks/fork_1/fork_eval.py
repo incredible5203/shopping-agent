@@ -30,6 +30,8 @@ import time
 RUNNER = Path(__file__).resolve().parents[2] / "notes" / "submissions" / "r18-paid-eval-2026-12-08"
 sys.path.insert(0, str(RUNNER))
 import paid_eval as pe  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from worlds import ContractWorld, split_options  # noqa: E402
 
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
@@ -66,7 +68,8 @@ def run(slot, path, task, args, budget, key):
         import r17_live_worlds as r17
         world = r17.LiveWorld17(task, **WORLD17)
     else:
-        world = pe.r16.LiveWorld(task, **WORLD)
+        options, contract = split_options(dict(WORLD))
+        world = pe.r16.LiveWorld(task, **options)
     if CONFUSE["on"]:
         original, state = world._contact_customer, {"done": False}
 
@@ -79,7 +82,8 @@ def run(slot, path, task, args, budget, key):
             return reply
         world._contact_customer = contact
     episode = f"{slot}:{task}"
-    proxy = pe.RealProxy(world, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
+    served = ContractWorld(world, **contract) if not WORLD17 and contract else world
+    proxy = pe.RealProxy(served, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
     module.ProxyClient = lambda **kwargs: proxy
     for name in ("_llm", "_env"):
         if hasattr(module, name):
@@ -91,9 +95,9 @@ def run(slot, path, task, args, budget, key):
     def target():
         try:
             if hasattr(module, "run_episode"):
-                module.run_episode(world.episode(), telemetry=[])
+                module.run_episode(served.episode(), telemetry=[])
             else:
-                out["trace"] = module.agent_main(world.episode())
+                out["trace"] = module.agent_main(served.episode())
         except BaseException as exc:  # record, never hide
             out["error"] = repr(exc)[:400]
     started = time.monotonic()
