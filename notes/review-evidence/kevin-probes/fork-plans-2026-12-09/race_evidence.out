@@ -1,0 +1,67 @@
+== 1. Declines and orders by race (all harvested races)
+  (33, 'declined', False) 52
+  (33, 'declined', True) 4
+  (33, 'no_final_order', False) 16
+  (33, 'placed_order', False) 86
+  (33, 'placed_order', True) 22
+  (42, 'declined', False) 41
+  (42, 'declined', True) 4
+  (42, 'placed_order', False) 65
+  (42, 'placed_order', True) 70
+  (47, 'declined', False) 169
+  (47, 'declined', True) 19
+  (47, 'no_final_order', False) 74
+  (47, 'placed_order', False) 393
+  (47, 'placed_order', True) 327
+  (47, 'unknown', False) 98
+  (48, 'declined', False) 1333
+  (48, 'no_final_order', False) 271
+  (48, 'placed_order', False) 1828
+  (48, 'placed_order', True) 497
+  (48, 'unknown', False) 31
+
+== 2. Race 48: single-item vs multi-item tasks (22 agents)
+  single: tasks 30, with a pass 23, episodes 1320, passed 419, declined 293, median steps 33.0, p90 42, max 46
+    failure categories [(None, 419), ('request_not_met', 375), ('process_requirement_missed', 265), ('not_the_best_option', 153), ('did_not_finish', 100), ('needs_not_found', 8)]
+  multi: tasks 60, with a pass 12, episodes 2640, passed 78, declined 1040, median steps 41.0, p90 83, max 126
+    failure categories [('process_requirement_missed', 1157), ('request_not_met', 1100), ('did_not_finish', 202), ('not_the_best_option', 96), (None, 78), ('needs_not_found', 7)]
+  share of process_requirement_missed in multi-item tasks: 1157/1422
+  share of request_not_met in multi-item tasks: 1100/1475
+  share of did_not_finish in multi-item tasks: 202/302
+
+== 3. Race 48 per agent (180 episodes each: 60 single, 120 multi)
+  silver                           single 27/60  multi  8/120  declined 46
+  GAIKO                            single 24/60  multi 10/120  declined 49
+  Marklatte                        single 26/60  multi  6/120  declined 65
+  hiro                             single 24/60  multi  5/120  declined 63
+  student                          single 21/60  multi  7/120  declined 50
+  Lodestar                         single 24/60  multi  3/120  declined 75
+  fresh                            single 23/60  multi  4/120  declined 51
+  ORO1                             single 24/60  multi  2/120  declined 67
+  Mel                              single 22/60  multi  4/120  declined 42
+  MINATO                           single 23/60  multi  3/120  declined 57
+  Agent B                          single 23/60  multi  2/120  declined 52
+  Billion                          single 20/60  multi  4/120  declined 35
+  TrueLodestar                     single 18/60  multi  5/120  declined 83
+  Hey Buddies I am ready           single 16/60  multi  6/120  declined 43
+  scary                            single 18/60  multi  2/120  declined 35
+  child                            single 17/60  multi  2/120  declined 53
+  Are you happy now                single 16/60  multi  2/120  declined 82
+  toBEorNOTtoBEthatIStheQUESTION   single 17/60  multi  0/120  declined 75
+  VENUS                            single 13/60  multi  1/120  declined 60
+  NOVEL                            single 14/60  multi  0/120  declined 57
+  air                              single  8/60  multi  2/120  declined 28
+  Meridian                         single  1/60  multi  0/120  declined 165
+
+== 4. Qualifying task item counts and step limits
+  most order lines per task: {1: 29, 2: 1}  step limits: {38: 30}
+
+== 5. Race 48, four miners: confused replies by first-question width (within each miner)
+  VENUS: confused by width {'1': '9/34', '4+': '17/54'} | passed with confusion 0/26, without 6/64
+  Marklatte: confused by width {'1': '1/22', '2-3': '17/54', '4+': '6/14'} | passed with confusion 2/24, without 14/66
+  sasu_v8: confused by width {'1': '2/16', '2-3': '23/74'} | passed with confusion 1/25, without 15/65
+  love: confused by width {'1': '1/22', '2-3': '28/67', '4+': '1/1'} | passed with confusion 2/30, without 12/60
+
+== 6. Race 48, same-task contrast: passed vs process-missed episodes (a lead, not a cause)
+  passed: episodes 306, message after the first cart action 0.03, mean messages 2.33
+  process_missed: episodes 492, message after the first cart action 0.17, mean messages 2.62
