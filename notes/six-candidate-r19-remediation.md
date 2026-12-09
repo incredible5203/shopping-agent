@@ -935,3 +935,32 @@ a post-cart receipt or revision; the independent review root-causes them before 
     exact query strings (`KeyError: 'item red'`). They are pending the review's confirmation.
 - **Consequence.** v34 is not frozen as X0 v1 until A and B are root-caused. If either is an engine defect, v34
   needs a fix before its sealed evaluation, or it stops being the fallback candidate for the 06:03 UTC window.
+
+## 37. Independent review of X0 v34 (about 20:30 UTC)
+
+[x0/x0-r20-package1-review.md](six-candidate-r19-remediation/x0/x0-r20-package1-review.md), with reproductions in
+the reviewer's scratch folder. The pre-check's two leads:
+- **A is partially supported.** The 15 cooccurring nodes fail because the test shopper is keyed on v33's question
+  text. With a shopper that answers v34's wording, honest labels give 5/5 correct. The real route is a false "no
+  preference" label: `bundle_reply_free` frees a reply clause that shares no long word with the opened listings,
+  and "no separate mic" then buys the wrong item (4/5).
+- **B is confirmed.** A model-declared message duty that falls due before the first cart event never completes
+  (21 of 23 failing approval cells; a counterfactual restores 39/42 against v33's 40/42).
+
+Further confirmed findings:
+- **T1:** the D13 boundary act carts, then stops. 10 of the 12 real-output replays that v33 finished correctly
+  and v34 stopped.
+- **F1:** the cart-unchanged refusal blocks a needed re-quote. It explains 4 of the 9 unrooted nodes.
+- **U1:** D14's "no listing can evidence this" dropped a stated fabric and bought a contradicting listing.
+- **B1 and B2:** reply-accounting routes to violating orders.
+- **V3a:** a unit stated where v34 does not look is read as the request's unit.
+- **V3b:** any money word in any tool description makes every price unknown.
+- **F2.**
+- **N:** normaliser edge cases.
+
+t-6d94 has a general title-contradiction cause, usable as a ranking signal only. Of the 9 unrooted nodes, 4 are
+F1, 1 is F2 and 4 are scripted expectations. D18, owned declines and the spend guard show no defect.
+
+**Routing.** The findings in code v35 keeps (A-DIS, B1, B2, U1, V3a, V3b, Q3 as a ranking signal, N) go to the v35
+builder as root causes to fix with twin tests. The findings in the finish path v35 replaces (B, T1, F1, F2) go to it
+as analogues to rule out. Whether v34 still serves as a stopgap for the 06:03 UTC window is the user's decision.
