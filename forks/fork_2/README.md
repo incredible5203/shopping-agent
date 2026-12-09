@@ -58,6 +58,18 @@ No paid call was made. The evidence is in [analysis/](analysis/); the decisions 
 | Not a loss | Wrapped observations (W1) | No wrapped result page in 360 race-48 episodes | Dropped |
 | Not a lever | Pacing handling (W2) | Pacing complaints: −0.1 points of process misses within task | Only a plain re-ask after confusion (P-D) |
 
+## Packages in progress (plan section 9)
+
+| Package | State | Evidence |
+|---|---|---|
+| P-A. Whole basket, then buy | Done in the working source. <ul><li>The fill paths take each item's best-evidence listing: proven first, then one that nothing rules out</li><li>A decline call with a sound cart checks out instead</li><li>The decline hold no longer lets a sound cart decline</li><li>A refused last checkout rebuilds the cart once and checks out again</li></ul> A listing is ruled out when: <ul><li>it is out of stock or over a price limit;</li><li>it states an excluded value;</li><li>the property's own attribute holds another value;</li><li>other listings of its shelf state the requested value verbatim and it does not;</li><li>or it leaves the property unstated while at least a tenth of the shelf's read listings (and at least one) state it</li></ul> | <ul><li>[`checks/finish.py`](checks/finish.py): 12/12 (Sasu v1: 7/12; its five misses are all buyable cases)</li><li>[`checks/decline_tasks.py`](checks/decline_tasks.py): the three decline-correct qualifying tasks rebuilt from real records, all still decline (Sasu v1: 3/3)</li><li>Unstated threshold from [`analysis/unstated_judge.py`](analysis/unstated_judge.py): an unstated required field was judged unmet in every order whose aisle states it for 2% or more (55 of 56), and met only where 1% states it</li></ul> |
+| P-B to P-E | Not started | |
+
+**Gate.** The fork_2 gate (`build_fork.py --line fork_2`) finds no identity string, explanatory text or security fault.
+Structural Jaccard against the public Sasu v1 source is 0.980, just above the tool's 0.98 ceiling. The fork rules
+replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
+is decided at freeze.
+
 ## Versions
 
 None yet.
