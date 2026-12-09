@@ -736,3 +736,14 @@ forbidden anyway. This interprets Kevin's identity-string rule, so it is relayed
   - Released race 48 episodes are harvested across the ranking, and race 49 once it has run, for root-cause
     analysis.
   - ORO's official practice world is set up as an independent second world.
+
+**Paid calibration of the replica (14:37-14:49 UTC):** the replica reproduces the real qualifying scores with real
+model output.
+
+| Agent | Real qualifying | Replica, paid | Spend |
+|---|---|---|---|
+| Fork R4.6 (`0b255e63`) | 0.70 (21/30 per run) | 22/30 (0.733): 4 `request_not_met`, 2 not best, 1 needs not found, 1 unjudged | $0.47 |
+| X0 v33 (`92cf3241`) | 0.0 | 0/30, all `did_not_finish`, $0.0596 per episode against the $0.0667 share | $1.79 |
+
+The spend was $2.26 of the $4.5 cap; with the R19 runs the cycle total is $10.26. Both anchors fall within the
+replica's acceptance (±0.15), so the replica is used to judge the next X0 build.
