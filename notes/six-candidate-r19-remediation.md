@@ -704,3 +704,11 @@ world, not the cause.
 The X0 plan in root-cause form is [r20-x0-update-plan.md](r20-x0-update-plan.md). D13 narrows the standing
 "zero wrong orders" strength for X0, so it is relayed to Kevin for AGENTS.md in
 [guideline-proposals-2026-12-09-d13.md](guideline-proposals-2026-12-09-d13.md).
+
+**Decision D16 (user, about 13:10 UTC):** size only has to stay under the real limit. The R19 allocations, such as
+X0's 60 KB of growth, were planning aids for future updates and must not over-restrict a change. Binding:
+- the submitted release artifact stays under ORO's 1,000,000 bytes;
+- the source stays under the builder's 900,000-byte preflight and the checkpoint's hard cap, so the internal build
+  runs.
+
+The checkpoint's allocation check stays report-only.

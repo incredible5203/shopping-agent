@@ -110,6 +110,44 @@ def explanatory_text(text: str) -> list[str]:
     return found
 
 
+TEAM_IDENTITY = {
+    "single_precision", "multi_optimizer", "mixed_adaptive", "orchestrator", "transaction_workflow", "joint_frontier",
+    "venus", "sarabande", "claims", "reign", "kai", "cruz", "find_goods", "tally",
+}
+GENERIC_NAMES = {"param", "mind", "win", "free"}
+VERSION_TAG = re.compile(r"(?i)(?:v\d+(?:\.\d+)*|r\d+(?:\.\d+)?|[sxm]\d)")
+
+
+def team_identity(tree: ast.AST) -> list[str]:
+    """Whole-string matches of the team's identity strings (AGENTS.md, December 9 rule).
+
+    Distinctive names fail in any string value or identifier. Agent names that are
+    ordinary English words fail as identifiers only: as string values they are
+    functional vocabulary (for example "free" in "BPA-free").
+    """
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            value = node.value.strip().lower()
+            if value in TEAM_IDENTITY or VERSION_TAG.fullmatch(value):
+                found.append(f"string {value!r} (line {node.lineno})")
+        names = []
+        if isinstance(node, ast.Name):
+            names.append(node.id)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names.append(node.name)
+        elif isinstance(node, ast.Attribute):
+            names.append(node.attr)
+        elif isinstance(node, ast.arg):
+            names.append(node.arg)
+        elif isinstance(node, ast.keyword) and node.arg:
+            names.append(node.arg)
+        for name in names:
+            if name.lower() in TEAM_IDENTITY | GENERIC_NAMES or VERSION_TAG.fullmatch(name):
+                found.append(f"identifier {name} (line {getattr(node, 'lineno', '?')})")
+    return sorted(set(found))
+
+
 def identities(text: str) -> list[str]:
     sys.path.insert(0, str(ROOT / "tests"))
     import r16_live_worlds as r16
@@ -161,7 +199,7 @@ def main() -> None:
         "size_ok": len(payload) < LIMIT,
         "agent_main": any(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body),
         "security_faults": security(tree) + dunder_strings(tree), "identity_findings": identities(payload.decode()),
-        "explanatory_text": explanatory_text(payload.decode()),
+        "explanatory_text": explanatory_text(payload.decode()), "team_identity": team_identity(tree),
     }
     rows = [{"artifact": str(DIST.relative_to(ROOT)), "family": "fork", "slot": "venus"},
             {"artifact": str(CONTROL.relative_to(ROOT)), "family": "source", "slot": "venus_v10"},
@@ -195,7 +233,7 @@ def main() -> None:
     worst_prompt = max(p["prompt_jaccard"] or 0 for p in pairs)
     report["similarity_ok"] = worst_code <= SIMILARITY_CEILING and worst_prompt <= SIMILARITY_CEILING
     report["ok"] = bool(report["size_ok"] and report["agent_main"] and not report["security_faults"] and not report["explanatory_text"]
-                        and not report["identity_findings"] and report["similarity_ok"])
+                        and not report["identity_findings"] and not report["team_identity"] and report["similarity_ok"])
     encoded = json.dumps(report, indent=1)
     if args.json:
         args.json.write_text(encoded + "\n")
