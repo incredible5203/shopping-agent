@@ -498,3 +498,19 @@ The user's decisions D13-D17, relayed by Wesley, are recorded in
   only.
 - **D17.** Declared identity collisions (`free`, `mind`, `child`, `mixed`,
   `single`) pass only where the word carries its ordinary meaning.
+
+## December 9, 2026: version directories
+
+The user set a version layout for every line. The rules are in
+[AGENTS.md](../AGENTS.md#version-directories-for-forks-and-x-agents-user-december-9-2026).
+- **Forks.** `forks/fork_1/` (VENUS, until now `forks/venus/`), then
+  `forks/fork_2/` for the next fork.
+- **X agents.** `xfamily/X0/`, `xfamily/X2/`; X1 when it resumes.
+- **Inside each directory.** Versions are kept as `agent_v0.py`,
+  `agent_v1.py`, ..., each with a record. A README names the forked miner or
+  the X agent and keeps a version table.
+- **Use.** Submissions, paid evaluations and similarity checks use the
+  version files.
+- **Timing.** Wesley moves each line when the version he is building for it
+  completes
+  ([briefing](wesley-version-directories-briefing-2026-12-09.md)).

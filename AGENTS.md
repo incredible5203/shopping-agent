@@ -1098,9 +1098,11 @@ order, before any other check counts:
      version of the six. There must be no identical normalised function and
      no shared long text or prompt paragraph. Record the structural values.
 10. **Isolation.**
-    - Develop forks under `forks/<source-name>/`, with a README for
-      provenance, the selection analysis, the strength and weakness decisions,
-      changes, measurements and test results.
+    - Develop each fork in its own numbered directory, `forks/fork_1/`,
+      `forks/fork_2/` and so on, with a README for provenance, the selection
+      analysis, the strength and weakness decisions, changes, measurements
+      and test results. Versions are kept there as `agent_v0.py`,
+      `agent_v1.py`, ...; see "Version directories for forks and X agents".
     - Never copy fork code or prompts into the six candidates.
     - The wallet and hotkey of each fork submission are chosen after the
       checks of "Submission wallet and hotkey: check, then recommend".
@@ -1247,7 +1249,7 @@ any later agent. Only the user can change them. Wesley relayed them in
 - Every build gate checks the artifact for docstrings and comments and fails on
   any. A bare string statement anywhere in the code counts as a docstring.
   Strip them mechanically and confirm that the AST is otherwise unchanged.
-  `forks/venus/build_fork.py` (`explanatory_text`) is one implementation.
+  The fork's `build_fork.py` (`explanatory_text`) is one implementation.
 - Stripping removes text only. It never renames identifiers, minifies, encodes
   or packs code: ORO's code requirements reject lookalike or bulk-renamed
   meaningless identifiers and encoded code as integrity violations, with the
@@ -1444,3 +1446,83 @@ D17 is recorded in the identity-string rule above.
     unchanged.
 - **D17: declared collisions in the identity list.** See the "No identity
   strings" bullet of the standing development guidelines.
+
+## Version directories for forks and X agents (user, December 9, 2026)
+
+Every fork and every X agent keeps its versions in one directory of its own,
+so that later updates and development never confuse lines or versions. A
+**line** is one agent and its successive versions.
+
+**Directories.**
+- **Forks:** `forks/fork_1/`, `forks/fork_2/`, ..., numbered in the order
+  the forks are created.
+  - `forks/fork_1/` is the VENUS fork, until now `forks/venus/`.
+  - A new fork takes the next number.
+  - A fork directory also holds its working source, build tool, analysis and
+    evaluations.
+- **X agents:** `xfamily/X0/`, `xfamily/X2/`, ..., one per X agent.
+  - X1 gets its directory when it resumes.
+  - A later child gets its own directory, under its own number.
+- Directory names and version numbers are repository names only. They never
+  enter an artifact (see "No identity strings").
+
+**README.md in every directory.** It names, at the top:
+- **For a fork:** which miner it forks:
+  - the source agent's name and version UUID;
+  - the source's SHA-256 and byte count;
+  - the release observation;
+  - the path of the unmodified original under `winners/`.
+- **For an X agent:** which X agent it is, its role, and its parent where it
+  is a child.
+- **The working source:** where the line's working source lives.
+- **Former paths:** any former directory, such as `forks/venus/`.
+
+It then keeps a version table, one row per version:
+- the version number and the completion date;
+- the build commit and the line's internal identity, where it has one;
+- the bytes and the SHA-256;
+- the gate record and the paid evaluations;
+- every submission: the wallet and hotkey chosen at the time, agent name,
+  version UUID, outcome and ledger;
+- the status: submitted, accepted, rejected, not submitted or superseded.
+
+Earlier builds that have no version file are listed in a history section,
+with their commits and records.
+
+**Version files.**
+- **Naming.** `agent_v0.py`, `agent_v1.py`, ... Each file holds the
+  deliverable of one completed version: the exact bytes that were submitted,
+  or, for a version not yet submitted, the artifact that passed its gates. For
+  an X agent that is the release artifact.
+- **Record.** Each version file has a record `agent_vN.json` with:
+  - the build commit;
+  - the source path and SHA-256 where the source differs;
+  - the artifact's bytes and SHA-256;
+  - the gate results;
+  - the submissions and paid evaluations, by path.
+- **When a version is complete.** Its build has passed its gates and its
+  bytes are frozen as a candidate, for submission or for a paid evaluation.
+  Each completed version takes the next number. Numbers are never skipped or
+  reused.
+- **Version 0.**
+  - It is the line's latest submitted version when the directory is created.
+  - For a line never submitted, it is the line's latest completed version.
+  - Earlier versions stay in Git and in the README's history section.
+- **Immutability.** A version file and its record are never edited after
+  they are created. A fix makes the next version.
+
+**Use.**
+- A submission stages a version file by hash. The ledger names the file and
+  the version number.
+- Paid evaluations, similarity checks and the wallet and hotkey checks
+  measure version files.
+- The X agents' working sources and build pipeline stay where the gates and
+  tests read them: `implementations/`, `miners/`, `release_x.py` and the R19
+  checkpoint. Moving them would break the protected gates. Any move is a
+  separate, planned change.
+
+**Reorganisation.** Wesley moves the existing lines into this layout one
+line at a time. Each line moves when the version he is building for it
+completes. Nothing moves under a running build. The order and the per-line
+steps are in the
+[version-directory briefing](notes/wesley-version-directories-briefing-2026-12-09.md).
