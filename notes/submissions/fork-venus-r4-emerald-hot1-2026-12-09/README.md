@@ -22,3 +22,15 @@ race-reply phrase lists that the two rejected builds carried. The acceptance
 does not show which of these, or the similarity itself, caused the earlier
 rejections. Acceptance is admission, not qualification: follow the
 qualifying result on the public status API and record it as a new observation.
+
+## Qualifying result (observed 2026-12-09 11:28 UTC)
+
+`ELIGIBLE`, final score **0.70**, active qualifier. Both qualifying runs
+scored 0.70 (21 of 30 passed each, completed 11:27 UTC). The 18 failed
+episodes: `request_not_met` 13 (9 orders, 4 declines), `not_the_best_option`
+4, `needs_not_found` 1, and no `process_requirement_missed`. Seven tasks
+failed in both runs. The per-episode summary is in
+[observations/qualifying-feedback-summary.json](observations/qualifying-feedback-summary.json).
+The qualifying tasks carry the same public task ids as the local R16 goals,
+where R4.6 passed 29 of 30; the gap is the difference between the invented
+local stores and ORO's worlds.
