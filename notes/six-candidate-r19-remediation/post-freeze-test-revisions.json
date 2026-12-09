@@ -57,6 +57,14 @@
       "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 28\n",
       "reason": "Routine identity advance (R19 plan section 7): X0 v29 carries the independent review's fixes to v28; the package-5 test file pins v29 exactly.",
       "witness_commit": "37374617d233ee3f44af9d1ffd9c942874118f4e"
+    },
+    {
+      "path": "tests/test_six_candidate_r19_x0_package5.py",
+      "function": "test_identity_is_v29",
+      "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v29'\n",
+      "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 29\n",
+      "reason": "Routine identity advance (R19 plan section 7): X0 v30 carries the v29 recheck's fixes; the package-6 test file pins v30 exactly.",
+      "witness_commit": "e38fbf6cacffc9bb8e342f63e4e713dceb5e92ce"
     }
   ]
 }

@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v29'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v30'
 import json
 import math
 import re
@@ -238,7 +238,7 @@ def _request_ranges(query):
     """Aisle labels the request names as the range it wants (R19 package 4); never an Accessories aisle. R19 package 5:
     only the shopper's own want with no negation or condition before it in its clause ("I want something from the X
     range"), or "X is the category" with no negation in the clause after it; never a negated or another's range."""
-    found = [m.group(1) for m in _RANGE_WANT.finditer(query) if not re.search(r"\b(?:not?|never|if|unless|whether)\b|n't\b", re.split(r'[.!?,;]', query[:m.start()])[-1], re.I)]
+    found = [m.group(1) for m in _RANGE_WANT.finditer(query) if re.fullmatch(r"\s*(?:(?:and|so|but|also|now|plus)\s+)?", re.split(r'[.!?,;]', query[:m.start()])[-1], re.I)]
     found += re.findall(r"(?:^|[.!?] )([^.!?,;]+?) (?:is|are) the (?:category|range|aisle|section|department)(?=[.!?]|$|[,;](?![^,.;!?]*(?:\b(?:not?|never|but|except|avoid|without)\b|n't\b)))", query, re.I)
     return {_label(text) for text in found if 'accessor' not in text.casefold()}
 
@@ -6471,6 +6471,8 @@ class LivePlan:
                     r"\b(?:I'm after|I am after|I want|I need|I'd like|looking for|shopping for)\s+(?:a pair of |a |an |some |the |to see )?([a-z][\w' -]{2,40}?)(?=[,.;]| where| with| in | that| for| from| at| and|$)")
         for pattern in patterns:
             match = re.search(pattern, query)
+            if match and pattern == _RANGE_WANT.pattern and _label(match.group(1)) not in _request_ranges(query):
+                continue
             if match and 0 < len(match.group(1).split()) <= 4:
                 return match.group(1).strip()
         return None
@@ -6747,9 +6749,9 @@ class LivePlan:
         if row.get('op') in {'eq', 'one_of'} and seen and not any(_label(entry) in seen for entry in values):
             # R19 package 4: the request sentence holding the quote names the field with one observed value ("it's the
             # single pack type I want: one can or one bottle"; t-3254); that value is the record's. R19 package 5: only
-            # in an unnegated request clause that overlaps the quote and states the record's own literal.
+            # in an unnegated request clause that overlaps the quote and states the record's own literal; package 6: no contrast.
             at = query.find(quote)
-            text = ' | '.join(query[a:b] for a, b in _ledger_clauses(query) if 0 <= at < b and a < at + len(quote) and not _LEDGER_NEGATION.search(query[a:b]) and any(isinstance(entry, str) and _literal_in(query[a:b], entry) for entry in values))
+            text = ' | '.join(query[a:b] for a, b in _ledger_clauses(query) if 0 <= at < b and a < at + len(quote) and not re.search(_LEDGER_NEGATION.pattern + r"|\b(?:instead|rather|over|unlike|opposed|versus|than|place of|n(?:either|or|othing|one))\b", query[a:b], re.I) and any(isinstance(entry, str) and _literal_in(query[a:b], entry) for entry in values))
             named = {entry for entry in seen if not re.match(r'(?:not|no|non)\b', entry) and re.search(r'(?<!\w)' + re.escape(entry) + r'\s+' + re.escape(_label(field)) + r'(?!\w)', text, re.I)}
             if len(named) == 1:
                 row.update(op='eq', value=named.pop())

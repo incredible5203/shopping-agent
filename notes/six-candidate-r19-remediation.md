@@ -337,3 +337,23 @@ Ruling: [x0/x0-package5-review.md](six-candidate-r19-remediation/x0/x0-package5-
   - only a connective before "I" in the want's clause, which closes other-speaker and habitual wordings;
   - contrast words ("instead of", "rather than", "nothing in") never supplying the "<value> <field>" fold.
 - The remaining notes (duty, cheapest, date, soft paraphrase) can cost a message or a stop, never an order.
+
+## 14. X0 v30 integrated: the candidate for the final paid judgement (December 9, 2026, about 06:35 UTC)
+
+Record: [x0/x0-package6.md](six-candidate-r19-remediation/x0/x0-package6.md). X0 v30
+`mixed_adaptive.orchestrator.v30`, SHA-256 `1a8d87a2f9cce7ada79aae698f7bb2fbdfa1c2d58010b9356d27b3eb3cdaf111`,
+810,590 bytes (12 under the allocation); protected ASTs unchanged.
+
+- **Changes (all restrictive):**
+  - The reviewer's fix: the kind comes from a range want only if `_request_ranges` names the range.
+  - A want counts only with nothing but a connective before "I" in its clause.
+  - A clause with a negation or a contrast word ("instead", "rather", "over", "nothing", ...) never supplies the "<value> <field>" fold.
+- **Evidence:**
+  - Probes: v29 bought the router part in 56 of 112 end-to-end runs; v30 buys it in none, and the controls stay correct.
+  - t-3254 folds to `eq single` in all five recorded shapes.
+  - Every corpus is identical to v29 on all 752 episodes: run 6 recorded 19/30, hybrid 130/150, honest 30/30, scan 83, adversarial actor 129/129, mixed 10/10, gate 286.
+  - The recorded compile bodies show 0 differences from v29.
+- **Checks:**
+  - The v29 precheck was clean.
+  - On integrated v30: package tests 315, adversarial actor and mixed worlds 166, and gate 286, all passed; the checkpoint passes.
+  - The package-5 identity pin is a post-freeze revision row (`>= 29`).

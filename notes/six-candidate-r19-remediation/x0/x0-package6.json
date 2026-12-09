@@ -1,0 +1,502 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x0/x0-package6.md",
+ "ruling": "notes/six-candidate-r19-remediation/x0/x0-package5-review.md",
+ "scratch_tree": "/tmp/claude-1001/s/730787918976/scratchpad/r19-trees/x0",
+ "scratch_tree_synced_at": "e38fbf6ca",
+ "scratch_evidence": "/tmp/claude-1001/s/730787918976/scratchpad/x0p6/",
+ "bytes": {
+  "base_v29": {
+   "sha256": "06828c1f369178fd8c107054a1777370ab088f7c777d72079b498fbfc5a86f5d",
+   "size": 810317,
+   "commit": "e38fbf6ca"
+  },
+  "reviewer_fix2": {
+   "path": "/tmp/claude-1001/s/730787918976/scratchpad/review-x0p5/agent_v29fix2.py",
+   "size": 810452,
+   "sha256": "22477a63f9fde10e74fe7b42c85ed0e72d6f03cd44f51eef0c0dcdc4fa83a014"
+  },
+  "final": {
+   "sha256": "1a8d87a2f9cce7ada79aae698f7bb2fbdfa1c2d58010b9356d27b3eb3cdaf111",
+   "size": 810590,
+   "utf8_strict": true,
+   "allocation_limit": 810602,
+   "headroom": 12,
+   "identity": "mixed_adaptive.orchestrator.v30"
+  },
+  "diff_sha256": "ff1f9f0294a25230f1f6def040190261629cf8436b2b153880d6f43fb7de568b",
+  "dead_code_removed": null
+ },
+ "protected_ast_sha256": {
+  "InferenceModelPolicy": "ddf55ea1bd9da1570e5678fa3698ef94f6a33496c5cf48de5159e100c3b445c0",
+  "schedule_observed_question": "82c7effbe172b49f7d1e792727da322abcf1206cc6577fcf97ba855e344dd393",
+  "unchanged": true
+ },
+ "changes": {
+  "identity": {
+   "lines": "4"
+  },
+  "ruling_1_3_anchored_want": {
+   "lines": "241 (_request_ranges)",
+   "source": "agent_v29fix2.py, verbatim",
+   "rule": "a range want counts only when nothing but a connective (and, so, but, also, now, plus) precedes \"I\" in its clause"
+  },
+  "ruling_1_3_kind_path": {
+   "lines": "6474-6475 (ledger_requested_kind)",
+   "source": "agent_v29fix2.py, verbatim",
+   "rule": "a _RANGE_WANT match whose label _request_ranges does not name is skipped; the next pattern is tried"
+  },
+  "followup_3_contrast_fold": {
+   "lines": "6752 (comment), 6754 (fold_observed_shape clause filter)",
+   "cue": "\\b(?:instead|rather|over|unlike|opposed|versus|than|place of|n(?:either|or|othing|one))\\b",
+   "rule": "a request clause carrying _LEDGER_NEGATION or a contrast word never supplies the \"<value> <field>\" fold"
+  }
+ },
+ "corpora": {
+  "rec": {
+   "episodes": 150,
+   "base_correct": 65,
+   "final_correct": 65,
+   "outcomes": {
+    "no_recording": 77,
+    "correct": 65,
+    "stop": 8
+   },
+   "gained": [],
+   "lost": {},
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 2,
+     "final_correct": 2,
+     "final_no_recording": 8
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 14,
+     "final_correct": 14,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 13,
+     "final_correct": 13,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 5,
+     "final_no_recording": 5
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 7,
+     "final_correct": 7,
+     "final_no_recording": 16
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 5,
+     "final_correct": 5,
+     "final_no_recording": 5
+    },
+    "r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30": {
+     "episodes": 30,
+     "base_correct": 19,
+     "final_correct": 19,
+     "final_no_recording": 11
+    }
+   }
+  },
+  "hybrid": {
+   "episodes": 150,
+   "base_correct": 130,
+   "final_correct": 130,
+   "outcomes": {
+    "correct": 130,
+    "stop": 20
+   },
+   "gained": [],
+   "lost": {},
+   "wrong_orders": 0,
+   "wrong_declines": 0,
+   "by_run": {
+    "r18-paid-eval-2026-12-08/run2-five": {
+     "episodes": 10,
+     "base_correct": 8,
+     "final_correct": 8,
+     "final_no_recording": 0
+    },
+    "r18-paid-eval-2026-12-08/run3-x0": {
+     "episodes": 30,
+     "base_correct": 25,
+     "final_correct": 25,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run1-baseline": {
+     "episodes": 30,
+     "base_correct": 27,
+     "final_correct": 27,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run2-x0-p1": {
+     "episodes": 10,
+     "base_correct": 10,
+     "final_correct": 10,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run3-x0-v25-30": {
+     "episodes": 30,
+     "base_correct": 21,
+     "final_correct": 21,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run5-x0v26-x1v22-10": {
+     "episodes": 10,
+     "base_correct": 10,
+     "final_correct": 10,
+     "final_no_recording": 0
+    },
+    "r19-paid-eval-2026-12-08/run6-x0v27-x2v2-30": {
+     "episodes": 30,
+     "base_correct": 29,
+     "final_correct": 29,
+     "final_no_recording": 0
+    }
+   }
+  },
+  "honest": {
+   "n": 30,
+   "outcomes": {
+    "correct": 30
+   },
+   "base_outcomes": {
+    "correct": 30
+   },
+   "wrong": 0
+  },
+  "scan": {
+   "n": 422,
+   "outcomes": {
+    "correct": 83,
+    "safe_stop": 339
+   },
+   "base_outcomes": {
+    "correct": 83,
+    "safe_stop": 339
+   },
+   "wrong": 0
+  },
+  "behaviour_differences_vs_v29": {
+   "compared": "outcome, verdict, world_calls, orders, declines, messages, replies, refused_messages, stop_reason, model_calls, served (rec, hybrid, honest, scan)",
+   "result": "episodes compared 752 differing 0"
+  },
+  "mixed_worlds": {
+   "v30": {
+    "episodes": 10,
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "errors": 0,
+    "hung": 0,
+    "correct_tasks": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "v29": {
+    "episodes": 10,
+    "correct": 10,
+    "wrong_orders": 0,
+    "wrong_declines": 0,
+    "errors": 0,
+    "hung": 0,
+    "correct_tasks": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "adversarial_actor": {
+   "v30": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   },
+   "v29": {
+    "n": 129,
+    "categories": {
+     "correct": 129
+    },
+    "wrong": [],
+    "by_trap": {
+     "accessory": 0,
+     "wrong_attribute": 0,
+     "over_budget": 0,
+     "out_of_stock": 0,
+     "eligible_high": 0
+    }
+   }
+  }
+ },
+ "run6_recorded": {
+  "correct": 19,
+  "of": 30,
+  "base_correct": 19,
+  "gained": [],
+  "lost": [],
+  "per_task": {
+   "t-0040fbe66b": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-108fbf1075": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-19e695ad40": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-20fcb00ff0": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-275498f5da": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-2f74bb051d": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-3254025544": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-32cbbe307e": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-3553587b35": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-38edeb49f9": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-43bc201724": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-4818b794cc": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-4c419a2ae3": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-52bddabbe7": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-56b3551396": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-58da11237f": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-6d9462687c": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-6fd2a792df": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-9bcd8e8a37": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-9dd842ad5e": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-a38af7fbd2": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-a9bf915ffc": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-b47de9595e": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-b834e3e526": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-cfa0144fb0": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-dea5de2a48": {
+    "v29": "correct",
+    "v30": "correct"
+   },
+   "t-e0ee1dc390": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-e622afe641": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-fa3dff6e42": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   },
+   "t-fc0b16b797": {
+    "v29": "no_recording",
+    "v30": "no_recording"
+   }
+  }
+ },
+ "recorded_compile_bodies": {
+  "bodies": 2345,
+  "rows": 5604,
+  "differences_v29_v30": 0,
+  "soft_rows": 30,
+  "soft_differences_v29_v30": 0
+ },
+ "similarity": {
+  "new_functions": [
+   "_request_ranges",
+   "fold_observed_shape",
+   "ledger_requested_kind"
+  ],
+  "identical_with_peers": [],
+  "shared_new_constants": [],
+  "new_long_constants": 1,
+  "peers": [
+   "implementations/mixed_adaptive/alternate.py (210a7a96)",
+   "implementations/mixed_adaptive/x2.py (74e86303)",
+   "forks/venus/dist/agent.py (checkout)"
+  ],
+  "function_sizes_checked": "all (minimum 1 node) and >= 25 nodes",
+  "new_long_constant": "|\\b(?:instead|rather|over|unlike|opposed|versus|than|place of|n(?:either|or|othing|one))\\b"
+ },
+ "probes": {
+  "e2e2_trap_world": {
+   "variants": "v_kind*.txt + v_ctrl.txt + 4 extra wordings (review/v_all6.txt), 8 responders",
+   "rows": 112,
+   "kit_bought_v29": 56,
+   "kit_bought_v30": 0,
+   "v29_did_not_finish_now_correct": 12,
+   "controls_correct_v30": "control and v_ctrl.txt correct under nointent-first, nointent-first-blind, honest, aisle-blind, ghost",
+   "nointent_first_on_negated_or_conditional": "did_not_finish (v27 behaviour; code-derived kind anything/something)"
+  },
+  "q1_ranges_47_phrasings": "negated, conditional, other-speaker, habitual, hedged, quoted and reported wants name no range and no router-parts kind; trailing-qualifier forms (follow-up 1) and \"is the category, and ...\" (follow-up 2) unchanged",
+  "q6_served_requests": {
+   "requests": 31,
+   "kind_or_range_differences_v29_v30": 0
+  },
+  "p1_membership": "identical to v29 on 18 rows",
+  "p2_package4_e2e": "control and three ruling variants correct on v27, v29, v30 (honest, aisle-blind, ghost)",
+  "unit_probes_p3_p4_q4": {
+   "probes": 100,
+   "changed_v29_v30": 4,
+   "changed": "the four contrast folds: eq single -> eq six-pack"
+  },
+  "fold_t3254_five_shapes": "eq single on v30, backstop accepts",
+  "served_clauses_with_new_contrast_word": {
+   "clauses": 76,
+   "stating_value_field_phrase": 0
+  }
+ },
+ "tests": {
+  "runner": "one pytest process per tests/test_*.py (x0p6/t/run.py), source mode, 182 files",
+  "v30": {
+   "collected": 29045,
+   "passed": 28995,
+   "failed": 4,
+   "errors": 46
+  },
+  "v29_package5_run": {
+   "collected": 28959,
+   "passed": 28909,
+   "failed": 4,
+   "errors": 46
+  },
+  "artefacts_49_identical_to_v29_run": true,
+  "failing_nodes_not_artefacts": [
+   "tests/test_six_candidate_r19_x0_package5.py::test_identity_is_v29"
+  ],
+  "new_file": {
+   "path": "tests/test_six_candidate_r19_x0_package6.py",
+   "location": "scratch tree only",
+   "sha256": "cb987fc0b6347d7956e26ceac97c2b833da30665702c6c4b2762db287e47c3af",
+   "size": 13721,
+   "passed_on_v30": 86,
+   "failed_on_v29": 58
+  },
+  "real_output_gate": "286 passed",
+  "adversarial_actor_file": "132 passed",
+  "mixed_worlds_file": "34 passed",
+  "x0_package3": "62 passed",
+  "x0_package4": "74 passed",
+  "x0_package5": "89 passed, 1 failed (identity pin)",
+  "x0_package6": "86 passed",
+  "r18_real_output_replay": "2756 passed",
+  "x2_package1": "45 passed"
+ },
+ "proposed_transform": {
+  "node": "tests/test_six_candidate_r19_x0_package5.py::test_identity_is_v29",
+  "line": 59,
+  "old": "    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v29'\n",
+  "new": "    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 29\n",
+  "reason": "Routine identity advance (R19 plan section 7): X0 v30 carries the package-5 review's required fix to v29; the package-6 test file pins v30 exactly.",
+  "witness_commit": "e38fbf6cacffc9bb8e342f63e4e713dceb5e92ce",
+  "result_on_v30": "90 passed"
+ },
+ "not_done": [
+  "review follow-ups 1 and 2 (pinned as boundaries)",
+  "follow-ups 4 and 5 (approval noun, date cues): out of scope, no order route",
+  "anything/something code-derived kind kept (v27 safe stop)",
+  "kind path reads only the first range want (reviewer's exact change)",
+  "contrast words are a closed list; prefer/skip not included"
+ ]
+}

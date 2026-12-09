@@ -56,7 +56,7 @@ def membership(x0, query, kinds, aisle):
 
 
 def test_identity_is_v29(x0):
-    assert x0.IMPLEMENTATION_ID == 'mixed_adaptive.orchestrator.v29'
+    assert x0.IMPLEMENTATION_ID.startswith('mixed_adaptive.orchestrator.v') and int(x0.IMPLEMENTATION_ID.rsplit('.v', 1)[1]) >= 29
 
 
 # ---------------------------------------------------------------------------

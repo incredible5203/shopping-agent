@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v29",
+    "X0": "mixed_adaptive.orchestrator.v30",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v2"
   },
@@ -90,6 +90,16 @@
       },
       "reason": "X0 v28 was committed as a build (37374617d, 78ccbdb0) and held back from the paid judgement by the independent review (x0-package4-review.md: two wrong-order routes); package 5 closes them and takes three review follow-ups, so X0 advances.",
       "checkpoint": "37374617d"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v29"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v30"
+      },
+      "reason": "X0 v29 was committed as a build (e38fbf6ca, 06828c1f) and held back from the paid judgement by the independent recheck (x0-package5-review.md: the unwanted-range route through the code-derived kind); package 6 closes it, anchors the want clause and guards the value-beside-field fold against contrast words, so X0 advances.",
+      "checkpoint": "e38fbf6ca"
     }
   ]
 }
