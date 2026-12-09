@@ -652,3 +652,42 @@ Kevin recorded the user's standing development guidelines in AGENTS.md (`ca4559f
     the source. Paid evaluations then measure the release artifact.
   - The gate is being built (`notes/release-gate/`).
 - **Fork hotkeys:** emerald `hot1` joins the fork track. The X hotkeys (`hot3`, `hot4`, `hot5`) are unchanged.
+
+## 27. The relaxation analysis, and the user's correction of its first decision item (about 13:10 UTC)
+
+Analysis: [r20-relaxation-analysis/README.md](r20-relaxation-analysis/README.md) (commit `b60405520`). In the live
+qualifying world, X0 stopped on its per-episode spend share, not on its proofs:
+
+- `RUN_SHARE_USD = 2.0 / 30`; both runs spent 95-96% of it.
+- The code finish needs a model update that the exhausted budget no longer pays for.
+- X0 had seen the judge-accepted listing in 39 of 40 answerable episodes.
+
+**The user rejected decision item 1 as symptom-fitting.** Item 1 proposed a "cheapest via observed price order"
+certificate, because every qualifying search page came back sorted by ascending price. That order is an observed
+regularity of one world snapshot, not part of the tool contract. Race search is unsorted, and a changed world
+would bring back the same stop. The same pattern produced the R16-world packages: fixes fitted the evaluation
+world, not the cause.
+
+- **Root cause restated:** X0's evidence policy demands complete evidence before acting, whatever it costs. It has
+  no rule for what to do when that evidence costs more than the remaining step, message or spend budget. Fitting
+  the cheapest proof to sorted pages would hide this. It would not remove it.
+- **General design change:** a budget-aware evidence policy.
+  - Narrow the candidate set with value-bearing queries.
+  - Use only sort or filter affordances the tool contract declares.
+  - Keep the evidence plan inside the budgets.
+  - Make the decision at the budget boundary explicit (a user decision: act on the best-supported candidate, or
+    stop).
+- **Screen applied to the other ranked causes:**
+  - Ranks 1 (budget and code-first control), 2 (questions and confused shoppers) and 4 (declines only with proof)
+    are general.
+  - Rank 3 (attribute evidence) is general if it is stated as semantics: held-property lists against variant lists.
+    It is world-fitting if it is decided by how this judge happened to rule.
+  - Rank 5 keeps value-bearing queries and agent-side price ordering of the observed candidates. "Aisle label
+    equals membership" is flagged: it leans on this judge's reading.
+  - Rank 6 is withdrawn.
+- **Process fix.**
+  - A proposed change is world-fitting if it relies on a property that the tool contract and the ORO documentation
+    do not declare. Such a change is restated as the design assumption it violates.
+  - Analysis briefs no longer ask how many episodes a change unblocks.
+  - The replica build was told to add store variants that break each observed regularity, and to record which
+    regularities are contract and which are only observed.
