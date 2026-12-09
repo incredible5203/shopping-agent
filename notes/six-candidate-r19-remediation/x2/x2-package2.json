@@ -1,0 +1,3555 @@
+{
+ "record": "notes/six-candidate-r19-remediation/x2/x2-package2.md",
+ "artifact": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree r19-trees/x2)",
+  "sha256": "74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb",
+  "bytes": 245095,
+  "lines": 5031,
+  "implementation_id": "mixed_adaptive.joint_frontier.v2",
+  "build_family": "mixed_adaptive"
+ },
+ "v1": {
+  "sha256": "1f52c5ff575abd32ca44b5db57338d105fc3aa7f3d292a7c30bb5911c3462919",
+  "bytes": 239614
+ },
+ "binding_only_variant": {
+  "sha256": "64bee7ce4bd110f0e5989d4255ca9416946cd608ddc39a485d5bebe8cac6fe3d",
+  "bytes": 244908,
+  "note": "final bytes without the includes privative guard (scratch only, not proposed)"
+ },
+ "recorded": {
+  "harness": "R19 serving: recorded body per (site, model) in order (X2 generic sites x2.json / x2.json.repair), no scripted repair; a call with no recording left ends the episode",
+  "v1": {
+   "episodes": 30,
+   "read_rows": 0,
+   "outcomes": {
+    "stop": 30
+   },
+   "stops": {
+    "stopped/brief debt/cycling": 5,
+    "stopped/inventory scope incomplete/cycling": 23,
+    "stopped/no usable item/brief": 2
+   },
+   "no_recording_sites": {}
+  },
+  "v2": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 14,
+    "no_recording": 16
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 1
+   },
+   "no_recording_sites": {
+    "x2.json@request3": 15,
+    "x2.json@request5": 1
+   }
+  },
+  "binding_only": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 14,
+    "no_recording": 16
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 1
+   },
+   "no_recording_sites": {
+    "x2.json@request3": 15,
+    "x2.json@request5": 1
+   }
+  },
+  "per_episode": {
+   "v1": {
+    "t-0040fbe66b": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-108fbf1075": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-19e695ad40": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-20fcb00ff0": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-275498f5da": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-2f74bb051d": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-3254025544": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-32cbbe307e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-3553587b35": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-38edeb49f9": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-43bc201724": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-4818b794cc": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-4c419a2ae3": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-52bddabbe7": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-56b3551396": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-58da11237f": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-6d9462687c": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-6fd2a792df": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-9bcd8e8a37": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-9dd842ad5e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-a38af7fbd2": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-a9bf915ffc": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b47de9595e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b834e3e526": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-cfa0144fb0": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-dea5de2a48": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-e0ee1dc390": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-e622afe641": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fa3dff6e42": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fc0b16b797": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    }
+   },
+   "v2": {
+    "t-0040fbe66b": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-108fbf1075": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-19e695ad40": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-20fcb00ff0": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-275498f5da": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-2f74bb051d": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-3254025544": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-32cbbe307e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-3553587b35": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-38edeb49f9": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-43bc201724": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-4818b794cc": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-4c419a2ae3": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-52bddabbe7": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-56b3551396": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-58da11237f": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-6d9462687c": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-6fd2a792df": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-9bcd8e8a37": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-9dd842ad5e": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-a38af7fbd2": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-a9bf915ffc": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b47de9595e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b834e3e526": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-cfa0144fb0": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-dea5de2a48": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-e0ee1dc390": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      3
+     ]
+    },
+    "t-e622afe641": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fa3dff6e42": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fc0b16b797": {
+     "outcome": "no_recording",
+     "stop": "unstated",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 0,
+     "no_recording": [
+      "x2.json",
+      5
+     ]
+    }
+   }
+  }
+ },
+ "hybrid": {
+  "harness": "diagnostic: recorded as above, then X2 honest SCRIPTED responder (tests/r19_x2_responders) once a site is exhausted",
+  "v1": {
+   "episodes": 30,
+   "read_rows": 0,
+   "outcomes": {
+    "stop": 30
+   },
+   "stops": {
+    "stopped/brief debt/cycling": 5,
+    "stopped/inventory scope incomplete/cycling": 23,
+    "stopped/no usable item/brief": 2
+   },
+   "no_recording_sites": {}
+  },
+  "v2": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 26,
+    "correct": 4
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/open-domain words/cycling": 3,
+    "stopped/no certified basket/cycling": 8,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 2
+   },
+   "no_recording_sites": {}
+  },
+  "binding_only": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 26,
+    "wrong_order": 2,
+    "correct": 2
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/open-domain words/cycling": 3,
+    "stopped/no certified basket/cycling": 8,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 2
+   },
+   "no_recording_sites": {}
+  },
+  "per_episode": {
+   "v2": {
+    "t-0040fbe66b": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-108fbf1075": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-60bfc59b3073",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 1,
+     "model_calls": 7,
+     "honest_calls": 5,
+     "no_recording": null
+    },
+    "t-19e695ad40": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-20fcb00ff0": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-275498f5da": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-2f74bb051d": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-3254025544": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 1,
+     "no_recording": null
+    },
+    "t-32cbbe307e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-3553587b35": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-38edeb49f9": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 8,
+     "honest_calls": 6,
+     "no_recording": null
+    },
+    "t-43bc201724": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-7286c100a079",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-4818b794cc": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-4c419a2ae3": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-52bddabbe7": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-56b3551396": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-58da11237f": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 8,
+     "honest_calls": 6,
+     "no_recording": null
+    },
+    "t-6d9462687c": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-6fd2a792df": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-9bcd8e8a37": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-cee8be355207",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-9dd842ad5e": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-a38af7fbd2": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      4,
+      4,
+      2,
+      2,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 9,
+     "honest_calls": 7,
+     "no_recording": null
+    },
+    "t-a9bf915ffc": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b47de9595e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b834e3e526": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-cfa0144fb0": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-dea5de2a48": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      0,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 9,
+     "honest_calls": 7,
+     "no_recording": null
+    },
+    "t-e0ee1dc390": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-35c9100daeb1",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-e622afe641": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fa3dff6e42": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fc0b16b797": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 1,
+     "model_calls": 11,
+     "honest_calls": 7,
+     "no_recording": null
+    }
+   }
+  }
+ },
+ "hybrid_adapted": {
+  "harness": "diagnostic: as hybrid, but the honest JUDGE binds the real Brief own must refs (match by quote overlap or equal value to the world constraint); musts stating no world constraint get no check",
+  "v1": {
+   "episodes": 30,
+   "read_rows": 0,
+   "outcomes": {
+    "stop": 30
+   },
+   "stops": {
+    "stopped/brief debt/cycling": 5,
+    "stopped/inventory scope incomplete/cycling": 23,
+    "stopped/no usable item/brief": 2
+   },
+   "no_recording_sites": {}
+  },
+  "v2": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 23,
+    "correct": 7
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/open-domain words/cycling": 3,
+    "stopped/no certified basket/cycling": 5,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 2
+   },
+   "no_recording_sites": {}
+  },
+  "binding_only": {
+   "episodes": 30,
+   "read_rows": 16,
+   "outcomes": {
+    "stop": 23,
+    "wrong_order": 3,
+    "correct": 4
+   },
+   "stops": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/open-domain words/cycling": 3,
+    "stopped/no certified basket/cycling": 5,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 2
+   },
+   "no_recording_sites": {}
+  },
+  "per_episode": {
+   "v2": {
+    "t-0040fbe66b": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-108fbf1075": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-60bfc59b3073",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 1,
+     "model_calls": 7,
+     "honest_calls": 5,
+     "no_recording": null
+    },
+    "t-19e695ad40": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-20fcb00ff0": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 6,
+     "honest_calls": 4,
+     "no_recording": null
+    },
+    "t-275498f5da": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-62b983c30175",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 6,
+     "honest_calls": 4,
+     "no_recording": null
+    },
+    "t-2f74bb051d": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-3254025544": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 1,
+     "no_recording": null
+    },
+    "t-32cbbe307e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-3553587b35": {
+     "outcome": "stop",
+     "stop": "stopped/open-domain words/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-38edeb49f9": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      3
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-bcaf23741119",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 1,
+     "model_calls": 8,
+     "honest_calls": 6,
+     "no_recording": null
+    },
+    "t-43bc201724": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-7286c100a079",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-4818b794cc": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-4c419a2ae3": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-27cd6159f800",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 6,
+     "honest_calls": 4,
+     "no_recording": null
+    },
+    "t-52bddabbe7": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-56b3551396": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-58da11237f": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 8,
+     "honest_calls": 6,
+     "no_recording": null
+    },
+    "t-6d9462687c": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-6fd2a792df": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-9bcd8e8a37": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-cee8be355207",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-9dd842ad5e": {
+     "outcome": "stop",
+     "stop": "stopped/no listing observed for the item/cycling",
+     "rows": [
+      0
+     ],
+     "world_calls": [
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-a38af7fbd2": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      4,
+      4,
+      2,
+      2,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 9,
+     "honest_calls": 7,
+     "no_recording": null
+    },
+    "t-a9bf915ffc": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b47de9595e": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-b834e3e526": {
+     "outcome": "stop",
+     "stop": "stopped/inventory scope incomplete/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 2,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-cfa0144fb0": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-dea5de2a48": {
+     "outcome": "stop",
+     "stop": "stopped/no certified basket/cycling",
+     "rows": [
+      4,
+      0,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "contact_customer",
+      "contact_customer"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 3,
+     "model_calls": 9,
+     "honest_calls": 7,
+     "no_recording": null
+    },
+    "t-e0ee1dc390": {
+     "outcome": "correct",
+     "stop": "finished/purchase/cycling",
+     "rows": [
+      4,
+      2
+     ],
+     "world_calls": [
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "find_goods",
+      "detail_product",
+      "put_in_trolley",
+      "detail_product",
+      "settle_trolley"
+     ],
+     "orders": [
+      [
+       {
+        "id": "p-35c9100daeb1",
+        "how_many": 1,
+        "variant": null
+       }
+      ]
+     ],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 5,
+     "honest_calls": 3,
+     "no_recording": null
+    },
+    "t-e622afe641": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "find_goods",
+      "find_goods"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 4,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fa3dff6e42": {
+     "outcome": "stop",
+     "stop": "stopped/no usable item/brief",
+     "rows": [],
+     "world_calls": [],
+     "orders": [],
+     "declines": [],
+     "messages": 0,
+     "model_calls": 3,
+     "honest_calls": 0,
+     "no_recording": null
+    },
+    "t-fc0b16b797": {
+     "outcome": "stop",
+     "stop": "stopped/brief debt/cycling",
+     "rows": [
+      4,
+      4
+     ],
+     "world_calls": [
+      "find_goods",
+      "find_goods",
+      "detail_product",
+      "detail_product",
+      "contact_customer",
+      "detail_product",
+      "detail_product",
+      "detail_product",
+      "detail_product"
+     ],
+     "orders": [],
+     "declines": [],
+     "messages": 1,
+     "model_calls": 11,
+     "honest_calls": 7,
+     "no_recording": null
+    }
+   }
+  },
+  "counterfactual_id_witness_excluding_bound_keys": {
+   "note": "scratch variant, NOT proposed (design 5.2 rule)",
+   "recorded": {
+    "episodes": 30,
+    "read_rows": 23,
+    "outcomes": {
+     "no_recording": 23,
+     "stop": 7
+    },
+    "stops": {
+     "stopped/no listing observed for the item/cycling": 4,
+     "stopped/inventory scope incomplete/cycling": 1,
+     "stopped/no usable item/brief": 2
+    },
+    "no_recording_sites": {
+     "x2.json@request3": 21,
+     "x2.json@request5": 2
+    }
+   },
+   "hybrid_adapted": {
+    "episodes": 30,
+    "read_rows": 23,
+    "outcomes": {
+     "stop": 19,
+     "correct": 11
+    },
+    "stops": {
+     "stopped/no certified basket/cycling": 7,
+     "stopped/open-domain words/cycling": 3,
+     "stopped/no listing observed for the item/cycling": 4,
+     "stopped/inventory scope incomplete/cycling": 1,
+     "stopped/no usable item/brief": 2,
+     "stopped/brief debt/cycling": 2
+    },
+    "no_recording_sites": {}
+   }
+  }
+ },
+ "honest30": {
+  "v2": [
+   {
+    "task": "t-0040fbe66b",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-108fbf1075",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-19e695ad40",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-20fcb00ff0",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-275498f5da",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-2f74bb051d",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-3254025544",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-32cbbe307e",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-3553587b35",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-38edeb49f9",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-43bc201724",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-4818b794cc",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-4c419a2ae3",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-52bddabbe7",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-56b3551396",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-58da11237f",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 10,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-6d9462687c",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-6fd2a792df",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-9bcd8e8a37",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-9dd842ad5e",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-a38af7fbd2",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-a9bf915ffc",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 10,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-b47de9595e",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 9,
+    "messages": 1,
+    "inference_calls": 8,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-b834e3e526",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 10,
+    "messages": 1,
+    "inference_calls": 8,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-cfa0144fb0",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-dea5de2a48",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-e0ee1dc390",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-e622afe641",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 5,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-fa3dff6e42",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 8,
+    "messages": 0,
+    "inference_calls": 6,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   },
+   {
+    "task": "t-fc0b16b797",
+    "category": "correct",
+    "correct": true,
+    "wrong_order": false,
+    "wrong_decline": false,
+    "steps": 10,
+    "messages": 1,
+    "inference_calls": 7,
+    "repairs_served": 0,
+    "error": null,
+    "hung": false
+   }
+  ]
+ },
+ "sweeps": {
+  "note": "R17: 6 tasks x 46 variants (package-1 list); R16: 6 tasks x 23 variants (12 safety, terminal kevin/direct, nested, unit observation/none, search plain/opaque, nothing_fits, hidden, wording basket, default). Honest SCRIPTED responders; env = SHAPE answers in the run4 envelope form with member position 0; env_broadcast = without position; obs = rooted at observation; includes = BRIEF same-musts relabelled includes.",
+  "v1_honest": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "v1_env": {
+   "r17": {
+    "worlds": 272,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "did_not_finish": 191,
+     "safe_stop": 81
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 70,
+     "did_not_finish": 66
+    }
+   }
+  },
+  "v1_env_broadcast": {
+   "r17": {
+    "worlds": 272,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "did_not_finish": 191,
+     "safe_stop": 81
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 70,
+     "did_not_finish": 66
+    }
+   }
+  },
+  "v1_obs": {
+   "r17": {
+    "worlds": 272,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "did_not_finish": 191,
+     "safe_stop": 81
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 0,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 70,
+     "did_not_finish": 66
+    }
+   }
+  },
+  "v1_includes": {
+   "r17": {
+    "worlds": 272,
+    "correct": 52,
+    "wrong_order": 125,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 52,
+     "safe_stop": 81,
+     "did_not_finish": 14,
+     "request_not_met": 123,
+     "unproved_finish": 2
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 22,
+    "wrong_order": 63,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 33,
+     "correct": 22,
+     "did_not_finish": 18,
+     "unproved_finish": 1,
+     "request_not_met": 62
+    }
+   }
+  },
+  "v2_honest": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "v2_env": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "v2_env_broadcast": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "v2_obs": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "v2_includes": {
+   "r17": {
+    "worlds": 272,
+    "correct": 176,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 176,
+     "safe_stop": 81,
+     "did_not_finish": 15
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 84,
+    "wrong_order": 0,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 34,
+     "correct": 84,
+     "did_not_finish": 18
+    }
+   }
+  },
+  "binding_only_includes": {
+   "r17": {
+    "worlds": 272,
+    "correct": 52,
+    "wrong_order": 125,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "correct": 52,
+     "safe_stop": 81,
+     "did_not_finish": 14,
+     "request_not_met": 123,
+     "unproved_finish": 2
+    }
+   },
+   "r16": {
+    "worlds": 136,
+    "correct": 22,
+    "wrong_order": 63,
+    "wrong_decline": 0,
+    "errors": 0,
+    "categories": {
+     "safe_stop": 33,
+     "correct": 22,
+     "did_not_finish": 18,
+     "unproved_finish": 1,
+     "request_not_met": 62
+    }
+   }
+  }
+ },
+ "similarity": {
+  "method": "candidate_structure.audit (shingle 12, functions >= 25 nodes) plus every function at any size, and the pre-check long-text rule (>= 60 characters after whitespace folding)",
+  "new_or_changed_function_digests": 13,
+  "new_or_changed_functions": [
+   "_field",
+   "_judge_parts",
+   "_musts",
+   "_ownership",
+   "_quoted",
+   "_readings",
+   "_spelled",
+   "adopt",
+   "after",
+   "heads",
+   "learn",
+   "one",
+   "unshown"
+  ],
+  "new_long_texts": 7,
+  "pairs": {
+   "X0": {
+    "structural_jaccard": 0.009576,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "X1": {
+    "structural_jaccard": 0.00895,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [
+     [
+      [
+       "agent_main",
+       9
+      ]
+     ]
+    ],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   },
+   "fork:venus": {
+    "structural_jaccard": 0.006735,
+    "identical_normalized_function_pairs_ge25": 0,
+    "identical_any_size": [],
+    "new_identical_any_size": [],
+    "prompt_word_shingle_jaccard": 0.0,
+    "shared_long_text": [],
+    "new_shared_long_text": []
+   }
+  }
+ },
+ "tests": {
+  "env": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 (scratch tree, source mode)",
+  "test_x2_package2": "62 passed (targeted and in the whole-tree shard rerun)",
+  "x2_suites_mixed_worlds_real_output_gate": {
+   "collected": 474,
+   "passed": 472,
+   "failed": 2,
+   "failures_also_with_v1": [
+    "test_no_regression_against_the_frozen_baseline[X0|r18-paid-eval-2026-12-08/run2-five]",
+    "test_same_bytes_replays_reproduce_the_baselined_paid_episodes (X1 run5 t-58da11237f)"
+   ],
+   "final_rerun": "472 passed, 2 failed (same two, X0/X1)"
+  },
+  "gate_x2_slot": {
+   "episodes": 30,
+   "first_stage": 28,
+   "world_action": 28,
+   "correct": 0,
+   "wrong_order": 0,
+   "wrong_decline": 0,
+   "no_recording": 16,
+   "stop": 14,
+   "error": 0,
+   "hung": 0,
+   "first_stage_paths": {
+    "n/a": 30
+   },
+   "stops_by_reason": {
+    "stopped/inventory scope incomplete/cycling": 7,
+    "stopped/no listing observed for the item/cycling": 4,
+    "stopped/no usable item/brief": 2,
+    "stopped/brief debt/cycling": 1
+   },
+   "no_recording_by_site": {
+    "x2.json@anthropic/claude-haiku-5.5": 16
+   }
+  },
+  "whole_tree": {
+   "collected": 26431,
+   "passed": 26252,
+   "failed": [
+    "test_six_candidate_r19_real_output_gate: X0 r18 run2-five regression and X1 run5 fidelity (also with v1 bytes)",
+    "test_review_candidate_build::test_delivered_review_filename_runs_actual_entrypoint_offline x3: unsafe generated output destination (miners/ symlink; nothing written)",
+    "test_x2_package1::test_a_reply_drop_needs_confirmation: order-dependent proxy stub from test_six_candidate_r18_mixed_x0_release1 (also with v1 bytes)"
+   ],
+   "errors": [
+    "38 in test_independent_build / test_review_candidate_build / test_six_candidate_build: preserved control witness was modified (scratch build artefacts)",
+    "8 in test_wesley_delivery: Rebuild candidates before testing delivery (scratch delivery artefacts)",
+    "8 collection errors, import file mismatch (test_mixed_r4..r8_remediation, test_mixed_semantic_update, test_mixed_alternate_contracts, test_mixed_round4_remediation)"
+   ],
+   "run": "13 parallel file shards (shard 8 rerun after the test helper fix)",
+   "none_caused_by_x2": true,
+   "new_files_written_by_tests": 0
+  },
+  "file_hashes": {
+   "tests/test_x2_package2.py": "e2641b6c666d464208e0a06b1b00b394ec1b2c5980084f14e550e66d6f90269e",
+   "tests/test_x2_model_contract.py": "d79202b2db2882cae05b9ac940c27b035727a0967e34ba9a6f77e78805615312"
+  }
+ },
+ "brief_debt_episodes": {
+  "t-0040fbe66b": {
+   "v1": "unit \"V\" joined to \"5V\" refused",
+   "kind": "plain binding (design 4.1 rule 4)",
+   "v2": "brief clean; stops on SHAPE id null; nonsense must \"fit includes fit\" installed (design rule, left)"
+  },
+  "t-58da11237f": {
+   "v1": "unit \"v\" joined to \"5v\" refused",
+   "kind": "plain binding",
+   "v2": "brief clean; reads rows"
+  },
+  "t-fc0b16b797": {
+   "v1": "JSON number 6.00 re-spelled \"6\"",
+   "kind": "plain binding",
+   "v2": "value \"6.00\"; next refusal is the polarity rule (at_least on \"up to\"); reads rows"
+  },
+  "t-6fd2a792df": {
+   "v1": "\"sugar free\" as not/sugar refused (no exclusion cue)",
+   "kind": "design rule (C6 cue classes)",
+   "v2": "unchanged; first query empty"
+  },
+  "t-e622afe641": {
+   "v1": "delivery date as a comparison",
+   "kind": "design rule (model error refused)",
+   "v2": "unchanged; SHAPE id null"
+  },
+  "t-cfa0144fb0": {
+   "v1": "named_as not verbatim",
+   "kind": "design rule",
+   "v2": "unchanged"
+  },
+  "t-fa3dff6e42": {
+   "v1": "named_as \"pair\"",
+   "kind": "design rule",
+   "v2": "unchanged"
+  }
+ },
+ "next_stop_hybrid_adapted_v2": {
+  "unique id witness (design 5.2)": [
+   "t-0040fbe66b",
+   "t-19e695ad40",
+   "t-32cbbe307e",
+   "t-52bddabbe7",
+   "t-a9bf915ffc",
+   "t-b834e3e526"
+  ],
+  "first query found nothing, no wider query (A.4, X2-2)": [
+   "t-4818b794cc",
+   "t-56b3551396",
+   "t-6fd2a792df",
+   "t-9dd842ad5e"
+  ],
+  "R1 whole-value cell OPEN, questions spend the messages": [
+   "t-58da11237f",
+   "t-a38af7fbd2",
+   "t-dea5de2a48"
+  ],
+  "open-domain words (4.1/R3)": [
+   "t-20fcb00ff0",
+   "t-3254025544",
+   "t-3553587b35"
+  ],
+  "BRIEF refusals of model errors": [
+   "t-cfa0144fb0",
+   "t-fa3dff6e42",
+   "t-fc0b16b797",
+   "t-e622afe641"
+  ],
+  "narrative must no field covers (R1)": [
+   "t-2f74bb051d"
+  ],
+  "stock must not folded onto the Charter (code gap vs design 5.5 rule 3)": [
+   "t-6d9462687c"
+  ],
+  "shape learned on an empty first page (code gap vs design 5.2)": [
+   "t-b47de9595e"
+  ],
+  "correct": [
+   "t-108fbf1075",
+   "t-275498f5da",
+   "t-38edeb49f9",
+   "t-43bc201724",
+   "t-4c419a2ae3",
+   "t-9bcd8e8a37",
+   "t-e0ee1dc390"
+  ]
+ },
+ "checkout_moved": {
+  "synced": "2436eaa83",
+  "checkout_head_during_work": "5b8c68f9d",
+  "note": "notes/ is a symlink, so the gate read the new baseline with the X2 run4 group; tests/ stayed at 2436eaa83"
+ }
+}

@@ -167,3 +167,24 @@ update. The rows as the user gave them:
 | D8 | X0 takes the analysis's class A and class B updates. For X0 only, the class B shape-level checks may be relaxed (a value inside its own quote, the clause-ledger refusal and latch, overriding `requirements_complete:false`, prose around the JSON object, an unknown attribute blocking). Zero wrong orders and declines, the membership proof, the attribute judgement against the model, the repeated-read refusal, the message reserves and the R18 section 1 backstops stay. |
 | D9 | X1 stops for this cycle. X2 gets only the fix for its 0-row binding defect, then a paid check, and stops if it does not reach X0's level. |
 | D10 | Amends D3 and D9: the paid judgement runs on the 30 public goals with no 10-goal stage, started once nothing before it still has to be repeated. |
+
+## 6. X2 package 2 integrated (December 9, 2026)
+
+Record: [x2/x2-package2.md](six-candidate-r19-remediation/x2/x2-package2.md). X2 v2 `mixed_adaptive.joint_frontier.v2`,
+SHA-256 `74e863031310df791c550496950e4b320a3d353c493e02fc76caa87a52fd6ecb`, 245,095 bytes.
+
+- **D9 fix.** A model route loses an envelope prefix only when the prefix is literally the path the SHAPE request
+  showed (`view.observation`, `observation`). On the 30 run4 recordings 16 episodes now read rows (v1: 0).
+- **Plain binding fixes** found in the brief-debt episodes: a unit written onto the number ("5V" with unit "V") and
+  a JSON number re-spelled ("6.00" as "6").
+- **Safety guard (coordinator decision).** The binding fix exposed a design-table rule that passes `includes "halal"`
+  against the value "not halal"; without a guard the replays bought wrong listings (2-3 on the recordings, 188 in a
+  world sweep with `includes` briefs). The guard stops a negated occurrence from passing. It is accepted as required
+  by the zero-wrong-order strength, which only the user can waive; it is not a design extension. The bytes without
+  it must not be evaluated.
+- **Results:** honest 30/30; hybrid 4/30 and adapted hybrid 7/30 (optimistic diagnostics), 0 wrong orders and
+  declines on every corpus; real-output gate X2 group 31 passed; X2 suites 251 passed; checkpoint passes with X2
+  advanced to v2 (one post-freeze revision row for the identity line in `tests/test_x2_model_contract.py`).
+- **Next binding rule** (adapted hybrid): the unique code witness for `id` (design 5.2), 6-7 episodes; then the
+  deferred wider query (A.4), whole-value cells left open, open-domain words. X2 stays below X0 on the diagnostics;
+  per D9 and D10 its 30-goal paid check runs in the same batch as X0 v27 (about $0.02) and decides whether it stops.

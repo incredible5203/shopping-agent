@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v26",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v1"
+    "X2": "mixed_adaptive.joint_frontier.v2"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -50,6 +50,16 @@
       },
       "reason": "X0 v25 (52efa7e0, 94aabf86) was paid-evaluated (10-goal run2-x0-p1: 2/10; 30-goal feasibility run in progress); package 2 changed its bytes (cart path slots unbound, the actor's copied identity question bound, objectives/criteria the request does not state dropped, not_contains as a quoted exclusion, a record's own category kept), so X0 advances.",
       "evaluated_commit": "52efa7e097b96f8cd0a28032fb9209ad745d33b2"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v1"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v2"
+      },
+      "reason": "X2 v1 (2ee28ac71, 1f52c5ff) was paid-evaluated (30-goal run4-x2-v1-30: 0/30, rows read 0); package 2 (D9) fixed the SHAPE envelope binding, two plain brief bindings (joined unit, re-spelled number) and added a guard so an includes cell never passes a negated occurrence, so X2 advances.",
+      "evaluated_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
     }
   ]
 }

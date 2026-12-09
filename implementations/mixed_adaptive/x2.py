@@ -32,7 +32,7 @@ at any x2.shape, x2.judge or x2.reply site shows that it was accepted.
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v1'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v2'
 
 import heapq
 import json
@@ -133,6 +133,31 @@ class Route:
         if value is None or value is NOTHING or (isinstance(value, (str, list, dict)) and not value):
             return NOTHING
         return value
+
+    def after(self, head):
+        """The rest of this route when it begins with exactly the keys of ``head`` (a list position also in
+        its digit spelling, as ``walk`` reads it), else None."""
+        size = len(head)
+        if len(self.keys) < size or any(str(mine) != str(theirs) for mine, theirs in zip(self.keys, head)):
+            return None
+        return Route(self.keys[size:])
+
+    @classmethod
+    def unshown(cls, raw, heads, documents):
+        """``proposals`` read from the shown document's own root. A reading that repeats one of ``heads`` (the
+        literal path at which a request showed the document, longest first) loses that prefix, unless a
+        document it is read in holds the head's first key itself: then it stays literal. Nothing else is
+        removed and no key is guessed."""
+        out = []
+        for route in cls.proposals(raw):
+            for head in heads:
+                rest = route.after(head)
+                if rest is not None and all(Route(head[:1]).walk(document) is NOTHING for document in documents):
+                    route = rest
+                    break
+            if route not in out:
+                out.append(route)
+        return out
 
 
 class Amount:
@@ -1319,9 +1344,18 @@ class PathBook:
     observation itself, then the unique code witness for a failing route (section 5.2)."""
 
     ERROR_KEYS = ('error', 'error_code', 'error_message', 'errors', 'fault')
+    # Where the SHAPE request shows the observation: under ``view`` in the user payload (Interpreter._payload),
+    # then under ``observation`` (FrontierLoop.learn). A proposed route may repeat this literal envelope.
+    SHOWN = ('view', 'observation')
 
     def __init__(self):
         self.entries = {}
+
+    @staticmethod
+    def heads(shown):
+        """The literal envelope prefixes of a document shown at the path ``shown``: the whole path from the
+        request root, then its tail from each shown object inside it (never from a list position)."""
+        return [tuple(shown[index:]) for index in range(len(shown)) if isinstance(shown[index], str)]
 
     @staticmethod
     def shape_key(tool, observation):
@@ -1356,14 +1390,15 @@ class PathBook:
                 self.entries.pop(copy.key, None)
         return None
 
-    def adopt(self, tool, observation, proposal, context, origin='shape'):
-        """Install routes for this shape from a proposal; every route is verified on the observation."""
+    def adopt(self, tool, observation, proposal, context, origin='shape', shown=()):
+        """Install routes for this shape from a proposal; every route is verified on the observation. A
+        proposal made on a request that showed the observation at ``shown`` may repeat that envelope."""
         entry = ShapeRoutes(self.shape_key(tool, observation), tool)
         proposal = proposal if isinstance(proposal, dict) else {}
         fields = proposal.get('fields') if isinstance(proposal.get('fields'), dict) else {}
         rows_raw = proposal.get('rows')
         if rows_raw is not None:
-            for route in Route.proposals(rows_raw):
+            for route in Route.unshown(rows_raw, self.heads(shown), [observation]):
                 found = route.walk(observation)
                 if isinstance(found, list) and all(isinstance(row, dict) for row in found):
                     entry.rows = route
@@ -1375,7 +1410,8 @@ class PathBook:
                 entry.rows, entry.origin['rows'] = witness, 'witness'
         for slot in ShapeRoutes.SLOTS:
             placed = None
-            for route in Route.proposals(fields.get(slot)) if fields.get(slot) is not None else []:
+            raw = fields.get(slot)
+            for route in self._readings(entry, slot, raw, observation, shown) if raw is not None else []:
                 if self._holds(entry, slot, route, observation, context):
                     placed = route
                     break
@@ -1389,6 +1425,31 @@ class PathBook:
             entry.fields.pop('unit')
         self.entries[entry.key] = entry
         return entry
+
+    def _readings(self, entry, slot, raw, observation, shown):
+        """Readings of one proposed route, most literal first, without the shown envelope. A slot read inside
+        one listing (under rows) or one line (under lines) may also repeat the verified collection route,
+        with or without the position of one member (an observed one; any position while none is observed):
+        that literal prefix comes off as well, unless a member holds the route's first key itself."""
+        scope = self._scope(entry, slot, observation)
+        routes = Route.unshown(raw, self.heads(shown), [observation] + scope)
+        holder = entry.rows if slot in ShapeRoutes.LISTING else \
+            entry.fields.get('lines') if slot in ShapeRoutes.LINE else None
+        if holder is None:
+            return routes
+        out = []
+        for route in routes:
+            rest = route.after(holder.keys)
+            if rest is not None and rest.keys and \
+                    all(Route(route.keys[:1]).walk(member) is NOTHING for member in scope):
+                position = rest.keys[0]
+                if not (isinstance(position, int) or (isinstance(position, str) and position.isdigit())):
+                    route = rest
+                elif not scope or isinstance(Route(holder.keys + (position,)).walk(observation), dict):
+                    route = Route(rest.keys[1:])
+            if route not in out:
+                out.append(route)
+        return out
 
     # -- verification --------------------------------------------------------
     def _scope(self, entry, slot, observation):
@@ -2373,13 +2434,13 @@ class BriefShaper:
             if test == 'among':
                 if isinstance(value, str):
                     value = [part.strip() for part in value.replace(' or ', ',').split(',') if part.strip()]
-                value = [self._text(member) for member in value] if isinstance(value, list) else None
+                value = [self._spelled(member, span) for member in value] if isinstance(value, list) else None
                 if not value or None in value:
                     problem = problem or 'value for among must be a list of the allowed values'
             else:
                 if isinstance(value, list) and len(value) == 1:
                     value = value[0]
-                value = self._text(value)
+                value = self._spelled(value, span)
                 if value is None:
                     problem = problem or 'value is missing'
             if problem is None:
@@ -2422,6 +2483,16 @@ class BriefShaper:
                 return True
         return False
 
+    def _spelled(self, raw, span):
+        """A value as text. A JSON number carries no spelling of its own, so it takes the spelling of the first
+        plain number in its words with the same value ("6.00", "1,500"); anything else is its plain text."""
+        if isinstance(raw, (int, float)) and not isinstance(raw, bool) and span is not None:
+            for token in self.source.tokens[span[0]:span[1]]:
+                digits = token.pieces[0].replace(',', '') if len(token.pieces) == 1 else ''
+                if digits.replace('.', '', 1).isdigit() and Decimal(digits) == Decimal(str(raw)):
+                    return token.text
+        return self._text(raw)
+
     def _quoted(self, test, value, unit, span):
         """Meaning checks: value within its words, unit within its words, comparison values numeric."""
         source = self.source
@@ -2435,6 +2506,10 @@ class BriefShaper:
             tokens.extend(found)
         if unit:
             found = source.pick(unit, span)
+            joined = Fold.unit_word(unit) or Fold.plain(unit).strip()
+            if found is None and joined:
+                # the request writes the unit joined to its number ("5V"): it lies inside the value's own token
+                found = [k for k in tokens if (Fold.quantity(source.tokens[k].text) or (0, None))[1] == joined] or None
             if found is None:
                 return 'unit must appear inside its words', None
             tokens.extend(found)
@@ -2572,6 +2647,8 @@ class BriefShaper:
                 owned_pieces.update(Fold.parts(member))
             if must.unit:
                 owned_pieces.update(Fold.parts(must.unit))
+                for member in must.members():   # a split "5" + "V" restates the joined "5V" (design 4.1, rule 4)
+                    owned_pieces.update(Fold.parts(str(member) + str(must.unit)))
             about = source.find(must.about, must.span) if must.about else None
             about = about or (source.find(must.about) if must.about else None)
             if about:
@@ -3150,8 +3227,11 @@ class Compare:
         if test == 'includes':
             want = Fold.parts(must.value)
             seen = Fold.parts(observed)
-            if Fold.find_run(seen, want) >= 0:
-                return Grade.PASS
+            at = Fold.find_run(seen, want)
+            while at >= 0:
+                if not (at and seen[at - 1] in Fold.PRIVATIVE):   # "not halal" does not include "halal"
+                    return Grade.PASS
+                at = Fold.find_run(seen, want, at + 1)
             relation = cls.relation(must.value, observed, must.unit)
             return Grade.FAIL if relation == 'differ' else Grade.OPEN
         relations = [cls.relation(member, observed, must.unit) for member in must.members()]
@@ -4420,7 +4500,7 @@ class FrontierLoop:
             return raw, None
         reading = self.interpreter.read('shape', PathBook.shape_key(face.name, observation), view, check)
         proposal = reading.value if reading.value is not None else (reading.raw if isinstance(reading.raw, dict) else {})
-        entry = self.pathbook.adopt(face.name, observation, proposal, context)
+        entry = self.pathbook.adopt(face.name, observation, proposal, context, shown=PathBook.SHOWN)
         origins = {}
         for origin in entry.origin.values():
             origins[origin] = origins.get(origin, 0) + 1
@@ -4549,14 +4629,18 @@ class FrontierLoop:
             return bool(tail_parts) and Fold.find_run(Fold.parts(haystack), tail_parts) >= 0
         return False
 
-    def _field(self, offer, at):
+    def _field(self, offer, at, shown=()):
+        """The field a JUDGE ``at`` names in one listing record, which the request showed at ``shown``: a
+        route that repeats that literal envelope reads as the same route (or name) without it."""
         if not isinstance(at, (str, list)):
             return None, NOTHING
         if isinstance(at, str):
             name = at.split(':', 1)[0].strip() if ':' in at and at.split(':', 1)[0].strip() in offer.fields else at
             if name in offer.fields:
                 return (name,), offer.fields[name]
-        for route in Route.proposals(at):
+        for route in Route.unshown(at, PathBook.heads(shown), [offer.record]):
+            if isinstance(at, str) and len(route.keys) == 1 and route.keys[0] in offer.fields:
+                return route.keys, offer.fields[route.keys[0]]
             value = route.read(offer.record)
             if value is not NOTHING and not isinstance(value, (dict,)):
                 return route.keys, value
@@ -4567,6 +4651,7 @@ class FrontierLoop:
         listings = raw.get('listings') if isinstance(raw, dict) else None
         if not isinstance(listings, list):
             return {}, [Citation('listings', None, None, 'listings must be a list with one object per listing')]
+        order = list(batch)
         for row in listings:
             if not isinstance(row, dict):
                 continue
@@ -4576,6 +4661,7 @@ class FrontierLoop:
             if offer is None:
                 cites.append(Citation(path, key, None, 'key must be one of the listing keys given'))
                 continue
+            envelope = ('view', 'listings', order.index(key), 'record')   # where the JUDGE view shows its record
             clean = {'is': {}, 'checks': [], 'stock': None}
             verdicts = row.get('is') if isinstance(row.get('is'), dict) else {}
             words = row.get('is_words')
@@ -4591,7 +4677,7 @@ class FrontierLoop:
             for check in row.get('checks') or []:
                 if not isinstance(check, dict):
                     continue
-                route, value = self._field(offer, check.get('at'))
+                route, value = self._field(offer, check.get('at'), envelope)
                 seen = check.get('seen')
                 if route is None:
                     cites.append(Citation(path, check.get('at'), None, 'at must be a field name of that listing'))
@@ -4606,7 +4692,7 @@ class FrontierLoop:
                 clean['checks'].append({'must': str(check.get('must')), 'route': route})
             stock = row.get('stock')
             if isinstance(stock, dict) and stock.get('at') is not None:
-                route, value = self._field(offer, stock.get('at'))
+                route, value = self._field(offer, stock.get('at'), envelope)
                 if route is not None and (isinstance(value, bool) or isinstance(value, int)):
                     clean['stock'] = value
             applied[key] = clean
