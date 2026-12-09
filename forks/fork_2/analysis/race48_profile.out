@@ -1,0 +1,359 @@
+{
+ "tasks": {
+  "single": 30,
+  "multi": 60
+ },
+ "field_22_agents": {
+  "single": {
+   "episodes": 1320,
+   "passed": 419,
+   "pass_rate": 0.317,
+   "declined": 293,
+   "placed": 927,
+   "no_order_no_decline": 100,
+   "failures": {
+    "request_not_met": 375,
+    "process_requirement_missed": 265,
+    "not_the_best_option": 153,
+    "did_not_finish": 100,
+    "needs_not_found": 8
+   },
+   "end_reason": {
+    "finished": 1220,
+    "budget_exhausted": 89,
+    "agent_stopped": 11
+   },
+   "steps_median_p90": [
+    33.0,
+    42
+   ]
+  },
+  "multi": {
+   "episodes": 2640,
+   "passed": 78,
+   "pass_rate": 0.03,
+   "declined": 1040,
+   "placed": 1398,
+   "no_order_no_decline": 202,
+   "failures": {
+    "process_requirement_missed": 1157,
+    "request_not_met": 1100,
+    "did_not_finish": 202,
+    "not_the_best_option": 96,
+    "needs_not_found": 7
+   },
+   "end_reason": {
+    "finished": 2438,
+    "budget_exhausted": 198,
+    "agent_stopped": 4
+   },
+   "steps_median_p90": [
+    41.0,
+    83
+   ]
+  },
+  "all": {
+   "episodes": 3960,
+   "passed": 497,
+   "pass_rate": 0.126,
+   "declined": 1333,
+   "placed": 2325,
+   "no_order_no_decline": 302,
+   "failures": {
+    "request_not_met": 1475,
+    "process_requirement_missed": 1422,
+    "did_not_finish": 302,
+    "not_the_best_option": 249,
+    "needs_not_found": 15
+   },
+   "end_reason": {
+    "finished": 3658,
+    "budget_exhausted": 287,
+    "agent_stopped": 15
+   },
+   "steps_median_p90": [
+    37.0,
+    74
+   ]
+  }
+ },
+ "sasu_v8": {
+  "single": {
+   "episodes": 30,
+   "passed": 12,
+   "pass_rate": 0.4,
+   "declined": 6,
+   "placed": 24,
+   "no_order_no_decline": 0,
+   "failures": {
+    "request_not_met": 9,
+    "not_the_best_option": 7,
+    "process_requirement_missed": 2
+   },
+   "end_reason": {
+    "finished": 30
+   },
+   "steps_median_p90": [
+    34.5,
+    43
+   ]
+  },
+  "multi": {
+   "episodes": 60,
+   "passed": 4,
+   "pass_rate": 0.067,
+   "declined": 21,
+   "placed": 39,
+   "no_order_no_decline": 0,
+   "failures": {
+    "process_requirement_missed": 28,
+    "request_not_met": 25,
+    "not_the_best_option": 3
+   },
+   "end_reason": {
+    "finished": 60
+   },
+   "steps_median_p90": [
+    44.0,
+    96
+   ],
+   "confused_episodes": 25,
+   "confused_passed": 1
+  },
+  "all": {
+   "episodes": 90,
+   "passed": 16,
+   "pass_rate": 0.178,
+   "declined": 27,
+   "placed": 63,
+   "no_order_no_decline": 0,
+   "failures": {
+    "request_not_met": 34,
+    "process_requirement_missed": 30,
+    "not_the_best_option": 10
+   },
+   "end_reason": {
+    "finished": 90
+   },
+   "steps_median_p90": [
+    40.5,
+    89
+   ],
+   "confused_episodes": 25,
+   "confused_passed": 1
+  }
+ },
+ "venus_v10": {
+  "single": {
+   "episodes": 30,
+   "passed": 6,
+   "pass_rate": 0.2,
+   "declined": 5,
+   "placed": 21,
+   "no_order_no_decline": 4,
+   "failures": {
+    "process_requirement_missed": 10,
+    "request_not_met": 8,
+    "did_not_finish": 4,
+    "not_the_best_option": 2
+   },
+   "end_reason": {
+    "finished": 26,
+    "budget_exhausted": 4
+   },
+   "steps_median_p90": [
+    32.0,
+    43
+   ]
+  },
+  "multi": {
+   "episodes": 60,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "declined": 20,
+   "placed": 24,
+   "no_order_no_decline": 16,
+   "failures": {
+    "request_not_met": 21,
+    "process_requirement_missed": 20,
+    "did_not_finish": 16,
+    "not_the_best_option": 3
+   },
+   "end_reason": {
+    "finished": 44,
+    "budget_exhausted": 16
+   },
+   "steps_median_p90": [
+    40.5,
+    62
+   ],
+   "confused_episodes": 26,
+   "confused_passed": 0
+  },
+  "all": {
+   "episodes": 90,
+   "passed": 6,
+   "pass_rate": 0.067,
+   "declined": 25,
+   "placed": 45,
+   "no_order_no_decline": 20,
+   "failures": {
+    "process_requirement_missed": 30,
+    "request_not_met": 29,
+    "did_not_finish": 20,
+    "not_the_best_option": 5
+   },
+   "end_reason": {
+    "finished": 70,
+    "budget_exhausted": 20
+   },
+   "steps_median_p90": [
+    36.0,
+    60
+   ],
+   "confused_episodes": 26,
+   "confused_passed": 0
+  }
+ },
+ "marklatte_v2": {
+  "single": {
+   "episodes": 30,
+   "passed": 13,
+   "pass_rate": 0.433,
+   "declined": 4,
+   "placed": 26,
+   "no_order_no_decline": 0,
+   "failures": {
+    "process_requirement_missed": 6,
+    "not_the_best_option": 5,
+    "request_not_met": 5,
+    "needs_not_found": 1
+   },
+   "end_reason": {
+    "finished": 30
+   },
+   "steps_median_p90": [
+    33.5,
+    40
+   ],
+   "confused_episodes": 1,
+   "confused_passed": 1
+  },
+  "multi": {
+   "episodes": 60,
+   "passed": 3,
+   "pass_rate": 0.05,
+   "declined": 27,
+   "placed": 33,
+   "no_order_no_decline": 0,
+   "failures": {
+    "request_not_met": 28,
+    "process_requirement_missed": 26,
+    "not_the_best_option": 2,
+    "needs_not_found": 1
+   },
+   "end_reason": {
+    "finished": 60
+   },
+   "steps_median_p90": [
+    40.0,
+    63
+   ],
+   "confused_episodes": 23,
+   "confused_passed": 1
+  },
+  "all": {
+   "episodes": 90,
+   "passed": 16,
+   "pass_rate": 0.178,
+   "declined": 31,
+   "placed": 59,
+   "no_order_no_decline": 0,
+   "failures": {
+    "request_not_met": 33,
+    "process_requirement_missed": 32,
+    "not_the_best_option": 7,
+    "needs_not_found": 2
+   },
+   "end_reason": {
+    "finished": 90
+   },
+   "steps_median_p90": [
+    38.0,
+    56
+   ],
+   "confused_episodes": 24,
+   "confused_passed": 2
+  }
+ },
+ "love": {
+  "single": {
+   "episodes": 30,
+   "passed": 12,
+   "pass_rate": 0.4,
+   "declined": 3,
+   "placed": 27,
+   "no_order_no_decline": 0,
+   "failures": {
+    "process_requirement_missed": 9,
+    "request_not_met": 5,
+    "not_the_best_option": 3,
+    "needs_not_found": 1
+   },
+   "end_reason": {
+    "finished": 30
+   },
+   "steps_median_p90": [
+    34.5,
+    41
+   ],
+   "confused_episodes": 1,
+   "confused_passed": 1
+  },
+  "multi": {
+   "episodes": 60,
+   "passed": 2,
+   "pass_rate": 0.033,
+   "declined": 25,
+   "placed": 35,
+   "no_order_no_decline": 0,
+   "failures": {
+    "process_requirement_missed": 29,
+    "request_not_met": 27,
+    "not_the_best_option": 2
+   },
+   "end_reason": {
+    "finished": 60
+   },
+   "steps_median_p90": [
+    43.0,
+    58
+   ],
+   "confused_episodes": 29,
+   "confused_passed": 1
+  },
+  "all": {
+   "episodes": 90,
+   "passed": 14,
+   "pass_rate": 0.156,
+   "declined": 28,
+   "placed": 62,
+   "no_order_no_decline": 0,
+   "failures": {
+    "process_requirement_missed": 38,
+    "request_not_met": 32,
+    "not_the_best_option": 5,
+    "needs_not_found": 1
+   },
+   "end_reason": {
+    "finished": 90
+   },
+   "steps_median_p90": [
+    40.0,
+    56
+   ],
+   "confused_episodes": 30,
+   "confused_passed": 2
+  }
+ }
+}

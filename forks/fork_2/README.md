@@ -9,9 +9,10 @@
 | Working source | `forks/fork_2/agent.py`, created 2026-12-09 from the public Sasu v1 bytes (SHA-256 `26eb813c…`, unmodified so far). Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`; identity matches inherited from the source (its own names, such as `param` and `tally`) are reported separately and only matches the fork adds fail |
 | Former paths | none |
 
-**Status (2026-12-09):** planning. No version is complete, so there is no version file. Version 0 will be the
-first completed build (AGENTS.md, "Version directories": a line never submitted starts from its latest completed
-version).
+**Status (2026-12-09, 23:30 UTC):** the baseline is measured and the plan is revised
+([section 9](plan-2026-12-09.md#9-revision-after-the-baseline-measurement-december-9-2026-2330-utc)). No package is
+built yet, and no version is complete, so there is no version file. Version 0 will be the first completed build
+(AGENTS.md, "Version directories": a line never submitted starts from its latest completed version).
 
 - **Plan:** [plan-2026-12-09.md](plan-2026-12-09.md).
 - **Selection analysis:** [consistency analysis](../../winners/notes/2026-12-09-consistency-selection.md).
@@ -38,6 +39,24 @@ version).
   Until then, the clean-room rule is the safeguard: no fork_2 code is written from it.
 - **After release.** Download v8 through the public API and record its release observation. Compare the public bytes
   with the pinned hash, and only then decide the re-base, from the public bytes.
+
+## Strengths and weaknesses (rule 2), with the baseline
+
+No paid call was made. The evidence is in [analysis/](analysis/); the decisions are in
+[plan section 9](plan-2026-12-09.md#9-revision-after-the-baseline-measurement-december-9-2026-2330-utc).
+
+| | Finding | Evidence | Decision |
+|---|---|---|---|
+| Strength | Reads race-48 text records | 99.8% of 88,622 text rows absorbed; shape learning can run on 98.7% of result pages | Keep |
+| Strength | Guaranteed finish | `sasu_v8` in race 48: no unfinished episode, no budget exhaustion | Keep, and make it buy (P-A) |
+| Strength | Lineage leads the field | `sasu_v8`: single items 40.0% (field 31.7%), several items 6.7% (field 3.0%) | Base stays Sasu |
+| Weakness | Decline as the default ending (R1) | `sasu_v8`: 27 of 90 episodes declined, all failed; partial and empty carts and refused final checkouts decline in v1 | P-A |
+| Weakness | Literal value matching (R2) | A value that restates the property's word is a gap that blocks checkout and fills | P-B |
+| Weakness | Items merged or counted by shelf (R3) | `merge_twins`; `missing_items` counts lines | P-C |
+| Weakness | Hidden requirements not drawn out per item (R4) | Within task, a revealed requirement goes with −25.9 points of process misses and +11.6 points of passes | P-D |
+| Weakness | Fixed 300 s schedule (R5) | `task_seconds = 300.0`; 60 calls shared by all items | P-E |
+| Not a loss | Wrapped observations (W1) | No wrapped result page in 360 race-48 episodes | Dropped |
+| Not a lever | Pacing handling (W2) | Pacing complaints: −0.1 points of process misses within task | Only a plain re-ask after confusion (P-D) |
 
 ## Versions
 
