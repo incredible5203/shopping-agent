@@ -1,0 +1,320 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 35,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 36,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 37,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 38,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 39,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 40,
+  "tool": "order_item"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "locate_listings",
+   "detail": "open",
+   "compare": "line_up_options",
+   "ask": "ask_buyer",
+   "cart": "stash_to_cart",
+   "buy": "order_item",
+   "decline": "pass_request"
+  },
+  "items": 4,
+  "literal": {
+   "pacing": true,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "gender: men's",
+    "toe style: round toe"
+   ],
+   [
+    "pack type: single"
+   ],
+   [
+    "material: 100% cotton"
+   ],
+   [
+    "occasion: formal"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "aisle",
+  "step": 1,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "aisle",
+  "step": 1,
+  "item": 2,
+  "labels": []
+ },
+ {
+  "kind": "aisle",
+  "step": 1,
+  "item": 4,
+  "labels": []
+ },
+ {
+  "kind": "duty",
+  "step": 2,
+  "when": "after_search",
+  "approved": null
+ },
+ {
+  "kind": "aisle",
+  "step": 3,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "sweep",
+  "step": 6,
+  "item": 3,
+  "notes": [
+   "\"Sweatshirts and Hoodies\": 8 of 220 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 8,
+  "steps": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 9,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 10,
+  "steps": 1
+ },
+ {
+  "kind": "bind",
+  "step": 12,
+  "aisle": "men s sneaker",
+  "model": true,
+  "needs": 3
+ },
+ {
+  "kind": "bind",
+  "step": 33,
+  "aisle": "men s sneaker",
+  "model": true,
+  "needs": 3
+ },
+ {
+  "kind": "terminal_act",
+  "step": 35,
+  "basket": [
+   "p-0b213627c5a5",
+   "p-1e19c28c3132",
+   "p-60372369538f",
+   "p-f1dd99609db5"
+  ]
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 40,
+  "model_calls": 18,
+  "spend": 0.03933
+ }
+]
