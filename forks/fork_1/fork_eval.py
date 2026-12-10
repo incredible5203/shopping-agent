@@ -15,7 +15,9 @@ without changing it. Two differences for agent_main sources such as VENUS:
 
 Usage is the runner's: --out, --slots X0, --build, --path X0=..., --artifact
 X0=..., --key-file, --limit-usd, --workers, --tasks, --dry. One extra option,
-``--world KEY=VALUE`` (repeatable), builds every episode's R16 LiveWorld with
+``--replica-basket N`` runs long N-goal baskets on the R20 replica's real
+catalogue (``replica_basket.py``; store variants by ``--replica-variants``,
+default race48_contract). ``--world KEY=VALUE`` (repeatable), builds every episode's R16 LiveWorld with
 that store variant, for example terminal=kevin, terminal=direct, shape=nested,
 search=plain, unit=none, page_size=2, wording=cart. ``--confuse-first`` makes
 the shopper's reply to the agent's first message a confused one (the message
@@ -37,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from worlds import ContractWorld, split_options  # noqa: E402
 from basket_world import BasketWorld, baskets  # noqa: E402
 BASKET: dict = {}
+REPLICA_BASKET: dict = {}
 
 SOURCE_MODELS = ("anthropic/claude-sonnet-5.5",)
 pe.r16.APPROVED.update(SOURCE_MODELS)
@@ -50,6 +53,15 @@ def _world_options(argv):
     while i < len(argv):
         if argv[i] == "--basket" and i + 1 < len(argv):
             BASKET["n"] = int(argv[i + 1])
+            i += 2
+            continue
+        if argv[i] == "--replica-basket" and i + 1 < len(argv):
+            REPLICA_BASKET["n"] = int(argv[i + 1])
+            REPLICA_BASKET.setdefault("variants", ("race48_contract",))
+            i += 2
+            continue
+        if argv[i] == "--replica-variants" and i + 1 < len(argv):
+            REPLICA_BASKET["variants"] = tuple(v for v in argv[i + 1].split(",") if v and v != "none")
             i += 2
             continue
         if argv[i] == "--confuse-first":
@@ -78,7 +90,10 @@ def run(slot, path, task, args, budget, key):
         world = r17.LiveWorld17(task, **WORLD17)
     else:
         options, contract = split_options(dict(WORLD))
-        if "+" in task:
+        if "+" in task and REPLICA_BASKET:
+            from replica_basket import ReplicaBasket
+            world = ReplicaBasket(task.split("+"), variants=REPLICA_BASKET.get("variants", ("race48_contract",)))
+        elif "+" in task:
             world = BasketWorld(task.split("+"), shopper=options.get("shopper"))
         else:
             world = pe.r16.LiveWorld(task, **options)
@@ -157,6 +172,9 @@ if __name__ == "__main__":
     sys.argv = _world_options(sys.argv)
     if BASKET:
         pe.goals_for = lambda slot: ["+".join(group) for group in baskets(BASKET["n"])]
+    if REPLICA_BASKET:
+        from replica_basket import long_baskets
+        pe.goals_for = lambda slot: ["+".join(group) for group in long_baskets(REPLICA_BASKET["n"])]
     if WORLD or WORLD17 or CONFUSE["on"]:
         print(json.dumps({"world": WORLD, "world17": WORLD17, "confuse_first": CONFUSE["on"]}), flush=True)
     pe.main()

@@ -100,6 +100,41 @@ Evidence:
 - Gate: nothing added. Structural Jaccard 0.950 and prompt Jaccard 0.971 against v8.
 - The tool's 0.98 ceiling still fails against the ancestor v1, by prompt Jaccard 0.981.
 
+### Long basket world (December 10, 2026)
+
+[`forks/fork_1/replica_basket.py`](../fork_1/replica_basket.py) is shared test tooling. It is run with
+`fork_eval.py --replica-basket N` and `--replica-variants`, by default `race48_contract`.
+
+**Why.** The short basket world joins R16 goals whose invented stores hold a handful of listings, so baskets end in
+at most 38 steps. In race 48 ([`analysis/race48_shape.py`](analysis/race48_shape.py),
+[output](analysis/race48_shape.out)), `sasu_v8`'s four-item episodes took:
+- a median of 84 steps;
+- 65 result pages;
+- about 290 distinct listings;
+- searches counting about 77 results.
+
+**What it is.** One replica world serves the real catalogue, the recorded search pages and the real detail records.
+- **Goals:** 4 (or 3) qualifying goals whose correct ending is an order, each from its own aisle. This gives 6
+  four-goal baskets or 9 three-goal baskets.
+- **Request:** each goal's own budget and pick sentence is kept. The basket has 3 messages and 30 steps per item
+  plus 8, which is 128 for four items.
+- **Store variants:** text records, wrapped observations, a renamed contract and a pacing shopper.
+- **Shopper:** a message goes to the goal whose product it names, and that goal's replica shopper answers, so its
+  hidden need can be revealed.
+- **Judge:** each line goes to the goal of its aisle. Each goal's replica judge decides that line: empirical labels,
+  then validated rules.
+
+**Checked offline.**
+- Scripted orders: four correct lines make a complete basket; one wrong line fails only its goal; a missing line
+  leaves the basket incomplete; a decline is recorded as one.
+- With the variants on, the renamed search tool answers with text records.
+- A router question reveals the router goal's hidden need ("maximum download speed fixed at 100-499 mbps"), and a
+  cola question reveals the cola goal's (pack type single).
+- A dry run of the six four-goal baskets through `fork_eval.py` raised no error.
+
+**Next (paid, on instruction).** v8 and fork_2 on the six four-goal baskets: 12 episodes, Sasu's longest tasks, about
+$0.05 each. The question is P-E's: what ends long baskets, time, calls or the agent itself.
+
 ## Paid comparison (December 10, 2026, on the user's instruction)
 
 The unmodified public v8 (control, `control/agent_v8.py`) and the working source with P-A to P-E (`8eb1e775…`, build

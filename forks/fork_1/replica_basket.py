@@ -1,0 +1,142 @@
+"""Long race-form baskets on the R20 qualifying replica (test tooling).
+
+The short basket world (``basket_world.py``) joins R16 goals whose invented stores hold a handful of listings, so a
+three-goal basket ends in about 30 steps. Race 48's long baskets are not like that: ``sasu_v8`` used a median of 84
+steps on four-item tasks, read 65 result pages and saw about 290 distinct listings, with searches counting about 77
+results. This world keeps the replica's real catalogue, recorded search pages, real detail records and observed
+shoppers, and joins several qualifying goals into one request:
+
+* Goals: the qualifying goals whose correct ending is an order (decline-correct goals are left out), grouped so
+  that every goal of a basket has its own aisle (the aisle of its labelled orders).
+* Request: each goal's text without the shared message, step and decline sentences, joined, and one rule block:
+  3 messages, 30 steps per item plus 8. Each goal keeps its own budget and pick sentences, so both are per item.
+* Store: one replica world serves every tool over the shared catalogue, with the race-48 store variants by default
+  (text records, wrapped observations, renamed contract, pacing shopper).
+* Shopper: a message goes to the goal whose product it names (most words of the goal's product kind and aisle);
+  that goal's own replica shopper answers, so its hidden needs can be revealed as in qualifying.
+* Judge: each order line goes to the goal of its aisle; every goal must hold exactly one line, which that goal's
+  replica judge (empirical labels, then validated rules) calls correct, and no line may be left over.
+
+Usage (through fork_eval.py): --replica-basket N [--replica-variants race48_contract]
+"""
+from __future__ import annotations
+
+import collections
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tests"))
+import r20_replica_world as RW  # noqa: E402
+from basket_world import _strip_rules  # noqa: E402
+
+
+def _row(store, ident):
+    entry = store.catalogue.get(ident) or {}
+    return entry.get("row") or entry.get("row_from_detail") or entry.get("detail") or {}
+
+
+def aisle_of(task_id, store=None):
+    store = store or RW.Store.get()
+    counts = collections.Counter()
+    for key, label in (store.tasks[task_id]["labels"].get("orders") or {}).items():
+        lines = json.loads(key)
+        if len(lines) == 1:
+            aisle = _row(store, lines[0][0]).get("aisle_name")
+            if aisle:
+                counts[aisle] += 3 if label.get("category") == "correct" else 1
+    return counts.most_common(1)[0][0] if counts else None
+
+
+def buyable(task_id, store=None):
+    store = store or RW.Store.get()
+    labels = store.tasks[task_id]["labels"]
+    return (labels.get("decline") or {}).get("category") != "correct" and aisle_of(task_id, store) is not None
+
+
+def long_baskets(size: int, store=None) -> list[list[str]]:
+    store = store or RW.Store.get()
+    pool = [t for t in sorted(store.tasks) if buyable(t, store)]
+    groups = []
+    while True:
+        group = []
+        for task in list(pool):
+            if len(group) == size:
+                break
+            if aisle_of(task, store) not in {aisle_of(g, store) for g in group}:
+                group.append(task)
+                pool.remove(task)
+        if len(group) < size:
+            return groups
+        groups.append(group)
+
+
+def _words(text):
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in re.findall(r"[a-z]+", str(text).lower()) if len(w) > 2}
+
+
+class ReplicaBasket(RW.ReplicaWorld):
+    def __init__(self, tasks: list[str], variants=("race48_contract",), search: str = "observed"):
+        steps = 30 * len(tasks) + 8
+        super().__init__(tasks[0], search=search, variants=variants, max_steps=steps, message_limit=3)
+        self.tasks = list(tasks)
+        self.parts = [RW.ReplicaWorld(task, search=search, max_steps=steps, message_limit=3) for task in tasks]
+        self.aisles = [aisle_of(task, self.store) for task in tasks]
+        self.kinds = [_words(RW.L.GoalSpec.load(task).kind) | _words(aisle) for task, aisle in zip(tasks, self.aisles)]
+        body = " Also, ".join(_strip_rules(part.task["goal_text"]) for part in self.parts)
+        self.query = (f"I need {len(tasks)} things this time. {body} Total of 3 messages from your side, no more. "
+                      f"Wrap up inside {steps} steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute.")
+        if "pacing_shopper" in self.variants:
+            self.query += RW.PACING_REQUEST
+        self.routed = []
+
+    def part_for(self, text: str):
+        said = _words(text)
+        scores = [len(said & kind) for kind in self.kinds]
+        best = max(range(len(self.parts)), key=lambda k: (scores[k], -k))
+        if scores[best] == 0:
+            touched = [k for k, part in enumerate(self.parts) if part.shopper.need_touched(text)[0] is not None]
+            best = touched[0] if touched else 0
+        return best
+
+    def _contact_customer(self, args):
+        index = self.part_for(str(args.get("note_text") or ""))
+        self.routed.append(self.tasks[index])
+        self.shopper = self.parts[index].shopper
+        return super()._contact_customer(args)
+
+    def basket_verdict(self) -> dict:
+        out = {"tasks": self.tasks, "finished": bool(self.orders or self.declines), "declined": bool(self.declines),
+               "ordered": bool(self.orders), "steps": len(self.calls), "messages": len(self.messages), "routed": self.routed}
+        if not self.orders:
+            out.update(items_covered=0, complete=False, extra_lines=0, parts=[], unjudged=0)
+            return out
+        order = self.orders[-1]
+        assigned = {k: [] for k in range(len(self.parts))}
+        extra = 0
+        for line in order["lines"]:
+            if int(line.get("how_many") or 0) <= 0:
+                continue
+            aisle = _row(self.store, line["id"]).get("aisle_name")
+            k = next((k for k, a in enumerate(self.aisles) if a == aisle), None)
+            if k is None:
+                extra += 1
+            else:
+                assigned[k].append(line)
+        parts = []
+        for k, part in enumerate(self.parts):
+            lines = assigned[k]
+            if len(lines) != 1:
+                parts.append({"task": part.task_id, "category": "missing" if not lines else "several lines"})
+                continue
+            part.orders = [{"lines": lines, "via": order.get("via"), "step": min(order["step"], part.max_steps),
+                            "charged": sum((_row(self.store, l["id"]).get("price") or 0) * int(l.get("how_many") or 1) for l in lines)}]
+            part.declines, part.finished, part.end_reason, part.termination_code = [], True, "finished", "placed_order"
+            verdict = RW.judge(part)
+            parts.append({"task": part.task_id, "category": verdict.category, "basis": getattr(verdict, "basis", "")})
+        complete = extra == 0 and all(p["category"] == "correct" for p in parts)
+        out.update(items_covered=sum(len(v) == 1 for v in assigned.values()), extra_lines=extra, parts=parts,
+                   complete=complete, unjudged=sum(p["category"] == "unjudged" for p in parts))
+        return out
