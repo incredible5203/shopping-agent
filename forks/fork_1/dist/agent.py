@@ -15,8 +15,13 @@ BACKUP_MODEL = 'openai/gpt-6-luna'
 EPISODE_SECONDS = 285.0
 LOOP_SECONDS = 235.0
 LLM_CALL_CAP = 58
-SPEND_CAP = 0.05
+RUN_CAPS = ((2.0, 30), (5.0, 90))
+CAP_SHARE = 0.8
+VALIDATOR_SHARE = 0.0067
+SPEND_CAP = min((CAP_SHARE * cap / tasks - VALIDATOR_SHARE for cap, tasks in RUN_CAPS))
 STRONG_SPEND_LIMIT = 0.03
+AFFORD_SHARE = 0.8
+AFFORD_FLOOR = 256
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
 OBSERVATION_CHARS = 5000
@@ -26,6 +31,28 @@ FINISH_RESERVE = 2
 
 def now() -> float:
     return time.monotonic()
+
+
+def refusal_of(result: Any, data: Any) -> tuple[Any, str]:
+    error = getattr(result, 'error', None) or {}
+    status = error.get('status')
+    said = [str(error.get('body') or '')]
+    if isinstance(data, dict) and isinstance(data.get('error'), dict):
+        status = number(data['error'].get('code')) or status
+        said.append(str(data['error'].get('message') or ''))
+    return (int(status) if isinstance(status, (int, float)) else status, ' '.join(said).lower())
+
+
+def key_spent(status: Any, said: str) -> bool:
+    if 'can only afford' in said:
+        return False
+    return (status == 403 and 'key limit exceeded' in said) or (status == 402 and ('insufficient credits' in said or 'requires more credits' in said))
+
+
+def affordable(said: str) -> int:
+    found = re.search('can only afford (\\d+)', said)
+    room = int(int(found.group(1)) * AFFORD_SHARE) if found else 0
+    return room if room >= AFFORD_FLOOR else 0
 
 
 def compact(value: Any) -> str:
@@ -145,6 +172,7 @@ class Gateway:
         self.calls = 0
         self.spent = 0.0
         self.no_credit = False
+        self.dearest: dict[str, float] = {}
         self.call_cap = LLM_CALL_CAP
         self.clients: dict[str, Any] = {}
         self.log: list[dict[str, Any]] = []
@@ -185,11 +213,14 @@ class Gateway:
         for model in models:
             if not self.can_think():
                 return None
+            if self.spent + self.dearest.get(model, 0.0) > SPEND_CAP:
+                continue
             body: dict[str, Any] = {'model': model, 'messages': self.cache_marked(model, messages),
                                     'max_tokens': max_tokens, 'temperature': 0}
             if tools:
                 body['tools'] = tools
                 body['tool_choice'] = 'auto'
+            shrunk = False
             for attempt in range(3):
                 if not self.can_think():
                     return None
@@ -197,19 +228,25 @@ class Gateway:
                 result = self.client('llm').post_verbose('/inference/chat/completions', body)
                 data = getattr(result, 'data', None)
                 if isinstance(data, dict) and data.get('choices'):
-                    cost = number((data.get('usage') or {}).get('cost'))
-                    self.spent += cost or 0.0
+                    cost = number((data.get('usage') or {}).get('cost')) or 0.0
+                    self.spent += cost
+                    self.dearest[model] = max(self.dearest.get(model, 0.0), cost)
                     message = data['choices'][0].get('message') or {}
                     if message.get('content') or message.get('tool_calls'):
                         return message
                     break
-                status = (getattr(result, 'error', None) or {}).get('status')
-                if isinstance(data, dict) and isinstance(data.get('error'), dict):
-                    status = number(data['error'].get('code'))
-                if status == 402:
+                status, said = refusal_of(result, data)
+                if key_spent(status, said):
                     self.no_credit = True
                     return None
-                if status not in (None, 408, 425, 429, 500, 502, 503, 504) or attempt == 2:
+                if status == 402 and 'can only afford' in said:
+                    room = affordable(said)
+                    if shrunk or not room or room >= body['max_tokens']:
+                        break
+                    body = dict(body, max_tokens=room)
+                    shrunk = True
+                    continue
+                if status not in (None, 402, 408, 425, 429, 500, 502, 503, 504) or attempt == 2:
                     break
                 time.sleep((2.0, 5.0, 0.0)[attempt])
         return None
