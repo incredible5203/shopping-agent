@@ -1,25 +1,30 @@
-# fork_2: fork of Sasu v1
+# fork_2: fork of sasu_v8 (re-based from Sasu v1 on December 10, 2026)
 
 | | |
 |---|---|
-| Forked miner | Sasu v1, agent version `06b0b206-c76e-7149-8000-8b5db213d16e` (miner hotkey `5GUMXBevY9ScznPbtyUvpkVnDVxkjp9uhT5iDQQZ3qVQKV2X`) |
-| Source bytes | 698,490 bytes, SHA-256 `26eb813c776cab1e9767b20b48d13eea724549803a1bdbd1495f26bf9494c14a`; no comments and no docstrings |
-| Release observation | submitted 2026-11-28 18:41:48 UTC; `code_available_at` and `released_at` 2026-12-03 18:41:48 UTC on the public agent-version API; downloaded 2026-12-09 15:02 UTC through `/v1/public/artifacts/download-url` |
-| Unmodified original | [`winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py`](../../winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py), kept byte-for-byte |
-| Working source | `forks/fork_2/agent.py`, created 2026-12-09 from the public Sasu v1 bytes (SHA-256 `26eb813c…`, unmodified so far). Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`; identity matches inherited from the source (its own names, such as `param` and `tally`) are reported separately and only matches the fork adds fail |
+| Forked miner | `sasu_v8`, agent version `06b18422-cab0-7988-8000-c61201e76116` (agent `daf97459…`, miner hotkey `5GUMXBevY9ScznPbtyUvpkVnDVxkjp9uhT5iDQQZ3qVQKV2X`, the same hotkey as Sasu v1) |
+| Source bytes | 713,119 bytes, SHA-256 `5f958d105e4e7575f9f1999c8ac78c734289b2d4b9fe90507b2cebf173f85a07`. It has no comments; two docstrings hold the author's design notes |
+| Release observation | <ul><li>Submitted 2026-12-08 17:45:16 UTC.</li><li>Race 49: rank 1, raw score 0.25; the race completed 2026-12-10 01:31:23 UTC.</li><li>`released_at` and `code_available_at` are 2026-12-10 01:31:23 UTC.</li><li>The public status at 02:01 UTC showed `release_state` RELEASED.</li><li>Downloaded 2026-12-10 02:02 UTC through `/v1/public/artifacts/download-url`.</li></ul> |
+| Unmodified original | [`winners/research/consistency-2026-12-09/sources/06b18422-cab0-7988-8000-c61201e76116/agent.py`](../../winners/research/consistency-2026-12-09/sources/06b18422-cab0-7988-8000-c61201e76116/agent.py), kept byte-for-byte, with [metadata](../../winners/research/consistency-2026-12-09/sources/06b18422-cab0-7988-8000-c61201e76116/metadata.json) |
+| Earlier base | Sasu v1, `06b0b206-c76e-7149-8000-8b5db213d16e`: 698,490 bytes, SHA-256 `26eb813c…`, public since 2026-12-03 18:41:48 UTC; [original](../../winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py) |
+| Working source | `forks/fork_2/agent.py`: the public v8 bytes with P-A, P-B and P-C merged in (three-way merge, with v1 as the common base), and the two docstrings removed. Built and gated with `python3 -I forks/fork_1/build_fork.py --line fork_2`. The control is v8; v1 is compared as the ancestor |
 | Former paths | none |
 
-**Status (2026-12-09, 23:30 UTC):** the baseline is measured and the plan is revised
-([section 9](plan-2026-12-09.md#9-revision-after-the-baseline-measurement-december-9-2026-2330-utc)). No package is
-built yet, and no version is complete, so there is no version file. Version 0 will be the first completed build
-(AGENTS.md, "Version directories": a line never submitted starts from its latest completed version).
+**Status (2026-12-10, 02:30 UTC):** re-based on the public `sasu_v8`
+([plan section 10](plan-2026-12-09.md#10-re-base-on-the-public-sasu_v8-december-10-2026)). P-A, P-B and P-C are carried
+over; P-D and P-E are next. No version is complete, so there is no version file.
 
 - **Plan:** [plan-2026-12-09.md](plan-2026-12-09.md).
-- **Selection analysis:** [consistency analysis](../../winners/notes/2026-12-09-consistency-selection.md).
-  Sasu is the most consistent line over races 40-48: mean percentile 0.15, top quarter in 8 of 9 races, top 5% in
-  both shock races. Its race-48 version, `sasu_v8`, is hidden until about December 13.
+- **Selection analysis:** [consistency analysis](../../winners/notes/2026-12-09-consistency-selection.md). Sasu is
+  the most consistent line over races 40-48: mean percentile 0.15, top quarter in 8 of 9 races, top 5% in both shock
+  races. `sasu_v8` was rank 8 in race 48 and rank 1 in race 49.
 
 ## Unpublished code: a `sasu_v8` copy (not used)
+
+**Outcome (December 10, 2026).** `sasu_v8` became public at 01:31:23 UTC, and fork_2 now uses the public bytes only.
+The quarantined copy differs from them: 713,705 against 713,119 bytes, SHA-256 `707b9512…` against `5f958d10…`. So
+it was not the released artifact. It was never opened or used and stays unused; deleting it is the user's decision.
+
 
 - **Receipt.** An untracked file `forks/fork_2/sasu_v8.py` (713,705 bytes, SHA-256
   `707b95125eee7ff5959c8b92a2da4d8e255c0061e7f930a5b9a184ad7e3cde12`, owner root) appeared in the working tree at

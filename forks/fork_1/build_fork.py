@@ -31,9 +31,11 @@ ROOT = Path(__file__).resolve().parents[2]
 LINES = {
     "fork_1": {"describe": "fork_1 (fork of VENUS v10)", "control": "forks/fork_1/control/agent.py", "control_slot": "venus_v10",
                "ancestor": "winners/agents/06b048c5-a05b-7694-8000-d7696e869b7a/agent.py", "ancestor_slot": "sarabande_v1"},
-    "fork_2": {"describe": "fork_2 (fork of Sasu v1)",
-               "control": "winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py",
-               "control_slot": "sasu_v1", "ancestor": None, "ancestor_slot": None},
+    "fork_2": {"describe": "fork_2 (fork of sasu_v8)",
+               "control": "winners/research/consistency-2026-12-09/sources/06b18422-cab0-7988-8000-c61201e76116/agent.py",
+               "control_slot": "sasu_v8",
+               "ancestor": "winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py",
+               "ancestor_slot": "sasu_v1"},
 }
 LINE = "fork_1"
 FORK = ROOT / "forks" / LINE
