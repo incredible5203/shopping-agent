@@ -1,0 +1,94 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "put_quantity"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "submit_purchase"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "compare": "contrast_products",
+   "ask": "contact_customer",
+   "cart": "put_quantity",
+   "cart_view": "trolley_contents",
+   "buy": "submit_purchase",
+   "decline": "decline"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 7550.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "table feature: bench seating"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "batch_read",
+  "step": 6,
+  "steps": 1
+ },
+ {
+  "kind": "widen",
+  "step": 6,
+  "reads": 1
+ },
+ {
+  "kind": "settle_check",
+  "step": 8,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 9,
+  "model_calls": 8,
+  "spend": 0.00971
+ }
+]

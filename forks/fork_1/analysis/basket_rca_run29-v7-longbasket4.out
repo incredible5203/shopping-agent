@@ -1,0 +1,73 @@
+== t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da  (replay diverged at None; order at step 122; 122 steps)
+  t-0040fbe66b needs_not_found: stated ["input_voltage eq '5V'"]; plan read ['input voltage: 5V']; hidden ['maximum download speed', 'network']
+      line p-e4432790c467: read at step 48; listing states {'input_voltage': 'dc 5v/1.0a'}
+  t-108fbf1075 needs_not_found: stated ["dietary_needs eq 'halal'"]; plan read ['dietary needs: halal']; hidden ['pack type']
+      line p-8a5f3dd600fd: read at step 38; listing states {'dietary_needs': 'halal'}
+  t-20fcb00ff0 needs_not_found: stated ["table_feature eq 'bench seating'"]; plan read ['table feature: bench seating']; hidden ['table base']
+      line p-173fcf1ca02c: read at step 39; listing states {'table_feature': 'bench seating'}
+  t-275498f5da correct: stated ["frame_type eq 'rimless'"]; plan read ['frame: rimless']; hidden []
+      line p-78680c2707d1: read at step 40; listing states {'frame_type': 'rimless'}
+    message [answer] What connectivity speed would you like for the router?
+    message [answer] What connectivity speed ghz would you like for the router?
+    message [answer] What model would you like for the router?
+== t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  (replay diverged at None; order at step 40; 40 steps)
+  t-2f74bb051d correct: stated ["toe_style eq 'round toe'"]; plan read ["gender: men's", 'toe style: round toe']; hidden []
+      line p-1e19c28c3132: read at step 16; listing states {'toe_style': 'round toe'}
+  t-3254025544 correct: stated ["pack_type eq 'single'"]; plan read ['pack type: single']; hidden ['packaging type']
+      line p-69b1d52e8e6e: read at step 17; listing states {'pack_type': 'single'}
+  t-32cbbe307e correct: stated ["material eq '100% cotton'"]; plan read ['material: 100% cotton']; hidden []
+      line p-f1dd99609db5: read at step 20; listing states {'material': '100% cotton'}
+  t-3553587b35 request_not_met: stated ["occasion eq 'formal'"]; plan read ['style: formal']; hidden []
+      line p-26441457bcd5: read at step 18; listing states {'occasion': 'casual'}
+    message [answer] No men’s round-toe sneakers are shown in the listings. The only options listed are newborn girls’ snow boots (230 US cents each) and toddler sneakers 
+    message [answer] What fabric weight would you like for the sweatshirt?
+    message [answer] What fabric would you like for the sweatshirt?
+== t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7  (replay diverged at None; order at step 64; 64 steps)
+  t-38edeb49f9 correct: stated ["material eq 'plastic'"]; plan read ['material: plastic']; hidden []
+      line p-239119046405: read at step 17; listing states {'material': 'plastic'}
+  t-4818b794cc correct: stated ["style eq 'elegant'"]; plan read ['style: elegant']; hidden []
+      line p-4870309abef3: read at step 35; listing states {'style': 'elegant'}
+  t-4c419a2ae3 request_not_met: stated ["collar_type eq 'square neck'"]; plan read ['collar: square neck']; hidden ['style']
+      line p-0c1c16301837: read at step 23; listing states {'collar_type': 'square neck'}
+  t-52bddabbe7 correct: stated ['screen_size ge 43']; plan read ['screen size: at least 43 inch']; hidden []
+      line p-8489fb8356f1: read at step 36; listing states {'screen_size': '43 inch'}
+    message [answer] What color would you like for the dining room sets?
+    message [answer] What style would you like for the dining room sets?
+    message [answer] What table height would you like for the dining room sets?
+== t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  (replay diverged at None; order at step 53; 53 steps)
+  t-56b3551396 correct: stated ["style eq 'walking shoes'", "color ne 'black'"]; plan read ['style: walking shoes', 'color: not black']; hidden []
+      line p-a7cb907965b6: read at step 5; listing states {'style': 'walking shoes', 'color': 'navy'}
+  t-58da11237f correct: stated ["input_voltage eq '5v'", "plug_type ne '2 pin'"]; plan read ['input voltage: 5v', 'plug type: not 2 pin']; hidden []
+      line p-b3255c567af0: read at step 32; listing states {'input_voltage': '5v', 'plug_type': 'universal'}
+  t-6d9462687c correct: stated ["table_base eq 'solid'"]; plan read ['table base: solid']; hidden []
+      line p-66c7273dde6a: read at step 31; listing states {'table_base': 'solid'}
+  t-6fd2a792df needs_not_found: stated ["dietary_needs eq 'sugar free'"]; plan read ['dietary need: sugar free']; hidden ['pack type']
+      line p-49ac068a9d5b: read at step 12; listing states {'dietary_needs': 'trans fat free, sugar free, caffeine free'}
+    message [pacing] I can't tell you what forms the sugar free cola comes in. None of the listings I have are for cola. All of them are men's shoes, so I have no cola inf
+    message [answer] What pack size would you like for the cola?
+    message [answer] What volume would you like for the cola?
+== t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  (replay diverged at None; order at step 90; 90 steps)
+  t-9bcd8e8a37 correct: stated ["fabric eq 'polyester'"]; plan read ['fabric: polyester']; hidden []
+      line p-1afacc7e36df: read at step 5; listing states {'fabric': None}
+  t-9dd842ad5e correct: stated ["pattern eq 'embroidery'", "material ne 'leather'"]; plan read ['pattern: embroidery', 'material: not leather']; hidden []
+      line p-a104c894276b: read at step 43; listing states {'pattern': 'embroidered barbie name', 'material': 'synthetics'}
+  t-a38af7fbd2 request_not_met: stated ["fit eq 'regular'"]; plan read ['fit: regular']; hidden []
+      line p-5a1a59c0c2d9: read at step 18; listing states {'fit': None}
+  t-a9bf915ffc correct: stated ["size eq 'large'", "sleeve_length ne 'short'"]; plan read ['size: large', 'sleeve length: not short']; hidden []
+      line p-6a8a72d6e843: read at step 69; listing states {'size': 'Small (S), Medium (M), Large (L), Extra large (XL), Double extra large (XXL), Triple extra large (XXXL)', 'sleeve_length': 'long'}
+    message [answer] What color would you like for the sweater?
+    message [answer] What fabric weight would you like for the sweatshirt?
+    message [answer] What boot height would you like for the footwear?
+== t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  (replay diverged at None; order at step 128; 128 steps)
+  t-b47de9595e not_the_best_option: stated ["color eq 'brown'"]; plan read ['colour: brown', "gender: women's"]; hidden []
+      line p-a6eb681ac7a5: read at step 27; listing states {'color': 'brown coffeecolor'}
+  t-b834e3e526 correct: stated ["color eq 'blue'"]; plan read ['colour: blue']; hidden []
+      line p-3cd39e875c73: read at step 43; listing states {'color': 'blue, cream, dark gray, yellow'}
+  t-cfa0144fb0 unjudged: stated ["color eq 'brown'", "material ne 'leather'"]; plan read ['colour: brown', 'material: not leather']; hidden []
+      line p-9021a40d88ae: read at step 74; listing states {'color': None, 'material': 'pu'}
+  t-dea5de2a48 request_not_met: stated ["pack_type eq 'large serve'"]; plan read ['type: large serve pack']; hidden []
+      line p-e7cf7ce1262b: read at step 85; listing states {'pack_type': 'single'}
+    message [answer] What heel height would you like for the mary janes?
+    message [answer] What fastening would you like for the brown women's sweater?
+    message [answer] What season would you like for the mary janes?
+{"needs_not_found": 4, "lines": 24, "lines unread at order": 0, "correct": 14, "messages": 18, "pacing replies": 1, "aisle questions": 12, "aisle answered empty": 10, "request_not_met": 4, "not_the_best_option": 1, "unjudged": 1}

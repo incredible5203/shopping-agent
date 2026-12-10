@@ -1,0 +1,414 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "SetToCart"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "SetToCart"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "SetToCart"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "SetToCart"
+ },
+ {
+  "kind": "step",
+  "step": 35,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 36,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 37,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 38,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 39,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 40,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 41,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 42,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 43,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 44,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 45,
+  "tool": "MatchUpOptions"
+ },
+ {
+  "kind": "step",
+  "step": 46,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 47,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 48,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 49,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 50,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 51,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 52,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 53,
+  "tool": "ConcludeTask"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "LookupItems",
+   "detail": "ReadOffer",
+   "compare": "MatchUpOptions",
+   "ask": "MessageUser",
+   "cart": "SetToCart",
+   "buy": "ConcludeTask"
+  },
+  "items": 4,
+  "literal": {
+   "pacing": true,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "style: walking shoes",
+    "color: not black"
+   ],
+   [
+    "input voltage: 5v",
+    "plug type: not 2 pin"
+   ],
+   [
+    "table base: solid"
+   ],
+   [
+    "dietary need: sugar free"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "sweep",
+  "step": 3,
+  "item": 1,
+  "notes": [
+   "\"Men's Sneakers\": 8 of 44 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 6,
+  "steps": 3
+ },
+ {
+  "kind": "batch_read",
+  "step": 7,
+  "steps": 1
+ },
+ {
+  "kind": "duty",
+  "step": 8,
+  "when": "after_search",
+  "approved": null
+ },
+ {
+  "kind": "bind",
+  "step": 17,
+  "aisle": "cola",
+  "model": true,
+  "needs": 6
+ },
+ {
+  "kind": "batch_read",
+  "step": 22,
+  "steps": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 23,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 24,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 25,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 26,
+  "steps": 1
+ },
+ {
+  "kind": "page_note",
+  "step": 35,
+  "note": "the store gave the next-page value 2 again, so paging on with it shows nothing new; the store reports 44 matches but offers no further page after 8; search in other words to reach the rest"
+ },
+ {
+  "kind": "settle_check",
+  "step": 37,
+  "faults": []
+ },
+ {
+  "kind": "batch_read",
+  "step": 38,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 39,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 40,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 41,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 42,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 43,
+  "steps": 1
+ },
+ {
+  "kind": "short_hold",
+  "step": 43
+ },
+ {
+  "kind": "prove",
+  "step": 52,
+  "reads": 0,
+  "swaps": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 53,
+  "model_calls": 20,
+  "spend": 0.03635
+ }
+]

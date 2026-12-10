@@ -1,0 +1,288 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "decline"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "compare": "contrast_products",
+   "ask": "contact_customer",
+   "cart": "put_quantity",
+   "cart_view": "trolley_contents",
+   "buy": "submit_purchase",
+   "decline": "decline"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 167.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "packaging type: jar"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "early_duty",
+  "step": 1,
+  "duty": "ask"
+ },
+ {
+  "kind": "sweep",
+  "step": 11,
+  "item": 1,
+  "notes": [
+   "\"Lollipops & Hard Candy\": 12 of 80 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 14,
+  "steps": 3
+ },
+ {
+  "kind": "batch_read",
+  "step": 16,
+  "steps": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 18,
+  "steps": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 19,
+  "steps": 1
+ },
+ {
+  "kind": "decline_proof",
+  "step": 19,
+  "found": []
+ },
+ {
+  "kind": "batch_read",
+  "step": 20,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 21,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 22,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 23,
+  "steps": 1
+ },
+ {
+  "kind": "cover",
+  "step": 29,
+  "item": 1,
+  "pages": 6
+ },
+ {
+  "kind": "batch_read",
+  "step": 30,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 31,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 32,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 33,
+  "steps": 1
+ },
+ {
+  "kind": "end",
+  "ending": "declined",
+  "steps": 34,
+  "model_calls": 7,
+  "spend": 0.01182
+ }
+]

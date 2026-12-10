@@ -30,7 +30,7 @@ table and to their own ledgers, which name the version file.
 | [v4](agent_v4.py) ([record](agent_v4.json)) | 2026-12-09 | R6.1 | `85faa294f` (source of `4223addc2`) | 156,775 | `7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e` | record: pass | run24: 3-goal baskets 10/10, 0 wrong orders ($0.203); run25: default 30/30, 0 wrong orders ($0.339) | none | Not submitted; superseded by v5 (run-cost rules 3 and 4) |
 | [v5](agent_v5.py) ([record](agent_v5.json)) | 2026-12-10 | R6.2 | `f76c3fe4e` | 158,317 | `c8b2cf10e2ba93a748d2d09930d8ce3a3d9049c76e79596ee70a43a1c6614e0c` | record: pass | run26, R20 qualifying replica (on the user's instruction): 19/30, 7 wrong orders, 3 wrong declines, $0.0198 per episode ($0.595). Replaying run26's outputs on v4 ([`replica_replay.py`](replica_replay.py), [output](analysis/replica_replay_run26_v4.out)) diverges only at the last call of the two dearest episodes, with the same verdicts: v5's change moved no verdict. The replica scored v0 (R4.6) 22/30 against its real 0.70. run27, six four-goal replica baskets (on the user's instruction): 0/6 complete, 13/24 goals, $0.0389 per episode ($0.234). In 5 of 6 episodes the new spend cap ($0.0377) was reached at the last model call, after 32-62 of 128 steps; fork_2 on the same baskets: 16-18/24 goals, 2-3 complete. | none | Frozen; the candidate until run28 judges v6. Expected to pass the 0.55 qualifying gate; the race score is the objective. v4 with the run-cost rules: spend cap $0.0377 from the run caps less the validator's share, a reserve of each model's dearest call, key refusals read as the validator reads them |
 | [v6](agent_v6.py) ([record](agent_v6.json)) | 2026-12-10 | R6.3 | `e22491236` | 160,965 | `6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde` | record: pass | run28, the six four-goal replica baskets of run27 (on the user's instruction): 0/6 complete, 12/24 goals (v5 run27: 13/24), $0.0331 per episode ($0.198), every episode within the cap (max $0.0359). The light reading misread one renamed contract (one item instead of four, the finishing tool taken as the detail tool), which ordered one line; the other five read as the strong model had. The plan's savings went to the loop, whose calls grow from about $0.0005 to $0.0035 as the transcript grows: episodes ended at steps 45-99 of 128 (section "Version 6") | none | Frozen; not better than v5 on baskets. Not proposed for submission. v5 with the cap spent where the basket needs it: pre-call projected cost, strong request reading only when it fits, a code-only pass once the cap is spent, no partial basket (section "Version 6") |
-| [v7](agent_v7.py) ([record](agent_v7.json)) | 2026-12-10 | R7 | `aec7f8d7a` | 162,947 | `b5dd9cf4947c693a6ca3eab84d5d70c97e70c4f600cba68c0bd92e1c5cc8c857` | record: pass | run29, the six four-goal replica baskets of run27/28, and run30, the 30-goal R20 qualifying replica (both on the user's instruction): pending | none | Frozen for paid evaluation. v6 with the v7 root-cause changes C1-C5 (section "Version 7") |
+| [v7](agent_v7.py) ([record](agent_v7.json)) | 2026-12-10 | R7 | `aec7f8d7a` | 162,947 | `b5dd9cf4947c693a6ca3eab84d5d70c97e70c4f600cba68c0bd92e1c5cc8c857` | record: pass | run30, 30-goal R20 qualifying replica (on the user's instruction): **23/30**, 6 wrong orders, $0.0139 per episode (max $0.0191); v5 run26: 19/30, 7 wrong orders, $0.0198. run29, the six four-goal replica baskets (on the user's instruction): 0/6 complete, 14/24 goals (v5 13, v6 12), $0.0363 per episode; one episode ended at $0.0405, above the $0.0377 cap (section "Version 7"). Loop prompts 86% read from cache in both runs | none | Frozen. Not a submission candidate as it stands: the cap overshoot after a trim breaks run-cost rule 3. v6 with the v7 root-cause changes C1-C5 (section "Version 7") |
 
 ## Version 7 (R7, frozen as [agent_v7.py](agent_v7.py))
 
@@ -67,6 +67,44 @@ call cost) and V6-4 (no partial basket at the code finish), reverts V6-2 and rep
 **Not measurable offline:**
 - what C2's questions draw from shoppers;
 - C1's cache use, which needs `cached_tokens` in a paid run's usage records.
+
+**Paid results** (on the user's instruction; $0.634 in all):
+
+| | run30: 30 single goals, R20 qualifying replica | run29: six four-goal baskets |
+|---|---|---|
+| v7 | **23/30**, 6 wrong orders, $0.0139 per episode (max $0.0191) | 0/6 complete, **14/24** goals, $0.0363 per episode (max $0.0405) |
+| Before | v5 run26: 19/30, 7 wrong orders, $0.0198 (max $0.0391) | v5 run27: 13/24; v6 run28: 12/24 |
+
+Each change's target was met:
+- **C1.** 86% of loop prompt tokens were read from cache. The basket loop cost $0.078 for 85 calls; run28's cost
+  $0.176 for 74 calls.
+- **C2.** 1 of 18 basket messages drew a pacing reply (run27: 16/16, run28: 17/18). The one paced message was a long
+  report, not a question.
+- **C4.** No order line was unread at the order (run27 and run28: 2 each).
+- **C3.** No reading was rejected, and no finishing tool was misused.
+- **Single goals.** Against v5 run26, 7 tasks were gained and 3 lost.
+
+**Defect found by run29 (run-cost rule 3).**
+- **What happened.** In `t-b47d…` the transcript passed 110,000 characters and was trimmed. The next loop call
+  found only the 2,001-token system head in cache and cost $0.0049, so the episode ended at $0.0405.
+- **Why the check missed it.** The pre-call projection (V6-1) prices a call at the model's average paid rate per
+  character. With the cache that average is a cached rate, so it underestimates any call whose prefix is not cached.
+- **Fix (next version).** Project the cached and the fresh part of each call separately. The prefix sent in the
+  previous call is cached; after a trim, nothing is.
+
+**What still loses basket goals (run29, [analysis](analysis/basket_rca_run29-v7-longbasket4.out)):**
+- **`needs_not_found` (4).** The questions are now answered, but they go to the wrong places:
+  - one basket spent all three messages on one item, the router, asking "connectivity speed" twice under two names
+    and "model";
+  - its cola and table never got a question;
+  - properties are ranked by how evenly their values spread, which does not find where hidden needs are.
+- **`request_not_met` (4):**
+  - requirements written under a property the store does not use: "style: formal" for occasion, "type: large serve
+    pack" for pack type;
+  - an unstated fit (`t-a38af7fbd2`);
+  - a hidden need (`t-4c419a2ae3`).
+- **Budget.** The strong reading still costs about $0.02 of a basket's $0.0377, and the episodes ended at
+  $0.033-0.036.
 
 ## Version 6 (R6.3, frozen as [agent_v6.py](agent_v6.py))
 
