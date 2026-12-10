@@ -13,6 +13,17 @@ Rules: [AGENTS.md, "Version directories for forks and X agents"](../../AGENTS.md
 and ["Public-winner fork submissions"](../../AGENTS.md); mapping confirmed in the
 [version-directory briefing](../../notes/wesley-version-directories-briefing-2026-12-09.md).
 
+**Status (D41, December 10, 2026).**
+
+- v8 is proposed as the next `cruz` version on emerald/`hot1`, after the hotkey check. The user decides the upload.
+- No v9 is built before v8's first race score. Then:
+
+  | v8 race raw score | Action |
+  |---|---|
+  | at least 0.17 | Continue. |
+  | 0.12 to 0.17 | At most one more cycle, on a cause already solved in fork_2. |
+  | below 0.12 | fork_1 freezes. |
+
 ## Versions
 
 Each `agent_vN.py` holds the exact deliverable bytes of one completed version;

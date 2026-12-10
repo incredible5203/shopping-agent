@@ -26,7 +26,11 @@ by hash, never `release/x0/agent.py` or the `miners/` file.
 | v1 | 2026-12-10 | `7feafc5e1` (release `fbb54fe4d`) | `mixed_adaptive.orchestrator.v39` | 839,817 | `15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5` | `release/x0/release.json` at `fbb54fe4d`: all 12 gates pass; v38 verification review fixes (D35); shared corpus 342/736 | sealed run `x0-v1-sealed` (2026-12-10 11:44 UTC): **0.0**, 30 of 30 did not finish; key total $0.155; see the R19 record, section 69 | none | failed its sealed run; not submitted |
 | v2 | 2026-12-10 | `bce1f12bd` (release `d03b7b2f2`) | `mixed_adaptive.orchestrator.v40` | 860,581 | `66781bf0dae0ac4deda381436815fd258e290beadb4b36902f93f65da3574954` | `release/x0/release.json` at `d03b7b2f2`: all 12 gates pass; finish without a valid plan, real output shapes, schema-built calls; shared corpus 336/736, interface set 110/360 varied | D37 real-output check, then the sealed run | none | frozen candidate |
 
-**Next.** v1's sealed practice-world run (D23, D30, D33) decides whether X0 is proposed for submission.
+**Status: retired by D40 (December 10, 2026).**
+
+- v2's D37 real-output check had 2 correct out of 10, with 4 wrong declines and 2 wrong orders (R19 record, section 78).
+- No further sealed run or build follows.
+- The version files and records stay as history.
 
 ## History (builds without a version file)
 

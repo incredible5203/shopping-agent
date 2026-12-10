@@ -2190,7 +2190,7 @@ The user decided: "X2갱신은 중지하시오".
 - D38's further sealed run for X2 is not used.
 
 This matches U1 of Kevin's analysis
-[x-family-and-fork1-update-ceiling-2026-12-10.md](../x-family-and-fork1-update-ceiling-2026-12-10.md). That analysis
+[x-family-and-fork1-update-ceiling-2026-12-10.md](x-family-and-fork1-update-ceiling-2026-12-10.md). That analysis
 argues the X lines have reached their update limit: their model of the world lives in code, and each real
 measurement exposed one more feature that code had not anticipated. It recommends the following:
 - X0: the terminal test of section 4. The approved sealed run decides; below 0.70, X0 is retired.
@@ -2199,3 +2199,23 @@ measurement exposed one more feature that code had not anticipated. It recommend
   become shared gates for the forks.
 
 X0's terminal test awaits the user. Its real-output check (section 78) already shows 2 correct of 10.
+
+## 80. Decisions D40-D43: X0 retired; fork_1 races v8 first; focus on fork_2 (user, about 14:50 UTC, December 10)
+
+**The decision.** On Kevin's [update-ceiling evaluation](x-family-and-fork1-update-ceiling-2026-12-10.md), the user
+decided: "권고대로 결정한다" (U1-U4). The full wording is in AGENTS.md, "Decisions D39-D43".
+
+- **D40: X0 is retired, and the X-family focus of December 8 ends.** The terminal test of the evaluation's section 4
+  was decided at its first stage, the real-output check of section 78:
+  - 2 of 10 correct; the exact 95% upper bound is 0.56;
+  - 4 wrong declines and 2 wrong orders, which fail D30.
+
+  The further sealed run that D37 granted is not spent, and no further X0 build follows. Together with D39 (section
+  79), both X lines are stopped.
+- **D41.** fork_1 v8 is proposed for `cruz` after the hotkey check. fork_1 develops further only by its first race
+  score, with the thresholds in AGENTS.md.
+- **D42.** Development effort concentrates on fork_2.
+- **D43.** The veto audit, the sealed practice-world run, the held-out interface set and the real-output check become
+  shared gates for the forks.
+
+**Correction.** Section 79's link to the evaluation pointed one directory too high; it is corrected.

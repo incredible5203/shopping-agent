@@ -1134,6 +1134,9 @@ order, before any other check counts:
 
 ## X-family focus and child agents (user, December 8, 2026)
 
+**Ended by D39 and D40 (December 10, 2026):** the X lines stop; see "Decisions D39-D43".
+This section stays as history.
+
 The user chose to concentrate the team's own development on the X family.
 
 **Basis.** Every agent runs every task of a race. No race in the 232 indexed
@@ -1763,3 +1766,49 @@ D33 is recorded in "Run cost and key refusals" above.
     decides whether the line is proposed for submission.
 
   The same rule applies to X2.
+
+## Decisions D39-D43 (user, December 10, 2026)
+
+- **Sources.**
+  - D39 came from the user's instruction "X2갱신은 중지하시오" (R19 remediation record, section 79).
+  - D40-D43 came from the user's decision on Kevin's
+    [update-ceiling evaluation](notes/x-family-and-fork1-update-ceiling-2026-12-10.md): "권고대로 결정한다"
+    (U1-U4).
+- **Records.** Both are in the [R19 remediation record](notes/six-candidate-r19-remediation.md), sections 79
+  and 80.
+
+- **D39: X2 development stops.**
+  - The v14 builder was stopped before it wrote anything.
+  - X2's last version file is `xfamily/X2/agent_v2.py`, and D38's further sealed run is not used.
+- **D40: X0 is retired, and the X-family focus of December 8 ends.**
+  - **No further builds of X0.**
+  - **The terminal test was decided at its first stage, the D37 real-output check** (R19 record, section 78).
+    - X0 v2 (v40) had 2 correct out of 10, with 4 wrong declines and 2 wrong orders. That fails D30's zero target on
+      development data.
+    - The exact 95% upper bound for 2 of 10 is 0.56. A true rate of 0.70 gives 2 or fewer correct out of 10 with
+      probability 0.0016.
+    - So the sealed run cannot plausibly reach the 0.70 acceptance level, and the further sealed run that D37 granted
+      is not spent.
+  - **What stays.**
+    - The sources, version files, records and gates stay as history.
+    - The submitted X0 v0 (`find_goods`, ridge/`hot3`) stays as it is.
+  - Resuming either X line needs a new user decision.
+- **D41: fork_1 v8 races before any further fork_1 development.**
+  - `forks/fork_1/agent_v8.py` (`165c112e…`) is proposed as the next `cruz` version on emerald/`hot1`. This is
+    subject to "Submission wallet and hotkey: check, then recommend", and the user decides the upload.
+  - No v9 is built before v8's first race score. Then:
+
+    | v8's race raw score | Action |
+    |---|---|
+    | at least 0.17 | Continue on the open causes, re-implementing what fork_2 solves first. |
+    | 0.12 to 0.17 | At most one more cycle, only on a cause already solved and measured in fork_2. |
+    | below 0.12 | fork_1 freezes, and its hotkey goes to the next best candidate. |
+- **D42: development effort concentrates on fork_2.**
+- **D43: the X lines' assets become shared gates for the forks.**
+  - The assets:
+    - the veto audit (D20's method);
+    - the sealed practice-world run (D23, with its runner and sealed policy);
+    - the held-out interface set;
+    - the real-output check (D37).
+  - Each fork line states in its plan how it applies them.
+  - Paid runs still need the user's instruction.
