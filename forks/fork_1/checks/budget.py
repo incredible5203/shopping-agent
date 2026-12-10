@@ -77,6 +77,22 @@ if hasattr(a.Episode, 'prove'):
 else:
     results.append(('loop ended with steps left: lines are proven before the finish', False, 'no proving pass'))
 
+if hasattr(a.Episode, 'finish_need'):
+    ep, acts, cart = proving_episode(0.0)
+    ep.brief.items = [a.Item(n, n, 1, []) for n in ('a', 'b', 'c', 'd')]
+    cart.update({f'p-x{k}': 1 for k in range(4)})
+    ep.gateway.max_steps, ep.gateway.step = 128, 100
+    rooms = []
+    ep.read_best = lambda room: rooms.append(room) or 0
+    ep.prove()
+    results.append(('proving reads leave the steps to take every held line out, cart one line per item and check out',
+                    bool(rooms) and ep.gateway.steps_left() - rooms[0] >= len(cart) + 4 + 1, (rooms, ep.gateway.steps_left(), len(cart))))
+    ep, acts, cart = proving_episode(0.0)
+    ep.gateway.started -= a.EPISODE_SECONDS
+    results.append(('no proving reads once the episode is close to its time limit', ep.read_best(20) == 0 and not acts, list(acts)))
+else:
+    results.append(('proving reads keep the steps and time the finish needs', False, 'no finish reserve'))
+
 ep = episode(60)
 ep.brief.items = [a.Item('dresser', 'Dressers', 1, []), a.Item('nightstand', 'Nightstands', 1, [])]
 ep.kit.roles = {'buy': 'checkout'}

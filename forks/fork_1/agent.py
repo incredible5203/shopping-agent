@@ -12,6 +12,7 @@ STRONG_MODEL = 'anthropic/claude-sonnet-5.5'
 BACKUP_MODEL = 'openai/gpt-6-luna'
 
 EPISODE_SECONDS = 285.0
+FINISH_SECONDS = 30.0
 LOOP_SECONDS = 235.0
 LLM_CALL_CAP = 58
 RUN_CAPS = ((2.0, 30), (5.0, 90))
@@ -24,6 +25,8 @@ AFFORD_FLOOR = 256
 STRONG_CHAR = 2.0e-06
 LIGHT_CHAR = 3.0e-07
 GUESS_MARGIN = 1.25
+CACHE_READ = 0.1
+CACHE_WRITE = 1.25
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
 TRIM_SHARE = 0.7
@@ -176,7 +179,7 @@ class Gateway:
         self.calls = 0
         self.spent = 0.0
         self.no_credit = False
-        self.paid: dict[str, list[float]] = {}
+        self.paid: dict[str, dict[str, float]] = {}
         self.mark_tail = True
         self.call_cap = LLM_CALL_CAP
         self.clients: dict[str, Any] = {}
@@ -235,11 +238,21 @@ class Gateway:
                 result = self.client('llm').post_verbose('/inference/chat/completions', body)
                 data = getattr(result, 'data', None)
                 if isinstance(data, dict) and data.get('choices'):
-                    cost = number((data.get('usage') or {}).get('cost')) or 0.0
+                    usage = data.get('usage') if isinstance(data.get('usage'), dict) else {}
+                    cost = number(usage.get('cost')) or 0.0
                     self.spent += cost
-                    seen = self.paid.setdefault(model, [0.0, 0.0])
-                    seen[0] += cost
-                    seen[1] += size
+                    prompt = number(usage.get('prompt_tokens')) or 0
+                    cached = number((usage.get('prompt_tokens_details') or {}).get('cached_tokens')) or 0
+                    share = min(1.0, cached / prompt) if prompt > 0 else 0.0
+                    equivalent = size * (1 - share + CACHE_READ * share)
+                    out = number((usage.get('cost_details') or {}).get('upstream_inference_completions_cost'))
+                    seen = self.paid.setdefault(model, {'cost': 0.0, 'chars': 0.0, 'input': 0.0, 'split': 0.0, 'output': 0.0})
+                    seen['cost'] += cost
+                    seen['chars'] += equivalent
+                    if out is not None and 0 <= out <= cost:
+                        seen['input'] += cost - out
+                        seen['split'] += equivalent
+                        seen['output'] = max(seen['output'], out)
                     message = data['choices'][0].get('message') or {}
                     if message.get('content') or message.get('tool_calls'):
                         return message
@@ -275,9 +288,13 @@ class Gateway:
         return None
 
     def expected(self, model: str, size: int) -> float:
-        cost, chars = self.paid.get(model) or (0.0, 0.0)
-        rate = cost / chars if chars and cost > 0 else (STRONG_CHAR if model == STRONG_MODEL else LIGHT_CHAR)
-        return rate * size * GUESS_MARGIN
+        seen = self.paid.get(model) or {}
+        write = CACHE_WRITE if model.startswith('anthropic/') else 1.0
+        if seen.get('split', 0) > 0 and seen.get('input', 0) > 0:
+            return (seen['input'] / seen['split'] * size * write + seen['output']) * GUESS_MARGIN
+        if seen.get('chars', 0) > 0 and seen.get('cost', 0) > 0:
+            return seen['cost'] / seen['chars'] * size * write * GUESS_MARGIN
+        return (STRONG_CHAR if model == STRONG_MODEL else LIGHT_CHAR) * size * write * GUESS_MARGIN
 
     def can_think(self) -> bool:
         return (not self.no_credit and self.calls < self.call_cap and self.spent < SPEND_CAP
@@ -2782,7 +2799,7 @@ class Episode:
 
     def read_best(self, room: int) -> int:
         used = 0
-        while used < room and not self.gateway.finished:
+        while used < room and not self.gateway.finished and self.time_left():
             wanted = []
             for index in range(1, len(self.brief.items) + 1):
                 held = self.held(index)
@@ -2796,9 +2813,15 @@ class Episode:
             used += took
         return used
 
+    def finish_need(self) -> int:
+        return max(self.terminal_reserve(), len(self.checkout.lines()) + len(self.brief.items) + 1)
+
+    def time_left(self) -> bool:
+        return self.gateway.elapsed() < EPISODE_SECONDS - FINISH_SECONDS
+
     def prove(self) -> None:
         gateway = self.gateway
-        room = gateway.steps_left() - self.terminal_reserve() - 1
+        room = gateway.steps_left() - self.finish_need() - 1
         if gateway.finished or room <= 0:
             return
         used = self.read_best(room)
@@ -2911,8 +2934,8 @@ class Episode:
         return any(self.assessor.is_read(l) and self.assessor.standing(l, index)[0] != 'out' for l in self.candidates(index))
 
     def seek(self, index: int) -> None:
-        while not self.gateway.finished and not self.standing_left(index):
-            room = self.gateway.steps_left() - self.terminal_reserve() - 1
+        while not self.gateway.finished and not self.standing_left(index) and self.time_left():
+            room = self.gateway.steps_left() - self.finish_need() - 1
             if room <= 0:
                 return
             unread = [l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:READ_ROUND]
@@ -2928,7 +2951,7 @@ class Episode:
             self.seek(index)
         if not self.interviewer.done and kit.roles.get('ask') and gateway.steps_left() > self.terminal_reserve() + 3:
             self.interviewer.run()
-        room = gateway.steps_left() - self.terminal_reserve()
+        room = gateway.steps_left() - self.finish_need()
         if room > 0:
             self.read_best(room)
         basket = {}

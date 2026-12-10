@@ -32,6 +32,29 @@ table and to their own ledgers, which name the version file.
 | [v6](agent_v6.py) ([record](agent_v6.json)) | 2026-12-10 | R6.3 | `e22491236` | 160,965 | `6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde` | record: pass | run28, the six four-goal replica baskets of run27 (on the user's instruction): 0/6 complete, 12/24 goals (v5 run27: 13/24), $0.0331 per episode ($0.198), every episode within the cap (max $0.0359). The light reading misread one renamed contract (one item instead of four, the finishing tool taken as the detail tool), which ordered one line; the other five read as the strong model had. The plan's savings went to the loop, whose calls grow from about $0.0005 to $0.0035 as the transcript grows: episodes ended at steps 45-99 of 128 (section "Version 6") | none | Frozen; not better than v5 on baskets. Not proposed for submission. v5 with the cap spent where the basket needs it: pre-call projected cost, strong request reading only when it fits, a code-only pass once the cap is spent, no partial basket (section "Version 6") |
 | [v7](agent_v7.py) ([record](agent_v7.json)) | 2026-12-10 | R7 | `aec7f8d7a` | 162,947 | `b5dd9cf4947c693a6ca3eab84d5d70c97e70c4f600cba68c0bd92e1c5cc8c857` | record: pass | run30, 30-goal R20 qualifying replica (on the user's instruction): **23/30**, 6 wrong orders, $0.0139 per episode (max $0.0191); v5 run26: 19/30, 7 wrong orders, $0.0198. run29, the six four-goal replica baskets (on the user's instruction): 0/6 complete, 14/24 goals (v5 13, v6 12), $0.0363 per episode; one episode ended at $0.0405, above the $0.0377 cap (section "Version 7"). Loop prompts 86% read from cache in both runs | none | Frozen. Not a submission candidate as it stands: the cap overshoot after a trim breaks run-cost rule 3. v6 with the v7 root-cause changes C1-C5 (section "Version 7") |
 
+## Version 7.1 (build R7.1; the fix of v7's cap overshoot)
+
+R7.1 corrects the defect run29 found in v7 under run-cost rule 3, and two defects its validation found in C4. The
+question, reading and aisle behaviour of v7 is unchanged.
+
+| Change | Root cause | What it does | Evidence |
+|---|---|---|---|
+| Pre-call projection that allows for the cache | The projection priced a call at the model's average paid rate per character. With the transcript cached that is a cached rate, so a call whose prefix is not cached cost up to six times its projection. This happens after a trim, or when the provider misses the cache. | Each call's recorded cost is split, from its usage record, into input cost per uncached-equivalent character (a cached prompt token counted at 0.1) and output cost. The next call is projected as if nothing were cached: input rate times size times 1.25 for an Anthropic cache write, plus the dearest output seen, all times 1.25. Without cost details in the usage record, the total cost per uncached-equivalent character is used instead. | [`checks/costs.py`](checks/costs.py) 12/12: after cached loop calls, an uncached call is projected at no less than its cost, with or without cost details (v7 fails both). Run29 and run30 call by call ([`tools/cap_projection.py`](analysis/tools/cap_projection.py), [output](analysis/cap_projection.out)): calls costing more than their projection fall from 55 and 145 (v7) to 1 and 6, all small calls. |
+| The finish keeps its steps | C4's reading kept only one step per item plus checkout. In the run29 replay, `t-b47d…` read for 76 steps, and the finish then had no step to take an old line out, so it ordered five lines for four goals. | Proving and seeking reads stop at the steps the finish may need: take every held line out, cart one line per item, check out. | `checks/budget.py` 7/7 |
+| The finish keeps its time | 76 reads take real time on a live store. | Proving and seeking reads stop 30 seconds before the episode's time limit. | `checks/budget.py` |
+
+**Offline (no cost):**
+- **Checks:** `checks/v7.py` 16/16; `checks/budget.py` 7/7; `checks/costs.py` 12/12; the other checks give v7's output.
+- **smoke:** single goals 30/30 in three worlds; two-goal baskets 15/15 and three-goal baskets 10/10.
+- **Replays of v7's paid runs:**
+  - run30: no divergence, 23/30;
+  - run29: three baskets diverge where a call near the cap is now skipped. All six end within the cap (max
+    $0.0360; v7 $0.0405), with 14/24 goals as in v7.
+- **Gate:** `build_fork.py` passes on 164,407 bytes, with no fault or finding.
+
+**Cost of the guarantee:** about $0.003-0.005 of a four-goal basket's budget is left unspent (3-5 cached loop calls).
+Single goals are unaffected, because they stay far below the cap.
+
 ## Version 7 (R7, frozen as [agent_v7.py](agent_v7.py))
 
 v7 implements the scope of the [root-cause analysis](analysis/v7-rca-2026-12-10.md). It keeps V6-1 (projected
