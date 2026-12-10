@@ -79,6 +79,24 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Four-item cost: root causes (analysis, December 10, 2026)
+
+Rule 3 gives every episode $0.0377. fork_2's four-item episodes cost $0.052 on average
+([`analysis/basket_cost.py`](analysis/basket_cost.py), [output](analysis/basket_cost.out), all fork_2 paid runs).
+- **Where the cost goes, at four items:** the heavy final cart check $0.024, the heavy plan $0.013, the light planner
+  loop $0.010.
+- **What fills the check:** "other listings seen" is 45-48% of its prompt. It is an untargeted sample of up to 15
+  records, each up to 900 characters.
+- **R-L1. One pick rule for the whole basket.** Only 1-2 of 4 goals ask for the cheapest, but the brief's single
+  `pick` makes all 29 four-item baskets `cheapest`. That turns on the block for every item and orders every item's
+  unproven listings by price.
+- **R-L2. The block is untargeted.** Of 11 final orders the check changed, 8 took a listing cheaper than the line it
+  replaced. The other 3 replaced a line that failed a requirement, which the P-H/P-J code swap now also does.
+- **R-L3, open.** Even after R-L1 and R-L2, the plan, the check and the loop exceed the ceiling at four items, so the
+  guard drops the later heavy call. Which heavy call to keep needs a paid measurement.
+
+P-L (R-L1, R-L2) is proposed in plan section 23.
+
 ### Rule 3: the ceiling and the pre-call check (December 10, 2026)
 
 Done in the working source, from AGENTS.md rule 3 as Kevin clarified it ("one ceiling per episode that holds for any

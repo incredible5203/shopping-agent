@@ -1,0 +1,29 @@
+1. Cost by call kind (episodes by basket size: 1-item 130, 4-item 29)
+  1-item check.judges  claude-sonnet-5.5  calls/ep  0.5  in   4528  cached      0  out   493  thought   421  usd/call 0.0140  usd/ep 0.0063
+  1-item plan          claude-sonnet-5.5  calls/ep  1.1  in   1434  cached      0  out   210  thought     0  usd/call 0.0050  usd/ep 0.0055
+  1-item audit.dear    claude-sonnet-5.5  calls/ep  0.1  in   8627  cached      0  out   495  thought     0  usd/call 0.0222  usd/ep 0.0026
+  1-item loop          claude-haiku-5.5   calls/ep  6.8  in   9321  cached   8125  out   265  thought   137  usd/call 0.0004  usd/ep 0.0024
+  1-item brief         claude-haiku-5.5   calls/ep  1.0  in   3164  cached      0  out  1027  thought   660  usd/call 0.0008  usd/ep 0.0008
+  1-item hear          claude-haiku-5.5   calls/ep  3.0  in   1057  cached      0  out   277  thought   215  usd/call 0.0002  usd/ep 0.0007
+  4-item check.judges  claude-sonnet-5.5  calls/ep  1.0  in   7978  cached      0  out   738  thought   665  usd/call 0.0233  usd/ep 0.0241
+  4-item plan          claude-sonnet-5.5  calls/ep  1.1  in   3213  cached      0  out   571  thought     0  usd/call 0.0121  usd/ep 0.0134
+  4-item loop          claude-haiku-5.5   calls/ep  7.6  in  29431  cached  25128  out  1073  thought   853  usd/call 0.0013  usd/ep 0.0100
+  4-item rows          claude-haiku-5.5   calls/ep  2.2  in   2828  cached      0  out   767  thought   690  usd/call 0.0007  usd/ep 0.0014
+  4-item brief         claude-haiku-5.5   calls/ep  1.0  in   3828  cached      0  out  2045  thought  1511  usd/call 0.0014  usd/ep 0.0014
+  4-item audit         claude-haiku-5.5   calls/ep  0.2  in  13185  cached      0  out  1786  thought  1623  usd/call 0.0022  usd/ep 0.0005
+  4-item hear          claude-haiku-5.5   calls/ep  2.1  in   1029  cached      0  out   148  thought   105  usd/call 0.0002  usd/ep 0.0004
+2. Heavy final check prompt, characters per section
+  1-item: 59 prompts, mean 11992 chars; OTHER LISTINGS SEEN 5763 (48%); instructions 3640 (30%); RECORDS OF THE CART'S LISTINGS: 913 (8%); REQUIREMENTS IN FORCE: 703 (6%); REQUEST: 586 (5%); POINTS TO SETTLE: 229 (2%); CART 157 (1%)
+  4-item: 30 prompts, mean 22701 chars; OTHER LISTINGS SEEN 10203 (45%); instructions 3640 (16%); RECORDS OF THE CART'S LISTINGS: 3354 (15%); REQUEST: 2314 (10%); POINTS TO SETTLE: 1950 (9%); REQUIREMENTS IN FORCE: 1096 (5%); CART 144 (1%)
+3. The check under a cheapest pick rule
+  cheapest-pick checks: 76
+  ok=false: 26
+  final order took a better listing: cheaper than the line: 8
+  final order took a better listing: not cheaper (the line failed a requirement): 3
+4. Goals asking for the cheapest, per basket (the brief holds one pick rule for the basket)
+  t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t...: 2 of 4 goals
+  t-2f74bb051d+t-3254025544+t-32cbbe307e+t...: 1 of 4 goals
+  t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t...: 1 of 4 goals
+  t-56b3551396+t-58da11237f+t-6d9462687c+t...: 1 of 4 goals
+  t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t...: 1 of 4 goals
+  t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t...: 1 of 4 goals
