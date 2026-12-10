@@ -2140,3 +2140,21 @@ root causes of sections 69 and 73.
 
 Integration: `prepare_miners.py` pins v40, the miners artifact is rebuilt, `identities.json` advances X0 from v39 to
 v40, and package 3 passes (155).
+
+## 77. X0 v40 on both held-out sets; frozen as X0 v2 (about 14:35 UTC, December 10)
+
+| Set | v39 | v40 | Lost against v39 |
+|---|---|---|---|
+| Shared corpus: correct / wrong orders | 342 / 83 | 336 / 85 | 7 (all stops) |
+| Interface set, varied (360): correct | 42 | 110 | 0 |
+| Interface set, flat twins (360): correct | 219 | 221 | 0 |
+
+- No world that v39 had right is now a wrong order or a wrong decline.
+- 30 interface worlds and 2 corpus worlds moved from a stop to a wrong order. That is the guaranteed finish's
+  trade-off (D20): the episodes now finish where they used to stop.
+
+The interface set's varied worlds remain the weak side: 207 stops. The worst are every role varied at once, schema
+`$ref`/`$defs`, the fields selector and term lists. These go to the next round.
+
+**Version file.** `xfamily/X0/agent_v2.py` holds the v40 release artifact `66781bf0…` (860,581 bytes), with its record
+and README row. Next comes the D37 real-output check on the replica, then X0's further sealed run.

@@ -1,0 +1,49 @@
+{
+ "version": 2,
+ "line": "X0 (mixed_adaptive orchestrator)",
+ "build": "v40",
+ "identity": "mixed_adaptive.orchestrator.v40",
+ "completed": "2026-12-10",
+ "build_commit": "bce1f12bd",
+ "release_commit": "d03b7b2f2",
+ "source": {
+  "path_at_commit": "implementations/mixed_adaptive/agent.py",
+  "bytes": 861377,
+  "sha256": "c2e0181ee9845ab43d6e30beb7f52718a68c85207fdb140c4ca0caa386f3f8ea"
+ },
+ "artifact": {
+  "path_at_commit": "release/x0/agent.py",
+  "bytes": 860581,
+  "sha256": "66781bf0dae0ac4deda381436815fd258e290beadb4b36902f93f65da3574954"
+ },
+ "gates": {
+  "record": {
+   "commit": "d03b7b2f2",
+   "path": "release/x0/release.json"
+  },
+  "release_gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "measurements": {
+   "shared_corpus_736": "336 correct / 85 wrong orders / 3 wrong declines (v39: 342 / 83 / 3); 7 worlds lost, all stops",
+   "interface_set": "varied 110/360 (v39 42), flat twins 221/360 (v39 219); 0 worlds lost; 30 stops became wrong orders",
+   "replica_and_guards": "identical to v39; guards 0 wrong"
+  }
+ },
+ "frozen_for": "D37 real-output check on the replica, then X0's further sealed run (D37)",
+ "paid_evaluations": [],
+ "submissions": [],
+ "status": "frozen candidate",
+ "version_file": "xfamily/X0/agent_v2.py"
+}
