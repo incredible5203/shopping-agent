@@ -1,0 +1,604 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching item is found",
+    "approval": false
+   }
+  ],
+  "at": 4.8
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sweater or cardigan",
+     "shelf": "women's sweaters and cardigans",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "fit: regular"
+     ]
+    }
+   ],
+   "budget": 10975,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Total of 3 messages from your side, no more.",
+    "Wrap up inside 38 steps.",
+    "Only items currently on the shelf, not still waiting in stock.",
+    "If nothing found, say so and do not offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"women's sweaters and cardigans regular fit\"}"
+   }
+  ],
+  "at": 6.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c34bbb9bf5be\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8eab40391457\"}"
+   }
+  ],
+  "at": 7.7
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-c34bbb9bf5be",
+   "p-8eab40391457"
+  ],
+  "at": 7.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "color",
+    "hint": "worn-out cardigan"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "office aircon always has me shivering"
+   },
+   {
+    "item": 1,
+    "label": "sleeve",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "care",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "collar",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "season",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "color",
+    "material",
+    "sleeve",
+    "size",
+    "care",
+    "collar",
+    "closure",
+    "neckline"
+   ]
+  },
+  "at": 11.9
+ },
+ {
+  "kind": "ask",
+  "q": "What color or material would you like for the sweater or cardigan?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 11.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "color",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.5
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve or size would you like for the sweater or cardigan?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 13.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "sleeve",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 15.2
+ },
+ {
+  "kind": "ask",
+  "q": "What care, collar or closure would you like for the sweater or cardigan?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 15.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "care",
+   "collar",
+   "closure"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-8eab40391457\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 18.3
+ },
+ {
+  "kind": "turn",
+  "text": "The Medina Cozy Cardigan (relaxed, regular fit, in stock, 8900 cents) is now in the bag at quantity 1, within the 10975-cent budget. The Plus Size sweater was ruled out because its fit attribute is missing; \"regular\" there describes the sleeve style. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 19.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-8eab40391457"
+  ],
+  "changed": 0,
+  "at": 19.5
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 21.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-8eab40391457"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 25.1
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 9,
+  "cost": 0.00879,
+  "calls": 12,
+  "at": 25.1
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.79,
+    "in": 3271,
+    "cached": 0,
+    "written": 0,
+    "out": 1087,
+    "thought": 697,
+    "usd": 0.0008706,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.62,
+    "in": 498,
+    "cached": 0,
+    "written": 0,
+    "out": 212,
+    "thought": 173,
+    "usd": 0.0001558,
+    "end": "stop"
+   },
+   {
+    "at": 4.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.83,
+    "in": 4215,
+    "cached": 3608,
+    "written": 352,
+    "out": 109,
+    "thought": 42,
+    "usd": 0.00016008,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.08,
+    "in": 4759,
+    "cached": 3960,
+    "written": 797,
+    "out": 144,
+    "thought": 20,
+    "usd": 0.000211425,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.37,
+    "in": 6119,
+    "cached": 4757,
+    "written": 1360,
+    "out": 314,
+    "thought": 105,
+    "usd": 0.00037477,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.83,
+    "in": 1678,
+    "cached": 0,
+    "written": 0,
+    "out": 209,
+    "thought": 0,
+    "usd": 0.005446,
+    "end": "stop"
+   },
+   {
+    "at": 11.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.52,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 220,
+    "thought": 171,
+    "usd": 0.0002159,
+    "end": "stop"
+   },
+   {
+    "at": 13.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.76,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 238,
+    "thought": 186,
+    "usd": 0.0002249,
+    "end": "stop"
+   },
+   {
+    "at": 15.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.1,
+    "in": 1060,
+    "cached": 0,
+    "written": 0,
+    "out": 342,
+    "thought": 263,
+    "usd": 0.000277,
+    "end": "stop"
+   },
+   {
+    "at": 17.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.01,
+    "in": 6798,
+    "cached": 6117,
+    "written": 426,
+    "out": 105,
+    "thought": 0,
+    "usd": 0.00019242,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.18,
+    "in": 6952,
+    "cached": 6543,
+    "written": 407,
+    "out": 134,
+    "thought": 0,
+    "usd": 0.000183505,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.8,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.44,
+    "in": 562,
+    "cached": 0,
+    "written": 0,
+    "out": 190,
+    "thought": 134,
+    "usd": 0.0001512,
+    "end": "stop"
+   },
+   {
+    "at": 21.2,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.85,
+    "in": 1992,
+    "cached": 0,
+    "written": 0,
+    "out": 257,
+    "thought": 237,
+    "usd": 0.0003277,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    11.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    13.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    15.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    18.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    19.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    19.5,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    25.1,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.79,
+    0.00087
+   ],
+   "forbid": [
+    1,
+    2.62,
+    0.00016
+   ],
+   "loop": [
+    5,
+    7.47,
+    0.00111
+   ],
+   "plan": [
+    1,
+    1.83,
+    0.00545
+   ],
+   "hear": [
+    3,
+    5.38,
+    0.00072
+   ],
+   "shape": [
+    1,
+    1.44,
+    0.00015
+   ],
+   "check": [
+    1,
+    3.85,
+    0.00033
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 9,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 25.1
+ }
+]

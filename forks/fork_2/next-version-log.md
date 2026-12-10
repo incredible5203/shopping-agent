@@ -14,7 +14,12 @@ command, cost and result. The D-F2-1 figure of $5 remains the planned budget.
 
 | Run | When (UTC) | What | Bytes measured | Cost | Result |
 |---|---|---|---|---|---|
-| none yet | | | | | |
+| run23 | 2026-12-10 18:40-18:45 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | packages 1-3, `150cda09…` (build `edc40b0a7`) | $0.4214 | 28/30. One not-best (`t-b47de9595e`); the glasses task bought another contradicted listing at step 36 of 38 (package 4). |
+| run24 | 2026-12-10 18:40-18:45, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1348 | 13/24 goals, 2 complete, 2 incomplete, 2 declined |
+
+Spend watch cap $1.10. Total spend $0.5493, against $5 (D-F2-1). The runs are
+committed under `eval/` with gzip-compressed call logs; the staged copies are
+left out because they equal the committed source by hash.
 
 ## Baseline before any change
 
@@ -220,3 +225,92 @@ will show it for `train` v1, whose ceiling is tighter than `sasu_v8`'s.
 - **What happens next.** H5 is left out of this version. If race 50 shows the
   pattern again, a general mechanism will be sought, for example the final
   check model reading titles against the requirements.
+
+## Paid guards on packages 1-3 (run23, run24) and their adjudication
+
+**Comparison with `train` v1 on the same goals.**
+
+| | `train` v1 | Packages 1-3 |
+|---|---|---|
+| R20 replica, 30 goals | run22: 28/30 plus 1 unjudged; $0.0142 per episode | run23: **28/30**; $0.0140 per episode |
+| Four-goal baskets: goals, complete | run20: 15/24, 2 | run24: 13/24, 2 |
+
+**Basket by basket (run20 → run24).**
+
+| Basket | run20 | run24 | Note |
+|---|---|---|---|
+| 1 | 1/4 | **2/4** | The cola goal now right |
+| 2 | 3/4 | **4/4, complete** | |
+| 3 | 3/4 | 3/4 | |
+| 4 | 4/4, complete | 4/4, complete | |
+| 5 | 4/4, complete | **declined** | See below |
+| 6 | declined | declined | |
+
+**Adjudication of the losses.** The losses are not caused by the packages.
+- **Basket 5's decline.**
+  - **No package code ran.** Its trace has no `code_gate`, `gate` or
+    `decline_proven_basket` event, and its needs carry no capability range,
+    so `_reach_state` never applied.
+  - **The brief changed.** run20's brief wrote the shirt as "material:
+    polyester", the store's attribute name. run24's wrote "fabric:
+    polyester". The forced finish's strict reading then ruled the shirt out
+    (`ruled_decline`), and with no partial basket allowed the whole basket
+    ended.
+  - **This is a known cause.** It is fork_1's open cause 2 (a requirement
+    written under a property name the store does not use), and the same
+    shirt blocked a basket in run17.
+  - **Root cause still to pin down.** Offline, with the catalogue's records,
+    "fabric: polyester" does not rule the shirt out. The run's basket world
+    uses race-48 forms, so the exact ruled reason needs a replay of the run.
+    The fork_1 replay tool cannot load Sasu-line agents, which import their
+    proxy clients at import time.
+- **run23's not-best (`t-b47de9595e`).** No package code ran in that episode
+  (no gate events). The model picked a dearer cardigan. This is model
+  variance.
+
+**Guard verdict.**
+- **Replica:** met. 28/30 against the threshold of 27, with no new
+  contradicted order from the packages.
+- **Baskets:** below `train` v1 on the raw count (13 against 15 goals). Pair
+  by pair, both losses trace to the model's brief, not to packages 1-3, and
+  two goals were gained.
+- **Final paid guards** run on the final candidate before the freeze.
+
+## Package 4: a contradicted cart line is not ordered when too few steps are left for the holds
+
+- **Root cause** (found by run23):
+  - On the glasses task the checkout gate refused the model's contradicted
+    line `p-749e25fece7c` twice; package 3 worked.
+  - The model then checked out `p-f19f3add8927` (lens power "0.1", "0.1-0.4")
+    at step 36 of 38.
+  - With two steps or fewer left, `call_reply` skipped the holds, so a cart
+    line its own record contradicts was ordered unchecked.
+- **Wrong assumption.** "Near the step limit, any checkout beats running out
+  of steps." Under all-or-nothing scoring a contradicted order scores 0,
+  while ending without a purchase in the same one step can be right.
+- **General change.** When the model calls the checkout with too few steps
+  left for the holds, the code still reads the cart with the checkout gate's
+  reading (`ruled_lines(read=True)`). If a line is contradicted, it ends
+  without a purchase instead (`late_ruled_decline`). A cart with no
+  contradicted line is checked out as before.
+- **New check.** `checks/late_buy.py`, 2 cases:
+  - the real glasses shelf with "lens power 0.1" carted and two steps left:
+    declined;
+  - a sound cola cart with two steps left: bought.
+
+  New source: 2/2. `train` v1: 1/2, buying the contradicted glasses.
+- **Regression.** All 15 earlier checks are identical to the baseline. The
+  new checks hold: `decline_verify` 9/9, `process_steps` 7/7, `reading` 9/9.
+- **Gate.** `ok`. Artifact 756,388 bytes, SHA-256
+  `a9f18c3a733c2e7c1b279e180308633f100f9f0565578a206d1262648173c1f8`.
+
+## Open, found during the guards
+
+**Property names the store does not use.** The cases are basket 5
+("fabric" for "material") and fork_1's "style: formal" and "type: large
+serve pack". The cause is shared by both forks.
+- **Needed first:** a replay tool for Sasu-line agents, so the run's exact
+  ruled reason can be read.
+- **Then:** a general binding of a requirement's property name to the store's
+  attribute.
+- **Evidence:** run17, run24 basket 5 and fork_1 run29.

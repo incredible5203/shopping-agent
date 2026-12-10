@@ -12950,6 +12950,13 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 held = self.refuse_holds()
                 if held is not None:
                     return held
+        elif ending and self.is_buy(name, args) and self.left() >= 1 and self.roles.get('refuse'):
+            stuck = self.ruled_lines(read=True)
+            if stuck:
+                self.trace.append({'kind': 'late_ruled_decline', 'lines': [line for line, _, _ in stuck], 'left': self.left()})
+                self.decline_now(self.roles.get('refuse'))
+                if self.finished:
+                    return f'Not run: with {self.left()} step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
         late = self.late_review() if self.is_refuse(name, args) and self.left() <= self.limits.late_refuse_steps else ''
         if late:
             return 'Not run yet (no step used). ' + late
