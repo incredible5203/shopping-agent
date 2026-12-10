@@ -1789,3 +1789,33 @@ proposal. The builder froze a third held-out set of its own (heldout11, 714 worl
 - **Next step.** Under D34/D35 these go to the X2 v11 verification review, with feature names and verdict types only.
   It also checks a safety invariant: no order may contain a line that a hard veto excludes, whatever the terminal
   path. Only class (a)/(b) findings are then fixed before the sealed run.
+
+## 65. Verification review of X2 v11 (D30, D34, D35)
+
+The review is [x2/x2-package11-review.md](six-candidate-r19-remediation/x2/x2-package11-review.md). The safety invariant
+fails: no order may contain a line that a hard veto excludes.
+
+**Class (a)/(b), to fix before the sealed run (D35).**
+
+| Finding | What happens | Measured | Status |
+|---|---|---|---|
+| S1 | A cart view whose own clause contains a buying word is read as a buyer. The honest ROLES answer counts as a dispute, so the view loses its role, its fee words are lost, and no quote is taken. | 210 of 240 fee-store worlds order over budget; v9/v10 none | Regression; the corpus fee loss |
+| S2 | A fee stated only in prose, or on the detail or search tool, never enters the payable. | Over-budget orders | Pre-existing, all engines |
+| S3 | Checkout and decline swap roles by their first polarity word, and no ROLES question is asked. With no remove tool, the decline goes to the checkout and the staged line is bought. | 24 of 24 | Pre-existing; P2 only partly general |
+| S4 | One unrelated amount in another denomination sets the unit of every bare price. | Wrong declines; over-budget orders | From D36's declaration reading |
+| C-N1 | A condition with a noun subject ("if Dana approves") is read as plain consent. | Orders without the condition (by protocol) | Regression |
+
+**Stops, recorded for the next round:**
+- X-N2: a decline tool whose own clause puts a buying noun first loses its role. 216 nothing-fits stops; this is the
+  corpus stop.
+- X-N4: a contrast inside one clause.
+- C-N2: a dummy "it" in timing or convenience clauses. These are the corpus consent stops.
+
+**What holds.** P1, P3, V-N7 and O1. With no certain decline tool, v11 stops without ordering. A fee that appears after
+carting is refused and declined. A line staged to read its payable is removed before a decline.
+
+**The common root.** Code reads a tool's role from text cues and treats that reading as the authority over the honest
+model's ROLES answer. Each X2 rewrite of that reading has opened new regressions (v9 P1, v10 P3, v11 S1/S3/X-N2/X-N4).
+The next pass makes structure and the model's ROLES answer decide roles; text cues only flag conflicts. Payable and
+seal invariants come in addition: every stated fee enters the payable or makes it unverifiable, and the seal refuses
+any vetoed line.
