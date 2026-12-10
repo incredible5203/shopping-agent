@@ -1,0 +1,70 @@
+== t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da  (replay diverged at None; order at step 99; 99 steps)
+  t-0040fbe66b needs_not_found: stated ["input_voltage eq '5V'"]; plan read ['input voltage: 5V']; hidden ['maximum download speed', 'network']
+      line p-b3255c567af0: read at step 45; listing states {'input_voltage': '5v'}
+  t-108fbf1075 needs_not_found: stated ["dietary_needs eq 'halal'"]; plan read ['dietary: halal']; hidden ['pack type']
+      line p-8a5f3dd600fd: read at step 49; listing states {'dietary_needs': 'halal'}
+  t-20fcb00ff0 needs_not_found: stated ["table_feature eq 'bench seating'"]; plan read ['table feature: bench seating']; hidden ['table base']
+      line p-173fcf1ca02c: read at step 39; listing states {'table_feature': 'bench seating'}
+  t-275498f5da correct: stated ["frame_type eq 'rimless'"]; plan read ['frame: rimless']; hidden []
+      line p-78680c2707d1: read at step 40; listing states {'frame_type': 'rimless'}
+    message [pacing] For the cola, which pack size would you like? For example 1 or 12. Or tell me if you don't mind.
+    message [pacing] For the router, which maximum download speed would you like? For example 500-999 mbps or 100-499 mbps. Or tell me if you don't mind.
+    message [pacing] For the cola, which flavor would you like? For example cola zero or cola. Or tell me if you don't mind.
+== t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  (replay diverged at None; order at step 61; 61 steps)
+  t-2f74bb051d correct: stated ["toe_style eq 'round toe'"]; plan read ["gender: men's", 'toe style: round toe']; hidden []
+      line p-1e19c28c3132: read at step 15; listing states {'toe_style': 'round toe'}
+  t-3254025544 request_not_met: stated ["pack_type eq 'single'"]; plan read ['pack type: one can or one bottle']; hidden ['packaging type']
+      line p-361d8da5721d: read at step None; listing states {'pack_type': 'multipack'}
+  t-32cbbe307e correct: stated ["material eq '100% cotton'"]; plan read ['material: 100% cotton']; hidden []
+      line p-f1dd99609db5: read at step 32; listing states {'material': '100% cotton'}
+  t-3553587b35 request_not_met: stated ["occasion eq 'formal'"]; plan read ['type: maternity', 'style: not casual']; hidden []
+      line p-26441457bcd5: read at step 21; listing states {'occasion': 'casual'}
+    message [answer] I don’t see any men’s round-toe sneakers in the listings provided.
+    message [pacing] For the sweatshirt or hoodie, which fabric weight would you like? For example 7.0 oz or 8.4 oz/yd². Or tell me if you don't mind.
+    message [pacing] For the sweatshirt or hoodie, which size would you like? For example xs, s, m, l, xl, xxl, xxxl or 3x, 4x. Or tell me if you don't mind.
+== t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7  (replay diverged at None; order at step 62; 62 steps)
+  t-38edeb49f9 correct: stated ["material eq 'plastic'"]; plan read ['material: plastic']; hidden []
+      line p-239119046405: read at step 34; listing states {'material': 'plastic'}
+  t-4818b794cc correct: stated ["style eq 'elegant'"]; plan read ['style: elegant']; hidden []
+      line p-4870309abef3: read at step 23; listing states {'style': 'elegant'}
+  t-4c419a2ae3 request_not_met: stated ["collar_type eq 'square neck'"]; plan read ['collar: square neck']; hidden ['style']
+      line p-0c1c16301837: read at step 29; listing states {'collar_type': 'square neck'}
+  t-52bddabbe7 correct: stated ['screen_size ge 43']; plan read ['screen size: at least 43 inch']; hidden []
+      line p-2cb7a7b88004: read at step 16; listing states {'screen_size': '43 inches'}
+    message [pacing] For the elegant dress, which material would you like? For example challis or chiffon, cotton. Or tell me if you don't mind.
+    message [pacing] For the Dining room sets, which color would you like? For example marble green or marble green, marble beige. Or tell me if you don't mind.
+    message [pacing] For the Dining room sets, which table height would you like? For example 30 inches or standard (30"). Or tell me if you don't mind.
+== t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  (replay diverged at None; order at step 45; 45 steps)
+  t-56b3551396 correct: stated ["style eq 'walking shoes'", "color ne 'black'"]; plan read []; hidden []
+      line p-a7cb907965b6: read at step 21; listing states {'style': 'walking shoes', 'color': 'navy'}
+  t-58da11237f missing: stated ["input_voltage eq '5v'", "plug_type ne '2 pin'"]; plan read None; hidden []
+  t-6d9462687c missing: stated ["table_base eq 'solid'"]; plan read None; hidden []
+  t-6fd2a792df missing: stated ["dietary_needs eq 'sugar free'"]; plan read None; hidden ['pack type']
+    message [pacing] For the requested product, which Product details would you like? For example outer material: mesh toe style ...[cut] or material: synthetic lifestyle:
+    message [pacing] For the requested product, which Shoe size would you like? For example 7 uk size or 11 uk size. Or tell me if you don't mind.
+    message [pacing] For the requested product, which Material would you like? For example mesh or synthetic. Or tell me if you don't mind.
+== t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  (replay diverged at None; order at step 52; 52 steps)
+  t-9bcd8e8a37 correct: stated ["fabric eq 'polyester'"]; plan read ['material: polyester']; hidden []
+      line p-1afacc7e36df: read at step 18; listing states {'fabric': None}
+  t-9dd842ad5e correct: stated ["pattern eq 'embroidery'", "material ne 'leather'"]; plan read ['pattern: embroidery', 'material: not leather']; hidden []
+      line p-a104c894276b: read at step 19; listing states {'pattern': 'embroidered barbie name', 'material': 'synthetics'}
+  t-a38af7fbd2 request_not_met: stated ["fit eq 'regular'"]; plan read ['fit: regular']; hidden []
+      line p-5a1a59c0c2d9: read at step 21; listing states {'fit': None}
+  t-a9bf915ffc correct: stated ["size eq 'large'", "sleeve_length ne 'short'"]; plan read ['size: large', 'sleeve length: not short']; hidden []
+      line p-6a8a72d6e843: read at step 49; listing states {'size': 'Small (S), Medium (M), Large (L), Extra large (XL), Double extra large (XXL), Triple extra large (XXXL)', 'sleeve_length': 'long'}
+    message [pacing] For the sweatshirt or hoodie, which Fabric thickness would you like? For example 8 oz/sq yd or 7.0 oz. Or tell me if you don't mind.
+    message [pacing] For the sweatshirt or hoodie, which What it's made of would you like? For example 50% cotton / 50% polyester or 60% cotton, 40% polyester. Or tell me 
+    message [pacing] For the winter boots, which Where they'll wear them would you like? For example formal, casual, school uniform or formal,casual, school uniform. Or te
+== t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  (replay diverged at None; order at step 58; 58 steps)
+  t-b47de9595e correct: stated ["color eq 'brown'"]; plan read ['colour: brown']; hidden []
+      line p-10dea96f8a77: read at step 23; listing states {'color': 'light brown'}
+  t-b834e3e526 correct: stated ["color eq 'blue'"]; plan read ['colour: blue']; hidden []
+      line p-3cd39e875c73: read at step 53; listing states {'color': 'blue, cream, dark gray, yellow'}
+  t-cfa0144fb0 unjudged: stated ["color eq 'brown'", "material ne 'leather'"]; plan read ['colour: brown', 'material: not leather']; hidden []
+      line p-9021a40d88ae: read at step 53; listing states {'color': None, 'material': 'pu'}
+  t-dea5de2a48 request_not_met: stated ["pack_type eq 'large serve'"]; plan read ['pack type: large serve pack']; hidden []
+      line p-1a242effc16c: read at step None; listing states {'pack_type': 'single'}
+    message [pacing] For the sweatshirt or hoodie, which size would you like? For example small, medium, large, x-large, ...[cut] or s. Or tell me if you don't mind.
+    message [pacing] For the women's sweater or cardigan, which pattern would you like? For example floral or solid. Or tell me if you don't mind.
+    message [pacing] For the women's sweater or cardigan, which size would you like? For example 10 or 30/6x. Or tell me if you don't mind.
+{"needs_not_found": 3, "lines": 21, "lines unread at order": 2, "correct": 12, "messages": 18, "pacing replies": 17, "aisle questions": 17, "aisle answered empty": 14, "request_not_met": 5, "missing": 3, "unjudged": 1}

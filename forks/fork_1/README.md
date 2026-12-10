@@ -86,8 +86,8 @@ What run28 shows:
     - requests grow to 60-100k characters;
     - a call grows from about $0.0005 to $0.0035.
 
-    The $0.018 freed from the plan bought only 13-34 more steps. V6-2's room of $0.0004 per step left rests on the
-    same flat-cost assumption.
+    With $0.018 freed from the plan, episodes still ended at steps 45-99 of 128 (v5: 32-65). V6-2's room of $0.0004
+    per step left rests on the same flat-cost assumption.
   - **The planner's role map and item count can be used as given.** On the renamed contract (`LookupItems`,
     `ReadOffer`, `SetToCart`, `ConcludeTask`), the light reading:
     - named one item for a four-item request;
@@ -103,6 +103,17 @@ What run28 shows:
 **Gate:** `build_fork.py` passes on 160,965 bytes. It found no security fault, identity finding or explanatory text; the
 accepted collision is "free". Against the 10 compared sources the structural Jaccard is at most 0.0078 (fork_2 v0
 0.0078), with no identical function.
+
+**Root-cause analysis for v7** ([analysis/v7-rca-2026-12-10.md](analysis/v7-rca-2026-12-10.md); no paid run). It
+names five invalid assumptions behind the basket results:
+- R1: the loop re-bills its whole transcript on every call;
+- R2: the question form reads as several questions to a pacing shopper (real race data: 1% pacing replies to a bare
+  one-property question, 47-63% with two or more commas and "or"s);
+- R3: the request reading is used unchecked, and V6-2 gave baskets the weaker reader;
+- R4: the code-only pass keys on money left, not on the loop having stopped;
+- R5: aisle questions are spent before the item's aisle is on the shelf.
+
+The v7 scope is C1-C5: keep V6-1 and V6-4, revert V6-2, replace V6-3.
 
 ## Version 3 (plan: [plan-v3-2026-12-09.md](plan-v3-2026-12-09.md))
 
