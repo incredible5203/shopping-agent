@@ -1,7 +1,8 @@
 """What the checkout's ruled-out test (P-H) did in paid runs, and how each affected goal was judged.
 
-Per episode, from its trace (events/<slot>-<task>.json): code swaps of a ruled-out line ('ruled_swap'), declines after
-the holds ran out ('ruled_decline') and forced-finish refusals ('ruled_finish'). Holds leave no trace entry; they are
+Per episode, from its trace (events/<slot>-<task>.json): code swaps of a ruled-out line ('ruled_swap'; 'swap again' when
+the line had been swapped out before), holds of a swapped-out line carted again ('ruled_again'), declines after the
+holds ran out ('ruled_decline') and forced-finish refusals ('ruled_finish'). Holds leave no trace entry; they are
 read from the episode's model requests (calls.jsonl or calls.jsonl.gz), which carry the hold sentence the checkout
 returned. Model calls the runner refused at its spend limit ('capped' records, answered to the agent as a network
 error) are counted per episode, and each slot's goals are also scored over the episodes that had none. Each line is
@@ -79,7 +80,9 @@ def main():
                 if not isinstance(e, dict):
                     continue
                 if e.get('kind') == 'ruled_swap':
-                    events.append(('swap', e.get('out'), e.get('in'), e.get('reason')))
+                    events.append(('swap again' if e.get('again') else 'swap', e.get('out'), e.get('in'), e.get('reason')))
+                elif e.get('kind') == 'ruled_again':
+                    events.append(('carted again', e.get('line'), None, f"held {e.get('held')}"))
                 elif e.get('kind') in ('ruled_decline', 'ruled_finish'):
                     for item in e.get('lines') or []:
                         out = item[0] if isinstance(item, (list, tuple)) else item

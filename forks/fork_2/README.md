@@ -79,6 +79,60 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run12 and run13: P-I (December 10, 2026, on the user's instruction)
+
+fork_2 alone (P-A to P-I, `2bedb414…`, build `8b709f608`) ran on the R20 qualifying replica (30 goals, run12) and on
+the six four-goal baskets (run13). v8 already has two replica runs and three basket runs.
+- **Spend:** $0.613 + $0.318 = $0.93, within the user's $1.0 cap.
+- **No refused calls this time.** The runner limits had headroom ($1.2 with four workers, $0.9 with three), and a
+  watchdog on the recorded spend would have stopped both runs at $0.97. It did not have to.
+- **Outputs:** [`analysis/paid_compare_pi.out`](analysis/paid_compare_pi.out),
+  [`analysis/ruled_paid.out`](analysis/ruled_paid.out),
+  [`analysis/order_gate_check_pi.out`](analysis/order_gate_check_pi.out),
+  [`analysis/accepted_ruled.out`](analysis/accepted_ruled.out).
+
+| | fork_2 run12/run13 | Earlier fork_2 runs | v8 runs |
+|---|---|---|---|
+| Replica, 30 goals | 27/30 | 28 (run06), 27 (run10, with refused calls) | 27, 26 |
+| Long baskets, goals | 16/24 | 13, 16, 18 | 17, 10, 13 |
+| Long baskets, complete | **3/6** | 1, 0, 2 | 1, 0, 0 |
+| Cost per episode (mean), replica / basket | $0.0204 / $0.053 | | |
+
+**What P-I changed:**
+- **The single-goal cola now reaches the gate.** The first page now resolves to `aisle_name`, and the gate held the
+  silent can (R-I1).
+- **No multipack was swapped in.** In the basket, no stated multipack replaced a silent can (R-I2), and no line was
+  carted again (R-I3 did not come into play).
+- **The sweatshirt.** In run13 the code swapped "l" for a listing stating large, and the goal was judged correct. Both
+  agents had got this goal wrong in every earlier run.
+
+**What failed:**
+- **The single-goal cola (`t-3254025544`).** This brief wrote "pack type: one can or one bottle". The model carted
+  Pepsi, which states "pack type: single", a listing the judge accepts. The gate held it and the silent can twice
+  each, and the episode ended without a purchase.
+  - In the basket, the same Pepsi line was held twice and bought only because the step tail exempts the gate.
+- **The sugar-free cola (`t-6fd2a792df`).** The model picked the single can, as v8 did in run03. The empirical label
+  is a hidden need not found. No gate event was involved.
+- **The glasses.** Bought as before; only four records had been read (evidence-limited, by design).
+- **The declined basket** is the one v8 declined in run08 and run11. The model found nothing for two of its items.
+
+**Root cause of the cola hold** ([`analysis/accepted_ruled.py`](analysis/accepted_ruled.py)). All judge-accepted
+listings were tested under every requirement wording fork_2's briefs wrote, 46 wordings for 30 tasks, with the whole
+aisle read.
+- `ruled_out` rejects 11 of 184 accepted cases:
+  - **8: the last clause, the property's own attribute (`near_need(own=True)`), decides alone.** All 8 are colas
+    stating "single" for "one can or one bottle" or "single can or single bottle", and no listing of the shelf states
+    the requested words. The clause before it requires exactly that shelf evidence; this one does not.
+  - **2: P-I's excluded-clause test.** The listing states "occasion: casual, formal" for "formal, not casual", and the
+    judge accepts it.
+  - **1: an earlier P-A rule.** A dress states "style: gamis" where other dresses state "elegant".
+- Against 133 judge-rejected cases, the own-attribute clause alone catches 3, and in only 1 of them does the shelf
+  state the requested value.
+- The P-H source rejects the same 8 and the dress, but not the 2 trousers. Before R-I1, the single-goal cola never
+  reached these rules.
+
+Plan section 20 states the root causes and proposes P-J.
+
 ### P-I. The shelf field, excluded clauses and re-carted lines (December 10, 2026)
 
 Done in the working source, from the three root causes of plan section 19.
