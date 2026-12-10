@@ -79,6 +79,46 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-I. The shelf field, excluded clauses and re-carted lines (December 10, 2026)
+
+Done in the working source, from the three root causes of plan section 19.
+- **R-I1. The shelf field.** `category_key` ranks the candidate row fields by:
+  1. values listed in the tool schema, as before;
+  2. a field name whose head word is a shelf word (aisle, shelf, category, department, section, optionally followed by
+     name, label or title);
+  3. fewer values;
+  4. values that name a brief item;
+  5. presence.
+
+  Value length no longer decides. "Keep a decided key" is not done: no measured episode changed its key mid-episode.
+- **R-I2. Excluded clauses.** A requirement value is split into its wanted part (outside parentheses, as P-B reads
+  it) and its excluded clauses ("not", "no", "non", "without", "never", "nothing", "excluding" at a clause start,
+  inside or outside parentheses). A negation governs the rest of its list.
+  - `ruled_out` rules out a listing whose own value states an excluded value, then judges the wanted part as before.
+  - `states_needs` proves the wanted part when no excluded value is stated.
+  - Replacements are chosen through `ranked_fits`, so they pass the same test.
+- **R-I3. Re-carted lines.** A line the code replaced and the model carts again is held, counted against the same cap
+  (`RULED_HOLDS`, 2). After that the code swaps it again and the checkout goes through. The episode ends without a
+  purchase only when nothing read can replace the line.
+
+Evidence:
+- **Offline, [`checks/evidence.py`](checks/evidence.py):** 8/8; the P-H source 0/8. The cases:
+  - the cola first page (one shelf, one brand) resolves to `aisle_name`, and the silent can is held;
+  - stated multipacks are ruled out and a "single" listing is not;
+  - the swap picks the single listing over a cheaper multipack;
+  - "formal, not casual", "100% cotton, nothing blended" and "slip-on only (no laces, buckles or straps)";
+  - a re-carted line is held twice, then replaced.
+- **Paid-run episodes ([`analysis/category_key_probe.py`](analysis/category_key_probe.py) on the new source):** all 8
+  first pages that resolved to `brand` now resolve to `aisle_name`; the other 122 are unchanged. On the run10 cola
+  episode's four read listings, the bought can is now ruled out.
+- **No new false stops.** `order_gate_check.py` over all 245 judged lines of run03 to run11 gives the same result for
+  the P-H and P-I sources: 0 accepted lines stopped, 19 rejected lines stopped. `value_match.py` and `hidden_needs.py`
+  are unchanged. An earlier draft read parentheses into the wanted part and lost proof for four accepted
+  "single (one can or one bottle, not a multipack)" listings; now only excluded clauses are read inside parentheses.
+- All other checks unchanged: finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, refusals 5/5, order gate
+  5/5, decline tasks 3/3.
+- The gate passes in full: structural Jaccard 0.922 against v8.
+
 ### Paid run10 and run11: P-H (December 10, 2026, on the user's instruction)
 
 v8 and fork_2 (P-A to P-H, `cf6388b2…`, build `e9a87e638`) ran on the R20 qualifying replica (30 goals each, run10)

@@ -64,6 +64,8 @@ CAP_PRICED = 'price|cost|budget|spend|money|amount'
 CAP_LOW = '(?:^|_)(?:min|minimum|low|lowest|least|from|start|offset|floor)(?:_|$)'
 CAP_CHANCE = 0.05
 SHELF_ARG = 'section|department|categor|label|shelf|aisle|(?<!age)(?:^|_)group(?:_name|_label)?$'
+SHELF_KEY_HEADS = frozenset({'aisle', 'shelf', 'shelve', 'category', 'categorie', 'department', 'section'})
+SHELF_KEY_TAILS = frozenset({'name', 'label', 'title'})
 LIST_MODE = 'field|filter|facet|brows|categor|list|structured'
 AMOUNT = '\\d[\\d.,]*\\s*[a-z"\'/]{1,12}'
 FLOOR = '\\b(?:at least|no (?:less|fewer) than|min(?:imum)?)\\s+(' + AMOUNT + ')\\s*$'
@@ -724,6 +726,12 @@ def _words(key: str) -> str:
 def _snake(key: str) -> str:
     return _words(key).replace(' ', '_')
 
+def _shelf_named(key: str) -> bool:
+    words = [w for w in _snake(str(key)).lower().split('_') if w]
+    while len(words) > 1 and words[-1] in SHELF_KEY_TAILS:
+        words.pop()
+    return bool(words) and _singular(words[-1]) in SHELF_KEY_HEADS
+
 def _singular(w: str) -> str:
     return w[:-1] if len(w) > 3 and w.endswith('s') else w
 
@@ -757,6 +765,7 @@ NEAR_LINKED = '\\b(?:same as|unlike|good fit|fit for|fits|suits?|goes? with|go t
 NEAR_NEGATED = '^(?:not|no|never|anything but|anything except|other than)\\b'
 NEAR_YES_NO = ('yes', 'true', 'no', 'false')
 HELD_NOT = frozenset({'not', 'no', 'non', 'without', 'never'})
+NEED_BARS = '^(?:and\\s+|or\\s+)?(?:not|no|non|without|never|nothing|excluding)\\s+'
 
 def _near_words(text: str, camel: bool=True) -> list[str]:
     text = (_words(str(text)) if camel else str(text).lower()).replace('&', ' and ')
@@ -796,6 +805,28 @@ def _word_alike(a: str, b: str) -> bool:
     while n < min(len(a), len(b)) and a[n] == b[n]:
         n += 1
     return n >= 5 and len(a) - n <= 2 and len(b) - n <= 3
+
+def _need_parts(value: Any) -> tuple[str, list[str]]:
+    text = str(value)
+    wanted, barred = _need_clauses(re.sub('\\s*\\([^)]*\\)', ' ', text))
+    for inner in re.findall('\\(([^)]*)\\)', text):
+        barred += _need_clauses(inner)[1]
+    return (wanted, barred)
+
+def _need_clauses(text: str) -> tuple[str, list[str]]:
+    wanted: list[str] = []
+    barred: list[str] = []
+    for clause in re.split('\\s*[,;]\\s*|\\s+but\\s+', text):
+        clause = clause.strip()
+        head = re.match(NEED_BARS, clause, re.I)
+        if head:
+            clause = clause[head.end():]
+        if head or barred:
+            clause = re.sub('^(?:a|an|any|the)\\s+', '', clause.strip(), flags=re.I)
+            barred += [o.strip() for o in re.split('\\s+or\\s+|\\s+nor\\s+', clause) if o.strip()]
+        elif clause:
+            wanted.append(clause)
+    return (', '.join(wanted), barred)
 
 def _bare_value(text: Any) -> str:
     bare = re.sub('\\s*\\([^)]*\\)', ' ', str(text)).strip()
@@ -2691,7 +2722,8 @@ class CatalogRows:
 
     def category_key(self) -> str | None:
         memo = self.key_memo.get('category')
-        if memo and memo[0] == self.rows_rev:
+        sign = (self.rows_rev, tuple(((item.name, item.shelf) for item in self.items)))
+        if memo and memo[0] == sign:
             return memo[1]
         counts: dict[str, set[str]] = {}
         present: dict[str, int] = {}
@@ -2707,13 +2739,13 @@ class CatalogRows:
             if present[key] < 0.8 * total or len(values) > 40:
                 continue
             best = self.better_key(values, known, present, key, best)
-        self.key_memo['category'] = (self.rows_rev, best[1] if best else None)
+        self.key_memo['category'] = (sign, best[1] if best else None)
         return best[1] if best else None
 
     def better_key(self, values, known, present, key, best):
         listed = sum((1 for v in values if v.strip().lower() in known)) / len(values)
-        mean = sum((len(v) for v in values)) / len(values)
-        score = (-listed, len(values), -present[key], -mean)
+        named = sum((1 for v in values if any((self.names_item(n, v) for n in range(1, len(self.items) + 1))))) / len(values)
+        score = (-listed, -_shelf_named(key), len(values), -named, -present[key])
         if best is None or score < best[0]:
             best = (score, key)
         return best
@@ -10846,6 +10878,11 @@ class CartFit:
                 if self.states_value(ident, prop, self.ref_values[need]) is False:
                     continue
                 return False
+            wanted, excluded = _need_parts(value)
+            if wanted and excluded:
+                if any((self.states_value(ident, prop.strip(), x) for x in excluded)):
+                    return False
+                value = wanted
             if not self.need_stated(ident, prop.strip(), _bare_value(value).strip()):
                 return False
         return True
@@ -11410,12 +11447,17 @@ class CartFill:
                     return need
                 continue
             prop, _, value = need.partition(':')
+            wanted, excluded = _need_parts(value)
             prop, value = (prop.strip(), _bare_value(value).strip())
             if need in self.ref_values:
                 if self.negated_ref(need) and self.states_value(ident, prop, self.ref_values[need]):
                     return need
                 continue
-            if re.match(NEAR_NEGATED, value, re.I):
+            if wanted and excluded:
+                if any((self.states_value(ident, prop, x) for x in excluded)):
+                    return need
+                value = _bare_value(wanted).strip()
+            elif re.match(NEAR_NEGATED, value, re.I):
                 barred = re.sub(NEAR_NEGATED, '', value, count=1, flags=re.I).strip()
                 if barred and self.states_value(ident, prop, barred):
                     return need
@@ -11714,6 +11756,7 @@ class Ending:
         self.completed = False
         self.sound_tried = False
         self.ruled_held: dict[str, int] = {}
+        self.ruled_swapped: dict[str, str] = {}
 
     def audit(self) -> str:
         mark = self.state_mark()
@@ -11956,29 +11999,39 @@ class Ending:
                 out.append((ident, owners[0], reasons[0]))
         return out
 
-    def swap_ruled(self, keep: int) -> tuple[list[tuple[str, str, int, str]], list[tuple[str, int, str]]]:
+    def swap_ruled(self, keep: int, hold: bool=False) -> tuple[list[tuple[str, str, int, str]], list[tuple[str, int, str]], list[tuple[str, int, str]]]:
         swapped: list[tuple[str, str, int, str]] = []
         stuck: list[tuple[str, int, str]] = []
+        again: list[tuple[str, int, str]] = []
         if not self.roles.get('cart') or self.finished:
-            return (swapped, stuck)
+            return (swapped, stuck, again)
         for line, number, reason in self.ruled_lines():
+            if hold and line in self.ruled_swapped and self.ruled_held.get(line, 0) < RULED_HOLDS:
+                again.append((line, number, reason))
+                continue
             others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
             qty = self.items[number - 1].qty
             pick = next((i for i in self.ranked_fits(number, set(others) | {line}) if self.plan_affordable({**others, i: qty})), None)
             if pick and self.run_cart({**others, pick: qty}, [line], keep):
                 swapped.append((line, pick, number, reason))
-                self.trace.append({'kind': 'ruled_swap', 'item': number, 'out': line, 'in': pick, 'reason': reason[:120]})
+                self.trace.append({'kind': 'ruled_swap', 'item': number, 'out': line, 'in': pick, 'reason': reason[:120], 'again': line in self.ruled_swapped})
+                self.ruled_swapped[line] = pick
             else:
                 stuck.append((line, number, reason))
             if self.finished:
                 break
-        return (swapped, stuck)
+        return (swapped, stuck, again)
 
     def ruled_hold(self) -> str:
         if self.left() <= self.tail() + 2:
             return ''
-        swapped, stuck = self.swap_ruled(self.tail() + 1)
-        text = ' '.join((f'{old} was ruled out for item {number} ({why}), so Aura replaced it with {new}, which no record rules out.' for old, new, number, why in swapped))
+        before = dict(self.ruled_swapped)
+        swapped, stuck, again = self.swap_ruled(self.tail() + 1, True)
+        text = ' '.join((f'{old} was ruled out for item {number} ({why}), so Aura replaced it with {new}, which no record rules out.' for old, new, number, why in swapped if old not in before))
+        for line, number, why in again:
+            self.ruled_held[line] = self.ruled_held.get(line, 0) + 1
+            self.trace.append({'kind': 'ruled_again', 'item': number, 'line': line, 'held': self.ruled_held[line]})
+        text += ' ' + ' '.join((f'{line} was carted again, but its record has not changed: it is ruled out for item {number} ({why}). Keep {before.get(line)} or another listing whose own record meets it, then check out.' for line, number, why in again))
         fresh = [(line, number, why) for line, number, why in stuck if self.ruled_held.get(line, 0) < RULED_HOLDS]
         if fresh:
             for line, _, _ in fresh:
@@ -12078,7 +12131,7 @@ class Ending:
         if self.finished or self.left() <= 0:
             return ''
         if whole and holding:
-            _, stuck = self.swap_ruled(1)
+            _, stuck, _ = self.swap_ruled(1)
             if stuck:
                 self.trace.append({'kind': 'ruled_finish', 'lines': stuck})
                 whole = False
