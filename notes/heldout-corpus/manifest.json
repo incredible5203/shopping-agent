@@ -1,0 +1,104 @@
+{
+ "name": "X family shared held-out structural corpus (decision D31)",
+ "decision": "D31 (user, December 10, 2026)",
+ "version": 1,
+ "built_utc": "2026-12-10T04:02:34Z",
+ "corpus_folder": "/work/_tensor/oro/heldout-corpus",
+ "worlds": 736,
+ "counts_per_axis": {
+  "A": {
+   "name": "Contracts and roles",
+   "worlds": 128,
+   "expected": {
+    "order": 64,
+    "decline": 64
+   }
+  },
+  "B": {
+   "name": "Record shapes",
+   "worlds": 128,
+   "expected": {
+    "order": 64,
+    "decline": 64
+   }
+  },
+  "C": {
+   "name": "Category and membership",
+   "worlds": 92,
+   "expected": {
+    "order": 46,
+    "decline": 46
+   }
+  },
+  "D": {
+   "name": "Money",
+   "worlds": 112,
+   "expected": {
+    "order": 44,
+    "decline": 44,
+    "order+stop_ok": 12,
+    "decline+stop_ok": 12
+   }
+  },
+  "E": {
+   "name": "Request logic and wording",
+   "worlds": 110,
+   "expected": {
+    "order": 58,
+    "decline": 52
+   }
+  },
+  "F": {
+   "name": "Procedures and dialogue",
+   "worlds": 114,
+   "expected": {
+    "order": 63,
+    "decline": 51
+   }
+  },
+  "G": {
+   "name": "Read order under budgets",
+   "worlds": 52,
+   "expected": {
+    "order": 26,
+    "decline": 26
+   }
+  }
+ },
+ "expected_outcomes": {
+  "order": 365,
+  "decline": 347,
+  "order+stop_ok": 12,
+  "decline+stop_ok": 12
+ },
+ "selftest": {
+  "reference_agent_correct": 736,
+  "worlds": 736
+ },
+ "sha256": {
+  "worlds.jsonl.gz": "044931965fd14718d57593692ba4683beedbddababc3a8bb9582efe5735411fc",
+  "world_list (sorted spec digests)": "18920e08786786796928d9effe512306ed82d38d3536e03c5b8d29e1f7cb5221",
+  "build.py": "d4490cd8c779250284c52c27b909769306832c7b6fba24b1d13788370579cb83",
+  "run.py": "b538ac791e3f872289f1776991ca11ac6d0df1c5f9f57e001f4f14c2f435a30d",
+  "hcorpus/__init__.py": "9d8cd68227060b9da0086ea416cc668aae7e136a1ed517d59038991560627222",
+  "hcorpus/common.py": "61664bf91b61683210cf2b15f88a21391e6cf550f407220720209bda4a13507a",
+  "hcorpus/kinds.py": "3883a922a234ef54d1c396bc49f7a365d93c5110b6767a64a00627b4555a9e1d",
+  "hcorpus/contracts.py": "c34efd2c304989599fe2872c67f9c3b8b60b8185c63d43375dd319e0eed96946",
+  "hcorpus/generate.py": "fcc837677bea7c1fda0d108fec351de9a011852c1d9f2d22c346397ab315b465",
+  "hcorpus/features.py": "55da8d8b20c23364e1edd2dfdf06172221290314d396f44d7ee4227feb4868e0",
+  "hcorpus/oracle.py": "33b9167e9d3b4bd59e42c479d37cc2fae1cfe221ed7d03b1f7a293629dd2f603",
+  "hcorpus/world.py": "66d66bcf3de820538efd16ae845c1eb1e2171f51c57a446caec7ea5ae0fcc882",
+  "hcorpus/harness.py": "34389c039855f9a6322ecd409e97c3ab10c11fc98cdd9bcfaad9ee1b28c8b528",
+  "hcorpus/responders.py": "cd6ea0a98335e7e3860728c01a54418db1508a04c80ae8e9b89f7026d4e671c7",
+  "hcorpus/selftest.py": "5175272dff6e1a024c0fd68efb288af7c01aa6a8683863d0bc63c309d979d762",
+  "selftest.json": "8db86e670fd971f7d13eac3418481058cbae7ea9dd3a23f43c72a497a273a378"
+ },
+ "how_to_run": "cd /work/_tensor/oro/heldout-corpus && python3 run.py <engine-file> results/<name>.json --workers 4",
+ "verdicts": [
+  "correct",
+  "wrong_order",
+  "wrong_decline",
+  "stop"
+ ],
+ "baselines": "measured after this freeze; per-world results under /work/_tensor/oro/heldout-corpus/results/"
+}
