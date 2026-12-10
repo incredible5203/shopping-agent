@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v39",
+    "X0": "mixed_adaptive.orchestrator.v40",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v13"
   },
@@ -290,6 +290,16 @@
       },
       "reason": "X2 v12 (1adca8ea1, 4fe62372) was committed, release-built (35a1f18ec) and frozen as X2 v1; X0's sealed run showed that protocols checked only against scripted responders fail on real output, so package 13 (x2/x2-package13.md) makes every model purpose read real output shapes and confirms the code-only fallbacks, so X2 advances.",
       "checkpoint": "35a1f18ec"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v39"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v40"
+      },
+      "reason": "X0 v39 (7feafc5e1, 3b44ec3a) was committed, release-built (fbb54fe4d), frozen as X0 v1 and run sealed (0.0, section 69); v40 (x0/x0-r20-package3.md section 11) makes the finish independent of a valid plan, reads real model output shapes and builds calls from the declared schemas with one repair (sections 69 and 73), so X0 advances.",
+      "checkpoint": "fbb54fe4d"
     }
   ]
 }

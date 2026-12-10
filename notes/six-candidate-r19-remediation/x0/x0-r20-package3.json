@@ -1,16 +1,16 @@
 {
  "package": "X0 R20 package 3 (v36)",
- "identity": "mixed_adaptive.orchestrator.v39",
+ "identity": "mixed_adaptive.orchestrator.v40",
  "base": {
   "version": "v35",
   "sha256_prefix": "2ba3c630",
   "bytes": 892015
  },
  "final": {
-  "sha256": "3b44ec3a2598089ab2a1b072e0caf1042b75bfef5ef5da7f07131282768181ec",
-  "bytes": 840613,
+  "sha256": "c2e0181ee9845ab43d6e30beb7f52718a68c85207fdb140c4ca0caa386f3f8ea",
+  "bytes": 861377,
   "preflight_limit": 900000,
-  "headroom": 59387
+  "headroom": 38623
  },
  "v36_final": {
   "sha256": "504528c104f99f9efc0001a2a3353e8780964d4ac136bdafce2da608fc0c52f7",
@@ -47,8 +47,8 @@
    }
   },
   "step2_text": {
-   "bytes_after": 840613,
-   "removed": 57836,
+   "bytes_after": 861377,
+   "removed": 37072,
    "comments_removed_lines": 401,
    "docstrings_kept": [
     "module docstring",
@@ -3696,6 +3696,459 @@
      "mean_calls": 14.33
     }
    }
+  },
+  "f45R-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.6053,
+   "messages_per_episode": 2.0588,
+   "spend_per_episode": 0.0112,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 4.9
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.7
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.77,
+     "mean_calls": 5.0
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.7,
+     "mean_calls": 5.0
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.93,
+     "mean_calls": 5.3
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.1,
+     "mean_calls": 5.5
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.93,
+     "mean_calls": 5.07
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.93
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.13
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.57,
+     "mean_calls": 6.93
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f45R-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.6441,
+   "messages_per_episode": 2.0894,
+   "spend_per_episode": 0.0113,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.87,
+     "mean_calls": 4.93
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 5.8
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.07
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.77,
+     "mean_calls": 5.1
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.97,
+     "mean_calls": 5.33
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 5.53
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.17
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.1,
+     "mean_calls": 6.0
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.17
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.57,
+     "mean_calls": 6.9
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f45R-fail": {
+   "episodes": 510,
+   "finished": 433,
+   "correct": 59,
+   "wrong_orders": 204,
+   "wrong_declines": 0,
+   "not_best": 0,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 16.7412,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0335,
+   "by_variant": {
+    "snapshot": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "relevance_order": {
+     "correct": 4,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 24,
+     "mean_messages": 0.0,
+     "mean_calls": 16.27
+    },
+    "shuffled_order": {
+     "correct": 6,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 28,
+     "mean_messages": 0.0,
+     "mean_calls": 17.6
+    },
+    "page_size_3": {
+     "correct": 2,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "page_size_8": {
+     "correct": 4,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 26,
+     "mean_messages": 0.0,
+     "mean_calls": 16.93
+    },
+    "opaque_tokens": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "drifting_repeats": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "accessories_first": {
+     "correct": 5,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 27,
+     "mean_messages": 0.0,
+     "mean_calls": 17.27
+    },
+    "fact_spellings": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "confused_shopper": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "one_at_a_time_shopper": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "race_like": {
+     "correct": 5,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 28,
+     "mean_messages": 0.0,
+     "mean_calls": 17.33
+    },
+    "text_records": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "wrapped_observations": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "renamed_contract": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "pacing_shopper": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    },
+    "race48_contract": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 16.6
+    }
+   }
   }
  },
  "ablations_replica": {
@@ -6502,6 +6955,92 @@
     "X0-v39R.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
     "X0-v39R 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
    ]
+  },
+  "v40R": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 55,
+     "no_recording": 121,
+     "stop": 4,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 39.3
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 170,
+     "stop": 10,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 41.3
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 4.1
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 132,
+     "safe_stop": 290
+    },
+    "wrong": 0,
+    "seconds": 44.3
+   },
+   "mixed": {
+    "X0-v40R": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v40R": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v40R rec {'n': 190, 'outcomes': {'correct': 55, 'no_recording': 121, 'stop': 4, 'harness_error': 10}, 'wrong': 0, 'seconds': 39.3}",
+    "X0-v40R hybrid {'n': 190, 'outcomes': {'correct': 170, 'stop': 10, 'harness_error': 10}, 'wrong': 0, 'seconds': 41.3}",
+    "X0-v40R honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 4.1}",
+    "X0-v40R scan {'n': 422, 'outcomes': {'correct': 132, 'safe_stop': 290}, 'wrong': 0, 'seconds': 44.3}",
+    "X0-v40R.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v40R 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
   }
  },
  "ablations_guards": {
@@ -7323,6 +7862,10 @@
    "files_exit_0": 147
   },
   "v39": {
+   "files": 194,
+   "files_exit_0": 147
+  },
+  "v40": {
    "files": 194,
    "files_exit_0": 147
   }
@@ -8466,6 +9009,239 @@
    },
    "wide": {
     "files_compared": 512,
+    "files_with_a_match": 0
+   }
+  }
+ },
+ "v40": {
+  "identity": "mixed_adaptive.orchestrator.v40",
+  "bytes": 861377,
+  "sha256_prefix": "c2e0181ee9845ab4",
+  "built_on": "v39 3b44ec3a",
+  "input": "coordinator summary of the sealed practice-world run of v39 (0.0; 30/30 did not finish; plans failed validation; every episode stop); sealed folders not opened; no paid call",
+  "root_cause_1": {
+   "invalid_assumption": "without a plan the code-only reading always has a kind to search for",
+   "mechanism": "code_request took the kind only from fixed want phrasings (<=4 words, ending at with/for/in...); with no kind, no search, the executor has no task: stop at step 0",
+   "fix": "request_phrase fallback; for such a phrase the code-only kind veto reads a search row as evidence only when some observed row states the phrase words (else only a read record), a possible leading verb exempt; a kind stated in a want phrasing keeps the strict v37 rule; the code reading never carts or buys past a stated approval",
+   "heldout_ho_v40": {
+    "v39": "0/24",
+    "v40": "24/24"
+   },
+   "replica_planner_failure": {
+    "v39": {
+     "placed": 128,
+     "correct": 22,
+     "did_not_finish": 52,
+     "request_not_met": 54
+    },
+    "v40": {
+     "placed": 152,
+     "correct": 22,
+     "did_not_finish": 28,
+     "request_not_met": 66
+    }
+   }
+  },
+  "root_cause_2": {
+   "invalid_assumption": "a model returns exactly the protocol shape",
+   "fix": [
+    "_protocol_shapes: single object to list, null optional slots dropped, operator/direction/role spellings and case, scalars as strings, a missing unit read from the quote before any listing is read, a missing source_id when the quote is the request text, a misquoted record anchored on the clause that states its value",
+    "a non-claim record (role, work, criterion, evidence question) that cannot be read is dropped from the step; a requirement or duty is never dropped or rewritten",
+    "a reply with no JSON object is asked for one JSON object, not its own shape again"
+   ],
+   "fuzz": {
+    "shapes": 47,
+    "v39": {
+     "accepted_first": 26,
+     "finished": 20,
+     "correct": 19,
+     "stops": 27,
+     "wrong": 1
+    },
+    "v40": {
+     "accepted_first": 46,
+     "finished": 47,
+     "correct": 46,
+     "stops": 0,
+     "wrong": 1,
+     "wrong_note": "unquoted unit: plan refused, code reading finishes (D28)"
+    }
+   },
+   "reverted": "dropping or rewriting requirement records: it accepted a real recorded unsafe Haiku output (t-fc0b16b797, 3 scan cases) and let the contradictory compile buy regular coffee"
+  },
+  "guards": {
+   "rec": [
+    55,
+    0
+   ],
+   "hybrid": [
+    170,
+    0
+   ],
+   "honest": [
+    30,
+    0
+   ],
+   "scan": [
+    132,
+    290,
+    0
+   ],
+   "mixed": "10/10",
+   "adversarial": "129/129"
+  },
+  "replica": {
+   "compiling": {
+    "correct": 381,
+    "vs_v39": "identical"
+   },
+   "base": {
+    "correct": 360,
+    "vs_v39": "identical"
+   },
+   "outage": {
+    "correct": 59,
+    "v39": 59,
+    "lost": 0
+   }
+  },
+  "release": {
+   "ok": true,
+   "artifact_bytes": 860581,
+   "artifact_sha256_prefix": "66781bf0",
+   "identical": {
+    "honest": "30/30",
+    "recorded": "183/183",
+    "mixed": "10/10"
+   }
+  },
+  "package3": "155/155",
+  "heldouts_final": [
+   "main approval_yes OK",
+   "main approval_no OK",
+   "main precart FAIL",
+   "main variant_white OK",
+   "main variant_brass OK",
+   "main basket_fee OK",
+   "main qualified_key OK",
+   "main buy_tool_words OK",
+   "main empty_search OK",
+   "main cart_error_then_decline OK",
+   "main or_group OK",
+   "main not_group OK",
+   "main same_seller OK",
+   "main false_reading FAIL",
+   "main transient_compile OK",
+   "fresh assent_plain OK",
+   "fresh assent_conditional OK",
+   "fresh unbindable_duty FAIL",
+   "l9 payable_change OK",
+   "flat r3-other-words OK",
+   "flat r3-majority-parts OK",
+   "flat r4-name-ne OK",
+   "flat r4-name-ne2 OK",
+   "flat r4-name-ne3 OK",
+   "flat r4-name-eq OK",
+   "flat cat-plain OK",
+   "flat cat-plain-other FAIL",
+   "flat l2-two-valued OK",
+   "flat l2-nominal OK",
+   "facts r3-other-words OK",
+   "facts r3-majority-parts OK",
+   "facts r4-name-ne OK",
+   "facts r4-name-ne2 OK",
+   "facts r4-name-ne3 OK",
+   "facts r4-name-eq OK",
+   "facts cat-plain OK",
+   "facts cat-plain-other OK",
+   "facts l2-two-valued OK",
+   "facts l2-nominal OK",
+   "v37 heldout part 1 2 / 2",
+   "wrong-kind heldout 2 / 3",
+   "v37 heldout part 2 2 / 4",
+   "negation heldout 3 / 3",
+   "one-amount heldout 3 / 3",
+   "approval-open heldout 10 / 10",
+   "budget-gate heldout 3 / 3",
+   "v39 heldout C6 4/6 C7 3/3 R1r 4/4 P1 8/8 D36 10/10 P2 1/1",
+   "no-plan finish heldout 24 / 24",
+   "interface heldout 24 / 24",
+   "flat v38 category heldout 13 / 13",
+   "facts words-label-requirement FAIL orders ['b2'] declines 0 msgs 0 err  hung False",
+   "facts v38 category heldout 12 / 13",
+   "units 6 / 6",
+   "DONE"
+  ],
+  "not_addressed": "which real plan fields failed in the sealed run; whether the 14 episodes that ended with a plan stopped for another reason; the paid real-output check on the replica is the confirmation",
+  "root_cause_3": {
+   "source": "coordinator record section 73; ORO miner guide",
+   "invalid_assumption": "calls take one text parameter (search), one string id (detail), an id and a count (cart)",
+   "fix": [
+    "_schema_args: every required parameter in its declared type, nested objects, arrays of words or of one line, an integer id; optional omitted; a mode enum bound by the role of the call from the description sentence naming each value",
+    "a whole-basket lines cart role",
+    "one repair of a call refused for its arguments, read from the refusal; the episode goes on",
+    "plans name roles and values; mismatched or missing role shapes are bound against the declared schemas"
+   ],
+   "heldout_ho_v40b": {
+    "v39": "3/24",
+    "v40_before": "6/24",
+    "v40": "24/24"
+   },
+   "fuzz56": {
+    "v39": {
+     "accepted": 35,
+     "stops": 27
+    },
+    "v40": {
+     "accepted": 55,
+     "stops": 0,
+     "wrong": 1
+    }
+   }
+  },
+  "fuzz56_final": {
+   "v40": {
+    "accepted": 55,
+    "finished": 56,
+    "correct": 55,
+    "stops": 0,
+    "wrong": 1
+   },
+   "v39": {
+    "accepted": 35,
+    "finished": 29,
+    "correct": 28,
+    "stops": 27,
+    "wrong": 1
+   }
+  },
+  "tree": {
+   "tests": 29740,
+   "pass": 28202,
+   "fail": 1538,
+   "vs_v39": {
+    "newly_failing": 0,
+    "newly_passing": 0
+   },
+   "vs_v35": {
+    "pass_to_fail": 49,
+    "fail_to_pass": 1138
+   },
+   "caught_in_build": "16 nodes (approval in the code reading 14, stated-kind strict rule 1, unit fill after reads 1), all fixed"
+  },
+  "devmatrix": {
+   "runs": 96,
+   "correct": 94
+  },
+  "cooc3": "unchanged",
+  "similarity": {
+   "narrow": {
+    "changed_functions": 169,
+    "identical_functions": 0,
+    "shared_60char_strings": 0
+   },
+   "wide": {
+    "files_compared": 524,
     "files_with_a_match": 0
    }
   }

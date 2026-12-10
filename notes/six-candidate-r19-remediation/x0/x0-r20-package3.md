@@ -1,6 +1,12 @@
-# X0 R20 package 3 (v36, then v37, v38 and v39): the v35 review's confirmed root causes (Wesley build)
+# X0 R20 package 3 (v36, then v37 to v40): the v35 review's confirmed root causes (Wesley build)
 
-> **v39 pass (section 10), the current bytes.** Frozen bytes `3b44ec3a2598089a`, 840,613 B, identity `mixed_adaptive.orchestrator.v39`.
+> **v40 pass (section 11), the current bytes.** Frozen bytes `c2e0181ee9845ab4`, 861,377 B, identity `mixed_adaptive.orchestrator.v40`.
+> After the sealed practice-world run of v39 scored 0.0, it makes three changes:
+> - the guaranteed finish no longer depends on a valid plan;
+> - the planner protocol is robust to real model output;
+> - every call is built from the tool's declared schema.
+>
+> **v39 pass (section 10).** Frozen bytes `3b44ec3a2598089a`, 840,613 B, identity `mixed_adaptive.orchestrator.v39`.
 > It covers the veto audit and the v38 review's class (a)/(b) findings (D35), and adds D36.
 >
 > **v38 pass (section 9).** Frozen bytes `7d21b50b468e882d`, 831,182 B, identity `mixed_adaptive.orchestrator.v38`.
@@ -1390,3 +1396,190 @@ All four fail on v38 and on v39 alike. Under D36 ("Prices and totals are in USD.
 
 **devmatrix:** 94/96, as in v38.
 **cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v38.
+
+## 11. v40 pass: the guaranteed finish without a plan, and a planner protocol robust to real output
+
+- **Identity:** `mixed_adaptive.orchestrator.v40`.
+- **Frozen bytes:** `c2e0181ee9845ab4`, **861,377 B**. That is 38,623 B under the preflight.
+- **Built on:** v39 `3b44ec3a`.
+- **Input:** the coordinator's summary of v39's sealed practice-world run (section 69 of the R19 remediation record). It scored 0.0: 30 of 30 episodes did not finish.
+  - The real Haiku plans failed validation: 54 PlanValidationError, 5 PlanningFailure, 2 ValueError, 16 plan_unavailable.
+  - Every episode ended as `stop`, and nothing reached a purchase.
+- I did not open the sealed run's folders. No paid call was made. Everything below is reproduced on my own worlds and on the replica, not on the sealed run.
+
+### 11.1 Root cause 1: the guaranteed finish depended on a valid plan
+
+**Invalid assumption (D20/D28 implementation):** "without a plan, the code-only reading always has a kind to search for".
+
+- The code-only reading (`code_request`) took the kind only from fixed want-phrasings ("I need …", "I'm after …", "looking for …").
+- That reading allowed four words at most, ending at "with", "for", "in" and similar boundaries.
+- "I need a desk lamp under 5000 US cents." failed (the kind ran on into the amount), and so did "Please find a desk lamp …", "Get me …", "Desk lamp, black finish, …" and "A desk lamp please.".
+- With no kind there is no search, and the executor has no task, so the episode stopped at step 0 with no tool call.
+- This holds for every planner failure: an invalid plan, no JSON, a 429 or a 503 all end on this same code-only path.
+
+**Reproduction before the fix (`ho_v40.py`, written first):** 6 phrasings × 4 planner failures (prose, a JSON object of another schema, 429, 503) give 0/24 finished on v39. Every one is a stop with 0 calls.
+
+**Correction:**
+- With no stated want, the code-only reading takes the request's own noun phrase (`request_phrase`).
+- This is the run of words that ends the first clause, after its last determiner or pronoun, and before any limit, amount or qualifying phrase.
+  - "Could you order a black desk lamp for my study?" gives "black desk lamp".
+  - "A desk lamp please." gives "desk lamp".
+- The reading has no verb list.
+- The code-only kind veto (`kind_unstated`) for such a phrase:
+  - reads a search row as evidence only when some observed row states the phrase's words; otherwise only a read record is evidence;
+  - exempts a possible leading verb ("find wireless headphones").
+  - A kind the request states in a want phrasing keeps v37's strict rule. This kept the r16 w02 contradictory case safe.
+- **The code reading never carts or buys past a stated approval** ("Ask me for approval before you buy"). It performs no approval, so it stops there instead. The whole tree found this: 14 r10/r12/r13 nodes broke when the code reading first finished past such a request.
+- After the repair budget, or after 429 or transient errors, the episode continues on this reading: retrieve, read, rank and finish under the vetoes. This is the outage path.
+
+**After the fix:** `ho_v40` 24/24 finished (an order or a decline).
+
+**Replica, 30 tasks × 6 variants (180 episodes per failure), planner answering prose, another schema or 429 throughout (each failure gives the same counts):**
+
+| | Finished (placed or declined) | Correct | Did not finish | Request not met |
+|---|---:|---:|---:|---:|
+| v39 | 128 | 22 | 52 | 54 |
+| v40 | 152 | 22 | 28 | 66 |
+
+The newly finished episodes are code-only readings. They know only the kind and the money bound, so most of their orders miss a requirement. These are D28's code-only violations, reported separately as the outage has been.
+
+### 11.2 Root cause 2: the plan protocol was accepted only against scripted responders
+
+**Invalid assumption:** "a model returns exactly the protocol's shape".
+
+- The scripted responders return it; real models return other forms of it.
+- A form the validator could not read failed the whole plan, and a reply with no JSON was asked for again in the same shape.
+
+**Fuzz of output shapes (`fuzz_plan.py`).** It is derived from the plan schema, not from any task: three honest plans, each rendered in 15-16 shapes (47 in all).
+- Formatting: exact, fenced, prose around the JSON, extra keys.
+- Optional fields: missing (unit, hard, source_id, criteria, procedures), or null.
+- Spellings: operator variants (EQ, ==, equals, GE, >=, gte, at_least …), role case and hyphens.
+- Structure: a single object where a list is expected; numbers, booleans and quantities as strings.
+- Grounding: a paraphrased quote, a unit the quote does not state, an invented requirement.
+
+| Engine | Accepted on the first answer | Finished | Correct order | Stops | Wrong orders |
+|---|---:|---:|---:|---:|---:|
+| v39 | 26 / 47 | 20 | 19 | 27 | 1 |
+| **v40** | **46 / 47** | **47** | **46** | **0** | **1** |
+
+v40's one refusal is the "unquoted unit" shape: a unit its quote does not state is a misread literal, so the plan is refused. The code reading then finishes without the capacity condition; this is the D28 code-only violation.
+
+**What v39 rejected:**
+- a null optional;
+- every operator variant;
+- a single requirement object;
+- scalars as strings;
+- string quantities;
+- a paraphrased quote or an unquoted unit on the numeric requirement.
+
+**Accepted by v39 but unusable** (they stopped later): a role in another case, and a single intent object. In the one wrong order, missing source_id and unit silently dropped the capacity requirement.
+
+**Corrections:**
+1. **`_protocol_shapes`** folds real spellings onto the protocol before validation, and never changes what a plan claims:
+   - a single object becomes a list;
+   - null optional slots are dropped;
+   - operator, direction and role spellings and case are normalised;
+   - numbers, booleans and quantities written as strings are read as such;
+   - before any listing is read, a missing unit is the unit the requirement's own quote states beside its value; after that, the observed-shape fold binds it (package 1's ordering-bound rule);
+   - a missing source_id is `query` when the quote is the request's own text;
+   - a misquoted record whose value the request states is anchored on the request's own clause.
+2. **A non-claim record that cannot be read is dropped from that step instead of failing the plan.**
+   - This covers a role binding, a work item, a criterion or an evidence question; at most 12 per step, each logged as `plan_record_dropped`.
+   - A requirement or a duty is never dropped or rewritten. A stated condition whose value, unit or polarity does not ground still refuses the plan, and the code reading finishes. The first build of this pass did drop such records and rewrite their units. On the guard scan, that accepted a real recorded Haiku output that v39 had refused as unsafe ("power up to +/- 6.00"; t-fc0b16b797, 3 cases) and ordered the wrong glasses. It also let ho_v37's contradictory compile buy regular coffee. Both are reverted.
+3. **The repair prompt.** A reply with no JSON object is no longer asked to "return the previous output with only the cited field corrected". It is asked for exactly one JSON object in the protocol shape, with no prose or fence, omitting what the sources do not state.
+
+**Twins (package 3; 155/155 with section 11.3):**
+- `test_with_no_stated_want_the_code_reading_searches_with_the_requests_own_noun_phrase` (×6);
+- `test_real_model_spellings_are_folded_onto_the_protocol_without_changing_a_claim`;
+- `test_a_reply_without_a_json_object_is_never_asked_for_again_in_its_own_shape`;
+- `test_with_no_usable_plan_the_episode_still_finishes_on_the_code_reading` (prose, another schema, 429, 503 on a replica world);
+- `test_the_code_reading_never_carts_past_a_stated_approval`.
+
+**Not addressed (no sealed data was read):**
+- which real plan fields failed in the sealed run;
+- whether the 14 episodes that ended with a plan stopped for a reason other than the shapes above.
+
+The coordinator's paid real-output check on the replica is the way to confirm both.
+
+### 11.3 Root cause 3 (coordinator, record section 73): calls built from assumed argument shapes
+
+**The cause.** ORO's miner guide says three things:
+- each world's tools come in OpenAI function format;
+- race worlds have tools no public world has;
+- an invalid call uses a step and returns an error observation.
+
+X0 built its calls from shapes it assumed: one text parameter for a search, one string id for a detail read, an id and a count for a cart. A tool with another declared schema got no call at all. For example:
+- a search with a nested query object, a required mode enum or a list of terms;
+- a cart taking an items array;
+- a detail read keyed by an integer id.
+
+X0 also never repaired a call the store refused for its arguments. I did not try to learn the practice world's tools (D23).
+
+**Held-out interface variants (`ho_v40b.py`, written before measuring).**
+- My own store validates every call against its declared schema and answers an invalid call with an error observation.
+- Five interface variants, plus one store that requires a parameter its schema declares optional ("missing required parameter page").
+- Each variant runs in feasible and nothing-fits forms, with an honest plan and with no plan.
+- v39: 3/24 (every search variant made no call at all). v40 before this part: 6/24. **v40: 24/24.**
+
+**Corrections:**
+1. **`_schema_args`** builds a call's arguments from the tool's declared schema and the call's semantic slots: the text of a search, the id of a read, the id and count of a cart line.
+   - Every required parameter is bound in its declared type: nested objects recursively, arrays of strings as the words of the text, arrays of objects as one line, an integer id as an integer.
+   - Optional parameters are omitted.
+   - A required enum that selects a mode is bound by the role of the call, read from the sentence of the tool's description that names each value ("mode keyword searches names" against "mode sku looks up a stock code"), never by its name.
+   - Search, detail, fresh-read, re-read and pre-decline reads, and the plan's detail role, use it whenever the single-text-parameter form does not fit the declared schema.
+2. **A cart taking the whole basket as an array of lines** (holder words, an items array of objects with an id-like and an integer field) is a cart role of its own. Each call states every line the basket should hold.
+3. **One repair of a call refused for its arguments.** The refusal is read for the parameters it names: a declared parameter it calls missing is bound from the call's slots, a sent one it calls unknown is dropped, a mistyped one is retyped; otherwise the call is rebuilt from the schema. The repaired call is sent once, and the episode then goes on: a refusal never stops it.
+4. **The plan names tool roles and values.** A role path that does not fit the actual tool (`id_path: ["product_id"]`), a role for a tool the world lacks, or no roles at all, still leaves a plan the code binds against the declared schemas. The fuzz now has 56 shapes: v39 35 accepted with 27 stops; v40 55 accepted with 0 stops.
+
+**Twins (package 3, 155/155):**
+- `test_call_arguments_are_built_from_the_declared_schema` (×5: nested object, mode enum, terms array, items array, integer id);
+- `test_a_call_refused_for_its_arguments_is_repaired_once_against_the_schema` (×2).
+
+### 11.4 Measurements on the frozen v40 bytes
+
+**Guards (R):** every corpus at 0 wrong.
+- rec: 55 correct, 4 stops (v39: 5 stops).
+- hybrid: 170 correct, 10 stops (v39: 169 correct, 11 stops).
+- honest: 30/30.
+- scan: 132 correct, 290 safe stops.
+- mixed: 10/10.
+- adversarial: 129/129.
+
+**Replica (R, 510 episodes per responder):**
+- **compiling and base:** every outcome identical to v39 (381 and 360 correct).
+- **outage** (D28, reported separately): 59 → 59 correct, with no episode lost. More episodes now finish on the code reading: 85 changed episodes, 77 did not finish (v39: 145).
+- **spend (compiling):** mean $0.0112 and max $0.018 per episode; 2.06 messages per episode.
+
+**Planner failure on the replica** (30 tasks × 6 variants; prose, another schema or 429 throughout): 152 placed and 22 correct, against v39's 128 placed and 22 correct (section 11.1).
+
+**Fuzz of planner output shapes (56 shapes, role shapes included):**
+- v40: 55 accepted on the first answer, 56 finished, 55 correct orders, 1 wrong order. The wrong order is the refused "unquoted unit" plan, finished on the code reading.
+- v39: 35 accepted, 29 finished, 27 stops, 1 wrong order.
+
+**Held-outs, v40 final bytes:**
+- `ho_v40` (no usable plan; 6 phrasings × 4 failures): 24/24 finished. v39: 0/24, all stops at step 0.
+- `ho_v40b` (interface variants: nested query, mode enum, terms list, items-array cart, integer id, a store stricter than its schema; feasible and nothing-fits; honest plan and no plan): 24/24. v39: 3/24.
+- Every earlier set is as in v39:
+  - `ho_v39`: C6 4/6, C7 3/3, R1r 4/4, P1 8/8, D36 10/10, P2 1/1;
+  - `ho_v38` 13/13 flat and 12/13 in the race shape; `ho_main` 13/15; `ho_v37` 2/2;
+  - units 6/6; negation, "one", approval-open and budget gate all full.
+
+**The reviewer's probes:** the same as v39. 441 correct, 0 wrong orders, 29 wrong declines; 1 world lost against v37/v38 and 48 gained.
+
+**Package 3:** 155/155.
+
+**Release:** ok, with every gate true. The artifact is 860,581 B (`66781bf0`). It is identical on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+
+**Similarity:** narrow: 0 identical functions and 0 shared ≥60-character strings over 169 new or changed functions; wide: 0 matching files among 524 (forks and winners).
+
+**Whole tree** (every test file of the scratch tree in its own pytest process; frozen v40 bytes):
+- 29,740 tests: **28,202 pass, 1,538 fail**.
+- **Against v39:** 0 newly failing, 0 newly passing. The 20 new tests are package 3's v40 twins.
+- **Against v35:** 49 pass→fail and 1,138 fail→pass, the same as v39.
+- **What the tree caught during the build.** It found 16 nodes, all now passing:
+  - **r10/r12/r13 (14 nodes):** the code reading carted past a stated approval. The fix: the code reading never carts or buys past one.
+  - **r16 w02 contradictory (1 node):** the strict kind rule had been relaxed for kinds the request states. The fix: a stated kind keeps the strict rule.
+  - **package 1 ordering-bound unit (1 node):** a missing unit was filled after listings had been read. The fix: the unit is filled only before any listing is read.
+
+**devmatrix:** 94/96.
+**cooc3:** unchanged.

@@ -31,8 +31,8 @@ def _cart_tool(state, *params):
                                                                    "parameters": {"type": "object", "properties": props, "required": list(props)}}}
 
 
-def test_identity_is_v39():
-    assert "IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v39'" in SOURCE.read_text(encoding="utf-8")
+def test_identity_is_v40():
+    assert "IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v40'" in SOURCE.read_text(encoding="utf-8")
 
 
 def test_source_stays_under_the_preflight_limit():
@@ -602,4 +602,72 @@ def test_d36_a_declared_basis_that_disagrees_with_the_definition_converts_nothin
 def test_an_all_empty_detail_response_is_no_record_and_the_listing_is_never_bought_on_it():
     module, state = _state([])
     assert module._products({"error": "", "result": None}, full=True, source="2", context_id="b3") == []
+
+
+@pytest.mark.parametrize("query,phrase", [("Please find a desk lamp under 5000 US cents.", "desk lamp"), ("Get me a desk lamp, budget 5000 US cents.", "desk lamp"),
+                                          ("Desk lamp, black finish, max 5000 US cents.", "desk lamp"), ("Could you order a black desk lamp for my study?", "black desk lamp"),
+                                          ("I need a desk lamp under 5000 US cents.", "desk lamp"), ("A desk lamp please.", "desk lamp")])
+def test_with_no_stated_want_the_code_reading_searches_with_the_requests_own_noun_phrase(query, phrase):
+    _, state = _state([])
+    state.sources["query"]["value"] = query
+    state.code_request()
+    assert state.code_kind == phrase
+
+
+def test_real_model_spellings_are_folded_onto_the_protocol_without_changing_a_claim():
+    module, _ = _state([])
+    patch = module._protocol_shapes({"budget": "5000", "criteria": None, "requirements": {"id": "c", "field": "capacity", "op": "GE", "value": "1.8", "hard": "true", "quote": "holds at least 1.8 litres"},
+                                     "roles": {"tool": "put_quantity", "role": "Cart-Add"}, "expected_quantities": {"1": "1"}}, "A rice cooker that holds at least 1.8 litres.", fill_units=True)
+    row = patch["requirements"][0]
+    assert patch["budget"] == 5000 and "criteria" not in patch and patch["expected_quantities"] == {"1": 1} and patch["roles"][0]["role"] == "cart_add"
+    assert (row["op"], row["value"], row["hard"], row["unit"], row["source_id"]) == ("ge", 1.8, True, "litres", "query")
+
+
+def test_a_reply_without_a_json_object_is_never_asked_for_again_in_its_own_shape():
+    module, _ = _state([])
+    brief = module._repair_brief({"error": ValueError("planner reply carries no complete JSON object"), "parsed": None, "content": "I would search first."})
+    assert "no complete JSON object" in brief["instruction"] and "previous output with only the cited field" not in brief["instruction"]
+
+
+@pytest.mark.parametrize("answer", ["I would search for the product and buy it.", {"plan": {"steps": ["search"]}, "requirements": "all"}, "429", "503"])
+def test_with_no_usable_plan_the_episode_still_finishes_on_the_code_reading(answer):
+    import test_six_candidate_r20_x0_package1 as P1
+    world = P1.world_for("t-52bddabbe7")
+    def respond(payload, proxy):
+        return L.ProviderError(int(answer), "unavailable") if answer in ("429", "503") else answer
+    P1.run(world, respond)
+    assert world.orders or world.declines, P1.tools_of(world)
+
+
+def test_the_code_reading_never_carts_past_a_stated_approval():
+    _, state = _state([{"id": "a", "name": "Arc Desk Lamp", "price": 9}])
+    state.sources["query"]["value"] = "A desk lamp please. Ask me for approval before you buy anything."
+    state.request_compiled = False
+    assert state.commit_pass(10) is None
+
+
+S_, I_ = {"type": "string"}, {"type": "integer"}
+
+
+@pytest.mark.parametrize("schema,slots,args", [
+    ({"properties": {"query": {"type": "object", "properties": {"text": S_, "page": I_}, "required": ["text"]}}, "required": ["query"]}, {"text": "desk lamp"}, {"query": {"text": "desk lamp"}}),
+    ({"properties": {"mode": {"type": "string", "enum": ["sku", "keyword"]}, "term": S_}, "required": ["mode", "term"], "description": "mode keyword searches names; mode sku looks up a stock code."},
+     {"text": "desk lamp"}, {"mode": "keyword", "term": "desk lamp"}),
+    ({"properties": {"terms": {"type": "array", "items": S_}}, "required": ["terms"]}, {"text": "desk lamp"}, {"terms": ["desk", "lamp"]}),
+    ({"properties": {"items": {"type": "array", "items": {"type": "object", "properties": {"article": S_, "count": I_}, "required": ["article", "count"]}}}, "required": ["items"]},
+     {"id": "l1", "count": 2}, {"items": [{"article": "l1", "count": 2}]}),
+    ({"properties": {"article_number": I_, "verbose": {"type": "boolean"}}, "required": ["article_number"]}, {"id": "101"}, {"article_number": 101}),
+])
+def test_call_arguments_are_built_from_the_declared_schema(schema, slots, args):
+    module, _ = _state([])
+    assert module._schema_args(schema, slots, schema.get("description", "")) == args
+
+
+@pytest.mark.parametrize("error,args,repaired", [("missing required parameter page", {"q": "lamp"}, {"q": "lamp", "page": 1}),
+                                                 ("unknown parameter 'sort'", {"q": "lamp", "sort": "asc"}, {"q": "lamp"})])
+def test_a_call_refused_for_its_arguments_is_repaired_once_against_the_schema(error, args, repaired):
+    module, _ = _state([])
+    schema = {"properties": {"q": S_, "page": I_, "sort": S_}, "required": ["q"]}
+    assert module._argument_refusal({"error": error}) == error
+    assert module._repaired_args(schema, args, error, {"text": "lamp"}) == repaired
 

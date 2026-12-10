@@ -2113,3 +2113,30 @@ The user approved the request: "봉인평가를 한번 더 실행해도 된다".
   real-output check.
 - X0 keeps the one further sealed run granted by D37, under the same conditions.
 - The D30/D33 criterion still decides whether either line is proposed for submission.
+
+## 76. X0 v40 integrated: the finish without a valid plan, real output shapes, calls built from declared schemas (about 14:25 UTC, December 10)
+
+The record is [x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md), section 11. It covers the
+root causes of sections 69 and 73.
+1. **The finish does not need a plan.** The code reading takes the kind from the request's own noun phrase, with no
+   verb list. Every planner failure (bad JSON, schema, 429, 503) finishes on the code path, and that path never carts
+   or buys past a stated approval.
+2. **Real output shapes are accepted.** Model spellings and shapes are folded onto the protocol. Unreadable roles,
+   work items, criteria or evidence questions are dropped. A requirement or duty is never dropped or rewritten: an
+   ungrounded one refuses the plan, and the code reading finishes. A rewriting variant accepted a real recorded
+   unsafe output and was reverted.
+3. **Calls are built from each tool's declared schema.** Required parameters in their types, nested objects, arrays
+   and integer ids; a mode enum bound by role; a whole-basket items array. A refused call is repaired once from its
+   error, and the episode continues.
+
+| | v39 | v40 (integrated) |
+|---|---|---|
+| Source | `3b44ec3a…` | `c2e0181ee9845ab4…` (861,377 bytes) |
+| No usable plan (6 phrasings × 4 failure kinds): finished | 0/24 | 24/24 |
+| Output shape fuzz (56 shapes): accepted / stops | 35 / 27 | 55 / 0 |
+| Builder's interface variants | 3/24 | 24/24 |
+| Replica, guards, reviewer's probes, whole tree | | identical to v39; 0 wrong; 0 new failures |
+| Replica with the planner failing throughout: finished / correct | 128 / 22 | 152 / 22 (the extra finishes are D28 code-only orders) |
+
+Integration: `prepare_miners.py` pins v40, the miners artifact is rebuilt, `identities.json` advances X0 from v39 to
+v40, and package 3 passes (155).
