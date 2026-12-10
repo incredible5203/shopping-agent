@@ -11,7 +11,7 @@ together with the fork track's binding originality checks. No upload was made.
 | Proposed | Wallet `emerald`, a hotkey that carries no other line: **`hot2`** (or `hot3`). Agent name: the author's choice. |
 | Not proposed | `emerald/hot1` carries fork_1 (`cruz`); a second line there would compete with it in that hotkey's selection. The `ridge` hotkeys carry the team's S0, M0 and X0 lines. |
 | Recommendation | **Recommended with cautions** (below) |
-| Final choice | Open (the user decides) |
+| Final choice | `emerald`/`hot2` (UID 188), agent `train`: the recommendation was followed. Accepted 2026-12-10 11:58 UTC ([ledger](../fork2-v0-emerald-hot2-2026-12-10/README.md)). |
 
 ## 1. Coldkey inventory (emerald), from the team's ledgers
 

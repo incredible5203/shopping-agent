@@ -1,0 +1,76 @@
+{
+ "track": "public-winner fork (AGENTS.md); fork_2, source sasu_v8 06b18422-cab0-7988-8000-c61201e76116",
+ "receipt": {
+  "status": "ACCEPTED",
+  "version_uuid": "06b1a93e-1129-7e5d-8000-8f587de472cd",
+  "message": "Agent submitted successfully",
+  "next_allowed_at": "2026-12-11T05:58:27Z",
+  "wallet": "emerald",
+  "hotkey": "hot2",
+  "hotkey_address": "5G1ZDXquWM4VQrR6MWeP7a23YP5QZJyxoj7mzBJ2oZo7UfUB",
+  "uid": 188,
+  "uid_source": "the user's report of the registration",
+  "agent_name": "train",
+  "agent_file": "a staging copy taken with git show 233149d56:forks/fork_2/agent_v0.py",
+  "reported_bytes": 747005,
+  "inference": "connected=openrouter, default=openrouter",
+  "submitted_by": "the user, as root"
+ },
+ "artifact": {
+  "version": "fork_2 v0",
+  "build": "P-O2",
+  "file": "forks/fork_2/agent_v0.py",
+  "frozen_commit": "233149d56",
+  "sha256": "7c605e8d4027bafa6c90eef80ef7cd4469eb07f479439704c55aac6a6febfdb6",
+  "bytes": 747005,
+  "local_check": "the staging steps asserted this SHA-256 and byte count before the upload; the receipt's byte count matches; the server's own hash was not retrieved"
+ },
+ "server_status_2026-12-10T11:59Z": {
+  "submitted_at": "2026-12-10T11:58:25.259844Z",
+  "version_number": 1,
+  "suite_id": 160,
+  "state": "RUNNING",
+  "required_successes": 2,
+  "success_count": 0,
+  "release_state": "HIDDEN",
+  "code_available_at": "2026-12-15T11:58:25.259844Z",
+  "race": "race 50, QUALIFYING_OPEN, qualifying closes 2026-12-10T19:00:00Z, threshold 0.55"
+ },
+ "hotkey_choice": {
+  "proposed": "emerald/hot2 (or hot3)",
+  "final": "emerald/hot2",
+  "recommendation": "recommended with cautions",
+  "followed": true,
+  "check": "notes/submissions/fork2-v0-hotkey-check-2026-12-10/README.md",
+  "inventory_completed_by_upload": "hot2 carried no version before this upload; the CLI found OpenRouter connected and default"
+ },
+ "staging_checks_2026-12-10T11:55Z": {
+  "source_public": "sasu_v8 RELEASED, code_available_at 2026-12-10T01:31:23Z",
+  "artifact_hash_and_size": "match",
+  "agent_name_in_artifact": "the name 'train' occurs nowhere in the artifact as a word"
+ },
+ "originality_at_submission": {
+  "vs_source_structural_jaccard": 0.890,
+  "vs_source_prompt_jaccard": 0.946,
+  "vs_source_identical_functions": 1004,
+  "vs_source_shared_prompt_paragraphs": 177,
+  "team_max_structural_jaccard": 0.012,
+  "team_identical_functions": 0,
+  "team_shared_prompt_paragraphs": 0,
+  "values": "notes/submissions/fork2-v0-hotkey-check-2026-12-10/measurements.json"
+ },
+ "cost_projection": {
+  "rules": "AGENTS.md run-cost rules 1-4",
+  "episode_ceiling_usd": 0.0377,
+  "qualifying_usd": 0.63,
+  "qualifying_limit_usd": 1.60,
+  "race_usd_about": 2.29,
+  "race_limit_usd": 4.00,
+  "basis": "run22 (these exact bytes) $0.0142 per episode on the qualifying replica, plus the validator's $0.0067 per task; race at race 48's item mix taking $0.021 for every multi-item episode"
+ },
+ "evidence": {
+  "run22_qualifying_replica": "28/30 plus 1 unjudged, $0.0142 per episode (max $0.0307)",
+  "run20_four_goal_baskets": "15/24 goals, 2 of 6 complete (P-N source; R-O1 and R-O2 do not touch basket paths)"
+ },
+ "qualifying": null
+}
