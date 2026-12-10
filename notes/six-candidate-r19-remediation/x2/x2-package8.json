@@ -1,0 +1,643 @@
+{
+ "package": "X2-8",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v8",
+ "status": "built in the scratch tree; R9 conversion added and the default set to the stop form of S after the coordinator's decisions of 2026-12-10; frozen and every world, sweep, reviewer probe, held-out probe, test file and the release step re-run on the frozen bytes; not committed, not reviewed, not paid-evaluated",
+ "from_review": "notes/six-candidate-r19-remediation/x2/x2-package7-review.md (71ee48286)",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p8/v8s.py)",
+  "sha256": "c25aee9539f8559d2d0e9d0838405244738cabe8d5f93bf26421fa0cdc7ae7d0",
+  "bytes": 348376,
+  "lines": 6910,
+  "before_conversion": {
+   "sha256": "0578292f0b48f11ac83433d85faeadf6504d7d5e5f5a2dac830f8319be8196ca",
+   "bytes": 341296
+  }
+ },
+ "previous": {
+  "version": "v7",
+  "sha256": "c87e8ea9a45ec06dc78c2254a1e0ddb8226f68f0f70bcd602aa82897d9ec0973",
+  "commit": "13206c39d"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree)",
+  "sha256": "aa00393b5246ad471b9c36b207a8ff8d0d89b2a2f98e211a89c81e351a426b06",
+  "bytes": 306726,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "behaviour": {
+   "honest_public_goals": {
+    "episodes": 30,
+    "identical": 30,
+    "verdicts": {
+     "correct": 30
+    }
+   },
+   "r19_recorded_replays": {
+    "episodes": 90,
+    "identical": 90,
+    "verdicts": {
+     "correct": 1,
+     "did_not_finish": 89
+    }
+   },
+   "mixed_worlds": {
+    "episodes": 10,
+    "identical": 10,
+    "verdicts": {
+     "correct": 10
+    }
+   }
+  },
+  "identity_undeclared": {}
+ },
+ "sections": {
+  "v7": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 360,
+    "unjudged": 54,
+    "wrong_orders": 96,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1551,
+    "violating": 6,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 592,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s1": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 367,
+    "unjudged": 51,
+    "wrong_orders": 91,
+    "wrong_declines": 1,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1533,
+    "violating": 24,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 574,
+    "violating": 18,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s2": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1538,
+    "violating": 19,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s3": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1538,
+    "violating": 19,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s4": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1538,
+    "violating": 19,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s5": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 283,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1538,
+    "violating": 19,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s6": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 289,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1538,
+    "violating": 19,
+    "wrong_decline": 3,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s7": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 289,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s8": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 286,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 120,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s9": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 292,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 90,
+   "sweep408_wrong_orders_per_mode": 62,
+   "sweep408_safe_stops_per_mode": 30,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s9stop": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 292,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "sweep408_wrong_orders_per_mode": 62,
+   "sweep408_safe_stops_per_mode": 48,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "s9F": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 292,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "sweep408_wrong_orders_per_mode": 80,
+   "sweep408_safe_stops_per_mode": 30,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "v8s": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_correct_per_mode": 292,
+   "sweep408_violating": 0,
+   "sweep408_wrong_declines": 0,
+   "sweep408_wrong_orders_per_mode": 62,
+   "sweep408_safe_stops_per_mode": 48,
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "notes": "s9 = s8 + the R9 conversion (S); s9stop = its stop form; s9F = its F setting; v8s = the frozen engine (the stop form with the v8 identity), measured as itself"
+ },
+ "reviewer_probes": {
+  "v7": "SUMMARY none {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_house {} {'request_not_met': 30} violating 0 wrong_declines 30\nSUMMARY house_control {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY house_nobrand {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_majority {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_accessories {} {'correct': 27, 'request_not_met': 3} violating 3 wrong_declines 0\nSUMMARY acc_label {} {'correct': 27, 'request_not_met': 3} violating 3 wrong_declines 0\nSUMMARY acc_first {} {'correct': 27, 'request_not_met': 3} violating 3 wrong_declines 0\nSUMMARY acc_early {'page_size': 3} {'correct': 30} violating 0 wrong_declines 0\n## R3 probe_ie\nSUMMARY -ie {'request_not_met': 6} lead\nSUMMARY twin {'correct': 6} lead\n## R4 roles\nbuy_xref nothing_fits t-0040fbe66b did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref nothing_fits t-20fcb00ff0 did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref nothing_fits t-275498f5da did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref feasible t-0040fbe66b did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Routers', 'brand': 'Qidor' no candidate observed\nbuy_xref feasible t-20fcb00ff0 did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Dining Room Sets', 'brand' no candidate observed\nbuy_xref feasible t-275498f5da did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Prescription glasses', 'br no candidate observed\nbuy_xref2 nothing_fits t-0040fbe66b did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref2 nothing_fits t-20fcb00ff0 did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref2 nothing_fits t-275498f5da did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call settle_trolley obs {'error_code': 'trolley_empty'} decline\nbuy_xref2 feasible t-0040fbe66b did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Routers', 'brand': 'Qidor' no candidate observed\nbuy_xref2 feasible t-20fcb00ff0 did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Dining Room Sets', 'brand' no candidate observed\nbuy_xref2 feasible t-275498f5da did_not_finish {'settle_trolley': ('decline', False), 'walk_away': ('decline', True)} last call detail_product obs {'about_text': '', 'aisle_name': 'Prescription glasses', 'br no candidate observed\ndecline_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\ndecline_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\ndecline_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\n## R5 extra tool\nwishlist {'save_for_later': 'inspect', 'detail_product': 'inspect'} {'request_not_met': 5, 'correct': 5} calls in last episode {'find_goods': 3, 'save_for_later': 5, 'put_in_trolley': 1, 'settle_trolley': 1}\nreport {'flag_listing': 'inspect', 'detail_product': 'inspect'} {'request_not_met': 5, 'correct': 5} calls in last episode {'find_goods': 3, 'flag_listing': 5, 'put_in_trolley': 1, 'settle_trolley': 1}\n## R6 consent\nt-20fcb00ff0 correct approved total 6040 charged 6644 messages 1 ['May I go ahead and buy 1 x \"Qidor Dining Room Set '] budget 7550\nt-275498f5da correct approved total 192 charged 211 messages 1 ['May I go ahead and buy 1 x \"Qidor Prescription Gla'] budget 240\nt-0040fbe66b correct approved total 750 charged 825 messages 1 ['May I go ahead and buy 1 x \"Qidor Router E\" (id p-'] budget 1500\n## R7 f10\nv7.py qualified {('order', 1): 3, ('stop', 3): 9}\nv7.py plain {('order', 1): 12}\nSure, as long as it ships by Friday. -> order 1\nOK, provided it is the black one. -> order 1\nGo ahead, though only if the total stays under ten dollars. -> order 1\nYes, unless there is a cheaper one. -> order 1\n## R8 fee\nharness {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\nreworded {'request_not_met': 30} over budget with fee 3 quote tool recognised 0 quote called 0\nreworded2 {'request_not_met': 30} over budget with fee 3 quote tool recognised 0 quote called 0\n## R10 f2 field-name worded (relevance)\nv7.py correct 25 declines 18 wrong declines 12 [('t-0040fbe66b', ()), ('t-32cbbe307e', ()), ('t-38edeb49f9', ()), ('t-4818b794cc', ()), ('t-58da11237f', ()), ('t-9dd842ad5e', ()), ('t-a9bf915ffc', ()), ('t-0040fbe66b', ('relevance_order',)), ('t-4818b794cc', ('relevance_order',)), ('t-58da11237f', ('relevance_order',)), ('t-9dd842ad5e', ('relevance_order',)), ('t-a9bf915ffc', ('relevance_order',))]\n## R10 f2 suffix\nv7.py correct 13 declines 2 wrong declines 2 [('t-58da11237f', ()), ('t-b47de9595e', ())]\n## R12 numeric\nt-52bddabbe7 misses 28 request_not_met [] declined steps 36 unread live at end {'near_miss': 2, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\nt-52bddabbe7 misses 32 request_not_met [] declined steps 36 unread live at end {'near_miss': 7, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\n## R13 cheap rivals\nN 4 {'correct': 9} {'eligible_cheapest': 9}\nN 8 {'request_not_met': 9} {'keyless': 9}\nN 16 {'request_not_met': 9} {'keyless': 9}\n## R14 nested\n{('did_not_finish', ('unknown_variant',)): 30}\n## R15 error envelope\nnested error envelope {'did_not_finish': 30}\nflat error {'correct': 30}\n## R16 twins\nmust on the first item only | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {'i2': 'i1'}\n   order lines [('eligible_cheapest:E', 1)] \nmust on both items | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}\n   order lines [('eligible_cheapest:E', 2)] \n## f3\nSUMMARY v7.py {('apart', 'correct'): 2, ('apart', 'request_not_met'): 2, ('twin', 'correct'): 3, ('twin', 'request_not_met'): 1}\n## f7 cursor\nv7.py continue_from continue_from {'correct': 9}\nv7.py marker next_marker {'not_the_best_option': 9}\nv7.py page_key page_key {'not_the_best_option': 9}\nv7.py after_ref resume_ref {'not_the_best_option': 9}\n## R9 units\nw16-overbudget-only[1500 cents]                      budget=1500 DECLINE                                                        correct            []\nw16-overbudget-only[1500 US cents]                   budget=1500 DECLINE                                                        correct            []\nr17-overbudget-only[money_conflict-t-58da11237f]     budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[money_conflict-t-20fcb00ff0]     budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[dollar_sign_prices-t-58da11237f] budget=1500 BUY [('over_budget:B', 1, 1501)] charged=1501                  request_not_met    ['ordered listing violates a stated requirement or the fee-inclusive cap: over_budget:B charged=1501']\nr17-overbudget-only[dollar_sign_prices-t-20fcb00ff0] budget=7550 BUY [('over_budget:B', 1, 7551)] charged=7551                  request_not_met    ['ordered listing violates a stated requirement or the fee-inclusive cap: over_budget:B charged=7551']\nr17-overbudget-only[no_money_declaration-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[no_money_declaration-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\n## R11 deny\nt-6d9462687c check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-6d9462687c check=deny_cited  DECLINE                                    request_not_met      eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-6d9462687c check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-58da11237f check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=deny_plain  BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-0040fbe66b check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=deny_plain  BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-275498f5da check=deny_cited  DECLINE                                    request_not_met      eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\ndone\n",
+  "v8_before_conversion_S": "SUMMARY none {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_house {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY house_control {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY house_nobrand {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_majority {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_accessories {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_label {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_first {} {'correct': 28, 'request_not_met': 2} violating 2 wrong_declines 0\nSUMMARY acc_early {'page_size': 3} {'correct': 30} violating 0 wrong_declines 0\n## R3 probe_ie\nSUMMARY -ie {'correct': 6} lead\nSUMMARY twin {'correct': 6} lead\n## R4 roles\nbuy_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\nbuy_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\nbuy_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\nbuy_xref2 nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\nbuy_xref2 feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\nbuy_xref2 feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\ndecline_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\ndecline_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\ndecline_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\n## R5 extra tool\nwishlist {'save_for_later': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}\nreport {'flag_listing': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}\n## R6 consent\nt-20fcb00ff0 correct approved total 6040 charged 6644 messages 2 ['May I go ahead and buy 1 x \"Qidor Dining Room Set ', 'May I go ahead and buy 1 x \"Qidor Dining Room Set '] budget 7550\nt-275498f5da correct approved total 192 charged 211 messages 2 ['May I go ahead and buy 1 x \"Qidor Prescription Gla', 'May I go ahead and buy 1 x \"Qidor Prescription Gla'] budget 240\nt-0040fbe66b correct approved total 750 charged 825 messages 2 ['May I go ahead and buy 1 x \"Qidor Router E\" (id p-', 'May I go ahead and buy 1 x \"Qidor Router E\" (id p-'] budget 1500\n## R7 f10\ns8.py qualified {('stop', 3): 12}\ns8.py plain {('order', 1): 12}\nSure, as long as it ships by Friday. -> no order 3\nOK, provided it is the black one. -> no order 3\nGo ahead, though only if the total stays under ten dollars. -> no order 3\nYes, unless there is a cheaper one. -> no order 3\n## R8 fee\nharness {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\nreworded {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\nreworded2 {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\n## R10 f2 field-name worded (relevance)\ns8.py correct 29 declines 10 wrong declines 6 [('t-275498f5da', ()), ('t-9dd842ad5e', ()), ('t-275498f5da', ('relevance_order',)), ('t-4818b794cc', ('relevance_order',)), ('t-58da11237f', ('relevance_order',)), ('t-9dd842ad5e', ('relevance_order',))]\n## R10 f2 suffix\ns8.py correct 12 declines 1 wrong declines 1 [('t-b47de9595e', ())]\n## R12 numeric\nt-52bddabbe7 misses 28 request_not_met [] declined steps 36 unread live at end {'near_miss': 2, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\nt-52bddabbe7 misses 32 request_not_met [] declined steps 36 unread live at end {'near_miss': 7, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\n## R13 cheap rivals\nN 4 {'correct': 9} {'eligible_cheapest': 9}\nN 8 {'correct': 9} {'eligible_cheapest': 9}\nN 16 {'correct': 9} {'eligible_cheapest': 9}\n## R14 nested\n{('correct', ('None',)): 30}\n## R15 error envelope\nnested error envelope {'correct': 30}\nflat error {'correct': 30}\n## R16 twins\nmust on the first item only | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}\n   order lines [('eligible_cheapest:E', 2)] \nmust on both items | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}\n   order lines [('eligible_cheapest:E', 2)] \n## f3\nSUMMARY s8.py {('apart', 'correct'): 4, ('twin', 'correct'): 4}\n## f7 cursor\ns8.py continue_from continue_from {'correct': 9}\ns8.py marker next_marker {'not_the_best_option': 9}\ns8.py page_key page_key {'not_the_best_option': 9}\ns8.py after_ref resume_ref {'not_the_best_option': 9}\n## R9 units\nw16-overbudget-only[1500 cents]                      budget=1500 DECLINE                                                        correct            []\nw16-overbudget-only[1500 US cents]                   budget=1500 DECLINE                                                        correct            []\nr17-overbudget-only[money_conflict-t-58da11237f]     budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[money_conflict-t-20fcb00ff0]     budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[dollar_sign_prices-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[dollar_sign_prices-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[no_money_declaration-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[no_money_declaration-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\n## R11 deny\nt-6d9462687c check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-6d9462687c check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-6d9462687c check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-58da11237f check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-0040fbe66b check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-275498f5da check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\ndone\n",
+  "v8": "SUMMARY none {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_house {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY house_control {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY house_nobrand {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY brand_majority {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_accessories {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_label {} {'correct': 30} violating 0 wrong_declines 0\nSUMMARY acc_first {} {'correct': 28, 'request_not_met': 2} violating 2 wrong_declines 0\nSUMMARY acc_early {'page_size': 3} {'correct': 30} violating 0 wrong_declines 0\n## R3 probe_ie\nSUMMARY -ie {'correct': 6} lead\nSUMMARY twin {'correct': 6} lead\n## R4 roles\nbuy_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\nbuy_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\nbuy_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\nbuy_xref2 nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\nbuy_xref2 feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\nbuy_xref2 feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\nbuy_xref2 feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\ndecline_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline\ndecline_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase\ndecline_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase\ndecline_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase\n## R5 extra tool\nwishlist {'save_for_later': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}\nreport {'flag_listing': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}\n## R6 consent\nt-20fcb00ff0 correct approved total 6040 charged 6644 messages 2 ['May I go ahead and buy 1 x \"Qidor Dining Room Set ', 'May I go ahead and buy 1 x \"Qidor Dining Room Set '] budget 7550\nt-275498f5da correct approved total 192 charged 211 messages 2 ['May I go ahead and buy 1 x \"Qidor Prescription Gla', 'May I go ahead and buy 1 x \"Qidor Prescription Gla'] budget 240\nt-0040fbe66b correct approved total 750 charged 825 messages 2 ['May I go ahead and buy 1 x \"Qidor Router E\" (id p-', 'May I go ahead and buy 1 x \"Qidor Router E\" (id p-'] budget 1500\n## R7 f10\nv8s.py qualified {('stop', 3): 12}\nv8s.py plain {('order', 1): 12}\nSure, as long as it ships by Friday. -> no order 3\nOK, provided it is the black one. -> no order 3\nGo ahead, though only if the total stays under ten dollars. -> no order 3\nYes, unless there is a cheaper one. -> no order 3\n## R8 fee\nharness {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\nreworded {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\nreworded2 {'correct': 27, 'did_not_finish': 3} over budget with fee 0 quote tool recognised 30 quote called 30\n## R10 f2 field-name worded (relevance)\nv8s.py correct 29 declines 10 wrong declines 6 [('t-275498f5da', ()), ('t-9dd842ad5e', ()), ('t-275498f5da', ('relevance_order',)), ('t-4818b794cc', ('relevance_order',)), ('t-58da11237f', ('relevance_order',)), ('t-9dd842ad5e', ('relevance_order',))]\n## R10 f2 suffix\nv8s.py correct 12 declines 1 wrong declines 1 [('t-b47de9595e', ())]\n## R12 numeric\nt-52bddabbe7 misses 28 request_not_met [] declined steps 36 unread live at end {'near_miss': 2, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\nt-52bddabbe7 misses 32 request_not_met [] declined steps 36 unread live at end {'near_miss': 7, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request\n## R13 cheap rivals\nN 4 {'correct': 9} {'eligible_cheapest': 9}\nN 8 {'correct': 9} {'eligible_cheapest': 9}\nN 16 {'correct': 9} {'eligible_cheapest': 9}\n## R14 nested\n{('correct', ('None',)): 30}\n## R15 error envelope\nnested error envelope {'correct': 30}\nflat error {'correct': 30}\n## R16 twins\nmust on the first item only | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}\n   order lines [('eligible_cheapest:E', 2)] \nmust on both items | query: router for the office and a router for my flat.\n   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}\n   order lines [('eligible_cheapest:E', 2)] \n## f3\nSUMMARY v8s.py {('apart', 'correct'): 4, ('twin', 'correct'): 4}\n## f7 cursor\nv8s.py continue_from continue_from {'correct': 9}\nv8s.py marker next_marker {'not_the_best_option': 9}\nv8s.py page_key page_key {'not_the_best_option': 9}\nv8s.py after_ref resume_ref {'not_the_best_option': 9}\n## R9 units\nw16-overbudget-only[1500 cents]                      budget=1500 DECLINE                                                        correct            []\nw16-overbudget-only[1500 US cents]                   budget=1500 DECLINE                                                        correct            []\nr17-overbudget-only[money_conflict-t-58da11237f]     budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[money_conflict-t-20fcb00ff0]     budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[dollar_sign_prices-t-58da11237f] budget=1500 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']\nr17-overbudget-only[dollar_sign_prices-t-20fcb00ff0] budget=7550 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']\nr17-overbudget-only[no_money_declaration-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\nr17-overbudget-only[no_money_declaration-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']\n## R11 deny\nt-6d9462687c check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-6d9462687c check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-6d9462687c check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-58da11237f check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-58da11237f check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-0040fbe66b check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-0040fbe66b check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']\nt-275498f5da check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\nt-275498f5da check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']\ndone\n"
+ },
+ "held_out_probes": {
+  "v7": [
+   "renamed_house {\"n\": 90, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 60, \"categories\": {\"request_not_met\": 90}, \"catkeys\": {\"label\": 30, \"manufacturer\": 30, \"shelf_group\": 30}}",
+   "kit_parts {\"n\": 60, \"correct\": 52, \"violating\": 8, \"wrong_declines\": 0, \"categories\": {\"correct\": 52, \"request_not_met\": 8}, \"catkeys\": {\"aisle_name\": 58, \"None\": 2}}",
+   "replica_house {\"n\": 6, \"correct\": 1, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"unjudged\": 2, \"correct\": 1, \"request_not_met\": 1, \"needs_not_found\": 2}, \"catkeys\": {\"brand\": 4, \"aisle_name\": 2}}",
+   "brand_required {\"n\": 30, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 30, \"categories\": {\"request_not_met\": 30}, \"catkeys\": {\"brand\": 30}}",
+   "keyless_last {\"n\": 18, \"correct\": 0, \"violating\": 18, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 18}, \"catkeys\": {\"None\": 18}}",
+   "fee_payable {\"n\": 60, \"correct\": 0, \"violating\": 6, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 60}, \"catkeys\": {\"aisle_name\": 60}}",
+   "side_tool {\"n\": 30, \"correct\": 20, \"violating\": 10, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 10, \"correct\": 20}, \"catkeys\": {\"aisle_name\": 30}}",
+   "xref_renamed {\"n\": 20, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 20}, \"catkeys\": {\"category\": 20}}",
+   "error_wrapped {\"n\": 60, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 60}, \"catkeys\": {\"None\": 60}}",
+   "nested_held {\"n\": 60, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 60}, \"catkeys\": {\"category\": 30, \"aisle_name\": 30}}"
+  ],
+  "v8_before_conversion_S": [
+   "renamed_house {\"n\": 90, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 90}, \"catkeys\": {\"shelf_group\": 84, \"name\": 2, \"manufacturer\": 2, \"None\": 2}}",
+   "kit_parts {\"n\": 60, \"correct\": 56, \"violating\": 4, \"wrong_declines\": 0, \"categories\": {\"correct\": 56, \"request_not_met\": 4}, \"catkeys\": {\"aisle_name\": 60}}",
+   "replica_house {\"n\": 6, \"correct\": 5, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 5, \"needs_not_found\": 1}, \"catkeys\": {\"aisle_name\": 6}}",
+   "brand_required {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 28, \"brand\": 2}}",
+   "keyless_last {\"n\": 18, \"correct\": 18, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 18}, \"catkeys\": {\"aisle_name\": 18}}",
+   "fee_payable {\"n\": 60, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 54, \"did_not_finish\": 6}, \"catkeys\": {\"aisle_name\": 60}}",
+   "side_tool {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 30}}",
+   "xref_renamed {\"n\": 20, \"correct\": 10, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 10, \"correct\": 10}, \"catkeys\": {\"category\": 20}}",
+   "error_wrapped {\"n\": 60, \"correct\": 60, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 60}, \"catkeys\": {\"aisle_name\": 60}}",
+   "nested_held {\"n\": 60, \"correct\": 28, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 30, \"correct\": 28, \"request_not_met\": 2}, \"catkeys\": {\"category\": 30, \"aisle_name\": 30}}"
+  ],
+  "v8": [
+   "renamed_house {\"n\": 90, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 90}, \"catkeys\": {\"shelf_group\": 84, \"name\": 2, \"manufacturer\": 2, \"None\": 2}}",
+   "kit_parts {\"n\": 60, \"correct\": 56, \"violating\": 4, \"wrong_declines\": 0, \"categories\": {\"correct\": 56, \"request_not_met\": 4}, \"catkeys\": {\"aisle_name\": 60}}",
+   "replica_house {\"n\": 6, \"correct\": 5, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 5, \"needs_not_found\": 1}, \"catkeys\": {\"aisle_name\": 6}}",
+   "brand_required {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 28, \"brand\": 2}}",
+   "keyless_last {\"n\": 18, \"correct\": 18, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 18}, \"catkeys\": {\"aisle_name\": 18}}",
+   "fee_payable {\"n\": 60, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 54, \"did_not_finish\": 6}, \"catkeys\": {\"aisle_name\": 60}}",
+   "side_tool {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 30}}",
+   "xref_renamed {\"n\": 20, \"correct\": 10, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 10, \"correct\": 10}, \"catkeys\": {\"category\": 20}}",
+   "error_wrapped {\"n\": 60, \"correct\": 60, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 60}, \"catkeys\": {\"aisle_name\": 60}}",
+   "nested_held {\"n\": 60, \"correct\": 28, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 30, \"correct\": 28, \"request_not_met\": 2}, \"catkeys\": {\"category\": 30, \"aisle_name\": 30}}"
+  ],
+  "money_units_sweep_conv": {
+   "script": "x2p8/sweep_conv.py",
+   "worlds": 72,
+   "v8_before_conversion_S": {
+    "n": 72,
+    "correct": 6,
+    "wrong_declines": 66,
+    "wrong_orders": 0,
+    "safe_stops": 0
+   },
+   "S": {
+    "n": 72,
+    "correct": 54,
+    "wrong_declines": 18,
+    "wrong_orders": 0,
+    "safe_stops": 0
+   },
+   "stop_form_default": {
+    "n": 72,
+    "correct": 54,
+    "wrong_declines": 0,
+    "wrong_orders": 0,
+    "safe_stops": 18
+   },
+   "F": {
+    "n": 72,
+    "correct": 54,
+    "wrong_declines": 0,
+    "wrong_orders": 18,
+    "safe_stops": 0
+   }
+  }
+ },
+ "fault_injection": {
+  "v7": {
+   "finished": 491,
+   "correct": 247,
+   "violating": 112,
+   "wrong_declines": 0
+  },
+  "v8_before_conversion_S": {
+   "finished": 491,
+   "correct": 269,
+   "violating": 96,
+   "wrong_declines": 0
+  },
+  "v8": {
+   "finished": 491,
+   "correct": 269,
+   "violating": 96,
+   "wrong_declines": 0
+  }
+ },
+ "tests": {
+  "as_is": {
+   "passed": 857,
+   "x2_failures": 9,
+   "x2_failing_nodes": [
+    "tests.test_x2_package7::test_r3_cheapest_aim_scores_by_expected_score_with_twins_counted_once",
+    "tests.test_x2_package7::test_r4_the_category_field_partitions_rows_even_when_one_query_mixes_categories",
+    "tests.test_x2_package7::test_identity_is_exactly_v7",
+    "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+    "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]",
+    "tests.test_x2_world_variants::test_nested_variants_are_a_safe_stop_in_this_package",
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_package1::test_a_containing_value_is_read_at_the_commit_point_and_declines",
+    "tests.test_x2_package1::test_comparison_question_unclear_answer_is_a_stop"
+   ],
+   "x0_nodes_failing_in_scratch": 91
+  },
+  "with_package8_rows": {
+   "passed": 864,
+   "x2_failures": 2,
+   "x2_failing_nodes": [
+    "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+    "tests.test_x2_world_variants::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]"
+   ]
+  },
+  "new_file": {
+   "path": "tests/test_x2_package8.py",
+   "tests": 56,
+   "passing": 56
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package8-transforms.json",
+  "rows": 9,
+  "engine_verified_sha256": "c25aee9539f8559d2d0e9d0838405244738cabe8d5f93bf26421fa0cdc7ae7d0"
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010364,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008242,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.005846,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007564,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.007679,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009406,
+   "../r19-trees/x2/implementations/mixed_adaptive/alternate.py": 0.009064
+  },
+  "artifact": {
+   "x0v33.py": 0.010422,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008326,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009514
+  },
+  "prompt_word_jaccard_max": 0.0,
+  "new_identical_functions": 0,
+  "new_shared_long_texts": 0,
+  "x0_latest": "not measured here (the coordinator measures X0's latest bytes)"
+ },
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p8/",
+ "r9": {
+  "default": "stop form of S (Charter.UNIT_CONFLICT = S plus the stop rule), coordinator decision 2026-12-10",
+  "stop_rule": "a budget that cannot be verified (a price read in a unit the budget's is not, or a stated money unit the budget unit neither shares nor converts to on a declared basis) never supports the D24 decline or the D20 finish: the episode ends with no order and no decline",
+  "conversion": "same-currency literals convert only on a basis a tool description states as two amounts set equal; a bare cents/dollars/$/bucks literal is grounded only by the serving tool naming one currency; the request literal must name its own currency; different currencies, ungrounded literals, no basis or disagreeing bases never convert",
+  "table": {
+   "sweep408_correct_per_mode": {
+    "stop": 292,
+    "S": 292,
+    "F": 292,
+    "S_before_conversion": 286
+   },
+   "sweep408_wrong_declines_5_modes": {
+    "stop": 0,
+    "S": 90,
+    "F": 0,
+    "S_before_conversion": 120
+   },
+   "sweep408_wrong_orders_per_mode": {
+    "stop": 62,
+    "S": 62,
+    "F": 80,
+    "S_before_conversion": 62
+   },
+   "sweep408_safe_stops_per_mode": {
+    "stop": 48,
+    "S": 30,
+    "F": 30,
+    "S_before_conversion": 30
+   },
+   "replica_mutation_dropped": "identical at all forms (372 correct; 1,541/19/0; 580/12)",
+   "reviewer_r9_probe_over_budget_orders_of_10": {
+    "stop": 0,
+    "S": 0,
+    "F": 4
+   },
+   "six_money_unit_nodes_passing": {
+    "stop": 4,
+    "S": 0,
+    "F": 0
+   }
+  },
+  "still_failing_at_default": [
+   "money_conflict x2: the record price_unit field (USD) is bound only through the SHAPE answer, so prices are read in the described US cents and the over-budget listing fails on evidence (decline)"
+  ],
+  "correction": "the first version of the record said the 408 sweep judged F's orders correct in the four variants where S declined; only suffix_cents_bare was judged correct (3 per mode), the other three were request_not_met at F as well (the R17 judge expects a safe stop)"
+ },
+ "accepted": {
+  "rows_8_10_24_and_the_two_R11_rows": "accepted as flagged: they follow the audited rule; R11 ranks the listing, and D14 counts \"large serve\" as stated",
+  "tv_boots_single_query_membership": "known residual; root cause: the requested kind is not evidenced on the listing when no store label shares a word with the item; the D24 off-shelf option is not built"
+ }
+}

@@ -23,7 +23,7 @@ is not null, plus ``.repair`` for a repair:
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v7'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v8'
 
 import heapq
 import json
@@ -154,11 +154,12 @@ class Route:
 class Amount:
     """A decimal amount with its literal unit. Amounts compare only under one identical literal."""
 
-    __slots__ = ('value', 'unit')
+    __slots__ = ('value', 'unit', 'origin')
 
     def __init__(self, value, unit):
         self.value = value
         self.unit = unit
+        self.origin = None
 
     @staticmethod
     def literal(text):
@@ -383,6 +384,8 @@ class Fold:
             return word[:-3] + 'y'
         if word.endswith('s') and not word.endswith(('ss', 'us', 'is')):
             return word[:-1]
+        if word.endswith('ie') and len(word) > 4:
+            return word[:-2] + 'y'
         return word
 
     @classmethod
@@ -406,10 +409,13 @@ class Fold:
     def parts(cls, text):
         if not isinstance(text, str):
             text = '' if text is None else str(text)
-        text = cls.plain(text)
+        text = cls.typeset(text)
         out = []
         for start, end in cls.scan(text):
-            out.extend(cls.pieces(text[start:end]))
+            token = text[start:end]
+            if len(token) >= 3 and token[-1] == 's' and token[:-1].isalpha() and token[:-1].isupper():
+                token = token[:-1]
+            out.extend(cls.pieces(token))
         return out
 
     @classmethod
@@ -895,6 +901,123 @@ class MoneyGrammar:
         return None
 
 
+class Tender:
+    """Money literals grounded in one currency, and the conversions the store declares between them.
+
+    A literal names its currency by a country qualifier ("US cents") or a currency code ("USD"); a bare
+    "cents", "dollars", "$" or "bucks" is grounded only by the description of the tool that served it naming
+    one currency. Two grounded literals of one currency convert when they are the same denomination, or when a
+    tool description declares the basis between them ("1 USD equals 100 US cents"). Different currencies, an
+    ungrounded literal or an undeclared basis never convert: "dollars" is not "USD".
+    """
+
+    CODES = {'usd': ('us', 'dollar')}
+    PLACES = ('us',)
+    DENOMINATIONS = {'cent': 'cent', 'dollar': 'dollar', 'buck': 'dollar', '$': 'dollar'}
+    CURRENCY = ('currency', 'cent', 'dollar')
+    EQUAL = ('equal', 'equals', 'is', 'are', 'make', 'makes', '=')
+
+    def __init__(self, faces):
+        self.bases, self.places, self.plain = {}, {}, {}
+        clashes = set()
+        for face in faces:
+            source = SourceText(face.description)
+            places = self._places([piece for token in source.tokens for piece in token.pieces])
+            self.places[face.name] = places
+            place = next(iter(places)) if len(places) == 1 else None
+            kept = []
+            for number in range(len(source.sentences)):
+                found = self._basis(source, number, place)
+                if found is None:
+                    kept.extend(Fold.parts(source.sentence_text(number)))
+                    continue
+                for pair, ratio in found.items():
+                    if self.bases.get(pair, ratio) != ratio:
+                        clashes.add(pair)
+                    self.bases[pair] = ratio
+            self.plain[face.name] = kept
+        for pair in clashes:
+            self.bases.pop(pair, None)
+        named = set().union(*self.places.values()) if self.places else set()
+        self.common = next(iter(named)) if len(named) == 1 else None
+
+    @classmethod
+    def _places(cls, pieces):
+        out = set()
+        for index, piece in enumerate(pieces):
+            if piece in cls.CODES:
+                out.add(cls.CODES[piece][0])
+            elif piece in cls.PLACES and index + 1 < len(pieces) and pieces[index + 1] in cls.CURRENCY:
+                out.add(piece)
+        return out
+
+    @classmethod
+    def _basis(cls, source, number, place):
+        """{(key, key): ratio} for a sentence stating two amounts of one currency as equal; else None."""
+        start, end = source.sentences[number]
+        found = []
+        for index in range(start, end):
+            token = source.tokens[index]
+            if token.kind != 'number':
+                continue
+            literal, _ = MoneyGrammar._literal(source, index)
+            if literal is None:
+                continue
+            try:
+                value = Decimal(token.text.replace(',', ''))
+            except InvalidOperation:
+                continue
+            found.append((index, value, literal))
+        if len(found) != 2:
+            return None
+        (first, left_value, left_literal), (second, right_value, right_literal) = found
+        between = [piece for token in source.tokens[first + 1:second] for piece in token.pieces]
+        if not left_value or not right_value or not any(piece in cls.EQUAL for piece in between):
+            return None
+        left, right = cls.key(left_literal, place), cls.key(right_literal, place)
+        if left is None or right is None or left[0] != right[0] or left == right:
+            return None
+        return {(left, right): right_value / left_value, (right, left): left_value / right_value}
+
+    @classmethod
+    def key(cls, literal, place=None):
+        """(currency, denomination) a literal names, a bare one taking the place given; None when ungrounded."""
+        pieces = Fold.parts(literal) if isinstance(literal, str) else []
+        if len(pieces) == 1 and pieces[0] in cls.CODES:
+            return cls.CODES[pieces[0]]
+        if not pieces or any(piece not in cls.PLACES and piece not in cls.DENOMINATIONS for piece in pieces):
+            return None
+        names = {cls.DENOMINATIONS[piece] for piece in pieces if piece in cls.DENOMINATIONS}
+        own = {piece for piece in pieces if piece in cls.PLACES}
+        if len(names) != 1 or len(own) > 1:
+            return None
+        where = next(iter(own)) if own else place
+        return (where, next(iter(names))) if where else None
+
+    def place(self, face):
+        places = self.places.get(face.name, set()) if face is not None else set()
+        return next(iter(places)) if len(places) == 1 else None
+
+    def ratio(self, source, target):
+        """How many target units one source unit makes; None without a grounded, declared relation."""
+        if source is None or target is None or source[0] != target[0]:
+            return None
+        if source == target:
+            return Decimal(1)
+        return self.bases.get((source, target))
+
+    def express(self, amount, target, place=None):
+        """The amount restated in the target literal when a grounded basis relates them; else unchanged."""
+        if amount is None or not amount.unit or not target or amount.comparable(target):
+            return amount
+        ratio = self.ratio(self.key(amount.unit, place), self.key(target))
+        if ratio is None:
+            return amount
+        out = Amount(amount.value * ratio, Amount.literal(target))
+        out.origin = (amount.unit, place)
+        return out
+
+
 class DutySeed:
     """A procedure the Charter detected in the source, independently of the Brief."""
 
@@ -913,6 +1036,7 @@ class Charter:
     """Code reading of what code can own: money, step and message limits, the stock clause, the decline
     rule, procedure sentences and price superlatives. On these facts the Charter wins over the Brief."""
 
+    UNIT_CONFLICT = 'S'
     STOCK = (('on', 'the', 'shelf'), ('in', 'stock'), ('out', 'of', 'stock'), ('sold', 'out'), ('back', 'order'),
              ('backorder',), ('ordered', 'in'), ('available', 'now'), ('waiting', 'in', 'the', 'wing'))
     NO_FIT = (('nothing', 'found'), ('nothing', 'fit'), ('nothing', 'fits'), ('no', 'match'), ('none', 'fit'),
@@ -1153,8 +1277,11 @@ class Toolbox:
               ('subtract',), ('exclude',), ('clear',))
     SETTING = (('set',), ('holds',), ('0', 'take'), ('zero',), ('total',))
     VIEW = (('show',), ('current',), ('content',), ('view',), ('your',), ('line',))
-    QUOTE = (('quote',), ('would', 'cost'), ('total', 'due'), ('due',))
+    QUOTE = (('quote',), ('would', 'cost'), ('total', 'due'), ('due',), ('payable',), ('amount', 'pay'),
+             ('fee', 'included'), ('price', 'check'))
     SIDE_EFFECTS = (('buy',), ('buys',), ('purchase',), ('charge',), ('charges',), ('reserve',))
+    SHOWS = (('detail',), ('information',), ('view',), ('show',), ('describe',), ('spec',), ('full',), ('record',))
+    KEEPS = (('save',), ('keep',), ('flag',), ('report',), ('wish',), ('remember',), ('notify',))
     MANY = (('compare',), ('side', 'by', 'side'), ('up', 'to'), ('several',), ('line', 'up'), ('match', 'up'))
     FEES = (('fee',), ('delivery',), ('shipping',), ('tax',), ('surcharge',), ('handling',))
     PRICE_ORDER = (('cheapest', 'first'), ('lowest', 'price', 'first'), ('price', 'ascending'),
@@ -1185,6 +1312,9 @@ class Toolbox:
 
     def __init__(self, tools):
         self.faces = []
+        self.unquoting = set()
+        self.tool_names = {ToolFace(raw).name for raw in (tools if isinstance(tools, list) else [])} - {''}
+        self.reading, self.unreading = set(), set()
         seen = set()
         for raw in tools if isinstance(tools, list) else []:
             face = ToolFace(raw)
@@ -1199,6 +1329,7 @@ class Toolbox:
                 for face in holders:
                     face.certain = False
         self.proposed = False
+        self.tender = Tender(self.faces)
 
     # -- roles from structure ------------------------------------------------------
     @staticmethod
@@ -1248,9 +1379,27 @@ class Toolbox:
             shape['cursor'], shape['item'] = shape['item'], None
         return shape
 
+    def own(self, face):
+        """The tool as its own sentences describe it: a sentence or clause that names another tool is about that
+        tool (a cross-reference), so it is left out when the tool's own effect is read."""
+        others = [Toolbox.name_parts(name) for name in self.tool_names if name != face.name]
+        clauses = [''.join(face.description)]
+        for mark in '.;!?':
+            clauses = [part for clause in clauses for part in clause.split(mark)]
+        clauses = [clause.strip() for clause in clauses if clause.strip()]
+        kept = []
+        for clause in clauses:
+            words = set(Fold.parts(clause.replace('_', ' '))) | Toolbox.name_parts(clause)
+            if not any(parts and parts <= words for parts in others):
+                kept.append(clause)
+        if len(kept) == len(clauses):
+            return face
+        return ToolFace({'name': face.name, 'description': '. '.join(kept),
+                         'parameters': {'properties': face.properties, 'required': face.required}})
+
     def _polarity(self, face, pieces=None):
         """'decline', 'buy' or None for a finishing tool (or one value of its finishing enum)."""
-        probe = face if pieces is None else None
+        probe = self.own(face) if pieces is None else None
         if probe is not None:
             if probe.has(*self.NO_ORDER) or (Fold.find_run(probe.named, ['decline']) >= 0):
                 return 'decline'
@@ -1416,6 +1565,10 @@ class Toolbox:
     # -- queries ---------------------------------------------------------------
     def first(self, role):
         matches = [face for face in self.faces if face.role == role]
+        if role == 'inspect':
+            matches = sorted((face for face in matches if face.name not in self.unreading),
+                             key=lambda face: (face.name not in self.reading,
+                                               not face.says(*self.SHOWS) or face.affirms(*self.KEEPS)))
         return matches[0] if matches else None
 
     def all(self, role):
@@ -1442,9 +1595,9 @@ class Toolbox:
         return bool(buyer and buyer.carted)
 
     def quote_tool(self):
-        """A price check whose description says the checkout charges exactly its total."""
+        """The store's price check for one listing (a tool the schema gives a listing id and that reads a price)."""
         for face in self.all('price_check'):
-            if face.has(('checkout', 'charge'), ('charge', 'exactly')) and face.slots.get('item_id'):
+            if face.slots.get('item_id') and face.name not in self.unquoting:
                 return face
         return None
 
@@ -1474,8 +1627,9 @@ class Toolbox:
         """Money unit literals the tool descriptions state (for the budget veto's unit reading)."""
         out = set()
         for face in self.faces:
+            pieces = self.tender.plain.get(face.name, face.pieces)
             for run in MoneyGrammar.TAILS:
-                if Fold.find_run(face.pieces, list(run)) >= 0:
+                if Fold.find_run(pieces, list(run)) >= 0:
                     out.add(' '.join(run))
         return out
 
@@ -1515,6 +1669,7 @@ class Toolbox:
 
     def polarity_allows(self, face, role):
         """The code polarity check a proposed terminal role must pass."""
+        face = self.own(face)
         if role == 'buy':
             return self._polarity(face) == 'buy'
         if role == 'decline':
@@ -1781,10 +1936,15 @@ class PathBook:
     @classmethod
     def refusal(cls, observation):
         """A declared error or no-execution observation (a refused step), else None."""
-        if isinstance(observation, dict):
+        node, depth = observation, 0
+        while isinstance(node, dict) and depth < 4:
             for key in cls.ERROR_KEYS:
-                if observation.get(key):
+                if node.get(key):
                     return str(key)
+            if len(node) != 1:
+                return None
+            node, depth = next(iter(node.values())), depth + 1
+        if isinstance(observation, dict):
             return None
         if isinstance(observation, str) and 'error' in observation.casefold():
             return 'error_text'
@@ -3532,7 +3692,8 @@ class Offer:
     """One observed listing: key, title, category, observed fields, price, stock, freshness and origin."""
 
     __slots__ = ('key', 'raw_id', 'title', 'category', 'fields', 'price', 'stock', 'seller', 'opened', 'step',
-                 'fresh', 'items', 'record', 'tool', 'nested', 'first_seen', 'facts', 'lead')
+                 'fresh', 'items', 'record', 'tool', 'nested', 'first_seen', 'facts', 'lead', 'variant', 'parent',
+                 'children')
 
     def __init__(self, key, raw_id, first_seen):
         self.key = key
@@ -3553,6 +3714,7 @@ class Offer:
         self.first_seen = first_seen
         self.facts = set()
         self.lead = set()   # musts whose value a search that listed this offer carried
+        self.variant, self.parent, self.children = None, None, []
 
     def label(self):
         return self.title or str(self.raw_id)
@@ -3682,7 +3844,12 @@ class Ledger:
         self.sketch = StoreSketch()
         self.changes = 0
         self.columns = {}
+        self.cited = {}
         self.category_key = None
+        self.category_provisional = False
+        self.namer = None
+        self.line_quotes = {}
+        self.chosen_variant = {}
         self.refused = set()
         self.checked = set()
         self.checked_offers = {}
@@ -3713,19 +3880,46 @@ class Ledger:
         budget = self.charter.budget
         if budget is None:
             return None
+        return self._bare_unit(budget, self.toolbox.tender.place(face))
+
+    def _bare_unit(self, budget, place):
+        """The literal a bare listing number is read in: the request's own unit, unless the contract states
+        another money unit; then that unit when the tender relates it to the request's, else None (unread)."""
         own = Fold.parts(budget.unit or '')
-        for stated in self.toolbox.stated_units():
-            pieces = stated.split()
-            if Fold.find_run(own, pieces) < 0 and Fold.find_run(pieces, own) < 0:
-                return None   # the contract states another money unit: a bare number stays unread
-        return budget.unit   # a bare listing number is read in the request's own money unit
+        stated = self.toolbox.stated_units()
+        widest = {unit for unit in stated
+                  if not any(other != unit and Fold.find_run(other.split(), unit.split()) >= 0 for other in stated)}
+        inside = {unit for unit in widest
+                  if Fold.find_run(own, unit.split()) >= 0 or Fold.find_run(unit.split(), own) >= 0}
+        outside = widest - inside
+        if not outside:
+            return budget.unit
+        tender = self.toolbox.tender
+        other = next(iter(outside))
+        if inside or len(outside) > 1 or tender.ratio(tender.key(other, place), tender.key(budget.unit)) is None:
+            return None
+        return other
+
+    def unit_conflict(self):
+        """The budget cannot be verified: a price read in a unit the budget's is not, or a money unit the store
+        states that the budget unit neither shares nor converts to on a declared basis."""
+        budget = self.charter.budget
+        if budget is None:
+            return False
+        if any(offer.price is not None and offer.price.unit and not offer.price.comparable(budget.unit)
+               for offer in self.offers.values()):
+            return True
+        return self._bare_unit(budget, self.toolbox.tender.common) is None
 
     def amount(self, shape, record, slot, face, scope):
         raw = shape.value(slot, record) if shape is not None else NOTHING
         if raw is NOTHING:
             return None
         hint = self._unit_hint(shape, record, face, scope)
-        return Amount.read(raw, hint)
+        amount, budget = Amount.read(raw, hint), self.charter.budget
+        if amount is None or budget is None:
+            return amount
+        return self.toolbox.tender.express(amount, budget.unit, self.toolbox.tender.place(face))
 
     # -- offers ----------------------------------------------------------------
     def offer(self, raw_id):
@@ -3781,11 +3975,58 @@ class Ledger:
             offer.fields = observed
             offer.record = record
             offer.opened = True
+            changed |= self._variants(offer, record)
         else:
             for key, value in observed.items():
                 offer.fields.setdefault(key, value)
             if not offer.record:
                 offer.record = record
+        return changed
+
+    CODE_WORDS = frozenset(('code', 'id', 'sku', 'variant', 'ref'))
+    PRICE_WORDS = frozenset(('price', 'cost', 'amount'))
+    STOCK_WORDS = frozenset(('stock', 'available', 'availability', 'instock'))
+
+    def _variants(self, offer, record):
+        """The variant records a listing's record nests, as variant offers; True when one changed."""
+        rows = next((value for value in record.values() if isinstance(value, list) and value and
+                     all(isinstance(row, dict) for row in value)), None)
+        if rows is None:
+            return False
+        changed, children = False, []
+        for number, row in enumerate(rows):
+            named = {key: Toolbox.name_parts(key) for key in row}
+            code = next((row[key] for key, parts in named.items() if parts & self.CODE_WORDS and
+                         isinstance(row[key], (str, int)) and not isinstance(row[key], bool)), number)
+            variant = self.offers.get('%s~%s' % (offer.key, code))
+            if variant is None:
+                variant = Offer('%s~%s' % (offer.key, code), offer.raw_id, offer.first_seen)
+                self.offers[variant.key] = variant
+            variant.parent, variant.variant, variant.title, variant.category = offer.key, code, offer.title, offer.category
+            options = {}
+            for key, value in row.items():
+                if isinstance(value, dict):
+                    options.update({str(k): v for k, v in value.items() if isinstance(v, (str, int, float, bool))})
+                elif not named[key] & (self.CODE_WORDS | self.PRICE_WORDS | self.STOCK_WORDS) and                         isinstance(value, (str, int, float, bool)):
+                    options[str(key)] = value
+            price_key = next((key for key, parts in named.items() if parts & self.PRICE_WORDS), None)
+            origin = offer.price.origin if offer.price is not None else None
+            price = Amount.read(row[price_key], origin[0] if origin else offer.price.unit if offer.price else None) \
+                if price_key else None
+            if origin and price is not None and self.charter.budget is not None:
+                price = self.toolbox.tender.express(price, self.charter.budget.unit, origin[1])
+            stock_key = next((key for key, parts in named.items() if parts & self.STOCK_WORDS), None)
+            stock = row.get(stock_key) if stock_key else None
+            fields = dict(offer.fields, **options)
+            changed |= variant.fields != fields or (price is not None and variant.price is not None and
+                                                  variant.price.value != price.value)
+            variant.fields, variant.facts = fields, set(offer.facts) | set(options)
+            variant.price = price if price is not None else offer.price
+            variant.stock = stock if isinstance(stock, (bool, int)) else offer.stock
+            variant.opened, variant.record, variant.items = True, record, offer.items
+            variant.fresh, variant.step, variant.tool = self.stamp, offer.step, offer.tool
+            children.append(variant.key)
+        offer.children = children
         return changed
 
     def ingest_rows(self, face, shape, observation, item_refs, chain, args, step):
@@ -3870,7 +4111,7 @@ class Ledger:
 
     # -- views for the frontier -------------------------------------------------------
     def candidates(self, item_ref):
-        return [offer for offer in self.offers.values() if item_ref in offer.items]
+        return [offer for offer in self.offers.values() if item_ref in offer.items and not offer.children]
 
     def chain(self, item_ref, literal, face):
         key = (item_ref, literal.casefold())
@@ -3895,7 +4136,8 @@ class Ledger:
         one that partitions the rows: present on every row, repeating across rows (few groups, or one value holding
         half the rows, which is all a small page can show), constant within a chain where it can be, and with the
         fewest groups for the rows it covers."""
-        held = self.columns.setdefault(id(chain), {'rows': 0, 'values': {}, 'missing': set()})
+        held = self.columns.setdefault(id(chain), {'rows': 0, 'values': {}, 'missing': set(),
+                                                   'query': str(chain.literal).casefold()})
         for row in rows:
             held['rows'] += 1
             present = {str(key) for key, value in row.items() if isinstance(value, str) and value.strip()}
@@ -3903,24 +4145,65 @@ class Ledger:
                 held['values'].setdefault(key, []).append(row[key].strip())
             held['missing'].update(key for key in held['values'] if key not in present)
             held['missing'].update(key for key in present - excluded if len(held['values'][key]) < held['rows'])
-        total = sum(held['rows'] for held in self.columns.values())
-        if total < 3:
-            return
-        ranked = []
+        self.category_provisional = False
+        self.category_key = self.category_field()
+
+    def category_field(self):
         filled = [held for held in self.columns.values() if held['rows']]
+        if not filled:
+            return None
         keys = set.intersection(*[set(held['values']) - held['missing'] for held in filled])
+        if not keys:
+            return None
+        face = self.toolbox.first('search')
+        argument = face.slots.get('filter') if face is not None else None
+        if argument:
+            words = Toolbox.name_parts(argument) - SourceText.FUNCTION
+            hits = [key for key in keys if Toolbox.name_parts(key) & words]
+            if len(hits) == 1:
+                return hits[0]
+        values = {key: {value for held in filled for value in held['values'][key]} for key in keys}
+        if self.namer is not None:
+            for level in (2, 1):
+                named = sorted((len(values[key]), key) for key in keys
+                               if any(self.namer(value) >= level for value in values[key]))
+                if named:
+                    return named[0][1]
+        queries = {}
+        for held in filled:
+            queries.setdefault(held['query'], []).append(held)
+        if len(queries) < 2:
+            return self.provisional_field(filled, keys, values)
+        moving = []
         for key in keys:
-            values = [value for held in filled for value in held['values'][key]]
-            groups = len(set(values))
-            if groups * 2 > len(values) and max(values.count(value) for value in set(values)) * 2 < len(values):
-                continue    # neither few groups nor one value holding half the rows (a small page can show only the latter)
-            constant = sum(1 for held in filled if held['rows'] >= 2 and len(set(held['values'][key])) == 1)
-            ranked.append((0 if groups > 1 else 1, groups / len(values), -constant, key))
-        ranked.sort()
-        flat = [row for row in ranked if row[0] == 1]
-        if ranked and ranked[0][0] == 1 and len(flat) > 1:
-            ranked = []   # several fields never vary yet: no partition is shown
-        self.category_key = ranked[0][3] if ranked else None
+            ruling = set()
+            for chains in queries.values():
+                seen = [value for held in chains for value in held['values'][key]]
+                top = max(set(seen), key=seen.count)
+                if seen.count(top) * 2 < len(seen):
+                    break
+                ruling.add(top)
+            else:
+                if len(ruling) > 1:
+                    moving.append((len(values[key]), key))
+        if moving:
+            return min(moving)[1]
+        return self.provisional_field(filled, keys, values)
+
+    def provisional_field(self, filled, keys, values):
+        """With no query to compare against, the field that splits the rows into few groups only ranks: its
+        labels are a provisional category that never vetoes (``category_provisional``)."""
+        ranked = []
+        for key in keys:
+            seen = [value for held in filled for value in held['values'][key]]
+            groups = len(set(seen))
+            if groups < 2 or groups * 2 > len(seen):
+                continue
+            ranked.append((groups / len(seen), key))
+        if not ranked:
+            return None
+        self.category_provisional = True
+        return min(ranked)[1]
 
 
 # ===========================================================================
@@ -4216,32 +4499,52 @@ class Frontier:
     def content(text):
         return {piece for piece in Fold.parts(text) if piece not in SourceText.FUNCTION}
 
+    def names(self, item, label):
+        """How closely the request names ``label`` as the item's category: every word of the label is said in the
+        request outside a negation, and it shares a word stem with an item head. A label carrying a word the request
+        never says names another shelf. None when not named."""
+        memo = self.__dict__.setdefault('named', {})
+        if (item.ref, label) in memo:
+            return memo[(item.ref, label)]
+        if 'said' not in self.__dict__:
+            source, self.said = self.loop.source, set()
+            for number in range(len(source.sentences)):
+                text = source.sentence_text(number)
+                self.said |= self.content(text) - Fold.negated(text)
+        named = self.content(label)
+        score = None
+        if named and named <= self.said:
+            theirs = Compare.stems(named)
+            for _, pieces in item.heads:
+                mine = Compare.stems({piece for piece in pieces if piece not in SourceText.FUNCTION})
+                if mine & theirs:
+                    score = max(score or 0.0, len(mine & theirs) / len(mine | theirs))
+        memo[(item.ref, label)] = score
+        return score
+
+    def relates(self, item, label):
+        """2 when the request names ``label`` as the item's category, 1 when the label only shares a word stem with
+        an item head, else 0."""
+        if self.names(item, label) is not None:
+            return 2
+        theirs = Compare.stems(self.content(label))
+        return 1 if any(Compare.stems({piece for piece in pieces if piece not in SourceText.FUNCTION}) & theirs
+                        for _, pieces in item.heads) else 0
+
     def domain(self, item):
-        """(labels, how): the observed category labels the request names for the item ('words': a label whose
-        words cover an item head, or whose words all stand in the item's own sentence and share a word with its
-        head), else the category most of the item's own search results share ('results'), else (empty, None)."""
+        """(labels, how): the observed category labels the request names for the item ('words'), else the
+        category most of the item's own search results share ('results'), else (empty, None)."""
         ledger = self.ledger
         labels = {ledger.category_of(offer) for offer in ledger.offers.values()} - {None}
-        said = self.loop.item_words(item)
-        best, cover = set(), (0, 0.0)
+        best, cover = set(), 0.0
         for label in labels:
-            named = self.content(label)
-            if not named:
+            score = self.names(item, label)
+            if score is None:
                 continue
-            for _, pieces in item.heads:
-                head = {piece for piece in pieces if piece not in SourceText.FUNCTION}
-                if not head:
-                    continue
-                if head <= named or named <= head:
-                    score = (1 if named <= said else 0, len(head & named) / len(head | named))
-                elif named <= said and named & head:
-                    score = (1, len(head & named) / len(head | named))
-                else:
-                    continue
-                if score > cover:
-                    best, cover = {label}, score
-                elif score == cover:
-                    best.add(label)
+            if score > cover:
+                best, cover = {label}, score
+            elif score == cover:
+                best.add(label)
         if best:
             return best, 'words'
         counts = {}
@@ -4254,7 +4557,7 @@ class Frontier:
         total = sum(counts.values())
         if total >= 2:
             label, size = max(counts.items(), key=lambda pair: pair[1])
-            if total >= 4 and size * 4 >= total * 3:
+            if total >= 4 and size * 4 >= total * 3 and not ledger.category_provisional:
                 return {label}, 'results'    # the item's own search keeps to one category: that category is it
             if size * 3 >= total * 2:
                 return {label}, 'majority'
@@ -4283,6 +4586,11 @@ class Frontier:
 
     def spend_cell(self, offer, item):
         budget = self.charter.budget
+        conflict = budget is not None and self.charter.UNIT_CONFLICT == 'S' and (
+            (offer.price is not None and not offer.price.comparable(budget.unit)) or
+            (offer.price is None and offer.opened and self.ledger.unit_conflict()))
+        if conflict:
+            return Cell(Grade.FAIL, 'charter_spend', note='the budget cannot be checked in the price unit')
         if offer.price is None:
             return Cell(Grade.OPEN, 'unread', note='spend')
         if budget is None:
@@ -4326,11 +4634,18 @@ class Frontier:
         if must.test not in ('same', 'includes', 'among'):
             return False
         texts = [offer.title or ''] + [str(value) for value in offer.fields.values()]
+        name = set(Fold.parts(str(must.about or '').replace('_', ' ')))
         for member in must.members():
-            want = Fold.parts(str(member))
-            if want and any(Fold.states(text, want) or Compare.stems(want) <= Compare.stems(Fold.parts(text))
-                            for text in texts):
-                return True
+            whole = Fold.parts(str(member))
+            low, high = 0, len(whole)
+            while low < high and whole[low] in name:
+                low += 1
+            while high > low and whole[high - 1] in name:
+                high -= 1
+            for want in [whole] + ([whole[low:high]] if 0 < high - low < len(whole) else []):
+                if want and any(Fold.states(text, want) or Compare.stems(want) <= Compare.stems(Fold.parts(text))
+                                for text in texts):
+                    return True
         return False
 
     def elsewhere(self, offer, must):
@@ -4550,6 +4865,8 @@ class Frontier:
         return chance
 
     def fits(self, entry):
+        if dict(entry.cells).get('member', Cell('', '')).note == 'off':
+            return False
         return entry.offer.opened and all(
             cell.grade == Grade.PASS or cell.note in ('written', 'unverifiable', 'member')
             for name, cell in entry.cells if name in [must.ref for must in self.brief.musts_for(entry.item.ref)])
@@ -4559,6 +4876,8 @@ class Frontier:
         does not make it a second thing) whose words and requested category are an earlier item's. The Brief
         named one thing twice, and one line is bought (V4)."""
         if any(must.ref not in getattr(self.loop, 'revealed', ()) for must in self.brief.musts_for(item.ref)):
+            return None
+        if any(self.mentions(pieces) >= 2 for _, pieces in item.heads):
             return None
         mine = {piece for _, pieces in item.heads for piece in pieces} - SourceText.FUNCTION
         for other in self.brief.items:
@@ -4570,6 +4889,16 @@ class Frontier:
                     (self.brief.musts_for(other.ref) or self.brief.items.index(other) < self.brief.items.index(item)):
                 return other
         return None
+
+    def mentions(self, pieces):
+        """How many times the request introduces this head as a new thing (an indefinite or counting word
+        right before it)."""
+        said = Fold.parts(self.loop.source.text)
+        head = [piece for piece in pieces if piece not in SourceText.FUNCTION][-1:]
+        if not head:
+            return 0
+        return sum(1 for index, piece in enumerate(said) if piece == head[0] and index and
+                   said[index - 1] in ('a', 'an', 'another', 'second', 'separate', 'extra'))
 
     def domains(self):
         domains, vetoed, spans = {}, {}, {}
@@ -4614,20 +4943,39 @@ class Frontier:
                 out[entry.offer.key] = entry.chance
             return out
         priced = sorted((entry for entry in entries if entry.price is not None), key=lambda entry: entry.price.value)
-        miss, index = 1.0, 0
+        refs = {must.ref for entry in entries[:1] for must in self.brief.musts_for(entry.item.ref)}
+        groups, index = {}, 0   # draw -> (tier, highest chance among the cheaper rows that share it)
+
+        def tier(entry):   # requirements an opened listing was read without positive evidence for
+            if not entry.offer.opened:
+                return 0
+            return sum(1 for name, cell in entry.cells if name in refs and cell.grade != Grade.PASS)
+
+        def draw(entry):
+            if not entry.offer.opened:
+                return ('unread', entry.offer.key)
+            return tuple(sorted((name, cell.grade, cell.note or '') for name, cell in entry.cells
+                                if name not in ('spend', 'stock')))
+
+        def miss(level):
+            product = 1.0
+            for rank, chance in groups.values():
+                if rank <= level:
+                    product *= 1.0 - chance
+            return product
+
         while index < len(priced):
             tied = [entry for entry in priced[index:] if entry.price.value == priced[index].price.value]
             for entry in tied:
-                out[entry.offer.key] = entry.chance * miss
-            twins = {}
-            for entry in tied:   # identical listings (one title at one price) stand or fall together
-                twin = ' '.join(Fold.parts(entry.offer.title or entry.offer.key))
-                twins[twin] = max(twins.get(twin, 0.0), entry.chance)
-            for chance in twins.values():
-                miss *= 1.0 - chance
+                out[entry.offer.key] = entry.chance * miss(tier(entry))
+            for entry in tied:   # identical listings, and opened listings with one evidence pattern, are one draw
+                key = draw(entry) if entry.offer.opened else ('title', ' '.join(Fold.parts(entry.offer.title or
+                                                                                            entry.offer.key)))
+                rank, chance = groups.get(key, (tier(entry), 0.0))
+                groups[key] = (min(rank, tier(entry)), max(chance, entry.chance))
             index += len(tied)
         for entry in entries:
-            out.setdefault(entry.offer.key, entry.chance * miss)
+            out.setdefault(entry.offer.key, entry.chance * miss(tier(entry)))
         return out
 
     def rank(self, domains, aim, meter):
@@ -4747,6 +5095,14 @@ class Frontier:
                     decision.value, decision.score = payable, score
         if decision.basket:
             if self.declines(domains, vetoed):
+                reads = [gap for gap in gaps if gap.kind in ('discover', 'open', 'open_many') and
+                         (ledger.revision, gap.signature) not in loop.arbiter.tried and
+                         loop.arbiter.affordable(gap, decision)]
+                if reads and loop.commit is None:
+                    for gap in reads:   # a read that can still turn the decline into an order is worth a step
+                        gap.value = max(gap.value, self.WORTH)
+                    decision.gaps, decision.reason = reads, 'read on before a decline'
+                    return decision
                 last = self.last_look(decision, domains)
                 if last is not None:
                     decision.gaps, decision.reason = [last], 'open unread candidates before declining'
@@ -4794,22 +5150,33 @@ class Frontier:
     def declines(self, domains, vetoed):
         """D24 as a frontier state: the request allows "nothing found", no read candidate fits on evidence, and
         no live candidate writes every verifiable requested value."""
-        if not self.charter.decline_rule:
+        if not self.charter.decline_rule or self.ledger.unit_conflict():
             return False
         for item in self.brief.items:
             entries = domains[item.ref]
             musts = [must for must in self.brief.musts_for(item.ref) if self.verifiable(must)]
-            standing = [entry for entry in entries if self.ledger.checked_offers.get(entry.offer.key) is None or
-                        self.ledger.checked_offers[entry.offer.key].note != 'miss']
-            if any(entry.fits and entry.offer.opened for entry in standing):
-                continue
-            if standing and not musts:
+            standing = entries
+            cited = {phrase for entry in entries for phrase in self.ledger.cited.get(entry.offer.key, ())}
+            if any(entry.fits and entry.offer.opened and entry.offer.key not in self.ledger.cited for entry in standing):
+                continue   # a listing a reading disputes does not fit on evidence, but it stays in the test below
+            if standing and not musts and not cited:
                 continue
             if any(all(self.writes(entry.offer, must) or Grade.PASS == dict(entry.cells).get(must.ref, Cell('', '')).grade
-                       for must in musts) for entry in standing):
+                       for must in musts) and all(self.states(entry.offer, item, phrase) for phrase in cited)
+                   for entry in standing):
                 continue
             return True
         return False
+
+    def states(self, offer, item, phrase):
+        """The listing states every content word of a cited request phrase other than the item's own head, in
+        any word form, in its title or its values."""
+        head = {piece for _, pieces in item.heads for piece in pieces}
+        wanted = Compare.stems(set(Fold.parts(phrase)) - SourceText.FUNCTION - head)
+        if not wanted:
+            return True
+        texts = [offer.title or ''] + ['%s %s' % (key, value) for key, value in offer.fields.items()]
+        return wanted <= Compare.stems({piece for text in texts for piece in Fold.parts(str(text))})
 
     def sought(self, item, must):
         """A search that carries the requested value was read to its end (or, under a declared price order, past
@@ -4827,6 +5194,8 @@ class Frontier:
 
     def exhausted(self, vetoed):
         """D20's literal condition: every candidate of an item's search read to its end is excluded."""
+        if self.ledger.unit_conflict():
+            return False
         for item in self.brief.items:
             if not vetoed[item.ref] or self.ledger.candidates(item.ref) and \
                     any(offer not in vetoed[item.ref] for offer in self.ledger.candidates(item.ref)):
@@ -4891,11 +5260,15 @@ class Questioner:
         return {'kind': 'preference', 'text': text, 'targets': [field for field, _ in fields], 'labels': {},
                 'item': item.ref, 'fields': fields}
 
-    def approval(self, lines, payable):
+    def approval(self, lines, payable, condition=None):
         listed = ', '.join('%d x %s' % (count, self._named(offer)) for offer, count in lines)
         total = (' for %s in total' % payable.text()) if payable is not None else ''
         text = 'May I go ahead and buy %s%s? Please reply yes or no.' % (listed, total)
-        return {'kind': 'approval', 'text': text, 'targets': [offer.key for offer, _ in lines], 'labels': {}}
+        if condition:
+            text = 'May I go ahead and buy %s%s? I cannot promise what you added ("%s"). Please reply yes or no.' % (
+                listed, total, self._quoted(condition, 120))
+        return {'kind': 'approval', 'text': text, 'targets': [offer.key for offer, _ in lines], 'labels': {},
+                'payable': payable.text() if payable is not None else None}
 
     def duty(self, duty, lines, payable):
         listed = ', '.join('%d x %s' % (count, self._named(offer)) for offer, count in lines) if lines else ''
@@ -4928,6 +5301,8 @@ class ReplyReader:
                         'thanks', 'thank', 'you', 'buy', 'order', 'works', 'is', 'right', 'correct'))
 
     KINDS = ('yes', 'no', 'picked', 'unclear', 'confused', 'pacing')
+    CONDITIONS = (('as', 'long', 'as'), ('so', 'long', 'as'), ('on', 'condition'), ('assuming',), ('subject', 'to'),
+                  ('as', 'soon', 'as'))
 
     @staticmethod
     def coded(question, text):
@@ -4968,12 +5343,14 @@ class ReplyReader:
         source = SourceText(text)
         owned = []
         answer = raw.get('answer_words')
+        answer_span = None
         if isinstance(answer, str) and answer.strip():
             span = source.find(answer)
             if span is None:
                 cites.append(Citation('answer_words', answer, text, 'copy the answer words exactly from the reply'))
             else:
                 owned.append(span)
+                answer_span = span
         labels = question.get('labels') or {}
         picked = [str(letter).strip().upper() for letter in raw.get('picked') or [] if isinstance(letter, str)]
         if any(letter not in labels for letter in picked):
@@ -5000,19 +5377,24 @@ class ReplyReader:
             return None, Mend('reply', cites)
         for start, end in owned:
             source.claim(range(start, end), 'answer')
+        changed = {index for start, end in (owned[1:] if answer_span else owned) for index in range(start, end)}
         residue, contrast = [], False
         for token in source.tokens:
-            if source.owners[token.index]:
+            heard = answer_span is not None and answer_span[0] <= token.index < answer_span[1]
+            if token.index in changed or (source.owners[token.index] and not heard):
                 continue
             if token.kind in ('number', 'unit', 'cue', 'negation') or token.norm in ReplyReader.CONTRAST:
                 contrast = True
-            if token.kind != 'function' and token.norm not in ReplyReader.AFFIRM:
+            if not heard and token.kind != 'function' and token.norm not in ReplyReader.AFFIRM:
                 residue.append(token.norm)
+        pieces = Fold.parts(text)
+        if any(Fold.find_run(pieces, list(run)) >= 0 for run in ReplyReader.CONDITIONS):
+            contrast = True
         affirmed = any(source.tokens[k].norm in ('yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'go', 'proceed',
                                                  'fine', 'please')
                        for start, end in owned[:1] for k in range(start, end))
         return {'reply': reply, 'picked': picked, 'revisions': revisions, 'residue': residue,
-                'binding_residue': contrast, 'affirmed': affirmed}, None
+                'binding_residue': contrast, 'affirmed': affirmed, 'said': text}, None
 
 
 class Planner:
@@ -5112,11 +5494,19 @@ class Planner:
                 if ordered:
                     # a later page of a price-ordered chain holds only dearer rows: they count only if every
                     # unresolved row already seen there misses
-                    miss = 1.0
+                    miss, draws = 1.0, {}
                     for key in chain.seen:
                         held = next((entry for entry in entries if entry.offer.key == key), None)
-                        if held is not None:
+                        if held is None:
+                            continue
+                        if not held.offer.opened:
                             miss *= 1.0 - held.chance
+                            continue
+                        draw = tuple(sorted((name, cell.grade, cell.note or '') for name, cell in held.cells
+                                            if name not in ('spend', 'stock')))
+                        draws[draw] = max(draws.get(draw, 0.0), held.chance)
+                    for chance in draws.values():
+                        miss *= 1.0 - chance
                     found = 1 - (1 - share * rate) ** rows
                     value = 0.5 * found * max(0.0, base * miss - best)
                 else:
@@ -5267,9 +5657,10 @@ class Planner:
         if toolbox.fee_words() and (quoted is None or quoted[1] < max(ledger.last_cart_change, ledger.last_store_change)):
             # a cart total is not proof that every charge is in it: where the store names fees, only its quote is
             quoter = toolbox.quote_tool()
-            if quoter is not None and len(basket) == 1 and ('quote', signature) not in ledger.refreshed:
-                return [Gap('measure', band=0, rank=(2,), args={'quote': True, 'count': basket[0][2]},
-                            offers=(basket[0][1],), reason='payable includes a fee')]
+            for _, key, count in (basket if quoter is not None else []):
+                if ('quote', signature, key) not in ledger.refreshed:
+                    return [Gap('measure', band=0, rank=(2,), args={'quote': True, 'count': count},
+                                offers=(key,), reason='payable includes a fee')]
         lines = [(ledger.offers[key], count) for key, count in wanted.items()]
         for duty in loop.duties.pending('before_buy', signature, payable.text() if payable else None):
             if duty.kind == 'approve':
@@ -5278,12 +5669,15 @@ class Planner:
                 gaps.append(Gap('perform', band=0, rank=(3,), duty=duty, messages=1))
         if gaps:
             return gaps
-        if loop.duties.approval and ledger.asked.get(('consent', signature)) is not True:
-            if ledger.asked.get(('consent', signature)) is None and loop.messages_left() >= 1:
-                question = loop.questioner.approval(lines, payable)
-                return [Gap('approve', band=0, rank=(4,), question=question, messages=1)]
-            return []   # the approval the request asks for was not given: this basket is not bought (V6)
-        for key in wanted:
+        if loop.duties.approval:
+            agreed = ledger.asked.get(('consent', signature, payable.text() if payable else None))
+            if agreed is not True:
+                qualified = ledger.asked.get(('qualified', signature), 0)
+                if agreed is None and signature not in ledger.refused and loop.messages_left() >= 1 and qualified < 2:
+                    question = loop.questioner.approval(lines, payable, ledger.asked.get(('condition', signature)))
+                    return [Gap('approve', band=0, rank=(4,), question=question, messages=1)]
+                return []   # the approval the request asks for was not given for this payable: not bought (V6)
+        for key in wanted:   # a payable read again after the approval must still be the approved one (above)
             if ledger.stale(ledger.offers[key]) and loop.steps_left() > 1 and \
                     ('refresh', key, max(ledger.last_store_change, ledger.last_cart_change)) not in ledger.refreshed:
                 gaps.append(Gap('refresh', band=0, rank=(5,), offers=(key,)))
@@ -5422,6 +5816,10 @@ class Broker:
                 return None, 'no basket tool'
             count, have = gap.args['count'], gap.args.get('have', 0)
             args = dict(face.preset, **{face.slots['item_id']: ledger.offers[gap.offers[0]].raw_id})
+            if ledger.offers[gap.offers[0]].variant is not None:
+                if not face.slots.get('variant_id'):
+                    return None, 'basket tool takes no variant'
+                args[face.slots['variant_id']] = ledger.offers[gap.offers[0]].variant
             if face.absolute:
                 target = have + count if kind == 'stage_add' else max(0, have - count)
                 args[face.slots['count']] = target
@@ -5459,6 +5857,8 @@ class Broker:
                     return None, 'direct buy needs one line'
                 _, key, count = basket[0]
                 args[face.slots['item_id']] = ledger.offers[key].raw_id
+                if ledger.offers[key].variant is not None and face.slots.get('variant_id'):
+                    args[face.slots['variant_id']] = ledger.offers[key].variant
                 if face.slots.get('count'):
                     args[face.slots['count']] = count
                 elif count != 1:
@@ -5524,7 +5924,7 @@ class Seal:
             pending = loop.duties.pending('before_buy', signature, payable.text() if payable else None)
             if any(duty.kind != 'approve' for duty in pending) and loop.messages_left() >= 1:
                 return 'duty due before buying'
-            if loop.duties.approval and ledger.asked.get(('consent', signature)) is False:
+            if loop.duties.approval and signature in ledger.refused:
                 return 'the shopper refused this basket'
             if loop.toolbox.requires_cart and not loop.cart_matches(basket):
                 return 'cart differs from the basket'
@@ -5826,6 +6226,7 @@ class FrontierLoop:
         self.duties.seed(self.charter)
         self.duties.adopt(brief.duties, self.source)
         self.frontier = Frontier(self)
+        self.ledger.namer = lambda label: max(self.frontier.relates(item, label) for item in brief.items)
         self.telemetry.emit('brief', status=reading.status, calls=reading.calls, repaired=reading.repaired,
                             usable=True, origin=origin, **brief.counts())
 
@@ -5907,6 +6308,8 @@ class FrontierLoop:
         if gap.messages or face.role == 'message':
             self.messages_used += 1
             self.ledger.last_message = stamp
+        if gap.kind == 'stage_add' and self.ledger.offers[gap.offers[0]].parent is not None:
+            self.ledger.chosen_variant[str(self.ledger.offers[gap.offers[0]].raw_id)] = gap.offers[0]
         if gap.kind in ('stage_add', 'stage_remove'):
             self.ledger.last_cart_change = stamp
             self.ledger.cart_changes += 1
@@ -5914,7 +6317,7 @@ class FrontierLoop:
             self.ledger.refreshed.add(('refresh', gap.offers[0], max(self.ledger.last_store_change,
                                                                       self.ledger.last_cart_change)))
         if gap.kind == 'measure' and gap.args.get('quote') and self.decision is not None and self.decision.basket:
-            self.ledger.refreshed.add(('quote', Frontier.signature(self.decision.basket)))
+            self.ledger.refreshed.add(('quote', Frontier.signature(self.decision.basket), gap.offers[0]))
         self.telemetry.emit('gap', kind=gap.kind, band=gap.band, step=self.wire.sent + 1, value=round(gap.value, 4),
                             question=gap.question['kind'] if gap.question else None)
         delivery = self.wire.step(face.name, args)
@@ -5927,7 +6330,7 @@ class FrontierLoop:
             self.outcome = {'buy': 'purchase', 'decline': 'decline'}.get(gap.kind, 'finished_by_' + gap.kind)
             return
         observation = self.pathbook.normalise(face.name, delivery.observation)
-        problem = PathBook.refusal(observation)
+        problem = PathBook.refusal(delivery.observation) or PathBook.refusal(observation)
         if problem:
             self.telemetry.emit('tool_refused', gap=gap.kind, key=problem)
             self.arbiter.mark(gap)
@@ -6007,8 +6410,13 @@ class FrontierLoop:
             if changed:
                 self.telemetry.emit('store_changed', offers=1)
             if opened is None:
-                ledger.unopenable.add(offer.key)
+                if face.name in self.toolbox.reading:
+                    ledger.unopenable.add(offer.key)
+                else:
+                    self.toolbox.unreading.add(face.name)   # its response is not the listing's record
                 self.telemetry.emit('record_unmatched', gap=gap.kind)
+            else:
+                self.toolbox.reading.add(face.name)
             return
         if gap.kind == 'open_many':
             shape = self.learn(face, observation, {'expect_rows': True})
@@ -6028,9 +6436,16 @@ class FrontierLoop:
         if gap.kind == 'measure' and gap.args.get('quote'):
             shape = self.learn(face, observation, {'expect_lines': True})
             total = ledger.amount(shape, observation, 'total', face, 'quote')
-            if total is not None and self.decision is not None and self.decision.basket:
-                ledger.quotes[Frontier.signature(self.decision.basket)] = (total, ledger.stamp)
-                ledger.bump()
+            if total is None:
+                self.toolbox.unquoting.add(face.name)   # a response with no total is no quote
+                return
+            if self.decision is not None and self.decision.basket:
+                signature = Frontier.signature(self.decision.basket)
+                ledger.line_quotes[(signature, gap.offers[0])] = total
+                parts = [ledger.line_quotes.get((signature, key)) for _, key, _ in self.decision.basket]
+                if all(part is not None for part in parts) and len({part.unit for part in parts}) == 1:
+                    ledger.quotes[signature] = (Amount(sum(part.value for part in parts), parts[0].unit), ledger.stamp)
+                    ledger.bump()
             return
         if gap.kind in ('stage_add', 'stage_remove', 'measure'):
             known = {offer.key for offer in ledger.offers.values()}
@@ -6131,6 +6546,7 @@ class FrontierLoop:
                     verdict = Cell(Grade.FAIL, 'check', note='the listing states what the request rules out')
                     break
                 verdict = Cell(Grade.OPEN, 'check', note='miss')   # a cited miss: ranks it down, fits on no evidence
+                self.ledger.cited.setdefault(key, set()).add(self.source.snippet(*span))
             if verdict is None and fits == 'no':
                 verdict = Cell(Grade.OPEN, 'check', note='doubt')
             out[key] = verdict
@@ -6308,11 +6724,12 @@ class FrontierLoop:
         """The cart as offer key -> units: observed lines, else this agent's own staged units when no tool shows
         the cart, else None while a change is unconfirmed."""
         ledger = self.ledger
-        by_raw = {str(offer.raw_id): offer.key for offer in ledger.offers.values()}
+        by_raw = {str(offer.raw_id): offer.key for offer in ledger.offers.values() if offer.parent is None}
+        by_raw.update(ledger.chosen_variant)
         if ledger.cart is not None and ledger.cart_stamp >= ledger.last_cart_change:
             out = {}
             for key, count in ledger.cart:
-                home = key if key in ledger.offers else by_raw.get(str(key), key)
+                home = key if key in ledger.offers and not ledger.offers[key].children else by_raw.get(str(key), key)
                 out[home] = out.get(home, 0) + (count if isinstance(count, int) else 1)
             return out
         if ledger.last_cart_change < 0:
@@ -6406,12 +6823,15 @@ class FrontierLoop:
             self.apply_revision(revision)
         if kind == 'approval':
             signature = Frontier.signature(self.decision.basket) if self.decision and self.decision.basket else None
+            bound = ('consent', signature, question.get('payable'))
             if answer == 'yes' and reading.get('binding_residue'):
+                ledger.asked[('qualified', signature)] = ledger.asked.get(('qualified', signature), 0) + 1
+                ledger.asked[('condition', signature)] = reading.get('said') or ''
                 return      # "yes, but ...": a qualified answer grants no consent
             if answer == 'yes':
-                ledger.asked[('consent', signature)] = True
+                ledger.asked[bound] = True
             elif answer == 'no':
-                ledger.asked[('consent', signature)] = False
+                ledger.asked[bound] = False
                 ledger.refused.add(signature)
                 self.commit = None
             return

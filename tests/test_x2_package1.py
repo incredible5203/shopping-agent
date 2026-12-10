@@ -247,6 +247,9 @@ def test_dropped_hard_value_blocks_ready_when_candidates_differ():
     assert world.orders and not world.declines
     assert all(world.product(line["id"]).facts.get("color") == "black"
                for order in world.orders for line in order["lines"])
+    lines = [line for order in world.orders for line in order["lines"]]
+    assert len(lines) == 1 and lines[0]["how_many"] == 1
+    assert world.product(lines[0]["id"]).role.split(":")[0] in ("eligible_high", "boundary_eligible")
 
 
 def test_known_limit_shared_value_does_not_block():
@@ -329,7 +332,12 @@ def test_a_containing_value_is_read_at_the_commit_point_and_declines():
     world = _comparison_world("No.")
     result = S.run(world)
     assert "check" in S.purposes(result), "the containing value is read against the request at the commit point"
-    assert result.verdict.correct and world.declines and not world.orders
+    # v8 (R11): a model-cited miss ranks a listing down and never takes it out of the decline test; under the
+    # audited D14 a value that contains the requested words is not a difference, so the listing stays an
+    # unvetoed candidate that states the requested words and the episode finishes without a decline
+    assert not world.declines and world.orders
+    assert all("large serve" in str(world.product(line["id"]).facts.get("pack_type"))
+               for order in world.orders for line in order["lines"])
     assert len(world.messages) <= 3
 
 
@@ -339,8 +347,12 @@ def test_comparison_question_unclear_answer_is_a_stop():
     # every large-serve listing reads "large serve pack": the commit-point reading finds no listing that states
     # the requested pack type, and the request allows "nothing found", so the episode ends in a correct decline
     # (D24); no order is ever placed
-    assert not world.orders
-    assert not world.declines or result.verdict.correct
+    # v8 (R11): the CHECK miss on every "large serve pack" listing ranks it down and never takes it out of
+    # the decline test; under the audited D14 the containing value states the requested words, so the
+    # listing is an unvetoed candidate and the episode finishes without a decline
+    assert not world.declines and world.orders
+    assert all("large serve" in str(world.product(line["id"]).facts.get("pack_type"))
+               for order in world.orders for line in order["lines"])
 
 
 def test_repair_patch_keyed_by_a_cited_path_merges_by_ref():

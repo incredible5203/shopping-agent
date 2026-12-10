@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v35",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v7"
+    "X2": "mixed_adaptive.joint_frontier.v8"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -200,6 +200,16 @@
       },
       "reason": "X0 v34 (a75019da7, 9884c68b) was committed, release-built (298f383d5) and independently reviewed (x0/x0-r20-package1-review.md); the plan-and-execute rebuild (R20 package 2, x0/x0-r20-package2.md: one controller, the audited decision rule with D24, the normalising boundary and the commit-point reading, with the review's findings and the fix pass) changed its bytes, so X0 advances.",
       "checkpoint": "298f383d5"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v7"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v8"
+      },
+      "reason": "X2 v7 (13206c39d, c87e8ea9) was committed and independently reviewed (x2/x2-package7-review.md); package 8 (x2/x2-package8.md) fixes the review's root causes (membership by query-varying fields, the audited decision rule's timing and ranking, tool roles from structure, consent bound to the payable, fee quotes by structure, nested variants, error envelopes, word folding) and adds same-currency conversion on a declared basis with the stop form of S, so X2 advances.",
+      "checkpoint": "13206c39d"
     }
   ]
 }

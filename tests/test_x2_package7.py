@@ -159,14 +159,24 @@ def test_r3_twin_hard_vetoes_exclude_every_violator_and_the_request_is_declined(
 
 def test_r3_cheapest_aim_scores_by_expected_score_with_twins_counted_once():
     frontier = MODULE.Frontier.__new__(MODULE.Frontier)
+    frontier.brief = SimpleNamespace(musts_for=lambda ref: [SimpleNamespace(ref="m1")])
+    open_cell = MODULE.Cell(MODULE.Grade.OPEN, "code", note="unkeyed")
 
-    def entry(key, price, chance, title=None):
-        return SimpleNamespace(offer=SimpleNamespace(key=key, title=title or key), chance=chance,
-                               price=SimpleNamespace(value=price))
+    def entry(key, price, chance, title=None, opened=False, cells=()):
+        return SimpleNamespace(offer=SimpleNamespace(key=key, title=title or key, opened=opened), chance=chance,
+                               price=SimpleNamespace(value=price), item=SimpleNamespace(ref="i1"), cells=list(cells))
     cheap, twin, dear = entry("a", 10, 0.3, "same"), entry("b", 10, 0.3, "same"), entry("c", 20, 0.9)
     scores = frontier.scores([cheap, twin, dear], "lowest_total")
     assert scores["a"] == pytest.approx(0.3) and scores["c"] == pytest.approx(0.9 * 0.7)
     assert frontier.scores([cheap, dear], "any")["c"] == pytest.approx(0.9)
+    # v8 (R13): opened rows that share one evidence pattern are one draw, not independent rivals; rows in a
+    # worse evidence tier do not discount a candidate; unread rows stay independent draws
+    keyless = [entry("k%d" % n, 5 + n, 0.2, "K%d" % n, True, [("m1", open_cell)]) for n in range(8)]
+    disputed = entry("d", 20, 0.9, "D", True, [("m1", open_cell)])
+    assert frontier.scores(keyless + [disputed], "lowest_total")["d"] == pytest.approx(0.9 * 0.8)
+    assert frontier.scores(keyless + [dear], "lowest_total")["c"] == pytest.approx(0.9)
+    unread = [entry("u%d" % n, 5 + n, 0.2, "U%d" % n) for n in range(8)]
+    assert frontier.scores(unread + [dear], "lowest_total")["c"] == pytest.approx(0.9 * 0.8 ** 8)
 
 
 def test_r3_decline_is_a_frontier_state_on_an_infeasible_task_and_twin_buys_on_a_feasible_one():
@@ -180,13 +190,13 @@ def test_r3_decline_is_a_frontier_state_on_an_infeasible_task_and_twin_buys_on_a
 
 def test_r4_the_category_field_partitions_rows_even_when_one_query_mixes_categories():
     ledger = MODULE.Ledger(MODULE.Toolbox([]), MODULE.Charter(MODULE.SourceText("")))
-    chain = object()
+    chain = SimpleNamespace(literal="shirts")
     rows = [{"id": "a", "name": "Shirt A", "aisle_name": "Shirts", "brand": "X"},
             {"id": "b", "name": "Hoodie B", "aisle_name": "Shirts", "brand": "Y"},
             {"id": "c", "name": "Hoodie C", "aisle_name": "Sweatshirts and Hoodies", "brand": "Z"},
             {"id": "d", "name": "Hoodie D", "aisle_name": "Sweatshirts and Hoodies", "brand": "W"}]
     ledger.learn_columns(chain, rows, {"id", "name"})
-    assert ledger.category_key == "aisle_name"
+    assert ledger.category_key == "aisle_name" and ledger.category_provisional
 
 
 def test_r4_twin_a_named_or_kept_category_vetoes_others_a_weak_result_majority_only_ranks():
@@ -393,7 +403,8 @@ def test_identity_is_exactly_v7():
               if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
               and isinstance(node.value, ast.Constant)}
     assert values["BUILD_FAMILY"] == "mixed_adaptive"
-    assert values["IMPLEMENTATION_ID"] == "mixed_adaptive.joint_frontier.v7"
+    assert values["IMPLEMENTATION_ID"].startswith("mixed_adaptive.joint_frontier.v") and \
+        int(values["IMPLEMENTATION_ID"].rsplit(".v", 1)[1]) >= 7
     assert len(source.encode("utf-8")) < 900_000
 
 

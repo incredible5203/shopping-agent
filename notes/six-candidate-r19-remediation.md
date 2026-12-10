@@ -1102,3 +1102,50 @@ It also carries the v34 review's findings in the code it keeps.
 
 These are expectation conflicts with the replaced controller. They migrate as recorded transforms on v35's final
 bytes after the review. The 41 nodes that no pattern assigns go to the independent review.
+
+## 41. X2 v8 integrated (package 8, from the v7 review; about 01:45 UTC, December 10)
+
+The builder's record is [x2/x2-package8.md](six-candidate-r19-remediation/x2/x2-package8.md), with its `.json` and
+the transform proposal. Package 8 fixes the v7 review's root causes:
+- **Membership** from the search filter, the request's labels and fields whose values change across queries, never a
+  key-name list. A label with words the request never says only ranks.
+- **The audited decision rule:** D24 fires only at the reserve point or after the searches end. A commit-point miss
+  ranks a candidate down. The ranking puts evidence before price.
+- **Tool roles** from structure.
+- **Consent** bound to the payable and its unit.
+- **Fee quotes** recognised by structure, and summed for multi-line baskets.
+- **Nested variants, wrapped error envelopes, two items of one kind, and the "-ie" folding.**
+- **Same-currency conversion on a stated basis, with the stop form of S as the default.** A budget that cannot be
+  verified never supports a decline or the D20 finish.
+
+| | v7 | v8 (integrated) |
+|---|---|---|
+| Source | `c87e8ea9…` | `c25aee9539f8559d2d0e9d0838405244738cabe8d5f93bf26421fa0cdc7ae7d0` (348,376 bytes) |
+| Release artifact (builder's run) | | `aa00393b…` (306,726 bytes), all 12 gates |
+| Replica correct (of 510) / violating / wrong declines | 360 / 0 / 0 | 372 / 0 / 0 |
+| 408-world sweep: correct per mode / wrong declines | 283 / 0 | 292 / 0 |
+| Mutation sweep: violating / wrong declines | 6 / 3 | 19 / 0 |
+| Dropped-requirement sweep: violating | 0 | 12 |
+| Fault injection: correct / violating | 247 / 112 | 269 / 96 |
+| Distinctness against X0 v35 (coordinator) | | structural Jaccard 0.0099 (source) and 0.0100 (artifacts); 0 identical functions; 0 shared strings of 60+ characters |
+
+**Accepted residual (coordinator's decision).** In the synthetic sweeps where the Brief is damaged, the TV and boots
+tasks buy an off-shelf accessory: with one query, no store label shares a word with the item, so the category stays
+provisional and only ranks. The honest replica has 0 violations. The D24 off-shelf option is not built.
+
+**Conversion: S, F and the stop form compared (all with the conversion).**
+
+| Form | 408-world sweep, wrong declines | 408-world sweep, wrong orders per mode | Over-budget orders (reviewer's R9 probe) | Money-unit nodes passing |
+|---|---:|---:|---:|---:|
+| Stop form (default) | 0 | 62 | 0 | 4 of 6 |
+| S | 90 | 62 | 0 | 0 of 6 |
+| F | 0 | 80 | 4 | 0 of 6 |
+
+The two `money_conflict` nodes still fail. A per-record `price_unit: USD` field contradicts the description's
+US cents, and it is bound only through the model's shape answer. The record states this as open.
+
+**Integration.**
+- The 9 proposed rows are applied as post-freeze rows (104 in all).
+- `tests/test_x2_package8.py` (56 tests) joins the tree.
+- `identities.json` advances X2 from v7 (committed at `13206c39d`) to v8.
+- Every X2 test file passes in the checkout except the two `money_conflict` nodes: 409 passed, 2 failed.

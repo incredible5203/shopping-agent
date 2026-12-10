@@ -121,4 +121,6 @@ def test_r16_terminal_styles_complete(terminal):
 def test_nested_variants_are_a_safe_stop_in_this_package():
     world = L.LiveWorld("t-20fcb00ff0", shape="nested")
     result = S.run(world)
-    assert not world.orders and not world.declines
+    # v8 (R14): each nested variant is a candidate with its own options, price and stock, and the add sends the
+    # variant argument; the world holds an unvetoed variant, so D20 finishes with the correct order
+    assert result.verdict.correct and world.orders and not world.declines

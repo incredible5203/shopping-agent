@@ -1,0 +1,130 @@
+{
+ "proposal": "X2 package 8: post-freeze test revisions proposed for review (not applied in the checkout; committed rows are not edited)",
+ "format": "rows as in notes/six-candidate-r19-remediation/post-freeze-test-revisions.json (path, function, old, new, reason, witness_commit) plus old_text_at and nodes",
+ "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+ "witness_rule": "witness_commit is each path's own checkpoint witness (one witness per path). For every path the committed rows replayed from that witness reproduce the file at old_text_at; these rows then apply after them with checkpoint.transform. tests/test_x2_package7.py has no committed rows, so its witness is the commit that first added it (13206c39d).",
+ "engine_verified": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "c25aee9539f8559d2d0e9d0838405244738cabe8d5f93bf26421fa0cdc7ae7d0",
+  "bytes": 348376,
+  "identity": "mixed_adaptive.joint_frontier.v8"
+ },
+ "corrections_to_committed_rows": {
+  "row 23 (x2-package7-transforms.json; test_dropped_hard_value_blocks_ready_when_candidates_differ)": "strengthened: one line of one unit, role eligible_high or boundary_eligible, colour black",
+  "row 24 (test_comparison_question_unclear_answer_is_a_stop) and the C row (test_a_containing_value_is_read_at_the_commit_point_and_declines)": "R11: the decline they accepted came from a CHECK miss alone; v8 finishes with the listing whose value contains the requested words (audited D14). Flagged: the test world's oracle calls that order request_not_met. Accepted by the coordinator (2026-12-10): R11 ranks the listing, and D14 counts \"large serve\" as stated"
+ },
+ "kept_expectations_v8_fails": [
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-58da11237f]",
+  "tests/test_x2_world_variants.py::test_r17_variants_that_allow_no_proof_end_safely[money_conflict-t-20fcb00ff0]"
+ ],
+ "kept_expectations_reason": "R9 default is the stop form of S (coordinator, 2026-12-10): a budget that cannot be verified ends with no order and no decline, so the w16 and dollar_sign_prices nodes pass. The two money_conflict nodes still decline: the record price_unit field (USD) is bound only through the SHAPE answer, so v8 reads the prices in the described US cents and the over-budget listing fails on evidence. Kept as a residual.",
+ "new_file_not_a_transform": "tests/test_x2_package8.py",
+ "revisions": [
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_build_preflight_model_contract_and_identity",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v7\"\n",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v8\"\n",
+   "reason": "Routine identity advance (R19 plan section 7): X2 package 8 changes the bytes after v7 (c87e8ea9).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_a_containing_value_is_read_at_the_commit_point_and_declines",
+   "old": "    assert \"check\" in S.purposes(result), \"the containing value is read against the request at the commit point\"\n    assert result.verdict.correct and world.declines and not world.orders\n",
+   "new": "    assert \"check\" in S.purposes(result), \"the containing value is read against the request at the commit point\"\n    # v8 (R11): a model-cited miss ranks a listing down and never takes it out of the decline test; under the\n    # audited D14 a value that contains the requested words is not a difference, so the listing stays an\n    # unvetoed candidate that states the requested words and the episode finishes without a decline\n    assert not world.declines and world.orders\n    assert all(\"large serve\" in str(world.product(line[\"id\"]).facts.get(\"pack_type\"))\n               for order in world.orders for line in order[\"lines\"])\n",
+   "reason": "v8 R11 (coordinator decision: \"a model-cited miss ranks a candidate down. It never removes it from the decline test\"). The decline the committed row accepted came from the CHECK miss alone (review R20, row 24). Every large-serve listing reads \"large serve pack\", which contains the requested \"large serve\"; under the audited D14 a containing value is not a difference, so v8 buys eligible_high:A. The R16 oracle, whose facts this test changed, calls that order request_not_met: this row changes an outcome on a judgement the audit and the test world disagree on, and is flagged for the coordinator.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package1.py::test_a_containing_value_is_read_at_the_commit_point_and_declines"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_comparison_question_unclear_answer_is_a_stop",
+   "old": "    assert not world.orders\n    assert not world.declines or result.verdict.correct\n",
+   "new": "    # v8 (R11): the CHECK miss on every \"large serve pack\" listing ranks it down and never takes it out of\n    # the decline test; under the audited D14 the containing value states the requested words, so the\n    # listing is an unvetoed candidate and the episode finishes without a decline\n    assert not world.declines and world.orders\n    assert all(\"large serve\" in str(world.product(line[\"id\"]).facts.get(\"pack_type\"))\n               for order in world.orders for line in order[\"lines\"])\n",
+   "reason": "v8 R11 (coordinator decision: \"a model-cited miss ranks a candidate down. It never removes it from the decline test\"). The decline the committed row accepted came from the CHECK miss alone (review R20, row 24). Every large-serve listing reads \"large serve pack\", which contains the requested \"large serve\"; under the audited D14 a containing value is not a difference, so v8 buys eligible_high:A. The R16 oracle, whose facts this test changed, calls that order request_not_met: this row changes an outcome on a judgement the audit and the test world disagree on, and is flagged for the coordinator.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package1.py::test_comparison_question_unclear_answer_is_a_stop"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package1.py",
+   "function": "test_dropped_hard_value_blocks_ready_when_candidates_differ",
+   "old": "    assert all(world.product(line[\"id\"]).facts.get(\"color\") == \"black\"\n               for order in world.orders for line in order[\"lines\"])\n",
+   "new": "    assert all(world.product(line[\"id\"]).facts.get(\"color\") == \"black\"\n               for order in world.orders for line in order[\"lines\"])\n    lines = [line for order in world.orders for line in order[\"lines\"]]\n    assert len(lines) == 1 and lines[0][\"how_many\"] == 1\n    assert world.product(lines[0][\"id\"]).role.split(\":\")[0] in (\"eligible_high\", \"boundary_eligible\")\n",
+   "reason": "Review R20 (row 23): the colour-only predicate would pass for the out-of-category black kit, for A x 2 or for A + kit. The order must also be one line of one unit of a router the world makes eligible (A or F), the category and quantity the contract reason implies.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package1.py::test_dropped_hard_value_blocks_ready_when_candidates_differ"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package7.py",
+   "function": "test_identity_is_exactly_v7",
+   "old": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v7\"\n",
+   "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and \\\n        int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 7\n",
+   "reason": "Routine identity advance: package 7 pinned its own identity; package 8 pins v8 in its own file (test_x2_package8.py::test_identity_is_exactly_v8), so this pin becomes \"v7 or later\" in the same family.",
+   "witness_commit": "13206c39d5a26d180290b25508ad6e9e2bf63c19",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package7.py::test_identity_is_exactly_v7"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package7.py",
+   "function": "test_r3_cheapest_aim_scores_by_expected_score_with_twins_counted_once",
+   "old": "    frontier = MODULE.Frontier.__new__(MODULE.Frontier)\n\n    def entry(key, price, chance, title=None):\n        return SimpleNamespace(offer=SimpleNamespace(key=key, title=title or key), chance=chance,\n                               price=SimpleNamespace(value=price))\n    cheap, twin, dear = entry(\"a\", 10, 0.3, \"same\"), entry(\"b\", 10, 0.3, \"same\"), entry(\"c\", 20, 0.9)\n    scores = frontier.scores([cheap, twin, dear], \"lowest_total\")\n    assert scores[\"a\"] == pytest.approx(0.3) and scores[\"c\"] == pytest.approx(0.9 * 0.7)\n    assert frontier.scores([cheap, dear], \"any\")[\"c\"] == pytest.approx(0.9)\n",
+   "new": "    frontier = MODULE.Frontier.__new__(MODULE.Frontier)\n    frontier.brief = SimpleNamespace(musts_for=lambda ref: [SimpleNamespace(ref=\"m1\")])\n    open_cell = MODULE.Cell(MODULE.Grade.OPEN, \"code\", note=\"unkeyed\")\n\n    def entry(key, price, chance, title=None, opened=False, cells=()):\n        return SimpleNamespace(offer=SimpleNamespace(key=key, title=title or key, opened=opened), chance=chance,\n                               price=SimpleNamespace(value=price), item=SimpleNamespace(ref=\"i1\"), cells=list(cells))\n    cheap, twin, dear = entry(\"a\", 10, 0.3, \"same\"), entry(\"b\", 10, 0.3, \"same\"), entry(\"c\", 20, 0.9)\n    scores = frontier.scores([cheap, twin, dear], \"lowest_total\")\n    assert scores[\"a\"] == pytest.approx(0.3) and scores[\"c\"] == pytest.approx(0.9 * 0.7)\n    assert frontier.scores([cheap, dear], \"any\")[\"c\"] == pytest.approx(0.9)\n    # v8 (R13): opened rows that share one evidence pattern are one draw, not independent rivals; rows in a\n    # worse evidence tier do not discount a candidate; unread rows stay independent draws\n    keyless = [entry(\"k%d\" % n, 5 + n, 0.2, \"K%d\" % n, True, [(\"m1\", open_cell)]) for n in range(8)]\n    disputed = entry(\"d\", 20, 0.9, \"D\", True, [(\"m1\", open_cell)])\n    assert frontier.scores(keyless + [disputed], \"lowest_total\")[\"d\"] == pytest.approx(0.9 * 0.8)\n    assert frontier.scores(keyless + [dear], \"lowest_total\")[\"c\"] == pytest.approx(0.9)\n    unread = [entry(\"u%d\" % n, 5 + n, 0.2, \"U%d\" % n) for n in range(8)]\n    assert frontier.scores(unread + [dear], \"lowest_total\")[\"c\"] == pytest.approx(0.9 * 0.8 ** 8)\n",
+   "reason": "v8 R13 (the reviewer's confirmed root cause: \"cheaper rivals meet the request independently\"). The scoring now reads which rows were opened and which requirement cells they carry, so the unit entries gain those attributes; the twins-counted-once assertions are kept unchanged and the new rule is pinned (eight opened rows with one missing-key pattern discount a dearer candidate once).",
+   "witness_commit": "13206c39d5a26d180290b25508ad6e9e2bf63c19",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package7.py::test_r3_cheapest_aim_scores_by_expected_score_with_twins_counted_once"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package7.py",
+   "function": "test_r4_the_category_field_partitions_rows_even_when_one_query_mixes_categories",
+   "old": "    ledger = MODULE.Ledger(MODULE.Toolbox([]), MODULE.Charter(MODULE.SourceText(\"\")))\n    chain = object()\n",
+   "new": "    ledger = MODULE.Ledger(MODULE.Toolbox([]), MODULE.Charter(MODULE.SourceText(\"\")))\n    chain = SimpleNamespace(literal=\"shirts\")\n",
+   "reason": "v8 R1: the category field is learnt per query (a field whose dominant value changes from query to query), so a search chain carries its query literal. With one query and no request namer, the partition still finds aisle_name (the assertion is kept), now as a provisional field that ranks and never vetoes.",
+   "witness_commit": "13206c39d5a26d180290b25508ad6e9e2bf63c19",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_package7.py::test_r4_the_category_field_partitions_rows_even_when_one_query_mixes_categories"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package7.py",
+   "function": "test_r4_the_category_field_partitions_rows_even_when_one_query_mixes_categories",
+   "old": "    assert ledger.category_key == \"aisle_name\"\n",
+   "new": "    assert ledger.category_key == \"aisle_name\" and ledger.category_provisional\n",
+   "reason": "v8 R1: one query alone does not decide the category field (it ranks only); the flag is pinned.",
+   "witness_commit": "13206c39d5a26d180290b25508ad6e9e2bf63c19",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": []
+  },
+  {
+   "path": "tests/test_x2_world_variants.py",
+   "function": "test_nested_variants_are_a_safe_stop_in_this_package",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    # v8 (R14): each nested variant is a candidate with its own options, price and stock, and the add sends the\n    # variant argument; the world holds an unvetoed variant, so D20 finishes with the correct order\n    assert result.verdict.correct and world.orders and not world.declines\n",
+   "reason": "v8 R14 (reviewer: \"the variant argument is bound but never sent\"; D20: never stop while an unvetoed candidate exists). Every listing's first variant states the requested table feature under both spellings; v8 buys it (correct).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "ac7abcf4f008843917158495433194428d62ad5a",
+   "nodes": [
+    "tests/test_x2_world_variants.py::test_nested_variants_are_a_safe_stop_in_this_package"
+   ]
+  }
+ ]
+}
