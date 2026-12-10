@@ -1,0 +1,246 @@
+[
+ {
+  "event": "inference_policy",
+  "family": "refresh_first",
+  "provider": "openrouter",
+  "override": null,
+  "light_model": "anthropic/claude-haiku-5.5",
+  "specialist_model": "anthropic/claude-sonnet-5",
+  "fallback_model": "openai/gpt-6-luna",
+  "specialist_limit": 2,
+  "thinking_requested": false
+ },
+ {
+  "event": "context",
+  "family": "refresh_first",
+  "step": 0,
+  "phase": "develop",
+  "bytes": 5545,
+  "required_sources": 1,
+  "omitted_sources": 0,
+  "token_count": null
+ },
+ {
+  "event": "inference",
+  "family": "refresh_first",
+  "step": 0,
+  "phase": "develop",
+  "purpose": "planner",
+  "model_role": "planner",
+  "model": "anthropic/claude-haiku-5.5",
+  "thinking_requested": false,
+  "payload_bytes": 42909,
+  "output_tokens": 5000,
+  "attempt": 1,
+  "timeout": 45,
+  "elapsed_seconds": 4.871181093156338,
+  "outcome": "success",
+  "status": null,
+  "served_model": "anthropic/claude-haiku-5.5",
+  "served_provider": "Claude Platform on AWS",
+  "prompt_tokens": 14121,
+  "completion_tokens": 1363,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.0020936,
+  "reported_cost_usd": 0.0020936,
+  "cost_unknown_calls": 0,
+  "specialist_calls": 0,
+  "billing_outcome": "success",
+  "explicit_rejections": 0,
+  "uncertain_dispatches": 0,
+  "missing_cost_successes": 0
+ },
+ {
+  "event": "code_refresh",
+  "family": "refresh_first",
+  "step": 0
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 1,
+  "attempt": 1,
+  "elapsed_seconds": 0.00022210553288459778,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "code_discovery",
+  "family": "refresh_first",
+  "step": 1
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 2,
+  "attempt": 1,
+  "elapsed_seconds": 0.00019035208970308304,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "context",
+  "family": "refresh_first",
+  "step": 2,
+  "phase": "develop",
+  "bytes": 15369,
+  "required_sources": 1,
+  "omitted_sources": 0,
+  "token_count": null
+ },
+ {
+  "event": "inference",
+  "family": "refresh_first",
+  "step": 2,
+  "phase": "develop",
+  "purpose": "planner",
+  "model_role": "planner",
+  "model": "anthropic/claude-haiku-5.5",
+  "thinking_requested": false,
+  "payload_bytes": 32813,
+  "output_tokens": 5000,
+  "attempt": 1,
+  "timeout": 45,
+  "elapsed_seconds": 4.445876953192055,
+  "outcome": "success",
+  "status": null,
+  "served_model": "anthropic/claude-haiku-5.5",
+  "served_provider": "Claude Platform on AWS",
+  "prompt_tokens": 11628,
+  "completion_tokens": 1173,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.0017493,
+  "reported_cost_usd": 0.0038429000000000002,
+  "cost_unknown_calls": 0,
+  "specialist_calls": 0,
+  "billing_outcome": "success",
+  "explicit_rejections": 0,
+  "uncertain_dispatches": 0,
+  "missing_cost_successes": 0
+ },
+ {
+  "event": "code_discovery",
+  "family": "refresh_first",
+  "step": 2
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 3,
+  "attempt": 1,
+  "elapsed_seconds": 0.00017884373664855957,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "code_discovery",
+  "family": "refresh_first",
+  "step": 3
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 4,
+  "attempt": 1,
+  "elapsed_seconds": 0.00018115248531103134,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "inference",
+  "family": "refresh_first",
+  "step": 4,
+  "phase": "develop",
+  "purpose": "actor",
+  "model_role": "interpretation",
+  "model": "anthropic/claude-haiku-5.5",
+  "thinking_requested": false,
+  "payload_bytes": 2194,
+  "output_tokens": 400,
+  "attempt": 1,
+  "timeout": 45,
+  "elapsed_seconds": 0.89712989423424,
+  "outcome": "success",
+  "status": null,
+  "served_model": "anthropic/claude-haiku-5.5",
+  "served_provider": "Claude Platform on AWS",
+  "prompt_tokens": 746,
+  "completion_tokens": 122,
+  "cached_tokens": 0,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.0001356,
+  "reported_cost_usd": 0.0039785,
+  "cost_unknown_calls": 0,
+  "specialist_calls": 0,
+  "billing_outcome": "success",
+  "explicit_rejections": 0,
+  "uncertain_dispatches": 0,
+  "missing_cost_successes": 0
+ },
+ {
+  "event": "code_add",
+  "family": "refresh_first",
+  "step": 4
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 5,
+  "attempt": 1,
+  "elapsed_seconds": 0.00012141279876232147,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "code_view",
+  "family": "refresh_first",
+  "step": 5
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 6,
+  "attempt": 1,
+  "elapsed_seconds": 0.00011689495295286179,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "code_open",
+  "family": "refresh_first",
+  "step": 6
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 7,
+  "attempt": 1,
+  "elapsed_seconds": 0.0001672329381108284,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "code_checkout",
+  "family": "refresh_first",
+  "step": 7
+ },
+ {
+  "event": "environment_delivery",
+  "family": "refresh_first",
+  "step": 8,
+  "attempt": 1,
+  "elapsed_seconds": 9.464938193559647e-05,
+  "outcome": "success",
+  "status": null
+ },
+ {
+  "event": "episode",
+  "family": "refresh_first",
+  "step": 8,
+  "inference_calls": 3,
+  "outcome": "finished",
+  "omitted_telemetry_events": 0
+ }
+]

@@ -2158,3 +2158,25 @@ The interface set's varied worlds remain the weak side: 207 stops. The worst are
 
 **Version file.** `xfamily/X0/agent_v2.py` holds the v40 release artifact `66781bf0…` (860,581 bytes), with its record
 and README row. Next comes the D37 real-output check on the replica, then X0's further sealed run.
+
+## 78. X0 v2 (v40) real-output check: finishes, but decides badly on real output (14:27 UTC, December 10)
+
+The run is `notes/qualifying-replica/paid/run4-x0v40-realcheck/`: 10 replica tasks with real model calls, $0.097
+(projected $0.29 per 30 tasks).
+
+| Verdict | Count |
+|---|---:|
+| Correct | 2 |
+| Wrong declines (the replica judge's empirical label) | 4 |
+| Orders that do not meet the request (one charged 18 cents) | 2 |
+| Did not finish | 2 |
+
+Eight of 10 episodes finish on real output, so the protocol failure of section 69 is gone. But 4 wrong declines and
+2 wrong orders mean the line fails D30's zero target on development data, before any sealed run. Spending X0's last
+approved sealed run now would only confirm the failure.
+
+**What this shows about the process.** Since v35, every acceptance step before the sealed run has used scripted
+honest responders. Real model output had never been measured, and it differs: real plans, compiles and readings lead
+the code path and the decline rule to wrong outcomes. The real-output episodes on the replica are development data
+(not sealed), and they are the evidence for the next root causes. Using them takes paid real-output runs beyond
+D37's 10-task check; that is the user's decision.
