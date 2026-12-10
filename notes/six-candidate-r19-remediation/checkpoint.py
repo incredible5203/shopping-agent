@@ -451,12 +451,18 @@ def main():
         assert any(literal_count((ROOT / name).read_text(), x2_id) for name in BUILDERS), "No builder carries X2's identity"
 
     public = ROOT.parents[1] / "public/oro"
-    assert git("rev-parse", "HEAD", cwd=public).decode().strip() == before["public_reference"]
+    public_head = git("rev-parse", "HEAD", cwd=public).decode().strip()
+    if public_head != before["public_reference"]:
+        # The owner of the public reference may fast-forward it; the pinned commit must stay an ancestor and the
+        # commits in between are reported (the owner's update of December 10, 2026 brought validator 77916de).
+        git("merge-base", "--is-ancestor", before["public_reference"], public_head, cwd=public)
+    public_advanced = git("log", "--format=%h %s", before["public_reference"] + ".." + public_head, cwd=public).decode().splitlines()
     assert not git("status", "--porcelain", cwd=public).strip()
     assert git("branch", "--show-current").decode().strip() == "master"
     bound = ("before.json", "approved-test-transforms.json", "frozen-fixture-transforms.json", "post-freeze-test-revisions.json",
              "native-method-deltas.json", "model-policy-deltas.json", "identities.json", "checkpoint.py")
     result = {"freeze_commit": freeze, "head": git("rev-parse", "HEAD").decode().strip(), "stage": args.stage,
+              "public_reference_head": public_head, "public_reference_advanced": public_advanced,
               "original_files_checked": len(before["original_files"]),
               "authorized_original_changes": sorted(changed), "append_only_records_extended": appended,
               "append_only_structured_records_extended": structured, "r19_tooling_revisions": tooling,

@@ -726,6 +726,11 @@ class MoneyGrammar:
     EACH = (('each',), ('apiece',), ('a', 'piece'), ('per', 'item'), ('per', 'unit'), ('per', 'pair'))
 
     @classmethod
+    def is_unit(cls, text):
+        parts = tuple(Fold.parts(str(text)))
+        return bool(parts) and (parts in cls.TAILS or parts in cls.HEADS)
+
+    @classmethod
     def read(cls, source):
         found = []
         for token in source.tokens:
@@ -807,7 +812,9 @@ class Tender:
     PLACES = ('us',)
     DENOMINATIONS = {'cent': 'cent', 'dollar': 'dollar', 'buck': 'dollar', '$': 'dollar'}
     CURRENCY = ('currency', 'cent', 'dollar')
-    EQUAL = ('equal', 'equals', 'is', 'are', 'make', 'makes', '=')
+    EQUIVALENCES = (('=',), ('equals',), ('equal',), ('is',), ('are',), ('equal', 'to'), ('equals', 'to'),
+                    ('is', 'equal', 'to'), ('are', 'equal', 'to'), ('is', 'worth'), ('are', 'worth'), ('makes',),
+                    ('make',), ('is', 'the', 'same', 'as'), ('are', 'the', 'same', 'as'))
 
     def __init__(self, faces):
         self.bases, self.places, self.plain = {}, {}, {}
@@ -862,13 +869,28 @@ class Tender:
         if len(found) != 2:
             return None
         (first, left_value, left_literal), (second, right_value, right_literal) = found
-        between = [piece for token in source.tokens[first + 1:second] for piece in token.pieces]
-        if not left_value or not right_value or not any(piece in cls.EQUAL for piece in between):
+        if not left_value or not right_value or 1 not in (left_value, right_value):
+            return None
+        typed = Fold.typeset(source.text)
+        between = typed[cls._span(source, first)[1]:cls._span(source, second)[0]]
+        if tuple(word.casefold() for word in between.replace('=', ' = ').split()) not in cls.EQUIVALENCES:
             return None
         left, right = cls.key(left_literal, place), cls.key(right_literal, place)
         if left is None or right is None or left[0] != right[0] or left == right:
             return None
         return {(left, right): right_value / left_value, (right, left): left_value / right_value}
+
+    @staticmethod
+    def _span(source, index):
+        tokens = source.tokens
+        literal, head = MoneyGrammar._literal(source, index)
+        if head != index:
+            return tokens[head].start, tokens[index].end
+        own = tokens[index].pieces[0] if tokens[index].pieces else ''
+        if own.lstrip('0123456789.,'):
+            return tokens[index].start, tokens[index].end
+        last = min(index + len(str(literal).split()), len(tokens) - 1)
+        return tokens[index].start, tokens[last].end
 
     @classmethod
     def key(cls, literal, place=None):
@@ -1185,6 +1207,7 @@ class Toolbox:
         self.unquoting = set()
         self.tool_names = {ToolFace(raw).name for raw in (tools if isinstance(tools, list) else [])} - {''}
         self.reading, self.unreading = set(), set()
+        self.misses = {}
         seen = set()
         for raw in tools if isinstance(tools, list) else []:
             face = ToolFace(raw)
@@ -1246,20 +1269,88 @@ class Toolbox:
             shape['cursor'], shape['item'] = shape['item'], None
         return shape
 
+    DIRECTIVES = frozenset(('call', 'calling', 'use', 'using', 'invoke', 'run', 'try', 'see', 'choose', 'pick',
+                            'prefer'))
+    CONTRASTS = (('instead', 'of'), ('rather', 'than'), ('unlike',), ('other', 'than'))
+    DETERMINERS = frozenset(('the', 'a', 'an', 'your', 'this', 'that', 'its', 'our', 'my', 'their', 'every', 'each'))
+    LEADS = frozenset(('if', 'when', 'whenever', 'unless', 'to', 'should', 'once', 'where', 'in'))
+    COORDINATORS = frozenset(('or', 'and', 'then', 'otherwise'))
+
+    @staticmethod
+    def _units(text):
+        units, current, depth = [], [], 0
+        for char in text:
+            if char == '(':
+                units.append(''.join(current))
+                current, depth = [], depth + 1
+            elif char == ')' and depth:
+                units.append(''.join(current))
+                current, depth = [], depth - 1
+            elif char in '.;!?':
+                units.append(''.join(current))
+                current = []
+            else:
+                current.append(char)
+        units.append(''.join(current))
+        return [unit.strip() for unit in units if unit.strip()]
+
+    def _reference(self, words, start):
+        before = words[max(0, start - 3):start]
+        for run in self.CONTRASTS:
+            if any(tuple(before[k:k + len(run)]) == run for k in range(len(before))):
+                return 'contrast'
+        if any(word in self.DIRECTIVES for word in before[-2:]):
+            return 'directive'
+        if before and before[-1] in self.DETERMINERS:
+            return 'noun'
+        return 'mention'
+
     def own(self, face):
-        others = [Toolbox.name_parts(name) for name in self.tool_names if name != face.name]
-        clauses = [''.join(face.description)]
-        for mark in '.;!?':
-            clauses = [part for clause in clauses for part in clause.split(mark)]
-        clauses = [clause.strip() for clause in clauses if clause.strip()]
-        kept = []
-        for clause in clauses:
-            words = set(Fold.parts(clause.replace('_', ' '))) | Toolbox.name_parts(clause)
-            if not any(parts and parts <= words for parts in others):
-                kept.append(clause)
-        if len(kept) == len(clauses):
+        names = [str(name).casefold() for name in self.tool_names if name != face.name]
+        if not names:
             return face
-        return ToolFace({'name': face.name, 'description': '. '.join(kept),
+        kept_units, changed = [], False
+        for unit in self._units(face.description or ''):
+            segments = [segment.strip() for segment in unit.split(',')]
+            words_of = [[word.strip('"\'`:').casefold() for word in segment.split()] for segment in segments]
+            keep = [True] * len(segments)
+            for index, words in enumerate(words_of):
+                cut, strip = None, []
+                for start in range(len(words)):
+                    for name in names:
+                        parts = name.split('_')
+                        width = 1 if words[start] == name else (len(parts) if words[start:start + len(parts)] == parts
+                                                                and len(parts) > 1 else 0)
+                        if not width:
+                            continue
+                        kind = self._reference(words, start)
+                        if kind == 'directive':
+                            verb = max(k for k in range(max(0, start - 2), start) if words[k] in self.DIRECTIVES)
+                            coord = [k for k in range(0, verb) if words[k] in self.COORDINATORS]
+                            cut = coord[-1] if coord else 0
+                        elif kind in ('contrast', 'mention'):
+                            strip.extend(range(start, start + width))
+                if cut is not None:
+                    changed = True
+                    if cut == 0:
+                        keep[index] = False
+                        back = index - 1
+                        while back >= 0 and keep[back] and words_of[back][:1] and words_of[back][0] in self.LEADS:
+                            keep[back] = False
+                            back -= 1
+                    else:
+                        words_of[index] = words[:cut]
+                        segments[index] = ' '.join(words[:cut])
+                elif strip:
+                    changed = True
+                    words_of[index] = [word for k, word in enumerate(words) if k not in set(strip)]
+                    segments[index] = ' '.join(words_of[index])
+            text = ', '.join(segment for segment, flag in zip(segments, keep) if flag and segment)
+            if text:
+                kept_units.append(text)
+        if not changed:
+            return face
+        return ToolFace({'name': face.name, 'description': '. '.join(kept_units),
                          'parameters': {'properties': face.properties, 'required': face.required}})
 
     def _polarity(self, face, pieces=None):
@@ -1428,8 +1519,9 @@ class Toolbox:
     def first(self, role):
         matches = [face for face in self.faces if face.role == role]
         if role == 'inspect':
-            matches = sorted((face for face in matches if face.name not in self.unreading),
-                             key=lambda face: (face.name not in self.reading,
+            matches = sorted((face for face in matches if face.name in self.reading or
+                              len(self.misses.get(face.name, ())) < 3),
+                             key=lambda face: (face.name not in self.reading, len(self.misses.get(face.name, ())),
                                                not face.says(*self.SHOWS) or face.affirms(*self.KEEPS)))
         return matches[0] if matches else None
 
@@ -1460,6 +1552,16 @@ class Toolbox:
             if face.slots.get('item_id') and face.name not in self.unquoting:
                 return face
         return None
+
+    PER_LINE = (('each', 'line'), ('per', 'line'), ('each', 'item'), ('per', 'item'), ('per', 'unit'), ('each', 'unit'),
+                ('for', 'each'), ('per', 'listing'), ('each', 'listing'))
+    PER_ORDER = (('per', 'order'), ('per', 'trolley'), ('per', 'basket'), ('per', 'cart'), ('once',), ('total', 'plus'))
+
+    def fee_once(self):
+        faces = [face for face in self.faces if face.role in ('buy', 'price_check', 'basket_view', 'basket_add')]
+        if any(face.has(*self.PER_LINE) for face in faces):
+            return False
+        return any(face.has(*self.PER_ORDER) for face in faces)
 
     def fee_words(self):
         return any(face.has(*self.FEES) for face in self.faces if face.role in ('buy', 'basket_view', 'basket_add',
@@ -1525,7 +1627,8 @@ class Toolbox:
     def polarity_allows(self, face, role):
         face = self.own(face)
         if role == 'buy':
-            return self._polarity(face) == 'buy'
+            polarity = self._polarity(face)
+            return polarity == 'buy' or (polarity is None and face.says(*self.ENDING) and not face.has(*self.NO_ORDER))
         if role == 'decline':
             return self._polarity(face) == 'decline' or (face.says(*self.ENDING) and not face.affirms(*self.BUY))
         if role == 'search':
@@ -2034,7 +2137,9 @@ class InferenceModelPolicy:
     OPENROUTER_CONTROLS = {LIGHT: {'enabled': False}, SPECIALIST: {'enabled': False}, FALLBACK: {'effort': 'none'}}
     BRIEF_LEAD = 'LIGHT'
     RESERVE_PRICES = {LIGHT: (1.5e-6, 7.5e-6), FALLBACK: (2.0e-6, 1.2e-5), SPECIALIST: (4.5e-6, 2.25e-5)}
-    EPISODE_CEILING = 5.0 / 90
+    KEY_TARGET = 0.8
+    SHOPPER_SHARE = 0.0067
+    EPISODE_CEILING = min((KEY_TARGET * 2.0 - 30 * SHOPPER_SHARE) / 30, (KEY_TARGET * 5.0 - 90 * SHOPPER_SHARE) / 90)
     CALL_CAP = 36
     SPECIALIST_TOKENS = 2500
     SPECIALIST_DISPATCHES = 2
@@ -2091,7 +2196,14 @@ class InferenceModelPolicy:
             return None, 'specialist_cap'
         bound = self.upper_bound(payload)
         if self.settled + bound > self.EPISODE_CEILING:
-            return None, 'spend_guard'
+            price_out = self.RESERVE_PRICES[model][1]
+            asked = int(payload.get('max_tokens') or 0)
+            room = self.EPISODE_CEILING - self.settled - (bound - asked * price_out)
+            tokens = int(room / price_out) if price_out else 0
+            if tokens * 2 < asked:
+                return None, 'spend_guard'
+            payload['max_tokens'] = tokens
+            bound = self.upper_bound(payload)
         self.calls += 1
         self.reserved = bound
         if model == self.SPECIALIST:
@@ -2324,11 +2436,21 @@ class Reading:
 
 class Interpreter:
     DEFINITIVE = (('403', 'key limit exceeded'), ('402', 'insufficient credits'), ('402', 'requires more credits'))
+    AFFORD = 'can only afford'
+
+    @classmethod
+    def affordable(cls, status, body):
+        if str(status) != '402' or cls.AFFORD not in body:
+            return None
+        tail = body.split(cls.AFFORD, 1)[1].split()
+        digits = ''.join(char for char in (tail[0] if tail else '') if char.isdigit())
+        return int(digits) if digits else 0
 
     def __init__(self, policy, wire, telemetry):
         self.policy = policy
         self.wire = wire
         self.telemetry = telemetry
+        self.shortfall = 0
 
     def _payload(self, purpose, target, view, model, mend, previous):
         envelope = {'purpose': purpose, 'target': target, 'view': view}
@@ -2354,6 +2476,19 @@ class Interpreter:
             calls += 1
             data, error = self.wire.infer(payload)
             content, fault = self._receive(purpose, stage, model, bound, data, error, mend is not None)
+            if fault == 'afford':
+                tokens = int(payload.get('max_tokens') or 0)
+                smaller = min(tokens // 2, self.shortfall - 32) if self.shortfall else tokens // 2
+                if smaller < 64:
+                    continue
+                payload = dict(payload, max_tokens=smaller)
+                bound, refusal = self.policy.admit(payload)
+                if refusal:
+                    self.telemetry.emit('inference_blocked', purpose=purpose, stage=stage, reason=refusal)
+                    return Reading(None, delivered, 'refused:' + refusal, mend, calls, repaired)
+                calls += 1
+                data, error = self.wire.infer(payload)
+                content, fault = self._receive(purpose, stage, model, bound, data, error, mend is not None)
             if fault:
                 continue
             parsed, fault = self._one_object(content)
@@ -2393,10 +2528,14 @@ class Interpreter:
             body = str((error or {}).get('body') or '').casefold() if isinstance(error, dict) else ''
             definite = isinstance(status, int) and status >= 400
             self.policy.settle(bound, 0.0 if definite else None)
-            if any(str(status) == code and phrase in body for code, phrase in self.DEFINITIVE):
+            afford = self.affordable(status, body)
+            if afford is None and any(str(status) == code and phrase in body for code, phrase in self.DEFINITIVE):
                 self.policy.closed = 'key_exhausted'
             self.telemetry.emit('inference', outcome='provider_failure', status=status,
                                 kind=(error or {}).get('kind') if isinstance(error, dict) else None, **record)
+            if afford is not None:
+                self.shortfall = afford
+                return None, 'afford'
             return None, 'provider'
         usage = data.get('usage') if isinstance(data.get('usage'), dict) else {}
         cost = usage.get('cost')
@@ -3548,6 +3687,7 @@ class Ledger:
         self.checked = set()
         self.checked_offers = {}
         self.unopenable = set()
+        self.open_misses = {}
         self.refreshed = set()
 
     def tick(self):
@@ -3570,6 +3710,10 @@ class Ledger:
             if isinstance(value, dict) and isinstance(value.get('unit'), str) and \
                     isinstance(value.get('applies_to'), list) and price_key in value['applies_to']:
                 return value['unit']
+        own = {Amount.literal(value) for value in (record.values() if isinstance(record, dict) else ())
+               if isinstance(value, str) and MoneyGrammar.is_unit(value)}
+        if len(own) == 1:
+            return own.pop()
         budget = self.charter.budget
         if budget is None:
             return None
@@ -3671,19 +3815,59 @@ class Ledger:
         return changed
 
     CODE_WORDS = frozenset(('code', 'id', 'sku', 'variant', 'ref'))
+    GENERIC_PARTS = frozenset(('id', 'code', 'chosen', 'selected', 'pick', 'picked', 'ref', 'key', 'the', 'which'))
+
+    @staticmethod
+    def _same_parts(left, right):
+        return {part for part in left if any(part == other or part.rstrip('s') == other.rstrip('s') for other in right)}
+
+    def variant_refs(self):
+        out = []
+        for face in self.toolbox.faces:
+            if face.role not in ('basket_add', 'buy'):
+                continue
+            taken = {face.slots.get('item_id'), face.slots.get('count'), face.slots.get('text'), face.slots.get('lines')}
+            for key, spec in face.properties.items():
+                if key in taken or not isinstance(spec, dict) or spec.get('type') not in ('string', 'integer'):
+                    continue
+                parts = Toolbox.name_parts(key) - self.GENERIC_PARTS
+                if parts:
+                    out.append((face, key, parts))
+        return out
+
+    def variant_list(self, record):
+        lists = [(key, value) for key, value in record.items()
+                 if isinstance(value, list) and value and all(isinstance(row, dict) for row in value)]
+        for face, arg, parts in self.variant_refs():
+            for key, rows in lists:
+                fields = sorted({str(name) for row in rows for name in row})
+                code = arg if arg in fields else next(
+                    (name for name in fields if (Toolbox.name_parts(name) - self.GENERIC_PARTS) and
+                     len(self._same_parts(Toolbox.name_parts(name) - self.GENERIC_PARTS, parts)) ==
+                     len(Toolbox.name_parts(name) - self.GENERIC_PARTS)), None)
+                if code is None and not self._same_parts(Toolbox.name_parts(key), parts):
+                    continue
+                return face, arg, key, rows, code
+        return None
     PRICE_WORDS = frozenset(('price', 'cost', 'amount'))
     STOCK_WORDS = frozenset(('stock', 'available', 'availability', 'instock'))
 
     def _variants(self, offer, record):
-        rows = next((value for value in record.values() if isinstance(value, list) and value and
-                     all(isinstance(row, dict) for row in value)), None)
-        if rows is None:
-            return False
+        bound = self.variant_list(record)
+        if bound is None:
+            changed = bool(offer.children)
+            offer.children = []
+            return changed
+        face, arg, list_key, rows, code_key = bound
+        face.slots['variant_id'] = arg
         changed, children = False, []
         for number, row in enumerate(rows):
             named = {key: Toolbox.name_parts(key) for key in row}
-            code = next((row[key] for key, parts in named.items() if parts & self.CODE_WORDS and
-                         isinstance(row[key], (str, int)) and not isinstance(row[key], bool)), number)
+            if code_key in row and isinstance(row[code_key], (str, int)) and not isinstance(row[code_key], bool):
+                code = row[code_key]
+            else:
+                code = next((row[key] for key, parts in named.items() if parts & self.CODE_WORDS and
+                             isinstance(row[key], (str, int)) and not isinstance(row[key], bool)), number)
             variant = self.offers.get('%s~%s' % (offer.key, code))
             if variant is None:
                 variant = Offer('%s~%s' % (offer.key, code), offer.raw_id, offer.first_seen)
@@ -3709,7 +3893,10 @@ class Ledger:
             variant.fields, variant.facts = fields, set(offer.facts) | set(options)
             variant.price = price if price is not None else offer.price
             variant.stock = stock if isinstance(stock, (bool, int)) else offer.stock
-            variant.opened, variant.record, variant.items = True, record, offer.items
+            own = {key: value for key, value in record.items() if key != list_key}
+            own['variant'] = dict({key: value for key, value in row.items() if not isinstance(value, (dict, list))},
+                                  **options)
+            variant.opened, variant.record, variant.items = True, own, offer.items
             variant.fresh, variant.step, variant.tool = self.stamp, offer.step, offer.tool
             children.append(variant.key)
         offer.children = children
@@ -3816,7 +4003,7 @@ class Ledger:
 
     def learn_columns(self, chain, rows, excluded):
         held = self.columns.setdefault(id(chain), {'rows': 0, 'values': {}, 'missing': set(),
-                                                   'query': str(chain.literal).casefold()})
+                                                   'query': str(chain.literal).casefold(), 'item': getattr(chain, 'item', None)})
         for row in rows:
             held['rows'] += 1
             present = {str(key) for key, value in row.items() if isinstance(value, str) and value.strip()}
@@ -3850,23 +4037,35 @@ class Ledger:
                     return named[0][1]
         queries = {}
         for held in filled:
-            queries.setdefault(held['query'], []).append(held)
+            queries.setdefault((held.get('item'), held['query']), []).append(held)
         if len(queries) < 2:
             return self.provisional_field(filled, keys, values)
-        moving = []
+        items = {}
+        for (item, _), chains in queries.items():
+            items.setdefault(item, []).append(chains)
+
+        def ruling(key, chains):
+            seen = [value for held in chains for value in held['values'][key]]
+            top = max(set(seen), key=seen.count)
+            return top if seen.count(top) * 2 >= len(seen) else None
+
+        across, stable = [], []
         for key in keys:
-            ruling = set()
-            for chains in queries.values():
-                seen = [value for held in chains for value in held['values'][key]]
-                top = max(set(seen), key=seen.count)
-                if seen.count(top) * 2 < len(seen):
+            per_item = {}
+            for item, groups in items.items():
+                tops = {ruling(key, chains) for chains in groups}
+                if None in tops or len(tops) != 1:
                     break
-                ruling.add(top)
+                per_item[item] = tops.pop()
             else:
-                if len(ruling) > 1:
-                    moving.append((len(values[key]), key))
-        if moving:
-            return min(moving)[1]
+                if len(items) > 1 and len(set(per_item.values())) > 1:
+                    across.append((len(values[key]), key))
+                elif any(len(groups) > 1 for groups in items.values()):
+                    stable.append((len(values[key]), key))
+        if across:
+            return min(across)[1]
+        if stable:
+            return min(stable)[1]
         return self.provisional_field(filled, keys, values)
 
     def provisional_field(self, filled, keys, values):
@@ -4142,6 +4341,29 @@ class Frontier:
     def content(text):
         return {piece for piece in Fold.parts(text) if piece not in SourceText.FUNCTION}
 
+    @staticmethod
+    def label_heads(label):
+        parts = [str(label)]
+        for mark in ('&', ',', '/', '+', ' and ', ' or '):
+            parts = [piece for part in parts for piece in part.split(mark)]
+        heads = set()
+        for part in parts:
+            pieces = [piece for piece in Fold.parts(part) if piece not in SourceText.FUNCTION]
+            heads.update(pieces[-1:])
+        return heads
+
+    POSTMODIFIERS = frozenset(('with', 'without', 'for', 'in', 'that', 'which', 'who', 'whose', 'where', 'from', 'to',
+                               'under', 'at', 'on', 'by', 'near', 'like', 'having'))
+
+    @classmethod
+    def head_phrase(cls, pieces):
+        out = []
+        for piece in pieces:
+            if piece in cls.POSTMODIFIERS and out:
+                break
+            out.append(piece)
+        return out
+
     def names(self, item, label):
         memo = self.__dict__.setdefault('named', {})
         if (item.ref, label) in memo:
@@ -4151,14 +4373,13 @@ class Frontier:
             for number in range(len(source.sentences)):
                 text = source.sentence_text(number)
                 self.said |= self.content(text) - Fold.negated(text)
-        named = self.content(label)
+        theirs = Compare.stems(self.label_heads(label))
         score = None
-        if named and named <= self.said:
-            theirs = Compare.stems(named)
-            for _, pieces in item.heads:
-                mine = Compare.stems({piece for piece in pieces if piece not in SourceText.FUNCTION})
-                if mine & theirs:
-                    score = max(score or 0.0, len(mine & theirs) / len(mine | theirs))
+        for _, pieces in item.heads:
+            content = [piece for piece in self.head_phrase(pieces) if piece not in SourceText.FUNCTION]
+            if content and Compare.stems({content[-1]}) & theirs:
+                words = self.content(label)
+                score = len(words & self.said) / len(words) if words else 0.0
         memo[(item.ref, label)] = score
         return score
 
@@ -4171,7 +4392,8 @@ class Frontier:
 
     def domain(self, item):
         ledger = self.ledger
-        labels = {ledger.category_of(offer) for offer in ledger.offers.values()} - {None}
+        carried = {key for (ref, _), chain in ledger.chains.items() if ref == item.ref for key in chain.seen}
+        labels = {ledger.category_of(ledger.offers[key]) for key in carried if key in ledger.offers} - {None}
         best, cover = set(), 0.0
         for label in labels:
             score = self.names(item, label)
@@ -4273,7 +4495,8 @@ class Frontier:
             while high > low and whole[high - 1] in name:
                 high -= 1
             for want in [whole] + ([whole[low:high]] if 0 < high - low < len(whole) else []):
-                if want and any(Fold.states(text, want) or Compare.stems(want) <= Compare.stems(Fold.parts(text))
+                if want and any(Fold.states(text, want) or
+                                Compare.stems(want) <= Compare.stems(set(Fold.parts(text)) - Fold.negated(text))
                                 for text in texts):
                     return True
         return False
@@ -4497,13 +4720,42 @@ class Frontier:
                 return other
         return None
 
+    COUNTS = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10}
+    REQUESTING = frozenset(('want', 'need', 'get', 'buy', 'order', 'looking', 'after', 'like', 'please', 'require', 'find',
+                        'bring', 'pick'))
+    NEW = frozenset(('a', 'an', 'one', 'another', 'second', 'other', 'separate', 'extra'))
+    FRESH = frozenset(('another', 'second', 'other', 'separate', 'extra'))
+    JOINS = frozenset(('and', 'plus'))
+
     def mentions(self, pieces):
-        said = Fold.parts(self.loop.source.text)
+        source = self.loop.source
         head = [piece for piece in pieces if piece not in SourceText.FUNCTION][-1:]
         if not head:
             return 0
-        return sum(1 for index, piece in enumerate(said) if piece == head[0] and index and
-                   said[index - 1] in ('a', 'an', 'another', 'second', 'separate', 'extra'))
+        best = 0
+        for number in range(len(source.sentences)):
+            said = source.sentence_pieces(number)
+            if not set(said) & self.REQUESTING:
+                continue
+            counted, marks = 0, []
+            for index, piece in enumerate(said):
+                if piece == head[0]:
+                    for word in said[max(0, index - 3):index]:
+                        if word in self.COUNTS:
+                            counted = max(counted, self.COUNTS[word])
+                        elif word.isdigit() and int(word) >= 2:
+                            counted = max(counted, int(word))
+                    if index and said[index - 1] in self.NEW:
+                        marks.append(index)
+                elif piece == 'one' and marks and index and (said[index - 1] in self.FRESH or
+                                                             said[index - 1] in self.JOINS):
+                    marks.append(index)
+            things = 1 if marks else 0
+            for before, after in zip(marks, marks[1:]):
+                if set(said[before + 1:after]) & self.JOINS or said[after - 1] in self.FRESH:
+                    things += 1
+            best = max(best, counted, things)
+        return best
 
     def domains(self):
         domains, vetoed, spans = {}, {}, {}
@@ -4549,8 +4801,10 @@ class Frontier:
         refs = {must.ref for entry in entries[:1] for must in self.brief.musts_for(entry.item.ref)}
         groups, index = {}, 0
 
+        blocked = getattr(getattr(self, 'ledger', None), 'unopenable', set())
+
         def tier(entry):
-            if not entry.offer.opened:
+            if not entry.offer.opened and entry.offer.key not in blocked:
                 return 0
             return sum(1 for name, cell in entry.cells if name in refs and cell.grade != Grade.PASS)
 
@@ -4699,8 +4953,12 @@ class Frontier:
                          (ledger.revision, gap.signature) not in loop.arbiter.tried and
                          loop.arbiter.affordable(gap, decision)]
                 if reads and loop.commit is None:
+                    chances = {entry.offer.key: entry.chance for entries in domains.values() for entry in entries}
                     for gap in reads:
-                        gap.value = max(gap.value, self.WORTH)
+                        if gap.kind in ('open', 'open_many'):
+                            gap.value = max(self.WORTH, max(chances.get(key, 0.0) for key in gap.offers))
+                        else:
+                            gap.value = max(gap.value, self.WORTH)
                     decision.gaps, decision.reason = reads, 'read on before a decline'
                     return decision
                 last = self.last_look(decision, domains)
@@ -4870,16 +5128,36 @@ class Questioner:
 
 
 class ReplyReader:
-    CONTRAST = frozenset(('but', 'however', 'except', 'instead', 'rather', 'unless', 'though', 'although', 'only',
-                          'if', 'provided', 'wait', 'actually', 'cheaper', 'different', 'another', 'other'))
+    CONTRAST = frozenset(('but', 'however', 'except', 'instead', 'rather', 'though', 'although', 'only', 'wait',
+                          'actually', 'cheaper', 'different', 'another', 'other'))
+    CONDITIONAL = (('if',), ('unless',), ('provided',), ('providing',), ('assuming',), ('as', 'long', 'as'),
+                   ('so', 'long', 'as'), ('on', 'condition'), ('on', 'the', 'condition'), ('subject', 'to'),
+                   ('given', 'that'), ('in', 'case'))
+    TEMPORAL = (('as', 'soon', 'as'), ('once',), ('whenever',))
+    DEFERENCE = frozenset(('think', 'feel', 'believe', 'like', 'want', 'prefer', 'wish', 'see', 'agree', 'reckon'))
+
+    @classmethod
+    def conditional(cls, text):
+        pieces = Fold.parts(text)
+        for runs, temporal in ((cls.CONDITIONAL, False), (cls.TEMPORAL, True)):
+            for run in runs:
+                at = Fold.find_run(pieces, list(run))
+                while at >= 0:
+                    after = [piece for piece in pieces[at + len(run):at + len(run) + 4] if piece != 'that']
+                    subject = after[0] if after else None
+                    if subject is not None and subject not in ('possible', 'soon'):
+                        if subject != 'you':
+                            return True
+                        verb = after[1] if len(after) > 1 else None
+                        if not temporal and verb not in cls.DEFERENCE:
+                            return True
+                    at = Fold.find_run(pieces, list(run), at + 1)
+        return False
     AFFIRM = frozenset(('yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'fine', 'go', 'ahead', 'please', 'proceed', 'do',
                         'it', 'that', 'great', 'perfect', 'good', 'sounds', 'alright', 'absolutely', 'definitely',
                         'thanks', 'thank', 'you', 'buy', 'order', 'works', 'is', 'right', 'correct'))
 
     KINDS = ('yes', 'no', 'picked', 'unclear', 'confused', 'pacing')
-    CONDITIONS = (('as', 'long', 'as'), ('so', 'long', 'as'), ('on', 'condition'), ('assuming',), ('subject', 'to'),
-                  ('as', 'soon', 'as'))
-
     @staticmethod
     def coded(question, text):
         said = Fold.parts(text)
@@ -4960,8 +5238,7 @@ class ReplyReader:
                 contrast = True
             if not heard and token.kind != 'function' and token.norm not in ReplyReader.AFFIRM:
                 residue.append(token.norm)
-        pieces = Fold.parts(text)
-        if any(Fold.find_run(pieces, list(run)) >= 0 for run in ReplyReader.CONDITIONS):
+        if ReplyReader.conditional(text):
             contrast = True
         affirmed = any(source.tokens[k].norm in ('yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'go', 'proceed',
                                                  'fine', 'please')
@@ -4998,6 +5275,12 @@ class Planner:
                 if value > 0:
                     opens.append((value, entry))
             opens.sort(key=lambda pair: (-pair[0], pair[1].offer.first_seen))
+            refs = [must.ref for must in loop.brief.musts_for(item.ref)]
+            stated = {entry.offer.key: sum(1 for name, cell in entry.cells if name in refs and cell.grade == Grade.PASS)
+                      for _, entry in opens}
+            order = [entry for _, entry in sorted(enumerate(entry for _, entry in opens),
+                                                  key=lambda pair: (-stated[pair[1].offer.key], pair[0]))]
+            opens = [(value, entry) for (value, _), entry in zip(opens, order)]
             many = loop.toolbox.first('inspect_many')
             if many is not None and len(opens) > 1:
                 batch = opens[:many.limit or 4]
@@ -5216,7 +5499,7 @@ class Planner:
         quoted = ledger.quotes.get(signature)
         if toolbox.fee_words() and (quoted is None or quoted[1] < max(ledger.last_cart_change, ledger.last_store_change)):
             quoter = toolbox.quote_tool()
-            for _, key, count in (basket if quoter is not None else []):
+            for key, count in (wanted.items() if quoter is not None else []):
                 if ('quote', signature, key) not in ledger.refreshed:
                     return [Gap('measure', band=0, rank=(2,), args={'quote': True, 'count': count},
                                 offers=(key,), reason='payable includes a fee')]
@@ -5883,7 +6166,8 @@ class FrontierLoop:
 
     def learn(self, face, observation, context):
         entry = self.pathbook.known(face.name, observation)
-        if entry is not None and not (entry.vacuous and entry.records(observation)):
+        unsettled = entry is not None and context.get('requested_id') is not None and 'id' not in entry.fields
+        if entry is not None and not (entry.vacuous and entry.records(observation)) and not unsettled:
             return entry
         witnessed = self.pathbook.witnessed(face.name, observation, context)
         if self.pathbook.proven(witnessed, face.role):
@@ -5939,10 +6223,13 @@ class FrontierLoop:
             if changed:
                 self.telemetry.emit('store_changed', offers=1)
             if opened is None:
-                if face.name in self.toolbox.reading:
+                ledger.open_misses[offer.key] = ledger.open_misses.get(offer.key, 0) + 1
+                if ledger.open_misses[offer.key] >= 2:
                     ledger.unopenable.add(offer.key)
-                else:
-                    self.toolbox.unreading.add(face.name)
+                if face.name not in self.toolbox.reading:
+                    self.toolbox.misses.setdefault(face.name, set()).add(offer.key)
+                    if len(self.toolbox.misses[face.name]) >= 3:
+                        self.toolbox.unreading.add(face.name)
                 self.telemetry.emit('record_unmatched', gap=gap.kind)
             else:
                 self.toolbox.reading.add(face.name)
@@ -5971,9 +6258,20 @@ class FrontierLoop:
             if self.decision is not None and self.decision.basket:
                 signature = Frontier.signature(self.decision.basket)
                 ledger.line_quotes[(signature, gap.offers[0])] = total
-                parts = [ledger.line_quotes.get((signature, key)) for _, key, _ in self.decision.basket]
-                if all(part is not None for part in parts) and len({part.unit for part in parts}) == 1:
-                    ledger.quotes[signature] = (Amount(sum(part.value for part in parts), parts[0].unit), ledger.stamp)
+                wanted = {}
+                for _, key, count in self.decision.basket:
+                    wanted[key] = wanted.get(key, 0) + count
+                parts = [(key, ledger.line_quotes.get((signature, key))) for key in wanted]
+                if all(part is not None for _, part in parts) and len({part.unit for _, part in parts}) == 1:
+                    value = sum(part.value for _, part in parts)
+                    fees = set()
+                    for key, part in parts:
+                        price = ledger.offers[key].price
+                        fees.add(part.value - price.value * wanted[key] if price is not None and
+                                 price.comparable(part.unit) else None)
+                    if len(parts) > 1 and None not in fees and len(fees) == 1 and self.toolbox.fee_once():
+                        value -= fees.pop() * (len(parts) - 1)
+                    ledger.quotes[signature] = (Amount(value, parts[0][1].unit), ledger.stamp)
                     ledger.bump()
             return
         if gap.kind in ('stage_add', 'stage_remove', 'measure'):

@@ -1418,3 +1418,15 @@ passed a gate on that set and on the v8 reviewer's held-out worlds: no world tha
 - `tests/test_x2_package9.py` (49 tests) joins the tree.
 - `identities.json` advances X2 from v8 (committed `6eb29a746`) to v9.
 - Every X2 test file passes in the checkout: 460 tests, including the two `money_conflict` nodes, now through N14.
+
+## 51. X2 v9 release gate; checkpoint accepts a fast-forwarded public reference (about 05:20 UTC, December 10)
+
+- **Release gate (`release_x.py X2`) on the checkout:** all 12 gates pass. Artifact `7e30a488…`, 322,720 bytes; it
+  equals the builder's.
+- **Checkpoint tooling.** `public/oro` was fast-forwarded by its owner from the pinned `6b1342b` to `77916de`, the
+  validator update in section 47. The update is clean and changes no agent contract.
+  - The checkpoint now accepts a clean descendant of the pinned commit and reports the commits in between
+    (`public_reference_advanced`).
+  - `checkpoint.py source` passes, with identities X0 v35, X1 v22 and X2 v9.
+  - The practice-world runner keeps its own copy, pinned at `6b1342b` (`notes/practice-world/runner.lock`). 77916de
+    changes only cost reporting, which runs in `shadow` by default.
