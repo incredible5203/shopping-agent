@@ -547,3 +547,18 @@ the backlog of decisions D18-D36 recorded in AGENTS.md.
     checks.
 - **Wesley's briefing:**
   [wesley-run-cost-rules-briefing-2026-12-10.md](wesley-run-cost-rules-briefing-2026-12-10.md).
+
+## December 10, 2026: rule 3 clarified (one ceiling per episode)
+
+The fork session asked how to read rule 3 of "Run cost and key refusals"
+([question](../forks/kevin-rule3-spend-guard-briefing-2026-12-10.md)). The
+user confirmed the uniform reading
+([AGENTS.md](../AGENTS.md#run-cost-and-key-refusals-user-december-10-2026)).
+- **The ceiling.** Every episode gets the same ceiling, which keeps rule 1
+  (80% of the cap) for any task mix: $0.0377 at the current share.
+- **Excluded.** Size-aware shares, and a bound at the hard cap alone.
+- **Within an episode** the ceiling may be allocated freely, and the
+  pre-call check adds the next call's cost.
+- **The forks.** fork_1 adds that pre-call check in its next version, and
+  fork_2 rebases its guards
+  ([briefing](wesley-run-cost-rules-briefing-2026-12-10.md)).

@@ -1584,10 +1584,35 @@ and decision D33.
      X agents use $0.0067 per task.
    - Calibrate it from the first sealed run, which reports the agent's part
      separately from the key total.
-3. **Spend guards leave room for the validator's share.** A per-episode
-   spend guard is based on the cap minus the validator's share, so that rule
-   1 holds over the run's task count. Where a response reports `usage.cost`,
-   the guard also checks actual cost, not only pre-call estimates.
+3. **Spend guards: one ceiling per episode that holds for any task mix.**
+   The user confirmed this reading on December 10, 2026, after the fork
+   session's question in
+   [kevin-rule3-spend-guard-briefing-2026-12-10.md](forks/kevin-rule3-spend-guard-briefing-2026-12-10.md).
+   - **The ceiling.** Every episode gets the same ceiling, computed as
+     `(0.8 × cap − share × n) / n` for a run of `n` tasks.
+     - An agent cannot tell qualifying from the race, so it takes the smaller
+       of the two: qualifying is $2 over 30 tasks, the race $5 over 90.
+     - With the conservative share of $0.0067 per task, the ceiling is
+       **$0.0377**.
+     - When a sealed run calibrates the share, the ceiling moves with it.
+   - **Any task mix.** The ceiling keeps rule 1 for every task mix, including
+     the worst case in which every task spends its full ceiling.
+     - A guard that gives some tasks more than others is not allowed, whether
+       by size, item count or step count. Episodes cannot see each other, so
+       what one task gets more cannot be taken from another, and the run
+       total would then depend on the task mix.
+     - A guard bounded only by the hard cap does not meet rule 1 for every
+       mix, so it does not meet this rule either.
+   - **No borrowing.** An episode that spends less leaves nothing to others.
+     Within its own episode the agent allocates the ceiling as it chooses,
+     for example across the items of a basket. Large tasks fit by spending
+     less per step, not by taking a larger share.
+   - **Checks.** Before each model call the guard adds that call's expected
+     cost, or its `max_tokens` bound, so the last call cannot carry the
+     episode over the ceiling. Where a response reports `usage.cost`, the
+     guard also checks actual cost.
+   - **Transition.** A line whose guard does not meet this applies it in its
+     next version.
 4. **Key refusals are read as the validator reads them.**
    - Only these are definitive:
      - 403 "key limit exceeded";
