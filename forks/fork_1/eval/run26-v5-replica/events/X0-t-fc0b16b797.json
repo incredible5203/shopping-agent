@@ -1,0 +1,240 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 35,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 36,
+  "tool": "decline"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "compare": "contrast_products",
+   "ask": "contact_customer",
+   "cart": "put_quantity",
+   "cart_view": "trolley_contents",
+   "buy": "submit_purchase",
+   "decline": "decline"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 2150.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "power lenses: up to +/- 6.00",
+    "lens color: clear or multicolor"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "sweep",
+  "step": 11,
+  "item": 1,
+  "notes": [
+   "\"Prescription glasses\": 40 of 112 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 15,
+  "steps": 4
+ },
+ {
+  "kind": "decline_proof",
+  "step": 35,
+  "found": []
+ },
+ {
+  "kind": "terminal_act",
+  "step": 35,
+  "basket": [
+   "p-c15c86c295a3"
+  ]
+ },
+ {
+  "kind": "end",
+  "ending": "declined",
+  "steps": 36,
+  "model_calls": 11,
+  "spend": 0.02124
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "put_quantity"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "submit_purchase"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "compare": "contrast_products",
+   "ask": "contact_customer",
+   "cart": "put_quantity",
+   "cart_view": "trolley_contents",
+   "buy": "submit_purchase",
+   "decline": "decline"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 15500.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "screen: at least 43 inches"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "bind",
+  "step": 2,
+  "aisle": "smart tv",
+  "model": true,
+  "needs": 1
+ },
+ {
+  "kind": "judge",
+  "step": 2,
+  "lines": 1,
+  "model": true
+ },
+ {
+  "kind": "bind",
+  "step": 3,
+  "aisle": "smart tv",
+  "model": true,
+  "needs": 1
+ },
+ {
+  "kind": "judge",
+  "step": 3,
+  "lines": 1,
+  "model": true
+ },
+ {
+  "kind": "bind",
+  "step": 5,
+  "aisle": "smart tv",
+  "model": true,
+  "needs": 1
+ },
+ {
+  "kind": "settle_check",
+  "step": 10,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 11,
+  "model_calls": 16,
+  "spend": 0.01554
+ }
+]

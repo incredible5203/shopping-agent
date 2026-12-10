@@ -1,0 +1,105 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "find_goods"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "detail_product"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "contact_customer"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "contrast_products"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "put_quantity"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "trolley_contents"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "submit_purchase"
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "find_goods",
+   "detail": "detail_product",
+   "compare": "contrast_products",
+   "ask": "contact_customer",
+   "cart": "put_quantity",
+   "cart_view": "trolley_contents",
+   "buy": "submit_purchase",
+   "decline": "decline"
+  },
+  "items": 1,
+  "literal": {
+   "budget": 715.0,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "pattern: embroidery",
+    "material: not leather"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "batch_read",
+  "step": 8,
+  "steps": 1
+ },
+ {
+  "kind": "widen",
+  "step": 8,
+  "reads": 1
+ },
+ {
+  "kind": "settle_check",
+  "step": 10,
+  "faults": []
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 11,
+  "model_calls": 11,
+  "spend": 0.01674
+ }
+]
