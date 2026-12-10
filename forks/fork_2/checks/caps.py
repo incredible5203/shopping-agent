@@ -1,5 +1,6 @@
 """Offline cases for a Sasu-line agent's call caps: they grow with the requested items, and loop calls past the base cap
-run only while the episode's spend is under the soft cap (the run budget's share per episode).
+run only while the episode's spend is under the soft cap (below the rule-3 ceiling); spends are set at 0.8 and 1.2 times
+the agent's own soft cap.
 Usage: python3 -I checks/caps.py AGENT_PATH
 """
 import runpy
@@ -21,11 +22,12 @@ def main():
         ok += good
         total += 1
         print('ok ' if good else 'BAD', f'{count} items: all calls {ep.limits.all_calls} (want {want_all}), loop calls {loop} (want {want_loop})')
-    for cost, want_runs in ((0.04, True), (0.06, False)):
+    for share, want_runs in ((0.8, True), (1.2, False)):
         ep, _ = lib['episode'](m, client, listings=[], items=[('a', 'A', 1, []), ('b', 'B', 1, []), ('c', 'C', 1, [])])
         if hasattr(ep, 'scale_calls'):
             ep.scale_calls()
         ep.loop_calls = ep.limits.loop_calls + 1
+        cost = round(ep.limits.spend_soft * share, 4)
         ep.cost = cost
         ran = []
 

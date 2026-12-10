@@ -23,6 +23,12 @@ NO_NAME = ('none', 'null', 'n/a', 'unknown')
 RULED_HOLDS = 2
 AFFORD_SHARE = 0.8
 AFFORD_FLOOR = 256
+RUN_CAPS = ((2.0, 30), (5.0, 90))
+CAP_SHARE = 0.8
+VALIDATOR_SHARE = 0.0067
+SPEND_CEILING = min((CAP_SHARE * cap / tasks - VALIDATOR_SHARE for cap, tasks in RUN_CAPS))
+SOFT_SHARE = 0.7
+GUESS_MARGIN = 1.25
 SHELF_LEAD = 2
 SHELF_MIN_READ = 30
 SHELF_FLAG_READ = 12
@@ -828,6 +834,9 @@ def _need_clauses(text: str) -> tuple[str, list[str]]:
             wanted.append(clause)
     return (', '.join(wanted), barred)
 
+def _chars(messages: list[dict[str, Any]]) -> int:
+    return sum((len(m.get('content')) if isinstance(m.get('content'), str) else len(_dump(m.get('content'))) for m in messages))
+
 def _bare_value(text: Any) -> str:
     bare = re.sub('\\s*\\([^)]*\\)', ' ', str(text)).strip()
     return bare if re.search('[a-z0-9]', bare, re.I) else str(text)
@@ -1423,9 +1432,10 @@ class _Limits:
         self.open_gap = 0.5
         self.calm_after = 40.0
         self.calm_gap = 0.0
-        self.spend_soft = 0.055
-        self.spend_hard = 0.078
+        self.spend_soft = SPEND_CEILING * SOFT_SHARE
+        self.spend_hard = SPEND_CEILING
         self.heavy_room = 0.02
+        self.light_room = 0.004
         self.all_calls = 60
         self.loop_calls = 42
         self.item_calls = 16
@@ -1848,6 +1858,19 @@ class Runtime:
         paid, chars = self.model_paid.get(HEAVY) or (0.0, 0)
         return max(self.limits.heavy_room, paid / chars * len(prompt)) if chars else self.limits.heavy_room
 
+    def call_guess(self, model: str, messages: list[dict[str, Any]]) -> float:
+        paid, chars = self.model_paid.get(model) or (0.0, 0)
+        if chars and paid > 0:
+            return paid / chars * _chars(messages) * GUESS_MARGIN
+        return self.limits.heavy_room if model == HEAVY else self.limits.light_room
+
+    def fits(self, model: str, messages: list[dict[str, Any]]) -> bool:
+        guess = self.call_guess(model, messages)
+        if self.cost + guess <= self.limits.spend_hard:
+            return True
+        self.trace.append({'kind': 'spend_skip', 'model': model, 'cost': round(self.cost, 4), 'guess': round(guess, 4)})
+        return False
+
     def judges(self, limit: float | None=None) -> list[str]:
         if limit is None:
             limit = self.limits.spend_soft
@@ -1866,6 +1889,8 @@ class Runtime:
             if self.model_room() < self.limits.call_floor:
                 self.trace.append({'kind': 'late_call_skipped', 'at': round(self.clock(), 1)})
                 return None
+            if not self.fits(model, messages):
+                continue
             self.calls += 1
             tries = 0
             while True:
@@ -1938,7 +1963,7 @@ class Runtime:
             self.cost += float(usage['cost'])
             paid = self.model_paid.setdefault(model, [0.0, 0])
             paid[0] += float(usage['cost'])
-            paid[1] += sum((len(m.get('content')) if isinstance(m.get('content'), str) else len(_dump(m.get('content'))) for m in messages))
+            paid[1] += _chars(messages)
 
     def failed_call(self, result, data, row, model):
         error = result.error or {}
@@ -2224,6 +2249,8 @@ class Request:
         if self.no_credit:
             return None
         messages = [{'role': 'user', 'content': FORBID + '\n\nREQUEST:\n' + self.request}]
+        if not self.fits(LIGHT, messages):
+            return None
         ticket = _Ticket('forbid', LIGHT, _request('forbid', LIGHT, messages, CALLS['forbid'].tokens, None), self.where(), round(self.clock(), 1))
         return (self.models.send(ticket, self.model_room()), messages)
 

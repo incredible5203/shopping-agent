@@ -79,6 +79,39 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Rule 3: the ceiling and the pre-call check (December 10, 2026)
+
+Done in the working source, from AGENTS.md rule 3 as Kevin clarified it ("one ceiling per episode that holds for any
+task mix", option A of the fork session's briefing, confirmed by the user).
+- **The ceiling.**
+  - `spend_hard` is `SPEND_CEILING`, the smaller of `(0.8 × cap − share × n) / n` for qualifying and the race. With the
+    share at $0.0067 per task, it is $0.0377.
+  - `spend_soft` is 70% of it, $0.0264. Its proportion to the old $0.078 hard cap was 0.705.
+  - Every guard that used them moves with them: the heavy-model gate, the cart check, and loop calls past the base cap.
+- **The pre-call check.** Before every model call, including the first (`forbid`), `fits` adds the call's expected
+  cost:
+  - with an observation: the model's observed cost per request character in this episode, times the request size,
+    times 1.25;
+  - before the model has been seen: $0.02 for the heavy model, $0.004 otherwise.
+  - A call that would cross the ceiling is not sent. A heavy call falls back to the light model where its list allows.
+  - Actual reported cost is counted after each call, as before.
+
+Evidence:
+- **Offline, [`checks/ceiling.py`](checks/ceiling.py):** 6/6; the previous source 2/6. The cases: the ceiling value; a
+  heavy call skipped for the light one; a first light call not sent at the edge; an observed light call that fits is
+  sent; a heavy call expected above the room is not sent; reported cost is counted.
+- [`checks/caps.py`](checks/caps.py) now sets its spends at 0.8 and 1.2 times the agent's own soft cap: 5/5 on both
+  sources. Its old fixed $0.04 is above the new hard ceiling.
+- All other checks unchanged: finish 13/13, items 5/5, interview 4/4, budgets 7/7, refusals 5/5, order gate 5/5,
+  evidence 13/13, decline tasks 3/3. `value_match.py` and `hidden_needs.py` are unchanged.
+- **What it changes on recorded episodes** ([`analysis/ceiling_sim.py`](analysis/ceiling_sim.py),
+  [output](analysis/ceiling_sim.out), runs 12-15):
+  - It first intervenes in 11 of 60 single-goal episodes, at the final model cart check (6) and the dear audit (5).
+  - It intervenes in all 11 four-goal episodes, at the final model cart check (9) and the loop (2).
+  - Large tasks must now fit by spending less per item (AGENTS.md). In four-goal episodes the final model check is
+    45% of the cost.
+- The gate passes: structural Jaccard 0.914 against v8.
+
 ### Run-cost rules check (AGENTS.md "Run cost and key refusals", December 10, 2026)
 
 The validator's share is taken as AGENTS.md's conservative $0.0067 per task: $0.20 per 30 tasks, $0.60 per 90.
@@ -86,7 +119,7 @@ The validator's share is taken as AGENTS.md's conservative $0.0067 per task: $0.
 | Rule | fork_2 working source | State |
 |---|---|---|
 | 1. Key total at most 80% of the cap | <ul><li>Qualifying: 30 × $0.0228 (run14) + $0.20 = **$0.88** of $1.60</li><li>Race, at race 48's item mix (30/19/25/16 episodes of 1-4 items): $2.93. It is $3.89 of $4.00 if 2- and 3-item episodes cost as much as 1- and 4-item ones (the 2- and 3-item rates come from older builds).</li></ul> | Met. The race margin is thin at the upper bound, and the replica mean is rising (run06 $0.0186, run14 $0.0228). |
-| 3. Spend guards leave room for the share | `spend_soft` $0.055 and `spend_hard` $0.078 per episode, on reported `usage.cost`. Rule 1 over a run's tasks allows at most $0.0466 per episode in qualifying and $0.0377 in the race. Worst case: 30 × $0.078 + $0.20 = $2.54. | **Not met.** Rebasing the guards limits four-item episodes, which cost $0.051-0.061 now. A decision is needed. |
+| 3. One ceiling per episode for any task mix (clarified December 10) | Ceiling $0.0377 (hard; soft 70%, $0.0264) from `RUN_CAPS`, and a pre-call check of each call's expected cost (working source, below) | Met in the working source |
 | 4. Key refusals read as the validator reads them | Definitive only on 403 "key limit exceeded" or 402 "insufficient credits"/"requires more credits" without "can only afford". "Can only afford" retries smaller; other 402s are transient (`27e7ebc49`). | Met. |
 
 ### Paid run14 and run15: P-J (December 10, 2026, on the user's instruction)
