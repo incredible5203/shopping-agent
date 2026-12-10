@@ -79,6 +79,40 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### R-O1. Silence on a negated requirement, and the check's cheaper candidates (December 10, 2026)
+
+Done in the working source, from plan section 26. The run19 sweatshirt was not what it first seemed.
+- **What the listing states.** `p-eb4d46dfb609` lists "Large" among its sizes. Its fault is "sleeve length: not
+  short": it states no sleeve length on a shelf that does, and the judge rejects it in all 36 real episodes.
+- **Why nothing stopped it.** `ruled_out` handled a wholly negated requirement ("not short") by testing only for the
+  excluded value, and returned before the shelf-silence rule that applies to every other requirement. So no reading
+  ruled the listing out. The check model reasoned the same way ("nothing states short").
+- **Wrong assumption.** "A negated requirement is met unless the listing states the excluded value."
+  - The judge treats silence on a property the shelf states as unmet, whether the requirement is positive or
+    negated.
+  - P-A's judge evidence was 55 unmet of 56.
+- **The fix.** Negated requirements now get the same shelf-silence rule. The final check's cheaper candidates also
+  pass `ruled_out` (the reading of the model's own lines) on top of `cheaper_fits`, so every list shown to the model
+  has passed the checkout's test.
+
+Evidence:
+- **Offline.** [`checks/picks.py`](checks/picks.py) gains the case: under "not short", a cheaper listing silent on
+  sleeve length is not shown, while one stating it is. 8/8; the previous source 7/8.
+- **All judged listings, 57 brief wordings** ([`analysis/accepted_ruled.py`](analysis/accepted_ruled.py),
+  [output](analysis/accepted_ruled_o1.out)):
+  - 2 more request-not-met cases are caught in every reading (checkout 147 → 149 of 169).
+  - 2 accepted ones are newly stopped. Both are maternity trousers whose brief wrote "style: not casual" where the
+    judge decides on "occasion".
+- **All bought lines** ([`analysis/order_gate_check.py`](analysis/order_gate_check.py),
+  [output](analysis/order_gate_check_o1.out)): request-not-met lines stopped rise from 22 to 25. The accepted lines
+  are unchanged.
+- **The check's suggestions** ([`analysis/check_suggestions_kept.py`](analysis/check_suggestions_kept.py),
+  [output](analysis/check_suggestions_kept.out)): every right listing past checks put into orders is still shown,
+  and the run19 sweatshirt no longer is.
+- **Other checks.** `value_match.py`: request-not-met ruled out 75 → 77, accepted listings unchanged. All other
+  checks are unchanged, and `hidden_needs.py` too.
+- **The gate passes:** structural Jaccard 0.890 against v8.
+
 ### Paid run19 and run20: P-N (December 10, 2026, on the user's instruction)
 
 fork_2 (`b39ea9cc…`, build `4639c1a3b`) ran on the replica's 30 goals and the six four-goal baskets. Spend was

@@ -24,7 +24,7 @@ def main():
     m, client = lib['load'](sys.argv[1])
     results = []
     if not hasattr(m.Loom, 'item_pick'):
-        print('passed 0 of 7 (no per-item pick in this source)')
+        print('passed 0 of 8 (no per-item pick in this source)')
         return
     listings = [lib['listing'](*row) for row in COLAS + JAMS]
     items = [('cola', 'Cola', 1, ['pack type: single']), ('jam', 'Jam', 1, ['flavor: strawberry'])]
@@ -66,6 +66,14 @@ def main():
     shown = [i for i in ('p-b00001', 'p-b00002', 'p-b00003') if i + ' (' in block]
     results.append(('a jam line no record proves gets the strawberry jams no record rules out, not itself, at most three', shown == ['p-b00001', 'p-b00003'] or sorted(shown) == ['p-b00001', 'p-b00003'],
                     (shown, block.strip()[-200:])))
+
+    sweats = [lib['listing']('p-e00001', 'Sweatshirts', 3199, {'size': 'Small, Large', 'sleeve length': 'long'}),
+              lib['listing']('p-e00002', 'Sweatshirts', 900, {'size': 'Small, Medium, Large', 'fit': 'classic'}),
+              lib['listing']('p-e00003', 'Sweatshirts', 2500, {'size': 'Large', 'sleeve length': 'long'})]
+    ep, _ = lib['episode'](m, client, listings=sweats, items=[('sweatshirt', 'Sweatshirts', 1, ['size: large', 'sleeve length: not short'])], budget=5000, pick='cheapest', cart=[('p-e00001', 1)])
+    _, prompt = ep.check_prompt(False, ['p-e00001'])
+    block = prompt.split('OTHER LISTINGS THAT COULD CHANGE THE VERDICT')[-1] if 'OTHER LISTINGS THAT COULD CHANGE THE VERDICT' in prompt else ''
+    results.append(('"not short" on a shelf that states sleeve length: a cheaper listing silent on it is not shown; a cheaper one stating it is', 'p-e00002' not in block and 'p-e00003' in block, block.strip()[-200:]))
 
     for name, good, detail in results:
         print('ok ' if good else 'BAD', name, '|', str(detail)[:200])

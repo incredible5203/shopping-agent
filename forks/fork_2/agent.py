@@ -11277,7 +11277,7 @@ class CartCheck:
             pick = self.item_pick(number)
             pools: list[tuple[list[str], str]] = []
             if pick == 'cheapest' and self.price_of(line) is not None:
-                pools.append((sorted(self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))
+                pools.append((sorted((i for i in self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line) if not self.ruled_out(i, number, True)), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))
             elif pick in ('most', 'least'):
                 pools.append(([i for i in reversed(self.seen_order) if i in self.named_ids(number) and i not in shown and self.buyable(i) and (not self.sold_out(i)) and (not self.ruled_out(i, number, True))][:self.limits.cheaper_read], f'other read listings of item {number} that no record rules out'))
             if not self.states_needs(line, number):
@@ -11587,6 +11587,8 @@ class CartFill:
             elif re.match(NEAR_NEGATED, value, re.I):
                 barred = re.sub(NEAR_NEGATED, '', value, count=1, flags=re.I).strip()
                 if barred and self.states_value(ident, prop, barred):
+                    return need
+                if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
                     return need
                 continue
             if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
