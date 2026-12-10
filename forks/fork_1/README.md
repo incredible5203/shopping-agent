@@ -29,7 +29,7 @@ table and to their own ledgers, which name the version file.
 | [v3](agent_v3.py) ([record](agent_v3.json)) | 2026-12-09 | R6 | `416572b4b` | 156,247 | `0ba8afd08d1d5482efb37641003f2f356d624da52d2824917c476343802e894e` | `check-v3.json` at `416572b4b`: pass | run21: default 30/30, 0 wrong orders ($0.340); run22: 2-goal baskets 15/15 ($0.249); run23: 3-goal baskets 9/10, 1 incomplete ($0.198) | none | Not submitted; superseded by v4 |
 | [v4](agent_v4.py) ([record](agent_v4.json)) | 2026-12-09 | R6.1 | `85faa294f` (source of `4223addc2`) | 156,775 | `7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e` | record: pass | run24: 3-goal baskets 10/10, 0 wrong orders ($0.203); run25: default 30/30, 0 wrong orders ($0.339) | none | Not submitted; superseded by v5 (run-cost rules 3 and 4) |
 | [v5](agent_v5.py) ([record](agent_v5.json)) | 2026-12-10 | R6.2 | `f76c3fe4e` | 158,317 | `c8b2cf10e2ba93a748d2d09930d8ce3a3d9049c76e79596ee70a43a1c6614e0c` | record: pass | run26, R20 qualifying replica (on the user's instruction): 19/30, 7 wrong orders, 3 wrong declines, $0.0198 per episode ($0.595). Replaying run26's outputs on v4 ([`replica_replay.py`](replica_replay.py), [output](analysis/replica_replay_run26_v4.out)) diverges only at the last call of the two dearest episodes, with the same verdicts: v5's change moved no verdict. The replica scored v0 (R4.6) 22/30 against its real 0.70. run27, six four-goal replica baskets (on the user's instruction): 0/6 complete, 13/24 goals, $0.0389 per episode ($0.234). In 5 of 6 episodes the new spend cap ($0.0377) was reached at the last model call, after 32-62 of 128 steps; fork_2 on the same baskets: 16-18/24 goals, 2-3 complete. | none | Frozen; the candidate until run28 judges v6. Expected to pass the 0.55 qualifying gate; the race score is the objective. v4 with the run-cost rules: spend cap $0.0377 from the run caps less the validator's share, a reserve of each model's dearest call, key refusals read as the validator reads them |
-| [v6](agent_v6.py) ([record](agent_v6.json)) | 2026-12-10 | R6.3 | `e22491236` | 160,965 | `6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde` | record: pass | run28, the six four-goal replica baskets of run27 (on the user's instruction): pending | none | Frozen for paid evaluation. v5 with the cap spent where the basket needs it: pre-call projected cost, strong request reading only when it fits, a code-only pass once the cap is spent, no partial basket (section "Version 6") |
+| [v6](agent_v6.py) ([record](agent_v6.json)) | 2026-12-10 | R6.3 | `e22491236` | 160,965 | `6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde` | record: pass | run28, the six four-goal replica baskets of run27 (on the user's instruction): 0/6 complete, 12/24 goals (v5 run27: 13/24), $0.0331 per episode ($0.198), every episode within the cap (max $0.0359). The light reading misread one renamed contract (one item instead of four, the finishing tool taken as the detail tool), which ordered one line; the other five read as the strong model had. The plan's savings went to the loop, whose calls grow from about $0.0005 to $0.0035 as the transcript grows: episodes ended at steps 45-99 of 128 (section "Version 6") | none | Frozen; not better than v5 on baskets. Not proposed for submission. v5 with the cap spent where the basket needs it: pre-call projected cost, strong request reading only when it fits, a code-only pass once the cap is spent, no partial basket (section "Version 6") |
 
 ## Version 6 (R6.3, frozen as [agent_v6.py](agent_v6.py))
 
@@ -67,6 +67,37 @@ order a partial basket), such an order is worth nothing.
     falls from $0.0389 to $0.0203 per basket.
   - **Limit:** the recorded responses end where v5's budget ended. The replay therefore cannot show what v6 does with
     the remaining budget and steps (13/24 is v5's outcome). That needs a paid run.
+
+**Paid result (run28, on the user's instruction, $0.198).**
+
+| Basket | v5 run27 goals | v6 run28 goals | v6 steps | v6 spend | v6 ending |
+|---|---|---|---|---|---|
+| `t-0040…` | 1 | 1 | 99 | $0.0351 | the model's order, 4 lines |
+| `t-2f74…` | 3 | 2 | 61 | $0.0345 | code finish, 4 lines |
+| `t-38ed…` | 3 | 3 | 62 | $0.0340 | the model's order, 4 lines |
+| `t-56b3…` | 3 | 1 | 45 | $0.0264 | one line, by the misread finishing tool |
+| `t-9bcd…` | 1 | 3 | 52 | $0.0359 | the model's order after the code-only pass, 4 lines |
+| `t-b47d…` | 2 | 2 | 58 | $0.0326 | code finish, 4 lines |
+
+What run28 shows:
+- **Cost.** The cost aims hold: no episode passed the cap, and the strong reading's half of the spend is gone.
+- **Score.** The score did not rise, because the run disproved two further assumptions of the design:
+  - **The loop costs a flat amount per step.** It does not. The loop sends the whole transcript with every call:
+    - requests grow to 60-100k characters;
+    - a call grows from about $0.0005 to $0.0035.
+
+    The $0.018 freed from the plan bought only 13-34 more steps. V6-2's room of $0.0004 per step left rests on the
+    same flat-cost assumption.
+  - **The planner's role map and item count can be used as given.** On the renamed contract (`LookupItems`,
+    `ReadOffer`, `SetToCart`, `ConcludeTask`), the light reading:
+    - named one item for a four-item request;
+    - gave no buy role;
+    - mapped `ConcludeTask` to the detail role.
+
+    Code used the map unchecked, so its first "detail" read placed a one-line order. The strong reading had mapped the
+    same contract correctly in run27. The partial-basket guard (V6-4) covers only the code finish.
+- **Coverage.** Where all four lines were placed, every basket in both runs had them. The goals lost are per-item
+  judgements (`needs_not_found` and `request_not_met`), with all three messages spent in every basket.
 
 **Gate:** `build_fork.py` passes on 160,965 bytes. It found no security fault, identity finding or explanatory text; the
 accepted collision is "free". Against the 10 compared sources the structural Jaccard is at most 0.0078 (fork_2 v0

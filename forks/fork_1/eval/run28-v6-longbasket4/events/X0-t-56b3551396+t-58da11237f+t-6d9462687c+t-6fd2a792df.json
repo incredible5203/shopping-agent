@@ -1,0 +1,292 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "MessageUser"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 35,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 36,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 37,
+  "tool": "ReadOffer"
+ },
+ {
+  "kind": "step",
+  "step": 38,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 39,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 40,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 41,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 42,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 43,
+  "tool": "LookupItems"
+ },
+ {
+  "kind": "step",
+  "step": 44,
+  "tool": "SetToCart"
+ },
+ {
+  "kind": "step",
+  "step": 45,
+  "tool": "ConcludeTask"
+ },
+ {
+  "kind": "plan_light",
+  "step": 0,
+  "steps": 128,
+  "chars": 9267
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "LookupItems",
+   "offer": "ReadOffer",
+   "compare": "MatchUpOptions",
+   "ask": "MessageUser",
+   "cart": "SetToCart",
+   "detail": "ConcludeTask"
+  },
+  "items": 1,
+  "literal": {
+   "pacing": true,
+   "messages": 3
+  },
+  "needs": [
+   []
+  ],
+  "charging": []
+ },
+ {
+  "kind": "aisle",
+  "step": 1,
+  "item": 1,
+  "labels": [
+   "men s sneaker"
+  ]
+ },
+ {
+  "kind": "sweep",
+  "step": 11,
+  "item": 1,
+  "notes": [
+   "\"Men's Sneakers\": 40 of 44 listings seen"
+  ]
+ },
+ {
+  "kind": "cart_gate",
+  "step": 32,
+  "notes": 1
+ },
+ {
+  "kind": "cart_gate",
+  "step": 44,
+  "notes": 1
+ },
+ {
+  "kind": "cart_gate",
+  "step": 44,
+  "notes": 1
+ },
+ {
+  "kind": "end",
+  "ending": "unfinished",
+  "steps": 45,
+  "model_calls": 18,
+  "spend": 0.02637
+ }
+]

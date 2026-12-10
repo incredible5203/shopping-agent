@@ -1,0 +1,422 @@
+[
+ {
+  "kind": "step",
+  "step": 1,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 2,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 3,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 4,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 5,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 6,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 7,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 8,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 9,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 10,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 11,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 12,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 13,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 14,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 15,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 16,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 17,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 18,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 19,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 20,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 21,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 22,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 23,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 24,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 25,
+  "tool": "ask_buyer"
+ },
+ {
+  "kind": "step",
+  "step": 26,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 27,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 28,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 29,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 30,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 31,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 32,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 33,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 34,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 35,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 36,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 37,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 38,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 39,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 40,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 41,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 42,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 43,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 44,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 45,
+  "tool": "line_up_options"
+ },
+ {
+  "kind": "step",
+  "step": 46,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 47,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 48,
+  "tool": "locate_listings"
+ },
+ {
+  "kind": "step",
+  "step": 49,
+  "tool": "open"
+ },
+ {
+  "kind": "step",
+  "step": 50,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 51,
+  "tool": "stash_to_cart"
+ },
+ {
+  "kind": "step",
+  "step": 52,
+  "tool": "order_item"
+ },
+ {
+  "kind": "plan_light",
+  "step": 0,
+  "steps": 128,
+  "chars": 8682
+ },
+ {
+  "kind": "plan",
+  "step": 0,
+  "roles": {
+   "search": "locate_listings",
+   "detail": "open",
+   "compare": "line_up_options",
+   "ask": "ask_buyer",
+   "cart": "stash_to_cart",
+   "buy": "order_item",
+   "decline": "pass_request"
+  },
+  "items": 4,
+  "literal": {
+   "pacing": true,
+   "messages": 3
+  },
+  "needs": [
+   [
+    "material: polyester"
+   ],
+   [
+    "pattern: embroidery",
+    "material: not leather"
+   ],
+   [
+    "fit: regular"
+   ],
+   [
+    "size: large",
+    "sleeve length: not short"
+   ]
+  ],
+  "charging": []
+ },
+ {
+  "kind": "aisle",
+  "step": 1,
+  "item": 4,
+  "labels": []
+ },
+ {
+  "kind": "aisle",
+  "step": 2,
+  "item": 4,
+  "labels": []
+ },
+ {
+  "kind": "sweep",
+  "step": 6,
+  "item": 4,
+  "notes": [
+   "\"Sweatshirts and Hoodies\": 8 of 220 listings seen"
+  ]
+ },
+ {
+  "kind": "batch_read",
+  "step": 8,
+  "steps": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 9,
+  "steps": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 10,
+  "steps": 1
+ },
+ {
+  "kind": "aisle",
+  "step": 10,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "aisle",
+  "step": 14,
+  "item": 3,
+  "labels": []
+ },
+ {
+  "kind": "bind",
+  "step": 21,
+  "aisle": "women s sweater and cardigan",
+  "model": true,
+  "needs": 2
+ },
+ {
+  "kind": "batch_read",
+  "step": 26,
+  "steps": 1
+ },
+ {
+  "kind": "widen",
+  "step": 26,
+  "reads": 1
+ },
+ {
+  "kind": "page_note",
+  "step": 29,
+  "note": "the store gave the next-page value 2 again, so paging on with it shows nothing new; the store reports 220 matches but offers no further page after 8; search in other words to reach the rest"
+ },
+ {
+  "kind": "batch_read",
+  "step": 30,
+  "steps": 1
+ },
+ {
+  "kind": "widen",
+  "step": 30,
+  "reads": 1
+ },
+ {
+  "kind": "bind",
+  "step": 36,
+  "aisle": "women s sweater and cardigan",
+  "model": true,
+  "needs": 1
+ },
+ {
+  "kind": "bind",
+  "step": 39,
+  "aisle": "women s sweater and cardigan",
+  "model": true,
+  "needs": 1
+ },
+ {
+  "kind": "batch_read",
+  "step": 45,
+  "steps": 1
+ },
+ {
+  "kind": "settle_check",
+  "step": 51,
+  "faults": []
+ },
+ {
+  "kind": "short_hold",
+  "step": 51
+ },
+ {
+  "kind": "budget_pass",
+  "step": 51,
+  "spend": 0.0359
+ },
+ {
+  "kind": "end",
+  "ending": "bought",
+  "steps": 52,
+  "model_calls": 27,
+  "spend": 0.03592
+ }
+]
