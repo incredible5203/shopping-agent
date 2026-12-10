@@ -284,7 +284,7 @@ def test_r7_code_reads_a_reply_that_names_an_asked_property_and_one_of_its_value
 # ----------------------------------------------------------------------------- R8: budget and fault injection
 
 def test_r8_the_spend_ceiling_is_the_documented_share():
-    assert MODULE.InferenceModelPolicy.EPISODE_CEILING == pytest.approx(5.0 / 90)
+    assert MODULE.InferenceModelPolicy.EPISODE_CEILING == pytest.approx(min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90))
 
 
 def test_r8_with_every_model_call_failing_the_finish_still_happens():

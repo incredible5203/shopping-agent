@@ -36,7 +36,7 @@ def test_build_preflight_model_contract_and_identity():
     policy = build.validate_model_contract(SOURCE_BYTES)
     assert policy["roles"] == build.APPROVED_MODEL_ROLES
     assert six.literal(SOURCE_BYTES, "BUILD_FAMILY") == "mixed_adaptive"
-    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v8"
+    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v9"
 
 
 def test_no_rejected_class_names_and_no_forbidden_calls():
@@ -55,7 +55,8 @@ def test_policy_constants_are_the_mandated_literals():
     policy = module.InferenceModelPolicy
     assert (policy.LIGHT, policy.SPECIALIST, policy.FALLBACK) == (S.HAIKU, S.SONNET, S.LUNA)
     assert policy.OPENROUTER_CONTROLS == CONTROLS
-    assert abs(policy.EPISODE_CEILING - 5.0 / 90) < 1e-12 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500
+    assert abs(policy.EPISODE_CEILING - min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90)) < 1e-12 and \
+        policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500
     assert policy.SPECIALIST_DISPATCHES == 2 and policy.OUTPUT_TOKENS == CAPS
     assert policy.BRIEF_LEAD == "LIGHT"
     assert callable(module.agent_main) and callable(module.run_episode)
@@ -144,8 +145,9 @@ def test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds()
     world = L.LiveWorld("t-4c419a2ae3", hidden=True)
     result = S.run(world, call_cost=0.005)
     episode = S.episode(result)
-    assert episode["spend"] <= 5.0 / 90 + 1e-9
-    assert len(result.proxy.requests) * 0.005 <= 5.0 / 90 + 1e-9
+    ceiling = S.engine().InferenceModelPolicy.EPISODE_CEILING
+    assert episode["spend"] <= ceiling + 1e-9
+    assert len(result.proxy.requests) * 0.005 <= ceiling + 1e-9
     assert not world.declines and (not world.orders or result.verdict.correct)
     # v7 sends at most three requests in this world (BRIEF, at most one REPLY, CHECK), so the episode never comes
     # near the ceiling; the guard is driven to its bound on the engine's own policy, with every call costing
@@ -161,7 +163,7 @@ def test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds()
         policy.settle(reservation, reservation)
         admitted += 1
     assert refusal == "spend_guard" and admitted >= 2
-    assert policy.settled <= 5.0 / 90 + 1e-9 < policy.settled + policy.upper_bound(payload)
+    assert policy.settled <= policy.EPISODE_CEILING + 1e-9 < policy.settled + policy.upper_bound(payload)
 
 
 def test_a_cost_above_its_reservation_ends_inference():

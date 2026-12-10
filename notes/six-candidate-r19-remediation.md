@@ -1390,3 +1390,31 @@ The other failure groups reproduce findings the reviews already made:
   causes, never worlds.
 - The qualifying decision rests on the sealed practice-world run (D30/D33).
 - The race score depends on the robustness this corpus measures.
+
+## 50. X2 v9 integrated (package 9, under a frozen held-out set and a no-regression gate; about 05:10 UTC, December 10)
+
+The builder's record is [x2/x2-package9.md](six-candidate-r19-remediation/x2/x2-package9.md), with its `.json` and
+transform proposal. Package 9 fixes the v8 review's held-out regressions and findings (N1-N7, N9-N14). Before any
+fix was measured, the builder froze its own 453-world held-out set, at 02:25 UTC with hashes in the record. Each fix
+passed a gate on that set and on the v8 reviewer's held-out worlds: no world that v7 or v8 got right may become wrong.
+
+| | v8 | v9 (integrated) |
+|---|---|---|
+| Source | `c25aee95…` | `89af7f07a70eb9d8c989be0f9a84513233226f03a268549f3be1eef6f7d9b1eb` (367,802 bytes) |
+| Builder's held-out set (453): correct | 289 (v7 288) | 418; 0 of 384 protected worlds lost |
+| v8 review held-out worlds (552): correct | 319 (v7 331) | 518; 0 of 478 lost, besides the 5 accepted TV/boots residual worlds |
+| Replica correct / violating / wrong declines | 372 / 0 / 0 | 372 / 0 / 0 (same set) |
+| Dropped-requirement sweep | 580 / 12 | 580 / 12 |
+| Outage (D28): violating orders at hash seeds 0/1/2 | 96/96/107 | 108/108/97. One task's tie flips with set order; recorded as open |
+| Spend ceiling (77916de, D33) | 5/90 | min((0.8·2 − 30·0.0067)/30, (0.8·5 − 90·0.0067)/90) = $0.0377. "Can only afford" is retried smaller |
+
+**Gate outcomes.**
+- N8 failed the gate: 52 more violating orders in the dropped-requirement sweep. It is reverted, so the commit-point
+  citation still feeds D24.
+- N12 does not fix a world whose summaries state nothing; it is recorded as open.
+
+**Integration.**
+- The 7 rows are applied (111 in all).
+- `tests/test_x2_package9.py` (49 tests) joins the tree.
+- `identities.json` advances X2 from v8 (committed `6eb29a746`) to v9.
+- Every X2 test file passes in the checkout: 460 tests, including the two `money_conflict` nodes, now through N14.

@@ -1,0 +1,460 @@
+{
+ "package": "X2-9",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v9",
+ "status": "built in the scratch tree; held-out set frozen before the first fix; every world, sweep and reviewer probe run on the frozen bytes; release step and gates run; not committed, not reviewed, not paid-evaluated",
+ "from_review": "notes/six-candidate-r19-remediation/x2/x2-package8-review.md (968ec95ec)",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p9/v9.py)",
+  "sha256": "89af7f07a70eb9d8c989be0f9a84513233226f03a268549f3be1eef6f7d9b1eb",
+  "bytes": 367802,
+  "lines": 7239
+ },
+ "previous": {
+  "version": "v8",
+  "sha256": "c25aee9539f8559d2d0e9d0838405244738cabe8d5f93bf26421fa0cdc7ae7d0",
+  "commit": "6eb29a746"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree)",
+  "sha256": "7e30a488014434bd332debdad55ae2c30b9eb80b8c017d7c8ca98fb5a3974e31",
+  "bytes": 322720,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "behaviour": {
+   "honest_public_goals": {
+    "episodes": 30,
+    "identical": 30,
+    "verdicts": {
+     "correct": 30
+    }
+   },
+   "r19_recorded_replays": {
+    "episodes": 90,
+    "identical": 90,
+    "verdicts": {
+     "correct": 1,
+     "did_not_finish": 89
+    }
+   },
+   "mixed_worlds": {
+    "episodes": 10,
+    "identical": 10,
+    "verdicts": {
+     "correct": 10
+    }
+   }
+  },
+  "identity_undeclared": {}
+ },
+ "heldout_set": {
+  "dir": "x2p9/heldout9",
+  "frozen_utc": "2026-12-10T02:25:01Z",
+  "files": {
+   "worlds.py": "914eee6dcd3525b857ad0f7614eb8a9f70e9ef482a857947c08e7c6f0a8dd114",
+   "run.py": "d1370c775545399d62a2490f22f16f05787ca9477fb6372eb106ad3ff289513d"
+  },
+  "manifest_sha256": "580e71a3198dcff6b3db280b095d5b58bb4772171a966c39b62f7c0ea77092dd",
+  "worlds": 453,
+  "world_ids_sha256": "027c08b7866d8d7b4b7c6957c87ea30d6a36b11b14603a7c4f7300f914cd1e41",
+  "good_by_family": {
+   "v7": [
+    {
+     "A1": 48,
+     "A2": 32,
+     "A3": 8,
+     "A4": 44,
+     "B1": 60,
+     "B34": 35,
+     "C1": 10,
+     "D1": 6,
+     "D2": 4,
+     "E1": 6,
+     "E2": 26,
+     "F": 9
+    },
+    288
+   ],
+   "v8": [
+    {
+     "A1": 56,
+     "A2": 32,
+     "A3": 18,
+     "B1": 30,
+     "B2": 32,
+     "B34": 35,
+     "C1": 8,
+     "C3": 3,
+     "D1": 12,
+     "D2": 18,
+     "D3": 1,
+     "E1": 4,
+     "E2": 26,
+     "F": 14
+    },
+    289
+   ],
+   "c11": [
+    {
+     "A1": 68,
+     "A2": 32,
+     "A3": 18,
+     "A4": 48,
+     "B1": 60,
+     "B2": 36,
+     "B34": 35,
+     "C1": 12,
+     "C3": 5,
+     "D1": 18,
+     "D2": 24,
+     "D3": 3,
+     "E1": 9,
+     "E2": 28,
+     "F": 22
+    },
+    418
+   ]
+  }
+ },
+ "gate": {
+  "rule": "a world good under v7 or v8 must stay good (my held-out set, the v8 review new/ probes per world, the v7 review suite line by line); a fix that only greens its motivating probes, or trades one held-out world for another, reverts",
+  "mine": {
+   "worlds": 453,
+   "protected": 384,
+   "lost": 0,
+   "v9_good": 418
+  },
+  "v8_review_new": {
+   "worlds": 552,
+   "protected": 478,
+   "lost": 0,
+   "accepted_residual": [
+    "member8/tv_control/True",
+    "nested/reviews/t-52bddabbe7/True",
+    "nested/reviews/t-9dd842ad5e/True",
+    "nested/specs/t-52bddabbe7/True",
+    "nested/specs/t-9dd842ad5e/True"
+   ],
+   "v9_good": 518,
+   "by_probe": {
+    "v7": [
+     {
+      "basis": 3,
+      "f10_held": 18,
+      "fee_twins": 3,
+      "first_detail": 51,
+      "member8": 16,
+      "nested": 120,
+      "roles8": 45,
+      "twins8": 2,
+      "unread_many": 3,
+      "unread_tier": 54,
+      "unsaid_aisle": 16
+     },
+     331
+    ],
+    "v8": [
+     {
+      "basis": 20,
+      "f10_held": 18,
+      "fee_twins": 1,
+      "member8": 11,
+      "moving_brand": 2,
+      "nested": 166,
+      "roles8": 45,
+      "twins8": 1,
+      "unread_many": 3,
+      "unread_tier": 36,
+      "unsaid_aisle": 16
+     },
+     319
+    ],
+    "c11": [
+     {
+      "basis": 30,
+      "f10_held": 24,
+      "fee_twins": 3,
+      "first_detail": 60,
+      "member8": 15,
+      "moving_brand": 5,
+      "nested": 232,
+      "roles8": 70,
+      "twins8": 6,
+      "unread_many": 3,
+      "unread_tier": 54,
+      "unsaid_aisle": 16
+     },
+     518
+    ]
+   }
+  },
+  "v7_review_suite": "identical to v8 on every line except R9 money_conflict (decline -> safe stop)",
+  "result": "pass"
+ },
+ "fixes": [
+  "n1",
+  "n13",
+  "n2",
+  "n3",
+  "n4",
+  "n12",
+  "n12b",
+  "n5",
+  "n6",
+  "n7",
+  "n14",
+  "n11",
+  "n9",
+  "n10",
+  "k1",
+  "k2"
+ ],
+ "reverted": {
+  "n8": "dropped-requirement sweep 580/12 -> 528/64 (correct/violating); mutation 1,541 -> 1,493",
+  "n4_single_tier": "mutation dupitem 54 worlds, late-dominator sweep 3 per mode, 7 replica tasks",
+  "n4_split_rival": "replica shuffled_order/race_like t-0040 and two accessories_first tasks",
+  "n12_store_order": "cheapest worlds bought the first fit before the cheaper eligible",
+  "n5_shared_head": "replica t-19e6 in 12 worlds",
+  "n5_last_word": "clause mutations whose head phrase has a post-modifier",
+  "n9_pair_any_sentence": "mutation dupitem t-32cb and t-fc0b"
+ },
+ "sweeps": {
+  "v8": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 46,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_per_mode": {
+    "correct": 292,
+    "wrong_declines": 0,
+    "wrong_orders": 62,
+    "safe_stops": 48,
+    "violating": 0
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1541,
+    "violating": 19,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "v9": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 45,
+    "wrong_orders": 93,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_per_mode": {
+    "correct": 292,
+    "wrong_declines": 0,
+    "wrong_orders": 56,
+    "safe_stops": 54,
+    "violating": 0
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1539,
+    "violating": 21,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "replica_correct_set_equal_to_v8": true,
+   "sweep408_correct_set_equal_to_v8": true,
+   "mutation_lost": [
+    "clause/t-9dd842ad5e nothing_fits",
+    "clause_nomust/t-9dd842ad5e nothing_fits"
+   ]
+  }
+ },
+ "fault_injection_outage_D28": {
+  "run_seed": {
+   "v8": {
+    "finished": 491,
+    "correct": 269,
+    "violating_orders": 96,
+    "wrong_declines": 0
+   },
+   "v9": {
+    "finished": 491,
+    "correct": 266,
+    "violating_orders": 108,
+    "wrong_declines": 0
+   }
+  },
+  "fixed_seeds": {
+   "0": {
+    "v8": {
+     "finished": 491,
+     "correct": 269,
+     "violating_orders": 96,
+     "wrong_declines": 0
+    },
+    "v9": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    }
+   },
+   "1": {
+    "v8": {
+     "finished": 491,
+     "correct": 269,
+     "violating_orders": 96,
+     "wrong_declines": 0
+    },
+    "v9": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    }
+   },
+   "2": {
+    "v8": {
+     "finished": 491,
+     "correct": 267,
+     "violating_orders": 107,
+     "wrong_declines": 0
+    },
+    "v9": {
+     "finished": 491,
+     "correct": 268,
+     "violating_orders": 97,
+     "wrong_declines": 0
+    }
+   }
+  },
+  "all_differences": "t-e622afe641 only (12 episodes), which flip with PYTHONHASHSEED in v8 and v9 alike; the other 498 outage episodes are identical"
+ },
+ "spend": {
+  "episode_ceiling": {
+   "v8": 0.05555555555555555,
+   "v9": 0.03774444444444445
+  },
+  "shrink_to_fit": "a call that does not fit the remaining share is sent at the output size the share affords, down to half the size asked for",
+  "replica_calls_per_episode": {
+   "mean": 6.36,
+   "max": 13
+  },
+  "replica_harness_spend_per_episode": {
+   "mean": 0.0127,
+   "max": 0.026,
+   "price_per_call": 0.002
+  },
+  "replica_episodes_moved_by_spend_changes": 0,
+  "last_paid": "X2 v4 $0.038 per 30 tasks",
+  "projected_key_total_per_30": {
+   "agent": 0.04,
+   "shopper": 0.201,
+   "total": 0.24,
+   "share_of_cap": 0.12
+  },
+  "projected_key_total_per_90": {
+   "agent": 0.12,
+   "shopper": 0.603,
+   "total": 0.72,
+   "share_of_cap": 0.14
+  },
+  "guard_worst_case": {
+   "qualifying": 1.33,
+   "race": 4.0
+  },
+  "key_refusals": "402 \"can only afford N\": one retry at N-32 tokens, key stays open; 403 key limit exceeded and 402 insufficient credits / requires more credits without \"can only afford\" close the key"
+ },
+ "tests": {
+  "as_is": {
+   "passed": 867,
+   "x2_failures": [
+    "tests.test_x2_package7::test_r8_the_spend_ceiling_is_the_documented_share",
+    "tests.test_x2_package8::test_m2_twin_a_request_that_says_the_accessory_label_names_it",
+    "tests.test_x2_package8::test_identity_is_exactly_v8",
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_model_contract::test_policy_constants_are_the_mandated_literals",
+    "tests.test_x2_model_contract::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds"
+   ],
+   "x0_nodes_failing_in_scratch": 133
+  },
+  "with_package9_rows": {
+   "passed": 873,
+   "x2_failures": [],
+   "x0_nodes_failing_in_scratch": 133
+  },
+  "new_file": {
+   "path": "tests/test_x2_package9.py",
+   "tests": 49,
+   "passing": 49
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package9-transforms.json",
+  "rows": 7,
+  "engine_verified_sha256": "89af7f07a70eb9d8c989be0f9a84513233226f03a268549f3be1eef6f7d9b1eb"
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010535,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.007974,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.005672,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007359,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.00745,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009477,
+   "../r19-trees/x2v9/implementations/mixed_adaptive/alternate.py": 0.009075
+  },
+  "artifact": {
+   "x0v33.py": 0.010563,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008067,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009564
+  },
+  "prompt_word_jaccard_max": 0.0,
+  "new_identical_functions": 0,
+  "new_shared_long_texts": 0
+ },
+ "open": [
+  "N12 with silent summaries (unread_many 3/18 as v7 and v8)",
+  "hash-seed dependence in the code-only path (t-e622 outage; v8 has it too)",
+  "TV/boots residual, now including 2 clause mutation worlds on boots",
+  "N8: the cited-words clause of D24 is kept"
+ ],
+ "not_opened": [
+  "X0 source",
+  "/work/_tensor/oro/heldout-corpus/ (D31)"
+ ],
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p9/"
+}

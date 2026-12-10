@@ -1,0 +1,99 @@
+{
+ "proposal": "X2 package 9: post-freeze test revisions proposed for review (not applied in the checkout; committed rows are not edited)",
+ "format": "rows as in notes/six-candidate-r19-remediation/post-freeze-test-revisions.json (path, function, old, new, reason, witness_commit) plus old_text_at and nodes",
+ "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+ "witness_rule": "witness_commit is each path's own checkpoint witness (one witness per path). For every path the committed rows replayed from that witness reproduce the file at old_text_at; these rows then apply after them with checkpoint.transform.",
+ "engine_verified": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "89af7f07a70eb9d8c989be0f9a84513233226f03a268549f3be1eef6f7d9b1eb",
+  "bytes": 367802,
+  "identity": "mixed_adaptive.joint_frontier.v9"
+ },
+ "kept_expectations_v9_fails": [],
+ "package5_violator_tests": "unchanged: N8 (dropping the cited-words clause of D24) was reverted under the gate, so the package-5 violator-only tests keep their expectation and need no row",
+ "new_file_not_a_transform": "tests/test_x2_package9.py",
+ "revisions": [
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_build_preflight_model_contract_and_identity",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v8\"\n",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v9\"\n",
+   "reason": "Routine identity advance (R19 plan section 7): X2 package 9 changes the bytes after v8 (c25aee95).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_policy_constants_are_the_mandated_literals",
+   "old": "    assert abs(policy.EPISODE_CEILING - 5.0 / 90) < 1e-12 and policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500\n",
+   "new": "    assert abs(policy.EPISODE_CEILING - min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90)) < 1e-12 and \\\n        policy.CALL_CAP == 36 and policy.SPECIALIST_TOKENS == 2500\n",
+   "reason": "Public validator 77916de (notes/public-validator-77916de-impact-2026-12-10.md; coordinator instruction of 2026-12-10): the run key also pays the validator's simulated-shopper calls, so EPISODE_CEILING = 5.0/90 assumed the agent owns the whole cap. The ceiling is rebased on the cap at 80% less $0.0067 per episode for the shopper, for both runs, the smaller: min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90) = $0.03774. The pinned literal follows.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_policy_constants_are_the_mandated_literals"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds",
+   "old": "    assert episode[\"spend\"] <= 5.0 / 90 + 1e-9\n    assert len(result.proxy.requests) * 0.005 <= 5.0 / 90 + 1e-9\n",
+   "new": "    ceiling = S.engine().InferenceModelPolicy.EPISODE_CEILING\n    assert episode[\"spend\"] <= ceiling + 1e-9\n    assert len(result.proxy.requests) * 0.005 <= ceiling + 1e-9\n",
+   "reason": "Public validator 77916de (notes/public-validator-77916de-impact-2026-12-10.md; coordinator instruction of 2026-12-10): the run key also pays the validator's simulated-shopper calls, so EPISODE_CEILING = 5.0/90 assumed the agent owns the whole cap. The ceiling is rebased on the cap at 80% less $0.0067 per episode for the shopper, for both runs, the smaller: min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90) = $0.03774. The pinned literal follows. The guard is checked against the engine's own ceiling.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_episode_spend_stays_within_the_guard_when_costs_approach_their_bounds",
+   "old": "    assert policy.settled <= 5.0 / 90 + 1e-9 < policy.settled + policy.upper_bound(payload)\n",
+   "new": "    assert policy.settled <= policy.EPISODE_CEILING + 1e-9 < policy.settled + policy.upper_bound(payload)\n",
+   "reason": "The same rebase. The loop's last refusal is checked against the engine's own ceiling: a call that does not fit is sent at the output size the share affords, down to half the size asked for, so the refusal still marks the ceiling.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": []
+  },
+  {
+   "path": "tests/test_x2_package7.py",
+   "function": "test_r8_the_spend_ceiling_is_the_documented_share",
+   "old": "    assert MODULE.InferenceModelPolicy.EPISODE_CEILING == pytest.approx(5.0 / 90)\n",
+   "new": "    assert MODULE.InferenceModelPolicy.EPISODE_CEILING == pytest.approx(min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90))\n",
+   "reason": "Public validator 77916de (notes/public-validator-77916de-impact-2026-12-10.md; coordinator instruction of 2026-12-10): the run key also pays the validator's simulated-shopper calls, so EPISODE_CEILING = 5.0/90 assumed the agent owns the whole cap. The ceiling is rebased on the cap at 80% less $0.0067 per episode for the shopper, for both runs, the smaller: min((0.8 * 2.0 - 30 * 0.0067) / 30, (0.8 * 5.0 - 90 * 0.0067) / 90) = $0.03774. The pinned literal follows.",
+   "witness_commit": "13206c39d5a26d180290b25508ad6e9e2bf63c19",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_package7.py::test_r8_the_spend_ceiling_is_the_documented_share"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package8.py",
+   "function": "test_identity_is_exactly_v8",
+   "old": "    assert values[\"IMPLEMENTATION_ID\"] == \"mixed_adaptive.joint_frontier.v8\"\n",
+   "new": "    assert values[\"IMPLEMENTATION_ID\"].startswith(\"mixed_adaptive.joint_frontier.v\") and \\\n        int(values[\"IMPLEMENTATION_ID\"].rsplit(\".v\", 1)[1]) >= 8\n",
+   "reason": "Routine identity advance: package 8 pinned its own identity; package 9 pins v9 in its own file (test_x2_package9.py::test_identity_is_exactly_v9), so this pin becomes \"v8 or later\" in the same family.",
+   "witness_commit": "6eb29a746a38d20fd9acb163aec14642b65c88ce",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_package8.py::test_identity_is_exactly_v8"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package8.py",
+   "function": "test_m2_twin_a_request_that_says_the_accessory_label_names_it",
+   "old": "    item = type(\"I\", (), {\"ref\": \"i1\", \"heads\": [(\"boots\", [\"boot\"])]})()\n    assert frontier.names(item, \"Boots Accessories\") is not None\n    assert frontier.names(item, \"Boots Care\") is None\n",
+   "new": "    # v9 (N5): a label names the item's kind only when the item's head noun heads one of its coordinated parts;\n    # \"Boots Accessories\" is a kind of accessory: it names an item asked for as \"boots accessories\", never \"boots\",\n    # whatever words the request says\n    boots = type(\"I\", (), {\"ref\": \"i1\", \"heads\": [(\"boots\", [\"boot\"])]})()\n    gear = type(\"I\", (), {\"ref\": \"i2\", \"heads\": [(\"boots accessories\", [\"boot\", \"accessory\"])]})()\n    assert frontier.names(boots, \"Boots Accessories\") is None\n    assert frontier.names(gear, \"Boots Accessories\") is not None\n    assert frontier.names(boots, \"Boots Care\") is None\n    assert frontier.names(boots, \"Boots & Shoes\") is not None\n",
+   "reason": "v9 N5 (the v8 review's confirmed root cause: \"the words a request says name its category\"; with \"Router Power Banks\" said, V1 vetoed the requested router). This twin pinned exactly that assumption: the item \"boots\" with \"boots accessories\" said made \"Boots Accessories\" its category. Under the replacement mechanism the label names the kind its head noun names, so the twin now pins both sides: an accessories item is named by it, a boots item is not, and a label whose coordinated part is headed by \"boots\" names boots.",
+   "witness_commit": "6eb29a746a38d20fd9acb163aec14642b65c88ce",
+   "old_text_at": "0500f05cda0881376d4abf0cf0eced878d5ad86b",
+   "nodes": [
+    "tests/test_x2_package8.py::test_m2_twin_a_request_that_says_the_accessory_label_names_it"
+   ]
+  }
+ ]
+}

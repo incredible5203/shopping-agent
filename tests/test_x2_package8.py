@@ -98,9 +98,15 @@ def test_m2_twin_a_request_that_says_the_accessory_label_names_it():
     frontier = MODULE.Frontier.__new__(MODULE.Frontier)
     frontier.loop = loop
     frontier.brief = None
-    item = type("I", (), {"ref": "i1", "heads": [("boots", ["boot"])]})()
-    assert frontier.names(item, "Boots Accessories") is not None
-    assert frontier.names(item, "Boots Care") is None
+    # v9 (N5): a label names the item's kind only when the item's head noun heads one of its coordinated parts;
+    # "Boots Accessories" is a kind of accessory: it names an item asked for as "boots accessories", never "boots",
+    # whatever words the request says
+    boots = type("I", (), {"ref": "i1", "heads": [("boots", ["boot"])]})()
+    gear = type("I", (), {"ref": "i2", "heads": [("boots accessories", ["boot", "accessory"])]})()
+    assert frontier.names(boots, "Boots Accessories") is None
+    assert frontier.names(gear, "Boots Accessories") is not None
+    assert frontier.names(boots, "Boots Care") is None
+    assert frontier.names(boots, "Boots & Shoes") is not None
 
 
 # ----------------------------------------------------------------------------- decision rule
@@ -475,4 +481,5 @@ def test_identity_is_exactly_v8():
     values = {node.targets[0].id: node.value.value for node in tree.body
               if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
               and isinstance(node.value, ast.Constant)}
-    assert values["IMPLEMENTATION_ID"] == "mixed_adaptive.joint_frontier.v8"
+    assert values["IMPLEMENTATION_ID"].startswith("mixed_adaptive.joint_frontier.v") and \
+        int(values["IMPLEMENTATION_ID"].rsplit(".v", 1)[1]) >= 8
