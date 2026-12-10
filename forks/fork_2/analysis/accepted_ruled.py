@@ -6,7 +6,8 @@ paid runs (single goals and the goals of long baskets), the replica's judge-acce
 and the whole aisle's listing records. `ruled_out` decides each accepted listing. When it rejects one, the same call
 is repeated with the property's own-attribute check (`near_need(own=True)`, the last clause) switched off: if the
 listing then passes, that clause alone decided. For those, the output says whether any listing of the aisle states
-the requested value (`shelf_says`), the condition the clause before it requires.
+the requested value (`shelf_says`), the condition the clause before it requires. Where the source has a separate
+reading for lines the model carted (`ruled_out(..., read=True)`, the checkout gate), its counts are printed too.
 
 With --judged CATEGORY (for example request_not_met) the listings of single-line orders the judge put in that
 category are tested instead of the accepted ones, to see which wrong listings each clause catches.
@@ -98,6 +99,10 @@ def main():
             for ident in accepted:
                 if ident not in ep.full:
                     continue
+                try:
+                    counts['at the checkout (lines the model read): ' + ('ruled out' if ep.ruled_out(ident, 1, True) else 'passed')] += 1
+                except TypeError:
+                    pass
                 reason = ep.ruled_out(ident, 1)
                 if not reason or reason.startswith('not read'):
                     counts['passed' if not reason else 'not read'] += 1

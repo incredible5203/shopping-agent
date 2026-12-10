@@ -5550,7 +5550,7 @@ class SearchRank:
                 return need
         return None
 
-    def near_need(self, ident: str, number: int, own: bool=False) -> tuple[str, str] | None:
+    def near_need(self, ident: str, number: int, own: bool=False, shelf_words: bool=False) -> tuple[str, str] | None:
         record = self.full.get(ident) or {}
         block = _fact_block(record) or {}
         if not block:
@@ -5582,7 +5582,7 @@ class SearchRank:
             ways = [w for w in re.split('\\s+or\\s+', plain, flags=re.I) if w.strip()]
             if not ways or any((re.search(OPEN_NOT, w, re.I) and (not re.fullmatch('[\\w\\s.&/-]+', w)) for w in ways)):
                 continue
-            if not any((_near_holds(w, str(v), _ignored(prop, k)) for w in ways for k, v in (named.items() if own else block.items()))):
+            if not any((_near_holds(w, str(v), _ignored(prop, k)) for w in ways for k, v in (named.items() if own else block.items()))) and (not shelf_words or any((self.shelf_says(number, prop, w) for w in ways))):
                 return (need, '; '.join((f'{k}={v}' for k, v in list(named.items())[:2])))
         return None
 
@@ -10880,12 +10880,15 @@ class CartFit:
                 return False
             wanted, excluded = _need_parts(value)
             if wanted and excluded:
-                if any((self.states_value(ident, prop.strip(), x) for x in excluded)):
+                if self.excluded_held(ident, prop.strip(), wanted, excluded):
                     return False
                 value = wanted
             if not self.need_stated(ident, prop.strip(), _bare_value(value).strip()):
                 return False
         return True
+
+    def excluded_held(self, ident: str, prop: str, wanted: str, excluded: list[str]) -> bool:
+        return any((self.states_value(ident, prop, x) for x in excluded)) and (not self.need_stated(ident, prop, _bare_value(wanted).strip()))
 
     def need_stated(self, ident: str, prop: str, value: str) -> bool:
         pairs = self.prop_pairs(ident, prop)
@@ -11432,7 +11435,7 @@ class CartFill:
         unproven = sorted((i for i in named if i not in proven and (not self.ruled_out(i, number))), key=standing)
         return proven + unproven
 
-    def ruled_out(self, ident: str, number: int) -> str:
+    def ruled_out(self, ident: str, number: int, read: bool=False) -> str:
         if ident not in self.full or not self.buyable(ident) or self.price_of(ident) is None:
             return 'not read, not priced or not on the shelf'
         price = self.price_of(ident) or 0.0
@@ -11454,7 +11457,7 @@ class CartFill:
                     return need
                 continue
             if wanted and excluded:
-                if any((self.states_value(ident, prop, x) for x in excluded)):
+                if self.excluded_held(ident, prop, wanted, excluded):
                     return need
                 value = _bare_value(wanted).strip()
             elif re.match(NEAR_NEGATED, value, re.I):
@@ -11467,7 +11470,7 @@ class CartFill:
             own = self.own_values(ident, prop)
             if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
                 return need
-        gap = self.near_need(ident, number, True)
+        gap = self.near_need(ident, number, True, read)
         return gap[0] if gap else ''
 
     def own_values(self, ident: str, prop: str) -> list[str]:
@@ -11984,7 +11987,7 @@ class Ending:
         if named or not text:
             out[key] = 'Sorry, nothing in the store meets all of your requirements, so I am not buying anything.'[:spec.get('maxLength', 200)]
 
-    def ruled_lines(self, lines: list[str] | None=None) -> list[tuple[str, int, str]]:
+    def ruled_lines(self, lines: list[str] | None=None, read: bool=False) -> list[tuple[str, int, str]]:
         cat_key = self.category_key()
         held = [i for i in (lines if lines is not None else self.cart_ids()) if lines is not None or (self.held_units(i) or 0) > 0]
         out = []
@@ -11994,7 +11997,7 @@ class Ending:
             label = str((self.rows.get(ident) or self.full.get(ident) or {}).get(cat_key) or '') if cat_key else ''
             owners = [n for n, item in enumerate(self.items, 1) if label and self.owns(item, label)] or [self.item_number(ident)]
             owners = [n for n in owners if n]
-            reasons = [self.ruled_out(ident, n) for n in owners]
+            reasons = [self.ruled_out(ident, n, read) for n in owners]
             if owners and all(reasons):
                 out.append((ident, owners[0], reasons[0]))
         return out
@@ -12005,13 +12008,13 @@ class Ending:
         again: list[tuple[str, int, str]] = []
         if not self.roles.get('cart') or self.finished:
             return (swapped, stuck, again)
-        for line, number, reason in self.ruled_lines():
+        for line, number, reason in self.ruled_lines(read=hold):
             if hold and line in self.ruled_swapped and self.ruled_held.get(line, 0) < RULED_HOLDS:
                 again.append((line, number, reason))
                 continue
             others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
             qty = self.items[number - 1].qty
-            pick = next((i for i in self.ranked_fits(number, set(others) | {line}) if self.plan_affordable({**others, i: qty})), None)
+            pick = next((i for i in self.ranked_fits(number, set(others) | {line}) if (not hold or self.states_needs(i, number)) and self.plan_affordable({**others, i: qty})), None)
             if pick and self.run_cart({**others, pick: qty}, [line], keep):
                 swapped.append((line, pick, number, reason))
                 self.trace.append({'kind': 'ruled_swap', 'item': number, 'out': line, 'in': pick, 'reason': reason[:120], 'again': line in self.ruled_swapped})
@@ -12036,7 +12039,7 @@ class Ending:
         if fresh:
             for line, _, _ in fresh:
                 self.ruled_held[line] = self.ruled_held.get(line, 0) + 1
-            text += ' ' + ' '.join((f'{line} is ruled out for item {number} ({why}) and no listing read so far can replace it: find a listing of that item whose own record meets it, then check out.' for line, number, why in fresh))
+            text += ' ' + ' '.join((self.ruled_note(line, number, why) for line, number, why in fresh))
         elif stuck:
             self.trace.append({'kind': 'ruled_decline', 'lines': [line for line, _, _ in stuck]})
             said = self.decline_now(self.roles.get('refuse'))
@@ -12044,6 +12047,16 @@ class Ending:
                 return 'Not run: an item has no listing that meets its requirements (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '), so Aura ended without a purchase. [episode finished]'
             return 'Not run yet. ' + (said or 'Ending without a purchase did not go through.')
         return 'Not run yet. ' + text.strip() + ' Check out again.' if text.strip() else ''
+
+    def ruled_note(self, line: str, number: int, why: str) -> str:
+        others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
+        qty = self.items[number - 1].qty
+        taken = set(others) | {line}
+        open_ = sorted((i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and self.price_of(i) is not None and (not self.ruled_out(i, number, True)) and self.plan_affordable({**others, i: qty})), key=lambda i: self.price_of(i) or 0.0)[:3]
+        if not open_:
+            return f'{line} is ruled out for item {number} ({why}) and no listing read so far can replace it: find a listing of that item whose own record meets it, then check out.'
+        named = ', '.join((f'{i} at {self.price_of(i):g}' for i in open_))
+        return f'{line} is ruled out for item {number} ({why}), and no listing read so far is proven to meet it. Read listings that no record rules out: {named}. Choose one whose own record fits the request, or find another, then check out.'
 
     def sound_end(self) -> str:
         if self.sound_tried or self.finished or (not self.cart_sound()):

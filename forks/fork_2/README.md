@@ -79,6 +79,53 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-J. Who judges a word difference, and what a swap may pick (December 10, 2026)
+
+Done in the working source, from plan section 20. Implementation exposed a third cause (R-J3) and narrowed R-J1.
+- **R-J1. A word difference on a line the model carted.** `ruled_out(..., read=True)` is the reading the checkout gate
+  uses for the model's own lines. There the own-attribute clause rejects a listing whose own value lacks the
+  requested words only where the shelf's records state those words (`shelf_says`).
+  - Without such shelf evidence, "single" for "one can or one bottle" is a question of meaning. The model judged it
+    when it carted the line, and the code's word matching is no stronger evidence.
+  - The code's own decisions keep the strict rule: fills, `ranked_fits`, the forced finish, a decline with a cart and
+    code purchases.
+  - A first draft relaxed the rule everywhere. `finish.py` fell to 10/13 and `order_gate.py` to 4/5: "red" was
+    bought for "black" at the forced finish, and a multipack for "single".
+- **R-J2. An excluded value next to the wanted one.** An excluded value counts only when the listing's own value does
+  not also state the wanted part (`excluded_held`). This is the judge's reading of "casual, formal" for "formal, not
+  casual".
+- **R-J3. The checkout swap picks only proven listings.** With "pack type: one can or one bottle", neither "single"
+  nor "multipack" can be ruled out, and P-H's swap took the cheaper unproven one, the multipack. This is the run11
+  failure again, under a wording without an excluded clause.
+  - Wrong assumption: "among unproven listings, the code's price-ranked pick is better than the model's choice."
+  - At the model's checkout, a ruled-out line is now swapped only for a listing `states_needs` proves.
+  - Otherwise the checkout is held, and the hold names up to three affordable read listings that nothing rules out
+    (as read for the model's lines), so the model chooses.
+  - The forced finish keeps P-A's fill order (proven, then not ruled out), because no model is left to choose.
+
+Evidence:
+- **Offline, [`checks/evidence.py`](checks/evidence.py):** 13/13; the P-I source 7/13. New cases:
+  - the model's "single" line passes the gate for "one can or one bottle", but stays ruled out for code picks;
+  - the silent can is held, with the single-pack listing named, not swapped for an unproven one;
+  - "casual, formal" passes "formal, not casual";
+  - "l" for "large" is still ruled out where another listing states large.
+- **All accepted and request-not-met listings under fork_2's 46 brief wordings**
+  ([`analysis/accepted_ruled.py`](analysis/accepted_ruled.py), [output](analysis/accepted_ruled_pj.out)):
+
+  | | P-I | P-J, code picks | P-J, checkout gate |
+  |---|---|---|---|
+  | Accepted listings rejected (of 184) | 11 | 9 | **1** (the dress, P-A verbatim rule) |
+  | Request-not-met listings caught (of 133) | 116 | 116 | 114 |
+
+- **All bought lines of the replica-judged runs** ([`analysis/order_gate_check.py`](analysis/order_gate_check.py),
+  [output](analysis/order_gate_check_pj.out)):
+  - The checkout gate stops 0 accepted lines (strict reading: 1, run13's Pepsi) and 19 request-not-met lines (the same
+    as strict).
+  - It passes the 2 not-the-best-option lines, where the strict reading stops 1.
+- All other checks unchanged: finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, refusals 5/5, order gate
+  5/5, decline tasks 3/3. `value_match.py` and `hidden_needs.py` are unchanged.
+- The gate passes in full: structural Jaccard 0.919 against v8.
+
 ### Paid run12 and run13: P-I (December 10, 2026, on the user's instruction)
 
 fork_2 alone (P-A to P-I, `2bedb414…`, build `8b709f608`) ran on the R20 qualifying replica (30 goals, run12) and on
