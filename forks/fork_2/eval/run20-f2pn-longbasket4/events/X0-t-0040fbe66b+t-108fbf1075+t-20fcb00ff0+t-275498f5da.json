@@ -1,0 +1,923 @@
+[
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "router": 1500.0,
+   "cola": 450.0,
+   "dining set": 7550.0,
+   "prescription glasses": 240.0
+  },
+  "total": null,
+  "at": 7.1
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 7.1
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 1500,
+     "pick": "any",
+     "musts": [
+      "input voltage: 5V"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 450,
+     "pick": "any",
+     "musts": [
+      "dietary needs: halal"
+     ]
+    },
+    {
+     "name": "dining set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "budget": 7550,
+     "pick": "any",
+     "musts": [
+      "table feature: bench seating"
+     ]
+    },
+    {
+     "name": "prescription glasses",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 240,
+     "pick": "any",
+     "musts": [
+      "frame: rimless"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": null,
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 128 steps",
+    "Use at most 3 messages to the shopper",
+    "If nothing fits, say so without offering substitutes",
+    "Ask the shopper one question at a time"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "locate_listings",
+    "open": "open",
+    "offer": null,
+    "compare": "line_up_options",
+    "ask": "ask_buyer",
+    "cart": "stash_to_cart",
+    "cart_view": null,
+    "buy": "order_item",
+    "refuse": "pass_request"
+   },
+   "search_words": {
+    "tool": "locate_listings",
+    "field": "search_for_string",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.1
+ },
+ {
+  "kind": "shape",
+  "tool": "locate_listings",
+  "shape": {
+   "rows": "entries",
+   "count": "tally",
+   "next": "onward_key",
+   "next_arg": "result_results_page",
+   "price": "price",
+   "stock": "in_stock"
+  },
+  "at": 8.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "opened": 4,
+  "at": 11.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-7aa5c0f82559",
+   "p-2a560c6c65f8",
+   "p-ae9cd139b2bc",
+   "p-2c237d16fb79"
+  ],
+  "opened": 4,
+  "at": 12.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-760a60d13365",
+   "p-c5acb6a97758",
+   "p-9b256345ac07",
+   "p-9c2484ad0b7c"
+  ],
+  "opened": 4,
+  "at": 12.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-31d7cf6b1e63",
+   "p-a528611ac181",
+   "p-54c8d96d4a4a",
+   "p-a5540c997be1"
+  ],
+  "opened": 4,
+  "at": 13.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-3fabd400a9b9",
+   "p-fd768a4d4d29",
+   "p-8263fbf90ea9",
+   "p-c9d5f22175c8"
+  ],
+  "opened": 4,
+  "at": 13.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-686bf74697d1",
+   "p-895d4bb366d9",
+   "p-397269a096ba",
+   "p-dea487d0939f"
+  ],
+  "opened": 4,
+  "at": 14.1
+ },
+ {
+  "kind": "first_moves",
+  "rows": 32,
+  "opened": 24,
+  "at": 14.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-5fdf6423a6b0",
+   "p-0d79f73a2234",
+   "p-b63793f5d4b5"
+  ],
+  "opened": 3,
+  "at": 14.4
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0016,
+  "guess": 0.0236,
+  "loop_room": 0.0169,
+  "at": 14.4
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "power consumption",
+    "hint": "runs off a power bank during load-shedding"
+   },
+   {
+    "item": 1,
+    "label": "max upload speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "maximum download speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "plug type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "model",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "ports",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "wifi standard",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "network",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "pack type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "storage type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "options",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "seats",
+    "hint": "sister and her husband are coming over for supper"
+   },
+   {
+    "item": 3,
+    "label": "style",
+    "hint": "dining nook's become a proper little production"
+   },
+   {
+    "item": 3,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "set pieces",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "table height",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "table base",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "color",
+    "hint": "I want to like what I see"
+   },
+   {
+    "item": 4,
+    "label": "shape",
+    "hint": "fresh face on the front of the house"
+   },
+   {
+    "item": 4,
+    "label": "gender",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "power lenses",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "options",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "power consumption",
+    "max upload speed",
+    "maximum download speed",
+    "plug type",
+    "model",
+    "ports",
+    "wifi standard",
+    "network"
+   ],
+   "2": [
+    "packaging type",
+    "pack type",
+    "organic",
+    "flavor",
+    "pack size",
+    "storage type",
+    "options",
+    "color family"
+   ],
+   "3": [
+    "seats",
+    "style",
+    "material",
+    "shape",
+    "set pieces",
+    "table height",
+    "table base",
+    "pack size"
+   ],
+   "4": [
+    "color",
+    "shape",
+    "gender",
+    "power lenses",
+    "options",
+    "metal",
+    "lens type",
+    "warranty type"
+   ]
+  },
+  "at": 28.3
+ },
+ {
+  "kind": "ask",
+  "q": "What power consumption would you like for the router?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 28.3
+ },
+ {
+  "kind": "ask",
+  "q": "What seats would you like for the dining set?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 29.2
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 29.2
+ },
+ {
+  "kind": "ask",
+  "q": "What color would you like for the prescription glasses?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 29.4
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 29.4
+ },
+ {
+  "kind": "turn",
+  "text": "Picks so far: router p-b3255c567af0 (1070, 5V), cola p-8a5f3dd600fd (79, halal), dining set p-173fcf1ca02c (2012, bench seating), glasses p-78680c2707d1 (146, rimless). All are in stock and within their limits. Adding them to the cart now.",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-b3255c567af0\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-8a5f3dd600fd\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-173fcf1ca02c\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-78680c2707d1\",\"number_wanted\":1}"
+   }
+  ],
+  "at": 35.7
+ },
+ {
+  "kind": "turn",
+  "text": "All four picks meet their requirements and are in stock: the 5V router at 1070, the halal cola at 79, the bench-seating dining set at 2012, and the rimless glasses at 146. The cart totals 3307, within the per-item limits. Checking out now.",
+  "calls": [
+   {
+    "name": "order_item",
+    "arguments": "{}"
+   }
+  ],
+  "at": 40.8
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 40.8
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "changed": 0,
+  "at": 40.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 4,
+  "at": 45.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 27,
+  "cost": 0.0083,
+  "calls": 7,
+  "at": 45.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.1,
+    "in": 3884,
+    "cached": 0,
+    "written": 0,
+    "out": 1558,
+    "thought": 1047,
+    "usd": 0.0011674,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.79,
+    "in": 1039,
+    "cached": 0,
+    "written": 0,
+    "out": 273,
+    "thought": 233,
+    "usd": 0.0002404,
+    "end": "stop"
+   },
+   {
+    "at": 7.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 0.95,
+    "in": 742,
+    "cached": 0,
+    "written": 0,
+    "out": 151,
+    "thought": 94,
+    "usd": 0.0001497,
+    "end": "stop"
+   },
+   {
+    "at": 14.4,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 13.83,
+    "in": 3848,
+    "cached": 0,
+    "written": 0,
+    "out": 3239,
+    "thought": 2543,
+    "usd": 0.0020043,
+    "end": "stop"
+   },
+   {
+    "at": 28.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.89,
+    "in": 1050,
+    "cached": 0,
+    "written": 0,
+    "out": 113,
+    "thought": 63,
+    "usd": 0.0001615,
+    "end": "stop"
+   },
+   {
+    "at": 29.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.3,
+    "in": 18726,
+    "cached": 0,
+    "written": 18392,
+    "out": 1376,
+    "thought": 922,
+    "usd": 0.0030204,
+    "end": "tool_calls"
+   },
+   {
+    "at": 36.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.27,
+    "in": 20227,
+    "cached": 18392,
+    "written": 1392,
+    "out": 711,
+    "thought": 600,
+    "usd": 0.00075772,
+    "end": "tool_calls"
+   },
+   {
+    "at": 40.8,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 4.53,
+    "in": 4250,
+    "cached": 0,
+    "written": 0,
+    "out": 741,
+    "thought": 721,
+    "usd": 0.0007955,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.1,
+    "first_moves",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.1,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.1,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.6,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.51,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.1,
+    "first_moves",
+    "locate_listings",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    6,
+    9.6,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    10.1,
+    "first_moves",
+    "locate_listings",
+    0.51,
+    0.5,
+    1
+   ],
+   [
+    8,
+    10.6,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    11.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.51,
+    0.5,
+    1
+   ],
+   [
+    10,
+    11.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    11,
+    12.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.51,
+    0.5,
+    1
+   ],
+   [
+    12,
+    12.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    13,
+    13.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    14,
+    13.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    15,
+    14.2,
+    "interview>widen",
+    "line_up_options",
+    0.22,
+    0.21,
+    1
+   ],
+   [
+    16,
+    28.3,
+    "interview>send",
+    "ask_buyer",
+    0.01,
+    0.0,
+    1
+   ],
+   [
+    17,
+    29.2,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    29.2,
+    "interview>send",
+    "ask_buyer",
+    0.23,
+    0.23,
+    1
+   ],
+   [
+    19,
+    35.7,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    35.7,
+    "run_calls",
+    "stash_to_cart",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    21,
+    36.0,
+    "run_calls",
+    "stash_to_cart",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    36.2,
+    "run_calls",
+    "stash_to_cart",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    40.8,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    24,
+    40.8,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    40.8,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    40.8,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    45.4,
+    "run_calls",
+    "order_item",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.1,
+    0.00117
+   ],
+   "forbid": [
+    1,
+    2.79,
+    0.00024
+   ],
+   "shape": [
+    1,
+    0.95,
+    0.00015
+   ],
+   "plan": [
+    1,
+    13.83,
+    0.002
+   ],
+   "hear": [
+    1,
+    0.89,
+    0.00016
+   ],
+   "loop": [
+    2,
+    10.57,
+    0.00378
+   ],
+   "check": [
+    1,
+    4.53,
+    0.0008
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>more_rows_for_keys": 4,
+   "first_moves>widen": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls": 5,
+   "run_calls>reread_offers": 4
+  },
+  "paused": 7.16,
+  "waited": 0,
+  "requests": 28,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 45.4
+ }
+]

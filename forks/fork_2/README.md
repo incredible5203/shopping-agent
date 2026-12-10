@@ -79,6 +79,33 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run19 and run20: P-N (December 10, 2026, on the user's instruction)
+
+fork_2 (`b39ea9cc…`, build `4639c1a3b`) ran on the replica's 30 goals and the six four-goal baskets. Spend was
+$0.454 + $0.124 = $0.58, with no refused calls ([`analysis/paid_compare_pn.out`](analysis/paid_compare_pn.out),
+[`analysis/ruled_paid.out`](analysis/ruled_paid.out)).
+
+| | run19 / run20 (P-N) | run16 / run18 |
+|---|---|---|
+| Replica, 30 goals | 27/30 | 28/30 |
+| Replica cost (mean / max) | $0.0151 / $0.0367 | $0.0146 / $0.0361 |
+| Basket goals | 15/24 | 15/24 |
+| Complete / declined baskets | 2 / 1 | 2 / 1 |
+
+- **The cola basket is now complete (4/4).** It was declined in run17 and run18, and P-N's finish reading was aimed at
+  it.
+- **The equal basket total hides changes both ways:**
+  - The basket the model declined in run08, run11, run13 and run17 (ordered only in run18) was declined again, by the
+    model's own decline call after 123 steps. No code path was involved.
+  - The shirt goal missed a hidden need, which it had found in run18.
+- **The single-goal sweatshirt was wrong** (`p-eb4d46dfb609`, sizes "xs, s, m, l, xl" for "size: large").
+  - The final check's P-L block listed it as a cheaper listing "stating nothing against" the item, and the check
+    recommended it. The block takes cheaper candidates from `cheaper_fits`, which does not apply `ruled_out`.
+  - The model switched to it and checked out at step 37 of 38, where the checkout gate is skipped for lack of steps.
+  - run16 had the same recommendation, but the model did not follow it.
+- **The other two replica misses are as before:** the sugar-free cola's hidden need, and the glasses of the
+  decline-correct task.
+
 ### P-N. The forced finish under all-or-nothing scoring (December 10, 2026)
 
 Done in the working source, from plan section 25 and Kevin's answer: every task scores 0 or 1. N1, N3 and N4 are in;
