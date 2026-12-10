@@ -701,6 +701,15 @@ def _braced_obj(text):
                 continue
     return None
 
+def _overlaps(ways: list[str], values: list[str], prop: str) -> bool:
+    ignore = _ignored(prop)
+    content = lambda text: [w for w in _near_words(text) if len(w) > 2 and (not any((_word_alike(w, d) for d in ignore)))]
+    for value in values:
+        own = content(value)
+        if own and any((all((any((_word_alike(x, y) for y in content(way))) for x in own)) for way in ways)):
+            return True
+    return False
+
 def _quoted_keys(body: str) -> str:
     out: list[str] = []
     at, inside, size = (0, False, len(body))
@@ -5642,7 +5651,7 @@ class SearchRank:
                 return need
         return None
 
-    def near_need(self, ident: str, number: int, own: bool=False, shelf_words: bool=False) -> tuple[str, str] | None:
+    def near_need(self, ident: str, number: int, own: bool=False, shelf_words: bool=False, loose: bool=False) -> tuple[str, str] | None:
         record = self.full.get(ident) or {}
         block = _fact_block(record) or {}
         if not block:
@@ -5674,7 +5683,7 @@ class SearchRank:
             ways = [w for w in re.split('\\s+or\\s+', plain, flags=re.I) if w.strip()]
             if not ways or any((re.search(OPEN_NOT, w, re.I) and (not re.fullmatch('[\\w\\s.&/-]+', w)) for w in ways)):
                 continue
-            if not any((_near_holds(w, str(v), _ignored(prop, k)) for w in ways for k, v in (named.items() if own else block.items()))) and (not shelf_words or any((self.shelf_says(number, prop, w) for w in ways))):
+            if not any((_near_holds(w, str(v), _ignored(prop, k)) for w in ways for k, v in (named.items() if own else block.items()))) and (not shelf_words or any((self.shelf_says(number, prop, w) for w in ways))) and (not loose or not _overlaps(ways, list(named.values()), prop)):
                 return (need, '; '.join((f'{k}={v}' for k, v in list(named.items())[:2])))
         return None
 
@@ -5729,7 +5738,7 @@ class SearchRank:
 
     def near_gap(self, ident: str) -> tuple[str, str] | None:
         number = self.item_number(ident) if ident in self.full else 0
-        return self.near_need(ident, number) if number else None
+        return self.near_need(ident, number, False, True) if number else None
 
     def near_lines(self, lines: list[str], where: str) -> dict[str, str]:
         held = {i: gap[0] for i in lines for gap in [self.near_gap(i)] if gap}
@@ -5749,7 +5758,7 @@ class SearchRank:
             number = self.item_number(line)
             if not number or line not in self.full:
                 continue
-            gap = self.near_need(line, number)
+            gap = self.near_need(line, number, False, True)
             if gap is None:
                 continue
             need, says = gap
@@ -11472,22 +11481,38 @@ class CartFill:
         self.verdicts: dict[str, bool] = {}
         self.buys = 0
 
-    def fill_short_cart(self) -> bool:
+    def fill_short_cart(self, read: bool=False) -> bool:
         bound = {n for pair in self.bound for n in pair}
         each = self.brief.get('budget_scope') == 'each'
         self.know_prices()
         for number in self.missing_items():
             item = self.items[number - 1]
-            pick = None if number in bound else self.first_affordable(number, self.cart_lines, each, item)
+            pick = None if number in bound else self.first_affordable(number, self.cart_lines, each, item, read)
             if not pick and number not in bound and self.near_open(number, 'fill'):
-                pick = self.first_affordable(number, self.cart_lines, each, item)
+                pick = self.first_affordable(number, self.cart_lines, each, item, read)
             if not pick or not self.set_cart({**{i: self.cart_lines[i] for i in self.cart_ids() if i in self.cart_lines}, pick: item.qty}, 1):
                 return False
             self.trace.append({'kind': 'filled_line', 'item': number, 'line': pick, 'proven': self.states_needs(pick, number)})
         return True
 
-    def first_affordable(self, number: int, taken: Any, each: bool, item: Item) -> str | None:
-        return next((pick for pick in self.ranked_fits(number, taken) if self.affordable_pick(pick, each, item)), None)
+    def first_affordable(self, number: int, taken: Any, each: bool, item: Item, read: bool=False) -> str | None:
+        pick = next((pick for pick in self.ranked_fits(number, taken) if self.affordable_pick(pick, each, item)), None)
+        if pick is None and read:
+            pick = next((pick for pick in self.unruled(number, taken) if self.affordable_pick(pick, each, item)), None)
+        return pick
+
+    def unruled(self, number: int, taken: Any=()) -> list[str]:
+        pool = [i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None) and (not self.ruled_out(i, number, False, True))]
+        mine = [need for owner, need in self.needs_now() if owner == number]
+        cheapest = self.item_pick(number) == 'cheapest'
+
+        def standing(ident: str) -> tuple[float, ...]:
+            price = self.price_of(ident) or 0.0
+            return (not self.states_needs(ident, number), price) if cheapest else (not self.states_needs(ident, number), -sum((1 for need in mine if self.near_states(ident, need))), price)
+        return sorted(pool, key=standing)
+
+    def has_candidate(self, number: int) -> bool:
+        return any((i for i in self.named_ids(number) if i in self.full and self.buyable(i) and self.price_of(i) is not None and (not self.ruled_out(i, number, False, True))))
 
     def affordable_pick(self, pick, each, item):
         if pick and isinstance(self.budget, (int, float)):
@@ -11497,19 +11522,22 @@ class CartFill:
                 pick = None
         return pick
 
-    def fill_empty_cart(self) -> bool:
+    def fill_empty_cart(self, read: bool=False) -> bool:
         if not self.roles.get('cart') or self.cart_ids() or self.cart_lines or self.bound or (not self.know_prices()):
             return False
         each = self.brief.get('budget_scope') == 'each'
         capped = isinstance(self.budget, (int, float))
-        return self.cart_stated_fits(each, capped)
+        return self.cart_stated_fits(each, capped, read)
 
-    def cart_stated_fits(self, each, capped):
+    def cart_stated_fits(self, each, capped, read: bool=False):
         picks: dict[str, int] = {}
         spend = 0.0
         for number, item in enumerate(self.items, 1):
             share = 1 if each else item.qty
-            pick = next((i for i in self.ranked_fits(number, picks) if not capped or (self.price_of(i) or 0.0) * share + (0.0 if each else spend) <= self.budget + 1e-09), None)
+            room = lambda i, share=share, spend=spend: not capped or (self.price_of(i) or 0.0) * share + (0.0 if each else spend) <= self.budget + 1e-09
+            pick = next((i for i in self.ranked_fits(number, picks) if room(i)), None)
+            if pick is None and read:
+                pick = next((i for i in self.unruled(number, picks) if room(i)), None)
             if not pick:
                 return False
             picks[pick] = item.qty
@@ -11531,7 +11559,7 @@ class CartFill:
         unproven = sorted((i for i in named if i not in proven and (not self.ruled_out(i, number))), key=standing)
         return proven + unproven
 
-    def ruled_out(self, ident: str, number: int, read: bool=False) -> str:
+    def ruled_out(self, ident: str, number: int, read: bool=False, loose: bool=False) -> str:
         if ident not in self.full or not self.buyable(ident) or self.price_of(ident) is None:
             return 'not read, not priced or not on the shelf'
         price = self.price_of(ident) or 0.0
@@ -11566,7 +11594,7 @@ class CartFill:
             own = self.own_values(ident, prop)
             if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
                 return need
-        gap = self.near_need(ident, number, True, read)
+        gap = self.near_need(ident, number, True, read, loose)
         return gap[0] if gap else ''
 
     def own_values(self, ident: str, prop: str) -> list[str]:
@@ -12083,7 +12111,7 @@ class Ending:
         if named or not text:
             out[key] = 'Sorry, nothing in the store meets all of your requirements, so I am not buying anything.'[:spec.get('maxLength', 200)]
 
-    def ruled_lines(self, lines: list[str] | None=None, read: bool=False) -> list[tuple[str, int, str]]:
+    def ruled_lines(self, lines: list[str] | None=None, read: bool=False, loose: bool=False) -> list[tuple[str, int, str]]:
         cat_key = self.category_key()
         held = [i for i in (lines if lines is not None else self.cart_ids()) if lines is not None or (self.held_units(i) or 0) > 0]
         out = []
@@ -12093,24 +12121,26 @@ class Ending:
             label = str((self.rows.get(ident) or self.full.get(ident) or {}).get(cat_key) or '') if cat_key else ''
             owners = [n for n, item in enumerate(self.items, 1) if label and self.owns(item, label)] or [self.item_number(ident)]
             owners = [n for n in owners if n]
-            reasons = [self.ruled_out(ident, n, read) for n in owners]
+            reasons = [self.ruled_out(ident, n, read, loose) for n in owners]
             if owners and all(reasons):
                 out.append((ident, owners[0], reasons[0]))
         return out
 
-    def swap_ruled(self, keep: int, hold: bool=False) -> tuple[list[tuple[str, str, int, str]], list[tuple[str, int, str]], list[tuple[str, int, str]]]:
+    def swap_ruled(self, keep: int, hold: bool=False, loose: bool=False) -> tuple[list[tuple[str, str, int, str]], list[tuple[str, int, str]], list[tuple[str, int, str]]]:
         swapped: list[tuple[str, str, int, str]] = []
         stuck: list[tuple[str, int, str]] = []
         again: list[tuple[str, int, str]] = []
         if not self.roles.get('cart') or self.finished:
             return (swapped, stuck, again)
-        for line, number, reason in self.ruled_lines(read=hold):
+        for line, number, reason in self.ruled_lines(read=hold, loose=loose):
             if hold and line in self.ruled_swapped and self.ruled_held.get(line, 0) < RULED_HOLDS:
                 again.append((line, number, reason))
                 continue
             others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
             qty = self.items[number - 1].qty
             pick = next((i for i in self.ranked_fits(number, set(others) | {line}) if (not hold or self.states_needs(i, number)) and self.plan_affordable({**others, i: qty})), None)
+            if pick is None and loose:
+                pick = next((i for i in self.unruled(number, set(others) | {line}) if self.plan_affordable({**others, i: qty})), None)
             if pick and self.run_cart({**others, pick: qty}, [line], keep):
                 swapped.append((line, pick, number, reason))
                 self.trace.append({'kind': 'ruled_swap', 'item': number, 'out': line, 'in': pick, 'reason': reason[:120], 'again': line in self.ruled_swapped})
@@ -12235,12 +12265,12 @@ class Ending:
         if self.finished or self.broke or self.left() <= 0:
             return ''
         buy, refuse = (self.roles.get('buy'), self.roles.get('refuse'))
-        fresh, holding = self.cart_holding()
-        whole = self.whole_cart(holding)
+        fresh, holding = self.cart_holding(True)
+        whole = self.whole_cart(holding, True)
         if self.finished or self.left() <= 0:
             return ''
         if whole and holding:
-            _, stuck, _ = self.swap_ruled(1)
+            _, stuck, _ = self.swap_ruled(1, loose=True)
             if stuck:
                 self.trace.append({'kind': 'ruled_finish', 'lines': stuck})
                 whole = False
@@ -12277,19 +12307,19 @@ class Ending:
                         return ''
         return self.decline_now(refuse)
 
-    def cart_holding(self):
+    def cart_holding(self, read: bool=False):
         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
         holding = bool(self.cart_ids()) if fresh else bool(self.cart_lines)
-        if not holding and self.buys == 0 and (self.left() >= len(self.items) + self.limits.fill_cart_keep) and self.fill_empty_cart():
+        if not holding and self.buys == 0 and (self.left() >= len(self.items) + self.limits.fill_cart_keep) and self.fill_empty_cart(read):
             fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
             holding = bool(self.cart_ids()) if fresh else bool(self.cart_lines)
         return (fresh, holding)
 
-    def whole_cart(self, holding):
+    def whole_cart(self, holding, read: bool=False):
         whole = True
         if holding and len(self.items) >= 2:
             self.trim_surplus()
-            whole = self.fill_short_cart() or not self.can_refuse()
+            whole = self.fill_short_cart(read) or not self.can_refuse()
             if whole and len(self.cart_ids()) >= 2:
                 self.fill_facts(self.cart_ids(), self.tail())
                 if self.left() >= self.limits.last_facts_steps and self.model_room() > self.limits.last_facts_room:
@@ -13090,7 +13120,23 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             intro += '\n\nStart by searching for each item in its category and opening several listings in full, so the interviewer can see which properties these listings carry.' + self.aside()
         return intro
 
+    def code_pass(self) -> None:
+        if self.finished or self.broke or self.left() <= self.tail() + 2 or self.cost + self.limits.light_room <= self.limits.spend_hard:
+            return
+        self.trace.append({'kind': 'code_pass', 'step': self.step, 'cost': round(self.cost, 4)})
+        lines = self.cart_ids()
+        if lines:
+            self.fill_facts(lines, self.tail() + len(self.items))
+        for number in range(1, len(self.items) + 1):
+            if self.finished or self.left() <= self.tail() + 2:
+                return
+            if not self.has_candidate(number):
+                self.near_open(number, 'code')
+        if not self.finished and any((not self.has_candidate(n) for n in range(1, len(self.items) + 1))):
+            self.hunt_fits()
+
     def end_episode(self):
+        self.code_pass()
         if not self.finished:
             turned = self.finish(again=True)
             if turned and (not self.finished) and (not self.broke) and (not self.no_credit) and (self.left() > 1):

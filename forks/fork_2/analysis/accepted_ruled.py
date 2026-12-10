@@ -105,6 +105,10 @@ def main():
                     counts['at the checkout (lines the model read): ' + ('ruled out' if ep.ruled_out(ident, 1, True) else 'passed')] += 1
                 except TypeError:
                     pass
+                try:
+                    counts['at the forced finish (strict, less specific allowed): ' + ('ruled out' if ep.ruled_out(ident, 1, False, True) else 'passed')] += 1
+                except TypeError:
+                    pass
                 counts['near_need gap (near_hold, review filters): ' + ('held' if ep.near_need(ident, 1) else 'passed')] += 1
                 try:
                     counts['near_need gap with shelf vocabulary: ' + ('held' if ep.near_need(ident, 1, False, True) else 'passed')] += 1

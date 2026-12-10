@@ -78,6 +78,10 @@ def main():
                     counts[(judged + ', checkout', 'stopped' if ep.ruled_out(pick, 1, True) else 'passed')] += 1
                 except TypeError:
                     pass
+                try:
+                    counts[(judged + ', forced finish', 'stopped' if ep.ruled_out(pick, 1, False, True) else 'passed')] += 1
+                except TypeError:
+                    pass
                 if reason or category == 'request_not_met':
                     examples.append({'run': folder.name, 'slot': ep_row['slot'], 'task': task, 'line': pick, 'judge': category,
                                      'musts': entry.get('musts'), 'ruled_out': reason})

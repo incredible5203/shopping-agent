@@ -79,6 +79,56 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-N. The forced finish under all-or-nothing scoring (December 10, 2026)
+
+Done in the working source, from plan section 25 and Kevin's answer: every task scores 0 or 1. N1, N3 and N4 are in;
+N2 was dropped on the evidence (below).
+- **N1. The forced finish.** It orders every item when each has a candidate that its own record does not contradict.
+  It never orders a partial basket, and it ends without a purchase only when some item has none.
+  - "Contradicted" is the strict reading, except that an own value whose content words all lie inside the requested
+    value is less specific, not contradictory. "single" for "single can or single bottle" counts as less specific;
+    "red" for "black", a multipack for a single, and "single serve" for "large serve pack" are contradictions.
+  - The finish's swaps and fills fall back to such candidates (`unruled`) when the strict ranking has none.
+  - A decline the model calls (`sound_end`) keeps the strict reading: that decline is the model's judgement, and the
+    decline-correct tasks must still decline.
+- **N3. P-K (R-K1).** `near_hold` and the review and decline filters (`near_gap`) count a word gap on the model's own
+  line only where the shelf states the requested words.
+- **N4. The code-only pass.** When the model budget is spent with steps left, `code_pass` runs before the finish:
+  - it reads the cart lines' records;
+  - it opens unread listings of an item that has no uncontradicted candidate;
+  - it runs the code value search once.
+- **N2, dropped.** "A value stated under another key is not unstated" let through the glasses of a decline-correct
+  task: `color: clear` is a frame colour, and `color` co-occurs with `lens color` on 24 of 27 listings. It also let
+  through two judge-rejected listings ("formal" under `style`). The shirt that motivated it has another cause:
+  - its shelf states "fabric" on 2 of 179 listings, about 1%, where the judge data shows unstated fields are met;
+  - the episode saw "fabric" on one of a handful of read listings, so the 10% share rule fired on a small sample.
+
+  That sample size is a root cause for its own analysis.
+
+Evidence:
+- **Offline, [`checks/finish_rule.py`](checks/finish_rule.py):** 6/6; the previous source 2/6. The cases:
+  - a less specific line is ordered;
+  - a contradicted line is swapped, never ordered;
+  - an item with only contradicted listings ends the basket, with no partial order;
+  - a missing item is filled;
+  - the older holds pass the "single" line;
+  - a starved episode's code pass reads an unread fitting listing, and the finish orders it.
+- **All judged listings under 53 brief wordings** ([`analysis/accepted_ruled.py`](analysis/accepted_ruled.py),
+  [output](analysis/accepted_ruled_pn.out)):
+  - the forced-finish reading rejects 5 of 218 accepted cases, against 9 strictly. The 4 freed are the single-pack
+    colas;
+  - it catches the same 140 of 157 request-not-met cases as the strict reading.
+
+  An earlier draft counted any shared word as less specific and let one rejected jam through. The rule is now that
+  the own value's words must all lie inside the request.
+- **All bought lines** ([`analysis/order_gate_check.py`](analysis/order_gate_check.py),
+  [output](analysis/order_gate_check_pn.out)): the forced-finish reading stops the same 21 request-not-met lines as
+  the strict one. No contradicted line is let through.
+- **All other checks unchanged:** finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, refusals 5/5, order
+  gate 5/5, evidence 13/13, ceiling 6/6, picks 7/7, plan room 5/5, decline tasks 3/3. `value_match.py` and
+  `hidden_needs.py` are unchanged.
+- **The gate passes:** structural Jaccard 0.891 against v8.
+
 ### Paid run18: R-M1 and R-M3 on the baskets (December 10, 2026, on the user's instruction)
 
 fork_2 (`fe817bd6…`, build `ea1a565fa`) ran on the six four-goal baskets. Spend was $0.127, with no refused calls
