@@ -79,6 +79,38 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### R-M1 and R-M3: room for the loop, and a cheaper brief recovery (December 10, 2026)
+
+Done in the working source, from plan section 24. R-M2 waits on Kevin's answer about partial-order scoring
+([briefing](../kevin-partial-order-scoring-briefing-2026-12-10.md)).
+- **R-M1. The heavy plan only where it leaves the loop its room.** Before the question plan, `heavy_plan_fits` adds:
+  - the spend so far;
+  - the heavy plan's expected cost;
+  - a loop room of $0.00015 for every step left (the measured loop cost per step: median $0.00011-0.00012, p75
+    $0.00015, at one and at four items alike).
+
+  If the sum passes the ceiling, the plan uses the light model.
+- **A better first heavy estimate.** Before the heavy model has been seen in an episode, its expected cost is now the
+  request size times $1.8e-6 per character (the measured p90 across heavy call kinds) times 1.25. It used to be a flat
+  $0.02. The pre-call check uses the same estimate.
+- **R-M3. Brief recovery.**
+  - A brief that is almost JSON is repaired: a bare key outside strings is quoted, and the result is used only if it
+    parses.
+  - A brief that still cannot be read is asked again from the light model (`brief.again`) before the heavy re-read.
+
+Evidence:
+- **Offline, [`checks/plan_room.py`](checks/plan_room.py):** 5/5; the previous source has no plan room. The cases: a
+  one-item plan fits; a four-item plan in 128 steps goes light; a bare-key brief is read whole; the light retry comes
+  first; the heavy re-read follows only when it fails.
+- **On recorded episodes** ([`analysis/plan_room_sim.py`](analysis/plan_room_sim.py),
+  [output](analysis/plan_room_sim.out), runs 12-17): all 90 single-goal episodes keep the heavy plan, and all 17
+  four-goal episodes plan with the light model. run17's malformed brief is read whole by the repair (4 items, a buy
+  role), so its $0.023 heavy re-read would not have run.
+- **All other checks unchanged:** finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, refusals 5/5, order
+  gate 5/5, evidence 13/13, ceiling 6/6, picks 7/7, decline tasks 3/3. `value_match.py` and `hidden_needs.py` are
+  unchanged.
+- **The gate passes:** structural Jaccard 0.897 against v8.
+
 ### Paid run16 and run17: the ceiling and P-L (December 10, 2026, on the user's instruction)
 
 fork_2 alone (rule-3 ceiling, pre-call check and P-L, `98d8046b…`, build `2dcefaa66`), with the new key.

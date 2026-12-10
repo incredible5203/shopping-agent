@@ -29,6 +29,8 @@ VALIDATOR_SHARE = 0.0067
 SPEND_CEILING = min((CAP_SHARE * cap / tasks - VALIDATOR_SHARE for cap, tasks in RUN_CAPS))
 SOFT_SHARE = 0.7
 GUESS_MARGIN = 1.25
+HEAVY_CHAR = 1.8e-06
+STEP_ROOM = 0.00015
 SHELF_LEAD = 2
 SHELF_MIN_READ = 30
 SHELF_FLAG_READ = 12
@@ -691,12 +693,38 @@ def _json_obj(text: Any) -> dict[str, Any] | None:
 def _braced_obj(text):
     left, right = (text.find('{'), text.rfind('}'))
     if 0 <= left < right:
-        try:
-            got = json.loads(text[left:right + 1])
-            return got if isinstance(got, dict) else None
-        except ValueError:
-            return None
+        for body in (text[left:right + 1], _quoted_keys(text[left:right + 1])):
+            try:
+                got = json.loads(body)
+                return got if isinstance(got, dict) else None
+            except ValueError:
+                continue
     return None
+
+def _quoted_keys(body: str) -> str:
+    out: list[str] = []
+    at, inside, size = (0, False, len(body))
+    while at < size:
+        char = body[at]
+        if inside:
+            out.append(char)
+            if char == '\\' and at + 1 < size:
+                out.append(body[at + 1])
+                at += 1
+            elif char == '"':
+                inside = False
+        elif char == '"':
+            inside = True
+            out.append(char)
+        else:
+            bare = re.match('([{,]\\s*)([A-Za-z_][A-Za-z0-9_]*)(\\s*:)', body[at:])
+            if bare:
+                out.append(bare.group(1) + '"' + bare.group(2) + '"' + bare.group(3))
+                at += bare.end()
+                continue
+            out.append(char)
+        at += 1
+    return ''.join(out)
 
 def _reply_obj(text: Any) -> dict[str, Any] | None:
     got = _json_obj(text)
@@ -1540,6 +1568,7 @@ def _register(kind: str, models: tuple[str, ...], tokens: int, settings: dict[st
 _register('loop', (LIGHT, SPARE), 6000, {LIGHT: {'reasoning': {'effort': LOOP_EFFORT}}})
 _register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
 _register('forbid', (LIGHT,), 600, {LIGHT: {'reasoning': {'effort': FORBID_EFFORT}}})
+_register('brief.again', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
 _register('brief.dear', (HEAVY, LIGHT), 2500)
 _register('brief.shelf', (HEAVY,), 2500)
 _register('brief.late', (LIGHT, HEAVY), 2500)
@@ -1865,7 +1894,15 @@ class Runtime:
         paid, chars = self.model_paid.get(model) or (0.0, 0)
         if chars and paid > 0:
             return paid / chars * _chars(messages) * GUESS_MARGIN
-        return self.limits.heavy_room if model == HEAVY else self.limits.light_room
+        return _chars(messages) * HEAVY_CHAR * GUESS_MARGIN if model == HEAVY else self.limits.light_room
+
+    def heavy_plan_fits(self, prompt: str) -> bool:
+        guess = self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}])
+        room = max(0, self.left()) * STEP_ROOM
+        if self.cost + guess + room <= self.limits.spend_hard:
+            return True
+        self.trace.append({'kind': 'plan_light', 'cost': round(self.cost, 4), 'guess': round(guess, 4), 'loop_room': round(room, 4)})
+        return False
 
     def fits(self, model: str, messages: list[dict[str, Any]]) -> bool:
         guess = self.call_guess(model, messages)
@@ -2244,7 +2281,8 @@ class Request:
 
     def reread_brief(self, brief, prompt):
         if not self.no_credit and (not _items(brief.get('items')) or not isinstance(brief.get('roles'), dict) or (not brief['roles'].get('buy'))):
-            brief = self.ask('brief.dear', prompt) or brief
+            again = self.ask('brief.again', prompt) or {}
+            brief = again if _items(again.get('items')) and isinstance(again.get('roles'), dict) and again['roles'].get('buy') else self.ask('brief.dear', prompt) or brief
         elif not self.no_credit and self.shared_shelf(brief):
             again = self.ask('brief.shelf', prompt) or {}
             if _items(again.get('items')) and isinstance(again.get('roles'), dict) and again['roles'].get('buy'):
@@ -7778,7 +7816,7 @@ class Interview:
         if first:
             prompt += '\n\nASK FIRST (the request asks to be asked about these):\n' + '\n'.join(first)
         prompt += '\n\nATTRIBUTE KEYS SEEN:\n' + ('\n'.join(listing) or '(no full listing records yet)')
-        plan = self.ask('plan', prompt) or {}
+        plan = self.ask('plan', prompt, None if self.heavy_plan_fits(prompt) else [LIGHT]) or {}
         return plan
 
     def lanes_in_order(self, lanes, table, hinted, plan):
