@@ -1765,3 +1765,27 @@ proposal. The builder froze a third held-out set of its own (heldout11, 714 worl
 - Stops: consent courtesy clauses with a dummy subject, and a handling-charge sentence on the search tool.
 - V-N3.
 - V-N9, a wrong quantity, goes to the post-review fix pass.
+
+## 64. X2 v11 release gate and shared corpus; its verification review started
+
+- **Release gate:** all 12 gates pass (`e9a0eb64c`). The artifact is `b6cfde35…`, 334,318 bytes.
+- **Shared corpus:** 360 of 736 correct. v10 had 358.
+
+  | Axis | Correct / wrong order / wrong decline / stop |
+  |---|---|
+  | A | 64 / 32 / 3 / 29 |
+  | B | 67 / 52 / 3 / 6 |
+  | C | 51 / 39 / 0 / 2 |
+  | D | 53 / 43 / 0 / 16 |
+  | E | 51 / 59 / 0 / 0 |
+  | F | 49 / 56 / 0 / 9 |
+  | G | 25 / 25 / 2 / 0 |
+
+  Of the 362 worlds that v8, v9 or v10 had right, v11 loses 6:
+  - "tool descriptions that name other tools", 3 nothing-fits worlds: 2 orders that the oracle rejects for stock and
+    for budget, and 1 stop;
+  - "fees per order and per line", 1 feasible world: an order over budget once fees are counted (v10 was right);
+  - "consent replies", 2 feasible worlds: stops.
+- **Next step.** Under D34/D35 these go to the X2 v11 verification review, with feature names and verdict types only.
+  It also checks a safety invariant: no order may contain a line that a hard veto excludes, whatever the terminal
+  path. Only class (a)/(b) findings are then fixed before the sealed run.
