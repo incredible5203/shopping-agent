@@ -12187,9 +12187,30 @@ class Ending:
         named = ', '.join((f'{i} at {self.price_of(i):g}' for i in open_))
         return f'{line} is ruled out for item {number} ({why}), and no listing read so far is proven to meet it. Read listings that no record rules out: {named}. Choose one whose own record fits the request, or find another, then check out.'
 
+    def proven_picks(self) -> dict[str, int]:
+        if not self.items or not self.roles.get('cart') or (not self.know_prices()):
+            return {}
+        picks: dict[str, int] = {}
+        for number, item in enumerate(self.items, 1):
+            pick = next((i for i in self.ranked_fits(number, picks) if self.states_needs(i, number) and (not self.ruled_out(i, number))), None)
+            if not pick:
+                return {}
+            picks[pick] = item.qty
+        return picks if self.plan_affordable(picks) else {}
+
     def sound_end(self) -> str:
-        if self.sound_tried or self.finished or (not self.cart_sound()):
+        if self.sound_tried or self.finished:
             return ''
+        if not self.cart_sound():
+            picks = self.proven_picks()
+            if not picks:
+                return ''
+            self.sound_tried = True
+            held = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+            built = self.run_cart(picks, [i for i in held if i not in picks], 1)
+            self.trace.append({'kind': 'decline_proven_basket', 'picks': picks, 'carted': built})
+            if not built or not self.cart_sound():
+                return ''
         self.sound_tried = True
         lines = self.cart_ids()
         said = self.finish(again=True)

@@ -198,6 +198,10 @@ race 51. Its race-51 episodes then become the evidence for the next round.
 
 ## 6. Budget
 
+**Paid runs approved (user, December 10, 2026, 16:40 UTC).** The paid evaluations the update needs
+are approved and run without asking each time; every run is recorded exactly, with its command, bytes, cost
+and result, in [next-version-log.md](next-version-log.md).
+
 D-F2-1 is unchanged at **$5**. Planned spend:
 
 | Run | Cost |

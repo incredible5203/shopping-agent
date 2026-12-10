@@ -1,0 +1,5 @@
+{"case": "order: tell the total before checking out (a total step)", "when": "order", "ending": "bought", "calls": ["message_customer", "checkout"], "procedure_message_before_ending": true, "gate_trace": [{"kind": "total_told", "total": 59.0, "again": false, "left": 38, "at": 0.0}], "error": null}
+{"case": "order: confirm the basket and wait for a yes before checking out", "when": "order", "ending": "bought", "calls": ["checkout"], "procedure_message_before_ending": false, "gate_trace": [], "error": null}
+{"case": "choose: ask which brand the shopper prefers before choosing", "when": "choose", "ending": "bought", "calls": ["cart_set", "checkout"], "procedure_message_before_ending": false, "gate_trace": [], "error": null}
+{"case": "end: tell the shopper what was missing before ending without a purchase", "when": "end", "ending": "declined", "calls": ["end_without_buying"], "procedure_message_before_ending": false, "gate_trace": [], "error": null}
+{"case": "mapping of an event-conditional timing", "mapped_to": ["order"]}

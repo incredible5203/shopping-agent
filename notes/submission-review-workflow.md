@@ -652,3 +652,22 @@ changed the following:
   race 51.
 - **Budget:** $5 (D-F2-1), with about $1.4 planned. The analysis is shared with
   fork_1; the code is not.
+
+## December 10, 2026: paid evaluations for fork updates approved
+
+The user approved the paid evaluations needed for the fork update, and
+allowed them without asking each time. Every run must be recorded exactly
+("갱신에 필요한 유료판정은 승인한다. 허가를 받지 않고 유료판정을 진행해도
+된다. 진행기록은 정확히 남기시오.").
+- **Where.** fork_2's runs are logged in
+  [forks/fork_2/next-version-log.md](../forks/fork_2/next-version-log.md),
+  with command, bytes measured, cost and result.
+- **Budget.** The D-F2-1 figure of $5 stays the planned budget for this
+  version.
+- **Progress the same day:**
+  - package 1 (H2, decline checked against proven candidates) is built in the
+    working source, with a new 9-case check, no regression in the 15 checks,
+    and a clean gate;
+  - the H1 probe found that every stated procedure except telling the total
+    depends on the gate's model call and is skipped when that call returns
+    nothing.
