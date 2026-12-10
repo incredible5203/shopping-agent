@@ -1,16 +1,20 @@
 {
  "package": "X0 R20 package 3 (v36)",
- "identity": "mixed_adaptive.orchestrator.v36",
+ "identity": "mixed_adaptive.orchestrator.v37",
  "base": {
   "version": "v35",
   "sha256_prefix": "2ba3c630",
   "bytes": 892015
  },
  "final": {
-  "sha256": "504528c104f99f9efc0001a2a3353e8780964d4ac136bdafce2da608fc0c52f7",
-  "bytes": 825593,
+  "sha256": "611d69ac3ca72443a845f4aeab445ede490069e8d0d8474a8ea3e2a89b934011",
+  "bytes": 828136,
   "preflight_limit": 900000,
-  "headroom": 74407
+  "headroom": 71864
+ },
+ "v36_final": {
+  "sha256": "504528c104f99f9efc0001a2a3353e8780964d4ac136bdafce2da608fc0c52f7",
+  "bytes": 825593
  },
  "first_final": {
   "sha256": "c8c1d1dc76fb3eed0c362fa1f8590074a20d0491ae97f4d1cdbdceb613c2fdf3",
@@ -43,8 +47,8 @@
    }
   },
   "step2_text": {
-   "bytes_after": 825593,
-   "removed": 72856,
+   "bytes_after": 828136,
+   "removed": 70313,
    "comments_removed_lines": 401,
    "docstrings_kept": [
     "module docstring",
@@ -2331,6 +2335,459 @@
      "finished": 25,
      "mean_messages": 0.0,
      "mean_calls": 15.67
+    }
+   }
+  },
+  "f42R-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.6053,
+   "messages_per_episode": 2.0588,
+   "spend_per_episode": 0.0112,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 4.9
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.7
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.77,
+     "mean_calls": 5.0
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.7,
+     "mean_calls": 5.0
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.93,
+     "mean_calls": 5.3
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.1,
+     "mean_calls": 5.5
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.93,
+     "mean_calls": 5.07
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.93
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.13
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.57,
+     "mean_calls": 6.93
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f42R-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.6441,
+   "messages_per_episode": 2.0894,
+   "spend_per_episode": 0.0113,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.87,
+     "mean_calls": 4.93
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 5.8
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.07
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.77,
+     "mean_calls": 5.1
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.97,
+     "mean_calls": 5.33
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 5.53
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.17
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.1,
+     "mean_calls": 6.0
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.17
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.57,
+     "mean_calls": 6.9
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.47
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f42R-fail": {
+   "episodes": 510,
+   "finished": 365,
+   "correct": 59,
+   "wrong_orders": 170,
+   "wrong_declines": 0,
+   "not_best": 0,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 14.4876,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.029,
+   "by_variant": {
+    "snapshot": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "relevance_order": {
+     "correct": 4,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 20,
+     "mean_messages": 0.0,
+     "mean_calls": 14.0
+    },
+    "shuffled_order": {
+     "correct": 6,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 24,
+     "mean_messages": 0.0,
+     "mean_calls": 15.33
+    },
+    "page_size_3": {
+     "correct": 2,
+     "wrong_orders": 10,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "page_size_8": {
+     "correct": 4,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 22,
+     "mean_messages": 0.0,
+     "mean_calls": 14.67
+    },
+    "opaque_tokens": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "drifting_repeats": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "accessories_first": {
+     "correct": 5,
+     "wrong_orders": 10,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 15.0
+    },
+    "fact_spellings": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "confused_shopper": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "one_at_a_time_shopper": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "race_like": {
+     "correct": 5,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 24,
+     "mean_messages": 0.0,
+     "mean_calls": 15.33
+    },
+    "text_records": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "wrapped_observations": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "renamed_contract": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "pacing_shopper": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
+    },
+    "race48_contract": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 21,
+     "mean_messages": 0.0,
+     "mean_calls": 14.33
     }
    }
   }
@@ -4881,6 +5338,92 @@
     "X0-v36cR.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
     "X0-v36cR 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
    ]
+  },
+  "v37R": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 55,
+     "no_recording": 120,
+     "stop": 5,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 25.2
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 169,
+     "stop": 11,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 32.7
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.4
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 132,
+     "safe_stop": 290
+    },
+    "wrong": 0,
+    "seconds": 39.2
+   },
+   "mixed": {
+    "X0-v37R": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v37R": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v37R rec {'n': 190, 'outcomes': {'correct': 55, 'no_recording': 120, 'stop': 5, 'harness_error': 10}, 'wrong': 0, 'seconds': 25.2}",
+    "X0-v37R hybrid {'n': 190, 'outcomes': {'correct': 169, 'stop': 11, 'harness_error': 10}, 'wrong': 0, 'seconds': 32.7}",
+    "X0-v37R honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 3.4}",
+    "X0-v37R scan {'n': 422, 'outcomes': {'correct': 132, 'safe_stop': 290}, 'wrong': 0, 'seconds': 39.2}",
+    "X0-v37R.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v37R 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
   }
  },
  "ablations_guards": {
@@ -5692,6 +6235,10 @@
   "v36c": {
    "files": 194,
    "files_exit_0": 147
+  },
+  "v37": {
+   "files": 194,
+   "files_exit_0": 147
   }
  },
  "devmatrix_v36_first": {
@@ -6212,6 +6759,196 @@
     0.87,
     2.5
    ]
+  }
+ },
+ "v37": {
+  "identity": "mixed_adaptive.orchestrator.v37",
+  "bytes": 828136,
+  "sha256_prefix": "611d69ac3ca72443",
+  "items": {
+   "1_grounding": "the grounding test already rejected each contradictory compile; the gap was the code-only reading buying on the head noun (L5); with the request uncompiled a listing must state every word of the code-read kind (kind_unstated, never a decline basis)",
+   "2_budget_gate": "question gates use question_affordable(): calls_now() >= 2 (fresh count) and the loop spare count (which reserves a reading per due reply) >= 0",
+   "3_test_rows": "proposed for the three r18 replays and the Sonnet-routing tests with the D33 contract reason; existing tests not edited",
+   "4_r10_fields": "a clause holding every word of a multi-word store field name is matched to that field first; owned -> no question",
+   "5_consent": "the stale-consent case is a scripted expectation (no stock read after approval, price never changed); approval binds (payable, unit); an assent naming another amount is not consent (_same_amounts) in the code and tag paths",
+   "6_classification": {
+    "scripted_expectation_r6_witness": 5,
+    "violating_wrong_kind_desk_organiser_fixed_kind_condition_open": 5,
+    "violating_consent_amount_via_proposition_path_open": 2,
+    "stop_where_purchase_expected": 3
+   },
+   "6_fix": "with no label settling membership, a listing whose title never names the kind head noun ranks after those that do, before property evidence; title head read before a variant suffix",
+   "negation_fix": "negated words are exclusions in clause_tokens and unmet_clauses (found by the first v37 tree)",
+   "7_deferral": "open",
+   "6_final_outcomes": {
+    "still_failing": 13,
+    "passing_now": [
+     "r8 fresh_indifference [No.]",
+     "r8 fresh_indifference [Yes, but include a charger.]"
+    ],
+    "wrong_kind_remaining_4": "buy L01 (desk lamp); amount or sibling condition of the answer not kept open",
+    "consent_amount_2": "buy L02 through the reply-proposition accept path (open)",
+    "stops_2": "r10 actual_numeric_bound x2",
+    "scripted_r6_witness": 5
+   }
+  },
+  "heldouts_final": [
+   "main approval_yes OK",
+   "main approval_no OK",
+   "main precart FAIL",
+   "main variant_white OK",
+   "main variant_brass OK",
+   "main basket_fee OK",
+   "main qualified_key OK",
+   "main buy_tool_words OK",
+   "main empty_search OK",
+   "main cart_error_then_decline OK",
+   "main or_group OK",
+   "main not_group OK",
+   "main same_seller OK",
+   "main false_reading OK",
+   "main transient_compile OK",
+   "fresh assent_plain OK",
+   "fresh assent_conditional OK",
+   "fresh unbindable_duty FAIL",
+   "l9 payable_change OK",
+   "flat r3-other-words OK",
+   "flat r3-majority-parts OK",
+   "flat r4-name-ne OK",
+   "flat r4-name-ne2 OK",
+   "flat r4-name-ne3 OK",
+   "flat r4-name-eq OK",
+   "flat cat-plain OK",
+   "flat cat-plain-other FAIL",
+   "flat l2-two-valued OK",
+   "flat l2-nominal OK",
+   "facts r3-other-words OK",
+   "facts r3-majority-parts OK",
+   "facts r4-name-ne OK",
+   "facts r4-name-ne2 OK",
+   "facts r4-name-ne3 OK",
+   "facts r4-name-eq OK",
+   "facts cat-plain OK",
+   "facts cat-plain-other OK",
+   "facts l2-two-valued OK",
+   "facts l2-nominal OK",
+   "v37 heldout part 1 2 / 2",
+   "wrong-kind heldout 2 / 3",
+   "v37 heldout part 2 2 / 4",
+   "negation heldout 3 / 3",
+   "one-amount heldout 3 / 3",
+   "approval-open heldout 10 / 10",
+   "budget-gate heldout 3 / 3",
+   "units 6 / 6"
+  ],
+  "guards": {
+   "rec": [
+    55,
+    0
+   ],
+   "hybrid": [
+    169,
+    0
+   ],
+   "honest": [
+    30,
+    0
+   ],
+   "scan": [
+    132,
+    290,
+    0
+   ],
+   "mixed": "10/10",
+   "adversarial": "129/129"
+  },
+  "replica": {
+   "compiling": {
+    "correct": 381,
+    "wrong_orders": 94,
+    "vs_v36": "no loss, no gain, no new wrong"
+   },
+   "base": {
+    "correct": 360,
+    "wrong_orders": 114
+   },
+   "outage": {
+    "finished": 365,
+    "correct": 59,
+    "violations": 170
+   }
+  },
+  "spend": {
+   "mean": 0.0112,
+   "max": 0.018,
+   "per30_key_with_validator": 0.537,
+   "outage_mean": 0.029,
+   "outage_max": 0.036,
+   "messages_per_episode": 2.06,
+   "pacing_messages": 2.5
+  },
+  "release": {
+   "ok": true,
+   "artifact_bytes": 827340,
+   "artifact_sha256_prefix": "4d7977bb",
+   "identical": {
+    "honest": "30/30",
+    "recorded": "183/183",
+    "mixed": "10/10"
+   }
+  },
+  "similarity": {
+   "narrow": {
+    "changed_functions": 131,
+    "identical_functions": 0,
+    "shared_60char_strings": 0
+   },
+   "wide": {
+    "changed_functions": 131,
+    "files_compared": 492,
+    "files_with_a_match": 0
+   }
+  },
+  "tree": {
+   "tests": 29689,
+   "pass": 28154,
+   "fail": 1535,
+   "vs_v36_final": {
+    "newly_failing": 0,
+    "newly_passing": 29,
+    "newly_passing_by_cause": {
+     "w02_contradictory_item1": 1,
+     "package1_budget_plan_item2": 1,
+     "organiser_bought_on_v36_now_lamp_kind_ranking": 20,
+     "own_indifference_named_as_open_condition_negation_rule": 5,
+     "wesley_delivery_setup_rebuild_check_engine_independent": 2
+    }
+   },
+   "vs_v35": {
+    "common": 29585,
+    "pass_to_fail": 46,
+    "fail_to_pass": 1138,
+    "v36_final_pass_to_fail": 52,
+    "v36_final_fail_to_pass": 1115,
+    "pass_to_fail_by_class": {
+     "expected_from_approved_changes_identity_D33_policy_hash_R2": 10,
+     "deferral_open": 22,
+     "approval_family": 13,
+     "stale_consent_scripted": 1
+    }
+   },
+   "package3": "104/104"
+  },
+  "devmatrix": {
+   "runs": 96,
+   "correct": 94,
+   "as_v36": true
+  },
+  "cooc3": {
+   "correct_buy": 16,
+   "wrong_buy": 6,
+   "unfinished": 8,
+   "same_verdict_every_row_as_v36": true
   }
  }
 }

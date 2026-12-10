@@ -1484,3 +1484,49 @@ axis-level causes only.
 - Whole tree: 1,115 tests went from fail to pass and 52 from pass to fail. Each of the 52 is traced to a cause.
 - A short pass to v37 is under way. It fixes the grounding gap, the stale budget gate, the R10 multi-word match and
   the stale consent. It accepts the three replays that the D33 share makes unaffordable.
+
+## 54. X0 v37 integrated: package 3, the v35 review's root causes (about 08:10 UTC, December 10)
+
+The record is [x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md), section 8 for the v37 pass.
+v36 (`504528c1`) stayed in the builder's scratch tree and was superseded before integration. X0 therefore advances
+from v35 to v37.
+
+| | v35 | v37 (integrated) |
+|---|---|---|
+| Source | `2ba3c630…` (892,015 bytes) | `611d69ac3ca72443a845f4aeab445ede490069e8d0d8474a8ea3e2a89b934011` (828,136 bytes, 71,864 under the preflight) |
+| Replica, compiling / base: correct | 367 / 345 | 381 / 360, with no loss against v36 |
+| Guards: rec, hybrid, honest, scan, mixed, adversarial | 0 wrong | 0 wrong; rec 55, hybrid 169 |
+| Outage (D28): correct / violating | 55 / 166 | 59 / 170 |
+| Spend: per episode, and per 30 tasks with the validator's share | $0.0086 | $0.0112, about $0.54 (27% of $2) |
+| Messages per episode | 1.31 | 2.06, from the ask-once question (D26) |
+
+**Package 3 fixes.**
+- All 23 v35-review items. The four guard-round corrections were made at the changes that caused them.
+- The approval message names an open condition.
+- The D33 share ($0.03774), and a retry of "can only afford".
+- The v37 pass:
+  - grounding for an uncompiled request: a listing must state the code-read kind, or the run stops;
+  - the budget gate, recomputed;
+  - multi-word field names in the ask-once match;
+  - consent bound to the payable, so that a yes naming a different amount is not consent;
+  - wrong-kind ranking: a title that never names the kind's head noun ranks after those that do;
+  - negated words read as exclusions.
+- Reverted: the V6 block on duties that code cannot bind, because real compiles label conditions as procedures.
+
+**Open:**
+- the 22 deferral cases;
+- 13 approval-family cases with two mechanisms (an answer's amount or sibling kept open; the reply-proposition accept
+  path that skips the amount check);
+- the outage's code-only finishes.
+
+D33 makes Sonnet unaffordable per episode. Test rows for the three r18 replays and the Sonnet rows are proposed in
+section 8.6 and left to the D32 migration.
+
+**Whole tree:**
+- against v35: 46 pass-to-fail, each traced to its cause in the record;
+- against v36: 0 newly failing.
+
+**Integration.**
+- `prepare_miners.py` pins v37, and the miners artifact is rebuilt.
+- `identities.json` advances X0 from v35 to v37.
+- `tests/test_six_candidate_r20_x0_package3.py` passes in the checkout (104 tests).

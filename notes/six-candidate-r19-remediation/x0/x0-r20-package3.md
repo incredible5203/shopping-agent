@@ -1,4 +1,7 @@
-# X0 R20 package 3 (v36): the v35 review's confirmed root causes (Wesley build)
+# X0 R20 package 3 (v36, then v37): the v35 review's confirmed root causes (Wesley build)
+
+> **v37 pass (section 8).** Frozen bytes `611d69ac3ca72443`, 828,136 B, identity `mixed_adaptive.orchestrator.v37`.
+> It applies the coordinator's decisions on the v36 open items. Sections 0-7 describe v36 (`504528c1`), on which v37 builds.
 
 - **Identity:** `mixed_adaptive.orchestrator.v36`.
 - **Built on:** the integrated v35 bytes (`2ba3c630`, 892,015 B), in the scratch tree.
@@ -830,3 +833,190 @@ The last case is a consequence of the share, not a rule change. The question gat
 - **The coverage run omitted** `test_six_candidate_r18_real_output_replay`.
 - **Predictions were stated per cause (invalid assumption and expected direction), not as numbers.**
 - **Most held-outs were written after the fixes were coded.** They were written before they were measured. Some of them then exposed defects that were corrected (sections 2.7 and 2.8). For those corrections, a fresh held-out set was written and was never used to change code.
+
+## 8. v37 pass (coordinator decisions on the v36 open items)
+
+- **Identity:** `mixed_adaptive.orchestrator.v37`.
+- **Frozen bytes:** `611d69ac3ca72443`, **828,136 B**. That is 71,864 B under the preflight.
+- **Built on:** v36 `504528c1`, with the same text strip.
+- **Order of work:** a held-out set was written before each fix was measured; every fix has a twin in package 3.
+- **Package 3:** 104 tests, all passing on v37.
+
+### 8.1 Item 1: a rejected compile let the head noun alone buy (r16 live w02, contradictory)
+
+- **What actually happened.** The existing grounding test works. Each contradictory compile (a hard value its own quote does not state) was rejected with `PlanValidationError`, three times, and the request stayed uncompiled.
+- **Where the gap was.** It came after that. The code-only reading keeps the kind ("sugar free cola") but no requirement. L5's head-noun query ("cola") then found the listings, and the finish bought one that is not sugar free. The same path serves an outage (D28).
+- **Invalid assumption:** "without a grounded compile, the head noun is the kind". The request's own kind words are its only grounded content.
+- **Correction:**
+  - With the request uncompiled, a listing whose own text does not state every word of the code-read kind is vetoed (`kind_unstated`).
+  - The veto is not a store fact for the decline rule, so the result is a stop, never a decline.
+- **Held-out** (`ho_v37.py`): "decaffeinated coffee" whose compile is rejected, and the same request with every call failing. v36 bought the regular coffee in both; v37 buys nothing.
+- **Twin:** `test_without_a_grounded_compile_the_request_kind_words_must_be_stated`.
+- **The w02 contradictory case passes on v37** (whole tree, section 8.8).
+
+### 8.2 Item 2: the question gate read a stale budget
+
+- **Correction:** the three question gates now call `question_affordable()`. A question is sent only while two things hold:
+  - the share still affords two calls (`calls_now()`, recomputed through the loop's own `count_calls`, because the stored count lagged behind the spend);
+  - the loop's own spare count, which reserves a reading for every reply still due, is not below zero (`spare_now`).
+
+  Recomputing alone was not enough. At a simulated $0.011 per call the stored and fresh counts agreed, yet two bundles went out with no call left to read either reply. The gate and the reading refresh used different budget rules.
+- **Held-out** (`ho_v37e.py`, written before measuring; three other replica tasks at $0.011 per call):
+  - before: 0/3, with two questions and no reading;
+  - after: 3/3, with no unread question.
+- **Twins:** `test_the_question_gate_reads_the_call_budget_fresh` and `test_a_question_is_sent_only_while_its_reply_can_be_read`.
+- **Effect:** package1's `test_budget_plan_reserves_reply_readings…` passes again.
+- At the measured Haiku cost the share leaves about 16 calls, so no replica or guard episode changes.
+
+### 8.3 Item 4: R10 matches multi-word store fields
+
+- **Correction:** a clause that holds every word of one of the store's own field names with several words ("pack type") is matched to that field before single words are tried.
+  - If a requirement owns the field, no question is asked.
+  - Otherwise the question names the field.
+  - No word list is involved.
+- **Twin:** `test_a_clause_naming_a_multi_word_store_field_is_matched_to_it`. The owned case asks nothing; the unowned case asks about "pack type".
+
+### 8.4 Item 5: consent binds the payable, its unit and the amounts asked
+
+**The r16 stale-consent case** (`…cannot_keep_stale_consent[2]`) **is a scripted expectation, not a stale consent.**
+- v36 asked "May I buy … for 1500 PHP?", carted, and ordered at 1500.
+- The world raises the price to 1800 only when a stock read follows the approval. v36 made no such read, so the price never changed in that run.
+- The test assumes the read happens. v35 passed only because it never ordered.
+
+**The class is still tightened, as you directed:**
+- The approved amount is stored with its unit, and a change of either is asked again within the reserve (L9).
+- A yes that names an amount other than the one the question named ("Yes, 1751 US cents is fine.", "Yes, 1750 credits is fine.") is not consent. This holds for the literal reading in code and for a model's completion tag (`_same_amounts`).
+- **Twin:** `test_consent_binds_the_amounts_the_question_named`.
+- **Held-out:** `ho_l9` `payable_change` still re-asks with the new total and orders.
+
+### 8.5 Item 6: the 15 approval-family cases, classified (on v37)
+
+| Cases | v37 result | Class |
+|---|---|---|
+| r6 `property_witness_arguments_must_match_the_actual_committed_field` ×5 ("LED, definitely." with a faulty model witness) | buys L04, a black LED desk lamp | **Scripted expectation.** The order meets every stated word and requirement. The test pins an authority rule that the same words with an honest witness contradict. |
+| r10 `bound_value_does_not_own_price…` ×2, r10_post_build `invalid_act_scope…[LED at 1 US cents.]`, r4 `property_explanation…[…Include an adapter under 3000 US cents]`, r8 `fresh_indifference…[Yes, but include a charger.]` | first v37 bytes: all five bought L08, a *desk organiser*. Final bytes: the r8 case passes; the four others buy L01, an Arc Desk Lamp, and still fail | **Violating orders, one shared mechanism: the wrong kind is bought.** Fixed below for the kind; in the four, the amount or sibling condition stays unmet (see after the table). |
+| r10_post_build `property_scope_fix…` ×2 ("Yes, 1751 US cents is fine.", "Yes, 1750 US cents is fine. At most 1 US cents.") | buys L02 | **Violating order.** The consent names another amount. |
+| r10 `actual_numeric_bound…` ×2, r8 `fresh_indifference…[No.]` | no purchase where the test expects one; on the final bytes the r8 `[No.]` case passes | **Stop** (scripted expectation of a purchase). |
+
+**The shared mechanism of the five desk-organiser orders.**
+- The world has no category field, and the lamp titles end in a variant suffix ("Arc Desk Lamp - Black"). So no listing was a member and none read as title-headed.
+- A desk organiser whose colour was judged True then outranked lamps whose colour was unknown, because property evidence ranked before membership standing.
+- **Invalid assumption (v36 R3 ranking):** "property evidence outranks kind evidence".
+- **Correction:**
+  - With no label settling membership, a listing whose title never names the requested kind's head noun ranks after those that do, before any property evidence (`names_kind`, a new leading rank component).
+  - The title-head reading now uses the name part before a variant suffix (" - ", "(", ",").
+  - Ranking only, never a veto (R3).
+- **Held-out** (`ho_v37c.py`, written before measuring):
+  - a table fan and a teapot, each with a same-colour item of another kind that states the colour, plus a twin where both listings are the kind;
+  - v37 first bytes: 1/3; final: 2/3.
+  - The remaining failure is a "Fan Cleaning Brush": an accessory whose title names the kind. Its kind evidence (title head) still ranks after property evidence. That case is open.
+- **Twin:** `test_with_no_label_a_title_that_never_names_the_kind_ranks_before_any_property_evidence`.
+- **Whole tree:** 20 cases that bought the organiser on v36 pass on the final bytes. They include the two r8 cases in the table and indifference replies such as "Any type works." and "I'm not picky." (section 8.8).
+
+**What stays open after the correction.**
+- On the final bytes, 13 of the 15 cases still fail; the two r8 cases pass.
+- The four remaining wrong-kind cases buy a desk lamp instead of the organiser. They still fail their tests, because the answer's amount ("at 1 US cents", "at 16 US cents") or sibling ("Include an adapter under 3000 US cents") is never kept as an open condition.
+- A typed "answer" carrying it is taken as accounted, so the approval has nothing to name.
+- Held-out `ho_v37b`: "LED at 7 US cents." and "LED, for no more than 12 US cents." still buy (2/4 on v36 and on v37).
+- **The consent-amount pair** completes through the reply-proposition path, a transaction act labelled "accept". `_same_amounts` now guards the code and tag paths, but not this one.
+- These two mechanisms differ from each other and from the kind correction, so they are reported, not fixed.
+
+### 8.5b A negated word read as a wanted value (found by the v37 whole tree)
+
+- **What the first v37 tree showed.** One test newly failed against v36: r4 `test_independent_property_variations["Definitely LED, not halogen."]`.
+- **Why.** Two places read "halogen" in "not halogen" as a wanted value:
+  - the R-policy clause ranking (`clause_tokens`), which then preferred halogen lamps;
+  - the approval's open-condition list, which named the clause.
+- **Invalid assumption:** "every content word of an open clause is wanted". The engine's own residual reading already states the rule: a negated word is an exclusion.
+- **Correction:**
+  - both places drop a word within two tokens after not, no, non, without or never, and the negation words themselves;
+  - "one" counts as an amount only when a money unit follows it ("at one US cents"). As a pronoun ("An LED one") it does not.
+- **The "one" rule was found by the second v37 tree.** Two r10/r11 cases ("at one US cents") failed after "one" was first dropped entirely; both pass now.
+- **Its held-out** (`ho_v37f.py`: "LED, one dollar at most.", "LED for one euro.", "The LED one, thanks.") passes 3/3 both before and after this rule. Other money words are content words anyway, so the held-out does not discriminate. Only the US-cents wording does, and only the tree's r10/r11 cases cover it.
+- **Twin:** `test_one_is_an_amount_only_before_a_money_unit`.
+- **Held-out** (`ho_v37d.py`, written before measuring): "LED, never halogen.", "An LED one, no incandescent please." and "LED for me, not fluorescent.". v36 0/3, first v37 0/3, final v37 3/3. `ho_approval_open` stays 10/10.
+- **Twin:** `test_a_negated_word_is_an_exclusion_not_an_unmet_condition`.
+
+### 8.6 Item 3: test rows proposed with the D33 contract reason (existing tests not edited)
+
+**r18 replay rows.** For the three replays whose repair is unaffordable after the recorded first-stage cost (`t-0040:23`, `t-20fc:26`, `t-fc0b:29`), the case's expected outcomes would read:
+
+```python
+# D33: the episode share is (0.8·cap − validator share)/tasks = $0.0377; after this recorded first-stage cost a repair
+# call no longer fits, so the engine finishes on the code-only reading (D28) instead of repairing.
+expected = ['correct', 'safe_stop', 'code_only_after_unaffordable_repair']
+```
+
+The check would also not report "accepted an invalid first-stage body" when no first-stage repair request was affordable.
+
+**Sonnet rows.** These cover r19 package1 `cited_repair…`, round4 `model_pin_accounting…` and mixed_six `primary_rejection_outcome…`:
+
+```python
+# D33: a Sonnet call ($0.0534) cannot fit the $0.0377 episode share; interpretation and repair fall back Haiku then Luna.
+assert policy.candidates(purpose, finishing=False) == ([haiku, luna, sonnet] if policy.MEASURED_CALL_USD[sonnet] <= policy.RUN_SHARE_USD else [haiku, luna])
+```
+
+### 8.7 Item 7: the 22 deferral cases
+
+They stay open, as recorded in section 7.
+
+### 8.8 Measurements on the frozen v37 bytes
+
+**Guards (R)** — every corpus at 0 wrong:
+
+| Corpus | v36 final | v37 |
+|---|---|---|
+| rec | 55 correct, 5 stop | 55 correct, 5 stop |
+| hybrid | 169 correct, 11 stop | 169 correct, 11 stop |
+| honest | 30/30 | 30/30 |
+| scan | 132 correct + 290 safe stops | 132 correct + 290 safe stops |
+| mixed | 10/10 | 10/10 |
+| adversarial | 129/129 | 129/129 |
+
+**Replica (R, 510 episodes per responder):**
+
+| Responder | v36 final | v37 |
+|---|---|---|
+| compiling | 381 correct, 94 wrong orders | **381 correct, 94 wrong orders**; the same 510 outcomes, so no loss, gain or new wrong order |
+| base | 360 correct, 114 wrong orders | 360 correct, 114 wrong orders |
+| outage (D28, reported separately) | 425 finished, 57 correct, 220 violations | 365 finished, **59 correct, 170 violations** (v35: 185) |
+
+- **Outage:** the kind words of the code-only reading stop the code-only finishes that bought the head noun alone.
+- **Messages per episode:** 2.06 (v36 2.12; v35 1.31). R10's multi-word match removes questions about properties a requirement already owns. Pacing worlds: 2.5.
+- **Spend** (compiling, simulated $0.002 per call): mean $0.0112, most expensive $0.018. Per 30 tasks with the validator's share: **$0.537** (27% of $2).
+- **Spend, outage:** mean $0.029, most expensive $0.036, $1.07 per 30 tasks.
+
+**Held-outs, v37 final:**
+- `ho_main` 14/15 and `ho_fresh` 2/3. The failures are V6's unbindable duty, as in v36.
+- `ho_l9` 1/1.
+- `ho_guardfix`: race record shape 10/10, flat shape 9/10.
+- `ho_units` 6/6 and `ho_approval_open` 10/10.
+- New sets: `ho_v37` (rejected compile, outage) 2/2, `ho_v37c` (wrong kind) 2/3, `ho_v37d` (negation) 3/3, `ho_v37f` (one before a unit) 3/3, `ho_v37e` (budget gate) 3/3, and `ho_v37b` (amounts in answers) 2/4, which is open.
+
+**Release:** ok with every gate true. The artifact is 827,340 B (`4d7977bb`), identical on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+
+**Similarity:** narrow 0 identical functions and 0 shared ≥60-character strings over 131 new or changed functions; wide 0 matching files among 492 (forks and winners), over 131 changed functions.
+
+**Whole tree** (every test file of the scratch tree in its own pytest process; frozen v37 bytes):
+- 29,689 tests: **28,154 pass, 1,535 fail** (v36 final: 28,105 pass, 1,564 fail, of 29,669).
+- **Against v36 final: 0 newly failing, 29 newly passing.**
+  - The w02 contradictory case (item 1).
+  - package1 `test_budget_plan_reserves_reply_readings…` (item 2).
+  - 25 indifference cases across r4-r8 and r15, 23 of which also failed on v35. They include both r8 `fresh_indifference…` approval-family cases (`[No.]` and `[Yes, but include a charger.]`).
+    - 20 bought L08, the desk organiser, on v36 ("Any type works.", "Whatever is fine.", "I'm not picky.", and so on). They now buy the lamp, through the kind ranking (section 8.5).
+    - 5 asked on v36 whether the Shopper withdraws their own indifference ("No preference at all.", "Not too fussed about the bulb.", "Honestly, I'm not bothered which.", the r15 typed twin). They now finish, through the negation rule (section 8.5b).
+  - Two `test_wesley_delivery` cases whose candidate-rebuild check failed at setup in the v36 run. This is independent of the engine.
+- **Against v35** (29,585 common tests): 46 pass→fail (v36 final: 52) and 1,138 fail→pass (v36 final: 1,115).
+- **The 46, by class:**
+  - **10 expected from approved changes,** as in section 5.3:
+    - the identity;
+    - D33's share and the Sonnet rows (package1 `share_is_the_tighter…`, r19 package1 `cited_repair…`, round4 `model_pin_accounting…`, mixed_six `primary_rejection_outcome…`, and the three r18 replays);
+    - the policy hash;
+    - R2's `payable_over`.
+  - **22 deferral cases** (item 7, open).
+  - **13 of the 15 approval-family cases** (section 8.5). The two r8 cases pass.
+  - **1 stale-consent case**, a scripted expectation (section 8.4).
+- package3 (`test_six_candidate_r20_x0_package3.py`): 104/104 pass in the tree as well.
+
+**devmatrix:** 94/96 correct, as in v36.
+**cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v36.

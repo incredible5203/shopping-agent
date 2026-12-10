@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v35",
+    "X0": "mixed_adaptive.orchestrator.v37",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v10"
   },
@@ -230,6 +230,16 @@
       },
       "reason": "X2 v9 (c48329754, 89af7f07) was committed and release-built (d081ca11b); on the shared held-out corpus (D31) it lost 4 worlds v8 had right, in tool descriptions naming other tools and consent replies; package 10 (x2/x2-package10.md) corrects both rules (N2b, N10b) under a new frozen held-out set, so X2 advances.",
       "checkpoint": "c48329754"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v35"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v37"
+      },
+      "reason": "X0 v35 (e5d2b35d1, 2ba3c630) was committed, release-built (ac7abcf4f) and independently reviewed (x0/x0-r20-package2-review.md); package 3 (x0/x0-r20-package3.md) fixes that review's root causes. Its first delivery, v36 (504528c1), stayed in the builder's scratch tree and was superseded by the v37 pass before integration, so X0 advances from v35 to v37 directly.",
+      "checkpoint": "ac7abcf4f"
     }
   ]
 }
