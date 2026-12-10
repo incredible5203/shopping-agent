@@ -945,6 +945,86 @@
       "new": "    assert all(world.product(line['id']).role.startswith(GOOD) for order in world.orders for line in order['lines'])\n    assert bool(world.orders) != cut and bool(world.declines) == cut\n",
       "reason": "Decision D36 (user; record section 62) amends D27: a price between two explicitly grounded denominations of one currency converts by their defined factor with no stated basis sentence (\"USD\" against \"US cents\"). The fee sentence is still no basis (V-N7: a basis is a pure equivalence), but \"Prices and totals are in USD\" now converts by the defined factor, so the budget is verifiable: the full catalogue buys an on-spec listing and the cut catalogue declines under the decline rule; before D36 both stopped.",
       "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec"
+    },
+    {
+      "path": "tests/test_x2_model_contract.py",
+      "function": "test_build_preflight_model_contract_and_identity",
+      "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v11\"\n",
+      "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v12\"\n",
+      "reason": "Routine identity advance (R19 plan section 7): X2 package 12 changes the bytes after v11 (c59c8267).",
+      "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_x2_package10.py",
+      "function": "test_n2b_a_clause_about_another_tool_is_left_out",
+      "old": "    assert box._polarity(box.face('settle_trolley')) == 'buy'\n",
+      "new": "    face = box.face('settle_trolley')   # cues only flag a conflict; the ROLES answer reads the role\n    assert face.role == 'buy' and face.certain or 'buy' in box.unsettled()\n    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])\n    assert box.first('buy') is face and box.first('decline').name == 'walk_away'\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. The same expectation (the checkout buys) through unconflicted cues or the ROLES answer.",
+      "witness_commit": "96e497fdf01dc55eaf926f6861d25f5b1808335f"
+    },
+    {
+      "path": "tests/test_x2_package10.py",
+      "function": "test_n2b_twin_a_contrast_with_another_tool_stays_with_this_tool",
+      "old": "    assert box._polarity(box.face('walk_away')) == 'decline'\n",
+      "new": "    face = box.face('walk_away')   # cues only flag a conflict; the ROLES answer reads the role\n    assert face.role == 'decline' and face.certain or 'decline' in box.unsettled()\n    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])\n    assert box.first('decline') is face and box.first('buy').name == 'settle_trolley'\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. The same expectation (the contrasting tool declines) through unconflicted cues or the ROLES answer.",
+      "witness_commit": "96e497fdf01dc55eaf926f6861d25f5b1808335f"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_identity_is_exactly_v11",
+      "old": "    assert values['IMPLEMENTATION_ID'] == 'mixed_adaptive.joint_frontier.v11'\n",
+      "new": "    assert values['IMPLEMENTATION_ID'].startswith('mixed_adaptive.joint_frontier.v') and \\\n        int(values['IMPLEMENTATION_ID'].rsplit('.v', 1)[1]) >= 11\n",
+      "reason": "Routine identity advance: package 12 pins v12 in its own file (test_x2_package12.py::test_identity_is_exactly_v12), so this pin becomes \"v11 or later\", as packages 9 and 10 did.",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity",
+      "old": "    assert box._polarity(box.face('settle_trolley')) == 'buy'\n    assert [face.name for face in box.faces if face.role == 'decline' and face.certain] == ['walk_away']\n",
+      "new": "    face = box.face('settle_trolley')   # cues only flag a conflict; the ROLES answer reads the role\n    assert face.role == 'buy' and face.certain or 'buy' in box.unsettled()\n    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])\n    assert box.first('buy') is face and box.first('decline').name == 'walk_away'\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. A borrowed phrase no longer reads as this tool's polarity because the cue reading is not the authority: the checkout is a buyer either by its unconflicted cues or by the ROLES answer the conflict asks for.",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_p1_twin_the_tools_own_main_predicate_sets_its_polarity",
+      "old": "    assert box._polarity(box.face('walk_away')) == 'decline'\n",
+      "new": "    face = box.face('walk_away')   # cues only flag a conflict; the ROLES answer reads the role\n    assert face.role == 'decline' and face.certain or 'decline' in box.unsettled()\n    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])\n    assert box.first('decline') is face and box.first('buy').name == 'settle_trolley'\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. The decline tool is a decline tool by its unconflicted cues or by the ROLES answer.",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_p1_a_cart_view_whose_only_buying_words_are_about_the_checkout_is_a_cart_view",
+      "old": "    assert box.face('trolley_contents').role == 'basket_view'\n",
+      "new": "    assert box.face('trolley_contents').role == 'basket_view' or 'buy' in box.unsettled()\n    box.adopt([{'name': 'trolley_contents', 'does': 'basket_view', 'args': {}},\n               {'name': 'settle_trolley', 'does': 'buy', 'args': {}}])\n    assert box.face('trolley_contents').role == 'basket_view' and box.first('buy').name == 'settle_trolley'\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. A cart view with buying words is a second buyer by its cues, which flags a conflict; the ROLES answer keeps it a cart view (review finding S1: v11 discarded that answer and lost the cart view's fee words).",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_p1_twin_a_roles_answer_against_the_main_predicate_makes_the_role_uncertain",
+      "old": "    assert box.first('buy').name == 'settle_trolley'   # the sole tool whose main predicate buys\n    assert box.first('decline').name == 'walk_away'\n",
+      "new": "    assert box.first('buy') is None and box.first('decline') is None   # two tools then claim one role: neither is certain\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. The answer decides, and two holders of one finishing role leave neither certain, so neither buys nor declines (v11's \"sole tool whose main predicate buys\" rule rested on the first-cue reading the review rejected).",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package11.py",
+      "function": "test_p2_a_decline_never_goes_to_a_tool_whose_main_predicate_buys",
+      "old": "    assert box.first('decline').name == 'walk_away'\n    assert box.main_predicate(face) == 'buy'\n",
+      "new": "    assert box.buys_only(face) and not box.buys_only(box.face('walk_away'))   # the seal's staged-trolley check\n",
+      "reason": "Contract change (coordinator's v12 brief, root cause of S1/S3/X-N2/X-N4 in the v11 review): description cues no longer set a finishing role. Where the schema cannot decide, the ROLES answer does; cues only flag a conflict, which asks ROLES once. The main predicate is gone; the decline seal's defence is now that with a staged trolley a decline never goes to a tool whose own words only buy (review finding S3).",
+      "witness_commit": "bb64f89adfd0155b6f172a75246645d051442b24"
+    },
+    {
+      "path": "tests/test_x2_package9.py",
+      "function": "test_n7_a_fee_sentence_with_two_amounts_is_no_basis",
+      "old": "    assert all(world.product(line['id']).role.startswith(GOOD) for order in world.orders for line in order['lines'])\n    assert bool(world.orders) != cut and bool(world.declines) == cut\n",
+      "new": "    assert not world.orders   # the stated delivery fee (499 US cents up to 40 USD) leaves no listing within the limit\n    assert bool(world.declines) == cut   # an unmeasured stated fee never justifies a decline; the cut catalogue fails its requirements\n",
+      "reason": "Contract change (coordinator's v12 brief, payable invariant): every stated fee enters the payable. This world's description states a delivery fee of 499 US cents on orders up to 40 USD, so no on-spec listing fits with it and nothing is ordered; a fee the store has not measured never justifies a decline, so the full catalogue stops.",
+      "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec"
     }
   ]
 }

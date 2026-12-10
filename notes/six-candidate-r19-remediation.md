@@ -1819,3 +1819,37 @@ model's ROLES answer. Each X2 rewrite of that reading has opened new regressions
 The next pass makes structure and the model's ROLES answer decide roles; text cues only flag conflicts. Payable and
 seal invariants come in addition: every stated fee enters the payable or makes it unverifiable, and the seal refuses
 any vetoed line.
+
+## 66. X2 v12 integrated: roles from structure and ROLES, the payable and seal invariants (about 11:20 UTC, December 10)
+
+The record is [x2/x2-package12.md](six-candidate-r19-remediation/x2/x2-package12.md), within D35 scope. Before any
+change the builder froze held-out set 12 (396 worlds, at 10:09:37Z).
+
+**Role authority**
+- Schema structure decides where it can. Elsewhere the ROLES answer decides.
+- Description cues only flag a conflict, and a conflict asks ROLES once.
+- v11's first-cue and dispute logic is gone.
+- A new decline seal: with a staged trolley that cannot be emptied, a decline never goes to a tool that only buys.
+
+**Payable**
+- Fees are read wherever they are stated, and any stated fee takes the quote.
+- A fee that cannot be quantified refuses the purchase, with no decline.
+- A stated but unmeasured fee never causes a decline.
+- The seal refuses any vetoed line or wrong count.
+
+**Other changes**
+- S4: a bare price takes its unit only from a number-free declaration.
+- C-N1: a clause whose subject is a noun or a name is a condition.
+
+| | v11 | v12 (integrated) |
+|---|---|---|
+| Source | `c59c8267…` | `4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2` (391,553 bytes) |
+| v11 review's probes (4,132): over-budget / violating / wrong declines | 272 / 340 / (n/a) | 0 / 0 / 0 |
+| Held-out 12, and the earlier sets | | 355/396, 0 lost; 9 payable-invariant stops (stated fees the store does not charge) and 120 C-N2 stops already lost by v11 |
+| Replica, sweeps, outage | | identical to v11, world by world |
+
+**Integration**
+- The 10 rows are applied (128 in all).
+- `tests/test_x2_package12.py` (22 tests) joins the tree.
+- `identities.json` advances X2 from v11 to v12.
+- All X2 test files pass in the checkout (550).

@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v38",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v11"
+    "X2": "mixed_adaptive.joint_frontier.v12"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -260,6 +260,16 @@
       },
       "reason": "X2 v10 (96e497fdf, cd0562af) was committed, release-built (5efaf5d45) and verification-reviewed (x2/x2-package10-review.md); package 11 (x2/x2-package11.md) fixes that review's root causes (tool polarity from the main predicate, the certain decline route, consent conditions by content, pure-equivalence bases, fee-refused declines) and implements D36, so X2 advances.",
       "checkpoint": "96e497fdf"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v11"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v12"
+      },
+      "reason": "X2 v11 (bb64f89ad, c59c8267) was committed, release-built (e9a0eb64c) and verification-reviewed (x2/x2-package11-review.md); package 12 (x2/x2-package12.md) makes schema structure and the ROLES answer decide tool roles, enforces the payable and seal invariants, binds bare-price units to number-free declarations and reads noun-subject conditions (D35 scope), so X2 advances.",
+      "checkpoint": "bb64f89ad"
     }
   ]
 }

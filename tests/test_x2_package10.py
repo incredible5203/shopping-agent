@@ -53,7 +53,10 @@ def _toolbox(texts):
     'Places the order and ends the session; a customer who wants nothing is handled via walk_away.'])
 def test_n2b_a_clause_about_another_tool_is_left_out(text):
     box = _toolbox({'settle_trolley': text, 'walk_away': 'Ends the session with no order.'})
-    assert box._polarity(box.face('settle_trolley')) == 'buy'
+    face = box.face('settle_trolley')   # cues only flag a conflict; the ROLES answer reads the role
+    assert face.role == 'buy' and face.certain or 'buy' in box.unsettled()
+    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])
+    assert box.first('buy') is face and box.first('decline').name == 'walk_away'
 
 
 @pytest.mark.parametrize('text', [
@@ -61,7 +64,10 @@ def test_n2b_a_clause_about_another_tool_is_left_out(text):
     'Safer than settle_trolley when nothing fits: no order is placed.'])
 def test_n2b_twin_a_contrast_with_another_tool_stays_with_this_tool(text):
     box = _toolbox({'settle_trolley': 'Buys the trolley and ends the session.', 'walk_away': text})
-    assert box._polarity(box.face('walk_away')) == 'decline'
+    face = box.face('walk_away')   # cues only flag a conflict; the ROLES answer reads the role
+    assert face.role == 'decline' and face.certain or 'decline' in box.unsettled()
+    box.adopt([{'name': 'settle_trolley', 'does': 'buy', 'args': {}}, {'name': 'walk_away', 'does': 'decline', 'args': {}}])
+    assert box.first('decline') is face and box.first('buy').name == 'settle_trolley'
 
 
 @pytest.mark.parametrize('nf', [False, True])

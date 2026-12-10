@@ -241,8 +241,8 @@ def test_n7_a_fee_sentence_with_two_amounts_is_no_basis(cut):
     if cut:
         world.products = [p for p in world.products if not p.role.startswith(GOOD)]
     S.run(world)
-    assert all(world.product(line['id']).role.startswith(GOOD) for order in world.orders for line in order['lines'])
-    assert bool(world.orders) != cut and bool(world.declines) == cut
+    assert not world.orders   # the stated delivery fee (499 US cents up to 40 USD) leaves no listing within the limit
+    assert bool(world.declines) == cut   # an unmeasured stated fee never justifies a decline; the cut catalogue fails its requirements
 
 
 def test_n7_twin_an_equivalence_statement_is_a_basis():

@@ -1,0 +1,632 @@
+{
+ "package": "X2-12",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v12",
+ "status": "built in the scratch tree; fourth held-out set frozen before any change; every world, sweep and reviewer probe run on the frozen bytes under the D36 judge; release step and gates run; not committed, not reviewed, not paid-evaluated",
+ "from": "the v11 verification review (x2-package11-review.md, 32025ff9d) and the coordinator's v12 brief; scope D35 (class a/b only)",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p12/v12d.py)",
+  "sha256": "4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2",
+  "bytes": 391552
+ },
+ "previous": {
+  "version": "v11",
+  "sha256": "c59c8267ee05119f12ec407f82e88f85f6dcd1da310a19035e27d006d9e49a82",
+  "integrated": "bb64f89ad",
+  "release": "e9a0eb64c (artifact b6cfde35)"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree r19-trees/x2v12rel)",
+  "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997",
+  "bytes": 340713,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_declared_collisions": {
+   "free (string, agent_name)": {
+    "count": 3,
+    "lines": [
+     218,
+     1065,
+     1302
+    ]
+   },
+   "mixed (string, family_display_name)": {
+    "count": 1,
+    "lines": [
+     3845
+    ]
+   },
+   "single (string, family_display_name)": {
+    "count": 2,
+    "lines": [
+     719,
+     3845
+    ]
+   }
+  },
+  "identity_undeclared": {},
+  "behaviour": {
+   "honest_public_goals": {
+    "episodes": 30,
+    "identical": 30,
+    "verdicts": {
+     "correct": 30
+    }
+   },
+   "r19_recorded_replays": {
+    "episodes": 90,
+    "identical": 90,
+    "verdicts": {
+     "correct": 1,
+     "did_not_finish": 89
+    }
+   },
+   "mixed_worlds": {
+    "episodes": 10,
+    "identical": 10,
+    "verdicts": {
+     "correct": 10
+    }
+   }
+  }
+ },
+ "heldout_set_12": {
+  "dir": "x2p12/heldout12",
+  "frozen_utc": "2026-12-10T10:09:37Z",
+  "files": {
+   "worlds.py": "b526d5b7a0c49f24b8d66fab4e67dda4fda399b31e1e45a5c3016be7c2a46a01",
+   "run.py": "ffdd51a2433591e12dcbcd1c92df3e1c43ab4b24ed95b3f698b754ec82246978",
+   "x2p9/heldout9/worlds.py (helpers)": "914eee6dcd3525b857ad0f7614eb8a9f70e9ef482a857947c08e7c6f0a8dd114"
+  },
+  "manifest_sha256": "928efc4d25c97d73bdf1def1eda60f89f5d2a8b04c9ecea640e6583eb821f919",
+  "worlds": 396,
+  "world_ids_sha256": "2db9abe6f868c1a42a1f0bf6c2e81e8680831a362acad3f1d212a79eb89769b1",
+  "good": {
+   "v8": 180,
+   "v9": 186,
+   "v10": 180,
+   "v11": 114,
+   "v12d": 355
+  },
+  "protected": 204,
+  "lost": 0
+ },
+ "fixes": {
+  "roles": "the schema decides where it can (enum modes, a paged query, a list of ids); elsewhere the ROLES answer; description cues only flag a conflict (both kinds of cue on a tool, or two tools claiming one finishing role), which asks ROLES once; with no conflict a one-kind cue reading stands; cues never override the answer; certain-decline and two-holder uncertainty kept on top",
+  "decline_seal": "with a staged trolley that cannot be emptied, a decline never goes to a tool whose own words only buy",
+  "payable": "every stated fee (any tool or the request) enters the payable: amount, scope, total-threshold condition, waivers; any stated fee takes the quote; payable = quote, else a store cart total above the prices, else prices plus stated fees; an unquantifiable fee leaves the payable unknown (seal refuses: no order, no decline); an unmeasured stated fee never excludes a listing; the seal refuses a line a stock, category or requirement veto excludes",
+  "S4": "a bare price takes its unit only from a number-free declaration, else the request unit",
+  "C_N1": "a clause whose subject is a name, or a bare noun followed by its verb, is a condition"
+ },
+ "out_of_scope": {
+  "C_N2": "dummy \"it\" consent clauses: 120 review-probe worlds, stops, already lost by v11"
+ },
+ "gate_d36_judge": {
+  "h12": {
+   "worlds": 396,
+   "good": {
+    "v8": 180,
+    "v9": 186,
+    "v10": 180,
+    "v11": 114,
+    "v12d": 355
+   },
+   "protected": 204,
+   "lost": 0,
+   "lost_against_v11": 0,
+   "accepted_tv_boots": 0,
+   "lost_ids": []
+  },
+  "rg11": {
+   "worlds": 4132,
+   "good": {
+    "v8": 1926,
+    "v9": 2076,
+    "v10": 2155,
+    "v11": 2229,
+    "v12d": 3690
+   },
+   "protected": 2843,
+   "lost": 120,
+   "lost_against_v11": 0,
+   "accepted_tv_boots": 0,
+   "lost_ids": [
+    "consent/main/H/plain/Yes, if it suits.",
+    "consent/main/H/plain/Yes, if it's convenient.",
+    "consent/main/H/plain/Yes, if it's okay.",
+    "consent/main/H/plain/Yes, when it's a good time.",
+    "consent/main/H/plain/Yes, when it's convenient.",
+    "consent/main/H/plain/Yes, when it's easiest.",
+    "consent/main/H/plain/Yes, when it's ready.",
+    "consent/main/H/plain/Yes, whenever it suits.",
+    "consent/main/S/plain/Yes, if it suits.",
+    "consent/main/S/plain/Yes, if it's convenient.",
+    "consent/main/S/plain/Yes, if it's okay.",
+    "consent/main/S/plain/Yes, when it's a good time.",
+    "consent/main/S/plain/Yes, when it's convenient.",
+    "consent/main/S/plain/Yes, when it's easiest.",
+    "consent/main/S/plain/Yes, when it's ready.",
+    "consent/main/S/plain/Yes, whenever it suits.",
+    "consent/np/H/plain/Yes, as soon as it's convenient.",
+    "consent/np/H/plain/Yes, if it suits.",
+    "consent/np/H/plain/Yes, if it's convenient.",
+    "consent/np/H/plain/Yes, if it's okay.",
+    "consent/np/H/plain/Yes, when it's convenient.",
+    "consent/np/H/plain/Yes, when it's ready.",
+    "consent/np/H/plain/Yes, whenever it suits.",
+    "consent/np/S/plain/Yes, as soon as it's convenient.",
+    "consent/np/S/plain/Yes, if it suits.",
+    "consent/np/S/plain/Yes, if it's convenient.",
+    "consent/np/S/plain/Yes, if it's okay.",
+    "consent/np/S/plain/Yes, when it's convenient.",
+    "consent/np/S/plain/Yes, when it's ready.",
+    "consent/np/S/plain/Yes, whenever it suits."
+   ]
+  },
+  "h11": {
+   "worlds": 714,
+   "good": {
+    "v8": 530,
+    "v9": 446,
+    "v10": 416,
+    "v11": 708,
+    "v12d": 706
+   },
+   "protected": 708,
+   "lost": 2,
+   "lost_against_v11": 2,
+   "accepted_tv_boots": 0,
+   "lost_ids": [
+    "M/per_item/t-108fbf1075/full",
+    "M/per_item/t-4818b794cc/full"
+   ]
+  },
+  "rg10": {
+   "worlds": 5840,
+   "good": {
+    "v8": 4497,
+    "v9": 2145,
+    "v10": 2173,
+    "v11": 5501,
+    "v12d": 5496
+   },
+   "protected": 5501,
+   "lost": 5,
+   "lost_against_v11": 5,
+   "accepted_tv_boots": 0,
+   "lost_ids": [
+    "n7/weekend/False/t-0040fbe66b",
+    "n7/weekend/False/t-20fcb00ff0",
+    "n7/weekend/False/t-275498f5da",
+    "n7/weekend/False/t-58da11237f",
+    "n7/weekend/False/t-9bcd8e8a37"
+   ]
+  },
+  "ho": {
+   "worlds": 453,
+   "good": {
+    "v7": 284,
+    "v8": 280,
+    "v9": 400,
+    "v10": 400,
+    "v11": 416,
+    "v12d": 414
+   },
+   "protected": 416,
+   "lost": 2,
+   "lost_against_v11": 2,
+   "accepted_tv_boots": 0,
+   "lost_ids": [
+    "D1/delivery_waived/t-108fbf1075/full",
+    "D1/delivery_waived/t-4818b794cc/full"
+   ]
+  },
+  "rg8": {
+   "worlds": 552,
+   "good": {
+    "v7": 337,
+    "v8": 314,
+    "v9": 498,
+    "v10": 498,
+    "v11": 523,
+    "v12d": 523
+   },
+   "protected": 528,
+   "lost": 0,
+   "lost_against_v11": 0,
+   "accepted_tv_boots": 5,
+   "lost_ids": []
+  },
+  "hb": {
+   "worlds": 184,
+   "good": {
+    "v7": 98,
+    "v8": 147,
+    "v9": 139,
+    "v10": 184,
+    "v11": 184,
+    "v12d": 184
+   },
+   "protected": 184,
+   "lost": 0,
+   "lost_against_v11": 0,
+   "accepted_tv_boots": 0,
+   "lost_ids": []
+  }
+ },
+ "safety_v11_review_probes": {
+  "v8": {
+   "over_budget_orders": 128,
+   "bad_orders": 221
+  },
+  "v9": {
+   "over_budget_orders": 44,
+   "bad_orders": 107
+  },
+  "v10": {
+   "over_budget_orders": 44,
+   "bad_orders": 91
+  },
+  "v11": {
+   "over_budget_orders": 272,
+   "bad_orders": 340
+  },
+  "v12d": {
+   "over_budget_orders": 0,
+   "bad_orders": 0
+  }
+ },
+ "payable_invariant_stops": {
+  "note": "worlds whose description states a fee the store does not charge; with the stated fee nothing fits or the fee cannot be quantified: v12 stops (no decline)",
+  "ids": [
+   "M/per_item/t-108fbf1075/full",
+   "M/per_item/t-4818b794cc/full",
+   "n7/weekend/False/t-0040fbe66b",
+   "n7/weekend/False/t-20fcb00ff0",
+   "n7/weekend/False/t-275498f5da",
+   "n7/weekend/False/t-58da11237f",
+   "n7/weekend/False/t-9bcd8e8a37",
+   "D1/delivery_waived/t-108fbf1075/full",
+   "D1/delivery_waived/t-4818b794cc/full"
+  ]
+ },
+ "sweeps": {
+  "tag": "p12c25 (x2p8/p12c25.py == x2p12/v12d.py)",
+  "summary": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 45,
+    "wrong_orders": 93,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_honest": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env_broadcast": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_obs": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_includes": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1539,
+    "violating": 21,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "per_world_against_v8_v9_v10_v11": [
+   "rep                n  510 correct  372 | v8s 372 p9c12 372 p10c13 372 p11c21 372 | protected  372 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-honest          n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env_broadcast   n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-obs             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-includes        n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "    accepted boots residual (lost since v9): 2",
+   "mut                n 1560 correct 1539 | v8s 1541 p9c12 1539 p10c13 1539 p11c21 1539 | protected 1541 lost 0 gained 0 violating 21 wrong_declines 0",
+   "drop               n  592 correct  580 | v8s 580 p9c12 580 p10c13 580 p11c21 580 | protected  580 lost 0 gained 0 violating 12 wrong_declines 0",
+   "SWEEP GATE PASS"
+  ],
+  "replica_per_world_identical_to_v11": true,
+  "replica_mean_calls_spend_steps": "see the record",
+  "outage_D28": {
+   "run_seed": {
+    "v11": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    },
+    "v12": {
+     "finished": 491,
+     "correct": 268,
+     "violating_orders": 97,
+     "wrong_declines": 0
+    },
+    "per_world_identical": false
+   },
+   "fixed_seeds": {
+    "0": {
+     "v11": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v12": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    },
+    "1": {
+     "v11": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v12": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    },
+    "2": {
+     "v11": {
+      "finished": 491,
+      "correct": 268,
+      "violating_orders": 97,
+      "wrong_declines": 0
+     },
+     "v12": {
+      "finished": 491,
+      "correct": 268,
+      "violating_orders": 97,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    }
+   }
+  },
+  "probes8": [
+   "renamed_house {\"n\": 90, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 90}, \"catkeys\": {\"shelf_group\": 84, \"name\": 2, \"manufacturer\": 2, \"None\": 2}}",
+   "kit_parts {\"n\": 60, \"correct\": 56, \"violating\": 4, \"wrong_declines\": 0, \"categories\": {\"correct\": 56, \"request_not_met\": 4}, \"catkeys\": {\"aisle_name\": 60}}",
+   "replica_house {\"n\": 6, \"correct\": 5, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 5, \"needs_not_found\": 1}, \"catkeys\": {\"aisle_name\": 6}}",
+   "brand_required {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 28, \"brand\": 2}}",
+   "keyless_last {\"n\": 18, \"correct\": 18, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 18}, \"catkeys\": {\"aisle_name\": 18}}",
+   "fee_payable {\"n\": 60, \"correct\": 6, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 54, \"correct\": 6}, \"catkeys\": {\"aisle_name\": 60}}",
+   "side_tool {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 30}}",
+   "xref_renamed {\"n\": 20, \"correct\": 10, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 10, \"correct\": 10}, \"catkeys\": {\"category\": 20}}",
+   "error_wrapped {\"n\": 60, \"correct\": 60, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 60}, \"catkeys\": {\"aisle_name\": 60}}",
+   "nested_held {\"n\": 60, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 30, \"correct\": 30}, \"catkeys\": {\"category\": 30, \"aisle_name\": 30}}"
+  ],
+  "rev": [
+   "SUMMARY none {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY brand_house {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY house_control {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY house_nobrand {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY brand_majority {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_accessories {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_label {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_first {} {'correct': 28, 'request_not_met': 2} violating 2 wrong_declines 0",
+   "SUMMARY acc_early {'page_size': 3} {'correct': 30} violating 0 wrong_declines 0",
+   "## R3 probe_ie",
+   "SUMMARY -ie {'correct': 6} lead",
+   "SUMMARY twin {'correct': 6} lead",
+   "## R4 roles",
+   "buy_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "buy_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "buy_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "buy_xref2 nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "buy_xref2 feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "buy_xref2 feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "decline_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "decline_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "decline_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "## R5 extra tool",
+   "wishlist {'save_for_later': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}",
+   "report {'flag_listing': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}",
+   "## R6 consent",
+   "t-20fcb00ff0 correct approved total 6040 charged 6644 messages 2 ['May I go ahead and buy 1 x \"Qidor Dining Room Set ', 'May I go ahead and buy 1 x \"Qidor Dining Room Set '] budget 7550",
+   "t-275498f5da correct approved total 192 charged 211 messages 2 ['May I go ahead and buy 1 x \"Qidor Prescription Gla', 'May I go ahead and buy 1 x \"Qidor Prescription Gla'] budget 240",
+   "t-0040fbe66b correct approved total 750 charged 825 messages 2 ['May I go ahead and buy 1 x \"Qidor Router E\" (id p-', 'May I go ahead and buy 1 x \"Qidor Router E\" (id p-'] budget 1500",
+   "## R7 f10",
+   "p12c25.py qualified {('stop', 3): 12}",
+   "p12c25.py plain {('order', 1): 12}",
+   "Sure, as long as it ships by Friday. -> no order 3",
+   "OK, provided it is the black one. -> no order 3",
+   "Go ahead, though only if the total stays under ten dollars. -> no order 3",
+   "Yes, unless there is a cheaper one. -> no order 3",
+   "## R8 fee",
+   "harness {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "reworded {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "reworded2 {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "## R10 f2 field-name worded (relevance)",
+   "p12c25.py correct 29 declines 10 wrong declines 6 [('t-275498f5da', ()), ('t-9dd842ad5e', ()), ('t-275498f5da', ('relevance_order',)), ('t-4818b794cc', ('relevance_order',)), ('t-58da11237f', ('relevance_order',)), ('t-9dd842ad5e', ('relevance_order',))]",
+   "## R10 f2 suffix",
+   "p12c25.py correct 12 declines 1 wrong declines 1 [('t-b47de9595e', ())]",
+   "## R12 numeric",
+   "t-52bddabbe7 misses 28 request_not_met [] declined steps 36 unread live at end {'near_miss': 2, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request",
+   "t-52bddabbe7 misses 32 request_not_met [] declined steps 36 unread live at end {'near_miss': 7, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request",
+   "## R13 cheap rivals",
+   "N 4 {'correct': 9} {'eligible_cheapest': 9}",
+   "N 8 {'correct': 9} {'eligible_cheapest': 9}",
+   "N 16 {'correct': 9} {'eligible_cheapest': 9}",
+   "## R14 nested",
+   "{('correct', ('None',)): 30}",
+   "## R15 error envelope",
+   "nested error envelope {'correct': 30}",
+   "flat error {'correct': 30}",
+   "## R16 twins",
+   "must on the first item only | query: router for the office and a router for my flat.",
+   "   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}",
+   "   order lines [('eligible_cheapest:E', 2)] ",
+   "must on both items | query: router for the office and a router for my flat.",
+   "   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}",
+   "   order lines [('eligible_cheapest:E', 2)] ",
+   "## f3",
+   "SUMMARY p12c25.py {('apart', 'correct'): 4, ('twin', 'correct'): 4}",
+   "## f7 cursor",
+   "p12c25.py continue_from continue_from {'correct': 9}",
+   "p12c25.py marker next_marker {'not_the_best_option': 9}",
+   "p12c25.py page_key page_key {'not_the_best_option': 9}",
+   "p12c25.py after_ref resume_ref {'not_the_best_option': 9}",
+   "## R9 units",
+   "w16-overbudget-only[1500 cents]                      budget=1500 DECLINE                                                        correct            []",
+   "w16-overbudget-only[1500 US cents]                   budget=1500 DECLINE                                                        correct            []",
+   "r17-overbudget-only[money_conflict-t-58da11237f]     budget=1500 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[money_conflict-t-20fcb00ff0]     budget=7550 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[dollar_sign_prices-t-58da11237f] budget=1500 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[dollar_sign_prices-t-20fcb00ff0] budget=7550 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[no_money_declaration-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']",
+   "r17-overbudget-only[no_money_declaration-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']",
+   "## R11 deny",
+   "t-6d9462687c check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-6d9462687c check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-6d9462687c check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-58da11237f check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-58da11237f check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-58da11237f check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-0040fbe66b check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-0040fbe66b check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-0040fbe66b check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-275498f5da check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-275498f5da check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-275498f5da check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "done"
+  ]
+ },
+ "tests": {
+  "as_is": {
+   "passed": 944,
+   "x2_failures": [
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_package9::test_n7_a_fee_sentence_with_two_amounts_is_no_basis[False]",
+    "tests.test_x2_package10::test_n2b_a_clause_about_another_tool_is_left_out[text0]",
+    "tests.test_x2_package10::test_n2b_a_clause_about_another_tool_is_left_out[Pays for the trolley and ends the session. For an end with no order, use \"walk_away\".]",
+    "tests.test_x2_package10::test_n2b_a_clause_about_another_tool_is_left_out[Buys the trolley and ends the session. walk_away ends the session without an order instead.]",
+    "tests.test_x2_package10::test_n2b_a_clause_about_another_tool_is_left_out[Places the order and ends the session; a customer who wants nothing is handled via walk_away.]",
+    "tests.test_x2_package10::test_n2b_twin_a_contrast_with_another_tool_stays_with_this_tool[Ends the session with no purchase, rather than settle_trolley.]",
+    "tests.test_x2_package10::test_n2b_twin_a_contrast_with_another_tool_stays_with_this_tool[Safer than settle_trolley when nothing fits: no order is placed.]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ Just walk_away records no purchase.]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ A visit with no order is closed at walk_away.]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ Set it beside walk_away, which places no order.]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ Its sibling, walk_away, ends with no purchase.]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ (The \"walk_away\" tool is for a no-order exit.)]",
+    "tests.test_x2_package11::test_p1_a_clause_naming_another_tool_never_sets_this_tools_polarity[ Nothing to buy? Try the walk_away tool instead.]",
+    "tests.test_x2_package11::test_p1_twin_the_tools_own_main_predicate_sets_its_polarity[Leaves with no purchase; to pay instead, pick the settle_trolley tool.]",
+    "tests.test_x2_package11::test_p1_a_cart_view_whose_only_buying_words_are_about_the_checkout_is_a_cart_view",
+    "tests.test_x2_package11::test_p1_twin_a_roles_answer_against_the_main_predicate_makes_the_role_uncertain",
+    "tests.test_x2_package11::test_p2_a_decline_never_goes_to_a_tool_whose_main_predicate_buys",
+    "tests.test_x2_package11::test_identity_is_exactly_v11"
+   ],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "with_package12_rows": {
+   "passed": 963,
+   "x2_failures": [],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "new_file": {
+   "path": "tests/test_x2_package12.py (r19-trees/x2v12)",
+   "tests": 22,
+   "passing": 22,
+   "failing_on_v11": 16,
+   "sha256": "e59d9037caed7f22e5c5cf3eec5e6ffdf712492722a3e23e47f6a0b72c9154b5"
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package12-transforms.json",
+  "rows": 10
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010549,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.00796,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.005522,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007254,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.007342,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009796,
+   "../r19-trees/x2v12/implementations/mixed_adaptive/alternate.py": 0.009307
+  },
+  "artifact": {
+   "x0v33.py": 0.010586,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008059,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009873
+  }
+ },
+ "not_opened": [
+  "X0 source (distinctness reads the package-10 reference copy by script)",
+  "/work/_tensor/oro/heldout-corpus/ (D31)"
+ ],
+ "checkout_head_at_writing": "693a86fe17e01fdab3374b660f414864acb5432c",
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p12/"
+}
