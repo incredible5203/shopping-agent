@@ -97,8 +97,8 @@ Evidence:
   and it bought over an item's own limit.
 - Other checks unchanged: finish 13/13, items 5/5, interview 4/4, caps 5/5, decline tasks 3/3; `value_match.py` still
   picks a correct listing in 17 of 27 tasks.
-- Gate: nothing added. Structural Jaccard 0.950 and prompt Jaccard 0.971 against v8, so the tool's similarity ceiling
-  now passes.
+- Gate: nothing added. Structural Jaccard 0.950 and prompt Jaccard 0.971 against v8.
+- The tool's 0.98 ceiling still fails against the ancestor v1, by prompt Jaccard 0.981.
 
 ## Paid comparison (December 10, 2026, on the user's instruction)
 
