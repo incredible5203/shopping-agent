@@ -1,5 +1,8 @@
-# X0 R20 package 3 (v36, then v37): the v35 review's confirmed root causes (Wesley build)
+# X0 R20 package 3 (v36, then v37 and v38): the v35 review's confirmed root causes (Wesley build)
 
+> **v38 pass (section 9), the current bytes.** Frozen bytes `7d21b50b468e882d`, 831,182 B, identity `mixed_adaptive.orchestrator.v38`.
+> It fixes the category regression the shared corpus showed on v37.
+>
 > **v37 pass (section 8).** Frozen bytes `611d69ac3ca72443`, 828,136 B, identity `mixed_adaptive.orchestrator.v37`.
 > It applies the coordinator's decisions on the v36 open items. Sections 0-7 describe v36 (`504528c1`), on which v37 builds.
 
@@ -1020,3 +1023,127 @@ They stay open, as recorded in section 7.
 
 **devmatrix:** 94/96 correct, as in v36.
 **cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v36.
+
+## 9. v38 pass: category evidence (coordinator: the shared corpus's category regression)
+
+- **Identity:** `mixed_adaptive.orchestrator.v38`.
+- **Frozen bytes:** `7d21b50b468e882d`, **831,182 B**. That is 68,818 B under the preflight.
+- **Built on:** v37 `611d69ac`, with the same text strip.
+- **Input:** the coordinator's feature-level counts from the shared held-out corpus. I did not open the corpus. On v37, 11 of the 28 lost worlds are category worlds (aisle labels 5, accessory label made of request words 4, accessory aisles 2), mostly ending as wrong orders.
+- **Order of work:**
+  - my own held-out worlds were written first (`ho_v38.py`, 13 worlds, flat and race record shapes) and run on v35, v36 and v37 before any change;
+  - then the mechanism was fixed;
+  - every correction has a twin in package 3.
+
+### 9.1 Where v36/v37 category evidence can order what v35 refused or stopped on
+
+Held-out results before any change (flat shape; the race record shape gives the same verdicts):
+- v35: 9/13.
+- v36 `504528c1`: 7/13.
+- v37 `611d69ac`: 4/13.
+
+| Change | Where it can order another aisle's item or an accessory | v35 | Held-out that shows it (v37 order) |
+|---|---|---|---|
+| **v36 R3, `kind_label`:** with no label that names the kind, membership is unresolved and nothing vetoes. The majority aisle and the compile's proposed label stopped settling the category. | (a) The kind's own listings are vetoed (budget, stock): the other aisle's listing is the only candidate left, so it is ordered. (b) Ranking puts property evidence (`missing`, `written`) before kind standing, so an accessory that states the required value outranks a kind listing whose record does not. | The majority (or proposed) label made the rest `out_of_category`. Result: decline or stop. | (a) `words-label-budget`: keycaps for the over-budget keyboards. (b) `aisle-property`: a lamp bulb stating "white"; `accessory-aisle-colour`: a cable stating "black". |
+| **v36 R3 correction 2.1, standing:** title-head (1) ranks above the majority aisle (2). The head is read as the title's last word. | "Keycap Set for Gaming Keyboard" reads as headed by "keyboard". It outranks model-named keyboards in the majority aisle. | Vetoed by aisle. | `words-label-budget` (`w2`) |
+| **v37 `names_kind`, rank component `foreign`:** a title that never names the kind's noun ranks after every title that does, before property evidence. | In aisle worlds the kind's listings often carry model names ("Sonora WH-700", "Galaxy A15 Smartphone"). A listing that names the kind only to qualify its own noun ("Headphone Stand", "Clear Phone Case", "Camera Strap") outranks them and is ordered. | Vetoed by aisle. | `aisle-model-names` (stand), `words-label` (case), `words-label-contains` (strap). v36 bought the kind in all three. |
+| **v36 2.3, `compare_requirement`:** `_category_relation` now also applies to raw category keys. | Its "one_of by words" rule takes a label that carries an alternative's word as a match ("Laptop Bags" for laptop/notebook). The accessory gains requirement evidence and is ordered. | Also ordered (`b2`); not a v37-only route. | `words-label-requirement` |
+| `extended_category`, v37 `kind_unstated` | No ordering route: both only rank lower or veto. | | |
+
+**Invalid assumption:** "evidence too weak to veto is only ranking evidence". v36/v37 let any listing be ordered once it ranks first or is the last one left.
+- The store's own evidence says where the kind is. Its titles headed by the kind's noun give the kind's aisles.
+- Without such a title, the aisle holding most rows of the kind's searches gives it, counting only aisles that are not another kind's.
+- A listing outside those aisles, whose own title is not headed by the kind's noun, is another kind of item.
+
+### 9.2 Correction (one mechanism: the store's own evidence of where the kind is)
+
+1. **`kind_aisles(item)`** applies with the category unresolved.
+   - The aisles of every observed listing (search rows and opened records) whose title is headed by the kind's noun (`'titles'`).
+   - Else, the majority of the kind's search rows (`'count'`). Labels that use the kind's noun to qualify another head ("Phone Cases" for a phone, "Mouse Accessories" for a mouse) are left out.
+   - No word lists are used.
+2. **`kind_evidence(key, item)`:**
+   - class 0 when the title is headed by the kind or the listing sits in one of those aisles;
+   - class 2, with a veto, when it sits in another aisle;
+   - with no aisle evidence, the v37 title reading stands (0 when the title names the kind, else 1).
+   - The class replaces v37's `foreign` rank component. A model-named listing in the kind's aisle now ranks with the kind.
+3. **Vetoes:**
+   - `other_aisle` is owned when titles gave the aisles: the store's titles and labels are store facts, so it can support a decline.
+   - `other_aisle_by_count` is not owned. Per R3, a count proves nothing about the store: it blocks the order and leads to a stop, never a decline.
+4. **Title head (`_title_heads`):**
+   - read before a variant suffix and before a prepositional tail (" for ", " with ");
+   - "Ear Pads for Headphones" is a pad.
+5. **`_category_relation`:**
+   - an alternative (one_of) proves a label only when its noun heads the label or one of its joined parts;
+   - "Coats" in "Men's Jackets & Coats" proves "coat";
+   - "Laptop Bags" does not prove "laptop";
+   - a single qualifier word under `contains` ("men" in "Men's Sneakers") is unchanged.
+
+**Held-outs after the correction:**
+- `ho_v38` 13/13 in both shapes (v35 9/13, v37 4/13).
+- The earlier sets are unchanged:
+  - `ho_main` 14/15, `ho_fresh` 2/3, `ho_l9` 1/1;
+  - guard-fix flat 9/10, race shape 10/10;
+  - `ho_v37` 2/2, wrong kind 2/3, `ho_v37b` 2/4;
+  - negation 3/3, "one" 3/3, approval-open 10/10, budget gate 3/3, units 6/6.
+- The wrong-kind held-out's open case ("Fan Cleaning Brush" with no category field) stays open: without an aisle, the title alone cannot tell a brush from a fan that both name "fan".
+
+**Twins (package 3):**
+- `test_a_listing_outside_the_aisles_the_kinds_own_titles_give_is_vetoed_and_owns_a_decline`
+- `test_a_label_qualifying_another_head_with_the_kinds_noun_never_gives_the_kind_its_aisle`
+- `test_a_prepositional_tail_or_a_variant_suffix_never_heads_a_title` (×5)
+- `test_a_kind_alternative_proves_a_label_only_as_its_head` (×3)
+
+**Two of my own v36 package-3 tests changed contract.** These are not tests from other rounds.
+- `test_the_majority_aisle_ranks_but_never_vetoes` is now `…ranks_and_blocks_another_aisles_order_but_owns_no_decline`. The other aisle's listing gets `other_aisle_by_count`, which is not owned.
+- `test_with_no_label_the_kind_names_the_category_stays_unresolved_and_titles_rank` now also asserts `other_aisle` for the antenna kit.
+- In both, the old assertion pinned the v36 rule that this pass replaces. The category still stays unresolved, and ranking is unchanged.
+- Package 3 now has 114 tests, all passing.
+
+### 9.3 The other lost features (not category)
+
+- I wrote held-outs of my own for nested variants, variant prices that differ, and NOT logic (`ho_v38b.py`, 6 worlds).
+- Results: v35 4/6, v37 6/6, v38 6/6. They do not reproduce a v37 loss, so I have no mechanism for those worlds and changed nothing for them.
+- The units features (key names, placement, price key) are covered by `ho_units` 6/6, also unchanged.
+
+### 9.4 Measurements on the frozen v38 bytes
+
+**Guards (R):** every corpus at 0 wrong, the same as v37.
+
+| Corpus | v37 | v38 |
+|---|---|---|
+| rec | 55 correct, 5 stop | 55 correct, 5 stop |
+| hybrid | 169 correct, 11 stop | 169 correct, 11 stop |
+| honest | 30/30 | 30/30 |
+| scan | 132 correct + 290 safe stops | 132 correct + 290 safe stops |
+| mixed | 10/10 | 10/10 |
+| adversarial | 129/129 | 129/129 |
+
+**Replica (R, 510 episodes per responder):** every outcome is identical to v37's on all three responders. There is no loss, no gain and no new wrong order.
+
+| Responder | v37 | v38 |
+|---|---|---|
+| compiling | 381 correct, 94 wrong orders | 381 correct, 94 wrong orders |
+| base | 360 correct, 114 wrong orders | 360 correct, 114 wrong orders |
+| outage (D28, reported separately) | 59 correct, 170 violations | 59 correct, 170 violations |
+
+- **Spend (compiling):** mean $0.0112 and max $0.018 per episode, unchanged. That is $0.537 per 30 tasks with the validator share.
+- **Messages per episode:** 2.06.
+- **Outage spend:** mean $0.029.
+- No replica or guard episode changes its outcome.
+
+**Held-outs, v38 final bytes:** `ho_v38` 13/13 in the flat shape and 13/13 in the race record shape. Every earlier set is as in v37 (section 9.2).
+
+**Release:** ok, with every gate true. The artifact is 830,386 B (`625a81fc`). It is identical on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+
+**Similarity:** narrow: 0 identical functions and 0 shared ≥60-character strings over 136 new or changed functions; wide: 0 matching files among 493 (forks and winners).
+
+**Whole tree** (every test file of the scratch tree in its own pytest process; frozen v38 bytes):
+- 29,699 tests: **28,164 pass, 1,535 fail**.
+- **Against v37: 0 newly failing and 0 newly passing.**
+  - The ten extra tests are package 3's new twins.
+  - Two of my own package-3 tests were renamed with their new contract (section 9.2).
+- Against v35: 46 pass→fail and 1,138 fail→pass, the same as v37. The 46 are classed as in section 8.8.
+- Package 3: 114/114 pass.
+
+**devmatrix:** 94/96, as in v37.
+**cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v37.

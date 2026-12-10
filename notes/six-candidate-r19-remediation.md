@@ -1598,3 +1598,39 @@ On the reviewer's 2,848 worlds, which concentrate on this mechanism:
 - All 481 X2 tests pass.
 
 **Routing (D34).** The confirmed findings go to the X2 builder as the next version's root causes.
+
+## 58. X0 v38 integrated: the category regression corrected (about 08:40 UTC, December 10)
+
+The record is [x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md), section 9. The builder had
+only the shared corpus's feature counts.
+- **Held-out set first.** It wrote 13 category worlds of its own before changing anything. Scores before the fix:
+  v35 9/13, v36 7/13, v37 4/13.
+- **Routes it found.** Four routes through which v36/v37 could order another aisle's item that v35 refused:
+  - an unresolved category that never vetoes, when the kind's own listings are vetoed;
+  - property evidence ranked above kind standing;
+  - a title head read from the last word;
+  - model-named kind listings sinking below "Phone Case"-type titles.
+- **Invalid assumption:** evidence too weak to veto is only ranking evidence.
+- **The fix, `kind_aisles` and `kind_evidence`, applied while the category is unresolved:**
+  - The kind's aisles come from listings whose titles are headed by the kind's noun, or else from the majority aisle
+    of its search rows.
+  - A listing outside those aisles whose own title is not headed by the kind is vetoed. The veto is `other_aisle`
+    when the aisles come from titles; it is owned and can support a decline. The veto is `other_aisle_by_count` when
+    the aisles come from the count; it is not owned and leads to a stop, never a decline.
+  - Title heads are read before " for "/" with " tails and before variant suffixes.
+
+| | v37 | v38 (integrated) |
+|---|---|---|
+| Source | `611d69ac…` | `7d21b50b468e882d…` (831,182 bytes) |
+| ho_v38 (13 × 2 shapes) | 4/13 | 13/13 |
+| Replica, guards, whole tree | | identical to v37 (381 / 360; 0 wrong; 0 newly failing) |
+
+**Open: the veto audit.** `other_aisle_by_count` blocks an order while the category is unresolved. The audited V1
+says "an unresolved category never vetoes". Two package-3 tests that pinned R3 ("the majority aisle ranks but never
+vetoes") now assert the new contract. A rule that blocks orders has to pass the veto audit's H1 procedure on the
+labelled orders before it stays hard, as the v35 extension veto did (section 40). The builder is asked to run it.
+
+**Integration.**
+- `prepare_miners.py` pins v38, and the miners artifact is rebuilt.
+- `identities.json` advances X0 from v37 to v38.
+- Package 3 passes (114 tests).

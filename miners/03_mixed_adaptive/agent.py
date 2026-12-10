@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v37'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v38'
 import json
 import math
 import re
@@ -183,7 +183,9 @@ def _category_relation(actual, expected, op):
         return None
     equal = any(_label(actual) == _label(value) for value in values)
     if op in {'contains', 'one_of'} and not equal:
-        equal = any((op == 'one_of' or len([word for word in _words(value) if word != 's']) == 1) and _kind_words(value) - {'s'} <= _kind_words(actual) for value in values)
+        heads = {word for part in re.split(r'\s*(?:&|/|,|\band\b|\bor\b)\s*', actual, flags=re.I) for word in _kind_words(' '.join(_words(part)[-1:]))}
+        equal = any((op == 'contains' and len([word for word in _words(value) if word != 's']) == 1 or op == 'one_of' and _kind_words(' '.join(_words(value)[-1:])) <= heads)
+                    and _kind_words(value) - {'s'} <= _kind_words(actual) for value in values)
     if op in {'eq', 'contains', 'one_of'}:
         return True if equal else None
     if op in {'ne', 'not_contains'}:
@@ -209,6 +211,13 @@ def _request_ranges(query):
 
 def _kind_words(text):
     return {word[:-1] if len(word) > 3 and word.endswith('s') else word for word in _words(text)}
+
+
+def _title_heads(title, kind):
+    head = _words(kind or '')[-1:]
+    name = re.split(r'\s+[-\u2013|]\s+|[,(]|\s+(?:for|with)\s+', str(title or ''), flags=re.I)[0]
+    words = [word for word in _words(name) if word.isalpha()]
+    return bool(head and words and _same_form(head[0], words[-1]))
 
 
 def _identity_kind(state, keys, intent):
@@ -7832,6 +7841,9 @@ class LivePlan:
             reasons.append('kind_unstated')
         if key in self.__dict__.get('payable_over', set()):
             reasons.append('over_budget')
+        elsewhere = self.kind_evidence(key, item)[1] if self.decision_evidence().member(self, key, item) != 'member' else None
+        if elsewhere:
+            reasons.append(elsewhere)
         return reasons
 
     def objective_value(self, key):
@@ -7874,7 +7886,7 @@ class LivePlan:
         aisle = self.majority_aisle(item)
         standing = 0 if member == 'member' else 4 if self.extended_category(key, item) else 1 if self.title_heads_kind(key, item) else 2 if aisle and self.record_of(key[0]).get(self.category_field()) == aisle else 3
         price = self.price_of(key[0], checked=False)
-        foreign = int(member != 'member' and not self.names_kind(key, item))
+        foreign = 0 if member == 'member' else self.kind_evidence(key, item)[0]
         return (self.excluded_hits(key), foreign, missing, self.__dict__.get('ranked_down', {}).get(key, 0), -written, menu_only, standing,
                 self.objective_value(key), float(price) if price is not None else float('inf'), str(key[0]))
 
@@ -7888,15 +7900,49 @@ class LivePlan:
 
     def title_heads_kind(self, key, item):
         product = self.profile.products.get(key[0])
-        head = _words(self.item_kind(item) or '')[-1:]
-        name = re.split(r'\s+[-\u2013|]\s+|[,(]', product.title if product is not None else '')[0]
-        title = [word for word in _words(name) if word.isalpha()]
-        return bool(head and title and _same_form(head[0], title[-1]))
+        return _title_heads(product.title if product is not None else '', self.item_kind(item))
 
     def names_kind(self, key, item):
         product = self.profile.products.get(key[0])
         head = _words(self.item_kind(item) or '')[-1:]
         return not head or product is None or any(_same_form(head[0], word) for word in _words(product.title))
+
+    def kind_aisles(self, item):
+        stamp = (len(self.sources), str(item))
+        cache = self.__dict__.setdefault('kind_aisle_cache', {})
+        if stamp in cache:
+            return cache[stamp]
+        kind, field = self.item_kind(item), self.category_field()
+        found = (frozenset(), None)
+        if kind and field and _words(kind) and self.kind_category(item) is None:
+            rows = [(str(_first(row, _TITLE_KEYS) or ''), row.get(field)) for row in self.listing_rows()]
+            rows += [(product.title, self.record_of(product.identifier).get(field)) for product in self.profile.products.values() if product.title]
+            headed = frozenset(label for title, label in rows if isinstance(label, str) and label.strip() and _title_heads(title, kind))
+            if headed:
+                found = (headed, 'titles')
+            else:
+                head = _kind_words(_words(kind)[-1])
+                def qualifies(label):
+                    parts = [_words(part) for part in self.category_alternatives(label) if _words(part)]
+                    return any(head <= _kind_words(' '.join(part)) and _kind_words(part[-1]) != head for part in parts) and not any(_kind_words(part[-1]) == head for part in parts)
+                searched = [row[field] for source in self.sources.values() if source.get('kind') == 'search' and source.get('role') == 'environment'
+                            and any(isinstance(text, str) and head <= _kind_words(text) for text in (source.get('args') or {}).values())
+                            for row in self.listing_rows_of(source) if isinstance(row.get(field), str) and row[field].strip() and not qualifies(row[field])]
+                counts = sorted(((searched.count(label), label) for label in set(searched)), reverse=True)
+                if counts and counts[0][0] * 2 > len(searched):
+                    found = (frozenset([counts[0][1]]), 'count')
+        cache[stamp] = found
+        return found
+
+    def kind_evidence(self, key, item):
+        aisles, source = self.kind_aisles(item)
+        field = self.category_field()
+        stated = self.record_of(key[0]).get(field) if field else None
+        if self.title_heads_kind(key, item):
+            return 0, None
+        if aisles and isinstance(stated, str) and stated.strip():
+            return (0, None) if stated in aisles else (2, 'other_aisle' if source == 'titles' else 'other_aisle_by_count')
+        return int(not self.names_kind(key, item)), None
 
     def extended_category(self, key, item):
         field = self.category_field()
@@ -8442,7 +8488,7 @@ class LivePlan:
         return {'kind': 'checkout', 'tool_name': buy['tool'], 'args': args, 'required': True}
 
     def owned_veto(self, key, item, quantity):
-        reasons = [reason for reason in self.vetoes(key, item, quantity) if reason not in {'budget_unverifiable', 'refused', 'uncartable', 'kind_unstated'}]
+        reasons = [reason for reason in self.vetoes(key, item, quantity) if reason not in {'budget_unverifiable', 'refused', 'uncartable', 'kind_unstated', 'other_aisle_by_count'}]
         if any(not reason.startswith('contradicted:') or reason == 'contradicted:group' for reason in reasons):
             return True
         for row in self.hard_rows(item):

@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v37",
+    "X0": "mixed_adaptive.orchestrator.v38",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v10"
   },
@@ -240,6 +240,16 @@
       },
       "reason": "X0 v35 (e5d2b35d1, 2ba3c630) was committed, release-built (ac7abcf4f) and independently reviewed (x0/x0-r20-package2-review.md); package 3 (x0/x0-r20-package3.md) fixes that review's root causes. Its first delivery, v36 (504528c1), stayed in the builder's scratch tree and was superseded by the v37 pass before integration, so X0 advances from v35 to v37 directly.",
       "checkpoint": "ac7abcf4f"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v37"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v38"
+      },
+      "reason": "X0 v37 (b7e64d246, 611d69ac) was committed and release-built (7a24343c4); on the shared held-out corpus (D31) it lost 28 worlds v35 had right, 11 in category features; the v38 pass (x0/x0-r20-package3.md section 9) corrects the category-evidence mechanism, so X0 advances.",
+      "checkpoint": "7a24343c4"
     }
   ]
 }
