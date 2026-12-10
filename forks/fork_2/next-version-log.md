@@ -18,10 +18,12 @@ command, cost and result. The D-F2-1 figure of $5 remains the planned budget.
 | run24 | 2026-12-10 18:40-18:45, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1348 | 13/24 goals, 2 complete, 2 incomplete, 2 declined |
 | run25 | 2026-12-10, finished 19:13 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | packages 1-5, `24d6effd…` (build `6450a2d69`) | $0.3414 | 26/30: two request-not-met, one not-best, one needs-not-found. The account's credit ran low during the run: 184 model calls were refused with HTTP 402 ("would exceed your available credits given your current in-flight requests"), 88 of them planner calls, in 24 of 30 episodes. |
 | run26 | 2026-12-10, finished 19:09, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1211 | 20/24 goals, 4 complete, 2 incomplete, no decline. No 402. |
+| run27 | 2026-12-10 23:46-23:51, new key | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | packages 1-7, `a98e7064…` (build `cda1bd9c2`), frozen as version 1 | $0.4143 | **28/30**: one needs-not-found (`t-6fd2a792df`), one request-not-met decline (`t-a9bf915ffc`). No 402. |
+| run28 | 2026-12-10 23:46-23:51, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1264 | **20/24 goals, 4 complete**, 2 incomplete, no decline. No 402. |
 
-Spend watch caps: $1.10 for run23 and run24, $2.10 for run25 and run26 (the
-runs' own limits). Total spend $1.0118 ($0.5493 + $0.4625), against $5
-(D-F2-1). The runs are committed under `eval/` with gzip-compressed call logs;
+Spend watch caps: $1.10 for run23 and run24, $2.10 for each later pair (the
+runs' own limits). Total spend $1.5525 ($0.5493 + $0.4625 + $0.5407), against
+$5 (D-F2-1). The runs are committed under `eval/` with gzip-compressed call logs;
 the staged copies are left out because they equal the committed source by
 hash (`24d6effd…` equals `agent.py` at `6450a2d69`).
 
@@ -31,6 +33,13 @@ $232.79). The key's own limit is not the constraint ($240.81 of $250 left).
 The key's usage today was $9.19, of which these runs are about $1.01, so the
 account is shared. No further paid run is started until credit is added: a
 run cut off by refusals measures the refusals, not the agent.
+- The user reported a top-up at about 19:40 UTC. The key's account still read
+  $0.2051 left from 19:42 to 20:22 UTC (a balance watcher, one reading a
+  minute), so nothing was started.
+- The user then replaced the key in `/root/.oro-openrouter-key` (the
+  replacement commands were given to the user; the key never passed through
+  the session). The new key's account read $110.41 left before run27 and
+  run28, and $109.53 after them.
 
 ## Baseline before any change
 
@@ -539,6 +548,77 @@ earlier checks are identical to the baseline, and the new checks pass:
 | `twin_keys` | 4/4 |
 | `choose_told` | 6/6 |
 
-**Next.** Final paid guards on this candidate, once the account has credit:
-the R20 replica and the six baskets, about $0.47 together. Then the freeze as
-`agent_v1.py`, if they pass.
+## Final paid guards on packages 1-7 (run27, run28) and the freeze
+
+Both runs measured `a98e7064…` with no credit refusal, so they are clean
+measurements.
+
+| | `train` v1 | Packages 1-7 | Guard |
+|---|---|---|---|
+| R20 replica, 30 goals | run22: 28/30; $0.0142 per episode | run27: **28/30**; $0.0138 per episode | 27/30: **met** |
+| Four-goal baskets: goals, complete | run20: 15/24, 2 | run28: **20/24, 4** | Not below `train` v1: **met** |
+
+**Basket by basket.** run28 matches run26 on every basket: baskets 2, 4, 5
+and 6 complete, basket 1 at 1/4 and basket 3 at 3/4 (the cola goal).
+
+**Adjudication of the two replica losses.** Neither is caused by packages
+1-7.
+- **`t-6fd2a792df` (cola, needs not found).**
+  - This time the interview drew out "pack type: single" (as in run22), and
+    the value search ran: "single sugar free" and "single" gave no cola row.
+  - The model then carted the single can `p-49ac068a9d5b`, as it did in
+    run25. In run22 the same model output searched again ("single cola sugar
+    free can"), opened `p-06d9cce41aa6` and bought it. run22's value search
+    gave the same empty result.
+  - The choose gate ran after the model's choice and drew no requirement.
+  - So the difference from run22 is the model's own search, not the code.
+  - A shared weakness, also in `train` v1, is recorded below as H7.
+- **`t-a9bf915ffc` (sweatshirt, ended without a purchase).**
+  - The path matches run22, run23 and run25: the checkout gate ruled out
+    `p-eb4d46dfb609` on "sleeve length: not short" and swapped in
+    `p-6a8a72d6e843`, the order labelled correct in 61 real episodes.
+  - This time the checkout check's model refused it: "the cart line is the
+    Black / Small (S) variant". It read the listing's "options" value as the
+    cart line's size. In the three earlier runs the same check passed it.
+  - The model swapped back to `p-eb4d46dfb609`. With one step left, package
+    4's late check ended without a purchase (`late_ruled_decline`).
+  - Buying `p-eb4d46dfb609` is labelled request not met in 36 real episodes,
+    so the decline lost nothing. The loss came from the check model's
+    refusal, recorded below as H8.
+
+**Freeze.** `python3 -I forks/fork_1/build_fork.py --line fork_2 --freeze
+--label "U1 (packages 1-7)"`, on build commit `cda1bd9c2`:
+- version file [`agent_v1.py`](agent_v1.py) with record
+  [`agent_v1.json`](agent_v1.json);
+- 760,060 bytes, SHA-256
+  `a98e7064b554081faa8537d55f0c3301585aece1647fa9e14d76b1f605384f2d`;
+- all gates pass, with the same accepted collisions as version 0 (the common
+  words "free" and "single");
+- structural Jaccard 0.864 against `sasu_v8` (version 0: 0.890).
+
+The staged copies of run27 and run28 equal `agent_v1.py` byte for byte, and
+are left out of the commit. Submitting version 1 (`train` v2) is the author's
+decision, after the wallet and hotkey check.
+
+## Open causes for the next version
+
+- **H7: value-search queries omit the item's name when several values are
+  searched.**
+  - `word_tries` adds the item's name only when one value is searched.
+  - With "pack type: single" and "dietary need: sugar free" it searched
+    "single sugar free" and "single", and found no cola row in run22, run23
+    and run27.
+  - In run22 the model's own query, "single cola sugar free can", found the
+    right listing.
+  - Not yet tested against the replica's search or real race searches.
+- **H8: the checkout check's model reads a listing's variant label as the
+  cart line's attribute.**
+  - run27, `t-a9bf915ffc`: "options: Black / Small (S)" refused a listing
+    whose "size" lists Large and whose order is labelled correct.
+  - The code's own reading proves the line states every need.
+  - A general change would weigh a check refusal against `states_needs`, as
+    package 1 does for a model decline and package 6 for the late review.
+    That needs evidence beyond one episode.
+- **H5** (title contradiction) stays deferred. The interview not drawing out
+  a hidden need (run26 and run28 basket 1, run25's cola) is the main
+  remaining source of needs-not-found. Race 50's data will rank it.
