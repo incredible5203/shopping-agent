@@ -1054,14 +1054,19 @@ def _contract_roles(tools):
                       'quantity_required': bool(integers and integers[0] in required)}
             roles.setdefault('cart', option)
             roles.setdefault('cart_options', []).append(option)
+        elif holder and lines and not words & {'order', 'purchase', 'buy', 'checkout'} and next((key for key in line_props if set(_words(key)) & _ARG_ID_WORDS), None) and purchase['line_quantity']:
+            option = {'tool': name, 'id': None, 'variant': None, 'quantity': None, 'verb': None, 'add': None, 'drop': None, 'mode': 'lines', 'lines': lines,
+                      'line_id': next(key for key in line_props if set(_words(key)) & _ARG_ID_WORDS), 'line_quantity': purchase['line_quantity'], 'quantity_required': True}
+            roles.setdefault('cart', option)
+            roles.setdefault('cart_options', []).append(option)
         elif holder and not required and not changes:
             roles.setdefault('view', {'tool': name, 'args': {}})
         else:
             arrays = [key for key, spec in props.items() if isinstance(spec, dict) and spec.get('type') == 'array']
-            needed = [key for key in required if key in strings]
+            needed = [key for key in required if key in strings or key in integers and len(required) == 1]
             if arrays and words & {'compare', 'side', 'contrast'}:
                 roles.setdefault('reads', {})[name] = {'role': 'compare', 'arg': arrays[0]}
-            elif len(needed) == 1 and words & {'search', 'find', 'look', 'lookup', 'query', 'words', 'browse', 'matching'}:
+            elif len(needed) == 1 and needed[0] in strings and words & {'search', 'find', 'look', 'lookup', 'query', 'words', 'browse', 'matching'}:
                 roles.setdefault('reads', {})[name] = {'role': 'search', 'arg': needed[0]}
             elif len(needed) == 1 and words & {'detail', 'details', 'full', 'single', 'one', 'record', 'specifications', 'attributes', 'offer'} and words & {'article', 'item', 'product', 'listing', 'offer', 'detail', 'details'}:
                 roles.setdefault('reads', {})[name] = {'role': 'detail', 'arg': needed[0]}
@@ -5924,7 +5929,7 @@ class LivePlan:
     def normalize_real_output(self, patch: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(patch, dict):
             return patch
-        patch = deepcopy(patch)
+        patch = _protocol_shapes(deepcopy(patch), self.query_text(), fill_units=not self.observed_values())
         query = self.query_text()
         stock_field = ((patch.get('record_bindings') if isinstance(patch.get('record_bindings'), dict) else None) or self.plan.get('record_bindings') or {}).get('stock_path')
         for row in patch.get('requirements', []) if isinstance(patch.get('requirements'), list) else []:
@@ -6393,6 +6398,8 @@ class LivePlan:
             rows.append((not fold, product.identifier not in chained, stated, float(price) if price is not None else float('inf'), product.identifier))
         for *_, identifier in sorted(rows):
             args = {detail['id_path'][0]: identifier}
+            if _schema_errors(args, self.tools[detail['tool']]['function'].get('parameters', {})):
+                args = self.read_args(detail['tool'], identifier) or args
             if not _schema_errors(args, self.tools[detail['tool']]['function'].get('parameters', {})) and self.allowed(detail['tool'], args, steps_left):
                 return {'kind': 'code_discovery', 'required': False, 'benefit': 5, 'tool_name': detail['tool'], 'args': args}
         return None
@@ -6496,7 +6503,7 @@ class LivePlan:
             return bound
         schema = self.tools[roles[0]['tool']]['function'].get('parameters', {})
         required = schema.get('required', [])
-        if roles[0].get('id_path') is None and len(required) == 1 and (schema.get('properties', {}).get(required[0]) or {}).get('type') == 'string':
+        if roles[0].get('id_path') is None and len(required) == 1 and (schema.get('properties', {}).get(required[0]) or {}).get('type') in ('string', 'integer'):
             return {**roles[0], 'id_path': [required[0]]}
         return None
 
@@ -6870,7 +6877,16 @@ class LivePlan:
                 located = _cited_location(error)
                 section = located[0] if located else None
                 ranked = section == 'objective' and (_LEDGER_SUPERLATIVE.search(self.query_text()) or _PRICE_RANKING.search(self.query_text()))
-                if len(dropped) >= 4 or not isinstance(current, dict) or section not in current or section not in self._PARTIAL_SECTIONS or ranked:
+                rows = current.get(section) if isinstance(current, dict) and section else None
+                index = located[1] if located else None
+                cited = getattr(error, 'cited_id', None)
+                if cited is not None and isinstance(rows, list):
+                    index = next((position for position, row in enumerate(rows) if isinstance(row, dict) and row.get('id') == cited), index)
+                if section in {'roles', 'work', 'criteria', 'evidence_questions'} and isinstance(rows, list) and index is not None and index < len(rows) and len(dropped) < 12:
+                    current = {**current, section: [row for position, row in enumerate(rows) if position != index]}
+                    dropped.append(section + '[' + str(index) + ']')
+                    continue
+                if len(dropped) >= 16 or not isinstance(current, dict) or section not in current or section not in self._PARTIAL_SECTIONS or ranked:
                     raise
                 current = {key: value for key, value in current.items() if key != section}
                 dropped.append(section)
@@ -7455,7 +7471,36 @@ class LivePlan:
         if not kind:
             match = re.search(r"\b(?:it's|it is|that's|that is)\s+(?:a |an |some )?([a-z][\w' -]{2,40}?)\s+(?:that )?I (?:want|need|am after|'m after)\b|\bthe category is\s+([a-z][\w' /-]{2,40}?)(?=[,.;]|$)|\b([a-z][\w' /-]{2,40}?) is the category\b", query, re.I)
             kind = next((group.strip() for group in match.groups() if group), None) if match else None
-        self.code_kind = kind
+        self.code_kind_loose = not kind
+        self.code_kind = kind or self.request_phrase()
+
+    def kind_rows_state(self):
+        words = _kind_words(' '.join(self.code_kind.split()[1:])) if self.__dict__.get('code_kind_loose') and self.__dict__.get('code_kind_lead') else _kind_words(self.code_kind or '')
+        stamp = (len(self.sources), self.code_kind)
+        if self.__dict__.get('kind_rows_stamp') != stamp:
+            self.kind_rows_stamp = stamp
+            self.kind_rows_cache = bool(words) and any(all(_literal_in(json.dumps(row, default=str, ensure_ascii=False), word) for word in words) for row in self.listing_rows())
+        return self.kind_rows_cache
+
+    def request_phrase(self):
+        closed = {'a', 'an', 'the', 'some', 'any', 'my', 'your', 'our', 'his', 'her', 'their', 'its', 'this', 'that', 'these', 'those', 'me', 'i', 'you', 'we',
+                  'it', 'us', 'them', 'to', 'of', 'please', 'pair', 'one', 'new', 'hi', 'hello', 'hey', 'thanks', 'thank', 'there', 'is', 'am', 'are', 'be'}
+        query = self.query_text()
+        for start, end in _ledger_sentences(query) or [(0, len(query))]:
+            clause = re.split(r"[,;:?!()]|\s+(?:under|below|over|within|up to|no more than|at most|max(?:imum)?|budget|for|with|without|that|which|where|from|in|on|and|but|so|if|because|by|than|at)\b|\d|\$",
+                              query[start:end], flags=re.I)[0]
+            words = _words(clause)
+            while words and words[-1] in closed:
+                words.pop()
+            run = []
+            for word in reversed(words):
+                if word in closed or not word.isalpha():
+                    break
+                run.insert(0, word)
+            if run:
+                self.code_kind_lead = len(run) == len(words) and len(run) > 1
+                return ' '.join(run[-4:])
+        return None
 
     def criteria(self):
         return self.plan.get('criteria') or (self.__dict__.get('code_objective') if not self.request_compiled else None) or []
@@ -7879,7 +7924,7 @@ class LivePlan:
             reasons.append('refused')
         if key in self.__dict__.get('uncartable_keys', set()):
             reasons.append('uncartable')
-        if not self.request_compiled and self.__dict__.get('code_kind') and not all(_literal_in(self.listing_text(key[0]), word) for word in _kind_words(self.code_kind)):
+        if not self.request_compiled and self.__dict__.get('code_kind') and (not self.__dict__.get('code_kind_loose') or getattr(self.profile.products.get(key[0]), 'opened', False) or self.kind_rows_state()) and not all(_literal_in(self.listing_text(key[0]), word) for word in (_kind_words(' '.join(self.code_kind.split()[1:])) if self.__dict__.get('code_kind_loose') and self.__dict__.get('code_kind_lead') else _kind_words(self.code_kind))):
             reasons.append('kind_unstated')
         if key in self.__dict__.get('payable_over', set()):
             reasons.append('over_budget')
@@ -8236,6 +8281,15 @@ class LivePlan:
         role = self.contract().get('cart')
         if role is None or role['tool'] not in self.tools:
             return None
+        if role.get('mode') == 'lines':
+            held = {**self.cart_state(), identifier: quantity}
+            args = {role['lines']: [{role['line_id']: line, role['line_quantity']: count} for line, count in held.items() if count > 0]}
+            if _schema_errors(args, self.tools[role['tool']]['function'].get('parameters', {})):
+                built = _schema_args(self.tools[role['tool']]['function'].get('parameters', {}), {'id': identifier, 'count': quantity}, self.tools[role['tool']]['function'].get('description', ''))
+                args = built if built is not None else args
+            if _schema_errors(args, self.tools[role['tool']]['function'].get('parameters', {})):
+                return None
+            return {'kind': 'cart_add' if quantity > current else 'cart_remove', 'tool_name': role['tool'], 'args': args, 'listing': identifier, 'change': quantity - current, 'quantity': quantity, 'required': True}
         args = {role['id']: identifier}
         change = quantity - current
         if role['mode'] == 'set':
@@ -8429,16 +8483,14 @@ class LivePlan:
         detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
         if detail is None:
             return None
-        schema = self.tools[detail]['function'].get('parameters', {})
-        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
-        if len(required) != 1:
-            return None
         steps = sorted(int(key) for key in self.sources if str(key).isdigit())
         changed = max([step for step in steps if self.sources[str(step)].get('kind') in {'message', 'cart_add', 'cart_remove'} or self.sources[str(step)].get('role') == 'shopper'], default=-1)
         for identifier in want:
             read = max([step for step in steps if self.sources[str(step)].get('kind') in {'detail', 'compare', 'offer'} and identifier in json.dumps(_decode(self.sources[str(step)].get('value')), default=str)], default=-1)
             if read < changed:
-                args = {required[0]: identifier}
+                args = self.read_args(detail, identifier)
+                if args is None:
+                    continue
                 self.code_refresh = True
                 try:
                     allowed = self.allowed(detail, args, steps_left)
@@ -8452,15 +8504,11 @@ class LivePlan:
         detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
         if detail is None:
             return None
-        schema = self.tools[detail]['function'].get('parameters', {})
-        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
-        if len(required) != 1:
-            return None
         for item, quantity in self.quantities().items():
             for key in self.ranked(item, quantity):
                 tries = sum(1 for source in self.sources.values() if source.get('kind') == 'detail' and source.get('role') == 'environment' and str(key[0]) in [str(value) for value in (source.get('args') or {}).values()])
-                if tries == 1 and self.detail_unread(key[0]):
-                    args = {required[0]: key[0]}
+                args = self.read_args(detail, key[0])
+                if tries == 1 and self.detail_unread(key[0]) and args is not None:
                     self.code_refresh = self.reread_probe = True
                     try:
                         allowed = self.allowed(detail, args, steps_left)
@@ -8469,6 +8517,17 @@ class LivePlan:
                     if allowed:
                         return {'kind': 'code_open', 'required': True, 'tool_name': detail, 'args': args}
         return None
+
+    def read_args(self, tool, identifier):
+        if tool not in self.tools:
+            return None
+        function = self.tools[tool]['function']
+        schema = function.get('parameters', {}) or {}
+        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
+        if len(required) == 1 and len(schema.get('required', [])) == 1:
+            return {required[0]: str(identifier)}
+        args = _schema_args(schema, {'id': identifier}, function.get('description', ''))
+        return args if args is not None and not _schema_errors(args, schema) else None
 
     def detail_unread(self, identifier):
         product = self.profile.products.get(str(identifier))
@@ -8487,6 +8546,8 @@ class LivePlan:
         return None
 
     def commit_pass(self, steps_left):
+        if not self.request_compiled and any(kind == 'approval' for kind, _ in self.ledger_duties()):
+            return None
         basket = self.basket_choice()
         contract = self.contract()
         buy = contract.get('buy')
@@ -8685,6 +8746,8 @@ class LivePlan:
             required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
             if role == 'search' and name not in fields and len(required) == 1:
                 fields[name] = required[0]
+            elif role == 'search' and name not in fields:
+                fields[name] = None
         for item in self.quantities():
             kind = self.item_kind(item) or ''
             parts = [part.strip() for part in re.split(r'\s+or\s+|\s*/\s*', kind) if part.strip()]
@@ -8693,17 +8756,19 @@ class LivePlan:
                 for name, field in fields.items():
                     if self.code_role(name, {}).get('role') != 'search' and self.catalog.roles.get(name) != 'search':
                         continue
-                    args = {field: query}
+                    args = {field: query} if field is not None else None
+                    if args is None or _schema_errors(args, self.tools[name]['function'].get('parameters', {})):
+                        args = _schema_args(self.tools[name]['function'].get('parameters', {}), {'text': query}, self.tools[name]['function'].get('description', ''))
+                    if args is None:
+                        continue
                     if _stable((name, args)) not in done and not any(source.get('tool') == name and source.get('args') == args for source in self.sources.values()) and not _schema_errors(args, self.tools[name]['function'].get('parameters', {})) and self.allowed(name, args, steps_left):
                         return {'kind': 'code_discovery', 'required': True, 'tool_name': name, 'args': args}
         detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
-        schema = self.tools[detail]['function'].get('parameters', {}) if detail is not None else {}
-        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
-        for item, quantity in self.quantities().items() if len(required) == 1 else ():
+        for item, quantity in self.quantities().items() if detail is not None else ():
             for key in self.ranked(item, quantity):
                 product = self.profile.products.get(key[0])
-                args = {required[0]: key[0]}
-                if (product is None or not product.opened) and self.allowed(detail, args, steps_left):
+                args = self.read_args(detail, key[0])
+                if args is not None and (product is None or not product.opened) and self.allowed(detail, args, steps_left):
                     return {'kind': 'code_open', 'required': True, 'tool_name': detail, 'args': args}
         for source in list(self.sources.values()):
             if source.get('kind') == 'search' and source.get('role') == 'environment':
@@ -8713,6 +8778,9 @@ class LivePlan:
         return None
 
     def executor_task(self, steps_left):
+        repair = self.__dict__.pop('pending_repair', None)
+        if repair is not None and self.allowed(repair['tool_name'], repair['args'], steps_left):
+            return repair
         if self.__dict__.get('negations_stamp') != len(self.sources):
             self.negations_stamp, self.negated_terms = len(self.sources), tuple(self.unowned_negations())
         reserve = self.commit_steps() + 1
@@ -8745,15 +8813,11 @@ class LivePlan:
         detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
         if detail is None or steps_left <= 1 + len(self.cart_state()) + 1:
             return None
-        schema = self.tools[detail]['function'].get('parameters', {})
-        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
-        if len(required) != 1:
-            return None
         for item, quantity in self.quantities().items():
             for key in self.ranked(item, quantity):
                 product = self.profile.products.get(key[0])
-                args = {required[0]: key[0]}
-                if product is not None and product.opened:
+                args = self.read_args(detail, key[0])
+                if product is not None and product.opened or args is None:
                     continue
                 tries = sum(1 for source in self.sources.values() if source.get('kind') == 'detail' and source.get('role') == 'environment' and str(key[0]) in [str(value) for value in (source.get('args') or {}).values()])
                 if tries > 1:
@@ -10527,6 +10591,9 @@ def _repair_brief(failed: dict[str, Any]) -> dict[str, Any]:
     previous = json.dumps(parsed, ensure_ascii=False) if isinstance(parsed, dict) else failed.get('content') or ''
     brief = {'error': str(error)[:400], 'previous_output': previous[:12000],
              'instruction': 'Return the previous output with only the cited field corrected from its own source quote; every other section is locked.'}
+    if not isinstance(parsed, dict):
+        brief = {'error': str(error)[:400], 'previous_output': previous[:2000],
+                 'instruction': 'The previous reply held no complete JSON object. Answer with exactly one JSON object in the protocol shape, with no prose and no code fence; omit any field the sources do not state.'}
     located = _cited_location(error) if error is not None else None
     if located and isinstance(parsed, dict):
         section, index = located
@@ -10541,6 +10608,205 @@ def _repair_brief(failed: dict[str, Any]) -> dict[str, Any]:
         if isinstance(value, dict) and isinstance(value.get('quote'), str):
             brief['source_span'] = value['quote']
     return brief
+
+
+_OP_FORMS = {'eq': 'eq', '=': 'eq', '==': 'eq', 'equals': 'eq', 'equal': 'eq', 'equal to': 'eq', 'is': 'eq', 'ne': 'ne', '!=': 'ne', '<>': 'ne', 'not equal': 'ne',
+             'not equals': 'ne', 'not equal to': 'ne', 'is not': 'ne', 'ge': 'ge', '>=': 'ge', 'gte': 'ge', 'at least': 'ge', 'min': 'ge', 'minimum': 'ge',
+             'greater than or equal': 'ge', 'greater than or equal to': 'ge', 'le': 'le', '<=': 'le', 'lte': 'le', 'at most': 'le', 'max': 'le', 'maximum': 'le',
+             'less than or equal': 'le', 'less than or equal to': 'le', 'gt': 'gt', '>': 'gt', 'greater than': 'gt', 'more than': 'gt', 'lt': 'lt', '<': 'lt',
+             'less than': 'lt', 'fewer than': 'lt', 'one of': 'one_of', 'oneof': 'one_of', 'in': 'one_of', 'any of': 'one_of', 'contains': 'contains',
+             'contain': 'contains', 'includes': 'contains', 'include': 'contains', 'not contains': 'not_contains', 'not contain': 'not_contains',
+             'excludes': 'not_contains', 'does not contain': 'not_contains'}
+_LIST_SLOTS = ('requirements', 'item_intents', 'roles', 'procedures', 'criteria', 'work', 'evidence_questions', 'completed_procedures', 'procedure_actions',
+               'clauses', 'fallbacks', 'choice_groups', 'relations', 'drops', 'changes', 'transactions', 'value_resolutions', 'cost_quotes')
+
+
+_ARG_ID_WORDS = frozenset({'id', 'item', 'article', 'listing', 'product', 'code', 'ref', 'reference', 'number', 'sku', 'offer'})
+_ARG_TEXT_WORDS = frozenset({'query', 'q', 'text', 'term', 'terms', 'keyword', 'keywords', 'search', 'phrase', 'words', 'string', 'pattern', 'name'})
+_ARG_COUNT_WORDS = frozenset({'qty', 'quantity', 'count', 'units', 'amount', 'many'})
+_MODE_TEXT_WORDS = frozenset({'keyword', 'keywords', 'text', 'name', 'names', 'title', 'search', 'free', 'fulltext', 'all', 'any', 'words', 'description', 'query', 'contains', 'match', 'phrase'})
+_MODE_EXACT_WORDS = frozenset({'id', 'sku', 'code', 'exact', 'barcode', 'upc', 'ean', 'number', 'category', 'brand', 'tag', 'ids'})
+
+
+def _typed_arg(value, kind):
+    if kind in ('integer', 'number'):
+        number = _decimal(str(value).strip()) if not isinstance(value, bool) else None
+        if number is None or kind == 'integer' and number != number.to_integral_value():
+            return None
+        return int(number) if kind == 'integer' else float(number)
+    return value if kind in (None, 'string') and isinstance(value, str) else str(value) if kind in (None, 'string') else None
+
+
+def _mode_value(spec, slots, description):
+    values = [value for value in spec.get('enum') or [] if isinstance(value, (str, int))]
+    if not values:
+        return None
+    sentences = re.split(r'(?<=[.;!?])\s+|,\s*', str(description))
+    def score(value):
+        words = set(_words(str(value))) | {word for sentence in sentences if re.search(r'(?<!\w)' + re.escape(str(value)) + r'(?!\w)', sentence, re.I) for word in _words(sentence)}
+        exact, text = len(words & _MODE_EXACT_WORDS), len(words & _MODE_TEXT_WORDS)
+        return (text - exact) if 'text' in slots else (exact - text) if 'id' in slots else 0
+    return max(values, key=lambda value: (score(value), -values.index(value)))
+
+
+def _schema_args(schema, slots, description=''):
+    if not isinstance(schema, dict):
+        return None
+    props = schema.get('properties') if isinstance(schema.get('properties'), dict) else {}
+    args = {}
+    for key in [key for key in schema.get('required') or [] if key in props]:
+        value = _slot_arg(key, props[key] if isinstance(props[key], dict) else {}, slots, description + ' ' + str(schema.get('description', '')))
+        if value is None:
+            return None
+        args[key] = value
+    return args
+
+
+def _slot_arg(key, spec, slots, description):
+    kind, words = spec.get('type'), set(_words(key))
+    if isinstance(spec.get('enum'), list):
+        return _mode_value(spec, slots, description + ' ' + str(spec.get('description', '')))
+    if kind == 'object':
+        return _schema_args(spec, slots, description)
+    if kind == 'array':
+        items = spec.get('items') if isinstance(spec.get('items'), dict) else {}
+        if items.get('type') == 'object':
+            line = _schema_args(items, slots, description)
+            return [line] if line is not None else None
+        if 'text' in slots and items.get('type') in (None, 'string') and words & _ARG_TEXT_WORDS:
+            return [word for word in str(slots['text']).split() if word] or None
+        if 'id' in slots:
+            value = _typed_arg(slots['id'], items.get('type'))
+            return [value] if value is not None else None
+        return None
+    if 'count' in slots and words & _ARG_COUNT_WORDS:
+        return _typed_arg(slots['count'], kind)
+    if 'id' in slots and (words & _ARG_ID_WORDS or kind in (None, 'string', 'integer') and len(slots) == 1):
+        return _typed_arg(slots['id'], kind)
+    if 'text' in slots and kind in (None, 'string') and words & _ARG_TEXT_WORDS:
+        return slots['text']
+    if 'default' in spec:
+        return spec['default']
+    if kind == 'integer' and words & {'page', 'offset', 'start', 'limit', 'size'}:
+        return spec.get('minimum', 1 if words & {'page', 'limit', 'size'} else 0)
+    return None
+
+
+def _repaired_args(schema, args, error, slots, description=''):
+    text = str(error)
+    props = schema.get('properties') if isinstance(schema.get('properties'), dict) else {}
+    repaired = dict(args)
+    named = [word.split('.')[-1] for word in re.findall(r"[A-Za-z_][\w.]*", text)]
+    if re.search(r'\b(?:missing|required|must be (?:provided|given|set))\b', text, re.I):
+        for name in named:
+            if name in props and name not in repaired:
+                value = _slot_arg(name, props[name] if isinstance(props[name], dict) else {}, slots, description)
+                if value is not None:
+                    repaired[name] = value
+    if re.search(r'\b(?:unknown|unexpected|unrecognized|extra|not allowed|not permitted)\b', text, re.I):
+        for name in named:
+            if name in repaired and re.search(r'(?:unknown|unexpected|unrecognized|extra|not allowed|not permitted)\W+(?:\w+\W+){0,3}' + re.escape(name) + r'(?!\w)|' + re.escape(name) + r'\W+(?:\w+\W+){0,3}(?:unknown|unexpected|unrecognized|not allowed|not permitted)', text, re.I):
+                repaired.pop(name)
+    for name, value in list(repaired.items()):
+        spec = props.get(name) if isinstance(props.get(name), dict) else {}
+        if spec.get('type') in ('integer', 'number', 'string') and re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', text):
+            typed = _typed_arg(value, spec['type'])
+            if typed is not None:
+                repaired[name] = typed
+    if repaired == args or _schema_errors(repaired, schema):
+        rebuilt = _schema_args(schema, slots, description)
+        repaired = rebuilt if rebuilt is not None and rebuilt != args and not _schema_errors(rebuilt, schema) else repaired
+    return repaired if repaired != args and not _schema_errors(repaired, schema) else None
+
+
+def _flat_strings(value):
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [entry for item in value.values() for entry in _flat_strings(item)]
+    if isinstance(value, list):
+        return [entry for item in value for entry in _flat_strings(item)]
+    return []
+
+
+def _argument_refusal(observation):
+    data = _decode(observation)
+    texts = []
+    def visit(value, depth=0):
+        if depth > 4:
+            return
+        if isinstance(value, dict):
+            for name, entry in value.items():
+                if set(_words(name)) & {'error', 'errors', 'message', 'detail', 'details', 'reason'} and isinstance(entry, str):
+                    texts.append(entry)
+                elif isinstance(entry, (dict, list)):
+                    visit(entry, depth + 1)
+        elif isinstance(value, list):
+            for entry in value[:20]:
+                visit(entry, depth + 1)
+        elif isinstance(value, str):
+            texts.append(value)
+    visit(data)
+    for text in texts:
+        if re.search(r'\b(?:missing|unknown|unexpected|unrecognized|invalid|required|expected|not allowed|must be)\b', text, re.I) and re.search(r'\b(?:param(?:eter)?s?|arguments?|fields?|propert(?:y|ies)|type|integer|string|array|object|enum|allowed)\b', text, re.I):
+            return text
+    return None
+
+
+def _protocol_shapes(patch, query='', fill_units=False):
+    for slot in _LIST_SLOTS:
+        if isinstance(patch.get(slot), dict) and slot != 'roles' or slot == 'roles' and isinstance(patch.get(slot), dict) and 'role' in patch[slot]:
+            patch[slot] = [patch[slot]]
+        if slot in patch and patch[slot] is None:
+            patch.pop(slot)
+    for key in [key for key, value in patch.items() if value is None and key not in {'budget'}]:
+        patch.pop(key)
+    if isinstance(patch.get('budget'), str) and re.fullmatch(r'\s*\d+(?:\.\d+)?\s*', patch['budget'].replace(',', '')):
+        text = patch['budget'].replace(',', '').strip()
+        patch['budget'] = float(text) if '.' in text else int(text)
+    if isinstance(patch.get('expected_quantities'), dict):
+        patch['expected_quantities'] = {item: int(value) if isinstance(value, str) and value.strip().isdigit() else value for item, value in patch['expected_quantities'].items()}
+    for row in patch.get('requirements') or []:
+        if not isinstance(row, dict):
+            continue
+        for key in [key for key, value in row.items() if value is None and key in {'unit', 'source_id', 'reference', 'reference_field', 'item'}]:
+            row.pop(key)
+        if isinstance(row.get('quote'), str) and row['quote'].strip() and row['quote'].strip().casefold() not in str(query).casefold() and row.get('source_id', 'query') == 'query':
+            literal = format(row['value'], 'g') if isinstance(row.get('value'), (int, float)) and not isinstance(row.get('value'), bool) else row.get('value') if isinstance(row.get('value'), str) else None
+            found = re.search(r'(?<![\w.])' + re.escape(literal) + r'(?![\w])', str(query), re.I) if literal and len(literal.strip()) > 0 else None
+            if found:
+                left = max(str(query).rfind(mark, 0, found.start()) for mark in ',;.!?')
+                right = min([position for position in (str(query).find(mark, found.end()) for mark in ',;.!?') if position >= 0] or [len(str(query))])
+                row['quote'] = str(query)[left + 1:right].strip()
+        if 'source_id' not in row and isinstance(row.get('quote'), str) and row['quote'].strip() and row['quote'].strip().casefold() in str(query).casefold():
+            row['source_id'] = 'query'
+        op = row.get('op')
+        if isinstance(op, str):
+            row['op'] = _OP_FORMS.get(' '.join(op.replace('_', ' ').replace('-', ' ').casefold().split()), op)
+        if isinstance(row.get('hard'), str) and row['hard'].strip().casefold() in {'true', 'false'}:
+            row['hard'] = row['hard'].strip().casefold() == 'true'
+        if row.get('op') in {'ge', 'gt', 'le', 'lt'} and isinstance(row.get('value'), str) and re.fullmatch(r'\s*-?\d+(?:\.\d+)?\s*', row['value']):
+            row['value'] = float(row['value']) if '.' in row['value'] else int(row['value'])
+    for row in patch.get('requirements') or [] if fill_units else []:
+        if isinstance(row, dict) and 'unit' not in row and isinstance(row.get('value'), (int, float)) and not isinstance(row.get('value'), bool) and isinstance(row.get('quote'), str):
+            stated = re.search(r'(?<![\d.])' + re.escape(format(row['value'], 'g')) + r'(?:\.0+)?\s*([A-Za-z]{1,12})\b', row['quote'])
+            if stated and not _MONEY_UNIT.search(stated.group(1)) and stated.group(1).casefold() not in {'and', 'or', 'of', 'for', 'per', 'to', 'in', 'at', 'with', 'or'}:
+                row['unit'] = stated.group(1)
+    for row in patch.get('roles') or []:
+        if isinstance(row, dict) and isinstance(row.get('role'), str):
+            row['role'] = '_'.join(row['role'].replace('-', ' ').casefold().split())
+    for row in patch.get('criteria') or []:
+        if isinstance(row, dict) and isinstance(row.get('direction'), str):
+            direction = row['direction'].strip().casefold()
+            row['direction'] = 'min' if direction in {'asc', 'ascending', 'lowest', 'low', 'minimum', 'minimise', 'minimize', 'cheapest'} else 'max' if direction in {'desc', 'descending', 'highest', 'high', 'maximum', 'maximise', 'maximize'} else direction
+    for row in patch.get('item_intents') or []:
+        if isinstance(row, dict) and isinstance(row.get('generic'), str) and row['generic'].strip().casefold() in {'true', 'false'}:
+            row['generic'] = row['generic'].strip().casefold() == 'true'
+        if isinstance(row, dict) and row.get('qualifiers') is None:
+            row['qualifiers'] = {}
+        if isinstance(row, dict) and 'source_id' not in row and isinstance(row.get('quote'), str) and row['quote'].strip() and row['quote'].strip().casefold() in str(query).casefold():
+            row['source_id'] = 'query'
+    return patch
 
 
 _REPAIR_ENVELOPE = ('repair', 'previous_output', 'instruction', 'error', 'field', 'value', 'source_span')
@@ -11024,7 +11290,20 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 if failed is not None and isinstance(raw, dict):
                     raw = _lock_uncited(failed['parsed'], raw, failed['error']) if isinstance(failed.get('parsed'), dict) else _repair_answer(raw)
                 compiled = state.normalize_real_output(optional_metadata(raw))
-                state.ledger_backstop(compiled)
+                for _ in range(12):
+                    try:
+                        state.ledger_backstop(compiled)
+                        break
+                    except PlanValidationError as error:
+                        cited = re.match(r'([a-z_]+)\[(\d+)\](?:\.([a-z_]+))?', getattr(error, 'path', '') or '')
+                        rows = compiled.get(cited.group(1)) if cited else None
+                        if not cited or not isinstance(rows, list) or int(cited.group(2)) >= len(rows) or cited.group(1) not in {'requirements', 'criteria', 'work', 'evidence_questions'}:
+                            raise
+                        if cited.group(1) == 'requirements':
+                            raise
+                        dropped = rows.pop(int(cited.group(2)))
+                        note('Dropped an unreadable plan record (' + str(error)[:160] + '): ' + json.dumps(dropped, default=str)[:200])
+                        record_event('plan_record_dropped', step=step, section=cited.group(1))
                 compiled = state.apply_partial(compiled, step)
                 if getattr(state, 'ledger_unowned', None):
                     note('Request clauses not yet owned by any represented requirement (purchase blocked until represented): ' + ' | '.join(state.ledger_unowned)[:500])
@@ -11145,6 +11424,17 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             break
         if task.get('kind') in {'cart_add', 'cart_remove', 'cart_view'}:
             state.record_cart(task, result['observation'])
+        refusal = _argument_refusal(result['observation']) if name in state.tools else None
+        if refusal and _stable((name, args)) not in state.__dict__.setdefault('repaired_calls', set()):
+            state.repaired_calls.add(_stable((name, args)))
+            slots = {**({'id': task['listing']} if task.get('listing') is not None else {}), **({'count': task['quantity']} if type(task.get('quantity')) is int else {})}
+            strings = [value for value in _flat_strings(args) if value]
+            if strings and 'id' not in slots:
+                slots['text'] = strings[0]
+            repaired = _repaired_args(state.tools[name]['function'].get('parameters', {}) or {}, args, refusal, slots, state.tools[name]['function'].get('description', ''))
+            if repaired is not None:
+                state.pending_repair = {**{key: value for key, value in task.items() if key != 'args'}, 'args': repaired, 'required': True}
+                record_event('argument_repair', step=step)
         kind = state.sources[str(step)].get('kind')
         evidence_binding = state.decision_evidence().question_actions.get(_stable((name, args))) if kind == 'message' else None
         bare_identity_answer = bool(evidence_binding and evidence_binding.get('kind') == 'membership' and isinstance(_shopper_text(result['observation']), str) and re.fullmatch(r'\s*(?:yes|no)[.!]?\s*', _shopper_text(result['observation']), re.I))
