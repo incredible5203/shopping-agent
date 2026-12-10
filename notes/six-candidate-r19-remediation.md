@@ -2104,3 +2104,12 @@ This confirms the section 73 root cause.
 
 **Use.** Like the shared corpus, the set is a gate under D31 and D34. Builders get per-feature counts and verdicts,
 never worlds. X0 v40 and X2 v14 run on it before their real-output checks.
+
+## 75. Decision D38: one more sealed run for X2 (user, about 14:05 UTC, December 10)
+
+The user approved the request: "봉인평가를 한번 더 실행해도 된다".
+- X2's interface-fixed version (v14 or later) gets one more sealed practice-world run.
+- First it passes the shared corpus and the held-out interface set without new violating losses, and then the D37
+  real-output check.
+- X0 keeps the one further sealed run granted by D37, under the same conditions.
+- The D30/D33 criterion still decides whether either line is proposed for submission.
