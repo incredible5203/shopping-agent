@@ -332,14 +332,20 @@ This record is honest about earlier exposure. The practice world is not fully un
 
   At small-model prices these calls cost about $0.0001-0.0003 each. Jev's price is not recorded in our notes. The
   shopper side is a few cents typically, and at most about $0.3 even if every message falls through the whole chain.
-- **Agent spend.** For the X0 family it is about the same as one qualifying run:
-  - X0 v33 cost $1.90-1.93 per live 30-task qualifying run;
-  - its paid replica run cost $1.787 for 30 episodes (928 calls, about 31 per episode, $0.066 per episode);
-  - the rebuild's budget plan (a share of $5/90 per episode) caps it near $1.67.
+- **Agent spend (updated December 10, 2026, for the current lines).** The earlier estimate used X0 v33 ($1.90-1.93
+  per live 30-task qualifying run; $1.787 on the paid replica, 31 calls per episode). The current lines spend far less:
+  - X0 v37/v38: about 4-6 calls per episode in the harness, $0.0112 per episode at the harness's $0.002 per call,
+    about **$0.34 per 30 tasks** for the agent;
+  - X2 v9-v11: about 6 calls per episode, mostly small-model calls; its last paid measurement (v4) was about $0.0013 per
+    episode, about **$0.04 per 30 tasks**;
+  - both guards now hold the agent to a per-episode share of $0.0377 (80% of the cap minus the validator's share,
+    D33 and AGENTS.md "Run cost and key refusals").
 
-**Per run.** About **$1.8-2.3**, consistent with D23's "about $2 per engine". The wrapper measures the real figure
-as `key_usage_delta_usd`: the agent plus the shopper, and anything else using the key in that window. It reports the
-agent's part separately from the sandbox usage counters.
+**Per run.** About **$0.4-0.6** for X0 and **$0.1-0.3** for X2, the shopper's calls included (a few cents typically,
+at most about $0.3). The wrapper measures the real figure as `key_usage_delta_usd`: the agent plus the shopper, and
+anything else using the key in that window. It reports the agent's part separately from the sandbox usage counters,
+so the first sealed run also calibrates the validator's share (`VALIDATOR_SHARE_USD` in X0, `SHOPPER_SHARE` in X2;
+the code assumes $0.0067 per task). Under D33 the key total must be at most $1.60 for the line to be proposed.
 
 **Time, wrapper defaults (30 workers, 300 s).**
 
