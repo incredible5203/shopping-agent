@@ -1381,6 +1381,8 @@ class _Limits:
         self.heavy_room = 0.02
         self.all_calls = 60
         self.loop_calls = 42
+        self.item_calls = 16
+        self.item_loops = 12
 
     def set_routine_steps(self):
         self.hunt_steps = 24
@@ -11991,6 +11993,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         self.chat: list[dict[str, Any]] = []
         self.read_cache: dict[str, tuple[int, int, str]] = {}
         self.turn_carted = False
+        self.loop_more = 0
 
     def listed(self) -> list[dict[str, Any]]:
         ask = self.roles.get('ask')
@@ -12724,6 +12727,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if self.finished:
             return self.trace
         self.read_request()
+        self.scale_calls()
         self.trace.append({'kind': 'brief', 'brief': self.brief})
         opening = self.view.get('opening')
         if opening is not None:
@@ -12733,10 +12737,17 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         self.env.gap = self.limits.env_gap
         intro = self.intro_text(opening, moved)
         self.chat = [{'role': 'system', 'content': GUIDE + (SEVERAL if self.limits.several_asked else '')}, {'role': 'user', 'content': intro}]
-        self.work(self.limits.loop_calls, self.limits.spend_hard)
+        self.work(self.limits.loop_calls + self.loop_more, self.limits.spend_hard)
         self.end_episode()
         self.trace.append({'kind': 'end', 'finished': self.finished, 'steps': self.step, 'cost': round(self.cost, 5), 'calls': self.calls})
         return self.trace
+
+    def scale_calls(self) -> None:
+        extra = max(0, len(self.items) - 1)
+        self.limits.all_calls += self.limits.item_calls * extra
+        self.loop_more = self.limits.item_loops * extra
+        if extra:
+            self.trace.append({'kind': 'calls_scaled', 'items': len(self.items), 'all_calls': self.limits.all_calls, 'loop_calls': self.limits.loop_calls + self.loop_more})
 
     def intro_text(self, opening, moved):
         intro = "SHOPPER'S REQUEST:\n" + self.request
@@ -12780,7 +12791,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
 
     def turns(self, loop_cap: int, spend_cap: float) -> None:
         idle = 0
-        while not self.finished and (not self.broke) and (self.left() > 0) and (self.loop_calls < loop_cap) and (self.cost < spend_cap) and (self.clock() < self.limits.last_turn or (not self.cart_ids() and self.model_room() > self.limits.empty_room)):
+        while not self.finished and (not self.broke) and (self.left() > 0) and (self.loop_calls < loop_cap) and (self.cost < spend_cap) and (self.loop_calls < self.limits.loop_calls or self.cost < self.limits.spend_soft) and (self.clock() < self.limits.last_turn or (not self.cart_ids() and self.model_room() > self.limits.empty_room)):
             if self.ready_to_ask():
                 summary = self.interview()
                 if summary:
