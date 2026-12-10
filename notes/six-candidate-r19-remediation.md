@@ -1709,3 +1709,21 @@ partially supported; each mechanism is confirmed with a reproduction.
 C6, C7, R1r, P1 and P2. Stops (C1 follows from C3/V3; C4, C5, P3, P4) go to the next round. C5 raises a question about
 D27 for the user: whether the defined factor between two explicitly grounded denominations of one currency (USD and
 US cents) counts as a stated basis.
+
+## 62. Decision D36: D27 amended for grounded denominations of one currency (user, about 08:45 UTC, December 10)
+
+The user approved the recommendation: "D27 변경은 권고대로 허용하시오".
+- **What converts now.** A price converts between two explicitly grounded denominations of one currency by their
+  defined factor, with no stated basis sentence. US dollars ("USD", "US dollars") and US cents ("US cents") are the
+  case at hand.
+- **Grounded means** named with the currency, as a code or qualifier, by the record, its key, the serving tool's
+  description or the request.
+- **What still does not convert:**
+  - ungrounded forms: "$", "dollars" and bare "cents" (AGENTS.md, R17);
+  - different currencies;
+  - two bases that disagree.
+- **Otherwise D27 stands.** With no grounded conversion, the listing is not bought, and a budget that cannot be
+  verified never supports a decline or the finish.
+- **Tests.** The R17 variants that pair a grounded USD price with a US-cents budget (decimal or prefixed "USD")
+  expected a safe stop. They now expect a correct order where the converted price fits. Each line implements this
+  in its own code, and the test rows carry D36 as their contract reason.
