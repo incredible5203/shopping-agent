@@ -1,4 +1,4 @@
-# Hotkey check: fork_2 v0 (December 10, 2026, 12:40 UTC)
+# Hotkey check: fork_2 v0 (December 10, 2026, 11:40 UTC)
 
 This is the check and recommendation required by
 [AGENTS.md, "Submission wallet and hotkey: check, then recommend"](../../../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026),
