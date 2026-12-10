@@ -1552,3 +1552,14 @@ section 8.6 and left to the D32 migration.
     logic and unit placement.
   - Per D31, the builder received the per-axis and per-feature counts and the verdicts, but no worlds, and is fixing
     the mechanisms as v38.
+
+## 56. Decision D34: D31 kept strict; corpus regressions go to the verification review (user, about 07:15 UTC, December 10)
+
+The user chose option 1: "권고안대로 1번으로 진행하시오".
+- D31 stays as decided. Builders receive per-axis and per-feature counts and verdicts from the shared corpus, never
+  worlds or their mechanisms.
+- When a builder's own held-out set does not reproduce a corpus regression, the feature areas go to the independent
+  verification review (D30). The reviewer gets no corpus worlds either, builds its own probes in those areas and finds
+  the mechanisms independently. Its confirmed findings then go to the builder as review findings.
+- For X2 v10 the areas are "tool descriptions that name other tools", where 2 nothing-fits worlds end in wrong orders,
+  and "consent replies, plain and conditional", where 2 feasible worlds end in stops.
