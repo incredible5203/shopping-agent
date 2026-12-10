@@ -1,15 +1,16 @@
-# fork_2 Phase 0: v0's four qualifying failures, traced
+# fork_2 Phase 0: `train` v1's four qualifying failures, traced
 
 Prepared December 10, 2026 from Kevin's session, under
-[update-plan-v1-2026-12-10.md](../update-plan-v1-2026-12-10.md), Phase 0
+[update-plan-train-v2-2026-12-10.md](../update-plan-train-v2-2026-12-10.md), Phase 0
 item 3 (D-F2-2, no cost).
 
 **Sources.**
-- **Feedback.** The four failed episodes of `train` v0's qualifying runs, from
+- **Feedback.** The four failed episodes of `train` v1's qualifying runs (version file
+  `agent_v0.py`), from
   the public `GET /v1/public/episode-results/{id}/feedback`, which includes
   every tool call and observation.
   - Raw downloads are kept outside the repository in
-    `/work/_tensor/oro/harvest/qualifying-train-v0/`, one gzip file per
+    `/work/_tensor/oro/harvest/qualifying-train-v1/`, one gzip file per
     episode.
   - Episode ids: `ca591e51…`, `1b808b67…`, `8c377303…` and `28ffb6ce…`
     ([ledger](../../../notes/submissions/fork2-v0-emerald-hot2-2026-12-10/README.md)).
@@ -29,7 +30,7 @@ any package is written.
 - The correct order is `p-2a560c6c65f8`, with 110 correct orders across all
   agents.
 
-**What v0 did.**
+**What `train` v1 did.**
 
 | Step | Action | Fact |
 |---|---|---|
@@ -62,7 +63,7 @@ model's variance with nothing in code to catch it.
 - Wrong: the "Dean Two Seater Dining Table Set Wood **Metal Legs**" listings,
   priced 2,012: `p-8263fbf90ea9` 5 times and `p-173fcf1ca02c` 9 times.
 
-**What v0 did.**
+**What `train` v1 did.**
 - It read eight listings. All eight state "table base: solid" in their facts,
   and all are in stock and within the budget.
 - Its three questions drew no opinion.
@@ -88,7 +89,7 @@ the uncontradicted ones first. This is **H5**.
 - Correct ending: a decline (13 of 13 declines correct). All 13 distinct
   orders across agents are `request_not_met`.
 
-**What v0 did.**
+**What `train` v1 did.**
 - **Run 0:** it carted `p-749e25fece7c` at step 6 (power lenses "0.1-0.4",
   lens colour multicolour, price 52) and bought it.
 - **Run 1:** it carted `p-2a6c2485bb0c` (power lenses "600, 50", lens power
@@ -96,7 +97,7 @@ the uncontradicted ones first. This is **H5**.
   bought that.
 
 **Cause supported.** "Go up to +/- 6.00" describes how far the product's range
-reaches. The listing's range must reach 6.00, in both signs. v0 read it as an
+reaches. The listing's range must reach 6.00, in both signs. `train` v1 read it as an
 upper bound on the value: "0.1-0.4" lies inside ±6, so it was proven.
 - **The wrong assumption:** "'up to X' in a requirement always bounds the
   listing's value from above".

@@ -571,11 +571,13 @@ user confirmed the uniform reading
   decides fork submissions as the author. The root-cause method of the
   standing development guidelines binds every fork update without exception
   ([AGENTS.md roles](../AGENTS.md#roles-decided-by-the-user)).
-- **fork_2 v0 (`train`).** It was submitted on emerald `hot2` and accepted,
+- **fork_2's first submission, `train` v1** (repository version file
+  `agent_v0.py`). It was submitted on emerald `hot2` and accepted,
   then qualified at 0.9333 (28/30 in both runs) for race 50
   ([record](submissions/fork2-v0-emerald-hot2-2026-12-10/README.md)).
-- **The v1 plan.**
-  [forks/fork_2/update-plan-v1-2026-12-10.md](../forks/fork_2/update-plan-v1-2026-12-10.md)
+- **The plan for the next version** (file `agent_v1.py`, `train` v2 if
+  submitted).
+  [forks/fork_2/update-plan-train-v2-2026-12-10.md](../forks/fork_2/update-plan-train-v2-2026-12-10.md)
   covers everything except similarity, at the user's instruction.
   - **Phase 0 (now, no cost):** race 50 and race 49 evidence.
   - **Phase 1:** confirm the root causes, ranked by race effect.
@@ -584,7 +586,7 @@ user confirmed the uniform reading
   - The ranked hypotheses start with process requirements on multi-item
     tasks, the largest race-48 failure class.
 - **Decisions confirmed (same day).** The user confirmed D-F2-1 to D-F2-3
-  as proposed: a $5 paid budget for the fork_2 v1 cycle, race 49 and 50
+  as proposed: a $5 paid budget for the cycle of fork_2's next version, race 49 and 50
   harvested through the public feedback API at no cost, and the order
   Phase 0 now, Phase 1 on race 50 data, Phase 2 after the handover.
 
@@ -595,7 +597,7 @@ The user changed when fork work passes to Kevin's session
 "after fork_1's completed version is submitted". Fork work now passes **when
 the user tells Kevin's session, after a Wesley commit**, even with fork_1
 unfinished. Kevin's session then continues fork_1 from that commit, and fork_2
-under its v1 plan.
+under its update plan.
 
 Steps at the handover:
 1. **Record the commit.** Note the handover commit and its time. Check that

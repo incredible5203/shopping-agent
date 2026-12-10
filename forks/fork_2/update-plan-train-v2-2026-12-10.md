@@ -1,4 +1,12 @@
-# fork_2 update plan: from v0 (`train`) to v1
+# fork_2 update plan: the version after `train` v1
+
+**Version names.** ORO numbers each agent's submissions from 1, so fork_2's first
+submission is **`train` v1**. The repository numbers completed versions from 0
+(AGENTS.md, version directories), so `train` v1's bytes are the version file
+`agent_v0.py`. This plan builds the next completed version: the file
+`agent_v1.py`, which becomes **`train` v2** if it is submitted. Below, "`train`
+v1" always means the submitted version, and "the next version" means the one
+this plan builds.
 
 Prepared December 10, 2026 (13:10 UTC) from Kevin's session, at the user's
 request.
@@ -40,7 +48,7 @@ The other rules that bind every build:
 - **Submissions:** the wallet and hotkey check before each one.
 - **Paid runs:** only on the user's instruction (fork rule 8).
 
-## 2. Baseline: v0 (`train`)
+## 2. Baseline: `train` v1 (`agent_v0.py`)
 
 | | |
 |---|---|
@@ -120,7 +128,7 @@ expected race effect.
 - A hypothesis the traces do not support is dropped, with the reason recorded.
 - Phase 1 ends with a package list re-ranked by expected race effect.
 
-### Phase 2: design and build v1 (Kevin's session, after the handover)
+### Phase 2: design and build the next version (Kevin's session, after the handover)
 
 - **Write it in fork_2's own structure.** Each package goes into the working
   source `forks/fork_2/agent.py` as fork_2's own functions, with thin hooks.
@@ -162,21 +170,21 @@ expected race effect.
      contract, pacing shopper);
    - the long-basket world.
 
-   Compared with v0 on the same goals.
-4. **Acceptance for v1.**
+   Compared with `train` v1 on the same goals.
+4. **Acceptance for the next version.**
    - **Score:** the expected race score improves on the weighted mix
-     (race-48 basket sizes), and the replica score does not fall below v0's
+     (race-48 basket sizes), and the replica score does not fall below `train` v1's
      28/30.
    - **Correctness:** no new contradicted order.
    - **Cost:** the cost per episode stays within the ceiling. The projected
      key total stays at or below 80% of the cap for qualifying and for the
      race, with the validator's share.
-5. **Freeze** as `forks/fork_2/agent_v1.py` with `agent_v1.json`.
+5. **Freeze** as `forks/fork_2/agent_v1.py` with `agent_v1.json`; if submitted, it is `train` v2.
 
 ### Phase 4: submission
 
 - **Wallet and hotkey check.** Run the check-and-recommend procedure. The
-  line already holds v0 on emerald `hot2`, and a hotkey's own earlier
+  line already holds `train` v1 on emerald `hot2`, and a hotkey's own earlier
   versions are never compared.
 - **Decision.** The author (Kevin after the handover) decides, and the
   ledger records the result.
@@ -187,7 +195,7 @@ The user confirmed all three as proposed ("세가지 결정을 제안대로 확�
 
 | Decision | Confirmed |
 |---|---|
-| D-F2-1. Paid budget for the v1 cycle | **$5.** One replica run is about $0.43, one basket run about $0.13 and a race-48-form set about $0.3, so the budget allows about three measurement rounds. Every paid run is entered in the line's ledger against this budget. A run that would pass it needs the user again. |
+| D-F2-1. Paid budget for the next version's cycle | **$5.** One replica run is about $0.43, one basket run about $0.13 and a race-48-form set about $0.3, so the budget allows about three measurement rounds. Every paid run is entered in the line's ledger against this budget. A run that would pass it needs the user again. |
 | D-F2-2. Harvesting races 49 and 50 | **The public feedback API, as for race 48; no cost.** The raw downloads stay outside the repository. Derived profiles and hashes are committed under `forks/fork_2/analysis/`. |
 | D-F2-3. Order | **Phase 0 now (no build). Phase 1 as soon as race 50 data exist. Phase 2 after the handover.** |
 
@@ -196,4 +204,5 @@ The user confirmed all three as proposed ("세가지 결정을 제안대로 확�
 - **No similarity work,** at the user's instruction.
 - **No package before its cause is confirmed.** In particular, H1's mechanism
   is open, and the design direction in Phase 2 is a hypothesis.
-- **No change to v0 or its record.** A fix makes the next version.
+- **No change to `train` v1's version file (`agent_v0.py`) or its record.** A
+  fix makes the next version.
