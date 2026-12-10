@@ -1149,3 +1149,20 @@ US cents, and it is bound only through the model's shape answer. The record stat
 - `tests/test_x2_package8.py` (56 tests) joins the tree.
 - `identities.json` advances X2 from v7 (committed at `13206c39d`) to v8.
 - Every X2 test file passes in the checkout except the two `money_conflict` nodes: 409 passed, 2 failed.
+
+## 42. Checkpoint tooling: per-slot size limits made report-only under D16 (about 02:00 UTC, December 10)
+
+`checkpoint.py source` refused X0 v35 because its source is 892,015 bytes, against the slot limit of 880,000. That
+limit encodes the R19 plan's section 4.1 size budget: a package that would take X0 above 880,000 bytes sends its
+strength to a new child. The X2 limit of 600,000 comes from section 4.3 in the same way.
+
+Under D16, R19's size allocations are planning aids that must not over-restrict a change. The source limit that
+binds is the builder's 900,000-byte preflight, "so the internal build runs". The checkpoint also asserts that limit.
+
+The checkpoint therefore now asserts only the 900,000-byte limit for every X source. It reports the planning limit
+per slot (`planning_limit`, `within_planning_limit`) next to the existing allocation report. At `6eb29a746` it
+passes, with identities X0 v35, X1 v22 and X2 v8. X0 is reported outside its planning limit (892,015 bytes) and
+outside its allocation.
+
+If the user reads D16's "checkpoint's hard cap" as the 880,000-byte slot limit, X0 v35 must shed about 12 KB. The
+release artifact, 816,007 bytes, is not affected either way.

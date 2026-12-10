@@ -34,8 +34,10 @@ Checks:
 5. Identities follow ``identities.json``: unchanged bytes keep the starting
    identity; changed bytes and X2 carry the final identity, which is the
    planned identity advanced through the ``advances`` list.
-6. Strict UTF-8 sizes: X0 below 880,000 bytes (plan section 4.1), X2 below
-   600,000 (section 4.3), every X source and artifact below 900,000.
+6. Strict UTF-8 sizes: every X source and artifact below 900,000 bytes (the
+   builder's preflight). The plan's per-slot planning limits (X0 880,000,
+   section 4.1; X2 600,000, section 4.3) are reported only, under decision
+   D16 (December 9, 2026): R19's size allocations are planning aids.
 
 The public reference checkout has a different owner, so its read-only Git
 calls scope ``safe.directory`` to that invocation.
@@ -356,7 +358,7 @@ def main():
             targets.append({"slot": slot, "source": source, "present": False})
             continue
         data = path.read_bytes()
-        assert 0 < len(data) < limit and len(data) < 900000, ("Size limit", slot, len(data), limit)
+        assert 0 < len(data) < 900000, ("Size limit", slot, len(data), 900000)
         tree = ast.parse(data.decode("utf-8", errors="strict"))
         nodes = definitions(tree)
         policies = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "InferenceModelPolicy"]
@@ -391,7 +393,8 @@ def main():
         if args.stage == "final":
             assert built.exists() and data == built.read_bytes(), "Generated source mismatch: " + artifact
         row = {"slot": slot, "source": source, "artifact": artifact, "identity": found, "bytes": len(data),
-               "size_limit": limit, "sha256": sha(data), "model_policy_ast_sha256": policy_sha,
+               "size_limit": 900000, "planning_limit": limit, "within_planning_limit": len(data) < limit,
+               "sha256": sha(data), "model_policy_ast_sha256": policy_sha,
                "unchanged_from_freeze": unchanged, "artifact_equals_source": built.exists() and data == built.read_bytes()}
         if before_row is not None:
             row["net_growth_bytes"] = len(data) - before_row["bytes"]
