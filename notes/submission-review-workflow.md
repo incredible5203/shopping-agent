@@ -623,3 +623,32 @@ Steps at the handover:
 
   It also found the line's only race result: `cruz` (v0) at rank 168 of 170
   in race 49, with a score of 0.0333 ([inspection](../forks/fork_1/analysis/handover-inspection-2026-12-10.md)).
+
+## December 10, 2026: fork_2 update plan reviewed and confirmed
+
+The user had the fork_2 plan reviewed and confirmed it
+([plan](../forks/fork_2/update-plan-train-v2-2026-12-10.md)). The review
+changed the following:
+- **Acceptance.** `cruz`'s race 49 (0.0333 after 0.70 in qualifying) shows
+  that the replica does not predict the race. A cause must now be confirmed on
+  race traces, the replica and basket worlds are no-regression guards, and the
+  race is the measurement.
+- **Ranking:**
+  1. process requirements (class confirmed, mechanism open: four candidate
+     mechanisms rejected);
+  2. unverified model declines;
+  3. questions and hidden needs;
+  4. title contradiction as a ranking signal;
+  5. capability "up to" bounds;
+  6. not the best option, demoted.
+- **Phase 1 sources for the mechanism:**
+  - per-task differentials;
+  - tool-sequence leads;
+  - the public `oro-env-runtime` package, read only; ORO forbids grader
+    reimplementation;
+  - `train` v1's race-50 episodes.
+- **Schedule:** harvest race 50 about 01:30 UTC on December 11, then Phase 1,
+  then build `agent_v1.py`, then the gates, then submission as `train` v2 for
+  race 51.
+- **Budget:** $5 (D-F2-1), with about $1.4 planned. The analysis is shared with
+  fork_1; the code is not.

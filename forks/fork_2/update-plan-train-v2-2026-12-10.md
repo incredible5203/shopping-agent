@@ -1,20 +1,17 @@
-# fork_2 update plan: the version after `train` v1
+# fork_2 update plan: the version after `train` v1 (confirmed)
 
-**Version names.** ORO numbers each agent's submissions from 1, so fork_2's first
-submission is **`train` v1**. The repository numbers completed versions from 0
-(AGENTS.md, version directories), so `train` v1's bytes are the version file
-`agent_v0.py`. This plan builds the next completed version: the file
-`agent_v1.py`, which becomes **`train` v2** if it is submitted. Below, "`train`
-v1" always means the submitted version, and "the next version" means the one
-this plan builds.
+**Status.** Reviewed and confirmed by the user on December 10, 2026 (15:10
+UTC). This version supersedes the draft of `7f3200e2a`, which it
+re-ranks and re-schedules on the Phase 0 evidence.
 
-Prepared December 10, 2026 (13:10 UTC) from Kevin's session, at the user's
-request.
+**Builder and author.** Kevin's session. The fork handover took effect at
+14:12 UTC (`ddebc7998`).
 
-**Builder and author.** Kevin's session takes over fork development and builds
-from Wesley when the user signals the handover after a Wesley commit, even with
-fork_1 unfinished (AGENTS.md, fork track roles). Until then this plan is preparation: Phase 0 needs no build. Wesley's
-working records stay his: `README.md`, `plan-2026-12-09.md` and `analysis/`.
+**Version names.** ORO numbers each agent's submissions from 1, so fork_2's
+first submission is **`train` v1**. The repository numbers completed versions
+from 0 (AGENTS.md, version directories), so `train` v1's bytes are the version
+file `agent_v0.py`. This plan builds the next completed version: the file
+`agent_v1.py`, which becomes **`train` v2** if it is submitted.
 
 **Scope.** Similarity is excluded at the user's instruction. It is handled
 only by the existing originality and wallet/hotkey checks at submission.
@@ -23,186 +20,208 @@ only by the existing originality and wallet/hotkey checks at submission.
 
 This plan follows AGENTS.md "Standing development guidelines" without
 exception:
-- Every failure is evidence. Locate the decision stage where it arose
-  (reading the request, searching, judging evidence, choosing, dialogue,
-  finishing) and the shared mechanism behind it. Check passed episodes for
-  the same latent weakness.
-- Each package states the wrong design assumption and the general change that
-  removes it before any code changes. No package is framed as "make these
-  tasks pass".
-- Each change is judged on the full task set and on store variants: single
-  goals, baskets and race-48-form worlds. Tests built from analysed cases are
-  guards only.
-- Causes are ranked by expected main-race score, not by how many analysed
-  cases they explain.
+- Failures are evidence. Locate the decision stage and the shared mechanism,
+  and check passed episodes for the same latent weakness.
+- State the wrong assumption and the general change before any code changes.
+  No package is framed as "make these tasks pass".
+- Judge every change on the full task set and on store variants. Tests built
+  from analysed cases are guards only.
+- Rank causes by expected main-race score.
 
 The other rules that bind every build:
-- **Run cost and key refusals:** one ceiling of $0.0377 per episode with a
-  pre-call check, a key total at or below 80% of the cap, and refusals read
-  as the validator reads them.
-- **Submitted source explains nothing**, and no identity strings.
-- **Version files:** `forks/fork_2/agent_vN.py` with records.
-- **Fork rule 5:** below 900,000 bytes.
-- **Fork rules 3 and 9:** no code or prompts from unpublished agents or from
-  team lines.
-- **Submissions:** the wallet and hotkey check before each one.
-- **Paid runs:** only on the user's instruction (fork rule 8).
+- run cost and key refusals: the $0.0377 ceiling with a pre-call check, the
+  key total at or below 80% of the cap, and refusals read as the validator
+  reads them;
+- no explanatory text and no identity strings in the artifact;
+- version files with records;
+- fork rule 5: below 900,000 bytes;
+- fork rules 3 and 9: no code or prompts from unpublished agents or other
+  team lines, re-implemented instead of copied;
+- the wallet and hotkey check before a submission;
+- paid runs only under D-F2-1.
 
-## 2. Baseline: `train` v1 (`agent_v0.py`)
+## 2. What the review changed
+
+1. **Phase 0 is done except for race 50.** The evidence notes:
+   - [qualifying failures](analysis/phase0-qualifying-failures-2026-12-10.md);
+   - [race 49](analysis/phase0-race49-2026-12-10.md);
+   - the [fork_1 handover inspection](../fork_1/analysis/handover-inspection-2026-12-10.md),
+     which holds `cruz`'s race 49.
+2. **The replica does not predict the race.** fork_1 v0 (`cruz`) scored 22/30
+   on the replica, 0.70 in real qualifying and **0.0333 in race 49**, rank 168
+   of 170. The same can hold for fork_2. So acceptance changes:
+   - a cause must be confirmed on **race traces**;
+   - the replica and the basket worlds become no-regression guards;
+   - the race itself is the measurement of a submitted version.
+3. **H1 (process requirements) is confirmed as the first cause, and its
+   mechanism is still open.** Four candidate mechanisms were tested on race 49's
+   placed orders and rejected:
+
+   | Candidate mechanism | Finding |
+   |---|---|
+   | Pacing compliance | Complied: 73% process-missed, against 63% overall |
+   | A confirmation message after the last cart change | 66% with it, 61% without |
+   | Procedural shopper replies | Only 87 of 1,796 orders, mostly pacing requests |
+   | Question count | 60% with 1-2 questions, 66% with 3 or more |
+
+   The procedures are most likely stated in the request text, which the public
+   feedback does not include. New sources for Phase 1 are listed in section 5.
+4. **H3 (not the best option) is demoted.** Race 49 shows 6 of 180 for
+   `sasu_v8`.
+5. **The handover happened,** so Phase 2 no longer waits for it. It waits
+   only for Phase 1's confirmations.
+6. **Shared analysis with fork_1.** H1, hidden needs and shelf silence are
+   common to both lines. The analysis is done once; each line implements its
+   own change, and no code is copied between forks.
+7. **Target.** Race 51, through `train` v2.
+
+## 3. Baseline: `train` v1 (`agent_v0.py`)
 
 | | |
 |---|---|
-| Artifact | `agent_v0.py`, P-O2, 747,005 bytes, SHA-256 `7c605e8d…` (headroom 152,995 bytes under the fork limit) |
-| Qualifying (real) | 0.9333, 28/30 in both runs. Failed: `t-fc0b16b797` both runs (an order where the correct ending is a decline, the glasses task), `t-6d9462687c` (an order, 13 steps), `t-108fbf1075` (a decline, 30 steps); all `request_not_met` |
-| R20 replica (paid run22) | 28/30 plus 1 unjudged; $0.0142 mean and $0.0307 max per episode |
-| Four-goal baskets (run20) | 15/24 goals, 2 complete and 1 declined of 6; $0.021 mean and $0.036 max per episode, close to the $0.0377 ceiling |
-| Race | Active qualifier in race 50: the first real race measurement of fork_2. No race result yet. |
+| Artifact | `agent_v0.py`, P-O2, 747,005 bytes, SHA-256 `7c605e8d…`, version `06b1a93e…` on `emerald`/`hot2`. Headroom 152,995 bytes. |
+| Qualifying (real) | 0.9333, 28/30 in both runs. Failures: the decline-correct glasses task (both runs), one dining-set order and one cola decline. |
+| R20 replica | 28/30 plus 1 unjudged; $0.0142 mean and $0.0307 max per episode |
+| Four-goal baskets | 15/24 goals, 2 complete of 6; $0.021 mean and $0.036 max per episode |
+| Race | Active qualifier in race 50. Race 50 starts after qualifying closes at 19:00 UTC and should complete around 01:30 UTC on December 11. |
 
-The race-48 profile of the source, `sasu_v8`, is the only race evidence for
-this line so far:
+The source's race record (`sasu_v8`):
 
-| | Episodes | Passed | Declined | Failures |
-|---|---|---|---|---|
-| Single item | 30 | 12 (40%; field 32%) | 6 | request not met 9, not the best option 7, process missed 2 |
-| Several items | 60 | **4 (6.7%; field 3%)** | 21 | **process missed 28**, request not met 25, not the best option 3 |
+| Race | Single items | Several items | Process requirements among failures |
+|---|---|---|---|
+| Race 48 | 12/30 | 4/60 | 30 of 74 |
+| Race 49 | 29/50 | 16/124 | 97 of 135 (72%; field 64%) |
 
-Race 48 had 30 single-item and 60 multi-item tasks (19 two-item, 25 three-item
-and 16 four-item). Several items are two thirds of the race and the lowest
-pass rate, so that is where the score is.
+## 4. Root causes, final ranking
 
-## 3. Candidate root causes, ranked by expected race effect
+| Rank | Cause (stage) | Status | Evidence | Wrong assumption | General change |
+|---|---|---|---|---|---|
+| **1** | **H1. Process requirements (dialogue and finishing)** | Class confirmed; mechanism open | Race 49: 97 of 135 `sasu_v8` failures, 71 of 174 `cruz` failures, 1,074 of 1,672 for the field. Race 48: 30 of 74 for `sasu_v8`. | To be established in Phase 1 | Decided only after Phase 1 |
+| **2** | **H2. A model decline accepted unverified (finishing)** | Confirmed | Qualifying, cola: every requirement of a read candidate proven by step 5, then a model decline at step 30. Baskets: the same basket declined in runs 08, 11, 13, 17 and 19. Race 49: `sasu_v8` declined 14 of 40 four- and five-item episodes; `cruz` declined 72 of 124 multi-item episodes. | A decline the model calls is final | Before a model decline is accepted, the code checks what it holds. If every item has a candidate that its listing does not contradict, the episode goes to the P-N finish instead of declining. |
+| **3** | **H4. Questions and hidden needs (dialogue)** | Confirmed in part | Qualifying, cola: a message spent re-asking an answered property. Replica: the sugar-free cola's need. fork_1 v8's real qualifying failed 4 hidden-need tasks, the same cause in the other line. | A property stays open after the shopper settles it; the message budget is split evenly | A settled property leaves the question pool, twin names merge before asking, and messages go where an item's needs are unresolved |
+| **4** | **H5. Title contradiction not used to rank (judging evidence)** | Confirmed | Qualifying, dining set: all 8 candidates state "table base: solid", and the one bought says "Metal Legs" in its title. The team's X0 review found the same cause. | The facts alone carry the evidence | Among candidates that pass the evidence test, rank those whose own title and description do not contradict a requirement first. This is a ranking signal only, never a veto. |
+| **5** | **H6. Capability "up to" read as an upper bound (reading the request)** | Confirmed | Qualifying, glasses, both runs: "go up to +/- 6.00" passed "0.1-0.4". fork_1 met it too. | "Up to X" always bounds the value from above | The bound's direction is read from the phrase's role. For a capability range, the listing's maximum must reach X. |
+| 6 | H3. Not the best option (choosing) | Demoted | Race 49: 6/180; race 48: 7/30 single items. Qualifying, cola: an unbounded cheapest search, 21 extra searches. | The cheapest search has no stopping rule | Stop once the cheapest fitting candidate is established. This is folded into H2's work where it touches the same path. |
+| 7 | H7. Cost headroom on large baskets | Constraint | Four-goal max $0.036 against $0.0377 | | Every new model call passes the pre-call check. Packages prefer code paths. |
 
-Each row is a hypothesis to confirm or reject in Phase 1, with the evidence
-that ranks it. Nothing is built before its cause is confirmed.
+## 5. Phases and schedule
 
-| Rank | Class (stage) | Evidence now | Suspected wrong assumption, to be tested | Ceiling of the effect |
-|---|---|---|---|---|
-| **H1** | Process requirements on multi-item tasks (dialogue, finishing) | 28 of 56 multi failures for `sasu_v8`, and the largest class for the whole field (1,157 of 2,640 multi episodes). Untouched by P-A to R-O2: W4 ("duties due before choosing are never run") was deferred for lack of evidence. A revealed firm requirement goes with 25.9 points fewer process misses within task (B4). | One or more of: stated duties are not timed (before search, before choosing, before the order, before the end); hidden procedural requirements are not drawn out; the message budget is spent on questions and leaves none for a required confirmation; a confused or pacing reply leaves a duty undone (25 confused multi episodes, 1 passed). | Up to 28 of 90 race episodes |
-| **H2** | Multi-item completion (finishing) | `sasu_v8`: 21 of 60 multi episodes declined, each scoring 0. P-A, P-H and P-N fixed the code paths. The model's own decline call remains: one basket declined after 123 steps in runs 08, 11, 13, 17 and 19. | A decline the model calls (`sound_end`) is accepted without the code checking whether every item still has an uncontradicted candidate. Under all-or-nothing scoring, such a decline is right only when some item truly has none. | Up to 21 of 90, less what P-A/P-N already recovered (to be measured in race 50) |
-| **H3** | Not the best option on single items (choosing) | 7 of 30 single episodes for `sasu_v8` (field 153 of 1,320). R-L1 and R-L2 touched the final check only. The old package 5 ("best option") was never done. | The search stops before the cheapest or best fitting listing has been seen, or the comparison set is limited to listings already read. To be split by the trace: unseen against seen-but-not-chosen. | Up to 7 of 90 |
-| **H4** | Hidden needs per item (dialogue) | Replica: the sugar-free cola's hidden need. run19: the shirt missed a need it found in run18. A reveal adds 11.6 points of passes within task (B4). P-D and P-G changed who is asked and what. | The question budget is split evenly, not by where each item's needs hide. A reply is read for the asked property only, missing needs volunteered alongside. To be confirmed on traces. | Overlaps H1 and H2; measured within task |
-| **H5** | Single-item evidence errors (judging evidence) | Qualifying: `t-6d9462687c` (a wrong order) and `t-108fbf1075` (a wrong decline), one run each. `sasu_v8` race 48: 9 of 30 single episodes request not met. P-B to R-O2 cut these on the replica. | Unknown until the two traces are read. Possibly a key-spelling or unit reading, or a shelf-silence call at the threshold. | A few of 90 |
-| H6 | The decline-correct task ordered (judging evidence) | `t-fc0b16b797` fails in both qualifying runs and on the replica. Race 48 had no task whose correct ending was a decline (B3), so the race effect is small today. | The evidence test accepts a value that the judge reads as not meeting the requirement. N2 was dropped because it let these glasses through. | Qualifying only, unless races add decline-correct tasks |
-| H7 | Cost headroom on large baskets (all stages) | Four-goal max $0.036 against $0.0377; R-L3 (two heavy calls) open | Large baskets use nearly the whole ceiling, so any added check for H1 to H4 can crowd out the loop | A constraint, not a score source |
+### Phase 0: race 50 (when it completes, about 01:30 UTC on December 11)
 
-## 4. Phases
+- Harvest `train` v1's and `cruz` v2's (fork_1 v8) race-50 episodes and the
+  field's, through the public feedback API (D-F2-2).
+- Profile them by world, basket size and failure class, as for race 49.
 
-### Phase 0: refresh the evidence (no paid call, no build)
+### Phase 1: confirm the causes (no paid call)
 
-1. **Race 50, train's own race.** Harvest `train`'s episodes when race 50
-   completes, with the field's, through the public feedback API, as for race
-   48.
-   - Profile by basket size and failure class against `sasu_v8` (race 48/49)
-     and the field.
-   - This re-ranks H1-H6 on fork_2's own race output.
-2. **Race 49.** Harvest it (D19). `sasu_v8` was rank 1 there (raw 0.25). Its
-   passed and failed multi-item episodes are the closest comparison for
-   process requirements.
-3. **The four qualifying failures.** Read the three tasks' episodes from the
-   qualifying feedback.
+**H1 mechanism.** These sources are used together:
+- **Per-task differentials.** Compare the same task across 13+ agents and two
+  runs. Look for the action present in passed orders and absent in
+  process-missed ones, and test whether it is a stated duty, an order of
+  steps or a forbidden step.
+- **Tool-sequence leads per world**, from race 49: `RangeScreen`, `Refuse`,
+  `WeighItems`, `BagList` and `summaryBag`. Control for agent and task.
+- **The public `oro-env-runtime` 4.1.0 package.** It is the validator's
+  declared dependency.
+  - **Use:** read it, without executing it, for how procedures and duties are
+    represented.
+  - **Limit:** ORO's code requirements forbid reimplementing the grader, so
+    nothing from it is copied or rebuilt in the agent. It informs the analysis
+    only.
+- **`train` v1's own process-missed race-50 episodes,** checked against the
+  candidate mechanisms.
 
-**Deliverable:** `analysis/race50-profile.*` and a short evidence note.
+**H2, H4, H5 and H6.** Confirm each on `train` v1's race-50 traces:
+- whether each cause occurs in the race;
+- how many episodes it costs.
 
-### Phase 1: root-cause analysis (no paid call)
+**Output.** One section per confirmed cause, each giving the stage, the wrong
+assumption, the passed-episode check, the general change and its expected race
+effect, followed by the package list in rank order. A cause not seen in the
+race is recorded and dropped from this version.
 
-For each class, in rank order:
-- **H1.** Classify every stated procedure in the race-48, 49 and 50 multi-item
-  requests: when it is due, and what it asks.
-  - Classify every revealed procedural requirement in the shopper replies.
-  - For each process-missed episode, find the duty that was missed and the
-    agent action at that point.
-  - Compare with the passed episodes of the field.
-  - Check whether any message was left for the duty when it fell due.
-- **H2.** List every model decline in the paid runs and in race 50. For each,
-  test whether every item had an uncontradicted candidate at that moment.
-- **H3.** For each not-best episode: was the better listing seen? If seen, why
-  not chosen; if not, why the search stopped.
-- **H4.** For each missed hidden need: which item, which property, how many
-  messages were left, and what the reply said.
-- **H5 and H6.** Trace the three single-item failures to the first wrong
-  reading.
+### Phase 2: build the next version (`agent_v1.py`)
 
-**Deliverable:** one section per confirmed cause, each giving the stage, the
-wrong assumption, the passed-episode check, the general change, and its
-expected race effect.
-- A hypothesis the traces do not support is dropped, with the reason recorded.
-- Phase 1 ends with a package list re-ranked by expected race effect.
+- **Packages, in rank order,** each in fork_2's own structure with thin hooks.
+  Each package states its cause and its general change, and comes with
+  trace-based tests built from the race episodes it came from and from their
+  store variants.
+- **H2 to H6 can be built as soon as their race confirmation is in.** H1 waits
+  for its mechanism.
+- **Cost.** New model calls go through the pre-call check. Each package shows
+  its four-goal basket cost.
 
-### Phase 2: design and build the next version (Kevin's session, after the handover)
+### Phase 3: gates and acceptance
 
-- **Write it in fork_2's own structure.** Each package goes into the working
-  source `forks/fork_2/agent.py` as fork_2's own functions, with thin hooks.
-  No code is copied from X0, X2, fork_1 or any unpublished agent; strengths
-  are re-implemented (fork rule 9).
-- **Expected direction, subject to Phase 1:**
-  - **H1:** a duty schedule kept per episode, each stated or revealed duty
-    with its due point, and messages reserved for duties that need one
-    before optional questions spend them.
-  - **H2:** a model decline verified by code. Where every item still has an
-    uncontradicted candidate, the episode goes to the P-N finish instead.
-  - **H3:** a best-option search that keeps reading while a cheaper or
-    better candidate is plausible and steps remain. Extra reading uses code
-    paths, not model calls, to stay inside the ceiling.
-  - **H4:** the question budget allocated across items by where needs hide,
-    and each reply read for every item's properties.
-- **Cost.** Every new model call goes through the pre-call check. A package
-  that needs model calls shows its cost on four-item baskets, within the
-  ceiling.
-
-### Phase 3: gates and measurement
-
-1. **Build gate.** `build_fork.py --line fork_2`, which checks:
-   - size below 900,000 bytes;
-   - `agent_main` present;
-   - no security fault;
-   - no task identity;
-   - no docstring, bare string or comment;
-   - team identity strings, against the approved list with declared
-     collisions;
+1. **Build gate** (`build_fork.py --line fork_2`):
+   - size and `agent_main`;
+   - no security fault and no task identity;
+   - no explanatory text and no team identity strings (with the declared
+     collisions);
    - the run-cost and refusal rules.
-2. **Offline no-regression.** All existing `checks/*.py` suites stay green,
-   with new guards for each confirmed cause. A guard is a guard, not the
-   acceptance.
-3. **Paid measurement, on the user's instruction:**
-   - the R20 replica's 30 goals;
-   - the four-goal baskets;
-   - the race-48-form worlds (text records, wrapped observations, renamed
-     contract, pacing shopper);
-   - the long-basket world.
+2. **Mechanism shown on race traces.** Each package changes the decision on
+   the race episodes that confirmed its cause. Recorded observations are
+   replayed through the changed code, or scripted twins built from them are
+   used. Each package also holds on store variants.
+3. **No-regression guards (paid, within D-F2-1):**
+   - the R20 replica's 30 goals: at least 27/30, with no new contradicted
+     order;
+   - the four-goal baskets: no fewer goals or complete baskets than `train`
+     v1's 15/24 and 2/6, adjudicated pair by pair;
+   - the race-48-form worlds.
+4. **Cost.** Every episode stays within the ceiling. The projected key total
+   is at or below 80% of the cap for qualifying and for the race, with the
+   validator's share.
+5. **Freeze** as `forks/fork_2/agent_v1.py` with `agent_v1.json`. If
+   submitted, it is `train` v2.
 
-   Compared with `train` v1 on the same goals.
-4. **Acceptance for the next version.**
-   - **Score:** the expected race score improves on the weighted mix
-     (race-48 basket sizes), and the replica score does not fall below `train` v1's
-     28/30.
-   - **Correctness:** no new contradicted order.
-   - **Cost:** the cost per episode stays within the ceiling. The projected
-     key total stays at or below 80% of the cap for qualifying and for the
-     race, with the validator's share.
-5. **Freeze** as `forks/fork_2/agent_v1.py` with `agent_v1.json`; if submitted, it is `train` v2.
+**The race is the measurement.** A version that passes 1-5 is proposed for
+race 51. Its race-51 episodes then become the evidence for the next round.
 
 ### Phase 4: submission
 
-- **Wallet and hotkey check.** Run the check-and-recommend procedure. The
-  line already holds `train` v1 on emerald `hot2`, and a hotkey's own earlier
-  versions are never compared.
-- **Decision.** The author (Kevin after the handover) decides, and the
-  ledger records the result.
+- **Wallet and hotkey check.** Run the check-and-recommend procedure for
+  `emerald`/`hot2`, the line's own hotkey; its own earlier versions are never
+  compared.
+- **Timing.** `train` may be submitted again from 2026-12-11 05:58 UTC. If the
+  daily cadence holds, race 51 qualifying closes at 19:00 UTC on December 11.
+- **Decision.** The author (Kevin) decides, and the user uploads.
 
-## 5. Budget and decisions (confirmed by the user, December 10, 2026)
+**Schedule (target).**
 
-The user confirmed all three as proposed ("세가지 결정을 제안대로 확정하시오").
-
-| Decision | Confirmed |
+| When (UTC) | Step |
 |---|---|
-| D-F2-1. Paid budget for the next version's cycle | **$5.** One replica run is about $0.43, one basket run about $0.13 and a race-48-form set about $0.3, so the budget allows about three measurement rounds. Every paid run is entered in the line's ledger against this budget. A run that would pass it needs the user again. |
-| D-F2-2. Harvesting races 49 and 50 | **The public feedback API, as for race 48; no cost.** The raw downloads stay outside the repository. Derived profiles and hashes are committed under `forks/fork_2/analysis/`. |
-| D-F2-3. Order | **Phase 0 now (no build). Phase 1 as soon as race 50 data exist. Phase 2 after the handover.** |
+| December 11, about 01:30 | Race 50 completes |
+| From then | Harvest race 50 and run Phase 1 |
+| December 11, morning | Build `agent_v1.py`, run its gates and the paid guards |
+| December 11, before 19:00 | Hotkey check, then submission for race 51 |
 
-## 6. What this plan does not do
+## 6. Budget
+
+D-F2-1 is unchanged at **$5**. Planned spend:
+
+| Run | Cost |
+|---|---|
+| Two replica runs | about $0.86 |
+| Two four-goal basket runs | about $0.26 |
+| One race-48-form set | about $0.30 |
+
+That is about $1.4, leaving the rest in reserve for a repair round. Every run
+is entered in the ledger against the budget.
+
+## 7. Shared work with fork_1
+
+- **The analysis is shared:** the H1 mechanism, hidden needs and shelf
+  silence. One analysis serves both lines.
+- **Implementations are separate.** Each fork writes its own change in its own
+  structure. Code is never copied between forks or into an X agent.
+
+## 8. What this plan does not do
 
 - **No similarity work,** at the user's instruction.
-- **No package before its cause is confirmed.** In particular, H1's mechanism
-  is open, and the design direction in Phase 2 is a hypothesis.
+- **No package before its cause is confirmed on race traces.** In particular,
+  H1 is built only once its mechanism is established.
+- **No grader reimplementation.** The runtime package is read only to
+  understand how procedures are represented.
 - **No change to `train` v1's version file (`agent_v0.py`) or its record.** A
   fix makes the next version.
