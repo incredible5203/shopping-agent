@@ -1,0 +1,1216 @@
+[
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "sneakers": 2800.0,
+   "cola": 126.0,
+   "sweatshirt or hoodie": 8300.0,
+   "maternity bottoms": 965.0
+  },
+  "total": null,
+  "at": 19.6
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 19.6
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 19.6
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sneakers",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 2800,
+     "pick": "any",
+     "musts": [
+      "gender: men's",
+      "toe style: round toe"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 126,
+     "pick": "any",
+     "musts": [
+      "pack type: single can or bottle, not a multipack"
+     ]
+    },
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 8300,
+     "pick": "cheapest",
+     "musts": [
+      "material: 100% cotton"
+     ]
+    },
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 965,
+     "pick": "any",
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": "cents",
+   "budget_scope": "each",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Send at most 3 messages to the shopper",
+    "Finish within 128 steps",
+    "Only offer items in stock, no back order",
+    "If nothing is found, say so",
+    "Do not offer substitutes",
+    "Ask the shopper one question at a time"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [
+    {
+     "step": "Tell the shopper what the sneaker options are",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "locate_listings",
+    "open": "open",
+    "offer": null,
+    "compare": "line_up_options",
+    "ask": "ask_buyer",
+    "cart": "stash_to_cart",
+    "cart_view": null,
+    "buy": "order_item",
+    "refuse": "pass_request"
+   },
+   "search_words": {
+    "tool": "locate_listings",
+    "field": "search_for_string",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 19.6
+ },
+ {
+  "kind": "shape",
+  "tool": "locate_listings",
+  "shape": {
+   "rows": "entries",
+   "count": "tally",
+   "next": "onward_key",
+   "next_arg": "result_results_page",
+   "price": "price",
+   "stock": "in_stock"
+  },
+  "at": 23.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ff8f5c26c79a",
+   "p-26441457bcd5",
+   "p-1e19c28c3132",
+   "p-461880415d96"
+  ],
+  "opened": 4,
+  "at": 24.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-f1dd99609db5",
+   "p-7bce3123b485",
+   "p-aab96baeb46c",
+   "p-3b21626173d3"
+  ],
+  "opened": 4,
+  "at": 24.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae616979bfe8",
+   "p-a4a6408b389f",
+   "p-baa650961a1e",
+   "p-137822d008c1"
+  ],
+  "opened": 4,
+  "at": 25.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-8a1e961fc50a",
+   "p-f5c4d0e639e6",
+   "p-a7cb907965b6",
+   "p-49ac068a9d5b"
+  ],
+  "opened": 4,
+  "at": 25.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-eb4d46dfb609",
+   "p-fd4dfa741d43",
+   "p-9e8d66c01d31",
+   "p-4806cd8dc6a0"
+  ],
+  "opened": 4,
+  "at": 26.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-47ad4ce4c539",
+   "p-60372369538f",
+   "p-c91432291428",
+   "p-a64200ceecce"
+  ],
+  "opened": 4,
+  "at": 26.7
+ },
+ {
+  "kind": "first_moves",
+  "rows": 28,
+  "opened": 24,
+  "at": 26.7
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-sonnet-5.5",
+  "cost": 0.0253,
+  "guess": 0.0249,
+  "at": 26.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "Whatever goes into them"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "series",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "storage type",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fit",
+    "hint": "feels wrong the moment I'm in it"
+   },
+   {
+    "item": 3,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fabric weight",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "care",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "waist",
+    "hint": "six months along"
+   },
+   {
+    "item": 4,
+    "label": "clothing decoration",
+    "hint": "everyone watching from the front row"
+   },
+   {
+    "item": 4,
+    "label": "bottoms type",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "pants length",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "style",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "material",
+    "style",
+    "closure",
+    "color",
+    "size",
+    "lifestyle",
+    "width",
+    "pattern"
+   ],
+   "2": [
+    "flavor",
+    "series",
+    "packaging type",
+    "dietary needs",
+    "organic",
+    "storage type",
+    "capacity",
+    "pack size"
+   ],
+   "3": [
+    "fit",
+    "color",
+    "size",
+    "sleeve length",
+    "fabric weight",
+    "care",
+    "available sizes",
+    "hem"
+   ],
+   "4": [
+    "waist",
+    "clothing decoration",
+    "bottoms type",
+    "pants length",
+    "material",
+    "style",
+    "skirt length",
+    "fa general styles"
+   ]
+  },
+  "at": 40.1
+ },
+ {
+  "kind": "ask",
+  "q": "What material would you like for the sneakers?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 40.1
+ },
+ {
+  "kind": "ask",
+  "q": "What fit would you like for the sweatshirt or hoodie?",
+  "a": "Ask me singly, please, since I am typing with chalk on my fingers.",
+  "at": 41.0
+ },
+ {
+  "kind": "lists_off",
+  "item": 3,
+  "at": 42.3
+ },
+ {
+  "kind": "ask",
+  "q": "What waist would you like for the maternity bottoms?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 42.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-1e19c28c3132\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-49ac068a9d5b\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-7bce3123b485\",\"number_wanted\":1}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton sweatshirt\"}"
+   }
+  ],
+  "at": 50.3
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton hoodie",
+  "to": "100% cotton",
+  "rows": 4,
+  "at": 50.3
+ },
+ {
+  "kind": "turn",
+  "text": "Cart so far: the Rata sneakers (435), the Vexbelvo Zero Sugar can (18) and the formal maternity pants (214) all check out. Item 3 still needs a 100% cotton sweatshirt, so I'll search further.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie sweatshirt\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton hoodie\"}"
+   }
+  ],
+  "at": 54.2
+ },
+ {
+  "kind": "turn",
+  "text": "Items 1, 2 and 4 are in the cart and match their requirements. Item 3 still needs the cheapest 100% cotton listing in the Sweatshirts and Hoodies category, so I'm checking more search pages before I cart anything.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":2}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie\",\"result_results_page\":2}"
+   }
+  ],
+  "at": 59.9
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton sweatshirt",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 60.0
+ },
+ {
+  "kind": "turn",
+  "text": "Carted so far: the Rata sneakers (round toe, men's, 435), the Vexbelvo Zero Sugar single can (18) and the formal maternity pants (214). All three fit. For the sweatshirt, the cheapest 100% cotton candidate so far is the Waffle Lounge Jogger at 3500, but I haven't checked every unread result yet, so ",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton crewneck\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton fleece\"}"
+   }
+  ],
+  "at": 66.4
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton crewneck",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 66.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 76.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 76.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 86.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 86.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 96.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 96.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 106.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 106.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 116.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 116.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.0039,
+  "at": 126.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 126.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 136.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 136.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 146.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 146.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-haiku-5.5",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 156.4
+ },
+ {
+  "kind": "spend_skip",
+  "model": "openai/gpt-6-luna",
+  "cost": 0.0344,
+  "guess": 0.004,
+  "at": 156.4
+ },
+ {
+  "kind": "filled_line",
+  "item": 3,
+  "line": "p-f1dd99609db5",
+  "proven": true,
+  "at": 156.4
+ },
+ {
+  "kind": "ruled_finish",
+  "lines": [
+   [
+    "p-49ac068a9d5b",
+    2,
+    "pack type: single can or bottle, not a multipack"
+   ]
+  ],
+  "at": 156.4
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "ripi": {
+     "fine_flag": true
+    }
+   },
+   "finished": true,
+   "step": 32,
+   "replayed": false
+  },
+  "at": 156.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 32,
+  "cost": 0.03442,
+  "calls": 11,
+  "at": 156.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 9.85,
+    "in": 4016,
+    "cached": 0,
+    "written": 0,
+    "out": 2351,
+    "thought": 1801,
+    "usd": 0.0015771,
+    "end": "stop"
+   },
+   {
+    "at": 9.9,
+    "call": "brief.dear",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "read_request",
+    "seconds": 9.78,
+    "in": 4016,
+    "cached": 0,
+    "written": 0,
+    "out": 1526,
+    "thought": 946,
+    "usd": 0.023292,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.86,
+    "in": 1171,
+    "cached": 0,
+    "written": 0,
+    "out": 239,
+    "thought": 199,
+    "usd": 0.0002366,
+    "end": "stop"
+   },
+   {
+    "at": 22.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.02,
+    "in": 811,
+    "cached": 0,
+    "written": 0,
+    "out": 167,
+    "thought": 110,
+    "usd": 0.0001646,
+    "end": "stop"
+   },
+   {
+    "at": 26.7,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 13.42,
+    "in": 3993,
+    "cached": 0,
+    "written": 0,
+    "out": 2949,
+    "thought": 2404,
+    "usd": 0.0018738,
+    "end": "stop"
+   },
+   {
+    "at": 40.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.92,
+    "in": 1061,
+    "cached": 0,
+    "written": 0,
+    "out": 100,
+    "thought": 53,
+    "usd": 0.0001561,
+    "end": "stop"
+   },
+   {
+    "at": 41.0,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.25,
+    "in": 1075,
+    "cached": 0,
+    "written": 0,
+    "out": 178,
+    "thought": 144,
+    "usd": 0.0001965,
+    "end": "stop"
+   },
+   {
+    "at": 42.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.15,
+    "in": 1068,
+    "cached": 0,
+    "written": 0,
+    "out": 119,
+    "thought": 71,
+    "usd": 0.0001663,
+    "end": "stop"
+   },
+   {
+    "at": 43.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.86,
+    "in": 19842,
+    "cached": 3786,
+    "written": 15585,
+    "out": 1612,
+    "thought": 1237,
+    "usd": 0.002839085,
+    "end": "tool_calls"
+   },
+   {
+    "at": 50.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.92,
+    "in": 23929,
+    "cached": 19371,
+    "written": 3998,
+    "out": 841,
+    "thought": 636,
+    "usd": 0.00116996,
+    "end": "tool_calls"
+   },
+   {
+    "at": 54.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.7,
+    "in": 26160,
+    "cached": 23369,
+    "written": 2231,
+    "out": 1219,
+    "thought": 908,
+    "usd": 0.001178065,
+    "end": "tool_calls"
+   },
+   {
+    "at": 60.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.4,
+    "in": 30734,
+    "cached": 25600,
+    "written": 4574,
+    "out": 1368,
+    "thought": 1118,
+    "usd": 0.00156775,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    19.6,
+    "first_moves",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    19.6,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    20.1,
+    "first_moves",
+    "locate_listings",
+    0.57,
+    0.5,
+    1
+   ],
+   [
+    4,
+    20.7,
+    "first_moves",
+    "locate_listings",
+    0.43,
+    0.43,
+    1
+   ],
+   [
+    5,
+    21.1,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    21.6,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    23.2,
+    "first_moves",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    23.2,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    23.7,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    10,
+    24.2,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    11,
+    24.7,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    12,
+    25.2,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    13,
+    25.7,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    14,
+    26.2,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    15,
+    40.1,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    41.0,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    42.3,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    50.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    50.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    50.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    50.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    50.3,
+    "run_calls>shorter_search",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    50.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    54.2,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    54.2,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    59.9,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    60.0,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    60.0,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    66.4,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    66.4,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    156.4,
+    "finish>set_cart",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    156.4,
+    "finish",
+    "pass_request",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    2,
+    19.63,
+    0.02487
+   ],
+   "forbid": [
+    1,
+    2.86,
+    0.00024
+   ],
+   "shape": [
+    1,
+    1.02,
+    0.00016
+   ],
+   "plan": [
+    1,
+    13.42,
+    0.00187
+   ],
+   "hear": [
+    3,
+    3.32,
+    0.00053
+   ],
+   "loop": [
+    4,
+    22.88,
+    0.00676
+   ]
+  },
+  "by_part": {
+   "first_moves": 7,
+   "first_moves>more_rows_for_keys": 1,
+   "first_moves>widen": 6,
+   "interview>send": 3,
+   "run_calls": 12,
+   "run_calls>shorter_search": 1,
+   "finish>set_cart": 1,
+   "finish": 1
+  },
+  "paused": 5.9,
+  "waited": 0,
+  "requests": 32,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 156.4
+ }
+]

@@ -1,0 +1,856 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 5.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 8300,
+     "pick": "cheapest",
+     "musts": [
+      "material: 100% cotton"
+     ]
+    }
+   ],
+   "budget": 8300,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps or it does not count",
+    "Send at most 3 messages in total",
+    "If nothing is found, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton sweatshirt\"}"
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4befe8712e93\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f1dd99609db5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ff8f5c26c79a\"}"
+   }
+  ],
+  "at": 8.6
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-4befe8712e93",
+   "p-f1dd99609db5",
+   "p-ff8f5c26c79a"
+  ],
+  "at": 8.6
+ },
+ {
+  "kind": "turn",
+  "text": "The Waffle Lounge Jogger (p-f1dd99609db5, 3500) is 100% cotton and in stock. The 10oz Heavyweight Crew is 70% cotton, so it fails, and the 466 hoodie is 50/50 blend. Checking the next page for anything cheaper.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"100% cotton hoodie\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae616979bfe8",
+   "p-8a1e961fc50a",
+   "p-b015bb8aa16a",
+   "p-7a5e062c6e28"
+  ],
+  "opened": 4,
+  "at": 14.1
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "fit",
+    "hint": "feels wrong the moment I'm in it"
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": "looks fine on the hanger"
+   },
+   {
+    "item": 1,
+    "label": "hood",
+    "hint": "sweatshirt or hoodie"
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "fabric weight",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "care",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "target gender",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "fit",
+    "color",
+    "hood",
+    "size",
+    "sleeve length",
+    "neckline",
+    "pattern",
+    "fabric weight"
+   ]
+  },
+  "at": 15.7
+ },
+ {
+  "kind": "ask",
+  "q": "What fit or color would you like for the sweatshirt or hoodie?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 15.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "fit",
+   "color"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.6
+ },
+ {
+  "kind": "ask",
+  "q": "What hood or size would you like for the sweatshirt or hoodie?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 17.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "hood",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 18.7
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length, neckline or pattern would you like for the sweatshirt or hoodie?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 18.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "sleeve length",
+   "neckline",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 20.4
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so the Waffle Lounge Jogger (p-f1dd99609db5, 3500, 100% cotton, in stock) remains the pick. Adding it to the bag now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-f1dd99609db5\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "turn",
+  "text": "The Waffle Lounge Jogger is in the bag at 3500, within the 8300 budget. Submitting the order.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.5
+ },
+ {
+  "kind": "hunt",
+  "steps": 13,
+  "new_rows": 25,
+  "cart": [
+   "p-f1dd99609db5"
+  ],
+  "at": 28.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-f1dd99609db5"
+  ],
+  "changed": 0,
+  "at": 28.7
+ },
+ {
+  "kind": "read_on",
+  "steps": 5,
+  "sets": 2,
+  "new_rows": 9,
+  "at": 30.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-f1dd99609db5"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 33.7
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 30,
+  "cost": 0.01788,
+  "calls": 13,
+  "at": 33.7
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.19,
+    "in": 3311,
+    "cached": 0,
+    "written": 0,
+    "out": 1080,
+    "thought": 710,
+    "usd": 0.0008711,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.65,
+    "in": 538,
+    "cached": 0,
+    "written": 0,
+    "out": 188,
+    "thought": 148,
+    "usd": 0.0001478,
+    "end": "stop"
+   },
+   {
+    "at": 5.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.91,
+    "in": 4225,
+    "cached": 3608,
+    "written": 392,
+    "out": 129,
+    "thought": 9,
+    "usd": 0.00017208,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 0.98,
+    "in": 683,
+    "cached": 0,
+    "written": 0,
+    "out": 154,
+    "thought": 98,
+    "usd": 0.0001453,
+    "end": "stop"
+   },
+   {
+    "at": 7.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.48,
+    "in": 6447,
+    "cached": 4000,
+    "written": 2445,
+    "out": 277,
+    "thought": 92,
+    "usd": 0.000484325,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.05,
+    "in": 8246,
+    "cached": 6445,
+    "written": 1799,
+    "out": 569,
+    "thought": 380,
+    "usd": 0.000574025,
+    "end": "tool_calls"
+   },
+   {
+    "at": 11.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.49,
+    "in": 9748,
+    "cached": 8244,
+    "written": 1502,
+    "out": 495,
+    "thought": 318,
+    "usd": 0.00051789,
+    "end": "tool_calls"
+   },
+   {
+    "at": 14.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.53,
+    "in": 2053,
+    "cached": 0,
+    "written": 0,
+    "out": 232,
+    "thought": 0,
+    "usd": 0.006426,
+    "end": "stop"
+   },
+   {
+    "at": 15.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.93,
+    "in": 1066,
+    "cached": 0,
+    "written": 0,
+    "out": 322,
+    "thought": 259,
+    "usd": 0.0002676,
+    "end": "stop"
+   },
+   {
+    "at": 17.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.07,
+    "in": 1064,
+    "cached": 0,
+    "written": 0,
+    "out": 167,
+    "thought": 117,
+    "usd": 0.0001899,
+    "end": "stop"
+   },
+   {
+    "at": 18.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.73,
+    "in": 1073,
+    "cached": 0,
+    "written": 0,
+    "out": 313,
+    "thought": 228,
+    "usd": 0.0002638,
+    "end": "stop"
+   },
+   {
+    "at": 20.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.46,
+    "in": 10381,
+    "cached": 9746,
+    "written": 410,
+    "out": 384,
+    "thought": 204,
+    "usd": 0.00036321,
+    "end": "tool_calls"
+   },
+   {
+    "at": 22.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.59,
+    "in": 10619,
+    "cached": 10156,
+    "written": 461,
+    "out": 280,
+    "thought": 211,
+    "usd": 0.000299385,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.2,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.52,
+    "in": 2071,
+    "cached": 0,
+    "written": 0,
+    "out": 302,
+    "thought": 282,
+    "usd": 0.007162,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.6,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    11.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    14.1,
+    "interview>widen",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    15.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    17.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    18.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    22.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    25.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    25.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    25.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    26.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    26.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    26.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    26.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    27.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    27.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    27.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    27.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    28.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    28.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    28.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    24,
+    28.7,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    25,
+    29.0,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    26,
+    29.2,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    29.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    28,
+    29.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    29,
+    30.0,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    30,
+    33.7,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.19,
+    0.00087
+   ],
+   "forbid": [
+    1,
+    1.65,
+    0.00015
+   ],
+   "loop": [
+    6,
+    12.98,
+    0.0024
+   ],
+   "shape": [
+    1,
+    0.98,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.53,
+    0.00643
+   ],
+   "hear": [
+    3,
+    4.73,
+    0.00072
+   ],
+   "check": [
+    1,
+    3.52,
+    0.00716
+   ]
+  },
+  "by_part": {
+   "run_calls": 7,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>read_through": 13,
+   "run_calls>reread_offers": 1,
+   "run_calls>read_set": 5
+  },
+  "paused": 4.71,
+  "waited": 0,
+  "requests": 30,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 33.7
+ }
+]

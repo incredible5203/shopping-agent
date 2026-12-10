@@ -1,0 +1,859 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching glasses are found",
+    "approval": false
+   }
+  ],
+  "at": 4.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "prescription glasses",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "cheapest",
+     "musts": [
+      "lens power: up to +/- 6.00",
+      "lens color: clear or multicolor"
+     ]
+    }
+   ],
+   "budget": 2150,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Total of 3 messages from your side, no more.",
+    "Wrap up inside 38 steps, otherwise it doesn't count.",
+    "If nothing found, just say so; do not offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"prescription glasses lens power up to 6.00 clear multicolor\"}"
+   }
+  ],
+  "at": 5.1
+ },
+ {
+  "kind": "shorter",
+  "from": "prescription glasses lens power up to 6.00 clear multicolor",
+  "to": "prescription glasses",
+  "rows": 4,
+  "at": 5.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f19f3add8927\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-749e25fece7c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-70fe9e550b26\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-115ec17d0fa9\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-f19f3add8927",
+   "p-749e25fece7c",
+   "p-70fe9e550b26",
+   "p-115ec17d0fa9"
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "recommended gender",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "frame type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color family",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "metal",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "is unisex",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "shape",
+    "recommended gender",
+    "frame type",
+    "color family",
+    "material",
+    "metal",
+    "is unisex",
+    "power lenses"
+   ]
+  },
+  "at": 7.9
+ },
+ {
+  "kind": "ask",
+  "q": "What shape or recommended gender would you like for the prescription glasses?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 7.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "shape",
+   "recommended gender"
+  ],
+  "next": [],
+  "short": true,
+  "at": 9.3
+ },
+ {
+  "kind": "ask",
+  "q": "What frame type or color family would you like for the prescription glasses?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 9.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "frame type",
+   "color family"
+  ],
+  "next": [],
+  "short": true,
+  "at": 10.6
+ },
+ {
+  "kind": "ask",
+  "q": "What material, metal or is unisex would you like for the prescription glasses?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 10.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "material",
+   "metal",
+   "is unisex"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.6
+ },
+ {
+  "kind": "turn",
+  "text": "Listing p-f19f3add8927 has lens color multicolor and lens power 0.1 to 0.4, within the ±6.00 limit, at 52 cents and in stock. All four candidates tie at 52 cents, so I'll cart this one. The interviewer's answers add no new requirements.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-f19f3add8927\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 15.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds one listing, p-f19f3add8927, at 52 cents, which is the cheapest fitting option and within budget. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "turn",
+  "text": "The checkout returned a note suggesting I search under other names for cheaper rows. The shopper asked for the cheapest fitting pair, so I'll run one more search to check.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"myopia glasses\"}"
+   }
+  ],
+  "at": 20.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 21.1
+ },
+ {
+  "kind": "turn",
+  "text": "The new search shows nothing priced below 52 cents, so the cart pick is still the cheapest. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.7
+ },
+ {
+  "kind": "hunt",
+  "steps": 17,
+  "new_rows": 47,
+  "cart": [
+   "p-f19f3add8927"
+  ],
+  "at": 26.7
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-f19f3add8927"
+  ],
+  "changed": 0,
+  "at": 26.9
+ },
+ {
+  "kind": "read_on",
+  "steps": 3,
+  "sets": 1,
+  "new_rows": 12,
+  "at": 27.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-f19f3add8927"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 32.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 31,
+  "cost": 0.01712,
+  "calls": 13,
+  "at": 32.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.44,
+    "in": 3245,
+    "cached": 0,
+    "written": 0,
+    "out": 992,
+    "thought": 598,
+    "usd": 0.0008205,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.25,
+    "in": 472,
+    "cached": 0,
+    "written": 0,
+    "out": 214,
+    "thought": 173,
+    "usd": 0.0001542,
+    "end": "stop"
+   },
+   {
+    "at": 4.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.63,
+    "in": 4186,
+    "cached": 3608,
+    "written": 326,
+    "out": 73,
+    "thought": 0,
+    "usd": 0.00013853,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.33,
+    "in": 4923,
+    "cached": 3934,
+    "written": 987,
+    "out": 264,
+    "thought": 21,
+    "usd": 0.000294915,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.22,
+    "in": 1640,
+    "cached": 0,
+    "written": 0,
+    "out": 141,
+    "thought": 0,
+    "usd": 0.00469,
+    "end": "stop"
+   },
+   {
+    "at": 7.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.38,
+    "in": 1058,
+    "cached": 0,
+    "written": 0,
+    "out": 251,
+    "thought": 197,
+    "usd": 0.0002313,
+    "end": "stop"
+   },
+   {
+    "at": 9.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.37,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 256,
+    "thought": 204,
+    "usd": 0.0002343,
+    "end": "stop"
+   },
+   {
+    "at": 10.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.98,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 395,
+    "thought": 315,
+    "usd": 0.0003034,
+    "end": "stop"
+   },
+   {
+    "at": 12.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.11,
+    "in": 7163,
+    "cached": 4921,
+    "written": 1990,
+    "out": 630,
+    "thought": 427,
+    "usd": 0.00063816,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.36,
+    "in": 7417,
+    "cached": 6911,
+    "written": 504,
+    "out": 168,
+    "thought": 90,
+    "usd": 0.00021631,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.96,
+    "in": 7974,
+    "cached": 7415,
+    "written": 557,
+    "out": 470,
+    "thought": 358,
+    "usd": 0.000378975,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.07,
+    "in": 692,
+    "cached": 0,
+    "written": 0,
+    "out": 147,
+    "thought": 91,
+    "usd": 0.0001427,
+    "end": "stop"
+   },
+   {
+    "at": 21.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.56,
+    "in": 9096,
+    "cached": 7972,
+    "written": 1122,
+    "out": 153,
+    "thought": 86,
+    "usd": 0.00029667,
+    "end": "tool_calls"
+   },
+   {
+    "at": 28.0,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 4.56,
+    "in": 1976,
+    "cached": 0,
+    "written": 0,
+    "out": 463,
+    "thought": 443,
+    "usd": 0.008582,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    5.1,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    3,
+    6.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    7.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    9.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    10.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    15.7,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    20.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    22.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    22.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    22.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    23.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    23.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    23.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    23.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    24.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    24.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    24.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    24.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    25.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    25.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    25.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    25.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    24,
+    26.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    25,
+    26.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    26,
+    26.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    26.9,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    28,
+    27.2,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    29,
+    27.4,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    30,
+    27.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    31,
+    32.5,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.44,
+    0.00082
+   ],
+   "forbid": [
+    1,
+    2.25,
+    0.00015
+   ],
+   "loop": [
+    6,
+    10.95,
+    0.00197
+   ],
+   "plan": [
+    1,
+    1.22,
+    0.00469
+   ],
+   "hear": [
+    3,
+    4.73,
+    0.00076
+   ],
+   "shape": [
+    1,
+    1.07,
+    0.00014
+   ],
+   "check": [
+    1,
+    4.56,
+    0.00858
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "run_calls>shorter_search": 1,
+   "interview>send": 3,
+   "run_calls>read_through": 17,
+   "run_calls>reread_offers": 1,
+   "run_calls>read_set": 3
+  },
+  "paused": 5.47,
+  "waited": 0,
+  "requests": 31,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 32.5
+ }
+]

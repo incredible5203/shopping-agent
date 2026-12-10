@@ -79,6 +79,36 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run16 and run17: the ceiling and P-L (December 10, 2026, on the user's instruction)
+
+fork_2 alone (rule-3 ceiling, pre-call check and P-L, `98d8046b…`, build `2dcefaa66`), with the new key.
+- **Spend:** $0.438 + $0.184 = $0.62 against the $1.0 cap; no refused calls. The watch at $0.97 was not reached.
+- **Outputs:** [`analysis/paid_compare_pl.out`](analysis/paid_compare_pl.out),
+  [`analysis/ruled_paid.out`](analysis/ruled_paid.out).
+
+| | run16 / run17 | run14 / run15 (before the ceiling) |
+|---|---|---|
+| Replica, 30 goals | **28/30** | 27/30 |
+| Replica cost per episode (mean / max) | **$0.0146 / $0.0361** | $0.0228 / $0.0804 |
+| Basket goals | **7/24** | 16/20 (5 baskets finished) |
+| Complete baskets / declined | 0 / 3 of 6 | 3 / 0 of 5 |
+| Basket cost per episode (mean) | $0.031 | $0.051 |
+
+- **Single goals fit the ceiling.** The replica matches the best score so far at 64% of the earlier cost. Every
+  episode stayed under $0.0377.
+- **Four-item baskets broke under the ceiling.** All 6 stayed under it, but:
+  - **Two baskets judged right in run15 were declined after the model was starved.** The model loop ran out of
+    budget at steps 32 and 62 of 128 (25 and 14 calls skipped). The forced finish then found one ruled-out line (the
+    silent cola can; a shirt for "fabric: polyester") and, by P-H's finish rule, ended the whole basket without a
+    purchase. Eight goals run15 had right were lost.
+  - **Where the money went.** The heavy plan took $0.012-0.016 (33-43% of the ceiling) at the start, and the loop
+    about $0.001 per call. No heavy final check ran; every basket check fell to the light model.
+  - **One brief came back as malformed JSON** (an unquoted key). Its recovery goes straight to the heavy model
+    (`brief.dear`, $0.023, 62% of the ceiling). That is 1 of 107 episodes in runs 12-17.
+  - **The third decline** is the basket the model declined in run08, run11 and run13.
+
+Plan section 24 states the root causes.
+
 ### P-L. A pick rule per item, and a targeted final check (December 10, 2026)
 
 Done in the working source, from plan section 23 (R-L1, R-L2).
