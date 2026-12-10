@@ -79,6 +79,33 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run08: long baskets with P-G (December 10, 2026, on the user's instruction)
+
+v8 and fork_2 (P-A to P-G and the refusal fix, `7cec4cc3…`, build `27e7ebc49`) ran on the same six four-goal
+baskets as run07, for $0.70 in all. The output is in [`analysis/paid_compare_long2.out`](analysis/paid_compare_long2.out).
+
+| | v8 | fork_2 | run07 + run08 (v8 / fork_2) |
+|---|---|---|---|
+| Complete baskets | 0/6 | 0/6 | 1/12 / 1/12 |
+| Goals judged correct | 10/24 | 16/24 (+1 unjudged) | 27/48 / 29/48 |
+| Declined | 2 | 0 | 2 / 1 |
+| Cost per episode (mean / max) | $0.056 / $0.084 | $0.061 / $0.078 | |
+
+- **Hidden needs.** P-G's effect does not show at this size.
+  - fork_2's questions named a hidden field 2 times in 18 in both runs, and drew one reveal in each. In run08 it
+    asked the cola's "pack type" and got it right.
+  - Its statistics come from the listings opened before the first question, about six per item: 24 opened of 72
+    rows seen in the episode checked.
+  - Only 12% of race-48 result rows carry attributes (10,530 of 87,034), so the race gives it little more. The offline
+    check with eight listings read had shown no gain either.
+  - It still asked a variant field ("options") and a neighbouring field ("max upload speed" where download speed was
+    hidden).
+- **Run-to-run spread is large.** v8 went from 17/24 to 10/24 goals on the same baskets. Twelve episodes per slot do
+  not separate the agents. fork_2 is ahead on goals (29 against 27) and declines (1 against 2).
+- **Cost.** fork_2's mean rose to $0.061 per four-item episode, against $0.046 in run07, and one episode reached the
+  $0.078 hard cap. That is above the race run budget's share ($0.0556) for the longest tasks. The race estimate is
+  still within $5: four-item tasks are about a sixth of race 48. Keep it in view.
+
 ### Key refusals and run cost (December 10, 2026, after Kevin's validator analysis)
 
 Kevin's [validator 77916de analysis](../../notes/public-validator-77916de-impact-2026-12-10.md) and
