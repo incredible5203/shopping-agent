@@ -181,13 +181,15 @@ expected race effect.
 - **Decision.** The author (Kevin after the handover) decides, and the
   ledger records the result.
 
-## 5. Budget and decisions for the user
+## 5. Budget and decisions (confirmed by the user, December 10, 2026)
 
-| Decision | Proposal |
+The user confirmed all three as proposed ("세가지 결정을 제안대로 확정하시오").
+
+| Decision | Confirmed |
 |---|---|
-| D-F2-1. Paid budget for the v1 cycle | $5. One replica run is about $0.43; one basket run about $0.13; a race-48-form set about $0.3. That allows about three measurement rounds. |
-| D-F2-2. Harvesting races 49 and 50 | Use the public feedback API, as for race 48; no cost |
-| D-F2-3. Order | Phase 0 now (no build), Phase 1 as soon as race 50 data exist, Phase 2 after the handover |
+| D-F2-1. Paid budget for the v1 cycle | **$5.** One replica run is about $0.43, one basket run about $0.13 and a race-48-form set about $0.3, so the budget allows about three measurement rounds. Every paid run is entered in the line's ledger against this budget. A run that would pass it needs the user again. |
+| D-F2-2. Harvesting races 49 and 50 | **The public feedback API, as for race 48; no cost.** The raw downloads stay outside the repository. Derived profiles and hashes are committed under `forks/fork_2/analysis/`. |
+| D-F2-3. Order | **Phase 0 now (no build). Phase 1 as soon as race 50 data exist. Phase 2 after the handover.** |
 
 ## 6. What this plan does not do
 

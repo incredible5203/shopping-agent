@@ -583,3 +583,7 @@ user confirmed the uniform reading
   - **Phases 3-4:** gates, paid measurement and the submission check.
   - The ranked hypotheses start with process requirements on multi-item
     tasks, the largest race-48 failure class.
+- **Decisions confirmed (same day).** The user confirmed D-F2-1 to D-F2-3
+  as proposed: a $5 paid budget for the fork_2 v1 cycle, race 49 and 50
+  harvested through the public feedback API at no cost, and the order
+  Phase 0 now, Phase 1 on race 50 data, Phase 2 after the handover.
