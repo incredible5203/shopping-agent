@@ -2047,3 +2047,34 @@ sources: harvested race-49 episodes through the unauthenticated public feedback 
 documentation.
 
 **Consequence.** Neither line meets D30. The submission decision waits.
+
+## 73. The interface root cause, from public sources (about 13:40 UTC, December 10)
+
+**Race 49.** Its episodes are not released yet: every problem's `validator_results` is empty. The harvest refreshed
+the public index only.
+
+**ORO's public miner guide** (`public/oro/docs/miner-guide.md`, at 77916de):
+- An agent reads each world's tools from `problem_data["environment"]["policy_view"]["tools"]`, in OpenAI function
+  format.
+- A call with invalid arguments uses a step and returns an error observation.
+- "The practice world, like the qualifying world, is compiled separately from race worlds, and race worlds include
+  situations, tools and rules no public world" has.
+- "Don't tune an agent to the practice world's tools, wording …"
+
+**Root cause, for both lines.** Each engine builds tool calls from argument shapes it assumes, and does not use the
+declared JSON schema of each tool. Neither recovers from an invalid-argument error observation. X0's plan validation
+is tied to the same assumed shapes.
+- The replica and the shared corpus vary names, wrappers and records, but not the structure of tool parameters
+  (typed, nested, enumerated or array-valued). No development world exercised that structure.
+- The sealed failures are consistent with this: X2's discovery calls were refused, and every X0 plan failed
+  validation.
+- The practice world's own tools are not used for patching, under D23 and ORO's guidance.
+
+**General design.**
+- Arguments are built from the declared schema: every required parameter, the declared types and enums, and nested
+  objects and arrays.
+- An error observation about the arguments is read and repaired once, against the schema.
+- The plan or brief refers to tool roles and values, not to an assumed argument shape.
+
+Development data comes from a new interface held-out set: OpenAI-format tool variants built by an independent agent
+from the general function-schema space, not modelled on any world's tools.
