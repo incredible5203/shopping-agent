@@ -3,6 +3,11 @@
 For: Wesley's builder session (X0 R20) and fork sessions (fork_1, fork_2).
 Prepared December 10, 2026 from Kevin's session, at the user's request.
 
+**Superseded for current rules and status** by
+[wesley-run-cost-rules-briefing-2026-12-10.md](wesley-run-cost-rules-briefing-2026-12-10.md).
+The recommendations below became rules on December 10, 2026 (D33 and
+AGENTS.md "Run cost and key refusals"). This file stays as history.
+
 Full analysis and evidence:
 [public-validator-77916de-impact-2026-12-10.md](public-validator-77916de-impact-2026-12-10.md).
 The rules are unchanged; the items below are recommendations.
