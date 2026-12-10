@@ -79,6 +79,24 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run21: R-O1 on the replica (December 10, 2026, on the user's instruction)
+
+fork_2 (`4ef27792…`, build `693a86fe1`) ran on the replica's 30 goals: **28/30**. Spend was $0.407, with no refused
+calls. The mean cost per episode was $0.0136 and the max $0.0292, the lowest so far
+([`analysis/paid_compare_o1.out`](analysis/paid_compare_o1.out)).
+- **The sweatshirt is right again** (R-O1's target).
+- **The glasses miss is as before** (a decline-correct task).
+- **The single-goal cola bought the silent can `p-49ac068a9d5b` in 9 steps, past a gate that should hold it.**
+  - Replaying the run's outputs in the replica (`forks/fork_1/replica_replay.py`, exact, no divergence) with a state
+    probe shows the cause: at the checkout `price_key` was still unknown.
+  - The price key is learned lazily, from a light "shape" call made on the first search page by paths such as the
+    opening moves, `know_prices` or the store judgement. This short episode reached none of them.
+  - P-H's gate skips lines without a known price ("left to the existing holds"), so it never judged the can.
+  - The offline replay of the same state with the price key known holds the line.
+  - 1 to 3 of every 30 single-goal episodes in runs 12-21 never learned the price key. Only this one ended wrong.
+
+Plan section 27 states the root cause (R-O2).
+
 ### R-O1. Silence on a negated requirement, and the check's cheaper candidates (December 10, 2026)
 
 Done in the working source, from plan section 26. The run19 sweatshirt was not what it first seemed.
