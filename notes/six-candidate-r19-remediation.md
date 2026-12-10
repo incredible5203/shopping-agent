@@ -1961,3 +1961,16 @@ git). It ran `xfamily/X0/agent_v1.py` (`15abb969…`) with runner `6b1342b`, the
 
 **Consequence.** X0 v1 fails D30. X2 v1's sealed run is held. X2 v7+ changed its model protocol too, and only v4 was
 ever run on real output.
+
+## 70. Decision D37: a real-output check before every sealed run, and one more sealed run for X0 (user, about 11:55 UTC, December 10)
+
+The user approved the coordinator's two requests: "권고대로 승인한다".
+1. **The real-output check becomes a step of D30.** It runs after the verification review and the D35 fixes, and
+   before the sealed run. Each line runs on the qualifying replica (development data, not sealed) with real model
+   calls through the paid harness: about 10 tasks per engine, about $0.2 in total for both lines.
+   - It accepts the model protocol: real outputs validate, or fall back to the code-only path, and episodes finish.
+   - The planner or reader outputs it captures are development data.
+   - A line whose episodes stop on real output does not go to its sealed run.
+2. **X0 gets one more sealed run.** The v1 run failed on its protocol before any decision was judged. Once X0 v40
+   passes the real-output check, it gets one further sealed practice-world run under D30 and D33. X2's first sealed
+   run follows its own real-output check.
