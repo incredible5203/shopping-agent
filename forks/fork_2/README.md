@@ -79,6 +79,27 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-H. One evidence test at every order path (December 10, 2026)
+
+Done in the working source, from the wrong-listing analysis below. A cart line that `ruled_out` rejects for its own
+item is handled on every path an order can take. Lines whose record was not read, or that have no price, are left to
+the existing holds.
+- **The model's checkout call.** After the gate reads the cart's records, each such line is replaced in code by that
+  item's best-evidence listing that keeps the cart within budget (`ranked_fits`, `plan_affordable`). When no read
+  listing can replace it, the checkout is held, at most twice per line, and then the episode ends without a purchase,
+  as P-A's rule requires.
+- **The forced finish.** The same swap runs before buying. An item left without such a line ends the episode without a
+  purchase.
+- **Code purchases** (`complete_cart`) refuse a plan with such a line.
+
+Evidence:
+- **Replica-judged paid runs** ([`analysis/order_gate_check.py`](analysis/order_gate_check.py)): the test stops 12 of
+  15 wrong lines and 0 of 115 accepted lines.
+- **Offline** ([`checks/order_gate.py`](checks/order_gate.py)) 5/5; the P-G source 0/5. The cases: a silent line is
+  replaced by the proven one; with no replacement it is held twice and then ends without a purchase; a proven line
+  passes; the forced finish replaces the line, or ends without a purchase when none is read.
+- Other checks unchanged. The gate passes in full: structural Jaccard 0.930 against v8.
+
 ### Wrong-listing analysis (December 10, 2026)
 
 The 15 `request_not_met` goals of the replica-judged paid runs are four tasks with the same listing chosen repeatedly
