@@ -2,11 +2,14 @@
 
 Compares the fork artifact with every team version submitted on another hotkey
 (read from Git at its recorded build commit) and with the team's current
-unpublished sources (tracked files at HEAD). Reports structural Jaccard and
-identical normalised functions (as build_fork.features computes them) and long
-prompt paragraphs shared word for word.
+unpublished sources (tracked files at HEAD): the S/M/X sources, the X-family
+version files and release artifacts, and every version file and build of the
+other forks. Reports structural Jaccard and identical normalised functions (as
+build_fork.features computes them) and long prompt paragraphs shared word for
+word.
 
-Usage: python3 -I team_check.py [--json PATH]
+Usage: python3 -I team_check.py [--artifact PATH] [--json PATH]
+(the default artifact is forks/fork_1/dist/agent.py)
 """
 import argparse
 import ast
@@ -37,7 +40,19 @@ CURRENT = [
     'miners/01_single_precision/agent.py', 'miners/01_single_precision/agent_v1.py',
     'miners/02_multi_optimizer/agent.py', 'miners/02_multi_optimizer/agent_v1.py',
     'miners/03_mixed_adaptive/agent.py', 'miners/03_mixed_adaptive/agent_v1.py',
+    'release/x0/agent.py', 'release/x2/agent.py', 'xfamily/X0/agent_v0.py', 'xfamily/X2/agent_v0.py',
 ]
+
+
+def tracked(pattern):
+    out = subprocess.run(['git', '-c', f'safe.directory={ROOT}', 'ls-files', pattern], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [line for line in out.splitlines() if line.strip()]
+
+
+def other_forks(artifact):
+    own = artifact.resolve().relative_to(ROOT).parts[:2]
+    paths = tracked('forks/fork_*/agent_v*.py') + tracked('forks/fork_*/dist/agent.py')
+    return sorted(p for p in paths if tuple(Path(p).parts[:2]) != own)
 
 
 def git_bytes(commit, path):
@@ -74,15 +89,19 @@ def compare(mine, mine_par, label, payload, tmp):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--json')
+    parser.add_argument('--artifact')
     args = parser.parse_args()
-    artifact = FORK / 'dist' / 'agent.py'
+    artifact = Path(args.artifact).resolve() if args.artifact else FORK / 'dist' / 'agent.py'
     mine = bf.features(artifact)
     mine_par = paragraphs(artifact.read_bytes())
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         for label, commit, path in SUBMITTED:
             rows.append(compare(mine, mine_par, label, git_bytes(commit, path), tmp))
-        for path in CURRENT:
+        for path in CURRENT + other_forks(artifact):
+            if not tracked(path):
+                rows.append({'against': 'HEAD/' + path, 'error': 'not tracked at HEAD'})
+                continue
             rows.append(compare(mine, mine_par, 'HEAD/' + path, git_bytes('HEAD', path), tmp))
     report = {'artifact': str(artifact.relative_to(ROOT)), 'rows': rows,
               'max_structural_jaccard': max(r.get('structural_jaccard') or 0 for r in rows),

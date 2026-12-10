@@ -1,0 +1,137 @@
+{
+ "candidate": {
+  "path": "forks/fork_2/agent_v0.py",
+  "bytes": 747005,
+  "sha256": "7c605e8d4027bafa6c90eef80ef7cd4469eb07f479439704c55aac6a6febfdb6",
+  "freeze_commit": "233149d56"
+ },
+ "measured_utc": "2026-12-10T12:40Z",
+ "method": "build_fork.features (structural 12-gram Jaccard, containment, identical normalised functions, prompt 7-gram Jaccard) and team_check.paragraphs (long prompt paragraphs), whole files",
+ "within_and_across_coldkeys": [
+  {
+   "against": "emerald/hot1 cruz (fork_1 v0, submitted 2026-12-09)",
+   "source": "HEAD:forks/fork_1/agent_v0.py",
+   "bytes": 85138,
+   "structural_jaccard": 0.0048,
+   "containment_of_candidate": 0.0052,
+   "containment_of_other": 0.0544,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0091,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot1 S0 v19 free",
+   "source": "4520891:miners/01_single_precision/agent.py",
+   "bytes": 402632,
+   "structural_jaccard": 0.0089,
+   "containment_of_candidate": 0.0126,
+   "containment_of_other": 0.0292,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot2 M0 v19 win",
+   "source": "4520891:miners/02_multi_optimizer/agent.py",
+   "bytes": 418296,
+   "structural_jaccard": 0.0097,
+   "containment_of_candidate": 0.0142,
+   "containment_of_other": 0.0301,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot2 M0 v21",
+   "source": "86830260:miners/02_multi_optimizer/agent.py",
+   "bytes": 487905,
+   "structural_jaccard": 0.0101,
+   "containment_of_candidate": 0.0153,
+   "containment_of_other": 0.029,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot3 X0 v19 mind",
+   "source": "4520891:miners/03_mixed_adaptive/agent.py",
+   "bytes": 562631,
+   "structural_jaccard": 0.0114,
+   "containment_of_candidate": 0.018,
+   "containment_of_other": 0.0304,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "ridge/hot3 X0 v33 find_goods",
+   "source": "50aeef122:miners/03_mixed_adaptive/agent.py",
+   "bytes": 808894,
+   "structural_jaccard": 0.0122,
+   "containment_of_candidate": 0.0221,
+   "containment_of_other": 0.0264,
+   "identical_functions": 0,
+   "prompt_jaccard": 0.0,
+   "shared_prompt_paragraphs": 0
+  },
+  {
+   "against": "source sasu_v8 (public 2026-12-10 01:31:23 UTC)",
+   "source": "HEAD:winners/research/consistency-2026-12-09/sources/06b18422-cab0-7988-8000-c61201e76116/agent.py",
+   "bytes": 713119,
+   "structural_jaccard": 0.8902,
+   "containment_of_candidate": 0.9194,
+   "containment_of_other": 0.9655,
+   "identical_functions": 1004,
+   "prompt_jaccard": 0.9456,
+   "shared_prompt_paragraphs": 177
+  }
+ ],
+ "team_check_binding_2": {
+  "ok": true,
+  "max_structural_jaccard": 0.012231,
+  "identical_functions": 0,
+  "shared_prompt_paragraphs": 0,
+  "compared": 29
+ },
+ "all_public_top": [
+  {
+   "against": "source.sasu_v8",
+   "structural_jaccard": 0.890217,
+   "prompt_jaccard": 0.945609,
+   "identical_functions": 1004
+  },
+  {
+   "against": "public.sasu_v1",
+   "structural_jaccard": 0.866296,
+   "prompt_jaccard": 0.954681,
+   "identical_functions": 981
+  },
+  {
+   "against": "public.claims-suite160-race46",
+   "structural_jaccard": 0.819545,
+   "prompt_jaccard": 0.931826,
+   "identical_functions": 982
+  },
+  {
+   "against": "public.06b0720a-285b-7064-8000-38beaec95a54",
+   "structural_jaccard": 0.186354,
+   "prompt_jaccard": 0.581121,
+   "identical_functions": 184
+  },
+  {
+   "against": "public.06aef3d7-bf0f-779c-8000-ee9b2a46ce76",
+   "structural_jaccard": 0.130193,
+   "prompt_jaccard": 0.40778,
+   "identical_functions": 99
+  },
+  {
+   "against": "public.06af0c4d-6ea3-7367-8000-bf906703c8c6",
+   "structural_jaccard": 0.129871,
+   "prompt_jaccard": 0.521179,
+   "identical_functions": 100
+  },
+  {
+   "compared_public_agents": 355
+  }
+ ]
+}
