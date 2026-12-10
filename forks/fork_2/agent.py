@@ -7388,10 +7388,19 @@ class Interview:
         return LIST_SIZE if len(self.items) == 1 else LIST_MIXED
 
     def list_now(self) -> int:
+        if len(self.items) > 1 and self.coverage_short():
+            return 1
         wide = self.wide_ok
         if self.msgs_free() <= 1:
             return max(self.limits.list_last, self.limits.list_wide if wide else 0)
         return self.limits.list_wide if wide else self.limits.list_pair
+
+    def uncovered(self, other_than: int=0) -> list[int]:
+        return [n for n in self.lanes if n != other_than and self.lanes.get(n) and self.lane_spent.get(n, 0) == 0]
+
+    def coverage_short(self, other_than: int=0) -> bool:
+        waiting = self.uncovered(other_than)
+        return bool(waiting) and self.msgs_free() <= len(waiting) + (0 if other_than else 1)
 
     @property
     def listing(self) -> bool:
@@ -7463,7 +7472,7 @@ class Interview:
     def ask_next(self, told: list[str], floor: int=6) -> list[tuple[int, str, str]]:
         for _ in range(LIST_SIZE):
             self.follow_up = [f for f in self.follow_up if not self.told_about(f[0], f[1][0])]
-            if self.follow_up:
+            if self.follow_up and (not (len(self.items) > 1 and self.coverage_short(self.follow_up[0][0]))):
                 number, labels, shown = self.follow_up.pop(0)
             else:
                 number, labels = self.next_ask(self.lanes, self.lane_found, self.lane_spent, self.lane_used)
