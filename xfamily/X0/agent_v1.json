@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "line": "X0 (mixed_adaptive orchestrator)",
+ "build": "v39",
+ "identity": "mixed_adaptive.orchestrator.v39",
+ "completed": "2026-12-10",
+ "build_commit": "7feafc5e1",
+ "release_commit": "fbb54fe4d",
+ "source": {
+  "path_at_commit": "implementations/mixed_adaptive/agent.py",
+  "bytes": 840613,
+  "sha256": "3b44ec3a2598089ab2a1b072e0caf1042b75bfef5ef5da7f07131282768181ec"
+ },
+ "artifact": {
+  "path_at_commit": "release/x0/agent.py",
+  "bytes": 839817,
+  "sha256": "15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5"
+ },
+ "gates": {
+  "record": {
+   "commit": "fbb54fe4d",
+   "path": "release/x0/release.json"
+  },
+  "release_gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_list": "2026-12-09.1+D17",
+  "review": "notes/six-candidate-r19-remediation/x0/x0-r20-package3-review.md (v38 verification review; v39 fixes its class (a)/(b) findings, record section 10)",
+  "shared_corpus": {
+   "manifest": "notes/heldout-corpus/manifest.json (b8876abfb)",
+   "results": "/work/_tensor/oro/heldout-corpus/results/x0v39-release.json"
+  },
+  "measurements": {
+   "replica_compiling_correct_of_510": 381,
+   "guards_wrong": 0,
+   "reviewer_probes_549": "441 correct / 0 wrong orders / 29 wrong declines / 79 stops",
+   "shared_corpus_736": "342 correct / 83 wrong orders / 3 wrong declines / 308 stops"
+  }
+ },
+ "frozen_for": "sealed practice-world acceptance run (D23, D30, D33, D35)",
+ "paid_evaluations": [],
+ "submissions": [],
+ "status": "frozen candidate for its sealed run; not submitted",
+ "version_file": "xfamily/X0/agent_v1.py"
+}

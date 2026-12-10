@@ -23,10 +23,9 @@ by hash, never `release/x0/agent.py` or the `miners/` file.
 | Version | Completed | Build commit | Identity | Bytes | SHA-256 | Gates | Paid evaluations | Submissions | Status |
 |---|---|---|---|---:|---|---|---|---|---|
 | v0 | 2026-12-09 | `50aeef122` | `mixed_adaptive.orchestrator.v33` | 808,894 | `92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07` | built before the release gate; carries a module header, 182 docstrings, 407 comments and identity constants, as submitted | R19 run7-x0v32-30 (same program); replica run2-x0v33: 0/30 | ridge/hot3, `find_goods`, `06b19439-9274-763b-8000-f3946ec62b13`, ACCEPTED, qualifying 0.0 ([ledger](../../notes/submissions/x0-v33-hot3-2026-12-09/)) | submitted and accepted; superseded |
+| v1 | 2026-12-10 | `7feafc5e1` (release `fbb54fe4d`) | `mixed_adaptive.orchestrator.v39` | 839,817 | `15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5` | `release/x0/release.json` at `fbb54fe4d`: all 12 gates pass; v38 verification review fixes (D35); shared corpus 342/736 | sealed practice-world run pending (D30, D33) | none | frozen candidate for its sealed run; not submitted |
 
-**Next.** v34 (R20 package 1, integrated at `a75019da7`) becomes v1 when its review, pre-check and release gate are
-done and its release artifact is frozen as the candidate for its sealed evaluation. It is the fallback candidate of
-the [X0 rebuild plan](../../notes/r20-x0-rebuild-plan.md); the plan-and-execute rebuild (v35) follows.
+**Next.** v1's sealed practice-world run (D23, D30, D33) decides whether X0 is proposed for submission.
 
 ## History (builds without a version file)
 
@@ -38,3 +37,7 @@ the [X0 rebuild plan](../../notes/r20-x0-rebuild-plan.md); the plan-and-execute 
   [R19 remediation record](../../notes/six-candidate-r19-remediation.md) and its `x0/` package records; v25, v26,
   v27 and v32 were paid-evaluated (`notes/submissions/r19-paid-eval-2026-12-08/`).
 - Earlier identities (v11-v23) are in the R10-R18 remediation records listed in AGENTS.md.
+- **R20 builds without a version file (December 9-10, 2026):** v34 (`a75019da7`, code-first control; reviewed, not
+  submitted), v35 (`e5d2b35d1`, the plan-and-execute rebuild), v36 (scratch only, superseded), v37 (`b7e64d246`),
+  v38 (`ff09eadb5`). Records: `notes/six-candidate-r19-remediation/x0/x0-r20-package1.md` to `x0-r20-package3.md`
+  and their reviews.

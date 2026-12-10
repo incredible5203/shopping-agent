@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "line": "X2 (child of the X family: joint basket frontier)",
+ "build": "v12",
+ "identity": "mixed_adaptive.joint_frontier.v12",
+ "completed": "2026-12-10",
+ "build_commit": "1adca8ea1",
+ "release_commit": "35a1f18ec",
+ "source": {
+  "path_at_commit": "implementations/mixed_adaptive/x2.py",
+  "bytes": 391552,
+  "sha256": "4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2"
+ },
+ "artifact": {
+  "path_at_commit": "release/x2/agent.py",
+  "bytes": 340713,
+  "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997"
+ },
+ "gates": {
+  "record": {
+   "commit": "35a1f18ec",
+   "path": "release/x2/release.json"
+  },
+  "release_gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_list": "2026-12-09.1+D17",
+  "review": "notes/six-candidate-r19-remediation/x2/x2-package11-review.md (v11 verification review; v12 fixes its class (a)/(b) findings)",
+  "shared_corpus": {
+   "manifest": "notes/heldout-corpus/manifest.json (b8876abfb)",
+   "results": "/work/_tensor/oro/heldout-corpus/results/x2v12-release.json"
+  },
+  "measurements": {
+   "replica_correct_of_510": 372,
+   "v11_review_probes_4132": "0 over-budget / 0 violating orders / 0 wrong declines",
+   "shared_corpus_736": "364 correct / 301 wrong orders / 8 wrong declines / 63 stops"
+  }
+ },
+ "frozen_for": "sealed practice-world acceptance run (D23, D30, D33, D35)",
+ "paid_evaluations": [],
+ "submissions": [],
+ "status": "frozen candidate for its sealed run; not submitted",
+ "version_file": "xfamily/X2/agent_v1.py"
+}

@@ -22,12 +22,16 @@ by hash.
 | Version | Completed | Build commit | Identity | Bytes | SHA-256 | Gates | Paid evaluations | Submissions | Status |
 |---|---|---|---|---:|---|---|---|---|---|
 | v0 | 2026-12-09 | `d92fb60b9` (source `x2.py` `5f7fcf70…` at `4c8adc33e`) | `mixed_adaptive.joint_frontier.v5` | 238,850 | `c2301f05dda78f1096c704a608cea252dd7f41044ef24bcd163c99dba97b6159` | `release/x2/release.json` at `d92fb60b9`: all gates pass (identity list 2026-12-09.1) | none of v5 (v4: run9 16/30 with one wrong order; run10 mixed 4/10) | none | not submitted; stopped by D15, superseded when X2 resumed under D25 |
+| v1 | 2026-12-10 | `1adca8ea1` (release `35a1f18ec`) | `mixed_adaptive.joint_frontier.v12` | 340,713 | `f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997` | `release/x2/release.json` at `35a1f18ec`: all 12 gates pass; v11 verification review fixes (D35); shared corpus 364/736 | sealed practice-world run pending (D30, D33) | none | frozen candidate for its sealed run; not submitted |
 
-**Next.** The working source is v6 (`945db6e89`: v5 plus the package-5 review's guard). The rebuild under the
-distinctness design (v7) is running; its release artifact becomes v1 when it passes its gates.
+**Next.** v1's sealed practice-world run (D23, D30, D33) decides whether X2 is proposed for submission (hot5 is the
+proposed hotkey, subject to the wallet and hotkey checks).
 
 ## History (builds without a version file)
 
 - v1-v4: R19 builds, recorded in the [R19 remediation record](../../notes/six-candidate-r19-remediation.md) and
   `notes/six-candidate-r19-remediation/x2/`. v1, v2 and v4 were paid-evaluated
   (`notes/submissions/r19-paid-eval-2026-12-08/` run4, run6, run9, run10).
+- **D25 rebuild builds without a version file (December 9-10, 2026):** v6 (`945db6e89`), v7 (`13206c39d`), v8
+  (`6eb29a746`), v9 (`c48329754`), v10 (`96e497fdf`), v11 (`bb64f89ad`). Records:
+  `notes/six-candidate-r19-remediation/x2/x2-package7.md` to `x2-package12.md` and their reviews.

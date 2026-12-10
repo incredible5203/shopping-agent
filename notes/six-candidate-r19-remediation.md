@@ -1904,3 +1904,29 @@ made for the kind.
 - `identities.json` advances X0 from v38 to v39.
 - Package 3 passes (135).
 - The D36 rows for X0's own package nodes, and the four shared R17 nodes, are listed for the D32 migration.
+
+## 68. Shared corpus on the sealed candidates; version files X0 v1 and X2 v1 (about 11:55 UTC, December 10)
+
+**Shared corpus (D31).**
+
+| Candidate | Correct | Wrong orders | Wrong declines | Stops |
+|---|---|---|---|---|
+| X0 v39 | 342 (v38: 337) | 83 (100) | 3 | 308 |
+| X2 v12 | 364 (v11: 360) | 301 (306) | 8 | 63 |
+
+Worlds that earlier versions had right and the candidate now loses:
+- **X0:** 18 (13 stops, 5 wrong orders). Mostly nested variants, accessory aisles, variant prices and tool shapes.
+- **X2:** 6 (4 stops, 2 wrong orders). Descriptions that name other tools, fees, and consent.
+
+Under D35 the loop stops here: both candidates go to their sealed runs. The residuals are recorded for the next round.
+
+**Version files (AGENTS.md "Version directories"; Kevin's run-cost briefing, item 2).**
+
+| File | Source | Bytes | SHA-256 |
+|---|---|---:|---|
+| `xfamily/X0/agent_v1.py` | X0 v39 release artifact | 839,817 | `15abb969…` |
+| `xfamily/X2/agent_v1.py` | X2 v12 release artifact | 340,713 | `f28fbf1b…` |
+
+- Each has its `agent_v1.json` record and a row in its README version table.
+- Each README's history now lists the R20 and D25 builds that have no version file.
+- The sealed runs, their ledger and the D30/D33 verdict name these files.
