@@ -1,0 +1,72 @@
+{
+ "line": "fork_1 (fork of VENUS v10)",
+ "author": "Kevin (after the handover of 2026-12-10, commit ddebc7998)",
+ "artifact": {
+  "version_file": "forks/fork_1/agent_v8.py",
+  "build": "R7.1",
+  "build_commit": "66b946a6c49b9e7c77320caf4a22a33742b48b7e",
+  "frozen_in": "f83130cf2",
+  "bytes": 164407,
+  "sha256": "165c112e7f58ab96d94122a522be3ee312ade9e15494df0ccb86352eb36a27a5"
+ },
+ "hotkey_check": "notes/submissions/fork1-v8-hotkey-check-2026-12-10/README.md (verdict: submittable on emerald/hot1)",
+ "staging": "The user ran the hash and size assertions (staged-ok), then 'oro inference status' (openrouter connected and default) and 'oro submit' from .venv-oro-cli.",
+ "receipt": {
+  "status": "ACCEPTED",
+  "version_uuid": "06b1abc7-5543-7253-8000-081956469e1a",
+  "message": "Agent submitted successfully",
+  "next_allowed_at": "2026-12-11T08:51:34Z",
+  "wallet": "emerald",
+  "hotkey": "hot1",
+  "hotkey_address": "5FhYk5vJh4EcSC725B4W19rnhmB4Yst38woLorko2ygVNyu4",
+  "agent_name": "cruz",
+  "oro_version_number": 2,
+  "submitted_at": "2026-12-10T14:51:33.506767Z"
+ },
+ "qualifying": {
+  "observed_utc": "2026-12-10T14:54:50Z",
+  "state": "ELIGIBLE",
+  "final_score": 0.6833,
+  "runs": [
+   {
+    "score": 0.7333,
+    "passed": 22,
+    "failed": 8,
+    "completed_at": "2026-12-10T14:53:17Z"
+   },
+   {
+    "score": 0.6333,
+    "passed": 19,
+    "failed": 11,
+    "completed_at": "2026-12-10T14:53:16Z"
+   }
+  ],
+  "failed_in_both_runs": [
+   "t-20fcb00ff0",
+   "t-3254025544",
+   "t-32cbbe307e",
+   "t-38edeb49f9",
+   "t-6fd2a792df",
+   "t-a38af7fbd2",
+   "t-a9bf915ffc",
+   "t-b47de9595e"
+  ],
+  "failed_in_one_run": [
+   "t-3553587b35",
+   "t-58da11237f",
+   "t-e622afe641"
+  ],
+  "is_active_qualifier": true,
+  "race": 50,
+  "code_available_at": "2026-12-15T14:51:33Z"
+ },
+ "pin": "Not set. cruz v1 (06b193ab...) was eliminated in race 49, so auto-pick can only select this version on hot1; no earlier pin is recorded.",
+ "cost_projection": {
+  "qualifying_30_tasks_usd": 0.62,
+  "cap_usd": 1.6,
+  "basis": "$0.0139 per episode (replica run30, replayed for v8) x 30 + $0.20 validator share",
+  "race_bound_usd": 4.0,
+  "race_basis": "ceiling $0.0377 x 90 + $0.60 validator share"
+ },
+ "secrets": "No key, management key or wallet secret is recorded."
+}

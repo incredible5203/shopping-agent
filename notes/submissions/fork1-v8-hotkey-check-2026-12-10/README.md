@@ -11,6 +11,7 @@ the upload. No upload was made.
 | Candidate | [`forks/fork_1/agent_v8.py`](../../../forks/fork_1/agent_v8.py) (R7.1), 164,407 bytes, SHA-256 `165c112e7f58ab96d94122a522be3ee312ade9e15494df0ccb86352eb36a27a5` |
 | Proposed | `emerald`/`hot1`, as the next version of the line that holds `cruz` (fork_1 v0) |
 | Verdict | **Submittable on `emerald`/`hot1`.** The user's authenticated check of registration, `can_submit` and provider state comes at upload. |
+| Final choice | `emerald`/`hot1`, agent `cruz`: accepted 2026-12-10 14:51 UTC as version `06b1abc7…` ([ledger](../fork1-v8-emerald-hot1-2026-12-10/README.md)) |
 
 ## 1. Coldkey inventory (`emerald`)
 
