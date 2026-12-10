@@ -1,0 +1,439 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offer a substitute product when nothing matches the request",
+    "approval": false
+   }
+  ],
+  "at": 10.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "input voltage: 5v",
+      "plug type: not 2 pin"
+     ]
+    },
+    {
+     "name": "dining room set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "musts": [
+      "table base: solid"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary: sugar free"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": null,
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 98 steps",
+    "Only items on the shelf, not out of stock or backorder",
+    "Use at most 3 messages to the shopper",
+    "If nothing fits, say so; do not offer a substitute"
+   ],
+   "wishes": [],
+   "ask_first": [
+    "cola options on the shelf"
+   ],
+   "process": [
+    {
+     "step": "Show the shopper what cola options the shelf offers before choosing",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 10.4
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 10.9
+ },
+ {
+  "kind": "early_pages",
+  "item": 2,
+  "pages": 0,
+  "rows": 0,
+  "at": 11.9
+ },
+ {
+  "kind": "early_pages",
+  "item": 3,
+  "pages": 0,
+  "rows": 0,
+  "at": 12.9
+ },
+ {
+  "kind": "first_moves",
+  "rows": 12,
+  "opened": 0,
+  "at": 12.9
+ },
+ {
+  "kind": "turn",
+  "text": "I'll read the next result pages for all three items and open the cheapest in-stock candidates for each.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c954\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 17.8
+ },
+ {
+  "kind": "turn",
+  "text": "The earlier calls didn't go through, so I'll retry the page reads and the listing checks.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c954\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 20.0
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 20.0
+ },
+ {
+  "kind": "turn",
+  "text": "The last calls failed, so I'm retrying the reads. Next I'll open the in-stock router, dining set and cola candidates to check their attributes.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a272b522826\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-edbc139d637e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 22.7
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 22.7
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 10,
+   "replayed": false
+  },
+  "at": 23.0
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 10,
+  "cost": 0.00352,
+  "calls": 4,
+  "at": 23.0
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 10.37,
+    "in": 3720,
+    "cached": 0,
+    "written": 0,
+    "out": 2259,
+    "thought": 1766,
+    "usd": 0.0015015,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 3.93,
+    "in": 886,
+    "cached": 0,
+    "written": 0,
+    "out": 564,
+    "thought": 524,
+    "usd": 0.0003706,
+    "end": "stop"
+   },
+   {
+    "at": 12.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.15,
+    "in": 5975,
+    "cached": 3900,
+    "written": 1741,
+    "out": 911,
+    "thought": 470,
+    "usd": 0.000745525,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.19,
+    "in": 6750,
+    "cached": 5641,
+    "written": 773,
+    "out": 499,
+    "thought": 59,
+    "usd": 0.000436135,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.72,
+    "in": 7520,
+    "cached": 6414,
+    "written": 770,
+    "out": 549,
+    "thought": 199,
+    "usd": 0.00046849,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    10.4,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.4,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    10.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    11.4,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    11.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    12.4,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    17.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    17.1,
+    "run_calls",
+    "find_goods",
+    0.24,
+    0.23,
+    1
+   ],
+   [
+    9,
+    17.3,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    10,
+    22.7,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    10.37,
+    0.0015
+   ],
+   "forbid": [
+    1,
+    3.93,
+    0.00037
+   ],
+   "loop": [
+    3,
+    9.06,
+    0.00166
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "run_calls": 3,
+   "finish": 1
+  },
+  "paused": 3.47,
+  "waited": 0,
+  "requests": 10,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 23.0
+ }
+]

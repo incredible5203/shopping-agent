@@ -1,0 +1,696 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 7.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "musts": [
+      "table base: solid"
+     ]
+    },
+    {
+     "name": "sugar free cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "sugar: sugar free",
+      "product: cola"
+     ]
+    }
+   ],
+   "budget": 2510,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Only buy items that are on the shelf now",
+    "Stay within 68 steps",
+    "Send at most 3 messages to the shopper",
+    "Do not offer substitutes if nothing fits"
+   ],
+   "wishes": [],
+   "ask_first": [
+    "which cola forms the shelf offers"
+   ],
+   "process": [
+    {
+     "step": "Show the shopper the cola options on the shelf and wait for their choice",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.4
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 9.4
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 10.9
+ },
+ {
+  "kind": "first_moves",
+  "rows": 4,
+  "opened": 4,
+  "at": 10.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free\"}"
+   }
+  ],
+  "at": 13.4
+ },
+ {
+  "kind": "turn",
+  "text": "Dining set A (1760, solid base, in stock) meets the table-base requirement. For the cola, I still need to check the sugar attribute on the in-stock cola listings and the next page of results.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f16bc962edf5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   }
+  ],
+  "at": 16.9
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 2,
+    "label": "form",
+    "hint": "in whatever forms it comes"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "take in the whole ensemble"
+   },
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "take in the whole ensemble"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "pack size",
+    "hint": "how it'll travel, be stored or be shared"
+   },
+   {
+    "item": 2,
+    "label": "container type",
+    "hint": "how it'll travel, be stored or be shared"
+   },
+   {
+    "item": 2,
+    "label": "volume",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style",
+    "colour",
+    "material",
+    "size"
+   ],
+   "2": [
+    "form",
+    "pack size",
+    "container type",
+    "volume"
+   ]
+  },
+  "at": 19.6
+ },
+ {
+  "kind": "ask",
+  "q": "What form would you like for the sugar free cola?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 19.6
+ },
+ {
+  "kind": "ask",
+  "q": "What style would you like for the dining room set?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 20.6
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 20.6
+ },
+ {
+  "kind": "ask",
+  "q": "What pack size, container type or volume would you like for the sugar free cola?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 20.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 2,
+  "done": [
+   "pack size",
+   "container type",
+   "volume"
+  ],
+  "next": [],
+  "short": true,
+  "at": 22.7
+ },
+ {
+  "kind": "turn",
+  "text": "Dining Room Set A (1760, solid base, in stock) and Qidor Cola A (248, sugar free, in stock) both meet the requirements, and together they come to 2008, within the 2510 budget. I'm carting both now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\",\"how_many\":1}"
+   }
+  ],
+  "at": 27.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Qidor Dining Room Set A (1760, solid base, in stock) and Qidor Cola A (248, sugar free, in stock), 2008 in total, within the 2510 budget. You said you're open on form and style, so I'm checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 31.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-f639c94ecd5c",
+   "p-8ed87cb2d5a2"
+  ],
+  "changed": 0,
+  "at": 31.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-f639c94ecd5c",
+   "p-8ed87cb2d5a2"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 36.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 23,
+  "cost": 0.01004,
+  "calls": 9,
+  "at": 36.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.42,
+    "in": 3542,
+    "cached": 0,
+    "written": 0,
+    "out": 1555,
+    "thought": 1106,
+    "usd": 0.0011317,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.63,
+    "in": 708,
+    "cached": 0,
+    "written": 0,
+    "out": 347,
+    "thought": 307,
+    "usd": 0.0002443,
+    "end": "stop"
+   },
+   {
+    "at": 10.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.44,
+    "in": 5796,
+    "cached": 3900,
+    "written": 1592,
+    "out": 422,
+    "thought": 316,
+    "usd": 0.0004794,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.24,
+    "in": 6297,
+    "cached": 5492,
+    "written": 499,
+    "out": 687,
+    "thought": 365,
+    "usd": 0.000491395,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.6,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.94,
+    "in": 1573,
+    "cached": 0,
+    "written": 0,
+    "out": 237,
+    "thought": 0,
+    "usd": 0.005516,
+    "end": "stop"
+   },
+   {
+    "at": 19.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.03,
+    "in": 1046,
+    "cached": 0,
+    "written": 0,
+    "out": 125,
+    "thought": 78,
+    "usd": 0.0001671,
+    "end": "stop"
+   },
+   {
+    "at": 20.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.8,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 306,
+    "thought": 251,
+    "usd": 0.0002599,
+    "end": "stop"
+   },
+   {
+    "at": 22.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.03,
+    "in": 7637,
+    "cached": 5991,
+    "written": 1342,
+    "out": 939,
+    "thought": 684,
+    "usd": 0.00072756,
+    "end": "tool_calls"
+   },
+   {
+    "at": 27.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.07,
+    "in": 8204,
+    "cached": 7333,
+    "written": 522,
+    "out": 514,
+    "thought": 399,
+    "usd": 0.00043048,
+    "end": "tool_calls"
+   },
+   {
+    "at": 31.5,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 4.98,
+    "in": 2243,
+    "cached": 0,
+    "written": 0,
+    "out": 734,
+    "thought": 714,
+    "usd": 0.0005913,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.4,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.4,
+    "first_moves",
+    "find_goods",
+    0.51,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.4,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    8.9,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    2
+   ],
+   [
+    6,
+    9.4,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    9.9,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    10.4,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    13.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    13.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    11,
+    16.9,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    16.9,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    17.1,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    17.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    19.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    20.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    20.6,
+    "interview>send",
+    "contact_customer",
+    0.26,
+    0.25,
+    1
+   ],
+   [
+    18,
+    27.7,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    27.7,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    31.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    31.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    31.3,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    36.5,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.42,
+    0.00113
+   ],
+   "forbid": [
+    1,
+    2.63,
+    0.00024
+   ],
+   "loop": [
+    4,
+    13.78,
+    0.00213
+   ],
+   "plan": [
+    1,
+    1.94,
+    0.00552
+   ],
+   "hear": [
+    2,
+    2.83,
+    0.00043
+   ],
+   "check": [
+    1,
+    4.98,
+    0.00059
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>fill_facts": 4,
+   "run_calls": 10,
+   "interview>send": 3,
+   "run_calls>reread_offers": 2
+  },
+  "paused": 5.48,
+  "waited": 0,
+  "requests": 24,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 36.5
+ }
+]

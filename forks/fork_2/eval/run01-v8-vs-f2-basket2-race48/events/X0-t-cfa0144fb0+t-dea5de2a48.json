@@ -1,0 +1,439 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing is found",
+    "approval": false
+   }
+  ],
+  "at": 5.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "mary janes",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "color: brown",
+      "material: not leather"
+     ]
+    },
+    {
+     "name": "jam or marmalade",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "pack type: large serve pack"
+     ]
+    }
+   ],
+   "budget": 1300,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Wrap up within 68 steps",
+    "Send at most 3 messages",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "soft_crash",
+  "where": "first_moves",
+  "error": "KeyError: 'action'",
+  "at": 7.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large serve pack jam\"}"
+   }
+  ],
+  "at": 9.0
+ },
+ {
+  "kind": "known_result",
+  "step": 1,
+  "at": 9.0
+ },
+ {
+  "kind": "shorter",
+  "from": "large serve pack jam",
+  "to": "large serve",
+  "rows": 0,
+  "at": 9.3
+ },
+ {
+  "kind": "turn",
+  "text": "The first searches returned nothing, so I'll try shorter queries for each item.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   }
+  ],
+  "at": 10.4
+ },
+ {
+  "kind": "known_result",
+  "step": 2,
+  "at": 10.4
+ },
+ {
+  "kind": "turn",
+  "text": "Ledger noted. Opening the in-stock mary janes and jam listings to check their attributes, plus the next page of each search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\",\"token_token\":\"q7152e4\"}"
+   }
+  ],
+  "at": 13.2
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 13.2
+ },
+ {
+  "kind": "turn",
+  "text": "The last round of calls failed without running, so I'm retrying the listing reads that matter: the in-stock mary janes and jam.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cd6168feaa07\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   }
+  ],
+  "at": 15.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 15.1
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger shows step 7 of 68 used, so I have room to retry. The listing reads failed, so I'll try the in-stock mary janes and the jam again.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed2cd187cf18\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   }
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 17.1
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 8,
+   "replayed": false
+  },
+  "at": 17.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 8,
+  "cost": 0.00268,
+  "calls": 6,
+  "at": 17.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.53,
+    "in": 3416,
+    "cached": 0,
+    "written": 0,
+    "out": 1252,
+    "thought": 873,
+    "usd": 0.0009676,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.7,
+    "in": 582,
+    "cached": 0,
+    "written": 0,
+    "out": 186,
+    "thought": 148,
+    "usd": 0.0001512,
+    "end": "stop"
+   },
+   {
+    "at": 7.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.46,
+    "in": 4572,
+    "cached": 3900,
+    "written": 436,
+    "out": 186,
+    "thought": 73,
+    "usd": 0.0002101,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.18,
+    "in": 4894,
+    "cached": 4336,
+    "written": 320,
+    "out": 170,
+    "thought": 40,
+    "usd": 0.00019216,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.74,
+    "in": 5779,
+    "cached": 4656,
+    "written": 885,
+    "out": 625,
+    "thought": 180,
+    "usd": 0.000493485,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.86,
+    "in": 6554,
+    "cached": 5541,
+    "written": 775,
+    "out": 343,
+    "thought": 55,
+    "usd": 0.000347585,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.0,
+    "in": 7064,
+    "cached": 6316,
+    "written": 510,
+    "out": 339,
+    "thought": 160,
+    "usd": 0.00032021,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.5,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    5.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    6.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    6.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    9.0,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    10.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    17.1,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.53,
+    0.00097
+   ],
+   "forbid": [
+    1,
+    1.7,
+    0.00015
+   ],
+   "loop": [
+    5,
+    9.24,
+    0.00156
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 2,
+   "run_calls>shorter_search": 1,
+   "finish": 1
+  },
+  "paused": 2.49,
+  "waited": 0,
+  "requests": 8,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 17.3
+ }
+]

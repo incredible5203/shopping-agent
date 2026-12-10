@@ -1,0 +1,1018 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 10.7
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "pack type: one can or one bottle"
+     ]
+    },
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "material: 100% cotton"
+     ]
+    },
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": 9391,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Use at most 3 messages to the shopper",
+    "Finish within 98 steps",
+    "Show only items on the shelf, in stock",
+    "Do not offer substitutes when nothing fits"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 10.7
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 10.7
+ },
+ {
+  "kind": "early_pages",
+  "item": 3,
+  "pages": 0,
+  "rows": 0,
+  "at": 12.7
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 12.7
+ },
+ {
+  "kind": "turn",
+  "text": "Checking the cheapest in-stock cola candidates, the cheap maternity bottoms, and the remaining search pages for cola and maternity bottoms, plus a broader hoodie search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-844896d5840d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9f8e34c1d7f6\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cotton hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms\",\"token_token\":\"q35bf74\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   }
+  ],
+  "at": 16.1
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 16.1
+ },
+ {
+  "kind": "fill_facts",
+  "n": 1,
+  "at": 20.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 2,
+    "label": "fit",
+    "hint": "feels wrong the moment I'm in it"
+   },
+   {
+    "item": 3,
+    "label": "size",
+    "hint": "six months along"
+   },
+   {
+    "item": 1,
+    "label": "flavour",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sugar content",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "colour",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "colour",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "flavour",
+    "sugar content"
+   ],
+   "2": [
+    "fit",
+    "size",
+    "colour"
+   ],
+   "3": [
+    "size",
+    "style",
+    "colour"
+   ]
+  },
+  "at": 22.3
+ },
+ {
+  "kind": "ask",
+  "q": "What fit or size would you like for the sweatshirt or hoodie?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 22.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 2,
+  "done": [
+   "fit",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 23.7
+ },
+ {
+  "kind": "ask",
+  "q": "What size or style would you like for the maternity bottoms?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 23.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 3,
+  "done": [
+   "size",
+   "style"
+  ],
+  "next": [],
+  "short": true,
+  "at": 25.3
+ },
+ {
+  "kind": "ask",
+  "q": "What flavour or sugar content would you like for the cola?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 25.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "flavour",
+   "sugar content"
+  ],
+  "next": [],
+  "short": true,
+  "at": 27.1
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the earlier plan stands. Cola A (100, single pack, in stock) is the pick. I'm carting it, checking Maternity Bottoms F (965, in stock), and rerunning the hoodie and sweatshirt searches.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-106efeb789d1\",\"how_many\":1}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 29.6
+ },
+ {
+  "kind": "turn",
+  "text": "Cola A is in the trolley. Maternity Bottoms F (965, formal, in stock) fits, so I'm carting it. Next I'm checking the hoodies for 100% cotton, starting with the cheapest in-stock ones (D at 2490, then A at 6640), and reading the next hoodie page.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\",\"how_many\":1}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d136a502bac1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1d307614f3a3\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\",\"token_token\":\"qa5ba54\"}"
+   }
+  ],
+  "at": 33.5
+ },
+ {
+  "kind": "turn",
+  "text": "Cola A and Maternity Bottoms F are in the trolley. For the hoodie, D is not 100% cotton and C is out of stock, so the cheapest remaining candidate is Hoodie E (4150). I'm opening it to check its material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\"}"
+   }
+  ],
+  "at": 37.0
+ },
+ {
+  "kind": "turn",
+  "text": "Cola A and Maternity Bottoms F are already in the trolley. Hoodie E (4150, 100% cotton, in stock) is the cheapest hoodie that fits: D is blended and C is out of stock. I'm adding E now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-784b3c0b7114\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.5
+ },
+ {
+  "kind": "turn",
+  "text": "Cola A, Hoodie E and Maternity Bottoms F are in the trolley at 5215 total. Maternity Bottoms A (772) is cheaper than F, and I haven't checked its occasion yet, so I'm opening it before checkout.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\"}"
+   }
+  ],
+  "at": 43.1
+ },
+ {
+  "kind": "turn",
+  "text": "Maternity Bottoms A (772, formal, in stock) is cheaper than F (965), and it is the cheapest formal, in-stock option. I'm swapping F for A.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-883b70943cd8\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-fb9b6f3e051d\",\"how_many\":1}"
+   }
+  ],
+  "at": 46.4
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger's cart count still lists the Maternity Bottoms F line, but the store confirmed its removal, and the trolley now holds Cola A (100), Hoodie E (4150) and Maternity Bottoms A (772), totalling 5022, within the 9391 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 49.8
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger still counts Maternity Bottoms F in the cart, but the store confirmed its removal. I'll check the trolley before checking out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 53.5
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger matches the trolley: Cola A (100), Hoodie E (4150) and Maternity Bottoms A (772), total 5022 against the 9391 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 56.7
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-106efeb789d1",
+   "p-fb9b6f3e051d",
+   "p-784b3c0b7114"
+  ],
+  "changed": 0,
+  "at": 56.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-106efeb789d1",
+   "p-fb9b6f3e051d",
+   "p-784b3c0b7114"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 60.7
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 33,
+  "cost": 0.02565,
+  "calls": 17,
+  "at": 60.7
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 10.66,
+    "in": 3803,
+    "cached": 0,
+    "written": 0,
+    "out": 2253,
+    "thought": 1814,
+    "usd": 0.0015068,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.76,
+    "in": 969,
+    "cached": 0,
+    "written": 0,
+    "out": 267,
+    "thought": 227,
+    "usd": 0.0002304,
+    "end": "stop"
+   },
+   {
+    "at": 12.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.45,
+    "in": 5754,
+    "cached": 3900,
+    "written": 1553,
+    "out": 806,
+    "thought": 348,
+    "usd": 0.000666225,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.29,
+    "in": 7327,
+    "cached": 5453,
+    "written": 1571,
+    "out": 687,
+    "thought": 344,
+    "usd": 0.000624705,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.63,
+    "in": 1821,
+    "cached": 0,
+    "written": 0,
+    "out": 172,
+    "thought": 0,
+    "usd": 0.005362,
+    "end": "stop"
+   },
+   {
+    "at": 22.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.36,
+    "in": 1081,
+    "cached": 0,
+    "written": 0,
+    "out": 225,
+    "thought": 175,
+    "usd": 0.0002206,
+    "end": "stop"
+   },
+   {
+    "at": 23.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.57,
+    "in": 1079,
+    "cached": 0,
+    "written": 0,
+    "out": 239,
+    "thought": 190,
+    "usd": 0.0002274,
+    "end": "stop"
+   },
+   {
+    "at": 25.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.86,
+    "in": 1079,
+    "cached": 0,
+    "written": 0,
+    "out": 304,
+    "thought": 250,
+    "usd": 0.0002599,
+    "end": "stop"
+   },
+   {
+    "at": 27.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.53,
+    "in": 8042,
+    "cached": 7024,
+    "written": 717,
+    "out": 481,
+    "thought": 137,
+    "usd": 0.000430465,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.05,
+    "in": 9494,
+    "cached": 7741,
+    "written": 1425,
+    "out": 672,
+    "thought": 283,
+    "usd": 0.000624335,
+    "end": "tool_calls"
+   },
+   {
+    "at": 34.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.77,
+    "in": 10795,
+    "cached": 9166,
+    "written": 1288,
+    "out": 415,
+    "thought": 271,
+    "usd": 0.00049426,
+    "end": "tool_calls"
+   },
+   {
+    "at": 37.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.45,
+    "in": 11135,
+    "cached": 10454,
+    "written": 340,
+    "out": 420,
+    "thought": 252,
+    "usd": 0.00039114,
+    "end": "tool_calls"
+   },
+   {
+    "at": 39.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.61,
+    "in": 11485,
+    "cached": 10794,
+    "written": 336,
+    "out": 631,
+    "thought": 483,
+    "usd": 0.00050094,
+    "end": "tool_calls"
+   },
+   {
+    "at": 43.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.36,
+    "in": 11832,
+    "cached": 11130,
+    "written": 347,
+    "out": 655,
+    "thought": 444,
+    "usd": 0.000517675,
+    "end": "tool_calls"
+   },
+   {
+    "at": 46.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.32,
+    "in": 12404,
+    "cached": 11477,
+    "written": 557,
+    "out": 499,
+    "thought": 373,
+    "usd": 0.000470895,
+    "end": "tool_calls"
+   },
+   {
+    "at": 49.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.69,
+    "in": 12778,
+    "cached": 12034,
+    "written": 374,
+    "out": 611,
+    "thought": 535,
+    "usd": 0.00050959,
+    "end": "tool_calls"
+   },
+   {
+    "at": 53.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.26,
+    "in": 13012,
+    "cached": 12408,
+    "written": 247,
+    "out": 509,
+    "thought": 417,
+    "usd": 0.000445155,
+    "end": "tool_calls"
+   },
+   {
+    "at": 56.8,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.93,
+    "in": 4041,
+    "cached": 0,
+    "written": 0,
+    "out": 409,
+    "thought": 389,
+    "usd": 0.012172,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    10.7,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    11.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    11.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    12.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    16.1,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    7,
+    16.1,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    16.4,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    16.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    10,
+    16.9,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    17.2,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    20.7,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    22.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    23.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    25.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    29.6,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    29.7,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    29.9,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    30.2,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    33.5,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    33.5,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    33.7,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    34.0,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    24,
+    37.0,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    39.5,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    43.1,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    46.4,
+    "run_calls",
+    "take_from_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    46.4,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    53.5,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    56.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    56.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    56.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    60.7,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    10.66,
+    0.00151
+   ],
+   "forbid": [
+    1,
+    2.76,
+    0.00023
+   ],
+   "loop": [
+    11,
+    34.78,
+    0.00567
+   ],
+   "plan": [
+    1,
+    1.63,
+    0.00536
+   ],
+   "hear": [
+    3,
+    4.79,
+    0.00071
+   ],
+   "check": [
+    1,
+    3.93,
+    0.01217
+   ]
+  },
+  "by_part": {
+   "first_moves": 5,
+   "run_calls": 21,
+   "interview>fill_facts": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 3
+  },
+  "paused": 4.72,
+  "waited": 0,
+  "requests": 34,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 60.7
+ }
+]

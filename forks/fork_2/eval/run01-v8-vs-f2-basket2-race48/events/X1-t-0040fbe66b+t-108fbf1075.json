@@ -1,0 +1,382 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 5.8
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 5.8
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "input voltage: 5V"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary needs: halal"
+     ]
+    }
+   ],
+   "budget": 1500,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 68 steps",
+    "Send at most 3 messages to the shopper",
+    "Do not offer substitutes when nothing fits"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.8
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 6.3
+ },
+ {
+  "kind": "early_pages",
+  "item": 2,
+  "pages": 0,
+  "rows": 0,
+  "at": 7.3
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-68337ff8ceae\"}"
+   }
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 9.9
+ },
+ {
+  "kind": "turn",
+  "text": "The four detail reads failed to run, so I'm retrying them. Nothing has been carted yet.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-68337ff8ceae\"}"
+   }
+  ],
+  "at": 11.6
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "The four detail reads failed again, so I'm retrying just one to check whether the store is responding.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   }
+  ],
+  "at": 12.9
+ },
+ {
+  "kind": "turn",
+  "text": "Router D is 12V, so it fails the 5V requirement. Next I'm checking Router A and Cola D, the cheapest cola candidate, for their attributes.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   }
+  ],
+  "at": 14.8
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 14.8
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 6,
+   "replayed": false
+  },
+  "at": 15.0
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 6,
+  "cost": 0.00226,
+  "calls": 5,
+  "at": 15.0
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.78,
+    "in": 3458,
+    "cached": 0,
+    "written": 0,
+    "out": 1304,
+    "thought": 927,
+    "usd": 0.0009978,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.68,
+    "in": 624,
+    "cached": 0,
+    "written": 0,
+    "out": 181,
+    "thought": 141,
+    "usd": 0.0001529,
+    "end": "stop"
+   },
+   {
+    "at": 7.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.59,
+    "in": 5254,
+    "cached": 5013,
+    "written": 0,
+    "out": 482,
+    "thought": 238,
+    "usd": 0.00031523,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.68,
+    "in": 5723,
+    "cached": 5013,
+    "written": 467,
+    "out": 342,
+    "thought": 67,
+    "usd": 0.000303805,
+    "end": "tool_calls"
+   },
+   {
+    "at": 11.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.33,
+    "in": 6220,
+    "cached": 5480,
+    "written": 497,
+    "out": 169,
+    "thought": 76,
+    "usd": 0.000225725,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.85,
+    "in": 6498,
+    "cached": 5977,
+    "written": 278,
+    "out": 284,
+    "thought": 107,
+    "usd": 0.00026082,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.8,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    5.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    6.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    6.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    12.9,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    14.8,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.78,
+    0.001
+   ],
+   "forbid": [
+    1,
+    1.68,
+    0.00015
+   ],
+   "loop": [
+    4,
+    7.45,
+    0.00111
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 1,
+   "finish": 1
+  },
+  "paused": 1.75,
+  "waited": 0,
+  "requests": 6,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 15.0
+ }
+]

@@ -1,0 +1,367 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found on the shelf",
+    "approval": false
+   }
+  ],
+  "at": 7.0
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "musts": [
+      "table base: solid"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary: sugar free"
+     ]
+    }
+   ],
+   "budget": 2510,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Only buy items that are on the shelf now",
+    "Finish within 68 steps",
+    "Do not suggest substitutes when nothing is found",
+    "Send at most 3 messages to the shopper"
+   ],
+   "wishes": [],
+   "ask_first": [
+    "what the shelf offers, in each form it comes, before choosing"
+   ],
+   "process": [
+    {
+     "step": "Tell the shopper what the shelf offers, in each form, and wait for their choice",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.0
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 8.5
+ },
+ {
+  "kind": "turn",
+  "text": "I'll check the in-stock dining sets and colas first, since the search rows don't show the table base or sugar content. The sets are A, B and D (C is sold out), and the colas are A, B and D (C is sold out).",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-84bb7c9db0a6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f16bc962edf5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   }
+  ],
+  "at": 12.7
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 12.7
+ },
+ {
+  "kind": "turn",
+  "text": "The earlier reads failed, so I'm retrying the listing checks for the in-stock dining sets (A, B, D) and colas (A, B, D).",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-84bb7c9db0a6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f16bc962edf5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 15.3
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 15.3
+ },
+ {
+  "kind": "turn",
+  "text": "The last reads failed again, so I'm retrying the listing checks. The ledger's budget of 2510 cents covers both items together (2200 + 310). I'll start with the cheapest in-stock set and cola.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   }
+  ],
+  "at": 17.7
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 17.7
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 5,
+   "replayed": false
+  },
+  "at": 18.0
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 5,
+  "cost": 0.00305,
+  "calls": 4,
+  "at": 18.0
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.02,
+    "in": 3542,
+    "cached": 0,
+    "written": 0,
+    "out": 1530,
+    "thought": 1076,
+    "usd": 0.0011192,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.56,
+    "in": 708,
+    "cached": 0,
+    "written": 0,
+    "out": 263,
+    "thought": 218,
+    "usd": 0.0002023,
+    "end": "stop"
+   },
+   {
+    "at": 8.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.13,
+    "in": 5459,
+    "cached": 3900,
+    "written": 1253,
+    "out": 1031,
+    "thought": 439,
+    "usd": 0.000741725,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.61,
+    "in": 6493,
+    "cached": 5153,
+    "written": 1032,
+    "out": 633,
+    "thought": 216,
+    "usd": 0.00052783,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.44,
+    "in": 7240,
+    "cached": 6185,
+    "written": 747,
+    "out": 547,
+    "thought": 233,
+    "usd": 0.000459525,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.0,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    17.7,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.02,
+    0.00112
+   ],
+   "forbid": [
+    1,
+    2.56,
+    0.0002
+   ],
+   "loop": [
+    3,
+    9.18,
+    0.00173
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "finish": 1
+  },
+  "paused": 1.75,
+  "waited": 0,
+  "requests": 5,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 18.0
+ }
+]

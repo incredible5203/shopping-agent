@@ -1,0 +1,482 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 7.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "style: basic"
+     ]
+    },
+    {
+     "name": "sweater or cardigan",
+     "shelf": "women's",
+     "quantity": 1,
+     "musts": [
+      "material: polyester",
+      "arrival: before the 15th"
+     ]
+    }
+   ],
+   "budget": 3250,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Only buy items that are in stock",
+    "Stay within the 3250 US cent total budget",
+    "Use at most 3 messages to the shopper",
+    "Finish within 68 steps",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.2
+ },
+ {
+  "kind": "soft_crash",
+  "where": "first_moves",
+  "error": "KeyError: 'action'",
+  "at": 9.3
+ },
+ {
+  "kind": "turn",
+  "text": "I'll search both categories now: basic shirts first, then women's polyester sweaters and cardigans.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"basic shirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester sweater women's\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester cardigan women's\"}"
+   }
+  ],
+  "at": 11.5
+ },
+ {
+  "kind": "known_result",
+  "step": 1,
+  "at": 11.5
+ },
+ {
+  "kind": "shorter",
+  "from": "polyester sweater women's",
+  "to": "polyester sweater",
+  "rows": 0,
+  "at": 11.8
+ },
+ {
+  "kind": "shorter",
+  "from": "polyester cardigan women's",
+  "to": "polyester cardigan",
+  "rows": 0,
+  "at": 12.3
+ },
+ {
+  "kind": "turn",
+  "text": "The searches so far returned nothing, so I'll try broader single-word terms for each item.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   }
+  ],
+  "at": 14.4
+ },
+ {
+  "kind": "known_result",
+  "step": 2,
+  "at": 14.4
+ },
+ {
+  "kind": "turn",
+  "text": "Ledger notes the total budget is 3250 across both items. Shirt candidates in stock are Qidor Shirt A (244), B (307) and D (91); Cardigan candidates in stock are A (2600) and D (975). Opening these to check style, material and arrival.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c5ba866cb0d4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   }
+  ],
+  "at": 17.0
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 17.0
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger sets the total budget at 3250, and the shirt needs a basic style. The first detail calls failed, so I'll retry the shirt and cardigan candidates that are in stock.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c5ba866cb0d4\"}"
+   }
+  ],
+  "at": 20.4
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 20.4
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger puts the total budget at 3250 and lists the requirements as shirt style: basic, and sweater or cardigan material: polyester with arrival before the 15th. I'm retrying the detail reads for the in-stock shirt and cardigan candidates.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c5ba866cb0d4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bf63fdd59b84\"}"
+   }
+  ],
+  "at": 22.9
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 22.9
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 11,
+   "replayed": false
+  },
+  "at": 23.2
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.00331,
+  "calls": 6,
+  "at": 23.2
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.25,
+    "in": 3482,
+    "cached": 0,
+    "written": 0,
+    "out": 1627,
+    "thought": 1215,
+    "usd": 0.0011617,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.36,
+    "in": 648,
+    "cached": 0,
+    "written": 0,
+    "out": 200,
+    "thought": 160,
+    "usd": 0.0001648,
+    "end": "stop"
+   },
+   {
+    "at": 9.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.25,
+    "in": 4691,
+    "cached": 4402,
+    "written": 0,
+    "out": 463,
+    "thought": 261,
+    "usd": 0.00030442,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.09,
+    "in": 5223,
+    "cached": 4402,
+    "written": 530,
+    "out": 371,
+    "thought": 186,
+    "usd": 0.00032487,
+    "end": "tool_calls"
+   },
+   {
+    "at": 14.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.33,
+    "in": 6559,
+    "cached": 4932,
+    "written": 1336,
+    "out": 519,
+    "thought": 183,
+    "usd": 0.00050492,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.44,
+    "in": 7117,
+    "cached": 6268,
+    "written": 558,
+    "out": 575,
+    "thought": 387,
+    "usd": 0.00044903,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.51,
+    "in": 7419,
+    "cached": 6826,
+    "written": 302,
+    "out": 527,
+    "thought": 194,
+    "usd": 0.00039861,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.3,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    11.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    11.5,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.26,
+    0.25,
+    1
+   ],
+   [
+    7,
+    11.8,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    12.0,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    14.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    14.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    11,
+    22.9,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.25,
+    0.00116
+   ],
+   "forbid": [
+    1,
+    2.36,
+    0.00016
+   ],
+   "loop": [
+    5,
+    12.62,
+    0.00197
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 4,
+   "run_calls>shorter_search": 2,
+   "finish": 1
+  },
+  "paused": 3.23,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 23.2
+ }
+]

@@ -1,0 +1,386 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 8.3
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 3,
+  "all_calls": 92,
+  "loop_calls": 66,
+  "at": 8.3
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "input voltage: 5V"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary: halal"
+     ]
+    },
+    {
+     "name": "multipacks and sharing bags",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "packaging type: plastic bottles"
+     ]
+    }
+   ],
+   "budget": 2210,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 98 steps",
+    "Total of 3 messages from your side, no more",
+    "Only show items that are on the shelf",
+    "Nothing found: say so, do not offer a substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 8.3
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 8.8
+ },
+ {
+  "kind": "early_pages",
+  "item": 2,
+  "pages": 0,
+  "rows": 0,
+  "at": 9.8
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 10.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checking the in-stock router and cola candidates and searching for the snack item before I pick anything.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-68337ff8ceae\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottles\"}"
+   }
+  ],
+  "at": 13.7
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 13.7
+ },
+ {
+  "kind": "turn",
+  "text": "The last batch of calls failed to run, so I'm retrying the router, cola and snack reads.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-68337ff8ceae\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottles\"}"
+   }
+  ],
+  "at": 15.8
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 15.8
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger's 2210-cent total matches the three per-item budgets (1500 + 450 + 260). My last two rounds of reads all failed to run, so I'm retrying them.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottles\"}"
+   }
+  ],
+  "at": 18.2
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 18.2
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 7,
+   "replayed": false
+  },
+  "at": 18.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 7,
+  "cost": 0.0026,
+  "calls": 4,
+  "at": 18.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 8.29,
+    "in": 3588,
+    "cached": 0,
+    "written": 0,
+    "out": 1834,
+    "thought": 1399,
+    "usd": 0.0012758,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.31,
+    "in": 754,
+    "cached": 0,
+    "written": 0,
+    "out": 237,
+    "thought": 197,
+    "usd": 0.0001939,
+    "end": "stop"
+   },
+   {
+    "at": 10.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.84,
+    "in": 5476,
+    "cached": 5179,
+    "written": 0,
+    "out": 636,
+    "thought": 308,
+    "usd": 0.00039949,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.1,
+    "in": 6084,
+    "cached": 5179,
+    "written": 606,
+    "out": 457,
+    "thought": 129,
+    "usd": 0.00038594,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.46,
+    "in": 6688,
+    "cached": 5785,
+    "written": 604,
+    "out": 360,
+    "thought": 125,
+    "usd": 0.00034325,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    8.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    9.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    10.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    18.2,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    8.29,
+    0.00128
+   ],
+   "forbid": [
+    1,
+    2.31,
+    0.00019
+   ],
+   "loop": [
+    3,
+    7.4,
+    0.00113
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "finish": 1
+  },
+  "paused": 2.74,
+  "waited": 0,
+  "requests": 7,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 18.5
+ }
+]

@@ -1,0 +1,18 @@
+== run03-v8-vs-f2-replica
+  X0 items=1: 30 episodes, correct 27, {'correct': 27, 'request_not_met': 2, 'needs_not_found': 1}, declines 2, cost mean $0.0174 p90 $0.0273 max $0.0717, wall p90 50.6s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 30}; ending clock p90 50.6s
+  X1 items=1: 10 episodes, correct 8, {'correct': 8, 'request_not_met': 1, 'unjudged': 1}, declines 0, cost mean $0.0218 p90 $0.0333 max $0.0737, wall p90 54.4s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 10}; ending clock p90 54.4s
+== run04-v8-vs-f2-basket2-race48
+  X0 items=2: 15 episodes, correct 13, {'correct': 13, 'declined': 2}, declines 2, cost mean $0.0168 p90 $0.0222 max $0.0248, wall p90 55.3s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 15}; ending clock p90 55.3s
+  X1 items=2: 15 episodes, correct 11, {'correct': 11, 'declined': 4}, declines 4, cost mean $0.0175 p90 $0.0233 max $0.0275, wall p90 57.8s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 15}; ending clock p90 57.8s
+== run05-v8-vs-f2-basket3-race48
+  X0 items=3: 10 episodes, correct 8, {'correct': 8, 'declined': 2}, declines 2, cost mean $0.0213 p90 $0.0271 max $0.0274, wall p90 60.7s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 10}; ending clock p90 60.7s
+  X1 items=3: 10 episodes, correct 8, {'correct': 8, 'declined': 1, 'incomplete': 1}, declines 1, cost mean $0.0185 p90 $0.0256 max $0.0258, wall p90 64.1s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 10}; ending clock p90 64.1s
+== run06-f2-replica
+  X0 items=1: 30 episodes, correct 28, {'correct': 28, 'request_not_met': 2}, declines 2, cost mean $0.0186 p90 $0.0449 max $0.0736, wall p90 63.0s, hung 0, errors 0
+      loop stopped by: {'ended in the loop': 30}; ending clock p90 63.0s

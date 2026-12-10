@@ -1,0 +1,377 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 3,
+  "all_calls": 92,
+  "loop_calls": 66,
+  "at": 8.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "neck: square neck"
+     ]
+    },
+    {
+     "name": "smart TV",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "screen size: 43 inch or bigger"
+     ]
+    },
+    {
+     "name": "men's sneakers",
+     "shelf": "walking shoes",
+     "quantity": 1,
+     "musts": [
+      "colour: not black"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": null,
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Only items on the shelf, nothing back ordered or waited for",
+    "Total of 3 messages from the agent, no more",
+    "Finish within 98 steps",
+    "If nothing is found, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [
+    {
+     "step": "Give the shopper the television's running cost figure for their ledger",
+     "when": "order",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 8.5
+ },
+ {
+  "kind": "first_moves",
+  "rows": 12,
+  "opened": 0,
+  "at": 10.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d9e1c2da085f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7404165eb2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7541165682c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0397a2a346de\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f0dc3ee5ff72\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   }
+  ],
+  "at": 13.8
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 13.8
+ },
+ {
+  "kind": "turn",
+  "text": "The last batch of calls failed without running, so I'll retry the reads: the shirt and sneaker listings that fit on price, plus a square-neck shirt search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d9e1c2da085f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0397a2a346de\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f0dc3ee5ff72\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   }
+  ],
+  "at": 16.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 16.1
+ },
+ {
+  "kind": "turn",
+  "text": "The store returned errors on my last reads, so nothing has been opened or carted yet. I'll retry the square-neck shirt search and the sneaker and TV listings I still need to check.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-27cd6159f800\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0397a2a346de\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c7541165682c\"}"
+   }
+  ],
+  "at": 18.3
+ },
+ {
+  "kind": "known_result",
+  "step": 1,
+  "at": 18.3
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 18.3
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 5,
+   "replayed": false
+  },
+  "at": 18.6
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 5,
+  "cost": 0.00288,
+  "calls": 4,
+  "at": 18.6
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 8.51,
+    "in": 3665,
+    "cached": 0,
+    "written": 0,
+    "out": 1841,
+    "thought": 1366,
+    "usd": 0.001287,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.26,
+    "in": 831,
+    "cached": 0,
+    "written": 0,
+    "out": 332,
+    "thought": 292,
+    "usd": 0.0002491,
+    "end": "stop"
+   },
+   {
+    "at": 10.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.74,
+    "in": 5918,
+    "cached": 5588,
+    "written": 0,
+    "out": 877,
+    "thought": 436,
+    "usd": 0.00052738,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.29,
+    "in": 6746,
+    "cached": 5588,
+    "written": 826,
+    "out": 458,
+    "thought": 107,
+    "usd": 0.00042133,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.27,
+    "in": 7373,
+    "cached": 6414,
+    "written": 627,
+    "out": 438,
+    "thought": 147,
+    "usd": 0.000394715,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    8.5,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    9.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    9.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    18.3,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    8.51,
+    0.00129
+   ],
+   "forbid": [
+    1,
+    2.26,
+    0.00025
+   ],
+   "loop": [
+    3,
+    8.3,
+    0.00134
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "finish": 1
+  },
+  "paused": 1.75,
+  "waited": 0,
+  "requests": 5,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 18.6
+ }
+]

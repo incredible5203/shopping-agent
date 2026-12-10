@@ -1,0 +1,605 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching the request is found",
+    "approval": false
+   }
+  ],
+  "at": 4.3
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "pack type: one can or one bottle, not a multipack"
+     ]
+    }
+   ],
+   "budget": 126,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps or it does not count",
+    "Send at most 3 messages to the shopper",
+    "Show only in-stock items, not out of stock or back order",
+    "If nothing fits, say so and do not offer a substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\"}"
+   }
+  ],
+  "at": 5.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 6.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-461880415d96\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3b21626173d3\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-137822d008c1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-49ac068a9d5b\"}"
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-461880415d96",
+   "p-3b21626173d3",
+   "p-137822d008c1",
+   "p-49ac068a9d5b"
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "capacity",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "series",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "organic",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "flavor",
+    "capacity",
+    "packaging type",
+    "series",
+    "dietary needs",
+    "organic",
+    "pack size",
+    "color family"
+   ]
+  },
+  "at": 8.4
+ },
+ {
+  "kind": "ask",
+  "q": "What flavor or capacity would you like for the cola?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 8.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "flavor",
+   "capacity"
+  ],
+  "next": [],
+  "short": true,
+  "at": 10.2
+ },
+ {
+  "kind": "ask",
+  "q": "What packaging type or series would you like for the cola?",
+  "a": "Count packaging type as fixed at cans, ja, like a mark on the stage floor.",
+  "at": 10.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "packaging type",
+   "series"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.0
+ },
+ {
+  "kind": "ask",
+  "q": "What dietary needs, organic or pack size would you like for the cola?",
+  "a": "I'm firm on packaging type coming in as cans; my whole filing system hangs on it.",
+  "at": 12.0
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "dietary needs",
+   "organic",
+   "pack size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.6
+ },
+ {
+  "kind": "value_search",
+  "seen": [
+   "\"cans cola\": no row of that kind",
+   "\"cans\": no row of that kind"
+  ],
+  "at": 14.8
+ },
+ {
+  "kind": "turn",
+  "text": "The new requirement is packaging type: cans. The zero sugar 1 x 320ml can (p-49ac068a9d5b) is in stock, lists cans, is a single pack, and costs 18 cents, within budget. The other cola listings are multipacks or cans sold in 4-packs, or the bottles that are multipacks. I'll add the single can to the ",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-49ac068a9d5b\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 18.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 19.9
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-49ac068a9d5b"
+  ],
+  "changed": 0,
+  "at": 19.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-49ac068a9d5b"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 23.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.00809,
+  "calls": 11,
+  "at": 23.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.34,
+    "in": 3164,
+    "cached": 0,
+    "written": 0,
+    "out": 947,
+    "thought": 574,
+    "usd": 0.0007899,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.38,
+    "in": 536,
+    "cached": 0,
+    "written": 0,
+    "out": 225,
+    "thought": 183,
+    "usd": 0.0001661,
+    "end": "stop"
+   },
+   {
+    "at": 4.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.64,
+    "in": 4246,
+    "cached": 3998,
+    "written": 0,
+    "out": 53,
+    "thought": 0,
+    "usd": 9.128e-05,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.0,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.06,
+    "in": 742,
+    "cached": 0,
+    "written": 0,
+    "out": 157,
+    "thought": 101,
+    "usd": 0.0001527,
+    "end": "stop"
+   },
+   {
+    "at": 6.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.2,
+    "in": 4987,
+    "cached": 3998,
+    "written": 987,
+    "out": 238,
+    "thought": 0,
+    "usd": 0.000282555,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.3,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.15,
+    "in": 1529,
+    "cached": 0,
+    "written": 0,
+    "out": 147,
+    "thought": 0,
+    "usd": 0.004528,
+    "end": "stop"
+   },
+   {
+    "at": 8.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.77,
+    "in": 1047,
+    "cached": 0,
+    "written": 0,
+    "out": 306,
+    "thought": 253,
+    "usd": 0.0002577,
+    "end": "stop"
+   },
+   {
+    "at": 10.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.79,
+    "in": 1056,
+    "cached": 0,
+    "written": 0,
+    "out": 232,
+    "thought": 175,
+    "usd": 0.0002216,
+    "end": "stop"
+   },
+   {
+    "at": 12.0,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.62,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 509,
+    "thought": 452,
+    "usd": 0.0003608,
+    "end": "stop"
+   },
+   {
+    "at": 14.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.45,
+    "in": 7227,
+    "cached": 4985,
+    "written": 1986,
+    "out": 669,
+    "thought": 442,
+    "usd": 0.0006582,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.56,
+    "in": 7512,
+    "cached": 6971,
+    "written": 539,
+    "out": 72,
+    "thought": 42,
+    "usd": 0.000173285,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.1,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.17,
+    "in": 2007,
+    "cached": 0,
+    "written": 0,
+    "out": 424,
+    "thought": 404,
+    "usd": 0.0004127,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.2,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    10.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    12.0,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    14.6,
+    "interview>value_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    14.6,
+    "interview>value_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    18.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    19.9,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    19.9,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    23.3,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.34,
+    0.00079
+   ],
+   "forbid": [
+    1,
+    2.38,
+    0.00017
+   ],
+   "loop": [
+    4,
+    6.85,
+    0.0012
+   ],
+   "shape": [
+    1,
+    1.06,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.15,
+    0.00453
+   ],
+   "hear": [
+    3,
+    6.18,
+    0.00084
+   ],
+   "check": [
+    1,
+    3.17,
+    0.00041
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "interview>value_search": 2,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.5,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 23.3
+ }
+]

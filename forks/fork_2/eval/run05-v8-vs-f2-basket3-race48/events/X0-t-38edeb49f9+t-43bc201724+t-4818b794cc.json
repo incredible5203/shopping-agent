@@ -1,0 +1,885 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute when nothing matching the request is found",
+    "approval": false
+   }
+  ],
+  "at": 9.1
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "material: plastic"
+     ]
+    },
+    {
+     "name": "sweets",
+     "shelf": "lollipops & hard candy",
+     "quantity": 1,
+     "musts": [
+      "packaging type: jar"
+     ]
+    },
+    {
+     "name": "dress",
+     "shelf": "Dresses & Jumpsuits",
+     "quantity": 1,
+     "musts": [
+      "style: elegant"
+     ]
+    }
+   ],
+   "budget": 5100,
+   "budget_unit": "cents",
+   "budget_scope": "each",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Only show and buy listings that are on the shelf",
+    "Stay within 98 steps total",
+    "Send at most 3 messages to the shopper",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [
+    "what is needed to narrow down the jars"
+   ],
+   "process": [
+    {
+     "step": "Ask the shopper what is needed to narrow down the jars",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 9.1
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 9.6
+ },
+ {
+  "kind": "early_pages",
+  "item": 3,
+  "pages": 0,
+  "rows": 0,
+  "at": 11.6
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 11.6
+ },
+ {
+  "kind": "turn",
+  "text": "Dining set D (1530) and dress D (315) are the cheapest in-stock candidates, so I'll open those first, plus the next pages of both searches and a sweets search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60b90255b01b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e05852fc03b6\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dress\",\"token_token\":\"q5b6124\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hard candy jar\"}"
+   }
+  ],
+  "at": 15.6
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 15.6
+ },
+ {
+  "kind": "shorter",
+  "from": "hard candy jar",
+  "to": "hard candy",
+  "rows": 4,
+  "at": 16.9
+ },
+ {
+  "kind": "turn",
+  "text": "Dining Set D is not plastic and Dress D is not elegant, so both are out. Next I'll open the in-budget candidates: dining sets A, E and F, dresses A and F, and lollipops D and A (in price order), plus the next page of the candy search.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3114de5ef65f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9c0591747f6d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-99dd91259177\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0ba0ea000680\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1a0578d36dcd\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7286c100a079\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hard candy jar\",\"token_token\":\"q4c2134\"}"
+   }
+  ],
+  "at": 21.7
+ },
+ {
+  "kind": "shorter",
+  "from": "hard candy jar",
+  "to": "hard candy",
+  "rows": 2,
+  "at": 23.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavour",
+    "hint": "sweets suit whoever reaches in"
+   },
+   {
+    "item": 2,
+    "label": "dietary requirement",
+    "hint": "sweets suit whoever reaches in"
+   },
+   {
+    "item": 2,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "sleeve length",
+    "hint": "shoulders down to my wrists"
+   },
+   {
+    "item": 3,
+    "label": "colour",
+    "hint": "photographer right in front"
+   },
+   {
+    "item": 3,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "neckline",
+    "hint": "shoulders down to my wrists"
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style"
+   ],
+   "2": [
+    "flavour",
+    "dietary requirement",
+    "pack size"
+   ],
+   "3": [
+    "sleeve length",
+    "colour",
+    "size",
+    "neckline"
+   ]
+  },
+  "at": 30.6
+ },
+ {
+  "kind": "ask",
+  "q": "What flavour or dietary requirement would you like for the sweets?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 30.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 2,
+  "done": [
+   "flavour",
+   "dietary requirement"
+  ],
+  "next": [],
+  "short": true,
+  "at": 31.9
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length or colour would you like for the dress?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 31.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 3,
+  "done": [
+   "sleeve length",
+   "colour"
+  ],
+  "next": [],
+  "short": true,
+  "at": 33.6
+ },
+ {
+  "kind": "ask",
+  "q": "What style would you like for the dining room set?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 33.6
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 33.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the picks stand: Dining Set E (2550, plastic, in stock), Dress A (840, elegant, in stock) and Lollipops A (133, jar, in stock). Each is the cheapest fitting listing in its range. I'll add them to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-bcaf23741119\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-99dd91259177\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-7286c100a079\",\"how_many\":1}"
+   }
+  ],
+  "at": 38.3
+ },
+ {
+  "kind": "turn",
+  "text": "The three picks are in the trolley and each is the cheapest in-stock listing that meets its requirement: Dining Set E (2550), Dress A (840) and Lollipops A (133), for 3523 in total. I'm checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 42.2
+ },
+ {
+  "kind": "turn",
+  "text": "Everything in the trolley is the cheapest in-stock fit in its range, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 46.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-bcaf23741119",
+   "p-99dd91259177",
+   "p-7286c100a079"
+  ],
+  "changed": 0,
+  "at": 46.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-99dd91259177",
+   "p-bcaf23741119",
+   "p-7286c100a079"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 51.9
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 32,
+  "cost": 0.02582,
+  "calls": 11,
+  "at": 51.9
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 9.07,
+    "in": 3775,
+    "cached": 0,
+    "written": 0,
+    "out": 2053,
+    "thought": 1559,
+    "usd": 0.001404,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.93,
+    "in": 941,
+    "cached": 0,
+    "written": 0,
+    "out": 341,
+    "thought": 300,
+    "usd": 0.0002646,
+    "end": "stop"
+   },
+   {
+    "at": 11.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.01,
+    "in": 5783,
+    "cached": 3900,
+    "written": 1533,
+    "out": 853,
+    "thought": 465,
+    "usd": 0.000692125,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.83,
+    "in": 7552,
+    "cached": 5433,
+    "written": 1767,
+    "out": 1103,
+    "thought": 519,
+    "usd": 0.000861905,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.36,
+    "in": 9904,
+    "cached": 7200,
+    "written": 2352,
+    "out": 1173,
+    "thought": 803,
+    "usd": 0.0009877,
+    "end": "tool_calls"
+   },
+   {
+    "at": 29.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.51,
+    "in": 1831,
+    "cached": 0,
+    "written": 0,
+    "out": 217,
+    "thought": 0,
+    "usd": 0.005832,
+    "end": "stop"
+   },
+   {
+    "at": 30.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.35,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 240,
+    "thought": 184,
+    "usd": 0.0002269,
+    "end": "stop"
+   },
+   {
+    "at": 31.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.62,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 281,
+    "thought": 214,
+    "usd": 0.0002474,
+    "end": "stop"
+   },
+   {
+    "at": 33.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.7,
+    "in": 10602,
+    "cached": 9552,
+    "written": 700,
+    "out": 960,
+    "thought": 603,
+    "usd": 0.00069802,
+    "end": "tool_calls"
+   },
+   {
+    "at": 38.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.39,
+    "in": 11455,
+    "cached": 10252,
+    "written": 802,
+    "out": 533,
+    "thought": 428,
+    "usd": 0.00050937,
+    "end": "tool_calls"
+   },
+   {
+    "at": 42.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.36,
+    "in": 11789,
+    "cached": 11054,
+    "written": 334,
+    "out": 704,
+    "thought": 642,
+    "usd": 0.00054439,
+    "end": "tool_calls"
+   },
+   {
+    "at": 46.6,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 5.33,
+    "in": 4040,
+    "cached": 0,
+    "written": 0,
+    "out": 547,
+    "thought": 527,
+    "usd": 0.01355,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    9.1,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    9.1,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    9.6,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    10.1,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    10.6,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    11.1,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    15.6,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    8,
+    15.6,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    15.9,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    10,
+    16.1,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    16.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    16.6,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    21.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    21.7,
+    "run_calls",
+    "detail_product",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    15,
+    22.0,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    22.2,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    22.5,
+    "run_calls",
+    "detail_product",
+    0.29,
+    0.25,
+    1
+   ],
+   [
+    18,
+    22.7,
+    "run_calls",
+    "detail_product",
+    0.22,
+    0.21,
+    1
+   ],
+   [
+    19,
+    23.0,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    23.2,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    23.5,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    30.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    31.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    33.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    38.3,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    38.3,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    38.5,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    28,
+    46.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    46.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    46.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    46.5,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    51.9,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    9.07,
+    0.0014
+   ],
+   "forbid": [
+    1,
+    2.93,
+    0.00026
+   ],
+   "loop": [
+    6,
+    26.65,
+    0.00429
+   ],
+   "plan": [
+    1,
+    1.51,
+    0.00583
+   ],
+   "hear": [
+    2,
+    2.97,
+    0.00048
+   ],
+   "check": [
+    1,
+    5.33,
+    0.01355
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "run_calls": 18,
+   "run_calls>shorter_search": 2,
+   "interview>send": 3,
+   "run_calls>reread_offers": 3
+  },
+  "paused": 6.18,
+  "waited": 0,
+  "requests": 33,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 51.9
+ }
+]

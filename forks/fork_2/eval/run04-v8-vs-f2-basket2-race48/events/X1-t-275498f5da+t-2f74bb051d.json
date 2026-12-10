@@ -1,0 +1,602 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 7.8
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "prescription glasses",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "frame style: rimless"
+     ]
+    },
+    {
+     "name": "men's sneakers",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "toe style: round toe"
+     ]
+    }
+   ],
+   "budget": 3040,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Wrap up within 68 steps",
+    "Send at most 3 messages",
+    "Only items that are on the shelf",
+    "If nothing fits, say so; no substitutes"
+   ],
+   "wishes": [
+    "Know what the options are for the sneakers"
+   ],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.8
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 9.3
+ },
+ {
+  "kind": "turn",
+  "text": "Glasses budget is 240 and sneakers 2800, 3040 in total. I'll open the in-stock glasses and sneakers under budget to check frame style and toe style.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c76b95cef2ba\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-32511602a59c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\"}"
+   }
+  ],
+  "at": 12.4
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 12.4
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 15.5
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "frame colour",
+    "hint": "I want to like what I see"
+   },
+   {
+    "item": 1,
+    "label": "lens type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "cushioning",
+    "hint": "Whatever goes into them will get a proper workout"
+   },
+   {
+    "item": 2,
+    "label": "closure type",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "frame colour",
+    "lens type"
+   ],
+   "2": [
+    "cushioning",
+    "closure type"
+   ]
+  },
+  "at": 16.6
+ },
+ {
+  "kind": "ask",
+  "q": "What frame colour would you like for the prescription glasses?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 16.6
+ },
+ {
+  "kind": "ask",
+  "q": "What cushioning would you like for the men's sneakers?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 17.7
+ },
+ {
+  "kind": "ask",
+  "q": "What lens type would you like for the prescription glasses?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 18.6
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 18.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so Glasses A (rimless, in stock, 192) and Sneakers A (round toe, in stock, 2240) still stand. I'm carting both now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-62b983c30175\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-37936aec1992\",\"how_many\":1}"
+   }
+  ],
+  "at": 20.4
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the two chosen lines, Qidor Prescription Glasses A (rimless, 192) and Qidor Sneakers A (round toe, 2240), for 2432 in total, inside the 3040 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 22.3
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-62b983c30175",
+   "p-37936aec1992"
+  ],
+  "changed": 0,
+  "at": 22.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-62b983c30175",
+   "p-37936aec1992"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 25.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 19,
+  "cost": 0.00763,
+  "calls": 9,
+  "at": 25.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.76,
+    "in": 3545,
+    "cached": 0,
+    "written": 0,
+    "out": 1608,
+    "thought": 1210,
+    "usd": 0.0011585,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.78,
+    "in": 711,
+    "cached": 0,
+    "written": 0,
+    "out": 173,
+    "thought": 133,
+    "usd": 0.0001576,
+    "end": "stop"
+   },
+   {
+    "at": 9.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.16,
+    "in": 5455,
+    "cached": 5179,
+    "written": 0,
+    "out": 687,
+    "thought": 392,
+    "usd": 0.00042289,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.06,
+    "in": 6447,
+    "cached": 5179,
+    "written": 990,
+    "out": 386,
+    "thought": 151,
+    "usd": 0.00039634,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.06,
+    "in": 1541,
+    "cached": 0,
+    "written": 0,
+    "out": 112,
+    "thought": 0,
+    "usd": 0.004202,
+    "end": "stop"
+   },
+   {
+    "at": 16.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.14,
+    "in": 1051,
+    "cached": 0,
+    "written": 0,
+    "out": 152,
+    "thought": 102,
+    "usd": 0.0001811,
+    "end": "stop"
+   },
+   {
+    "at": 17.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.89,
+    "in": 1054,
+    "cached": 0,
+    "written": 0,
+    "out": 105,
+    "thought": 55,
+    "usd": 0.0001579,
+    "end": "stop"
+   },
+   {
+    "at": 18.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.82,
+    "in": 6965,
+    "cached": 6169,
+    "written": 520,
+    "out": 335,
+    "thought": 99,
+    "usd": 0.00032179,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.58,
+    "in": 7497,
+    "cached": 6689,
+    "written": 494,
+    "out": 207,
+    "thought": 99,
+    "usd": 0.00026354,
+    "end": "tool_calls"
+   },
+   {
+    "at": 22.8,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.52,
+    "in": 2203,
+    "cached": 0,
+    "written": 0,
+    "out": 294,
+    "thought": 274,
+    "usd": 0.0003673,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.8,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    12.4,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    6,
+    12.4,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    12.7,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    12.9,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    15.3,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    15.3,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    16.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    17.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    18.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    20.4,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    20.4,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    22.3,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    22.3,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    22.5,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    25.3,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.76,
+    0.00116
+   ],
+   "forbid": [
+    1,
+    1.78,
+    0.00016
+   ],
+   "loop": [
+    4,
+    8.62,
+    0.0014
+   ],
+   "plan": [
+    1,
+    1.06,
+    0.0042
+   ],
+   "hear": [
+    2,
+    2.03,
+    0.00034
+   ],
+   "check": [
+    1,
+    2.52,
+    0.00037
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 8,
+   "interview>fill_facts": 2,
+   "interview>send": 3,
+   "run_calls>reread_offers": 2
+  },
+  "paused": 3.24,
+  "waited": 0,
+  "requests": 20,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 25.3
+ }
+]

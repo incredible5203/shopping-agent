@@ -1,0 +1,450 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing is found",
+    "approval": false
+   }
+  ],
+  "at": 7.5
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 7.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "musts": [
+      "table base: solid"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary need: sugar free"
+     ]
+    }
+   ],
+   "budget": 2510,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Only items on the shelf now, nothing to order or wait for",
+    "Stay within 2200 cents for the set and 310 for the cola",
+    "Send at most 3 messages to the shopper",
+    "Finish within 68 steps",
+    "If nothing fits, say so and do not offer substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [
+    "Show the shopper what the shelf offers before choosing"
+   ],
+   "process": [
+    {
+     "step": "Show the shopper the shelf options and wait for their choice",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.5
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 9.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 12.2
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 12.2
+ },
+ {
+  "kind": "turn",
+  "text": "Retrying the four listing reads that failed, so I can check the table base and sugar-free requirements.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   }
+  ],
+  "at": 13.9
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 13.9
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger has the budget at 2510 cents total: 2200 for the set and 310 for the cola. Reads of the listing pages keep failing, so I'll retry one of them.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-57f2d5945e2d\"}"
+   }
+  ],
+  "at": 16.6
+ },
+ {
+  "kind": "turn",
+  "text": "Set D is ruled out: its table base is \"not solid\". I'll check Set A, which is in stock at 1760 cents, and look at the next pages of both searches.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f639c94ecd5c\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set\",\"token_token\":\"qb830f4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   }
+  ],
+  "at": 19.4
+ },
+ {
+  "kind": "turn",
+  "text": "Set A is the only solid-base set I've confirmed, at 1760 cents and in stock. Set D is ruled out (table base not solid). Set F (2200, in stock) is still unchecked. None of the cola rows so far show a sugar-free attribute, so I'll open the remaining cola listings and Set F.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-34b1ea95bc56\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8ed87cb2d5a2\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f16bc962edf5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9761e552da56\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7a74ae12d1a4\"}"
+   }
+  ],
+  "at": 23.7
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 23.7
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 9,
+   "replayed": false
+  },
+  "at": 23.9
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 9,
+  "cost": 0.00352,
+  "calls": 6,
+  "at": 23.9
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.48,
+    "in": 3542,
+    "cached": 0,
+    "written": 0,
+    "out": 1639,
+    "thought": 1164,
+    "usd": 0.0011737,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.6,
+    "in": 708,
+    "cached": 0,
+    "written": 0,
+    "out": 320,
+    "thought": 282,
+    "usd": 0.0002308,
+    "end": "stop"
+   },
+   {
+    "at": 9.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.19,
+    "in": 5482,
+    "cached": 5153,
+    "written": 0,
+    "out": 640,
+    "thought": 393,
+    "usd": 0.00040443,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.74,
+    "in": 5954,
+    "cached": 5153,
+    "written": 470,
+    "out": 385,
+    "thought": 107,
+    "usd": 0.00033588,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.67,
+    "in": 6454,
+    "cached": 5623,
+    "written": 500,
+    "out": 376,
+    "thought": 254,
+    "usd": 0.00033983,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.82,
+    "in": 6769,
+    "cached": 6123,
+    "written": 315,
+    "out": 547,
+    "thought": 276,
+    "usd": 0.000407205,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.75,
+    "in": 7685,
+    "cached": 6438,
+    "written": 916,
+    "out": 829,
+    "thought": 420,
+    "usd": 0.00062648,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.5,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    8.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    16.6,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    19.4,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    19.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    19.7,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    23.7,
+    "finish",
+    "walk_away",
+    0.26,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.48,
+    0.00117
+   ],
+   "forbid": [
+    1,
+    2.6,
+    0.00023
+   ],
+   "loop": [
+    5,
+    14.17,
+    0.00212
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 4,
+   "finish": 1
+  },
+  "paused": 2.24,
+  "waited": 0,
+  "requests": 9,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 23.9
+ }
+]

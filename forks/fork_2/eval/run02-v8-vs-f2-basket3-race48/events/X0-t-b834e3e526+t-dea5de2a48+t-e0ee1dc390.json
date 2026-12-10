@@ -1,0 +1,384 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 8.3
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "hoodie",
+     "shelf": "sweatshirts and hoodies",
+     "quantity": 1,
+     "musts": [
+      "colour: blue"
+     ]
+    },
+    {
+     "name": "jam or marmalade",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "pack type: large serve pack"
+     ]
+    },
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "style: basic"
+     ]
+    }
+   ],
+   "budget": 9421,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Send at most 3 messages to the shopper",
+    "Finish within 98 steps",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 8.3
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 10.8
+ },
+ {
+  "kind": "turn",
+  "text": "Checking the hoodie and shirt candidates against their attributes, and searching again for jam since the earlier queries found nothing.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5db04c4156f5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 14.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 14.1
+ },
+ {
+  "kind": "turn",
+  "text": "The previous calls failed to run, so I'm retrying the hoodie and shirt listings and the jam searches.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5db04c4156f5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 16.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 16.1
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger now shows a budget of 9421 cents, which replaces the 8450 in the request. I'm retrying the listing reads and the jam searches, since the last attempts did not run.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5ae09e43a1c7\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5db04c4156f5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-35c9100daeb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-dcf22cf2aa41\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large serve pack\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 18.1
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 18.1
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 7,
+   "replayed": false
+  },
+  "at": 18.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 7,
+  "cost": 0.00289,
+  "calls": 4,
+  "at": 18.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 8.3,
+    "in": 3682,
+    "cached": 0,
+    "written": 0,
+    "out": 1758,
+    "thought": 1337,
+    "usd": 0.0012472,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.48,
+    "in": 848,
+    "cached": 0,
+    "written": 0,
+    "out": 232,
+    "thought": 192,
+    "usd": 0.0002008,
+    "end": "stop"
+   },
+   {
+    "at": 10.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.31,
+    "in": 5617,
+    "cached": 3900,
+    "written": 1442,
+    "out": 737,
+    "thought": 347,
+    "usd": 0.00061525,
+    "end": "tool_calls"
+   },
+   {
+    "at": 14.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.97,
+    "in": 6341,
+    "cached": 5342,
+    "written": 722,
+    "out": 483,
+    "thought": 98,
+    "usd": 0.00041287,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.04,
+    "in": 7056,
+    "cached": 6064,
+    "written": 715,
+    "out": 469,
+    "thought": 55,
+    "usd": 0.000412215,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    8.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    4,
+    9.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.8,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    10.3,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    18.1,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    8.3,
+    0.00125
+   ],
+   "forbid": [
+    1,
+    2.48,
+    0.0002
+   ],
+   "loop": [
+    3,
+    7.32,
+    0.00144
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "finish": 1
+  },
+  "paused": 2.74,
+  "waited": 0,
+  "requests": 7,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 18.4
+ }
+]

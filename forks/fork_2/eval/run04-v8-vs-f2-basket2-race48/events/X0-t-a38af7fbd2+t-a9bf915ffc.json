@@ -1,0 +1,928 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 6.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sweater or cardigan",
+     "shelf": "women's sweaters and cardigans",
+     "quantity": 1,
+     "musts": [
+      "fit: regular"
+     ]
+    },
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "sweatshirts and hoodies",
+     "quantity": 1,
+     "musts": [
+      "size: large",
+      "sleeve length: not short"
+     ]
+    }
+   ],
+   "budget": 17525,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 68 steps, otherwise it doesn't count.",
+    "Total of 3 messages from your side, no more.",
+    "Nothing found? Just say so, and don't offer a substitute.",
+    "Only show items that are on the shelf now."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 6.5
+ },
+ {
+  "kind": "first_moves",
+  "rows": 0,
+  "opened": 0,
+  "at": 8.0
+ },
+ {
+  "kind": "turn",
+  "text": "Aura's earlier searches returned no rows, so I'll try shorter keyword searches for each item.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\"}"
+   }
+  ],
+  "at": 10.1
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan D (3292) and Hoodie D (1965) are the cheapest in-stock options in their groups, so I'll open them first to check fit, size and sleeve length.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f27d5bd13837\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4901ba341099\"}"
+   }
+  ],
+  "at": 13.3
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 13.3
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan D fails (fit is \"not regular\") and Hoodie D fails (size is \"not large\", sleeve length is \"long\"). Next I'll check the other in-stock candidates and the next search pages.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cbbfaefd3124\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-59f533411353\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cardigan\",\"token_token\":\"q498b04\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"hoodie\",\"token_token\":\"qf60904\"}"
+   }
+  ],
+  "at": 16.1
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 20.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "Every Friday I wrap up the month-end books"
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "colour",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "colour",
+    "size",
+    "sleeve length"
+   ],
+   "2": [
+    "colour"
+   ]
+  },
+  "at": 21.8
+ },
+ {
+  "kind": "ask",
+  "q": "What colour or size would you like for the sweater or cardigan?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 21.8
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "colour",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 23.4
+ },
+ {
+  "kind": "ask",
+  "q": "What colour would you like for the sweatshirt or hoodie?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 23.4
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 23.4
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length would you like for the sweater or cardigan?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 23.7
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 23.7
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper has no new requirements, so both picks stand: Cardigan A (regular fit, $87.80) and Hoodie A (large, long sleeves, $52.40). Their total of $140.20 is within the $175.25 budget. I'm adding both to the trolley now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cbbfaefd3124\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-59f533411353\",\"how_many\":1}"
+   }
+  ],
+  "at": 26.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Cardigan A ($87.80) and Hoodie A ($52.40). Before checking out I need to confirm Hoodie A is the cheapest fitting hoodie. My earlier page-2 hoodie search used the wrong token, so I'll read the second page of the sweatshirt search with its correct token.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirt\",\"token_token\":\"qf60904\"}"
+   }
+  ],
+  "at": 32.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Cardigan A and Hoodie A, but Hoodie G1 ($22.92) and Hoodie E ($32.75) are cheaper, so I'll check both for large size and sleeve length before I settle on Hoodie A.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-89c640402cac\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\"}"
+   }
+  ],
+  "at": 34.5
+ },
+ {
+  "kind": "turn",
+  "text": "Hoodie E ($32.75) is the cheapest in-stock hoodie that is large with long sleeves, so it replaces Hoodie A ($52.40). Hoodie C is out of stock, and Hoodie D and Hoodie G1 fail on size or sleeve length. Cardigan A stays. I'm swapping the hoodie line now.",
+  "calls": [
+   {
+    "name": "take_from_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-59f533411353\"}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-e4da7a086c64\",\"how_many\":1}"
+   }
+  ],
+  "at": 39.2
+ },
+ {
+  "kind": "turn",
+  "text": "Aura's count still lists Hoodie A, but my last trolley result showed it removed, so I'll check the actual cart before checking out.",
+  "calls": [
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 43.2
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Cardigan A ($87.80, regular fit) and Hoodie E ($32.75, large with long sleeves). The total is $120.55, within the $175.25 budget. Hoodie E is the cheapest in-stock hoodie that meets the size and sleeve rules, so I'm checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 45.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds Cardigan A ($87.80, regular fit) and Hoodie E ($32.75, large with long sleeves), totalling $120.55 against the ledger's $175.25 budget. Before checkout I still need to check the unread next page of the \"sweater\" search for any cheaper regular-fit cardigan.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweater\",\"token_token\":\"qa3a894\"}"
+   }
+  ],
+  "at": 48.8
+ },
+ {
+  "kind": "turn",
+  "text": "Cardigan A and Hoodie E are the cheapest in-stock listings that meet each item's requirements, and the cart total is $120.55 against the $175.25 budget. I'm checking out now.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 51.7
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-cbbfaefd3124",
+   "p-e4da7a086c64"
+  ],
+  "changed": 0,
+  "at": 51.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cbbfaefd3124",
+   "p-e4da7a086c64"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 55.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 31,
+  "cost": 0.02217,
+  "calls": 16,
+  "at": 55.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 6.54,
+    "in": 3452,
+    "cached": 0,
+    "written": 0,
+    "out": 1547,
+    "thought": 1099,
+    "usd": 0.0011187,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.09,
+    "in": 618,
+    "cached": 0,
+    "written": 0,
+    "out": 207,
+    "thought": 167,
+    "usd": 0.0001653,
+    "end": "stop"
+   },
+   {
+    "at": 8.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.08,
+    "in": 4766,
+    "cached": 3900,
+    "written": 538,
+    "out": 474,
+    "thought": 229,
+    "usd": 0.00037605,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.37,
+    "in": 6550,
+    "cached": 4438,
+    "written": 1782,
+    "out": 446,
+    "thought": 267,
+    "usd": 0.00052313,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.6,
+    "in": 7188,
+    "cached": 6220,
+    "written": 638,
+    "out": 585,
+    "thought": 242,
+    "usd": 0.00046745,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.55,
+    "in": 8274,
+    "cached": 6858,
+    "written": 1086,
+    "out": 747,
+    "thought": 485,
+    "usd": 0.00061083,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.09,
+    "in": 1464,
+    "cached": 0,
+    "written": 0,
+    "out": 114,
+    "thought": 0,
+    "usd": 0.004068,
+    "end": "stop"
+   },
+   {
+    "at": 21.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.63,
+    "in": 1073,
+    "cached": 0,
+    "written": 0,
+    "out": 303,
+    "thought": 240,
+    "usd": 0.0002588,
+    "end": "stop"
+   },
+   {
+    "at": 23.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.29,
+    "in": 8828,
+    "cached": 7944,
+    "written": 556,
+    "out": 666,
+    "thought": 403,
+    "usd": 0.00051474,
+    "end": "tool_calls"
+   },
+   {
+    "at": 27.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.92,
+    "in": 9391,
+    "cached": 8500,
+    "written": 523,
+    "out": 937,
+    "thought": 749,
+    "usd": 0.000655675,
+    "end": "tool_calls"
+   },
+   {
+    "at": 32.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.38,
+    "in": 9949,
+    "cached": 9023,
+    "written": 558,
+    "out": 423,
+    "thought": 221,
+    "usd": 0.00040828,
+    "end": "tool_calls"
+   },
+   {
+    "at": 34.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.44,
+    "in": 10630,
+    "cached": 9581,
+    "written": 681,
+    "out": 904,
+    "thought": 639,
+    "usd": 0.000669735,
+    "end": "tool_calls"
+   },
+   {
+    "at": 39.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.72,
+    "in": 11170,
+    "cached": 10262,
+    "written": 526,
+    "out": 578,
+    "thought": 505,
+    "usd": 0.00049557,
+    "end": "tool_calls"
+   },
+   {
+    "at": 43.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.49,
+    "in": 11358,
+    "cached": 10788,
+    "written": 199,
+    "out": 352,
+    "thought": 219,
+    "usd": 0.000345855,
+    "end": "tool_calls"
+   },
+   {
+    "at": 45.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.14,
+    "in": 11783,
+    "cached": 10987,
+    "written": 425,
+    "out": 594,
+    "thought": 408,
+    "usd": 0.000497095,
+    "end": "tool_calls"
+   },
+   {
+    "at": 48.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.86,
+    "in": 12180,
+    "cached": 11412,
+    "written": 397,
+    "out": 499,
+    "thought": 405,
+    "usd": 0.000450345,
+    "end": "tool_calls"
+   },
+   {
+    "at": 51.7,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.6,
+    "in": 3381,
+    "cached": 0,
+    "written": 0,
+    "out": 378,
+    "thought": 358,
+    "usd": 0.010542,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.5,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    6.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    7.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    10.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    10.1,
+    "run_calls",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    7,
+    10.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    10.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    13.3,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    10,
+    13.3,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    16.1,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    16.1,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    16.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    16.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    20.4,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    20.4,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    21.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    23.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    23.4,
+    "interview>send",
+    "contact_customer",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    26.9,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    26.9,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    32.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    34.5,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    34.5,
+    "run_calls",
+    "detail_product",
+    0.26,
+    0.25,
+    1
+   ],
+   [
+    25,
+    39.2,
+    "run_calls",
+    "take_from_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    39.2,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    43.2,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    48.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    51.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    51.7,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    55.3,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    6.54,
+    0.00112
+   ],
+   "forbid": [
+    1,
+    2.09,
+    0.00017
+   ],
+   "loop": [
+    12,
+    37.84,
+    0.00603
+   ],
+   "plan": [
+    1,
+    1.09,
+    0.00407
+   ],
+   "hear": [
+    1,
+    1.63,
+    0.00026
+   ],
+   "check": [
+    1,
+    3.6,
+    0.01054
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 20,
+   "interview>fill_facts": 2,
+   "interview>send": 3,
+   "run_calls>reread_offers": 2
+  },
+  "paused": 4.47,
+  "waited": 0,
+  "requests": 32,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 55.3
+ }
+]

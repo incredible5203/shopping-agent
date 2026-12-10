@@ -1,0 +1,530 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 6.7
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "fabric: polyester"
+     ]
+    },
+    {
+     "name": "winter boots",
+     "shelf": "fall/winter footwear",
+     "quantity": 1,
+     "musts": [
+      "pattern: embroidery",
+      "material: not leather"
+     ]
+    }
+   ],
+   "budget": 1120,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 68 steps or it does not count",
+    "Send at most 3 messages to the shopper",
+    "Do not offer substitutes when nothing fits",
+    "Only buy items that are on the shelf"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 6.7
+ },
+ {
+  "kind": "soft_crash",
+  "where": "first_moves",
+  "error": "KeyError: 'action'",
+  "at": 8.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester shirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery fall/winter footwear\"}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "known_result",
+  "step": 1,
+  "at": 10.2
+ },
+ {
+  "kind": "shorter",
+  "from": "embroidery fall/winter footwear",
+  "to": "embroidery fall/winter",
+  "rows": 0,
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "Both searches came back empty. I'll try shorter, value-first queries before concluding anything.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery boots\"}"
+   }
+  ],
+  "at": 12.0
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger's budget of 1120 cents matches the two limits (405 for the shirt plus 715 for the boots). Both searches have returned nothing so far, so I'll try the bare nouns before concluding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\"}"
+   }
+  ],
+  "at": 13.9
+ },
+ {
+  "kind": "known_result",
+  "step": 2,
+  "at": 13.9
+ },
+ {
+  "kind": "turn",
+  "text": "Ledger notes: the shirt needs polyester fabric, the boots need embroidery pattern and no leather, both in stock. I'll open the in-stock candidates and the next pages of both searches to see the full sets.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d8cc86829392\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   }
+  ],
+  "at": 17.2
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 17.2
+ },
+ {
+  "kind": "turn",
+  "text": "The last calls failed to run, so I'll retry the listing reads and the next search pages.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d8cc86829392\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   }
+  ],
+  "at": 19.8
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 19.8
+ },
+ {
+  "kind": "turn",
+  "text": "Steps so far: the shirt and boot searches returned candidates, but my listing reads failed. The ledger's requirements match the request: shirt in polyester, boots with embroidery pattern and not leather, in stock, 1120 cents total. I'm retrying the listing reads and the next search pages.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-556a609f8b9e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e2831dc56ade\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-d8cc86829392\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   }
+  ],
+  "at": 22.6
+ },
+ {
+  "kind": "crash",
+  "error": "KeyError: 'action'",
+  "at": 22.6
+ },
+ {
+  "kind": "forced_refuse",
+  "reply": {
+   "observation": {
+    "pefe": {
+     "done": true
+    }
+   },
+   "finished": true,
+   "step": 10,
+   "replayed": false
+  },
+  "at": 22.8
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 10,
+  "cost": 0.00345,
+  "calls": 7,
+  "at": 22.8
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 6.66,
+    "in": 3433,
+    "cached": 0,
+    "written": 0,
+    "out": 1420,
+    "thought": 1012,
+    "usd": 0.0010533,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.69,
+    "in": 599,
+    "cached": 0,
+    "written": 0,
+    "out": 179,
+    "thought": 139,
+    "usd": 0.0001494,
+    "end": "stop"
+   },
+   {
+    "at": 8.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.54,
+    "in": 4631,
+    "cached": 4353,
+    "written": 0,
+    "out": 207,
+    "thought": 89,
+    "usd": 0.00017483,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.58,
+    "in": 4964,
+    "cached": 4353,
+    "written": 331,
+    "out": 255,
+    "thought": 117,
+    "usd": 0.000240405,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.63,
+    "in": 5218,
+    "cached": 4684,
+    "written": 254,
+    "out": 269,
+    "thought": 97,
+    "usd": 0.00024109,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.3,
+    "in": 6126,
+    "cached": 4938,
+    "written": 908,
+    "out": 744,
+    "thought": 220,
+    "usd": 0.00056288,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.58,
+    "in": 7034,
+    "cached": 5846,
+    "written": 908,
+    "out": 599,
+    "thought": 117,
+    "usd": 0.00049946,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.74,
+    "in": 7900,
+    "cached": 6754,
+    "written": 866,
+    "out": 653,
+    "thought": 103,
+    "usd": 0.00053029,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.7,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    6.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    7.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    10.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    10.2,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    12.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    12.1,
+    "run_calls",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    9,
+    13.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    22.6,
+    "finish",
+    "walk_away",
+    0.25,
+    0.25,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    6.66,
+    0.00105
+   ],
+   "forbid": [
+    1,
+    1.69,
+    0.00015
+   ],
+   "loop": [
+    6,
+    13.37,
+    0.00224
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "run_calls": 4,
+   "run_calls>shorter_search": 1,
+   "finish": 1
+  },
+  "paused": 2.73,
+  "waited": 0,
+  "requests": 10,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 22.8
+ }
+]

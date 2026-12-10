@@ -1,0 +1,1090 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching the request is found",
+    "approval": false
+   }
+  ],
+  "at": 7.2
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 2,
+  "all_calls": 76,
+  "loop_calls": 54,
+  "at": 7.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "fabric: polyester"
+     ]
+    },
+    {
+     "name": "winter boots",
+     "shelf": "fall/winter footwear",
+     "quantity": 1,
+     "musts": [
+      "pattern: embroidery",
+      "material: not leather"
+     ]
+    }
+   ],
+   "budget": 715,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Finish within 68 steps or it does not count",
+    "Send at most 3 messages to the shopper",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.2
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 9.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 10.7
+ },
+ {
+  "kind": "first_moves",
+  "rows": 4,
+  "opened": 4,
+  "at": 10.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "my costume change for Friday"
+   },
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "same shirts to every month-end close"
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "fit",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "collar style",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "gender",
+    "hint": "My sister asked me to find"
+   },
+   {
+    "item": 2,
+    "label": "style",
+    "hint": "office skirts, jeans and leggings"
+   },
+   {
+    "item": 2,
+    "label": "colour",
+    "hint": "embroidered winter boots"
+   },
+   {
+    "item": 2,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "heel height",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "boot height",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "closure type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "lining material",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style",
+    "colour",
+    "options",
+    "size",
+    "fit",
+    "sleeve length",
+    "collar style"
+   ],
+   "2": [
+    "gender",
+    "style",
+    "colour",
+    "size",
+    "heel height",
+    "boot height",
+    "closure type",
+    "lining material"
+   ]
+  },
+  "at": 18.3
+ },
+ {
+  "kind": "ask",
+  "q": "What style would you like for the shirt?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 18.3
+ },
+ {
+  "kind": "ask",
+  "q": "What gender would you like for the winter boots?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 19.2
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 19.2
+ },
+ {
+  "kind": "ask",
+  "q": "What colour, options or size would you like for the shirt?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 19.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "colour",
+   "options",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 21.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements. I'll cart the polyester shirt (Qidor Shirt A, 324 cents, in stock) and search for the embroidered boots.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-cee8be355207\",\"how_many\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery winter boots\"}"
+   }
+  ],
+  "at": 24.0
+ },
+ {
+  "kind": "known_result",
+  "step": 3,
+  "at": 24.0
+ },
+ {
+  "kind": "turn",
+  "text": "The shirt is in the trolley at 324 cents. The boots still need a search, so I'll try the store's footwear label and an embroidery-focused query.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"fall/winter footwear\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery boots\"}"
+   }
+  ],
+  "at": 25.6
+ },
+ {
+  "kind": "turn",
+  "text": "The shirt (Qidor Shirt A, 324 cents) is in the trolley. For the boots, Boots A (572) is over the remaining 391-cent room, so I'll check Boots D (214, in stock) for embroidery and material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a1e2651db53b\"}"
+   }
+  ],
+  "at": 27.8
+ },
+ {
+  "kind": "turn",
+  "text": "Boots D is suede and not embroidery, so it fails. Boots A and B are too dear for the 391-cent room left after the shirt. I'll page through the rest of the footwear results for a cheaper embroidered pair.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"fall/winter footwear\",\"token_token\":\"q6e9c64\"}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "turn",
+  "text": "The shirt is in the trolley at 324 cents. Boots D fails (suede, not embroidery). Boots G1 (250 cents, in stock) is the only remaining boot that fits the budget, so I'll open it to check its pattern and material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-845fe875228a\"}"
+   }
+  ],
+  "at": 33.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing found: no embroidered fall/winter boots that are not leather, in stock and within the remaining budget. No purchase made.\"}"
+   }
+  ],
+  "at": 37.3
+ },
+ {
+  "kind": "rank_open",
+  "where": "any",
+  "items": [
+   1,
+   2
+  ],
+  "ids": [],
+  "read": 0,
+  "room": 45,
+  "at": 37.3
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 0,
+  "searches": 4,
+  "opened": 0,
+  "at": 38.0
+ },
+ {
+  "kind": "audit_records",
+  "full": 11,
+  "judged": 0,
+  "names": 0,
+  "chars": 2009,
+  "at": 38.0
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "1": [
+     "p-cee8be355207"
+    ],
+    "2": []
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "The shirt Qidor Shirt A (324 cents, polyester, in stock) fits, but no boots fit: the only embroidered boots in the records are leather, and the other boots are not embroidered, out of stock, over budget, or would exceed the 715-cent total once the shirt is bought."
+  },
+  "at": 44.5
+ },
+ {
+  "kind": "review_short",
+  "named": [
+   "1"
+  ],
+  "without": [
+   2
+  ],
+  "at": 44.5
+ },
+ {
+  "kind": "decline_held",
+  "hold": 1,
+  "read": {
+   "1": [
+    0,
+    null
+   ],
+   "2": [
+    0,
+    null
+   ]
+  },
+  "at": 44.5
+ },
+ {
+  "kind": "turn",
+  "text": "The shirt (324 cents) is in the trolley. The only embroidered-or-not-leather boot candidates I've checked are Boots D (suede, not embroidery) and G1 (leather). Boots A is 572 and would bring the total to 896, over the 715 ceiling. I'll search the boot name alone to make sure no other listing fits.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery\"}"
+   }
+  ],
+  "at": 47.2
+ },
+ {
+  "kind": "known_result",
+  "step": 20,
+  "at": 47.2
+ },
+ {
+  "kind": "turn",
+  "text": "The shirt (Qidor Shirt A, 324 cents) is in the trolley. The boots must be 391 cents or less, and so far only Boots D (suede, not embroidery) and G1 (leather) fit that. I'll read the next page of the \"boots\" search before deciding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"boots\",\"token_token\":\"q40caf4\"}"
+   }
+  ],
+  "at": 50.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing found: no fall/winter boot is both embroidered and not leather while fitting the remaining budget alongside the shirt. No purchase made.\"}"
+   }
+  ],
+  "at": 55.7
+ },
+ {
+  "kind": "decline_held",
+  "hold": 2,
+  "read": {
+   "1": [
+    0,
+    null
+   ],
+   "2": [
+    0,
+    null
+   ]
+  },
+  "at": 55.7
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger caps the total at 715 cents, so with the shirt at 324 cents the boots must be 391 or less. Only Boots D (not embroidery) and G1 (leather) fit that. Before ending, I still need to read the two unseen shirt listings and search \"polyester\" alone.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"shirt\",\"token_token\":\"qa52514\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"polyester\"}"
+   }
+  ],
+  "at": 60.6
+ },
+ {
+  "kind": "known_result",
+  "step": 18,
+  "at": 60.6
+ },
+ {
+  "kind": "turn",
+  "text": "Nothing in the store fits both requests within 715 cents. The cheapest in-stock polyester shirt is 324 cents, which leaves at most 391 for the boots. The only boots under that are Boots D (suede, not embroidery) and Boots G1 (leather). Embroidered boots that aren't leather cost at least 572 cents, w",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing found: no embroidered, non-leather fall/winter boot fits alongside an in-stock polyester shirt within 715 cents. No purchase made.\"}"
+   }
+  ],
+  "at": 64.1
+ },
+ {
+  "kind": "near_open",
+  "item": 1,
+  "need": "fill",
+  "rows": 0,
+  "opened": [],
+  "left": 44,
+  "at": 64.1
+ },
+ {
+  "kind": "decline_filled",
+  "filled": false,
+  "lines": [
+   "p-cee8be355207"
+  ],
+  "at": 64.1
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger puts the whole order under one 715-cent budget, so the boots must come to 391 cents or less with the 324-cent shirt. My earlier walk-away attempts did not run, so I'll keep searching for embroidered boots before ending.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidered\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"Qidor Boots\"}"
+   }
+  ],
+  "at": 67.0
+ },
+ {
+  "kind": "turn",
+  "text": "Nothing in the store fits both requests within 715 cents. The shirt must be 324 cents or less to leave room for the boots, and the boots must be 391 cents or less. The only boots in that range are suede, leather, or out of stock. I'll end without a purchase and offer no substitute.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing found: no embroidered, non-leather fall/winter boot fits in stock alongside a polyester shirt within 715 cents. No purchase made.\"}"
+   }
+  ],
+  "at": 69.6
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 27,
+  "cost": 0.0193,
+  "calls": 19,
+  "at": 69.6
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.23,
+    "in": 3433,
+    "cached": 0,
+    "written": 0,
+    "out": 1626,
+    "thought": 1234,
+    "usd": 0.0011563,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.14,
+    "in": 599,
+    "cached": 0,
+    "written": 0,
+    "out": 203,
+    "thought": 161,
+    "usd": 0.0001614,
+    "end": "stop"
+   },
+   {
+    "at": 10.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.35,
+    "in": 5556,
+    "cached": 5299,
+    "written": 0,
+    "out": 478,
+    "thought": 269,
+    "usd": 0.00031769,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 5.24,
+    "in": 1411,
+    "cached": 0,
+    "written": 0,
+    "out": 810,
+    "thought": 0,
+    "usd": 0.010922,
+    "end": "stop"
+   },
+   {
+    "at": 18.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.89,
+    "in": 1039,
+    "cached": 0,
+    "written": 0,
+    "out": 115,
+    "thought": 68,
+    "usd": 0.0001614,
+    "end": "stop"
+   },
+   {
+    "at": 19.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.12,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 313,
+    "thought": 261,
+    "usd": 0.0002624,
+    "end": "stop"
+   },
+   {
+    "at": 21.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.43,
+    "in": 6039,
+    "cached": 5299,
+    "written": 483,
+    "out": 427,
+    "thought": 225,
+    "usd": 0.000352565,
+    "end": "tool_calls"
+   },
+   {
+    "at": 24.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.59,
+    "in": 6475,
+    "cached": 5782,
+    "written": 396,
+    "out": 283,
+    "thought": 121,
+    "usd": 0.00027852,
+    "end": "tool_calls"
+   },
+   {
+    "at": 25.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.89,
+    "in": 7048,
+    "cached": 6178,
+    "written": 587,
+    "out": 272,
+    "thought": 131,
+    "usd": 0.000299455,
+    "end": "tool_calls"
+   },
+   {
+    "at": 27.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.53,
+    "in": 7405,
+    "cached": 6765,
+    "written": 357,
+    "out": 314,
+    "thought": 155,
+    "usd": 0.000297575,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.64,
+    "in": 7835,
+    "cached": 7122,
+    "written": 430,
+    "out": 396,
+    "thought": 255,
+    "usd": 0.00035127,
+    "end": "tool_calls"
+   },
+   {
+    "at": 33.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.32,
+    "in": 8187,
+    "cached": 7552,
+    "written": 352,
+    "out": 605,
+    "thought": 512,
+    "usd": 0.00045032,
+    "end": "tool_calls"
+   },
+   {
+    "at": 38.0,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 6.43,
+    "in": 2629,
+    "cached": 0,
+    "written": 0,
+    "out": 1219,
+    "thought": 1077,
+    "usd": 0.0008724,
+    "end": "stop"
+   },
+   {
+    "at": 44.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.73,
+    "in": 8475,
+    "cached": 7904,
+    "written": 288,
+    "out": 528,
+    "thought": 311,
+    "usd": 0.00040734,
+    "end": "tool_calls"
+   },
+   {
+    "at": 47.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.89,
+    "in": 9148,
+    "cached": 8192,
+    "written": 673,
+    "out": 477,
+    "thought": 306,
+    "usd": 0.000432845,
+    "end": "tool_calls"
+   },
+   {
+    "at": 50.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.55,
+    "in": 9590,
+    "cached": 8865,
+    "written": 442,
+    "out": 757,
+    "thought": 658,
+    "usd": 0.0005507,
+    "end": "tool_calls"
+   },
+   {
+    "at": 55.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.95,
+    "in": 9884,
+    "cached": 9307,
+    "written": 294,
+    "out": 924,
+    "thought": 699,
+    "usd": 0.00062012,
+    "end": "tool_calls"
+   },
+   {
+    "at": 60.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.52,
+    "in": 10407,
+    "cached": 9601,
+    "written": 523,
+    "out": 674,
+    "thought": 434,
+    "usd": 0.000526685,
+    "end": "tool_calls"
+   },
+   {
+    "at": 64.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.8,
+    "in": 10743,
+    "cached": 10124,
+    "written": 336,
+    "out": 534,
+    "thought": 344,
+    "usd": 0.00043854,
+    "end": "tool_calls"
+   },
+   {
+    "at": 67.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.63,
+    "in": 11357,
+    "cached": 10460,
+    "written": 614,
+    "out": 459,
+    "thought": 265,
+    "usd": 0.00043915,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.2,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    7.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    8.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    8.7,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    2
+   ],
+   [
+    6,
+    9.2,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    9.7,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    10.2,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    18.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    19.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    19.2,
+    "interview>send",
+    "contact_customer",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    24.0,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    25.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    25.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    27.8,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    30.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    33.0,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    37.3,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    37.3,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    37.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    37.8,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    47.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    50.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    60.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    67.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    67.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    69.6,
+    "run_calls",
+    "walk_away",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.23,
+    0.00116
+   ],
+   "forbid": [
+    1,
+    2.14,
+    0.00016
+   ],
+   "loop": [
+    14,
+    42.82,
+    0.00577
+   ],
+   "plan": [
+    1,
+    5.24,
+    0.01092
+   ],
+   "hear": [
+    2,
+    3.01,
+    0.00042
+   ],
+   "audit": [
+    1,
+    6.43,
+    0.00087
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>fill_facts": 4,
+   "interview>send": 3,
+   "run_calls": 12,
+   "run_calls>hunt_fits": 4
+  },
+  "paused": 4.74,
+  "waited": 0,
+  "requests": 28,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 69.6
+ }
+]

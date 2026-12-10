@@ -1,0 +1,597 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when the requested shirt cannot be found",
+    "approval": false
+   }
+  ],
+  "at": 3.9
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirt",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "style: basic"
+     ]
+    }
+   ],
+   "budget": 306,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Send no more than 3 messages to the shopper.",
+    "Finish within 38 steps or it does not count.",
+    "If nothing fits, say so without offering a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 3.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"basic shirt\"}"
+   }
+  ],
+  "at": 4.5
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 5.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-389d3d969e7f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ddc55d99e8da\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-bdf8624b89d6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-28f2d17b9290\"}"
+   }
+  ],
+  "at": 6.8
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-389d3d969e7f",
+   "p-ddc55d99e8da",
+   "p-bdf8624b89d6",
+   "p-28f2d17b9290"
+  ],
+  "at": 6.8
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "something to wear backstage on opening night"
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeves",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size class",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "collar type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "clothing material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "fit",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "occasion",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "colour",
+    "pattern",
+    "sleeves",
+    "size class",
+    "collar type",
+    "clothing material",
+    "size",
+    "fit"
+   ]
+  },
+  "at": 8.2
+ },
+ {
+  "kind": "ask",
+  "q": "What colour or pattern would you like for the shirt?",
+  "a": "Pick whichever you like, I won't be fussed.",
+  "at": 8.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "colour",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 9.6
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeves or size class would you like for the shirt?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 9.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "sleeves",
+   "size class"
+  ],
+  "next": [],
+  "short": true,
+  "at": 10.9
+ },
+ {
+  "kind": "ask",
+  "q": "What collar type, clothing material or size would you like for the shirt?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 10.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "collar type",
+   "clothing material",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.5
+ },
+ {
+  "kind": "turn",
+  "text": "The only firm requirement is style: basic, and the shopper's answers add none. The first listing, p-389d3d969e7f (plain V-neck cotton tee, style basic, 95 cents, in stock), meets it, so I'll add it to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-389d3d969e7f\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 14.3
+ },
+ {
+  "kind": "turn",
+  "text": "The bag holds one line, p-389d3d969e7f at 95 cents, which is basic style and in stock, well under the 306-cent ceiling. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 15.8
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-389d3d969e7f"
+  ],
+  "changed": 0,
+  "at": 15.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-389d3d969e7f"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 18.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 9,
+  "cost": 0.00832,
+  "calls": 11,
+  "at": 18.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 3.87,
+    "in": 3122,
+    "cached": 0,
+    "written": 0,
+    "out": 864,
+    "thought": 523,
+    "usd": 0.0007442,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.32,
+    "in": 494,
+    "cached": 0,
+    "written": 0,
+    "out": 211,
+    "thought": 167,
+    "usd": 0.0001549,
+    "end": "stop"
+   },
+   {
+    "at": 3.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.66,
+    "in": 4168,
+    "cached": 3608,
+    "written": 348,
+    "out": 56,
+    "thought": 0,
+    "usd": 0.00012878,
+    "end": "tool_calls"
+   },
+   {
+    "at": 4.5,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 0.9,
+    "in": 781,
+    "cached": 0,
+    "written": 0,
+    "out": 112,
+    "thought": 56,
+    "usd": 0.0001341,
+    "end": "stop"
+   },
+   {
+    "at": 5.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.36,
+    "in": 5346,
+    "cached": 3956,
+    "written": 1388,
+    "out": 265,
+    "thought": 19,
+    "usd": 0.00034576,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.8,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.42,
+    "in": 1524,
+    "cached": 0,
+    "written": 0,
+    "out": 207,
+    "thought": 0,
+    "usd": 0.005118,
+    "end": "stop"
+   },
+   {
+    "at": 8.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.38,
+    "in": 1047,
+    "cached": 0,
+    "written": 0,
+    "out": 209,
+    "thought": 157,
+    "usd": 0.0002092,
+    "end": "stop"
+   },
+   {
+    "at": 9.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.26,
+    "in": 1049,
+    "cached": 0,
+    "written": 0,
+    "out": 202,
+    "thought": 149,
+    "usd": 0.0002059,
+    "end": "stop"
+   },
+   {
+    "at": 10.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.65,
+    "in": 1052,
+    "cached": 0,
+    "written": 0,
+    "out": 280,
+    "thought": 198,
+    "usd": 0.0002452,
+    "end": "stop"
+   },
+   {
+    "at": 12.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.74,
+    "in": 8023,
+    "cached": 5344,
+    "written": 2467,
+    "out": 269,
+    "thought": 80,
+    "usd": 0.000517515,
+    "end": "tool_calls"
+   },
+   {
+    "at": 14.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.52,
+    "in": 8268,
+    "cached": 7811,
+    "written": 455,
+    "out": 120,
+    "thought": 36,
+    "usd": 0.000195185,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.1,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.47,
+    "in": 2120,
+    "cached": 0,
+    "written": 0,
+    "out": 221,
+    "thought": 201,
+    "usd": 0.0003225,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    4.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    6.8,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    9.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    10.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    14.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    15.8,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    15.8,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    18.5,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    3.87,
+    0.00074
+   ],
+   "forbid": [
+    1,
+    2.32,
+    0.00015
+   ],
+   "loop": [
+    4,
+    5.28,
+    0.0012
+   ],
+   "shape": [
+    1,
+    0.9,
+    0.00013
+   ],
+   "plan": [
+    1,
+    1.42,
+    0.00512
+   ],
+   "hear": [
+    3,
+    4.29,
+    0.00067
+   ],
+   "check": [
+    1,
+    2.47,
+    0.00032
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 9,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 18.5
+ }
+]

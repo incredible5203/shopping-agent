@@ -1,0 +1,864 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "mary janes",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "color: brown",
+      "material: not leather"
+     ]
+    },
+    {
+     "name": "jam or marmalade",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "pack type: large serve pack"
+     ]
+    }
+   ],
+   "budget": 1300,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 68,
+   "lookups": [],
+   "rules": [
+    "Only show items on the shelf, not sold out or waiting",
+    "Stay within 3 messages to the shopper",
+    "Finish within 68 steps",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 8.7
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 10.2
+ },
+ {
+  "kind": "first_moves",
+  "rows": 4,
+  "opened": 4,
+  "at": 10.2
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1: Qidor Mary Janes A (p-cd6168feaa07) is brown, suede (not leather), in stock, at 1040. B also fits but costs more. Item 2 has no results yet, so I'll try other jam and marmalade searches before deciding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large serve pack\"}"
+   }
+  ],
+  "at": 12.6
+ },
+ {
+  "kind": "shorter",
+  "from": "large serve pack",
+  "to": "large serve",
+  "rows": 0,
+  "at": 13.4
+ },
+ {
+  "kind": "turn",
+  "text": "Mary Janes A (1040) is the only brown pair under budget that's in stock. That leaves at most 260 for the jam, so Jam D (199) is the one to check. I'll open it along with Jam A to read their pack type.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23c9b4f2da9\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c906a8d26d5e\"}"
+   }
+  ],
+  "at": 15.7
+ },
+ {
+  "kind": "turn",
+  "text": "Jam A (p-c906a8d26d5e) is large serve and in stock at 532. Mary Janes A (1040) plus Jam A (532) comes to 1572, over the 1300 budget. Before I conclude, I'll page through the unseen results for both searches, since a cheaper brown pair or a cheaper large-serve jam could still fit.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"mary janes\",\"token_token\":\"q99c6e4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam\",\"token_token\":\"q7152e4\"}"
+   }
+  ],
+  "at": 20.1
+ },
+ {
+  "kind": "turn",
+  "text": "Mary Janes A plus Jam A totals 1572, over the 1300 budget, so I need a cheaper pair. Mary Janes G1 (454) could work if it is brown and not leather. Mary Janes F (1300) and Jam F (665) are also unchecked, so I'll open all three.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-340d03c740da\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-25bce3331d3f\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7b7f19c7478d\"}"
+   }
+  ],
+  "at": 23.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "audience",
+    "hint": "my sister's daughter asked me for a pair"
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavour",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "audience",
+    "size"
+   ],
+   "2": [
+    "flavour"
+   ]
+  },
+  "at": 25.1
+ },
+ {
+  "kind": "ask",
+  "q": "What audience or size would you like for the mary janes?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 25.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "audience",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 27.0
+ },
+ {
+  "kind": "ask",
+  "q": "What flavour would you like for the jam or marmalade?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 27.0
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 27.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing fits within your budget. The in-stock brown, non-leather mary janes cost at least 1040 and the in-stock large serve pack jam costs at least 532, so the pair totals more than 1300. No purchase made.\"}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "rank_open",
+  "where": "any",
+  "items": [
+   1,
+   2
+  ],
+  "ids": [],
+  "read": 0,
+  "room": 41,
+  "at": 30.3
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 0,
+  "searches": 4,
+  "opened": 0,
+  "at": 31.1
+ },
+ {
+  "kind": "audit_records",
+  "full": 13,
+  "judged": 0,
+  "names": 0,
+  "chars": 2503,
+  "at": 31.1
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "item 1": [
+     "p-cd6168feaa07",
+     "p-25bce3331d3f"
+    ],
+    "item 2": [
+     "p-c906a8d26d5e",
+     "p-7b7f19c7478d"
+    ]
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "Two mary janes (Mary Janes A and F) and two large serve jams (Jam A and Jam F) are in stock, brown or large serve as needed, not leather, and within the per-listing limits, while the other listings fail on colour, material, stock, budget, or category."
+  },
+  "at": 38.9
+ },
+ {
+  "kind": "turn",
+  "text": "Mary Janes A (1040) and Jam A (532) are the cheapest in-stock fits, totaling 1572, which is over the 1300 budget. The other candidates cost more, so no combination fits. I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing fits within your budget. The cheapest in-stock brown, non-leather mary janes plus the cheapest in-stock large serve pack jam total more than 1300 cents. No purchase made.\"}"
+   }
+  ],
+  "at": 41.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-cd6168feaa07"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Item 2 (jam or marmalade, large serve pack) is missing: the cart holds only one line, the Mary Janes, and no jam or marmalade listing is carted.",
+    "Only one line is in the cart but two items were requested, so the cart does not cover the order.",
+    "Mary Janes (1040 cents) leave only 260 cents of the 1300 budget, and the jam has its own 665-cent cap, so the jam cannot be added within budget unless it costs 260 cents or less. No jam listing is shown to confirm this."
+   ],
+   "better": []
+  },
+  "points": 0,
+  "at": 43.4
+ },
+ {
+  "kind": "decline_held",
+  "hold": 1,
+  "read": {
+   "1": [
+    0,
+    null
+   ],
+   "2": [
+    0,
+    null
+   ]
+  },
+  "at": 43.4
+ },
+ {
+  "kind": "turn",
+  "text": "Nothing fits within budget. The cheapest in-stock brown, non-leather mary janes cost 1040 and the cheapest in-stock large serve jam costs 532, so the pair is at least 1572, over the 1300 limit. The other candidates cost more. Ending without a purchase.",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing matching was found within your budget. No purchase made.\"}"
+   }
+  ],
+  "at": 46.0
+ },
+ {
+  "kind": "decline_held",
+  "hold": 2,
+  "read": {
+   "1": [
+    0,
+    null
+   ],
+   "2": [
+    0,
+    null
+   ]
+  },
+  "at": 46.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "walk_away",
+    "arguments": "{\"reason_note\":\"Nothing fits within your budget. The cheapest in-stock brown, non-leather mary janes and the cheapest in-stock large serve pack jam together exceed 1300 cents. No purchase made.\"}"
+   }
+  ],
+  "at": 48.7
+ },
+ {
+  "kind": "decline_filled",
+  "filled": false,
+  "lines": [],
+  "at": 48.7
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 26,
+  "cost": 0.01563,
+  "calls": 13,
+  "at": 48.7
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 6.24,
+    "in": 3416,
+    "cached": 0,
+    "written": 0,
+    "out": 1296,
+    "thought": 895,
+    "usd": 0.0009896,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.16,
+    "in": 582,
+    "cached": 0,
+    "written": 0,
+    "out": 254,
+    "thought": 214,
+    "usd": 0.0001852,
+    "end": "stop"
+   },
+   {
+    "at": 10.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.43,
+    "in": 5659,
+    "cached": 3900,
+    "written": 1492,
+    "out": 530,
+    "thought": 283,
+    "usd": 0.0005172,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.38,
+    "in": 6743,
+    "cached": 5392,
+    "written": 1082,
+    "out": 432,
+    "thought": 232,
+    "usd": 0.00043207,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.16,
+    "in": 7381,
+    "cached": 6474,
+    "written": 638,
+    "out": 787,
+    "thought": 512,
+    "usd": 0.00056489,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.28,
+    "in": 8167,
+    "cached": 7112,
+    "written": 786,
+    "out": 709,
+    "thought": 429,
+    "usd": 0.00055077,
+    "end": "tool_calls"
+   },
+   {
+    "at": 24.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.91,
+    "in": 1427,
+    "cached": 0,
+    "written": 0,
+    "out": 79,
+    "thought": 0,
+    "usd": 0.003644,
+    "end": "stop"
+   },
+   {
+    "at": 25.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.94,
+    "in": 1060,
+    "cached": 0,
+    "written": 0,
+    "out": 358,
+    "thought": 308,
+    "usd": 0.000285,
+    "end": "stop"
+   },
+   {
+    "at": 27.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.29,
+    "in": 9250,
+    "cached": 7898,
+    "written": 1085,
+    "out": 525,
+    "thought": 401,
+    "usd": 0.000503805,
+    "end": "tool_calls"
+   },
+   {
+    "at": 31.1,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 7.79,
+    "in": 2867,
+    "cached": 0,
+    "written": 0,
+    "out": 1617,
+    "thought": 1438,
+    "usd": 0.0010952,
+    "end": "stop"
+   },
+   {
+    "at": 38.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.43,
+    "in": 9691,
+    "cached": 8983,
+    "written": 322,
+    "out": 432,
+    "thought": 239,
+    "usd": 0.00038468,
+    "end": "tool_calls"
+   },
+   {
+    "at": 41.3,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.03,
+    "in": 1868,
+    "cached": 0,
+    "written": 0,
+    "out": 192,
+    "thought": 0,
+    "usd": 0.005656,
+    "end": "stop"
+   },
+   {
+    "at": 43.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.63,
+    "in": 10073,
+    "cached": 9305,
+    "written": 393,
+    "out": 471,
+    "thought": 307,
+    "usd": 0.000415175,
+    "end": "tool_calls"
+   },
+   {
+    "at": 46.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.72,
+    "in": 10437,
+    "cached": 9698,
+    "written": 364,
+    "out": 455,
+    "thought": 339,
+    "usd": 0.00040748,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.2,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    6.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    6.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    7.2,
+    "first_moves",
+    "find_goods",
+    0.91,
+    0.5,
+    1
+   ],
+   [
+    5,
+    8.2,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    2
+   ],
+   [
+    6,
+    8.7,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    9.2,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    9.7,
+    "first_moves>fill_facts",
+    "detail_product",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    12.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    12.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    12.8,
+    "run_calls",
+    "find_goods",
+    0.26,
+    0.25,
+    1
+   ],
+   [
+    12,
+    13.1,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    15.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    15.7,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    20.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    20.2,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    17,
+    23.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    23.7,
+    "run_calls",
+    "detail_product",
+    0.26,
+    0.25,
+    1
+   ],
+   [
+    19,
+    23.9,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    25.1,
+    "interview>send",
+    "contact_customer",
+    0.01,
+    0.0,
+    1
+   ],
+   [
+    21,
+    27.0,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    30.3,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.01,
+    0.0,
+    1
+   ],
+   [
+    23,
+    30.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.27,
+    0.24,
+    1
+   ],
+   [
+    24,
+    30.6,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    25,
+    30.9,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    26,
+    48.7,
+    "run_calls",
+    "walk_away",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    6.24,
+    0.00099
+   ],
+   "forbid": [
+    1,
+    2.16,
+    0.00019
+   ],
+   "loop": [
+    8,
+    23.32,
+    0.00377
+   ],
+   "plan": [
+    1,
+    0.91,
+    0.00364
+   ],
+   "hear": [
+    1,
+    1.94,
+    0.00028
+   ],
+   "audit": [
+    1,
+    7.79,
+    0.0011
+   ],
+   "check": [
+    1,
+    2.03,
+    0.00566
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>fill_facts": 4,
+   "run_calls": 11,
+   "run_calls>shorter_search": 1,
+   "interview>send": 2,
+   "run_calls>hunt_fits": 4
+  },
+  "paused": 5.97,
+  "waited": 0,
+  "requests": 27,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 48.7
+ }
+]

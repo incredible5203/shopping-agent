@@ -79,6 +79,36 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+## Paid comparison (December 10, 2026, on the user's instruction)
+
+The unmodified public v8 (control, `control/agent_v8.py`) and the working source with P-A to P-E (`8eb1e775…`, build
+`942d9e83f`) ran on the same goals. The comparison is in [`analysis/paid_compare.out`](analysis/paid_compare.out),
+and the records are in `eval/`. Call logs are gzip-compressed; staged artifacts are left out, because they equal the
+committed sources by hash. Total spend was $2.37.
+
+| Run | World | v8 | fork_2 | Cost per episode (v8 / fork_2) |
+|---|---|---|---|---|
+| run03, run06 | R20 qualifying replica, 30 goals | 27/30 | **28/30** | $0.0174 / $0.0186 |
+| run04 | 2-goal baskets, race-48 form (text records, wrapped) | **13/15** | 11/15 | $0.0168 / $0.0175 |
+| run05 | 3-goal baskets, race-48 form | 8/10 | 8/10 | $0.0213 / $0.0185 |
+| run01, run02 | void: the runner failed on batched actions | - | - | - |
+
+- **Void runs.** The local worlds took one action per call, and Sasu's batched `actions` request crashed every basket
+  episode of both slots. `fork_eval.py` now answers a batch with HTTP 422, and the agent sends the actions one at a
+  time (`34785bc2f`).
+- **The basket difference comes from the shared brief.**
+  - The basket world states one budget per item, and Sasu's brief holds one budget.
+  - When the brief read a total lower than the sum of the item budgets, v8 declined 3 of 5 such baskets and fork_2 4
+    of 6. When it read the sum, v8 passed 14 of 15 and fork_2 12 of 13.
+  - fork_2 drew the low reading more often in run04 (5 against 2).
+  - fork_2's one incomplete three-goal basket followed a brief that filed "would have to arrive before the 15th" as a
+    wish.
+  - At these sizes the packages' effect on baskets is not separable from the brief's sampling.
+- **What ended the loop.** In every episode of both slots the episode ended inside the model loop. No time, loop-call
+  or spend cap was hit; basket wall time p90 was 55-64 s.
+  - These baskets are shorter than race 48's long baskets (at most 38 steps used here), so the race-48 early declines
+    remain unexplained.
+
 ## Versions
 
 None yet.

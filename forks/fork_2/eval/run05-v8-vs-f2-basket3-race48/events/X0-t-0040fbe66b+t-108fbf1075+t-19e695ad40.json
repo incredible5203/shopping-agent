@@ -1,0 +1,836 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "input voltage: 5V"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "dietary needs: halal"
+     ]
+    },
+    {
+     "name": "multipacks and sharing bags",
+     "shelf": "",
+     "quantity": 1,
+     "musts": [
+      "packaging type: plastic bottles"
+     ]
+    }
+   ],
+   "budget": 1500,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 98,
+   "lookups": [],
+   "rules": [
+    "Total of 3 messages from your side, no more.",
+    "Wrap up inside 98 steps.",
+    "If nothing fits, say so and do not offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": null,
+    "ask": "contact_customer",
+    "cart": "put_in_trolley",
+    "cart_view": "trolley_contents",
+    "buy": "settle_trolley",
+    "refuse": "walk_away"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 8.0
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 0,
+  "rows": 0,
+  "at": 8.5
+ },
+ {
+  "kind": "early_pages",
+  "item": 2,
+  "pages": 0,
+  "rows": 0,
+  "at": 9.5
+ },
+ {
+  "kind": "first_moves",
+  "rows": 8,
+  "opened": 0,
+  "at": 10.5
+ },
+ {
+  "kind": "turn",
+  "text": "Checking the router and cola candidates in stock, and searching again for the multipack item since the earlier phrasings found nothing.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-47f751cf26c6\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-aed64b8aeb80\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-123ed8e47225\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-68337ff8ceae\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sharing bag\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router\",\"token_token\":\"q74c954\"}"
+   }
+  ],
+  "at": 14.3
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 14.3
+ },
+ {
+  "kind": "turn",
+  "text": "Router D is 12V and Cola D is not halal, so both fail. Router A (5V, 1200) and Cola A (halal, 360) fit so far. Router E (750) and F (1500) are unchecked for voltage, and both Multipack A (208) and D (78) need their packaging checked. Opening those now.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-31964204cc05\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-cffc48df52e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e23bef38a8c4\"}"
+   }
+  ],
+  "at": 19.9
+ },
+ {
+  "kind": "turn",
+  "text": "Router E (5V, 750, in stock) is the cheapest router that fits; Router F is also 5V but costs more, and Router A is 5V at 1200. Cola A is halal at 360 and Multipack A is plastic bottles at 208. Cola and multipack searches showed only 4 of 7 rows each, so I'm checking the rest before carting.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"cola\",\"token_token\":\"q42be24\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack\",\"token_token\":\"q8d05c4\"}"
+   }
+  ],
+  "at": 25.8
+ },
+ {
+  "kind": "turn",
+  "text": "Router E (5V, in stock, 750) is the cheapest router that fits. Cola E (225) and Multipack E (130) are cheaper than my current picks, so I'm checking them for halal and plastic bottles before carting anything.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-60bfc59b3073\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\"}"
+   }
+  ],
+  "at": 29.9
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "options",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "options",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "options",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "options"
+   ],
+   "2": [
+    "options"
+   ],
+   "3": [
+    "options"
+   ]
+  },
+  "at": 31.2
+ },
+ {
+  "kind": "ask",
+  "q": "What options would you like for the router?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 31.3
+ },
+ {
+  "kind": "ask",
+  "q": "What options would you like for the cola?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 32.3
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 32.3
+ },
+ {
+  "kind": "ask",
+  "q": "What options would you like for the multipacks or sharing bags?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 32.6
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 32.6
+ },
+ {
+  "kind": "turn",
+  "text": "Cheapest fitting picks: Router E (5V, in stock, 750), Cola E (halal, in stock, 225), Multipack E (plastic bottles, in stock, 130). Total 1105, within 1500. Carting these three now.",
+  "calls": [
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-1f868d805b47\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-60bfc59b3073\",\"how_many\":1}"
+   },
+   {
+    "name": "put_in_trolley",
+    "arguments": "{\"chosen_item_id\":\"p-6a889dec95f2\",\"how_many\":1}"
+   }
+  ],
+  "at": 35.4
+ },
+ {
+  "kind": "turn",
+  "text": "The trolley holds the three cheapest fitting picks, totalling 1105 cents, within the 1500 budget. Checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 38.6
+ },
+ {
+  "kind": "turn",
+  "text": "The searches already covered every listing for all three items: 7 rows each, across both pages. The cheapest in-stock fitting picks are Router E (5V, 750), Cola E (halal, 225) and Multipack E (plastic bottles, 130). The total is 1105 cents, within the 1500 budget, so I'm checking out.",
+  "calls": [
+   {
+    "name": "settle_trolley",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1f868d805b47",
+   "p-60bfc59b3073",
+   "p-6a889dec95f2"
+  ],
+  "changed": 0,
+  "at": 44.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1f868d805b47",
+   "p-60bfc59b3073",
+   "p-6a889dec95f2"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 47.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 32,
+  "cost": 0.02031,
+  "calls": 11,
+  "at": 47.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 8.01,
+    "in": 3588,
+    "cached": 0,
+    "written": 0,
+    "out": 1788,
+    "thought": 1360,
+    "usd": 0.0012528,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.56,
+    "in": 754,
+    "cached": 0,
+    "written": 0,
+    "out": 233,
+    "thought": 193,
+    "usd": 0.0001919,
+    "end": "stop"
+   },
+   {
+    "at": 10.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.75,
+    "in": 5463,
+    "cached": 3900,
+    "written": 1279,
+    "out": 881,
+    "thought": 419,
+    "usd": 0.000667775,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.1,
+    "in": 7786,
+    "cached": 5179,
+    "written": 2321,
+    "out": 797,
+    "thought": 454,
+    "usd": 0.000769015,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.11,
+    "in": 8998,
+    "cached": 7500,
+    "written": 1212,
+    "out": 930,
+    "thought": 656,
+    "usd": 0.0007201,
+    "end": "tool_calls"
+   },
+   {
+    "at": 26.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.89,
+    "in": 9854,
+    "cached": 8712,
+    "written": 856,
+    "out": 738,
+    "thought": 539,
+    "usd": 0.00059172,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.05,
+    "in": 1637,
+    "cached": 0,
+    "written": 0,
+    "out": 72,
+    "thought": 0,
+    "usd": 0.003994,
+    "end": "stop"
+   },
+   {
+    "at": 31.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.09,
+    "in": 1049,
+    "cached": 0,
+    "written": 0,
+    "out": 167,
+    "thought": 120,
+    "usd": 0.0001884,
+    "end": "stop"
+   },
+   {
+    "at": 32.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.85,
+    "in": 10667,
+    "cached": 9568,
+    "written": 815,
+    "out": 643,
+    "thought": 304,
+    "usd": 0.000547455,
+    "end": "tool_calls"
+   },
+   {
+    "at": 35.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.61,
+    "in": 11491,
+    "cached": 10383,
+    "written": 769,
+    "out": 281,
+    "thought": 209,
+    "usd": 0.000374355,
+    "end": "tool_calls"
+   },
+   {
+    "at": 38.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.44,
+    "in": 11796,
+    "cached": 11152,
+    "written": 305,
+    "out": 835,
+    "thought": 699,
+    "usd": 0.000601045,
+    "end": "tool_calls"
+   },
+   {
+    "at": 44.0,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.3,
+    "in": 3736,
+    "cached": 0,
+    "written": 0,
+    "out": 294,
+    "thought": 274,
+    "usd": 0.010412,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    8.0,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    8.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    9.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.5,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    10.0,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    14.3,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    8,
+    14.3,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    9,
+    14.5,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    10,
+    14.8,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    15.1,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    15.3,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    15.6,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    19.9,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    19.9,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    20.2,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    20.4,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    25.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    25.8,
+    "run_calls",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    20,
+    29.9,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    29.9,
+    "run_calls",
+    "detail_product",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    22,
+    31.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    32.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    32.3,
+    "interview>send",
+    "contact_customer",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    25,
+    35.4,
+    "run_calls",
+    "put_in_trolley",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    35.4,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    35.7,
+    "run_calls",
+    "put_in_trolley",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    28,
+    44.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    44.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    44.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    44.0,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    47.3,
+    "run_calls",
+    "settle_trolley",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    8.01,
+    0.00125
+   ],
+   "forbid": [
+    1,
+    2.56,
+    0.00019
+   ],
+   "loop": [
+    7,
+    27.75,
+    0.00427
+   ],
+   "plan": [
+    1,
+    1.05,
+    0.00399
+   ],
+   "hear": [
+    1,
+    1.09,
+    0.00019
+   ],
+   "check": [
+    1,
+    3.3,
+    0.01041
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "run_calls": 20,
+   "interview>send": 3,
+   "run_calls>reread_offers": 3
+  },
+  "paused": 5.95,
+  "waited": 0,
+  "requests": 33,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 47.3
+ }
+]
