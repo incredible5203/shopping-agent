@@ -1930,3 +1930,34 @@ Under D35 the loop stops here: both candidates go to their sealed runs. The resi
 - Each has its `agent_v1.json` record and a row in its README version table.
 - Each README's history now lists the R20 and D25 builds that have no version file.
 - The sealed runs, their ledger and the D30/D33 verdict name these files.
+
+## 69. Sealed run of X0 v1 (v39): 0.0, every episode stopped at the first plan (11:44-11:46 UTC, December 10)
+
+The run is `notes/practice-world/runs/x0-v1-sealed/` (`report.json`, `summary.json`; the episode file stays out of
+git). It ran `xfamily/X0/agent_v1.py` (`15abb969…`) with runner `6b1342b`, the pack `deea6de0…`, 30 workers and 300 s.
+
+| | Result |
+|---|---|
+| Score | **0.0**: 30 of 30 "did not finish" |
+| Requirement-violating orders / wrong declines | 0 / 0 |
+| Key total (`key_usage_delta_usd`) | $0.155 (83 agent calls; the shopper was never reached) |
+| Wall time | about 1 minute |
+
+**Diagnosis.** Only the agent's own telemetry was read, as event types and error classes; no task content.
+- Every episode called the planner at step 0, and the real model's plans failed X0's validation:
+  - 54 `PlanValidationError`, 5 `PlanningFailure` and 2 `ValueError` in `plan_repair`;
+  - 16 `plan_unavailable`.
+- All 30 episodes ended `stop` without any purchase path.
+- Seven planner calls returned 429 at 30 concurrent workers.
+
+**Root causes (stated before any fix).**
+1. **The plan protocol was never accepted on real model output.** From v35 on, every measurement used scripted
+   honest responders: the replica, the shared corpus and the reviews. The recorded real responses fit v33's protocol
+   and run out under v35+. The standing instruction "real output first" was not met for the new protocol. A
+   development check on real output (paid, small, on the replica, not sealed) is missing from D30's sequence.
+2. **The guaranteed finish depends on a valid plan.** An invalid plan is handled as "no plan" and the episode stops.
+   D20 and D28 say the finish never depends on the model: the code-only reading should drive the finish when no
+   valid plan exists.
+
+**Consequence.** X0 v1 fails D30. X2 v1's sealed run is held. X2 v7+ changed its model protocol too, and only v4 was
+ever run on real output.

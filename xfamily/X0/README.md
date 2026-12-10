@@ -23,7 +23,7 @@ by hash, never `release/x0/agent.py` or the `miners/` file.
 | Version | Completed | Build commit | Identity | Bytes | SHA-256 | Gates | Paid evaluations | Submissions | Status |
 |---|---|---|---|---:|---|---|---|---|---|
 | v0 | 2026-12-09 | `50aeef122` | `mixed_adaptive.orchestrator.v33` | 808,894 | `92cf324104b0f1596b990071444f425b9553c1ce33c38d96564565586b305d07` | built before the release gate; carries a module header, 182 docstrings, 407 comments and identity constants, as submitted | R19 run7-x0v32-30 (same program); replica run2-x0v33: 0/30 | ridge/hot3, `find_goods`, `06b19439-9274-763b-8000-f3946ec62b13`, ACCEPTED, qualifying 0.0 ([ledger](../../notes/submissions/x0-v33-hot3-2026-12-09/)) | submitted and accepted; superseded |
-| v1 | 2026-12-10 | `7feafc5e1` (release `fbb54fe4d`) | `mixed_adaptive.orchestrator.v39` | 839,817 | `15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5` | `release/x0/release.json` at `fbb54fe4d`: all 12 gates pass; v38 verification review fixes (D35); shared corpus 342/736 | sealed practice-world run pending (D30, D33) | none | frozen candidate for its sealed run; not submitted |
+| v1 | 2026-12-10 | `7feafc5e1` (release `fbb54fe4d`) | `mixed_adaptive.orchestrator.v39` | 839,817 | `15abb9694c41cf320c3342ae64da9276bea19a5dd50235271c8025099c530cc5` | `release/x0/release.json` at `fbb54fe4d`: all 12 gates pass; v38 verification review fixes (D35); shared corpus 342/736 | sealed run `x0-v1-sealed` (2026-12-10 11:44 UTC): **0.0**, 30 of 30 did not finish; key total $0.155; see the R19 record, section 69 | none | failed its sealed run; not submitted |
 
 **Next.** v1's sealed practice-world run (D23, D30, D33) decides whether X0 is proposed for submission.
 
