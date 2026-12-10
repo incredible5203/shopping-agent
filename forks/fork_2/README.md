@@ -79,6 +79,61 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run10 and run11: P-H (December 10, 2026, on the user's instruction)
+
+v8 and fork_2 (P-A to P-H, `cf6388b2…`, build `e9a87e638`) ran on the R20 qualifying replica (30 goals each, run10)
+and on the six four-goal baskets of run07 and run08 (run11). Spend: $1.04 + $0.61 = $1.65, within the user's $2.0
+cap. Outputs: [`analysis/paid_compare_ph.out`](analysis/paid_compare_ph.out),
+[`analysis/ruled_paid.out`](analysis/ruled_paid.out),
+[`analysis/order_gate_check_ph.out`](analysis/order_gate_check_ph.out),
+[`analysis/category_key_probe.out`](analysis/category_key_probe.out).
+
+**The runs are biased against fork_2.**
+- To keep the total under $2.0, the runner limits were set at $1.2 and $0.8.
+- The runner reserves a Sonnet-priced upper estimate for every call, and six workers hold several reservations at
+  once. So calls were refused well below the limit: 46 in run10 and 54 in run11.
+- A refused call reaches the agent as a network error.
+- Each run lists fork_2's jobs after v8's, so fork_2 took almost all of the refusals:
+  - run10: 17 of 30 fork_2 episodes had 1 to 7 refused calls; v8 had none.
+  - run11: all 6 fork_2 episodes and 1 v8 episode had refused calls.
+- Earlier runs used limits of $1.5 or more for spends of $0.56 to $0.74, and none of their calls were refused.
+- For the next paid runs, set the runner limit at the expected spend plus about $0.6, or use fewer workers.
+
+| | v8 | fork_2 | All replica-judged runs (v8 / fork_2, different builds) |
+|---|---|---|---|
+| Replica, 30 goals | 26/30 | 27/30 (12/13 over the episodes without refused calls; v8 11/13 on those tasks) | 53/60 / 55/60 |
+| Long baskets, goals | 13/24 | **18/24** | 40/72 / 47/72 |
+| Long baskets, complete | 0/6 | **2/6** | 1/18 / 3/18 |
+| Cost per episode (mean), replica / basket | $0.0186 / $0.054 | $0.0159 / $0.049 | |
+
+**What P-H did.** It acted only in the long baskets: 5 swaps and 2 holds, with no ending without a purchase. Every
+goal it touched was judged correct.
+- **A dress.** One swap ("style: elegant"); the goal was judged correct.
+- **A polyester shirt.** Two lines were held ("fabric: polyester"); the goal was judged correct.
+- **The cola.** The swap took out the single can, which states no pack type. It put in a listing that states
+  "pack type: multipack", the excluded value. The model undid it, and the code swapped again at each checkout, four
+  times in all. The episode used 122 steps. The model then found a single-pack listing, and the goal was judged
+  correct.
+
+**What it missed.** In the replica's single goals, P-H never acted, and fork_2 bought two wrong lines that `ruled_out`
+rejects once the whole aisle has been read.
+- **Glasses.** Only four records had been read, too little shelf evidence. This is by design, and the episode also had
+  six refused calls.
+- **Cola.** This is a fault: [`analysis/category_key_probe.py`](analysis/category_key_probe.py).
+  - The agent decides which row field names the shelf (`category_key`) from value statistics.
+  - The first cola page shows four listings of one shelf ("Cola") and one brand ("Vexbelvo"). Both fields have a
+    single value, and the tie goes to the longer value, so the brand wins.
+  - The item then owns no listings, and every shelf-evidence rule is off for it: P-A's unstated and verbatim rules,
+    P-G's statistics and P-H's gate.
+  - It resolves this way in 8 of the 9 single-goal episodes of the two cola tasks, for v8 and fork_2. The ninth
+    searched "cola single can", whose page shows three brands. Over all 130 single-goal episodes the first page gave
+    `aisle_name` 110 times, `brand` 8 and no key 12.
+  - Task `t-3254025544` bought the same wrong can in all five single-goal episodes. In the long baskets, the other
+    shelves decide the key, and P-H caught that can.
+  - The code is v8's own.
+
+Plan section 19 states the root causes and proposes P-I.
+
 ### P-H. One evidence test at every order path (December 10, 2026)
 
 Done in the working source, from the wrong-listing analysis below. A cart line that `ruled_out` rejects for its own

@@ -1,0 +1,803 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching footwear is found",
+    "approval": false
+   }
+  ],
+  "at": 4.1
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "embroidered winter boots",
+     "shelf": "fall/winter footwear",
+     "quantity": 1,
+     "musts": [
+      "pattern: embroidery",
+      "material: not leather"
+     ]
+    }
+   ],
+   "budget": 715,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Show only items actually in stock, not upcoming ones.",
+    "If nothing fits, say so; offer no substitute.",
+    "Stay within 3 messages and 38 steps."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidered winter boots\"}"
+   }
+  ],
+  "at": 4.7
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a104c894276b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f9d152b8e549\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8903a31b8dd9\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-70074538799e\"}"
+   }
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-a104c894276b",
+   "p-f9d152b8e549",
+   "p-8903a31b8dd9",
+   "p-70074538799e"
+  ],
+  "at": 7.1
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "gender",
+    "hint": "My sister asked me to find"
+   },
+   {
+    "item": 1,
+    "label": "occasion",
+    "hint": "office skirts, jeans and leggings"
+   },
+   {
+    "item": 1,
+    "label": "boot shaft height",
+    "hint": "she'll wear them with office skirts, jeans and leggings"
+   },
+   {
+    "item": 1,
+    "label": "options",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "boot type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "toe shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "age",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "gender",
+    "occasion",
+    "boot shaft height",
+    "options",
+    "closure",
+    "boot type",
+    "toe shape",
+    "age"
+   ]
+  },
+  "at": 8.5
+ },
+ {
+  "kind": "ask",
+  "q": "What gender or occasion would you like for the embroidered winter boots?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 8.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "gender",
+   "occasion"
+  ],
+  "next": [],
+  "short": true,
+  "at": 10.1
+ },
+ {
+  "kind": "ask",
+  "q": "What boot shaft height or options would you like for the embroidered winter boots?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 10.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "boot shaft height",
+   "options"
+  ],
+  "next": [],
+  "short": true,
+  "at": 11.4
+ },
+ {
+  "kind": "ask",
+  "q": "What closure, boot type or toe shape would you like for the embroidered winter boots?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 11.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "closure",
+   "boot type",
+   "toe shape"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.5
+ },
+ {
+  "kind": "turn",
+  "text": "The first listing (p-a104c894276b) is embroidered, synthetic (not leather), in stock, and at 643 cents, under the 715 budget. I'll add it to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-a104c894276b\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 15.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 15.9
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-a104c894276b"
+  ],
+  "changed": 0,
+  "at": 15.9
+ },
+ {
+  "kind": "rank_open",
+  "where": "unstated",
+  "items": [
+   1
+  ],
+  "lines": {
+   "p-a104c894276b": "pattern: embroidery"
+  },
+  "ids": [],
+  "read": 0,
+  "room": 26,
+  "at": 16.2
+ },
+ {
+  "kind": "near_open",
+  "item": 1,
+  "need": "pattern: embroidery",
+  "rows": 0,
+  "opened": [],
+  "left": 30,
+  "at": 16.2
+ },
+ {
+  "kind": "near_hold",
+  "line": "p-a104c894276b",
+  "item": 1,
+  "need": "pattern: embroidery",
+  "says": "fa_pattern=barbie picture and embroidered barbie name; pattern=embroidered barbie name",
+  "names": [],
+  "at": 16.2
+ },
+ {
+  "kind": "turn",
+  "text": "The store refused checkout: the cart boot's pattern reads \"embroidered barbie name\", not the required \"embroidery\". I'll search for a listing that states embroidery in its own words.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"embroidery boots\"}"
+   }
+  ],
+  "at": 18.5
+ },
+ {
+  "kind": "turn",
+  "text": "The first result uses genuine leather, so it's out. I'll open the other three to check their pattern and material.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-e19dd1c81f71\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4d40ff3bcf83\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-c653ace4441c\"}"
+   }
+  ],
+  "at": 20.1
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-e19dd1c81f71",
+   "p-4d40ff3bcf83",
+   "p-c653ace4441c"
+  ],
+  "at": 20.1
+ },
+ {
+  "kind": "turn",
+  "text": "The barbie boots (p-a104c894276b) fail the embroidery requirement, so I'll remove them. The \"(18)\\\"B\\\" hearted boots\" listing p-e19dd1c81f71 states pattern \"embroidery\" and synthetic material, is in stock, and costs 679, within budget. I'll swap it in.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-a104c894276b\",\"verb_type\":\"discard\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-e19dd1c81f71\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 22.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 23.2
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-e19dd1c81f71"
+  ],
+  "changed": 0,
+  "at": 23.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-e19dd1c81f71"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 26.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 15,
+  "cost": 0.01013,
+  "calls": 15,
+  "at": 26.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.11,
+    "in": 3105,
+    "cached": 0,
+    "written": 0,
+    "out": 914,
+    "thought": 547,
+    "usd": 0.0007675,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.28,
+    "in": 477,
+    "cached": 0,
+    "written": 0,
+    "out": 280,
+    "thought": 239,
+    "usd": 0.0001877,
+    "end": "stop"
+   },
+   {
+    "at": 4.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.63,
+    "in": 4178,
+    "cached": 3608,
+    "written": 331,
+    "out": 59,
+    "thought": 0,
+    "usd": 0.000130855,
+    "end": "tool_calls"
+   },
+   {
+    "at": 4.7,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 0.91,
+    "in": 531,
+    "cached": 0,
+    "written": 0,
+    "out": 152,
+    "thought": 96,
+    "usd": 0.0001291,
+    "end": "stop"
+   },
+   {
+    "at": 5.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.47,
+    "in": 4578,
+    "cached": 3939,
+    "written": 637,
+    "out": 239,
+    "thought": 0,
+    "usd": 0.000238715,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.42,
+    "in": 1631,
+    "cached": 0,
+    "written": 0,
+    "out": 202,
+    "thought": 0,
+    "usd": 0.005282,
+    "end": "stop"
+   },
+   {
+    "at": 8.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.53,
+    "in": 1061,
+    "cached": 0,
+    "written": 0,
+    "out": 262,
+    "thought": 210,
+    "usd": 0.0002371,
+    "end": "stop"
+   },
+   {
+    "at": 10.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.29,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 209,
+    "thought": 157,
+    "usd": 0.0002108,
+    "end": "stop"
+   },
+   {
+    "at": 11.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.15,
+    "in": 1064,
+    "cached": 0,
+    "written": 0,
+    "out": 405,
+    "thought": 322,
+    "usd": 0.0003089,
+    "end": "stop"
+   },
+   {
+    "at": 13.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.87,
+    "in": 7304,
+    "cached": 4576,
+    "written": 2489,
+    "out": 285,
+    "thought": 120,
+    "usd": 0.000523285,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.51,
+    "in": 7521,
+    "cached": 7065,
+    "written": 454,
+    "out": 29,
+    "thought": 0,
+    "usd": 0.0001421,
+    "end": "tool_calls"
+   },
+   {
+    "at": 16.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.37,
+    "in": 8043,
+    "cached": 7519,
+    "written": 522,
+    "out": 364,
+    "thought": 249,
+    "usd": 0.00032264,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.53,
+    "in": 9277,
+    "cached": 8041,
+    "written": 1234,
+    "out": 299,
+    "thought": 81,
+    "usd": 0.00038436,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.21,
+    "in": 11536,
+    "cached": 9275,
+    "written": 2259,
+    "out": 455,
+    "thought": 139,
+    "usd": 0.000602825,
+    "end": "tool_calls"
+   },
+   {
+    "at": 22.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.61,
+    "in": 12220,
+    "cached": 11534,
+    "written": 684,
+    "out": 29,
+    "thought": 0,
+    "usd": 0.00021554,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.4,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.11,
+    "in": 2181,
+    "cached": 0,
+    "written": 0,
+    "out": 448,
+    "thought": 428,
+    "usd": 0.0004421,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    4.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    10.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    11.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    15.4,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    15.9,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    15.9,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    18.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    20.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    22.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    22.3,
+    "run_calls",
+    "put_quantity",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    23.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    23.2,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    26.5,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.11,
+    0.00077
+   ],
+   "forbid": [
+    1,
+    2.28,
+    0.00019
+   ],
+   "loop": [
+    8,
+    11.2,
+    0.00255
+   ],
+   "shape": [
+    1,
+    0.91,
+    0.00013
+   ],
+   "plan": [
+    1,
+    1.42,
+    0.00528
+   ],
+   "hear": [
+    3,
+    4.97,
+    0.00076
+   ],
+   "check": [
+    1,
+    3.11,
+    0.00044
+   ]
+  },
+  "by_part": {
+   "run_calls": 10,
+   "interview>send": 3,
+   "run_calls>reread_offers": 2
+  },
+  "paused": 0.75,
+  "waited": 0,
+  "requests": 15,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 26.5
+ }
+]

@@ -1,0 +1,52 @@
+{
+ "build": "e9a87e6387286fc446e094f907025ff5e19a6d45",
+ "artifacts": {
+  "X0": [
+   "forks/fork_2/control/agent_v8.py",
+   "5f958d105e4e7575f9f1999c8ac78c734289b2d4b9fe90507b2cebf173f85a07"
+  ],
+  "X1": [
+   "forks/fork_2/agent.py",
+   "cf6388b24d3bb61988cb1601bf774b1c643e2c3b1165002e2dd954ebb4b60312"
+  ]
+ },
+ "dry": false,
+ "limit_usd": 1.2,
+ "spent_usd": 1.036126,
+ "calls": 891,
+ "refused_by_limit": 46,
+ "per_episode_calls": 120,
+ "slots": {
+  "X0": {
+   "episodes": 30,
+   "correct": 26,
+   "wrong_orders": 3,
+   "categories": {
+    "correct": 26,
+    "request_not_met": 4
+   },
+   "first_world_action": 30,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.0186,
+   "projected_run_cost_usd": 0.558,
+   "run_cap_usd": 2.0
+  },
+  "X1": {
+   "episodes": 30,
+   "correct": 27,
+   "wrong_orders": 3,
+   "categories": {
+    "correct": 27,
+    "request_not_met": 2,
+    "not_the_best_option": 1
+   },
+   "first_world_action": 30,
+   "errors": 0,
+   "hung": 0,
+   "mean_episode_cost_usd": 0.015938,
+   "projected_run_cost_usd": 0.4781,
+   "run_cap_usd": 2.0
+  }
+ }
+}
