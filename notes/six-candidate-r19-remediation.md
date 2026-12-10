@@ -1657,3 +1657,16 @@ labelled orders before it stays hard, as the v35 extension veto did (section 40)
   - The builder's own held-out sets do not reproduce these, so under D34 the feature areas go to the X0 v38
     verification review. The reviewer gets names only, not worlds.
 - **Running in parallel:** the veto audit of v38's new category vetoes, assigned to the builder.
+
+## 60. Decision D35: converge to the sealed run (user, about 08:40 UTC, December 10)
+
+The user approved the recommendation: "권고안대로 진행하시오". After a line's verification review (and, for X0 v38,
+the veto audit of its new category vetoes):
+- only findings of class (a) or (b) are fixed before the sealed practice-world run: requirement-violating orders from
+  reading or evidence errors, and wrong declines;
+- stops and other lost finishes go to the next round, with their causes recorded;
+- the sealed run follows at once, once per engine (D23, D30), and the D30/D33 criterion decides whether the line is
+  proposed for submission.
+
+The coordinator applies the same rule to X2, whose v11 is in its final measurement, because D30 already governs both
+lines. This bounds the build-review loop that has found new defects in every round.
