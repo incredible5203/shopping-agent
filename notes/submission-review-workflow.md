@@ -587,3 +587,27 @@ user confirmed the uniform reading
   as proposed: a $5 paid budget for the fork_2 v1 cycle, race 49 and 50
   harvested through the public feedback API at no cost, and the order
   Phase 0 now, Phase 1 on race 50 data, Phase 2 after the handover.
+
+## December 10, 2026: the fork handover point changed
+
+The user changed when fork work passes to Kevin's session
+([AGENTS.md roles](../AGENTS.md#roles-decided-by-the-user)). It is no longer
+"after fork_1's completed version is submitted". Fork work now passes **when
+the user tells Kevin's session, after a Wesley commit**, even with fork_1
+unfinished. Kevin's session then continues fork_1 from that commit, and fork_2
+under its v1 plan.
+
+Steps at the handover:
+1. **Record the commit.** Note the handover commit and its time. Check that
+   the fork directories have no uncommitted changes. Work left uncommitted in
+   the tree is not adopted silently; ask the user about it first.
+2. **Read fork_1's state from its records:**
+   - the README's version table and its v7 section;
+   - `analysis/v7-rca-2026-12-10.md`;
+   - the latest paid runs (run29: baskets 14/24; run30: replica 23/30 with 6
+     wrong orders);
+   - any work in progress that the commit names.
+3. **Continue under the root-cause method.** The next fork_1 version starts
+   from confirmed causes, judged on the full task set and store variants.
+4. **Paid runs.** They still need the user's instruction. fork_2 has its own
+   $5 budget (D-F2-1); fork_1 has none yet.

@@ -973,7 +973,7 @@ read December 8, 2026):
 | Role | Who |
 |---|---|
 | Source selection | One team member (Kevin, Wesley or Anthony) chooses the agent to fork, after analysing the competition records, and records the reasons. |
-| Development | A dedicated Wesley session, until fork_1's completed version is submitted. From then on, Kevin's session builds and updates every fork line (user, December 10, 2026). Every update follows the standing development guidelines' root-cause method without exception. |
+| Development | A dedicated Wesley session, until the handover. **The handover** happens when the user tells Kevin's session, after a Wesley commit, that the fork lines pass to it. fork_1 may still be unfinished at that point, and Kevin's session continues its work from that commit. From then on, Kevin's session builds and updates every fork line (user, December 10, 2026). Every update follows the standing development guidelines' root-cause method without exception. |
 | Submission decision | The fork's author decides whether and when to submit. This delegates the user's submission decision for this track only. After the handover above, the author is Kevin. |
 | Number of forks | **Up to three fork agents.** No wallet or hotkey is assigned by rule: each submission's wallet and hotkey are chosen after the checks of "Submission wallet and hotkey: check, then recommend". |
 

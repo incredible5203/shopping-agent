@@ -4,8 +4,8 @@ Prepared December 10, 2026 (13:10 UTC) from Kevin's session, at the user's
 request.
 
 **Builder and author.** Kevin's session takes over fork development and builds
-from Wesley once fork_1's completed version is submitted (AGENTS.md, fork track
-roles). Until then this plan is preparation: Phase 0 needs no build. Wesley's
+from Wesley when the user signals the handover after a Wesley commit, even with
+fork_1 unfinished (AGENTS.md, fork track roles). Until then this plan is preparation: Phase 0 needs no build. Wesley's
 working records stay his: `README.md`, `plan-2026-12-09.md` and `analysis/`.
 
 **Scope.** Similarity is excluded at the user's instruction. It is handled
