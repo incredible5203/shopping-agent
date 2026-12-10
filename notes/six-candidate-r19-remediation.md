@@ -1670,3 +1670,42 @@ the veto audit of its new category vetoes):
 
 The coordinator applies the same rule to X2, whose v11 is in its final measurement, because D30 already governs both
 lines. This bounds the build-review loop that has found new defects in every round.
+
+## 61. Verification review of X0 v38 (D30, D34)
+
+The review is [x0/x0-r20-package3-review.md](six-candidate-r19-remediation/x0/x0-r20-package3-review.md). The reviewer
+had only the shared corpus's feature names. The v37→v38 diff is 75 lines of category code. The reviewer finds that
+v38's two new category vetoes cause most of the 16 corpus losses, whatever their feature names. That mapping is
+partially supported; each mechanism is confirmed with a reproduction.
+
+**New in v38:**
+
+| Finding | Mechanism | Effect |
+|---|---|---|
+| C1 | The unowned count veto on accessory listings blocks the decline | Stops where v37 declined; on 240 random category worlds, 11 stops against v37's 1 |
+| C2 | A label's head is read as its last word, so the kind's own aisle drops out ("Laptop Computers", "Shoes for Men") | Wrong orders |
+| C3 | An accessory aisle wins the majority, which brings back the forbidden majority-aisle veto | Wrong order or wrong decline |
+| V1 | An owned `other_aisle` on a kind sold in two aisles | Wrong declines |
+| V2 | Synonym titles define the wrong aisle | Wrong order |
+| V3 | The count veto reaches a decline through the decline extension, contrary to the builder's claim | Wrong declines |
+
+**Older, still open:**
+
+| Finding | Mechanism | Effect |
+|---|---|---|
+| C6 | The reserve overcounts the commit | Wrong decline under a tight step limit |
+| C7 | The commit-point rank-down is ignored by `fits` | Wrong kind bought |
+| R1r | Variant-only properties are invisible to contradiction checks | Wrong colour bought |
+| P1 | Units in attribute key names | Wrong order |
+| P2 | A null first detail response | Partially supported |
+
+**Stops:**
+- C4: nested variants have no SKU.
+- C5: a unit in the price key has no stated basis, so the price is unknown under D27.
+- P3: a cart tool described as adding one unit gets no cart role.
+- P4: a combined finish tool with a boolean flag gets no decline role.
+
+**Routing (D35).** The class (a)/(b) findings go to the builder as v39: C2, C3, V1, V2 and V3 (the v38 vetoes), and
+C6, C7, R1r, P1 and P2. Stops (C1 follows from C3/V3; C4, C5, P3, P4) go to the next round. C5 raises a question about
+D27 for the user: whether the defined factor between two explicitly grounded denominations of one currency (USD and
+US cents) counts as a stated basis.
