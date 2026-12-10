@@ -79,6 +79,27 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run09: the question planner alone (December 10, 2026, on the user's instruction)
+
+[`analysis/planner_probe.py`](analysis/planner_probe.py) ran each source's own `plan_lanes` on the replica's seven
+hidden-need tasks.
+- **Input:** real goal texts, run-25 items and requirements, and the eight cheapest listings read.
+- **Call:** the real planner call (Sonnet) through the paid runner's proxy.
+- **Records:** `eval/run09-planner-probe/` (`probe.jsonl`, gzip call log). The cost was $0.10 for 14 calls.
+
+| Source | Planner's first pick is a hidden field | Lane's first two hold one |
+|---|---|---|
+| Before (P-G code ordering from 3 reads, `27e7ebc49`) | 1/7 | 1/7 |
+| Now (planner evidence, ordering from 30 reads, `89fe99723`) | 1/7 | 1/7 |
+
+- **No measured gain.** The new prompt moved some picks: the sweater's hidden "neckline" to third, and the cola's
+  "packaging type" to second. Only the shirt's "style" was found first, in both.
+- **The limit is information.** With about eight listings read, the shelf statistics do not point at the hidden field
+  any better than the planner's own reading. The race-48 association (32% reveals for such questions) does not turn
+  into a first-question choice at this depth.
+- **Kept anyway.** The change is neutral in this probe and offline. It removes the generic list that steered questions
+  to `material`, and it brings the gate to a full pass.
+
 ### P-G, second form: evidence to the planner (December 10, 2026)
 
 This is option 2 of plan section 15, done in the working source. Run08 showed that P-G's code ordering acts on thin
