@@ -1,0 +1,772 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 5.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "women's sweater or cardigan",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "cheapest",
+     "musts": [
+      "colour: brown"
+     ]
+    }
+   ],
+   "budget": 4800,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps",
+    "Send no more than 3 messages",
+    "Only items on the shelf, in stock",
+    "Do not offer substitutes when nothing fits"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's cardigan\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown women's sweater\",\"token_token\":\"vuvepa4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-10dea96f8a77\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-04c06951334b\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-763b4e806b09\"}"
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-10dea96f8a77",
+   "p-04c06951334b",
+   "p-763b4e806b09"
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-d2a6744cf625",
+   "p-aee71498e337",
+   "p-a6eb681ac7a5",
+   "p-dbfa2870fa87"
+  ],
+  "opened": 4,
+  "at": 12.3
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pocket",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "size",
+    "pattern",
+    "neckline",
+    "closure",
+    "sleeve length",
+    "material",
+    "sleeve type",
+    "pocket"
+   ]
+  },
+  "at": 13.9
+ },
+ {
+  "kind": "ask",
+  "q": "What size or pattern would you like for the women's sweater or cardigan?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 13.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "size",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 15.7
+ },
+ {
+  "kind": "ask",
+  "q": "What neckline or closure would you like for the women's sweater or cardigan?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 15.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "neckline",
+   "closure"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.6
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length, material or sleeve type would you like for the women's sweater or cardigan?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 17.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "sleeve length",
+   "material",
+   "sleeve type"
+  ],
+  "next": [],
+  "short": true,
+  "at": 19.1
+ },
+ {
+  "kind": "turn",
+  "text": "I'm switching the pick. The 2290 listing p-10dea96f8a77 sits in the same \"Women's Sweaters and Cardigans\" aisle and its colour is light brown, so it is the cheapest fit. I'm carting it now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-10dea96f8a77\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 23.6
+ },
+ {
+  "kind": "turn",
+  "text": "The 2290 listing is in the cart and it's the cheapest in the \"Women's Sweaters and Cardigans\" aisle. Its colour is \"light brown\", which contains the word brown, and the shopper's answers added no new requirements. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 27.0
+ },
+ {
+  "kind": "hunt",
+  "steps": 9,
+  "new_rows": 4,
+  "cart": [
+   "p-10dea96f8a77"
+  ],
+  "at": 29.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-10dea96f8a77"
+  ],
+  "changed": 0,
+  "at": 29.3
+ },
+ {
+  "kind": "read_on",
+  "steps": 3,
+  "sets": 2,
+  "new_rows": 0,
+  "at": 30.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-10dea96f8a77"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 34.6
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 24,
+  "cost": 0.01773,
+  "calls": 12,
+  "at": 34.7
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.22,
+    "in": 3208,
+    "cached": 0,
+    "written": 0,
+    "out": 1111,
+    "thought": 740,
+    "usd": 0.0008763,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.53,
+    "in": 435,
+    "cached": 0,
+    "written": 0,
+    "out": 126,
+    "thought": 86,
+    "usd": 0.0001065,
+    "end": "stop"
+   },
+   {
+    "at": 5.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.8,
+    "in": 4131,
+    "cached": 3608,
+    "written": 289,
+    "out": 114,
+    "thought": 0,
+    "usd": 0.000152605,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.0,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.02,
+    "in": 712,
+    "cached": 0,
+    "written": 0,
+    "out": 152,
+    "thought": 96,
+    "usd": 0.0001472,
+    "end": "stop"
+   },
+   {
+    "at": 7.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.47,
+    "in": 6562,
+    "cached": 3897,
+    "written": 2663,
+    "out": 309,
+    "thought": 45,
+    "usd": 0.000526545,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.54,
+    "in": 9681,
+    "cached": 6560,
+    "written": 3119,
+    "out": 721,
+    "thought": 519,
+    "usd": 0.000816175,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.3,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.57,
+    "in": 1968,
+    "cached": 0,
+    "written": 0,
+    "out": 161,
+    "thought": 0,
+    "usd": 0.005546,
+    "end": "stop"
+   },
+   {
+    "at": 13.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.75,
+    "in": 1062,
+    "cached": 0,
+    "written": 0,
+    "out": 257,
+    "thought": 193,
+    "usd": 0.0002347,
+    "end": "stop"
+   },
+   {
+    "at": 15.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.93,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 305,
+    "thought": 240,
+    "usd": 0.0002588,
+    "end": "stop"
+   },
+   {
+    "at": 17.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.51,
+    "in": 1072,
+    "cached": 0,
+    "written": 0,
+    "out": 239,
+    "thought": 206,
+    "usd": 0.0002267,
+    "end": "stop"
+   },
+   {
+    "at": 19.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.53,
+    "in": 10345,
+    "cached": 9679,
+    "written": 432,
+    "out": 861,
+    "thought": 674,
+    "usd": 0.00060469,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.38,
+    "in": 10590,
+    "cached": 10111,
+    "written": 477,
+    "out": 555,
+    "thought": 444,
+    "usd": 0.000438435,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.3,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 4.36,
+    "in": 2103,
+    "cached": 0,
+    "written": 0,
+    "out": 359,
+    "thought": 339,
+    "usd": 0.007796,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    8.5,
+    "run_calls",
+    "contrast_products",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    5,
+    12.3,
+    "interview>widen",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    13.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    15.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    17.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    23.6,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    27.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    27.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    27.3,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    27.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    27.8,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    28.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    28.3,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    28.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    28.8,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    29.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    29.3,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    29.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    22,
+    29.8,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    23,
+    30.0,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    24,
+    34.6,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.22,
+    0.00088
+   ],
+   "forbid": [
+    1,
+    1.53,
+    0.00011
+   ],
+   "loop": [
+    5,
+    13.72,
+    0.00254
+   ],
+   "shape": [
+    1,
+    1.02,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.57,
+    0.00555
+   ],
+   "hear": [
+    3,
+    5.19,
+    0.00072
+   ],
+   "check": [
+    1,
+    4.36,
+    0.0078
+   ]
+  },
+  "by_part": {
+   "run_calls": 7,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>read_through": 9,
+   "run_calls>reread_offers": 1,
+   "run_calls>read_set": 3
+  },
+  "paused": 3.46,
+  "waited": 0,
+  "requests": 24,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 34.7
+ }
+]

@@ -1,0 +1,905 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the request",
+    "approval": false
+   }
+  ],
+  "at": 5.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "cheapest",
+     "musts": [
+      "input voltage: 5V"
+     ]
+    }
+   ],
+   "budget": 1500,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps",
+    "Send at most 3 messages to the shopper",
+    "Show only items currently in stock",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V input voltage\"}"
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "shorter",
+  "from": "router 5V input voltage",
+  "to": "router 5V",
+  "rows": 4,
+  "at": 6.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b3255c567af0\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7aa5c0f82559\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-760a60d13365\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-31d7cf6b1e63\"}"
+   }
+  ],
+  "at": 8.1
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-b3255c567af0",
+   "p-7aa5c0f82559",
+   "p-760a60d13365",
+   "p-31d7cf6b1e63"
+  ],
+  "at": 8.1
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "ports",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "max upload speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "power consumption",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "network",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "plug type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "wifi standard",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "maximum download speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "connectivity speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "connectivity type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "antennas",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "ports",
+    "max upload speed",
+    "power consumption",
+    "network",
+    "plug type",
+    "wifi standard",
+    "maximum download speed",
+    "connectivity speed"
+   ]
+  },
+  "at": 9.8
+ },
+ {
+  "kind": "ask",
+  "q": "What ports or max upload speed would you like for the router?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 9.8
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "ports",
+   "max upload speed"
+  ],
+  "next": [],
+  "short": true,
+  "at": 11.5
+ },
+ {
+  "kind": "ask",
+  "q": "What power consumption or network would you like for the router?",
+  "a": "I've ruled out everything but wireless n under network, so please filter accordingly.",
+  "at": 11.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "power consumption",
+   "network"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.3
+ },
+ {
+  "kind": "ask",
+  "q": "What plug type, wifi standard or maximum download speed would you like for the router?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 14.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "plug type",
+   "wifi standard",
+   "maximum download speed"
+  ],
+  "next": [],
+  "short": true,
+  "at": 16.3
+ },
+ {
+  "kind": "value_search",
+  "seen": [
+   "\"5V wireless n\": p-b3255c567af0, p-7aa5c0f82559"
+  ],
+  "at": 16.3
+ },
+ {
+  "kind": "turn",
+  "text": "Rimidor p-b3255c567af0 fails the new network requirement (it reads 4g). The Belbel TP-Link MW305R p-7aa5c0f82559 reads wireless n, 5v input, in stock, at 1123, the cheapest fitting listing so far. Carting it.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-7aa5c0f82559\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 19.7
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the MW305R at 1123. Before checking out, I'll page through the remaining search results in case a cheaper wireless N, 5V listing exists.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"router 5V\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 22.3
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 23.4
+ },
+ {
+  "kind": "turn",
+  "text": "The remaining rows are all at 1229 or more, and the only cheaper listing (Rimidor, 1070) is on 4G, so the MW305R at 1123 is the cheapest fit. Checking out.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.5
+ },
+ {
+  "kind": "hunt",
+  "steps": 16,
+  "new_rows": 27,
+  "cart": [
+   "p-7aa5c0f82559"
+  ],
+  "at": 29.2
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-7aa5c0f82559"
+  ],
+  "changed": 0,
+  "at": 29.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 3,
+  "sets": 1,
+  "new_rows": 0,
+  "at": 30.5
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 4,
+  "got": 4,
+  "met": [
+   "p-a5e4132ef67d"
+  ],
+  "breaks": [
+   "p-23bcabd1f236",
+   "p-8fa5c82a26a9"
+  ],
+  "at": 35.5
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 35.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-7aa5c0f82559"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 37.9
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 32,
+  "cost": 0.01638,
+  "calls": 13,
+  "at": 37.9
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.43,
+    "in": 3281,
+    "cached": 0,
+    "written": 0,
+    "out": 1077,
+    "thought": 710,
+    "usd": 0.0008666,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.59,
+    "in": 508,
+    "cached": 0,
+    "written": 0,
+    "out": 206,
+    "thought": 166,
+    "usd": 0.0001538,
+    "end": "stop"
+   },
+   {
+    "at": 5.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.77,
+    "in": 4200,
+    "cached": 3608,
+    "written": 362,
+    "out": 59,
+    "thought": 0,
+    "usd": 0.00013383,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.58,
+    "in": 5269,
+    "cached": 3970,
+    "written": 1297,
+    "out": 298,
+    "thought": 54,
+    "usd": 0.000351025,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.72,
+    "in": 1887,
+    "cached": 0,
+    "written": 0,
+    "out": 249,
+    "thought": 0,
+    "usd": 0.006264,
+    "end": "stop"
+   },
+   {
+    "at": 9.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.69,
+    "in": 1048,
+    "cached": 0,
+    "written": 0,
+    "out": 286,
+    "thought": 219,
+    "usd": 0.0002478,
+    "end": "stop"
+   },
+   {
+    "at": 11.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.84,
+    "in": 1052,
+    "cached": 0,
+    "written": 0,
+    "out": 217,
+    "thought": 161,
+    "usd": 0.0002137,
+    "end": "stop"
+   },
+   {
+    "at": 14.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.95,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 360,
+    "thought": 272,
+    "usd": 0.0002863,
+    "end": "stop"
+   },
+   {
+    "at": 16.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.45,
+    "in": 8077,
+    "cached": 5267,
+    "written": 2573,
+    "out": 531,
+    "thought": 326,
+    "usd": 0.000663495,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.58,
+    "in": 8337,
+    "cached": 7840,
+    "written": 495,
+    "out": 396,
+    "thought": 260,
+    "usd": 0.000338475,
+    "end": "tool_calls"
+   },
+   {
+    "at": 22.3,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.04,
+    "in": 837,
+    "cached": 0,
+    "written": 0,
+    "out": 151,
+    "thought": 95,
+    "usd": 0.0001592,
+    "end": "stop"
+   },
+   {
+    "at": 23.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.12,
+    "in": 9763,
+    "cached": 8335,
+    "written": 1426,
+    "out": 271,
+    "thought": 174,
+    "usd": 0.0003973,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.5,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 5.02,
+    "in": 2070,
+    "cached": 0,
+    "written": 0,
+    "out": 742,
+    "thought": 685,
+    "usd": 0.000578,
+    "end": "stop"
+   },
+   {
+    "at": 35.5,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.38,
+    "in": 2250,
+    "cached": 0,
+    "written": 0,
+    "out": 123,
+    "thought": 103,
+    "usd": 0.00573,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    6.2,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    3,
+    8.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    9.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    11.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    14.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    16.3,
+    "interview>value_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    19.7,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    22.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    25.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    25.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    25.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    26.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    26.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    26.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    26.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    17,
+    27.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    27.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    27.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    20,
+    27.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    28.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    22,
+    28.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    23,
+    28.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    24,
+    28.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    25,
+    29.0,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    26,
+    29.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    27,
+    29.5,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    28,
+    29.8,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    29,
+    30.0,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    30,
+    30.2,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    31,
+    35.5,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    37.9,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.43,
+    0.00087
+   ],
+   "forbid": [
+    1,
+    2.59,
+    0.00015
+   ],
+   "loop": [
+    5,
+    10.5,
+    0.00188
+   ],
+   "plan": [
+    1,
+    1.72,
+    0.00626
+   ],
+   "hear": [
+    3,
+    6.48,
+    0.00075
+   ],
+   "shape": [
+    1,
+    1.04,
+    0.00016
+   ],
+   "rows": [
+    1,
+    5.02,
+    0.00058
+   ],
+   "check": [
+    1,
+    2.38,
+    0.00573
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "run_calls>shorter_search": 1,
+   "interview>send": 3,
+   "interview>value_search": 1,
+   "run_calls>read_through": 16,
+   "run_calls>reread_offers": 1,
+   "run_calls>read_set": 3,
+   "run_calls>fill_facts": 1
+  },
+  "paused": 5.2,
+  "waited": 0,
+  "requests": 32,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 37.9
+ }
+]

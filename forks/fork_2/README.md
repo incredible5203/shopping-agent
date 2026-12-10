@@ -79,6 +79,25 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run22: R-O2 on the replica (December 10, 2026, on the user's instruction)
+
+fork_2 (`7c605e8d…`, build `34f9184b4`) ran on the replica's 30 goals: **28/30**, plus 1 unjudged. Spend was $0.426,
+with no refused calls. The mean cost per episode was $0.0142 and the max $0.0307
+([`analysis/paid_compare_o2.out`](analysis/paid_compare_o2.out)).
+- **The price key.** All 30 episodes learned it; runs 12-21 had missed it in 1 to 3 of 30.
+- **The single-goal cola no longer bought the silent can.** It bought `p-f7a3ce088ba4` (Coke Zero 320 ml, "pack type:
+  single", cans).
+  - The listing has the same structure as the four single cans the judge accepts.
+  - No real episode bought it, so the replica has no label for it ("unjudged").
+- **The one miss** is the glasses of the decline-correct task, as before.
+
+| Replica run | Correct | Cost per episode (mean) |
+|---|---|---|
+| run16 (P-L) | 28/30 | $0.0146 |
+| run19 (P-N) | 27/30 | $0.0151 |
+| run21 (R-O1) | 28/30 | $0.0136 |
+| **run22 (R-O2)** | **28/30 + 1 unjudged** | $0.0142 |
+
 ### R-O2. The gate learns the price key before it judges (December 10, 2026)
 
 Done in the working source, from plan section 27. `ruled_lines` calls `know_prices()` before it judges any line. This
