@@ -1301,3 +1301,33 @@ The user approved all seven recommendations listed at 03:17 UTC ("권고안대�
 | D30 | **Sealed acceptance and submission criterion.** After X0 v36 and X2 v9, a short verification review only checks the fixes and the no-regression gates on held-out worlds. Then one sealed run per engine in ORO's practice world (D23, about $2 each). A line is proposed for submission when its sealed score is at least 0.70 and it shows no requirement-violating order of class (a) or (b): X0 on hot3, X2 on hot5 after the wallet and hotkey checks. The user decides each submission. |
 | D31 | **A shared held-out structural corpus.** It is built and frozen by an agent that neither builds nor reviews, along the axes the reviews exposed: contracts and roles, record shapes, category labelling, money sentences, request logic and wording, procedures, baskets. It is stored outside the repository, with its hashes committed. X0 and X2 use it as a common no-regression gate. Builders see per-axis counts, never the worlds. |
 | D32 | **Whole-tree test migration after X0's sealed acceptance.** A dedicated agent migrates the roughly 2,600 expectation conflicts with the replaced controller as recorded transforms. Until then, detection compares each pre-check's failing set with the previous one. |
+
+## 47. Public validator 77916de: the run cost cutoff (Kevin's analysis, about 04:00 UTC, December 10)
+
+Kevin's analysis is [public-validator-77916de-impact-2026-12-10.md](../public-validator-77916de-impact-2026-12-10.md),
+with [the briefing for Wesley](../wesley-cost-cutoff-briefing-2026-12-10.md).
+- The validator now counts the agent's and the simulated shopper's calls on the run key against the cap: $2 for
+  qualifying, $5 for the race.
+- With `COST_CUTOFF_MODE=on`, the run stops at the cap and every running episode scores 0. The default is `shadow`.
+- The agent contract, tools and scoring are unchanged.
+
+**Assessment for the X lines.** Kevin's high-risk finding rests on X0 v33, which spent $1.905 and $1.926 of $2 live,
+at 31 calls per episode. X0 v35 makes 4.3 calls per episode in the builder's harness. That is about $0.0086 per
+episode, and the most expensive episode costs $0.016. Projected per 30 qualifying tasks:
+- the agent's calls, about $0.26;
+- with the validator's share (about $0.13), about $0.39, or about 20% of the cap.
+
+The R19 proposal's figure ("X0 $1.14 per projected run") describes neither v33 nor v35. The sealed practice-world
+run measures the real key total, the shopper's calls included (`key_usage_delta_usd`).
+
+**Two invalid assumptions, sent to both builders as part of their current passes (X0 v36, X2 v9):**
+1. **The per-episode share assumes the agent owns the whole cap.** `RUN_SHARE_USD = min(2/30, 5/90)` in X0 and
+   `EPISODE_CEILING = 5/90` in X2 are rebased on the cap minus the validator's share. The key total then stays at or
+   below 80% of the cap:
+   - the share is min over qualifying and race of (0.8·cap − tasks·0.0067) / tasks, about $0.038 per episode;
+   - where the response reports `usage.cost`, the guard also checks actual cost.
+2. **A 402 "can only afford" is treated as an exhausted key.** It refuses only that call's `max_tokens`, so it now
+   gets one retry with a smaller `max_tokens`, or the call is skipped if it is optional. Only 403 "key limit
+   exceeded", and 402 "insufficient credits" or "requires more credits" without "can only afford", are definitive.
+
+The fork items in the briefing belong to the fork sessions.
