@@ -30,6 +30,47 @@ table and to their own ledgers, which name the version file.
 | [v4](agent_v4.py) ([record](agent_v4.json)) | 2026-12-09 | R6.1 | `85faa294f` (source of `4223addc2`) | 156,775 | `7af59090766f22cbde1d4e5c8c77d4e0ba191f2c357bca439a4c70e3490c980e` | record: pass | run24: 3-goal baskets 10/10, 0 wrong orders ($0.203); run25: default 30/30, 0 wrong orders ($0.339) | none | Not submitted; superseded by v5 (run-cost rules 3 and 4) |
 | [v5](agent_v5.py) ([record](agent_v5.json)) | 2026-12-10 | R6.2 | `f76c3fe4e` | 158,317 | `c8b2cf10e2ba93a748d2d09930d8ce3a3d9049c76e79596ee70a43a1c6614e0c` | record: pass | run26, R20 qualifying replica (on the user's instruction): 19/30, 7 wrong orders, 3 wrong declines, $0.0198 per episode ($0.595). Replaying run26's outputs on v4 ([`replica_replay.py`](replica_replay.py), [output](analysis/replica_replay_run26_v4.out)) diverges only at the last call of the two dearest episodes, with the same verdicts: v5's change moved no verdict. The replica scored v0 (R4.6) 22/30 against its real 0.70. run27, six four-goal replica baskets (on the user's instruction): 0/6 complete, 13/24 goals, $0.0389 per episode ($0.234). In 5 of 6 episodes the new spend cap ($0.0377) was reached at the last model call, after 32-62 of 128 steps; fork_2 on the same baskets: 16-18/24 goals, 2-3 complete. | none | Frozen; current candidate. Expected to pass the 0.55 qualifying gate; the race score is the objective. v4 with the run-cost rules: spend cap $0.0377 from the run caps less the validator's share, a reserve of each model's dearest call, key refusals read as the validator reads them |
 
+## Version 6 (in the working source; not frozen)
+
+**Root cause of the four-goal result (run27, v5).** v5 has one spend cap per episode ($0.0377, run-cost rule 3), but
+two parts of the design ignore it. The invalid assumptions are:
+- **The strong reading of the request fits every episode.** v5 reads the request with the strong model whatever the
+  basket's size. On the six four-goal baskets that one call cost $0.0135-0.0228: half of all spend (34-61% per
+  episode). The loop was left about $0.019 at a median $0.0004 per call, so the cap was reached after 16-25 calls,
+  at steps 32-65 of 128.
+- **A call's cost is known before it is sent.** The pre-call guard reserved the dearest call seen so far, not this
+  call's own size. Four of the six episodes ended above the cap ($0.0393-0.0398), and the last calls were pushed to
+  the backup model.
+
+Once the cap was spent, v5 had no way to use the remaining steps. Its finish ordered whatever lines it held, so all six
+baskets were ordered and none was complete (13/24 goals). Under Kevin's scoring answer (every task scores 0 or 1, never
+order a partial basket), such an order is worth nothing.
+
+| Change | What it does | Offline evidence |
+|---|---|---|
+| V6-1. Expected cost before each call | Each call's cost is projected before sending: its request size times the model's paid rate so far in the episode, falling back to a prior rate before the first paid call, times a 1.25 margin. A model whose projected call would pass the cap is skipped. | [`checks/costs.py`](checks/costs.py): v6 10/10, v5 8/10 |
+| V6-2. Strong reading only when it fits | The request is read by the strong model only when its projected cost, plus a room of $0.0004 for every step left, fits under the cap. Otherwise the light models read it. `PLAN_CHAR` 1.5e-06 per prompt character sits between the measured strong-plan rates: single goals have a median of 1.22e-06 (max 1.86e-06), four-goal baskets 2.2e-06. | [`checks/budget.py`](checks/budget.py): a 38-step single goal keeps the strong reading; a 128-step basket reads light |
+| V6-3. Code-only pass when the budget is spent | When the cap is spent and steps remain beyond the terminal reserve, code reads up to three unread candidates per item whose cart line is not proven. If a proven candidate appears, it replaces the held line. | `checks/budget.py`: the open line is swapped for the proven candidate; nothing happens while budget remains |
+| V6-4. No partial basket | If an item has no candidate at the code finish, the episode ends without a purchase. | `checks/budget.py`: no order and no cart line |
+
+**Regressions (offline, no cost).**
+- **Checks:** compat, interview, interview_deferred, interview_multi and values give the same output as v5.
+- **smoke:** 30/30 for both v5 and v6.
+- **run25 replay** (single goals, v4's recorded output; [`replay.py`](replay.py)): 30/30, no divergence.
+- **run26 replay** (R20 qualifying replica; [output](analysis/replica_replay_run26_v6.out)): 19/30 with 7 wrong
+  orders, the same verdicts as v5. Only the last call of the two dearest episodes changes.
+- **run27 replay** (four-goal baskets, new [`replica_basket_replay.py`](replica_basket_replay.py);
+  [v6 output](analysis/replica_basket_replay_run27_v6.out), [v5 output](analysis/replica_basket_replay_run27_v5.out)):
+  - **v5 itself:** replays exactly, with 13/24 goals and $0.2335 spent, matching the paid run.
+  - **v6:** reads every basket light and the later calls keep the light model where v5 fell back to the backup. Spend
+    falls from $0.0389 to $0.0203 per basket.
+  - **Limit:** the recorded responses end where v5's budget ended. The replay therefore cannot show what v6 does with
+    the remaining budget and steps (13/24 is v5's outcome). That needs a paid run.
+
+**Gate:** `build_fork.py` passes on 160,965 bytes. It found no security fault, identity finding or explanatory text; the
+accepted collision is "free". Against the 10 compared sources the structural Jaccard is at most 0.0078 (fork_2 v0
+0.0078), with no identical function.
+
 ## Version 3 (plan: [plan-v3-2026-12-09.md](plan-v3-2026-12-09.md))
 
 | Step | Commit | State |

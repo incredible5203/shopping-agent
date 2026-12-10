@@ -1,6 +1,6 @@
 """Offline cases for the run-cost rules (AGENTS.md "Run cost and key refusals"): the per-episode spend cap is derived
-from 80% of each run cap less the validator's share, a model call is skipped when the episode's dearest call of that
-model no longer fits under the cap, and key refusals are read as the validator reads them (only 403 "key limit
+from 80% of each run cap less the validator's share, a model call is skipped when its expected cost (the model's
+observed cost per request character, or a size-based prior before it has been seen) no longer fits under the cap, and key refusals are read as the validator reads them (only 403 "key limit
 exceeded" and 402 "insufficient credits" or "requires more credits" without "can only afford" stop inference; "can
 only afford" retries once with a smaller max_tokens; any other 402 is transient).
 Usage: python3 -I checks/costs.py AGENT_PATH
@@ -74,13 +74,23 @@ g = gateway([Reply({'error': {'code': 402, 'message': 'Insufficient credits'}}),
 said = g.chat([FAST], [{'role': 'user', 'content': 'x'}], 1600)
 results.append(('the same refusal inside the response body also stops inference', said is None and g.no_credit, g.no_credit))
 
-g = gateway([ok()], spent=0.02, dearest={STRONG: 0.0206, FAST: 0.001})
-said = g.chat([STRONG, FAST], [{'role': 'user', 'content': 'x'}], 1600)
-results.append(('the dearest strong call no longer fits under the cap: the fast model runs instead', said is not None and [s['model'] for s in g.clients['llm'].sent] == [FAST], [s['model'] for s in g.clients['llm'].sent]))
+BIG = [{'role': 'user', 'content': 'x' * 4000}]
+g = gateway([ok()], spent=0.02)
+if hasattr(g, 'paid'):
+    g.paid = {STRONG: [0.0206, 4000.0]}
+else:
+    g.dearest = {STRONG: 0.0206}
+said = g.chat([STRONG, FAST], BIG, 1600)
+results.append(('a strong call expected at its observed rate no longer fits: the fast model runs instead', said is not None and [s['model'] for s in g.clients['llm'].sent] == [FAST], [s['model'] for s in g.clients['llm'].sent]))
+
+g = gateway([ok()], spent=0.03)
+said = g.chat([STRONG, FAST], [{'role': 'user', 'content': 'x' * 5000}], 1600)
+results.append(('a first strong call is expected from its size: near the cap it is not sent, the fast model runs', said is not None and [s['model'] for s in g.clients['llm'].sent] == [FAST], [s['model'] for s in g.clients['llm'].sent]))
 
 g = gateway([ok(0.0123)])
-g.chat([STRONG], [{'role': 'user', 'content': 'x'}], 1600)
-results.append(('a call records its reported cost as the model\'s dearest call', abs(g.spent - 0.0123) < 1e-9 and abs(getattr(g, 'dearest', {}).get(STRONG, 0) - 0.0123) < 1e-9, (g.spent, getattr(g, 'dearest', None))))
+g.chat([STRONG], BIG, 1600)
+paid = getattr(g, 'paid', {}).get(STRONG)
+results.append(('a call records its reported cost and request size for the model', abs(g.spent - 0.0123) < 1e-9 and bool(paid) and abs(paid[0] - 0.0123) < 1e-9 and paid[1] > 4000, (g.spent, paid)))
 
 for name, good, detail in results:
     print('ok ' if good else 'BAD', name, '|', str(detail)[:160])

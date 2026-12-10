@@ -22,6 +22,12 @@ SPEND_CAP = min((CAP_SHARE * cap / tasks - VALIDATOR_SHARE for cap, tasks in RUN
 STRONG_SPEND_LIMIT = 0.03
 AFFORD_SHARE = 0.8
 AFFORD_FLOOR = 256
+STRONG_CHAR = 2.0e-06
+LIGHT_CHAR = 3.0e-07
+GUESS_MARGIN = 1.25
+PLAN_CHAR = 1.5e-06
+STEP_ROOM = 0.0004
+LIGHT_ROOM = 0.002
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
 OBSERVATION_CHARS = 5000
@@ -172,7 +178,7 @@ class Gateway:
         self.calls = 0
         self.spent = 0.0
         self.no_credit = False
-        self.dearest: dict[str, float] = {}
+        self.paid: dict[str, list[float]] = {}
         self.call_cap = LLM_CALL_CAP
         self.clients: dict[str, Any] = {}
         self.log: list[dict[str, Any]] = []
@@ -213,13 +219,14 @@ class Gateway:
         for model in models:
             if not self.can_think():
                 return None
-            if self.spent + self.dearest.get(model, 0.0) > SPEND_CAP:
-                continue
             body: dict[str, Any] = {'model': model, 'messages': self.cache_marked(model, messages),
                                     'max_tokens': max_tokens, 'temperature': 0}
             if tools:
                 body['tools'] = tools
                 body['tool_choice'] = 'auto'
+            size = len(compact(messages)) + (len(compact(tools)) if tools else 0)
+            if self.spent + self.expected(model, size) > SPEND_CAP:
+                continue
             shrunk = False
             for attempt in range(3):
                 if not self.can_think():
@@ -230,7 +237,9 @@ class Gateway:
                 if isinstance(data, dict) and data.get('choices'):
                     cost = number((data.get('usage') or {}).get('cost')) or 0.0
                     self.spent += cost
-                    self.dearest[model] = max(self.dearest.get(model, 0.0), cost)
+                    seen = self.paid.setdefault(model, [0.0, 0.0])
+                    seen[0] += cost
+                    seen[1] += size
                     message = data['choices'][0].get('message') or {}
                     if message.get('content') or message.get('tool_calls'):
                         return message
@@ -260,6 +269,14 @@ class Gateway:
             if not self.can_think():
                 return None
         return None
+
+    def expected(self, model: str, size: int) -> float:
+        cost, chars = self.paid.get(model) or (0.0, 0.0)
+        rate = cost / chars if chars and cost > 0 else (STRONG_CHAR if model == STRONG_MODEL else LIGHT_CHAR)
+        return rate * size * GUESS_MARGIN
+
+    def starved(self) -> bool:
+        return self.spent + LIGHT_ROOM > SPEND_CAP
 
     def can_think(self) -> bool:
         return (not self.no_credit and self.calls < self.call_cap and self.spent < SPEND_CAP
@@ -2145,7 +2162,10 @@ class Episode:
         prompt = PLAN_PROMPT + '\nTOOLS:\n' + self.kit.catalogue() + '\n\nREQUEST:\n' + self.brief.request
         if self.view.get('opening') is not None:
             prompt += '\n\nWHAT THE STORE SHOWS FIRST:\n' + clip(self.view.get('opening'), 1500)
-        plan = self.gateway.ask_json(prompt, [STRONG_MODEL, FAST_MODEL, BACKUP_MODEL], 3000) or {}
+        heavy = self.gateway.spent + len(prompt) * PLAN_CHAR + self.gateway.steps_left() * STEP_ROOM <= SPEND_CAP
+        if not heavy:
+            self.trace('plan_light', steps=self.gateway.steps_left(), chars=len(prompt))
+        plan = self.gateway.ask_json(prompt, [STRONG_MODEL, FAST_MODEL, BACKUP_MODEL] if heavy else [FAST_MODEL, BACKUP_MODEL], 3000) or {}
         self.brief.adopt(plan)
         self.kit.adopt_roles(plan.get('roles'))
         for role, key in (('buy', 'buy_args'), ('decline', 'decline_args')):
@@ -2729,8 +2749,36 @@ class Episode:
                     reply += '\n' + self.status()
                 self.chat.append({'role': 'tool', 'tool_call_id': call['id'], 'content': reply})
         if not self.gateway.finished:
+            self.budget_pass()
+        if not self.gateway.finished:
             self.finish()
         return self.result()
+
+    def budget_pass(self) -> None:
+        gateway = self.gateway
+        if gateway.finished or not gateway.starved() or gateway.steps_left() <= self.terminal_reserve() + 2:
+            return
+        self.trace('budget_pass', step=gateway.step, spend=round(gateway.spent, 4))
+        for index in range(1, len(self.brief.items) + 1):
+            room = gateway.steps_left() - self.terminal_reserve() - 1
+            if room <= 0 or gateway.finished:
+                return
+            lines = self.checkout.lines()
+            held = [self.shelf.listings[i] for i in lines if i in self.shelf.listings and self.item_of(self.shelf.listings[i]) == index]
+            if any((self.assessor.standing(l, index)[0] == 'eligible' for l in held)):
+                continue
+            unread = [l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:3]
+            if unread:
+                self.read_many(unread, min(room, len(unread)))
+            best = self.best_candidate(index)
+            if best is None or best.ident in lines or self.assessor.standing(best, index)[0] != 'eligible':
+                continue
+            if gateway.steps_left() <= self.terminal_reserve() + len(held) + 1:
+                return
+            for listing in held:
+                self.uncart_line(listing.ident)
+            self.cart_line(best.ident, self.brief.items[index - 1].quantity)
+            self.trace('budget_swap', item=index, line=best.ident, dropped=[l.ident for l in held])
 
     def terminal_reserve(self) -> int:
         return max(FINISH_RESERVE, len(self.brief.items) + 1)
@@ -2842,11 +2890,16 @@ class Episode:
         if unread and room > 0:
             self.read_many(unread, room)
         basket = {}
+        covered = 0
         for index in range(1, len(self.brief.items) + 1):
             listing = self.best_candidate(index)
             if listing is not None:
                 basket[listing.ident] = self.brief.items[index - 1].quantity
+                covered += 1
         if not basket:
+            return False
+        if covered < len(self.brief.items):
+            self.trace('terminal_short', basket=sorted(basket), items=len(self.brief.items))
             return False
         self.trace('terminal_act', basket=sorted(basket))
         fixed = dict(kit.fixed_args.get(buy, {}))
