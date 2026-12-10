@@ -1451,7 +1451,7 @@ set of its own (heldout9b, 184 worlds, 04:50 UTC) before changing anything, and 
 Integration: the 2 identity rows are applied (113 in all). `tests/test_x2_package10.py` (21 tests) joins the tree.
 `identities.json` advances X2 from v9 to v10. All X2 test files pass in the checkout (481).
 
-## 53. X2 v10 on the shared corpus; X0 v36 delivered (about 06:10 UTC, December 10)
+## 53. X2 v10 on the shared corpus; X0 v36 delivered (05:31 UTC, December 10)
 
 **X2 v10 on the shared held-out corpus (release artifact `96acab1d`).** The result is identical to v9: 358 of 736
 correct. The same 4 worlds that v8 had right are still lost:
@@ -1485,7 +1485,7 @@ axis-level causes only.
 - A short pass to v37 is under way. It fixes the grounding gap, the stale budget gate, the R10 multi-word match and
   the stale consent. It accepts the three replays that the D33 share makes unaffordable.
 
-## 54. X0 v37 integrated: package 3, the v35 review's root causes (about 08:10 UTC, December 10)
+## 54. X0 v37 integrated: package 3, the v35 review's root causes (07:05 UTC, December 10)
 
 The record is [x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md), section 8 for the v37 pass.
 v36 (`504528c1`) stayed in the builder's scratch tree and was superseded before integration. X0 therefore advances
@@ -1531,7 +1531,7 @@ section 8.6 and left to the D32 migration.
 - `identities.json` advances X0 from v35 to v37.
 - `tests/test_six_candidate_r20_x0_package3.py` passes in the checkout (104 tests).
 
-## 55. X0 v37 release gate and shared corpus (about 08:20 UTC, December 10)
+## 55. X0 v37 release gate and shared corpus (07:06-07:08 UTC, December 10)
 
 - **Release gate:** all 12 gates pass (`7a24343c4`). The artifact is `4d7977bb…`, 827,340 bytes.
 - **Shared held-out corpus:** v35 270 correct, v37 316 (74 gained, 28 lost).
