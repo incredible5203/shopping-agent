@@ -79,6 +79,30 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-G. Ask where needs hide (December 10, 2026)
+
+Done in the working source. Each item's first two questions now go to properties of its own shelf that meet all of:
+- at least half of the read listings state it;
+- it takes 2-12 distinct values;
+- its values repeat (distinct values at most 75% of the listings that state it);
+- no single value holds 80% of those listings;
+- the request has not settled it.
+
+They are ordered by coverage. The model's picks follow, and each key is counted once per listing.
+
+Evidence:
+- **Race 48** ([`analysis/reveal_by_property_dominance.py`](analysis/reveal_by_property_dominance.py),
+  [output](analysis/reveal_by_property_dominance.out)): questions on such properties revealed a firm need 32.4% of the
+  time (429 questions), against 7-12% for the rest; +13.8 points within task over 40 tasks.
+- **Replica's seven hidden-need tasks** ([`checks/hidden_needs.py`](checks/hidden_needs.py),
+  [output](analysis/hidden_needs_check.out)):
+  - With the whole shelf read, the hidden field is among the first two questions in 4/7 tasks (before: 1/7).
+  - With only the eight cheapest read, it is in 1/7 (before 1/7), and first in 1/7 (before 0/7).
+- Other checks unchanged: finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, decline tasks 3/3.
+- **Limits:**
+  - Small samples weaken the statistics.
+  - A meta property that does split the shelf, such as `warranty type`, can still come first.
+
 ### P-F. Per-item budgets (December 10, 2026)
 
 Done in the working source.

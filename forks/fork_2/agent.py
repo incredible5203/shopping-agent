@@ -1,4 +1,5 @@
 from __future__ import annotations
+import collections
 import itertools
 import json
 import random
@@ -19,6 +20,11 @@ QUIET_WORD = 4
 PAGE_ATTR_CHARS = 700
 PAGE_REST_CHARS = 300
 NO_NAME = ('none', 'null', 'n/a', 'unknown')
+SHELF_LEAD = 2
+SHELF_MIN_READ = 3
+SHELF_MAX_VALUES = 12
+SHELF_DOMINANT = 0.8
+SHELF_REPEAT = 0.75
 MESSAGE_FIELD = '(?:^|_)(?:texts?|body|messages?|notes?|contents?|questions?|msg|say)(?:_|$)'
 NOT_MESSAGE = '(?:^|_)(?:id|ids|type|format|code|lang|language|kind)$'
 OPEN_ITEMS = 2
@@ -7703,8 +7709,40 @@ class Interview:
                 if all((_words(key) != _words(other) for other in lanes[number])):
                     lanes[number].append(key)
             lanes[number] = [x for x in lanes[number] if not re.search(CATCH_ALL, _words(x))] + [x for x in lanes[number] if re.search(CATCH_ALL, _words(x))]
+            lead = self.shelf_order(number)[:SHELF_LEAD]
+            if lead:
+                lanes[number] = lead + [x for x in lanes[number] if all((_words(x) != _words(k) for k in lead))]
         self.trace.append({'kind': 'plan', 'ask': _clip(plan.get('ask'), 120), 'lanes': {n: v[:8] for n, v in lanes.items()}})
         return lanes
+
+    def shelf_order(self, number: int) -> list[str]:
+        cat_key = self.category_key()
+        item = self.items[number - 1]
+        counts: dict[str, collections.Counter] = {}
+        read = 0
+        for ident in self.seen_order:
+            record = self.full.get(ident)
+            if not record or (cat_key and self.owner_of(str(record.get(cat_key) or '')) != number):
+                continue
+            read += 1
+            done: set[str] = set()
+            for key, value in (_fact_block(record) or {}).items():
+                name, text = (_words(key), str(value).strip().lower())
+                if name and name not in done and text and (text not in NO_NAME):
+                    done.add(name)
+                    counts.setdefault(name, collections.Counter())[text] += 1
+        if read < SHELF_MIN_READ:
+            return []
+        settled = [_spelled(m.split(':', 1)[0]) for m in item.musts + item.told]
+        ranked = []
+        for name, values in counts.items():
+            stated = sum(values.values())
+            if 2 * stated < read or not 2 <= len(values) <= min(SHELF_MAX_VALUES, SHELF_REPEAT * stated) or max(values.values()) >= SHELF_DOMINANT * stated or re.search(CATCH_ALL, name):
+                continue
+            if any((_names(own, _spelled(name)) or _names(_spelled(name), own) for own in settled)):
+                continue
+            ranked.append((stated / read, name))
+        return [name for _, name in sorted(ranked, key=lambda r: (-r[0], r[1]))]
 
     def name_parts(self, number: int) -> list[str]:
         name = self.items[number - 1].name
