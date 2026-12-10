@@ -2078,3 +2078,29 @@ is tied to the same assumed shapes.
 
 Development data comes from a new interface held-out set: OpenAI-format tool variants built by an independent agent
 from the general function-schema space, not modelled on any world's tools.
+
+## 74. Held-out interface set frozen, with baselines (13:28-13:53 UTC, December 10)
+
+An independent agent built the set; it neither builds nor reviews an engine. It lives at
+`/work/_tensor/oro/heldout-interface/`, read-only, with its manifest committed at `609528b76`.
+- **Worlds.** 720 in all: 360 vary the structure of tool parameters (30 features over search, detail, cart, finishing
+  and message tools, error-observation shapes, `$ref`/`$defs` and unions), and each has a flat twin.
+- **Validation.** Every call is checked against the declared schema.
+- **Reference agent.** It builds calls from the schemas and solves 720 of 720 with no refused call.
+- **Sources.** Drawn from the general schema space, not from any ORO world. No sealed data was read.
+
+**Baselines** (correct / wrong order / wrong decline / stop):
+
+| Engine | Varied worlds (360) | Flat twins (360) | Calls refused for invalid arguments |
+|---|---|---|---|
+| X0 v39 (`agent_v1`) | 42 / 39 / 0 / 279 | 219 / 29 / 0 / 112 | 109, in 9 worlds |
+| X2 v13 (`agent_v2`) | 75 / 31 / 5 / 249 | 242 / 116 / 0 / 2 | 1,140, in 53 worlds |
+
+This confirms the section 73 root cause.
+- Both engines lose almost every world whose parameters are not flat, while the flat twins mostly pass.
+- Neither ever repairs a refused call.
+- **X0** mostly stops before its first call. In the message variants it buys without the required approval.
+- **X2** sends calls in the shapes it assumes and repeats them. It handles required enums, integer ids and unions.
+
+**Use.** Like the shared corpus, the set is a gate under D31 and D34. Builders get per-feature counts and verdicts,
+never worlds. X0 v40 and X2 v14 run on it before their real-output checks.
