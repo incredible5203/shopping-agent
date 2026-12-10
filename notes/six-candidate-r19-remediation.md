@@ -1190,3 +1190,57 @@ Records are in [x0/precheck-v35/](six-candidate-r19-remediation/x0/precheck-v35/
     The 11 X0 nodes went to the independent review with the 41.
   - 116 nodes that failed in the builder's scratch tree pass in the checkout. They are environment and build
     artefacts.
+
+## 44. Independent review of X0 v35 (about 02:10 UTC, December 10)
+
+The review is [x0/x0-r20-package2-review.md](six-candidate-r19-remediation/x0/x0-r20-package2-review.md); the probes
+are in the reviewer's scratch folder. Under an honest model with a correct compile, v35 still places
+requirement-violating orders and makes wrong declines. The replica cannot show it: it has no differently priced
+variants, multi-item baskets, approval duties, grouped OR/NOT logic, accessory-heavy searches, one-unit cart tools or
+fee lines.
+
+**Confirmed, by decision stage:**
+
+| Finding | Stage | What happens |
+|---|---|---|
+| R1 | Cart | The budget is checked on the cheapest variant, but the requirement's variant is bought, and the option value is sent as its id. |
+| R2 | Budget | The quote and cart-total checks run only for one-line baskets. |
+| R3 | Membership | With no matching label, the search's majority aisle decides the category, so an antenna kit was bought for a router. |
+| R4 | Evidence | Words sharing five leading letters count as one, so polyethylene does not contradict polyester. |
+| R5, R6 | Request logic | OR, NOT, fallback tiers and "same seller" are ignored. |
+| R7 | Procedure | A duty's phase ("before you add anything") is ignored. |
+| R11 | Budget | A unit carried in a key name (`price_usd`) is misread. |
+| R12 | Evidence | Qualified keys (`material_care`) are read as the property. |
+| D1 | Decline | Code's own inability to form a cart call counts as a store refusal, and a refusal counts as "nothing fits". |
+| L1 | Procedure | Approval completes only if the model's role table tags the message tool with the duty. In recorded real output, 11 of 17 approval episodes never do. |
+| L2, L3 | Decline | Justified declines are lost. |
+| L4 | Roles | The buy tool is found by description words. |
+| L5 | Search | There is one literal search and no replan. |
+| L6 | Compile | The compile is tried once, so a short outage leaves the request uncompiled. |
+| L7 | Cart | Cart errors are not normalised. |
+| L9 | Consent | There is no re-approval after a price change. |
+| P1 | Performance | The refusal cascade is O(n²): 117.7 s at 200 candidates. |
+
+**Model-dependent:** R8 ("anything" read as the kind), R9 (one false commit-point reading outranks the evidence) and
+R10 (under R, a reply condition the store never writes is dropped: 31 of 31 such worlds buy, 0 of 31 under H).
+
+**The v34 findings.**
+- Fixed: T1.
+- Changed: B, which now depends on L1.
+- Still present in part: A-DIS, B1/B2 end to end, F1, F2 (now a wrong decline), V3 held-out, Q3 and N.
+- U1: the mechanism is fixed, but the fix causes R12.
+
+**The 41 + 11 nodes.**
+- Of the 41: 12 engine defects, 9 mixed, 20 scripted.
+- R10 green/white: CartWorld plus L8.
+- R18 t-fc0b: a checker artefact.
+- R19 rows: mostly replay exhaustion; 4 genuine stops from L5.
+
+**Fitting.**
+- General: F2, F7, F8 and P2.
+- Partial: F1, F3, F5 and P1.
+- P3 is close to fitted.
+
+**Size.** The source has 7,985 bytes of headroom, so repairs must replace code.
+
+**Routing.** v35 is not frozen as X0 v1. The builder takes these root causes into v36, ranked by expected race effect.
