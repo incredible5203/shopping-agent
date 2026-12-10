@@ -1,0 +1,727 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 4.9
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "men's sneakers",
+     "shelf": "walking shoes",
+     "quantity": 1,
+     "budget": 2500,
+     "pick": "any",
+     "musts": [
+      "color: not black"
+     ]
+    }
+   ],
+   "budget": 2500,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up within 38 steps.",
+    "Send at most 3 messages in total.",
+    "If nothing fits, say so and do not offer substitutes."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers walking shoes\"}"
+   }
+  ],
+  "at": 5.8
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 6.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"men's sneakers walking shoes\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger requires any in-stock, non-black listing under 2500. The navy pair (469) is the cheapest candidate, so I'll open its full details to check the colour attribute.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a7cb907965b6\"}"
+   }
+  ],
+  "at": 10.1
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 11.5
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 11.8
+ },
+ {
+  "kind": "fill_facts",
+  "n": 3,
+  "at": 12.5
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 13.1
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 17.1
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 29.4
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 50.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "size",
+    "hint": "my feet and the box never agreed"
+   },
+   {
+    "item": 1,
+    "label": "insole",
+    "hint": "walk from the taxi rank to my office"
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": "stay on my feet"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "toe style",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "size",
+    "insole",
+    "closure",
+    "material",
+    "pattern",
+    "toe style",
+    "outsole",
+    "style"
+   ]
+  },
+  "at": 56.9
+ },
+ {
+  "kind": "ask",
+  "q": "What size or insole would you like for the men's sneakers?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 56.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "size",
+   "insole"
+  ],
+  "next": [],
+  "short": true,
+  "at": 59.2
+ },
+ {
+  "kind": "ask",
+  "q": "What closure or material would you like for the men's sneakers?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 59.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "closure",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 61.0
+ },
+ {
+  "kind": "ask",
+  "q": "What pattern, toe style or outsole would you like for the men's sneakers?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 61.0
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "pattern",
+   "toe style",
+   "outsole"
+  ],
+  "next": [],
+  "short": true,
+  "at": 63.1
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers added no new requirements, so the navy pair still stands. Adding it to the bag now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-a7cb907965b6\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 64.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 65.2
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-a7cb907965b6"
+  ],
+  "changed": 0,
+  "at": 65.2
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-a7cb907965b6"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 67.8
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 15,
+  "cost": 0.00438,
+  "calls": 14,
+  "at": 67.8
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.89,
+    "in": 3305,
+    "cached": 0,
+    "written": 0,
+    "out": 1006,
+    "thought": 648,
+    "usd": 0.0008335,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.92,
+    "in": 532,
+    "cached": 0,
+    "written": 0,
+    "out": 176,
+    "thought": 136,
+    "usd": 0.0001412,
+    "end": "stop"
+   },
+   {
+    "at": 4.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.9,
+    "in": 4210,
+    "cached": 3608,
+    "written": 386,
+    "out": 62,
+    "thought": 0,
+    "usd": 0.00013693,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.8,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.15,
+    "in": 798,
+    "cached": 0,
+    "written": 0,
+    "out": 154,
+    "thought": 98,
+    "usd": 0.0001568,
+    "end": "stop"
+   },
+   {
+    "at": 6.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.24,
+    "in": 5138,
+    "cached": 3994,
+    "written": 1142,
+    "out": 109,
+    "thought": 18,
+    "usd": 0.00023739,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.87,
+    "in": 6152,
+    "cached": 5136,
+    "written": 1014,
+    "out": 220,
+    "thought": 99,
+    "usd": 0.00028831,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.46,
+    "in": 6881,
+    "cached": 6150,
+    "written": 729,
+    "out": 209,
+    "thought": 47,
+    "usd": 0.000257325,
+    "end": "tool_calls"
+   },
+   {
+    "at": 12.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.59,
+    "status": 402
+   },
+   {
+    "at": 16.9,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.27,
+    "status": 402
+   },
+   {
+    "at": 29.1,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.28,
+    "status": 402
+   },
+   {
+    "at": 49.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.49,
+    "status": 402
+   },
+   {
+    "at": 50.2,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 6.77,
+    "in": 1587,
+    "cached": 0,
+    "written": 0,
+    "out": 1270,
+    "thought": 1101,
+    "usd": 0.0007937,
+    "end": "stop"
+   },
+   {
+    "at": 56.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.29,
+    "in": 1056,
+    "cached": 0,
+    "written": 0,
+    "out": 353,
+    "thought": 290,
+    "usd": 0.0002821,
+    "end": "stop"
+   },
+   {
+    "at": 59.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.77,
+    "in": 1055,
+    "cached": 0,
+    "written": 0,
+    "out": 275,
+    "thought": 212,
+    "usd": 0.000243,
+    "end": "stop"
+   },
+   {
+    "at": 61.0,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.13,
+    "in": 1061,
+    "cached": 0,
+    "written": 0,
+    "out": 416,
+    "thought": 333,
+    "usd": 0.0003141,
+    "end": "stop"
+   },
+   {
+    "at": 63.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.34,
+    "in": 7516,
+    "cached": 6879,
+    "written": 379,
+    "out": 169,
+    "thought": 27,
+    "usd": 0.000226465,
+    "end": "tool_calls"
+   },
+   {
+    "at": 64.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.72,
+    "in": 7715,
+    "cached": 7258,
+    "written": 455,
+    "out": 29,
+    "thought": 0,
+    "usd": 0.000144155,
+    "end": "tool_calls"
+   },
+   {
+    "at": 65.2,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.64,
+    "in": 2036,
+    "cached": 0,
+    "written": 0,
+    "out": 236,
+    "thought": 216,
+    "usd": 0.0003216,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    10.1,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    11.5,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    5,
+    11.5,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    6,
+    11.8,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    12.0,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    12.3,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    56.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    59.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    61.0,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    64.5,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    65.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    65.2,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    67.8,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.89,
+    0.00083
+   ],
+   "forbid": [
+    1,
+    1.92,
+    0.00014
+   ],
+   "loop": [
+    6,
+    7.53,
+    0.0013
+   ],
+   "shape": [
+    1,
+    1.15,
+    0.00016
+   ],
+   "plan": [
+    5,
+    8.4,
+    0.00079
+   ],
+   "hear": [
+    3,
+    6.19,
+    0.00083
+   ],
+   "check": [
+    1,
+    2.64,
+    0.00032
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>fill_facts": 5,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.99,
+  "waited": 34,
+  "requests": 16,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 67.8
+ }
+]

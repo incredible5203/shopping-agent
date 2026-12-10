@@ -7,10 +7,12 @@ all-or-nothing scoring such an order scores 0, while ending without a purchase i
 
 General change: when the model calls the checkout with too few steps left for the holds, the code still reads the cart
 with the checkout gate's reading (`ruled_lines(read=True)`). If a line is contradicted, it ends without a purchase
-instead. A cart with no contradicted line is checked out as before.
+instead. A cart with no contradicted line is checked out as before. The check covers every step count at which the
+ruled-out hold no longer runs (`tail() + 2` or fewer). A late review's model audit cannot name a listing the code's own
+reading rules out (run25, glasses: the audit misread "+/- 6.00" and held a correct decline).
 
-Each case builds the agent's real episode, sets the step so that two steps are left, and passes the model's checkout
-call to the agent's own `call_reply`.
+Each checkout case builds the agent's real episode, sets the steps left (two or three), and passes the model's checkout
+call to the agent's own `call_reply`. The review case stubs the late review's model audit.
 
 Usage: python3 -I checks/late_buy.py AGENT_PATH CATALOGUE_JSONL_GZ
 """
@@ -52,8 +54,8 @@ def cola(m, client):
     return LIB['episode'](m, client, listings=rows, items=[('cola', 'Cola', 1, ['pack type: single'])], budget=5000, cart=[('p-q00001', 1)])
 
 
-def run(name, ep, store, want):
-    ep.max_steps = ep.step + 2
+def run(name, ep, store, want, left=2):
+    ep.max_steps = ep.step + left
     error = None
     try:
         text = ep.call_reply([CHECKOUT], 0, CHECKOUT, {})
@@ -68,8 +70,16 @@ def main():
     results = []
     ep, store = glasses(m, client, sys.argv[2])
     results.append(run('glasses: two steps left, the cart line "lens power 0.1" contradicts "up to +/- 6.00": ended without a purchase', ep, store, 'declined'))
+    ep, store = glasses(m, client, sys.argv[2])
+    results.append(run('glasses: three steps left (the ruled-out hold no longer runs), contradicted line: ended without a purchase', ep, store, 'declined', 3))
     ep, store = cola(m, client)
     results.append(run('cola: two steps left, the cart line meets its requirement: checked out as before', ep, store, 'bought'))
+    ep, store = glasses(m, client, sys.argv[2])
+    ep.audit_call = lambda *a, **k: {'fits': {'1': ['p-115ec17d0fa9', 'p-f19f3add8927']}, 'reason': 'a model reading'}
+    ep.judges = lambda *a, **k: ['model']
+    named = ep.late_review()
+    results.append({'case': 'late review: a model audit naming listings the code rules out does not hold the decline', 'ok': named == '', 'want': "''",
+                    'got': repr(named)[:80], 'reply': '', 'error': None})
     for r in results:
         print(('ok ' if r['ok'] else 'BAD'), r['case'], '| want', r['want'], '| got', r['got'], '|', r['reply'], r['error'] or '')
     print('passed', sum(r['ok'] for r in results), 'of', len(results))

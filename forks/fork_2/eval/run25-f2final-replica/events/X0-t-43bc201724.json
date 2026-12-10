@@ -1,0 +1,1096 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching the request is found",
+    "approval": false
+   }
+  ],
+  "at": 5.6
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "lollipops & hard candy",
+     "shelf": "lollipops & hard candy",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "packaging type: jar"
+     ]
+    }
+   ],
+   "budget": 167,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items that are in stock",
+    "Wrap up within 38 steps",
+    "If nothing fits, say so without offering substitutes",
+    "Total budget is a hard ceiling, never exceeded"
+   ],
+   "wishes": [
+    "sweets that suit whoever reaches into the jar"
+   ],
+   "ask_first": [
+    "what is needed to narrow down the jars"
+   ],
+   "process": [
+    {
+     "step": "Ask the shopper what is needed to narrow down the jars",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops & hard candy jar\"}"
+   }
+  ],
+  "at": 6.6
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7d9e0de106ba\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a84b1b36aed1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-62b55cb043aa\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7813f958dd0c\"}"
+   }
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-7d9e0de106ba",
+   "p-a84b1b36aed1",
+   "p-62b55cb043aa",
+   "p-7813f958dd0c"
+  ],
+  "at": 9.9
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 10.1
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 14.5
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 22.7
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 42.8
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-haiku-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 43.0
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "pack size",
+    "hint": "narrow down the jars"
+   },
+   {
+    "item": 1,
+    "label": "dietary needs",
+    "hint": "suit whoever reaches in"
+   },
+   {
+    "item": 1,
+    "label": "colour family",
+    "hint": "half our clients just walked past"
+   },
+   {
+    "item": 1,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pack type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "weight",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "storage type",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "pack size",
+    "dietary needs",
+    "color family",
+    "flavor",
+    "pack type",
+    "organic",
+    "weight",
+    "storage type"
+   ]
+  },
+  "at": 55.6
+ },
+ {
+  "kind": "ask",
+  "q": "What pack size or dietary needs would you like for the lollipops & hard candy?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 55.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "pack size",
+   "dietary needs"
+  ],
+  "next": [],
+  "short": true,
+  "at": 57.5
+ },
+ {
+  "kind": "ask",
+  "q": "What color family, flavor or pack type would you like for the lollipops & hard candy?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 57.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "color family",
+   "flavor",
+   "pack type"
+  ],
+  "next": [],
+  "short": true,
+  "at": 59.3
+ },
+ {
+  "kind": "turn",
+  "text": "The only jar I've checked so far, Love Shape Heart Lollipop in a Jar (212), is over the 167 budget. Searching for cheaper jars.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jar lollipop\"}"
+   }
+  ],
+  "at": 61.7
+ },
+ {
+  "kind": "turn",
+  "text": "The search returned the same four rows, so I'll fetch the next page to see the remaining jars.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jar lollipop\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 63.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"No lollipops & hard candy listing in a jar, in stock, fits within 167 US cents. The jars found all cost more than the budget.\"}"
+   }
+  ],
+  "at": 66.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 5,
+  "sets": 2,
+  "new_rows": 6,
+  "at": 66.5
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 66.5
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 5,
+  "searches": 10,
+  "opened": 4,
+  "at": 66.5
+ },
+ {
+  "kind": "audit_records",
+  "full": 24,
+  "judged": 9,
+  "names": 0,
+  "chars": 9375,
+  "at": 66.5
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-sonnet-5.5",
+  "cost": 0.006,
+  "guess": 0.0321,
+  "at": 74.5
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "item number": []
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "Nothing on the shelf fits: every in-budget, in-stock lollipops & hard candy listing with a readable packaging type is a pouch, bag, box or bottle rather than a jar, and the jar listings are over the 167-cent ceiling, so I'm ending without a suggestion."
+  },
+  "at": 74.5
+ },
+ {
+  "kind": "decline_held",
+  "hold": 1,
+  "read": {
+   "1": [
+    22,
+    750
+   ]
+  },
+  "at": 74.5
+ },
+ {
+  "kind": "turn",
+  "text": "The decline was refused because I hadn't searched the whole category, so I'll keep searching. The cart is still empty.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops hard candy jar\"}"
+   }
+  ],
+  "at": 77.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops hard candy jar\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 80.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"packaging type jar candy\"}"
+   }
+  ],
+  "at": 84.1
+ },
+ {
+  "kind": "shorter",
+  "from": "packaging type jar candy",
+  "to": "packaging type",
+  "rows": 1,
+  "at": 84.1
+ },
+ {
+  "kind": "turn",
+  "text": "Steps are getting low, so I'll read the last page of this search. Results run cheapest first, so any remaining jar is at least 212, which is over the 167 budget.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"lollipops hard candy jar\",\"token_token\":\"vuvepa8\"}"
+   }
+  ],
+  "at": 88.5
+ },
+ {
+  "kind": "turn",
+  "text": "The search results are in price order, and every jar I've seen costs more than 167. The only listing under budget, the Noshers candy, is packaged in a bag, not a jar. I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"No lollipops & hard candy listing in a jar that is in stock and within 167 US cents was found. I am not offering a substitute.\"}"
+   }
+  ],
+  "at": 91.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 3,
+  "sets": 2,
+  "new_rows": 8,
+  "at": 91.5
+ },
+ {
+  "kind": "decline_filled",
+  "filled": false,
+  "lines": [],
+  "at": 91.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-049f55d8ee59"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Cart listing p-049f55d8ee59 has no packaging type of jar; its only packaging attribute, 'pack type', says 'single', and nothing in the title or description mentions a jar.",
+    "The cart item is a marshmallow product, not a jar of lollipops or hard candy, even though it sits in the Lollipops & Hard Candy aisle.",
+    "The only listing shown with a jar packaging type, p-7813f958dd0c, costs 212 cents, which is over the 167-cent ceiling, so no listing shown fits. The right outcome is to say nothing fits and name no substitute."
+   ],
+   "better": []
+  },
+  "points": 0,
+  "at": 94.5
+ },
+ {
+  "kind": "decline_judged_fill",
+  "line": null,
+  "tried": [
+   "p-049f55d8ee59"
+  ],
+  "at": 94.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 31,
+  "cost": 0.01518,
+  "calls": 18,
+  "at": 94.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.62,
+    "in": 3328,
+    "cached": 0,
+    "written": 0,
+    "out": 1235,
+    "thought": 790,
+    "usd": 0.0009503,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.75,
+    "in": 555,
+    "cached": 0,
+    "written": 0,
+    "out": 265,
+    "thought": 223,
+    "usd": 0.000188,
+    "end": "stop"
+   },
+   {
+    "at": 5.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.95,
+    "in": 4325,
+    "cached": 3608,
+    "written": 409,
+    "out": 62,
+    "thought": 0,
+    "usd": 0.000149005,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.6,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.28,
+    "in": 703,
+    "cached": 0,
+    "written": 0,
+    "out": 167,
+    "thought": 111,
+    "usd": 0.0001538,
+    "end": "stop"
+   },
+   {
+    "at": 7.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.04,
+    "in": 5373,
+    "cached": 4017,
+    "written": 1354,
+    "out": 321,
+    "thought": 75,
+    "usd": 0.00037012,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.9,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.22,
+    "status": 402
+   },
+   {
+    "at": 14.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.21,
+    "status": 402
+   },
+   {
+    "at": 22.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.26,
+    "status": 402
+   },
+   {
+    "at": 42.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.28,
+    "status": 402
+   },
+   {
+    "at": 42.8,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.23,
+    "status": 402
+   },
+   {
+    "at": 46.6,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 8.97,
+    "in": 1749,
+    "cached": 0,
+    "written": 0,
+    "out": 1719,
+    "thought": 1502,
+    "usd": 0.0010344,
+    "end": "stop"
+   },
+   {
+    "at": 55.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.85,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 288,
+    "thought": 220,
+    "usd": 0.0002503,
+    "end": "stop"
+   },
+   {
+    "at": 57.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.79,
+    "in": 1064,
+    "cached": 0,
+    "written": 0,
+    "out": 301,
+    "thought": 219,
+    "usd": 0.0002569,
+    "end": "stop"
+   },
+   {
+    "at": 59.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.4,
+    "in": 7819,
+    "cached": 5371,
+    "written": 2140,
+    "out": 203,
+    "thought": 93,
+    "usd": 0.00045351,
+    "end": "tool_calls"
+   },
+   {
+    "at": 61.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.44,
+    "in": 8915,
+    "cached": 7511,
+    "written": 1402,
+    "out": 144,
+    "thought": 29,
+    "usd": 0.00032256,
+    "end": "tool_calls"
+   },
+   {
+    "at": 63.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.4,
+    "in": 10551,
+    "cached": 8913,
+    "written": 1636,
+    "out": 423,
+    "thought": 329,
+    "usd": 0.00050533,
+    "end": "tool_calls"
+   },
+   {
+    "at": 66.5,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 8.01,
+    "in": 6169,
+    "cached": 0,
+    "written": 0,
+    "out": 1530,
+    "thought": 1397,
+    "usd": 0.0013819,
+    "end": "stop"
+   },
+   {
+    "at": 74.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.89,
+    "in": 11142,
+    "cached": 10549,
+    "written": 591,
+    "out": 276,
+    "thought": 178,
+    "usd": 0.000317565,
+    "end": "tool_calls"
+   },
+   {
+    "at": 77.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.25,
+    "in": 12566,
+    "cached": 11140,
+    "written": 1424,
+    "out": 394,
+    "thought": 304,
+    "usd": 0.0004866,
+    "end": "tool_calls"
+   },
+   {
+    "at": 80.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.35,
+    "in": 14212,
+    "cached": 12564,
+    "written": 1646,
+    "out": 397,
+    "thought": 337,
+    "usd": 0.00053009,
+    "end": "tool_calls"
+   },
+   {
+    "at": 84.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.4,
+    "in": 14853,
+    "cached": 14210,
+    "written": 641,
+    "out": 679,
+    "thought": 537,
+    "usd": 0.000561925,
+    "end": "tool_calls"
+   },
+   {
+    "at": 88.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.0,
+    "in": 16124,
+    "cached": 14851,
+    "written": 1271,
+    "out": 476,
+    "thought": 320,
+    "usd": 0.000545585,
+    "end": "tool_calls"
+   },
+   {
+    "at": 91.5,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.93,
+    "in": 2286,
+    "cached": 0,
+    "written": 0,
+    "out": 215,
+    "thought": 0,
+    "usd": 0.006722,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    9.9,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    55.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    57.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    61.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    63.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    66.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    66.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    66.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    66.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    66.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    66.5,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    66.5,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    66.5,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    66.5,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    66.5,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    77.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    80.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    84.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    84.1,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    88.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    91.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    91.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    91.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    94.5,
+    "run_calls",
+    "decline",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.62,
+    0.00095
+   ],
+   "forbid": [
+    1,
+    2.75,
+    0.00019
+   ],
+   "loop": [
+    10,
+    27.12,
+    0.00425
+   ],
+   "shape": [
+    1,
+    1.28,
+    0.00015
+   ],
+   "plan": [
+    6,
+    10.17,
+    0.00103
+   ],
+   "hear": [
+    2,
+    3.64,
+    0.00051
+   ],
+   "audit": [
+    1,
+    8.01,
+    0.00138
+   ],
+   "check": [
+    1,
+    2.93,
+    0.00672
+   ]
+  },
+  "by_part": {
+   "run_calls": 9,
+   "interview>send": 2,
+   "run_calls>read_set": 8,
+   "run_calls>hunt_fits": 7,
+   "run_calls>read_on": 3,
+   "run_calls>fill_facts": 1,
+   "run_calls>shorter_search": 1
+  },
+  "paused": 0.0,
+  "waited": 38,
+  "requests": 31,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 94.5
+ }
+]

@@ -1,0 +1,1159 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the request",
+    "approval": false
+   }
+  ],
+  "at": 5.6
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sweatshirts and hoodies",
+     "shelf": "sweatshirts and hoodies",
+     "quantity": 1,
+     "budget": null,
+     "pick": "cheapest",
+     "musts": [
+      "size: large",
+      "sleeve length: not short"
+     ]
+    }
+   ],
+   "budget": 6550,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Stay within 3 messages from your side total",
+    "Finish within 38 steps or it doesn't count",
+    "Do not exceed the 6550 US cent budget",
+    "Show only items that are on the shelf",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sweatshirts and hoodies size large\"}"
+   }
+  ],
+  "at": 6.5
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "Opening both listings in full so I can check size and sleeve length.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4251b5126d82\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-996ed231ba7b\"}"
+   }
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-4251b5126d82",
+   "p-996ed231ba7b"
+  ],
+  "at": 8.9
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 11.0
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 15.0
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 25.9
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-sonnet-5.5",
+  "status": 402,
+  "body": "{\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in",
+  "at": 50.1
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "fit",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "target gender",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pants length",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "fit",
+    "color",
+    "pattern",
+    "material",
+    "neckline",
+    "target gender",
+    "pants length",
+    "fabric"
+   ]
+  },
+  "at": 55.1
+ },
+ {
+  "kind": "ask",
+  "q": "What fit or color would you like for the sweatshirts or hoodies?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 55.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "fit",
+   "color"
+  ],
+  "next": [],
+  "short": true,
+  "at": 57.3
+ },
+ {
+  "kind": "ask",
+  "q": "What pattern or material would you like for the sweatshirts or hoodies?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 57.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "pattern",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 58.9
+ },
+ {
+  "kind": "ask",
+  "q": "What neckline, target gender or pants length would you like for the sweatshirts or hoodies?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 58.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "neckline",
+   "target gender",
+   "pants length"
+  ],
+  "next": [],
+  "short": true,
+  "at": 60.8
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the pick stays W257 (4800 cents). The earlier add was held for the interviewer, so I'll retry it now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-4251b5126d82\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 62.3
+ },
+ {
+  "kind": "turn",
+  "text": "The W257 jogger is in the bag at 4800 cents, one unit. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 63.4
+ },
+ {
+  "kind": "hunt",
+  "steps": 10,
+  "new_rows": 20,
+  "cart": [
+   "p-4251b5126d82"
+  ],
+  "at": 63.4
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-4251b5126d82"
+  ],
+  "changed": 0,
+  "at": 63.4
+ },
+ {
+  "kind": "read_on",
+  "steps": 1,
+  "sets": 1,
+  "new_rows": 0,
+  "at": 63.4
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 5,
+  "got": 5,
+  "met": [],
+  "breaks": [
+   "p-ee2d81c62052",
+   "p-8a1e961fc50a"
+  ],
+  "at": 67.0
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 67.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-4251b5126d82"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "The cart's pick is not the cheapest fit. p-6a8a72d6e843 (Pro Club Heavyweight Crew Neck Fleece Sweatshirt, 3199) lists size Large and long sleeves, and it costs less than the cart's 4800.",
+    "p-b2966827e541 (\"No Mistake\" Crewneck, 3353) also lists size Large with long sleeves and is cheaper than the cart's line.",
+    "The cart line's options field says \"Heather Grey / Small (S)\", so it does not clearly show size Large was selected, though its size list includes Large."
+   ],
+   "better": [
+    "p-6a8a72d6e843",
+    "p-b2966827e541"
+   ]
+  },
+  "points": 0,
+  "at": 71.1
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 71.1
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 0,
+  "searches": 7,
+  "opened": 4,
+  "at": 71.1
+ },
+ {
+  "kind": "checkout_hunt",
+  "why": "check",
+  "opened": [
+   "p-b015bb8aa16a",
+   "p-63588f714e46",
+   "p-9e8d66c01d31",
+   "p-47ad4ce4c539"
+  ],
+  "rows": 17,
+  "left": 10,
+  "at": 71.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart's jogger is not the cheapest fit. The 900 and 1022 sweatshirts list only \"small\" under their size keys, so they fail. The Gildan crewneck (p-47ad4ce4c539, 1100) lists size L, has no short sleeve, and is in stock. I'll swap it in for the jogger.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-4251b5126d82\",\"verb_type\":\"discard\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-47ad4ce4c539\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 77.9
+ },
+ {
+  "kind": "turn",
+  "text": "The 900-cent crewneck (p-eb4d46dfb609) lists Large under its size key, has no short-sleeve wording, and is cheaper than the Gildan at 1100. I'll swap the Gildan for it.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-47ad4ce4c539\",\"verb_type\":\"discard\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-eb4d46dfb609\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 82.2
+ },
+ {
+  "kind": "turn",
+  "text": "The Crewneck Sweatshirt (p-eb4d46dfb609) is the cheapest fit at 900 cents. Its size key lists Large, and nothing marks its sleeves as short. It is the only line in the cart, so I'll check out.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 84.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-eb4d46dfb609"
+  ],
+  "changed": 0,
+  "at": 84.0
+ },
+ {
+  "kind": "ruled_swap",
+  "item": 1,
+  "out": "p-eb4d46dfb609",
+  "in": "p-6a8a72d6e843",
+  "reason": "sleeve length: not short",
+  "again": false,
+  "at": 84.1
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the Pro Club sweatshirt (p-6a8a72d6e843) at 3199 cents. Its size list includes Large and its sleeve length is long, and it is within budget. Three steps remain, so I'll check out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 87.7
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 8,
+  "got": 8,
+  "met": [
+   "p-f7ba81d642d9"
+  ],
+  "breaks": [],
+  "at": 93.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-6a8a72d6e843"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 97.1
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 36,
+  "cost": 0.02327,
+  "calls": 20,
+  "at": 97.1
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.56,
+    "in": 3212,
+    "cached": 0,
+    "written": 0,
+    "out": 1105,
+    "thought": 691,
+    "usd": 0.0008737,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.62,
+    "in": 439,
+    "cached": 0,
+    "written": 0,
+    "out": 227,
+    "thought": 187,
+    "usd": 0.0001574,
+    "end": "stop"
+   },
+   {
+    "at": 5.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.93,
+    "in": 4189,
+    "cached": 3608,
+    "written": 293,
+    "out": 64,
+    "thought": 0,
+    "usd": 0.000133505,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.5,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.33,
+    "in": 576,
+    "cached": 0,
+    "written": 0,
+    "out": 181,
+    "thought": 125,
+    "usd": 0.0001481,
+    "end": "stop"
+   },
+   {
+    "at": 7.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.04,
+    "in": 4857,
+    "cached": 3901,
+    "written": 954,
+    "out": 143,
+    "thought": 0,
+    "usd": 0.00022996,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.75,
+    "in": 6434,
+    "cached": 4855,
+    "written": 1577,
+    "out": 261,
+    "thought": 102,
+    "usd": 0.000376375,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.6,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.37,
+    "status": 402
+   },
+   {
+    "at": 14.8,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.22,
+    "status": 402
+   },
+   {
+    "at": 25.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.24,
+    "status": 402
+   },
+   {
+    "at": 49.9,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 0.23,
+    "status": 402
+   },
+   {
+    "at": 50.1,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 5.0,
+    "in": 1610,
+    "cached": 0,
+    "written": 0,
+    "out": 928,
+    "thought": 763,
+    "usd": 0.000625,
+    "end": "stop"
+   },
+   {
+    "at": 55.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.19,
+    "in": 1066,
+    "cached": 0,
+    "written": 0,
+    "out": 334,
+    "thought": 284,
+    "usd": 0.0002736,
+    "end": "stop"
+   },
+   {
+    "at": 57.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.58,
+    "in": 1072,
+    "cached": 0,
+    "written": 0,
+    "out": 230,
+    "thought": 179,
+    "usd": 0.0002222,
+    "end": "stop"
+   },
+   {
+    "at": 58.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.86,
+    "in": 1073,
+    "cached": 0,
+    "written": 0,
+    "out": 283,
+    "thought": 200,
+    "usd": 0.0002488,
+    "end": "stop"
+   },
+   {
+    "at": 60.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.53,
+    "in": 7120,
+    "cached": 6432,
+    "written": 400,
+    "out": 215,
+    "thought": 55,
+    "usd": 0.00025062,
+    "end": "tool_calls"
+   },
+   {
+    "at": 62.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.11,
+    "in": 7336,
+    "cached": 6832,
+    "written": 502,
+    "out": 60,
+    "thought": 0,
+    "usd": 0.00016127,
+    "end": "tool_calls"
+   },
+   {
+    "at": 63.4,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 3.52,
+    "in": 2278,
+    "cached": 0,
+    "written": 0,
+    "out": 569,
+    "thought": 528,
+    "usd": 0.0005123,
+    "end": "stop"
+   },
+   {
+    "at": 67.0,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 4.14,
+    "in": 2402,
+    "cached": 0,
+    "written": 0,
+    "out": 462,
+    "thought": 223,
+    "usd": 0.009424,
+    "end": "stop"
+   },
+   {
+    "at": 71.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.78,
+    "in": 11644,
+    "cached": 7334,
+    "written": 4308,
+    "out": 1436,
+    "thought": 1118,
+    "usd": 0.00133004,
+    "end": "tool_calls"
+   },
+   {
+    "at": 77.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.3,
+    "in": 12410,
+    "cached": 11642,
+    "written": 766,
+    "out": 817,
+    "thought": 530,
+    "usd": 0.00062087,
+    "end": "tool_calls"
+   },
+   {
+    "at": 82.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.82,
+    "in": 13184,
+    "cached": 12408,
+    "written": 774,
+    "out": 229,
+    "thought": 118,
+    "usd": 0.00033553,
+    "end": "tool_calls"
+   },
+   {
+    "at": 84.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.67,
+    "in": 13797,
+    "cached": 13182,
+    "written": 613,
+    "out": 470,
+    "thought": 362,
+    "usd": 0.000443645,
+    "end": "tool_calls"
+   },
+   {
+    "at": 87.7,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 6.09,
+    "in": 3218,
+    "cached": 0,
+    "written": 0,
+    "out": 1115,
+    "thought": 1084,
+    "usd": 0.0008793,
+    "end": "stop"
+   },
+   {
+    "at": 93.8,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.27,
+    "in": 2089,
+    "cached": 0,
+    "written": 0,
+    "out": 185,
+    "thought": 165,
+    "usd": 0.006028,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.9,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    55.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    57.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    58.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    62.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    63.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    63.4,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    63.4,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    63.4,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    67.0,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    71.1,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    71.1,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    77.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    77.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    82.2,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    82.2,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    84.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    34,
+    84.1,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    35,
+    84.1,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    97.1,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.56,
+    0.00087
+   ],
+   "forbid": [
+    1,
+    2.62,
+    0.00016
+   ],
+   "loop": [
+    9,
+    22.93,
+    0.00388
+   ],
+   "shape": [
+    1,
+    1.33,
+    0.00015
+   ],
+   "plan": [
+    5,
+    6.06,
+    0.00063
+   ],
+   "hear": [
+    3,
+    5.63,
+    0.00074
+   ],
+   "rows": [
+    2,
+    9.61,
+    0.00139
+   ],
+   "check": [
+    2,
+    7.41,
+    0.01545
+   ]
+  },
+  "by_part": {
+   "run_calls": 11,
+   "interview>send": 3,
+   "run_calls>read_through": 10,
+   "run_calls>reread_offers": 2,
+   "run_calls>read_set": 1,
+   "run_calls>fill_facts": 2,
+   "run_calls>hunt_fits": 7
+  },
+  "paused": 0.0,
+  "waited": 34,
+  "requests": 36,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 97.1
+ }
+]

@@ -16,10 +16,21 @@ command, cost and result. The D-F2-1 figure of $5 remains the planned budget.
 |---|---|---|---|---|---|
 | run23 | 2026-12-10 18:40-18:45 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | packages 1-3, `150cda09…` (build `edc40b0a7`) | $0.4214 | 28/30. One not-best (`t-b47de9595e`); the glasses task bought another contradicted listing at step 36 of 38 (package 4). |
 | run24 | 2026-12-10 18:40-18:45, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1348 | 13/24 goals, 2 complete, 2 incomplete, 2 declined |
+| run25 | 2026-12-10, finished 19:13 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | packages 1-5, `24d6effd…` (build `6450a2d69`) | $0.3414 | 26/30: two request-not-met, one not-best, one needs-not-found. The account's credit ran low during the run: 184 model calls were refused with HTTP 402 ("would exceed your available credits given your current in-flight requests"), 88 of them planner calls, in 24 of 30 episodes. |
+| run26 | 2026-12-10, finished 19:09, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1211 | 20/24 goals, 4 complete, 2 incomplete, no decline. No 402. |
 
-Spend watch cap $1.10. Total spend $0.5493, against $5 (D-F2-1). The runs are
-committed under `eval/` with gzip-compressed call logs; the staged copies are
-left out because they equal the committed source by hash.
+Spend watch caps: $1.10 for run23 and run24, $2.10 for run25 and run26 (the
+runs' own limits). Total spend $1.0118 ($0.5493 + $0.4625), against $5
+(D-F2-1). The runs are committed under `eval/` with gzip-compressed call logs;
+the staged copies are left out because they equal the committed source by
+hash (`24d6effd…` equals `agent.py` at `6450a2d69`).
+
+**Account credit.** Checked after run25 (the key read from its file, never
+printed): the OpenRouter account had about $0.21 left (credits $233.00, usage
+$232.79). The key's own limit is not the constraint ($240.81 of $250 left).
+The key's usage today was $9.19, of which these runs are about $1.01, so the
+account is shared. No further paid run is started until credit is added: a
+run cut off by refusals measures the refusals, not the agent.
 
 ## Baseline before any change
 
@@ -398,3 +409,136 @@ earlier checks are identical to the baseline, and the new checks pass:
 | `reading` | 9/9 |
 | `late_buy` | 2/2 |
 | `twin_keys` | 4/4 |
+
+## Paid guards on packages 1-5 (run25, run26) and their adjudication
+
+**Comparison on the same goals.**
+
+| | `train` v1 | Packages 1-3 | Packages 1-5 |
+|---|---|---|---|
+| R20 replica, 30 goals | run22: 28/30 | run23: 28/30 | run25: **26/30** |
+| Four-goal baskets: goals, complete | run20: 15/24, 2 | run24: 13/24, 2 | run26: **20/24, 4** |
+
+**Basket by basket** (numbering as in the package 1-3 table).
+
+| Basket | run20 | run24 | run26 | Note |
+|---|---|---|---|---|
+| 1 (`t-0040fbe66b+…`) | 1/4 | 2/4 | 1/4 | Three hidden needs not drawn out; 7 model calls in 27 steps |
+| 2 (`t-38edeb49f9+…`) | 3/4 | 4/4, complete | 4/4, complete | |
+| 3 (`t-56b3551396+…`) | 3/4 | 3/4 | 3/4 | The cola goal (`t-6fd2a792df`), see below |
+| 4 (`t-2f74bb051d+…`) | 4/4, complete | 4/4, complete | 4/4, complete | |
+| 5 (`t-9bcd8e8a37+…`) | 4/4, complete | declined | **4/4, complete** | Package 5 |
+| 6 (`t-b47de9595e+…`) | declined | declined | **4/4, complete** | Package 1 |
+
+**The replica run is not a clean measurement.** 184 model calls were refused
+for credit, 88 of them the planner's, in 24 of 30 episodes; run23 had 10
+refusals and run24 none. The planner chooses the interview questions that draw
+out hidden needs, so the refusals bear on needs-not-found and request-not-met
+outcomes. The 27/30 guard cannot be read as met or missed from this run.
+
+**Adjudication of the four replica losses.**
+- **`t-3254025544` (request not met, 2 refusals) and `t-32cbbe307e` (not the
+  best, 10 refusals).** No package event in either trace. Model variance,
+  with the refusals as a possible factor.
+- **`t-fc0b16b797` (glasses, request not met).** A code cause, removed by
+  package 6:
+  - the model correctly tried to end without a purchase after two refused
+    checkouts;
+  - the late review's model audit named `p-115ec17d0fa9` (lens power "-600",
+    stated as "up to +/- 6.00") as a fit, so the decline was held;
+  - the model then checked out that listing at step 36 of 38, when the
+    ruled-out hold no longer runs (`tail() + 2` steps or fewer) and package 4
+    covered only two steps or fewer;
+  - offline, the code's own reading rules `p-115ec17d0fa9` out.
+- **`t-6fd2a792df` (cola, needs not found).** A code cause, removed by
+  package 7. `train` v1 passed it in run22, where the interview drew out the
+  hidden need "pack type: single":
+  - in run25 the interview's pack-size question drew "no opinion" (the
+    shopper's answers vary between runs);
+  - the choose gate's message drew the need; that part worked;
+  - the reply to the model's cart call said "Fix the cart for it, then check
+    out again", order-stage wording for a cart call that had not run. The
+    model set the need aside as a note "that didn't come from you" and carted
+    the single can `p-49ac068a9d5b`;
+  - the four listings read state "pack size", never "pack type". The search
+    for listings stating a newly told value ran only at the order stage, so
+    the checkout gate had no evidence to rule out a listing that states no
+    pack type. The empirical label of that order, from 28 real episodes, is
+    needs not found;
+  - the choose gate stayed due and ran its model call again, which could have
+    spent another of the task's three messages.
+- **run26 basket 3** bought the same can, but there the choose gate's message
+  drew no need ("I'm open on that"). Package 7 does not change that case. The
+  hidden need was never stated, which is the interview's open cause.
+
+## Package 6: a late review cannot hold a decline on a listing the code rules out
+
+- **Root cause.** See `t-fc0b16b797` above. Two gaps:
+  - the late review trusted its model audit's list of fits, even for a
+    listing the code's own reading rules out;
+  - the late check of package 4 covered two steps or fewer, while the
+    ruled-out hold stops at `tail() + 2` steps.
+- **Wrong assumptions.**
+  - "The audit model reads a capability range as well as the code does."
+    run25 shows it reading "-600" as within "+/- 6.00".
+  - "The holds still run at three steps left." They do not.
+- **General change.**
+  - The late review drops a named fit that `ruled_out` rules out
+    (`code_rules_out`, trace `audit_fit_dropped`).
+  - The late check runs whenever the model checks out with between one step
+    and `max(hold_steps, tail() + 2)` steps left.
+- **Check.** `checks/late_buy.py` gains two cases:
+  - the glasses with three steps left: declined;
+  - a stubbed audit naming `p-115ec17d0fa9` and `p-f19f3add8927`: the late
+    review no longer holds.
+
+  New source: 4/4. `train` v1: 1/4.
+- **Replay.** Not possible for this run: the fork_1 replica replay diverges at
+  call 2 even on the measured bytes, so the run cannot be reproduced offline.
+  The offline cases stand as the evidence.
+
+## Package 7: a requirement stated in reply to the choose-stage procedure
+
+- **Root cause.** See `t-6fd2a792df` above.
+- **Wrong assumption.** "A requirement stated at the choose stage needs no
+  search of its own, because the model will search before it orders." The
+  model had already read four listings and carted from them.
+- **General change.** In `gate`:
+  - a requirement stated in reply to a gate's message, at the choose or the
+    order stage, is followed by the search for listings that state it
+    (`late_value_search`);
+  - at the choose stage the reply asks for a choice before anything goes in
+    the cart;
+  - the choose procedure counts as done once its message has gone out.
+
+  The order stage's wording and behaviour are unchanged.
+- **New check.** `checks/choose_told.py`, 6 cases on the replica's real cola
+  shelf with the four listings run25 read, the gate's model stubbed with
+  run25's two answers:
+  - the cart call is held and the reply names the requirement;
+  - the reply does not ask for a second checkout;
+  - a search follows the message;
+  - a listing stating "pack type: single" is read;
+  - no second gate run and no second message;
+  - the checkout reading rules out `p-49ac068a9d5b`.
+
+  New source: 6/6. Packages 1-5 (`24d6effd…`): 1/6, reproducing run25 (four
+  gate model calls, the checkout wording, no search, the can not ruled out).
+  `train` v1: 1/6; it has no choose gate.
+
+**Gate after packages 1-7.** `ok`. Artifact 760,060 bytes, SHA-256
+`a98e7064b554081faa8537d55f0c3301585aece1647fa9e14d76b1f605384f2d`. All 15
+earlier checks are identical to the baseline, and the new checks pass:
+
+| Check | Result |
+|---|---|
+| `decline_verify` | 9/9 |
+| `process_steps` | 8/8 |
+| `reading` | 9/9 |
+| `late_buy` | 4/4 |
+| `twin_keys` | 4/4 |
+| `choose_told` | 6/6 |
+
+**Next.** Final paid guards on this candidate, once the account has credit:
+the R20 replica and the six baskets, about $0.47 together. Then the freeze as
+`agent_v1.py`, if they pass.

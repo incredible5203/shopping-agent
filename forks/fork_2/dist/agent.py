@@ -10276,8 +10276,11 @@ class CartGate:
             self.trace.append({'kind': 'gate', 'stage': stage, 'call': _clip(call, 200), 'steps': _clip(got.get('steps'), 120), 'hold': hold[:200], 'told': told})
             if told or hold:
                 self.version += 1
-                searched = self.late_value_search(had) if told and stage == 'order' else ''
-                return (False, ('Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. Fix the cart for it, then check out again.') + ('\n' + searched if searched else ''))
+                if stage == 'choose':
+                    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                searched = self.late_value_search(had) if told and stage in ('choose', 'order') else ''
+                fix = 'Choose the product for it before anything goes in the cart.' if stage == 'choose' else 'Fix the cart for it, then check out again.'
+                return (False, ('Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. ' + fix) + ('\n' + searched if searched else ''))
             name = str((call or {}).get('tool') or '')
             unproven = self.unproven_steps(got, stage, steps)
             if not call and unproven and (not said) and (not nudged) and self.roles.get('ask') and (self.msg_used < self.msg_limit) and (self.left() >= self.limits.gate_steps):
@@ -12103,11 +12106,20 @@ class Ending:
         if self.left() < len(self.items) + self.tail() + 1:
             return ''
         got = self.audit_call()
-        named = {k: [i for i in v if i in self.full and i not in self.dropped] for k, v in self.audit_fits(got).items()}
+        named = {k: [i for i in v if i in self.full and i not in self.dropped and (not self.code_rules_out(i, k))] for k, v in self.audit_fits(got).items()}
         named = {k: v for k, v in named.items() if v}
         if len(named) < len(self.audit_scope() or self.items):
             return ''
         return self.late_lead(named, got)
+
+    def code_rules_out(self, ident: str, item: Any) -> bool:
+        number = _count(item)
+        if not number or not 1 <= number <= len(self.items):
+            return False
+        why = self.ruled_out(ident, number, True)
+        if why:
+            self.trace.append({'kind': 'audit_fit_dropped', 'item': number, 'listing': ident, 'why': why[:120]})
+        return bool(why)
 
     def late_lead(self, named, got):
         self.leads = [i for ids in named.values() for i in ids]
@@ -13002,7 +13014,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 held = self.refuse_holds()
                 if held is not None:
                     return held
-        elif ending and self.is_buy(name, args) and self.left() >= 1 and self.roles.get('refuse'):
+        if ending and self.is_buy(name, args) and 1 <= self.left() <= max(self.limits.hold_steps, self.tail() + 2) and self.roles.get('refuse'):
             stuck = self.ruled_lines(read=True)
             if stuck:
                 self.trace.append({'kind': 'late_ruled_decline', 'lines': [line for line, _, _ in stuck], 'left': self.left()})
