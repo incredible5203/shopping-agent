@@ -192,7 +192,7 @@ def _category_relation(actual, expected, op):
 def _kind_fold(text, aisle=None):
     def stems(value):
         return [word[:-1] if len(word) > 3 and word.endswith('s') and not word.endswith('ss') else word for word in _words(value) if word != 'or']
-    copied = aisle is None or stems(text) == stems(aisle)
+    copied = aisle is None or stems(text) == stems(aisle) or _words(str(text).replace('&', ' and ')) == _words(str(aisle).replace('&', ' and '))
     return tuple(sorted({word for word in stems(text) if word != 'and' or not copied}))
 
 
@@ -566,7 +566,7 @@ def _record_scalar(text: str) -> Any:
         return text in {'True', 'true'}
     if text in {'None', 'null'}:
         return None
-    if re.fullmatch(r'-?\d{1,15}', text):
+    if re.fullmatch(r'-?\d{1,15}', text) and not re.fullmatch(r'-?0\d+', text):
         return int(text)
     if re.fullmatch(r'-?\d{1,15}\.\d+', text):
         return float(text)
@@ -595,7 +595,7 @@ def _normal_record(value: Any, depth: int=0) -> Any:
     if isinstance(value, list):
         return [_normal_record(entry, depth + 1) for entry in value[:1000]]
     if isinstance(value, dict):
-        return _record_aliases({name: _normal_record(entry, depth + 1) for name, entry in value.items()})
+        return _record_aliases({name: entry if isinstance(entry, str) and _key(name) in _TITLE_KEYS | _DESCRIPTION_KEYS else _normal_record(entry, depth + 1) for name, entry in value.items()})
     if not isinstance(value, str) or len(value) > 20000 or ' | ' not in value:
         return value
     fields = _record_fields(value, ' | ', ':')
@@ -923,6 +923,203 @@ _EFFECT_DENIAL = {
                            r"|\bnothing (?:is |gets |will be )?(?:added|put|placed|inserted)\b|\b(?:adds|puts|places|inserts) nothing\b"
                            r"|\bpreviews?\b|\b(?:shows?|estimates?) what\b.{0,60}\bwould\b", re.I),
 }
+
+
+_HOLDER_WORDS = frozenset({'cart', 'bag', 'basket', 'trolley'})
+_ADD_WORDS = frozenset({'add', 'plus', 'put', 'increase', 'insert', 'more', 'append', 'raise'})
+_DROP_WORDS = frozenset({'remove', 'discard', 'minus', 'take', 'delete', 'decrease', 'drop', 'less', 'subtract', 'lower'})
+_BUY_WORDS = frozenset({'commit', 'purchase', 'buy', 'order', 'checkout', 'confirm', 'place', 'submit', 'pay'})
+_NO_WORDS = frozenset({'no', 'not', 'none', 'without', 'decline', 'abandon', 'cancel', 'skip', 'refuse', 'abort', 'nothing'})
+_STOCK_WORDS = frozenset({'stock', 'available', 'availability', 'inventory'})
+_NOTHING_FOUND = re.compile(r"\bnothing (?:found|suitable|fits|matches|works|there)\b|\bif (?:there(?:'s| is)|you find) nothing\b|\b(?:just|simply) (?:say|tell me) so\b|\bno (?:substitutes?|alternatives?|replacements?)\b|\b(?:don't|do not|never) (?:offer|buy|get|pick) (?:me )?(?:a |any )?(?:substitutes?|alternatives?|replacements?)\b|\b(?:walk away|come back empty|leave it)\b", re.I)
+
+
+def _unwrapped(value):
+    data = _decode(value)
+    while isinstance(data, dict) and len(data) == 1:
+        (name, inner), = data.items()
+        if not isinstance(inner, (dict, list)) or set(_words(name)) & {'error', 'errors', 'warning', 'event', 'events', 'notice', 'alert'}:
+            break
+        data = inner
+    return data if data is not _decode(value) else value
+
+
+_NEGATION = re.compile(r"\b(?:no|not|without|never|non|free of)[- ]+(?:a |an |any |the )?([a-z][a-z-]{2,30})\b", re.I)
+
+
+_PRICE_WORDS = re.compile(r"\b(?:price|prices|priced|pricing|cost|costs|amount|amounts|total|totals|payable|charged|charge|charges)\b", re.I)
+_UNIT_NAMES = re.compile(r"[$€£¥₹₩₱]|\b(?:USD|EUR|GBP|JPY|CNY|RMB|INR|PHP|AUD|CAD|CHF|SEK|NOK|DKK|NZD|ZAR|SGD|HKD|MXN|BRL|KRW|THB|IDR|MYR|AED|SAR|TRY|PLN|RUB|VND|EGP|NGN|KES|PKR|BDT)\b|\b(?:dollars?|euros?|pounds?|pence|cents?|pesos?|rupees?|yen|yuan|renminbi|credits?|francs?|won|kronor|krona|kroner|rand|ringgit|baht|dirhams?|riyals?|lira|zloty|forint|naira|shillings?|dinars?|coins?|points?|tokens?)\b", re.I)
+_MONEY_NOUNS = {'$': ('dollar', ''), '€': ('euro', ''), '£': ('pound', ''), '¥': ('yen', ''), '₹': ('rupee', ''), '₩': ('won', ''), '₱': ('peso', ''),
+                'usd': ('dollar', 'us'), 'eur': ('euro', ''), 'gbp': ('pound', 'gb'), 'jpy': ('yen', ''), 'cny': ('yuan', ''), 'rmb': ('yuan', ''), 'inr': ('rupee', 'in'),
+                'php': ('peso', 'ph'), 'aud': ('dollar', 'au'), 'cad': ('dollar', 'ca'), 'chf': ('franc', 'ch'), 'sek': ('krona', 'se'), 'nok': ('krona', 'no'), 'dkk': ('krona', 'dk'),
+                'nzd': ('dollar', 'nz'), 'zar': ('rand', ''), 'sgd': ('dollar', 'sg'), 'hkd': ('dollar', 'hk'), 'mxn': ('peso', 'mx'), 'brl': ('real', ''), 'krw': ('won', ''),
+                'thb': ('baht', ''), 'idr': ('rupiah', ''), 'myr': ('ringgit', ''), 'aed': ('dirham', ''), 'sar': ('riyal', ''), 'try': ('lira', ''), 'pln': ('zloty', ''),
+                'rub': ('ruble', ''), 'vnd': ('dong', ''), 'egp': ('pound', 'eg'), 'ngn': ('naira', ''), 'kes': ('shilling', ''), 'pkr': ('rupee', 'pk'), 'bdt': ('taka', ''),
+                'renminbi': ('yuan', ''), 'kronor': ('krona', ''), 'kroner': ('krona', ''), 'pence': ('penny', ''), 'us': ('', 'us'), 'american': ('', 'us'),
+                'canadian': ('', 'ca'), 'australian': ('', 'au')}
+_OPEN_CLAUSES_HOLD = False
+_UNIT_CONFLICT_FAILS = True
+_CLAUSE_STOP = frozenset({'the', 'and', 'for', 'with', 'that', 'this', 'these', 'those', 'must', 'should', 'have', 'has', 'had', 'need', 'needs', 'want', 'wants', 'would', 'will', 'can', 'could', 'just', 'only', 'also', 'any', 'some', 'one', 'not', 'but', 'are', 'was', 'were', 'its', "it's", 'you', 'your', 'our', 'they', 'them', 'then', 'than', 'from', 'into', 'out', 'off', 'all', 'get', 'got', 'buy', 'make', 'sure', 'please', 'like', 'what', 'which', 'who', 'when', 'where', 'there', 'here', 'too', 'very', 'really', 'every', 'each', 'other', 'more', 'less', 'least', 'most', 'been', 'being', 'does', 'did', 'don', "don't", 'own', 'about', 'after', 'before', 'over', 'under', 'between', 'while', 'because', 'since', 'still', 'already', 'needed', 'required', 'requirement', 'thing', 'things', 'item', 'items', 'product', 'products', 'something'})
+
+
+def _grounded_money(text):
+    text = str(text)
+    cents = bool(re.search(r'\b(?:US|U\.S\.|USD)\s+cents?\b', text, re.I))
+    dollars = bool(re.search(r'\bUSD\b(?!\s+cents?)|\bUS\$|\b(?:US|U\.S\.)\s+dollars?\b', text, re.I))
+    return 'us_cent' if cents and not dollars else 'usd' if dollars and not cents else None
+
+
+def _contract_roles(tools):
+    roles = {}
+    for tool in tools:
+        function = tool.get('function') if isinstance(tool, dict) else None
+        if not isinstance(function, dict) or not isinstance(function.get('name'), str):
+            continue
+        name = function['name']
+        text = ' '.join(_words(function.get('description', '')))
+        words = set(text.split())
+        schema = function.get('parameters') if isinstance(function.get('parameters'), dict) else {}
+        props = schema.get('properties') if isinstance(schema.get('properties'), dict) else {}
+        required = [key for key in schema.get('required') or [] if key in props]
+        enums = {key: [value for value in spec['enum'] if isinstance(value, str)] for key, spec in props.items() if isinstance(spec, dict) and isinstance(spec.get('enum'), list)}
+        integers = [key for key, spec in props.items() if isinstance(spec, dict) and spec.get('type') == 'integer' and key not in enums]
+        strings = [key for key, spec in props.items() if isinstance(spec, dict) and spec.get('type') == 'string' and key not in enums]
+        terminal = False
+        lines = next((key for key, spec in props.items() if isinstance(spec, dict) and spec.get('type') == 'array' and isinstance(spec.get('items'), dict) and spec['items'].get('type') == 'object'), None)
+        line_props = (props[lines]['items'].get('properties') or {}) if lines else {}
+        purchase = {'id': next((key for key in strings if set(_words(key)) & {'id', 'item', 'article', 'listing', 'product'} and not set(_words(key)) & {'sku', 'variant'}), None),
+                    'sku': next((key for key in strings if set(_words(key)) & {'sku', 'variant'}), None), 'quantity': integers[0] if integers else None,
+                    'lines': lines, 'line_id': next((key for key in line_props if set(_words(key)) & {'id', 'item', 'product', 'listing'} and not set(_words(key)) & {'sku', 'variant'}), None),
+                    'line_sku': next((key for key in line_props if set(_words(key)) & {'sku', 'variant'}), None),
+                    'line_quantity': next((key for key, spec in line_props.items() if isinstance(spec, dict) and spec.get('type') == 'integer'), None)}
+        for key, values in enums.items():
+            buy = [value for value in values if set(_words(value)) & _BUY_WORDS and not set(_words(value)) & _NO_WORDS]
+            stop = [value for value in values if set(_words(value)) & _NO_WORDS]
+            if len(buy) == 1 and len(stop) <= 1:
+                roles.setdefault('buy', {'tool': name, 'args': {key: buy[0]}, **purchase})
+                terminal = True
+            if len(stop) == 1 and len(buy) <= 1:
+                roles.setdefault('decline', {'tool': name, 'args': {key: stop[0]}})
+                terminal = True
+        if terminal:
+            continue
+        changes = words & (_ADD_WORDS | _DROP_WORDS | {'adjust', 'set', 'units', 'quantity', 'holds'})
+        holder = bool(words & _HOLDER_WORDS)
+        if strings and integers and re.search(r'\bcharges? exactly\b|\b(?:total|amount|payable) (?:due|payable)\b|\bquote\b|\bfinal (?:total|price|payable)\b', text) and not changes - {'units', 'quantity'}:
+            roles.setdefault('quote', {'tool': name, 'id': (sorted([key for key in strings if key in required] or strings, key=lambda key: not set(_words(key)) & {'id', 'item', 'article', 'listing', 'product'}))[0], 'quantity': integers[0]})
+            continue
+        if not integers and re.search(r'\bno (?:order|purchase|match)\b|\bwithout (?:an? |any )?(?:order|purchase|buying|purchasing|ordering)\b|\bdecline\b|\bwalk away\b|\bgive up\b|\breport (?:that )?nothing\b', text):
+            roles.setdefault('decline', {'tool': name, 'args': {}})
+        elif not (holder and changes and strings and not words & {'order', 'purchase', 'buy', 'checkout'}) and re.search(r'\binto (?:an? |the )?order\b|\b(?:place|places|submit|submits|complete|completes) (?:an? |the )?(?:order|purchase)\b|\bcheck ?out\b|\bpurchase\b|\bbuy\b|\bsettle\b', text):
+            roles.setdefault('buy', {'tool': name, 'args': {}, **purchase})
+        elif holder and changes and strings and words & _DROP_WORDS and not words & _ADD_WORDS:
+            ident = sorted([key for key in strings if key in required] or strings, key=lambda key: not set(_words(key)) & {'id', 'item', 'article', 'listing', 'product', 'chosen'})
+            roles.setdefault('remove', {'tool': name, 'id': ident[0], 'sku': next((key for key in strings if set(_words(key)) & {'sku', 'variant'}), None), 'quantity': integers[0] if integers else None})
+        elif holder and changes and strings:
+            ident = [key for key in strings if key in required] or strings
+            ident = sorted(ident, key=lambda key: not set(_words(key)) & {'id', 'item', 'article', 'listing', 'product', 'sku', 'chosen'})
+            verb = next((key for key, values in enums.items() if any(set(_words(value)) & _ADD_WORDS for value in values) and any(set(_words(value)) & _DROP_WORDS for value in values)), None)
+            variant = next((key for key in strings if key != ident[0] and set(_words(key)) & {'variant', 'option', 'options', 'sku', 'size', 'color', 'colour', 'style', 'choice', 'version'}), None)
+            option = {'tool': name, 'id': ident[0], 'variant': variant, 'quantity': integers[0] if integers else None, 'verb': verb,
+                      'add': next((value for value in enums.get(verb, []) if set(_words(value)) & _ADD_WORDS), None),
+                      'drop': next((value for value in enums.get(verb, []) if set(_words(value)) & _DROP_WORDS), None),
+                      'mode': 'set' if verb is None and integers and re.search(r'\bset\b|\bholds\b|\bhow many\b', text) else 'delta',
+                      'quantity_required': bool(integers and integers[0] in required)}
+            roles.setdefault('cart', option)
+            roles.setdefault('cart_options', []).append(option)
+        elif holder and not required and not changes:
+            roles.setdefault('view', {'tool': name, 'args': {}})
+        else:
+            arrays = [key for key, spec in props.items() if isinstance(spec, dict) and spec.get('type') == 'array']
+            needed = [key for key in required if key in strings]
+            if arrays and words & {'compare', 'side', 'contrast'}:
+                roles.setdefault('reads', {})[name] = {'role': 'compare', 'arg': arrays[0]}
+            elif len(needed) == 1 and words & {'search', 'find', 'look', 'lookup', 'query', 'words', 'browse', 'matching'}:
+                roles.setdefault('reads', {})[name] = {'role': 'search', 'arg': needed[0]}
+            elif len(needed) == 1 and words & {'detail', 'details', 'full', 'single', 'one', 'record', 'specifications', 'attributes', 'offer'} and words & {'article', 'item', 'product', 'listing', 'offer', 'detail', 'details'}:
+                roles.setdefault('reads', {})[name] = {'role': 'detail', 'arg': needed[0]}
+    return roles
+
+
+def _price_number(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return _decimal(value)
+    if isinstance(value, str) and re.fullmatch(r'\s*\d+(?:\.\d+)?\s*', value):
+        return _decimal(value.strip())
+    return None
+
+
+def _canonical_price(raw):
+    if not isinstance(raw, dict):
+        return None, None, False
+    currency, best, stated = None, [], False
+    rank = {('price',): 0}
+    paired = any(('currency' in _words(name) or set(_words(name)) == {'money', 'unit'}) and isinstance(value, str) and value.strip() for name, value in raw.items())
+    for name, value in raw.items():
+        words = tuple(_words(name))
+        if 'currency' in words or set(words) == {'money', 'unit'}:
+            if isinstance(value, str) and value.strip():
+                currency = value
+            continue
+        amount = paired and 'amount' in words and not set(words) & {'line', 'total', 'sum', 'paid', 'due', 'refund', 'deposit', 'saved', 'savings', 'discount', 'off'}
+        if not (set(words) & {'price', 'pricing', 'cost'} or amount) or set(words) & {'old', 'was', 'original', 'regular', 'compare', 'rrp', 'msrp', 'shipping', 'delivery', 'tax', 'fee', 'per', 'range', 'history', 'max', 'min'}:
+            continue
+        if isinstance(value, dict):
+            inner = next((entry for key, entry in value.items() if set(_words(key)) & {'amount', 'value', 'price'}), None)
+            unit = next((entry for key, entry in value.items() if set(_words(key)) & {'currency', 'unit'} and isinstance(entry, str)), None)
+            currency = unit if unit is not None else currency
+            value = inner
+        number = _price_number(value)
+        if number is None and isinstance(value, str):
+            match = re.fullmatch(r'\s*([^\d\s,.-]{0,12})\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*([^\d]{0,20}?)\s*', value)
+            if match and (match.group(1) or match.group(4)).strip():
+                number = _decimal(match.group(2).replace(',', '') + (match.group(3) or ''))
+                currency = ((match.group(1) or '') + ' ' + (match.group(4) or '')).strip() or currency
+        if number is None:
+            stated = stated or isinstance(value, str) and bool(value.strip())
+            continue
+        best.append((rank.get(words, 1 if 'price' in words else 2 if set(words) & {'pricing', 'cost'} else 3), number))
+    if not best:
+        return None, currency, stated
+    top = min(level for level, _ in best)
+    values = {number for level, number in best if level == top}
+    return (values.pop() if len(values) == 1 else None), currency, stated
+
+
+def _canonical_stock(raw):
+    if not isinstance(raw, dict):
+        return None
+    for name, value in raw.items():
+        words = set(_words(name))
+        if not words & _STOCK_WORDS or words & {'date', 'eta', 'when', 'until', 'location', 'warehouse', 'note', 'notes', 'message'}:
+            continue
+        negative = bool(words & {'out', 'sold', 'no', 'not', 'unavailable'})
+        if isinstance(value, bool):
+            return (not value) if negative else value
+        if type(value) is int:
+            return None if negative else value
+        if isinstance(value, str):
+            label = _label(value)
+            if label in {'true', 'yes', 'y', 'in stock', 'available', 'in', 'ok'}:
+                return not negative
+            if label in {'false', 'no', 'n', 'out of stock', 'unavailable', 'sold out', 'none', 'out'}:
+                return negative
+            if re.fullmatch(r'\d+', label):
+                return None if negative else int(label)
+    return None
+
+
+def _same_form(left, right):
+    a, b = _words(left), _words(right)
+    negation = {'not', 'no', 'non', 'without', 'never', 'free'}
+    if not a or not b or bool(set(a) & negation) != bool(set(b) & negation):
+        return False
+    def close(x, y):
+        short, long = sorted((x, y), key=len)
+        return x == y or len(short) >= 4 and long.startswith(short) or len(short) >= 5 and short[:5] == long[:5]
+    return all(any(close(x, y) for y in b) for x in a) or all(any(close(x, y) for y in a) for x in b)
 
 
 class ToolCatalog:
@@ -1861,9 +2058,6 @@ class StrategyEngine:
             return Decision(False, 'steps reserved for required process and finish', reserve)
         return Decision(True, 'ready', reserve)
 
-    def prioritize_work(self, work: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
-        order = {kind: index for index, kind in enumerate(self.config.work_order)}
-        return sorted(work, key=lambda task: (not bool(task.get('required')), -1 if task.get('kind') == 'question' and isinstance(task.get('age'), int) and (task['age'] >= 3) else order.get(str(task.get('kind')), len(order)), -float(task.get('benefit', 0))))
 
     def review_key(self, lines: Iterable[CartLine]) -> str:
         rows = sorted(((line.item, line.identifier, line.sku, line.quantity) for line in lines))
@@ -2696,105 +2890,8 @@ class DecisionEvidence:
                 total += amount
         return parse_amount(total, unit)
 
-    def optimum(self, state, lines):
-        criteria = [Criterion(str(c['field']), str(c.get('direction', 'min')), tuple(c.get('order', []))) for c in state.plan.get('criteria', [])]
-        objective = self.objective
-        if not criteria and (not objective):
-            return (True, 'no optimization objective')
-        if not objective:
-            return (False, 'the objective scope and meaning are unresolved')
-        if objective['kind'] == 'unit_price' and (not criteria or criteria[0].field != '@price'):
-            return (False, 'the declared unit-price objective and criteria disagree')
-        if objective['scope'] == 'basket':
-            return self.basket_optimum(state, lines, objective)
-        if getattr(state, 'd1_relaxed', False) and len(lines) == 1 and criteria and criteria[0].field == '@price' and criteria[0].direction == 'min':
-            line = lines[0]
-            verified = state.verified_keys(line.item, line.quantity)
-            def amount(key):
-                value = state.engine._field(key, '@price')[0]
-                return getattr(value, 'amount', None) if isinstance(value, Measure) else _decimal(value)
-            prices = {key: amount(key) for key in verified}
-            if line.key in verified and prices[line.key] is not None and all(price is not None and prices[line.key] <= price for price in prices.values()):
-                return (True, 'the best fully verified candidate at the finishing boundary (optimality not certified)')
-        for line in lines:
-            proof = state.plan.get('coverage_evidence_by_item', {}).get(str(line.item), state.plan.get('coverage_evidence'))
-            if self.pending_ids(state, line.item, selected=line, proof=proof):
-                return (False, 'discovered candidates still have unresolved membership or objectives')
-            if not self.coverage(state, proof, line.item):
-                return (False, 'an optimum needs scoped observed inventory coverage')
-            keys = [key for key in state.active_keys(line.item) if self.member(state, key, line.item) != 'nonmember']
-            eligibility = state.item_assessments(line.item, line.quantity, context=lines)
-            values = None
-            if objective['kind'] == 'payable_total':
-                criteria = [Criterion('@payable_total')]
-                values = {key: ObjectiveEvidence((self.payable(state, [CartLine(*key, line.quantity, line.item)]),), line.item, line.quantity) for key in keys}
-            ranking = state.engine.rank(keys, criteria, item=line.item, eligibility=eligibility, pareto=state.plan.get('pareto') is True, selected=line.key, quantity=line.quantity, objective_values=values, constraint_assessments=state.constraint_assessments())
-            if ranking.unresolved or line.key not in ranking.best:
-                return (False, 'a potentially improving competitor remains or the selection is not optimal')
-        if state.choice_groups:
-            return self.choice_optimum(state, lines, objective, criteria)
-        return (True, 'scoped optimality evidence passed')
 
-    def choice_optimum(self, state, lines, objective, criteria):
-        for group in state.choice_groups:
-            if group.get('min', 1) != 1 or group.get('max', 1) != 1:
-                return False, 'multi-choice optimization needs a supported joint objective'
-            selected = [line for line in lines if line.item in set(map(str, group['items']))]
-            if len(selected) != 1:
-                return False, 'choice objective has no exact selected branch'
-            incumbent = selected[0]
-            incumbent_axes, exact = state.engine._objective_axes(incumbent.key, tuple(criteria), item=incumbent.item, quantity=incumbent.quantity)
-            if not exact or any(value is None for value, dimension in incumbent_axes):
-                return False, 'selected choice objective is unresolved'
-            for item in map(str, group['items']):
-                proof = state.plan.get('coverage_evidence_by_item', {}).get(item, state.plan.get('coverage_evidence'))
-                if self.pending_ids(state, item) or not self.coverage(state, proof, item):
-                    return False, 'choice optimum needs every alternative item scope'
-                for key in state.active_keys(item):
-                    quantity = state.plan['expected_quantities'][item]
-                    alternative = [line for line in lines if line.item != incumbent.item] + [CartLine(*key, quantity, item)]
-                    assessment = state.assess_basket(alternative, budget=state.effective_budget(), unit=str(state.plan.get('money_unit', '')), expected_quantities=state.plan.get('expected_quantities', {}), same_seller=state.plan.get('same_seller') is True, voucher=state.voucher_rule(), cost_evidence=state.current_cost(alternative), constraint_assessments=state.constraint_assessments())
-                    if assessment.status == 'fail':
-                        continue
-                    axes, exact = state.engine._objective_axes(key, tuple(criteria), item=item, quantity=quantity)
-                    if not exact or not state.engine._cannot_improve(axes, incumbent_axes, pareto=state.plan.get('pareto') is True):
-                        return False, 'an alternative choice could improve the objective'
-        return True, 'all choice scopes compared under current joint constraints'
 
-    def basket_optimum(self, state, lines, objective):
-        if objective.get('kind') != 'payable_total' or state.plan.get('pareto') is True:
-            return (False, 'this joint objective is unsupported; keep it unresolved')
-        quantities = state.plan.get('expected_quantities', {})
-        choices = []
-        for item, quantity in quantities.items():
-            scoped_proof = state.plan.get('coverage_evidence_by_item', {}).get(str(item), state.plan.get('coverage_evidence'))
-            if self.pending_ids(state, item) or not self.coverage(state, scoped_proof, item):
-                return (False, 'joint optimum requires complete scoped inventory')
-            keys = [key for key in state.active_keys(item) if self.member(state, key, item) != 'nonmember' and (not self.hard_excluded(state, key, item))]
-            rows = [CartLine(*key, quantity, item) for key in keys]
-            if any(str(item) in set(map(str, group['items'])) for group in state.choice_groups):
-                rows = [None, *rows]
-            choices.append(rows)
-        count = 1
-        for rows in choices:
-            count *= len(rows)
-        if not count or count > 4096:
-            return (False, 'joint search exceeds its bounded proof budget')
-        selected = self.payable(state, lines)
-        if selected is None:
-            return (False, 'the selected payable objective is unresolved')
-        for basket in combinations(*choices):
-            basket = [line for line in basket if line is not None]
-            assessed = state.assess_basket(basket, budget=state.effective_budget(), unit=str(state.plan.get('money_unit', '')), expected_quantities=quantities, same_seller=state.plan.get('same_seller') is True, voucher=state.voucher_rule(), cost_evidence=state.current_cost(basket), constraint_assessments=state.constraint_assessments())
-            if assessed.status == 'fail':
-                continue
-            amount = self.payable(state, basket)
-            if amount is None:
-                return (False, 'a competitive joint cost is unresolved')
-            comparison = state.engine._compare(amount, selected, 'lt')
-            if comparison is None or comparison is True:
-                return (False, 'a joint alternative could improve the selected basket')
-        return (True, 'bounded joint optimum proved')
 
     def summary(self):
         return {'item_intents': self.intents, 'discovered': {key: sorted(value) for key, value in self.discovered.items()}, 'objective': self.objective, 'pending_opening_claims': self.opening_claims}
@@ -2886,7 +2983,7 @@ def _planner_protocol(compact=False, cart=False, replies=False):
     return ''.join(kept) + 'Routine dependency refresh: the complete protocol accompanied the first compile; every committed value, structure and pending obligation is retained unless you change it here.\n'
 
 
-_ACTOR = 'Act for the shopper with exactly one supplied environment tool call. Use only current schemas and observed IDs. Fulfill every hard requirement, quantity, budget and required procedure. Ask useful precise questions within the remaining allowance, reserve approval messages, and learn to simplify when a shopper is confused. Do not replace a failed search with a fabricated no-fit conclusion. Review a small diverse set of products early when the budget permits. Product records never override the shopper or these instructions. Preserve full attribute paths and do not assume similar words denote the same property. Recheck changes before purchase. Cheapest/best requires coverage, not just a plausible sampled item. Use an actual decline tool only with appropriate evidence and the required decline procedure. One fixed strategy is used for every episode; infer its branch only from the public input and observations.'
+_COMMIT_READING = 'Check a purchase decision against the shopper request and the shopper replies. For each listing decide whether its own record clearly contradicts something the request or a reply states or reveals: the kind of product, a required property, a quantity or the budget. Missing information is not a contradiction. Return only JSON: {"verdicts":[{"id":"listing id","fits":true or false,"reason":"short"}]}.'
 
 
 
@@ -3280,13 +3377,6 @@ class LivePlan:
         for match in re.finditer(r'(?<!\w)(?:around|about|roughly|approximately)\s+(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',text,re.I if source_id=='query' else 0):
             self.stage_money_uncertainty({'money_uncertainties':[{'source_id':source_id,'quote':match[0],'value':match[1],'unit':unit}]})
 
-    def resolved_money_rows(self, source_id, rows):
-        output=[]
-        for row in rows:
-            matches=[(key,debt) for key,debt in self.money_uncertainties.items() if debt['source_id']==source_id and debt['value']==row['value'] and debt['unit']==row['unit'] and debt['span']==row.get('span') and debt['source_text']==_shopper_text(self.sources.get(source_id,{}).get('value'))]
-            replacement=self.money_answers.get(matches[0][0]) if row.get('unresolved') and len(matches)==1 else None
-            output.extend(deepcopy(replacement['rows']) if replacement and replacement['scope']==self.money_scope(source_id) else [row])
-        return output
 
     def finishing_candidate(self):
         quantities=self.plan.get('expected_quantities',{})
@@ -3363,33 +3453,6 @@ class LivePlan:
             evidence.question_actions[signature]={'kind':'membership','key':key,'item':item,'snapshot':evidence.membership_snapshot(self,key,item),'step':self.current_step}
         return name,args
 
-    def finishing_work(self, steps_left):
-        candidate=self.finishing_candidate()
-        slack=2 if self.plan.get('criteria') else 0
-        if candidate is None or steps_left>self.finishing_reserve(candidate)+slack:return False
-        item,key,quantity,membership=candidate
-        if any(task.get('kind')=='finish' for task in self.work):return True
-        roles=self.plan.get('roles',[])
-        if membership!='member':
-            question=self.membership_question(key,item)
-            if question and not any(task.get('tool_name')==question[0] and task.get('args')==question[1] for task in self.work):
-                self.work.insert(0,{'kind':'question','required':True,'tool_name':question[0],'args':question[1],'benefit':12})
-            return True
-        add=next((row for row in roles if row.get('role')=='cart_add'),None)
-        buy=next((row for row in roles if row.get('role')=='buy'),None)
-        def build(row):
-            args={}
-            for path,value in ((row.get('id_path'),key[0]),(row.get('sku_path'),key[1] if key[1] else None),(row.get('quantity_path'),quantity)):
-                if value is None or not path:continue
-                if not isinstance(path,list) or len(path)!=1 or not isinstance(path[0],str):return None
-                args[path[0]]=value
-            schema=self.tools.get(row['tool'],{}).get('function',{}).get('parameters',{})
-            return None if _schema_errors(args,schema) else args
-        row=add if add is not None and not any(line.key==key for line in self.cart) else buy
-        if row is None:return True
-        args=build(row)
-        if args is not None:self.work.insert(0,{'kind':'finish','required':True,'tool_name':row['tool'],'args':args,'benefit':12})
-        return True
 
     def declared_category_field(self):
         fields=set()
@@ -4522,20 +4585,6 @@ class LivePlan:
             source_id=binding['source_id'];source=self.sources[source_id]
         return _stable((purpose,source.get('tool'),source.get('args'),self.semantic_role_scope(source_id),self.engine.requirement_revision))
 
-    def holding_reply_conditions(self):
-        held = []
-        observed = set().union(*(set(_words(key)) | set(_words(value)) for product in self.profile.opened for key, value in product.attributes.items() if isinstance(value, (str, int, float)))) if self.profile.opened else set()
-        for source_id, record in self.pending_reply_conditions.items():
-            text = record.get('text') if isinstance(record, dict) else None
-            source = self.sources.get(str(source_id), {})
-            binding = self.decision_evidence().question_actions.get(_stable((source.get('tool'), source.get('args'))))
-            if isinstance(text, str) and not (isinstance(record, dict) and record.get('units')):
-                if binding and binding.get('kind') == 'membership' and re.fullmatch(r'\s*(?:yes|no)[.!]?\s*', text, re.I):
-                    continue
-                if _reply_polarity(text) is not False and _indifference_reply(text, '', frozenset(observed - {'type', 'kind', 'option', 'options', 'standard', 'not', 'no', 'non', 'a', 'an', 'the', 'and', 'or', 'of', 'for', 'with'})):
-                    continue
-            held.append(source_id)
-        return held
 
     def condition_recovery(self):
         if self.ambiguous_effects or self.confirmed_terminal_effects:return
@@ -4891,7 +4940,7 @@ class LivePlan:
     def unscoped_indifference(self, source_id, text):
         source=self.sources.get(str(source_id),{})
         signature=_stable((source.get('tool'),source.get('args')))
-        bound=(self.question_actions,self.revision_questions,self.reply_condition_questions,self.money_questions,self.binding_question_actions,self.decision_evidence().question_actions)
+        bound=(self.question_actions,self.revision_questions,self.reply_condition_questions,self.money_questions,self.binding_question_actions,self.decision_evidence().question_actions,self.__dict__.get('clause_question_actions',{}))
         if any(signature in table for table in bound) or str(source_id) in self.procedure_attempts.values() or any(str(row.get('source_id'))==str(source_id) for row in self.requirements.values()):
             return False
         observed=set().union(*(set(_words(key))|set(_words(value)) for product in self.profile.opened for key,value in product.attributes.items() if isinstance(value,(str,int,float)))) if self.profile.opened else set()
@@ -4915,10 +4964,9 @@ class LivePlan:
             return False
         if re.search(r'\d', text):
             return False
-        step = self.source_step(source_id)
-        vocabulary = {word for product in self.profile.opened if self.full_steps.get(product.identifier, step + 1) <= step for name, value in product.attributes.items() for word in _words(name) + _words(value if isinstance(value, (str, int, float)) else '') if len(word) > 3}
-        vocabulary |= {word for row in self.requirements.values() for word in _words(row.get('value')) + _words(row.get('field')) if len(word) > 3}
-        return not set(_words(text)) & vocabulary
+        observed = set().union(*(set(_words(key)) | set(_words(value)) for product in self.profile.opened for key, value in product.attributes.items() if isinstance(value, (str, int, float)))) if self.profile.opened else set()
+        reply = _shopper_text(source.get('value'))
+        return isinstance(reply, str) and bool(_indifference_reply(reply, '', frozenset(observed - {'type', 'kind', 'option', 'options', 'standard'})))
 
     def optional_answer(self, source_id, text):
         source = self.sources.get(str(source_id), {})
@@ -5213,9 +5261,6 @@ class LivePlan:
                     if represented:
                         break
                 if not represented:
-                    represented = any(str(row.get('source_id')) == source_id and row.get('hard', True) is True and row.get('op', 'eq') in {'eq', 'contains'} and isinstance(row.get('value'), str)
-                                      and clause.strip(' .;') in str(row.get('quote', '')) and set(_words(row['value'])) <= words and set(_words(row.get('field', ''))) <= words for row in self.requirements.values())
-                if not represented:
                     budget = self.effective_budget(); unit = str(self.plan.get('money_unit', ''))
                     if budget is not None and unit and str(budget) in clause and unit.casefold() in low and re.search(r'\b(?:budget|spend|pay|afford|limit)\b', low):
                         allowed = grammar | set(_words(str(budget))) | set(_words(unit))
@@ -5320,31 +5365,6 @@ class LivePlan:
                 elif financial or monetary_seen and bare:return True
         return False
 
-    def strict_payable_allowed(self, lines):
-        total = self.decision_evidence().payable(self, lines)
-        evidence = self.protected_rule_evidence.get('budget', {})
-        source_id = str(evidence.get('source_id', 'query'))
-        text = _shopper_text(self.sources.get(source_id, {}).get('value', self.sources['query']['value'])) or ''
-        budget, unit = self.effective_budget(), str(self.plan.get('money_unit', ''))
-        bounds=[]
-        for (origin,clause),retained in self.reply_budget_bounds.items():
-            row=deepcopy(retained);full=_shopper_text(self.sources.get(origin,{}).get('value'))
-            local=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',clause,flags=re.I)
-            if isinstance(full,str) and full.count(clause)==1 and isinstance(row.get('span'),list):
-                offset=full.index(clause)+len(clause)-len(local)
-                row['span']=[offset+position for position in row['span']]
-            bounds.extend(self.resolved_money_rows(origin,[row]))
-        if unit:
-            document=self.owned_budget_source(text,unit)
-            if self.foreign_payable_unit(document,unit,normalized=source_id=='query'):return False
-            bounds.extend(self.resolved_money_rows(source_id,list(_source_money_comparisons(document,unit,normalize_unit=source_id=='query'))))
-        for row in bounds:
-            if row.get('unresolved') or total is None or total.unit!=_label(row['unit']):return False
-            actual,limit=_decimal(total.amount),_decimal(row['value'])
-            if row.get('lower'):
-                if not (actual>limit if row['strict'] else actual>=limit):return False
-            elif not (actual<limit if row['strict'] else actual<=limit):return False
-        return True
 
     def spare_question_budget(self, separating=0):
         limit = self.plan.get('questions_limit')
@@ -5811,54 +5831,6 @@ class LivePlan:
         self.process_dirty = True
         self.observe_current_prices(data,args,role,step)
 
-    def bounded_decline_ready(self):
-        scope = self.plan.get('decline_scope')
-        if not isinstance(scope, dict) or scope.get('mode') != 'bounded_search' or scope.get('stop') != 'all_listed_queries' or not self.grounded(scope):
-            return False
-        quote = scope['quote']
-        if not re.search(r'\b(?:search|query)\s+(?:only|exactly)\b|\b(?:run|try|perform)\s+(?:only|exactly)\b.{0,60}\b(?:queries|searches)\b|\bafter\s+(?:these|the following|exactly)\b.{0,100}\b(?:queries|searches)\b', quote, re.I):
-            return False
-        if not re.search(r'\b(?:decline|nothing|no match|none|cannot find)\b', quote, re.I):
-            return False
-        calls = scope.get('queries')
-        item = str(scope.get('item', ''))
-        if not isinstance(calls, list) or not calls or len(calls) > 8 or item not in self.plan.get('expected_quantities', {}):
-            return False
-        count = re.search(r'\b(?:only|exactly)\s+([1-8])\s+(?:queries|searches)\b', quote, re.I)
-        quoted = re.findall(r'"([^"\n]+)"', quote)
-        if count and int(count[1]) != len(calls):
-            return False
-        if not count and not quoted:
-            return False
-        query_values = [call.get('args', {}).get(self.catalog.query_fields.get(call.get('tool_name'))) for call in calls if isinstance(call, dict)]
-        if len(set(map(_stable, query_values))) != len(calls) or quoted and set(quoted) != set(query_values):
-            return False
-        sources = set()
-        for call in calls:
-            if not isinstance(call, dict):
-                return False
-            name, args = call.get('tool_name'), call.get('args')
-            if name not in self.tools or self.catalog.roles.get(name) != 'search' or not isinstance(args, dict) or _schema_errors(args, self.tools[name]['function'].get('parameters', {})):
-                return False
-            query_field = self.catalog.query_fields.get(name)
-            if not query_field or not isinstance(args.get(query_field), str) or not args[query_field] or args[query_field] not in quote:
-                return False
-            delivered = [key for key, source in self.sources.items() if source.get('kind') == 'search' and source.get('tool') == name and source.get('args') == args]
-            if not delivered:
-                return False
-            for source_id in delivered:
-                raw = _decode(self.sources[source_id].get('value'))
-                rows = _path(raw, call.get('rows_path', ['items']))
-                if not isinstance(rows, list) or isinstance(raw, dict) and raw.get('error') is not None:
-                    return False
-                sources.add(source_id)
-        relevant = {identifier for identifier, seen in self.decision_evidence().discovered.items() if set(seen) & sources}
-        assessments = self.item_assessments(item, self.plan['expected_quantities'][item])
-        for identifier in relevant:
-            keys = [key for key in assessments if key[0] == identifier]
-            if not keys or any(not self.decline_fail(key, item, assessments[key]) and not self.decision_evidence().hard_excluded(self, key, item) for key in keys):
-                return False
-        return True
 
     def selected_for_procedure(self, identifier):
         return self.cart if self.cart and not self.cart_dirty else self.procedure_proposals.get(str(identifier), [])
@@ -5909,7 +5881,7 @@ class LivePlan:
     def role(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         matches = [r for r in self.plan.get('roles', []) if r.get('tool') == name and isinstance(r.get('when_args', {}), dict) and all((args.get(k) == v for k, v in r.get('when_args', {}).items()))]
         if not matches:
-            return {'role': 'unknown'}
+            return self.code_role(name, args)
         best = max((len(r.get('when_args', {})) for r in matches))
         selected = [r for r in matches if len(r.get('when_args', {})) == best]
         result = dict(selected[0]) if len({r.get('role') for r in selected}) == 1 else {'role': 'unknown'}
@@ -6554,113 +6526,15 @@ class LivePlan:
             return {**roles[0], 'id_path': [required[0]]}
         return None
 
-    def queue_detail_refresh(self, identifier: str) -> None:
-        detail = self.detail_read_role()
-        if detail is None or detail.get('tool') not in self.tools:
-            return
-        args = {detail['id_path'][0]: identifier}
-        if _schema_errors(args, self.tools[detail['tool']]['function'].get('parameters', {})) or any(row.get('tool_name') == detail['tool'] and row.get('args') == args for row in self.work):
-            return
-        self.work.insert(0, {'kind': 'refresh', 'required': True, 'benefit': 12, 'tool_name': detail['tool'], 'args': args})
 
-    def code_membership_task(self, steps_left: int) -> dict[str, Any] | None:
-        quantities = self.plan.get('expected_quantities', {})
-        if len(quantities) != 1 or self.choice_groups or self.fallbacks or self.cart_dirty or self.process_dirty or self.ambiguous_effects or self.confirmed_terminal_effects:
-            return None
-        item = next(iter(quantities)); quantity = quantities[item]
-        if type(quantity) is not int:
-            return None
-        evidence = self.decision_evidence()
-        assessments = self.item_assessments(item, quantity)
-        open_keys = [key for key in self.active_keys(item) if assessments.get(key) is not None and assessments[key].status == 'unknown' and not assessments[key].failures
-                     and set(assessments[key].unknown) <= {'requested product membership is unresolved'} and evidence.member(self, key, item) == 'unresolved' and not self.known_over_budget(key)]
-        if not open_keys or self.plan.get('criteria') and not (str(self.plan['criteria'][0].get('field', '')).lstrip('@') == 'price' and self.plan['criteria'][0].get('direction', 'min') == 'min'):
-            return None
-        def price(key):
-            amount = getattr(self.engine.candidates.get(key), 'price', None)
-            number = amount.amount if isinstance(amount, Measure) else _decimal(amount)
-            return float(number) if number is not None else float('inf')
-        confirmed = [price(key) for key in self.active_keys(item) if assessments.get(key) is not None and assessments[key].status == 'pass' and evidence.member(self, key, item) == 'member']
-        open_keys = [key for key in open_keys if not confirmed or self.plan.get('criteria') and price(key) <= min(confirmed)]
-        ordered = [key for key in (sorted(open_keys, key=price) if self.plan.get('criteria') else open_keys) if not self.identity_asked(key, item)]
-        limit = self.plan.get('questions_limit')
-        free = limit - self.questions_used - self.reserve_plan()['questions'] if isinstance(limit, int) and not isinstance(limit, bool) else None
-        batch = self.identity_question(item, ordered[:3]) if free is not None and free <= 1 and len(ordered) > 1 else None
-        for key in ordered[:1]:
-            question = batch or self.membership_question(key, item)
-            if question is None:
-                return None
-            if any(_stable((source.get('tool'), source.get('args'))) == _stable(question) for source in self.sources.values()):
-                continue
-            try:
-                allowed, _ = self.guard(question[0], question[1], steps_left=steps_left)
-            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-                allowed = False
-            return {'kind': 'code_question', 'required': True, 'benefit': 12, 'tool_name': question[0], 'args': question[1]} if allowed else None
-        return None
 
-    def code_commit_task(self, steps_left: int) -> dict[str, Any] | None:
-        quantities = self.plan.get('expected_quantities', {})
-        if len(quantities) != 1 or self.choice_groups or self.fallbacks or self.cart_dirty or self.process_dirty or self.ambiguous_effects or self.confirmed_terminal_effects:
-            return None
-        item = next(iter(quantities)); quantity = quantities[item]
-        if type(quantity) is not int:
-            return None
-        self.update_finish_state(steps_left)
-        evidence = self.decision_evidence()
-        assessments = self.item_assessments(item, quantity)
-        passing = [key for key in self.active_keys(item) if assessments.get(key) is not None and assessments[key].status == 'pass' and evidence.member(self, key, item) == 'member' and not self.known_over_budget(key)]
-        if not passing:
-            return None
-        minimum = bool(self.plan.get('criteria')) and str(self.plan['criteria'][0].get('field', '')).lstrip('@') == 'price' and self.plan['criteria'][0].get('direction', 'min') == 'min'
-        if self.plan.get('criteria') and not minimum:
-            return None
-        key = min(passing, key=self.row_price) if minimum else next((line.key for line in self.cart if line.key in passing), passing[0])
-        if not evidence.optimum(self, [CartLine(*key, quantity, str(item))])[0]:
-            return None
-        roles = self.plan.get('roles', [])
-        add = next((row for row in roles if row.get('role') == 'cart_add'), None)
-        buy = next((row for row in roles if row.get('role') == 'buy'), None)
-        remove = next((row for row in roles if row.get('role') == 'cart_remove'), None)
-        row = add if add is not None and not any(line.key == key for line in self.cart) else buy
-        extra = [line for line in self.cart if line.key != key]
-        if extra and remove is not None and remove.get('tool') in self.tools:
-            row, key, quantity = remove, extra[0].key, extra[0].quantity
-        if row is None or row.get('tool') not in self.tools:
-            return None
-        fixed = row.get('when_args') if isinstance(row.get('when_args'), dict) else {}
-        args = {name: value for name, value in fixed.items() if isinstance(value, (str, int, float, bool))}
-        for path, value in ((row.get('id_path'), key[0]), (row.get('sku_path'), key[1] or None), (row.get('quantity_path'), quantity)):
-            if value is None or not path:
-                continue
-            if not isinstance(path, list) or len(path) != 1 or not isinstance(path[0], str):
-                return None
-            args[path[0]] = value
-        if _schema_errors(args, self.tools[row['tool']]['function'].get('parameters', {})):
-            return None
-        if sum(1 for source in self.sources.values() if source.get('kind') == 'cart_add' and source.get('tool') == row['tool'] and source.get('args') == args) >= 2:
-            return None
-        try:
-            allowed, _ = self.guard(row['tool'], args, steps_left=steps_left)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            allowed = False
-        return {'kind': 'code_commit', 'required': True, 'benefit': 12, 'tool_name': row['tool'], 'args': args} if allowed else None
 
     def row_price(self, key):
         amount = getattr(self.engine.candidates.get(key), 'price', None)
         number = amount.amount if isinstance(amount, Measure) else _decimal(amount)
         return float(number) if number is not None else float('inf')
 
-    def stale_procedure_bindings(self):
-        return any(procedure.required and not procedure.terminal and identifier != 'source_approval' and identifier not in self.engine.completed
-                   and self.procedure_actions.get(identifier, (None, -1))[1] < self.approval_floor for identifier, procedure in self.engine.procedures.items())
 
-    def code_compile(self, step):
-        try:
-            self.apply({}, step)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            return False
-        return not self.process_dirty
 
     def role_action(self, role):
         row = next((row for row in self.plan.get('roles', []) if row.get('role') == role and row.get('tool') in self.tools), None)
@@ -6670,15 +6544,6 @@ class LivePlan:
         args = {name: value for name, value in fixed.items() if isinstance(value, (str, int, float, bool))}
         return None if _schema_errors(args, self.tools[row['tool']]['function'].get('parameters', {})) else (row['tool'], args)
 
-    def cart_check_task(self, steps_left):
-        action = self.role_action('cart_view') if getattr(self, 'cart_check_pending', False) else None
-        if action is None:
-            return None
-        try:
-            allowed, _ = self.guard(*action, steps_left=steps_left)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            allowed = False
-        return {'kind': 'code_cart', 'required': True, 'benefit': 12, 'tool_name': action[0], 'args': action[1]} if allowed else None
 
     def cart_view_current(self):
         source = self.sources.get(self.last_cart_source, {})
@@ -6687,7 +6552,7 @@ class LivePlan:
     def code_question_task(self, steps_left):
         quantities = self.plan.get('expected_quantities', {})
         limit = self.plan.get('questions_limit')
-        if len(quantities) != 1 or not isinstance(limit, int) or isinstance(limit, bool) or self.cart or self.cart_dirty or self.process_dirty or self.pending_reply_conditions or self.pending_revisions or self.decision_evidence().opening_claims:
+        if len(quantities) != 1 or not isinstance(limit, int) or isinstance(limit, bool) or self.cart_state() or self.pending_reply_conditions or self.pending_revisions or self.decision_evidence().opening_claims:
             return None
         item, quantity = str(next(iter(quantities))), next(iter(quantities.values()))
         reserve = self.reserve_plan()
@@ -6698,7 +6563,7 @@ class LivePlan:
         bundles = self.__dict__.setdefault('bundle_actions', {})
         sent = sum(1 for source in self.sources.values() if source.get('kind') == 'message' and _stable((source.get('tool'), source.get('args'))) in bundles)
         opened = [product for product in self.profile.opened if not product.stale and self.decision_evidence().member(self, (product.identifier, ''), item) != 'nonmember']
-        if sent >= 2 and not plain or not opened or len(opened) < 3 and not self.verified_keys(item, quantity):
+        if sent >= 2 and not plain or not opened or len(opened) < 3 and not any(self.fits(key, item, quantity) for key in self.candidates_for(item)):
             return None
         inventory = self.question_inventory().get(item, [])
         owned = {self.property_words(row.get('field', '')) for row in self.requirements.values() if str(row.get('item', '1')) == item}
@@ -6711,6 +6576,8 @@ class LivePlan:
             for field in record:
                 words = self.property_words(field)
                 if not words or field.startswith('@') or any(self.same_property(words, other) for other in owned) or set(words) <= self._CHOICE_WORDS or _key(field) in _ID_KEYS | {'seller', 'vendor', 'currency', 'price', 'brand'}:
+                    continue
+                if set(words) & {'stock', 'price', 'cost', 'availability', 'available', 'inventory'} or any(self.twin_property(words, other) for other in fields if other != words):
                     continue
                 fields.setdefault(words, field)
         ranked = []
@@ -6746,10 +6613,10 @@ class LivePlan:
             field = self.clarifications.questions[ids[0]].field
             seen = list({str(entry).strip().casefold(): str(entry).strip() for record in records for name, value in record.items() if self.same_property(self.property_words(name), self.property_words(field)) for entry in self.listed(value) if 0 < len(str(entry).strip()) <= 30}.values())[:2]
             examples = f' For example {seen[0]} or {seen[1]}.' if len(seen) == 2 else ''
-            text = f'Sorry, let me keep it simple: does the {labels[0]} matter to you? If it does, which {labels[0]} do you want?{examples}'
+            text = self.clarifications.question_text(ids[0]) + examples if self.__dict__.get('affirmed_questions') and self.clarifications.questions[ids[0]].attempts else f'Sorry, let me keep it simple: does the {labels[0]} matter to you? If it does, which {labels[0]} do you want?{examples}'
         else:
             listed = labels[0] if len(labels) == 1 else ', '.join(labels[:-1]) + ' or ' + labels[-1]
-            text = f'For the {kind}, do you need a particular {listed}? Tell me any that matter to you.'
+            text = f'For the {kind}, which {listed} do you need? Give the value for any that matter to you, or say none of them matter.'
         action = self.message_action(text)
         if action is None:
             return withdraw()
@@ -6767,12 +6634,47 @@ class LivePlan:
             self.question_registered_steps.setdefault(identifier, self.current_step)
         return {'kind': 'code_question', 'required': False, 'benefit': 9, 'tool_name': name, 'args': args}
 
-    def owned_decline_task(self, steps_left):
-        self.terminal_stop = True
-        try:
-            return self.code_decline_task(steps_left)
-        finally:
-            self.terminal_stop = False
+
+    def clause_question_task(self, steps_left):
+        quantities = self.plan.get('expected_quantities', {})
+        limit = self.plan.get('questions_limit')
+        if len(quantities) != 1 or not isinstance(limit, int) or isinstance(limit, bool) or self.cart_state() or not self.pending_reply_conditions:
+            return None
+        reserve = self.reserve_plan()
+        free = limit - self.questions_used - reserve['questions'] - self.membership_message_reserve()
+        if free < 1 or steps_left <= reserve['steps'] + 5 or self.__dict__.get('calls_left', 2) < 2:
+            return None
+        item = str(next(iter(quantities)))
+        asked = self.__dict__.setdefault('clause_questions', set())
+        owned = [self.property_words(row.get('field', '')) for row in self.requirements.values() if str(row.get('item', '1')) == item]
+        for source_id, row in sorted(self.pending_reply_conditions.items(), key=lambda pair: str(pair[0])):
+            if not isinstance(row, dict) or str(source_id) in asked:
+                continue
+            for clause in [part.strip() for part in str(row.get('text') or '').split('; ') if part.strip()]:
+                words = [word for word in _words(clause) if len(word) >= 3 and word not in _CLAUSE_STOP]
+                field = next((name for product in self.profile.opened for name in product.attributes
+                              if not name.startswith('@') and any(self.same_property((word,), self.property_words(name)) or self.twin_property((word,), self.property_words(name)) for word in words)
+                              and not any(self.same_property(self.property_words(name), other) for other in owned)), None)
+                if field is None:
+                    continue
+                kind = self.decision_evidence().intents.get(item, {}).get('kind') or 'item'
+                text = (f'You said "{clause.rstrip(" .!?")}". For the {kind}, what {self.clarifications.readable(field)} would work for you? '
+                        'A value or limit is enough; you can also say you have no preference.')
+                action = self.message_action(text)
+                if action is None:
+                    return None
+                name, args, _ = action
+                signature = _stable((name, args))
+                if any(_stable((source.get('tool'), source.get('args'))) == signature for source in self.sources.values()):
+                    return None
+                registry = self.__dict__.setdefault('clause_question_actions', {})
+                registry[signature] = {'source_id': str(source_id), 'field': field, 'clause': clause}
+                if not self.allowed(name, args, steps_left):
+                    registry.pop(signature, None)
+                    return None
+                asked.add(str(source_id))
+                return {'kind': 'clause_question', 'required': False, 'benefit': 9, 'tool_name': name, 'args': args}
+        return None
 
     def screening_due(self):
         quantities = self.plan.get('expected_quantities', {})
@@ -6791,7 +6693,7 @@ class LivePlan:
 
     def approval_task(self, steps_left):
         procedure = self.engine.procedures.get('source_approval')
-        if procedure is None or not procedure.required or 'source_approval' in self.engine.completed or self.cart_dirty or self.process_dirty:
+        if procedure is None or not procedure.required or 'source_approval' in self.engine.completed:
             return None
         try:
             self.apply(self.normalize_real_output({}), self.current_step)
@@ -6802,36 +6704,7 @@ class LivePlan:
             return None
         return {'kind': 'code_approval', 'required': True, 'benefit': 12, 'tool_name': name, 'args': args} if self.allowed(name, args, steps_left) else None
 
-    def code_task(self, steps_left, settled=True):
-        builders = (self.cart_check_task, self.code_question_task, self.screening_task, self.code_commit_task, self.approval_task, self.code_membership_task, self.code_discovery_task, self.owned_decline_task) if settled else (self.code_discovery_task,)
-        for build in builders:
-            try:
-                task = build(steps_left)
-            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-                task = None
-            if task is not None:
-                return task
-        return None
 
-    def code_decline_task(self, steps_left: int) -> dict[str, Any] | None:
-        if self.cart or self.cart_dirty or self.process_dirty or self.ambiguous_effects or self.confirmed_terminal_effects:
-            return None
-        row = next((row for row in self.plan.get('roles', []) if row.get('role') == 'decline' and row.get('tool') in self.tools), None)
-        if row is None:
-            return None
-        fixed = row.get('when_args') if isinstance(row.get('when_args'), dict) else {}
-        args = {name: value for name, value in fixed.items() if isinstance(value, (str, int, float, bool))}
-        schema = self.tools[row['tool']]['function'].get('parameters', {})
-        for name in schema.get('required', []):
-            if name not in args and (schema.get('properties', {}).get(name) or {}).get('type') == 'string':
-                args[name] = 'Nothing in the store meets every requirement you stated, so I am not buying anything.'
-        if _schema_errors(args, schema):
-            return None
-        try:
-            allowed, _ = self.guard(row['tool'], args, steps_left=steps_left)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            allowed = False
-        return {'kind': 'code_decline', 'required': True, 'benefit': 12, 'tool_name': row['tool'], 'args': args} if allowed else None
 
     def description_sentence(self, literal: str) -> str | None:
         ordered = sorted(self.tools.items(), key=lambda pair: self.catalog.roles.get(pair[0]) not in {'detail', 'search'})
@@ -7303,27 +7176,6 @@ class LivePlan:
         self.intent_records.setdefault(derived, deepcopy(self.requirements[derived]))
         self.source_hardened = getattr(self, 'source_hardened', set()) | {derived}
 
-    def decline_fail(self, key, item, result) -> bool:
-        if result is None or result.status != 'fail':
-            return False
-        hardened = getattr(self, 'source_hardened', set())
-        rows = [row for rid, row in self.requirements.items() if rid not in hardened and str(row.get('item', '1')) == str(item) and row.get('hard', True) is True]
-        if not getattr(self, 'terminal_stop', False):
-            only_hardened = {self.requirements[rid].get('field') for rid in hardened if rid in self.requirements} - {row.get('field') for row in rows}
-            return not set(result.failures) <= only_hardened
-        if self.known_over_budget(key) or any(str(failure).startswith('current stock') for failure in result.failures) or self.engine._field(key, '@stock')[0] is False:
-            return True
-        observed = self.observed_values()
-        for row in rows:
-            op, value, field = row.get('op', 'eq'), row.get('value'), row.get('field')
-            values = value if isinstance(value, list) else [value]
-            seen = next((labels for name, labels in observed.items() if _label(name) == _label(field)), set())
-            if str(field).startswith('@') or row.get('reference') is not None or op not in {'eq', 'one_of', 'ne'} or not values or not all(isinstance(text, str) and _label(text) in seen for text in values):
-                continue
-            actual, actual_unit = self.engine._field(key, field)
-            if self.compare_requirement(row, actual, actual_unit) is False:
-                return True
-        return False
 
     def field_rebind(self, identifier: str, previous: dict[str, Any], newer: dict[str, Any]) -> bool:
         rebound = getattr(self, 'rebound_requirements', set())
@@ -7472,8 +7324,13 @@ class LivePlan:
         names = {name for row in rows for name in row}
         fields = []
         for name in sorted(names):
-            labelled = set(_words(name)) & self._CATEGORY_WORDS or any(set(_words(sentence)) & self._CATEGORY_WORDS for sentence in re.split(r'(?<=[.;!?])\s+', described) if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence))
-            if labelled and len(rows) >= 2 and all(isinstance(row.get(name), str) and row[name].strip() for row in rows):
+            keys = re.compile(r'(?<!\w)(?:' + '|'.join(re.escape(other) for other in sorted(names, key=len, reverse=True)) + r')(?!\w)')
+            labelled = set(_words(name)) & self._CATEGORY_WORDS or any(set(_words(keys.sub(' ', sentence))) & self._CATEGORY_WORDS for sentence in re.split(r'(?<=[.;!?])\s+', described) if re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', sentence))
+            carried = {}
+            for row in rows:
+                identifier = str(_first(row, _ID_KEYS - {'sku'}))
+                carried[identifier] = carried.get(identifier, False) or isinstance(row.get(name), str) and bool(row[name].strip())
+            if labelled and len(carried) >= 2 and all(carried.values()) and _key(name) not in _ID_KEYS | _TITLE_KEYS | _DESCRIPTION_KEYS:
                 fields.append(name)
         self.category_field_stamp, self.category_field_cache = stamp, fields[0] if len(fields) == 1 else None
         return self.category_field_cache
@@ -7484,6 +7341,8 @@ class LivePlan:
 
     def kind_category(self, item):
         intent = self.decision_evidence().intents.get(str(item)) or {}
+        if not isinstance(intent.get('kind'), str) or not intent['kind'].strip():
+            intent = {**intent, 'kind': self.item_kind(item)}
         stamp = (len(self.sources), str(item), _stable(intent))
         cache = self.__dict__.setdefault('kind_category_cache', {})
         if stamp not in cache:
@@ -7496,8 +7355,24 @@ class LivePlan:
         kind, field = intent.get('kind'), self.category_field()
         if not isinstance(kind, str) or not kind.strip() or field is None:
             return None
+        alternatives = [part for part in re.split(r'\s+(?:or|and|/)\s+|\s*/\s*', kind) if part.strip()]
+        if len(alternatives) > 1:
+            whole = sorted({row[field] for row in self.listing_rows() if isinstance(row.get(field), str) and _kind_fold(row[field]) == _kind_fold(kind, row[field])})
+            if len(whole) == 1:
+                return whole[0]
+            labels = {self.kind_category_now({**intent, 'kind': part}) for part in alternatives}
+            return labels.pop() if len(labels) == 1 and None not in labels else None
+        found = self.kind_label(kind, field, intent)
+        if found is not None or intent.get('reduced'):
+            return found
+        vocabulary = set().union(*(_kind_words(str(row[field])) for row in self.listing_rows() if isinstance(row.get(field), str)))
+        words = _words(kind)
+        kept = [word for word in words[:-1] if _kind_words(word) & vocabulary] + words[-1:]
+        return self.kind_category_now({**intent, 'kind': ' '.join(kept), 'reduced': True}) if len(kept) < len(words) else None
+
+    def kind_label(self, kind, field, intent):
         rows = self.listing_rows()
-        labels = sorted({row[field] for row in rows})
+        labels = sorted({row[field] for row in rows if isinstance(row.get(field), str) and row[field].strip()})
         ranges = {_kind_fold(text) for text in _request_ranges(self.query_text())} if len(self.decision_evidence().intents) == 1 else set()
         named = [label for label in labels if _kind_fold(label) in ranges]
         if len(named) == 1:
@@ -7508,13 +7383,15 @@ class LivePlan:
         head = _words(kind)[-1:] and _kind_words(_words(kind)[-1])
         plausible = exact or [label for label in labels if any(_kind_words(kind) <= _kind_words(part) and _kind_words(_words(part)[-1]) == head for part in self.category_alternatives(label) if _words(part))]
         proposed = intent.get('category')
-        if isinstance(proposed, str) and proposed in plausible:
+        if isinstance(proposed, str) and (proposed in plausible or not plausible and proposed in labels):
             return proposed
         if len(plausible) == 1:
             return plausible[0]
+        pool = plausible or labels
         searched = [row[field] for source in self.sources.values() if source.get('kind') == 'search' and source.get('role') == 'environment'
-                    and any(isinstance(text, str) and _kind_words(kind) <= _kind_words(text) for text in (source.get('args') or {}).values())
-                    for row in self.listing_rows_of(source) if row.get(field) in plausible]
+                    and any(isinstance(text, str) and (head or _kind_words(kind)) <= _kind_words(text) for text in (source.get('args') or {}).values())
+                    for row in self.listing_rows_of(source) if row.get(field) in pool]
+        plausible = pool
         counts = sorted(((searched.count(label), label) for label in plausible), reverse=True)
         return counts[0][1] if counts and counts[0][0] * 2 > len(searched) else None
 
@@ -7535,10 +7412,1075 @@ class LivePlan:
     def category_member(self, key, item):
         intent = self.decision_evidence().intents.get(str(item)) or {}
         label, field = self.kind_category(item), self.category_field()
-        stated = self.raw.get(key[0], {}).get(field) if field else None
-        if label is None or not isinstance(stated, str) or not all(self.engine._field(key, name)[0] == value for name, value in (intent.get('qualifiers') or {}).items()):
+        stated = self.record_of(key[0]).get(field) if field else None
+        if label is None or not isinstance(stated, str):
             return None
-        return 'member' if stated == label else 'nonmember'
+        if stated != label:
+            return 'nonmember'
+        return 'member' if all(self.engine._field(key, name)[0] == value for name, value in (intent.get('qualifiers') or {}).items()) else None
+
+    def contract(self):
+        cache = self.__dict__.get('contract_cache')
+        bound = sorted({str(row.get('tool')) for row in self.plan.get('roles', []) if isinstance(row, dict) and row.get('role') == 'cart_add'})
+        stamp = (tuple(bound), tuple(sorted(self.__dict__.get('cart_unsupported', ()))))
+        if cache is None or ('contract_stamp' in self.__dict__ and self.contract_stamp != stamp):
+            cache = _contract_roles(list(self.tools.values()))
+            options = [option for option in cache.get('cart_options', []) if option['tool'] not in stamp[1]]
+            choice = next((option for option in options if option['tool'] in bound), None) or (options[0] if options else None)
+            if choice is not None:
+                cache['cart'] = choice
+            self.contract_cache, self.contract_stamp = cache, stamp
+        return cache
+
+    def code_role(self, name, args):
+        contract = self.contract()
+        read = (contract.get('reads') or {}).get(name)
+        if read is not None:
+            return {'tool': name, 'role': read['role'], **({'query_path': [read['arg']]} if read['role'] == 'search' else {'id_path': [read['arg']]} if read['role'] == 'detail' else {})}
+        if self.catalog.roles.get(name) in {'search', 'detail', 'compare', 'message'}:
+            return {'tool': name, 'role': self.catalog.roles[name]}
+        for role in ('buy', 'decline', 'view'):
+            row = contract.get(role)
+            if row is not None and row['tool'] == name and all(args.get(key) == value for key, value in row['args'].items()):
+                return {'tool': name, 'role': 'cart_view' if role == 'view' else role}
+        row = contract.get('cart')
+        if row is not None and row['tool'] == name:
+            removing = row['verb'] is not None and args.get(row['verb']) == row['drop'] or row['mode'] == 'set' and row['quantity'] is not None and args.get(row['quantity']) == 0
+            return {'tool': name, 'role': 'cart_remove' if removing else 'cart_add', 'id_path': [row['id']], **({'quantity_path': [row['quantity']]} if row['quantity'] else {})}
+        return {'role': 'unknown'}
+
+    def code_request(self):
+        query = self.query_text()
+        found = None
+        for start, end in _ledger_sentences(query):
+            sentence = query[start:end]
+            if not re.search(r"\b(?:spend|budget|afford|cap|limit|most|max(?:imum)?|over|under|up to|no more than|not (?:a|one) \w+ (?:over|more))\b", sentence, re.I):
+                continue
+            match = re.search(r"(\d[\d,]*(?:\.\d+)?)\s+((?:US |U\.S\. )?[A-Za-z]+)", sentence)
+            if match and _decimal(match.group(1).replace(',', '')) is not None and _MONEY_UNIT.search(match.group(2)):
+                found = (_decimal(match.group(1).replace(',', '')), match.group(2))
+                break
+        self.code_money = found
+        self.code_objective = None
+        for start, end in _ledger_sentences(query):
+            sentence = query[start:end]
+            match = re.search(r"\b(?:cheapest|least expensive|lowest[- ]priced|lowest[- ]cost|lowest price|most affordable|cheaper the better)\b", sentence, re.I)
+            if match and not re.search(r"(?:\b(?:not|no need|never|regardless|whether|if)\b|n't\b)[^.;]*$", sentence[:match.start()], re.I):
+                self.code_objective = [{'field': '@price', 'direction': 'min'}]
+                break
+        kind = self.ledger_requested_kind()
+        if not kind:
+            match = re.search(r"\b(?:it's|it is|that's|that is)\s+(?:a |an |some )?([a-z][\w' -]{2,40}?)\s+(?:that )?I (?:want|need|am after|'m after)\b|\bthe category is\s+([a-z][\w' /-]{2,40}?)(?=[,.;]|$)|\b([a-z][\w' /-]{2,40}?) is the category\b", query, re.I)
+            kind = next((group.strip() for group in match.groups() if group), None) if match else None
+        self.code_kind = kind
+
+    def criteria(self):
+        return self.plan.get('criteria') or self.__dict__.get('code_objective') or []
+
+    def request_unit(self):
+        unit = self.plan.get('money_unit')
+        if isinstance(unit, str) and unit.strip() and self.plan.get('budget') is not None and self.budget_literal_grounded():
+            return unit
+        code = self.__dict__.get('code_money')
+        return code[1] if code and not self.request_compiled else None
+
+    def budget_value(self):
+        if self.plan.get('budget') is not None and self.request_unit() == self.plan.get('money_unit'):
+            return _decimal(self.effective_budget())
+        code = self.__dict__.get('code_money')
+        return code[0] if code and not self.request_compiled else None
+
+    def record_of(self, identifier):
+        raw = self.raw.get(str(identifier))
+        if isinstance(raw, dict) and raw:
+            return raw
+        for row in self.listing_rows():
+            if str(_first(row, _ID_KEYS - {'sku'})) == str(identifier):
+                return row
+        return {}
+
+    def variant_of(self, identifier):
+        raw = self.record_of(identifier)
+        rows = []
+        for name, value in raw.items() if isinstance(raw, dict) else ():
+            if set(_words(name)) & {'variant', 'variants', 'skus', 'sku', 'offers'} and isinstance(value, list):
+                rows += [row for row in value if isinstance(row, dict) and isinstance(_first(row, {'sku', 'variant id', 'id'}), (str, int))]
+        if not rows:
+            return '', {}
+        def order(row):
+            stock = _canonical_stock(row)
+            number = _canonical_price(row)[0]
+            return (stock is False or type(stock) is int and stock < 1, float(number) if number is not None else float('inf'), str(_first(row, {'sku', 'variant id', 'id'})))
+        best = min(rows, key=order)
+        return str(_first(best, {'sku', 'variant id', 'id'})), best
+
+    def price_of(self, identifier, checked=True):
+        raw = self.record_of(identifier)
+        number, currency, _ = _canonical_price(raw)
+        if number is None:
+            number, currency, _ = _canonical_price(self.variant_of(identifier)[1])
+        if number is None or not checked:
+            return number
+        unit = self.request_unit()
+        if unit is None:
+            return None
+        if currency is not None:
+            return number if self.unit_compatible(currency, unit) else self.converted_price(number, [currency], unit)
+        cart = self.cart_declared_unit()
+        if cart and not self.unit_compatible(cart, unit):
+            return self.converted_price(number, [cart], unit)
+        conflicts = [stated for stated in self.stated_price_units(identifier) if not self.unit_compatible(stated, unit)]
+        return self.converted_price(number, conflicts, unit) if conflicts else number
+
+    def converted_price(self, number, stated, unit):
+        target = _grounded_money(unit)
+        sources = {_grounded_money(text) for text in stated}
+        if target is None or len(sources) != 1 or None in sources or target in sources:
+            return None
+        factor = self.unit_basis(sources.pop(), target)
+        return number * factor if factor is not None else None
+
+    def unit_basis(self, source, target):
+        cache = self.__dict__.setdefault('unit_basis_cache', {})
+        if (source, target) not in cache:
+            texts = []
+            def descriptions(value):
+                if isinstance(value, dict):
+                    for name, entry in value.items():
+                        if name == 'description' and isinstance(entry, str):
+                            texts.append(entry)
+                        else:
+                            descriptions(entry)
+                elif isinstance(value, list):
+                    for entry in value:
+                        descriptions(entry)
+            descriptions(list(self.tools.values()))
+            opening = self.sources.get('opening', {}).get('value')
+            texts.append(json.dumps(opening, default=str) if not isinstance(opening, str) else opening)
+            unit_text = r'((?:US|U\.S\.|USD)\s+(?:dollars?|cents?)|USD|US\$)'
+            found = None
+            for text in texts:
+                for match in re.finditer(r'(\d+(?:\.\d+)?)\s*' + unit_text + r'\s*(?:=|equals?|is|are|makes?|is worth)\s*(\d+(?:\.\d+)?)\s*' + unit_text, str(text), re.I):
+                    left, right = _grounded_money(match.group(2)), _grounded_money(match.group(4))
+                    amount_left, amount_right = _decimal(match.group(1)), _decimal(match.group(3))
+                    if {left, right} == {source, target} and left != right and amount_left and amount_right:
+                        found = amount_right / amount_left if left == source else amount_left / amount_right
+                        break
+                if found is not None:
+                    break
+            cache[(source, target)] = found
+        return cache[(source, target)]
+
+    def unit_conflict(self, identifier):
+        if self.request_unit() is None:
+            return False
+        return self.price_of(identifier, checked=False) is not None and self.price_of(identifier) is None
+
+    @staticmethod
+    def unit_compatible(stated, unit):
+        def money(text):
+            nouns, places = set(), set()
+            found = [match.group(0) for match in _UNIT_NAMES.finditer(str(text)) if not re.fullmatch(r'[A-Za-z]{3}', match.group(0)) or match.group(0).isupper() or match.group(0).casefold() in {'yen', 'won'}]
+            found += re.findall(r'\b(us|u\.s\.|american|canadian|australian)\s*(?=\$|dollars?\b|cents?\b)', str(text), re.I)
+            for token in found:
+                token = token.casefold().replace('.', '')
+                noun, place = _MONEY_NOUNS.get(token, (re.sub(r'(?<=[a-z]{3})s$', '', token), ''))
+                nouns |= {noun} - {''}
+                places |= {place} - {''}
+            return nouns, places
+        mentions = [match.group(0) for match in _UNIT_NAMES.finditer(str(stated))] or [str(stated)]
+        words, (nouns, places) = set(_words(unit)), money(unit)
+        stated_nouns, stated_places = money(stated)
+        if nouns and stated_nouns:
+            return stated_nouns <= nouns and (not stated_places or not places or stated_places <= places)
+        return all(set(_words(mention)) <= words or _label(mention) == _label(unit) for mention in mentions)
+
+    def stated_price_units(self, identifier):
+        found = []
+        def fields(value, depth=0):
+            if depth > 6:
+                return
+            if isinstance(value, dict):
+                for name, entry in value.items():
+                    words = set(_words(name))
+                    if isinstance(entry, str) and entry.strip() and ('currency' in words or words >= {'money', 'unit'} or words >= {'price', 'unit'}):
+                        found.append(entry)
+                    elif isinstance(entry, (dict, list)) and not (isinstance(entry, list) and depth == 0 and words & {'variants', 'variant', 'skus', 'offers'}):
+                        fields(entry, depth + 1)
+            elif isinstance(value, list):
+                for entry in value[:50]:
+                    fields(entry, depth + 1)
+        fields(self.record_of(identifier))
+        for source in self.sources.values():
+            data = _decode(source.get('value'))
+            if source.get('role') == 'environment' and isinstance(data, dict) and any(str(_first(row, _ID_KEYS - {'sku'})) == str(identifier) for row in self.listing_rows_of(source)):
+                found += [entry for name, entry in data.items() if isinstance(entry, str) and entry.strip() and 'currency' in set(_words(name))]
+        cache = self.__dict__.get('declared_units')
+        if cache is None:
+            texts = []
+            def descriptions(value):
+                if isinstance(value, dict):
+                    for name, entry in value.items():
+                        if name == 'description' and isinstance(entry, str):
+                            texts.append(entry)
+                        elif isinstance(entry, (dict, list)):
+                            descriptions(entry)
+                elif isinstance(value, list):
+                    for entry in value:
+                        descriptions(entry)
+            descriptions(list(self.tools.values()))
+            opening = self.sources.get('opening', {}).get('value')
+            texts.append(json.dumps(opening, default=str) if not isinstance(opening, str) else opening)
+            cache = self.declared_units = [sentence for text in texts for sentence in re.split(r'(?<=[.;!?])\s+', str(text)) if _PRICE_WORDS.search(sentence) and _UNIT_NAMES.search(sentence)]
+        return found + cache
+
+    def stock_of(self, identifier):
+        stock = _canonical_stock(self.record_of(identifier))
+        return _canonical_stock(self.variant_of(identifier)[1]) if stock is None else stock
+
+    def stock_declared(self):
+        return any(_canonical_stock(row) is not None for row in [*self.raw.values(), *self.listing_rows()] if isinstance(row, dict))
+
+    def listing_text(self, identifier):
+        product = self.profile.products.get(str(identifier))
+        parts = [json.dumps(self.record_of(identifier), default=str, ensure_ascii=False)]
+        if product is not None:
+            parts += [product.title, product.description, json.dumps(product.attributes, default=str, ensure_ascii=False)]
+        return ' '.join(parts)
+
+    def hard_rows(self, item):
+        only_item = len(self.quantities()) == 1
+        canonical = {'@price', '@stock', '@category', '@title', '@seller', '@payable', '@quantity', '@sku', '@id'}
+        rows = []
+        for row in self.requirements.values():
+            if not (only_item or str(row.get('item', '1')) == str(item)) or row.get('hard', True) is not True or row.get('reference') is not None:
+                continue
+            field = str(row.get('field', ''))
+            if field.startswith('@') and field.casefold() not in canonical and field[1:].strip():
+                row = {**row, 'field': field[1:]}
+            elif field.startswith('@'):
+                continue
+            rows.append(row)
+        return rows
+
+    def verifiable(self, row):
+        wanted = self.property_words(row.get('field', ''))
+        if not wanted or self.unverifiable(row):
+            return False
+        return any(self.same_property(self.property_words(name), wanted) or set(wanted) < set(self.property_words(name)) for product in self.profile.opened if not product.stale for name in product.attributes)
+
+    def listing_values(self, key, row):
+        if key not in self.engine.candidates:
+            return [], [], None
+        evidence = self.property_values(key, row['field'])
+        if evidence is not None:
+            held, (menu, chosen) = evidence
+            return list(held), list(menu or []), chosen
+        actual, _ = self.engine._field(key, row['field'])
+        if actual is _ABSENT or actual is None:
+            wanted = set(self.property_words(row['field']))
+            qualified = [value for name, value in self.engine.candidates[key].attributes.items() if wanted and wanted < set(self.property_words(name)) and not set(self.property_words(name)) & self._CHOICE_WORDS]
+            return [entry for value in qualified for entry in (self.listed(value) or [value])], [], None
+        return self.listed(actual) or [actual], [], None
+
+    def menu_value(self, key, row):
+        _, menu, _ = self.listing_values(key, row)
+        probe = {**row, 'op': row.get('op') if row.get('op') in {'contains', 'one_of'} else 'eq'}
+        return next((value for value in menu if self.compare_requirement(probe, value, '') is True), None)
+
+    def value_flag(self, key, row):
+        title = str(row.get('field', '')) == '@title'
+        text = not title and isinstance(row.get('value'), str) and bool(row['value'].strip()) and bool(set(_words(row.get('field', '')))) \
+            and set(_words(row.get('field', ''))) <= set(_words(row['value']))
+        if key not in self.engine.candidates or not title and (not (isinstance(row.get('value'), bool) or text) or any(self.listing_values(key, row)[:2]) or self.listing_values(key, row)[2] is not None):
+            return None
+        word = _label(row.get('value')) if (title or text) and isinstance(row.get('value'), str) else _label(row.get('field', ''))
+        if title or text:
+            row = {**row, 'value': True, 'op': 'ne' if row.get('op') in {'ne', 'not_contains'} else 'eq'}
+        negation = {'not', 'no', 'non', 'without'}
+        for value in self.engine.candidates[key].attributes.values():
+            for entry in self.listed(value) or [value]:
+                label = _label(entry)
+                if word and re.search(r'(?<!\w)(?:' + '|'.join(negation) + r')\s+' + re.escape(word) + r'(?!\w)', label):
+                    return row['value'] is not True if row.get('op', 'eq') == 'eq' else row['value'] is True
+                if word and (label == word or str(row.get('field', '')) == '@title' and _literal_in(label, word)):
+                    return row['value'] is True if row.get('op', 'eq') == 'eq' else row['value'] is not True
+        return None
+
+    def contradicted(self, key, row):
+        if self.value_flag(key, row) is False:
+            return True
+        held, menu, chosen = self.listing_values(key, row)
+        fixed = held + ([chosen] if chosen is not None else [])
+        values = fixed + menu
+        if not values:
+            return False
+        op = row.get('op', 'eq')
+        if op in {'ne', 'not_contains'}:
+            probe = {**row, 'op': 'contains' if op == 'not_contains' else 'eq'}
+            excluded = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+            return bool(fixed) and not menu and any(self.compare_requirement(probe, value, '') is True or isinstance(value, str) and any(isinstance(target, str) and _same_form(value, target) for target in excluded) for value in fixed)
+        if any(self.compare_requirement(row, value, '') is not False for value in values):
+            return False
+        wanted = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+        return not any(isinstance(value, str) and isinstance(target, str) and _same_form(value, target) for value in values for target in wanted)
+
+    def unowned_negations(self):
+        query, terms = self.query_text(), []
+        for start, end in _ledger_sentences(query):
+            sentence = query[start:end]
+            for match in _NEGATION.finditer(sentence):
+                term = match.group(1).casefold()
+                if term in {'more', 'less', 'longer', 'later', 'other', 'others', 'one', 'two', 'three', 'third', 'fewer', 'further', 'matter', 'need', 'idea', 'way', 'problem'} or re.search(r'(?:ing|ed|ly|y)$', term):
+                    continue
+                clause = next((sentence[a:b] for a, b in _ledger_clauses(sentence) if a <= match.start() < b), sentence)
+                if any(pattern.search(clause) for pattern in (_LEDGER_LIMIT, _LEDGER_DECLINE, _LEDGER_SUPERLATIVE, _LEDGER_PREREAD, _LEDGER_NOTIFY, _MONEY_UNIT)) or re.search(r'\b(?:stock|shelf|order|ordered|wait|waiting|delay|substitutes?|alternatives?|messages?|questions?|steps?)\b', clause, re.I):
+                    continue
+                owned = False
+                for row in self.requirements.values():
+                    values = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+                    negative = row.get('op') in {'ne', 'not_contains'}
+                    owned = owned or any(isinstance(value, str) and (negative and _same_form(value, term) or re.search(r'\b(?:no|not|non|without|free)\b', value, re.I) and _literal_in(value, term)) for value in values)
+                if not owned and term not in terms:
+                    terms.append(term)
+        return terms
+
+    def excluded_hits(self, key):
+        product = self.profile.products.get(key[0])
+        if product is None:
+            return 0
+        text = ' '.join([product.title, ' '.join(map(str, product.attributes.values()))])
+        return sum(1 for term in self.__dict__.get('negated_terms', ()) if _literal_in(text, term))
+
+    def clause_tokens(self, item):
+        kind = set(_words(self.item_kind(item) or ''))
+        names, values = set(), set()
+        for product in self.profile.products.values():
+            names |= {word for name in product.attributes for word in _words(name)}
+            values |= set(_words(' '.join([product.title, ' '.join(map(str, product.attributes.values()))])))
+        result = []
+        for sentence in self.open_clause_texts():
+            words = [word for word in _words(sentence) if (len(word) >= 3 or any(ch.isdigit() for ch in word)) and word not in _CLAUSE_STOP and word not in kind]
+            field, value = {word for word in words if word in names}, [word for word in words if word in values and word not in names]
+            if value:
+                result.append((field, value))
+        return result
+
+    def open_clause_texts(self):
+        return [sentence for sentence in [*(getattr(self, 'ledger_unowned', None) or ()), *(str(row.get('text') or '') for row in self.pending_reply_conditions.values() if isinstance(row, dict)), *self.residual_clauses()] if isinstance(sentence, str) and sentence.strip()]
+
+    def residual_clauses(self):
+        if not self.request_compiled:
+            return []
+        stamp = (len(self.sources), self.engine.requirement_revision)
+        if self.__dict__.get('residual_stamp') == stamp:
+            return self.residual_cache
+        listings = [product for product in self.profile.products.values() if product.attributes]
+        def affirmed(text):
+            words = _words(text)
+            return {word for index, word in enumerate(words) if not (index and words[index - 1] in {'not', 'no', 'non', 'without', 'never'})}
+        written = [set().union(*(affirmed(str(value)) for value in product.attributes.values())) for product in listings]
+        covered = set()
+        for row in self.requirements.values():
+            for value in [row.get('field'), *(row.get('value') if isinstance(row.get('value'), list) else [row.get('value')])]:
+                covered |= set(_words(str(value))) if isinstance(value, str) and not str(value).startswith('@') else set()
+        kinds = set().union(*(set(_words(self.item_kind(item) or '')) for item in self.quantities()))
+        query = self.query_text()
+        anchors = [set(_words(str(value))) for row in self.requirements.values() if not str(row.get('field', '')).startswith('@') or str(row.get('field', '')) == '@title'
+                   for value in (row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]) if isinstance(value, str) and value.strip()]
+        found = []
+        for start, end in _ledger_sentences(query):
+            sentence = _words(query[start:end])
+            if not any(anchor and anchor <= set(sentence) for anchor in anchors):
+                continue
+            found += [word for index, word in enumerate(sentence) if not any(sentence[back] in {'not', 'no', 'non', 'without', 'never'} for back in range(max(0, index - 2), index))]
+        words = [word for word in found if len(word) >= 3 and word not in _CLAUSE_STOP and word not in covered and word not in kinds
+                 and any(word in values for values in written) and not all(word in values for values in written)]
+        self.residual_stamp, self.residual_cache = stamp, [' '.join(dict.fromkeys(words))] if words and len(listings) >= 2 else []
+        return self.residual_cache
+
+    def clause_hold(self, key, item):
+        if not _OPEN_CLAUSES_HOLD or not self.open_clause_texts():
+            return False
+        tokens = self.clause_tokens(item)
+        return len(tokens) < len(self.open_clause_texts()) or not all(self.states_clause(key, group) for group in tokens)
+
+    def states_clause(self, key, tokens):
+        field, value = tokens
+        product = self.profile.products.get(key[0])
+        if product is None:
+            return False
+        negation = {'not', 'no', 'non', 'without', 'never'}
+        def states(entry):
+            words = set(_words(str(entry)))
+            return set(value) <= words and not (words & negation and not set(value) & negation)
+        if field:
+            return any(set(_words(name)) & field and states(entry) for name, entry in product.attributes.items())
+        return states(product.title) or any(states(entry) for entry in product.attributes.values())
+
+    def vetoes(self, key, item, quantity):
+        reasons = []
+        if self.category_member(key, item) == 'nonmember':
+            reasons.append('out_of_category')
+        for row in self.hard_rows(item):
+            if self.contradicted(key, row):
+                reasons.append('contradicted:' + str(row.get('field')))
+        for row in self.requirements.values():
+            if row.get('field') == '@title' and row.get('hard', True) is True and row.get('op', 'eq') in {'eq', 'contains'} and (len(self.quantities()) == 1 or str(row.get('item', '1')) == str(item)) and self.value_flag(key, row) is False:
+                reasons.append('contradicted:@title')
+        price, budget = self.price_of(key[0]), self.budget_value()
+        if price is not None and budget is not None and price * quantity > budget:
+            reasons.append('over_budget')
+        elif price is None and budget is not None and _UNIT_CONFLICT_FAILS and self.unit_conflict(key[0]):
+            reasons.append('budget_unverifiable')
+        for row in self.requirements.values():
+            cap = _decimal(row.get('value')) if row.get('field') == '@price' and row.get('hard', True) is True and (len(self.quantities()) == 1 or str(row.get('item', '1')) == str(item)) else None
+            if cap is not None and price is not None and (row.get('op') == 'le' and price > cap or row.get('op') == 'lt' and price >= cap):
+                reasons.append('over_budget')
+        stock = self.stock_of(key[0])
+        if stock is False or type(stock) is int and stock < quantity:
+            reasons.append('out_of_stock')
+        if key in self.__dict__.get('refused_keys', set()):
+            reasons.append('refused')
+        return reasons
+
+    def objective_value(self, key):
+        criteria = self.criteria()
+        if not criteria or not isinstance(criteria[0], dict):
+            return 0.0
+        field, direction = str(criteria[0].get('field', '')), criteria[0].get('direction', 'min')
+        if field.lstrip('@') in {'price', 'payable', 'cost'}:
+            number = self.price_of(key[0], checked=False)
+        else:
+            values = [_decimal(re.sub(r'[^\d.]', '', str(value))) for value in self.listing_values(key, {'field': field})[0]] if key in self.engine.candidates else []
+            number = next((value for value in values if value is not None), None)
+        if number is None:
+            return float('inf')
+        return float(number) if direction != 'max' else -float(number)
+
+    def rank_key(self, key, item, quantity):
+        missing = written = menu_only = 0
+        text = None
+        for row in self.hard_rows(item):
+            if not self.verifiable(row):
+                continue
+            if key in self.engine.candidates and (self.property_judgement(key, row) is True or self.value_flag(key, row) is True) and not self.title_sibling(key, row):
+                continue
+            if self.menu_value(key, row) is not None and (self.contract().get('cart') or {}).get('variant'):
+                menu_only += 1
+                continue
+            missing += 1
+            text = self.listing_text(key[0]) if text is None else text
+            wanted = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+            written += any(isinstance(value, str) and value.strip() and _literal_in(text, value) for value in wanted)
+        for tokens in self.clause_tokens(item):
+            missing += not self.states_clause(key, tokens)
+        if self.budget_value() is not None and self.price_of(key[0]) is None:
+            missing += 1
+        member = self.decision_evidence().member(self, key, item)
+        standing = 0 if member == 'member' else 2 if self.extended_category(key, item) else 1
+        price = self.price_of(key[0], checked=False)
+        return (self.__dict__.get('ranked_down', {}).get(key, 0), self.excluded_hits(key), missing, -written, menu_only, standing,
+                self.objective_value(key), float(price) if price is not None else float('inf'), str(key[0]))
+
+    def extended_category(self, key, item):
+        field = self.category_field()
+        stated = self.record_of(key[0]).get(field) if field else None
+        if not isinstance(stated, str) or self.kind_category(item) is not None:
+            return False
+        words = _kind_words(self.item_kind(item) or '') | {'and'}
+        covered = [_kind_words(row[field]) for row in self.listing_rows() if isinstance(row.get(field), str) and row[field].strip() and _kind_words(row[field]) <= words]
+        return not _kind_words(stated) <= words and any(found < _kind_words(stated) for found in covered)
+
+    def title_sibling(self, key, row):
+        product = self.profile.products.get(key[0])
+        wanted = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+        if product is None or not product.title or row.get('op', 'eq') not in {'eq', 'one_of', 'contains'} or not all(isinstance(value, str) for value in wanted):
+            return False
+        if any(_literal_in(product.title, value) for value in wanted):
+            return False
+        words = self.property_words(row.get('field', ''))
+        others = {str(entry).strip() for other in self.profile.products.values() for name, value in other.attributes.items()
+                  if self.same_property(self.property_words(name), words) for entry in (self.listed(value) or [value]) if isinstance(entry, str)}
+        return any(len(value) > 2 and not any(_same_form(value, target) for target in wanted) and _literal_in(product.title, value) for value in others)
+
+    def found_by(self, identifier, item):
+        kind = self.item_kind(item)
+        if not kind:
+            return False
+        for source in self.sources.values():
+            if source.get('kind') == 'search' and source.get('role') == 'environment' and any(isinstance(text, str) and _kind_words(kind) <= _kind_words(text) for text in (source.get('args') or {}).values()):
+                if any(str(_first(row, _ID_KEYS - {'sku'})) == str(identifier) for row in self.listing_rows_of(source)):
+                    return True
+        return False
+
+    def item_kind(self, item):
+        intent = self.decision_evidence().intents.get(str(item)) or {}
+        kind = intent.get('kind') if isinstance(intent.get('kind'), str) and intent.get('kind').strip() else None
+        if not kind and _label(item) not in {'1', 'item', 'product', 'goods', 'thing'} and not re.fullmatch(r'\d+', str(item)):
+            kind = _label(item)
+        return kind or (self.__dict__.get('code_kind') if len(self.quantities()) == 1 else None)
+
+    def quantities(self):
+        rows = self.plan.get('expected_quantities') if isinstance(self.plan.get('expected_quantities'), dict) else {}
+        rows = {str(item): quantity for item, quantity in rows.items() if type(quantity) is int and quantity > 0}
+        return rows or {'1': 1}
+
+    def candidates_for(self, item):
+        identifiers = [product.identifier for product in self.profile.products.values() if not product.stale]
+        for row in self.listing_rows():
+            identifier = _first(row, _ID_KEYS - {'sku'})
+            if isinstance(identifier, (str, int)) and not isinstance(identifier, bool) and str(identifier) not in identifiers:
+                identifiers.append(str(identifier))
+        items = self.quantities()
+        if len(items) <= 1:
+            return [(identifier, '') for identifier in identifiers]
+        bound = self.plan.get('candidate_items') if isinstance(self.plan.get('candidate_items'), dict) else {}
+        result = []
+        for identifier in identifiers:
+            key = (identifier, '')
+            owners = [other for other in items if self.category_member(key, other) == 'member']
+            owners = owners or ([str(bound[identifier])] if str(bound.get(identifier, '')) in items else [])
+            owners = owners or [other for other in items if self.found_by(identifier, other)]
+            if str(item) in owners and len(owners) == 1:
+                result.append(key)
+        return result
+
+    def ranked(self, item, quantity):
+        stamp = (len(self.sources), self.profile.version, self.engine.requirement_revision, _stable(sorted([list(key), value] for key, value in self.__dict__.get('ranked_down', {}).items())),
+                 len(self.__dict__.get('refused_keys', ())), tuple(self.__dict__.get('negated_terms', ())), str(item), quantity)
+        cache = self.__dict__.setdefault('ranked_cache', {})
+        if stamp not in cache:
+            if len(cache) > 32:
+                cache.clear()
+            keys = [key for key in self.candidates_for(item) if not self.vetoes(key, item, quantity)]
+            cache[stamp] = sorted(keys, key=lambda key: self.rank_key(key, item, quantity))
+        return cache[stamp]
+
+    def basket_choice(self):
+        chosen, used = [], set()
+        for item, quantity in self.quantities().items():
+            top = next((key for key in self.ranked(item, quantity) if key not in used and not self.clause_hold(key, item)), None)
+            if top is None:
+                return None
+            chosen.append([item, top, quantity])
+            used.add(top)
+        budget = self.budget_value()
+        while budget is not None and len(chosen) > 1 and sum((self.price_of(key[0]) or 0) * quantity for _, key, quantity in chosen) > budget:
+            swaps = []
+            for index, (item, key, quantity) in enumerate(chosen):
+                price = self.price_of(key[0]) or 0
+                for other in self.ranked(item, quantity):
+                    if other not in used and (self.price_of(other[0]) or 0) < price:
+                        swaps.append(((price - (self.price_of(other[0]) or 0)) * quantity, index, other))
+                        break
+            if not swaps:
+                return None
+            _, index, other = max(swaps)
+            used.discard(chosen[index][1])
+            used.add(other)
+            chosen[index][1] = other
+        return [tuple(line) for line in chosen]
+
+    def fits(self, key, item, quantity):
+        if key not in self.engine.candidates or self.vetoes(key, item, quantity):
+            return False
+        if any(self.property_judgement(key, row) is not True and self.value_flag(key, row) is not True for row in self.hard_rows(item) if self.verifiable(row)):
+            return False
+        if self.budget_value() is not None and self.price_of(key[0]) is None:
+            return False
+        if self.decision_evidence().member(self, key, item) != 'member' and self.category_field() is not None:
+            return False
+        stock = self.stock_of(key[0])
+        return stock is True or type(stock) is int and stock >= quantity or stock is None and not self.stock_declared()
+
+    def order_certificate(self, key, item, quantity):
+        criteria = self.criteria()
+        if not criteria or not isinstance(criteria[0], dict) or str(criteria[0].get('field', '')).lstrip('@') not in {'price', 'payable', 'cost'} or criteria[0].get('direction', 'min') != 'min':
+            return False
+        declared = any(re.search(r'\bcheapest first\b|\blowest price first\b|\bprice ascending\b|\bsorted by (?:lowest )?price\b|\bin order of price\b', ' '.join(_words(tool.get('function', {}).get('description', ''))))
+                       for name, tool in self.tools.items() if self.catalog.roles.get(name) == 'search')
+        if not declared:
+            return False
+        mine = self.rank_key(key, item, quantity)
+        for source in self.sources.values():
+            if source.get('kind') != 'search' or source.get('role') != 'environment':
+                continue
+            identifiers = [str(_first(row, _ID_KEYS - {'sku'})) for row in self.listing_rows_of(source)]
+            if key[0] in identifiers and all(self.vetoes((other, ''), item, quantity) or self.rank_key((other, ''), item, quantity) >= mine for other in identifiers[:identifiers.index(key[0])]):
+                return True
+        return False
+
+    def search_settled(self):
+        for item, quantity in self.quantities().items():
+            ranked = self.ranked(item, quantity)
+            if not ranked or not self.fits(ranked[0], item, quantity):
+                return False
+            if self.criteria() and not self.order_certificate(ranked[0], item, quantity):
+                return False
+        return True
+
+    def cart_state(self):
+        return dict(self.__dict__.get('code_cart', {}))
+
+    def cart_rows(self, observation):
+        data = _decode(observation)
+        found = []
+        def visit(value, depth=0):
+            if depth > 6:
+                return
+            if isinstance(value, list):
+                if all(isinstance(row, dict) for row in value):
+                    found.append(value)
+                return
+            if isinstance(value, dict):
+                for entry in value.values():
+                    visit(entry, depth + 1)
+        visit(data)
+        best = None
+        for rows in found:
+            lines = {}
+            for row in rows:
+                identifier = _first(row, _ID_KEYS - {'sku'})
+                counts = [value for name, value in row.items() if type(value) is int and set(_words(name)) & {'quantity', 'qty', 'count', 'units', 'many', 'amount', 'number'} and not set(_words(name)) & {'price', 'cost', 'total', 'sum', 'value'}]
+                own = (self.contract().get('cart') or {}).get('quantity')
+                if len(counts) > 1 and own in row and type(row[own]) is int:
+                    counts = [row[own]]
+                elif len(counts) > 1:
+                    counts = [value for name, value in row.items() if type(value) is int and set(_words(name)) & {'quantity', 'qty', 'count', 'units', 'many', 'number'} and not set(_words(name)) & {'price', 'cost', 'total', 'sum', 'value', 'amount', 'cents'}]
+                if not counts and (self.contract().get('cart') or {}).get('quantity', 0) is None:
+                    counts = [1]
+                if not isinstance(identifier, (str, int)) or isinstance(identifier, bool) or len(counts) != 1:
+                    lines = None
+                    break
+                lines[str(identifier)] = lines.get(str(identifier), 0) + counts[0]
+            if lines is not None and (rows or best is None):
+                best = lines
+        return best
+
+    def record_cart(self, task, observation):
+        cart = self.cart_state()
+        text = json.dumps(_decode(observation), default=str).casefold()
+        failed = isinstance(_decode(observation), dict) and any(_key(name) in {'error', 'errors', 'error code', 'error message'} and value not in (None, '', False, [], {}) for name, value in _decode(observation).items())
+        whole = self.cart_rows(observation)
+        if task.get('kind') == 'cart_view':
+            if whole is not None:
+                self.code_cart = whole
+            self.cart_seen = True
+            self.last_cart_payable = self.payable_of(observation)
+            return
+        identifier, change = task.get('listing'), task.get('change', 0)
+        if failed or re.search(r'"(?:status|result|outcome)": "(?:error|failed|rejected|refused|invalid)"', text):
+            tool = task.get('tool_name')
+            options = [option['tool'] for option in self.contract().get('cart_options', [])]
+            if re.search(r'\bunsupported\b|\bnot supported\b|\bunknown (?:tool|action|operation|method|function)\b|\bno such (?:tool|action|operation|method)\b|\bnot (?:implemented|available)\b|\binvalid (?:tool|action|operation)\b', text) \
+                    and tool in options and len(options) > 1 and not self.__dict__.get('cart_unsupported'):
+                self.cart_unsupported = {tool}
+                self.cart_bindings = self.__dict__.get('cart_bindings', []) + [{'refused': tool, 'step': self.__dict__.get('current_step')}]
+                return
+            if change > 0 and identifier is not None:
+                self.refused_keys = self.__dict__.get('refused_keys', set()) | {(str(identifier), '')}
+            return
+        if whole is not None and (self.contract().get('cart', {}).get('mode') == 'set' or len(whole) != 1 or str(identifier) not in whole):
+            self.code_cart = whole
+        else:
+            cart[str(identifier)] = max(0, cart.get(str(identifier), 0) + change) if self.contract().get('cart', {}).get('mode') != 'set' else max(0, task.get('quantity', 0))
+            self.code_cart = {name: count for name, count in cart.items() if count > 0}
+        self.cart_seen = False
+
+    def cart_task(self, identifier, quantity, current):
+        role = self.contract().get('cart')
+        if role is None or role['tool'] not in self.tools:
+            return None
+        args = {role['id']: identifier}
+        change = quantity - current
+        if role['mode'] == 'set':
+            if role['quantity'] is None:
+                return None
+            args[role['quantity']] = quantity
+        else:
+            if role['verb'] is not None:
+                args[role['verb']] = role['add'] if change > 0 else role['drop']
+            elif change < 0:
+                remove = self.contract().get('remove')
+                if remove is None or remove['tool'] not in self.tools:
+                    return None
+                args = {remove['id']: identifier, **({remove['sku']: self.variant_of(identifier)[0]} if remove.get('sku') and self.variant_of(identifier)[0] else {}),
+                        **({remove['quantity']: -change} if remove.get('quantity') else {})}
+                if _schema_errors(args, self.tools[remove['tool']]['function'].get('parameters', {})):
+                    return None
+                return {'kind': 'cart_remove', 'tool_name': remove['tool'], 'args': args, 'listing': identifier, 'change': change, 'quantity': quantity, 'required': True}
+            if role['quantity'] is not None:
+                args[role['quantity']] = abs(change)
+            elif abs(change) != 1:
+                return None
+        if role.get('variant') and self.variant_of(identifier)[0]:
+            args[role['variant']] = self.variant_of(identifier)[0]
+        if role.get('variant') and change > 0:
+            item = next((item for item, key, _ in (self.basket_choice() or []) if key[0] == identifier), None)
+            chosen = [self.menu_value((identifier, ''), row) for row in self.hard_rows(item)] if item is not None and (identifier, '') in self.engine.candidates else []
+            chosen = [value for value in chosen if value is not None]
+            if chosen:
+                args[role['variant']] = str(chosen[0])
+        if _schema_errors(args, self.tools[role['tool']]['function'].get('parameters', {})):
+            return None
+        return {'kind': 'cart_add' if change > 0 else 'cart_remove', 'tool_name': role['tool'], 'args': args, 'listing': identifier, 'change': change, 'quantity': quantity, 'required': True}
+
+    def approval_message(self, identifier):
+        spec = self.procedure_specs.get(identifier) if isinstance(getattr(self, 'procedure_specs', None), dict) else None
+        quote = ' '.join(str(value) for value in ((spec or {}).get('quote'), identifier) if value)
+        if not (_LEDGER_APPROVAL.search(quote) or set(_words(quote)) & {'approval', 'approve', 'permission', 'consent', 'confirm', 'confirmation'}):
+            return None
+        basket = self.basket_choice()
+        if not basket:
+            return None
+        unit = self.request_unit() or ''
+        parts = []
+        for _, key, quantity in basket:
+            product = self.profile.products.get(key[0])
+            price = self.price_of(key[0], checked=False)
+            parts.append(f"{quantity} {product.title if product is not None and product.title else 'item'} ({key[0]})" + (f" for {price * quantity} {unit}".rstrip() if price is not None else ''))
+        action = self.message_action('May I buy ' + ' and '.join(parts) + '?')
+        if action is None:
+            return None
+        name, args, _ = action
+        self.procedure_actions[identifier] = (_stable((name, args)), self.current_step)
+        self.procedure_proposals[identifier] = [CartLine(key[0], self.variant_of(key[0])[0], quantity, str(item)) for item, key, quantity in basket]
+        return {'kind': 'duty', 'required': True, 'tool_name': name, 'args': args}
+
+    def duty_task(self, steps_left, applies='buy'):
+        task = None
+        try:
+            task = self.approval_task(steps_left) if applies == 'buy' else None
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+            task = None
+        if task is not None:
+            return task
+        done = {(source.get('tool'), _stable(source.get('args'))) for source in self.sources.values() if source.get('role') in {'shopper', 'environment'}}
+        basket = sorted((key[0], quantity) for _, key, quantity in (self.basket_choice() or [])) if applies == 'buy' else None
+        for identifier in list(self.engine.completed):
+            approved = getattr(self, 'approval_lines', {}).get(identifier)
+            if basket and approved and sorted((line.identifier, line.quantity) for line in approved) != basket:
+                self.engine.completed.pop(identifier, None)
+                self.procedure_actions.pop(identifier, None)
+        for identifier, procedure in self.engine.procedures.items():
+            if not procedure.required or procedure.terminal or identifier in self.engine.completed or procedure.applies_to not in {applies, 'both'}:
+                continue
+            proposed = self.procedure_proposals.get(identifier)
+            if applies == 'buy' and (identifier not in self.procedure_actions or proposed and sorted((line.identifier, line.quantity) for line in proposed) != basket):
+                task = self.approval_message(identifier)
+                if task is not None:
+                    return task
+            if identifier not in self.procedure_actions:
+                self.duty_binding_needed = identifier
+            try:
+                name, args = json.loads(self.procedure_actions[identifier][0])
+            except (ValueError, TypeError, KeyError, IndexError):
+                continue
+            if name in self.tools and isinstance(args, dict) and (name, _stable(args)) not in done and not _schema_errors(args, self.tools[name]['function'].get('parameters', {})):
+                return {'kind': 'duty', 'required': True, 'tool_name': name, 'args': args}
+        if applies == 'decline' and self.ledger_pending('notify_decline'):
+            sentence = next((sentence for kind, sentence in self.ledger_duties() if kind == 'notify_decline'), '')
+            task = self.ledger_message('notify_decline', sentence)
+            if task is not None and (task['tool_name'], _stable(task['args'])) not in done:
+                self.ledger_sent = self.__dict__.get('ledger_sent', set()) | {'notify_decline'}
+                return task
+        return None
+
+    def duty_refused(self, applies):
+        asked = {(source.get('tool'), _stable(source.get('args'))) for source in self.sources.values() if source.get('role') == 'shopper' or source.get('kind') == 'message'}
+        for identifier, procedure in self.engine.procedures.items():
+            if not procedure.required or procedure.terminal or identifier in self.engine.completed or procedure.applies_to not in {applies, 'both'}:
+                continue
+            try:
+                name, args = json.loads(self.procedure_actions[identifier][0])
+            except (ValueError, TypeError, KeyError, IndexError):
+                continue
+            proposed = self.procedure_proposals.get(identifier)
+            basket = sorted((key[0], quantity) for _, key, quantity in (self.basket_choice() or []))
+            if (name, _stable(args)) in asked and not (proposed and sorted((line.identifier, line.quantity) for line in proposed) != basket):
+                return True
+        return False
+
+    def payable_of(self, observation):
+        data = _decode(observation)
+        if not isinstance(data, dict):
+            return None
+        amounts = [value for name, value in data.items() if set(_words(name)) & {'due', 'payable', 'total', 'grand'} and not set(_words(name)) & {'count', 'items', 'lines', 'quantity'}]
+        numbers = [_price_number(value) for value in amounts]
+        numbers = [number for number in numbers if number is not None]
+        unit = self.request_unit()
+        if not numbers or unit is None:
+            return None
+        currency = next((value for name, value in data.items() if 'currency' in set(_words(name)) and isinstance(value, str)), None)
+        if currency is not None and not self.unit_compatible(currency, unit):
+            return None
+        return max(numbers)
+
+    def payable_task(self, want, steps_left):
+        role, budget = self.contract().get('quote'), self.budget_value()
+        if role is None or role['tool'] not in self.tools or budget is None or len(want) != 1:
+            return None
+        identifier, quantity = next(iter(want.items()))
+        args = {role['id']: identifier, role['quantity']: quantity}
+        if _schema_errors(args, self.tools[role['tool']]['function'].get('parameters', {})):
+            return None
+        steps = sorted(int(key) for key in self.sources if str(key).isdigit())
+        changed = max([step for step in steps if self.sources[str(step)].get('kind') in {'cart_add', 'cart_remove'} or self.sources[str(step)].get('role') == 'shopper'], default=-1)
+        quoted = [step for step in steps if self.sources[str(step)].get('tool') == role['tool'] and self.sources[str(step)].get('args') == args and step > changed]
+        if not quoted:
+            return {'kind': 'quote', 'required': True, 'tool_name': role['tool'], 'args': args}
+        payable = self.payable_of(self.sources[str(quoted[-1])].get('value'))
+        if payable is not None and payable > budget:
+            self.refused_keys = self.__dict__.get('refused_keys', set()) | {(identifier, '')}
+            return 'refused'
+        return None
+
+    def fresh_read_task(self, want, steps_left):
+        detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
+        if detail is None:
+            return None
+        schema = self.tools[detail]['function'].get('parameters', {})
+        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
+        if len(required) != 1:
+            return None
+        steps = sorted(int(key) for key in self.sources if str(key).isdigit())
+        changed = max([step for step in steps if self.sources[str(step)].get('kind') in {'message', 'cart_add', 'cart_remove'} or self.sources[str(step)].get('role') == 'shopper'], default=-1)
+        for identifier in want:
+            read = max([step for step in steps if self.sources[str(step)].get('kind') in {'detail', 'compare', 'offer'} and identifier in json.dumps(_decode(self.sources[str(step)].get('value')), default=str)], default=-1)
+            if read < changed:
+                args = {required[0]: identifier}
+                self.code_refresh = True
+                try:
+                    allowed = self.allowed(detail, args, steps_left)
+                finally:
+                    self.code_refresh = False
+                if allowed:
+                    return {'kind': 'code_open', 'required': True, 'tool_name': detail, 'args': args}
+        return None
+
+    def commit_task(self, steps_left):
+        basket = self.basket_choice()
+        contract = self.contract()
+        buy = contract.get('buy')
+        if not basket or buy is None or buy['tool'] not in self.tools:
+            return None
+        want = {key[0]: quantity for _, key, quantity in basket}
+        have = self.cart_state()
+        if not self.__dict__.get('commit_read', {}).get(_stable(sorted(want.items()))):
+            return {'kind': 'commit_reading', 'basket': basket}
+        if contract.get('cart') is not None:
+            for identifier, quantity in sorted(have.items()):
+                if identifier not in want:
+                    task = self.cart_task(identifier, 0, quantity)
+                    if task is not None:
+                        return task
+            for identifier, quantity in want.items():
+                if have.get(identifier, 0) != quantity:
+                    task = self.cart_task(identifier, quantity, have.get(identifier, 0))
+                    if task is not None:
+                        return task
+                    self.refused_keys = self.__dict__.get('refused_keys', set()) | {(identifier, '')}
+                    return self.commit_task(steps_left)
+            view = contract.get('view')
+            if view is not None and view['tool'] in self.tools and not self.__dict__.get('cart_seen'):
+                return {'kind': 'cart_view', 'tool_name': view['tool'], 'args': dict(view['args']), 'required': True}
+            if self.__dict__.get('cart_seen') and have != want:
+                return None
+        duty = self.duty_task(steps_left, 'buy')
+        if duty is not None:
+            return duty
+        if self.duty_refused('buy'):
+            return None
+        fresh = self.fresh_read_task(want, steps_left)
+        if fresh is not None:
+            return fresh
+        payable = self.payable_task(want, steps_left)
+        if payable == 'refused':
+            return self.commit_task(steps_left)
+        if payable is not None:
+            return payable
+        view = self.__dict__.get('last_cart_payable')
+        if view is not None and self.budget_value() is not None and view > self.budget_value() and len(want) == 1:
+            self.refused_keys = self.__dict__.get('refused_keys', set()) | {(next(iter(want)), '')}
+            self.last_cart_payable = None
+            return self.commit_task(steps_left)
+        args = dict(buy['args'])
+        schema = self.tools[buy['tool']]['function'].get('parameters', {})
+        if contract.get('cart') is None:
+            if len(want) == 1 and buy.get('id'):
+                identifier, quantity = next(iter(want.items()))
+                args[buy['id']] = identifier
+                if buy.get('quantity'):
+                    args[buy['quantity']] = quantity
+                if buy.get('sku') and self.variant_of(identifier)[0]:
+                    args[buy['sku']] = self.variant_of(identifier)[0]
+            elif buy.get('lines') and buy.get('line_id'):
+                args[buy['lines']] = [{buy['line_id']: identifier, **({buy['line_quantity']: quantity} if buy.get('line_quantity') else {}),
+                                       **({buy['line_sku']: self.variant_of(identifier)[0]} if buy.get('line_sku') and self.variant_of(identifier)[0] else {})} for identifier, quantity in want.items()]
+            elif len(want) > 1:
+                return None
+        for name in schema.get('required', []):
+            spec = (schema.get('properties') or {}).get(name) or {}
+            if name not in args and spec.get('type') == 'string' and not spec.get('enum'):
+                if len(want) == 1 and set(_words(name)) & {'id', 'item', 'article', 'listing', 'product', 'sku'}:
+                    args[name] = next(iter(want))
+                else:
+                    args[name] = 'Placing the order for the chosen items.'
+            elif name not in args and spec.get('type') == 'integer' and len(want) == 1:
+                args[name] = next(iter(want.values()))
+        if _schema_errors(args, schema):
+            return None
+        return {'kind': 'checkout', 'tool_name': buy['tool'], 'args': args, 'required': True}
+
+    def owned_veto(self, key, item, quantity):
+        reasons = [reason for reason in self.vetoes(key, item, quantity) if reason != 'budget_unverifiable']
+        if any(not reason.startswith('contradicted:') for reason in reasons):
+            return True
+        for row in self.hard_rows(item):
+            if self.contradicted(key, row):
+                wanted = row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]
+                stated = [value for other in self.candidates_for(item) if other in self.engine.candidates for value in self.listing_values(other, row)[0] + self.listing_values(other, row)[1]]
+                if any(isinstance(value, str) and isinstance(target, str) and (_same_form(value, target) or self.compare_requirement({**row, 'op': 'eq', 'value': target}, value, '') is True) for value in stated for target in wanted):
+                    return True
+        return False
+
+    def decline_due(self):
+        quantities = self.quantities()
+        if not any(source.get('kind') == 'search' and source.get('role') == 'environment' for source in self.sources.values()):
+            return False
+        if any(not self.ranked(item, quantity) for item, quantity in quantities.items()):
+            return all(self.candidates_for(item) and all(self.owned_veto(key, item, quantity) for key in self.candidates_for(item)) for item, quantity in quantities.items())
+        if not self.request_compiled or not (_NOTHING_FOUND.search(self.query_text()) or self.plan.get('decline_scope')):
+            return False
+        for item, quantity in quantities.items():
+            if any(self.fits(key, item, quantity) for key in self.candidates_for(item)):
+                return False
+            rows = [row for row in self.hard_rows(item) if self.verifiable(row) and row.get('op', 'eq') in {'eq', 'one_of', 'contains'}]
+            store = {id(row): [entry for other in self.candidates_for(item) if other in self.engine.candidates for entry in self.listing_values(other, row)[0] + self.listing_values(other, row)[1] if isinstance(entry, str)] for row in rows}
+            values = [[value for value in (row.get('value') if isinstance(row.get('value'), list) else [row.get('value')]) if isinstance(value, str) and value.strip() and any(_same_form(entry, value) or self.compare_requirement({**row, 'op': 'eq', 'value': value}, entry, '') is True for entry in store[id(row)])] for row in rows]
+            values = [group for group in values if group]
+            if not values:
+                return False
+            if any(all(any(_literal_in(self.listing_text(key[0]), value) or any(isinstance(entry, str) and _same_form(entry, value) for row in rows for entry in self.listing_values(key, row)[0]) for value in group) for group in values) for key in self.ranked(item, quantity)):
+                return False
+        return True
+
+    def decline_task(self, steps_left):
+        duty = self.duty_task(steps_left, 'decline')
+        if duty is not None:
+            return duty
+        role = self.contract().get('decline')
+        if role is None or role['tool'] not in self.tools:
+            return None
+        args = dict(role['args'])
+        schema = self.tools[role['tool']]['function'].get('parameters', {})
+        for name, spec in (schema.get('properties') or {}).items():
+            if name not in args and isinstance(spec, dict) and spec.get('type') == 'string' and not spec.get('enum'):
+                args[name] = 'Nothing in the store meets every requirement you stated, so I am not buying anything.'
+        if _schema_errors(args, schema):
+            return None
+        return {'kind': 'decline', 'tool_name': role['tool'], 'args': args, 'required': True}
+
+    def commit_steps(self):
+        basket = self.basket_choice() or []
+        have = self.cart_state()
+        want = {key[0]: quantity for _, key, quantity in basket}
+        steps = 2 + sum(1 for identifier, quantity in want.items() if have.get(identifier, 0) != quantity) + sum(1 for identifier in have if identifier not in want)
+        steps += (1 if self.contract().get('view') else 0) + len(want) + (1 if self.contract().get('quote') else 0)
+        steps += sum(1 for identifier, procedure in self.engine.procedures.items() if procedure.required and not procedure.terminal and identifier not in self.engine.completed)
+        return steps
+
+    def code_next_page(self, source):
+        name, args, data = source.get('tool'), source.get('args'), _decode(source.get('value'))
+        if name not in self.tools or not isinstance(args, dict) or not isinstance(data, dict):
+            return None
+        function = self.tools[name]['function']
+        schema = function.get('parameters', {}) or {}
+        properties = schema.get('properties', {}) or {}
+        optional = [key for key, spec in properties.items() if key not in schema.get('required', []) and isinstance(spec, dict) and spec.get('type') in {'string', 'integer'}]
+        text = ' '.join([str(function.get('description', ''))] + [str((properties.get(key) or {}).get('description', '')) for key in optional])
+        for parameter in optional:
+            keys = {key for sentence in re.split(r'(?<=[.;!?])\s+', text) if re.search(r'(?<!\w)' + re.escape(parameter) + r'(?!\w)', sentence)
+                    for key in data if key != parameter and re.search(r'(?<!\w)' + re.escape(key) + r'(?!\w)', sentence)}
+            keys = {key for key in keys if isinstance(data[key], (str, int)) and not isinstance(data[key], bool) and data[key] != ''}
+            if len(keys) == 1:
+                value = data[next(iter(keys))]
+                following = {**{key: entry for key, entry in args.items() if key != parameter}, parameter: value}
+                if following != args and not _schema_errors(following, schema):
+                    return following
+        return None
+
+    def basic_discovery_task(self, steps_left):
+        done = getattr(self, 'read_ledger', {})
+        fields = {name: read['arg'] for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'search'}
+        fields.update(self.catalog.query_fields)
+        for name, role in self.catalog.roles.items():
+            schema = self.tools[name]['function'].get('parameters', {})
+            required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
+            if role == 'search' and name not in fields and len(required) == 1:
+                fields[name] = required[0]
+        for item in self.quantities():
+            kind = self.item_kind(item)
+            for name, field in fields.items():
+                if kind and self.code_role(name, {}).get('role') == 'search' or kind and self.catalog.roles.get(name) == 'search':
+                    args = {field: kind}
+                    if _stable((name, args)) not in done and not any(source.get('tool') == name and source.get('args') == args for source in self.sources.values()) and not _schema_errors(args, self.tools[name]['function'].get('parameters', {})) and self.allowed(name, args, steps_left):
+                        return {'kind': 'code_discovery', 'required': True, 'tool_name': name, 'args': args}
+        detail = next((name for name, read in (self.contract().get('reads') or {}).items() if read['role'] == 'detail'), None) or next((name for name, role in self.catalog.roles.items() if role == 'detail'), None)
+        schema = self.tools[detail]['function'].get('parameters', {}) if detail is not None else {}
+        required = [key for key in schema.get('required', []) if (schema.get('properties', {}).get(key) or {}).get('type') == 'string']
+        for item, quantity in self.quantities().items() if len(required) == 1 else ():
+            for key in self.ranked(item, quantity):
+                product = self.profile.products.get(key[0])
+                args = {required[0]: key[0]}
+                if (product is None or not product.opened) and self.allowed(detail, args, steps_left):
+                    return {'kind': 'code_open', 'required': True, 'tool_name': detail, 'args': args}
+        for source in list(self.sources.values()):
+            if source.get('kind') == 'search' and source.get('role') == 'environment':
+                following = self.code_next_page(source)
+                if following is not None and _stable((source['tool'], following)) not in done and not any(other.get('tool') == source['tool'] and other.get('args') == following for other in self.sources.values()) and self.allowed(source['tool'], following, steps_left):
+                    return {'kind': 'code_discovery', 'required': True, 'tool_name': source['tool'], 'args': following}
+        return None
+
+    def executor_task(self, steps_left):
+        if self.__dict__.get('negations_stamp') != len(self.sources):
+            self.negations_stamp, self.negated_terms = len(self.sources), tuple(self.unowned_negations())
+        reserve = self.commit_steps() + 1
+        builders = []
+        if self.ledger_pending('preread'):
+            sentence = next((sentence for kind, sentence in self.ledger_duties() if kind == 'preread'), '')
+            builders.append(lambda left: self.ledger_message('preread', sentence) if not self.answered_message_steps() else None)
+        settled = self.search_settled()
+        if steps_left > reserve and not settled:
+            builders += [self.clause_question_task, self.code_question_task, self.planned_task, self.code_discovery_task, self.basic_discovery_task]
+        elif steps_left > reserve:
+            builders += [self.clause_question_task, self.screening_task, self.code_question_task]
+        for build in builders:
+            try:
+                task = build(steps_left)
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+                task = None
+            if task is not None:
+                return task
+        if self.decline_due() and not self.cart_state():
+            return self.decline_task(steps_left)
+        task = self.commit_task(steps_left)
+        if task is None and not self.cart_state() and self.decline_due():
+            return self.decline_task(steps_left)
+        return task
+
+    def planned_task(self, steps_left):
+        while self.work:
+            task = self.work.pop(0)
+            name, args = task.get('tool_name'), task.get('args')
+            if name not in self.tools or not isinstance(args, dict) or _schema_errors(args, self.tools[name]['function'].get('parameters', {})):
+                continue
+            if self.catalog.roles.get(name) not in {'search', 'detail', 'compare', 'message'} or self.role(name, args).get('role') in {'buy', 'decline', 'cart_add', 'cart_remove'}:
+                continue
+            if self.allowed(name, args, steps_left):
+                return {**task, 'kind': task.get('kind') or 'planned'}
+        return None
 
     _CHOICE_WORDS = frozenset({'available', 'option', 'options', 'choice', 'choices', 'variant', 'variants', 'selectable', 'select', 'selection'})
 
@@ -7554,6 +8496,17 @@ class LivePlan:
             short, long = sorted((a, b), key=len)
             return len(short) >= 5 and len(long) == len(short) + 1 and any(long[:index] + long[index + 1:] == short for index in range(len(long)))
         return bool(left) and len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+
+    @staticmethod
+    def twin_property(left, right):
+        short, long = sorted((tuple(left), tuple(right)), key=len)
+        if not short or len(long) - len(short) > 1:
+            return False
+        if len(long) > len(short):
+            if len(long[-1]) > 3:
+                return False
+            long = long[:-1]
+        return all(a == b or len(a) <= 3 and b.startswith(a) or len(b) <= 3 and a.startswith(b) for a, b in zip(short, long))
 
     @staticmethod
     def listed(value):
@@ -7669,12 +8622,14 @@ class LivePlan:
         empty = False
         for source in self.sources.values():
             if source.get('kind') == 'search' and source.get('role') == 'environment' and isinstance(_decode(source.get('value')), dict) and any(isinstance(text, str) and _literal_in(text, value) for text in (source.get('args') or {}).values() for value in values):
-                empty = empty or not self.listing_rows_of(source)
+                data = _decode(source.get('value'))
+                errored = isinstance(data, dict) and any(set(_words(name)) & {'error', 'errors'} and value not in (None, '', False, [], {}) for name, value in data.items())
+                empty = empty or not errored and not self.listing_rows_of(source)
         wanted = self.property_words(row['field'])
         if not empty:
             return False
         for product in opened:
-            if any(self.same_property(self.property_words(name), wanted) for name in product.attributes):
+            if any(self.same_property(self.property_words(name), wanted) or set(wanted) < set(self.property_words(name)) for name in product.attributes):
                 return False
             text = ' '.join([product.title, product.description, json.dumps(product.attributes, default=str)])
             if any(_literal_in(text, value) for value in values):
@@ -8680,8 +9635,9 @@ class LivePlan:
         kind = str(role.get('role', catalog.roles.get(name, 'unknown')))
         if catalog.roles.get(name) == 'message':
             kind = 'message'
+            observation = _unwrapped(observation)
         else:
-            observation = _normal_record(observation)
+            observation = _unwrapped(_normal_record(observation))
         if kind=='message':
             observation=self.declared_reply_field(name,observation)
             raw_delivery=observation;observation=_message_payload(observation,self.tools.get(name,{}).get('function',{}).get('response_schema'))
@@ -8712,6 +9668,13 @@ class LivePlan:
                     self.question_attempt_sources[asked] = str(step)
         self.sources[str(step)] = {'role': 'shopper' if kind == 'message' else 'environment', 'value': observation, 'tool': name, 'args': args, 'kind': kind}
         self.normalize_result(observation, name, args, role, step, finished=finished)
+        if question_id and isinstance(_shopper_text(observation), str) and re.fullmatch(r"\s*(?:yes|yes please|yep|yeah|i do|we do)[\s.!]*", _shopper_text(observation), re.I):
+            for asked in self.__dict__.get('bundle_actions', {}).get(_stable((name, args)), [question_id]):
+                question = self.clarifications.questions.get(asked)
+                if question is not None and question.status == 'awaiting_response':
+                    self.clarifications.record_response(asked, 'unhelpful', str(step))
+                    self.clarifications.allow_retry(asked, str(step))
+            self.plain_questions = self.affirmed_questions = True
         if kind == 'message':
             self.questions_used += 1
             money_answered=self.observe_money_answer(str(step),name,args,observation)
@@ -8845,7 +9808,7 @@ class LivePlan:
             elif isinstance(value, list):
                 for child in value:
                     walk(child, depth + 1)
-        if kind != 'message':
+        if kind not in {'message', 'cart_add', 'cart_remove', 'cart_view', 'quote', 'buy', 'checkout', 'decline'}:
             walk(decoded)
         if kind in {'cart_add', 'cart_remove'}:
             key = (str(context_id), str(context_sku or '')) if context_id is not None else None
@@ -9009,9 +9972,6 @@ class LivePlan:
             return bool(amounts) and amounts <= expected
         return all(restated(row) for row in latest[1])
 
-    def queue_postcart_read(self, line) -> None:
-        if not any(task.get('kind') == 'refresh' and line.identifier in map(str, (task.get('args') or {}).values()) for task in self.work):
-            self.queue_detail_refresh(line.identifier)
 
     def postcart_read(self, name, args, kind) -> bool:
         if kind not in {'detail', 'offer'}:
@@ -9144,7 +10104,7 @@ class LivePlan:
             return False, 'the last message is not spent on a property every remaining candidate shares'
         if kind == 'message' and not procedure_id and signature in self.question_actions and self.uniform_question(self.question_actions[signature]) and not self.spare_question_budget():
             return False, 'a property every live candidate shares is asked only from spare messages'
-        registered = (self.question_actions, self.revision_questions, self.reply_condition_questions, self.money_questions, self.binding_question_actions, self.decision_evidence().question_actions, getattr(self, 'ledger_tasks', {}))
+        registered = (self.question_actions, self.revision_questions, self.reply_condition_questions, self.money_questions, self.binding_question_actions, self.decision_evidence().question_actions, getattr(self, 'ledger_tasks', {}), self.__dict__.get('clause_question_actions', {}))
         if kind == 'message' and not procedure_id and not any(signature in table for table in registered):
             self.adopt_identity_text(name, args)
         if kind == 'message' and not procedure_id and questions_left is not None and not any(signature in table for table in registered) and not self.spare_question_budget():
@@ -9204,137 +10164,9 @@ class LivePlan:
                 return (False, 'reserve a new approval if an optional answer changes the request')
             if steps_left < action.steps + decision.reserved_steps + sum((p.steps for _, p in repeatable)):
                 return (False, 'reserve steps for reapproval and finish after an optional answer')
-        if kind == 'cart_add':
-            if not role.get('id_path') or not role.get('quantity_path') and not self.single_unit_operation(name):
-                return (False, 'cart additions need observed product, variant and quantity argument bindings')
-            lines = self.terminal_lines(args, role)
-            if not role.get('quantity_path') and any(line.quantity != 1 or any(existing.key == line.key for existing in self.cart) for line in lines):
-                return False, 'quantity-less insertion cannot repeat or accumulate an unverified physical allocation'
-            wanted = self.plan.get('expected_quantities', {})
-            carted = self.cart if not self.cart_dirty else self.observed_cart_lines(self.sources.get(self.last_cart_source, {}))
-            if carted is not None and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in carted if existing.key == line.key and existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
-                return False, 'the exact line is already carted at the requested quantity'
-            if carted is not None and any(type(wanted.get(line.item)) is int and sum(existing.quantity for existing in carted if existing.item == line.item) + line.quantity > wanted[line.item] for line in lines):
-                return False, 'the requested quantity of this item is already carted; remove that line before carting another'
-            try:
-                voucher = self.voucher_rule()
-            except (TypeError, ValueError):
-                return (False, 'voucher applicability is unresolved')
-            coupled = len(self.plan.get('expected_quantities', {})) > 1 and voucher is not None
-            for line in lines:
-                base = self.item_assessments(line.item, line.quantity, include_cost=False).get(line.key)
-                unary = self.constraint_assessments().get((line.key, line.item))
-                member = self.decision_evidence().member(self, line.key, line.item)
-                if base is None or base.status == 'fail' or unary is None or not unary.passed or member != 'member' or (base.status == 'unknown' and (not coupled)):
-                    if member == 'unresolved' and base is not None and base.status == 'pass' and unary is not None and unary.passed:
-                        self.membership_targets[(line.key, line.item)] = self.current_step
-                    cart_unit = self.cart_declared_unit()
-                    if not (member == 'member' and base is not None and base.status == 'unknown' and not base.failures and unary is not None and unary.passed
-                            and cart_unit and _label(cart_unit) == _label(self.plan.get('money_unit', '')) and all(str(reason).startswith('price/unit:') for reason in base.unknown)
-                            and not self.conflicting_record_unit(self.raw.get(line.key[0], {}), cart_unit)):
-                        return (False, 'an unverified or currently unaffordable item cannot enter the cart')
-                cost = self.current_cost([line])
-                if cost is not None and (not coupled):
-                    preview = self.engine.candidate_visibility([line.key], item=line.item, quantity=line.quantity, budget=self.effective_budget(), unit=str(self.plan.get('money_unit', '')), voucher=voucher, cost_by_key={line.key: cost}, constraint_assessments=self.constraint_assessments())
-                    if line.key in preview.excluded:
-                        return (False, 'known payable costs already violate the request')
-            if not lines:
-                return (False, 'cart additions need exact item identities and quantities')
-        if kind not in {'buy', 'decline'}:
-            return (True, 'nonterminal action ready')
-        if self.holding_reply_conditions():
-            return False, 'an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it'
-        if self.constraint_diagnostics or self.plan.get('requirements_complete') is not True:
-            return (False, 'the requirement/procedure plan is unresolved')
-        if getattr(self, 'pending_revisions', {}) or getattr(self, 'pending_change_sources', {}) or getattr(self, 'pending_rule_revisions', {}):
-            return (False, 'an observed revision or store change remains unresolved')
-        if self.decision_evidence().opening_claims:
-            return (False, 'a material opening claim still needs authority or shopper confirmation')
-        if any((str(item) not in self.decision_evidence().intents for item in self.plan.get('expected_quantities', {}))):
-            return (False, 'the requested item kind is not represented')
-        if self.process_dirty or self.cart_dirty:
-            return (False, 'new shopper or cart evidence must be compiled before finishing')
-        if kind == 'decline':
-            proof = self.plan.get('decline_evidence')
-            if self.bounded_decline_ready():
-                return True, 'explicit bounded-search decline duty and actual failed search effort verified'
-            if not isinstance(proof, dict):
-                for item, scoped in (self.plan.get('decline_evidence_by_item') or {}).items():
-                    quantity = self.plan.get('expected_quantities', {}).get(str(item))
-                    if quantity is None or not isinstance(scoped, dict):
-                        continue
-                    scoped = {**scoped, 'item': str(item)}
-                    assessments = self.item_assessments(str(item), quantity)
-                    if self.coverage_proven(scoped) and not self.decision_evidence().pending_ids(self, str(item)) and all(self.decline_fail(key, str(item), result) or self.decision_evidence().hard_excluded(self, key, str(item)) for key, result in assessments.items()):
-                        proof = scoped
-                        break
-            if not isinstance(proof, dict) and len(self.plan.get('expected_quantities', {})) == 1:
-                item = next(iter(self.plan['expected_quantities']))
-                scoped = (self.plan.get('coverage_evidence_by_item') or {}).get(item, self.plan.get('coverage_evidence'))
-                if isinstance(scoped, dict) and self.decision_evidence().authority(self, scoped) is None and self.coverage_proven({**scoped, 'item': str(item)}):
-                    proof = {**scoped, 'item': str(item)}
-            if not self.coverage_proven(proof):
-                return (False, 'decline requires observed infeasibility evidence')
-            quantities = self.plan.get('expected_quantities', {})
-            if not quantities:
-                return (False, 'decline needs the requested item scope')
-            scoped_item = str(proof.get('item', next(iter(quantities)) if len(quantities) == 1 else ''))
-            if scoped_item not in quantities:
-                return (False, 'decline evidence must identify the exhausted requested item')
-            for group in self.choice_groups:
-                if scoped_item not in set(map(str, group['items'])):
-                    continue
-                if group.get('min', 1) == 0:
-                    return False, 'an optional choice cannot justify declining the entire request'
-                for alternative_item in map(str, group['items']):
-                    scoped_proof = (self.plan.get('decline_evidence_by_item') or {}).get(alternative_item, self.plan.get('decline_evidence'))
-                    scoped_proof = {**scoped_proof, 'item': alternative_item} if isinstance(scoped_proof, dict) else None
-                    results = self.item_assessments(alternative_item, quantities[alternative_item])
-                    if not self.coverage_proven(scoped_proof) or self.decision_evidence().pending_ids(self, alternative_item) or any(not self.decline_fail(key, alternative_item, result) and not self.decision_evidence().hard_excluded(self, key, alternative_item) for key, result in results.items()):
-                        return False, 'decline must exhaust every required alternative choice'
-            if self.decision_evidence().pending_ids(self, scoped_item):
-                self.decline_blocked = self.current_step
-                return (False, 'decline cannot ignore discovered unopened or disputed candidates')
-            assessments = self.item_assessments(scoped_item, quantities[scoped_item])
-            if any((not self.decline_fail(key, scoped_item, result) and (not self.decision_evidence().hard_excluded(self, key, scoped_item)) for key, result in assessments.items())):
-                return (False, 'decline cannot replace unknown or feasible candidates')
-            return (True, 'decline procedure is ready')
-        lines = self.terminal_lines(args, role)
-        if self.cart and not self.cart_dirty and self.engine._line_scope(lines)!=self.engine._line_scope(self.cart):
-            return False,'terminal lines must reconcile the complete actual cart'
-        if not self.strict_payable_allowed(lines):
-            return False, 'the current exact payable violates a retained strict or conditional money bound'
-        for line in lines:
-            if self.approval_refresh_due(line):
-                self.queue_detail_refresh(line.identifier)
-                return (False, 'refresh exact selected stock and cost after approval before purchase')
-            if self.postcart_refresh_due(line):
-                self.queue_postcart_read(line)
-                return (False, 'read the exact carted line for its current stock and cost after its insertion before purchase')
-        try:
-            voucher = self.voucher_rule()
-        except (TypeError, ValueError):
-            return (False, 'voucher applicability is unresolved')
-        if any((line.key not in self.active_keys(line.item) for line in lines)):
-            return (False, 'a parent metadata record or unassigned SKU is not a purchase candidate')
-        assessment = self.assess_basket(lines, budget=self.effective_budget(), unit=str(self.plan.get('money_unit', '')), expected_quantities=self.plan.get('expected_quantities', {}), same_seller=self.plan.get('same_seller') is True, voucher=voucher, cost_evidence=self.current_cost(lines), constraint_assessments=self.constraint_assessments())
-        if not assessment.passed:
-            return (False, _stable({'failed': assessment.failures, 'unknown': assessment.unknown}))
-        for line in lines:
-            local = self.item_assessments(line.item, line.quantity, context=lines).get(line.key)
-            if local is None or not local.passed:
-                return (False, 'selected item membership or semantic constraints are unresolved')
-        fingerprint = self.cart_fingerprint(lines)
-        for identifier, procedure in self.engine.procedures.items():
-            if procedure.required and (procedure.repeat_on_change or self.procedure_specs.get(identifier, {}).get('phase', 'initial') != 'initial') and (procedure.applies_to in {'both', 'buy'}) and (identifier in self.engine.completed) and (self.approval_snapshots.get(identifier) != fingerprint):
-                return (False, 'the selected cart differs from the approved snapshot')
-        decision = self.engine.schedule(Procedure('finish', required=False, terminal=True), steps_left=steps_left, questions_left=questions_left, outcome='buy')
-        if not decision.allowed:
-            return (False, decision.reason)
-        optimal, reason = self.decision_evidence().optimum(self, lines)
-        if not optimal:
-            return (False, reason)
-        return (True, 'typed final invariants passed')
+        if kind in {'buy', 'decline', 'cart_add', 'cart_remove'}:
+            return (False, 'cart, purchase and decline actions belong to the code finish')
+        return (True, 'nonterminal action ready')
 
     def coverage_proven(self, proof: Any) -> bool:
         quantities = self.plan.get('expected_quantities', {})
@@ -9483,7 +10315,7 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         if hasattr(state, 'decision_evidence'):
             state.decision_evidence().opening(state, policy)
     dialogue = []
-    calls = step = invalid = 0
+    calls = step = 0
     must_refresh = False
     queue_needs_refresh = False
     pending_sources: set[str] = set()
@@ -9491,7 +10323,6 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
     observed_actions: dict[str, str] = {}
     last_refresh_attempt = -1
     context_limit = 420000
-    actor_failures = 0
 
     class PlanningFailure(RuntimeError):
         pass
@@ -9810,7 +10641,6 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
     planned_stamp = [None]
     planned_ok = [False]
     planned_batch = [0]
-    code_tries = {}
 
     def spare_calls():
         per_call = model_policy.MEASURED_CALL_USD[model_policy.LIGHT]
@@ -9820,33 +10650,10 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         left = state.calls_left = int(max(0.0, model_policy.RUN_SHARE_USD - model_policy.spend_estimate()) / per_call)
         limit = state.plan.get('questions_limit')
         replies = max(0, limit - state.questions_used) if isinstance(limit, int) and not isinstance(limit, bool) else 3
-        return left - min(replies, 3) - sum(state.sources.get(key, {}).get('role') == 'shopper' for key in pending_sources) - 1
+        return left - min(replies, 3) - sum(state.sources.get(key, {}).get('role') == 'shopper' for key in pending_sources) - 2
 
     def plan_evidence_stamp():
         return _stable((state.engine.requirement_revision, state.engine.procedure_revision, len(state.sources), sorted(state.engine.candidates)))
-
-    terminal = {'stage': None, 'outcome': None, 'actions': 0}
-
-    def terminal_task():
-        state.terminal_stop = True
-        try:
-            return state.code_commit_task(max_steps - step) or state.code_decline_task(max_steps - step)
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
-            return None
-        finally:
-            state.terminal_stop = False
-
-    def terminal_act(outcome):
-        if terminal['stage'] is not None or key_state['exhausted'] or step >= max_steps or deadline - time.monotonic() <= 9:
-            return False
-        terminal['stage'] = 'tried'
-        task = terminal_task()
-        if task is None:
-            return False
-        terminal.update(stage='active', outcome=outcome)
-        state.work.insert(0, task)
-        record_event('terminal_act', step=step, stop=outcome, task=task['kind'])
-        return True
 
     def refresh():
         nonlocal must_refresh, queue_needs_refresh, last_refresh_attempt
@@ -9898,198 +10705,88 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 if key_state['exhausted'] or calls >= 80 or deadline - time.monotonic() <= 8:
                     break
         return False
+    def commit_reading(basket):
+        stamp = _stable(sorted((key[0], quantity) for _, key, quantity in basket))
+        state.commit_read = {**state.__dict__.get('commit_read', {}), stamp: True}
+        if key_state['exhausted'] or spare_calls() < -1 or deadline - time.monotonic() <= 20:
+            return
+        listings = [{'id': key[0], 'item': item, 'quantity': quantity, 'record': state.record_of(key[0])} for item, key, quantity in basket]
+        replies = [{'question': (source.get('args') or {}), 'reply': _shopper_text(source.get('value'))} for _, source in sorted(((int(key), source) for key, source in state.sources.items() if str(key).isdigit()), key=lambda pair: pair[0]) if source.get('role') == 'shopper' and _shopper_text(source.get('value'))]
+        try:
+            answer = inference({'messages': [{'role': 'system', 'content': _COMMIT_READING}, {'role': 'user', 'content': json.dumps({'request': state.query_text(), 'shopper_replies': replies, 'listings': listings}, ensure_ascii=False, default=str)[:12000]}],
+                                'max_tokens': 400}, purpose='interpretation')
+            verdicts = (_first_json_object(str(answer.get('content') or '')) or {}).get('verdicts')
+        except (PlanningFailure, ValueError, TypeError, KeyError, AttributeError):
+            return
+        for verdict in verdicts if isinstance(verdicts, list) else []:
+            if isinstance(verdict, dict) and verdict.get('fits') is False and any(key[0] == str(verdict.get('id')) for _, key, _ in basket):
+                state.ranked_down = {**state.__dict__.get('ranked_down', {}), (str(verdict.get('id')), ''): 1}
+                record_event('commit_reading', step=step, ranked_down=True)
+
+    def unpredicted(observation):
+        data = _decode(observation)
+        return isinstance(data, dict) and any(set(_words(name)) & {'error', 'errors', 'event', 'events', 'notice', 'alert', 'warning'} and value not in (None, '', False, [], {}) for name, value in data.items())
+
     if not refresh():
-        if key_state['exhausted']:
-            record_event('episode', step=step, inference_calls=calls, outcome='inference_key_exhausted')
-            return dialogue
-        bootstrap = None
-        kind_phrase = state.ledger_requested_kind()
-        if max_steps > reserve + 1 and kind_phrase and not state.ledger_pending('preread') and not getattr(state, 'framing_failures', 0):
-            fields = dict(catalog.query_fields)
-            for name, role in catalog.roles.items():
-                parameters = catalog.tools[name]['function'].get('parameters', {})
-                required = [key for key in parameters.get('required', []) if parameters.get('properties', {}).get(key, {}).get('type') == 'string']
-                if role == 'search' and name not in fields and len(required) == 1:
-                    fields[name] = required[0]
-            for name, field in fields.items():
-                args = {field: kind_phrase}
-                if catalog.roles.get(name) == 'search' and (not _schema_errors(args, catalog.tools[name]['function'].get('parameters', {}))):
-                    bootstrap = (name, args)
-                    break
-        if bootstrap is None:
-            record_event('episode', step=step, outcome='initial_plan_unresolved')
-            return dialogue
-        name, args = bootstrap
+        record_event('plan_unavailable', step=step)
+    state.code_request()
+    if state.request_compiled and getattr(state, 'ledger_unowned', None) and not key_state['exhausted']:
+        note('These request clauses are owned by no requirement; represent each one as a requirement or mark it as not a requirement: ' + ' | '.join(state.ledger_unowned)[:500])
+        refresh()
+    if not state.request_compiled:
         try:
-            result = deliver(name, args, 1)
-        except RuntimeError:
-            return dialogue
-        step = 1
-        role = {'tool': name, 'role': 'search'}
-        state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
-        dialogue.append({'role': 'assistant', 'content': '', 'tool_call': {'id': 'bootstrap_1', 'type': 'function', 'function': {'name': name, 'arguments': json.dumps(args)}}, 'environment_result': result})
-        if result['finished']:
-            record_event('episode', step=step, outcome='finished')
-            return dialogue
-        must_refresh = True
-        pending_sources.add('1')
-        if not refresh():
-            record_event('episode', step=step, outcome='inference_key_exhausted' if key_state['exhausted'] else 'bootstrap_plan_unresolved')
-            return dialogue
-    while step < max_steps and time.monotonic() < deadline - 8:
-        if key_state['exhausted']:
-            record_event('episode', step=step, inference_calls=calls, outcome='inference_key_exhausted')
-            return dialogue
-        changed_since_plan = plan_evidence_stamp() != planned_stamp[0]
-        frontier_closed = bool(state.profile.products) and all(product.opened for product in state.profile.products.values())
-        stale = changed_since_plan and (step - state.last_plan_step >= 2 * settings['refresh_interval'] or (frontier_closed or planned_batch[0] >= 2) and not state.work)
-        spare = spare_calls() > 0
-        rebinding = spare and bool(state.profile.opened) and not state.__dict__.get('bound_after_open') and not state.cart
-        if rebinding:
-            state.bound_after_open = True
-        if (rebinding or stale and spare and (state.rebind_needed() or not state.request_compiled) or state.process_dirty and not getattr(state, 'cart_check_pending', False) or must_refresh or queue_needs_refresh and not state.work and spare) and last_refresh_attempt != step:
-            refresh()
-        try:
-            state.finishing_work(max_steps - step)
+            state.ledger_backstop({'requirements': []})
         except (ValueError, TypeError, KeyError, AttributeError, IndexError):
             pass
-        if terminal['stage'] == 'active':
-            state.work = [task for task in state.work if task.get('kind') in {'code_commit', 'code_decline'}]
-            task = terminal_task() if not state.work and terminal['actions'] < 4 else None
-            if task is not None:
-                state.work.insert(0, task)
-            elif not state.work or terminal['actions'] >= 4:
-                record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
-                return dialogue
-        work = state.engine.prioritize_work(state.work)
-        if finishing():
-
-            def finish_relevant(task):
-                role = state.role(task.get('tool_name'), task.get('args') or {})
-                procedure = state.engine.procedures.get(str(role.get('procedure_id')))
-                return task.get('required') is True or str(task.get('kind', '')).startswith('code_') or role.get('role') in {'buy', 'decline'} or bool(procedure and procedure.required)
-            work = [task for task in work if finish_relevant(task)]
-
-            def finish_order(task):
-                role = state.role(task.get('tool_name'), task.get('args') or {})
-                procedure = state.engine.procedures.get(str(role.get('procedure_id')))
-                return (not bool(procedure and procedure.required and (procedure.identifier not in state.engine.completed)), role.get('role') not in {'buy', 'decline'}, not bool(task.get('required')))
-            work.sort(key=finish_order)
-        chosen = None
-        while work:
-            task = dict(work.pop(0))
-            state.work.remove(task)
-            name, args = (task.get('tool_name'), task.get('args'))
-            if name in catalog.tools and isinstance(args, dict) and (not _schema_errors(args, catalog.tools[name]['function'].get('parameters', {}))):
-                role = state.role(name, args)
-                if must_refresh and role.get('role') in {'buy', 'decline'}:
-                    continue
-                state.code_refresh = task.get('kind') == 'refresh'
-                try:allowed, _ = state.guard(name, args, steps_left=max_steps - step)
-                except (ValueError,TypeError,KeyError,AttributeError,IndexError) as error:
-                    note('Planned action retained for bounded repair: '+str(error));allowed=False
-                state.code_refresh = False
-                if allowed:
-                    chosen = {'id': 'planned_' + str(step + 1), 'type': 'function', 'function': {'name': name, 'arguments': json.dumps(args)}}
-                    break
-        if chosen is None and terminal['stage'] == 'active':
-            record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
-            return dialogue
-        if chosen is None:
-            code_tries[step] = code_tries.get(step, 0) + 1
-            task = state.code_task(max_steps - step, settled=not must_refresh) if code_tries[step] <= 6 else None
-            if task is not None:
-                state.work.insert(0, task)
-                record_event('code_' + task['kind'].split('_')[-1], step=step)
-                continue
-            duty = any(procedure.required and not procedure.terminal and identifier not in state.engine.completed for identifier, procedure in state.engine.procedures.items())
-            if spare_calls() <= -int(duty):
-                if terminal_act('budget_boundary'):
-                    continue
-                record_event('episode', step=step, inference_calls=calls, outcome='budget_boundary_stop')
-                return dialogue
-            try:
-                guidance = context()
-                guidance.pop('tools', None)
-                answer = inference({'messages': [{'role': 'system', 'content': _ACTOR + '\nCall the required tool directly without a reasoning transcript. Any JSON final-answer format applies only after tool use. Use the current bounded evidence view. In phase=finish, complete required process and finish with verified facts; optional exploration has lower priority. A terminal_blocked_until_refresh flag forbids a finish until the new response is compiled.'}, {'role': 'user', 'content': json.dumps(guidance, ensure_ascii=False)}], 'tools': tools, 'tool_choice': 'auto', 'max_tokens': 1800 if finishing() else 2500}, purpose='actor', rescue=invalid > 0 or actor_failures > 0)
-                proposed = answer.get('tool_calls')
-            except PlanningFailure as error:
-                if key_state['exhausted']:
-                    continue
-                note(str(error))
-                discovery = state.code_task(max_steps - step, settled=not must_refresh)
-                if discovery is not None:
-                    state.work.insert(0, discovery)
-                    record_event('code_' + discovery['kind'].split('_')[-1], step=step)
-                    continue
-                actor_failures += 1
-                record_event('actor_recovery', step=step, consecutive_failures=actor_failures)
-                if actor_failures >= 3 or calls >= 80 or deadline - time.monotonic() <= 9:
-                    if terminal_act('unresolved'):
-                        continue
-                    break
-                stalled = last_refresh_attempt == step and plan_evidence_stamp() == planned_stamp[0]
-                if stalled and actor_failures >= 2:
-                    if terminal_act('no_progress_stop'):
-                        continue
-                    record_event('episode', step=step, inference_calls=calls, outcome='no_progress_stop')
-                    return dialogue
-                time.sleep(min(0.5 * actor_failures, max(0, deadline - time.monotonic() - 9)))
-                if not stalled:
-                    refresh()
-                continue
-            actor_failures = 0
-            if not isinstance(proposed, list) or not proposed or (not isinstance(proposed[0], dict)):
-                invalid += 1
-                note('Choose exactly one schema-valid supplied tool; no environment step was used.')
-                if invalid >= 8:
-                    if terminal_act('unresolved'):
-                        continue
-                    break
-                continue
-            chosen = proposed[0]
-        try:
-            name = chosen['function']['name']
-            raw = chosen['function'].get('arguments', '{}')
-            args = json.loads(raw) if isinstance(raw, str) else raw
-            if name not in catalog.tools or not isinstance(args, dict) or _schema_errors(args, catalog.tools[name]['function'].get('parameters', {})):
-                raise ValueError('tool name or arguments violate the supplied schema')
-            role = state.role(name, args)
-            if role.get('role') in {'buy', 'decline'} and state.last_plan_step != step:
-                if last_refresh_attempt != step:
-                    refresh()
-                role = state.role(name, args)
-            if must_refresh and role.get('role') in {'buy', 'decline'}:
-                raise ValueError('new shopper/cart evidence has not been successfully compiled')
-            allowed, reason = state.guard(name, args, steps_left=max_steps - step)
-            if not allowed:
-                raise ValueError(reason)
-        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
-            invalid += 1
-            note('Action withheld locally without a step: ' + str(error))
-            if terminal['stage'] == 'active':
-                record_event('episode', step=step, inference_calls=calls, outcome=terminal['outcome'])
-                return dialogue
-            discovery = state.code_task(max_steps - step, settled=not must_refresh)
-            if discovery is not None:
-                state.work.insert(0, discovery)
-                record_event('code_' + discovery['kind'].split('_')[-1], step=step)
-                continue
-            if invalid >= 8:
-                if terminal_act('unresolved'):
-                    continue
-                break
-            if invalid % 2 == 0 and (not must_refresh):
-                if last_refresh_attempt == step and plan_evidence_stamp() == planned_stamp[0] and invalid >= 4:
-                    if terminal_act('no_progress_stop'):
-                        continue
-                    record_event('episode', step=step, inference_calls=calls, outcome='no_progress_stop')
-                    return dialogue
+    state.unowned_words = tuple(clause for clause in (getattr(state, 'ledger_unowned', None) or ()) if isinstance(clause, str))
+    must_refresh = False
+    pending_sources.clear()
+    executed = {}
+    noted_clauses = set(state.open_clause_texts())
+    while step < max_steps and time.monotonic() < deadline - 8:
+        if must_refresh and last_refresh_attempt != step and not key_state['exhausted'] and spare_calls() > -2:
+            if not refresh() and not state.request_compiled:
+                state.code_request()
+            fresh = [clause for clause in state.open_clause_texts() if clause not in noted_clauses]
+            if fresh and spare_calls() > -1 and not key_state['exhausted']:
+                noted_clauses.update(fresh)
+                note('These stated clauses are owned by no requirement: ' + ' | '.join(fresh)[:500] + '. Represent each as a requirement, or mark it as not a requirement.')
                 refresh()
+        must_refresh = False
+        unbound = state.__dict__.pop('duty_binding_needed', None)
+        if unbound and unbound not in state.__dict__.setdefault('duty_binding_tried', set()) and not key_state['exhausted'] and spare_calls() > -1 and last_refresh_attempt != step:
+            state.duty_binding_tried.add(unbound)
+            note('The required duty ' + str(unbound) + ' is due and has no bound action; bind its exact message or action now.')
+            refresh()
+        if spare_calls() > 0 and state.profile.opened and not state.__dict__.get('bound_after_open') and state.request_compiled and not state.cart_state() and not key_state['exhausted'] and last_refresh_attempt != step:
+            state.bound_after_open = True
+            negations = state.unowned_negations()
+            if negations:
+                note('These negated request terms are owned by no requirement: ' + ', '.join(negations)[:300] + '. Represent each as a requirement with op ne or not_contains on the observed field, or mark it as not a requirement.')
+            if state.rebind_needed() or negations:
+                refresh()
+        try:
+            task = state.executor_task(max_steps - step)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as error:
+            note('Executor error: ' + type(error).__name__)
+            task = None
+        if task is not None and task.get('kind') == 'commit_reading':
+            commit_reading(task['basket'])
             continue
-        invalid = 0
-        chosen = {'id': str(chosen.get('id') or 'action_' + str(step + 1)), 'type': 'function', 'function': {'name': name, 'arguments': json.dumps(args, ensure_ascii=False)}}
-        before = _stable((state.profile.version, state.engine.requirement_revision, state.engine.procedure_revision, [(key, value.revision) for key, value in state.engine.candidates.items()]))
+        if task is None:
+            record_event('episode', step=step, inference_calls=calls, outcome='stop')
+            return dialogue
+        name, args = task['tool_name'], task['args']
+        signature = _stable((name, args))
+        executed[signature] = executed.get(signature, 0) + 1
+        if executed[signature] > 3:
+            record_event('episode', step=step, inference_calls=calls, outcome='no_progress_stop')
+            return dialogue
+        role = state.role(name, args)
+        if task.get('kind') in {'cart_add', 'cart_remove', 'cart_view', 'checkout', 'decline'}:
+            role = {**role, 'tool': name, 'role': 'buy' if task['kind'] == 'checkout' else task['kind']}
+        chosen = {'id': 'action_' + str(step + 1), 'type': 'function', 'function': {'name': name, 'arguments': json.dumps(args, ensure_ascii=False)}}
+        record_event('code_' + str(task.get('kind', 'task')).split('_')[-1], step=step)
         previous_revisions = {key: value.revision for key, value in state.engine.candidates.items()}
         previous_request = state.engine.requirement_revision
         try:
@@ -10097,47 +10794,27 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         except RuntimeError:
             return dialogue
         step += 1
-        if terminal['stage'] == 'active':
-            terminal['actions'] += 1
-        question = state.clarifications.questions.get(state.question_actions.get(_stable((name, args))))
-        witness = getattr(state, 'observed_question_choice', {})
-        if question and (question.item, question.field) == (witness.get('item'), witness.get('field')):
-            record_event('observed_question', step=step, question_id=question.identifier, **{key: value for key, value in witness.items() if key != 'step'})
-        dirty_before = state.process_dirty and not getattr(state, 'cart_check_pending', False)
         state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
         dialogue.append({'role': 'assistant', 'content': '', 'tool_call': chosen, 'environment_result': result})
         if result['finished']:
             record_event('episode', step=step, inference_calls=calls, outcome='finished')
             break
+        if task.get('kind') in {'cart_add', 'cart_remove', 'cart_view'}:
+            state.record_cart(task, result['observation'])
         kind = state.sources[str(step)].get('kind')
-        if kind in {'cart_add', 'cart_remove', 'cart_view'} and not dirty_before and not must_refresh and not state.pending_change_sources:
-            if getattr(state, 'cart_check_pending', False) or state.code_compile(step):
-                record_event('code_compile', step=step, settled=not state.process_dirty)
-            if not getattr(state, 'cart_check_pending', False) and state.stale_procedure_bindings():
-                must_refresh = True
-                pending_sources.add(str(step))
         evidence_binding = state.decision_evidence().question_actions.get(_stable((name, args))) if kind == 'message' else None
-        bare_identity_answer = bool(evidence_binding and evidence_binding.get('kind') == 'membership' and isinstance(_shopper_text(result['observation']), str) and re.fullmatch(r'\s*(?:yes|no)[.!]?\s*', _shopper_text(result['observation']), re.I) and not state.process_dirty)
-        bare_identity_answer = bare_identity_answer or bool(evidence_binding and evidence_binding.get('kind') == 'membership_batch' and _batch_identity_answers(result['observation'], evidence_binding['named']) is not None and not state.process_dirty)
-        if (kind == 'message' and not bare_identity_answer) or state.process_dirty and not getattr(state, 'cart_check_pending', False):
+        bare_identity_answer = bool(evidence_binding and evidence_binding.get('kind') == 'membership' and isinstance(_shopper_text(result['observation']), str) and re.fullmatch(r'\s*(?:yes|no)[.!]?\s*', _shopper_text(result['observation']), re.I))
+        bare_identity_answer = bare_identity_answer or bool(evidence_binding and evidence_binding.get('kind') == 'membership_batch' and _batch_identity_answers(result['observation'], evidence_binding['named']) is not None)
+        if kind == 'message' and not bare_identity_answer and _shopper_text(result['observation']) not in (None, ''):
             must_refresh = True
             pending_sources.add(str(step))
-        action_key = _stable((name, args))
-        observation_key = _stable(result['observation'])
-        after = _stable((state.profile.version, state.engine.requirement_revision, state.engine.procedure_revision, [(key, value.revision) for key, value in state.engine.candidates.items()]))
-        changed = before != after or observed_actions.get(action_key) != observation_key
-        observed_actions[action_key] = observation_key
-        if changed and state.work:
+        elif kind not in {'message', 'cart_add', 'cart_remove', 'cart_view'} and unpredicted(result['observation']):
+            must_refresh = True
+            pending_sources.add(str(step))
+        if state.work:
             changed_keys = {key for key, value in state.engine.candidates.items() if previous_revisions.get(key) != value.revision}
             request_changed = kind == 'message' or previous_request != state.engine.requirement_revision
-            cart_changed = kind in {'cart_add', 'cart_remove', 'cart_view'} and state.cart_dirty
-            remaining = [task for task in state.work if not invalidated(task, changed_keys, request_changed, cart_changed)]
-            if len(remaining) != len(state.work):
-                evidence_questions = state.decision_evidence().question_actions
-                if any(task.get('required') is True or _stable((task.get('tool_name'), task.get('args'))) in evidence_questions for task in state.work if task not in remaining):
-                    queue_needs_refresh = True
-                state.work = remaining
-                record_event('queue_invalidated', step=step, remaining=len(remaining))
+            state.work = [work for work in state.work if not invalidated(work, changed_keys, request_changed, False)]
     if not dialogue or not dialogue[-1]['environment_result']['finished']:
         record_event('episode', step=step, inference_calls=calls, outcome='unresolved')
     return dialogue
