@@ -20,4 +20,4 @@ def send(text):
 ep.interviewer.send = send
 ep.interviewer.understand = lambda q, r, v=None: {'needs': [], 'no_preference': []}
 ep.interviewer.run()
-print('pacing', ep.brief.pacing)
+print('pacing', ep.brief.literal.get('pacing'))

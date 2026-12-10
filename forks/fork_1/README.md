@@ -31,6 +31,42 @@ table and to their own ledgers, which name the version file.
 | [v5](agent_v5.py) ([record](agent_v5.json)) | 2026-12-10 | R6.2 | `f76c3fe4e` | 158,317 | `c8b2cf10e2ba93a748d2d09930d8ce3a3d9049c76e79596ee70a43a1c6614e0c` | record: pass | run26, R20 qualifying replica (on the user's instruction): 19/30, 7 wrong orders, 3 wrong declines, $0.0198 per episode ($0.595). Replaying run26's outputs on v4 ([`replica_replay.py`](replica_replay.py), [output](analysis/replica_replay_run26_v4.out)) diverges only at the last call of the two dearest episodes, with the same verdicts: v5's change moved no verdict. The replica scored v0 (R4.6) 22/30 against its real 0.70. run27, six four-goal replica baskets (on the user's instruction): 0/6 complete, 13/24 goals, $0.0389 per episode ($0.234). In 5 of 6 episodes the new spend cap ($0.0377) was reached at the last model call, after 32-62 of 128 steps; fork_2 on the same baskets: 16-18/24 goals, 2-3 complete. | none | Frozen; the candidate until run28 judges v6. Expected to pass the 0.55 qualifying gate; the race score is the objective. v4 with the run-cost rules: spend cap $0.0377 from the run caps less the validator's share, a reserve of each model's dearest call, key refusals read as the validator reads them |
 | [v6](agent_v6.py) ([record](agent_v6.json)) | 2026-12-10 | R6.3 | `e22491236` | 160,965 | `6fe23513038e6939e4d38f1d889347242c76fa911f0830470ee4332481589dde` | record: pass | run28, the six four-goal replica baskets of run27 (on the user's instruction): 0/6 complete, 12/24 goals (v5 run27: 13/24), $0.0331 per episode ($0.198), every episode within the cap (max $0.0359). The light reading misread one renamed contract (one item instead of four, the finishing tool taken as the detail tool), which ordered one line; the other five read as the strong model had. The plan's savings went to the loop, whose calls grow from about $0.0005 to $0.0035 as the transcript grows: episodes ended at steps 45-99 of 128 (section "Version 6") | none | Frozen; not better than v5 on baskets. Not proposed for submission. v5 with the cap spent where the basket needs it: pre-call projected cost, strong request reading only when it fits, a code-only pass once the cap is spent, no partial basket (section "Version 6") |
 
+## Version 7 (in the working source; not frozen)
+
+v7 implements the scope of the [root-cause analysis](analysis/v7-rca-2026-12-10.md). It keeps V6-1 (projected
+call cost) and V6-4 (no partial basket at the code finish), reverts V6-2 and replaces V6-3.
+
+| Change | What it does | Offline evidence |
+|---|---|---|
+| C1. Transcript cache | A loop call to an Anthropic model marks the system head and the transcript's last message for caching. If the provider refuses the marked request's shape (400/422), it is sent again unmarked and marking stays off for the episode. Trimming, when the transcript passes 110,000 characters, cuts to 70% in one step, so the cached prefix stays stable between trims. | [`checks/v7.py`](checks/v7.py): marking, unchanged transcript, the unmarked retry |
+| C2. One short question per message | Every message asks one property, in a plain noun phrase, for the item's own short name, with no listed values and no extra clause, for example "What sleeve length would you like for the women's sweater?". A property is not asked if its plain name is not a short noun phrase, or if its values are long free text. The two-property form, the request and reply flags for pacing and the store examples are removed. | `checks/v7.py`; the interview checks show only the changed wording |
+| C3. Strong reading; role checks | The request is read by the strong model again (V6-2 reverted). A reading that names no checkout tool, or that gives a tool described as ending the task a role other than checkout or decline, is read again by the next model. Such a mapping is never adopted. The code's own role guess also reads "checks out" as checkout. | [`checks/budget.py`](checks/budget.py), `checks/v7.py` |
+| C4. Prove before the finish | Whenever the loop ends with steps left, for any reason, code reads each item's held line and its unread candidates, three at a time, until a read eligible line exists or none is left. A held line is swapped for a better-standing candidate. The code finish reads its basket the same way. | `checks/budget.py` |
+| C4a. Search on before declining | At the code finish, an item none of whose read candidates stands clear of a contradiction gets two things while steps remain: its unread candidates are read, and its own search is paged on (`cover`, now paging and allowed with listings present). The run28 replay found the jam this way. | `checks/v7.py` |
+| C4b. Decline through a shared finishing tool | The reading may name one tool for both checkout and decline, with different arguments (for example `ConcludeTask` with `KindType` commit or no_order). The code finish then ends without buying through that tool, using its no-purchase arguments; before, the decline was dropped and the episode stayed unfinished. | `checks/v7.py` |
+| C5. Aisle questions after the item's listings | In a basket, an item's aisle is asked about only once a listing named like the item is on the shelf. | `checks/v7.py` |
+
+**Regressions (offline, no cost).**
+- **Checks:** `checks/v7.py` 16/16 and `checks/budget.py` 5/5. `costs` gives 10/10; `compat` and `values` give the
+  same output as v6; the interview checks differ only in the new wording.
+- **smoke:**
+  - single goals 30/30 in the default, pacing, and text-record-with-confused-shopper worlds;
+  - two-goal baskets 15/15 and three-goal baskets 10/10.
+- **Replays.** The v7 reading prompt differs from the recorded one, so every replay diverges at the first call and
+  later served outputs answer other requests:
+  - run25 gives 30/30;
+  - run26 gives 19/30 with 7 wrong orders, the same verdicts as v5;
+  - run27 gives 11/24 and run28 10/24, one basket complete. These are not comparable with the paid results.
+
+  No replay errors or hangs.
+- **Gate:** `build_fork.py` passes on 162,947 bytes. It found no security fault, identity finding or explanatory
+  text; the accepted collision is "free". The structural Jaccard is at most 0.0078 (fork_2's dist), with no identical
+  function.
+
+**Not measurable offline:**
+- what C2's questions draw from shoppers;
+- C1's cache use, which needs `cached_tokens` in a paid run's usage records.
+
 ## Version 6 (R6.3, frozen as [agent_v6.py](agent_v6.py))
 
 **Root cause of the four-goal result (run27, v5).** v5 has one spend cap per episode ($0.0377, run-cost rule 3), but

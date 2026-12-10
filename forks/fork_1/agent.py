@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import math
 import re
 import time
 from typing import Any
@@ -25,14 +24,13 @@ AFFORD_FLOOR = 256
 STRONG_CHAR = 2.0e-06
 LIGHT_CHAR = 3.0e-07
 GUESS_MARGIN = 1.25
-PLAN_CHAR = 1.5e-06
-STEP_ROOM = 0.0004
-LIGHT_ROOM = 0.002
 PLANNER_TURNS = 44
 CHAT_CHARS = 110000
+TRIM_SHARE = 0.7
 OBSERVATION_CHARS = 5000
 AUTO_PAGES = 6
 FINISH_RESERVE = 2
+READ_ROUND = 3
 
 
 def now() -> float:
@@ -179,6 +177,7 @@ class Gateway:
         self.spent = 0.0
         self.no_credit = False
         self.paid: dict[str, list[float]] = {}
+        self.mark_tail = True
         self.call_cap = LLM_CALL_CAP
         self.clients: dict[str, Any] = {}
         self.log: list[dict[str, Any]] = []
@@ -227,6 +226,7 @@ class Gateway:
             size = len(compact(messages)) + (len(compact(tools)) if tools else 0)
             if self.spent + self.expected(model, size) > SPEND_CAP:
                 continue
+            tailed = self.mark_tail and model.startswith('anthropic/') and len(messages) > 2
             shrunk = False
             for attempt in range(3):
                 if not self.can_think():
@@ -245,6 +245,10 @@ class Gateway:
                         return message
                     break
                 status, said = refusal_of(result, data)
+                if tailed and status in (400, 422):
+                    self.mark_tail = tailed = False
+                    body = dict(body, messages=self.cache_marked(model, messages))
+                    continue
                 if key_spent(status, said):
                     self.no_credit = True
                     return None
@@ -275,9 +279,6 @@ class Gateway:
         rate = cost / chars if chars and cost > 0 else (STRONG_CHAR if model == STRONG_MODEL else LIGHT_CHAR)
         return rate * size * GUESS_MARGIN
 
-    def starved(self) -> bool:
-        return self.spent + LIGHT_ROOM > SPEND_CAP
-
     def can_think(self) -> bool:
         return (not self.no_credit and self.calls < self.call_cap and self.spent < SPEND_CAP
                 and self.elapsed() < EPISODE_SECONDS - 12)
@@ -285,18 +286,22 @@ class Gateway:
     def strong_first(self) -> list[str]:
         return [STRONG_MODEL, FAST_MODEL] if self.spent < STRONG_SPEND_LIMIT else [FAST_MODEL, BACKUP_MODEL]
 
-    @staticmethod
-    def cache_marked(model: str, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    def cache_marked(self, model: str, messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if not model.startswith('anthropic/') or not messages:
             return messages
         marked = [dict(m) for m in messages]
         head = marked[0]
         if head.get('role') == 'system' and isinstance(head.get('content'), str):
             head['content'] = [{'type': 'text', 'text': head['content'], 'cache_control': {'type': 'ephemeral'}}]
+        tail = marked[-1]
+        if self.mark_tail and len(marked) > 2 and isinstance(tail.get('content'), str) and tail['content']:
+            tail['content'] = [{'type': 'text', 'text': tail['content'], 'cache_control': {'type': 'ephemeral'}}]
         return marked
 
 
 ROLE_NAMES = ('search', 'detail', 'offer', 'compare', 'ask', 'cart', 'uncart', 'cart_view', 'buy', 'decline')
+ENDS_TASK = re.compile(r'\b(?:finish(?:es)? the (?:task|session|episode|conversation|chat|interaction)|ends? the (?:task|session|episode|conversation|chat|interaction|run)|accepts? no (?:more|further) (?:actions|calls|steps|messages)|closes? (?:out|the (?:task|session|episode|conversation)))\b', re.I)
+FINISHING = ('buy', 'decline')
 CHARGE_EFFECT = re.compile(r'\b(?:buys?|purchases?|charges?|bills?|pays?)\b[^.]{0,60}\b(?:immediately|automatically|at once|right away|the (?:shopper|customer)|top result|each search|every search)\b', re.I)
 
 
@@ -308,6 +313,8 @@ class ToolKit:
         self.roles: dict[str, str] = {}
         self.fixed_args: dict[str, dict[str, Any]] = {}
         self.charging = {n for n, fn in self.by_name.items() if CHARGE_EFFECT.search(str(fn.get('description') or ''))}
+        self.enders = {n for n, fn in self.by_name.items() if ENDS_TASK.search(str(fn.get('description') or ''))}
+        self.shared_decline: dict[str, Any] = {}
 
     def params(self, name: str | None) -> dict[str, Any]:
         schema = (self.by_name.get(name) or {}).get('parameters') or {}
@@ -428,12 +435,12 @@ class ToolKit:
             text = ' '.join(tokens(name)) + ' ' + self.description(name).lower()
             if re.search(r'\b(?:abstain|decline|refuse|walk away|no match|nothing (?:fits|found)|give up|without (?:buying|a purchase))', text):
                 take('decline', name)
-            elif re.search(r'\b(?:checkout|check out|finali[sz]e|settle|place (?:the )?order|complete (?:the )?(?:order|purchase))', text) and not self.lines_param(name):
+            elif re.search(r'\b(?:checkout|check(?:s|ed|ing)? out|finali[sz]e|settle|place (?:the )?order|complete (?:the )?(?:order|purchase))', text) and not self.lines_param(name):
                 take('buy', name)
             elif re.search(r'^(?:\S+ ){0,3}(?:buy|purchase)\b', ' '.join(tokens(name)) + ' ' + self.description(name).lower()) and re.search(r'\bends?\b|\bsession\b|\border\b', text) and name not in self.charging:
                 take('buy', name)
         for name in self.by_name:
-            if name in guessed.values():
+            if name in guessed.values() or name in self.enders:
                 continue
             text = ' '.join(tokens(name)) + ' ' + self.description(name).lower()
             lead = ' '.join(tokens(name)) + ' ' + ' '.join(self.description(name).lower().split()[:8])
@@ -457,12 +464,21 @@ class ToolKit:
                 take('search', name)
         return guessed
 
+    def role_fault(self, proposed: Any) -> str:
+        proposed = proposed if isinstance(proposed, dict) else {}
+        if not isinstance(proposed.get('buy'), str) or proposed['buy'] not in self.by_name:
+            return 'no checkout tool'
+        wrong = sorted(f'{name} as {role}' for role, name in proposed.items() if role not in FINISHING and name in self.enders)
+        return ('ends the task: ' + ', '.join(wrong)) if wrong else ''
+
     def adopt_roles(self, proposed: Any):
         guessed = self.guess_roles()
         chosen: dict[str, str] = {}
         proposed = proposed if isinstance(proposed, dict) else {}
         for role in ROLE_NAMES:
             name = proposed.get(role)
+            if role not in FINISHING and name in self.enders:
+                continue
             if isinstance(name, str) and name in self.by_name and name not in chosen.values():
                 chosen[role] = name
         for role, name in guessed.items():
@@ -1116,7 +1132,6 @@ PLAN_PROMPT = """Read a shopper's request for an online store and the store's to
 "pick": "cheapest" when the lowest price or total is asked for, "most" or "least" for the extreme of some measure, else "any". "pick_measure": that measure, or "".
   When the request asks for several products, each item may also carry "budget" (the most the shopper will pay for that item alone, when the request gives a separate amount per item, else null) and "pick" (that item's own rule, when the pick rule applies to some items only, else null).
 "messages": how many messages the shopper allows the agent to send, or null.
-"one_at_a_time": true when the request asks for one question per message or to be asked singly, else false.
 "steps": how many steps or tool calls the request allows, or null.
 "duties": steps the request requires besides finding and buying, each {"when": "before_search" (before looking at the store), "after_search" (once listings are found, such as telling the shopper what is on offer), "before_order" (right before checking out, such as an approval or telling the total) or "before_end" (just before ending without a purchase), "kind": "approval" (get the shopper's OK), "tell" (tell the shopper something), "ask" (check something with the shopper), "read" (look at something first) or "other", "what": at most 15 words, "message": for a "before_search" step that messages the shopper, the short plain message that carries it out, else ""}. [] when there are none. Requirements, budget, limits and how to end when nothing fits are not duties.
 "quiet_decline": true when the request says not to suggest or name alternatives if nothing fits, false when it asks for them, else null.
@@ -1130,7 +1145,6 @@ REPLY_PROMPT = """An assistant sent the shopper the message below about the item
 {"needs": [{"item": item number, "property": the shopper's word for the property, "op": "eq", "ne", "one_of", "min", "max", "above", "below", "range" or "ref", "value": the value as the shopper states it (a list for "one_of" and "ne", a number for limits, [low, high] for "range"), "unit": the unit of a number or "", "quote": the reply's words}] for every firm requirement the reply states,
  "no_preference": [the properties the shopper said they do not mind; not minding never removes a requirement already in force],
  "unclear": true when the reply shows the shopper did not understand the message or asks for it again or more simply,
- "one_at_a_time": true when the reply asks for fewer questions per message,
  "approved": true when the reply approves what was proposed, false when it refuses it, null otherwise,
  "budget": a new budget the shopper states outright as a number, else null,
  "changes": [only a change the shopper states outright, such as dropping a requirement they name, in at most 15 words each]}
@@ -1148,7 +1162,7 @@ Answer with ONE compact JSON object and nothing else: {"verdicts": ["meets" or "
 AISLE_PROMPT = """A shopper wants the product below. The store shelves its listings under the category labels listed. Which labels hold that kind of product itself, not parts, accessories or refills for it and not other products? Answer with ONE compact JSON object and nothing else: {"labels": [labels copied exactly]}, [] when none does.
 """
 
-WORDING_PROMPT = """For each product attribute below, write how a shop assistant would name it to a shopper in everyday words (at most four words, no codes or abbreviations), and pick the two listed values a shopper would recognise most easily. Copy the values exactly as listed. Answer with ONE compact JSON object and nothing else: {"<attribute as given>": {"words": "...", "examples": ["...", "..."]}, ...}
+WORDING_PROMPT = """For each product attribute below, write how a shop assistant would name it to a shopper: a short noun phrase of at most four everyday words, such as "sleeve length" or "screen size", with no codes, abbreviations or question words. Answer with ONE compact JSON object and nothing else: {"<attribute as given>": {"words": "..."}, ...}
 """
 
 COMPOSE_PROMPT = """Write the message a shopping assistant sends the shopper to carry out the step below, which the shopper's request requires. Use only the listings shown, with their names and prices as given. Plain words, at most 70 words, no question unless the step asks one. Answer with ONE compact JSON object and nothing else: {"message": "..."}
@@ -1222,7 +1236,6 @@ class Brief:
         self.wishes: list[str] = []
         self.notes: list[str] = []
         self.literal: dict[str, Any] = {}
-        self.pacing = False
 
     def adopt(self, plan: dict[str, Any]):
         for entry in as_list(plan.get('items')):
@@ -1259,7 +1272,6 @@ class Brief:
         words_given = plan.get('decline_words')
         self.decline_words = words_given.strip() if isinstance(words_given, str) and words_given.strip() else None
         self.wishes = [str(w) for w in as_list(plan.get('wishes')) if str(w).strip()]
-        self.pacing = plan.get('one_at_a_time') is True
         self.read_literal_terms()
 
     def sentences(self) -> list[str]:
@@ -1288,7 +1300,7 @@ class Brief:
                 word = match.group('n').lower()
                 counts.append(int(word) if word.isdigit() else SMALL_NUMBERS.get(word))
         if PACING_CUE.search(self.request):
-            self.pacing = self.literal['pacing'] = True
+            self.literal['pacing'] = True
         counts = [c for c in counts if c is not None]
         if len(set(counts)) == 1:
             self.literal['messages'] = counts[0]
@@ -1621,11 +1633,12 @@ class Assessor:
         if not labels:
             return None
         item = episode.brief.items[index - 1]
-        signature = tuple(sorted(labels))
+        kind = content(words(item.name)) + content(words(item.category))
+        shown = len(episode.brief.items) == 1 or any(any(alike(w, x) for w in content(words(l.name())) for x in kind) for l in episode.shelf.listings.values())
+        signature = (tuple(sorted(labels)), shown)
         cached = self.aisle_cache.get(index)
         if cached and cached[0] == signature:
             return cached[1]
-        kind = content(words(item.name)) + content(words(item.category))
         if item.category:
             exact = {k for k in labels if same_key(k, item.category)}
             if exact:
@@ -1636,11 +1649,11 @@ class Assessor:
         if len(fits) == 1 and related == fits:
             self.aisle_cache[index] = (signature, fits)
             return fits
-        if cached and not (related - set(cached[0])) and cached[1] is not None:
+        if cached and not (related - set(cached[0][0])) and cached[1] is not None:
             self.aisle_cache[index] = (signature, cached[1])
             return cached[1]
         result: set[str] | None = fits or None
-        if self.aisle_calls.get(index, 0) < 3 and episode.gateway.can_think():
+        if shown and self.aisle_calls.get(index, 0) < 3 and episode.gateway.can_think():
             self.aisle_calls[index] = self.aisle_calls.get(index, 0) + 1
             prompt = (AISLE_PROMPT + '\nPRODUCT: ' + item.name + (f' (the request calls its category "{item.category}")' if item.category else '')
                       + '\nREQUEST: ' + clip(episode.brief.request, 600) + '\n\nLABELS:\n' + '\n'.join(f'- {v}' for v in sorted(labels.values())))
@@ -1684,8 +1697,6 @@ class Interviewer:
         self.episode = episode
         self.sent = 0
         self.done = False
-        self.one_each = False
-        self.plain = False
         self.asked: set[tuple[int, str]] = set()
         self.words: dict[tuple[int, str], tuple[str, list[str]]] = {}
         self.done_items: set[int] = set()
@@ -1744,6 +1755,8 @@ class Interviewer:
         for name, entry in stats.items():
             if entry['count'] < 2 or len(entry['values']) < 2:
                 continue
+            if sum(entry['values'][v] for v in entry['values'] if len(v.split()) > 4 or ':' in v) * 2 > sum(entry['values'].values()):
+                continue
             evenness = 1 - max(entry['values'].values()) / max(1, sum(entry['values'].values()))
             examples = sorted(entry['values'], key=lambda v: -entry['values'][v])[:12]
             ranked.append((-evenness, -entry['count'], name, examples))
@@ -1760,28 +1773,20 @@ class Interviewer:
             answer = episode.gateway.ask_json(WORDING_PROMPT + '\nATTRIBUTES:\n' + lines, [FAST_MODEL, BACKUP_MODEL], 700)
         for index, name, values in missing:
             given = answer.get(name) if isinstance(answer, dict) else None
-            words = str(given.get('words') or '').strip() if isinstance(given, dict) else ''
-            examples = [str(e) for e in as_list(given.get('examples')) if str(e).strip().lower() in values] if isinstance(given, dict) else []
-            self.words[(index, name)] = (words if 0 < len(words) <= 40 else name, (examples or values)[:2])
+            words = str(given.get('words') or '').strip().lower() if isinstance(given, dict) else ''
+            self.words[(index, name)] = next((w for w in (words, name.lower()) if noun_phrase(w)), '')
 
     def question(self, item: Item, props: list[tuple[str, list[str]]], again: bool = False, index: int = 1) -> str:
-        if not props:
+        thing = short_name(item.name)
+        named = [self.words.get((index, name)) or '' for name, _ in props]
+        named = [w for w in named if w]
+        if not named:
             if again:
-                return f'Sorry, let me ask more simply: is there anything else you need in the {item.name}?'
-            return f'Is there anything else the {item.name} must have that you have not mentioned yet?'
-        parts = []
-        for name, values in props:
-            words, examples = self.words.get((index, name), (name, values[:2]))
-            parts.append((words, ' or '.join(clip(e, 30) for e in examples[:2])))
+                return f'Is there anything more you need in the {thing}?'
+            return f'Is there anything else the {thing} must have?'
         if again:
-            words, examples = parts[0]
-            return f'Sorry, let me ask more simply. What {words} would you like for the {item.name}?' + (f' For example {examples}.' if examples else '')
-        if len(parts) == 1:
-            words, examples = parts[0]
-            return f'For the {item.name}, which {words} would you like?' + (f' For example {examples}.' if examples else '') + " Or tell me if you don't mind."
-        first, second = parts[0], parts[1]
-        return (f'For the {item.name}: which {first[0]}' + (f' (for example {first[1]})' if first[1] else '')
-                + f' and which {second[0]}' + (f' (for example {second[1]})' if second[1] else '') + " would you like? Tell me if you don't mind either.")
+            return f'Which {named[0]} do you want for the {thing}?'
+        return f'What {named[0]} would you like for the {thing}?'
 
     def run(self) -> str:
         episode = self.episode
@@ -1802,6 +1807,7 @@ class Interviewer:
             queue += found or [(index, '', [], -1.0)]
         queue.sort(key=lambda entry: -entry[3])
         self.phrase(queue)
+        queue = [entry for entry in queue if not entry[1] or self.words.get((entry[0], entry[1]))]
         self.done_items.update(ready)
         self.done = len(self.done_items) == total
         lines: list[str] = []
@@ -1810,10 +1816,7 @@ class Interviewer:
         while queue and self.sent < limit and self.messages_left() - self.reserve() > 0 and episode.gateway.steps_left() > FINISH_RESERVE + 3 and not episode.gateway.finished:
             index = queue[0][0]
             item = episode.brief.items[index - 1]
-            budget = self.messages_left() - self.reserve()
-            alone = again or self.one_each or self.plain or episode.brief.pacing
-            size = 1 if alone else max(1, min(2, math.ceil(len(queue) / max(1, budget))))
-            chosen = [entry for entry in queue if entry[0] == index][:size]
+            chosen = queue[:1]
             text = self.question(item, [(name, values) for _, name, values, _ in chosen if name], again, index)
             reply = self.send(text)
             if reply is None:
@@ -1824,10 +1827,8 @@ class Interviewer:
             unclear = bool(heard.get('unclear')) or (not heard.get('needs') and bool(UNCLEAR_CUE.search(reply)))
             self.apply(heard, index, settle=not unclear)
             lines.append(f'Q: {text}\nA: {reply}')
-            pacing = bool(heard.get('one_at_a_time')) or bool(PACING_CUE.search(reply))
             again = False
             if unclear:
-                self.plain = True
                 episode.trace('interview_unclear', size=len(chosen))
                 if (index, chosen[0][1]) not in retried:
                     retried.add((index, chosen[0][1]))
@@ -1835,11 +1836,6 @@ class Interviewer:
                     queue = [chosen[0]] + [entry for entry in queue if entry not in chosen]
                     again = True
                     continue
-            elif pacing and len(chosen) > 1:
-                self.one_each = True
-                episode.trace('interview_single', size=len(chosen))
-                queue = [entry for entry in queue if entry is not chosen[0]]
-                continue
             queue = [entry for entry in queue if entry not in chosen]
         if not lines:
             return ''
@@ -1899,6 +1895,18 @@ class Interviewer:
                 brief.notes.append(str(change).strip())
                 gained = True
         return gained
+
+
+QUESTION_WORD = re.compile(r"\b(?:what|which|where|when|who|whom|whose|why|how|it's|they'll|they're|you|your|do|does|is|are)\b|[^a-z0-9 &/'-]", re.I)
+
+
+def noun_phrase(text: str) -> bool:
+    return bool(text) and len(text.split()) <= 4 and len(text) <= 40 and not QUESTION_WORD.search(text)
+
+
+def short_name(name: str) -> str:
+    head = re.split(r'\s+(?:or|and|/)\s+|[,;(]', str(name).strip(), maxsplit=1)[0].strip()
+    return head or str(name).strip()
 
 
 UNCLEAR_CUE = re.compile(r"\b(?:again|repeat|simpler|simply|shorter|plainer|plainly|plain words|clearer|understand|follow(?:ing)?|confus\w*|lost|meaning|catch|another way|what was that|pardon|jargon|technical|decode|did not land|flew past|over my head)\b", re.I)
@@ -2162,15 +2170,29 @@ class Episode:
         prompt = PLAN_PROMPT + '\nTOOLS:\n' + self.kit.catalogue() + '\n\nREQUEST:\n' + self.brief.request
         if self.view.get('opening') is not None:
             prompt += '\n\nWHAT THE STORE SHOWS FIRST:\n' + clip(self.view.get('opening'), 1500)
-        heavy = self.gateway.spent + len(prompt) * PLAN_CHAR + self.gateway.steps_left() * STEP_ROOM <= SPEND_CAP
-        if not heavy:
-            self.trace('plan_light', steps=self.gateway.steps_left(), chars=len(prompt))
-        plan = self.gateway.ask_json(prompt, [STRONG_MODEL, FAST_MODEL, BACKUP_MODEL] if heavy else [FAST_MODEL, BACKUP_MODEL], 3000) or {}
+        plan: dict[str, Any] = {}
+        for model in (STRONG_MODEL, FAST_MODEL, BACKUP_MODEL):
+            answer = self.gateway.ask_json(prompt, [model], 3000)
+            if answer is None:
+                if not self.gateway.can_think():
+                    break
+                continue
+            fault = self.kit.role_fault(answer.get('roles'))
+            if not fault:
+                plan = answer
+                break
+            self.trace('plan_rejected', model=model, fault=fault)
+            plan = plan or answer
         self.brief.adopt(plan)
         self.kit.adopt_roles(plan.get('roles'))
         for role, key in (('buy', 'buy_args'), ('decline', 'decline_args')):
             if isinstance(plan.get(key), dict) and self.kit.roles.get(role):
                 self.kit.fixed_args[self.kit.roles[role]] = plan[key]
+        proposed = plan.get('roles') if isinstance(plan.get('roles'), dict) else {}
+        buy, ending = self.kit.roles.get('buy'), plan.get('decline_args')
+        if (not self.kit.roles.get('decline') and buy in self.kit.enders and proposed.get('decline') == buy
+                and isinstance(ending, dict) and ending and ending != plan.get('buy_args')):
+            self.kit.shared_decline = dict(ending)
         if self.brief.step_limit and self.brief.step_limit < self.gateway.max_steps:
             self.gateway.max_steps = self.brief.step_limit
         self.trace('plan', roles=dict(self.kit.roles), items=len(self.brief.items), literal=dict(self.brief.literal),
@@ -2704,10 +2726,11 @@ class Episode:
     def trim(self):
         if sum(len(compact(m.get('content'))) for m in self.chat) <= CHAT_CHARS:
             return
+        self.trace('trim', chars=sum(len(compact(m.get('content'))) for m in self.chat))
         for message in self.chat[2:-6]:
             if message.get('role') == 'tool' and len(str(message.get('content'))) > 400:
                 message['content'] = clip(str(message['content']), 300)
-                if sum(len(compact(m.get('content'))) for m in self.chat) <= CHAT_CHARS:
+                if sum(len(compact(m.get('content'))) for m in self.chat) <= CHAT_CHARS * TRIM_SHARE:
                     return
 
     def run(self) -> list[dict[str, Any]]:
@@ -2749,36 +2772,51 @@ class Episode:
                     reply += '\n' + self.status()
                 self.chat.append({'role': 'tool', 'tool_call_id': call['id'], 'content': reply})
         if not self.gateway.finished:
-            self.budget_pass()
+            self.prove()
         if not self.gateway.finished:
             self.finish()
         return self.result()
 
-    def budget_pass(self) -> None:
+    def held(self, index: int) -> list[Listing]:
+        return [self.shelf.listings[i] for i in self.checkout.lines() if i in self.shelf.listings and self.item_of(self.shelf.listings[i]) == index]
+
+    def read_best(self, room: int) -> int:
+        used = 0
+        while used < room and not self.gateway.finished:
+            wanted = []
+            for index in range(1, len(self.brief.items) + 1):
+                held = self.held(index)
+                found = self.candidates(index)
+                if any(self.assessor.is_read(l) and self.assessor.standing(l, index)[0] == 'eligible' for l in held + found):
+                    continue
+                wanted += list(dict.fromkeys(l.ident for l in held + found if not self.assessor.is_read(l)))[:READ_ROUND]
+            took = self.read_many(wanted, room - used) if wanted else 0
+            if not took:
+                break
+            used += took
+        return used
+
+    def prove(self) -> None:
         gateway = self.gateway
-        if gateway.finished or not gateway.starved() or gateway.steps_left() <= self.terminal_reserve() + 2:
+        room = gateway.steps_left() - self.terminal_reserve() - 1
+        if gateway.finished or room <= 0:
             return
-        self.trace('budget_pass', step=gateway.step, spend=round(gateway.spent, 4))
+        used = self.read_best(room)
+        swaps = []
+        rank = {'eligible': 0, 'weak': 1, 'open': 2, 'out': 3}
         for index in range(1, len(self.brief.items) + 1):
-            room = gateway.steps_left() - self.terminal_reserve() - 1
-            if room <= 0 or gateway.finished:
-                return
-            lines = self.checkout.lines()
-            held = [self.shelf.listings[i] for i in lines if i in self.shelf.listings and self.item_of(self.shelf.listings[i]) == index]
-            if any((self.assessor.standing(l, index)[0] == 'eligible' for l in held)):
-                continue
-            unread = [l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:3]
-            if unread:
-                self.read_many(unread, min(room, len(unread)))
+            held = self.held(index)
             best = self.best_candidate(index)
-            if best is None or best.ident in lines or self.assessor.standing(best, index)[0] != 'eligible':
+            if best is None or not held or best in held:
                 continue
-            if gateway.steps_left() <= self.terminal_reserve() + len(held) + 1:
-                return
+            kept = min(rank[self.assessor.standing(l, index)[0]] for l in held)
+            if rank[self.assessor.standing(best, index)[0]] >= kept or gateway.steps_left() <= self.terminal_reserve() + len(held) + 1:
+                continue
             for listing in held:
                 self.uncart_line(listing.ident)
             self.cart_line(best.ident, self.brief.items[index - 1].quantity)
-            self.trace('budget_swap', item=index, line=best.ident, dropped=[l.ident for l in held])
+            swaps.append([index, best.ident])
+        self.trace('prove', step=gateway.step, reads=used, swaps=swaps)
 
     def terminal_reserve(self) -> int:
         return max(FINISH_RESERVE, len(self.brief.items) + 1)
@@ -2849,7 +2887,7 @@ class Episode:
 
     def cover(self, index: int, room: int) -> int:
         tool = self.kit.roles.get('search')
-        if not tool or room <= 0 or self.pool(index):
+        if not tool or room <= 0:
             return 0
         item = self.brief.items[index - 1]
         query_param = self.query_param(tool)
@@ -2862,13 +2900,24 @@ class Episode:
         fitted, problems = self.kit.fit(tool, args)
         if problems:
             return 0
-        result = self.step(tool, fitted)
-        if result is None:
+        _, _, used = self.search_through(tool, fitted, max(1, min(AUTO_PAGES, room // 2)))
+        if not used:
             return 0
-        self.searches += 1
-        self.shelf.note_page(tool, fitted, result.get('view'), self.page_param(tool), self.numbered(tool))
-        self.trace('cover', item=index)
-        return 1 + (self.read_many([l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:3], room - 1) if room > 1 else 0)
+        self.trace('cover', item=index, pages=used)
+        unread = [l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:READ_ROUND]
+        return used + (self.read_many(unread, room - used) if unread and room > used else 0)
+
+    def standing_left(self, index: int) -> bool:
+        return any(self.assessor.is_read(l) and self.assessor.standing(l, index)[0] != 'out' for l in self.candidates(index))
+
+    def seek(self, index: int) -> None:
+        while not self.gateway.finished and not self.standing_left(index):
+            room = self.gateway.steps_left() - self.terminal_reserve() - 1
+            if room <= 0:
+                return
+            unread = [l.ident for l in self.candidates(index) if not self.assessor.is_read(l)][:READ_ROUND]
+            if not (self.read_many(unread, room) if unread else self.cover(index, room)):
+                return
 
     def terminal_act(self) -> bool:
         kit, gateway = self.kit, self.gateway
@@ -2876,19 +2925,12 @@ class Episode:
         if not buy or gateway.finished or gateway.steps_left() <= 0:
             return False
         for index in range(1, len(self.brief.items) + 1):
-            room = gateway.steps_left() - self.terminal_reserve() - 1
-            if self.best_candidate(index) is None and room > 0:
-                self.cover(index, room)
+            self.seek(index)
         if not self.interviewer.done and kit.roles.get('ask') and gateway.steps_left() > self.terminal_reserve() + 3:
             self.interviewer.run()
-        unread = []
-        for index in range(1, len(self.brief.items) + 1):
-            listing = self.best_candidate(index)
-            if listing is not None and not self.assessor.is_read(listing):
-                unread.append(listing.ident)
         room = gateway.steps_left() - self.terminal_reserve()
-        if unread and room > 0:
-            self.read_many(unread, room)
+        if room > 0:
+            self.read_best(room)
         basket = {}
         covered = 0
         for index in range(1, len(self.brief.items) + 1):
@@ -2945,8 +2987,11 @@ class Episode:
                     return
         if not gateway.finished and not self.declinable() and self.terminal_act():
             return
+        ending = dict(kit.fixed_args.get(decline, {}))
+        if not decline and buy and kit.shared_decline:
+            decline, ending = buy, dict(kit.shared_decline)
         if decline and gateway.steps_left() > 0 and not gateway.finished:
-            args, problems = kit.fit(decline, self.decline_args(decline, dict(kit.fixed_args.get(decline, {}))))
+            args, problems = kit.fit(decline, self.decline_args(decline, ending))
             if not problems:
                 self.step(decline, args)
                 if gateway.finished:

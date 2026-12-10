@@ -1,10 +1,10 @@
-"""Offline cases for spending one episode's spend cap where the basket needs it, and for ending when it is spent.
+"""Offline cases for reading the request with the strong model, proving lines before the finish, and never ordering a
+partial basket.
 
-The request reading (plan) uses the strong model only when its expected cost (the prompt size at the strong model's
-median cost per character) and a loop room for every step left fit under the cap; otherwise the light models read it.
-When the cap is spent with steps left, a code-only pass reads unread candidates of an item whose cart line is not
-proven, and swaps the line for a proven candidate when one appears. At the code finish, a basket with an item that has
-no candidate ends without a purchase instead of ordering the other items (every task scores 0 or 1).
+The request is read by the strong model whatever the basket's size. When the loop ends with steps left, whatever
+the reason, code reads the unread lines it holds and the best unread candidates, and swaps a held line for a better
+standing candidate. At the code finish, a basket with an item that has no candidate ends without a purchase instead of
+ordering the other items (every task scores 0 or 1).
 Usage: python3 -I checks/budget.py AGENT_PATH
 """
 import sys
@@ -24,7 +24,8 @@ def plan_models(steps, request_chars):
     ep = episode(steps)
     ep.brief.request = 'x' * request_chars
     sent = []
-    ep.gateway.ask_json = lambda prompt, models, max_tokens=1800: sent.append(list(models)) or {}
+    ep.gateway.ask_json = lambda prompt, models, max_tokens=1800: sent.append(list(models)) or {'roles': {'buy': 'b'}}
+    ep.kit.role_fault = lambda roles: ''
     ep.plan()
     return sent[0] if sent else None
 
@@ -32,52 +33,55 @@ def plan_models(steps, request_chars):
 single = plan_models(38, 6000)
 basket = plan_models(128, 8000)
 results.append(('one item, 38 steps: the request is read by the strong model', bool(single) and single[0] == a.STRONG_MODEL, single))
-results.append(('four items, 128 steps: the request is read by the light models', bool(basket) and a.STRONG_MODEL not in basket, basket))
+results.append(('four items, 128 steps: the request is read by the strong model', bool(basket) and basket[0] == a.STRONG_MODEL, basket))
 
 
 class L:
     def __init__(self, ident):
-        self.ident, self.full = ident, True
+        self.ident, self.full = ident, False
 
 
-if hasattr(a.Episode, 'budget_pass'):
+def proving_episode(spent):
     ep = episode(60)
     ep.brief.items = [a.Item('dresser', 'Dressers', 1, [])]
     held, fresh, proven = L('p-1'), L('p-2'), L('p-3')
     ep.shelf.listings = {'p-1': held, 'p-2': fresh, 'p-3': proven}
     cart = {'p-1': 1}
     acts = []
-    ep.gateway.spent = a.SPEND_CAP
+    ep.gateway.spent = spent
     ep.checkout.lines = lambda: dict(cart)
     ep.item_of = lambda listing, variant=None: 1
-    state = {'p-1': 'open', 'p-2': 'open', 'p-3': 'eligible'}
-    read = set()
-    ep.assessor.standing = lambda listing, index, variant=None: (state[listing.ident] if listing.ident in read or listing.ident == 'p-1' else 'open', [], [])
-    ep.assessor.is_read = lambda listing: listing.ident in read or listing.ident == 'p-1'
-    ep.candidates = lambda index: [held, fresh, proven]
-    ep.read_many = lambda idents, limit=99: acts.append(('read', list(idents))) or read.update(idents) or len(idents)
-    ep.best_candidate = lambda index: next((l for l in (proven, fresh, held) if ep.assessor.standing(l, index)[0] == 'eligible'), held)
+    state = {'p-1': 'open', 'p-2': 'out', 'p-3': 'eligible'}
+    ep.assessor.standing = lambda listing, index, variant=None: (state[listing.ident] if listing.full else 'open', [], [])
+    ep.assessor.is_read = lambda listing: listing.full
+    ep.candidates = lambda index: [fresh, held, proven]
+
+    def read_many(idents, limit=99):
+        acts.append(('read', list(idents)))
+        for i in idents:
+            ep.shelf.listings[i].full = True
+        return 1 if idents else 0
+    ep.read_many = read_many
     ep.uncart_line = lambda ident: acts.append(('uncart', ident)) or cart.pop(ident, None) or True
     ep.cart_line = lambda ident, units: acts.append(('cart', ident)) or cart.update({ident: units}) or True
-    ep.budget_pass()
-    results.append(('with the cap spent and steps left, unread candidates are read and the open line is swapped for the proven one',
-                    ('read', ['p-2', 'p-3']) in acts and ('uncart', 'p-1') in acts and ('cart', 'p-3') in acts and cart == {'p-3': 1}, list(acts)))
+    return ep, acts, cart
 
-    ep = episode(60)
-    ep.brief.items = [a.Item('dresser', 'Dressers', 1, [])]
-    ep.gateway.spent = 0.0
-    acts.clear()
-    ep.read_many = lambda idents, limit=99: acts.append(('read', list(idents))) or 0
-    ep.budget_pass()
-    results.append(('with budget left, the pass does nothing', acts == [], list(acts)))
+
+if hasattr(a.Episode, 'prove'):
+    for spent, label in ((a.SPEND_CAP, 'the cap spent'), (0.0, 'budget left')):
+        ep, acts, cart = proving_episode(spent)
+        ep.prove()
+        read = {i for x in acts if x[0] == 'read' for i in x[1]}
+        results.append((f'loop ended with steps left ({label}): the held line and the unread candidates are read, then the proven one replaces the held line',
+                        {'p-1', 'p-3'} <= read and ('uncart', 'p-1') in acts and ('cart', 'p-3') in acts and cart == {'p-3': 1}, list(acts)))
 else:
-    results.append(('with the cap spent and steps left, unread candidates are read and the open line is swapped for the proven one', False, 'no budget pass'))
-    results.append(('with budget left, the pass does nothing', False, 'no budget pass'))
+    results.append(('loop ended with steps left: lines are proven before the finish', False, 'no proving pass'))
 
 ep = episode(60)
 ep.brief.items = [a.Item('dresser', 'Dressers', 1, []), a.Item('nightstand', 'Nightstands', 1, [])]
 ep.kit.roles = {'buy': 'checkout'}
 dresser = L('p-9')
+dresser.full = True
 ep.best_candidate = lambda index: dresser if index == 1 else None
 ep.cover = lambda index, room: 0
 ep.interviewer.done = True
