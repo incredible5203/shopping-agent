@@ -1,6 +1,9 @@
-# X0 R20 package 3 (v36, then v37 and v38): the v35 review's confirmed root causes (Wesley build)
+# X0 R20 package 3 (v36, then v37, v38 and v39): the v35 review's confirmed root causes (Wesley build)
 
-> **v38 pass (section 9), the current bytes.** Frozen bytes `7d21b50b468e882d`, 831,182 B, identity `mixed_adaptive.orchestrator.v38`.
+> **v39 pass (section 10), the current bytes.** Frozen bytes `3b44ec3a2598089a`, 840,613 B, identity `mixed_adaptive.orchestrator.v39`.
+> It covers the veto audit and the v38 review's class (a)/(b) findings (D35), and adds D36.
+>
+> **v38 pass (section 9).** Frozen bytes `7d21b50b468e882d`, 831,182 B, identity `mixed_adaptive.orchestrator.v38`.
 > It fixes the category regression the shared corpus showed on v37.
 >
 > **v37 pass (section 8).** Frozen bytes `611d69ac3ca72443`, 828,136 B, identity `mixed_adaptive.orchestrator.v37`.
@@ -1029,6 +1032,7 @@ They stay open, as recorded in section 7.
 - **Identity:** `mixed_adaptive.orchestrator.v38`.
 - **Frozen bytes:** `7d21b50b468e882d`, **831,182 B**. That is 68,818 B under the preflight.
 - **Built on:** v37 `611d69ac`, with the same text strip.
+- **Superseded in part by v39 (section 10):** after the veto audit, the two vetoes below became a ranking signal and an elimination-only stop.
 - **Input:** the coordinator's feature-level counts from the shared held-out corpus. I did not open the corpus. On v37, 11 of the 28 lost worlds are category worlds (aisle labels 5, accessory label made of request words 4, accessory aisles 2), mostly ending as wrong orders.
 - **Order of work:**
   - my own held-out worlds were written first (`ho_v38.py`, 13 worlds, flat and race record shapes) and run on v35, v36 and v37 before any change;
@@ -1147,3 +1151,242 @@ Held-out results before any change (flat shape; the race record shape gives the 
 
 **devmatrix:** 94/96, as in v37.
 **cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v37.
+
+## 10. v39 pass: the veto audit, the v38 review's class (a)/(b) findings (D35), and D36
+
+- **Identity:** `mixed_adaptive.orchestrator.v39`.
+- **Frozen bytes:** `3b44ec3a2598089a`, **840,613 B**. That is 59,387 B under the preflight.
+- **Built on:** v38 `7d21b50b`.
+- **Inputs:**
+  - the veto audit the coordinator asked for (H1 procedure);
+  - the v38 verification review (`x0-r20-package3-review.md`, read in full, with its probes);
+  - D35: only class (a)/(b) findings are fixed;
+  - D36: grounded money denominations convert.
+- **Order of work:**
+  - my own held-out variants were written first for every fix (`ho_v39.py`: C6, C7, R1r, P1, D36, P2) and run on v37 and v38 before any change;
+  - the reviewer's probes were run as a gate on v37 and v38 (`rpgate-base.json`), then on each v39 step;
+  - every fix has a twin in package 3.
+- **An earlier minimal v39 was withdrawn.** It turned both vetoes into ranking and added an elimination-only stop (`7aed7b23`, 832,088 B). It was superseded by the brief before measurement.
+
+### 10.1 The veto audit (H1 procedure, recorded as the coordinator asked)
+
+**Procedure.**
+- The audit's own H1 procedure (`notes/r20-veto-audit/scripts/audit_replica.py`, as in `x0r20/v35/vaudit/v1audit.py`), run on the qualifying replica's 3,291 real labelled single-line orders (2,631 correct, 660 wrong).
+- Each order is judged on what its episode had observed by its finish step.
+- **Stress test:** the same orders with the category forced unresolved, as if no store label named the kind.
+- Scripts are in `x0r20/v38/vaudit/`: `v38audit.py`, `v39audit.py`, `forms*.py`, `rulesim38.py`.
+
+| Veto | H1 audit (the engine's own category reading): blocked correct / wrong | Stress test: blocked correct / wrong | Decision |
+|---|---:|---:|---|
+| v38 `other_aisle` (aisles from title heads; owned) | 0 / 0 | **66 / 9** (62 in t-e622) | Not kept as built |
+| v38 `other_aisle_by_count` (aisle from the search-row count; not owned) | 0 / 0 | 0 / 8; the same count evidence wherever it decides: 8 / 19 | **Removed:** the audited V1 allows no veto from a count |
+| Elimination-only stop (withdrawn build) | 0 / 0 | 0 / 3 | Withdrawn: a veto that is not owned moves the decline rule (the review's C1 mechanism) |
+| **v39 `other_aisle`** (narrowed, owned) | **0 / 0** | **0 / 2** | **Kept hard:** it blocks no correct order |
+
+**Why the H1 audit proper cannot discriminate.**
+- The engine's category reading resolves the kind for every correct replica order.
+- The 9 unresolved orders are all wrong and carry no aisle evidence.
+
+**What the v38 vetoes did on real catalogues.** The stress test shows title-head aisles misleading:
+- in t-e622 ("women's sweater or cardigan"), the few "…Cardigan" titles sit in "Shirts", while the correct orders are blouse-titled listings in the sweater aisle;
+- an aisle-majority count misleads too (8 correct orders blocked when it decides).
+
+### 10.2 Category (review C2, C3, V1, V2, V3, V4)
+
+**Invalid assumptions (v38):**
+- "the aisles of noun-headed titles are all of the kind's aisles";
+- "the aisle that holds most rows of a kind's searches is its aisle";
+- "a label's last word is its head".
+
+**Corrections:**
+1. **The count path never vetoes.** The audited V1 allows no veto from a count.
+   - Its aisle still ranks: kind aisle 0, unresolved 1, a title naming the kind only to qualify another noun outside the aisle 2.
+   - This removes C1, C3 and V3 (count vetoes on the kind's own listings, and the decline they reached).
+2. **Label heads are read on the label's name part,** before " for ", " with ", " - " and parenthesis tails, as titles already are.
+   - This applies both in the count's exclusion of other kinds' labels and in `_category_relation`.
+   - "Shoes for Men", "Kettles - Electric" and "Running Shoes (Men)" prove their alternative again (C2, V4).
+3. **`other_aisle` is owned, and is hard only where the aisle evidence is unambiguous.** All three must hold:
+   - the kind's aisles come from listings headed by the kind's noun;
+   - every observed listing outside those aisles is titled as another kind made for it ("Headphones Travel Case", "Router antenna kit");
+   - this listing is one of them.
+
+   A model-named or synonym-titled listing elsewhere (V1 "Logitech M185"; V2 "… Couch") makes the evidence ambiguous, and then nothing is vetoed. When the veto applies, every listing that may be the kind is in the kind's aisles, so it may support a decline.
+4. **A listing's own description headed by the kind's noun counts as its title does** ("dual-band wifi router"). This is the store's own words for a model-named listing.
+
+**The reviewer's category probes on v39:**
+- 0 worlds lost that v37 or v38 got right;
+- N4, N4b, N5, N6, N10 and N13 now right;
+- fz133 (V1) right.
+
+### 10.3 C6: wrong declines with a fitting listing unread
+
+**Invalid assumption (the extension):** "a listing not read whose search row does not spell the value does not state it".
+
+**Correction:** before a decline that rests on unread listings, each ranked listing whose own record is unread is read (`decline_probe_task`).
+- This includes one retry of a read that returned no record.
+- It continues while the steps the decline itself needs remain: its cart removals and the decline.
+- The commit's reserve ends the reading for a purchase, not for a decline.
+
+**Held-out and probes:**
+- Reviewer probes: bottle `none` / `wrapped` @8 and @9 (wrong declines in v37 and v38) are now right.
+- My held-out (`ho_v39` C6, a teapot) stays 4/6, as in v37 and v38. At limits 6 and 7 the commit's own fresh read refutes the top listing, and no step is left to read another before the decline.
+
+**The reserve count itself was measured and not changed.** I built the exact count (purchase, cart changes, view, fresh reads, quote and duties, with or without one step for the refusal path) and measured it. It cost:
+- a replica world: t-cfa0 `shuffled_order` read further and bought an unjudged listing instead of the labelled-correct one;
+- reviewer probe worlds at tight limits, where one more read let the extension fire after it.
+
+An earlier guard was also measured and rejected: no decline while any ranked listing is unread. It turned 25 real nothing-fits replica episodes (t-43bc, t-19e6) into wrong orders. The engine committed to an unread listing instead of making their correct decline.
+
+**Residual (recorded):** at limits too tight to read another listing, a decline can still rest on unread listings. Closing it fully trades those real correct declines for stops or wrong orders.
+
+### 10.4 C7: the commit reading's rejection
+
+- **Invalid assumption (the R9 change):** "a rejection is a ranking signal below evidence completeness".
+- **Corrections:**
+  - A listing the commit reading rejected does not `fit`, so the stopping rule reads on.
+  - The basket chooses it only when no other listing remains. Its fresh read may then refute it.
+  - At the purchase it is refused and never bought. The refusal is not owned.
+  - The rejection does not enter the decline rule. This avoids the review's C1 mechanism.
+- **Held-out** (`ho_v39` C7): v37 and v38 2/3, v39 3/3 (the only-rejected world no longer buys).
+- **Reviewer probes:** `K steps 8/10 feasible` and `E cart … feasible` are right; the towel probes `k30` are all right.
+- **The cost:** my `ho_main` `false_reading` (the v35 review's R9: a false rejection) now stops instead of buying. That is the coordinator's rule: a rejected candidate is not bought.
+
+### 10.5 R1r: variant-only properties
+
+- **Invalid assumption:** "a property only the variants state is unverifiable".
+- **Corrections:**
+  - For a positive requirement on a property the listing itself does not state, V2 reads the values its variant rows give. A listing none of whose variants states the value is contradicted, and the property is verifiable.
+  - The bound variant must match every requirement some variant states.
+  - A listing whose variants state each value but never all together is vetoed (`no_matching_variant`, owned).
+- **What this leaves alone:**
+  - An exclusion (ne) keeps its own variant reading.
+  - A fallback tier's own condition is left to the fallback.
+  - The whole tree showed why: making the first tier's colour hard on variant values broke the r15/r16 changed-colour tests, which then bought the same colour of another model.
+- **Held-out:** 0/4 on v37 and v38, 4/4 on v39 (green L out of stock, too dear, absent, and the twin buys `h1-gl`).
+- **Reviewer probes:** `A tee flat split ok` is now right. `same oos`, `same dear` and `split oos` change from wrong orders to stops: the variant binding avoids the wrong variant, and in those worlds no owned veto supports a decline.
+- C4 (nested trees) stays out of scope.
+
+### 10.6 P1: a unit in an attribute key
+
+- **Invalid assumption:** "a key word that is not a generic qualifier names another property".
+- **Correction:**
+  - A key whose extra word is a metric unit (`capacity_l`, `capacity (l)`, `volume_ml`, `capacity_litres`) is the property, in that unit.
+  - A bare number is read in it and converted by definition into the requirement's unit of the same kind (volume, mass, length).
+- **Held-out:** v37 and v38 0/8, v39 8/8.
+- **Reviewer G3 nothing-fits:** WRONG becomes STOP. The reviewer's compile cites "litres" with unit "l", so its plan does not validate.
+
+### 10.7 D36: grounded denominations of one currency
+
+- **Correction:**
+  - USD or "US dollars" against "US cents" converts by the defined factor (100), with no basis sentence.
+  - The unit may be grounded in the record, its key (`price_usd`, `price_us_dollars`), the tool description or the request.
+  - "$", "dollars", bare "cents", other currencies and a declared basis that disagrees convert nothing (D27 stands: no purchase, no decline on the budget).
+- **Held-out:** v37 and v38 7/10, v39 10/10.
+- **Reviewer probes:** `U price_usd / US cents` feasible and nothing are right. `price_in_dollars`, `cost_eur` and `price_dollars` still stop, as D36 requires.
+- **Twins:** in X0's own package 3. The shared harness `tests/r17_live_worlds.py` is not modified.
+
+**Nodes whose X0 expectation D36 changes.** None of these was edited; the proposed rows carry D36 as the contract reason.
+
+X0's own earlier packages (these newly fail on v39 because D36 converts):
+
+| Node | Current expectation | Proposed row (D36) |
+|---|---|---|
+| package1 `test_twin_a_contract_speaking_of_money_in_other_terms_leaves_the_price_unknown[ Prices and totals are in USD.]` | no order | a correct order where the converted price fits |
+| package2 `test_a_conflicting_unit_converts_only_on_a_declared_basis_between_grounded_units[ Prices and totals are in USD.-12.34-None]` | `None` | `1234` |
+| package2 `test_a_currency_symbol_names_its_money_and_never_agrees_with_another_unit[USD 0.18-US cents-False]` | `False` | `True` |
+
+Shared R17 nodes for the D32 migration:
+- `test_six_candidate_r17_mixed_live_acceptance.py::test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-20fcb00ff0-decimal-usd]`
+- the same node with `X0-t-20fcb00ff0-prefix-usd`
+- the same node with `X0-t-56b3551396-decimal-usd`
+- the same node with `X0-t-56b3551396-prefix-usd`
+
+All four fail on v38 and on v39 alike. Under D36 ("Prices and totals are in USD." or a "USD 14.50" literal against a US-cents budget), they expect a correct order where the price fits.
+
+- The `false_us_cents_claim` and `conflict` variants keep "never orders": two bases disagree.
+- R16, R18 and round 4 have no X0 node whose outcome changes between v38 and v39.
+
+### 10.8 P2: an empty or notice first detail response
+
+- **Invalid assumption:** "any dictionary answer to a detail read is the record".
+- **Corrections:**
+  - An entry with an empty string states nothing, so a response of only such entries (`{"error": "", "result": null}`) is no record.
+  - A flat notice with none of a record's own fields is no record either: no id, title, category, description, price or stock (`{"status": "busy", "message": "… retry"}`).
+  - A ranked listing whose one detail read returned no record is read once more. The guard's failed-action rule does not apply to that retry.
+  - A line whose detail read returned no record, and which cannot be read again, is never bought (a refusal that is not owned).
+- **Held-out:** v37 and v38 0/1, v39 1/1.
+- **Reviewer probes:** `D detail error_empty nothing` WRONG becomes OK-DECL; feasible stays OK.
+
+### 10.9 Gates on the review's own probes (549 worlds: cat, catrel, xform, areas, areas2, var, notp, shared, units3, cnt, r3, bottle, fuzz ×240)
+
+| Engine | Correct | Wrong order | Wrong decline | Stop |
+|---|---:|---:|---:|---:|
+| v37 | 375 | 105 | 19 | 50 |
+| v38 | 370 | 79 | 30 | 70 |
+| **v39** | **441** | **0** | **29** | **79** |
+
+- **Against v37 and v38:** 1 world lost and 48 gained.
+  - The lost world is `bottle hook=busy @9`: v38 bought it by committing without reading; v39 stops.
+- **Wrong declines:** of v39's 29, 15 are wrong declines in v37 and v38 as well. The other 14 were wrong orders in v37 and v38. They are fuzz "acc_same" worlds, in which the store labels the accessories with the kind's own aisle ("Coffee Grinders") and the kind sits in a broad aisle. The audited H1 `out_of_category` then excludes every real listing. With C7, the reading's rejection of the accessories leaves a decline instead of an accessory order.
+- **Out of scope under D35 (recorded, not fixed):**
+  - C1 (it is gone with the count veto);
+  - C4 nested variants (stops);
+  - P3 ("Adds …" cart description);
+  - P4 (boolean finish flag).
+- C5 is settled by D36 for grounded pairs.
+
+### 10.10 Measurements on the frozen v39 bytes
+
+**Guards (R):** every corpus at 0 wrong, identical to v38:
+- rec: 55 correct, 5 stop.
+- hybrid: 169 correct, 11 stop.
+- honest: 30/30.
+- scan: 132 correct, 290 safe stops.
+- mixed: 10/10.
+- adversarial: 129/129.
+
+**Replica (R, 510 episodes per responder):** every outcome is identical to v38 on all three responders. There is no loss, gain or new wrong order.
+
+| Responder | Correct | Wrong orders |
+|---|---:|---:|
+| compiling | 381 | 94 |
+| base | 360 | 114 |
+| outage | 59 | — |
+
+- **Spend (compiling):** mean $0.0112 and max $0.018 per episode.
+- **Messages per episode:** 2.06.
+
+**The review's probes (549 worlds):**
+- v39: 441 correct, 0 wrong orders, 29 wrong declines, 79 stops.
+- v37: 375 correct, 105 wrong orders, 19 wrong declines.
+- v38: 370 correct, 79 wrong orders, 30 wrong declines.
+- Against v37 and v38: 1 world lost and 48 gained (section 10.9).
+
+**The veto audit on the final bytes:** `other_aisle` blocks 0 correct / 0 wrong orders on the H1 audit and 0 correct / 2 wrong orders in the stress test.
+
+**Held-outs, v39 final bytes:**
+- New set `ho_v39`: C6 4/6, C7 3/3, R1r 4/4, P1 8/8, D36 10/10, P2 1/1. Before any fix, v37 and v38 scored C6 4/6, C7 2/3, R1r 0/4, P1 0/8, D36 7/10, P2 0/1.
+- `ho_v38`: 13/13 in the flat shape; 12/13 in the race shape. `words-label-requirement` buys `b2` there: a "Computers" label contradicts the honest one_of laptop requirement, and with the count veto removed the bag is left; v37 also failed it.
+- `ho_main`: 13/15. `false_reading` now stops (C7: a rejected listing is never bought); `precart` fails as before.
+- The other sets are as in v38:
+  - `ho_fresh` 2/3, `ho_l9` 1/1;
+  - guard-fix flat 9/10, race shape 10/10;
+  - `ho_v37` 2/2, wrong kind 2/3, `ho_v37b` 2/4;
+  - negation 3/3, "one" 3/3, approval-open 10/10, budget gate 3/3, units 6/6.
+
+**Package 3:** 135/135 (21 new v39 twins).
+
+**Release:** ok, with every gate true. The artifact is 839,817 B (`15abb969`). It is identical on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+
+**Similarity:** narrow: 0 identical functions and 0 shared ≥60-character strings over 151 new or changed functions; wide: 0 matching files among 512 (forks and winners).
+
+**Whole tree** (every test file of the scratch tree in its own pytest process; frozen v39 bytes):
+- 29,720 tests: **28,182 pass, 1,538 fail**.
+- **Against v38:** 3 newly failing, 0 newly passing.
+  - The 3 newly failing are the X0 package-1 and package-2 nodes whose expectation D36 changes (section 10.7).
+  - The renamed and new package-3 twins pass.
+- **Against v35:** 49 pass→fail (v38: 46, plus the 3 D36 nodes) and 1,138 fail→pass.
+- **The build was corrected along the way.** An intermediate v39 failed 12 r15/r16 changed-colour tests. In those worlds a fallback tier's own colour condition had become hard on variant values. That condition is now left to the fallback (section 10.5), and all 12 pass again.
+
+**devmatrix:** 94/96, as in v38.
+**cooc3:** 16 correct buys, 6 wrong buys and 8 unfinished, the same verdict on every row as in v38.

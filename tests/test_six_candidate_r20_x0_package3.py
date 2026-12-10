@@ -31,8 +31,8 @@ def _cart_tool(state, *params):
                                                                    "parameters": {"type": "object", "properties": props, "required": list(props)}}}
 
 
-def test_identity_is_v38():
-    assert "IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v38'" in SOURCE.read_text(encoding="utf-8")
+def test_identity_is_v39():
+    assert "IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v39'" in SOURCE.read_text(encoding="utf-8")
 
 
 def test_source_stays_under_the_preflight_limit():
@@ -179,10 +179,8 @@ def test_a_payable_change_after_approval_is_reasked_only_within_the_message_rese
 def test_with_no_label_the_kind_names_the_category_stays_unresolved_and_titles_rank():
     state = P2._aisle_state("wifi router", ["Router Parts & Accessories"] * 3 + ["Networking"])
     state.profile.products["p0"].title, state.profile.products["p3"].title = "Router antenna kit", "Mesh wifi router AX1800"
-    assert state.kind_category("1") is None and not state.vetoes(("p3", ""), "1", 1)
+    assert state.kind_category("1") is None and not state.vetoes(("p0", ""), "1", 1)
     assert state.title_heads_kind(("p3", ""), "1") and not state.title_heads_kind(("p0", ""), "1")
-    # v38: the aisle the kind's own titles give settles where it is not; the other aisle's listing is never ordered
-    assert state.vetoes(("p0", ""), "1", 1) == ["other_aisle"]
 
 
 @pytest.mark.parametrize("left,right,same", [("polyester", "polyethylene", False), ("leather", "leather-look PU", False), ("plastic bottles", "plastic bottle", True),
@@ -335,8 +333,8 @@ def test_the_commit_reading_records_the_stamp_the_commit_checks():
     assert state.commit_pass(10) is None or state.commit_pass(10)["kind"] != "commit_reading"
 
 
-@pytest.mark.parametrize("aisle,standing,vetoes", [("Coffee Machines", 2, []), ("Kitchen Care", 3, ["other_aisle_by_count"])])
-def test_the_majority_aisle_ranks_and_blocks_another_aisles_order_but_owns_no_decline(aisle, standing, vetoes):
+@pytest.mark.parametrize("aisle,standing", [("Coffee Machines", 2), ("Kitchen Care", 3)])
+def test_the_majority_aisle_ranks_but_never_vetoes(aisle, standing):
     _, state = _state([{"id": "m1", "name": "Brava Espresso Maker Duo", "price": 9, "aisle_name": "Coffee Machines"},
                        {"id": "m2", "name": "Lumo Espresso Maker Slim", "price": 8, "aisle_name": "Coffee Machines"},
                        {"id": "k1", "name": "Brava Espresso Maker Descaler", "price": 1, "aisle_name": "Kitchen Care"}])
@@ -344,7 +342,7 @@ def test_the_majority_aisle_ranks_and_blocks_another_aisles_order_but_owns_no_de
     rows = [{"id": i, "name": n, "aisle_name": a} for i, n, a in (("m1", "Brava Espresso Maker Duo", "Coffee Machines"), ("m2", "Lumo Espresso Maker Slim", "Coffee Machines"), ("k1", "Brava Espresso Maker Descaler", "Kitchen Care"))]
     state.sources["1"] = {"kind": "search", "role": "environment", "tool": "find_goods", "args": {"q": "espresso maker"}, "value": {"listings": rows}}
     key = ("m1", "") if aisle == "Coffee Machines" else ("k1", "")
-    assert state.vetoes(key, "1", 1) == vetoes and state.rank_key(key, "1", 1)[6] == standing and not state.owned_veto(key, "1", 1)
+    assert state.vetoes(key, "1", 1) == [] and state.rank_key(key, "1", 1)[6] == standing
 
 
 @pytest.mark.parametrize("query,owners", [("multipack sharing bag", []), ("multipack", ["multipack"])])
@@ -498,7 +496,7 @@ def _kind_rows(state, kind, rows):
     return state
 
 
-def test_a_listing_outside_the_aisles_the_kinds_own_titles_give_is_vetoed_and_owns_a_decline():
+def test_a_listing_titled_as_another_kind_outside_the_kinds_titled_aisles_is_vetoed_and_owns_a_decline():
     rows = [("h1", "Pulse Wireless Headphones", "Audio"), ("h2", "Arden Studio 3", "Audio"), ("a1", "Headphones Travel Case", "Audio Accessories")]
     _, state = _state([{"id": i, "name": n, "price": 9, "aisle_name": a} for i, n, a in rows])
     _kind_rows(state, "wireless headphones", rows)
@@ -507,12 +505,29 @@ def test_a_listing_outside_the_aisles_the_kinds_own_titles_give_is_vetoed_and_ow
     assert state.vetoes(("h2", ""), "1", 1) == [] and state.rank_key(("h2", ""), "1", 1)[1] == 0
 
 
+def test_twin_a_model_named_listing_in_another_aisle_makes_the_aisle_evidence_ambiguous_and_nothing_is_vetoed():
+    rows = [("h1", "Pulse Wireless Headphones", "Audio"), ("m1", "Logitech H390", "Computer Accessories"), ("a1", "Headphones Travel Case", "Audio Accessories")]
+    _, state = _state([{"id": i, "name": n, "price": 9, "aisle_name": a} for i, n, a in rows])
+    _kind_rows(state, "wireless headphones", rows)
+    assert state.vetoes(("a1", ""), "1", 1) == [] and state.vetoes(("m1", ""), "1", 1) == []
+    assert [state.rank_key((i, ""), "1", 1)[1] for i in ("h1", "m1", "a1")] == [0, 1, 2]
+
+
+def test_a_listing_description_headed_by_the_kind_gives_its_aisle_to_the_kind():
+    rows = [("r1", "TP-Link Archer AX55", "Networking"), ("p0", "Router antenna kit", "Networking Accessories")]
+    _, state = _state([{"id": "r1", "name": rows[0][1], "price": 9, "aisle_name": "Networking", "description": "dual-band wifi router"},
+                       {"id": "p0", "name": rows[1][1], "price": 9, "aisle_name": "Networking Accessories"}])
+    state.profile.products["r1"].description = "dual-band wifi router"
+    _kind_rows(state, "wifi router", rows)
+    assert state.kind_aisles("1") == (frozenset({"Networking"}), "titles") and state.vetoes(("p0", ""), "1", 1) == ["other_aisle"]
+
+
 def test_a_label_qualifying_another_head_with_the_kinds_noun_never_gives_the_kind_its_aisle():
     rows = [("p1", "Galaxy A15 Smartphone", "Smartphones")] + [("c%d" % index, "Phone Case %d" % index, "Phone Cases") for index in range(3)]
     _, state = _state([{"id": i, "name": n, "price": 9, "aisle_name": a} for i, n, a in rows])
     _kind_rows(state, "phone", rows)
     assert state.kind_aisles("1") == (frozenset({"Smartphones"}), "count")
-    assert state.vetoes(("c0", ""), "1", 1) == ["other_aisle_by_count"] and state.vetoes(("p1", ""), "1", 1) == []
+    assert state.vetoes(("c0", ""), "1", 1) == [] and state.rank_key(("c0", ""), "1", 1)[1] == 2 and state.rank_key(("p1", ""), "1", 1)[1] == 0
 
 
 @pytest.mark.parametrize("title,heads", [("Ear Pads for Headphones", False), ("Studio Headphones - Black", True), ("Case with Stand for Headphones", False),
@@ -523,8 +538,68 @@ def test_a_prepositional_tail_or_a_variant_suffix_never_heads_a_title(title, hea
 
 
 @pytest.mark.parametrize("label,values,op,relation", [("Laptop Bags", ["laptop", "notebook"], "one_of", None), ("Men's Jackets & Coats", ["coat", "parka"], "one_of", True),
-                                                      ("Men's Sneakers", "men", "contains", True)])
+                                                      ("Men's Sneakers", "men", "contains", True), ("Shoes for Men", ["shoe", "boot"], "one_of", True),
+                                                      ("Kettles - Electric", ["kettle"], "one_of", True), ("Running Shoes (Men)", ["shoe"], "one_of", True)])
 def test_a_kind_alternative_proves_a_label_only_as_its_head(label, values, op, relation):
     module, _ = _state([])
     assert module._category_relation(label, values, op) is relation
+
+
+def test_before_a_decline_resting_on_unread_listings_each_is_read_while_the_decline_steps_remain():
+    _, state = _state([{"id": "a", "name": "Plastic Bottle", "price": 9, "facts": {"material": "plastic"}}, {"id": "b", "name": "Steel Bottle", "price": 9}],
+                      requirements=[{"field": "material", "op": "eq", "value": "stainless steel"}])
+    state.sources["1"] = {"kind": "search", "role": "environment", "tool": "find_goods", "args": {"free_search_for": "bottle"}, "value": {"rows": []}}
+    state.request_compiled, state.plan["decline_scope"] = True, True
+    state.profile.products["b"].opened = False
+    task = state.decline_probe_task(10)
+    assert task is not None and task["kind"] == "code_open" and list(task["args"].values()) == ["b"]
+    assert state.decline_probe_task(2) is None   # only the decline's own steps remain
+
+
+def test_a_listing_the_commit_reading_rejected_does_not_fit_and_is_chosen_only_when_no_other_remains():
+    _, state = _state([{"id": "a", "name": "Cotton Hand Towel", "price": 9, "facts": {"colour": "white"}}, {"id": "b", "name": "Plush Bath Towel", "price": 20, "facts": {"colour": "white"}}],
+                      requirements=[{"field": "colour", "op": "eq", "value": "white"}])
+    assert state.fits(("a", ""), "1", 1)
+    state.ranked_down = {("a", ""): 1}
+    assert not state.fits(("a", ""), "1", 1) and state.basket_choice()[0][1] == ("b", "")
+
+
+@pytest.mark.parametrize("variants,vetoed", [([("red", "L", True), ("blue", "M", True)], "no_matching_variant"), ([("blue", "M", True), ("black", "M", True)], "contradicted:colour"),
+                                             ([("red", "M", True), ("red", "L", True)], None)])
+def test_a_property_only_the_variants_state_is_checked_and_the_bound_variant_matches(variants, vetoed):
+    rows = [{"sku": "s%d" % index, "colour": colour, "size": size, "price": 9, "stock_ok": stock} for index, (colour, size, stock) in enumerate(variants)]
+    _, state = _state([{"id": "t", "name": "Tee", "price": 9, "variants": rows}, {"id": "u", "name": "Tee Two", "price": 9, "facts": {"colour": "red"}}],
+                      requirements=[{"field": "colour", "op": "eq", "value": "red"}, {"field": "size", "op": "eq", "value": "M"}])
+    reasons = state.vetoes(("t", ""), "1", 1)
+    assert (vetoed in reasons) if vetoed else not [reason for reason in reasons if reason in {"no_matching_variant", "contradicted:colour"}]
+    if vetoed is None:
+        assert state.variant_of("t")[0] == "s0"
+
+
+@pytest.mark.parametrize("key,value,read", [("capacity_l", 1.2, "1.2 litres"), ("capacity (l)", 1.2, "1.2 litres"), ("volume_ml", 1700, "1.7 litres"), ("capacity_litres", 2, "2 litres")])
+def test_a_unit_in_an_attribute_key_is_the_value_unit_of_that_property(key, value, read):
+    field = "volume" if key.startswith("volume") else "capacity"
+    _, state = _state([{"id": "k", "name": "Kettle", "price": 9, "facts": {key: value}}], requirements=[{"field": field, "op": "ge", "value": 1.5, "unit": "litres"}])
+    row = next(iter(state.requirements.values()))
+    assert state.listing_values(("k", ""), row)[0] == [read]
+
+
+@pytest.mark.parametrize("record,price", [({"id": "a", "name": "A", "price_usd": 19.99}, 1999), ({"id": "a", "name": "A", "price_us_dollars": 19.99}, 1999),
+                                          ({"id": "a", "name": "A", "price_dollars": 19.99}, None), ({"id": "a", "name": "A", "price": "$19.99"}, None),
+                                          ({"id": "a", "name": "A", "price_cad": 19.99}, None)])
+def test_d36_a_grounded_dollar_price_converts_to_us_cents_by_its_defined_factor_and_a_bare_dollar_never(record, price):
+    _, state = _state([record], budget=2500)
+    got = state.price_of("a")
+    assert (got is None) if price is None else (got is not None and int(round(float(got))) == price)
+
+
+def test_d36_a_declared_basis_that_disagrees_with_the_definition_converts_nothing():
+    _, state = _state([{"id": "a", "name": "A", "price_usd": 19.99}], budget=2500)
+    state.sources["opening"] = {"value": "Store note: 1 USD = 90 US cents."}
+    assert state.price_of("a") is None
+
+
+def test_an_all_empty_detail_response_is_no_record_and_the_listing_is_never_bought_on_it():
+    module, state = _state([])
+    assert module._products({"error": "", "result": None}, full=True, source="2", context_id="b3") == []
 

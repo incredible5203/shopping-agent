@@ -1853,3 +1853,54 @@ change the builder froze held-out set 12 (396 worlds, at 10:09:37Z).
 - `tests/test_x2_package12.py` (22 tests) joins the tree.
 - `identities.json` advances X2 from v11 to v12.
 - All X2 test files pass in the checkout (550).
+
+## 67. X0 v39 integrated: the v38 review's class (a)/(b) findings, the audited category veto and D36 (about 11:30 UTC, December 10)
+
+The record is [x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md), section 10.
+
+**Veto audit (H1 procedure, 3,291 labelled orders).** Under "stress" the category is forced unresolved on every order.
+v38's two vetoes block 0 orders in the H1 run.
+
+| Veto | Stress: correct / wrong blocked | Outcome |
+|---|---|---|
+| `other_aisle` | 66 / 9 | Not kept as built |
+| `other_aisle_by_count` | 0 / 8 | Removed: the count path only ranks, per the audited V1 |
+| v39's narrowed `other_aisle` | 0 / 2 | Kept hard |
+
+The narrowed `other_aisle` fires only when every listing outside the kind's titled aisles is titled as an accessory
+made for the kind.
+
+**Fixes** (held-out of the builder's own before each, then after):
+
+| Fix | What it does | Before | After |
+|---|---|---|---|
+| Label heads | Read on the name part (C2, V4) | | |
+| C7 | A rejected listing no longer counts as fitting | 2/3 | 3/3 |
+| R1r | Variant-only properties are checked, and the bound variant must match | 0/4 | 4/4 |
+| P1 | Units in key names | 0/8 | 8/8 |
+| D36 | Grounded denominations of one currency convert | 7/10 | 10/10 |
+| P2 | An empty or notice-only response is not a record | 0/1 | 1/1 |
+| C6 | Unread ranked listings are read before a decline that rests on them | | |
+
+**Not changed.**
+- C6's exact reserve count: it lost replica worlds.
+- A "no decline while unread" guard: it made 25 replica wrong orders.
+
+| | v38 | v39 (integrated) |
+|---|---|---|
+| Source | `7d21b50b…` | `3b44ec3a2598089a…` (840,613 bytes) |
+| v38 review's 549 probes: correct / wrong order / wrong decline / stop | 370 / 79 / 30 / 70 | 441 / 0 / 29 / 79 |
+| Replica, guards | | identical to v38; 0 wrong |
+| Whole tree against v38 | | only 3 package nodes newly fail, changed on purpose by D36 |
+
+**Residual under D35: 29 wrong declines on the reviewer's probes.**
+- 15 were wrong declines in v37 and v38 as well.
+- The other 14 are fuzz worlds that file accessories under the kind's own aisle label. There the audited D18
+  `out_of_category` excludes the real listings. In v37 and v38 those worlds ended in wrong orders.
+- Both are recorded for the next round.
+
+**Integration.**
+- `prepare_miners.py` pins v39, and the miners artifact is rebuilt.
+- `identities.json` advances X0 from v38 to v39.
+- Package 3 passes (135).
+- The D36 rows for X0's own package nodes, and the four shared R17 nodes, are listed for the D32 migration.

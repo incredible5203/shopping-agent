@@ -23,7 +23,7 @@
     "X2": "mixed_adaptive.joint_frontier.v1"
   },
   "final": {
-    "X0": "mixed_adaptive.orchestrator.v38",
+    "X0": "mixed_adaptive.orchestrator.v39",
     "X1": "mixed_adaptive.transaction_workflow.v22",
     "X2": "mixed_adaptive.joint_frontier.v12"
   },
@@ -270,6 +270,16 @@
       },
       "reason": "X2 v11 (bb64f89ad, c59c8267) was committed, release-built (e9a0eb64c) and verification-reviewed (x2/x2-package11-review.md); package 12 (x2/x2-package12.md) makes schema structure and the ROLES answer decide tool roles, enforces the payable and seal invariants, binds bare-price units to number-free declarations and reads noun-subject conditions (D35 scope), so X2 advances.",
       "checkpoint": "bb64f89ad"
+    },
+    {
+      "from": {
+        "X0": "mixed_adaptive.orchestrator.v38"
+      },
+      "to": {
+        "X0": "mixed_adaptive.orchestrator.v39"
+      },
+      "reason": "X0 v38 (ff09eadb5, 7d21b50b) was committed, release-built (7504c5b3f) and verification-reviewed (x0/x0-r20-package3-review.md); the v39 pass (section 10) fixes that review's class (a)/(b) findings under D35, narrows the category veto by the veto audit and implements D36, so X0 advances.",
+      "checkpoint": "7504c5b3f"
     }
   ]
 }
