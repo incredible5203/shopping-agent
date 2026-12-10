@@ -1,25 +1,25 @@
 {
  "schema": 1,
  "slot": "X2",
- "built_utc": "2026-12-10T11:10:06+00:00",
+ "built_utc": "2026-12-10T13:02:57+00:00",
  "source": {
   "path": "implementations/mixed_adaptive/x2.py",
-  "bytes": 391552,
-  "sha256": "4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2",
+  "bytes": 395331,
+  "sha256": "3de497bad1dfa0fb7520f8e1042db356124e0ddd7d702a433471fc06c67f5c5f",
   "git": {
-   "head": "1adca8ea16107e474dcd999285541ab8b90c131e",
-   "last_commit": "1adca8ea16107e474dcd999285541ab8b90c131e",
+   "head": "ab74d22c59d61b5aa6ccb96689800fdd8381f613",
+   "last_commit": "ab74d22c59d61b5aa6ccb96689800fdd8381f613",
    "clean": true
   }
  },
  "artifact": {
   "path": "release/x2/agent.py",
-  "bytes": 340713,
-  "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997"
+  "bytes": 343755,
+  "sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0"
  },
  "identity": {
   "family": "mixed_adaptive",
-  "implementation_id": "mixed_adaptive.joint_frontier.v12",
+  "implementation_id": "mixed_adaptive.joint_frontier.v13",
   "read_from": "the source's BUILD_FAMILY and IMPLEMENTATION_ID; the artifact carries neither value"
  },
  "identity_list": {
@@ -41,27 +41,27 @@
   "sha256": "fc9ab074d510c823b4b5c7d852b115e203ec6f92724a54d8e4f6b259e048e3c2"
  },
  "removed": {
-  "comments": 153,
+  "comments": 156,
   "comment_only_lines": 85,
   "bare_strings": {
    "class": 47,
-   "function": 174,
+   "function": 177,
    "module": 1
   },
-  "docstrings": 222,
-  "bare_string_statements": 222,
+  "docstrings": 225,
+  "bare_string_statements": 225,
   "pass_inserted": 0,
   "labels_removed": [
    "IMPLEMENTATION_ID"
   ],
   "values_neutralised": 1,
   "lines": {
-   "source": 7638,
-   "artifact": 7065
+   "source": 7702,
+   "artifact": 7123
   },
   "bytes": {
-   "source": 391552,
-   "artifact": 340713
+   "source": 395331,
+   "artifact": 343755
   }
  },
  "neutralised": [
@@ -111,14 +111,14 @@
     "mixed (string, family_display_name)": {
      "count": 1,
      "lines": [
-      3845
+      3879
      ]
     },
     "single (string, family_display_name)": {
      "count": 2,
      "lines": [
       719,
-      3845
+      3879
      ]
     }
    },
@@ -131,8 +131,8 @@
   },
   "identifiers": {
    "ok": true,
-   "distinct": 1307,
-   "occurrences": 23922,
+   "distinct": 1313,
+   "occurrences": 24117,
    "removed_with_statements": {
     "IMPLEMENTATION_ID": 1
    },
@@ -147,15 +147,15 @@
   },
   "size": {
    "ok": true,
-   "bytes": 340713,
+   "bytes": 343755,
    "limit": 1000000
   },
   "preflight": {
    "ok": true,
-   "bytes": 340713,
-   "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997",
+   "bytes": 343755,
+   "sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0",
    "safety_limit_bytes": 900000,
-   "headroom_bytes": 559287,
+   "headroom_bytes": 556245,
    "utf8": true,
    "syntax": true,
    "single_entry_point": true,
@@ -236,7 +236,7 @@
      }
     }
    },
-   "seconds": 28.2,
+   "seconds": 36.1,
    "harness": {
     "tests/r16_live_worlds.py": "d84962352226fde6bfb671971735cfc59746de659496a6b539270fa8c1eae023",
     "tests/r16_mixed_live_responders.py": "7d9d78c46e8b6c8240fa2e77ff30c2f3e1636b1484b4d026f21cd34a62a37ecc",
@@ -258,15 +258,15 @@
  "registry_line": {
   "slot": "X2",
   "family": "mixed_adaptive",
-  "implementation_id": "mixed_adaptive.joint_frontier.v12",
+  "implementation_id": "mixed_adaptive.joint_frontier.v13",
   "source": {
    "path": "implementations/mixed_adaptive/x2.py",
-   "sha256": "4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2"
+   "sha256": "3de497bad1dfa0fb7520f8e1042db356124e0ddd7d702a433471fc06c67f5c5f"
   },
   "artifact": {
    "path": "release/x2/agent.py",
-   "bytes": 340713,
-   "sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997"
+   "bytes": 343755,
+   "sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0"
   },
   "release_record": "release/x2/release.json",
   "identity_list_version": "2026-12-09.1+D17",
