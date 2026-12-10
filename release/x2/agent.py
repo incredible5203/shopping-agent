@@ -932,7 +932,7 @@ class Tender:
                 after = pieces[at + len(run)] if at + len(run) < len(pieces) else ''
                 (bound if Fold.is_number(before) or Fold.is_number(after) else loose).add(' '.join(run))
                 at = Fold.find_run(pieces, list(run), at + 1)
-        return loose or bound
+        return loose
 
     def ratio(self, source, target):
         if source is None or target is None or source[0] != target[0]:
@@ -956,6 +956,87 @@ class Tender:
             return amount
         out = Amount(amount.value * ratio, Amount.literal(target))
         out.origin = (amount.unit, place)
+        return out
+
+
+class FeeTerms:
+    NOUNS = frozenset(('fee', 'surcharge'))
+    TOPICS = frozenset(('delivery', 'shipping', 'postage', 'handling', 'packing', 'tax'))
+    CHARGED = frozenset(('cost', 'charged', 'added', 'add', 'extra', 'apply', 'applies', 'carry', 'pay', 'plus'))
+    WAIVERS = frozenset(('waived', 'waive')) | (Fold.LACKING - frozenset(('less',)))
+    BELOW = frozenset(('under', 'below', 'less', 'lower', 'smaller'))
+    ABOVE = frozenset(('over', 'above', 'more', 'exceed', 'exceeding', 'beyond'))
+    LINE = (('per', 'line'), ('each', 'line'), ('per', 'item'), ('each', 'item'), ('per', 'listing'),
+            ('each', 'listing'), ('a', 'line'))
+    UNIT = (('per', 'unit'), ('each', 'unit'), ('a', 'unit'), ('per', 'piece'))
+
+    def __init__(self, texts, tender, budget):
+        self.terms = []
+        self.budget = budget
+        for text, place in texts:
+            source = SourceText(text)
+            for number in range(len(source.sentences)):
+                self._read(source, number, tender, place)
+
+    def _read(self, source, number, tender, place):
+        start, end = source.sentences[number]
+        tokens = source.tokens[start:end]
+        pieces = [Fold.singular(piece) for token in tokens for piece in token.pieces]
+        if not set(pieces) & self.NOUNS and not (set(pieces) & self.TOPICS and
+                                                 (set(pieces) & self.CHARGED or set(pieces) & self.WAIVERS or
+                                                  any(token.kind == 'number' for token in tokens))):
+            return
+        waived = bool(set(pieces) & self.WAIVERS)
+        fees, condition, loose = [], None, False
+        for index in range(start, end):
+            token = source.tokens[index]
+            if token.kind != 'number':
+                continue
+            literal, head = MoneyGrammar._literal(source, index)
+            try:
+                value = Decimal(token.text.replace(',', '').lstrip('$'))
+            except InvalidOperation:
+                continue
+            amount = Amount(value, literal) if literal else Amount(value, self.budget.unit if self.budget else None)
+            if literal and self.budget is not None:
+                amount = tender.express(amount, self.budget.unit, place)
+            before = [piece for token in source.tokens[max(start, head - 3):head] for piece in token.pieces]
+            if set(before) & (self.BELOW | self.ABOVE):
+                condition = ('below' if set(before) & self.BELOW else 'above', amount)
+                continue
+            after = [piece for token in source.tokens[index + 1:min(end, index + 7)] for piece in token.pieces]
+            if set(after[:4]) & (self.BELOW | self.ABOVE):
+                loose = True
+            scope = 'line' if any(Fold.find_run(after, list(run)) >= 0 for run in self.LINE) else \
+                'unit' if any(Fold.find_run(after, list(run)) >= 0 for run in self.UNIT) else 'order'
+            fees.append((amount, scope))
+        if waived and condition is None and not fees:
+            return
+        if waived and condition is not None:
+            condition = ('above' if condition[0] == 'below' else 'below', condition[1])
+        if loose:
+            fees = [(None, scope) for _, scope in fees[:1]]
+        for amount, scope in fees or [(None, 'order')]:
+            self.terms.append((amount, scope, condition))
+
+    @property
+    def stated(self):
+        return bool(self.terms)
+
+    def extra(self, total, lines, units):
+        budget = self.budget
+        out = Decimal(0)
+        for amount, scope, condition in self.terms:
+            if condition is not None:
+                bound = condition[1]
+                if total is None or bound is None or budget is None or not bound.comparable(budget.unit):
+                    return None
+                holds = total.value < bound.value if condition[0] == 'below' else total.value > bound.value
+                if not holds:
+                    continue
+            if amount is None or budget is None or not amount.comparable(budget.unit):
+                return None
+            out += amount.value * (1 if scope == 'order' else lines if scope == 'line' else units)
         return out
 
 
@@ -1121,7 +1202,7 @@ class Charter:
 class ToolFace:
     __slots__ = ('name', 'description', 'properties', 'required', 'pieces', 'role', 'certain', 'slots',
                  'matching', 'truncated', 'fixed_units', 'carted', 'scheme', 'rivals', 'preset', 'absolute',
-                 'ordered', 'limit', 'named', 'predicate', 'terminal', 'disputed', 'agreed')
+                 'ordered', 'limit', 'named', 'predicate', 'terminal', 'disputed', 'agreed', 'flagged', 'schema')
 
     def __init__(self, raw):
         function = raw.get('function') if isinstance(raw, dict) and isinstance(raw.get('function'), dict) else raw
@@ -1140,12 +1221,14 @@ class ToolFace:
         self.matching, self.truncated, self.fixed_units, self.carted, self.scheme = None, False, None, False, None
         self.rivals, self.preset, self.absolute, self.ordered, self.limit = [], {}, False, None, None
         self.predicate, self.terminal, self.disputed, self.agreed = None, False, False, False
+        self.flagged, self.schema = False, False
 
     def mode(self, role, preset):
         twin = ToolFace({'name': self.name, 'description': self.description,
                          'parameters': {'properties': self.properties, 'required': self.required}})
         twin.role, twin.certain, twin.preset = role, True, dict(preset)
         twin.predicate = role if role in ('buy', 'decline') else None
+        twin.schema = True
         return twin
 
     def kinds(self, wanted):
@@ -1249,11 +1332,7 @@ class Toolbox:
                 self.faces.extend(self._assign(face))
         for face in self.faces:
             self._bind_slots(face)
-        for role in self.UNIQUE:
-            holders = self.all(role)
-            if len({face.name for face in holders}) > 1:
-                for face in holders:
-                    face.certain = False
+        self._unique()
         self.proposed = False
         self.tender = Tender(self.faces)
 
@@ -1438,27 +1517,29 @@ class Toolbox:
                 at = Fold.find_run(pieces, list(run), at + 1)
         return sorted(found)
 
+    def kinds(self, face):
+        found = set()
+        if face.has(*self.NO_ORDER) or any(Fold.find_run(face.named, list(run)) >= 0 for run in self.NO_ORDER) or \
+                Fold.find_run(face.named, ['decline']) >= 0:
+            found.add('decline')
+        if face.affirms(*self.BUY) or any(Fold.find_run(face.named, list(run)) >= 0 for run in self.BUY):
+            found.add('buy')
+        return found
+
+    def _lean(self, face):
+        cues = self._cues(self.own(face))
+        return cues[0][1] if cues else None
+
     def _polarity(self, face, pieces=None):
         if pieces is None:
-            cues = self._cues(self.own(face))
-            if cues:
-                return cues[0][1]
-            if any(Fold.find_run(face.named, list(run)) >= 0 for run in self.NO_ORDER):
-                return 'decline'
-            if any(Fold.find_run(face.named, list(run)) >= 0 for run in self.BUY):
-                return 'buy'
-            return None
+            found = self.kinds(face)
+            return next(iter(found)) if len(found) == 1 else ('both' if found else None)
         if any(Fold.find_run(pieces, list(run)) >= 0 for run in self.NO_ORDER) or \
                 (pieces[:1] and pieces[0] in ('no', 'none', 'not', 'without', 'skip', 'cancel', 'pass', 'abort')):
             return 'decline'
         if set(pieces) & self.BUY_VALUES:
             return 'buy'
         return None
-
-    def main_predicate(self, face):
-        if face.preset or face.predicate is not None:
-            return face.predicate
-        return self._polarity(face)
 
     def _value_polarity(self, face, value):
         pieces = Fold.parts(str(value).replace('_', ' '))
@@ -1481,21 +1562,20 @@ class Toolbox:
 
     def _assign(self, face):
         shape = self._shape(face)
-        own = self.own(face)
-        ending = own.says(*self.ENDING)
+        ending = face.says(*self.ENDING)
         cart = face.says(*self.CART)
         searchish = bool(shape['query']) and bool(shape['page'] or shape['cursor'] or face.says(*self.SEARCH)) and \
             not (face.says(*self.MESSAGE) and not face.says(*self.SEARCH))
         if shape['array'] and not shape['item'] and not ending and (face.says(*self.MANY) or
                                                                  self.name_parts(shape['array']) & self.ID_NAMES):
-            face.role, face.certain = 'inspect_many', True
+            face.role, face.certain, face.schema = 'inspect_many', True, True
             limit = [int(face.pieces[index + 1]) for index in range(1, len(face.pieces) - 1)
                      if face.pieces[index] == 'to' and face.pieces[index - 1] == 'up' and face.pieces[index + 1].isdigit()]
             face.limit = limit[0] if limit else 4
             return [face]
         bare = not (shape['item'] or shape['page'] or shape['cursor'] or shape['array'] or searchish)
         face.terminal = bare and (face.says(*self.ENDING) or face.has(*self.NO_ORDER) or face.affirms(*self.BUY))
-        if bare and (ending or own.has(*self.NO_ORDER) or (own.affirms(*self.BUY) and (cart or not face.properties))):
+        if bare and (ending or face.has(*self.NO_ORDER) or (face.affirms(*self.BUY) and (cart or not face.properties))):
             for key, values in shape['enums'].items():
                 found = {value: self._value_polarity(face, value) for value in values}
                 if set(found.values()) >= {'buy', 'decline'}:
@@ -1505,23 +1585,34 @@ class Toolbox:
                             modes.append(face.mode(role, {key: value}))
                     return modes
             polarity = self._polarity(face)
-            face.role, face.certain = (polarity, True) if polarity else ('other', False)
             face.predicate = polarity
-            face.carted = polarity == 'buy'
+            if polarity == 'both':
+                face.role, face.certain, face.flagged = self._lean(face) or 'other', False, True
+            else:
+                face.role, face.certain = (polarity, True) if polarity else ('other', False)
+            face.carted = face.role == 'buy'
             return [face]
         if searchish:
             if face.affirms(*self.SIDE_EFFECTS) or face.near('check', 'out', 4):
                 face.role, face.certain = 'other', False
                 return [face]
-            face.role, face.certain = 'search', True
+            face.role, face.certain, face.schema = 'search', True, True
             self._read_search(face)
             return [face]
         if shape['item'] and face.has(*self.QUOTE) and not face.affirms(*self.ADD) and not ending:
             face.role, face.certain = 'price_check', True
             return [face]
-        if shape['item'] and ending and self._polarity(face) == 'buy':
-            face.role, face.certain, face.predicate = 'buy', True, 'buy'
-            return [face]
+        if shape['item'] and ending:
+            polarity = self._polarity(face)
+            face.predicate = polarity
+            if polarity == 'buy':
+                face.role, face.certain = 'buy', True
+                return [face]
+            if polarity == 'both':
+                face.flagged = True
+                if self._lean(face) == 'buy':
+                    face.role, face.certain = 'buy', False
+                    return [face]
         if shape['item'] and (shape['count'] or shape['enums']):
             for key, values in shape['enums'].items():
                 found = {value: self._verb(value) for value in values}
@@ -1614,7 +1705,7 @@ class Toolbox:
     def first(self, role):
         matches = [face for face in self.faces if face.role == role]
         if role == 'decline':
-            matches = [face for face in matches if face.certain and self.main_predicate(face) != 'buy']
+            matches = [face for face in matches if face.certain]
         if role == 'inspect':
             matches = sorted((face for face in matches if face.name in self.reading or
                               len(self.misses.get(face.name, ())) < 3),
@@ -1640,7 +1731,21 @@ class Toolbox:
         if not any(face.certain for face in self.all('decline')) and \
                 any(face.terminal and not face.certain for face in self.faces):
             gaps.append('decline')
+        for face in self.faces:
+            if face.flagged:
+                for role in ('buy', 'decline'):
+                    if role not in gaps:
+                        gaps.append(role)
         return gaps
+
+    def _unique(self):
+        for role in self.UNIQUE:
+            holders = self.all(role)
+            if len({face.name for face in holders}) > 1:
+                for face in holders:
+                    face.certain = False
+                    if role in ('buy', 'decline'):
+                        face.flagged = True
 
     @property
     def requires_cart(self):
@@ -1705,17 +1810,11 @@ class Toolbox:
         changed = []
         for row in proposal:
             holders = [face for face in self.faces if face.name == row['name']]
-            if len(holders) == 1 and holders[0].predicate is not None and not holders[0].preset:
-                face = holders[0]
-                if row['does'] == face.predicate:
-                    face.agreed = True
-                else:
-                    face.disputed = True
-                    changed.append(face.name)
-                continue
-            if not holders or any(face.certain for face in holders):
+            if not holders or any(face.schema for face in holders) or len(holders) > 1:
                 continue
             face = holders[0]
+            if face.role == row['does'] and face.certain:
+                continue
             face.role, face.certain = row['does'], True
             self._bind_slots(face)
             for slot, key in (row.get('args') or {}).items():
@@ -1724,33 +1823,14 @@ class Toolbox:
             if face.role == 'search':
                 self._read_search(face)
                 face.scheme = 'token' if face.slots.get('cursor') else ('page' if face.slots.get('page') else None)
-            if face.role == 'buy':
-                face.carted = face.says(*self.CART) or not (face.slots.get('item_id') or face.slots.get('lines'))
+            face.carted = face.role == 'buy' and (face.says(*self.CART) or
+                                                  not (face.slots.get('item_id') or face.slots.get('lines')))
             changed.append(face.name)
-        self._settle()
+        self._unique()
         return changed
 
-    def _settle(self):
-        buyers = {face.name for face in self.faces if face.predicate == 'buy'}
-        for face in self.faces:
-            if face.disputed:
-                sole = face.predicate == 'buy' and buyers == {face.name}
-                face.role, face.certain = ('buy', True) if sole else ('other', False)
-        for role in ('buy', 'decline'):
-            holders = self.all(role)
-            names = {face.name for face in holders}
-            stated = {face.name for face in holders if face.predicate == role}
-            if len(names) > 1:
-                for face in holders:
-                    if len(stated) == 1 and face.name in stated:
-                        face.certain = True
-                    elif len(stated) == 1:
-                        face.role, face.certain = 'other', False
-                    else:
-                        face.certain = False
-            elif names and (stated or any(face.agreed for face in holders)):
-                for face in holders:
-                    face.certain = True
+    def buys_only(self, face):
+        return self.kinds(self.own(face)) == {'buy'}
 
     def polarity_allows(self, face, role):
         face = self.own(face)
@@ -4592,7 +4672,8 @@ class Frontier:
         measured = self.ledger.overpaid.get(self.signature([(item.ref, offer.key, item.count)]))
         if measured is not None and measured[1] >= self.ledger.last_store_change:
             return Cell(Grade.FAIL, 'charter_spend', note='measured payable')
-        grade = budget.admits(offer.price.times(item.count))
+        price = offer.price.times(item.count)
+        grade = budget.admits(price)
         return Cell(grade, 'charter_spend', note='spend' if grade == Grade.OPEN else '')
 
     def values_for(self, offer, must):
@@ -5039,7 +5120,22 @@ class Frontier:
             if entry.price is None:
                 return None
             total = entry.price if total is None else Amount(total.value + entry.price.value, total.unit)
+        fees = self.loop.fees
+        if total is not None and fees.stated:
+            extra = fees.extra(total, len(lines), sum(entry.item.count for entry in lines))
+            if extra:
+                total = Amount(total.value + extra, total.unit)
         return total
+
+    def excluded(self, item_ref, key, count):
+        item = self.brief.item(item_ref)
+        offer = self.ledger.offers.get(key)
+        if item is None or offer is None:
+            return True
+        if count != item.count:
+            return True
+        cells = self.cells(offer, item, self.domain(item))
+        return any(cell.grade == Grade.FAIL for name, cell in cells if name != 'spend')
 
     def decide(self, index):
         loop, ledger, brief = self.loop, self.ledger, self.brief
@@ -5345,6 +5441,9 @@ class ReplyReader:
             return False
         if head in cls.OWNERS or words[0].kind == 'negation' or \
                 (words[0].kind == 'content' and len(norms) > 1 and norms[1] in cls.AUXILIARY):
+            return True
+        if words[0].text[:1].isupper() or (words[0].kind == 'content' and len(words) > 1 and
+                                            words[1].kind != 'number' and len(norms[1]) > 3 and norms[1].endswith('s')):
             return True
         return definite
 
@@ -5702,7 +5801,8 @@ class Planner:
                 return [Gap('measure', band=0, rank=(2,), reason='cart view after the last change')]
         payable = loop.payable_for(decision)
         quoted = ledger.quotes.get(signature)
-        if toolbox.fee_words() and (quoted is None or quoted[1] < max(ledger.last_cart_change, ledger.last_store_change)):
+        if (toolbox.fee_words() or loop.fees.stated) and \
+                (quoted is None or quoted[1] < max(ledger.last_cart_change, ledger.last_store_change)):
             quoter = toolbox.quote_tool()
             for key, count in (wanted.items() if quoter is not None else []):
                 if ('quote', signature, key) not in ledger.refreshed:
@@ -5972,9 +6072,14 @@ class Seal:
             basket = decision.basket
             signature = Frontier.signature(basket)
             payable = loop.payable_for(decision)
+            if payable is None and loop.fees.stated and loop.charter.budget is not None:
+                return 'a stated fee is not quantified'
+            for item_ref, key, count in basket:
+                if loop.frontier.excluded(item_ref, key, count):
+                    return 'a line a hard veto excludes'
             if payable is not None and loop.charter.budget is not None and \
                     loop.charter.budget.admits(payable) == Grade.FAIL:
-                if len(basket) == 1:
+                if len(basket) == 1 and payable.origin != 'stated':
                     ledger.overpaid[signature] = (payable, ledger.stamp)
                 return 'payable over the money limit'
             pending = loop.duties.pending('before_buy', signature, payable.text() if payable else None)
@@ -5989,8 +6094,9 @@ class Seal:
                 return 'decision is not ABSENT at this revision'
             if face.role != 'decline' or not face.certain:
                 return 'not a certain decline tool'
-            if loop.toolbox.main_predicate(face) == 'buy':
-                return 'the tool\'s own main predicate buys'
+            cart = loop.cart_lines() if loop.toolbox.requires_cart else {}
+            if (cart is None or any(cart.values())) and loop.toolbox.buys_only(face):
+                return 'a staged trolley and a decline tool whose own words only buy'
         if gap.kind in ('discover',):
             if loop.pending_duties('before_search'):
                 return 'authorisation due before searching'
@@ -6075,6 +6181,8 @@ class FrontierLoop:
         self.source = SourceText(self.query)
         self.charter = Charter(self.source)
         self.toolbox = Toolbox(policy_view['tools'])
+        self.fees = FeeTerms([(face.description, self.toolbox.tender.place(face)) for face in self.toolbox.faces] +
+                             [(self.query, None)], self.toolbox.tender, self.charter.budget)
         self.pathbook = PathBook()
         self.ledger = Ledger(self.toolbox, self.charter)
         self.duties = DutyLedger()
@@ -6793,12 +6901,27 @@ class FrontierLoop:
         quoted = ledger.quotes.get(Frontier.signature(decision.basket)) if decision.basket else None
         if quoted is not None and quoted[1] >= max(ledger.last_cart_change, ledger.last_store_change):
             return quoted[0]
+        fees = self.fees
+        lines = len(decision.basket or ())
+        units = sum(count for _, _, count in decision.basket or ())
         if self.toolbox.requires_cart and ledger.cart_total is not None and self.cart_matches(decision.basket) and \
                 ledger.cart_stamp >= max(ledger.last_cart_change, ledger.last_store_change):
             settled = self._settled_total(decision.value)
             if settled is not None:
-                return settled
-        return decision.value
+                if not fees.stated or (decision.value is not None and settled.value > decision.value.value):
+                    return settled
+                extra = fees.extra(settled, lines, units)
+                return None if extra is None else self._stated(settled, extra)
+        if not fees.stated or decision.value is None:
+            return decision.value
+        extra = fees.extra(decision.value, lines, units)
+        return None if extra is None else self._stated(decision.value, extra)
+
+    @staticmethod
+    def _stated(total, extra):
+        out = Amount(total.value + extra, total.unit)
+        out.origin = 'stated' if extra else total.origin
+        return out
 
     def _settled_total(self, computed):
         total, budget = self.ledger.cart_total, self.charter.budget
