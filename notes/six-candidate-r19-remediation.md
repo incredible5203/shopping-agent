@@ -1634,3 +1634,26 @@ labelled orders before it stays hard, as the v35 extension veto did (section 40)
 - `prepare_miners.py` pins v38, and the miners artifact is rebuilt.
 - `identities.json` advances X0 from v37 to v38.
 - Package 3 passes (114 tests).
+
+## 59. X0 v38 release gate and shared corpus; its verification review started
+
+- **Release gate:** all 12 gates pass (`7504c5b3f`). The artifact is `625a81fc…`, 830,386 bytes.
+- **Shared corpus:** 337 of 736 correct, against 270 for v35 and 316 for v37. Wrong orders fell from 124 to 100.
+
+  | Axis | Correct / wrong order / wrong decline / stop |
+  |---|---|
+  | A | 64 / 8 / 1 / 55 |
+  | B | 60 / 31 / 3 / 34 |
+  | C | 59 / 10 / 0 / 23 |
+  | D | 44 / 19 / 0 / 49 |
+  | E | 56 / 11 / 0 / 43 |
+  | F | 37 / 13 / 0 / 64 |
+  | G | 17 / 8 / 0 / 27 |
+
+  - Of 344 worlds that v35 or v37 had right, v38 loses 16: 11 stops, 4 wrong orders and 1 wrong decline.
+  - Only 2 of the 16 are category features. The rest are spread over nested variants, variant prices, irregular
+    first responses, cart and finish tool shapes, units in keys, NOT logic, fallback tiers, shared listings and a
+    tight step limit.
+  - The builder's own held-out sets do not reproduce these, so under D34 the feature areas go to the X0 v38
+    verification review. The reviewer gets names only, not worlds.
+- **Running in parallel:** the veto audit of v38's new category vetoes, assigned to the builder.
