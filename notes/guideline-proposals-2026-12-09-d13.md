@@ -76,3 +76,6 @@ wording in AGENTS.md:
 - **D30 fixes the acceptance and submission criterion.** A line is proposed for submission when its sealed
   practice-world score is at least 0.70 and it shows no requirement-violating order from reading or evidence errors.
   The submission itself stays the user's decision.
+- **D33 (user, December 10, 2026) extends D30.** The sealed run's key total, counting the agent's and the shopper's
+  calls, must be at most 80% of the cap ($1.60 for 30 qualifying tasks) before a line is proposed for submission.
+  This follows Kevin's analysis of validator 77916de.

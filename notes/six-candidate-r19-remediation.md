@@ -1331,3 +1331,15 @@ run measures the real key total, the shopper's calls included (`key_usage_delta_
    exceeded", and 402 "insufficient credits" or "requires more credits" without "can only afford", are definitive.
 
 The fork items in the briefing belong to the fork sessions.
+
+## 48. Decision D33: run cost joins the submission criterion (user, about 04:10 UTC, December 10)
+
+The user approved Kevin's recommendation: "비용 조건 추가를 승인한다". D30's criterion becomes:
+
+A line is proposed for submission when its sealed practice-world run meets all three conditions:
+- the score is at least 0.70;
+- there is no requirement-violating order of class (a) or (b);
+- the key total, the agent's and the shopper's calls together (`key_usage_delta_usd`), is at most 80% of the cap.
+  For the 30 qualifying tasks that is $1.60 or less.
+
+Every cost projection compared with the cap adds the validator's share. The user still decides each submission.
