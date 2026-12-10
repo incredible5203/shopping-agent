@@ -1,8 +1,8 @@
 """Offline cases: does a Sasu-line agent's first question for an item name the property where the replica hid a need?
 
 For each qualifying task with a recorded hidden need, the agent reads listings of the task's aisle (exact detail
-records from the replica catalogue): every listing, or only the eight cheapest (closer to what it has read when it
-first asks). The requirements come from real model output: paid run 25's plans, in the "property: constraint" form.
+records from the replica catalogue): every listing, or only the 16, 12 or 8 cheapest (closer to what it has read
+when it first asks). The requirements come from real model output: paid run 25's plans, in the "property: constraint" form.
 Then the agent's own question planner runs (no model: the planner model's picks are absent) and the first one and two
 labels of the item's lane are compared with the hidden fields.
 
@@ -39,8 +39,8 @@ def main():
         labels = {json.loads(k)[0][0]: v['category'] for k, v in (data['labels'].get('orders') or {}).items() if len(json.loads(k)) == 1}
         aisle = collections.Counter(records[i]['aisle_name'] for i in labels if i in records).most_common(1)[0][0]
         musts = [x for x in (vm['must'](n) for n in plans[task]['items'][0]['needs']) if x]
-        for scope, chosen in (('all listings', sorted(aisles[aisle], key=lambda r: r.get('price') or 0)),
-                              ('eight cheapest', sorted(aisles[aisle], key=lambda r: r.get('price') or 0)[:8])):
+        ranked = sorted(aisles[aisle], key=lambda r: r.get('price') or 0)
+        for scope, chosen in (('all listings', ranked), ('sixteen cheapest', ranked[:16]), ('twelve cheapest', ranked[:12]), ('eight cheapest', ranked[:8])):
             store = lib['Store']({r['id']: {'price': r.get('price') or 0} for r in chosen})
             client.handler = store.respond
             tools = [{'type': 'function', 'function': {'name': n, 'description': n.replace('_', ' '),
@@ -62,7 +62,7 @@ def main():
             totals[(scope, 'first two')] += hit2
             totals[(scope, 'tasks')] += 1
             print(f"{'ok ' if hit1 else ('two' if hit2 else 'no ')} {task} {aisle[:24]:24} {scope:14} hidden {hidden} | asks first {lane[:3]}")
-    for scope in ('all listings', 'eight cheapest'):
+    for scope in ('all listings', 'sixteen cheapest', 'twelve cheapest', 'eight cheapest'):
         n = totals[(scope, 'tasks')]
         print(f"{scope}: hidden field first {totals[(scope, 'first')]} of {n}, within the first two {totals[(scope, 'first two')]} of {n}")
 

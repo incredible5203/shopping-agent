@@ -79,6 +79,41 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-G, second form: evidence to the planner (December 10, 2026)
+
+This is option 2 of plan section 15, done in the working source. Run08 showed that P-G's code ordering acts on thin
+statistics.
+
+**The key table the planner model reads** now gives, for each key:
+- how many of the read listings of that category carry it;
+- how many different values it takes;
+- "one value on nearly all", when 12 or more listings were read and one value covers 80% or more.
+
+**The planner's ranking instruction** changed:
+- **Before:** favour the properties a buyer chooses between first (type or style, form or fit, size, material, colour
+  or pattern) and keys carried by most listings.
+- **Now:** favour keys that most read listings carry and whose values repeat in a handful of different values; keys
+  where nearly every listing differs, or one value dominates, come after.
+- **Why:** race 48's `material` questions revealed 5.7%, against 32.4% for such keys.
+
+**P-G's code ordering** now applies only once 30 or more listings of the item were read.
+[`checks/hidden_needs.py`](checks/hidden_needs.py) ([output](analysis/hidden_needs_check.out)) gave:
+
+| Read | Code ordering from 3 listings | Before P-G | Now |
+|---|---|---|---|
+| The whole shelf | 4/7 | 1/7 | 4/7 |
+| 16 or 12 cheapest | 0/7 | 1/7 | 1/7 |
+| 8 cheapest | 1/7 | 1/7 | 1/7 |
+
+Counts are the replica hidden-need tasks with the hidden field among the first two questions. At 16 and 12 listings,
+the code ordering from 3 had lost the planner's hit.
+
+**Checks and gate.**
+- The planner's own choice needs a model to measure, so it is not measured offline.
+- Other checks are unchanged.
+- The gate now passes in full: structural Jaccard 0.938 and prompt Jaccard 0.955 against v8, 0.964 against v1. Version
+  0 can be frozen once its acceptance is decided.
+
 ### Paid run08: long baskets with P-G (December 10, 2026, on the user's instruction)
 
 v8 and fork_2 (P-A to P-G and the refusal fix, `7cec4cc3…`, build `27e7ebc49`) ran on the same six four-goal
