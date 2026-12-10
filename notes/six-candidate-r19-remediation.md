@@ -1563,3 +1563,38 @@ The user chose option 1: "권고안대로 1번으로 진행하시오".
   the mechanisms independently. Its confirmed findings then go to the builder as review findings.
 - For X2 v10 the areas are "tool descriptions that name other tools", where 2 nothing-fits worlds end in wrong orders,
   and "consent replies, plain and conditional", where 2 feasible worlds end in stops.
+
+## 57. Verification review of X2 v10 (D30, D34)
+
+The review is [x2/x2-package10-review.md](six-candidate-r19-remediation/x2/x2-package10-review.md). The reviewer had
+only the two feature names from the shared corpus and built its own probes. It reproduced both corpus symptoms and
+found their mechanisms.
+
+**Tool descriptions that name other tools (P1-P3): a regression introduced by v9's rewrite.**
+- **P1.** A clause naming another tool stays with this tool unless the name sits in one of a few listed positions.
+  `_polarity` then tests decline words before buy words, and `polarity_allows` refuses the honest ROLES answer, so
+  one borrowed phrase ("without buying") turns the checkout into a decline tool.
+- **P2.** The decline goes to the first decline-role tool in list order, and the seal checks only the role. A
+  misread checkout therefore buys the staged cart line.
+- **P3 (v10 only).** "use the X tool" is read as a noun use.
+
+On the reviewer's 2,848 worlds, which concentrate on this mechanism:
+
+| | v8 | v10 |
+|---|---:|---:|
+| Feasible worlds correct | 1,380 | 456 |
+| Nothing-fits worlds correct | 980 | 516 |
+| New requirement-violating orders (stock, budget) | | 64 |
+
+**Consent replies (C1, C2).**
+- **C1, a regression against v8.** Every subordinate clause, `when` and `after` included, is read as a condition
+  unless its words are in a 30-word readiness list. Plain consents such as "when you get a chance" end in stops.
+- **C2, present since v8.** 12 of 36 plain consents ("if you don't mind") stop in every engine.
+
+**Fix verification.**
+- N1, N2 on the v8 probes, N4-N6, N10, N11, N13 and N14 hold.
+- N3, N7 and N9 are partial. The V-N7 basis misreading leads to over-budget orders in every engine.
+- O1: a decline after a quoted fee stops instead of declining.
+- All 481 X2 tests pass.
+
+**Routing (D34).** The confirmed findings go to the X2 builder as the next version's root causes.
