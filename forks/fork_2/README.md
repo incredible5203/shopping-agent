@@ -79,6 +79,26 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run18: R-M1 and R-M3 on the baskets (December 10, 2026, on the user's instruction)
+
+fork_2 (`fe817bd6…`, build `ea1a565fa`) ran on the six four-goal baskets. Spend was $0.127, with no refused calls
+([`analysis/paid_compare_rm.out`](analysis/paid_compare_rm.out), [`analysis/ruled_paid.out`](analysis/ruled_paid.out)).
+
+| | run15 (before the ceiling) | run17 (ceiling, P-L) | **run18 (+ R-M1, R-M3)** |
+|---|---|---|---|
+| Basket goals | 16/20 (5 finished) | 7/24 | **15/24** |
+| Complete / declined | 3 / 0 | 0 / 3 | **2 / 1** |
+| Cost per episode (mean / max) | $0.051 / - | $0.031 / $0.039 | **$0.021 / $0.036** |
+
+- **No basket starved.** Every basket planned with the light model, and the loop ran its course.
+- **Baskets recovered.** The polyester-shirt basket is 4/4 again. The basket the model had declined in run08, run11,
+  run13 and run17 was ordered for the first time: 3 goals right, 1 unjudged.
+- **The cola basket was declined again, for another reason.** Its brief read "pack type: single can or single
+  bottle", and the model carted Pepsi ("pack type: single"), a listing the judge accepts.
+  - The older holds (`near_hold` and the review filters, R-K1) held it on the word difference.
+  - The forced finish, judging by the strict reading, then ended the whole basket at step 114.
+  - Under the scoring answer, that line is not contradicted, so ordering every item was the better finish.
+
 ### R-M1 and R-M3: room for the loop, and a cheaper brief recovery (December 10, 2026)
 
 Done in the working source, from plan section 24. R-M2 waits on Kevin's answer about partial-order scoring
