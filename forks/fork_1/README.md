@@ -46,6 +46,7 @@ table and to their own ledgers, which name the version file.
 | Freeze v4 and paid re-run | `0ff206721` | v4 = v3 plus the value fix. run24, the same ten 3-goal baskets as run23: 10/10 ($0.0203 per episode, p90 $0.0253, max $0.0264; v3: 9/10, max $0.0370) |
 | Qualifying form on v4 | `run25` | 30/30, 0 wrong orders, $0.0113 per episode (p90 $0.0121, max $0.0145); v3 run21 30/30 at $0.0113, v2 run20 30/30 at $0.0109 |
 | C. Duties | | Pending; from race-48 within-task contrasts, no longer waiting for race 49 |
+| Run-cost rules (AGENTS.md, December 10) | | Checked on v4, with the validator's share at $0.0067 per task. <ul><li>**Rule 1, met:** $0.339 + $0.20 = $0.54 of $1.60 per 30 tasks.</li><li>**Rule 3, not met:** `SPEND_CAP` $0.05 per episode on reported cost allows 30 × $0.05 + $0.20 = $1.70. At most $0.0466 is allowed in qualifying and $0.0377 in the race.</li><li>**Rule 4, not met:** any 402 stops inference (`chat`, `no_credit`). The rule applies it in the next version.</li></ul> |
 
 Test tooling added: `worlds.py` (`--world records=text`, `wrap=KEY`, `shopper=confused|pacing` for `smoke.py` and
 `fork_eval.py`), `analysis/tools/parse_replay.py`, `checks/` (value, interview, multi-item, compatibility cases).

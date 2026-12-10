@@ -79,6 +79,16 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Run-cost rules check (AGENTS.md "Run cost and key refusals", December 10, 2026)
+
+The validator's share is taken as AGENTS.md's conservative $0.0067 per task: $0.20 per 30 tasks, $0.60 per 90.
+
+| Rule | fork_2 working source | State |
+|---|---|---|
+| 1. Key total at most 80% of the cap | <ul><li>Qualifying: 30 × $0.0228 (run14) + $0.20 = **$0.88** of $1.60</li><li>Race, at race 48's item mix (30/19/25/16 episodes of 1-4 items): $2.93. It is $3.89 of $4.00 if 2- and 3-item episodes cost as much as 1- and 4-item ones (the 2- and 3-item rates come from older builds).</li></ul> | Met. The race margin is thin at the upper bound, and the replica mean is rising (run06 $0.0186, run14 $0.0228). |
+| 3. Spend guards leave room for the share | `spend_soft` $0.055 and `spend_hard` $0.078 per episode, on reported `usage.cost`. Rule 1 over a run's tasks allows at most $0.0466 per episode in qualifying and $0.0377 in the race. Worst case: 30 × $0.078 + $0.20 = $2.54. | **Not met.** Rebasing the guards limits four-item episodes, which cost $0.051-0.061 now. A decision is needed. |
+| 4. Key refusals read as the validator reads them | Definitive only on 403 "key limit exceeded" or 402 "insufficient credits"/"requires more credits" without "can only afford". "Can only afford" retries smaller; other 402s are transient (`27e7ebc49`). | Met. |
+
 ### Paid run14 and run15: P-J (December 10, 2026, on the user's instruction)
 
 fork_2 alone (P-A to P-J, `5d737222…`, build `666f8890e`) ran on the R20 qualifying replica (run14) and on the four-goal
