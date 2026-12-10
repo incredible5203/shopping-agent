@@ -96,8 +96,9 @@ What run28 shows:
 
     Code used the map unchecked, so its first "detail" read placed a one-line order. The strong reading had mapped the
     same contract correctly in run27. The partial-basket guard (V6-4) covers only the code finish.
-- **Coverage.** Where all four lines were placed, every basket in both runs had them. The goals lost are per-item
-  judgements (`needs_not_found` and `request_not_met`), with all three messages spent in every basket.
+- **Coverage.** Coverage is not what loses goals: v5 placed four lines in all six baskets, and v6 in five (all but the
+  misread one). The goals lost are per-item judgements (`needs_not_found` and `request_not_met`), with all three
+  messages spent in every basket.
 
 **Gate:** `build_fork.py` passes on 160,965 bytes. It found no security fault, identity finding or explanatory text; the
 accepted collision is "free". Against the 10 compared sources the structural Jaccard is at most 0.0078 (fork_2 v0
