@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-HOLD = re.compile(r'(p-[0-9a-f]+) is ruled out for item (\d+) \(([^)]*)\) and no listing read so far can replace it')
+HOLD = re.compile(r'(p-[0-9a-f]+) is ruled out for item (\d+) \(([^)]*)\),? and no listing read so far (?:can replace it|is proven to meet it)')
 
 
 def calls_of(folder):
@@ -34,7 +34,7 @@ def calls_of(folder):
             refused[row['episode']] += 1
             continue
         text = json.dumps(row.get('request'))
-        if 'no listing read so far can replace it' in text:
+        if 'no listing read so far' in text:
             for match in HOLD.finditer(text.replace('\\"', '"')):
                 holds[row['episode']].add(match.groups())
     return holds, refused

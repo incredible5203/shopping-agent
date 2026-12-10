@@ -79,6 +79,56 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Paid run14 and run15: P-J (December 10, 2026, on the user's instruction)
+
+fork_2 alone (P-A to P-J, `5d737222…`, build `666f8890e`) ran on the R20 qualifying replica (run14) and on the four-goal
+baskets (run15).
+- **Spend:** $0.685 + $0.286 = $0.971 recorded, against the user's $1.0 cap. No call was refused.
+- **The spend watch stopped the basket run at $0.97.** The sixth basket (`t-b47de9595e…`, the one the model declined
+  in run08, run11 and run13) did not finish, and run15 has no `summary.json`. Calls in flight at the stop may be
+  billed without a record, a few cents at most.
+- **The stop also killed the watch and the job's shell.** The scratch watch matched its own command line and the
+  job's shell with `pkill -f`. It is replaced by [`forks/fork_1/spend_watch.py`](../fork_1/spend_watch.py), which
+  stops only python processes running `fork_eval.py` or `replica_eval.py` with a watched `--out`. It was tested
+  offline.
+- **Outputs:** [`analysis/paid_compare_pj.out`](analysis/paid_compare_pj.out),
+  [`analysis/ruled_paid.out`](analysis/ruled_paid.out),
+  [`analysis/accepted_ruled_pj_runs.out`](analysis/accepted_ruled_pj_runs.out).
+
+| | run14 / run15 | run12 / run13 (P-I) |
+|---|---|---|
+| Replica, 30 goals | 27/30 | 27/30 |
+| Basket goals | 16/20 (5 baskets finished) | 16/24 |
+| Complete baskets | 3 of 5 finished | 3/6 |
+| Cost per episode (mean), replica / basket | $0.0228 / $0.051 | $0.0204 / $0.053 |
+
+- **The cola basket** was correct: the gate held the silent can.
+- **The sweatshirt** was swapped to a listing stating large and judged correct, as in run13.
+- **The replica's mean cost** has risen over the runs: run06 $0.0186, run12 $0.0204, run14 $0.0228. One run14 episode
+  reached the per-episode spend cap.
+
+**Failures:**
+- **The single-goal cola ended without a purchase again, through another path.** The brief wrote "pack type: single
+  can or single bottle", and the model carted Pepsi ("pack type: single").
+  - P-J's checkout gate passed the line.
+  - v8's older gap hold (`near_hold`) then held it. It uses `near_need(ident, n)` without the shelf-vocabulary
+    condition.
+  - The review and decline filters (`near_filter`) held every "single" listing the same way.
+- **The sugar-free cola:** the model's pick, a hidden need, as in run12.
+- **The glasses** are a decline-correct task. The gate held the model's first two lines (lens colour "transparent",
+  then power "0.1-0.4"), and the model's third pick passed.
+
+**Measured** ([`analysis/accepted_ruled.py`](analysis/accepted_ruled.py), now with the older gap test; 47 brief
+wordings):
+
+| | Accepted listings held (of 184) | Request-not-met listings held (of 146) |
+|---|---|---|
+| `near_need` gap as `near_hold` and the filters use it | 9 | 31 |
+| The same with the shelf-vocabulary condition | 1 | 29 |
+| P-J checkout gate (`ruled_out`, read) | 1 | 127 |
+
+Plan section 21 states the root cause and proposes P-K.
+
 ### P-J. Who judges a word difference, and what a swap may pick (December 10, 2026)
 
 Done in the working source, from plan section 20. Implementation exposed a third cause (R-J3) and narrowed R-J1.

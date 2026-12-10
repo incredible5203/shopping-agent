@@ -21,38 +21,44 @@ run12-f2pi-replica: decline 1, hold 4
 {"run": "run13-f2pi-longbasket4", "slot": "X0", "goal": "t-3254025544", "event": "hold", "out": "p-69b1d52e8e6e", "in": null, "why": "pack type: one can or one bottle", "goal_judged": "correct", "episode_declined": false, "cost": 0.0627}
 {"run": "run13-f2pi-longbasket4", "slot": "X0", "goal": "t-a9bf915ffc", "event": "swap", "out": "p-eed2cdbc196f", "in": "p-6a8a72d6e843", "why": "size: large", "goal_judged": "correct", "episode_declined": false, "cost": 0.0603}
 run13-f2pi-longbasket4: hold 2, swap 1
+{"run": "run14-f2pj-replica", "slot": "X0", "goal": "t-fc0b16b797", "event": "hold", "out": "p-115ec17d0fa9", "in": null, "why": "lens color: clear or multicolor", "goal_judged": "request_not_met", "episode_declined": false, "cost": 0.0233}
+{"run": "run14-f2pj-replica", "slot": "X0", "goal": "t-fc0b16b797", "event": "hold", "out": "p-749e25fece7c", "in": null, "why": "lens power: up to +/- 6.00", "goal_judged": "request_not_met", "episode_declined": false, "cost": 0.0233}
+run14-f2pj-replica: hold 2
+{"run": "run15-f2pj-longbasket4", "slot": "X0", "goal": "t-3254025544", "event": "hold", "out": "p-49ac068a9d5b", "in": null, "why": "pack type: one can or one bottle, not a multipack", "goal_judged": "correct", "episode_declined": false, "cost": 0.0607}
+{"run": "run15-f2pj-longbasket4", "slot": "X0", "goal": "t-a9bf915ffc", "event": "swap", "out": "p-eed2cdbc196f", "in": "p-6a8a72d6e843", "why": "size: large", "goal_judged": "correct", "episode_declined": false, "cost": 0.0588}
+run15-f2pj-longbasket4: hold 1, swap 1
 
-goal          run03/X0  run03/X1  run06/X0  run07/X0  run07/X1  run08/X0  run08/X1  run10/X0  run10/X1  run11/X0  run11/X1  run12/X0  run13/X0
-t-0040fbe66b       correct       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo  request_not_       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo
-t-108fbf1075       correct             -       correct  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo
-t-19e695ad40       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -
-t-20fcb00ff0       correct       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo
-t-275498f5da       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-2f74bb051d       correct             -       correct       correct       correct      declined       correct       correct       correct       correct       correct       correct       correct
-t-3254025544  request_not_  request_not_  request_not_  request_not_  request_not_      declined  request_not_  request_not_  request_not_  request_not_       correct  request_not_       correct
-t-32cbbe307e       correct             -       correct       correct       correct      declined  not_the_best       correct       correct       correct       correct       correct       correct
-t-3553587b35       correct             -       correct       correct       correct      declined       correct       correct       correct       correct       correct       correct       correct
-t-38edeb49f9       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-43bc201724       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -
-t-4818b794cc       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-4c419a2ae3       correct       correct       correct  request_not_       correct  request_not_  request_not_       correct       correct  request_not_       correct       correct       correct
-t-52bddabbe7       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-56b3551396       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-58da11237f       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-6d9462687c       correct             -       correct       correct      unjudged       correct       correct       correct       correct       correct       correct       correct       correct
-t-6fd2a792df  needs_not_fo             -       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo
-t-9bcd8e8a37       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-9dd842ad5e       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-a38af7fbd2       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
-t-a9bf915ffc       correct      unjudged       correct  request_not_  request_not_  request_not_  request_not_  request_not_       correct  request_not_  request_not_       correct       correct
-t-b47de9595e       correct             -       correct       correct      declined      declined       correct       correct  not_the_best      declined       correct       correct      declined
-t-b834e3e526       correct             -       correct       correct      declined      declined       correct       correct       correct      declined      unjudged       correct      declined
-t-cfa0144fb0       correct       correct       correct       correct      declined      declined       correct       correct       correct      declined       correct       correct      declined
-t-dea5de2a48       correct             -       correct       correct      declined      declined      unjudged       correct       correct      declined       correct       correct      declined
-t-e0ee1dc390       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -
-t-e622afe641       correct       correct       correct             -             -             -             -       correct       correct             -             -       correct             -
-t-fa3dff6e42       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -
-t-fc0b16b797  request_not_             -  request_not_             -             -             -             -  request_not_  request_not_             -             -  request_not_             -
+goal          run03/X0  run03/X1  run06/X0  run07/X0  run07/X1  run08/X0  run08/X1  run10/X0  run10/X1  run11/X0  run11/X1  run12/X0  run13/X0  run14/X0  run15/X0
+t-0040fbe66b       correct       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo  request_not_       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo       correct  needs_not_fo
+t-108fbf1075       correct             -       correct  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo       correct  needs_not_fo
+t-19e695ad40       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -       correct             -
+t-20fcb00ff0       correct       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct  needs_not_fo  needs_not_fo       correct  needs_not_fo       correct  needs_not_fo
+t-275498f5da       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-2f74bb051d       correct             -       correct       correct       correct      declined       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-3254025544  request_not_  request_not_  request_not_  request_not_  request_not_      declined  request_not_  request_not_  request_not_  request_not_       correct  request_not_       correct  request_not_       correct
+t-32cbbe307e       correct             -       correct       correct       correct      declined  not_the_best       correct       correct       correct       correct       correct       correct       correct       correct
+t-3553587b35       correct             -       correct       correct       correct      declined       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-38edeb49f9       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-43bc201724       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -       correct             -
+t-4818b794cc       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-4c419a2ae3       correct       correct       correct  request_not_       correct  request_not_  request_not_       correct       correct  request_not_       correct       correct       correct       correct       correct
+t-52bddabbe7       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-56b3551396       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-58da11237f       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-6d9462687c       correct             -       correct       correct      unjudged       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-6fd2a792df  needs_not_fo             -       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo       correct       correct  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo  needs_not_fo
+t-9bcd8e8a37       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-9dd842ad5e       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-a38af7fbd2       correct             -       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct       correct
+t-a9bf915ffc       correct      unjudged       correct  request_not_  request_not_  request_not_  request_not_  request_not_       correct  request_not_  request_not_       correct       correct       correct       correct
+t-b47de9595e       correct             -       correct       correct      declined      declined       correct       correct  not_the_best      declined       correct       correct      declined       correct             -
+t-b834e3e526       correct             -       correct       correct      declined      declined       correct       correct       correct      declined      unjudged       correct      declined       correct             -
+t-cfa0144fb0       correct       correct       correct       correct      declined      declined       correct       correct       correct      declined       correct       correct      declined       correct             -
+t-dea5de2a48       correct             -       correct       correct      declined      declined      unjudged       correct       correct      declined       correct       correct      declined       correct             -
+t-e0ee1dc390       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -       correct             -
+t-e622afe641       correct       correct       correct             -             -             -             -       correct       correct             -             -       correct             -       correct             -
+t-fa3dff6e42       correct             -       correct             -             -             -             -       correct       correct             -             -       correct             -       correct             -
+t-fc0b16b797  request_not_             -  request_not_             -             -             -             -  request_not_  request_not_             -             -  request_not_             -  request_not_             -
 
 run03-v8-vs-f2-replica X0: correct 27/30  needs_not_found 1, request_not_met 2  | goals of episodes without limit-refused calls: correct 27/30
 run03-v8-vs-f2-replica X1: correct 8/10  request_not_met 1, unjudged 1  | goals of episodes without limit-refused calls: correct 8/10
@@ -67,3 +73,5 @@ run11-v8-vs-f2ph-longbasket4 X0: correct 13/24  declined 4, needs_not_found 4, r
 run11-v8-vs-f2ph-longbasket4 X1: correct 18/24  needs_not_found 4, request_not_met 1, unjudged 1  | goals of episodes without limit-refused calls: correct 0/0
 run12-f2pi-replica X0: correct 27/30  needs_not_found 1, request_not_met 2  | goals of episodes without limit-refused calls: correct 27/30
 run13-f2pi-longbasket4 X0: correct 16/24  declined 4, needs_not_found 4  | goals of episodes without limit-refused calls: correct 16/24
+run14-f2pj-replica X0: correct 27/30  needs_not_found 1, request_not_met 2  | goals of episodes without limit-refused calls: correct 27/30
+run15-f2pj-longbasket4 X0: correct 16/20  needs_not_found 4  | goals of episodes without limit-refused calls: correct 16/20

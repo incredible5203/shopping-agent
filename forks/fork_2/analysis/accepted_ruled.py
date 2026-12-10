@@ -7,7 +7,9 @@ and the whole aisle's listing records. `ruled_out` decides each accepted listing
 is repeated with the property's own-attribute check (`near_need(own=True)`, the last clause) switched off: if the
 listing then passes, that clause alone decided. For those, the output says whether any listing of the aisle states
 the requested value (`shelf_says`), the condition the clause before it requires. Where the source has a separate
-reading for lines the model carted (`ruled_out(..., read=True)`, the checkout gate), its counts are printed too.
+reading for lines the model carted (`ruled_out(..., read=True)`, the checkout gate), its counts are printed too. The
+gap test the older holds use on the model's lines (`near_need(ident, n)`: `near_hold` at the checkout, the review and
+decline filters) is counted as is and, where the source supports it, with the shelf-vocabulary condition.
 
 With --judged CATEGORY (for example request_not_met) the listings of single-line orders the judge put in that
 category are tested instead of the accepted ones, to see which wrong listings each clause catches.
@@ -101,6 +103,11 @@ def main():
                     continue
                 try:
                     counts['at the checkout (lines the model read): ' + ('ruled out' if ep.ruled_out(ident, 1, True) else 'passed')] += 1
+                except TypeError:
+                    pass
+                counts['near_need gap (near_hold, review filters): ' + ('held' if ep.near_need(ident, 1) else 'passed')] += 1
+                try:
+                    counts['near_need gap with shelf vocabulary: ' + ('held' if ep.near_need(ident, 1, False, True) else 'passed')] += 1
                 except TypeError:
                     pass
                 reason = ep.ruled_out(ident, 1)
