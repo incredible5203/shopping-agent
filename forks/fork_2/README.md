@@ -79,6 +79,35 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Key refusals and run cost (December 10, 2026, after Kevin's validator analysis)
+
+Kevin's [validator 77916de analysis](../../notes/public-validator-77916de-impact-2026-12-10.md) and
+[briefing](../../notes/wesley-cost-cutoff-briefing-2026-12-10.md) found that fork_2, like every line, read refusals
+more broadly than the provider and the validator do.
+
+**Refusal handling** (done in the working source).
+- **The root cause:** any model-call 402 was retried and then stopped all inference for the episode (`no_credit`),
+  while a 403 "key limit exceeded" was not taken as a spent key.
+- **The validator's rule:** only 403 "key limit exceeded" and 402 "insufficient credits" or "requires more credits"
+  without "can only afford" mean a spent key.
+- **Now:**
+  - Only those stop inference.
+  - A 402 "can only afford N" retries the call once with 80% of N tokens, or skips that call when N is under 256.
+  - Any other 402, such as an in-flight reservation, is waited on and retried as before, without stopping the
+    episode.
+  - Environment-call 402 still ends the episode: the agent docs define it as the run budget spent.
+- **Check:** [`checks/refusals.py`](checks/refusals.py) 5/5. The P-G source scored 3/5: it stopped the episode on a
+  "can only afford 100" after four same-size retries, and kept calling after a 403 key limit.
+
+**Run cost with the validator's share.** The validator's shopper calls are billed to the same run key, about $0.13
+per 30 tasks (Kevin's estimate from X0 v33).
+- **Qualifying:** fork_2 cost $0.558 per 30 tasks on the replica (run06), about $0.69 with that share, against the $2
+  cap.
+- **Long four-item baskets:** fork_2 cost $0.046 per episode (run07, slot X1). The $0.056 in Kevin's table is the v8
+  control slot.
+- **Race:** P-E's extra loop calls stop at the $0.055 soft cap. A race run with 60 multi-item tasks at that cap, plus
+  30 single-item tasks at about $0.02 and the shopper's share, stays near $4.3 against the $5 cap.
+
 ### P-G. Ask where needs hide (December 10, 2026)
 
 Done in the working source. Each item's first two questions now go to properties of its own shelf that meet all of:

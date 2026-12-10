@@ -20,6 +20,8 @@ QUIET_WORD = 4
 PAGE_ATTR_CHARS = 700
 PAGE_REST_CHARS = 300
 NO_NAME = ('none', 'null', 'n/a', 'unknown')
+AFFORD_SHARE = 0.8
+AFFORD_FLOOR = 256
 SHELF_LEAD = 2
 SHELF_MIN_READ = 3
 SHELF_MAX_VALUES = 12
@@ -1760,6 +1762,7 @@ class Runtime:
     def start_counts(self):
         self.started = time.monotonic()
         self.no_credit = False
+        self.refusal = ''
         self.waited = 0
         self.misses = 0
         self.cost = 0.0
@@ -1836,7 +1839,7 @@ class Runtime:
                 message, status = self.call_model(kind, model, messages, call.tokens if max_tokens is None else max_tokens, tools)
                 if message is not None:
                     return message
-                passing = status is None or status in (402, 408, 425, 429) or (isinstance(status, int) and status >= 500)
+                passing = status is None or status in (408, 425, 429) or (status == 402 and (not self.key_spent(status)) and ('can only afford' not in self.refusal)) or (isinstance(status, int) and status >= 500)
                 if not passing or tries >= (1 if status in (None, 408) else len(self.limits.waits)) or self.waited + self.limits.waits[tries] > self.limits.wait_total:
                     break
                 if self.model_room() - self.limits.waits[tries] * self.limits.wait_stretch < self.limits.call_floor:
@@ -1845,10 +1848,31 @@ class Runtime:
                 self.waited += self.limits.waits[tries]
                 tries += 1
                 time.sleep(pause)
-            if status == 402:
+            if self.key_spent(status):
                 self.no_credit = True
                 return None
+            room = self.affordable_tokens(status)
+            if room:
+                message, status = self.call_model(kind, model, messages, room, tools)
+                if message is not None:
+                    return message
+                if self.key_spent(status):
+                    self.no_credit = True
+                    return None
         return None
+
+    def key_spent(self, status: Any) -> bool:
+        text = self.refusal
+        if 'can only afford' in text:
+            return False
+        return (status == 403 and 'key limit exceeded' in text) or (status == 402 and ('insufficient credits' in text or 'requires more credits' in text))
+
+    def affordable_tokens(self, status: Any) -> int:
+        if status != 402 or 'can only afford' not in self.refusal:
+            return 0
+        found = re.search('can only afford (\\d+)', self.refusal)
+        room = int(int(found.group(1)) * AFFORD_SHARE) if found else 0
+        return room if room >= AFFORD_FLOOR else 0
 
     def call_model(self, kind: str, model: str, messages: list[dict[str, Any]], max_tokens: int, tools: list[dict[str, Any]] | None) -> tuple[dict[str, Any] | None, Any]:
         ticket = _Ticket(kind, model, _request(kind, model, messages, max_tokens, tools), self.where(), round(self.clock(), 1))
@@ -1890,6 +1914,7 @@ class Runtime:
             status = _count(data['error'].get('code'))
             error = {'body': data['error'].get('message')}
         row['status'] = status
+        self.refusal = str(error.get('body') or '').lower()
         self.trace.append({'kind': 'llm_fail', 'model': model, 'status': status, 'body': str(error.get('body') or '')[:200]})
         return (None, status)
 
