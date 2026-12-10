@@ -1530,3 +1530,25 @@ section 8.6 and left to the D32 migration.
 - `prepare_miners.py` pins v37, and the miners artifact is rebuilt.
 - `identities.json` advances X0 from v35 to v37.
 - `tests/test_six_candidate_r20_x0_package3.py` passes in the checkout (104 tests).
+
+## 55. X0 v37 release gate and shared corpus (about 08:20 UTC, December 10)
+
+- **Release gate:** all 12 gates pass (`7a24343c4`). The artifact is `4d7977bb…`, 827,340 bytes.
+- **Shared held-out corpus:** v35 270 correct, v37 316 (74 gained, 28 lost).
+
+  | Axis | v37: correct / wrong order / wrong decline / stop |
+  |---|---|
+  | A | 63 / 9 / 1 / 55 |
+  | B | 59 / 32 / 3 / 34 |
+  | C | 45 / 25 / 0 / 22 |
+  | D | 42 / 21 / 0 / 49 |
+  | E | 55 / 13 / 0 / 42 |
+  | F | 35 / 15 / 0 / 64 |
+  | G | 17 / 9 / 0 / 26 |
+
+  - Wrong orders rose from 119 to 124.
+  - **The no-regression gate fails.** Of the 28 lost worlds, 11 are in category features (aisle labels and accessory
+    labels or aisles) and end mostly as wrong orders. The rest are spread over nested variants, variant prices, NOT
+    logic and unit placement.
+  - Per D31, the builder received the per-axis and per-feature counts and the verdicts, but no worlds, and is fixing
+    the mechanisms as v38.
