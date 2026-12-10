@@ -58,3 +58,21 @@ The veto audit (`notes/r20-veto-audit/`, check S3) found that D14's clause "a li
 only when that variant is chosen" blocked 191 correct orders against 3 wrong ones on real labelled data: the judge
 accepted listings whose colour or size list included the requested value. Under D20 that clause is a ranking signal,
 not a veto. D14's other clauses stand.
+
+## Decisions D26-D32 (user, December 10, 2026), for Kevin
+
+Recorded in [the R19 remediation record](six-candidate-r19-remediation.md), section 46. Three of them touch rule
+wording in AGENTS.md:
+
+- **D27 refines the audited V3.** "A conflicting stated unit makes the price unknown" is completed as follows:
+  - a price converts only on a basis stated within one currency;
+  - otherwise the listing is not bought;
+  - a budget that cannot be verified never supports a decline or the D20 finish, so the episode stops with no order
+    and no decline.
+
+  The audit wording alone left over-budget orders possible.
+- **D28 scopes D13's zero-violation gate.** It applies to normal operation. Under a total model outage, with every
+  model call failing, the expected score governs, and the agent may finish on its code-only reading.
+- **D30 fixes the acceptance and submission criterion.** A line is proposed for submission when its sealed
+  practice-world score is at least 0.70 and it shows no requirement-violating order from reading or evidence errors.
+  The submission itself stays the user's decision.

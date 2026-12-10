@@ -1287,3 +1287,17 @@ in the reviewer's scratch folder.
 
 **Routing.** v8 is not frozen as X2 v1. The next X2 version takes these root causes under a stricter rule: no
 held-out world where v7 was correct may become wrong.
+
+## 46. Decisions D26-D32: the coordinator's recommendations approved (user, about 03:30 UTC, December 10)
+
+The user approved all seven recommendations listed at 03:17 UTC ("권고안대로 진행하시오").
+
+| # | Decision |
+|---|---|
+| D26 | **Open clauses: R.** An unowned request or reply clause ranks candidates; it never holds the purchase. v36 adds one targeted question for an unowned reply condition when a message remains. Policy H cost 168 of 367 correct orders on the replica. |
+| D27 | **Conflicting money unit: the stop form.** A price converts only on a basis stated within one currency (for example "1 USD = 100 US cents"). Otherwise a listing priced in the conflicting unit is not bought, and a budget that cannot be verified never supports a decline or the D20 finish. X0 and X2 both implement it, each in its own code. |
+| D28 | **Every model call failing: (a), finish on the code-only reading.** D13's zero-violation gate applies to normal operation. Under a total model outage, the expected score governs, because a stop and a violating order both score 0. v36's compile retry makes the case rarer. |
+| D29 | **Checkpoint size: per-slot planning limits are report-only** (D16). The binding source limit is the 900,000-byte preflight. X0 v36 is 821,470 bytes, under either limit. |
+| D30 | **Sealed acceptance and submission criterion.** After X0 v36 and X2 v9, a short verification review only checks the fixes and the no-regression gates on held-out worlds. Then one sealed run per engine in ORO's practice world (D23, about $2 each). A line is proposed for submission when its sealed score is at least 0.70 and it shows no requirement-violating order of class (a) or (b): X0 on hot3, X2 on hot5 after the wallet and hotkey checks. The user decides each submission. |
+| D31 | **A shared held-out structural corpus.** It is built and frozen by an agent that neither builds nor reviews, along the axes the reviews exposed: contracts and roles, record shapes, category labelling, money sentences, request logic and wording, procedures, baskets. It is stored outside the repository, with its hashes committed. X0 and X2 use it as a common no-regression gate. Builders see per-axis counts, never the worlds. |
+| D32 | **Whole-tree test migration after X0's sealed acceptance.** A dedicated agent migrates the roughly 2,600 expectation conflicts with the replaced controller as recorded transforms. Until then, detection compares each pre-check's failing set with the previous one. |
