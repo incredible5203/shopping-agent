@@ -5,7 +5,10 @@ without changing it. Two differences for agent_main sources such as VENUS:
 
 * The source builds its proxy clients at import time (``_llm``, ``_env`` and
   the ``_llm_short`` cache). They are pointed at the episode's RealProxy, and
-  the episode is run through ``agent_main``.
+  the episode is run through ``agent_main``. A call that sends several actions at
+  once (``actions``) is answered with HTTP 422, one action per call; an agent
+  that batches then sends them one at a time, as against a runtime without
+  batching.
 * AGENTS.md "Public-winner fork submissions", rule 6, lets a fork keep its
   source's model routing. VENUS uses ``anthropic/claude-sonnet-5.5``, which is
   added to the runner's model check for this track only.
@@ -93,6 +96,13 @@ def run(slot, path, task, args, budget, key):
     episode = f"{slot}:{task}"
     served = ContractWorld(world, **contract) if not WORLD17 and contract else world
     proxy = pe.RealProxy(served, key=key, budget=budget, log=args.out / "calls.jsonl", episode=episode, dry=args.dry)
+    single = proxy._environment
+
+    def environment(json_data, single=single):
+        if isinstance(json_data, dict) and "actions" in json_data and "action" not in json_data:
+            return None, {"kind": "upstream", "status": 422, "body": '{"error": "invalid_request", "detail": "one action per call"}'}
+        return single(json_data)
+    proxy._environment = environment
     module.ProxyClient = lambda **kwargs: proxy
     for name in ("_llm", "_env"):
         if hasattr(module, name):
