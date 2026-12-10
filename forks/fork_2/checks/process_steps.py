@@ -44,6 +44,8 @@ def cases():
          COLA, COLA_ITEM, [('p-q00001', 1)], {}, "No, don't order yet, I want to change the colour.", ('message', 'not bought')),
         ('choose: ask before choosing, before the first item is carted', step('Ask the shopper which brand they prefer before choosing an item', 'choose'),
          COLA, COLA_ITEM, [], {}, 'Any brand is fine.', ('message_before_cart', 'bought')),
+        ('choose: show what the shelf offers and wait for a cue, before the first item is carted', step('Show the shopper what the shelf offers for the cola and wait for their cue', 'choose'),
+         COLA, COLA_ITEM, [], {}, 'The first one, please.', ('message_before_cart', 'bought')),
         ('end: say what was missing before ending without a purchase', step('Before ending without a purchase, tell the shopper what was missing', 'end', False),
          RED, SWEAT_ITEM, [], {}, 'Understood.', ('message', 'declined')),
         ('order: a conditional step with no event sends no message', step('If the price changes, check with me before buying', 'order'),

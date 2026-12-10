@@ -157,6 +157,7 @@ TRAIL_EFFORT = 'low'
 AUDIT_TOKENS = 8000
 TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
+SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
 HOLD_REPLY = "^\\s*(?:no\\b(?! (?:opinion|preference|strong|real|particular))|nope\\b|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b"
 SEND_STEP = '\\bsends?\\b'
@@ -10357,11 +10358,33 @@ class CartGate:
                 return f'Before I place the order:{basket} Shall I go ahead?'
             return f'Before I place the order, as you asked: {core}.{basket} Is that all right?'
         if stage == 'choose':
+            shown = self.shelf_offer_text(due)
+            if shown:
+                return shown
             if core and any((re.search(ASK_STEP, p['step'], re.I) for p in due)):
                 return f'Before I choose, could you tell me {core}?'
             return f'Before I choose, as you asked: {core}.'
         missing = [item.name for number, item in enumerate(self.items, 1) if not self.has_candidate(number)] or [item.name for item in self.items]
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
+
+    def shelf_offer_text(self, due) -> str:
+        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
+        if not showing:
+            return ''
+        words = set(_words(' '.join((p['step'] for p in showing))).split())
+        named = [n for n, item in enumerate(self.items, 1) if set(_words(item.name).split()) & words]
+        number = named[0] if named else next((n for n in range(1, len(self.items) + 1) if not any((self.item_number(i) == n for i in self.cart_ids()))), 1)
+        options = (self.ranked_fits(number) or self.unruled(number))[:3]
+        if not options:
+            return ''
+        rows = []
+        for ident in options:
+            record = self.full.get(ident) or self.rows.get(ident) or {}
+            title = ' '.join(str(record.get('title') or record.get('name') or ident).split())
+            title = title if len(title) <= 60 else title[:57].rsplit(' ', 1)[0] + '...'
+            price = self.price_of(ident)
+            rows.append(title + (f' ({price:g})' if isinstance(price, (int, float)) else ''))
+        return f"Before I choose the {self.items[number - 1].name}, here is what the shelf offers: " + '; '.join(rows) + '. Which would you like?'
 
     def gate_prompt(self, stage, steps, tools):
         prompt = GATE.replace('STAGE', {'order': 'place the order', 'choose': 'choose and cart the items'}.get(stage, 'end without a purchase')) + '\n\nREQUEST:\n' + self.request + '\n\nSTEPS DUE NOW:\n' + '\n'.join((f"- {p['step']}" for p in steps)) + ('\n\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\n' + '\n'.join((f"- {f['step']}" for f in self.forbidden)) if self.forbidden else '') + '\n\nLEDGER:\n' + self.ledger() + '\n\nCART NOW: ' + self.cart_text() + '\n\nRECORD (messages and step calls so far):\n' + ('\n'.join((f'{i}. {line}' for i, line in enumerate(self.done_log, 1))) or '(nothing yet)') + ('\n\nSTORE NOTES SEEN:\n' + '\n'.join(self.notes[-4:]) if self.notes else '') + f"\n\nMESSAGES LEFT: {max(0, self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {('order' if stage == 'order' else 'ending')} itself takes one)" + '\n\nTOOLS:\n' + '\n'.join(tools)
@@ -11712,13 +11735,42 @@ class CartFill:
                     return need
                 if state is True:
                     continue
-            if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
+            if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))) and (not self.held_under_twin(ident, prop, value, number)):
                 return need
             own = self.own_values(ident, prop)
             if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
                 return need
         gap = self.near_need(ident, number, True, read, loose)
         return gap[0] if gap else ''
+
+    def held_under_twin(self, ident: str, prop: str, value: str, number: int=0) -> bool:
+        want = _bare_value(value).strip()
+        if not want or re.search('\\d', want) or re.match(NEAR_NEGATED, want, re.I):
+            return False
+        twins = self.twin_keys(number, prop) if number else set()
+        if not twins:
+            return False
+        pool = self.short_pairs(ident)
+        return any((_near_holds(want, str(v), _ignored(prop, k)) for k, v in pool.items() if k in twins and str(v).strip()))
+
+    def short_pairs(self, ident: str) -> dict[str, Any]:
+        record = self.full.get(ident) or {}
+        block = _fact_block(record) or {}
+        short = {k: v for k, v in record.items() if isinstance(v, str) and len(v) <= 80 and k not in ('title', 'name', 'description')}
+        return {**short, **{k: v for k, v in block.items() if isinstance(v, (str, int, float)) and (not isinstance(v, bool))}}
+
+    def twin_keys(self, number: int, prop: str) -> set[str]:
+        want = _spelled(prop)
+        read = [self.short_pairs(i) for i in self.named_ids(number) if i in self.full]
+        named = lambda k: bool(want) and _names(want, _spelled(k))
+        together: set[str] = set()
+        apart: set[str] = set()
+        for pairs in read:
+            if any((named(k) for k in pairs)):
+                together |= set(pairs)
+            else:
+                apart |= set(pairs)
+        return {k for k in apart - together if not named(k)}
 
     def own_values(self, ident: str, prop: str) -> list[str]:
         return [v for _, v in self.prop_pairs(ident, prop)]

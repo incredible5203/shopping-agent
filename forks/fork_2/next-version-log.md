@@ -304,7 +304,7 @@ will show it for `train` v1, whose ceiling is tighter than `sasu_v8`'s.
 - **Gate.** `ok`. Artifact 756,388 bytes, SHA-256
   `a9f18c3a733c2e7c1b279e180308633f100f9f0565578a206d1262648173c1f8`.
 
-## Open, found during the guards
+## Open, found during the guards (resolved below as package 5)
 
 **Property names the store does not use.** The cases are basket 5
 ("fabric" for "material") and fork_1's "style: formal" and "type: large
@@ -314,3 +314,87 @@ serve pack". The cause is shared by both forks.
 - **Then:** a general binding of a requirement's property name to the store's
   attribute.
 - **Evidence:** run17, run24 basket 5 and fork_1 run29.
+
+## Tool: exact replay of paid basket runs for Sasu-line agents
+
+[`analysis/tools/basket_replay.py`](analysis/tools/basket_replay.py) serves a paid long-basket run's recorded model
+output back in call order against a fresh replica basket world, at no cost. It reuses fork_1's replay machinery and adds
+three things the paid runner does for Sasu-line sources: it stubs `src.agent.proxy_client` before import, answers
+batched actions with HTTP 422, and clears `_llm_short`.
+
+**Check of the tool.** Run24's basket 5 replayed on the measured bytes (`150cda09…`) reproduces the run exactly: 16 of 16
+calls match, no divergence, and the basket ends declined.
+
+## Package 5: a value stated under a twin key stops the silence rule
+
+- **Root cause.** It was read from the exact replay of run24's basket 5:
+  - The brief wrote the shirt's requirement as "fabric: polyester".
+  - In the race-48-form basket world, some listings carry the key "fabric",
+    so `shelf_states('fabric')` is true. The shirt states "60% polyester fiber
+    …" under "material" and has no "fabric" key.
+  - The silence rule (a listing silent on a property its shelf states is
+    unmet) ruled the shirt out (`why: "fabric: polyester"`, read mode). The
+    forced finish then ended the whole basket.
+  - fork_1 met the same cause with "style: formal" and "type: large serve
+    pack".
+- **Wrong assumption.** "A property is identified by its key spelling alone."
+- **General change** (`held_under_twin`, `twin_keys`, `short_pairs`):
+  - Before the silence rule rules a listing out, it checks whether the
+    listing states the requested value under a twin key.
+  - A **twin key** is a key that never appears on the same read listing as
+    the property's own key. A key that co-occurs with the property's key is a
+    different property.
+  - Only the attribute block and short fields count, not the title or
+    description. Numeric and negated values are excluded.
+  - The change never makes a listing proven, and contradictions are
+    unchanged.
+- **An error caught during the work.** A first draft let a value under any
+  other key stop the silence rule. `value_match` on the real records then
+  showed 2 judge-rejected listings moving from "ruled out" to "open":
+  - "occasion: formal" against a listing stating "style: formal";
+  - "colour: brown" against "options: brown / 35".
+
+  The judge treats those as different properties. The co-occurrence condition
+  separates them, and `value_match` is identical to the baseline again.
+- **New check.** `checks/twin_keys.py`, 4 cases:
+  - the value under a twin key: not ruled out;
+  - another value under the twin: ruled out as silent;
+  - another value under the property's own key: ruled out;
+  - the value under the property's own key: not ruled out.
+
+  New source: 4/4. `train` v1: 3/4.
+- **Replay evidence** (approximate after the divergence point):
+  - On run24's recorded output: basket 5 now completes (4/4). Baskets 1-4 do
+    not diverge and keep their outcomes. Total 17/24 goals, 3 complete,
+    against run24's measured 13/24, 2 complete.
+  - On run20's (`train` v1's) recorded output: 18/24, 3 complete, against
+    15/24, 2 complete.
+  - Basket 6, declined by the model in runs 08-19, completes through package
+    1 (`decline_proven_basket`).
+  - Basket 4 drops from 3 to 2. It diverges at call 6, where the new choose
+    gate makes a model call the recording does not have. The replay then
+    served nothing usable, and the code fallback sent the message. This needs
+    the paid measurement.
+
+## Package 2 follow-up: the choose-stage fallback shows the item's options
+
+The run20 replay showed a real choose-stage procedure: "Show the shopper what
+the shelf offers for the cola and wait for their cue". The fallback worded it
+as "could you tell me Show you …".
+- **Change.** A choose-stage step that asks to show, list or present the
+  options (`SHOW_STEP`) now gets a message listing the named item's top
+  candidates with prices (`shelf_offer_text`), ending "Which would you like?".
+- **Check.** `checks/process_steps.py` gains that case: 8/8. `train` v1 gets
+  2/8.
+
+**Gate after packages 1-5.** `ok`. Artifact 759,342 bytes, SHA-256
+`24d6effde90019d266b78759ca688396062da636912e7b9ef0698a9c9d3295fb`. All 15
+earlier checks are identical to the baseline, and the new checks pass:
+
+| Check | Result |
+|---|---|
+| `decline_verify` | 9/9 |
+| `process_steps` | 8/8 |
+| `reading` | 9/9 |
+| `late_buy` | 2/2 |
+| `twin_keys` | 4/4 |
