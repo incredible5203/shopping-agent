@@ -521,3 +521,29 @@ The user set a version layout for every line. The rules are in
   - the X working sources staying in place;
   - the version mapping;
   - submission from the version file, which settles release-gate decision 5.
+
+## December 10, 2026: run cost rules and decisions D18-D36 recorded
+
+The user had the run-cost recommendations recorded as standing rules, and
+the backlog of decisions D18-D36 recorded in AGENTS.md.
+- **Run cost and key refusals,** which bind every line
+  ([AGENTS.md](../AGENTS.md#run-cost-and-key-refusals-user-december-10-2026)):
+  - **D33:** a run's key total, the agent's and the validator's calls
+    together, stays at or below 80% of the cap ($1.60 for 30 qualifying
+    tasks). The X agents measure it in the sealed run; the forks check a
+    projection.
+  - Every projection adds the validator's share.
+  - Spend guards leave room for that share.
+  - Key refusals are read as the validator reads them: "can only afford" is
+    not a spent key.
+- **Decisions D18-D36**
+  ([AGENTS.md](../AGENTS.md#decisions-d18-d36-user-december-9-10-2026)):
+  - evidence and data: D18, D19, D23, D31, D34;
+  - X0's decision rule: D20-D22, D24, D26-D28, D36, with D14 refined under
+    D20's audit;
+  - the X lines: D25 resumes X2, D29, D32;
+  - acceptance and submission: D30, D35.
+  - The hotkeys named in D25 and D30 are proposals for the wallet and hotkey
+    checks.
+- **Wesley's briefing:**
+  [wesley-run-cost-rules-briefing-2026-12-10.md](wesley-run-cost-rules-briefing-2026-12-10.md).

@@ -1177,7 +1177,8 @@ runs, X0 was the only engine that completed tasks.
    More children may be added when a later strength meets the same
    conflicts.
 
-   D15 (December 9, 2026) stops X2 for this cycle; see "Decisions D13-D17".
+   D15 (December 9, 2026) stopped X2 for this cycle, and D25 the same day
+   resumed it with the distinctness design; see "Decisions D18-D36".
 5. **Hotkeys.** Withdrawn on December 9, 2026: the rules assign no wallet or
    hotkey to an X agent. See "Submission wallet and hotkey: check, then
    recommend".
@@ -1202,6 +1203,7 @@ against the model, the repeated-read refusal, the message reserves and every
 other source-owned backstop stay. Decision D10: the paid judgement runs on
 the 30 public goals, once, when nothing before it still has to be repeated.
 D13 narrows "zero wrong orders" further for X0; see "Decisions D13-D17".
+D20 then replaces X0's decision rule; see "Decisions D18-D36".
 
 ## Final objective (user, December 9, 2026)
 
@@ -1405,6 +1407,12 @@ work. Wesley relayed them in
 and the [R19 remediation record](notes/six-candidate-r19-remediation.md).
 D17 is recorded in the identity-string rule above.
 
+Later decisions change part of this section; see "Decisions D18-D36":
+- D20 replaces X0's decision rule and keeps D13's strength gate;
+- D28 scopes that gate to normal operation;
+- D14's variant-list clause becomes a ranking signal under D20's audit;
+- D25 reverses D15.
+
 - **D13, X0 only: zero wrong orders narrowed.**
   - "Keep the current strengths: zero wrong orders", in the standing build
     instructions and in "Standing build instructions narrowed for X0",
@@ -1428,12 +1436,14 @@ D17 is recorded in the identity-string rule above.
 - **Withdrawn as world-fitting:** a cheapest certificate based on the observed
   price order of search pages. The tool contract does not declare that order,
   and race search is unsorted.
-- **D15: X2 stops for this cycle.**
+- **D15: X2 stops for this cycle.** Reversed by D25 on December 9, 2026:
+  X2 resumed with the distinctness design.
   - X1 already stopped for this cycle under R19 decision D9, recorded in the
-    remediation record. X0 is therefore the only active X candidate.
-  - The X pairs of the similarity scope wait until X1 or X2 resumes. X0 is
-    still compared with every fork and with the versions on other hotkeys of
-    the chosen coldkey.
+    remediation record.
+  - With X2 resumed, the X0-X2 pair is back in the similarity scope, under
+    D25's distinctness gates. X1's pairs wait until X1 resumes. Every active
+    X agent is still compared with every fork and with the versions on other
+    hotkeys of the chosen coldkey.
 - **D16, X family: only the real size limit binds.**
   - R19's allocations, such as X0's 60 KB of growth, were planning aids and
     must not over-restrict a change. The checkpoint's allocation check stays
@@ -1536,3 +1546,195 @@ line at a time. Each line moves when the version he is building for it
 completes. Nothing moves under a running build. The order and the per-line
 steps are in the
 [version-directory briefing](notes/wesley-version-directories-briefing-2026-12-09.md).
+
+## Run cost and key refusals (user, December 10, 2026)
+
+These bind every line: the X agents, the forks and any later agent. They
+follow Kevin's
+[analysis of public validator 77916de](notes/public-validator-77916de-impact-2026-12-10.md)
+and decision D33.
+
+**Basis.**
+- **The caps.** The official per-run caps are $2 for qualifying and $5 for
+  the race, enforced on a scoped run key.
+- **What counts.** Since validator `77916de`, the validator sums the run
+  key's spend, the agent's calls and its own simulated-shopper calls alike,
+  against the key's remaining limit.
+- **The cutoff.** With `COST_CUTOFF_MODE=on`, the run stops at the cap and
+  every episode still running scores 0. The default is `shadow`, which only
+  logs when the cutoff would have fired.
+- **"Can only afford".** The validator does not treat a 402 "can only
+  afford" refusal as a spent key: it refuses only that call's `max_tokens`.
+
+**Rules.**
+1. **Run cost at most 80% of the cap (D33).** A run's key total, the agent's
+   calls and the validator's calls together, stays at or below 80% of the
+   cap: $1.60 for 30 qualifying tasks, and 80% of $5 over the race's tasks.
+   - **X agents:** the sealed practice-world run measures the key total
+     (`key_usage_delta_usd`). A line is proposed for submission only when it
+     meets this as well as D30.
+   - **Forks:** fork rule 8 requires no paid evaluation. Before a submission
+     the author checks a projection instead: the agent's cost from the fork's
+     own evaluations, plus the validator's share. A paid run happens only on
+     the user's instruction.
+2. **Projections include the validator's share.** Our paid harness bills
+   only the agent's calls. Every cost projection compared with the cap adds
+   the validator's share.
+   - Until a sealed run measures that share, use a conservative estimate. The
+     X agents use $0.0067 per task.
+   - Calibrate it from the first sealed run, which reports the agent's part
+     separately from the key total.
+3. **Spend guards leave room for the validator's share.** A per-episode
+   spend guard is based on the cap minus the validator's share, so that rule
+   1 holds over the run's task count. Where a response reports `usage.cost`,
+   the guard also checks actual cost, not only pre-call estimates.
+4. **Key refusals are read as the validator reads them.**
+   - Only these are definitive:
+     - 403 "key limit exceeded";
+     - 402 "insufficient credits" or "requires more credits" without "can
+       only afford".
+   - A "can only afford" refusal gets one retry with a smaller `max_tokens`,
+     or the call is skipped if it is optional.
+   - Any other 402, such as the in-flight reservation 402, is transient.
+   - A line that does not yet follow this rule applies it in its next
+     version.
+
+## Decisions D18-D36 (user, December 9-10, 2026)
+
+The user decided these during the R20 work. Wesley recorded them in the
+[R19 remediation record](notes/six-candidate-r19-remediation.md), sections
+29-62, and proposed wording for several of them in
+[guideline-proposals-2026-12-09-d13.md](notes/guideline-proposals-2026-12-09-d13.md).
+D33 is recorded in "Run cost and key refusals" above.
+
+**Evidence and data.**
+- **D18, X0: membership by the store category.**
+  - Membership is decided by the store's category, with the category field
+    located generically in each world.
+  - It was adopted on December 9 after the three category checks agreed on
+    two independent worlds: released race 47 and ORO's practice world.
+  - The practice answers were read once for this check, so the practice world
+    is not independent evidence for category membership. It stays
+    independent for everything else.
+- **D19: harvesting.**
+  - Broad qualifying harvesting stops. Only listings that our engines order
+    and that are still unjudged are harvested.
+  - Released race episodes (race 48, then race 49) are harvested across the
+    ranking for root-cause analysis.
+  - ORO's practice world is set up as an independent second world.
+- **D23: acceptance on sealed data.** Acceptance uses sealed data that the
+  team did not write, with a target of at least 0.70. The data are ORO's
+  practice world, at about $2 per engine, and released race episodes.
+- **D31: a shared held-out structural corpus.**
+  - An agent that neither builds nor reviews builds and freezes it, along the
+    axes the reviews exposed: contracts and roles, record shapes, category
+    labelling, money sentences, request logic and wording, procedures,
+    baskets.
+  - It is stored outside the repository, with its hashes committed.
+  - X0 and X2 use it as a common no-regression gate. Builders see per-axis
+    counts, never the worlds.
+- **D34: D31 kept strict.**
+  - Builders receive per-axis and per-feature counts and verdicts, never
+    worlds or their mechanisms.
+  - A corpus regression that the builder's own held-out set does not
+    reproduce goes to the independent verification review (D30). The
+    reviewer builds its own probes in those feature areas, and its confirmed
+    findings go to the builder.
+
+**X0's decision rule.** This replaces the X0 strength wording of D8 and D13.
+- **D20: the expected-score rule under audited hard vetoes, with a
+  guaranteed finish.**
+  - **Hard vetoes** are only conditions that make an order score 0 and that
+    the listing itself evidences:
+    - out of category;
+    - a stated requirement contradicted by the listing's own key and value;
+    - over budget;
+    - wrong quantity or out of stock;
+    - a due procedure duty not done.
+  - **The veto audit.** A veto stays hard only if, on graded real output,
+    the finishes it blocks are mostly ones that would have scored 0. Every
+    other check ranks candidates and blocks none.
+    - Under this audit, D14's clause "a list of selectable variants counts
+      only when that variant is chosen" is a ranking signal, not a veto. On
+      real labelled data it blocked 191 correct orders against 3 wrong ones.
+    - D14's other clauses stand.
+  - **The finish.** Never stop while a candidate that no veto excludes
+    exists. Decline only when the vetoes exclude every candidate of the
+    category, read to its end.
+  - **The strength gate.** Zero requirement-violating orders and zero wrong
+    declines.
+- **D21: one controller.** X0 is rebuilt as a single plan-and-execute
+  controller, with a code-only finish for baskets of any size.
+- **D22: declared result order.** A result order that the world's contract
+  declares is used only as a search stopping signal, never as a purchase
+  condition. No global-optimality claim is made.
+- **D24: the decline extension**, subject to sealed confirmation. At the
+  reserve point X0 declines when all three hold:
+  - the request allows "nothing found";
+  - no read candidate fits on evidence;
+  - no live candidate states every verifiable requested value.
+- **D26: open clauses rank.**
+  - An unowned request or reply clause ranks candidates; it never holds the
+    purchase.
+  - One targeted question is asked for an unowned reply condition when a
+    message remains.
+- **D27 and D36: conflicting money units.**
+  - A price converts only on a basis stated within one currency.
+  - **D36** adds: explicitly grounded denominations of one currency, such as
+    "USD" and "US cents", convert by their defined factor without a stated
+    basis. "$", "dollars" and bare "cents" stay ungrounded, as in the
+    seventeenth-review rule.
+  - Otherwise a listing priced in the conflicting unit is not bought.
+  - A budget that cannot be verified never supports a decline or the D20
+    finish, so the episode stops with no order and no decline.
+  - X0 and X2 each implement this in their own code.
+- **D28: total model outage.**
+  - The strength gate applies to normal operation.
+  - When every model call fails, the expected score governs, and the agent
+    may finish on its code-only reading. A stop and a violating order both
+    score 0.
+
+**The X lines.**
+- **D25: X2 resumes (reverses D15), with the distinctness design.**
+  - X2 shares only the scoring policy with X0: the hard vetoes and D24.
+  - It decides by its own decision-theoretic frontier with value-of-
+    information stopping. It finds the category from the search contract and
+    the result structure, and learns record grammars per tool shape.
+  - No code is shared, and separate builders build the two lines.
+  - **Distinctness gates:**
+    - a duplicate check against X0's latest bytes in both directions;
+    - structural Jaccard at most 0.02;
+    - a logic-diversity report.
+  - The decision named `hot5` for X2. Under "Submission wallet and hotkey:
+    check, then recommend", that is a proposal for the checks.
+- **D29: size.** Per-slot planning limits are report-only (D16). The
+  binding source limit is the 900,000-byte preflight.
+- **D32: test migration.**
+  - After X0's sealed acceptance, a dedicated agent migrates the roughly
+    2,600 expectation conflicts with the replaced controller, as recorded
+    transforms.
+  - Until then, detection compares each pre-check's failing set with the
+    previous one.
+
+**Acceptance and submission.**
+- **D30: sealed acceptance and the submission criterion.**
+  - After a line's build, a short verification review checks only the fixes
+    and the no-regression gates on held-out worlds.
+  - Then each engine gets one sealed run in ORO's practice world (D23).
+  - A line is proposed for submission when its sealed score is at least 0.70
+    and it shows no requirement-violating order of class (a) or (b), that is
+    from reading or evidence errors. D33 adds the cost condition.
+  - The decision named X0 on `hot3` and X2 on `hot5`, after the wallet and
+    hotkey checks. Under the hotkey rule, these are proposals for those
+    checks. The user decides each submission.
+- **D35: converge to the sealed run.** After a line's verification review,
+  and for X0 v38 the veto audit of its new category vetoes:
+  - only findings of class (a) or (b) are fixed before the sealed run:
+    requirement-violating orders from reading or evidence errors, and wrong
+    declines;
+  - stops and other lost finishes go to the next round, with their causes
+    recorded;
+  - the sealed run follows at once, once per engine, and D30 with D33
+    decides whether the line is proposed for submission.
+
+  The same rule applies to X2.
