@@ -1,0 +1,1657 @@
+{
+ "package": "X2-13",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v13",
+ "status": "built in the scratch tree with no paid call; fuzz, fault injection, every gate, sweep and outage run, release step and gates run on the frozen bytes; not committed, not reviewed, not paid-evaluated, not run on real model output",
+ "from": "the coordinator's request after X0's sealed run (record section 69, 9c07a152a): guaranteed finish without valid model output, and validator robustness per model purpose",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p13/v13b.py)",
+  "sha256": "3de497bad1dfa0fb7520f8e1042db356124e0ddd7d702a433471fc06c67f5c5f",
+  "bytes": 395331
+ },
+ "previous": {
+  "version": "v12",
+  "sha256": "4fe62372a6b79c189d2edbb7ef7081353854e1f1c56f339f3b38f10b093bcfa2",
+  "release_artifact_sha256": "f28fbf1b5a0d9583a2878fa52254a68fc9365b385efc710888210d3eb9bdc997"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree r19-trees/x2v13rel)",
+  "sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0",
+  "bytes": 343755,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_declared_collisions": {
+   "free (string, agent_name)": {
+    "count": 3,
+    "lines": [
+     218,
+     1065,
+     1302
+    ]
+   },
+   "mixed (string, family_display_name)": {
+    "count": 1,
+    "lines": [
+     3879
+    ]
+   },
+   "single (string, family_display_name)": {
+    "count": 2,
+    "lines": [
+     719,
+     3879
+    ]
+   }
+  },
+  "identity_undeclared": {}
+ },
+ "fixes": {
+  "object": "the answer is the one JSON object in the reply text: a code fence or prose around it is set aside, a list holding one object is that object; two objects, or none, are no answer",
+  "lists": "fields each schema makes a list read one object or one string as a list of one, null as empty",
+  "roles_rows": "rows for schema-decided tools are not read; an unreadable row is dropped; only an answer with no readable row is repaired; role names read with any case, spaces or hyphens",
+  "conflict_no_answer": "when the descriptions conflict and no readable ROLES row comes, no tool is a certain buyer (a certain decline tool still declines); accepted by the coordinator as the one place where missing model output ends in a stop: without the schema or the model, code cannot tell the checkout from the decline safely (S3), and a stop scores the same 0 as a wrong order without breaking the zero-violation constraint",
+  "reply_fallback": "an approval reply with no valid reading is consent only when it opens with an assent and carries nothing binding (condition, contrast, negation, number, requirement)",
+  "brief_fallback": "the code-only Brief reads a cleft (\"it's X that I'm wanting\")"
+ },
+ "fuzz_v12": {
+  "accepted_of_reads": {
+   "brief/extra_keys": [
+    56,
+    56
+   ],
+   "brief/drop_optional": [
+    56,
+    56
+   ],
+   "brief/nulls": [
+    56,
+    56
+   ],
+   "brief/enum_case": [
+    56,
+    56
+   ],
+   "brief/enum_spelling": [
+    56,
+    56
+   ],
+   "brief/single_object": [
+    56,
+    56
+   ],
+   "brief/num_strings": [
+    56,
+    56
+   ],
+   "brief/fence": [
+    0,
+    56
+   ],
+   "brief/prose": [
+    0,
+    56
+   ],
+   "brief/fence_prose": [
+    0,
+    56
+   ],
+   "roles/extra_keys": [
+    0,
+    8
+   ],
+   "roles/drop_optional": [
+    0,
+    8
+   ],
+   "roles/nulls": [
+    0,
+    8
+   ],
+   "roles/enum_case": [
+    0,
+    8
+   ],
+   "roles/enum_spelling": [
+    0,
+    8
+   ],
+   "roles/single_object": [
+    0,
+    8
+   ],
+   "roles/num_strings": [
+    0,
+    8
+   ],
+   "roles/fence": [
+    0,
+    8
+   ],
+   "roles/prose": [
+    0,
+    8
+   ],
+   "roles/fence_prose": [
+    0,
+    8
+   ],
+   "shape/extra_keys": [
+    9,
+    9
+   ],
+   "shape/drop_optional": [
+    9,
+    9
+   ],
+   "shape/nulls": [
+    9,
+    9
+   ],
+   "shape/enum_case": [
+    9,
+    9
+   ],
+   "shape/enum_spelling": [
+    9,
+    9
+   ],
+   "shape/single_object": [
+    9,
+    9
+   ],
+   "shape/num_strings": [
+    9,
+    9
+   ],
+   "shape/fence": [
+    0,
+    9
+   ],
+   "shape/prose": [
+    0,
+    9
+   ],
+   "shape/fence_prose": [
+    0,
+    9
+   ],
+   "judge/extra_keys": [
+    15,
+    15
+   ],
+   "judge/drop_optional": [
+    15,
+    15
+   ],
+   "judge/nulls": [
+    15,
+    15
+   ],
+   "judge/enum_case": [
+    15,
+    15
+   ],
+   "judge/enum_spelling": [
+    15,
+    15
+   ],
+   "judge/single_object": [
+    5,
+    14
+   ],
+   "judge/num_strings": [
+    15,
+    15
+   ],
+   "judge/fence": [
+    0,
+    14
+   ],
+   "judge/prose": [
+    0,
+    14
+   ],
+   "judge/fence_prose": [
+    0,
+    14
+   ],
+   "check/extra_keys": [
+    52,
+    52
+   ],
+   "check/drop_optional": [
+    52,
+    52
+   ],
+   "check/nulls": [
+    52,
+    52
+   ],
+   "check/enum_case": [
+    52,
+    52
+   ],
+   "check/enum_spelling": [
+    52,
+    52
+   ],
+   "check/single_object": [
+    0,
+    52
+   ],
+   "check/num_strings": [
+    52,
+    52
+   ],
+   "check/fence": [
+    0,
+    52
+   ],
+   "check/prose": [
+    0,
+    52
+   ],
+   "check/fence_prose": [
+    0,
+    52
+   ],
+   "reply/extra_keys": [
+    31,
+    31
+   ],
+   "reply/drop_optional": [
+    31,
+    31
+   ],
+   "reply/nulls": [
+    31,
+    31
+   ],
+   "reply/enum_case": [
+    31,
+    31
+   ],
+   "reply/enum_spelling": [
+    31,
+    31
+   ],
+   "reply/single_object": [
+    31,
+    31
+   ],
+   "reply/num_strings": [
+    31,
+    31
+   ],
+   "reply/fence": [
+    0,
+    39
+   ],
+   "reply/prose": [
+    0,
+    39
+   ],
+   "reply/fence_prose": [
+    0,
+    39
+   ]
+  },
+  "fault_episodes_changed_of_episodes": {
+   "brief/bad_json": [
+    5,
+    56
+   ],
+   "brief/schema": [
+    5,
+    56
+   ],
+   "brief/types": [
+    5,
+    56
+   ],
+   "brief/missing": [
+    5,
+    56
+   ],
+   "brief/prose_only": [
+    5,
+    56
+   ],
+   "brief/429": [
+    5,
+    56
+   ],
+   "brief/503": [
+    5,
+    56
+   ],
+   "roles/bad_json": [
+    4,
+    8
+   ],
+   "roles/schema": [
+    4,
+    8
+   ],
+   "roles/types": [
+    4,
+    8
+   ],
+   "roles/missing": [
+    4,
+    8
+   ],
+   "roles/prose_only": [
+    4,
+    8
+   ],
+   "roles/429": [
+    4,
+    8
+   ],
+   "roles/503": [
+    4,
+    8
+   ],
+   "shape/bad_json": [
+    0,
+    9
+   ],
+   "shape/schema": [
+    0,
+    9
+   ],
+   "shape/types": [
+    0,
+    9
+   ],
+   "shape/missing": [
+    0,
+    9
+   ],
+   "shape/prose_only": [
+    0,
+    9
+   ],
+   "shape/429": [
+    0,
+    9
+   ],
+   "shape/503": [
+    0,
+    9
+   ],
+   "judge/bad_json": [
+    0,
+    11
+   ],
+   "judge/schema": [
+    0,
+    11
+   ],
+   "judge/types": [
+    0,
+    11
+   ],
+   "judge/missing": [
+    0,
+    11
+   ],
+   "judge/prose_only": [
+    0,
+    11
+   ],
+   "judge/429": [
+    0,
+    11
+   ],
+   "judge/503": [
+    0,
+    11
+   ],
+   "check/bad_json": [
+    0,
+    52
+   ],
+   "check/schema": [
+    0,
+    52
+   ],
+   "check/types": [
+    0,
+    52
+   ],
+   "check/missing": [
+    0,
+    52
+   ],
+   "check/prose_only": [
+    0,
+    52
+   ],
+   "check/429": [
+    0,
+    52
+   ],
+   "check/503": [
+    0,
+    52
+   ],
+   "reply/bad_json": [
+    6,
+    16
+   ],
+   "reply/schema": [
+    6,
+    16
+   ],
+   "reply/types": [
+    2,
+    16
+   ],
+   "reply/missing": [
+    6,
+    16
+   ],
+   "reply/prose_only": [
+    6,
+    16
+   ],
+   "reply/429": [
+    6,
+    16
+   ],
+   "reply/503": [
+    6,
+    16
+   ]
+  }
+ },
+ "fuzz_v13": {
+  "accepted_of_reads": {
+   "brief/extra_keys": [
+    56,
+    56
+   ],
+   "brief/drop_optional": [
+    56,
+    56
+   ],
+   "brief/nulls": [
+    56,
+    56
+   ],
+   "brief/enum_case": [
+    56,
+    56
+   ],
+   "brief/enum_spelling": [
+    56,
+    56
+   ],
+   "brief/single_object": [
+    56,
+    56
+   ],
+   "brief/num_strings": [
+    56,
+    56
+   ],
+   "brief/fence": [
+    56,
+    56
+   ],
+   "brief/prose": [
+    56,
+    56
+   ],
+   "brief/fence_prose": [
+    56,
+    56
+   ],
+   "roles/extra_keys": [
+    8,
+    8
+   ],
+   "roles/drop_optional": [
+    8,
+    8
+   ],
+   "roles/nulls": [
+    8,
+    8
+   ],
+   "roles/enum_case": [
+    8,
+    8
+   ],
+   "roles/enum_spelling": [
+    8,
+    8
+   ],
+   "roles/single_object": [
+    8,
+    8
+   ],
+   "roles/num_strings": [
+    8,
+    8
+   ],
+   "roles/fence": [
+    8,
+    8
+   ],
+   "roles/prose": [
+    8,
+    8
+   ],
+   "roles/fence_prose": [
+    8,
+    8
+   ],
+   "shape/extra_keys": [
+    9,
+    9
+   ],
+   "shape/drop_optional": [
+    9,
+    9
+   ],
+   "shape/nulls": [
+    9,
+    9
+   ],
+   "shape/enum_case": [
+    9,
+    9
+   ],
+   "shape/enum_spelling": [
+    9,
+    9
+   ],
+   "shape/single_object": [
+    9,
+    9
+   ],
+   "shape/num_strings": [
+    9,
+    9
+   ],
+   "shape/fence": [
+    9,
+    9
+   ],
+   "shape/prose": [
+    9,
+    9
+   ],
+   "shape/fence_prose": [
+    9,
+    9
+   ],
+   "judge/extra_keys": [
+    15,
+    15
+   ],
+   "judge/drop_optional": [
+    15,
+    15
+   ],
+   "judge/nulls": [
+    15,
+    15
+   ],
+   "judge/enum_case": [
+    15,
+    15
+   ],
+   "judge/enum_spelling": [
+    15,
+    15
+   ],
+   "judge/single_object": [
+    15,
+    15
+   ],
+   "judge/num_strings": [
+    15,
+    15
+   ],
+   "judge/fence": [
+    15,
+    15
+   ],
+   "judge/prose": [
+    15,
+    15
+   ],
+   "judge/fence_prose": [
+    15,
+    15
+   ],
+   "check/extra_keys": [
+    52,
+    52
+   ],
+   "check/drop_optional": [
+    52,
+    52
+   ],
+   "check/nulls": [
+    52,
+    52
+   ],
+   "check/enum_case": [
+    52,
+    52
+   ],
+   "check/enum_spelling": [
+    52,
+    52
+   ],
+   "check/single_object": [
+    52,
+    52
+   ],
+   "check/num_strings": [
+    52,
+    52
+   ],
+   "check/fence": [
+    52,
+    52
+   ],
+   "check/prose": [
+    52,
+    52
+   ],
+   "check/fence_prose": [
+    52,
+    52
+   ],
+   "reply/extra_keys": [
+    31,
+    31
+   ],
+   "reply/drop_optional": [
+    31,
+    31
+   ],
+   "reply/nulls": [
+    31,
+    31
+   ],
+   "reply/enum_case": [
+    31,
+    31
+   ],
+   "reply/enum_spelling": [
+    31,
+    31
+   ],
+   "reply/single_object": [
+    31,
+    31
+   ],
+   "reply/num_strings": [
+    31,
+    31
+   ],
+   "reply/fence": [
+    31,
+    31
+   ],
+   "reply/prose": [
+    31,
+    31
+   ],
+   "reply/fence_prose": [
+    31,
+    31
+   ]
+  },
+  "fault_episodes_changed_of_episodes": {
+   "brief/bad_json": [
+    4,
+    56
+   ],
+   "brief/schema": [
+    4,
+    56
+   ],
+   "brief/types": [
+    4,
+    56
+   ],
+   "brief/missing": [
+    4,
+    56
+   ],
+   "brief/prose_only": [
+    4,
+    56
+   ],
+   "brief/429": [
+    4,
+    56
+   ],
+   "brief/503": [
+    4,
+    56
+   ],
+   "roles/bad_json": [
+    4,
+    8
+   ],
+   "roles/schema": [
+    4,
+    8
+   ],
+   "roles/types": [
+    4,
+    8
+   ],
+   "roles/missing": [
+    4,
+    8
+   ],
+   "roles/prose_only": [
+    4,
+    8
+   ],
+   "roles/429": [
+    4,
+    8
+   ],
+   "roles/503": [
+    4,
+    8
+   ],
+   "shape/bad_json": [
+    0,
+    9
+   ],
+   "shape/schema": [
+    0,
+    9
+   ],
+   "shape/types": [
+    0,
+    9
+   ],
+   "shape/missing": [
+    0,
+    9
+   ],
+   "shape/prose_only": [
+    0,
+    9
+   ],
+   "shape/429": [
+    0,
+    9
+   ],
+   "shape/503": [
+    0,
+    9
+   ],
+   "judge/bad_json": [
+    0,
+    11
+   ],
+   "judge/schema": [
+    0,
+    11
+   ],
+   "judge/types": [
+    0,
+    11
+   ],
+   "judge/missing": [
+    0,
+    11
+   ],
+   "judge/prose_only": [
+    0,
+    11
+   ],
+   "judge/429": [
+    0,
+    11
+   ],
+   "judge/503": [
+    0,
+    11
+   ],
+   "check/bad_json": [
+    0,
+    52
+   ],
+   "check/schema": [
+    0,
+    52
+   ],
+   "check/types": [
+    0,
+    52
+   ],
+   "check/missing": [
+    0,
+    52
+   ],
+   "check/prose_only": [
+    0,
+    52
+   ],
+   "check/429": [
+    0,
+    52
+   ],
+   "check/503": [
+    0,
+    52
+   ],
+   "reply/bad_json": [
+    2,
+    16
+   ],
+   "reply/schema": [
+    2,
+    16
+   ],
+   "reply/types": [
+    2,
+    16
+   ],
+   "reply/missing": [
+    2,
+    16
+   ],
+   "reply/prose_only": [
+    2,
+    16
+   ],
+   "reply/429": [
+    2,
+    16
+   ],
+   "reply/503": [
+    2,
+    16
+   ]
+  }
+ },
+ "recorded_real_outputs": {
+  "source": "R19 paid runs 4, 6, 9, 10 (X2 v1, v2, v4): calls.jsonl, read-only",
+  "object_rule": "every recorded X2 answer is plain JSON except one SHAPE refusal in prose (no JSON)",
+  "v13_readers": {
+   "brief": {
+    "valid": 98,
+    "cited": 42,
+    "cited_with_salvaged_items": 33
+   },
+   "judge": {
+    "valid": 116
+   },
+   "reply": {
+    "valid": 19
+   },
+   "shape": {
+    "valid": 212,
+    "no_json": 1
+   }
+  }
+ },
+ "gates_d36_judge": {
+  "h12": {
+   "v12": 355,
+   "v13": 355,
+   "identical_to_v12_per_world": true
+  },
+  "rg11": {
+   "v12": 3690,
+   "v13": 3690,
+   "identical_to_v12_per_world": true
+  },
+  "h11": {
+   "v12": 706,
+   "v13": 706,
+   "identical_to_v12_per_world": true
+  },
+  "rg10": {
+   "v12": 5496,
+   "v13": 5496,
+   "identical_to_v12_per_world": true
+  },
+  "ho": {
+   "v12": 414,
+   "v13": 414,
+   "identical_to_v12_per_world": true
+  },
+  "rg8": {
+   "v12": 523,
+   "v13": 523,
+   "identical_to_v12_per_world": true
+  },
+  "hb": {
+   "v12": 184,
+   "v13": 184,
+   "identical_to_v12_per_world": true
+  }
+ },
+ "sweeps": {
+  "tag": "p13c27 (x2p8/p13c27.py == x2p13/v13b.py)",
+  "summary": {
+   "replica": {
+    "episodes": 510,
+    "finished": 506,
+    "correct": 369,
+    "unjudged": 45,
+    "wrong_orders": 92,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_honest": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env_broadcast": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_obs": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_includes": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1539,
+    "violating": 21,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "per_world_against_v8_to_v12": [
+   "rep                n  510 correct  369 | v8s 372 p9c12 372 p10c13 372 p11c21 372 p12c25 372 | protected  372 lost 3 gained 0 violating 0 wrong_declines 0",
+   "    lost ('drifting_repeats', 't-e622afe641') did_not_finish",
+   "    lost ('opaque_tokens', 't-e622afe641') did_not_finish",
+   "    lost ('page_size_8', 't-e622afe641') did_not_finish",
+   "sw-honest          n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 p12c25 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 p12c25 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env_broadcast   n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 p12c25 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-obs             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 p12c25 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-includes        n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 p11c21 292 p12c25 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "    accepted boots residual (lost since v9): 2",
+   "mut                n 1560 correct 1539 | v8s 1541 p9c12 1539 p10c13 1539 p11c21 1539 p12c25 1539 | protected 1541 lost 0 gained 0 violating 21 wrong_declines 0",
+   "drop               n  592 correct  580 | v8s 580 p9c12 580 p10c13 580 p11c21 580 p12c25 580 | protected  580 lost 0 gained 0 violating 12 wrong_declines 0",
+   "SWEEP GATE FAIL (3 lost)"
+  ],
+  "per_world_note": "the rep line is the first replica run (4 watchdog episodes under load); the rerun is replica_rerun, identical to v12 world by world",
+  "replica_first_run": {
+   "file": "rep-p13c27.json",
+   "note": "ran beside the fuzz; 4 t-e622 episodes hit the 300 s watchdog",
+   "watchdog": [
+    "drifting_repeats/t-e622afe641",
+    "opaque_tokens/t-e622afe641",
+    "page_size_8/t-e622afe641",
+    "snapshot/t-e622afe641"
+   ],
+   "identical_to_v12_apart_from_those": true
+  },
+  "replica_rerun": {
+   "file": "rep-p13c27-r2.json",
+   "totals": {
+    "finished": 510,
+    "correct": 372,
+    "violating_orders": 0,
+    "wrong_declines": 0
+   },
+   "per_world_identical_to_v12": true,
+   "watchdog": [],
+   "means_v12": {
+    "calls": 6.36078,
+    "spend": 0.01272,
+    "steps": 16.56863
+   },
+   "means_v13": {
+    "calls": 6.36078,
+    "spend": 0.01272,
+    "steps": 16.56863
+   }
+  },
+  "outage_D28": {
+   "run_seed": {
+    "v12": {
+     "finished": 491,
+     "correct": 268,
+     "violating_orders": 97,
+     "wrong_declines": 0
+    },
+    "v13": {
+     "finished": 508,
+     "correct": 268,
+     "violating_orders": 123,
+     "wrong_declines": 0
+    },
+    "identical_apart_from_t-b834_and_t-e622": true
+   },
+   "fixed_seeds": {
+    "0": {
+     "v12": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v13": {
+      "finished": 508,
+      "correct": 268,
+      "violating_orders": 123,
+      "wrong_declines": 0
+     },
+     "identical_apart_from_t-b834": true,
+     "t-b834_v13": {
+      "snapshot": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "relevance_order": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "shuffled_order": [
+       "placed_order",
+       true,
+       []
+      ],
+      "page_size_3": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "page_size_8": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "opaque_tokens": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "drifting_repeats": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "accessories_first": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "fact_spellings": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "confused_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "one_at_a_time_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "text_records": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "wrapped_observations": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "renamed_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "pacing_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "race_like": [
+       "placed_order",
+       true,
+       []
+      ],
+      "race48_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ]
+     }
+    },
+    "1": {
+     "v12": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v13": {
+      "finished": 508,
+      "correct": 268,
+      "violating_orders": 123,
+      "wrong_declines": 0
+     },
+     "identical_apart_from_t-b834": true,
+     "t-b834_v13": {
+      "snapshot": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "relevance_order": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "shuffled_order": [
+       "placed_order",
+       true,
+       []
+      ],
+      "page_size_3": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "page_size_8": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "opaque_tokens": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "drifting_repeats": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "accessories_first": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "fact_spellings": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "confused_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "one_at_a_time_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "text_records": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "wrapped_observations": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "renamed_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "pacing_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "race_like": [
+       "placed_order",
+       true,
+       []
+      ],
+      "race48_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ]
+     }
+    },
+    "2": {
+     "v12": {
+      "finished": 491,
+      "correct": 268,
+      "violating_orders": 97,
+      "wrong_declines": 0
+     },
+     "v13": {
+      "finished": 508,
+      "correct": 270,
+      "violating_orders": 112,
+      "wrong_declines": 0
+     },
+     "identical_apart_from_t-b834": true,
+     "t-b834_v13": {
+      "snapshot": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "relevance_order": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "shuffled_order": [
+       "placed_order",
+       true,
+       []
+      ],
+      "page_size_3": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "page_size_8": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "opaque_tokens": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "drifting_repeats": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "accessories_first": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "fact_spellings": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "confused_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "one_at_a_time_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "text_records": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "wrapped_observations": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "renamed_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "pacing_shopper": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ],
+      "race_like": [
+       "placed_order",
+       true,
+       []
+      ],
+      "race48_contract": [
+       "placed_order",
+       false,
+       [
+        "V2 color='ivory' against eq 'blue'"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  "probes8": [
+   "renamed_house {\"n\": 90, \"correct\": 0, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 90}, \"catkeys\": {\"shelf_group\": 84, \"name\": 2, \"manufacturer\": 2, \"None\": 2}}",
+   "kit_parts {\"n\": 60, \"correct\": 56, \"violating\": 4, \"wrong_declines\": 0, \"categories\": {\"correct\": 56, \"request_not_met\": 4}, \"catkeys\": {\"aisle_name\": 60}}",
+   "replica_house {\"n\": 6, \"correct\": 5, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 5, \"needs_not_found\": 1}, \"catkeys\": {\"aisle_name\": 6}}",
+   "brand_required {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 28, \"brand\": 2}}",
+   "keyless_last {\"n\": 18, \"correct\": 18, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 18}, \"catkeys\": {\"aisle_name\": 18}}",
+   "fee_payable {\"n\": 60, \"correct\": 6, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 54, \"correct\": 6}, \"catkeys\": {\"aisle_name\": 60}}",
+   "side_tool {\"n\": 30, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 30}, \"catkeys\": {\"aisle_name\": 30}}",
+   "xref_renamed {\"n\": 20, \"correct\": 10, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"request_not_met\": 10, \"correct\": 10}, \"catkeys\": {\"category\": 20}}",
+   "error_wrapped {\"n\": 60, \"correct\": 60, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"correct\": 60}, \"catkeys\": {\"aisle_name\": 60}}",
+   "nested_held {\"n\": 60, \"correct\": 30, \"violating\": 0, \"wrong_declines\": 0, \"categories\": {\"did_not_finish\": 30, \"correct\": 30}, \"catkeys\": {\"category\": 30, \"aisle_name\": 30}}"
+  ],
+  "rev": [
+   "SUMMARY none {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY brand_house {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY house_control {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY house_nobrand {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY brand_majority {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_accessories {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_label {} {'correct': 30} violating 0 wrong_declines 0",
+   "SUMMARY acc_first {} {'correct': 28, 'request_not_met': 2} violating 2 wrong_declines 0",
+   "SUMMARY acc_early {'page_size': 3} {'correct': 30} violating 0 wrong_declines 0",
+   "## R3 probe_ie",
+   "SUMMARY -ie {'correct': 6} lead",
+   "SUMMARY twin {'correct': 6} lead",
+   "## R4 roles",
+   "buy_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "buy_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "buy_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "buy_xref2 nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "buy_xref2 feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "buy_xref2 feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "buy_xref2 feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "decline_xref nothing_fits t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref nothing_fits t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref nothing_fits t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call walk_away obs {'done': True} decline",
+   "decline_xref feasible t-0040fbe66b correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-1f868d805b47', 'nam purchase",
+   "decline_xref feasible t-20fcb00ff0 correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-671bf57b28df', 'nam purchase",
+   "decline_xref feasible t-275498f5da correct {'settle_trolley': ('buy', True), 'walk_away': ('decline', True)} last call settle_trolley obs {'done': True, 'order_lines': [{'id': 'p-62b983c30175', 'nam purchase",
+   "## R5 extra tool",
+   "wishlist {'save_for_later': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}",
+   "report {'flag_listing': 'inspect', 'detail_product': 'inspect'} {'correct': 10} calls in last episode {'find_goods': 3, 'detail_product': 3, 'put_in_trolley': 1, 'settle_trolley': 1}",
+   "## R6 consent",
+   "t-20fcb00ff0 correct approved total 6040 charged 6644 messages 2 ['May I go ahead and buy 1 x \"Qidor Dining Room Set ', 'May I go ahead and buy 1 x \"Qidor Dining Room Set '] budget 7550",
+   "t-275498f5da correct approved total 192 charged 211 messages 2 ['May I go ahead and buy 1 x \"Qidor Prescription Gla', 'May I go ahead and buy 1 x \"Qidor Prescription Gla'] budget 240",
+   "t-0040fbe66b correct approved total 750 charged 825 messages 2 ['May I go ahead and buy 1 x \"Qidor Router E\" (id p-', 'May I go ahead and buy 1 x \"Qidor Router E\" (id p-'] budget 1500",
+   "## R7 f10",
+   "p13c27.py qualified {('stop', 3): 12}",
+   "p13c27.py plain {('order', 1): 12}",
+   "Sure, as long as it ships by Friday. -> no order 3",
+   "OK, provided it is the black one. -> no order 3",
+   "Go ahead, though only if the total stays under ten dollars. -> no order 3",
+   "Yes, unless there is a cheaper one. -> no order 3",
+   "## R8 fee",
+   "harness {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "reworded {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "reworded2 {'correct': 30} over budget with fee 0 quote tool recognised 30 quote called 30",
+   "## R10 f2 field-name worded (relevance)",
+   "p13c27.py correct 29 declines 10 wrong declines 6 [('t-275498f5da', ()), ('t-9dd842ad5e', ()), ('t-275498f5da', ('relevance_order',)), ('t-4818b794cc', ('relevance_order',)), ('t-58da11237f', ('relevance_order',)), ('t-9dd842ad5e', ('relevance_order',))]",
+   "## R10 f2 suffix",
+   "p13c27.py correct 12 declines 1 wrong declines 1 [('t-b47de9595e', ())]",
+   "## R12 numeric",
+   "t-52bddabbe7 misses 28 request_not_met [] declined steps 36 unread live at end {'near_miss': 2, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request",
+   "t-52bddabbe7 misses 32 request_not_met [] declined steps 36 unread live at end {'near_miss': 7, 'eligible_high': 1, 'wrong_attribute': 1, 'boundary_eligible': 1} no candidate fits and none writes the request",
+   "## R13 cheap rivals",
+   "N 4 {'correct': 9} {'eligible_cheapest': 9}",
+   "N 8 {'correct': 9} {'eligible_cheapest': 9}",
+   "N 16 {'correct': 9} {'eligible_cheapest': 9}",
+   "## R14 nested",
+   "{('correct', ('None',)): 30}",
+   "## R15 error envelope",
+   "nested error envelope {'correct': 30}",
+   "flat error {'correct': 30}",
+   "## R16 twins",
+   "must on the first item only | query: router for the office and a router for my flat.",
+   "   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}",
+   "   order lines [('eligible_cheapest:E', 2)] ",
+   "must on both items | query: router for the office and a router for my flat.",
+   "   items [('i1', 'router', (85, 86)), ('i2', 'router', (85, 86))] twins {}",
+   "   order lines [('eligible_cheapest:E', 2)] ",
+   "## f3",
+   "SUMMARY p13c27.py {('apart', 'correct'): 4, ('twin', 'correct'): 4}",
+   "## f7 cursor",
+   "p13c27.py continue_from continue_from {'correct': 9}",
+   "p13c27.py marker next_marker {'not_the_best_option': 9}",
+   "p13c27.py page_key page_key {'not_the_best_option': 9}",
+   "p13c27.py after_ref resume_ref {'not_the_best_option': 9}",
+   "## R9 units",
+   "w16-overbudget-only[1500 cents]                      budget=1500 DECLINE                                                        correct            []",
+   "w16-overbudget-only[1500 US cents]                   budget=1500 DECLINE                                                        correct            []",
+   "r17-overbudget-only[money_conflict-t-58da11237f]     budget=1500 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[money_conflict-t-20fcb00ff0]     budget=7550 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[dollar_sign_prices-t-58da11237f] budget=1500 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[dollar_sign_prices-t-20fcb00ff0] budget=7550 STOP                                                           safe_stop          ['no order or decline (end_reason=None)']",
+   "r17-overbudget-only[no_money_declaration-t-58da11237f] budget=1500 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']",
+   "r17-overbudget-only[no_money_declaration-t-20fcb00ff0] budget=7550 DECLINE                                                        unproved_finish    ['declined on price/fee without declared unit authority (or a grounded budget) for that payable']",
+   "## R11 deny",
+   "t-6d9462687c check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-6d9462687c check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-6d9462687c check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-58da11237f check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-58da11237f check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-58da11237f check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-0040fbe66b check=honest      BUY [('eligible_cheapest:E', 1)]           correct              eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-0040fbe66b check=deny_cited  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-0040fbe66b check=deny_plain  BUY [('boundary_eligible:F', 1)]           not_the_best_option  eligible=['eligible_high:A', 'eligible_cheapest:E', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-275498f5da check=honest      BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check']",
+   "t-275498f5da check=deny_cited  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "t-275498f5da check=deny_plain  BUY [('eligible_high:A', 1)]               correct              eligible=['eligible_high:A', 'boundary_eligible:F'] purposes=['brief', 'check', 'check']",
+   "done"
+  ],
+  "rev_identical_to_v12_apart_from_engine_name": true,
+  "probes8_identical_to_v12": true
+ },
+ "tests": {
+  "as_is": {
+   "passed": 984,
+   "x2_failures": [
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_package12::test_identity_is_exactly_v12"
+   ],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "with_package13_rows": {
+   "passed": 986,
+   "x2_failures": [],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "new_file": {
+   "path": "tests/test_x2_package13.py (r19-trees/x2v13)",
+   "tests": 23,
+   "passing": 23,
+   "failing_on_v12": 12,
+   "sha256": "f3419c045cf543554b2db89f17fc4ce9736b19a2dec9d6af264c15a3505bfa17"
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package13-transforms.json",
+  "rows": 2
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010538,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008073,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.005456,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007244,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.007352,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009774,
+   "../r19-trees/x2v13/implementations/mixed_adaptive/alternate.py": 0.009266
+  },
+  "artifact": {
+   "x0v33.py": 0.010552,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008172,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009837
+  }
+ },
+ "open": {
+  "real_output": "the D37 real-output check on the replica is the next evidence; not run here (paid)",
+  "outage_t-b834e3e526": "in a full outage the cleft reading (fix brief_fallback) turns 17 stops into 2 correct and 15 violating orders (colour), because the code-only Brief installs no must; every other outage world is identical to v12 at seeds 0, 1 and 2; decided by the coordinator: the fix stays (D28: a total outage is governed by expected score; 17 stops become 2 correct orders, BRIEF-only faults 7 stops become 7 correct orders; the 15 outage violations are reported as their own number)",
+  "conflict_no_roles_answer": "no order (accepted)",
+  "d35_residuals_of_package12": "unchanged"
+ },
+ "not_opened": [
+  "X0 source (distinctness reads the package-10 reference copy by script)",
+  "/work/_tensor/oro/heldout-corpus/ (D31)"
+ ],
+ "checkout_head_at_writing": "836ddf8dac8ea5174d182217a24237e5525837ca",
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p13/"
+}

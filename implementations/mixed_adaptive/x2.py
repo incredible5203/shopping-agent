@@ -23,7 +23,7 @@ is not null, plus ``.repair`` for a repair:
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v12'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v13'
 
 import heapq
 import json
@@ -2972,6 +2972,7 @@ class Interpreter:
                 parsed = merged
             else:
                 parsed = self._unwrap(purpose, parsed)
+            parsed = self._lists(purpose, parsed)
             if self._echo(purpose, parsed):
                 mend = Mend(purpose, [Citation('$', None, None, 'return your own answer object, not the request')])
                 previous = None
@@ -3048,17 +3049,46 @@ class Interpreter:
 
     @staticmethod
     def _one_object(content):
-        """The single-JSON-object rule: the decoder must end exactly where the trimmed text ends."""
+        """The one JSON object the reply text holds. A code fence or prose around it is set aside; a list holding
+        one object is that object. Two objects, or none, are no answer."""
         text = content.strip()
-        try:
-            parsed, end = json.JSONDecoder().raw_decode(text)
-        except ValueError:
+        if text.startswith('```'):
+            text = text.split('\n', 1)[1] if '\n' in text else ''
+        decoder = json.JSONDecoder()
+        parsed, rest = None, None
+        for start in (index for index, char in enumerate(text) if char in '{['):
+            try:
+                found, end = decoder.raw_decode(text, start)
+            except ValueError:
+                continue
+            if isinstance(found, list) and len(found) == 1 and isinstance(found[0], dict):
+                found = found[0]
+            if isinstance(found, dict):
+                parsed, rest = found, text[end:]
+                break
+        if parsed is None:
             return None, 'not_json'
-        if end != len(text):
+        if '{' in rest:
             return None, 'trailing_text'
-        if not isinstance(parsed, dict):
-            return None, 'not_object'
         return parsed, None
+
+    LISTS = {'roles': ('tools',), 'brief': ('items', 'musts', 'ties', 'backups', 'duties', 'unclear', 'by'),
+             'judge': ('listings', 'checks'), 'check': ('listings', 'misses'),
+             'reply': ('picked', 'adds', 'drops', 'softens', 'changes', 'rest'), 'shape': ()}
+
+    @classmethod
+    def _lists(cls, purpose, node):
+        """A field the schema makes a list: one object or one string stands for a list of one, null for none."""
+        if isinstance(node, list):
+            return [cls._lists(purpose, member) for member in node]
+        if not isinstance(node, dict):
+            return node
+        out = {}
+        for key, value in node.items():
+            if key in cls.LISTS.get(purpose, ()):
+                value = [] if value is None else [value] if isinstance(value, (dict, str)) else value
+            out[key] = cls._lists(purpose, value)
+        return out
 
     @staticmethod
     def _unwrap(purpose, parsed):
@@ -3449,6 +3479,12 @@ class BriefShaper:
                 while back >= 0 and tokens[back].norm in ("i", "i'm", 'we', "we're", 'am', 'is', 'are', 'what', 'the', "it's"):
                     back -= 1
                 run = self._run(back, -1, token.clause)
+                if not run and back >= 0 and tokens[back].norm in ('that', 'which'):   # a cleft: "it's X that I want"
+                    lead = back - 1
+                    while lead >= 0 and tokens[lead].clause == token.clause and tokens[lead].norm not in ("it's", 'is'):
+                        lead -= 1
+                    if lead >= 0 and tokens[lead].clause == token.clause:
+                        run = self._run(lead + 1, 1, token.clause)
             if run:
                 found = (min(run), max(run) + 1)
                 break
@@ -5969,8 +6005,26 @@ class ReplyReader:
                     revisions.append({'change': 'adds', 'item': question.get('item'), 'about': str(field),
                                       'test': 'same', 'value': str(value), 'words': text})
                     break
+        if question.get('kind') == 'approval' and not revisions:
+            plain = ReplyReader.plain_yes(question, text)
+            if plain is not None:
+                return plain
         return {'reply': 'unclear', 'picked': [], 'revisions': revisions, 'residue': [], 'binding_residue': False,
                 'affirmed': False}
+
+    YES = frozenset(('yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'absolutely', 'certainly', 'definitely'))
+
+    @staticmethod
+    def plain_yes(question, text):
+        """Code's own reading of an approval reply: an assent first, and nothing in the reply that the reading of
+        a model's answer would hold as binding (a condition, a contrast, a negation, a number or a requirement)."""
+        words = Fold.parts(text)
+        if not words or words[0] not in ReplyReader.YES:
+            return None
+        reading, problem = ReplyReader.check(question, text, {'reply': 'yes', 'answer_words': text})
+        if problem is not None or reading is None or reading['binding_residue']:
+            return None
+        return reading
 
     @staticmethod
     def literal(text):
@@ -6852,6 +6906,9 @@ class FrontierLoop:
                                         self.check_roles)
         rows = reading.value if reading.value is not None else self._valid_roles(reading.raw)[0]
         changed = self.toolbox.adopt(rows or [])
+        if not rows and any(face.flagged for face in self.toolbox.faces):
+            for face in self.toolbox.all('buy'):   # conflicting descriptions and no answer: no tool is a sure buyer
+                face.certain = False
         self.telemetry.emit('roles_settled', status=reading.status, changed=len(changed),
                             unsettled=self.toolbox.unsettled())
 
@@ -6864,11 +6921,13 @@ class FrontierLoop:
             if not isinstance(row, dict):
                 continue
             face = self.toolbox.face(row.get('name'))
-            does = str(row.get('does') or '').strip().casefold()
+            does = '_'.join(str(row.get('does') or '').strip().casefold().replace('-', ' ').split())
             path = 'tools/' + str(row.get('name'))
             if face is None:
                 cites.append(Citation(path, row.get('name'), None, 'name must be one of the tools given'))
                 continue
+            if any(other.schema for other in self.toolbox.faces if other.name == face.name):
+                continue   # the schema decides this tool's role: its row is not read
             if does not in Toolbox.ROLES:
                 cites.append(Citation(path, does, None, 'does must be one of ' + ', '.join(Toolbox.ROLES)))
                 continue
@@ -6887,9 +6946,14 @@ class FrontierLoop:
         return rows, cites
 
     def check_roles(self, raw):
+        """The readable rows are the answer; a row that cannot be read is dropped. Only an answer with no readable
+        row is repaired."""
         rows, cites = self._valid_roles(raw)
-        if cites:
-            return None, Mend('roles', cites)
+        tools = raw.get('tools') if isinstance(raw, dict) else None
+        readable = isinstance(tools, list) and any(isinstance(row, dict) and self.toolbox.face(row.get('name'))
+                                                   for row in tools)
+        if not readable:
+            return None, Mend('roles', cites or [Citation('tools', None, None, 'tools must be a list of objects')])
         return rows, None
 
     def settle_brief(self):

@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v39",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v12"
+    "X2": "mixed_adaptive.joint_frontier.v13"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -280,6 +280,16 @@
       },
       "reason": "X0 v38 (ff09eadb5, 7d21b50b) was committed, release-built (7504c5b3f) and verification-reviewed (x0/x0-r20-package3-review.md); the v39 pass (section 10) fixes that review's class (a)/(b) findings under D35, narrows the category veto by the veto audit and implements D36, so X0 advances.",
       "checkpoint": "7504c5b3f"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v12"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v13"
+      },
+      "reason": "X2 v12 (1adca8ea1, 4fe62372) was committed, release-built (35a1f18ec) and frozen as X2 v1; X0's sealed run showed that protocols checked only against scripted responders fail on real output, so package 13 (x2/x2-package13.md) makes every model purpose read real output shapes and confirms the code-only fallbacks, so X2 advances.",
+      "checkpoint": "35a1f18ec"
     }
   ]
 }

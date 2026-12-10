@@ -1974,3 +1974,37 @@ The user approved the coordinator's two requests: "권고대로 승인한다".
 2. **X0 gets one more sealed run.** The v1 run failed on its protocol before any decision was judged. Once X0 v40
    passes the real-output check, it gets one further sealed practice-world run under D30 and D33. X2's first sealed
    run follows its own real-output check.
+
+## 71. X2 v13 integrated: real output shapes read on every model purpose (about 13:05 UTC, December 10)
+
+The record is [x2/x2-package13.md](six-candidate-r19-remediation/x2/x2-package13.md). It answers X0's sealed failure
+(section 69).
+- **The defect.** v12 rejected every JSON answer wrapped in a code fence or prose, on every model purpose. ROLES
+  rejected even the honest answer because of the search tool's row.
+- **The fix.** Fuzz over schema-derived output shapes:
+  - the answer is the one JSON object in the text;
+  - one object reads as a list of one;
+  - unreadable ROLES rows are dropped;
+  - a plain assent read by code counts as consent;
+  - the code-only Brief reads a cleft sentence ("it's X that I'm wanting").
+
+  No claim is widened.
+- **Fault injection.** Every purpose was given invalid output, 429 and 503. The fallbacks give the honest run's
+  result, with one exception: when the finishing tools' descriptions conflict and no ROLES row comes, the run stops
+  with no certain buyer (accepted; the review's S3).
+- **Outage (D28).** With every call failing, 508 episodes finish; correct and violating are 268 and 123 at seeds 0
+  and 1, 270 and 112 at seed 2. v12 finished 491. Fix 6 turns t-b834's stops into 2 correct and 15 violating
+  orders. Under D28 this is kept as a strict expected-score gain, and the violations are reported separately.
+- **Gates and sweeps.** Identical to v12 world by world.
+- **Recorded real X2 output (R19 paid runs).** Every SHAPE, JUDGE and REPLY answer is accepted.
+
+| | v12 | v13 (integrated) |
+|---|---|---|
+| Source | `4fe62372…` | `3de497bad1dfa0fb…` (395,331 bytes) |
+| Fence/prose shapes accepted (BRIEF, ROLES, SHAPE, JUDGE, CHECK, REPLY) | none | all |
+
+**Integration.**
+- 2 identity rows are applied (130 in all).
+- `tests/test_x2_package13.py` (23 tests) joins the tree.
+- `identities.json` advances X2 from v12 to v13.
+- All X2 test files pass in the checkout (573).

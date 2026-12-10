@@ -1025,6 +1025,22 @@
       "new": "    assert not world.orders   # the stated delivery fee (499 US cents up to 40 USD) leaves no listing within the limit\n    assert bool(world.declines) == cut   # an unmeasured stated fee never justifies a decline; the cut catalogue fails its requirements\n",
       "reason": "Contract change (coordinator's v12 brief, payable invariant): every stated fee enters the payable. This world's description states a delivery fee of 499 US cents on orders up to 40 USD, so no on-spec listing fits with it and nothing is ordered; a fee the store has not measured never justifies a decline, so the full catalogue stops.",
       "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec"
+    },
+    {
+      "path": "tests/test_x2_model_contract.py",
+      "function": "test_build_preflight_model_contract_and_identity",
+      "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v12\"\n",
+      "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v13\"\n",
+      "reason": "Routine identity advance (R19 plan section 7): X2 package 13 changes the bytes after v12 (4fe62372).",
+      "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_x2_package12.py",
+      "function": "test_identity_is_exactly_v12",
+      "old": "    assert values['IMPLEMENTATION_ID'] == 'mixed_adaptive.joint_frontier.v12'\n",
+      "new": "    assert values['IMPLEMENTATION_ID'].startswith('mixed_adaptive.joint_frontier.v') and \\\n        int(values['IMPLEMENTATION_ID'].rsplit('.v', 1)[1]) >= 12\n",
+      "reason": "Routine identity advance: package 13 pins v13 in its own file (test_x2_package13.py::test_identity_is_exactly_v13), so this pin becomes \"v12 or later\", as packages 9 to 11 did.",
+      "witness_commit": "1adca8ea16107e474dcd999285541ab8b90c131e"
     }
   ]
 }
