@@ -1244,3 +1244,46 @@ R10 (under R, a reply condition the store never writes is dropped: 31 of 31 such
 **Size.** The source has 7,985 bytes of headroom, so repairs must replace code.
 
 **Routing.** v35 is not frozen as X0 v1. The builder takes these root causes into v36, ranked by expected race effect.
+
+## 45. Independent review of X2 v8 (about 02:45 UTC, December 10)
+
+The review is [x2/x2-package8-review.md](six-candidate-r19-remediation/x2/x2-package8-review.md); probes and outputs are
+in the reviewer's scratch folder.
+
+**What still holds.**
+- On the v7 review's own probes, v8 fixes almost every finding.
+- On the three replica worlds rechecked, v8 matches the builder's numbers, with 0 violating orders and 0 wrong declines.
+- The X2 tests pass except the two declared `money_conflict` nodes.
+
+**Held-out worlds the reviewer built, not used in development:**
+- **v7 findings.** Most v8 fixes do not generalise there. R1, R2, R4, R5, R11, R13 and R14 are fixed on their probes but
+  turn into new defects. Only R3, R6, R15 and the timing part of R10 are general.
+- **Regressions against v7.** These are requirement-violating orders, wrong declines or lost finishes:
+
+  | Finding | Mechanism | Outcome (v8; v7 in brackets) |
+  |---|---|---|
+  | N1 | Any list of objects in a detail record is taken as variants | 0/30 finishes (30/30) |
+  | N2 | A clause naming another tool is dropped when reading roles | Buy and decline roles lost |
+  | N3 | The detail tool is judged on its first response only | |
+  | N4 | Unread listings count in the best evidence tier | 9/9 violating orders (9/9 correct) |
+  | N5 | A label built of words the request says becomes the category | 4/4 violating orders |
+
+- **Other confirmed findings.**
+  - N6: R1 returns when a value query brings another brand.
+  - N7: two amounts joined by "is" are read as a conversion rate, which bypasses the stop form. 5/5 orders went over
+    budget.
+  - N9: "two of one kind" is detected by wording.
+  - N10: consent conditions come from a closed phrase list.
+  - N11: per-order fees are summed per line.
+  - N12: under a cheapest goal, the step budget goes on cheap listings that do not fit while eligible ones stay
+    unopened (pre-existing; an audit-level gap).
+  - N13 and N14 are partly supported or disclosed.
+
+**Fitting.**
+- General: R3/f4, R6, R15 and R10's timing.
+- Partly general: R1, R7, R8 and the conversion.
+- Not general: R2, R4, R5, R13 and R14.
+- Fitted to the probe wording: R16.
+
+**Routing.** v8 is not frozen as X2 v1. The next X2 version takes these root causes under a stricter rule: no
+held-out world where v7 was correct may become wrong.
