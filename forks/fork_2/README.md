@@ -79,6 +79,14 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Step budget analysis (December 10, 2026)
+
+Steps end long baskets, but they do not cost items. In race 48, `sasu_v8` reached and opened every item early. It
+spent 42.5% of its four-item steps on next pages, and its declines stopped with steps left and most items uncarted
+([`analysis/step_budget.py`](analysis/step_budget.py), [output](analysis/step_budget.out)). In our long baskets every
+ordered basket held all four goals. The goals were lost to hidden needs, wrong listings and declines. No step package
+is proposed; see plan section 17.
+
 ### Paid run09: the question planner alone (December 10, 2026, on the user's instruction)
 
 [`analysis/planner_probe.py`](analysis/planner_probe.py) ran each source's own `plan_lanes` on the replica's seven
