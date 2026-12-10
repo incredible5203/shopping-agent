@@ -25,7 +25,7 @@
   "final": {
     "X0": "mixed_adaptive.orchestrator.v35",
     "X1": "mixed_adaptive.transaction_workflow.v22",
-    "X2": "mixed_adaptive.joint_frontier.v9"
+    "X2": "mixed_adaptive.joint_frontier.v10"
   },
   "x2": {
     "source": "implementations/mixed_adaptive/x2.py",
@@ -220,6 +220,16 @@
       },
       "reason": "X2 v8 (6eb29a746, c25aee95) was committed, release-built (4fb042cf4) and independently reviewed (x2/x2-package8-review.md); package 9 (x2/x2-package9.md) fixes that review's held-out regressions and findings under a frozen held-out set and a no-regression gate, and rebases the spend ceiling on the validator's share (77916de), so X2 advances.",
       "checkpoint": "6eb29a746"
+    },
+    {
+      "from": {
+        "X2": "mixed_adaptive.joint_frontier.v9"
+      },
+      "to": {
+        "X2": "mixed_adaptive.joint_frontier.v10"
+      },
+      "reason": "X2 v9 (c48329754, 89af7f07) was committed and release-built (d081ca11b); on the shared held-out corpus (D31) it lost 4 worlds v8 had right, in tool descriptions naming other tools and consent replies; package 10 (x2/x2-package10.md) corrects both rules (N2b, N10b) under a new frozen held-out set, so X2 advances.",
+      "checkpoint": "c48329754"
     }
   ]
 }

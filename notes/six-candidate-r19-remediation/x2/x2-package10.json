@@ -1,0 +1,190 @@
+{
+ "package": "X2-10",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v10",
+ "status": "built in the scratch tree; second held-out set frozen before any change; every world, sweep and reviewer probe run on the frozen bytes; release step and gates run; not committed, not reviewed, not paid-evaluated",
+ "from": "coordinator's axis-level report of v9 on the shared held-out corpus (D31): 4 worlds lost against v8, 2 in tool descriptions naming other tools (N2), 2 in consent replies (N10)",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p10/v10.py)",
+  "sha256": "cd0562afaa59427a582c358f36fedd0c7429fb665d924b6e08ea007277872dee",
+  "bytes": 371443
+ },
+ "previous": {
+  "version": "v9",
+  "sha256": "89af7f07a70eb9d8c989be0f9a84513233226f03a268549f3be1eef6f7d9b1eb",
+  "commit": "c48329754",
+  "release": "d081ca11b"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree)",
+  "sha256": "96acab1d7ff42b31d845a51a2d16b86ecc5fb80d8c84cac6785935db878028c8",
+  "bytes": 325535,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_undeclared": {}
+ },
+ "heldout_set_9b": {
+  "dir": "x2p10/heldout9b",
+  "frozen_utc": "2026-12-10T04:50:06Z",
+  "files": {
+   "worlds.py": "5a4cd515f7108caa95069a8bc5b596342e8b990cd0afb6804b3f23c4259da916",
+   "run.py": "97efc35a9947dadee914f9791c1315ce24ad4e17d921920acd0dfd1f1ef9d4a8",
+   "../../x2p9/heldout9/worlds.py (helpers)": "914eee6dcd3525b857ad0f7614eb8a9f70e9ef482a857947c08e7c6f0a8dd114"
+  },
+  "manifest_sha256": "755ff349f15a718a1b79075d78709271b8097ff9c83dae822360ed3b67deb061",
+  "worlds": 184,
+  "world_ids_sha256": "2c17482171694f3150845028673e895301238e6e9b853eb1a9a3ea856e02aa99",
+  "good": {
+   "v7": 98,
+   "v8": 147,
+   "v9": 139,
+   "v10": 184
+  },
+  "protected": 158,
+  "lost_by_v9": 29,
+  "lost_by_v10": 0
+ },
+ "fixes": {
+  "n2b": "a name of another tool is read by its place in the clause: subject, predicate nominal, means or directive object -> the clause (and its attached adverbials) describes that tool and is left out; contrast -> stays with this tool; after a determiner -> a common noun",
+  "n10b": "a condition is a subordinate clause (or stated condition) that restricts the order; readiness, ability or judgement of the addressee is none; a negated politeness noun qualifies nothing"
+ },
+ "gate": {
+  "heldout9b": {
+   "worlds": 184,
+   "protected": 158,
+   "lost": 0
+  },
+  "heldout9": {
+   "worlds": 453,
+   "protected": 384,
+   "lost": 0,
+   "v10_good": 418
+  },
+  "v8_review_new": {
+   "worlds": 552,
+   "protected": 478,
+   "lost": 0,
+   "accepted_residual": 5,
+   "v10_good": 518
+  },
+  "v7_review_suite": "identical to v9",
+  "result": "pass"
+ },
+ "sweeps": "replica, 408-world sweep (5 modes), mutation and dropped-requirement sweeps and my v8 held-out probes identical to v9 world by world",
+ "fault_injection_outage_D28": {
+  "run_seed": {
+   "v9": {
+    "finished": 491,
+    "correct": 266,
+    "violating_orders": 108,
+    "wrong_declines": 0
+   },
+   "v10": {
+    "finished": 491,
+    "correct": 266,
+    "violating_orders": 108,
+    "wrong_declines": 0
+   }
+  },
+  "fixed_seeds": {
+   "0": {
+    "v9": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    },
+    "v10": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    }
+   },
+   "1": {
+    "v9": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    },
+    "v10": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    }
+   },
+   "2": {
+    "v9": {
+     "finished": 491,
+     "correct": 268,
+     "violating_orders": 97,
+     "wrong_declines": 0
+    },
+    "v10": {
+     "finished": 491,
+     "correct": 268,
+     "violating_orders": 97,
+     "wrong_declines": 0
+    }
+   }
+  }
+ },
+ "tests": {
+  "as_is": {
+   "passed": 892,
+   "x2_failures": [
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_package9::test_identity_is_exactly_v9"
+   ]
+  },
+  "with_package10_rows": {
+   "passed": 894,
+   "x2_failures": []
+  },
+  "new_file": {
+   "path": "tests/test_x2_package10.py",
+   "tests": 21,
+   "passing": 21
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package10-transforms.json",
+  "rows": 2
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010498,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.00798,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.005618,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007347,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.007416,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009454,
+   "../r19-trees/x2v10/implementations/mixed_adaptive/alternate.py": 0.009083
+  },
+  "artifact": {
+   "x0v33.py": 0.010541,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.008073,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009533
+  }
+ },
+ "not_opened": [
+  "X0 source",
+  "/work/_tensor/oro/heldout-corpus/ (D31)"
+ ],
+ "deferred": "the corpus wrong orders (303), to the next package after the verification review",
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p10/"
+}

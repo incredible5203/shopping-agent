@@ -1,0 +1,40 @@
+{
+ "proposal": "X2 package 10: post-freeze test revisions proposed for review (not applied in the checkout; committed rows are not edited)",
+ "format": "rows as in notes/six-candidate-r19-remediation/post-freeze-test-revisions.json (path, function, old, new, reason, witness_commit) plus old_text_at and nodes",
+ "old_text_at": "a55f3c5ba880052ab099a6f87b7d0fbdc490d9e1",
+ "witness_rule": "witness_commit is each path's own checkpoint witness (one witness per path). For every path the committed rows replayed from that witness reproduce the file at old_text_at; these rows then apply after them with checkpoint.transform.",
+ "engine_verified": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "cd0562afaa59427a582c358f36fedd0c7429fb665d924b6e08ea007277872dee",
+  "bytes": 371443,
+  "identity": "mixed_adaptive.joint_frontier.v10"
+ },
+ "kept_expectations_v9_fails": [],
+ "new_file_not_a_transform": "tests/test_x2_package10.py",
+ "revisions": [
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_build_preflight_model_contract_and_identity",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v9\"\n",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v10\"\n",
+   "reason": "Routine identity advance (R19 plan section 7): X2 package 10 changes the bytes after v9 (89af7f07).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "a55f3c5ba880052ab099a6f87b7d0fbdc490d9e1",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package9.py",
+   "function": "test_identity_is_exactly_v9",
+   "old": "    assert values['IMPLEMENTATION_ID'] == 'mixed_adaptive.joint_frontier.v9'\n",
+   "new": "    assert values['IMPLEMENTATION_ID'].startswith('mixed_adaptive.joint_frontier.v') and \\\n        int(values['IMPLEMENTATION_ID'].rsplit('.v', 1)[1]) >= 9\n",
+   "reason": "Routine identity advance: package 9 pinned its own identity; package 10 pins v10 in its own file (test_x2_package10.py::test_identity_is_exactly_v10), so this pin becomes \"v9 or later\" in the same family.",
+   "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec",
+   "old_text_at": "a55f3c5ba880052ab099a6f87b7d0fbdc490d9e1",
+   "nodes": [
+    "tests/test_x2_package9.py::test_identity_is_exactly_v9"
+   ]
+  }
+ ]
+}

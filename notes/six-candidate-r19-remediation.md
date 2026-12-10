@@ -1430,3 +1430,23 @@ passed a gate on that set and on the v8 reviewer's held-out worlds: no world tha
   - `checkpoint.py source` passes, with identities X0 v35, X1 v22 and X2 v9.
   - The practice-world runner keeps its own copy, pinned at `6b1342b` (`notes/practice-world/runner.lock`). 77916de
     changes only cost reporting, which runs in `shadow` by default.
+
+## 52. X2 v10 integrated: the shared corpus's 4 losses corrected at their rules (about 05:40 UTC, December 10)
+
+On the shared corpus, X2 v9 lost 4 worlds that v8 had right: 2 in tool descriptions that name other tools, and 2
+in consent replies. The builder received only those feature names and verdicts. It then froze a second held-out
+set of its own (heldout9b, 184 worlds, 04:50 UTC) before changing anything, and corrected the two rules generally:
+- **N2b.** Another tool's name is read by its place in the clause: subject, predicate nominal, means or directive
+  object. Such a clause describes that tool. A contrast stays with this tool.
+- **N10b.** A clause that only expresses the addressee's readiness or judgement is no condition. Any other
+  restricting clause is a condition.
+
+| | v9 | v10 (integrated) |
+|---|---|---|
+| Source | `89af7f07…` | `cd0562afaa59427a582c358f36fedd0c7429fb665d924b6e08ea007277872dee` (371,443 bytes) |
+| heldout9b (184), protected worlds lost | 29 of 158 | 0 (184/184) |
+| heldout9 / v8 review set | 418 / 518 | 418 / 518, 0 lost |
+| Replica, sweeps, outage, spend | | identical to v9, world by world |
+
+Integration: the 2 identity rows are applied (113 in all). `tests/test_x2_package10.py` (21 tests) joins the tree.
+`identities.json` advances X2 from v9 to v10. All X2 test files pass in the checkout (481).

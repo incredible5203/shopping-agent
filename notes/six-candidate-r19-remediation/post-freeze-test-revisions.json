@@ -889,6 +889,22 @@
       "new": "    # v9 (N5): a label names the item's kind only when the item's head noun heads one of its coordinated parts;\n    # \"Boots Accessories\" is a kind of accessory: it names an item asked for as \"boots accessories\", never \"boots\",\n    # whatever words the request says\n    boots = type(\"I\", (), {\"ref\": \"i1\", \"heads\": [(\"boots\", [\"boot\"])]})()\n    gear = type(\"I\", (), {\"ref\": \"i2\", \"heads\": [(\"boots accessories\", [\"boot\", \"accessory\"])]})()\n    assert frontier.names(boots, \"Boots Accessories\") is None\n    assert frontier.names(gear, \"Boots Accessories\") is not None\n    assert frontier.names(boots, \"Boots Care\") is None\n    assert frontier.names(boots, \"Boots & Shoes\") is not None\n",
       "reason": "v9 N5 (the v8 review's confirmed root cause: \"the words a request says name its category\"; with \"Router Power Banks\" said, V1 vetoed the requested router). This twin pinned exactly that assumption: the item \"boots\" with \"boots accessories\" said made \"Boots Accessories\" its category. Under the replacement mechanism the label names the kind its head noun names, so the twin now pins both sides: an accessories item is named by it, a boots item is not, and a label whose coordinated part is headed by \"boots\" names boots.",
       "witness_commit": "6eb29a746a38d20fd9acb163aec14642b65c88ce"
+    },
+    {
+      "path": "tests/test_x2_model_contract.py",
+      "function": "test_build_preflight_model_contract_and_identity",
+      "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v9\"\n",
+      "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v10\"\n",
+      "reason": "Routine identity advance (R19 plan section 7): X2 package 10 changes the bytes after v9 (89af7f07).",
+      "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7"
+    },
+    {
+      "path": "tests/test_x2_package9.py",
+      "function": "test_identity_is_exactly_v9",
+      "old": "    assert values['IMPLEMENTATION_ID'] == 'mixed_adaptive.joint_frontier.v9'\n",
+      "new": "    assert values['IMPLEMENTATION_ID'].startswith('mixed_adaptive.joint_frontier.v') and \\\n        int(values['IMPLEMENTATION_ID'].rsplit('.v', 1)[1]) >= 9\n",
+      "reason": "Routine identity advance: package 9 pinned its own identity; package 10 pins v10 in its own file (test_x2_package10.py::test_identity_is_exactly_v10), so this pin becomes \"v9 or later\" in the same family.",
+      "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec"
     }
   ]
 }
