@@ -613,3 +613,13 @@ Steps at the handover:
    from confirmed causes, judged on the full task set and store variants.
 4. **Paid runs.** They still need the user's instruction. fork_2 has its own
    $5 budget (D-F2-1); fork_1 has none yet.
+- **The handover took effect** on December 10, 2026 at about 14:12 UTC. The
+  user signalled it after Wesley's commit `ddebc7998` (fork_1 build
+  `f83130cf2`, v8). Kevin's session verified the state offline:
+  - the v8 hashes;
+  - the gate;
+  - the offline checks;
+  - no-cost smoke on five conditions, all clean.
+
+  It also found the line's only race result: `cruz` (v0) at rank 168 of 170
+  in race 49, with a score of 0.0333 ([inspection](../forks/fork_1/analysis/handover-inspection-2026-12-10.md)).

@@ -1,0 +1,169 @@
+{
+ "source": "forks/fork_2/analysis/race49_profile.py on /work/_tensor/oro/harvest/race49-2026-12-10/raw (13 agents, cruz added 2026-12-10 14:18 UTC)",
+ "tasks_by_size": {
+  "single": 25,
+  "multi": 62,
+  "unknown": 3
+ },
+ "cruz": {
+  "single": {
+   "episodes": 50,
+   "passed": 6,
+   "pass_rate": 0.12,
+   "endings": {
+    "placed_order": 38,
+    "declined": 11,
+    "no_final_order": 1
+   },
+   "failures": {
+    "process_requirement_missed": 28,
+    "request_not_met": 12,
+    "changes_missed": 2,
+    "needs_not_found": 1,
+    "did_not_finish": 1
+   }
+  },
+  "multi": {
+   "episodes": 124,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "endings": {
+    "placed_order": 46,
+    "declined": 72,
+    "no_final_order": 6
+   },
+   "failures": {
+    "process_requirement_missed": 43,
+    "request_not_met": 75,
+    "did_not_finish": 6
+   }
+  },
+  "unknown": {
+   "episodes": 6,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "endings": {
+    "declined": 6
+   },
+   "failures": {
+    "request_not_met": 6
+   }
+  },
+  "all": {
+   "episodes": 180,
+   "passed": 6,
+   "pass_rate": 0.033,
+   "endings": {
+    "placed_order": 84,
+    "declined": 89,
+    "no_final_order": 7
+   },
+   "failures": {
+    "process_requirement_missed": 71,
+    "request_not_met": 93,
+    "changes_missed": 2,
+    "did_not_finish": 7,
+    "needs_not_found": 1
+   }
+  }
+ },
+ "sasu_v8": {
+  "single": {
+   "episodes": 50,
+   "passed": 29,
+   "pass_rate": 0.58,
+   "endings": {
+    "placed_order": 46,
+    "declined": 4
+   },
+   "failures": {
+    "process_requirement_missed": 14,
+    "request_not_met": 5,
+    "not_the_best_option": 2
+   }
+  },
+  "multi": {
+   "episodes": 124,
+   "passed": 16,
+   "pass_rate": 0.129,
+   "endings": {
+    "placed_order": 105,
+    "declined": 19
+   },
+   "failures": {
+    "process_requirement_missed": 83,
+    "request_not_met": 21,
+    "not_the_best_option": 4
+   }
+  },
+  "all": {
+   "episodes": 180,
+   "passed": 45,
+   "pass_rate": 0.25,
+   "endings": {
+    "placed_order": 151,
+    "declined": 29
+   },
+   "failures": {
+    "process_requirement_missed": 97,
+    "request_not_met": 32,
+    "not_the_best_option": 6
+   }
+  }
+ },
+ "field": {
+  "single": {
+   "episodes": 650,
+   "passed": 340,
+   "pass_rate": 0.523,
+   "endings": {
+    "placed_order": 578,
+    "declined": 71,
+    "no_final_order": 1
+   },
+   "failures": {
+    "process_requirement_missed": 189,
+    "request_not_met": 80,
+    "not_the_best_option": 35,
+    "needs_not_found": 3,
+    "changes_missed": 2,
+    "did_not_finish": 1
+   }
+  },
+  "multi": {
+   "episodes": 1612,
+   "passed": 154,
+   "pass_rate": 0.096,
+   "endings": {
+    "placed_order": 1216,
+    "declined": 390,
+    "no_final_order": 6
+   },
+   "failures": {
+    "process_requirement_missed": 955,
+    "request_not_met": 452,
+    "not_the_best_option": 42,
+    "needs_not_found": 3,
+    "did_not_finish": 6
+   }
+  },
+  "all": {
+   "episodes": 2340,
+   "passed": 494,
+   "pass_rate": 0.211,
+   "endings": {
+    "placed_order": 1796,
+    "declined": 537,
+    "no_final_order": 7
+   },
+   "failures": {
+    "process_requirement_missed": 1145,
+    "request_not_met": 609,
+    "not_the_best_option": 77,
+    "needs_not_found": 6,
+    "changes_missed": 2,
+    "did_not_finish": 7
+   }
+  }
+ }
+}
