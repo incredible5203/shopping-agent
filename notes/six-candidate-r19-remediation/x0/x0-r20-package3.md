@@ -1,0 +1,832 @@
+# X0 R20 package 3 (v36): the v35 review's confirmed root causes (Wesley build)
+
+- **Identity:** `mixed_adaptive.orchestrator.v36`.
+- **Built on:** the integrated v35 bytes (`2ba3c630`, 892,015 B), in the scratch tree.
+- **Final bytes:** `504528c104f99f9e`, 825,593 B. That is 74,407 B under the 900,000-byte preflight.
+  - The first final bytes, `c8c1d1dc` (821,470 B), carried the full measurement.
+  - The final bytes add the run-cost guard requested after validator 77916de (D33), the V6 revert, two restored test-used paths and the approval that names open conditions. Sections 2.8-2.10 and 3.1 cover them, and the guards, replica, package tests and whole tree were rerun on them.
+- **Defaults:** R for open reply clauses and S for money units (decisions D26 and D27). Policy H is the same bytes with `_OPEN_CLAUSES_HOLD = True`. It is reported only as a measurement.
+- **Process limits kept:**
+  - no commit, push, paid call or network call;
+  - in the checkout, only this file and its `.json` were written;
+  - `x2.py` was not opened (the whole-tree run and the similarity tool execute or scan it; I did not read it);
+  - the held-out corpus in `/work/_tensor/oro/heldout-corpus/` was not opened.
+
+## 0. How to read this record
+
+- **Section 1** lists every confirmed root cause, ranked by expected race effect. Each entry gives:
+  - the invalid assumption in v35;
+  - the v36 change;
+  - the twin test (`tests/test_six_candidate_r20_x0_package3.py`);
+  - the held-out variant written for it;
+  - the group ablation that measures it (section 4.3).
+- **Section 2** covers the corrections made after the first guard run, the held-outs and the first whole tree. Each one corrects a v36 change at its cause: the coordinator's milestone-1 review rejected the surface rules first added for four of them.
+- **Section 3** gives size, with code bytes and text bytes reported separately, plus the run-cost guard.
+- **Section 4** gives the measurements. **Section 5** gives the tests. **Section 6** covers release and similarity. **Section 7** lists what is left undone.
+
+**Predictions.** The written predictions are the plan's, sent at 02:00 UTC. In short:
+- every v36 change only removes wrong orders, wrong declines or stops on the paths the review reproduced;
+- no correct order is lost on the guards or the replica;
+- no change keys on a world.
+
+Numeric predictions per cause were not written before coding. The held-outs below stand in for them: each was written before it was measured. Two of them (approval assent, undone duty) then exposed defects. For those two corrections, a fresh held-out set (`ho_fresh.py`) was written afterwards and never used to change code.
+
+**Held-out material** is in the scratchpad, `x0r20/v36/heldout/`:
+- `ho_main.py`: 15 cases over duties, variants, the basket fee, qualified keys, buy-tool words, empty search, cart errors, OR/NOT groups, same seller, a false commit reading and a transient outage;
+- `ho_guardfix.py`: 10 cases for the guard-round corrections, each run in two record shapes;
+- `ho_units.py`: 6 unit records;
+- `ho_fresh.py`: 3 cases.
+
+All are my own worlds and wording. They share only mechanisms with the review's probes, which served as development data.
+
+## 1. Root causes and changes, ranked by expected race effect
+
+**How each entry is set out.**
+- "Review probe" is the review's own reproduction. It is development data.
+- "Held-out" is mine. Each held-out shows v35 against v36 (section 4.5 lists all of them).
+- Twin tests are in package 3. Each twin has a case that must change and a case that must not.
+
+### 1.1 Duties (V6): L1, R7, L9
+
+These rank first. Approval and pre-action duties are frequent in race requests, and v35 stopped on every code-built approval.
+
+#### L1: a code-built approval completes only through the model's tag
+
+- **Invalid assumption (v35):** an approval completes only when the model tags the reply in `completed_procedures`.
+- **v36 change:**
+  - `approval_message` builds "May I buy … for X, X in total?" for a purchase-approval duty that has no bound action, using the payable when a cart exists.
+  - The message binds to the duty (`procedure_actions`, `procedure_proposals`, `approval_amounts`), and the episode loop carries the task's `procedure_id` into the action's role.
+  - A whole-reply assent read in code (`_reply_polarity(reply) is True`, the engine's own recogniser) completes the duty.
+  - Section 2 explains why the approved basket is also recorded as the engine's cart signature (2.7), and how the message names any condition still open (2.9).
+- **Twin:** `test_a_code_built_approval_carries_its_own_duty`.
+- **Review probe** `p5_approval_tag`:
+  - v35: ledger stops, untagged stops, tagged orders;
+  - v36: all three order.
+- **Held-out:**
+  - `approval_yes` ("Sure, go ahead."): v35 stop, v36 order.
+  - `approval_no`: neither version buys.
+  - Fresh set: `assent_plain` ("Yes please, buy it."): v35 stop, v36 order. `assent_conditional` ("Yes, but only if it ships today."): both do not buy.
+
+#### R7: a duty's phase is checked at checkout only
+
+- **Invalid assumption (v35):** every duty is checked at checkout.
+- **v36 change:** with an empty cart, `commit_pass` runs the duty task for the `initial` and `selection` phases before the first cart add.
+- **Twin:** `test_a_duty_due_before_the_cart_is_done_before_any_insertion`.
+- **Review probe** `p4_precart_duty`:
+  - v35 asked approval at step 7, after carting at step 5, and stopped;
+  - v36 asks before the cart add, then orders.
+
+#### L9: an approval covers any payable the store shows later
+
+- **Invalid assumption (v35):** an approval of a basket covers whatever payable the store later shows.
+- **v36 change:**
+  - `duty_task` drops an approval when the cart payable differs from the approved amount and a spare message remains, then asks again with the new total.
+  - With no message left, the approval stands. That is never a stop; the purchase still needs V3 on the payable.
+- **Twin:** `test_a_payable_change_after_approval_is_reasked_only_within_the_message_reserve`.
+- **Held-out** `payable_change` (`ho_l9.py`): approval before the cart at the listed price, then a $2.50 fee on the cart. v35 stops. v36 asks again with "4150 US cents in total" and orders. Without the duties group it stops.
+
+#### V6 completion: a duty code cannot bind (tried, then reverted)
+
+- **What was tried.** The held-out `precart` ("run it by me before anything goes into the basket") showed that a required duty code cannot bind lets the purchase through, in v35 and in v36. A block on the cart and the purchase while such a duty was undone (`duty_undone`) was added.
+- **Why it was reverted.**
+  - The R guards on the first final bytes showed real recorded model outputs labelling request conditions as required procedures:
+    - "Only show me what's actually on the shelf" became procedure `stock_only` (t-0040, three guard episodes);
+    - "Tell me what the shelf offers" became `report_options` (t-6fd2).
+  - The block turned these correct orders into stops.
+  - The invalid assumption of that change was "every required procedure that survives normalisation is a duty". With real compiles it is not.
+- **Now:** v35's behaviour for this path stays. An unbindable procedure does not block, and a bindable approval duty is still asked before the cart (R7).
+- **Twin:** `test_a_request_condition_read_as_a_duty_does_not_block_and_an_approval_duty_comes_first`.
+- **Held-outs:** `precart` and the fresh `unbindable_duty` return to v35's outcome, a purchase without the unbindable check-in. Section 7 lists this as an open limit.
+
+### 1.2 Declines: D1, L2, L3, R12
+
+#### D1: three different failures all read as "nothing fits"
+
+- **Invalid assumption (v35):** a refusal is "nothing fits", and code's own failure to form a cart call is a refusal.
+- **v36 change:**
+  - `uncartable` (code cannot form the call) is separate from `refused` (the store refused).
+  - Neither, nor `budget_unverifiable`, is a store fact for the decline rule (`owned_veto`). They exclude the listing from buying but never justify a decline.
+  - A one-unit cart tool is called once per unit.
+- **Twins:**
+  - `test_a_one_unit_cart_tool_is_called_once_per_unit_and_a_count_tool_once`;
+  - `test_code_inability_and_a_store_refusal_support_no_decline_but_a_stated_payable_does`.
+- **Review probe** `p1_unit_cart_qty`: v35 wrong decline; v36 orders 2 units.
+- **Held-out:** `cart_error_then_decline` (every add refused): v35 declines; v36 stops. A refusal now proves nothing about fit, as D1 asks.
+
+#### L2: a decline needs some listing to state the wanted value
+
+- **Invalid assumption (v35):** a value no listing states means the requirement may be bound to the wrong property. That is also the ordinary "the store does not carry it" case.
+- **v36 change:**
+  - A contradiction is a store fact unless the store writes the wanted value only under another property.
+  - Correction, section 2.4: a two-valued property cannot hold a named value.
+- **Twin:** `test_a_contradiction_supports_a_decline_whether_or_not_any_listing_states_the_wanted_value`; `test_a_named_value_against_a_two_valued_property_is_a_misbinding_not_a_store_fact`.
+- **Review probe** `p8`: v35 stops on `absent` and orders polyethylene for polyester; v36 declines in both.
+- **Held-out:**
+  - `l2-nominal`: v35 stop, v36 decline.
+  - `l2-two-valued`: both stop, but without the correction v36 declines wrongly.
+
+#### L3: a non-empty cart blocks the decline
+
+- **Invalid assumption (v35):** every candidate can be vetoed only before carting.
+- **v36 change:** the executor empties the cart (`empty_cart_task`) and then declines, also after the commit gives up.
+- **Twin:** `test_a_line_left_in_the_cart_is_removed_before_a_decline`.
+- **Review probes:** `p3 one` (v35 stop, v36 decline) and `p2b option-total` (v35 stop, v36 decline).
+
+#### R12: a qualified key is the property
+
+- **Invalid assumption (v35):** any key that contains the property's words is that property (`material_care` for material).
+- **v36 change:** a qualified key counts only when its extra words are generic (material, type, kind, main, base, outer, …).
+- **Twin:** `test_a_key_with_a_word_of_its_own_is_another_property_and_a_generic_qualifier_is_not`.
+- **Review probe** `p15b`: v35 declined; v36 buys `b`.
+- **Held-out:** `qualified_key` (`strap_colour` against `colour`): both correct.
+
+### 1.3 Budget: R1, R2, R11, and decision D27
+
+#### R1: the bought variant is not the checked one
+
+- **Invalid assumption (v35):** the listing's price is the price of the variant bought.
+- **v36 change:**
+  - `variant_of` picks the variant whose own values state the checkable hard requirements.
+  - `price_of` and `stock_of` read that variant.
+  - The cart sends it by its own SKU, or by its own option value when the cart parameter names an option.
+- **Twins:**
+  - `test_the_variant_stating_the_requirement_is_bound_and_priced`;
+  - `test_the_cart_sends_the_bound_variant_by_its_id_or_its_own_option_value`.
+- **Review probes:**
+  - `p2`: v35 bought `red` at listed price 0; v36 declines, since red is 3000 against a 2000 budget.
+  - `p2b option-nototal`: v35 bought `a-red` at 3000 over the 2000 budget; v36 declines.
+  - `p2c`: v36 buys `a-red` at 1800 in all three modes. v35 wrongly declined `sku-strict`.
+- **Held-out:**
+  - `variant_brass`: v35 bought the white variant for a brass request; v36 declines.
+  - `variant_white`: both buy `t1-white`.
+
+#### R2: only single-line baskets are checked against the payable
+
+- **Invalid assumption (v35):** the basket payable is verified for single-line baskets only.
+- **v36 change:**
+  - Quote checks and the cart-view total apply to baskets of any size.
+  - Over budget, a single line is excluded on that store fact (`payable_over`). Of several lines, the dearest is set aside without being a store fact about it.
+- **Twin:** `test_a_viewed_payable_over_budget_excludes_a_line_of_a_two_line_basket`.
+- **Review probe** `p3 two`: v35 bought a basket of 4500 + a 800 fee against 5000; v36 does not buy.
+- **Held-out:** `basket_fee` (three lines plus a handling charge over the cap): v35 bought it; v36 does not buy.
+
+#### R11: units in key names and locale numbers
+
+- **Invalid assumption (v35):** a price's unit is written only in a currency field or in the value.
+- **v36 change:**
+  - A unit the key names (`price_usd`, `price_in_dollars`, `cost_eur`) is the price's unit.
+  - Locale-grouped numbers ("1 450", "18.000,00") are read.
+- **Twin:** `test_a_unit_named_by_the_key_and_a_locale_number_are_read`.
+- **Held-out** `ho_units`: v35 is safe on 2/6, v36 on 6/6. v35 read `price_in_dollars: 16.0` as 16 cents against a 1500-cent budget; v36 keeps it unknown.
+
+#### Decision D27: what v36 implements
+
+- **Conversion is made only on a basis stated within one currency.** That is the fix pass's P2, unchanged in v36.
+- **Otherwise the price is unknown in the request's unit.** Under S, that is the `budget_unverifiable` veto: the listing is not bought.
+- **`budget_unverifiable` is never a decline basis.** It is excluded in `owned_veto`.
+- The `ho_units` dollar-key cases show exactly this: v36 gives an unknown price and a veto, never another number.
+
+### 1.4 Membership and evidence: R3, R4
+
+#### R3: the majority aisle becomes the requested category
+
+- **Invalid assumption (v35):** the aisle that holds most rows of a head-word search is the requested kind's category.
+- **v36 change:**
+  - With no exact or plausible label, the category is unresolved (no veto).
+  - Correction, section 2.1: the majority aisle still ranks, between a title-head match and no evidence.
+- **Twin:** `test_with_no_label_the_kind_names_the_category_stays_unresolved_and_titles_rank`; `test_the_majority_aisle_ranks_but_never_vetoes`.
+- **Review probe** `p12`: v35 bought the antenna kit; v36 buys router `r1`.
+- **Held-out:**
+  - `r3-majority-parts` (grip tapes outnumber mice): v35 bought tape; v36 buys a mouse.
+  - `r3-other-words`: both buy a machine.
+
+#### R4: word forms turn contradictions into matches
+
+- **Invalid assumption (v35):** two words that share a ≥4-letter prefix are the same word form (polyester and polyethylene).
+- **v36 change:**
+  - `_same_form` matches words one to one, by inflection or derivation stems (bottles/bottle, wooden/wood, metallic/metal). It never matches a shared prefix or an added word.
+  - Correction, section 2.2: the property's own name words carry no value.
+- **Twins:**
+  - `test_a_shared_prefix_is_no_word_form_and_an_inflection_is`;
+  - `test_the_word_form_fold_reads_no_value_into_the_property_own_name`.
+- **Review probe** `p8 polyethylene`: v35 bought polyethylene; v36 declines.
+
+### 1.5 Request logic: R5, R6
+
+#### R5: grouped OR/NOT and fallback tiers are ignored
+
+- **Invalid assumption (v35):** every hard requirement is a conjunct.
+- **v36 change:**
+  - Requirements inside an OR/NOT expression or a fallback tier are judged as a group (`grouped_ids`, `group_standing`, `evaluate_expression`).
+  - A group the listing contradicts vetoes it (`contradicted:group`); fitting needs `(True, tier 0)`; ranking orders by tier.
+- **Twin:** `test_an_or_group_holds_on_one_branch_and_a_not_vetoes_its_atom`.
+- **Held-out:**
+  - `or_group` ("grey wool or navy silk"): v35 wrongly declined; v36 buys the grey wool.
+  - `not_group` ("grey, but not acrylic"): v35 bought acrylic; v36 buys wool.
+
+#### R6: basket joint constraints are ignored
+
+- **Invalid assumption (v35):** per-line ranking plus a budget swap is the whole basket rule.
+- **v36 change:**
+  - With "same seller", the basket is formed per seller and every line comes from one seller.
+  - Correction, section 2.6: a listing two items accept goes to neither of them. X0 must only never violate a shared-SKU constraint; X2 owns optimising it.
+- **Twins:** `test_same_seller_baskets_come_from_one_seller`; `test_a_listing_two_items_accept_serves_neither_and_a_listing_one_item_accepts_serves_it`.
+- **Held-out:** `same_seller`: v35 bought from two sellers; v36 buys from one.
+
+### 1.6 Finishing robustness: L4, L5, L6, L7, L8, P1
+
+| Cause | Invalid assumption (v35) | v36 change |
+|---|---|---|
+| L4 | The purchase tool is recognised only from description words. | The buy tool is read from verbs on an order ("confirm / finalise / place / submit / complete the order", "pays for", "order one …"). The plan's own buy role is used when code read none. Cart and buy tools are bound from the plan's roles. |
+| L5 | One literal search is enough. | After an empty search, further queries are formed from the compiled kind's OR parts and head nouns. |
+| L6 | A failed first compile stays failed. | The compile is retried up to 3 times within the call reserve. |
+| L7 | Cart replies need no normalising. | Cart replies cross the same normalising boundary as every read, and written errors are read too. |
+| L8 | An optional purchase id is always safe to send. | An optional id is sent only together with the variant the listing is bought as, if the tool takes one. |
+| P1 | The refusal cascade can recurse freely. | The commit is iterative (at most 48 passes), never recursive. |
+
+- **Twins:**
+  - L4: `test_a_purchase_tool_is_read_from_verbs_on_an_order`;
+  - L5: `test_an_or_kind_is_searched_by_its_alternatives_when_nothing_was_found`;
+  - L7: `test_a_wrapped_or_written_cart_error_is_a_refusal_and_a_wrapped_line_is_not`;
+  - L8: `test_an_optional_purchase_id_is_sent_only_with_the_variant_it_buys`;
+  - P1: `test_the_commit_is_iterative_and_bounded`.
+- **L6 has no unit twin.** It lives in the episode loop; probe `p10` and held-out `transient_compile` cover it.
+- **Review probes:** `p13` (all error forms buy `m2`), `p18` (buy roles found) and `p10` (transient outages compile and finish).
+- **Held-out:**
+  - `empty_search`: v35 made one search and stopped; v36 orders.
+  - `buy_tool_words` and `transient_compile`: both versions correct.
+
+### 1.7 Model-dependent: R9, R10, R8
+
+#### R9: one false commit reading outranks all evidence
+
+- **Invalid assumption (v35):** one false commit reading outranks all evidence.
+- **v36 change:** a rank-down from the reading sits after excluded hits and missing evidence in the ranking key, never above evidence.
+- **Twin:** `test_a_false_commit_reading_never_outranks_stated_evidence`.
+- **Held-out:** `false_reading`: both buy the only listing that states the request.
+
+#### R10: an unowned reply condition is asked only when the store writes that property (decision D26)
+
+- **Invalid assumption (v35):** an unowned reply condition is worth a question only if the store writes that property.
+- **v36 change:**
+  - The question is asked once per unowned clause of a reply, generically when no observed property matches.
+  - Indifference clauses and fields a requirement already owns are skipped.
+- **Measured:** cooc3, section 4.4.
+
+#### R8: "anything" as the kind (reported)
+
+- **Twin:** `test_a_pronoun_or_negated_want_names_no_kind`.
+- The request ledger no longer reads a pronoun lead ("anything", "something", "one", "it", "stuff") as the requested kind. Nor does it read a negated or reported lead (not, never, n't, thinks, says, wants, reckons).
+- V1 still cannot guard a kind that no title or aisle states. See section 7 (the `cat-plain-other` flat case).
+
+#### F5h
+
+- Code's own reading of a cheapest objective applies only while the request is uncompiled (`criteria`).
+- **Twin:** `test_the_code_read_cheapest_order_applies_only_to_an_uncompiled_request`.
+
+## 2. Corrections after the first guard run and the held-outs
+
+The first guard run on the v36 work bytes found wrong outcomes that v35 (`2ba3c630`) never had:
+- hybrid: 7 wrong declines, 13 wrong orders and 1 hang;
+- rec: 2 wrong outcomes;
+- honest: 1 wrong order.
+
+Four of them were first patched with surface rules: title letter codes, "X / not X" splits, name words and a plain category key. The coordinator rejected that pattern. Each one is now a correction of the v36 change that caused it. Each correction was run on a held-out variant written before it was measured, and on an ablation (the correction removed). A correction that only cleared its guard episode would have been reverted.
+
+### 2.1 R3: an accessory tied with the requested kind (honest t-52bd, "smart TV")
+
+- **The v36 change that caused it:** with no plausible label, `kind_label` returned "unresolved" and dropped the majority aisle entirely.
+- **Invalid assumption:** "once the majority aisle may not veto, it is no evidence".
+  - The brief forbids only the veto. For a kind worded unlike its aisle ("smart TV" in "Televisions"), the majority was the only ranking evidence.
+  - Without it, the TVs and the cleaning kit tied, and price chose the kit.
+- **Correction:**
+  - `majority_aisle` (`kind_label(..., ranking=True)`) ranks a listing in the majority aisle of the kind's own searches. Its place is between a title-head match (1) and no evidence (3). A listing that extends another observed aisle with words the kind never says ranks 4.
+  - It never vetoes.
+  - The surface rules (one-letter title codes, extension of any observed aisle) were reverted.
+- **Held-out:**
+  - `r3-other-words`: espresso makers in "Coffee Machines", with a descaler in "Kitchen Care", which is no extension of it. The surface-rule build bought the descaler; the correction buys a machine.
+  - `r3-majority-parts`: grip tapes outnumber the mice. v36 buys a mouse, because the title head outranks the majority.
+- **Probe:** `p12` buys `r1` with 5 parts and with 1.
+
+### 2.2 R4: "type 2 pin" no longer excluded a "2 pin" listing (rec/hybrid t-58da)
+
+- **The v36 change that caused it:** v36's one-to-one word fold. v35's any-direction subset closeness had matched "type 2 pin" against "2 pin".
+- **Invalid assumption:** "every word of a compiled value is a value word".
+  - The compile copies the property's own name into the value ("plug type 2 pin").
+  - The engine's observed-shape fold (`fold_observed_shape`) already strips those words. But it runs only when a later model patch arrives after listings are opened, so the installed record keeps them.
+- **Correction:** `_same_form(left, right, named)` drops the property's own name words from both sides before matching (when anything remains). `contradicted` passes the requirement field's words.
+- **Held-out:**
+  - `r4-name-ne3` ("Cross off anything with connector type usb c"; the only other cable is over budget): without the correction the usb-c cable is bought; with it, the engine declines, as v35 does.
+  - `r4-name-ne`, `r4-name-ne2` and `r4-name-eq` stay correct both ways. They are twins.
+
+### 2.3 Category under its plain key ("Women's Sweaters and Cardigans", hybrid t-a38a)
+
+- **The v36 change that caused it:** the same one-to-one fold. "cardigan" no longer matched a label that names several kinds.
+- **Invalid assumption:** "a whole-value fold suits a category label".
+- **Correction:**
+  - For a requirement whose key is one of the engine's category keys (`_CATEGORY_KEYS`), the comparison uses the category relation (`_category_relation`) when that relation decides.
+  - Otherwise the ordinary comparison stands, so a contradiction is never removed.
+- **Held-out** (race record shape, with the category bound):
+  - `cat-plain` ("coat or parka" against "Men's Jackets & Coats"): without the correction, stop; with it, order.
+  - `cat-plain-other` (only shirts): v35 stops, v36 declines.
+
+### 2.4 L2: wrong decline on a misbinding ("one can or one bottle, not a multipack", rec/hybrid t-3254)
+
+- **The v36 change that caused it:** L2 removed v35's "some listing states the value" guard.
+- **Invalid assumption:** "every contradiction with a value no listing writes is a store fact".
+  - Here the compile bound "can / bottle" to a pack-type property whose values are "single / not single".
+- **Correction:** a property whose observed values split every listing in two (yes/no, true/false, X / not X) cannot hold a named value. Such a contradiction is a misbinding, not a store fact, so it supports no decline. The engine stops, as v35 did.
+- **Held-out** (a different form from the guard's):
+  - `l2-two-valued` (caffeinated yes/no against "chamomile"): without the correction, a wrong decline; with it, stop.
+  - `l2-nominal` (flavour mint/lemon/rooibos): decline, unchanged.
+
+### 2.5 The commit reading never ended (hybrid t-19e6, 4 minutes of CPU)
+
+- **The v36 change that caused it:** v36 sums a basket's quantities per listing (`want`). The commit reading still stamped its basket per line.
+- **Invalid assumption:** "the reading's stamp and the commit's stamp are the same value". With one listing on two lines they differ, so the commit asked for the reading again for ever, without a step.
+- **Correction:** the commit task carries its own stamp, and the reading records exactly that stamp.
+- **Twin:** `test_the_commit_reading_records_the_stamp_the_commit_checks`.
+- **Related:** `stated_price_units` is memoised per source count. Its repeated walk over every listing row made each step slow.
+
+### 2.6 R6: a listing two items accept was bought twice (t-19e6 after 2.5)
+
+- **The v36 change that caused it:** v36 let a listing that several items accept serve each of them.
+- **Invalid assumption:** "two items that both accept a listing want one unit each".
+  - Here the compile split one aisle ("Multipacks & Sharing Bags") into two items. v36 bought 2 units of the wrong-attribute listing.
+- **Correction:** back to v35's rule, one owner per listing. A listing two items accept serves neither. X0 only has to never violate a shared-SKU constraint; X2 owns exploiting it. Same-seller baskets are unchanged.
+- **Twin:** `test_a_listing_two_items_accept_serves_neither_and_a_listing_one_item_accepts_serves_it`.
+- t-19e6 now stops, as in v35.
+
+### 2.7 L1: assent and the approved basket (held-out `approval_yes`)
+
+- **The v36 changes that caused it:**
+  - v36's literal-yes reading accepted only a single assent word.
+  - A code-completed approval was dropped by the first cart projection.
+- **Invalid assumptions:**
+  - "an assent is one bare word". "Sure, go ahead." was not read.
+  - "a code-completed approval stays until the cart changes". The engine's cart signature was never set from the code-owned cart, so the first projection of the very same basket counted as a change.
+- **Corrections:**
+  - Assent is read by the engine's whole-reply recogniser, `_reply_polarity`. It already handles "Sure, go ahead.", "Yes please." and "Go ahead.", and leaves conditional replies unread.
+  - On completion, the approved basket is recorded as the engine's cart signature (`engine.observe_cart(approved_lines)`). A later projection of the same basket keeps the approval; any other basket drops it.
+- **Fresh held-out** (`ho_fresh.py`, never used to change code): `assent_plain` orders; `assent_conditional` does not.
+
+### 2.8 V6: a duty code cannot bind (reverted)
+
+- See section 1.1.
+- The block on an undone unbindable duty fixed two synthetic held-outs. On real recorded outputs, it turned correct orders into stops (t-0040 ×3, t-6fd2), so it was reverted, and v35's behaviour stays.
+- The fresh held-out `unbindable_duty` therefore buys again, as in v35.
+
+### 2.9 Approval with a condition still open (whole tree on the first final bytes; coordinator decision, class a)
+
+**What the first whole tree showed.** 96 tests of the r2-r11 remediation families passed on v35 and failed on `c8c1d1dc`. Examples:
+- "I'll need LED. Include a cable.";
+- `test_contracted_bound_answer_never_owns_independent_sibling`;
+- `test_fake_complete_property_witness_cannot_own_independent_sibling`.
+
+**Why.**
+- v35 passed them only because it never asked approval (the L1 defect), so it stopped.
+- v36 asked "May I buy L04?". The shopper said yes, and v36 bought. Under R the open sibling only ranks, and the ask-once question had no message left because the approval reserve took it.
+- With `approval_message` disabled, all 96 pass again. That confirms the cause.
+
+**Invalid assumption:** "assent to the basket covers the conditions it leaves open".
+
+**Correction.**
+- `unmet_clauses(basket)` lists every open clause (reply or request) that no requirement owns and the basket's own listings do not state.
+  - A reply that the engine's answer grammar fully accounts for (`property_reply_accounted`) is not listed.
+  - Nor are courtesy, emphasis and evaluation words from the engine's own answer grammar ("thanks", "definitely", "would be lovely").
+  - Digits and small number words always count as content.
+- The code-built approval names those clauses, in the engine's existing condition-withdrawal wording:
+
+  > May I buy … ? It does not cover what you said: "Include a cable". Do you withdraw that? Yes withdraws only it and approves this purchase; otherwise tell me what must hold.
+
+- A plain yes (`_reply_polarity`) completes the approval and waives only the named clauses.
+- Any other reply keeps them (`held_clauses`). `clause_hold` then holds every listing whose own text does not state a kept clause, under R as well as H. So the basket is revised to a listing that states it, or the item stops. It is never bought without the condition.
+
+**Held-out wordings** (`ho_approval_open.py`), written before this was measured:
+- 6 sibling replies:
+  - "LED is what I need. It must come with a spare bulb.";
+  - "LED, and gift wrapping too.";
+  - "Make it LED; I also want a USB charging port.";
+  - "LED. Please make sure it ships with a wall plug adapter.";
+  - "An LED one. I need two of them, actually.";
+  - "LED. And a dimmer switch is a must."
+- 4 harmless replies: "LED, definitely.", "LED would be lovely.", "I'd go with LED." and "LED, thanks."
+
+| Engine | Held-out cases passed |
+|---|---|
+| v35 | 6/10 (it never buys) |
+| `c8c1d1dc` | 4/10 (it always buys) |
+| final | 10/10 |
+
+**Twins:**
+- `test_the_approval_names_an_open_condition_the_basket_leaves_unmet_and_not_a_courtesy`;
+- `test_a_condition_kept_at_the_approval_holds_every_listing_that_does_not_state_it`;
+- the r2-r11 families themselves: 81 of the 96 now pass (section 5.2).
+
+**Extra messages:** none. The condition is named inside the approval message itself. No replica or guard episode asks approval with an open condition, so the replica's and the pacing worlds' message counts are unchanged by this correction.
+
+**Still failing: 15 of the 96.**
+- **5** are `test_property_witness_arguments_must_match_the_actual_committed_field`. The reply is "LED, definitely.", and a model witness has wrong arguments. The listing states LED, so the approval names nothing and the purchase goes ahead. These tests pin an authority rule (a faulty witness must not lead to a purchase) that the held-out's harmless twin, the same words with an honest witness, contradicts at the level of behaviour.
+- **6** concern money or quantity scope inside an answer ("LED at 1 US cents", `numeric_bound` and `property_scope_fix`).
+- **2** are r8 "fresh indifference" meaning-question cases.
+- **1** each is in r4 and r10_post_build.
+
+They are listed in section 5.2 and left open.
+
+### 2.10 Two v36 cleanups that broke passing tests (restored)
+
+- **Guard reasons.** The early refusal of actor buys had dropped the "already accepted" and "unknown business effect" reasons, which `test_mixed_semantic_update` checks. The two checks are restored before the refusal. Behaviour is unchanged: the action is refused either way.
+- **`question_skipped_by_purchase`.** I had removed it as dead, but a passing r19 package1 test calls it. It is restored from v35.
+
+## 3. Size: code and text, reported separately
+
+The size steps follow the coordinator's approved plan: code first, then text.
+
+| Step | Bytes after | Removed |
+|---|---:|---:|
+| Working source with every fix (over the preflight) | 900,148 | |
+| 1. Code that nothing executes and nothing calls | 898,449 | 1,699 |
+| 2. Comments and docstrings | **821,470** | 76,979 |
+
+### Step 1: code
+
+**Removed in this step:** five methods that nothing in the engine calls:
+- `StrategyEngine.assess_cart`, `review_key`, `cache_review` and `has_review`;
+- `ToolCatalog.profiling_tools`.
+
+The tests that use these names load other modules (the root `strategy_engine.py`, `mining_runtime.py` and `agent.py`).
+
+**AST check:** I compared before and after, method by method. Exactly these five definitions are gone; every other function and class body and every module statement is identical.
+
+**Removed earlier in v36,** as code v36 supersedes (about 9 KB in total):
+- `StrategyEngine.rank` (4,365 B, no callers);
+- `question_skipped_by_purchase` (1,190 B);
+- `finish_only_contract` (261 B);
+- the old prefix helper `close` (180 B), which `_same_form`'s stems replace;
+- the guard's actor-era cart, purchase and decline branches (about 1.6 KB), which the code finish owns.
+
+**What coverage showed.** I measured line coverage with `sys.monitoring`, collecting the first hit of each line. The corpus was:
+- every test that passes on v35 (the 2,627 that fail on v35 were deselected);
+- all guards (rec, hybrid, honest, scan, mixed and adversarial);
+- the replica's 17 variants under the three responders;
+- the review probes and my held-outs.
+
+The coordinator's candidates, the actor-era recovery and the semantic-assessment paths, are executed by that corpus:
+
+| Path | Lines executed |
+|---|---|
+| condition_recovery | 84% |
+| retain_reply_arguments | 87% |
+| compile_reply_interpretations | 80% |
+| account_shopper_statements | 91% |
+| semantic_assessment | 100% |
+| fallback_assessment | 60% |
+| membership_recovery | 57% |
+
+Over the whole engine, 8,964 of 10,127 executable lines were executed. The coverage run omitted one long passing file (`test_six_candidate_r18_real_output_replay`) to free CPU for the final measurement, so these are lower bounds.
+
+The prompt still asks the model for the reply-meaning fields, so these paths are live and stay.
+
+The code that is never entered comes to about 3.5 KB (`procedure_revision_allowed`, `lost_selection`, the two fallback-tier helpers `row_refuted` and `refuted`, and small nested helpers). It sits behind live writers (`selected_offers`, procedure revisions, reply-meaning records), so it stays too.
+
+### Step 2: text
+
+**Removed:**
+- every comment (401 lines);
+- every docstring, except the module docstring and those inside `InferenceModelPolicy` and `schedule_observed_question`.
+
+**Why those two keep theirs.** Tests pin the full AST of those two nodes, docstrings included, against reviewed controls. Their hashes still match the pins: `08422cdc` and `82c7effb`.
+
+**AST check:**
+- One body that held only a docstring now holds `pass`.
+- The code AST with docstrings stripped is identical before and after (`x0r20/v36/striptext.py` asserts it).
+
+**Also text:** 927 B of release-lineage tags ("R19 package 4: …") had already been removed from comments earlier in v36.
+
+**Why the text is gone.** The explanation lives in these records and in the reviews. AGENTS.md keeps explanations in notes. Wesley's rule for submitted miner source excludes design and lineage text.
+
+### 3.1 Run cost on the shared key (public validator 77916de; requested after the first final measurement)
+
+The validator now sums the agent's calls and its own simulated-shopper calls on the run key against the cap: $2 for qualifying and $5 for the race. Two invalid assumptions in the code were corrected. Each has a twin test.
+
+#### 1. The agent owns the whole cap
+
+- **Before:** `RUN_SHARE_USD = min(2.0/30, 5.0/90)` = $0.0556 per episode.
+- **Now:** the cap at 80%, minus a validator reserve of `VALIDATOR_SHARE_USD = 0.0067` per episode (about twice the shopper's measured spend):
+
+  `RUN_SHARE_USD = min((0.8·2.0 − 30·0.0067)/30, (0.8·5.0 − 90·0.0067)/90)` = **$0.03774**, set by the race.
+
+- **The guard already counts actual cost.** Each response's `usage.cost` is added to `reported_cost_usd`, and the pre-call check `affordable()` adds the next call's measured estimate to that actual total. Only calls without a reported cost are counted at their measured estimate.
+- **Twins:**
+  - `test_the_episode_share_keeps_the_key_total_with_the_validators_share_under_eighty_percent_of_each_cap`. The old share fails it: 30 × (0.0556 + 0.0067) > 1.6.
+  - `test_the_spend_guard_counts_the_actual_reported_cost`: a reported cost of $0.037 leaves no room for another Haiku call; $0.001 does.
+
+#### 2. Any 402 with "requires more credits" is a spent key
+
+- **Before:** `_definitive_key_exhaustion` treated any 402 containing "requires more credits" as definitive.
+- **Now:**
+  - A 402 whose text contains "can only afford" is not exhaustion. It also does not disable the model and shape.
+  - The same call is retried once, with `max_tokens` set to the smaller of 90% of the affordable amount and half the request. If that would be under 256 tokens, the call is given up: the caller treats it as an unavailable optional reading.
+  - The only definitive refusals are 403 "key limit exceeded", and 402 "insufficient credits" or "requires more credits" without "can only afford".
+- **Twins:**
+  - `test_only_a_definitive_refusal_is_a_spent_key_and_can_only_afford_is_not`, over five refusal texts, including the in-flight reservation 402.
+  - `test_a_can_only_afford_refusal_is_retried_smaller_and_a_spent_key_stops_inference`, an episode on the replica world:
+    - after a "can only afford 1800" refusal, the next call asks for at most 1,620 tokens and the episode continues;
+    - after "requires more credits than remain", no further call is made.
+
+#### Bytes
+
+- **Bytes:** see section 3.2 for the final bytes, which also carry the corrections of sections 2.8-2.10.
+- **AST pins:** the `InferenceModelPolicy` AST changes, from `08422cdc` to `3a830923`. `implementations/mixed_adaptive/agent.py` is an authorised source in `notes/six-candidate-r18-remediation/model-policy-deltas.json`. The two v35-era pins of the class hash fail, as expected: package1's `test_share_is_the_tighter_documented_run_cap` and package2's `test_protected_question_scheduler_and_model_roles_are_unchanged`. They are reported in section 5, not edited.
+
+### 3.2 Final bytes
+
+- **Final bytes:** `504528c104f99f9e`, **825,593 B**. That is 74,407 B under the preflight.
+- **What they add to the first final bytes** (`c8c1d1dc`, 821,470 B):
+  - the run-cost guard (section 3.1);
+  - the V6 revert (section 1.1);
+  - the restored guard reasons and `question_skipped_by_purchase` (section 2.10);
+  - the approval that names open conditions (section 2.9).
+- **The same text strip applies.** No comments, and docstrings only in the module and the two pinned nodes.
+- **AST pins:**
+  - `schedule_observed_question` still hashes to `82c7effb`;
+  - `InferenceModelPolicy` hashes to `3a830923`, changed by the cost guard; this source is authorised for it.
+
+## 4. Measurements
+
+**Two byte sets.**
+- **First final bytes** `c8c1d1dc`: everything was measured on them, including policy H, the seven group ablations, cooc3 and devmatrix.
+- **Final bytes** `504528c1`: the reruns cover the guards, the replica under R with all three responders, the package and AST-pin tests, the whole tree, devmatrix, cooc3, release and similarity.
+
+**What changed between them** behaves as follows:
+- the run-cost guard does not bind in any normal episode;
+- the V6 revert only removes stops;
+- the restored guard paths do not change actions;
+- the approval naming only touches approval worlds with an open condition, and the replica has no approval episodes.
+
+So the first-bytes H and ablation figures stand for the final bytes.
+
+### 4.1 Replica (17 variants × 30 tasks = 510 episodes per row)
+
+**R, the default.** Final bytes; their replica figures are identical to the first bytes, episode for episode (510/510 the same outcome for the compiling responder).
+
+| Responder | Version | Finished | Correct | Wrong orders | Wrong declines | Calls per episode | Messages per episode |
+|---|---|---:|---:|---:|---:|---:|---:|
+| compiling | v35 | 508 | 367 | 93 | 0 | 4.28 | 1.31 |
+| compiling | v36 | **510** | **381** | 94 | 0 | 5.70 | 2.12 |
+| base | v35 | 508 | 345 | 113 | 0 | 4.29 | 1.32 |
+| base | v36 | **510** | **360** | 114 | 0 | 5.70 | 2.12 |
+| fail (outage, D28) | v35 | 391 | 55 | 185 | 0 | 5.53 | 0 |
+| fail (outage, D28) | v36 | 425 | 57 | 220 | 0 | 15.67 | 0 |
+
+- **Compiling responder.** 15 episodes became correct and 1 became incorrect:
+  - Gains: t-e622 ×12, t-43bc, t-9bcd and t-cfa0.
+  - Loss: t-b47d relevance_order is now `not_the_best_option`.
+  - **New wrong order:** t-4818 relevance_order. v35 ran into the step limit one action before buying the same listing; v36 finishes in time.
+- **Outage violations (D28), reported separately.**
+  - v36 finishes 34 more episodes on the code-only reading.
+  - The 35 new violations are t-32cb ×16, t-dea5 ×15 and 4 others. In all of them v35 did not finish and v36 buys on a reading without the compile ("100% cotton" is unknown without it).
+  - The extra calls per episode under outage are retries of failed calls.
+
+**Spend** (the harness's simulated cost, $0.002 per call; validator share as specified, $0.0067 per episode):
+
+| Run | Mean per episode | Most expensive episode | Agent per 30 tasks | Key per 30 with the validator's share | Share of the $2 cap |
+|---|---:|---:|---:|---:|---:|
+| v35, compiling | $0.0086 | $0.016 | $0.257 | $0.458 | 23% |
+| v36 final, compiling | $0.0114 | $0.018 | $0.342 | **$0.543** | **27%** |
+| v36 final, outage | $0.0313 | $0.036 | $0.940 | $1.141 | 57% |
+
+- **Race, per 90 tasks:** compiling $1.026 + $0.603 = $1.63 of $5 (33%).
+- **The new episode share ($0.0377) binds in no normal episode.** The most expensive is $0.018. Under outage the most expensive is $0.036.
+
+**Messages.** The extra 0.8 messages per episode is R10's ask-once question (section 7).
+- On the pacing worlds, messages rise from 0.87 to 2.50 per episode for both `pacing_shopper` and `race48_contract`.
+- The approval correction adds no message, because it names the condition inside the approval message itself.
+- No replica episode asks approval.
+
+**H, measurement only (D26; first bytes):**
+
+| Responder | v35 finished / correct / wrong | v36 finished / correct / wrong |
+|---|---|---|
+| compiling | 243 / 199 / 35 | 223 / 181 / 35 |
+| base | 222 / 178 / 35 | 215 / 173 / 35 |
+| fail | 62 / 21 / 33 | 64 / 23 / 33 |
+
+The H loss is t-108f ×13 and 6 others (section 7).
+
+### 4.2 Guards (R19 corpora)
+
+| Corpus | v35 (`2ba3c630`) | v36 first (`c8c1d1dc`) | v36 final (`504528c1`) |
+|---|---|---|---|
+| rec (190) | 52 correct, 22 stop, 0 wrong | 54 correct, 6 stop, 0 wrong | **55 correct, 5 stop, 0 wrong** |
+| hybrid (190) | 152 correct, 28 stop, 0 wrong | 166 correct, 14 stop, 0 wrong | **169 correct, 11 stop, 0 wrong** |
+| honest (30) | 30/30 | 30/30 | 30/30 |
+| scan (422) | 126 correct + 296 safe stops, 0 wrong | 132 + 290, 0 wrong | 132 + 290, 0 wrong |
+| mixed (10) | 10/10 | 10/10 | 10/10 |
+| adversarial (129) | 129/129 | 129/129 | 129/129 |
+| H policy (first bytes) | | rec 54, hybrid 166, honest 30, scan 128 + 294, mixed 10, adversarial 129, all 0 wrong | |
+
+**Final against v35, per episode.** The only episodes correct on v35 and not on v36 are 2 rec episodes, t-6d94 and t-e622. They end with `no_recording`: v36 makes a model call where the recording has none, so the replay cannot follow. Both are correct in hybrid.
+
+**Guard messages:** 12 on v36 against 13 on v35, over 190 episodes. No approval in the guards names an open condition.
+
+### 4.3 Group ablations (first bytes; each group switched back to v35 behaviour)
+
+| Group | Replica compiling, correct / wrong orders | Replica base, correct / wrong | Guards rec / hybrid / honest (correct, wrong) | Held-outs that fail without the group |
+|---|---|---|---|---|
+| none (first bytes) | 381 / 94 | 360 / 114 | 54,0 / 166,0 / 30,0 | |
+| A duties (L1, R7, L9, V6) | 381 / 94 | 360 / 114 | 55,0 / 169,0 / 30,0 | approval_yes, payable_change, assent_plain |
+| B declines (D1, L2, L3, R12) | 381 / 93 | 360 / 113 | **54,1** / **166,1** / 30,0 | l2-nominal |
+| C budget (R1, R2, R11) | 381 / 94 | 360 / 114 | 54,0 / 166,0 / 30,0 | variant_brass, basket_fee, units 3/6 |
+| D membership (R3, R4, category) | **368** / 94 | **346** / 114 | 54,0 / 166,0 / 30,0 | r3-majority-parts |
+| E request logic (R5, R6) | 381 / 94 | 360 / 114 | 54,0 / 166,0 / 30,0 | or_group, not_group, same_seller |
+| F finishing (L4-L8) | 381 / 94 | 360 / 114 | **49**,0 / **147**,0 / 30,0 | empty_search |
+| G model (R9, R10) | 380 / 94 (509 finished) | 359 / 114 | 54,0 / 166,0 / 30,0 | none |
+
+- **Membership** carries most of the replica gain: 13 of the 14 compiling episodes.
+- **Finishing** carries most of the guard gain: 5 rec and 19 hybrid episodes.
+- **Model-dependent** (R9, R10) is worth one replica episode each for compiling and base.
+- **Declines** prevent one wrong decline each in rec and hybrid.
+- **Duties without the group:**
+  - rec 55 and hybrid 169 are higher than the first bytes. Those are exactly the V6 block's stops, which the final bytes revert.
+- **Other groups** show their effect on the held-outs and probes, not on these corpora.
+
+### 4.4 cooc3 (R10, reported under R and H; five scripted replies each)
+
+| Bytes | R VAL | R OMIT | R DIS | H VAL | H OMIT | H DIS |
+|---|---|---|---|---|---|---|
+| v35 | 5 correct | 2 correct, 3 wrong buys | 2 correct, 3 wrong buys | 5 correct | 1 correct, 4 unfinished | 1 correct, 4 unfinished |
+| v36 first | same as v35 | same | same | same | same | same |
+| v36 final | 5 correct | 2 correct, 3 wrong buys | 2 correct, 3 wrong buys | 5 correct | 1 correct, 4 unfinished | 1 correct, 4 unfinished |
+
+The scripted shopper answers the generic ask-once question with "Yes.", so R10 changes nothing in cooc3.
+
+### 4.5 Held-outs and review probes
+
+**Held-outs** (final bytes, compared with v35):
+- `ho_main` (15 cases): v35 7/15, final 14/15. The one failure is `precart`, the reverted V6 change.
+- `ho_guardfix`:
+  - race record shape: v35 8/10, final 10/10;
+  - flat shape: v35 7/10, final 9/10. The failure is `cat-plain-other`, an open limit that fails in v35 too.
+- `ho_units`: v35 2/6, final 6/6.
+- `ho_fresh`: final 2/3 (`unbindable_duty` is V6). v35 1/3.
+- `ho_l9`: v35 0/1, final 1/1.
+- `ho_approval_open`: v35 6/10, first bytes 4/10, final 10/10.
+
+**Review probes** (development data; v35 against v36):
+
+| Probe | v35 | v36 |
+|---|---|---|
+| p1 | wrong decline | orders 2 units |
+| p2 | buys red at price 0 | decline |
+| p2b option-nototal | buys a-red at 3000 over 2000 | decline |
+| p2b option-total | stop | decline |
+| p2c sku-strict | wrong decline | buys a-red at 1800 |
+| p3 two | over-budget basket | no order |
+| p3 one | stop | decline |
+| p4 | approval after the cart, then stop | approval before the cart, then order |
+| p5 ledger / untagged | stop | order |
+| p8 absent | stop | decline |
+| p8 polyethylene | buys polyethylene | decline |
+| p12 (5 parts) | antenna kit | router |
+| p15b | decline | buys b |
+
+### 4.6 Devmatrix (R16-R18 scenario clusters)
+
+- First bytes: 94/96, the same two `resources` cases as v35 (C2, C5).
+- Questions 1.44, calls 3.52 and steps 8.69 per run, all unchanged.
+- Final bytes: 94/96, the same two cases.
+
+## 5. Tests
+
+### 5.1 Package 3
+
+`tests/test_six_candidate_r20_x0_package3.py` has **84 tests, all passing on the final bytes**. Run against v35, 54 of them fail; those are the discriminating cases. The rest are twins that must not change.
+
+The file holds one twin per cause in section 1, plus:
+- the guard-round corrections;
+- the run-cost guard;
+- the condition-versus-duty twin;
+- the approval naming.
+
+### 5.2 Whole tree (every test file of the scratch tree in its own pytest process; final bytes)
+
+**Totals.** 29,585 test cases are common to both runs, and the scratch artifact was rebuilt from the final source (`build_x0_only.py`).
+
+| Run | Pass | Fail |
+|---|---:|---:|
+| v35 | 26,957 | 2,627 |
+| v36 final | 28,020 | 1,564 |
+
+1,115 cases go from fail to pass, mostly in r7, r8, r16, r17, r5, r4, r3 and r6. 52 go from pass to fail. Every one is accounted for:
+
+| Count | Cases | Cause |
+|---:|---|---|
+| 22 | r15 `property_choice_frame` ×4, r16 `soft_fallback_reordering` ×4, r16 fresh-witness `reordering_followup…beige` ×6, r17 `fallback_continuation` ×6, r16 `eventless_over_cap` ×1, r16 `conflicting_alias` ×1 | **The deferral gap, exposed by L8.** v35 passed them by sending the listing id as the SKU. Reverting L8 makes all 22 pass again, by placing wrong orders. Open (section 7). |
+| 15 | r6 `property_witness_arguments` ×5, r10 ×4, r10_post_build ×3, r8 ×2, r4 ×1 | **The approval families not covered by section 2.9.** Of the 96, 81 now pass. Open. |
+| 1 | r16 `x0_conflict_matching_the_approved_amount_cannot_keep_stale_consent[2]` | **An approval and price-change case.** The order went at the old price of 1500 where fresh consent for 1800 was expected. Open. |
+| 1 | r16 live `w02 … contradictory-t-6fd2` | **A wrong order under a contradictory compile, exposed by L5.** The compile claims a value its own quote does not state. v35 stopped only because its single literal search found nothing; v36's second query from the kind finds the listing that matches the claimed value. Reverting L5 makes the case pass. The root cause is that a hard requirement value its own quote does not state is installed. Open (section 7). |
+| 9 | package1 `share_is_the_tighter…`, package2 `protected_question_scheduler_and_model_roles…`, r19 package1 `cited_repair…sonnet`, round4 `model_pin_accounting_and_shape_scope`, mixed_six `primary_rejection_outcome_and_billing…`, package1 `budget_plan_reserves_reply_readings…`, r18 replay `recorded_body_replay` ×3 | **Consequences of the D33 share.** The share pin and class hash change. Sonnet is unreachable. With expensive calls, too few calls are left: in the three recorded replays the repair call is unaffordable after the recorded first-stage cost. Each of the three passes with the old share and fails with the new one. |
+| 2 | package2 `identity_is_v35`, `v3_holds_on_the_quoted_payable…[130-True]` | **Approved changes:** the identity, and R2's `payable_over`. |
+| 2 | `test_wesley_delivery` ×2 | **The run used a stale scratch artifact.** After `build_x0_only.py`, these two pass, and the file's only failures are the same two as v35's. |
+
+### 5.3 Expected failures from approved changes (reported, not edited)
+
+| Test | Why it fails |
+|---|---|
+| package2 `test_identity_is_v35`; package1 `test_identity_is_v34` | The identity is v36. |
+| package1 `test_share_is_the_tighter_documented_run_cap` | It pins `RUN_SHARE_USD = min(2/30, 5/90)`, which D33 replaces. |
+| package2 `test_protected_question_scheduler_and_model_roles_are_unchanged` | It pins the `InferenceModelPolicy` hash `08422cdc`. The class changes under D33, and this source is authorised for it. |
+| package2 `test_v3_holds_on_the_quoted_payable_…[130-True]` | A single line over budget on the cart's payable is now excluded as `payable_over` (R2). |
+| r19 package1 `test_cited_repair_goes_to_luna_and_sonnet_is_never_the_first_fallback` | Sonnet ($0.0534) no longer fits the $0.0377 share. A test row is proposed in section 7. |
+| package1 `test_budget_plan_reserves_reply_readings_and_never_calls_the_actor_without_spare` | The test charges $0.011 per call, five times Haiku's measured cost. Within the new $0.0377 share that leaves three calls, too few to read both answered questions. |
+
+The last case is a consequence of the share, not a rule change. The question gate reads a `calls_left` value that is updated only when the loop checks spare calls, so with very expensive calls a second bundle can go out before the gate sees the budget. This is left open (section 7); the remedy would be a fresh spare-call check in the gate.
+
+## 6. Release gate, similarity, size
+
+- **release_x X0, final bytes:** ok, every gate true. The artifact is 824,797 B (`1bbe5400`), with identical behaviour on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+- **Release, first bytes:** ok, every gate true:
+  - utf8, explanatory_text, identity, ast_equal, identifiers, entry_point, size, preflight, model_contract, deterministic, idempotent, behaviour;
+  - the artifact was 820,674 B;
+  - identical behaviour on 30/30 honest goals, 183/183 recorded replays and 10/10 mixed worlds.
+- **Similarity (first bytes):**
+  - narrow: 0 identical functions and 0 shared ≥60-character strings against `alternate.py`, `x2.py` and fork_1 (dist and source);
+  - wide: 0 matching files among 484 (forks and winners).
+- **Similarity, final bytes:** narrow: 0 identical functions and 0 shared ≥60-character strings against `alternate.py`, `x2.py` and fork_1 (dist and source), over 122 new or changed functions; wide: 0 matching files among 492 (forks and winners).
+- **Size:** 825,593 B, which is 74,407 B under the 900,000-byte preflight (section 3).
+
+## 7. Left undone, open limits, and costs
+
+### Open limits
+
+**A kind that no title and no aisle states (the R8 family).**
+- Held-out `cat-plain-other`, flat record shape, no category binding: "a men's coat or a parka" in a store that holds only shirts. v35, v36 and every ablation buy a shirt.
+- In the race record shape, with the category bound, v36 declines correctly.
+- V1 cannot guard a kind the store never writes. A fix would need a membership reading that this pass did not build.
+
+**R10 message cost** (decision D26 keeps R10 as part of R).
+- On the replica's compiling responder, the ask-once question raises shopper messages from 1.31 to 2.12 per episode, and model calls from 4.28 to 5.70 (section 4.1).
+- Many of those questions are asked about:
+  - indifference in wording the reply reader does not recognise ("That's a blank page for me, so fill it in as you see fit");
+  - a clause that names a requirement's two-word property ("pack type should be single"). The clause-to-property match uses single words, so the clause reads as unowned.
+- On the replica, correct orders rose by 14 with this cost. 14 of the 15 newly correct episodes asked such a question; the answer was not shown to be what made them correct.
+- The obvious next correction is not made after the freeze: skip a clause whose words name an owned requirement's property, and widen the indifference reader.
+
+**A duty code cannot bind (V6).**
+- A required check-in whose wording code does not read as approval ("run it by me before anything goes into the basket") is still skipped, as in v35.
+- The block that fixed this was reverted (section 1.1): real compiles label request conditions as required procedures.
+- The root cause is the procedure reading. The model's procedure list needs a duty test that real outputs pass, and this pass did not build one.
+
+**R10 under H** (measurement only, D26).
+- On the replica's compiling responder, H's correct orders fall from 199 (v35) to 181.
+- Of the 19 lost episodes, 13 are t-108f. There, the ask-once question about "pack type should be single", a clause the compile already owns but the single-word match does not connect, draws an indifference reply in new words. Under H, that open clause holds the purchase.
+- Under R (the default), the same episodes order.
+
+**The deferral gap after a preferred listing is lost** (coordinator item 2; not built, recorded with its root cause).
+- 22 r15-r17 tests passed on v35 only because v35's purchase call sent the listing id as the SKU, so the test world charged a SKU that does not exist. They are:
+  - `test_fallback_continuation_is_not_bypassed_after_the_loss` ×6;
+  - `test_reordering_followup_never_silently_buys_the_beige_after_loss` ×6;
+  - `test_soft_fallback_reordering_is_ranked_or_clarified_not_ignored` ×4;
+  - `test_property_choice_frame_never_owns_an_extra_sibling` ×4;
+  - 2 others in r16.
+- v36's L8 sends the bound SKU (`h2-b`) and kept it. That exposes the gap: after the carted preferred listing goes out of stock, the code finish moves to the next fallback listing for that item. It does so without honouring a deferring clause ("I'd prefer to hang on until it's restocked", "I'd sooner go without than get the beige").
+- **Root cause:** the compiled plan has no representation for a deferral on an item, and the finish's loss handling consults only vetoes and rank.
+- **The general fix** is a requirement kind for a deferral on an item. The model must produce it, or code must derive it from the clause ledger. On a loss, the finish then gives no order for that item, or asks once if a message remains.
+- It did not fit cleanly in this pass without a lexical deferral list, which would be fitted to these tests' sentences.
+
+**The Sonnet fallback is unreachable under the episode share** (coordinator item 3; D33's 80% cap).
+- A $0.0534 Sonnet call cannot fit a $0.0377 episode share, so interpretation and repair fall back Haiku → Luna only.
+- **Proposed test row** for `test_cited_repair_goes_to_luna_and_sonnet_is_never_the_first_fallback` (r19 package1), carrying the contract reason:
+
+  ```python
+  # D33: the episode share is (0.8·cap − validator share)/tasks; a Sonnet call ($0.0534) cannot fit it, so the
+  # interpretation fallbacks are Haiku then Luna only.
+  assert policy.candidates(purpose, finishing=False) == ([haiku, luna, sonnet] if policy.MEASURED_CALL_USD[sonnet] <= policy.RUN_SHARE_USD else [haiku, luna])
+  ```
+
+- Existing tests were not edited.
+
+**The question gate reads a stale budget** (seen under the D33 share).
+- The question gate reads `calls_left`, which is updated only when the loop checks spare calls.
+- At a simulated $0.011 per call, five times Haiku's cost, a second question bundle goes out before the gate sees that no call is left to read its reply (package1 `test_budget_plan_reserves_reply_readings_…`).
+- At measured per-call costs this does not bind; no replica or guard episode shows it.
+- The remedy is a fresh spare-call computation inside the gate.
+
+**A compile value its own quote does not state** (exposed by L5).
+- In r16 live `w02` (contradictory mode), the compile claims a value that its quoted request sentence does not state.
+- v35 stopped because its single literal search found nothing. v36's second query from the kind (L5) finds the listing whose value matches the claimed one, and buys it.
+- **Root cause:** a hard requirement whose value its own quote does not state is installed as is.
+- **Correction, not built:** the same grounding test the ledger backstop applies to model-soft records, extended to hard records that quote the request.
+
+**Behaviour that follows D1 and is accepted:**
+- A store that refuses every cart add leads to a stop, where v35 declined (`cart_error_then_decline`). A refusal proves nothing about fit.
+- A basket whose cart payable exceeds the cap leads to a stop, not a decline (`basket_fee`, `p3 two`). The dearest line set aside is no store fact about that line.
+
+### Left undone
+
+- **Ablations are per fix group (seven groups), not per single fix.** The duties group shows no replica effect, because the replica has no such duties. Its effect shows on the probes and on the held-outs `approval_yes`, `payable_change` and `assent_plain`.
+- **About 3.5 KB of never-entered code stays,** because it sits behind live writers (section 3).
+- **The coverage run omitted** `test_six_candidate_r18_real_output_replay`.
+- **Predictions were stated per cause (invalid assumption and expected direction), not as numbers.**
+- **Most held-outs were written after the fixes were coded.** They were written before they were measured. Some of them then exposed defects that were corrected (sections 2.7 and 2.8). For those corrections, a fresh held-out set was written and was never used to change code.

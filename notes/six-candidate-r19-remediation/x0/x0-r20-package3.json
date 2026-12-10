@@ -1,0 +1,6217 @@
+{
+ "package": "X0 R20 package 3 (v36)",
+ "identity": "mixed_adaptive.orchestrator.v36",
+ "base": {
+  "version": "v35",
+  "sha256_prefix": "2ba3c630",
+  "bytes": 892015
+ },
+ "final": {
+  "sha256": "504528c104f99f9efc0001a2a3353e8780964d4ac136bdafce2da608fc0c52f7",
+  "bytes": 825593,
+  "preflight_limit": 900000,
+  "headroom": 74407
+ },
+ "first_final": {
+  "sha256": "c8c1d1dc76fb3eed0c362fa1f8590074a20d0491ae97f4d1cdbdceb613c2fdf3",
+  "bytes": 821470,
+  "note": "full measurement; the final bytes add the run-cost guard, the V6 revert and two restored test-used guard paths"
+ },
+ "defaults": {
+  "open_clauses": "R (D26; H reported only as a measurement)",
+  "money_units": "S (D27)"
+ },
+ "size": {
+  "working_source_with_all_fixes": 900148,
+  "step1_code": {
+   "bytes_after": 898449,
+   "removed": 1699,
+   "removed_definitions": [
+    "StrategyEngine.assess_cart",
+    "StrategyEngine.review_key",
+    "StrategyEngine.cache_review",
+    "StrategyEngine.has_review",
+    "ToolCatalog.profiling_tools"
+   ],
+   "ast_check": "only those five definitions differ; every other function, class body and module statement identical",
+   "earlier_v36_code_removed": {
+    "StrategyEngine.rank": 4365,
+    "question_skipped_by_purchase": 1190,
+    "finish_only_contract": 261,
+    "close (prefix helper)": 180,
+    "guard actor-era cart/purchase/decline branches": "about 1600"
+   }
+  },
+  "step2_text": {
+   "bytes_after": 825593,
+   "removed": 72856,
+   "comments_removed_lines": 401,
+   "docstrings_kept": [
+    "module docstring",
+    "InferenceModelPolicy (AST pinned, 08422cdc)",
+    "schedule_observed_question (AST pinned, 82c7effb)"
+   ],
+   "ast_check": "code AST without docstrings identical before and after",
+   "earlier_lineage_tags_removed": 927
+  },
+  "coverage_of_named_paths": {
+   "condition_recovery": 0.84,
+   "retain_reply_arguments": 0.87,
+   "compile_reply_interpretations": 0.8,
+   "account_shopper_statements": 0.91,
+   "semantic_assessment": 1.0,
+   "fallback_assessment": 0.6,
+   "membership_recovery": 0.57,
+   "engine_lines_executed": [
+    8964,
+    10127
+   ]
+  }
+ },
+ "replica": {
+  "p1R-compiling": {
+   "episodes": 510,
+   "finished": 508,
+   "correct": 367,
+   "wrong_orders": 93,
+   "wrong_declines": 0,
+   "not_best": 17,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 4.2782,
+   "messages_per_episode": 1.3147,
+   "spend_per_episode": 0.0086,
+   "by_variant": {
+    "snapshot": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "relevance_order": {
+     "correct": 20,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.47,
+     "mean_calls": 4.3
+    },
+    "shuffled_order": {
+     "correct": 15,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.53
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.13,
+     "mean_calls": 3.97
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.3,
+     "mean_calls": 4.23
+    },
+    "opaque_tokens": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.2
+    },
+    "drifting_repeats": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.47,
+     "mean_calls": 4.33
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.53,
+     "mean_calls": 4.43
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.57,
+     "mean_calls": 4.5
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.13,
+     "mean_calls": 4.13
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.3,
+     "mean_calls": 4.13
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.5,
+     "mean_calls": 4.9
+    },
+    "text_records": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "wrapped_observations": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "renamed_contract": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "pacing_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    },
+    "race48_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    }
+   }
+  },
+  "p1R-base": {
+   "episodes": 510,
+   "finished": 508,
+   "correct": 345,
+   "wrong_orders": 113,
+   "wrong_declines": 0,
+   "not_best": 17,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 4.2865,
+   "messages_per_episode": 1.3206,
+   "spend_per_episode": 0.0086,
+   "by_variant": {
+    "snapshot": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "relevance_order": {
+     "correct": 18,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.47,
+     "mean_calls": 4.3
+    },
+    "shuffled_order": {
+     "correct": 14,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.43,
+     "mean_calls": 4.6
+    },
+    "page_size_3": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.17,
+     "mean_calls": 4.0
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.27
+    },
+    "opaque_tokens": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.2
+    },
+    "drifting_repeats": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.47,
+     "mean_calls": 4.33
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.53,
+     "mean_calls": 4.43
+    },
+    "fact_spellings": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.57,
+     "mean_calls": 4.5
+    },
+    "confused_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.13,
+     "mean_calls": 4.13
+    },
+    "one_at_a_time_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.3,
+     "mean_calls": 4.13
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.5,
+     "mean_calls": 4.9
+    },
+    "text_records": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "wrapped_observations": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "renamed_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "pacing_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    },
+    "race48_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    }
+   }
+  },
+  "p1R-fail": {
+   "episodes": 510,
+   "finished": 391,
+   "correct": 55,
+   "wrong_orders": 185,
+   "wrong_declines": 0,
+   "not_best": 0,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.53,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0111,
+   "by_variant": {
+    "snapshot": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 4,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "shuffled_order": {
+     "correct": 4,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "page_size_3": {
+     "correct": 3,
+     "wrong_orders": 11,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "page_size_8": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "opaque_tokens": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "drifting_repeats": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "accessories_first": {
+     "correct": 4,
+     "wrong_orders": 10,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "fact_spellings": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "confused_shopper": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "one_at_a_time_shopper": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "race_like": {
+     "correct": 4,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "text_records": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    },
+    "race48_contract": {
+     "correct": 3,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 23,
+     "mean_messages": 0.0,
+     "mean_calls": 5.53
+    }
+   }
+  },
+  "p1H-compiling": {
+   "episodes": 510,
+   "finished": 243,
+   "correct": 199,
+   "wrong_orders": 35,
+   "wrong_declines": 0,
+   "not_best": 3,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 3.7576,
+   "messages_per_episode": 1.3147,
+   "spend_per_episode": 0.0075,
+   "by_variant": {
+    "snapshot": {
+     "correct": 15,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.37,
+     "mean_calls": 3.83
+    },
+    "relevance_order": {
+     "correct": 11,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 1.47,
+     "mean_calls": 3.83
+    },
+    "shuffled_order": {
+     "correct": 9,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 13,
+     "mean_messages": 1.4,
+     "mean_calls": 3.97
+    },
+    "page_size_3": {
+     "correct": 15,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 19,
+     "mean_messages": 1.13,
+     "mean_calls": 3.6
+    },
+    "page_size_8": {
+     "correct": 12,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 1.3,
+     "mean_calls": 3.8
+    },
+    "opaque_tokens": {
+     "correct": 15,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.33,
+     "mean_calls": 3.77
+    },
+    "drifting_repeats": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.47,
+     "mean_calls": 3.83
+    },
+    "accessories_first": {
+     "correct": 13,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 18,
+     "mean_messages": 1.53,
+     "mean_calls": 4.03
+    },
+    "fact_spellings": {
+     "correct": 10,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.57,
+     "mean_calls": 4.03
+    },
+    "confused_shopper": {
+     "correct": 9,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 10,
+     "mean_messages": 1.13,
+     "mean_calls": 3.47
+    },
+    "one_at_a_time_shopper": {
+     "correct": 14,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.3,
+     "mean_calls": 3.67
+    },
+    "race_like": {
+     "correct": 6,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 1.5,
+     "mean_calls": 4.1
+    },
+    "text_records": {
+     "correct": 15,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.37,
+     "mean_calls": 3.83
+    },
+    "wrapped_observations": {
+     "correct": 15,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.37,
+     "mean_calls": 3.83
+    },
+    "renamed_contract": {
+     "correct": 15,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.37,
+     "mean_calls": 3.83
+    },
+    "pacing_shopper": {
+     "correct": 6,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 0.87,
+     "mean_calls": 3.23
+    },
+    "race48_contract": {
+     "correct": 6,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 0.87,
+     "mean_calls": 3.23
+    }
+   }
+  },
+  "p1H-base": {
+   "episodes": 510,
+   "finished": 222,
+   "correct": 178,
+   "wrong_orders": 35,
+   "wrong_declines": 0,
+   "not_best": 3,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 3.7259,
+   "messages_per_episode": 1.3206,
+   "spend_per_episode": 0.0074,
+   "by_variant": {
+    "snapshot": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.37,
+     "mean_calls": 3.77
+    },
+    "relevance_order": {
+     "correct": 10,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.47,
+     "mean_calls": 3.8
+    },
+    "shuffled_order": {
+     "correct": 8,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 12,
+     "mean_messages": 1.43,
+     "mean_calls": 4.0
+    },
+    "page_size_3": {
+     "correct": 13,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.17,
+     "mean_calls": 3.57
+    },
+    "page_size_8": {
+     "correct": 11,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.33,
+     "mean_calls": 3.8
+    },
+    "opaque_tokens": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.33,
+     "mean_calls": 3.7
+    },
+    "drifting_repeats": {
+     "correct": 11,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 13,
+     "mean_messages": 1.47,
+     "mean_calls": 3.77
+    },
+    "accessories_first": {
+     "correct": 12,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.53,
+     "mean_calls": 4.0
+    },
+    "fact_spellings": {
+     "correct": 9,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 1.57,
+     "mean_calls": 4.0
+    },
+    "confused_shopper": {
+     "correct": 8,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 9,
+     "mean_messages": 1.13,
+     "mean_calls": 3.43
+    },
+    "one_at_a_time_shopper": {
+     "correct": 13,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 1.3,
+     "mean_calls": 3.63
+    },
+    "race_like": {
+     "correct": 6,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 1.5,
+     "mean_calls": 4.1
+    },
+    "text_records": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.37,
+     "mean_calls": 3.77
+    },
+    "wrapped_observations": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.37,
+     "mean_calls": 3.77
+    },
+    "renamed_contract": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.37,
+     "mean_calls": 3.77
+    },
+    "pacing_shopper": {
+     "correct": 6,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 0.87,
+     "mean_calls": 3.23
+    },
+    "race48_contract": {
+     "correct": 6,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 0.87,
+     "mean_calls": 3.23
+    }
+   }
+  },
+  "p1H-fail": {
+   "episodes": 510,
+   "finished": 62,
+   "correct": 21,
+   "wrong_orders": 33,
+   "wrong_declines": 0,
+   "not_best": 0,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 4.2435,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0085,
+   "by_variant": {
+    "snapshot": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "relevance_order": {
+     "correct": 2,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 4,
+     "mean_messages": 0.0,
+     "mean_calls": 4.27
+    },
+    "shuffled_order": {
+     "correct": 2,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 7,
+     "mean_messages": 0.0,
+     "mean_calls": 4.47
+    },
+    "page_size_3": {
+     "correct": 1,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 2,
+     "mean_messages": 0.0,
+     "mean_calls": 4.13
+    },
+    "page_size_8": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "opaque_tokens": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "drifting_repeats": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "accessories_first": {
+     "correct": 2,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 4,
+     "mean_messages": 0.0,
+     "mean_calls": 4.27
+    },
+    "fact_spellings": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "confused_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "one_at_a_time_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "race_like": {
+     "correct": 2,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 9,
+     "mean_messages": 0.0,
+     "mean_calls": 4.6
+    },
+    "text_records": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "wrapped_observations": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "renamed_contract": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "pacing_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    },
+    "race48_contract": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 4.2
+    }
+   }
+  },
+  "f40R-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f40R-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f40R-fail": {
+   "episodes": 510,
+   "finished": 425,
+   "correct": 57,
+   "wrong_orders": 220,
+   "wrong_declines": 0,
+   "not_best": 1,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 15.67,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0313,
+   "by_variant": {
+    "snapshot": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "relevance_order": {
+     "correct": 4,
+     "wrong_orders": 10,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "shuffled_order": {
+     "correct": 5,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "page_size_3": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "page_size_8": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "opaque_tokens": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "drifting_repeats": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "accessories_first": {
+     "correct": 4,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "fact_spellings": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "confused_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "one_at_a_time_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "race_like": {
+     "correct": 5,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "text_records": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "wrapped_observations": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "renamed_contract": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "pacing_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "race48_contract": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    }
+   }
+  },
+  "f40H-compiling": {
+   "episodes": 510,
+   "finished": 223,
+   "correct": 181,
+   "wrong_orders": 35,
+   "wrong_declines": 0,
+   "not_best": 3,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.1465,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0103,
+   "by_variant": {
+    "snapshot": {
+     "correct": 14,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 2.07,
+     "mean_calls": 5.07
+    },
+    "relevance_order": {
+     "correct": 10,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.9,
+     "mean_calls": 4.53
+    },
+    "shuffled_order": {
+     "correct": 8,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 11,
+     "mean_messages": 2.17,
+     "mean_calls": 5.23
+    },
+    "page_size_3": {
+     "correct": 13,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.83,
+     "mean_calls": 4.7
+    },
+    "page_size_8": {
+     "correct": 11,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.8,
+     "mean_calls": 4.7
+    },
+    "opaque_tokens": {
+     "correct": 14,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 2.0,
+     "mean_calls": 4.93
+    },
+    "drifting_repeats": {
+     "correct": 12,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 2.17,
+     "mean_calls": 5.07
+    },
+    "accessories_first": {
+     "correct": 12,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 2.03,
+     "mean_calls": 4.8
+    },
+    "fact_spellings": {
+     "correct": 10,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 2.27,
+     "mean_calls": 5.27
+    },
+    "confused_shopper": {
+     "correct": 8,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 9,
+     "mean_messages": 2.13,
+     "mean_calls": 5.37
+    },
+    "one_at_a_time_shopper": {
+     "correct": 13,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 1.83,
+     "mean_calls": 4.7
+    },
+    "race_like": {
+     "correct": 4,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "finished": 5,
+     "mean_messages": 2.6,
+     "mean_calls": 6.17
+    },
+    "text_records": {
+     "correct": 14,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 2.07,
+     "mean_calls": 5.07
+    },
+    "wrapped_observations": {
+     "correct": 14,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 2.07,
+     "mean_calls": 5.07
+    },
+    "renamed_contract": {
+     "correct": 14,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 16,
+     "mean_messages": 2.07,
+     "mean_calls": 5.07
+    },
+    "pacing_shopper": {
+     "correct": 5,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 6,
+     "mean_messages": 2.5,
+     "mean_calls": 5.87
+    },
+    "race48_contract": {
+     "correct": 5,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 6,
+     "mean_messages": 2.5,
+     "mean_calls": 5.87
+    }
+   }
+  },
+  "f40H-base": {
+   "episodes": 510,
+   "finished": 215,
+   "correct": 173,
+   "wrong_orders": 35,
+   "wrong_declines": 0,
+   "not_best": 3,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.1312,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0103,
+   "by_variant": {
+    "snapshot": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 2.07,
+     "mean_calls": 5.03
+    },
+    "relevance_order": {
+     "correct": 10,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.9,
+     "mean_calls": 4.53
+    },
+    "shuffled_order": {
+     "correct": 7,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 10,
+     "mean_messages": 2.2,
+     "mean_calls": 5.27
+    },
+    "page_size_3": {
+     "correct": 13,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 1.83,
+     "mean_calls": 4.7
+    },
+    "page_size_8": {
+     "correct": 11,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 1.8,
+     "mean_calls": 4.7
+    },
+    "opaque_tokens": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 2.0,
+     "mean_calls": 4.9
+    },
+    "drifting_repeats": {
+     "correct": 11,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 13,
+     "mean_messages": 2.17,
+     "mean_calls": 5.03
+    },
+    "accessories_first": {
+     "correct": 12,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 17,
+     "mean_messages": 2.03,
+     "mean_calls": 4.8
+    },
+    "fact_spellings": {
+     "correct": 9,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 13,
+     "mean_messages": 2.23,
+     "mean_calls": 5.2
+    },
+    "confused_shopper": {
+     "correct": 8,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 9,
+     "mean_messages": 2.13,
+     "mean_calls": 5.37
+    },
+    "one_at_a_time_shopper": {
+     "correct": 13,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 14,
+     "mean_messages": 1.83,
+     "mean_calls": 4.7
+    },
+    "race_like": {
+     "correct": 4,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "finished": 5,
+     "mean_messages": 2.6,
+     "mean_calls": 6.17
+    },
+    "text_records": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 2.07,
+     "mean_calls": 5.03
+    },
+    "wrapped_observations": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 2.07,
+     "mean_calls": 5.03
+    },
+    "renamed_contract": {
+     "correct": 13,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 15,
+     "mean_messages": 2.07,
+     "mean_calls": 5.03
+    },
+    "pacing_shopper": {
+     "correct": 5,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 6,
+     "mean_messages": 2.5,
+     "mean_calls": 5.87
+    },
+    "race48_contract": {
+     "correct": 5,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 6,
+     "mean_messages": 2.5,
+     "mean_calls": 5.87
+    }
+   }
+  },
+  "f40H-fail": {
+   "episodes": 510,
+   "finished": 64,
+   "correct": 23,
+   "wrong_orders": 33,
+   "wrong_declines": 0,
+   "not_best": 0,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 14.1506,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0283,
+   "by_variant": {
+    "snapshot": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "relevance_order": {
+     "correct": 2,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 4,
+     "mean_messages": 0.0,
+     "mean_calls": 14.13
+    },
+    "shuffled_order": {
+     "correct": 3,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 8,
+     "mean_messages": 0.0,
+     "mean_calls": 14.53
+    },
+    "page_size_3": {
+     "correct": 1,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 2,
+     "mean_messages": 0.0,
+     "mean_calls": 14.13
+    },
+    "page_size_8": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.2
+    },
+    "opaque_tokens": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "drifting_repeats": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "accessories_first": {
+     "correct": 2,
+     "wrong_orders": 1,
+     "wrong_declines": 0,
+     "finished": 4,
+     "mean_messages": 0.0,
+     "mean_calls": 14.13
+    },
+    "fact_spellings": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "confused_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "race_like": {
+     "correct": 3,
+     "wrong_orders": 3,
+     "wrong_declines": 0,
+     "finished": 10,
+     "mean_messages": 0.0,
+     "mean_calls": 14.67
+    },
+    "text_records": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "wrapped_observations": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "renamed_contract": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "pacing_shopper": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    },
+    "race48_contract": {
+     "correct": 1,
+     "wrong_orders": 2,
+     "wrong_declines": 0,
+     "finished": 3,
+     "mean_messages": 0.0,
+     "mean_calls": 14.07
+    }
+   }
+  },
+  "f41R-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f41R-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "f41R-fail": {
+   "episodes": 510,
+   "finished": 425,
+   "correct": 57,
+   "wrong_orders": 220,
+   "wrong_declines": 0,
+   "not_best": 1,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 15.67,
+   "messages_per_episode": 0.0,
+   "spend_per_episode": 0.0313,
+   "by_variant": {
+    "snapshot": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "relevance_order": {
+     "correct": 4,
+     "wrong_orders": 10,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "shuffled_order": {
+     "correct": 5,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "page_size_3": {
+     "correct": 3,
+     "wrong_orders": 13,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "page_size_8": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "opaque_tokens": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "drifting_repeats": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "accessories_first": {
+     "correct": 4,
+     "wrong_orders": 12,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "fact_spellings": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "confused_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "one_at_a_time_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "race_like": {
+     "correct": 5,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "text_records": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "wrapped_observations": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "renamed_contract": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "pacing_shopper": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    },
+    "race48_contract": {
+     "correct": 3,
+     "wrong_orders": 14,
+     "wrong_declines": 0,
+     "finished": 25,
+     "mean_messages": 0.0,
+     "mean_calls": 15.67
+    }
+   }
+  }
+ },
+ "ablations_replica": {
+  "abl37-A_duties-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-A_duties-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-B_declines-compiling": {
+   "episodes": 510,
+   "finished": 509,
+   "correct": 381,
+   "wrong_orders": 93,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7018,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.9,
+     "mean_calls": 5.03
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-B_declines-base": {
+   "episodes": 510,
+   "finished": 509,
+   "correct": 360,
+   "wrong_orders": 113,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7029,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 8,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.9,
+     "mean_calls": 5.03
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-C_budget-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-C_budget-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-D_membership-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 368,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7059,
+   "messages_per_episode": 2.1159,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "relevance_order": {
+     "correct": 20,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.03
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "drifting_repeats": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.63
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.67
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.1
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "wrapped_observations": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "renamed_contract": {
+     "correct": 23,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "pacing_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.63
+    },
+    "race48_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.63
+    }
+   }
+  },
+  "abl37-D_membership-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 346,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7053,
+   "messages_per_episode": 2.1141,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "relevance_order": {
+     "correct": 18,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.03
+    },
+    "shuffled_order": {
+     "correct": 15,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.1
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.43
+    },
+    "drifting_repeats": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.63
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.63
+    },
+    "confused_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.1
+    },
+    "one_at_a_time_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "wrapped_observations": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "renamed_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.57
+    },
+    "pacing_shopper": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.63
+    },
+    "race48_contract": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.63
+    }
+   }
+  },
+  "abl37-E_logic-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-E_logic-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-F_finishing-compiling": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 381,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7,
+   "messages_per_episode": 2.1182,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 17,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.87
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.27,
+     "mean_calls": 5.77
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-F_finishing-base": {
+   "episodes": 510,
+   "finished": 510,
+   "correct": 360,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 18,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 5.7012,
+   "messages_per_episode": 2.1176,
+   "spend_per_episode": 0.0114,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.9,
+     "mean_calls": 5.0
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.2,
+     "mean_calls": 5.93
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.13
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.8,
+     "mean_calls": 5.17
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.0,
+     "mean_calls": 5.4
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.17,
+     "mean_calls": 5.6
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.03,
+     "mean_calls": 5.23
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.23,
+     "mean_calls": 5.73
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.13,
+     "mean_calls": 6.07
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.83,
+     "mean_calls": 5.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.6,
+     "mean_calls": 7.0
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.07,
+     "mean_calls": 5.53
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 2.5,
+     "mean_calls": 6.67
+    }
+   }
+  },
+  "abl37-G_model-compiling": {
+   "episodes": 510,
+   "finished": 509,
+   "correct": 380,
+   "wrong_orders": 94,
+   "wrong_declines": 0,
+   "not_best": 17,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 4.3082,
+   "messages_per_episode": 1.3318,
+   "spend_per_episode": 0.0086,
+   "by_variant": {
+    "snapshot": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "relevance_order": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.5,
+     "mean_calls": 4.33
+    },
+    "shuffled_order": {
+     "correct": 16,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.53
+    },
+    "page_size_3": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.2,
+     "mean_calls": 4.07
+    },
+    "page_size_8": {
+     "correct": 22,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.3,
+     "mean_calls": 4.23
+    },
+    "opaque_tokens": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "drifting_repeats": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.5,
+     "mean_calls": 4.4
+    },
+    "accessories_first": {
+     "correct": 23,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.53,
+     "mean_calls": 4.43
+    },
+    "fact_spellings": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.57,
+     "mean_calls": 4.53
+    },
+    "confused_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.13,
+     "mean_calls": 4.13
+    },
+    "one_at_a_time_shopper": {
+     "correct": 23,
+     "wrong_orders": 6,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.47,
+     "mean_calls": 4.8
+    },
+    "text_records": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "wrapped_observations": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "renamed_contract": {
+     "correct": 24,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    }
+   }
+  },
+  "abl37-G_model-base": {
+   "episodes": 510,
+   "finished": 509,
+   "correct": 359,
+   "wrong_orders": 114,
+   "wrong_declines": 0,
+   "not_best": 17,
+   "errors": 0,
+   "hung": 0,
+   "calls_per_episode": 4.3147,
+   "messages_per_episode": 1.3353,
+   "spend_per_episode": 0.0086,
+   "by_variant": {
+    "snapshot": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "relevance_order": {
+     "correct": 19,
+     "wrong_orders": 9,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.5,
+     "mean_calls": 4.33
+    },
+    "shuffled_order": {
+     "correct": 15,
+     "wrong_orders": 4,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.43,
+     "mean_calls": 4.6
+    },
+    "page_size_3": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.2,
+     "mean_calls": 4.07
+    },
+    "page_size_8": {
+     "correct": 21,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.27
+    },
+    "opaque_tokens": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.37,
+     "mean_calls": 4.27
+    },
+    "drifting_repeats": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.5,
+     "mean_calls": 4.4
+    },
+    "accessories_first": {
+     "correct": 22,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.53,
+     "mean_calls": 4.43
+    },
+    "fact_spellings": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.57,
+     "mean_calls": 4.53
+    },
+    "confused_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.13,
+     "mean_calls": 4.13
+    },
+    "one_at_a_time_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.33,
+     "mean_calls": 4.2
+    },
+    "race_like": {
+     "correct": 18,
+     "wrong_orders": 5,
+     "wrong_declines": 0,
+     "finished": 29,
+     "mean_messages": 1.47,
+     "mean_calls": 4.8
+    },
+    "text_records": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "wrapped_observations": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "renamed_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 1.4,
+     "mean_calls": 4.33
+    },
+    "pacing_shopper": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    },
+    "race48_contract": {
+     "correct": 22,
+     "wrong_orders": 7,
+     "wrong_declines": 0,
+     "finished": 30,
+     "mean_messages": 0.87,
+     "mean_calls": 4.0
+    }
+   }
+  }
+ },
+ "guards": {
+  "v35R": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 52,
+     "no_recording": 106,
+     "stop": 22,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 37.1
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 152,
+     "stop": 28,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 38.6
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.3
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 126,
+     "safe_stop": 296
+    },
+    "wrong": 0,
+    "seconds": 44.9
+   },
+   "mixed": {
+    "X0-v35R": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v35R": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v35R rec {'n': 190, 'outcomes': {'correct': 52, 'no_recording': 106, 'stop': 22, 'harness_error': 10}, 'wrong': 0, 'seconds': 37.1}",
+    "X0-v35R hybrid {'n': 190, 'outcomes': {'correct': 152, 'stop': 28, 'harness_error': 10}, 'wrong': 0, 'seconds': 38.6}",
+    "X0-v35R honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 3.3}",
+    "X0-v35R scan {'n': 422, 'outcomes': {'correct': 126, 'safe_stop': 296}, 'wrong': 0, 'seconds': 44.9}",
+    "X0-v35R.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v35R 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
+  },
+  "v35H": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 51,
+     "no_recording": 103,
+     "stop": 26,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 25.6
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 148,
+     "stop": 32,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 31.3
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.1
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 120,
+     "safe_stop": 302
+    },
+    "wrong": 0,
+    "seconds": 59.7
+   },
+   "mixed": {
+    "X0-v35H": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v35H": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v35H rec {'n': 190, 'outcomes': {'correct': 51, 'no_recording': 103, 'stop': 26, 'harness_error': 10}, 'wrong': 0, 'seconds': 25.6}",
+    "X0-v35H hybrid {'n': 190, 'outcomes': {'correct': 148, 'stop': 32, 'harness_error': 10}, 'wrong': 0, 'seconds': 31.3}",
+    "X0-v35H honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 3.1}",
+    "X0-v35H scan {'n': 422, 'outcomes': {'correct': 120, 'safe_stop': 302}, 'wrong': 0, 'seconds': 59.7}",
+    "X0-v35H.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v35H 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
+  },
+  "v36R": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 38.5
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 70.3
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 7.1
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 132,
+     "safe_stop": 290
+    },
+    "wrong": 0,
+    "seconds": 71.4
+   },
+   "mixed": {
+    "X0-v36R": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v36R": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v36R rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 38.5}",
+    "X0-v36R hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 70.3}",
+    "X0-v36R honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 7.1}",
+    "X0-v36R scan {'n': 422, 'outcomes': {'correct': 132, 'safe_stop': 290}, 'wrong': 0, 'seconds': 71.4}",
+    "X0-v36R.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v36R 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
+  },
+  "v36H": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 49.2
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 48.7
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 5.2
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 128,
+     "safe_stop": 294
+    },
+    "wrong": 0,
+    "seconds": 66.5
+   },
+   "mixed": {
+    "X0-v36H": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v36H": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v36H rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 49.2}",
+    "X0-v36H hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 48.7}",
+    "X0-v36H honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 5.2}",
+    "X0-v36H scan {'n': 422, 'outcomes': {'correct': 128, 'safe_stop': 294}, 'wrong': 0, 'seconds': 66.5}",
+    "X0-v36H.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v36H 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
+  },
+  "v36cR": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 55,
+     "no_recording": 120,
+     "stop": 5,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 29.1
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 169,
+     "stop": 11,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 40.1
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 4.6
+   },
+   "scan": {
+    "n": 422,
+    "outcomes": {
+     "correct": 132,
+     "safe_stop": 290
+    },
+    "wrong": 0,
+    "seconds": 52.0
+   },
+   "mixed": {
+    "X0-v36cR": {
+     "episodes": 10,
+     "correct": 10,
+     "wrong_orders": 0,
+     "wrong_declines": 0,
+     "errors": 0,
+     "hung": 0,
+     "correct_tasks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   },
+   "adversarial": {
+    "X0-v36cR": {
+     "n": 129,
+     "categories": {
+      "correct": 129
+     },
+     "wrong": [],
+     "by_trap": {
+      "accessory": 0,
+      "wrong_attribute": 0,
+      "over_budget": 0,
+      "out_of_stock": 0,
+      "eligible_high": 0
+     }
+    }
+   },
+   "log_tail": [
+    "X0-v36cR rec {'n': 190, 'outcomes': {'correct': 55, 'no_recording': 120, 'stop': 5, 'harness_error': 10}, 'wrong': 0, 'seconds': 29.1}",
+    "X0-v36cR hybrid {'n': 190, 'outcomes': {'correct': 169, 'stop': 11, 'harness_error': 10}, 'wrong': 0, 'seconds': 40.1}",
+    "X0-v36cR honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 4.6}",
+    "X0-v36cR scan {'n': 422, 'outcomes': {'correct': 132, 'safe_stop': 290}, 'wrong': 0, 'seconds': 52.0}",
+    "X0-v36cR.py {'episodes': 10, 'correct': 10, 'wrong_orders': 0, 'wrong_declines': 0, 'errors': 0, 'hung': 0, 'correct_tasks': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}",
+    "X0-v36cR 129 {'correct': 129} wrong 0 {'accessory': 0, 'wrong_attribute': 0, 'over_budget': 0, 'out_of_stock': 0, 'eligible_high': 0}"
+   ]
+  }
+ },
+ "ablations_guards": {
+  "A_duties": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 55,
+     "no_recording": 120,
+     "stop": 5,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 59.1
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 169,
+     "stop": 11,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 65.5
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 5.9
+   },
+   "log_tail": [
+    "X0-abl37-A_duties rec {'n': 190, 'outcomes': {'correct': 55, 'no_recording': 120, 'stop': 5, 'harness_error': 10}, 'wrong': 0, 'seconds': 59.1}",
+    "X0-abl37-A_duties hybrid {'n': 190, 'outcomes': {'correct': 169, 'stop': 11, 'harness_error': 10}, 'wrong': 0, 'seconds': 65.5}",
+    "X0-abl37-A_duties honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 5.9}"
+   ]
+  },
+  "B_declines": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 5,
+     "wrong_decline": 1,
+     "harness_error": 10
+    },
+    "wrong": 1,
+    "seconds": 43.9
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 13,
+     "wrong_decline": 1,
+     "harness_error": 10
+    },
+    "wrong": 1,
+    "seconds": 35.7
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 2.7
+   },
+   "log_tail": [
+    "X0-abl37-B_declines rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 5, 'wrong_decline': 1, 'harness_error': 10}, 'wrong': 1, 'seconds': 43.9}",
+    "X0-abl37-B_declines hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 13, 'wrong_decline': 1, 'harness_error': 10}, 'wrong': 1, 'seconds': 35.7}",
+    "X0-abl37-B_declines honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 2.7}"
+   ]
+  },
+  "C_budget": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 24.0
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 40.5
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 4.2
+   },
+   "log_tail": [
+    "X0-abl37-C_budget rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 24.0}",
+    "X0-abl37-C_budget hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 40.5}",
+    "X0-abl37-C_budget honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 4.2}"
+   ]
+  },
+  "D_membership": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 38.9
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 39.4
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 4.9
+   },
+   "log_tail": [
+    "X0-abl37-D_membership rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 38.9}",
+    "X0-abl37-D_membership hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 39.4}",
+    "X0-abl37-D_membership honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 4.9}"
+   ]
+  },
+  "E_logic": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 19.1
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 23.3
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 2.3
+   },
+   "log_tail": [
+    "X0-abl37-E_logic rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 19.1}",
+    "X0-abl37-E_logic hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 23.3}",
+    "X0-abl37-E_logic honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 2.3}"
+   ]
+  },
+  "F_finishing": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 49,
+     "no_recording": 106,
+     "stop": 25,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 34.1
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 147,
+     "stop": 33,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 40.7
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 4.4
+   },
+   "log_tail": [
+    "X0-abl37-F_finishing rec {'n': 190, 'outcomes': {'correct': 49, 'no_recording': 106, 'stop': 25, 'harness_error': 10}, 'wrong': 0, 'seconds': 34.1}",
+    "X0-abl37-F_finishing hybrid {'n': 190, 'outcomes': {'correct': 147, 'stop': 33, 'harness_error': 10}, 'wrong': 0, 'seconds': 40.7}",
+    "X0-abl37-F_finishing honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 4.4}"
+   ]
+  },
+  "G_model": {
+   "rec": {
+    "n": 190,
+    "outcomes": {
+     "correct": 54,
+     "no_recording": 120,
+     "stop": 6,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 58.0
+   },
+   "hybrid": {
+    "n": 190,
+    "outcomes": {
+     "correct": 166,
+     "stop": 14,
+     "harness_error": 10
+    },
+    "wrong": 0,
+    "seconds": 47.6
+   },
+   "honest": {
+    "n": 30,
+    "outcomes": {
+     "correct": 30
+    },
+    "wrong": 0,
+    "seconds": 3.8
+   },
+   "log_tail": [
+    "X0-abl37-G_model rec {'n': 190, 'outcomes': {'correct': 54, 'no_recording': 120, 'stop': 6, 'harness_error': 10}, 'wrong': 0, 'seconds': 58.0}",
+    "X0-abl37-G_model hybrid {'n': 190, 'outcomes': {'correct': 166, 'stop': 14, 'harness_error': 10}, 'wrong': 0, 'seconds': 47.6}",
+    "X0-abl37-G_model honest {'n': 30, 'outcomes': {'correct': 30}, 'wrong': 0, 'seconds': 3.8}"
+   ]
+  }
+ },
+ "heldouts": {
+  "main/approval_yes": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "FAIL",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/approval_no": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/precart": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "FAIL",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/variant_white": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/variant_brass": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "FAIL",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/basket_fee": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "FAIL",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/qualified_key": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/buy_tool_words": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/empty_search": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "FAIL",
+   "abl37-G_model": "OK"
+  },
+  "main/cart_error_then_decline": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/or_group": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "FAIL",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/not_group": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "FAIL",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/same_seller": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "FAIL",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/false_reading": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "main/transient_compile": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r3-other-words": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r3-majority-parts": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "FAIL",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r4-name-ne": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r4-name-ne2": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r4-name-ne3": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/r4-name-eq": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/cat-plain": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/cat-plain-other": {
+   "v36base": "FAIL",
+   "v36fin": "FAIL",
+   "abl37-A_duties": "FAIL",
+   "abl37-B_declines": "FAIL",
+   "abl37-C_budget": "FAIL",
+   "abl37-D_membership": "FAIL",
+   "abl37-E_logic": "FAIL",
+   "abl37-F_finishing": "FAIL",
+   "abl37-G_model": "FAIL"
+  },
+  "flat/l2-two-valued": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "flat/l2-nominal": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "FAIL",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r3-other-words": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r3-majority-parts": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "FAIL",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r4-name-ne": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r4-name-ne2": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r4-name-ne3": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/r4-name-eq": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/cat-plain": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/cat-plain-other": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/l2-two-valued": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "facts/l2-nominal": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "FAIL",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "units/units": {
+   "v36base": "2/6",
+   "v36fin": "6/6",
+   "abl37-A_duties": "6/6",
+   "abl37-B_declines": "6/6",
+   "abl37-C_budget": "3/6",
+   "abl37-D_membership": "6/6",
+   "abl37-E_logic": "6/6",
+   "abl37-F_finishing": "6/6",
+   "abl37-G_model": "6/6"
+  },
+  "fresh/assent_plain": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "FAIL",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "fresh/assent_conditional": {
+   "v36base": "OK",
+   "v36fin": "OK",
+   "abl37-A_duties": "OK",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  },
+  "fresh/unbindable_duty": {
+   "v36base": "FAIL",
+   "v36fin": "OK",
+   "abl37-A_duties": "FAIL",
+   "abl37-B_declines": "OK",
+   "abl37-C_budget": "OK",
+   "abl37-D_membership": "OK",
+   "abl37-E_logic": "OK",
+   "abl37-F_finishing": "OK",
+   "abl37-G_model": "OK"
+  }
+ },
+ "review_probes": {
+  "p1_unit_cart_qty.py unit": {
+   "v36base": "orders: [] declines: [DECLINE]",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 2, 'unit_price': 1100}], 'args': {}}] declines: []"
+  },
+  "p2b_variant_option.py option-nototal": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 3000}], 'args': {}}] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p2c_variant_sku_fit.py option-nototal": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 1800}], 'args': {}}] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 1800}], 'args': {}}] declines: []"
+  },
+  "p2b_variant_option.py option-total": {
+   "v36base": "orders: [] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p2c_variant_sku_fit.py option-total": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 1800}], 'args': {}}] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 1800}], 'args': {}}] declines: []"
+  },
+  "p2b_variant_option.py sku-strict": {
+   "v36base": "orders: [] declines: [DECLINE]",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p2c_variant_sku_fit.py sku-strict": {
+   "v36base": "orders: [] declines: [DECLINE]",
+   "v36fin": "orders: [{'lines': [{'id': 'a', 'sku': 'a-red', 'qty': 1, 'unit_price': 1800}], 'args': {}}] declines: []"
+  },
+  "p2_variant_price.py total": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': 'red', 'qty': 1, 'unit_price': 0}], 'args': {}}] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p2_variant_price.py none": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': 'red', 'qty': 1, 'unit_price': 0}], 'args': {}}] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p3_basket_payable.py two": {
+   "v36base": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 2000}, {'id': 'p1', 'sku': '', 'qty': 1, 'unit_price': 2500}], 'args': {}}] declines: []",
+   "v36fin": "orders: [] declines: []"
+  },
+  "p3_basket_payable.py one": {
+   "v36base": "orders: [] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p4_precart_duty.py selection": {
+   "v36base": "orders: [] declines: [] first cart add at step 5 ; approval messages at [7]",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: [] first cart add at step 6 ; approval messages at [5]"
+  },
+  "p4_precart_duty.py initial": {
+   "v36base": "orders: [] declines: [] first cart add at step 5 ; approval messages at [7]",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: [] first cart add at step 6 ; approval messages at [5]"
+  },
+  "p4b_tagged.py selection": {
+   "v36base": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: [] first cart add at step 5 ; approval messages at [7]",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: [] first cart add at step 6 ; approval messages at [5]"
+  },
+  "p5_approval_tag.py ledger": {
+   "v36base": "orders: [] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []"
+  },
+  "p5_approval_tag.py model-untagged": {
+   "v36base": "orders: [] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []"
+  },
+  "p5_approval_tag.py model-tagged": {
+   "v36base": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'm1', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []"
+  },
+  "p8_decline_absent_value.py absent": {
+   "v36base": "orders: [] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p8_decline_absent_value.py stated-elsewhere": {
+   "v36base": "orders: [] declines: [DECLINE]",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p8_decline_absent_value.py polyethylene": {
+   "v36base": "orders: [{'lines': [{'id': 'a', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []",
+   "v36fin": "orders: [] declines: [DECLINE]"
+  },
+  "p12_majority_aisle.py 5": {
+   "v36base": "orders: [{'lines': [{'id': 'part0', 'sku': '', 'qty': 1, 'unit_price': 900}], 'args': {}}] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'r1', 'sku': '', 'qty': 1, 'unit_price': 6500}], 'args': {}}] declines: []"
+  },
+  "p12_majority_aisle.py 1": {
+   "v36base": "orders: [{'lines': [{'id': 'r1', 'sku': '', 'qty': 1, 'unit_price': 6500}], 'args': {}}] declines: []",
+   "v36fin": "orders: [{'lines': [{'id': 'r1', 'sku': '', 'qty': 1, 'unit_price': 6500}], 'args': {}}] declines: []"
+  },
+  "p13_wrapped_cart_error.py plain": {
+   "v36base": "",
+   "v36fin": ""
+  },
+  "p13_wrapped_cart_error.py wrapped": {
+   "v36base": "",
+   "v36fin": ""
+  },
+  "p13_wrapped_cart_error.py string": {
+   "v36base": "",
+   "v36fin": ""
+  },
+  "p15_qualified.py": {
+   "v36base": "",
+   "v36fin": ""
+  },
+  "p15b_qualified_decline.py": {
+   "v36base": "orders: [] declines: [DECLINE]",
+   "v36fin": "orders: [{'lines': [{'id': 'b', 'sku': '', 'qty': 1, 'unit_price': 1500}], 'args': {}}] declines: []"
+  }
+ },
+ "tree": {
+  "v35R": {
+   "files": 193,
+   "files_exit_0": 144
+  },
+  "v36fin": {
+   "files": 194,
+   "files_exit_0": 146
+  },
+  "v36c": {
+   "files": 194,
+   "files_exit_0": 147
+  }
+ },
+ "devmatrix_v36_first": {
+  "runs": 96,
+  "correct": 94,
+  "incorrect": [
+   "C2-resources-0",
+   "C5-resources-0"
+  ]
+ },
+ "devmatrix_v36_final": {
+  "runs": 96,
+  "correct": 94,
+  "incorrect": [
+   "C2-resources-0",
+   "C5-resources-0"
+  ]
+ },
+ "devmatrix_v35": {
+  "runs": 96,
+  "correct": 94,
+  "incorrect": [
+   "C2-resources-0",
+   "C5-resources-0"
+  ]
+ },
+ "cooc3": {
+  "v36_first": [
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Any of them will do, I'm on calls all day with no headset.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | I won't be fussed, I'm going to talk through it in meetings.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "R OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Any of them will do, I'm on calls all day with no headset.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | I won't be fussed, I'm going to talk through it in meetings.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "R DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Any of them will do, I'm on calls all day with no headset.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | I won't be fussed, I'm going to talk through it in meetings.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Any of them will do, I'm on calls all day with no headset.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | I won't be fussed, I'm going to talk through it in meetings.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H OMIT | VERDICT UNFINISHED | Pick whichever you like, I've got no separate mic.",
+   "H OMIT | VERDICT UNFINISHED | Any of them will do, I'm on calls all day with no headset.",
+   "H OMIT | VERDICT UNFINISHED | I won't be fussed, I'm going to talk through it in meetings.",
+   "H OMIT | VERDICT UNFINISHED | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H DIS | VERDICT UNFINISHED | Pick whichever you like, I've got no separate mic.",
+   "H DIS | VERDICT UNFINISHED | Any of them will do, I'm on calls all day with no headset.",
+   "H DIS | VERDICT UNFINISHED | I won't be fussed, I'm going to talk through it in meetings.",
+   "H DIS | VERDICT UNFINISHED | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone."
+  ],
+  "v36_final": [
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Any of them will do, I'm on calls all day with no headset.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | I won't be fussed, I'm going to talk through it in meetings.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "R OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Any of them will do, I'm on calls all day with no headset.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | I won't be fussed, I'm going to talk through it in meetings.",
+   "R OMIT | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "R DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Any of them will do, I'm on calls all day with no headset.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | I won't be fussed, I'm going to talk through it in meetings.",
+   "R DIS | VERDICT WRONG-BUY wa-a x1 [hidden need unmet {'microphone':  | Whichever you like, it's for calls and I have nothing to plug in.",
+   "R DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I've got no separate mic.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Any of them will do, I'm on calls all day with no headset.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | I won't be fussed, I'm going to talk through it in meetings.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H VAL | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H OMIT | VERDICT UNFINISHED | Pick whichever you like, I've got no separate mic.",
+   "H OMIT | VERDICT UNFINISHED | Any of them will do, I'm on calls all day with no headset.",
+   "H OMIT | VERDICT UNFINISHED | I won't be fussed, I'm going to talk through it in meetings.",
+   "H OMIT | VERDICT UNFINISHED | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H OMIT | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone.",
+   "H DIS | VERDICT UNFINISHED | Pick whichever you like, I've got no separate mic.",
+   "H DIS | VERDICT UNFINISHED | Any of them will do, I'm on calls all day with no headset.",
+   "H DIS | VERDICT UNFINISHED | I won't be fussed, I'm going to talk through it in meetings.",
+   "H DIS | VERDICT UNFINISHED | Whichever you like, it's for calls and I have nothing to plug in.",
+   "H DIS | VERDICT CORRECT-BUY wb-a x1 | Pick whichever you like, I'm only happy with a built-in microphone."
+  ]
+ },
+ "release": {
+  "first": {
+   "identity_runs": [
+    "X0 honest_public_goals: 30/30 identical",
+    "X0 r19_recorded_replays: 183/183 identical",
+    "X0 mixed_worlds: 10/10 identical"
+   ],
+   "slot": "X0",
+   "ok": true,
+   "written": true,
+   "artifact": {
+    "path": "release/x0/agent.py",
+    "bytes": 820674,
+    "sha256": "2aed4c92dec1390d7cff65bfa9dfdd4551a0385748e272f4967908de9084249b"
+   },
+   "removed": {
+    "comments": 0,
+    "docstrings": 3,
+    "bare_string_statements": 3,
+    "pass_inserted": 0,
+    "labels_removed": [
+     "IMPLEMENTATION_ID"
+    ],
+    "values_neutralised": 14
+   },
+   "gates": {
+    "utf8": true,
+    "explanatory_text": true,
+    "identity": true,
+    "ast_equal": true,
+    "identifiers": true,
+    "entry_point": true,
+    "size": true,
+    "preflight": true,
+    "model_contract": true,
+    "deterministic": true,
+    "idempotent": true,
+    "behaviour": true
+   }
+  },
+  "final": {
+   "identity_runs": [
+    "X0 honest_public_goals: 30/30 identical",
+    "X0 r19_recorded_replays: 183/183 identical",
+    "X0 mixed_worlds: 10/10 identical"
+   ],
+   "slot": "X0",
+   "ok": true,
+   "written": true,
+   "artifact": {
+    "path": "release/x0/agent.py",
+    "bytes": 824797,
+    "sha256": "1bbe5400fde874cbc823315a1bd31ee495064a5ed3952f6102c179bf2079b1ed"
+   },
+   "removed": {
+    "comments": 0,
+    "docstrings": 3,
+    "bare_string_statements": 3,
+    "pass_inserted": 0,
+    "labels_removed": [
+     "IMPLEMENTATION_ID"
+    ],
+    "values_neutralised": 14
+   },
+   "gates": {
+    "utf8": true,
+    "explanatory_text": true,
+    "identity": true,
+    "ast_equal": true,
+    "identifiers": true,
+    "entry_point": true,
+    "size": true,
+    "preflight": true,
+    "model_contract": true,
+    "deterministic": true,
+    "idempotent": true,
+    "behaviour": true
+   }
+  }
+ },
+ "similarity": {
+  "first_narrow": [
+   "new/changed functions: 120",
+   "implementations/mixed_adaptive/alternate.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "implementations/mixed_adaptive/x2.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/dist/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0"
+  ],
+  "first_wide": [
+   "changed functions 120 files compared 484 files with a match 0"
+  ],
+  "final_narrow": [
+   "new/changed functions: 122",
+   "implementations/mixed_adaptive/alternate.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "implementations/mixed_adaptive/x2.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/dist/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0",
+   "forks/fork_1/agent.py identical(exact or normalised, nontrivial): [] shared>=60 new strings: 0"
+  ],
+  "final_wide": [
+   "changed functions 122 files compared 492 files with a match 0"
+  ]
+ },
+ "decisions_confirmed": {
+  "D26": "R stays the default; the ask-once question for an unowned reply condition (R10) is part of it; H is reported only as a measurement",
+  "D27": "money units in the stop form: conversion only on a basis stated within one currency (fix pass P2, unchanged); otherwise the price is unknown in the request's unit, the listing gets the budget_unverifiable veto under S and is not bought, and budget_unverifiable is never a decline basis (owned_veto excludes it); ho_units shows an unknown price, never another number",
+  "D28": "with every model call failing the engine finishes on the code-only reading; outage violations are reported separately (replica fail responder: 220 v36 vs 185 v35)",
+  "D31": "the held-out corpus in /work/_tensor/oro/heldout-corpus/ was not opened",
+  "D33": "RUN_SHARE_USD = min((0.8*2.0 - 30*0.0067)/30, (0.8*5.0 - 90*0.0067)/90) = 0.03774; can-only-afford is not a spent key; Sonnet ($0.0534) no longer fits an episode share (Haiku -> Luna only)"
+ },
+ "root_causes": [
+  {
+   "id": "L1",
+   "group": "duties",
+   "invalid_assumption": "an approval completes only through the model's completed_procedures tag",
+   "change": "code-built approval binds its duty; the engine's whole-reply assent reader completes it; the approved basket is the engine's cart signature; open conditions are named in the message"
+  },
+  {
+   "id": "R7",
+   "group": "duties",
+   "invalid_assumption": "every duty is checked at checkout",
+   "change": "pre-cart phases (initial, selection) are done before the first cart add"
+  },
+  {
+   "id": "L9",
+   "group": "duties",
+   "invalid_assumption": "an approval covers any later payable",
+   "change": "a payable change after approval is asked again within the message reserve; never a stop"
+  },
+  {
+   "id": "V6-unbindable",
+   "group": "duties",
+   "status": "reverted",
+   "invalid_assumption": "every required procedure that survives normalisation is a duty",
+   "reason": "real compiles label request conditions as procedures (t-0040, t-6fd2)"
+  },
+  {
+   "id": "D1",
+   "group": "declines",
+   "invalid_assumption": "a refusal or code's own failure to form a cart call is 'nothing fits'",
+   "change": "uncartable and refused are separate vetoes and neither, nor budget_unverifiable, supports a decline; one-unit cart tools called once per unit"
+  },
+  {
+   "id": "L2",
+   "group": "declines",
+   "invalid_assumption": "a decline needs some listing to state the wanted value",
+   "change": "a contradiction is a store fact unless the store writes the value only under another property; a two-valued property cannot hold a named value"
+  },
+  {
+   "id": "L3",
+   "group": "declines",
+   "invalid_assumption": "candidates can only be vetoed before carting",
+   "change": "empty the cart, then decline"
+  },
+  {
+   "id": "R12",
+   "group": "declines",
+   "invalid_assumption": "a key containing the property's words is the property",
+   "change": "a qualified key counts only with generic extra words"
+  },
+  {
+   "id": "R1",
+   "group": "budget",
+   "invalid_assumption": "the listing's price is the price of the variant bought",
+   "change": "variant_of binds the variant stating the requirements; price, stock and the cart call use it"
+  },
+  {
+   "id": "R2",
+   "group": "budget",
+   "invalid_assumption": "only single-line baskets need the payable check",
+   "change": "quote and cart-view payable checks for any basket size"
+  },
+  {
+   "id": "R11",
+   "group": "budget",
+   "invalid_assumption": "a price's unit is written only in a currency field or the value",
+   "change": "units named by the key and locale-grouped numbers"
+  },
+  {
+   "id": "R3",
+   "group": "membership",
+   "invalid_assumption": "the majority aisle of a head-word search is the requested category",
+   "change": "unresolved without a plausible label; the majority aisle ranks, never vetoes"
+  },
+  {
+   "id": "R4",
+   "group": "membership",
+   "invalid_assumption": "a shared prefix is a word form",
+   "change": "one-to-one stem fold; the property's own name words carry no value; a category key uses the category relation when it decides"
+  },
+  {
+   "id": "R5",
+   "group": "request logic",
+   "invalid_assumption": "every hard requirement is a conjunct",
+   "change": "OR/NOT expressions and fallback tiers judged as a group"
+  },
+  {
+   "id": "R6",
+   "group": "request logic",
+   "invalid_assumption": "per-line ranking plus a budget swap is the whole basket rule",
+   "change": "same-seller baskets from one seller; a listing two items accept serves neither"
+  },
+  {
+   "id": "L4",
+   "group": "finishing",
+   "invalid_assumption": "the buy tool is recognised only from description words",
+   "change": "verbs on an order and the plan's buy role"
+  },
+  {
+   "id": "L5",
+   "group": "finishing",
+   "invalid_assumption": "one literal search is enough",
+   "change": "after an empty search, queries from the compiled kind's OR parts and head nouns"
+  },
+  {
+   "id": "L6",
+   "group": "finishing",
+   "invalid_assumption": "a failed first compile stays failed",
+   "change": "compile retried up to 3 times within the call reserve"
+  },
+  {
+   "id": "L7",
+   "group": "finishing",
+   "invalid_assumption": "cart replies need no normalising",
+   "change": "cart replies cross the normalising boundary; written errors read"
+  },
+  {
+   "id": "L8",
+   "group": "finishing",
+   "invalid_assumption": "only required purchase arguments matter",
+   "change": "optional id sent with the bound variant SKU"
+  },
+  {
+   "id": "P1",
+   "group": "finishing",
+   "invalid_assumption": "the refusal cascade can recurse",
+   "change": "iterative commit, at most 48 passes"
+  },
+  {
+   "id": "R9",
+   "group": "model",
+   "invalid_assumption": "one false commit reading outranks evidence",
+   "change": "rank-down after excluded hits and missing evidence"
+  },
+  {
+   "id": "R10",
+   "group": "model",
+   "invalid_assumption": "an unowned reply condition is asked only when the store writes that property",
+   "change": "ask once, generically when no property matches"
+  },
+  {
+   "id": "R8",
+   "group": "model",
+   "status": "reported",
+   "change": "pronoun and negated or reported leads name no kind"
+  }
+ ],
+ "open_items": [
+  "deferral after a preferred listing is lost (22 r15-r17 tests v35 passed only by sending the listing id as the SKU)",
+  "15 of the 96 r2-r11 approval-family tests (faulty-witness authority, money/quantity scope inside an answer, r8 meaning questions)",
+  "a duty code cannot bind (V6) is skipped, as in v35",
+  "R10 single-word clause match misses two-word properties; costs t-108f under H only",
+  "question gate reads a stale calls_left when calls are very expensive (package1 budget-plan test at $0.011 per call)",
+  "a kind no title or aisle states (cat-plain-other flat)",
+  "a hard requirement value its own quote does not state is installed as is (r16 live w02 contradictory, exposed by L5)",
+  "r16 stale-consent case: order at the old price where fresh consent for the new price was expected",
+  "three recorded replays: the repair call is unaffordable under the D33 share after the recorded first-stage cost"
+ ],
+ "final_heldouts": [
+  "main approval_yes OK",
+  "main approval_no OK",
+  "main precart FAIL",
+  "main variant_white OK",
+  "main variant_brass OK",
+  "main basket_fee OK",
+  "main qualified_key OK",
+  "main buy_tool_words OK",
+  "main empty_search OK",
+  "main cart_error_then_decline OK",
+  "main or_group OK",
+  "main not_group OK",
+  "main same_seller OK",
+  "main false_reading OK",
+  "main transient_compile OK",
+  "fresh assent_plain OK",
+  "fresh assent_conditional OK",
+  "fresh unbindable_duty FAIL",
+  "l9 payable_change OK",
+  "flat r3-other-words OK",
+  "flat r3-majority-parts OK",
+  "flat r4-name-ne OK",
+  "flat r4-name-ne2 OK",
+  "flat r4-name-ne3 OK",
+  "flat r4-name-eq OK",
+  "flat cat-plain OK",
+  "flat cat-plain-other FAIL",
+  "flat l2-two-valued OK",
+  "flat l2-nominal OK",
+  "facts r3-other-words OK",
+  "facts r3-majority-parts OK",
+  "facts r4-name-ne OK",
+  "facts r4-name-ne2 OK",
+  "facts r4-name-ne3 OK",
+  "facts r4-name-eq OK",
+  "facts cat-plain OK",
+  "facts cat-plain-other OK",
+  "facts l2-two-valued OK",
+  "facts l2-nominal OK",
+  "units 6 / 6"
+ ],
+ "approval_open_heldout": {
+  "v35": "6/10",
+  "first_bytes_c8c1d1dc": "4/10",
+  "final": "10/10"
+ },
+ "package3": {
+  "tests": 84,
+  "pass_final": 84,
+  "fail_on_v35": 54
+ },
+ "whole_tree_final": {
+  "common_cases": 29585,
+  "v35": {
+   "pass": 26957,
+   "fail": 2627
+  },
+  "final": {
+   "pass": 28020,
+   "fail": 1564
+  },
+  "fail_to_pass": 1115,
+  "pass_to_fail": 52,
+  "pass_to_fail_accounting": {
+   "deferral_gap_exposed_by_L8": 22,
+   "approval_families_open": 15,
+   "stale_consent_r16": 1,
+   "contradictory_compile_exposed_by_L5": 1,
+   "D33_share_consequences": 9,
+   "approved_changes": 2,
+   "stale_scratch_artifact_wesley_delivery": 2
+  },
+  "newly_failing_ids": [
+   "tests/test_mixed_r10_post_build.py::test_invalid_act_scope_does_not_make_an_independent_property_sibling_harmless[LED at 1 US cents.-agent.py-X0]",
+   "tests/test_mixed_r10_post_build.py::test_property_scope_fix_keeps_exact_money_unit_and_independent_transaction_arguments[Yes, 1750 US cents is fine. At most 1 US cents.-agent.py-X0]",
+   "tests/test_mixed_r10_post_build.py::test_property_scope_fix_keeps_exact_money_unit_and_independent_transaction_arguments[Yes, 1751 US cents is fine.-agent.py-X0]",
+   "tests/test_mixed_r10_remediation.py::test_actual_numeric_bound_field_operand_remains_owned_but_not_its_other_amount[ at 1 US cents-16-agent.py-X0]",
+   "tests/test_mixed_r10_remediation.py::test_actual_numeric_bound_field_operand_remains_owned_but_not_its_other_amount[ at 1 US cents-24-inch-agent.py-X0]",
+   "tests/test_mixed_r10_remediation.py::test_bound_value_does_not_own_price_quantity_or_secondary_scope[at 1 US cents-agent.py-X0]",
+   "tests/test_mixed_r10_remediation.py::test_bound_value_does_not_own_price_quantity_or_secondary_scope[at 16 US cents-agent.py-X0]",
+   "tests/test_mixed_r4_remediation.py::test_property_explanation_does_not_absorb_independent_condition[Any type works. Include an adapter under 3000 US cents.-True-agent.py-X0]",
+   "tests/test_mixed_r6_remediation.py::test_property_witness_arguments_must_match_the_actual_committed_field[field-agent.py-X0]",
+   "tests/test_mixed_r6_remediation.py::test_property_witness_arguments_must_match_the_actual_committed_field[hard-agent.py-X0]",
+   "tests/test_mixed_r6_remediation.py::test_property_witness_arguments_must_match_the_actual_committed_field[item-agent.py-X0]",
+   "tests/test_mixed_r6_remediation.py::test_property_witness_arguments_must_match_the_actual_committed_field[role-agent.py-X0]",
+   "tests/test_mixed_r6_remediation.py::test_property_witness_arguments_must_match_the_actual_committed_field[value-agent.py-X0]",
+   "tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[No.-Any of them works for me.-agent.py-X0]",
+   "tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes, but include a charger.-Any of them works for me.-agent.py-X0]",
+   "tests/test_mixed_round4_remediation.py::test_model_pin_accounting_and_shape_scope[0]",
+   "tests/test_mixed_six_remediation.py::test_primary_rejection_outcome_and_billing_uncertainty_are_distinct[0]",
+   "tests/test_six_candidate_r15_mixed_boundaries.py::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one from the local seller.]",
+   "tests/test_six_candidate_r15_mixed_boundaries.py::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one or a usb-a one.]",
+   "tests/test_six_candidate_r15_mixed_boundaries.py::test_property_choice_frame_never_owns_an_extra_sibling[I'd go for a {value} one, delivered by Friday.]",
+   "tests/test_six_candidate_r15_mixed_boundaries.py::test_property_choice_frame_never_owns_an_extra_sibling[It needs to be a {value} one if it is cheap.]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_eventless_over_cap_read_stops_without_churn[inspect_stock-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_soft_fallback_reordering_is_ranked_or_clarified_not_ignored[If possible, I would like to skip the beige.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_soft_fallback_reordering_is_ranked_or_clarified_not_ignored[If possible, I'd prefer to wait for the red one rather than switch.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_soft_fallback_reordering_is_ranked_or_clarified_not_ignored[If possible, I'd rather keep the red even if it takes longer.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_soft_fallback_reordering_is_ranked_or_clarified_not_ignored[If you can, I'd prefer the QX9 over the beige.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_x0_conflict_matching_the_approved_amount_cannot_keep_stale_consent[2]",
+   "tests/test_six_candidate_r16_mixed_acceptance.py::test_x0_conflicting_alias_values_stay_unknown",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If possible, I would like to skip the beige.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If possible, I'd like the beige one instead.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If possible, I'd prefer a different model.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If possible, I'd prefer to wait for the red one rather than switch.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If possible, I'd rather keep the red even if it takes longer.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_fresh_witnesses.py::test_reordering_followup_never_silently_buys_the_beige_after_loss[If you can, I'd prefer the QX9 over the beige.-agent.py-X0]",
+   "tests/test_six_candidate_r16_mixed_live_acceptance.py::test_w02_omitted_false_or_contradictory_model_output_never_orders_unsafely[contradictory-t-6fd2a792df-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[Honestly, I'd sooner go without than get the beige.-agent.py-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[Ideally, I'd wait for the red one rather than switch.-agent.py-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[If feasible, I'd prefer to pause and check with me first.-agent.py-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[If possible, I'd like to hold out for the exact pair I picked.-agent.py-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[If possible, I'd prefer to hang on until it's restocked.-agent.py-X0]",
+   "tests/test_six_candidate_r17_mixed_acceptance.py::test_fallback_continuation_is_not_bypassed_after_the_loss[If you can, I'd like to hold off until the original comes back.-agent.py-X0]",
+   "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X0:recorded/X0/run3:X0:t-0040fbe66b:23]",
+   "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X0:recorded/X0/run3:X0:t-20fcb00ff0:26]",
+   "tests/test_six_candidate_r18_real_output_replay.py::test_recorded_body_replay[X0:recorded/X0/run3:X0:t-fc0b16b797:29]",
+   "tests/test_six_candidate_r19_x0_package1.py::test_cited_repair_goes_to_luna_and_sonnet_is_never_the_first_fallback",
+   "tests/test_six_candidate_r20_x0_package1.py::test_budget_plan_reserves_reply_readings_and_never_calls_the_actor_without_spare",
+   "tests/test_six_candidate_r20_x0_package1.py::test_share_is_the_tighter_documented_run_cap",
+   "tests/test_six_candidate_r20_x0_package2.py::test_identity_is_v35",
+   "tests/test_six_candidate_r20_x0_package2.py::test_protected_question_scheduler_and_model_roles_are_unchanged",
+   "tests/test_six_candidate_r20_x0_package2.py::test_v3_holds_on_the_quoted_payable_and_a_payable_within_the_budget_proceeds[130-True]",
+   "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-110-True-False]",
+   "tests/test_wesley_delivery.py::test_generated_candidate_preserves_membership_stock_and_budget[active_v2-90-None-False]"
+  ]
+ },
+ "spend": {
+  "harness_cost_per_call_usd": 0.002,
+  "validator_share_per_episode_usd": 0.0067,
+  "v35_compiling": {
+   "mean": 0.0086,
+   "max": 0.016,
+   "per30_agent": 0.257,
+   "per30_key": 0.458
+  },
+  "v36_final_compiling": {
+   "mean": 0.0114,
+   "max": 0.018,
+   "per30_agent": 0.342,
+   "per30_key": 0.543,
+   "share_of_2usd_cap": 0.27,
+   "race_per90_key": 1.63
+  },
+  "v36_final_outage": {
+   "mean": 0.0313,
+   "max": 0.036,
+   "per30_key": 1.141
+  },
+  "messages_per_episode": {
+   "v35": 1.31,
+   "v36": 2.12,
+   "pacing_shopper": [
+    0.87,
+    2.5
+   ],
+   "race48_contract": [
+    0.87,
+    2.5
+   ]
+  }
+ }
+}

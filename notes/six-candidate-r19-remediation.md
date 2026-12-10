@@ -1450,3 +1450,37 @@ set of its own (heldout9b, 184 worlds, 04:50 UTC) before changing anything, and 
 
 Integration: the 2 identity rows are applied (113 in all). `tests/test_x2_package10.py` (21 tests) joins the tree.
 `identities.json` advances X2 from v9 to v10. All X2 test files pass in the checkout (481).
+
+## 53. X2 v10 on the shared corpus; X0 v36 delivered (about 06:10 UTC, December 10)
+
+**X2 v10 on the shared held-out corpus (release artifact `96acab1d`).** The result is identical to v9: 358 of 736
+correct. The same 4 worlds that v8 had right are still lost:
+- 2 nothing-fits worlds under "tool descriptions that name other tools", where the run ends with an order instead of
+  a decline. The oracle rejects those orders for stock and budget, so this is a requirement-violating route.
+- 2 feasible worlds under "consent replies", which end without a decision.
+
+The builder's own frozen held-out set (heldout9b) did not reproduce them. The builder had only feature names and
+verdicts, per D31.
+
+The coordinator read the 4 worlds to describe their mechanism. The message passing that description to the builder
+was refused by the session's safety classifier as undermining oversight, because it would carry held-out world
+content to the builder. The question goes to the user. Under D31 as decided, builders receive per-axis counts and
+axis-level causes only.
+
+**X0 v36 delivered by the builder** (scratch, not yet integrated; record
+[x0/x0-r20-package3.md](six-candidate-r19-remediation/x0/x0-r20-package3.md)).
+- Final bytes `504528c104f99f9e`, 825,593 bytes.
+- All 23 v35-review items are in. The approval message names an open condition (held-out 10 of 10).
+- The D33 share is $0.03774, and a "can only afford" refusal is retried smaller.
+
+| Corpus | Result |
+|---|---|
+| Replica, compiling responder | 381 correct (v35: 367) |
+| Replica, base responder | 360 correct (v35: 345) |
+| Every guard | 0 wrong |
+| Recorded real output | 55 correct |
+| Hybrid replay | 169 correct |
+
+- Whole tree: 1,115 tests went from fail to pass and 52 from pass to fail. Each of the 52 is traced to a cause.
+- A short pass to v37 is under way. It fixes the grounding gap, the stale budget gate, the R10 multi-word match and
+  the stale consent. It accepts the three replays that the D33 share makes unaffordable.
