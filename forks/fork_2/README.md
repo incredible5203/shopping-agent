@@ -132,8 +132,37 @@ at most 38 steps. In race 48 ([`analysis/race48_shape.py`](analysis/race48_shape
   cola question reveals the cola goal's (pack type single).
 - A dry run of the six four-goal baskets through `fork_eval.py` raised no error.
 
-**Next (paid, on instruction).** v8 and fork_2 on the six four-goal baskets: 12 episodes, Sasu's longest tasks, about
-$0.05 each. The question is P-E's: what ends long baskets, time, calls or the agent itself.
+**Paid run07 (December 10, 2026, on the user's instruction).** v8 and fork_2 (P-A to P-F, `5dc04476…`, build
+`2ce56352a`) ran on the six four-goal baskets, for $0.62 in all. The output is in
+[`analysis/paid_compare_long.out`](analysis/paid_compare_long.out).
+
+| | v8 | fork_2 |
+|---|---|---|
+| Complete baskets | 1/6 | 1/6 |
+| Goals judged correct | 17/24 | 13/24 (+1 unjudged) |
+| Declined | 0 | 1 |
+| Cost per episode (mean / max) | $0.056 / $0.075 | $0.046 / $0.058 |
+
+- **P-E's question.**
+  - Steps end long baskets: 5 of 12 episodes used 124-125 of the 128 steps.
+  - The clock never neared the 300 s schedule (wall max 148 s), and no call or spend cap was hit.
+  - The time schedule is therefore not the binding limit in these baskets.
+- **P-D in real runs.**
+  - v8 named two two-property questions in every episode. It drew pacing complaints and spent its three messages
+    on two items.
+  - fork_2 asked three different items with one property each in every episode.
+  - In basket 3 that drew the shirt's hidden need ("style: basic"). fork_2 completed the basket; v8 failed that goal.
+- **The main miss is hidden needs not drawn out** (`needs_not_found`). With three messages for four items, the
+  property asked is often not the hidden one: "max upload speed" was asked where "maximum download speed" was hidden.
+- **fork_2's decline (basket 6).** The model searched until step 120 without finding the jam ("large serve pack",
+  665 cents) and asked to decline. P-A filled the Mary Janes with a proven listing but had no read candidate for the
+  jam, with four steps left. v8 found the jam on its search path.
+- **v8's spend** averages $0.056 per four-item episode, at the race run budget's share ($0.0556). fork_2 averages
+  $0.046.
+- **Replica caveat.** The replica's pacing shopper counts "or" inside an item's name ("sweater or cardigan"), so a
+  one-property question can draw a pacing complaint. Whether the race shopper does the same is unknown.
+- **Size.** Six baskets per slot cannot separate the two agents. The direction from the traces is that P-D works, and
+  that steps and hidden needs are what remain.
 
 ## Paid comparison (December 10, 2026, on the user's instruction)
 
