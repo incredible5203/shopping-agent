@@ -1052,7 +1052,7 @@ requirement-violating orders and wrong declines under an honest model. Their rac
 **Routing.** These go to the X2 builder as the next version's root causes. X2 v7 is not frozen as X2 v1, and it gets
 no sealed run until they are fixed.
 
-## 40. X0 v35 integrated: the plan-and-execute rebuild (R20 package 2; about 01:30 UTC, December 10)
+## 40. X0 v35 integrated: the plan-and-execute rebuild (R20 package 2; 01:15 UTC, December 10)
 
 Commit `e5d2b35d1`. The builder's record is [x0/x0-r20-package2.md](six-candidate-r19-remediation/x0/x0-r20-package2.md),
 with its `.json`, including the post-freeze fixes and the fix pass. v35 implements the
@@ -1103,7 +1103,7 @@ It also carries the v34 review's findings in the code it keeps.
 These are expectation conflicts with the replaced controller. They migrate as recorded transforms on v35's final
 bytes after the review. The 41 nodes that no pattern assigns go to the independent review.
 
-## 41. X2 v8 integrated (package 8, from the v7 review; about 01:45 UTC, December 10)
+## 41. X2 v8 integrated (package 8, from the v7 review; 01:27 UTC, December 10)
 
 The builder's record is [x2/x2-package8.md](six-candidate-r19-remediation/x2/x2-package8.md), with its `.json` and
 the transform proposal. Package 8 fixes the v7 review's root causes:
@@ -1150,7 +1150,7 @@ US cents, and it is bound only through the model's shape answer. The record stat
 - `identities.json` advances X2 from v7 (committed at `13206c39d`) to v8.
 - Every X2 test file passes in the checkout except the two `money_conflict` nodes: 409 passed, 2 failed.
 
-## 42. Checkpoint tooling: per-slot size limits made report-only under D16 (about 02:00 UTC, December 10)
+## 42. Checkpoint tooling: per-slot size limits made report-only under D16 (01:28 UTC, December 10)
 
 `checkpoint.py source` refused X0 v35 because its source is 892,015 bytes, against the slot limit of 880,000. That
 limit encodes the R19 plan's section 4.1 size budget: a package that would take X0 above 880,000 bytes sends its
@@ -1167,7 +1167,7 @@ outside its allocation.
 If the user reads D16's "checkpoint's hard cap" as the 880,000-byte slot limit, X0 v35 must shed about 12 KB. The
 release artifact, 816,007 bytes, is not affected either way.
 
-## 43. Release gates and the combined pre-check: X0 v35 and X2 v8 (02:05-02:40 UTC, December 10)
+## 43. Release gates and the combined pre-check: X0 v35 and X2 v8 (01:18-01:48 UTC, December 10)
 
 Records are in [x0/precheck-v35/](six-candidate-r19-remediation/x0/precheck-v35/).
 - **Release gates on the checkout.**
