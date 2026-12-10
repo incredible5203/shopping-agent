@@ -36,7 +36,7 @@ def test_build_preflight_model_contract_and_identity():
     policy = build.validate_model_contract(SOURCE_BYTES)
     assert policy["roles"] == build.APPROVED_MODEL_ROLES
     assert six.literal(SOURCE_BYTES, "BUILD_FAMILY") == "mixed_adaptive"
-    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v10"
+    assert six.literal(SOURCE_BYTES, "IMPLEMENTATION_ID") == "mixed_adaptive.joint_frontier.v11"
 
 
 def test_no_rejected_class_names_and_no_forbidden_calls():

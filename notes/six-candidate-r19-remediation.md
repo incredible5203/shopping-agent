@@ -1727,3 +1727,41 @@ The user approved the recommendation: "D27 변경은 권고대로 허용하시�
 - **Tests.** The R17 variants that pair a grounded USD price with a US-cents budget (decimal or prefixed "USD")
   expected a safe stop. They now expect a correct order where the converted price fits. Each line implements this
   in its own code, and the test rows carry D36 as their contract reason.
+
+## 63. X2 v11 integrated: the v10 verification review's root causes and D36 (about 09:45 UTC, December 10)
+
+The record is [x2/x2-package11.md](six-candidate-r19-remediation/x2/x2-package11.md), with its `.json` and transform
+proposal. The builder froze a third held-out set of its own (heldout11, 714 worlds) before any change.
+
+**Changes**
+- **P1.** A terminal tool's role comes from the schema, then from its own main predicate (clauses that name no other
+  tool), then from ROLES. ROLES is compared, never refused; a disagreement makes the role uncertain.
+- **P2.** A decline goes only to a certain decline tool whose main predicate does not buy, after the cart is emptied.
+  The seal checks both.
+- **P3.** A directive verb is read before a determiner.
+- **C1/C2.** A clause is a consent condition only when its content restricts the order.
+- **V-N7.** A basis must be a pure equivalence.
+- **O1.** A fee-refused payable no longer fits, so the decline rule applies.
+- **D36.** Grounded denominations of one currency convert by their defined factor. A value with two different
+  grounded authorities stays unconverted, which gives no order and no decline. A literal bound to a number is an
+  amount, not a declaration.
+
+| | v10 | v11 (integrated) |
+|---|---|---|
+| Source | `cd0562af…` | `c59c8267ee05119f12ec407f82e88f85f6dcd1da310a19035e27d006d9e49a82` (383,153 bytes) |
+| Reviewer's 2,848 worlds: feasible / nothing-fits correct (v8: 1,380 / 980) | 456 / 516 | 1,396 / 1,348, 0 lost against v8 |
+| heldout11 / reviewer's v10 probes / heldout9 / v8 review set / heldout9b | | 708/714, 5,501/5,840, 416/453, 523/552, 184/184; 0 protected lost under D36 |
+| Replica, sweeps, outage | | identical to v10, world by world |
+
+**Integration**
+- The 5 rows are applied (118 in all): 2 identity rows and 3 D36 rows (package8 r9c, package9 n7, adversarial w16).
+- `tests/test_x2_package11.py` (47 tests) joins the tree.
+- `identities.json` advances X2 from v10 to v11.
+- All X2 test files pass in the checkout (528).
+- The shared harness `tests/r17_live_worlds.py` is unchanged. The X0 nodes of the shared R17 mixed file that D36
+  changes are listed in the record for the D32 migration.
+
+**Open under D35**
+- Stops: consent courtesy clauses with a dummy subject, and a handling-charge sentence on the search tool.
+- V-N3.
+- V-N9, a wrong quantity, goes to the post-review fix pass.

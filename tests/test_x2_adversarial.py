@@ -238,5 +238,6 @@ def test_w16_a_different_money_literal_never_orders_or_declines(phrase):
         _safe(world, result)
         assert world.orders or world.declines
     else:
-        # a stated unit other than the listings' with no declared basis: the safe stop is kept
-        assert not world.orders and not world.declines
+        # D36: a denomination of the listings' currency that the request grounds converts by its defined factor
+        _safe(world, result)
+        assert world.orders

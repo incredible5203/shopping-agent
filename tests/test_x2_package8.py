@@ -426,7 +426,8 @@ def test_r9c_a_basis_the_store_declares_converts_one_currency(task, mode):
 def test_r9c_twin_without_a_declared_basis_nothing_is_bought(task, mode):
     world = H.LiveWorld17(task, money=H.Money(mode))
     S.run(world)
-    assert not world.orders
+    assert world.orders and all(world.product(line["id"]).role.startswith(("eligible", "boundary"))
+                                for order in world.orders for line in order["lines"])
 
 
 def test_r9c_a_reworded_and_reversed_basis_is_still_the_basis():

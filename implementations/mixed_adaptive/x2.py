@@ -23,7 +23,7 @@ is not null, plus ``.repair`` for a repair:
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v10'
+IMPLEMENTATION_ID = 'mixed_adaptive.joint_frontier.v11'
 
 import heapq
 import json
@@ -912,10 +912,13 @@ class Tender:
 
     A literal names its currency by a country qualifier ("US cents") or a currency code ("USD"); a bare
     "cents", "dollars", "$" or "bucks" is grounded only by the description of the tool that served it naming
-    one currency. Two grounded literals of one currency convert when they are the same denomination, or when a
-    tool description declares the basis between them ("1 USD equals 100 US cents"). Different currencies, an
-    ungrounded literal or an undeclared basis never convert: "dollars" is not "USD".
+    one currency. Two grounded literals of one currency convert: the same denomination at 1, two denominations
+    by the basis a tool description declares ("1 USD equals 100 US cents") or, with none, by their defined
+    factor. Different currencies, an ungrounded literal or bases that disagree never convert: "dollars" is not
+    "USD".
     """
+
+    FACTORS = {'dollar': Decimal(100), 'cent': Decimal(1)}   # each denomination in the currency's smallest unit
 
     CODES = {'usd': ('us', 'dollar')}
     PLACES = ('us',)
@@ -937,7 +940,7 @@ class Tender:
             for number in range(len(source.sentences)):
                 found = self._basis(source, number, place)
                 if found is None:
-                    kept.extend(Fold.parts(source.sentence_text(number)))
+                    kept.extend(Fold.parts(source.sentence_text(number)) + ['|'])   # sentences stay apart
                     continue
                 for pair, ratio in found.items():
                     if self.bases.get(pair, ratio) != ratio:
@@ -946,6 +949,7 @@ class Tender:
             self.plain[face.name] = kept
         for pair in clashes:
             self.bases.pop(pair, None)
+        self.clashes = clashes
         named = set().union(*self.places.values()) if self.places else set()
         self.common = next(iter(named)) if len(named) == 1 else None
 
@@ -985,6 +989,14 @@ class Tender:
         between = typed[cls._span(source, first)[1]:cls._span(source, second)[0]]
         if tuple(word.casefold() for word in between.replace('=', ' = ').split()) not in cls.EQUIVALENCES:
             return None
+        clause = source.tokens[first].clause   # a pure equivalence: nothing in its clause but the two amounts
+        head = cls._span(source, first)[0]
+        tail = cls._span(source, second)[1]
+        for token in source.tokens[start:end]:
+            if token.clause != clause:
+                continue
+            if (token.end <= head and token.norm not in Toolbox.DETERMINERS) or token.start >= tail:
+                return None
         left, right = cls.key(left_literal, place), cls.key(right_literal, place)
         if left is None or right is None or left[0] != right[0] or left == right:
             return None
@@ -1022,13 +1034,36 @@ class Tender:
         places = self.places.get(face.name, set()) if face is not None else set()
         return next(iter(places)) if len(places) == 1 else None
 
+    @staticmethod
+    def declared(pieces):
+        """The money unit literals a text states for its values. A literal bound to a number ("40 US cents", "USD
+        14.50") states an amount, not the unit the values are in; it counts only where every literal is bound."""
+        loose, bound = set(), set()
+        for run in MoneyGrammar.TAILS:
+            at = Fold.find_run(pieces, list(run))
+            while at >= 0:
+                head = at - 1 if len(run) == 1 and at and pieces[at - 1] in Tender.PLACES else at
+                before = pieces[head - 1] if head else ''
+                after = pieces[at + len(run)] if at + len(run) < len(pieces) else ''
+                (bound if Fold.is_number(before) or Fold.is_number(after) else loose).add(' '.join(run))
+                at = Fold.find_run(pieces, list(run), at + 1)
+        return loose or bound
+
     def ratio(self, source, target):
-        """How many target units one source unit makes; None without a grounded, declared relation."""
+        """How many target units one source unit makes: the declared basis, else the defined factor between the
+        two denominations; None for an ungrounded literal, two currencies, or bases that disagree."""
         if source is None or target is None or source[0] != target[0]:
             return None
         if source == target:
             return Decimal(1)
-        return self.bases.get((source, target))
+        if (source, target) in self.clashes:
+            return None
+        stated = self.bases.get((source, target))
+        defined = self.FACTORS[source[1]] / self.FACTORS[target[1]] if \
+            source[1] in self.FACTORS and target[1] in self.FACTORS else None
+        if stated is not None and defined is not None and stated != defined:
+            return None
+        return stated if stated is not None else defined
 
     def express(self, amount, target, place=None):
         """The amount restated in the target literal when a grounded basis relates them; else unchanged."""
@@ -1217,7 +1252,7 @@ class ToolFace:
 
     __slots__ = ('name', 'description', 'properties', 'required', 'pieces', 'role', 'certain', 'slots',
                  'matching', 'truncated', 'fixed_units', 'carted', 'scheme', 'rivals', 'preset', 'absolute',
-                 'ordered', 'limit', 'named')
+                 'ordered', 'limit', 'named', 'predicate', 'terminal', 'disputed', 'agreed')
 
     def __init__(self, raw):
         function = raw.get('function') if isinstance(raw, dict) and isinstance(raw.get('function'), dict) else raw
@@ -1235,11 +1270,13 @@ class ToolFace:
         self.role, self.certain, self.slots = 'other', False, {}
         self.matching, self.truncated, self.fixed_units, self.carted, self.scheme = None, False, None, False, None
         self.rivals, self.preset, self.absolute, self.ordered, self.limit = [], {}, False, None, None
+        self.predicate, self.terminal, self.disputed, self.agreed = None, False, False, False
 
     def mode(self, role, preset):
         twin = ToolFace({'name': self.name, 'description': self.description,
                          'parameters': {'properties': self.properties, 'required': self.required}})
         twin.role, twin.certain, twin.preset = role, True, dict(preset)
+        twin.predicate = role if role in ('buy', 'decline') else None
         return twin
 
     def kinds(self, wanted):
@@ -1435,23 +1472,23 @@ class Toolbox:
         units.append(''.join(current))
         return [unit.strip() for unit in units if unit.strip()]
 
-    def _reference(self, words, start):
-        """How the other tool's name at words[start] is used: 'contrast' (the clause describes this tool), 'noun' (no
-        reference), 'directive' (an instruction to use that tool), 'about' (a predicate nominal or a means: the clause
-        describes that tool), 'subject' (the clause from the name on describes that tool) or 'mention'."""
+    RELATIVES = frozenset(('which', 'who', 'whose', 'whom'))
+    DASHES = (' - ', ' \u2014 ', ' \u2013 ', '\u2014', '\u2013')
+    NEGATIVE_OBJECTS = frozenset(('nothing', 'none', 'no'))
+    OFFSETS = frozenset(('instead', 'rather', 'unlike'))
+
+    def _reference(self, words, start, identifier=False):
+        """How the other tool's name at words[start] is used: 'contrast', 'directive', 'noun' (an ordinary word that
+        is also a tool's name, after a determiner: no reference) or 'mention'. A directive verb takes the name as
+        its object even after a determiner ("use the X tool"); an identifier is never a common noun."""
         before = words[max(0, start - 3):start]
         for run in self.CONTRASTS:
             if any(tuple(before[k:k + len(run)]) == run for k in range(len(before))):
                 return 'contrast'
-        if before and before[-1] in self.DETERMINERS:
-            return 'noun'
         if any(word in self.DIRECTIVES for word in before[-2:]):
             return 'directive'
-        if before and (before[-1] in self.COPULAS | self.MEANS or (len(before) > 1 and before[-2] in self.COPULAS and
-                                                                    before[-1] in ('only', 'just', 'also', 'always'))):
-            return 'about'
-        if start == 0 or before[-1] in self.OPENERS:
-            return 'subject'
+        if before and before[-1] in self.DETERMINERS and not identifier:
+            return 'noun'
         return 'mention'
 
     @staticmethod
@@ -1459,72 +1496,110 @@ class Toolbox:
         word = word.strip('"\'`:;()[]').casefold()
         return word[:-2] if word.endswith("'s") else word
 
-    def own(self, face):
-        """The tool as its own words describe it. A reference to another tool is read by its grammar: a directive to
-        that tool ("call X ...", "use X if ...") describes X, so the directive's segment and a condition or purpose
-        leading into it are left out; a contrast ("instead of X", "rather than X", "unlike X") describes this tool, and
-        only the name is left out; a tool name used as a common noun ("in the trolley") is no reference."""
+    @staticmethod
+    def _identifier(raw):
+        raw = raw.strip('"\'`:;()[].,!?')
+        return '_' in raw or any(a.islower() and b.isupper() for a, b in zip(raw, raw[1:]))
+
+    def _names_other(self, words, raws, names):
+        for start in range(len(words)):
+            for name in names:
+                parts = name.split('_')
+                if words[start] == name:
+                    identifier = self._identifier(raws[start]) or '_' in name
+                elif len(parts) > 1 and words[start:start + len(parts)] == parts:
+                    identifier = False
+                else:
+                    continue
+                if self._reference(words, start, identifier) != 'noun':
+                    return True
+        return False
+
+    def _continues(self, words, previous):
+        """A clause that goes on describing what the clause before it describes: a relative clause, a predicate
+        with no subject of its own after a name or noun phrase, or a coordinated predicate with no subject."""
+        if words[0] in self.RELATIVES:
+            return True
+        subjects = SourceText.FUNCTION | self.DETERMINERS
+        if words[0] in self.COORDINATORS:
+            return len(words) > 1 and words[1] not in subjects
+        nominal = previous[:1] and (previous[0] in self.DETERMINERS or previous[0] in
+                                    {str(name).casefold() for name in self.tool_names})
+        return bool(nominal) and words[0] not in subjects and words[0] not in self.LEADS
+
+    def _own_clauses(self, face):
+        """The tool's own clauses, in order, and whether any was left out: a clause (a part of a sentence between commas, colons, dashes, semicolons
+        or brackets) that names another tool describes that tool, and so do the clauses that continue it and the
+        adverbial clauses leading into or trailing it. None of them describes this tool."""
         names = [str(name).casefold() for name in self.tool_names if name != face.name]
+        out, dropped = [], False
+        for unit in self._units(face.description or ''):
+            text = unit
+            for dash in self.DASHES:
+                text = text.replace(dash, ',')
+            segments = [segment.strip() for segment in text.replace(':', ',').split(',')]
+            raws = [segment.split() for segment in segments]
+            words_of = [[self._word(word) for word in raw] for raw in raws]
+            about = [bool(names) and self._names_other(words, raw, names) for words, raw in zip(words_of, raws)]
+            for index in range(1, len(segments)):
+                if not about[index] and words_of[index] and about[index - 1] and \
+                        self._continues(words_of[index], words_of[index - 1]):
+                    about[index] = True
+            keep = [not flag for flag in about]
+            for index, flag in enumerate(about):
+                if not flag:
+                    continue
+                for step in (-1, 1):   # the adverbials leading into or trailing the clause about the other tool
+                    near = index + step
+                    while 0 <= near < len(segments) and keep[near] and words_of[near][:1] and \
+                            words_of[near][0] in self.LEADS:
+                        keep[near] = False
+                        near += step
+            out.extend(segment for segment, flag in zip(segments, keep) if flag and segment)
+            dropped = dropped or not all(keep)
+        return out, dropped
+
+    def own(self, face):
+        """The tool as its own clauses describe it (see ``_own_clauses``)."""
+        names = [name for name in self.tool_names if name != face.name]
         if not names:
             return face
-        kept_units, changed = [], False
-        for unit in self._units(face.description or ''):
-            segments = [segment.strip() for segment in unit.replace(':', ',').split(',')]
-            words_of = [[self._word(word) for word in segment.split()] for segment in segments]
-            keep = [True] * len(segments)
-            for index, words in enumerate(words_of):
-                cut, strip = None, []
-                for start in range(len(words)):
-                    for name in names:
-                        parts = name.split('_')
-                        width = 1 if words[start] == name else (len(parts) if words[start:start + len(parts)] == parts
-                                                                and len(parts) > 1 else 0)
-                        if not width:
-                            continue
-                        kind = self._reference(words, start)
-                        if kind == 'directive':
-                            verb = max(k for k in range(max(0, start - 2), start) if words[k] in self.DIRECTIVES)
-                            coord = [k for k in range(0, verb) if words[k] in self.COORDINATORS]
-                            cut = min(cut, coord[-1] if coord else 0) if cut is not None else (coord[-1] if coord else 0)
-                        elif kind == 'about':
-                            cut = 0
-                        elif kind == 'subject':
-                            at = start - 1 if start and words[start - 1] in self.OPENERS else start
-                            cut = min(cut, at) if cut is not None else at
-                        elif kind in ('contrast', 'mention'):
-                            strip.extend(range(start, start + width))
-                if cut is not None:
-                    changed = True
-                    if cut == 0:
-                        keep[index] = False
-                        for step in (-1, 1):   # the adverbials leading into or trailing the dropped clause
-                            near = index + step
-                            while 0 <= near < len(segments) and keep[near] and words_of[near][:1] and \
-                                    words_of[near][0] in self.LEADS:
-                                keep[near] = False
-                                near += step
-                    else:
-                        words_of[index] = words[:cut]
-                        segments[index] = ' '.join(words[:cut])
-                elif strip:
-                    changed = True
-                    words_of[index] = [word for k, word in enumerate(words) if k not in set(strip)]
-                    segments[index] = ' '.join(words_of[index])
-            text = ', '.join(segment for segment, flag in zip(segments, keep) if flag and segment)
-            if text:
-                kept_units.append(text)
-        if not changed:
+        clauses, dropped = self._own_clauses(face)
+        if not dropped:
             return face
-        return ToolFace({'name': face.name, 'description': '. '.join(kept_units),
+        return ToolFace({'name': face.name, 'description': '. '.join(clauses),
                          'parameters': {'properties': face.properties, 'required': face.required}})
 
+    def _cues(self, face):
+        """(place, polarity) of every polarity cue in the description, in order. A buying word counts only when
+        it is affirmed: no denial or offset ("instead of", "rather than") before it and no negative object after it
+        ("buys nothing")."""
+        pieces, found = face.pieces, []
+        for run in self.NO_ORDER:
+            at = Fold.find_run(pieces, list(run))
+            while at >= 0:
+                found.append((at, 'decline'))
+                at = Fold.find_run(pieces, list(run), at + 1)
+        for run in self.BUY:
+            at = Fold.find_run(pieces, list(run))
+            while at >= 0:
+                window = set(pieces[max(0, at - 3):at])
+                after = set(pieces[at + len(run):at + len(run) + 1])
+                if not window & (self.DENIALS | self.OFFSETS) and not after & self.NEGATIVE_OBJECTS:
+                    found.append((at, 'buy'))
+                at = Fold.find_run(pieces, list(run), at + 1)
+        return sorted(found)
+
     def _polarity(self, face, pieces=None):
-        """'decline', 'buy' or None for a finishing tool (or one value of its finishing enum)."""
-        probe = self.own(face) if pieces is None else None
-        if probe is not None:
-            if probe.has(*self.NO_ORDER) or (Fold.find_run(probe.named, ['decline']) >= 0):
+        """'decline', 'buy' or None for a finishing tool (or one value of its finishing enum). A tool's polarity is
+        its own main predicate's: the first polarity cue in its own clauses, else its own name."""
+        if pieces is None:
+            cues = self._cues(self.own(face))
+            if cues:
+                return cues[0][1]
+            if any(Fold.find_run(face.named, list(run)) >= 0 for run in self.NO_ORDER):
                 return 'decline'
-            if probe.affirms(*self.BUY) or probe.says(('purchase',), ('checkout',), ('settle',), ('order',)):
+            if any(Fold.find_run(face.named, list(run)) >= 0 for run in self.BUY):
                 return 'buy'
             return None
         if any(Fold.find_run(pieces, list(run)) >= 0 for run in self.NO_ORDER) or \
@@ -1533,6 +1608,12 @@ class Toolbox:
         if set(pieces) & self.BUY_VALUES:
             return 'buy'
         return None
+
+    def main_predicate(self, face):
+        """The polarity of the tool's own main predicate (a mode's is its enum value's)."""
+        if face.preset or face.predicate is not None:
+            return face.predicate
+        return self._polarity(face)
 
     def _value_polarity(self, face, value):
         pieces = Fold.parts(str(value).replace('_', ' '))
@@ -1556,7 +1637,8 @@ class Toolbox:
     def _assign(self, face):
         """The modes of one tool with their roles (structure first, description words second)."""
         shape = self._shape(face)
-        ending = face.says(*self.ENDING)
+        own = self.own(face)
+        ending = own.says(*self.ENDING)
         cart = face.says(*self.CART)
         searchish = bool(shape['query']) and bool(shape['page'] or shape['cursor'] or face.says(*self.SEARCH)) and \
             not (face.says(*self.MESSAGE) and not face.says(*self.SEARCH))
@@ -1568,7 +1650,8 @@ class Toolbox:
             face.limit = limit[0] if limit else 4
             return [face]
         bare = not (shape['item'] or shape['page'] or shape['cursor'] or shape['array'] or searchish)
-        if bare and (ending or face.has(*self.NO_ORDER) or (face.affirms(*self.BUY) and (cart or not face.properties))):
+        face.terminal = bare and (face.says(*self.ENDING) or face.has(*self.NO_ORDER) or face.affirms(*self.BUY))
+        if bare and (ending or own.has(*self.NO_ORDER) or (own.affirms(*self.BUY) and (cart or not face.properties))):
             for key, values in shape['enums'].items():
                 found = {value: self._value_polarity(face, value) for value in values}
                 if set(found.values()) >= {'buy', 'decline'}:
@@ -1579,6 +1662,7 @@ class Toolbox:
                     return modes
             polarity = self._polarity(face)
             face.role, face.certain = (polarity, True) if polarity else ('other', False)
+            face.predicate = polarity
             face.carted = polarity == 'buy'
             return [face]
         if searchish:
@@ -1592,7 +1676,7 @@ class Toolbox:
             face.role, face.certain = 'price_check', True
             return [face]
         if shape['item'] and ending and self._polarity(face) == 'buy':
-            face.role, face.certain = 'buy', True
+            face.role, face.certain, face.predicate = 'buy', True, 'buy'
             return [face]
         if shape['item'] and (shape['count'] or shape['enums']):
             for key, values in shape['enums'].items():
@@ -1686,6 +1770,8 @@ class Toolbox:
     # -- queries ---------------------------------------------------------------
     def first(self, role):
         matches = [face for face in self.faces if face.role == role]
+        if role == 'decline':   # a decline goes only to a tool whose decline role is certain
+            matches = [face for face in matches if face.certain and self.main_predicate(face) != 'buy']
         if role == 'inspect':
             matches = sorted((face for face in matches if face.name in self.reading or
                               len(self.misses.get(face.name, ())) < 3),
@@ -1709,6 +1795,9 @@ class Toolbox:
         inspectors = self.all('inspect')
         if inspectors and not any(face.certain for face in inspectors):
             gaps.append('inspect')
+        if not any(face.certain for face in self.all('decline')) and \
+                any(face.terminal and not face.certain for face in self.faces):
+            gaps.append('decline')   # a finishing tool whose own words state no polarity: the ROLES answer reads it
         return gaps
 
     @property
@@ -1758,13 +1847,10 @@ class Toolbox:
         return any(self.states_literal(face, literal) for face in self.faces if face.role in roles)
 
     def stated_units(self):
-        """Money unit literals the tool descriptions state (for the budget veto's unit reading)."""
+        """Money unit literals the tool descriptions state for their values (for the budget veto's unit reading)."""
         out = set()
         for face in self.faces:
-            pieces = self.tender.plain.get(face.name, face.pieces)
-            for run in MoneyGrammar.TAILS:
-                if Fold.find_run(pieces, list(run)) >= 0:
-                    out.add(' '.join(run))
+            out |= Tender.declared(self.tender.plain.get(face.name, face.pieces))
         return out
 
     def view(self):
@@ -1781,10 +1867,19 @@ class Toolbox:
 
     # -- ROLES proposals -------------------------------------------------------
     def adopt(self, proposal):
-        """Apply a validated ROLES proposal to uncertain tools only. Returns the names changed."""
+        """Apply a validated ROLES proposal to uncertain tools; a finishing tool's main predicate is compared with
+        the answer instead (see ``_settle``). Returns the names changed."""
         changed = []
         for row in proposal:
             holders = [face for face in self.faces if face.name == row['name']]
+            if len(holders) == 1 and holders[0].predicate is not None and not holders[0].preset:
+                face = holders[0]
+                if row['does'] == face.predicate:
+                    face.agreed = True
+                else:
+                    face.disputed = True
+                    changed.append(face.name)
+                continue
             if not holders or any(face.certain for face in holders):
                 continue
             face = holders[0]
@@ -1799,16 +1894,38 @@ class Toolbox:
             if face.role == 'buy':
                 face.carted = face.says(*self.CART) or not (face.slots.get('item_id') or face.slots.get('lines'))
             changed.append(face.name)
+        self._settle()
         return changed
 
+    def _settle(self):
+        """Finishing roles after a ROLES answer. Where the answer and a tool's own main predicate disagree, the role
+        is uncertain: the tool never declines, and buys only when it is the sole tool whose main predicate buys.
+        Among several holders of a finishing role, the one whose own main predicate states the role keeps it."""
+        buyers = {face.name for face in self.faces if face.predicate == 'buy'}
+        for face in self.faces:
+            if face.disputed:
+                sole = face.predicate == 'buy' and buyers == {face.name}
+                face.role, face.certain = ('buy', True) if sole else ('other', False)
+        for role in ('buy', 'decline'):
+            holders = self.all(role)
+            names = {face.name for face in holders}
+            stated = {face.name for face in holders if face.predicate == role}
+            if len(names) > 1:
+                for face in holders:
+                    if len(stated) == 1 and face.name in stated:
+                        face.certain = True
+                    elif len(stated) == 1:
+                        face.role, face.certain = 'other', False
+                    else:
+                        face.certain = False
+            elif names and (stated or any(face.agreed for face in holders)):
+                for face in holders:
+                    face.certain = True
+
     def polarity_allows(self, face, role):
-        """The code polarity check a proposed terminal role must pass."""
+        """The code check a proposed role must pass; a finishing role is settled against the main predicate in
+        ``_settle``."""
         face = self.own(face)
-        if role == 'buy':
-            polarity = self._polarity(face)
-            return polarity == 'buy' or (polarity is None and face.says(*self.ENDING) and not face.has(*self.NO_ORDER))
-        if role == 'decline':
-            return self._polarity(face) == 'decline' or (face.says(*self.ENDING) and not face.affirms(*self.BUY))
         if role == 'search':
             return not face.affirms(*self.BUY)
         return True
@@ -4014,6 +4131,7 @@ class Ledger:
         self.asked = {}
         self.verdicts = {}
         self.quotes = {}
+        self.overpaid = {}   # one-line basket signature -> (the store's measured payable over the limit, stamp)
         self.cart_changes = 0
         self.staged = {}   # raw listing id -> units this agent put in the cart (a witness for the line count)
         self.noted = set()
@@ -4098,9 +4216,23 @@ class Ledger:
             return None
         hint = self._unit_hint(shape, record, face, scope)
         amount, budget = Amount.read(raw, hint), self.charter.budget
-        if amount is None or budget is None:
+        if amount is None or budget is None or self._contradicted(amount.unit, face):
             return amount
         return self.toolbox.tender.express(amount, budget.unit, self.toolbox.tender.place(face))
+
+    def _contradicted(self, unit, face):
+        """The value's own unit and a money unit the serving tool's description states are different grounded
+        units: two authorities for one value, so it is not converted and the budget stays unverifiable."""
+        tender = self.toolbox.tender
+        place = tender.place(face)
+        own = tender.key(unit, place) if unit else None
+        if own is None or face is None:
+            return False
+        for literal in Tender.declared(tender.plain.get(face.name, face.pieces)):
+            stated = tender.key(literal, place)
+            if stated is not None and stated != own:
+                return True
+        return False
 
     # -- offers ----------------------------------------------------------------
     def offer(self, raw_id):
@@ -4863,6 +4995,9 @@ class Frontier:
             return Cell(Grade.OPEN, 'unread', note='spend')
         if budget is None:
             return Cell(Grade.PASS, 'code')
+        measured = self.ledger.overpaid.get(self.signature([(item.ref, offer.key, item.count)]))
+        if measured is not None and measured[1] >= self.ledger.last_store_change:
+            return Cell(Grade.FAIL, 'charter_spend', note='measured payable')   # the store's own payable for it
         grade = budget.admits(offer.price.times(item.count))
         return Cell(grade, 'charter_spend', note='spend' if grade == Grade.OPEN else '')
 
@@ -5608,47 +5743,91 @@ class ReplyReader:
     SUBORDINATORS = (('if',), ('unless',), ('provided',), ('providing',), ('assuming',), ('as', 'long', 'as'),
                      ('so', 'long', 'as'), ('subject', 'to'), ('given', 'that'), ('in', 'case'), ('as', 'soon', 'as'),
                      ('once',), ('whenever',), ('when',), ('after',))
-    READINESS = frozenset(('ready', 'happy', 'okay', 'ok', 'fine', 'good', 'convenient', 'possible', 'suit', 'suits',
-                           'soon', 'sooner', 'asap', 'work', 'works', 'able', 'like', 'want', 'wish', 'prefer',
-                           'please', 'think', 'feel', 'believe', 'reckon', 'agree', 'see', 'can', 'could', 'need'))
-    JUDGES = frozenset(('think', 'feel', 'believe', 'reckon', 'agree', 'see', 'like', 'want', 'prefer', 'wish'))
-    AUXILIARY = frozenset(('re', 'are', 've', 'have', 'll', 'will', 'would', 'do', 'is', 's', 'feel'))
+    ADDRESSEE = frozenset(('you', "you're", "you've", "you'd", "you'll", 'your', 'yours', 'yourself'))
+    SPEAKER = frozenset(('i', "i'm", "i've", "i'd", "i'll", 'me', 'my', 'mine', 'myself', 'we', "we're", "we've",
+                         'us', 'our'))
+    GOODS = frozenset(('it', "it's", "it'd", "it'll", 'they', "they're", "they'd", "they'll", 'them'))
+    PROPOSAL = frozenset(('that', "that's", "that'll", 'this', 'so', 'what', "what's", 'everything'))
+    DEMONSTRATIVES = frozenset(('that', 'this', 'these', 'those'))
+    AUXILIARY = frozenset(('is', 'are', 'was', 'were', 'be', 'been', 'has', 'have', 'had', 'will', 'would', 'can',
+                           'could', 'should', 'must', 'may', 'might', 'does', 'did', 'do', "isn't", "aren't",
+                           "wasn't", "hasn't", "haven't", "won't", "can't", "doesn't", "didn't", 's', "'s"))
+    LEADING = frozenset(('and', 'only', 'just', 'even', 'then', 'but', 'if'))
+    OWNERS = frozenset(('the', 'my', 'our', 'his', 'her', 'their'))
     GRACE = frozenset(('problem', 'worry', 'worries', 'rush', 'hurry', 'condition', 'objection', 'issue', 'trouble'))
 
     @classmethod
     def conditional(cls, text):
-        """The reply makes its consent depend on something: a subordinate clause (if, unless, provided, as long as,
-        once, when, ...) that restricts the order, or a stated condition ("on one condition"). A clause about the
-        addressee's own readiness, ability or judgement ("when you're ready", "if you can", "if you think it fits"),
-        or one that says nothing but readiness ("whenever suits you", "as soon as possible"), is no condition."""
-        parts = [str(text)]
-        for mark in ',.;:!?\u2014\u2013':
-            parts = [piece for part in parts for piece in part.split(mark)]
-        for part in parts:
-            pieces = Fold.parts(part.replace(' - ', ' , '))
-            for run in cls.SUBORDINATORS:
-                at = Fold.find_run(pieces, list(run))
-                while at >= 0:
-                    clause = [piece for piece in pieces[at + len(run):] if piece != 'that']
-                    if clause and not cls._plain(clause):
-                        return True
-                    at = Fold.find_run(pieces, list(run), at + 1)
-            for index, piece in enumerate(pieces):
-                if Fold.singular(piece) == 'condition' and not set(pieces[max(0, index - 2):index]) & {'no', 'without'}:
-                    return True
-        return False
+        """The reply makes its consent depend on something: a stated condition ("on one condition") or a
+        subordinate clause (if, unless, provided, as long as, once, when, after, ...) whose content restricts the
+        order (``restricts``). Timing, convenience and courtesy clauses are plain consent."""
+        source = SourceText(str(text))
+        tokens = source.tokens
+        norms = [token.norm for token in tokens]
+        for index, norm in enumerate(norms):
+            if Fold.singular(norm) == 'condition' and not set(norms[max(0, index - 2):index]) & {'no', 'without'}:
+                return True
+        return any(restricting for restricting, _ in cls._subordinate(source))
 
     @classmethod
-    def _plain(cls, clause):
-        content = [piece for piece in clause if piece not in SourceText.FUNCTION and piece not in cls.AUXILIARY and
-                   len(piece) > 1]
-        if set(content) <= cls.READINESS:
-            return True   # nothing but readiness: "whenever suits you", "as soon as possible", "if you can"
-        if clause[0] == 'you':
-            rest = [piece for piece in clause[1:] if piece not in cls.AUXILIARY]
-            if rest and rest[0] in cls.JUDGES:
-                return True   # the addressee's own judgement: "if you think it fits"
-        return False
+    def _subordinate(cls, source):
+        """(restricts, token indices) of every subordinate clause of the reply."""
+        tokens = source.tokens
+        norms = [token.norm for token in tokens]
+        out = []
+        for index, token in enumerate(tokens):
+            for run in cls.SUBORDINATORS:
+                if tuple(norms[index:index + len(run)]) != run:
+                    continue
+                clause = [other for other in tokens[index + len(run):] if other.clause == token.clause]
+                out.append((cls.restricts(clause), {other.index for other in clause}))
+        return out
+
+    @classmethod
+    def courtesy(cls, source):
+        """Token indices of the subordinate clauses that restrict nothing (a negation there qualifies nothing)."""
+        return {index for restricting, indices in cls._subordinate(source) if not restricting for index in indices}
+
+    @classmethod
+    def restricts(cls, clause):
+        """A subordinate clause restricts the order when its content does: an amount or a stated requirement, a
+        stock state, the goods or the speaker as its subject, a noun phrase as its subject (an order term, another
+        party, an outside event), or a named part of the order the addressee is to act on (a definite noun phrase,
+        or the goods with a further word). A clause about the addressee (subject, or the one it suits), about the
+        proposal ("that's okay"), or about the conversation itself ("after all that") restricts nothing."""
+        words = list(clause)
+        while words and words[0].norm in cls.LEADING:
+            words = words[1:]
+        if len(words) > 1 and words[0].norm == 'that' and words[1].norm not in cls.AUXILIARY and \
+                words[1].kind == 'function':
+            words = words[1:]   # a complementiser: "provided that it ..."
+        if not words:
+            return False
+        if any(word.kind in ('number', 'cue') for word in words):
+            return True
+        pieces = [piece for word in words for piece in word.pieces]
+        if any(Fold.find_run(pieces, list(run)) >= 0 for run in Charter.STOCK):
+            return True
+        norms = [word.norm for word in words]
+        addressee = bool(set(norms) & cls.ADDRESSEE)
+        definite = any(norms[k] in cls.OWNERS and words[k + 1].kind != 'function' for k in range(len(words) - 1))
+        head = norms[0]
+        if head in cls.GOODS or head in cls.SPEAKER:
+            return definite or not addressee
+        if head in cls.ADDRESSEE:
+            acted = any(norms[k] in ('it', 'them') and norms[k + 1] not in cls.AUXILIARY and
+                        not (words[k + 1].kind == 'content' and norms[k + 1].endswith('s'))
+                        for k in range(len(words) - 1))
+            return definite or acted
+        if head in cls.PROPOSAL:
+            return definite
+        if head in ('all', 'the') and len(norms) > 1 and norms[1] in cls.DEMONSTRATIVES or \
+                head in cls.DEMONSTRATIVES:
+            return False   # the conversation itself: "after all that"
+        if head in cls.OWNERS or words[0].kind == 'negation' or \
+                (words[0].kind == 'content' and len(norms) > 1 and norms[1] in cls.AUXILIARY):
+            return True    # a noun phrase subject: an order term, another party or an event
+        return definite
 
     @classmethod
     def graceful(cls, source, index):
@@ -5738,11 +5917,12 @@ class ReplyReader:
             source.claim(range(start, end), 'answer')
         changed = {index for start, end in (owned[1:] if answer_span else owned) for index in range(start, end)}
         residue, contrast = [], False
+        courtesy = ReplyReader.courtesy(source)
         for token in source.tokens:
             heard = answer_span is not None and answer_span[0] <= token.index < answer_span[1]
             if token.index in changed or (source.owners[token.index] and not heard):
                 continue
-            if token.kind == 'negation' and ReplyReader.graceful(source, token.index):
+            if token.kind == 'negation' and (ReplyReader.graceful(source, token.index) or token.index in courtesy):
                 pass
             elif token.kind in ('number', 'unit', 'cue', 'negation') or token.norm in ReplyReader.CONTRAST:
                 contrast = True
@@ -6054,9 +6234,23 @@ class Planner:
         return [Gap('buy', band=0, rank=(6,))]
 
     def decline(self):
+        """The decline, after the cart is emptied: no misreading of a finishing tool can then buy a staged line."""
         duties = self.loop.duties.pending('before_decline')
         if duties:
             return [Gap('perform', band=0, duty=duties[0], messages=1)]
+        loop, ledger, toolbox = self.loop, self.loop.ledger, self.loop.toolbox
+        adder = toolbox.first('basket_add')
+        remover = toolbox.first('basket_remove') or (adder if adder is not None and adder.absolute else None)
+        if ledger.last_cart_change >= 0 and toolbox.requires_cart and remover is not None and loop.steps_left() > 3:
+            cart = loop.cart_lines()
+            fallback = Gap('decline', band=0, rank=(9,))
+            if cart is None and toolbox.first('basket_view') is not None and \
+                    ('empty', ledger.last_cart_change) not in ledger.refreshed:
+                return [Gap('measure', band=0, rank=(2,), reason='cart before the decline'), fallback]
+            for key, have in sorted((cart or {}).items()):
+                if have and key in ledger.offers and ('empty', key) not in ledger.refreshed:
+                    return [Gap('stage_remove', band=0, rank=(0,), offers=(key,),
+                                args={'count': have, 'have': have, 'empty': True}), fallback]
         return [Gap('decline', band=0)]
 
 
@@ -6277,7 +6471,10 @@ class Seal:
             if face.role != 'message':
                 return 'not the message tool'
             return None
-        if gap.kind in ('stage_add', 'stage_remove', 'buy'):
+        if gap.kind == 'stage_remove' and gap.args.get('empty'):
+            if decision is None or decision.state != 'ABSENT' or decision.revision != ledger.revision:
+                return 'decision is not ABSENT at this revision'
+        elif gap.kind in ('stage_add', 'stage_remove', 'buy'):
             if decision is None or decision.state != 'READY' or decision.revision != ledger.revision:
                 return 'decision is not READY at this revision'
         if gap.kind == 'buy':
@@ -6288,6 +6485,8 @@ class Seal:
             payable = loop.payable_for(decision)
             if payable is not None and loop.charter.budget is not None and \
                     loop.charter.budget.admits(payable) == Grade.FAIL:
+                if len(basket) == 1:
+                    ledger.overpaid[signature] = (payable, ledger.stamp)
                 return 'payable over the money limit'
             pending = loop.duties.pending('before_buy', signature, payable.text() if payable else None)
             if any(duty.kind != 'approve' for duty in pending) and loop.messages_left() >= 1:
@@ -6299,8 +6498,10 @@ class Seal:
         if gap.kind == 'decline':
             if decision is None or decision.state != 'ABSENT' or decision.revision != ledger.revision:
                 return 'decision is not ABSENT at this revision'
-            if face.role != 'decline':
-                return 'not the decline tool'
+            if face.role != 'decline' or not face.certain:
+                return 'not a certain decline tool'
+            if loop.toolbox.main_predicate(face) == 'buy':
+                return 'the tool\'s own main predicate buys'
         if gap.kind in ('discover',):
             if loop.pending_duties('before_search'):
                 return 'authorisation due before searching'
@@ -6684,6 +6885,10 @@ class FrontierLoop:
         if gap.kind == 'refresh':
             self.ledger.refreshed.add(('refresh', gap.offers[0], max(self.ledger.last_store_change,
                                                                       self.ledger.last_cart_change)))
+        if gap.kind == 'stage_remove' and gap.args.get('empty'):
+            self.ledger.refreshed.add(('empty', gap.offers[0]))
+        if gap.kind == 'measure' and gap.reason == 'cart before the decline':
+            self.ledger.refreshed.add(('empty', self.ledger.last_cart_change))
         if gap.kind == 'measure' and gap.args.get('quote') and self.decision is not None and self.decision.basket:
             self.ledger.refreshed.add(('quote', Frontier.signature(self.decision.basket), gap.offers[0]))
         self.telemetry.emit('gap', kind=gap.kind, band=gap.band, step=self.wire.sent + 1, value=round(gap.value, 4),

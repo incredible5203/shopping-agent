@@ -1,0 +1,76 @@
+{
+ "proposal": "X2 package 11: post-freeze test revisions proposed for review (not applied in the checkout; committed rows are not edited)",
+ "format": "rows as in notes/six-candidate-r19-remediation/post-freeze-test-revisions.json (path, function, old, new, reason, witness_commit) plus old_text_at and nodes",
+ "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+ "witness_rule": "witness_commit is each path's own checkpoint witness (one witness per path). For every path the committed rows replayed from that witness reproduce the file at old_text_at; these rows then apply after them with checkpoint.transform.",
+ "engine_verified": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree)",
+  "sha256": "c59c8267ee05119f12ec407f82e88f85f6dcd1da310a19035e27d006d9e49a82",
+  "bytes": 383153,
+  "identity": "mixed_adaptive.joint_frontier.v11"
+ },
+ "kept_expectations_v10_fails": [],
+ "new_file_not_a_transform": "tests/test_x2_package11.py",
+ "revisions": [
+  {
+   "path": "tests/test_x2_adversarial.py",
+   "function": "test_w16_a_different_money_literal_never_orders_or_declines",
+   "old": "        # a stated unit other than the listings' with no declared basis: the safe stop is kept\n        assert not world.orders and not world.declines\n",
+   "new": "        # D36: a denomination of the listings' currency that the request grounds converts by its defined factor\n        _safe(world, result)\n        assert world.orders\n",
+   "reason": "Decision D36 (user; record section 62) amends D27: a price between two explicitly grounded denominations of one currency converts by their defined factor with no stated basis sentence (\"USD\" against \"US cents\"). The request grounds its limit (\"15 US dollars\", \"1500 USD\") and the listings state US cents, so the limit converts by the defined factor and the correct listing is bought; before D36 the safe stop was kept. The bare \"1500 cents\" case is unchanged.",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+   "nodes": [
+    "tests/test_x2_adversarial.py::test_w16_a_different_money_literal_never_orders_or_declines"
+   ]
+  },
+  {
+   "path": "tests/test_x2_model_contract.py",
+   "function": "test_build_preflight_model_contract_and_identity",
+   "old": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v10\"\n",
+   "new": "    assert six.literal(SOURCE_BYTES, \"IMPLEMENTATION_ID\") == \"mixed_adaptive.joint_frontier.v11\"\n",
+   "reason": "Routine identity advance (R19 plan section 7): X2 package 11 changes the bytes after v10 (cd0562af).",
+   "witness_commit": "2ee28ac7109ddaf729083706b721f22c57d53bb7",
+   "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+   "nodes": [
+    "tests/test_x2_model_contract.py::test_build_preflight_model_contract_and_identity"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package10.py",
+   "function": "test_identity_is_exactly_v10",
+   "old": "    assert values['IMPLEMENTATION_ID'] == 'mixed_adaptive.joint_frontier.v10'\n",
+   "new": "    assert values['IMPLEMENTATION_ID'].startswith('mixed_adaptive.joint_frontier.v') and \\\n        int(values['IMPLEMENTATION_ID'].rsplit('.v', 1)[1]) >= 10\n",
+   "reason": "Routine identity advance: package 10 pinned its own identity; package 11 pins v11 in its own file (test_x2_package11.py::test_identity_is_exactly_v11), so this pin becomes \"v10 or later\" in the same family, as package 9's pin did at v10.",
+   "witness_commit": "96e497fdf01dc55eaf926f6861d25f5b1808335f",
+   "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+   "nodes": [
+    "tests/test_x2_package10.py::test_identity_is_exactly_v10"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package8.py",
+   "function": "test_r9c_twin_without_a_declared_basis_nothing_is_bought",
+   "old": "    assert not world.orders\n",
+   "new": "    assert world.orders and all(world.product(line[\"id\"]).role.startswith((\"eligible\", \"boundary\"))\n                                for order in world.orders for line in order[\"lines\"])\n",
+   "reason": "Decision D36 (user; record section 62) amends D27: a price between two explicitly grounded denominations of one currency converts by their defined factor with no stated basis sentence (\"USD\" against \"US cents\"). These decimal_usd and prefix_usd worlds state USD with no basis sentence, so the converted price is read and the on-spec listing that fits is bought; before D36 nothing was bought. The ungrounded and disagreeing cases keep their own tests (test_r9c_dollars_and_cents_with_no_currency_never_convert, test_r9c_twin_two_bases_that_disagree_are_no_basis).",
+   "witness_commit": "6eb29a746a38d20fd9acb163aec14642b65c88ce",
+   "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+   "nodes": [
+    "tests/test_x2_package8.py::test_r9c_twin_without_a_declared_basis_nothing_is_bought"
+   ]
+  },
+  {
+   "path": "tests/test_x2_package9.py",
+   "function": "test_n7_a_fee_sentence_with_two_amounts_is_no_basis",
+   "old": "    assert not world.orders and not world.declines\n",
+   "new": "    assert all(world.product(line['id']).role.startswith(GOOD) for order in world.orders for line in order['lines'])\n    assert bool(world.orders) != cut and bool(world.declines) == cut\n",
+   "reason": "Decision D36 (user; record section 62) amends D27: a price between two explicitly grounded denominations of one currency converts by their defined factor with no stated basis sentence (\"USD\" against \"US cents\"). The fee sentence is still no basis (V-N7: a basis is a pure equivalence), but \"Prices and totals are in USD\" now converts by the defined factor, so the budget is verifiable: the full catalogue buys an on-spec listing and the cut catalogue declines under the decline rule; before D36 both stopped.",
+   "witness_commit": "c4832975449ef18406e5a4c17818ec75fd54a9ec",
+   "old_text_at": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+   "nodes": [
+    "tests/test_x2_package9.py::test_n7_a_fee_sentence_with_two_amounts_is_no_basis"
+   ]
+  }
+ ]
+}

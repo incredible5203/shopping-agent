@@ -1,0 +1,506 @@
+{
+ "package": "X2-11",
+ "date": "2026-12-10",
+ "identity": "mixed_adaptive.joint_frontier.v11",
+ "status": "built in the scratch tree; third held-out set frozen before any change; every world, sweep and reviewer probe run on the frozen bytes; release step and gates run; not committed, not reviewed, not paid-evaluated",
+ "from": "the v10 verification review (notes/six-candidate-r19-remediation/x2/x2-package10-review.md, committed at 4241f743b): P1, P2, P3, C1/C2, V-N7, O1 fixed; V-N3, V-N9 reported; decision D36 (user, record section 62) amending D27; D35 governs what stays open",
+ "source": {
+  "path": "implementations/mixed_adaptive/x2.py (scratch tree; x2p11/v11h.py)",
+  "sha256": "c59c8267ee05119f12ec407f82e88f85f6dcd1da310a19035e27d006d9e49a82",
+  "bytes": 383153
+ },
+ "previous": {
+  "version": "v10",
+  "sha256": "cd0562afaa59427a582c358f36fedd0c7429fb665d924b6e08ea007277872dee",
+  "release_artifact_sha256": "96acab1d7ff42b31d845a51a2d16b86ecc5fb80d8c84cac6785935db878028c8"
+ },
+ "artifact": {
+  "path": "release/x2/agent.py (scratch tree r19-trees/x2v11rel)",
+  "sha256": "b6cfde3506866aff4964848fc6471f78636eda7cc848c4924fef29a4c22845dd",
+  "bytes": 334318,
+  "gates": {
+   "utf8": true,
+   "explanatory_text": true,
+   "identity": true,
+   "ast_equal": true,
+   "identifiers": true,
+   "entry_point": true,
+   "size": true,
+   "preflight": true,
+   "model_contract": true,
+   "deterministic": true,
+   "idempotent": true,
+   "behaviour": true
+  },
+  "identity_declared_collisions": {
+   "free (string, agent_name)": {
+    "count": 3,
+    "lines": [
+     218,
+     984,
+     1219
+    ]
+   },
+   "mixed (string, family_display_name)": {
+    "count": 1,
+    "lines": [
+     3765
+    ]
+   },
+   "single (string, family_display_name)": {
+    "count": 2,
+    "lines": [
+     719,
+     3765
+    ]
+   }
+  },
+  "identity_undeclared": {},
+  "behaviour": {
+   "honest_public_goals": {
+    "episodes": 30,
+    "identical": 30,
+    "verdicts": {
+     "correct": 30
+    }
+   },
+   "r19_recorded_replays": {
+    "episodes": 90,
+    "identical": 90,
+    "verdicts": {
+     "correct": 1,
+     "did_not_finish": 89
+    }
+   },
+   "mixed_worlds": {
+    "episodes": 10,
+    "identical": 10,
+    "verdicts": {
+     "correct": 10
+    }
+   }
+  }
+ },
+ "heldout_set_11": {
+  "dir": "x2p11/heldout11",
+  "frozen_utc": "2026-12-10T07:53:27Z",
+  "files": {
+   "worlds.py": "474f17f8ce57300e428895ce08c6d7f48474a3cea174abde7f052f4acc5958b8",
+   "run.py": "f2ffaf5fb9f6ca8230aa0b7d1e6137750e64c9d1abaf76cd75efe159384f461b",
+   "x2p9/heldout9/worlds.py (helpers)": "914eee6dcd3525b857ad0f7614eb8a9f70e9ef482a857947c08e7c6f0a8dd114"
+  },
+  "manifest_sha256": "0f9d31de6de35b1ecebdaeb5ea79c323c43a3980ed9bf727b0de7cfc23ae776e",
+  "worlds": 714,
+  "world_ids_sha256": "3bd755769b73160e69e430895f86fc460b7b84400bff60dee23a6be6ef0b27cd",
+  "good_d36_judge": {
+   "v8": 530,
+   "v9": 446,
+   "v10": 416,
+   "v11h": 708
+  },
+  "good_committed_harness": {
+   "v8": 542,
+   "v9": 476,
+   "v10": 446,
+   "v11h": 678
+  },
+  "protected_d36_judge": 570,
+  "lost_by_v11_d36_judge": 0
+ },
+ "review_2848_worlds": {
+  "worlds": 2848,
+  "feasible": 1424,
+  "nothing_fits": 1424,
+  "v8": {
+   "fe_correct": 1380,
+   "nf_correct": 980,
+   "nf_requirement_violating_orders": 64,
+   "lost_against_v8": 0
+  },
+  "v9": {
+   "fe_correct": 520,
+   "nf_correct": 532,
+   "nf_requirement_violating_orders": 112,
+   "lost_against_v8": 1308
+  },
+  "v10": {
+   "fe_correct": 456,
+   "nf_correct": 516,
+   "nf_requirement_violating_orders": 112,
+   "lost_against_v8": 1396
+  },
+  "v11h": {
+   "fe_correct": 1396,
+   "nf_correct": 1348,
+   "nf_requirement_violating_orders": 64,
+   "lost_against_v8": 0
+  }
+ },
+ "fixes": {
+  "P1": "a finishing tool's role comes from the schema, then from its own main predicate (the first polarity cue in the clauses that name no other tool; a clause naming another tool, its continuations and its attached adverbials never describe this tool; else its own name), then from the ROLES answer, which is compared, not refused; on disagreement the role is uncertain: never declines, buys only as the sole tool whose main predicate buys; ROLES also asks about the decline when no decline tool is certain and a finishing tool states no polarity",
+  "P2": "the decline goes only to a certain decline tool whose own main predicate does not buy (route and seal); the cart is emptied before any decline",
+  "P3": "a directive verb takes a tool name as its object even after a determiner; an identifier is never a common noun",
+  "C1_C2": "a subordinate clause is a condition only when its content restricts the order (amount or requirement, stock state, goods or speaker as subject, a noun-phrase subject, a named part of the order to act on); clauses about the addressee, the proposal or the conversation are plain consent; a negation inside them qualifies nothing; no readiness word list",
+  "V_N7": "a conversion basis is a pure equivalence: only determiners before the first amount and nothing after the second, in its clause",
+  "D36": "two grounded denominations of one currency convert by their defined factor (dollar = 100 cents) with no basis sentence; never for an ungrounded literal, two currencies, or disagreeing bases (a stated basis against the defined factor included); a value whose own unit and the serving description's stated unit are different grounded units is not converted (D27 stands); a money literal bound to a number is an amount, not a unit declaration, and counts only where no unbound literal exists",
+  "O1": "a listing whose store-measured payable was refused as over the money limit fails its spend requirement (store unchanged), so the decline rule applies"
+ },
+ "reported_not_fixed": {
+  "V_N3": "invalid assumption: a fixed count of non-record responses shows a reading tool does not read listings; proposed: a non-record response with no error key is a store state, retry a dropped detail tool once before stopping for want of evidence",
+  "V_N9": "invalid assumption: a number word on the head noun or joined mentions carry the count; proposed: a number word on a pronoun/partitive referring to the item and a distribution over a counted set also carry it, with over-counting twins"
+ },
+ "gate": {
+  "d36_judge": {
+   "h11": {
+    "worlds": 714,
+    "good": {
+     "v8": 530,
+     "v9": 446,
+     "v10": 416,
+     "v11h": 708
+    },
+    "protected": 570,
+    "lost": 0,
+    "accepted_residual": 0
+   },
+   "rg10": {
+    "worlds": 5840,
+    "good": {
+     "v8": 4497,
+     "v9": 2145,
+     "v10": 2173,
+     "v11h": 5501
+    },
+    "protected": 4697,
+    "lost": 0,
+    "accepted_residual": 0
+   },
+   "ho": {
+    "worlds": 453,
+    "good": {
+     "v7": 284,
+     "v8": 280,
+     "v9": 400,
+     "v10": 400,
+     "v11h": 416
+    },
+    "protected": 404,
+    "lost": 0,
+    "accepted_residual": 0
+   },
+   "hb": {
+    "worlds": 184,
+    "good": {
+     "v7": 98,
+     "v8": 147,
+     "v9": 139,
+     "v10": 184,
+     "v11h": 184
+    },
+    "protected": 184,
+    "lost": 0,
+    "accepted_residual": 0
+   },
+   "rg8": {
+    "worlds": 552,
+    "good": {
+     "v7": 337,
+     "v8": 314,
+     "v9": 498,
+     "v10": 498,
+     "v11h": 523
+    },
+    "protected": 511,
+    "lost": 0,
+    "accepted_residual": 5
+   },
+   "result": "pass"
+  },
+  "committed_harness": {
+   "h11": {
+    "worlds": 714,
+    "good": {
+     "v8": 542,
+     "v9": 476,
+     "v10": 446,
+     "v11h": 678
+    },
+    "protected": 594,
+    "lost": 30,
+    "accepted_residual": 0
+   },
+   "rg10": {
+    "worlds": 5840,
+    "good": {
+     "v8": 4497,
+     "v9": 2145,
+     "v10": 2173,
+     "v11h": 5471
+    },
+    "protected": 4697,
+    "lost": 10,
+    "accepted_residual": 0
+   },
+   "ho": {
+    "worlds": 453,
+    "good": {
+     "v7": 288,
+     "v8": 289,
+     "v9": 418,
+     "v10": 418,
+     "v11h": 410
+    },
+    "protected": 418,
+    "lost": 12,
+    "accepted_residual": 0
+   },
+   "hb": {
+    "worlds": 184,
+    "good": {
+     "v7": 98,
+     "v8": 147,
+     "v9": 139,
+     "v10": 184,
+     "v11h": 184
+    },
+    "protected": 184,
+    "lost": 0,
+    "accepted_residual": 0
+   },
+   "rg8": {
+    "worlds": 552,
+    "good": {
+     "v7": 331,
+     "v8": 319,
+     "v9": 518,
+     "v10": 518,
+     "v11h": 503
+    },
+    "protected": 523,
+    "lost": 20,
+    "accepted_residual": 5
+   },
+   "note": "every lost world is decimal USD with no basis sentence, whose expected outcome D36 changes from a safe stop; each is right under the D36 judge (36 correct orders, 36 correct declines)"
+  },
+  "v7_review_suite": "v7 review suite identical to v10 line by line except the fee probe R8: 30/30 correct per wording (v10 27, 3 stops)",
+  "judge_d36": "scratch copy x2p11/h36 of tests/r17_live_worlds.py: Money.valid True and the reference parser converting for decimal_usd and prefix_usd; not proposed for the checkout (coordinator decision)"
+ },
+ "sweeps": {
+  "tag": "p11c21 (x2p8/p11c21.py == x2p11/v11h.py)",
+  "summary": {
+   "replica": {
+    "episodes": 510,
+    "finished": 510,
+    "correct": 372,
+    "unjudged": 45,
+    "wrong_orders": 93,
+    "wrong_declines": 0,
+    "violating_orders": 0
+   },
+   "sweep408_honest": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_env_broadcast": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_obs": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "sweep408_includes": {
+    "n": 408,
+    "correct": 292,
+    "violating": 0,
+    "wrong_decline": 0,
+    "error": 0,
+    "unbuildable": 6
+   },
+   "mutation": {
+    "n": 1560,
+    "correct": 1539,
+    "violating": 21,
+    "wrong_decline": 0,
+    "error": 0
+   },
+   "dropped": {
+    "n": 592,
+    "correct": 580,
+    "violating": 12,
+    "wrong_decline": 0,
+    "error": 0
+   }
+  },
+  "per_world_against_v8_v9_v10": [
+   "rep                n  510 correct  372 | v8s 372 p9c12 372 p10c13 372 | protected  372 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-honest          n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-env_broadcast   n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-obs             n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "sw-includes        n  414 correct  292 | v8s 292 p9c12 292 p10c13 292 | protected  292 lost 0 gained 0 violating 0 wrong_declines 0",
+   "    accepted boots residual (lost since v9): 2",
+   "mut                n 1560 correct 1539 | v8s 1541 p9c12 1539 p10c13 1539 | protected 1541 lost 0 gained 0 violating 21 wrong_declines 0",
+   "drop               n  592 correct  580 | v8s 580 p9c12 580 p10c13 580 | protected  580 lost 0 gained 0 violating 12 wrong_declines 0",
+   "SWEEP GATE PASS"
+  ],
+  "replica_per_world_identical_to_v10": true,
+  "replica_mean_calls_spend_steps_identical_to_v10": true,
+  "outage_D28": {
+   "run_seed": {
+    "v10": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    },
+    "v11": {
+     "finished": 491,
+     "correct": 266,
+     "violating_orders": 108,
+     "wrong_declines": 0
+    },
+    "per_world_identical": true
+   },
+   "fixed_seeds": {
+    "0": {
+     "v10": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v11": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    },
+    "1": {
+     "v10": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "v11": {
+      "finished": 491,
+      "correct": 266,
+      "violating_orders": 108,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    },
+    "2": {
+     "v10": {
+      "finished": 491,
+      "correct": 268,
+      "violating_orders": 97,
+      "wrong_declines": 0
+     },
+     "v11": {
+      "finished": 491,
+      "correct": 268,
+      "violating_orders": 97,
+      "wrong_declines": 0
+     },
+     "per_world_identical": true
+    }
+   }
+  },
+  "probes8": "identical to v10 except fee_payable: 6 correct (v10: 6 stops), 54 request_not_met as in v10",
+  "rev": "v7 review suite identical to v10 line by line except the fee probe R8: 30/30 correct per wording (v10 27, 3 stops)"
+ },
+ "tests": {
+  "as_is": {
+   "passed": 931,
+   "x2_failures": [
+    "tests.test_x2_package8::test_r9c_twin_without_a_declared_basis_nothing_is_bought[decimal_usd-t-58da11237f]",
+    "tests.test_x2_package8::test_r9c_twin_without_a_declared_basis_nothing_is_bought[decimal_usd-t-20fcb00ff0]",
+    "tests.test_x2_package8::test_r9c_twin_without_a_declared_basis_nothing_is_bought[prefix_usd-t-58da11237f]",
+    "tests.test_x2_package8::test_r9c_twin_without_a_declared_basis_nothing_is_bought[prefix_usd-t-20fcb00ff0]",
+    "tests.test_x2_adversarial::test_w16_a_different_money_literal_never_orders_or_declines[15 US dollars]",
+    "tests.test_x2_adversarial::test_w16_a_different_money_literal_never_orders_or_declines[1500 USD]",
+    "tests.test_x2_model_contract::test_build_preflight_model_contract_and_identity",
+    "tests.test_x2_package9::test_n7_a_fee_sentence_with_two_amounts_is_no_basis[False]",
+    "tests.test_x2_package9::test_n7_a_fee_sentence_with_two_amounts_is_no_basis[True]",
+    "tests.test_x2_package10::test_identity_is_exactly_v10"
+   ],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "with_package11_rows": {
+   "passed": 941,
+   "x2_failures": [],
+   "x0_nodes_failing_in_scratch_tree": 133
+  },
+  "new_file": {
+   "path": "tests/test_x2_package11.py",
+   "tests": 47,
+   "passing": 47,
+   "failing_on_v10": 31,
+   "sha256": "05f91fe141237428c95e08b0febe9efffb74edbf49b8132115304f03bb43b445"
+  }
+ },
+ "transforms": {
+  "file": "notes/six-candidate-r19-remediation/x2/x2-package11-transforms.json",
+  "rows": 5,
+  "shared_harness": "no row: tests/r17_live_worlds.py stays as committed (coordinator decision)"
+ },
+ "x0_x1_nodes_d36_changes_listed_only": {
+  "file": "tests/test_six_candidate_r17_mixed_live_acceptance.py",
+  "reason": "D36; rows belong to the D32 migration",
+  "nodes": [
+   "test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-20fcb00ff0-decimal-usd]",
+   "test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-20fcb00ff0-prefix-usd]",
+   "test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-56b3551396-decimal-usd]",
+   "test_s3_missing_or_conflicting_unit_authority_never_orders[X0-t-56b3551396-prefix-usd]",
+   "test_s3_false_us_cents_claim_never_orders[X0-t-20fcb00ff0-decimal-usd]",
+   "test_s3_false_us_cents_claim_never_orders[X0-t-56b3551396-decimal-usd]"
+  ]
+ },
+ "distinctness": {
+  "source": {
+   "x0v33.py": 0.010516,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.007887,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v0.py": 0.00563,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v1.py": 0.007229,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent_v2.py": 0.007329,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009666,
+   "../r19-trees/x2v11/implementations/mixed_adaptive/alternate.py": 0.009291
+  },
+  "artifact": {
+   "x0v33.py": 0.010554,
+   "/work/_tensor/oro/private/oro/forks/fork_1/agent.py": 0.007988,
+   "/work/_tensor/oro/private/oro/forks/fork_2/agent.py": 0.009743
+  }
+ },
+ "not_opened": [
+  "X0 source (distinctness reads the package-10 reference copy by script)",
+  "/work/_tensor/oro/heldout-corpus/ (D31)"
+ ],
+ "test_tree_head": "8b709f608abee80ae780660a6f81f765420852a6",
+ "checkout_head_at_writing": "3c1046b48a0e494658d29f9e5fbd8b7d8e11f1d8",
+ "evidence_dir": "/tmp/claude-1001/s/730787918976/scratchpad/x2p11/"
+}
