@@ -562,3 +562,24 @@ user confirmed the uniform reading
 - **The forks.** fork_1 adds that pre-call check in its next version, and
   fork_2 rebases its guards
   ([briefing](wesley-run-cost-rules-briefing-2026-12-10.md)).
+
+## December 10, 2026: fork builds pass to Kevin; fork_2 update plan
+
+- **The handover.** Once fork_1's completed version is submitted, Kevin's
+  session takes over development and builds for every fork line from
+  Wesley's fork session (the user, December 10, 2026). Kevin then also
+  decides fork submissions as the author. The root-cause method of the
+  standing development guidelines binds every fork update without exception
+  ([AGENTS.md roles](../AGENTS.md#roles-decided-by-the-user)).
+- **fork_2 v0 (`train`).** It was submitted on emerald `hot2` and accepted,
+  then qualified at 0.9333 (28/30 in both runs) for race 50
+  ([record](submissions/fork2-v0-emerald-hot2-2026-12-10/README.md)).
+- **The v1 plan.**
+  [forks/fork_2/update-plan-v1-2026-12-10.md](../forks/fork_2/update-plan-v1-2026-12-10.md)
+  covers everything except similarity, at the user's instruction.
+  - **Phase 0 (now, no cost):** race 50 and race 49 evidence.
+  - **Phase 1:** confirm the root causes, ranked by race effect.
+  - **Phase 2 (after the handover):** build.
+  - **Phases 3-4:** gates, paid measurement and the submission check.
+  - The ranked hypotheses start with process requirements on multi-item
+    tasks, the largest race-48 failure class.
