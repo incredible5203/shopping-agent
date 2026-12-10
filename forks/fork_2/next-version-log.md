@@ -108,3 +108,58 @@ Race 49 is consistent with this: process misses rise to 71-84% in episodes of
 not separate passed orders from process-missed ones. So this defect is
 confirmed in code, and its share of the race misses is not yet known. Race 50
 will show it for `train` v1, whose ceiling is tighter than `sasu_v8`'s.
+
+## Package 2: H1, stated procedures carried out by code when the gate's model gives no answer
+
+- **Root cause.** It was found by the probe and is confirmed in code. Every
+  stated procedure except telling the total was carried out only through the
+  gate's model call.
+  - When the call returned nothing, the gate let the order or ending go ahead
+    with the procedure undone. That happens when the budget ceiling, credit or
+    time is spent.
+  - `gate('choose')` was never called, so procedures due before choosing were
+    prompt text only.
+  - An event-conditional procedure was timed `order` and had no condition.
+- **Wrong assumption.** "The gate's model call always answers, so a procedure
+  can be left to the model."
+- **General change:**
+  - **Code fallback** (`code_gate`). If the gate's model call gives no answer,
+    the code sends the procedure's message itself, using the stage's reserved
+    messages:
+    - before the order: the basket's line count and total, with "Shall I go
+      ahead?" for an approval step;
+    - before choosing: the step's question;
+    - before ending: which item could not be found.
+
+    A reply that asks to hold or change (`HOLD_REPLY`, for example "No, don't
+    order yet" or "instead"; non-committal replies such as "no opinion" are
+    not holds) stops the order so that the agent acts on it.
+  - **The gate before choosing** runs once, before the first item goes in the
+    cart, on the model's path (the cart call) and on both code paths
+    (`run_cart`, `set_cart`).
+  - **Conditional steps** ("if the price changes …", `CONDITIONAL_STEP`) are
+    tagged when read and carried out only after an event: a store note or a
+    refused checkout.
+  - **The message reserve** now keeps one choose-stage message plus the larger
+    of the order and end needs (before, only the order's).
+  - The model path is unchanged when the model answers.
+- **New check.** `checks/process_steps.py`, 7 cases, all with no model
+  answering:
+  - total before checkout;
+  - confirm before checkout;
+  - a hold reply, which leaves the order not placed;
+  - ask before choosing;
+  - say what was missing at the end;
+  - a conditional step without an event, which sends no message;
+  - a conditional step after a price note, which sends the message.
+
+  New source: 7/7. `train` v1: 2/7.
+- **Regression.** All 15 earlier checks give output identical to the baseline.
+  `decline_verify` stays 9/9.
+- **Gate.** `ok`. Artifact 753,578 bytes, SHA-256
+  `99d3ad57a5a048bf95c83293a3e02acab586d4b64ad430d0aea3d9e855130a32`.
+- **Open.**
+  - The race share of this defect is not known; race 50 will show `train`
+    v1's.
+  - The real-model path is measured in the paid guard runs.
+  - The wording was tuned offline, to read naturally to a shopper.

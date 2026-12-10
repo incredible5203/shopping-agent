@@ -157,6 +157,8 @@ TRAIL_EFFORT = 'low'
 AUDIT_TOKENS = 8000
 TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
+CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
+HOLD_REPLY = "^\\s*(?:no\\b(?! (?:opinion|preference|strong|real|particular))|nope\\b|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b"
 SEND_STEP = '\\bsends?\\b'
 MAKER_ARG = 'make|maker|brand|marque|vendor|seller|shop|merchant|manufactur'
 ASK_STEP = '\\b(?:ask\\w*|check with|consult|agree\\w*|permission|consent|answer|repl\\w+|choose|choice|pick between|wait for)\\b'
@@ -1299,6 +1301,21 @@ def _says(node: Any, text: str) -> bool:
         return any((_says(v, text) for v in node))
     return node == text
 
+
+def _second_person(step: str) -> str:
+    text = ' '.join(str(step or '').split()).rstrip('.')
+    for old, new in ((r'\bthe shopper\b', 'you'), (r'\bthe customer\b', 'you'), (r'\btheir\b', 'your'), (r'\bthey\b', 'you'), (r'\bthem\b', 'you')):
+        text = re.sub(old, new, text, flags=re.I)
+    return text
+
+
+def _step_core(step: str) -> str:
+    text = _second_person(step)
+    text = re.sub(r'^(?:before|after|when|once)\b[^,]*,\s*', '', text, flags=re.I)
+    text = re.sub(r'^(?:please\s+)?(?:ask|tell|inform|remind|check with|message|let)\s+(?:you|him|her)\s*(?:know\s*)?(?:(whether|if)\s+|to\s+|about\s+|that\s+)?', lambda found: 'whether ' if found.group(1) else '', text, flags=re.I)
+    text = re.sub(r'\s*\b(?:before|after|once|when)\s+(?:you\s+|i\s+)?(?:check(?:ing)?\s+out|order(?:ing)?|buy(?:ing)?|choos(?:e|ing)|end(?:ing)?|plac(?:e|ing))\b.*$', '', text, flags=re.I)
+    return text.strip(' ,.;')
+
 class Item:
 
     def __init__(self, name: str, shelf: str, qty: int, musts: list[str]):
@@ -2211,12 +2228,12 @@ class Request:
         for entry in _items(brief.get('process')):
             if isinstance(entry, dict) and str(entry.get('step') or '').strip():
                 when = str(entry.get('when') or '').strip().lower()
-                self.process.append({'step': str(entry['step']).strip(), 'when': when if when in ('choose', 'order', 'end') else 'order', 'messages': max(0, _count(entry.get('messages')) or 0), 'reply': self.step_needs_reply(str(entry['step']))})
+                self.process.append({'step': str(entry['step']).strip(), 'when': when if when in ('choose', 'order', 'end') else 'order', 'messages': max(0, _count(entry.get('messages')) or 0), 'reply': self.step_needs_reply(str(entry['step'])), 'conditional': bool(re.search(CONDITIONAL_STEP, str(entry['step']), re.I))})
 
     def keep_messages(self):
         if self.roles.get('ask'):
-            talk = [p['messages'] for p in self.process if p['when'] == 'order' and p['messages']]
-            self.reserve = min(max(talk), self.msg_limit) if talk else 0
+            most = {stage: max([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
+            self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
             again = any((p['when'] == 'order' and p['messages'] and p.get('reply', True) for p in self.process))
             room = self.msg_limit - self.reserve - self.limits.held_questions
             self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
@@ -4215,6 +4232,10 @@ class SearchDepth:
     @_soft('')
     def run_cart(self, lines: dict[str, int], drop: list[str], keep: int) -> bool:
         cart = self.roles.get('cart') or ''
+        if cart and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps + keep:
+            go, _ = self.gate('choose')
+            if not go:
+                return False
         calls = self.cart_calls(lines, drop) if cart else None
         if calls is None or len(calls) + keep > self.left():
             return False
@@ -10131,7 +10152,12 @@ class CartGate:
         return _dump(sorted(self.cart_lines.items()))
 
     def gate_due(self, stage: str) -> bool:
+        if stage == 'choose':
+            return any((p['when'] == 'choose' for p in self.process)) and (not any((done == 'choose' for done, _ in self.gate_ok)))
         return any((p['when'] == stage for p in self.process)) and (stage, self.cart_mark() + f'#{self.version}') not in self.gate_ok
+
+    def cart_empty(self) -> bool:
+        return not any(((self.held_units(i) or 0) > 0 for i in self.cart_ids()))
 
     def approval_due(self) -> bool:
         return any((p['when'] == 'order' and p['messages'] > 0 for p in self.process))
@@ -10194,11 +10220,13 @@ class CartGate:
         line = self.tell_total(steps) if stage == 'order' else ''
         if line:
             said.append(line)
+        answered = False
         for _ in range(self.limits.gate_rounds):
             prompt = self.gate_prompt(stage, steps, tools)
             got = self.ask('gate', prompt, [HEAVY, LIGHT] if nudged else [LIGHT, HEAVY])
             if got is None:
                 break
+            answered = True
             told: list[str] = []
             hold = ''
             had = [len(item.told) for item in self.items]
@@ -10256,10 +10284,52 @@ class CartGate:
             self.done_log.append(f'step {self.step}: {name} {_dump(args)} -> {self.show(seen)[:300]} (cart then: {self.cart_mark()})')
             self.done_steps.append(self.step)
             said.append(f'{name} {_dump(args)} -> {self.show(seen)[:400]}')
+        if not answered:
+            return self.code_gate(stage, steps, said)
         return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else '')
 
+    def code_gate(self, stage, steps, said):
+        done = 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else ''
+        events = bool(self.notes) or self.refused_at >= 0
+        due = [p for p in steps if p['messages'] > 0 and (events or not p.get('conditional')) and (not (stage == 'order' and p in self.total_steps(steps) and self.total_told))]
+        if not due or not self.roles.get('ask') or self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps:
+            return (True, done)
+        text = self.code_gate_text(stage, due)
+        if not text or self.forbids_message(text):
+            return (True, done)
+        batch = self.send([(1, '', text)], 1)
+        if not batch:
+            return (True, done)
+        self.gate_msgs += 1
+        reply = batch[0][2]
+        said.append(f'Q: {text}\nA: {reply}')
+        self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
+        if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
+            self.version += 1
+            return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
+        self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+        return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))
+
+    def code_gate_text(self, stage, due):
+        core = '; '.join((_step_core(p['step']) for p in due)).strip(' ;')[:240]
+        if stage == 'order':
+            total = self.cart_total()
+            unit = ' '.join(str(self.brief.get('budget_unit') or '').split())
+            amount = '' if total is None else (str(int(total)) if float(total).is_integer() else f'{total:.2f}')
+            lines = len([i for i in self.cart_ids() if (self.held_units(i) or 0) > 0])
+            basket = f" The basket holds {lines} line{'s' if lines != 1 else ''}" + (f', total {amount} {unit}'.rstrip() if amount else '') + '.'
+            if any((re.search(APPROVAL_ASK, p['step'], re.I) for p in due)):
+                return f'Before I place the order:{basket} Shall I go ahead?'
+            return f'Before I place the order, as you asked: {core}.{basket} Is that all right?'
+        if stage == 'choose':
+            if core and any((re.search(ASK_STEP, p['step'], re.I) for p in due)):
+                return f'Before I choose, could you tell me {core}?'
+            return f'Before I choose, as you asked: {core}.'
+        missing = [item.name for number, item in enumerate(self.items, 1) if not self.has_candidate(number)] or [item.name for item in self.items]
+        return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
+
     def gate_prompt(self, stage, steps, tools):
-        prompt = GATE.replace('STAGE', 'place the order' if stage == 'order' else 'end without a purchase') + '\n\nREQUEST:\n' + self.request + '\n\nSTEPS DUE NOW:\n' + '\n'.join((f"- {p['step']}" for p in steps)) + ('\n\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\n' + '\n'.join((f"- {f['step']}" for f in self.forbidden)) if self.forbidden else '') + '\n\nLEDGER:\n' + self.ledger() + '\n\nCART NOW: ' + self.cart_text() + '\n\nRECORD (messages and step calls so far):\n' + ('\n'.join((f'{i}. {line}' for i, line in enumerate(self.done_log, 1))) or '(nothing yet)') + ('\n\nSTORE NOTES SEEN:\n' + '\n'.join(self.notes[-4:]) if self.notes else '') + f"\n\nMESSAGES LEFT: {max(0, self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {('order' if stage == 'order' else 'ending')} itself takes one)" + '\n\nTOOLS:\n' + '\n'.join(tools)
+        prompt = GATE.replace('STAGE', {'order': 'place the order', 'choose': 'choose and cart the items'}.get(stage, 'end without a purchase')) + '\n\nREQUEST:\n' + self.request + '\n\nSTEPS DUE NOW:\n' + '\n'.join((f"- {p['step']}" for p in steps)) + ('\n\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\n' + '\n'.join((f"- {f['step']}" for f in self.forbidden)) if self.forbidden else '') + '\n\nLEDGER:\n' + self.ledger() + '\n\nCART NOW: ' + self.cart_text() + '\n\nRECORD (messages and step calls so far):\n' + ('\n'.join((f'{i}. {line}' for i, line in enumerate(self.done_log, 1))) or '(nothing yet)') + ('\n\nSTORE NOTES SEEN:\n' + '\n'.join(self.notes[-4:]) if self.notes else '') + f"\n\nMESSAGES LEFT: {max(0, self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {('order' if stage == 'order' else 'ending')} itself takes one)" + '\n\nTOOLS:\n' + '\n'.join(tools)
         return prompt
 
     def unproven_steps(self, got, stage, steps):
@@ -10379,6 +10449,10 @@ class CartLines:
     @_part
     def set_cart(self, lines: dict[str, int], keep: int) -> bool:
         cart = self.roles.get('cart') or ''
+        if cart and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps + keep:
+            go, _ = self.gate('choose')
+            if not go:
+                return False
         calls = self.cart_calls(lines, []) if cart else None
         if not calls or len(calls) + keep > self.left():
             return False
@@ -12858,6 +12932,12 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 return 'Not run yet. ' + late + '\nCart now: ' + self.cart_text()
         if ending and self.left() >= self.limits.gate_steps:
             go, said = self.gate('order' if self.is_buy(name, args) else 'end')
+            if not go:
+                return 'Not run yet. ' + said + '\nCart now: ' + self.cart_text()
+            if said:
+                trimmed = '\n[Aura] ' + said + trimmed
+        elif name == self.roles.get('cart') and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps:
+            go, said = self.gate('choose')
             if not go:
                 return 'Not run yet. ' + said + '\nCart now: ' + self.cart_text()
             if said:
