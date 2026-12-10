@@ -17,7 +17,7 @@ def main():
     lib = runpy.run_path(str(Path(__file__).with_name('finish.py')), run_name='lib')
     m, client = lib['load'](sys.argv[1])
     if not hasattr(m.Loom, 'ruled_hold'):
-        print('passed 0 of 5 (no order gate in this source)')
+        print('passed 0 of 6 (no order gate in this source)')
         return
     results = []
 
@@ -43,6 +43,18 @@ def main():
     ep, store = setup([r for r in COLAS if r[0] != 'p-k00002'], [('p-k00001', 1)])
     ep.finish()
     results.append(('forced finish with no alternative ends without a purchase', store.ended and store.ended[0] == 'declined', store.ended))
+
+    ep, store = setup(COLAS, [('p-k00001', 1)])
+    ep.price_key = None
+    learned = []
+
+    def know_prices(ep=ep, learned=learned):
+        learned.append(1)
+        ep.price_key = 'price'
+        return True
+    ep.know_prices = know_prices
+    said = ep.ruled_hold()
+    results.append(('with the price key not yet learned, the gate learns it and still judges the line', bool(learned) and 'p-k00002' in ep.cart_ids() and 'p-k00001' not in [i for i in ep.cart_ids() if (ep.held_units(i) or 0) > 0], (len(learned), said[:80])))
 
     for name, good, detail in results:
         print('ok ' if good else 'BAD', name, '|', str(detail)[:160])

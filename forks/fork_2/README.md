@@ -79,6 +79,23 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### R-O2. The gate learns the price key before it judges (December 10, 2026)
+
+Done in the working source, from plan section 27. `ruled_lines` calls `know_prices()` before it judges any line. This
+covers the checkout gate, the forced finish's swaps and the code-purchase check.
+- If the price key is already known, the call returns at once.
+- Otherwise it makes the light "shape" call on the first recorded search page, as the other paths do. That call goes
+  through the pre-call spend check.
+
+Before this, a short episode that reached none of the lazy paths left the gate blind to every line.
+
+Evidence:
+- **Offline, [`checks/order_gate.py`](checks/order_gate.py)** gains a case: with the price key not yet learned, the
+  gate learns it, then replaces the silent line by the proven one. 6/6; the previous source 5/6.
+- All other checks unchanged; `value_match.py` and `hidden_needs.py` are unchanged. The gate passes (0.890 against
+  v8).
+- **Cost.** It adds one light call (about $0.0002) to the 1 to 3 short episodes in 30 that skipped it.
+
 ### Paid run21: R-O1 on the replica (December 10, 2026, on the user's instruction)
 
 fork_2 (`4ef27792…`, build `693a86fe1`) ran on the replica's 30 goals: **28/30**. Spend was $0.407, with no refused
