@@ -2078,7 +2078,7 @@ class Request:
         merged: list[Item] = []
         became: dict[int, int] = {}
         for old, item in enumerate(self.items, 1):
-            twin = next((m for m in merged if item.shelf.strip() and m.qty == item.qty and (_words(m.shelf) == _words(item.shelf)) and (not any((_words(a.split(':')[0]) == _words(b.split(':')[0]) and _words(a.partition(':')[2]) != _words(b.partition(':')[2]) for a in m.musts for b in item.musts)))), None)
+            twin = next((m for m in merged if item.shelf.strip() and m.qty == item.qty and (_words(m.shelf) == _words(item.shelf)) and self.same_kind(m, item) and (not any((_words(a.split(':')[0]) == _words(b.split(':')[0]) and _words(a.partition(':')[2]) != _words(b.partition(':')[2]) for a in m.musts for b in item.musts)))), None)
             if twin is None:
                 merged.append(item)
                 became[old] = len(merged)
@@ -2088,6 +2088,10 @@ class Request:
                 self.trace.append({'kind': 'items_merged', 'into': twin.name, 'dropped': item.name})
         self.items = merged
         return became
+
+    def same_kind(self, one: Item, other: Item) -> bool:
+        mine, theirs, shelf = (_roots(one.name), _roots(other.name), _roots(one.shelf))
+        return bool(mine & theirs) or (bool(mine) and bool(theirs) and mine <= shelf and theirs <= shelf)
 
     def ask_brief(self) -> dict[str, Any]:
         self.forbid_started = self.start_forbid()
@@ -10473,9 +10477,10 @@ class CartFit:
     def missing_items(self) -> list[int]:
         cat_key = self.category_key()
         ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
-        if not cat_key or len(ids) >= len(self.items):
+        if not cat_key:
             return []
-        return self.unheld_kinds(cat_key, ids)
+        held = [str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or '') for i in ids]
+        return [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in held))]
 
     def unheld_kinds(self, cat_key, ids):
         labels = [str(r.get(cat_key) or '') for r in self.rows.values()]
@@ -11609,6 +11614,36 @@ class Ending:
             return 'Not run: every requested item has a cart line that no record contradicts, and ending without a purchase earns nothing, so Aura checked out the cart instead. [episode finished]'
         return 'Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and ' + (said or 'the checkout did not go through') + '\nApply what the store says, then finish.'
 
+    def trim_surplus(self) -> None:
+        cat_key = self.category_key()
+        if not cat_key or not self.roles.get('cart') or self.finished:
+            return
+        held = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        owners = {i: [n for n, item in enumerate(self.items, 1) if self.owns(item, str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or ''))] for i in held}
+        drop: list[str] = []
+        for number in range(1, len(self.items) + 1):
+            mine = [i for i in held if owners[i] == [number]]
+            if len(mine) < 2:
+                continue
+            keep = next((i for i in self.ranked_fits(number) if i in mine), mine[0])
+            drop += [i for i in mine if i != keep]
+        if drop and self.run_cart({i: self.held_units(i) or 1 for i in held if i not in drop}, drop):
+            self.trace.append({'kind': 'surplus_dropped', 'dropped': drop})
+
+    def run_cart(self, lines: dict[str, int], drop: list[str]) -> bool:
+        cart = self.roles.get('cart')
+        calls = self.cart_calls(lines, drop) if cart else None
+        if not calls or len(calls) + 1 > self.left():
+            return False
+        for args in calls:
+            faults: list[str] = []
+            args = _shape(args, self.schemas.get(cart), 'args', faults)
+            reply = None if faults else self.act(cart, args)
+            if reply is None or self.finished:
+                return False
+            self.note_cart(cart, args, reply.get('observation'))
+        return True
+
     def rebuild_cart(self) -> bool:
         cart = self.roles.get('cart')
         if not cart or self.finished or self.left() < len(self.items) + 2 or (not self.know_prices()):
@@ -11628,16 +11663,8 @@ class Ending:
         drop = [i for i in now if i not in picks]
         if not drop and all((self.held_units(i) == n for i, n in picks.items())):
             return False
-        calls = self.cart_calls(picks, drop)
-        if not calls or len(calls) + 1 > self.left():
+        if not self.run_cart(picks, drop):
             return False
-        for args in calls:
-            faults: list[str] = []
-            args = _shape(args, self.schemas.get(cart), 'args', faults)
-            reply = None if faults else self.act(cart, args)
-            if reply is None or self.finished:
-                return False
-            self.note_cart(cart, args, reply.get('observation'))
         self.trace.append({'kind': 'cart_rebuilt', 'lines': picks, 'dropped': drop})
         return True
 
@@ -11717,6 +11744,7 @@ class Ending:
     def whole_cart(self, holding):
         whole = True
         if holding and len(self.items) >= 2:
+            self.trim_surplus()
             whole = self.fill_short_cart() or not self.can_refuse()
             if whole and len(self.cart_ids()) >= 2:
                 self.fill_facts(self.cart_ids(), self.tail())

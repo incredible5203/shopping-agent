@@ -161,6 +161,8 @@ def cases():
         ('last checkout refused over budget: the only cheaper cardigan is silent where its shelf states colour', 'declined',
          dict(listings=CARDS + HOODS_UNSTATED + [listing('p-c00008', 'Cardigans', 1000, {'material': 'wool', 'fit': 'regular'})], items=TWO, budget=2000,
               cart=[('p-c00001', 1), ('p-h00001', 1)], refuse_first=True), 'finish_last'),
+        ('basket: two cart lines for the first item and none for the second', 'bought',
+         dict(listings=CARDS + HOODS_UNSTATED, items=TWO, budget=4000, cart=[('p-c00001', 1), ('p-c00002', 1)]), 'finish_basket'),
     ]
 
 
@@ -176,6 +178,10 @@ def main():
                     ep.finish()
             elif act == 'finish_last':
                 ep.finish()
+            elif act == 'finish_basket':
+                ep.finish(again=True)
+                if store.ended and store.ended[0] == 'bought' and sorted(i for i, n in store.ended[1].items() if n > 0) != ['p-c00001', 'p-h00001']:
+                    store.ended = ('bought the wrong lines', store.ended[1])
             else:
                 ep.sound_end() if hasattr(ep, 'sound_end') else None
             error = None
