@@ -1343,3 +1343,50 @@ A line is proposed for submission when its sealed practice-world run meets all t
   For the 30 qualifying tasks that is $1.60 or less.
 
 Every cost projection compared with the cap adds the validator's share. The user still decides each submission.
+
+## 49. Shared held-out corpus (D31) frozen, with baselines (03:25-04:11 UTC, December 10)
+
+The corpus was built by an agent that neither builds nor reviews. It has 736 worlds over axes A-G, each in a feasible
+and a nothing-fits form, and lives in `/work/_tensor/oro/heldout-corpus/` (read-only). The manifest commit is
+`b8876abfb` ([notes/heldout-corpus/](../heldout-corpus/README.md)); it records only hashes and counts. It was frozen
+before any engine ran on it. A truth-knowing reference agent reaches the acceptable outcome in 736 of 736 worlds.
+
+Baselines are correct / wrong order / wrong decline / stop:
+
+| Axis | X0 v35 (`2ba3c630`) | X2 v8 (`c25aee95`) |
+|---|---|---|
+| A, contracts and roles (128) | 49 / 5 / 4 / 70 | 62 / 27 / 5 / 34 |
+| B, record shapes (128) | 52 / 34 / 4 / 38 | 53 / 46 / 3 / 26 |
+| C, category and membership (92) | 46 / 13 / 0 / 33 | 47 / 43 / 0 / 2 |
+| D, money (112) | 42 / 27 / 3 / 40 | 50 / 37 / 0 / 25 |
+| E, request logic and wording (110) | 37 / 16 / 12 / 45 | 51 / 59 / 0 / 0 |
+| F, procedures and dialogue (114) | 26 / 16 / 0 / 72 | 50 / 58 / 0 / 6 |
+| G, read order under budgets (52) | 18 / 8 / 0 / 26 | 20 / 30 / 2 / 0 |
+| **Total (736)** | **270 / 119 / 23 / 324** (0.37) | **333 / 300 / 10 / 93** (0.45) |
+
+**Reading.** On race-like structural variation both lines are far from their replica numbers.
+- X0 stops where it cannot read the contract or finish.
+- X2 orders where it misreads it.
+
+**The largest single cause.** One renamed contract style covers 163 worlds, with unfamiliar words for the cart and
+for stock.
+- X0 finds no cart tool there: 157 stops.
+- X2 does not read the stock field: 77 orders of out-of-stock listings.
+- Without that style, the correct counts are X0 264 of 573 and X2 306 of 573.
+
+The other failure groups reproduce findings the reviews already made:
+- X0: L4, L9, R5, R6 and fee totals;
+- X2: N1, N3 and text records.
+
+**Oracle limits** (from the builder's report):
+- Approval is the only duty modelled, judged by a fixed classifier.
+- Hidden needs are revealed only to questions that name the property.
+- The scripted responders give complete honest answers in v35's and v8's model protocols, so model-variance failures
+  are not measured. An engine that changes its protocol needs its responders updated, with the worlds unchanged.
+- Spend runs on a fake clock at $0.002 per call.
+
+**Use (D31).**
+- The corpus is a no-regression gate and a robustness measure. Builders receive per-axis counts and axis-level
+  causes, never worlds.
+- The qualifying decision rests on the sealed practice-world run (D30/D33).
+- The race score depends on the robustness this corpus measures.
