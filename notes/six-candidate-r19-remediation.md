@@ -1051,3 +1051,54 @@ requirement-violating orders and wrong declines under an honest model. Their rac
 
 **Routing.** These go to the X2 builder as the next version's root causes. X2 v7 is not frozen as X2 v1, and it gets
 no sealed run until they are fixed.
+
+## 40. X0 v35 integrated: the plan-and-execute rebuild (R20 package 2; about 01:30 UTC, December 10)
+
+Commit `e5d2b35d1`. The builder's record is [x0/x0-r20-package2.md](six-candidate-r19-remediation/x0/x0-r20-package2.md),
+with its `.json`, including the post-freeze fixes and the fix pass. v35 implements the
+[X0 rebuild plan](../r20-x0-rebuild-plan.md):
+- **E2, one controller.** The model is called at interpretation events, and code owns cart, checkout and decline.
+  The per-step actor and its guard paths are removed.
+- **E1, the decision rule.** The audited V1-V6, the ranking order, the stopping rule with D22, the guaranteed finish
+  and D24.
+- **E3, the boundary.** The normaliser is the single boundary, with the metamorphic gate.
+- **E4, request coverage.** Clause ownership, and one commit-point reading.
+
+It also carries the v34 review's findings in the code it keeps.
+
+| | v34 | v35 (integrated) |
+|---|---|---|
+| Source | `9884c68b…` | `2ba3c63076065ffbaa09406465bd4846a04830bc54347768de188a2b475a9c36` (892,015 bytes, preflight 900,000) |
+| Replica, compiling responder: finished / correct | 411 / 316 | 508 / 367 |
+| Replica, base responder: finished / correct | 380 / 286 | 508 / 345 |
+| Requirement-violating orders, classes (a)+(b) / wrong declines | (see the review) | 0 / 0 |
+| Class (c), unknown at the reserve point (D20's measured trade-off) | | 32 per responder (t-fc0b, t-fa3d), plus t-6d94 |
+| Guards: honest, adversarial, mixed, rec, hybrid, scan (wrong orders) | 0 | 0 |
+| Every model call failing: finished / correct / violating | | 391 / 55 / 166 |
+| Development matrix | 66/96 | 94/96 |
+| Spend per episode | | 4.2 calls, about 15% of the share |
+
+**Switches for the user (defaults set).**
+- **Open clauses: R (rank) or H (hold).** H costs 265 finishes and 168 correct orders, because the coverage check
+  fires on 339 of 510 honest episodes.
+- **Conflicting money unit: S.** A listing priced in a conflicting unit fails V3, and no decline rests on an
+  unverifiable budget. Conversion happens only on a basis declared within one currency. F would only rank.
+
+**V1 change (stated for the user).** The audit's own "&/and fold" is applied. V1 nonmember then blocks 0 correct and
+28 wrong orders (v34: 0/21). The extension veto met no labelled order in the audit, so it ranks only.
+
+**Integration.**
+- `prepare_miners.py` pins v35 and the miners artifact is rebuilt.
+- `identities.json` advances v34 to v35.
+- `tests/test_six_candidate_r20_x0_package2.py` (121 tests), package 9 and package 2 pass in the checkout.
+- Package 1 fails 10 nodes. They test v34 mechanisms that v35 changes by design: the identity, the code-first
+  schedule, the bundle form, and unknown-is-no-veto.
+
+**Whole tree (builder's run): 2,627 failing nodes**, each recorded with a cause, a transform and a contract reason.
+- 1,163 are the round-4 `CartWorld`: it lists `SetCart`, its scripted plan binds it, and the world raises on it.
+- 508 are shoppers keyed on v33's question text.
+- 459 are scripted actor sequences and call orders.
+- 60 are D18 and V1.
+
+These are expectation conflicts with the replaced controller. They migrate as recorded transforms on v35's final
+bytes after the review. The 41 nodes that no pattern assigns go to the independent review.
