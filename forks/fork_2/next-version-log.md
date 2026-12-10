@@ -163,3 +163,60 @@ will show it for `train` v1, whose ceiling is tighter than `sasu_v8`'s.
     v1's.
   - The real-model path is measured in the paid guard runs.
   - The wording was tuned offline, to read naturally to a shopper.
+
+## Package 3: H6, a capability range is read as a range the listing must reach
+
+- **Root cause.** Qualifying `t-fc0b16b797` failed in both runs. "Power lenses
+  go up to +/- 6.00" says how far the product's range reaches, but the code had
+  no rule for capability ranges:
+  - "0.1-0.4" was neither ruled out nor proven, the model carted it, and the
+    checkout gate let it through;
+  - the same gap read "80 kg" as **proven** for "supports up to 100 kg"
+    (`train` v1, `checks/reading.py`).
+- **Wrong assumption.** "'Up to X' in a requirement always bounds the value
+  from above."
+- **General change** (`REACH`, `_reach_bound`, `_reach_state`, used in
+  `ruled_out` and `states_needs`):
+  - A requirement that states a capability range ("up to +/- X", "±X", or
+    "go/reach/support/handle/cover/extend/accommodate up to X") is met only
+    when a value the listing states under that property reaches X.
+  - A symmetric range must be reached on both sides: a "±" value, or a
+    negative and a positive value.
+  - A stated range that falls short, or covers one side only, contradicts the
+    requirement. One that reaches it proves it.
+  - Unsigned values leave the case to the older rules.
+  - Plain limits ("up to 30 mm", prices) keep their old reading.
+- **New check.** `checks/reading.py`, 9 cases:
+  - "0.1-0.4" ruled out;
+  - "-6.00 to +6.00" and "+/- 8.00" proven;
+  - minus-only "-50~-600" ruled out;
+  - unsigned "150, 250, 400" not proven;
+  - "80 kg" against "supports up to 100 kg" ruled out, "120 kg" proven;
+  - the plain limit "25 mm" against "up to 30 mm" unchanged;
+  - the real glasses shelf with the model's "0.1-0.4" line carted: no listing
+    bought.
+
+  New source: 9/9. `train` v1: 3/9.
+- **An error caught during the work.** A first draft let any value of
+  magnitude at least X prove a symmetric range, and skipped the older rules
+  for range needs. On the real glasses shelf it then swapped in
+  `p-157ef9be5f9a` ("150, …, 400", unsigned), which the judge rejected 6 times
+  out of 6. The rule above, with the sign condition and the older rules kept
+  for unsigned values, fixes it. The check now holds the shelf case.
+- **Regression.** All 15 earlier checks are identical to the baseline.
+  `decline_verify` stays 9/9 and `process_steps` 7/7.
+- **Gate.** `ok`. Artifact 755,691 bytes, SHA-256
+  `150cda09d44d113b141c0f0ab4e01e2f2e230b46e30275fcaa8eeb6f149d9593`.
+
+## H5, title contradiction: deferred, no general mechanism found
+
+- **The case.** Qualifying `t-6d9462687c`. All eight candidates state "table
+  base: solid", and the one bought says "Metal Legs" in its title.
+- **Why no rule.** Reading "Metal Legs" as contradicting "solid table base"
+  needs word meaning. No other listing on the shelf offers a different
+  table-base value, so a shelf-based word rule would not have caught it.
+  A rule written to catch this one title would fit the case, which the
+  root-cause method forbids.
+- **What happens next.** H5 is left out of this version. If race 50 shows the
+  pattern again, a general mechanism will be sought, for example the final
+  check model reading titles against the requirements.

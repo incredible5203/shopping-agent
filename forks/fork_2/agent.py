@@ -885,6 +885,41 @@ def _bare_value(text: Any) -> str:
 def _ignored(prop: str, key: str='') -> frozenset[str]:
     return frozenset(_near_words(prop)) | frozenset(_near_words(key))
 
+REACH = '(?:\\b(?:go(?:es)?|reach(?:es)?|supports?|handles?|covers?|extends?|ranges?|accommodates?)\\s+up\\s+to\\s*(?:\\+\\s*/\\s*-|\\u00b1|plus\\s+or\\s+minus)?|\\bup\\s+to\\s*(?:\\+\\s*/\\s*-|\\u00b1|plus\\s+or\\s+minus))\\s*(\\d+(?:\\.\\d+)?)'
+
+
+def _reach_bound(value: str) -> tuple[float, bool] | None:
+    text = str(value or '')
+    hit = re.search(REACH, text, re.I)
+    if not hit:
+        return None
+    return (float(hit.group(1)), bool(re.search('\\+\\s*/\\s*-|\\u00b1|plus\\s+or\\s+minus', text, re.I)))
+
+
+def _reach_state(bound: float, symmetric: bool, values: list[str]) -> bool | None:
+    found: list[tuple[float, str]] = []
+    for text in values:
+        text = str(text)
+        for hit in re.finditer('(\\+\\s*/\\s*-|\\u00b1|[-+\\u2212])?\\s*(\\d+(?:\\.\\d+)?)', text):
+            sign = hit.group(1) or ''
+            if sign in ('-', '+', '\u2212') and hit.start() > 0 and text[hit.start() - 1].isdigit():
+                sign = ''
+            amount = float(hit.group(2))
+            found.append((amount, 'both' if sign and sign not in ('-', '+', '\u2212') else '-' if sign in ('-', '\u2212') else '+' if sign == '+' else ''))
+    if not found:
+        return None
+    if max((a for a, _ in found)) < bound - 1e-09:
+        return False
+    if not symmetric:
+        return True
+    reach = [(a, s) for a, s in found if a >= bound - 1e-09]
+    if any((s == 'both' for _, s in reach)) or ({'-', '+'} <= {s for _, s in reach}):
+        return True
+    if all((s == '-' for _, s in found)) or all((s == '+' for _, s in found)):
+        return False
+    return None
+
+
 def _near_within(limit: str, value: str) -> bool | None:
     mine = _limits(limit)
     if len(mine) != 1:
@@ -11021,6 +11056,11 @@ class CartFit:
                 if self.states_value(ident, prop, self.ref_values[need]) is False:
                     continue
                 return False
+            reach = _reach_bound(value)
+            if reach is not None:
+                if _reach_state(reach[0], reach[1], self.own_values(ident, prop.strip())) is True:
+                    continue
+                return False
             wanted, excluded = _need_parts(value)
             if wanted and excluded:
                 if self.excluded_held(ident, prop.strip(), wanted, excluded):
@@ -11665,6 +11705,13 @@ class CartFill:
                 if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
                     return need
                 continue
+            reach = _reach_bound(value)
+            if reach is not None:
+                state = _reach_state(reach[0], reach[1], self.own_values(ident, prop))
+                if state is False:
+                    return need
+                if state is True:
+                    continue
             if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
                 return need
             own = self.own_values(ident, prop)
