@@ -79,6 +79,52 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-L. A pick rule per item, and a targeted final check (December 10, 2026)
+
+Done in the working source, from plan section 23 (R-L1, R-L2).
+- **R-L1. A pick rule per item.**
+  - The brief now gives each item its own `pick` (cheapest, most, least or any), and `Item.pick` holds it. Twin merges
+    keep it.
+  - `item_pick(n)` reads it. A single-item request, or a brief whose items carry no rule, keeps the basket's rule.
+  - The requirements the prompts read state the rule per item when the items differ, and `ranked_fits` orders an item's
+    unproven listings by its own rule.
+  - The basket rule (cheapest when any item asks for it) still drives the whole-episode searches, which were not part
+    of the measured cause.
+- **R-L2. A targeted final check.** The "other listings seen" sample (up to 15 records of up to 900 characters, across
+  all items) is replaced, per cart line, by:
+  - for an item with a cheapest rule, its read listings cheaper than the line that state nothing against it
+    (`cheaper_fits`, up to 5);
+  - under most or least, other read listings of the item that no record rules out;
+  - for a line no record proves, up to three listings of its item that no record rules out, proven first.
+
+  Each listing is a short record: title, price, stock and its own values for the item's requirements.
+  `cheaper_read`, `others` and `showing_order` are gone.
+
+Evidence:
+- **Offline, [`checks/picks.py`](checks/picks.py):** 7/7; the previous source has no per-item rule. The cases cover
+  per-item rules, the fallback, the per-item requirements text, ranking, the targeted block and short records.
+- **Check prompt size**, rebuilt on the recorded final checks of runs 12-15
+  ([`analysis/check_prompt_size.py`](analysis/check_prompt_size.py), [output](analysis/check_prompt_size.out)). The
+  previous source rebuilds the recorded listings section to within 1%.
+
+  | | Previous source | P-L |
+  |---|---|---|
+  | Four goals: whole prompt / listings | 18.3k / 10.4k characters | **9.2k / 1.1k** |
+  | One goal: whole prompt / listings | 12.3k / 7.2k characters | **5.4k / 0.4k** |
+
+  At four items that is about $0.024 → $0.016 per heavy check. Plan, check and loop together are still about $0.042
+  against the $0.0377 ceiling (R-L3).
+- **What the block still shows** ([`analysis/check_suggestions_kept.py`](analysis/check_suggestions_kept.py),
+  [output](analysis/check_suggestions_kept.out)). Of the 11 listings past checks put into final orders, 8 are still
+  shown.
+  - The other 3: the shirt (a listing the judge rejects in every run, so a gain); a cheaper cola for an item whose goal
+    asks for no cheapest (the line it replaced is also judge-accepted); and an unlabelled sweatshirt.
+  - A first draft showed only cheaper listings for a cheapest item and lost the three sweatshirt swaps to the pricier
+    listing stating "large". An unproven line now gets its alternatives under any rule.
+- **All other checks unchanged:** finish 13/13, items 5/5, interview 4/4, caps 5/5, budgets 7/7, refusals 5/5, order
+  gate 5/5, evidence 13/13, ceiling 6/6, decline tasks 3/3. `value_match.py` and `hidden_needs.py` are unchanged.
+- **The gate passes:** structural Jaccard 0.901 and prompt Jaccard 0.946 against v8.
+
 ### Four-item cost: root causes (analysis, December 10, 2026)
 
 Rule 3 gives every episode $0.0377. fork_2's four-item episodes cost $0.052 on average

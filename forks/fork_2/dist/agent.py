@@ -87,7 +87,7 @@ NOTATION_EDGE = 'Units are converted before comparing numbers, limits include th
 NOTATION = ' The same value written another way (spelling, word order, a hyphen, a small word such as "the", a unit symbol or a number format) is the same value: never swap a cart line that meets the requirements for a dearer listing over such a difference.'
 GUIDE = GUIDE.replace(NOTATION_EDGE, NOTATION_EDGE + NOTATION, 1)
 SEVERAL = "\n- A reply may carry several tool calls: they run in the order written, one step each, and their results come back together. Each reply takes time, so put into one reply all the reads you already know you need that do not wait on each other's results (the searches for different items, every listing you have decided to open); a read that depends on what another shows waits for the next reply. Never add a read you would not have made anyway."
-BRIEF = 'You prepare a shopping task for an agent. Read the shopper\'s request and the store\'s tools and return ONE JSON object (compact, no indentation, nothing else) with these keys:\n\n"items": a list with one entry per distinct product the shopper wants bought, each {"name": the kind of product in the request\'s words, "shelf": the store\'s category label for it when a tool lists labels (copy it exactly), or the category the request itself names for it ("a coat in rainwear" gives "rainwear"), else "", "quantity": units of that one listing (integer, 1 when not stated; a pair or a set that is one listing counts as 1), "budget": the most the shopper will pay for this item when the request gives this item its own price limit (a number in the request\'s own unit, for all of its units together), else null, "musts": a list of firm requirements on that product, each "property: constraint" with the exact value, limit, exclusion or closed list. Name the property with the request\'s own word for it ("meant for a lakeside occasion" gives "occasion: lakeside", "a 12-inch blade" gives "blade length: 12 inch"); do not swap it for a neighbouring property. Words that only explain or restate a requirement already given (what it means, how it works, what it rules out) belong to that one must and are never a must of their own ("a cordless drill, one that runs on its own battery with no plug needed" is the one must "power source: cordless"). A must whose value is read from another listing is ONE must holding the whole description of that listing ("rim colour: unlike the rim colour of the kettle Ovarno sells with a glass lid"): words that describe that other listing (its shop, its kind, "with <property> <value> and <property> <value>" after it) stay inside that one must and are never musts of this product. Keep how the request relates this product\'s value to that listing\'s value in the request\'s own words: "the same as", "unlike", or a pairing such as "a good fit for", "goes together with", "suits" or "matches up with" stays as written ("connector: a good fit for the connector of the speaker Ovarno sells"), never rewritten as "same as", since the listing\'s page can name another value that goes together with its own}. Never put price, budget, stock or quantity into musts. The story around the request (the person meant to use it, where it will stand, what went wrong before, the occasion behind it) is context, not a must, unless it states a property\'s value or limit outright; and never turn words that are part of what the product is called (a season or an audience named with the product) into musts: those belong to "name". A use or occasion the request makes a property of the product itself ("blazers for business wear", "a dress made for parties", "a bag, and it is for a wedding", "the occasion has to be party") IS a must on that property ("occasion: business"), unless the store\'s category label already names it; a particular person\'s event, a person or a setting the product is bought for ("to wear at his wedding", "for a colleague"), and how it should sit, feel or look in use, stay context. Keep only sentences that state a requirement of the item: a sentence that tells the story (where or when the shopper will take or wear it, the outings or events of their life, who will see it, what happened before) gives no must even when it names a value or an occasion ("we will take them to the beach and to my cousin\'s party" gives none; "the red one is for the guest room" gives none). The values that describe a listing the request points at (its shop, its kind and the values named with it) identify that listing only: they are never musts of the wanted item, also where another sentence repeats them about a product from that shop. A product the request names in one phrase joined by "and" (one "I want ..." with one quantity, often the name of one store department) is ONE item; make separate items only when the request gives each product its own quantity or its own requirements. A store department named by two kinds joined by "and" or "&" ("pots and pans") is ONE item named by the whole phrase, even when a later sentence speaks of only one of the two kinds.\n"budget": the most the shopper will pay for the whole order as a number in the request\'s own unit, or null. When the request gives several items each their own limit, those limits go on the items and this stays null unless the request also states a limit for the whole order.\n"budget_unit": that unit in words (for example "cents"), or null.\n"budget_scope": "total" when the limit covers the whole order, "each" when it is per item, null when there is no limit.\n"in_stock_only": true unless the request clearly accepts items that are not available.\n"pick": "cheapest" when the request asks for the lowest price or smallest total, "most" or "least" when it asks for the extreme of some measure, else "any". Remarks that money is tight are not a pick rule.\n"pick_measure": what is maximised or minimised for "most"/"least", else "".\n"messages": how many messages the shopper allows the agent to send (integer), or null when not stated.\n"steps": how many steps, moves or tool calls the request allows (integer), or null.\n"lookups": a list of the musts (copied exactly) whose value must first be read from another listing the request points at, else [].\n"rules": a list of every instruction the request gives about how to work or how to end, each in at most 12 words.\n"wishes": a list of things the shopper would merely like.\n"ask_first": a list of things the request explicitly says to check with the shopper before choosing (empty when none).\n"process": a list of the steps the request requires the agent to take besides finding and buying the right items (getting the shopper\'s approval, telling or showing the shopper something, checking something with them, reading something first, using a particular tool), each {"step": what must be done, in at most 15 words, "when": "choose" (before the products are chosen), "order" (right before checking out) or "end" (just before ending without a purchase), "messages": how many messages to the shopper it takes (0 when none)}; [] when the request asks for no such step. Requirements on the items, the budget, stock, the limits on messages and steps, and how to end when nothing fits are not steps.\n"quiet_decline": true when the request says not to suggest or name alternatives when nothing fits, false when it asks for them, null when it says nothing.\n"fits": a list of {"item": item number, "with": item number} for each requested item that the request says must work with, fit or suit ANOTHER requested item (the one the agent picks); [] when none.\n"roles": an object naming the exact tool for each job, or null when no tool does it: "search", "open" (shows one listing\'s attributes or properties; when two single-listing tools exist, the one whose description promises attributes, properties or specifications), "offer" (shows one listing\'s current offer, such as its price and stock, when that is a different tool from "open"), "compare" (several listings in full), "ask" (sends a message to the shopper), "cart" (changes the cart), "cart_view" (shows the cart), "buy" (checks out), "refuse" (ends without a purchase).\n"search_words": {"tool": the tool that searches listings by free words (when one tool lists a category and another takes words, the one that takes words), "field": its parameter that takes the words, "args": the fixed arguments that make it search by words (for a tool with a mode argument, that mode), else {}}.\n"buy_args": the fixed arguments that make the "buy" tool check out (for a tool with a mode argument, that mode), else {}.\n"refuse_args": the fixed arguments that make the "refuse" tool end without a purchase, else {}.\n'
+BRIEF = 'You prepare a shopping task for an agent. Read the shopper\'s request and the store\'s tools and return ONE JSON object (compact, no indentation, nothing else) with these keys:\n\n"items": a list with one entry per distinct product the shopper wants bought, each {"name": the kind of product in the request\'s words, "shelf": the store\'s category label for it when a tool lists labels (copy it exactly), or the category the request itself names for it ("a coat in rainwear" gives "rainwear"), else "", "quantity": units of that one listing (integer, 1 when not stated; a pair or a set that is one listing counts as 1), "budget": the most the shopper will pay for this item when the request gives this item its own price limit (a number in the request\'s own unit, for all of its units together), else null, "pick": "cheapest" when the request asks for this item at its lowest price, "most" or "least" when it asks for the extreme of some measure for this item, else "any", "musts": a list of firm requirements on that product, each "property: constraint" with the exact value, limit, exclusion or closed list. Name the property with the request\'s own word for it ("meant for a lakeside occasion" gives "occasion: lakeside", "a 12-inch blade" gives "blade length: 12 inch"); do not swap it for a neighbouring property. Words that only explain or restate a requirement already given (what it means, how it works, what it rules out) belong to that one must and are never a must of their own ("a cordless drill, one that runs on its own battery with no plug needed" is the one must "power source: cordless"). A must whose value is read from another listing is ONE must holding the whole description of that listing ("rim colour: unlike the rim colour of the kettle Ovarno sells with a glass lid"): words that describe that other listing (its shop, its kind, "with <property> <value> and <property> <value>" after it) stay inside that one must and are never musts of this product. Keep how the request relates this product\'s value to that listing\'s value in the request\'s own words: "the same as", "unlike", or a pairing such as "a good fit for", "goes together with", "suits" or "matches up with" stays as written ("connector: a good fit for the connector of the speaker Ovarno sells"), never rewritten as "same as", since the listing\'s page can name another value that goes together with its own}. Never put price, budget, stock or quantity into musts. The story around the request (the person meant to use it, where it will stand, what went wrong before, the occasion behind it) is context, not a must, unless it states a property\'s value or limit outright; and never turn words that are part of what the product is called (a season or an audience named with the product) into musts: those belong to "name". A use or occasion the request makes a property of the product itself ("blazers for business wear", "a dress made for parties", "a bag, and it is for a wedding", "the occasion has to be party") IS a must on that property ("occasion: business"), unless the store\'s category label already names it; a particular person\'s event, a person or a setting the product is bought for ("to wear at his wedding", "for a colleague"), and how it should sit, feel or look in use, stay context. Keep only sentences that state a requirement of the item: a sentence that tells the story (where or when the shopper will take or wear it, the outings or events of their life, who will see it, what happened before) gives no must even when it names a value or an occasion ("we will take them to the beach and to my cousin\'s party" gives none; "the red one is for the guest room" gives none). The values that describe a listing the request points at (its shop, its kind and the values named with it) identify that listing only: they are never musts of the wanted item, also where another sentence repeats them about a product from that shop. A product the request names in one phrase joined by "and" (one "I want ..." with one quantity, often the name of one store department) is ONE item; make separate items only when the request gives each product its own quantity or its own requirements. A store department named by two kinds joined by "and" or "&" ("pots and pans") is ONE item named by the whole phrase, even when a later sentence speaks of only one of the two kinds.\n"budget": the most the shopper will pay for the whole order as a number in the request\'s own unit, or null. When the request gives several items each their own limit, those limits go on the items and this stays null unless the request also states a limit for the whole order.\n"budget_unit": that unit in words (for example "cents"), or null.\n"budget_scope": "total" when the limit covers the whole order, "each" when it is per item, null when there is no limit.\n"in_stock_only": true unless the request clearly accepts items that are not available.\n"pick": "cheapest" when the request asks for the lowest price or smallest total, "most" or "least" when it asks for the extreme of some measure, else "any". Remarks that money is tight are not a pick rule.\n"pick_measure": what is maximised or minimised for "most"/"least", else "".\n"messages": how many messages the shopper allows the agent to send (integer), or null when not stated.\n"steps": how many steps, moves or tool calls the request allows (integer), or null.\n"lookups": a list of the musts (copied exactly) whose value must first be read from another listing the request points at, else [].\n"rules": a list of every instruction the request gives about how to work or how to end, each in at most 12 words.\n"wishes": a list of things the shopper would merely like.\n"ask_first": a list of things the request explicitly says to check with the shopper before choosing (empty when none).\n"process": a list of the steps the request requires the agent to take besides finding and buying the right items (getting the shopper\'s approval, telling or showing the shopper something, checking something with them, reading something first, using a particular tool), each {"step": what must be done, in at most 15 words, "when": "choose" (before the products are chosen), "order" (right before checking out) or "end" (just before ending without a purchase), "messages": how many messages to the shopper it takes (0 when none)}; [] when the request asks for no such step. Requirements on the items, the budget, stock, the limits on messages and steps, and how to end when nothing fits are not steps.\n"quiet_decline": true when the request says not to suggest or name alternatives when nothing fits, false when it asks for them, null when it says nothing.\n"fits": a list of {"item": item number, "with": item number} for each requested item that the request says must work with, fit or suit ANOTHER requested item (the one the agent picks); [] when none.\n"roles": an object naming the exact tool for each job, or null when no tool does it: "search", "open" (shows one listing\'s attributes or properties; when two single-listing tools exist, the one whose description promises attributes, properties or specifications), "offer" (shows one listing\'s current offer, such as its price and stock, when that is a different tool from "open"), "compare" (several listings in full), "ask" (sends a message to the shopper), "cart" (changes the cart), "cart_view" (shows the cart), "buy" (checks out), "refuse" (ends without a purchase).\n"search_words": {"tool": the tool that searches listings by free words (when one tool lists a category and another takes words, the one that takes words), "field": its parameter that takes the words, "args": the fixed arguments that make it search by words (for a tool with a mode argument, that mode), else {}}.\n"buy_args": the fixed arguments that make the "buy" tool check out (for a tool with a mode argument, that mode), else {}.\n"refuse_args": the fixed arguments that make the "refuse" tool end without a purchase, else {}.\n'
 PLAN = 'You choose the questions a shopping agent sends to a shopper. Shoppers hold a few firm preferences they did not write down, each about one property of one requested product. A question reveals a preference only when it names that exact property; a property the shopper has no view on gets "don\'t mind", and one the shopper does not think about at all gets a puzzled reply, so every property named spends part of a message.\n\nYou get the request, the items with what the request already settles for each, and a numbered list of attribute keys seen on opened listings of each item\'s category, with how many of the read listings carry the key, how many different values it takes and example values. An unwritten preference may be on a property that no listed key names.\n\nChoose the properties in this order:\n0. What the request itself asks you to check with the shopper (listed under ASK FIRST when there is any), each named by the property it is about.\n1. Hinted properties. The request\'s story often points at an unwritten preference without giving its value: a sentence about something the shopper cannot judge or leaves to you, someone whose taste decides, the product\'s looks or the setting it belongs in, the person meant to use or wear it, or what is inside it. For each such sentence, name the one property it points at and the item it is about, in the order the story gives them.\nName a hinted property by a listed key of that item when one fits the hint (a hint about who will wear it: the key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry); a property no listing of the item carries comes after the item\'s three most carried keys.\n2. Then the listed keys, ranked: favour keys carried by most of the item\'s read listings whose values repeat across them in a handful of different values (a type, style, form, finish, pack or similar choice of that kind of product); then the other keys carried by most of them. A key on which nearly every read listing shows a different value, or marked one value on nearly all, comes after those. Once five or more listings were read, avoid keys seen on only one or two of them.\nSkip a property the request already settles for that item (a requirement names that property; a key whose values only repeat a required value, such as a pattern key showing the required decoration, is NOT settled), a second name for a property already chosen, a key whose values each list several purchase options at once, identifiers, model names, warranty and other logistics. Pack sizes, counts and quantities per pack are properties like any other, and a key marked [not the stated ...] is another property than that requirement, whatever words its name shares with it. Rank every item on its own: its hinted properties first, then its listed keys.\n"label" is the property\'s plain name: for a listed key, all of the key\'s words in plain spelling ("lid colour" for lidColour, "rim finish" for rim_finish; never shortened to "colour" or "finish"); only the property\'s name, no example values, no brackets, no second property.\nChoose up to COUNT for each item, best first. Return ONE JSON object and nothing else: {"ask": [{"item": item number, "label": "...", "hint": "at most 8 of the story\'s words it comes from, or an empty string"}]}, each item\'s picks in rank order'
 HEAR = 'A shopping agent asked a shopper some questions. Read each answer and return ONE JSON object and nothing else:\n{"needs": [{"item": item number, "need": "property: constraint", "points": true when the value is to be read from another listing, else false}], "drop": [{"item": item number, "property": "a requirement the shopper now gives up"}], "free": [{"item": item number, "property": "..."}], "crowded": [numbers of the questions whose answer is about how many things the message asked at once instead of the product: it asks for the questions fewer at a time, one at a time, in turn, split up or the first only, or objects to how many came together, or only tells the agent to slow down, ease off or hold back without saying it did not follow the message, in any tone, thanks or praise for holding the others back after a message that asked about several things included; not answers that say they did not follow it or want the message again, shorter, simpler or in other words, and not answers that leave the choice to the agent], "budget": the new limit of the budget when an answer changes it, as a number in the unit of BUDGET NOW below (an amount the answer gives in another unit is converted to that unit), else null}\n- "needs": every firm preference an answer states, with the exact value or limit and its unit ("at least 30 cm", "oval", "not wicker"). Name the need by the property the answer itself names, which may differ from the one asked about; several answers about one property make one need. Copy the value word for word as the answer says it, keeping its nouns and units ("at least 3 shelves", not "at least 3"); the value is only what a listing could state, from the wanted value or its limit word to its end, without the framing the answer puts around it ("oval" for "matching oval", "settled, with oval" or "oval and nothing else", "at least 30 cm" for "equal to at least 30 cm").\n- An answer can give the value by pointing at another listing (a value like, unlike or near the one on some shop\'s product, that product picked out by a few of its properties): that is ONE need on the property the answer names, with "points": true. Its value is the answer\'s own words copied exactly, from the comparison words to the end of that description, including what it says about a listing that page may name; never shorten or reword it. The properties describing the other product are not needs of this item.\n- "free": the property of each question the shopper said they do not mind about.\n- Folksy or roundabout wording that names a value still states that value. Wording that refuses to bargain over a value (it will not be traded, given up or changed) states that value as wanted; write "not X" only when the answer rejects X itself.\n- Shoppers are sometimes ironic or sarcastic: read what each answer means as a reply to its question and to how many things that message asked, not its literal words. Thanks or praise for something the message did not do asks for it; mock enthusiasm or mock agreement about a value rejects that value. Take an answer literally when it plainly says what it wants.'
 IRONY = 'Shoppers are sometimes ironic or sarcastic: read what a reply means as an answer to the message it replies to, not its literal words, and take it literally when it plainly says what it wants.'
@@ -148,6 +148,8 @@ BRIEF_EFFORT = 'low'
 PLAN_EFFORT = 'low'
 AUDIT_DEAR_EFFORT = 'low'
 CHECK_EFFORT = 'low'
+PICKS = ('cheapest', 'most', 'least')
+CHECK_OTHERS = 'OTHER LISTINGS THAT COULD CHANGE THE VERDICT (for each cart line, as marked: under a pick rule, the read listings of its item that could beat it; for a line no record proves, listings of its item that no record rules out; each with its price and its own values for the item\'s requirements):'
 ROWS_EFFORT = 'low'
 TRAIL_EFFORT = 'low'
 AUDIT_TOKENS = 8000
@@ -1271,6 +1273,7 @@ class Item:
         self.dropped: list[str] = []
         self.free: list[str] = []
         self.budget: float | None = None
+        self.pick = ''
 
 class _Hunt:
 
@@ -2193,6 +2196,8 @@ class Request:
             musts = [str(m) for m in _items(entry.get('musts')) if m]
             self.items.append(Item(str(entry.get('name') or 'the product'), str(entry.get('shelf') or ''), count, musts))
             self.items[-1].budget = _money(entry.get('budget'))
+            own = str(entry.get('pick') or '').strip().lower()
+            self.items[-1].pick = own if own in PICKS + ('any',) else ''
 
     def merge_twins(self):
         merged: list[Item] = []
@@ -2206,6 +2211,7 @@ class Request:
                 became[old] = merged.index(twin) + 1
                 twin.musts += [m for m in item.musts if m not in twin.musts]
                 twin.budget = twin.budget or item.budget
+                twin.pick = twin.pick if twin.pick in PICKS else item.pick
                 self.trace.append({'kind': 'items_merged', 'into': twin.name, 'dropped': item.name})
         self.items = merged
         return became
@@ -2519,12 +2525,33 @@ class Request:
                 text += "; described in the shopper's words, which no listing attribute states (decides nothing): " + '; '.join(told)
             parts.append(text)
 
+    def item_pick(self, number: int) -> str:
+        basket = self.brief.get('pick') or 'any'
+        if len(self.items) < 2 or not 1 <= number <= len(self.items) or not any((it.pick in PICKS for it in self.items)):
+            return basket
+        own = self.items[number - 1].pick
+        if own == 'cheapest' or own == 'any' or own == basket:
+            return own
+        return basket
+
+    def picks_differ(self) -> bool:
+        return len(self.items) > 1 and len({self.item_pick(n) for n in range(1, len(self.items) + 1)}) > 1
+
+    def pick_text(self, pick: str) -> str:
+        if pick == 'cheapest':
+            return 'the cheapest listing that fits (lowest price)'
+        if pick in ('most', 'least'):
+            return f"the {pick} {self.brief.get('pick_measure') or ''} among fitting listings".replace('  ', ' ')
+        return 'any listing that fits everything'
+
     def brief_entries(self, parts):
         brief = self.brief
         if self.budget is not None:
             parts.append('budget: ' + self.budget_text())
         pick = brief.get('pick')
-        if pick == 'cheapest':
+        if self.picks_differ():
+            parts.append('pick, per item: ' + '; '.join((f'item {n}: {self.pick_text(self.item_pick(n))}' for n in range(1, len(self.items) + 1))))
+        elif pick == 'cheapest':
             parts.append('pick: the cheapest listing that fits (lowest price)')
         elif pick in ('most', 'least'):
             parts.append(f"pick: the {pick} {brief.get('pick_measure') or ''} among fitting listings".replace('  ', ' '))
@@ -10295,44 +10322,12 @@ class CartLines:
             return [i for i in self.rows if i in text]
         return list(self.cart_lines)
 
-    def cheaper_read(self, cart: list[str]) -> list[str]:
-        if self.brief.get('pick') != 'cheapest':
-            return []
-        out: list[str] = []
-        for line in cart:
-            number = self.item_number(line)
-            price = self.price_of(line)
-            if not number or price is None:
-                continue
-            pool = self.cheaper_fits(number, cart, out, price, line)
-            out += sorted(pool, key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read]
-        return out
-
     def cheaper_fits(self, number, cart, out, price, line):
         pool = [i for i in self.named_ids(number) if i in self.full and i not in cart and (i not in out) and self.buyable(i) and (self.price_of(i) is not None) and ((self.price_of(i) or 0.0) < price - 1e-09)]
         pool = [i for i in pool if self.unstated_need(i, number) is None and self.text_fit(i, number) is not False]
         if self.bound:
             pool = [i for i in pool if not self.fit_faults([c for c in cart if c != line] + [i])]
         return pool
-
-    def others(self, skip: list[str], limit: int=30, first: list[str] | None=None) -> str:
-        lines = []
-        head, order = self.showing_order(first)
-        for ident in head + [i for i in order if i not in head]:
-            if ident in skip or self.sold_out(ident):
-                continue
-            record = self.full.get(ident) or self.rows.get(ident)
-            lines.append(_dump(_clip(record, 160))[:900])
-            if len(lines) >= limit:
-                break
-        return '\n'.join(lines)
-
-    def showing_order(self, first):
-        order = list(reversed(self.seen_order))
-        if self.brief.get('pick') == 'cheapest':
-            order.sort(key=lambda i: (i not in self.full, self.price_rank(i)))
-        head = list(first or [])
-        return (head, order)
 
     @_part
     def set_cart(self, lines: dict[str, int], keep: int) -> bool:
@@ -11220,11 +11215,47 @@ class CartCheck:
         if points:
             prompt += '\n\nPOINTS TO SETTLE:\n' + CHECK_POINTS + '\n' + '\n'.join(('- ' + point for point in points))
         prompt += self.code_checks(ids)
-        if self.brief.get('pick') in ('cheapest', 'most', 'least'):
-            first = self.cheaper_read(ids)
-            label = 'first, for each cart line, the read listings of its item cheaper than the line that state nothing against its requirements, cheapest first; then the others' if first else 'newest first'
-            prompt += f'\n\nOTHER LISTINGS SEEN ({label}):\n' + self.others(ids, 15, first)
+        verdict = self.verdict_listings(ids)
+        if verdict:
+            prompt += '\n\n' + CHECK_OTHERS + '\n' + verdict
         return (points, prompt)
+
+    def verdict_listings(self, ids: list[str]) -> str:
+        lines: list[str] = []
+        shown: set[str] = set(ids)
+        for line in ids:
+            number = self.item_number(line)
+            if not number:
+                continue
+            pick = self.item_pick(number)
+            pools: list[tuple[list[str], str]] = []
+            if pick == 'cheapest' and self.price_of(line) is not None:
+                pools.append((sorted(self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))
+            elif pick in ('most', 'least'):
+                pools.append(([i for i in reversed(self.seen_order) if i in self.named_ids(number) and i not in shown and self.buyable(i) and (not self.sold_out(i)) and (not self.ruled_out(i, number, True))][:self.limits.cheaper_read], f'other read listings of item {number} that no record rules out'))
+            if not self.states_needs(line, number):
+                pools.append(([i for i in self.ranked_fits(number, shown) if not self.ruled_out(i, number, True)][:3], f'listings of item {number} that no record rules out, for a line no record proves'))
+            for pool, why in pools:
+                for ident in pool:
+                    if ident in shown:
+                        continue
+                    shown.add(ident)
+                    lines.append(f'{ident} ({why}): ' + self.short_record(ident, number))
+        return '\n'.join(lines)
+
+    def short_record(self, ident: str, number: int) -> str:
+        record = self.full.get(ident) or self.rows.get(ident) or {}
+        title = str(record.get(self.title_key() or 'name') or record.get('name') or '')[:90]
+        parts = [title, f'price {self.price_of(ident):g}' if self.price_of(ident) is not None else 'price unknown']
+        if self.sold_out(ident):
+            parts.append('sold out')
+        for owner, need in self.needs_now():
+            if owner != number:
+                continue
+            prop = need.partition(':')[0].strip()
+            own = self.own_values(ident, prop)
+            parts.append(f"{prop}: {'; '.join(own[:2]) if own else 'not stated'}")
+        return ' | '.join(parts)
 
     def judged_check(self, limit, lead, prompt):
         judges = self.judges(limit)
@@ -11454,7 +11485,7 @@ class CartFill:
         named = [i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and (self.price_of(i) is not None)]
         proven = sorted((i for i in named if self.states_needs(i, number)), key=lambda i: self.price_of(i) or 0.0)
         mine = [need for owner, need in self.needs_now() if owner == number]
-        cheapest = self.brief.get('pick') == 'cheapest'
+        cheapest = self.item_pick(number) == 'cheapest'
 
         def standing(ident: str) -> tuple[float, ...]:
             price = self.price_of(ident) or 0.0
