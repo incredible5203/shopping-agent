@@ -1166,3 +1166,27 @@ outside its allocation.
 
 If the user reads D16's "checkpoint's hard cap" as the 880,000-byte slot limit, X0 v35 must shed about 12 KB. The
 release artifact, 816,007 bytes, is not affected either way.
+
+## 43. Release gates and the combined pre-check: X0 v35 and X2 v8 (02:05-02:40 UTC, December 10)
+
+Records are in [x0/precheck-v35/](six-candidate-r19-remediation/x0/precheck-v35/).
+- **Release gates on the checkout.**
+  - X0 v35: artifact `6d914887…`, 816,007 bytes (`ac7abcf4f`).
+  - X2 v8: artifact `aa00393b…`, 306,726 bytes (`4fb042cf4`).
+
+  All 12 gates pass for both, behaviour included, and both artifacts equal the builders'.
+- **Pre-check** (head `4fb042cf4`): not clean.
+  - The source suite executed 29,676 tests, with 2,609 failures. The development matrix loses 2 X0 completions:
+    the D7 hidden-capacity cells, reported by the builder.
+  - Structure: every pair has 0 identical functions. X0|X2 has structural Jaccard 0.0099 and no shared long text.
+    The 45 texts X0|X1 share are the frozen baseline's.
+  - 2,596 of the failing nodes are in the builder's whole-tree run. All but its 41 unassigned nodes carry a cause,
+    a transform and a contract reason.
+  - The checkout found 13 nodes the builder did not:
+    - the two X2 `money_conflict` nodes, which are known;
+    - 11 X0 nodes: 3 R10 "nominal source argument survives false act labels and meaning Yes" nodes, 4 R18 recorded
+      body replays on t-fc0b, and 4 R19 real-output regression rows.
+
+    The 11 X0 nodes went to the independent review with the 41.
+  - 116 nodes that failed in the builder's scratch tree pass in the checkout. They are environment and build
+    artefacts.
