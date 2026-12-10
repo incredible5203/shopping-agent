@@ -79,6 +79,14 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### Wrong-listing analysis (December 10, 2026)
+
+The 15 `request_not_met` goals of the replica-judged paid runs are four tasks with the same listing chosen repeatedly
+by both agents. The loop model carted each on its own reading, and the model cart check accepted it. Applied to all
+147 judged lines, fork_2's `ruled_out` stops 12 of the 15 wrong lines and none of the 115 accepted ones
+([`analysis/order_gate_check.py`](analysis/order_gate_check.py), [output](analysis/order_gate_check.out)). P-H, the
+same test at every order path, is proposed in plan section 18.
+
 ### Step budget analysis (December 10, 2026)
 
 Steps end long baskets, but they do not cost items. In race 48, `sasu_v8` reached and opened every item early. It
