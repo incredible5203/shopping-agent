@@ -1391,7 +1391,7 @@ The other failure groups reproduce findings the reviews already made:
 - The qualifying decision rests on the sealed practice-world run (D30/D33).
 - The race score depends on the robustness this corpus measures.
 
-## 50. X2 v9 integrated (package 9, under a frozen held-out set and a no-regression gate; about 05:10 UTC, December 10)
+## 50. X2 v9 integrated (package 9, under a frozen held-out set and a no-regression gate; 04:42 UTC, December 10)
 
 The builder's record is [x2/x2-package9.md](six-candidate-r19-remediation/x2/x2-package9.md), with its `.json` and
 transform proposal. Package 9 fixes the v8 review's held-out regressions and findings (N1-N7, N9-N14). Before any
@@ -1419,7 +1419,7 @@ passed a gate on that set and on the v8 reviewer's held-out worlds: no world tha
 - `identities.json` advances X2 from v8 (committed `6eb29a746`) to v9.
 - Every X2 test file passes in the checkout: 460 tests, including the two `money_conflict` nodes, now through N14.
 
-## 51. X2 v9 release gate; checkpoint accepts a fast-forwarded public reference (about 05:20 UTC, December 10)
+## 51. X2 v9 release gate; checkpoint accepts a fast-forwarded public reference (04:44 UTC, December 10)
 
 - **Release gate (`release_x.py X2`) on the checkout:** all 12 gates pass. Artifact `7e30a488…`, 322,720 bytes; it
   equals the builder's.
@@ -1431,7 +1431,7 @@ passed a gate on that set and on the v8 reviewer's held-out worlds: no world tha
   - The practice-world runner keeps its own copy, pinned at `6b1342b` (`notes/practice-world/runner.lock`). 77916de
     changes only cost reporting, which runs in `shadow` by default.
 
-## 52. X2 v10 integrated: the shared corpus's 4 losses corrected at their rules (about 05:40 UTC, December 10)
+## 52. X2 v10 integrated: the shared corpus's 4 losses corrected at their rules (05:28 UTC, December 10)
 
 On the shared corpus, X2 v9 lost 4 worlds that v8 had right: 2 in tool descriptions that name other tools, and 2
 in consent replies. The builder received only those feature names and verdicts. It then froze a second held-out
