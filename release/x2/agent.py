@@ -1271,10 +1271,15 @@ class Toolbox:
 
     DIRECTIVES = frozenset(('call', 'calling', 'use', 'using', 'invoke', 'run', 'try', 'see', 'choose', 'pick',
                             'prefer'))
-    CONTRASTS = (('instead', 'of'), ('rather', 'than'), ('unlike',), ('other', 'than'))
+    CONTRASTS = (('instead', 'of'), ('rather', 'than'), ('unlike',), ('other', 'than'), ('than',))
     DETERMINERS = frozenset(('the', 'a', 'an', 'your', 'this', 'that', 'its', 'our', 'my', 'their', 'every', 'each'))
-    LEADS = frozenset(('if', 'when', 'whenever', 'unless', 'to', 'should', 'once', 'where', 'in'))
-    COORDINATORS = frozenset(('or', 'and', 'then', 'otherwise'))
+    COPULAS = frozenset(('is', 'are', 'was', 'were', 'be', 'remains', 'becomes'))
+    MEANS = frozenset(('via', 'through', 'by', 'with'))
+    OPENERS = frozenset(('which', 'that', 'who', 'while', 'whereas', 'when', 'before', 'after', 'until', 'if', 'unless',
+                         'because', 'since', 'once', 'where', 'whenever'))
+    LEADS = frozenset(('if', 'when', 'whenever', 'unless', 'to', 'should', 'once', 'where', 'in', 'for', 'with',
+                       'without', 'after', 'before', 'on', 'at', 'by', 'from', 'as'))
+    COORDINATORS = frozenset(('or', 'and', 'then', 'otherwise', 'but'))
 
     @staticmethod
     def _units(text):
@@ -1299,11 +1304,21 @@ class Toolbox:
         for run in self.CONTRASTS:
             if any(tuple(before[k:k + len(run)]) == run for k in range(len(before))):
                 return 'contrast'
-        if any(word in self.DIRECTIVES for word in before[-2:]):
-            return 'directive'
         if before and before[-1] in self.DETERMINERS:
             return 'noun'
+        if any(word in self.DIRECTIVES for word in before[-2:]):
+            return 'directive'
+        if before and (before[-1] in self.COPULAS | self.MEANS or (len(before) > 1 and before[-2] in self.COPULAS and
+                                                                    before[-1] in ('only', 'just', 'also', 'always'))):
+            return 'about'
+        if start == 0 or before[-1] in self.OPENERS:
+            return 'subject'
         return 'mention'
+
+    @staticmethod
+    def _word(word):
+        word = word.strip('"\'`:;()[]').casefold()
+        return word[:-2] if word.endswith("'s") else word
 
     def own(self, face):
         names = [str(name).casefold() for name in self.tool_names if name != face.name]
@@ -1311,8 +1326,8 @@ class Toolbox:
             return face
         kept_units, changed = [], False
         for unit in self._units(face.description or ''):
-            segments = [segment.strip() for segment in unit.split(',')]
-            words_of = [[word.strip('"\'`:').casefold() for word in segment.split()] for segment in segments]
+            segments = [segment.strip() for segment in unit.replace(':', ',').split(',')]
+            words_of = [[self._word(word) for word in segment.split()] for segment in segments]
             keep = [True] * len(segments)
             for index, words in enumerate(words_of):
                 cut, strip = None, []
@@ -1327,17 +1342,24 @@ class Toolbox:
                         if kind == 'directive':
                             verb = max(k for k in range(max(0, start - 2), start) if words[k] in self.DIRECTIVES)
                             coord = [k for k in range(0, verb) if words[k] in self.COORDINATORS]
-                            cut = coord[-1] if coord else 0
+                            cut = min(cut, coord[-1] if coord else 0) if cut is not None else (coord[-1] if coord else 0)
+                        elif kind == 'about':
+                            cut = 0
+                        elif kind == 'subject':
+                            at = start - 1 if start and words[start - 1] in self.OPENERS else start
+                            cut = min(cut, at) if cut is not None else at
                         elif kind in ('contrast', 'mention'):
                             strip.extend(range(start, start + width))
                 if cut is not None:
                     changed = True
                     if cut == 0:
                         keep[index] = False
-                        back = index - 1
-                        while back >= 0 and keep[back] and words_of[back][:1] and words_of[back][0] in self.LEADS:
-                            keep[back] = False
-                            back -= 1
+                        for step in (-1, 1):
+                            near = index + step
+                            while 0 <= near < len(segments) and keep[near] and words_of[near][:1] and \
+                                    words_of[near][0] in self.LEADS:
+                                keep[near] = False
+                                near += step
                     else:
                         words_of[index] = words[:cut]
                         segments[index] = ' '.join(words[:cut])
@@ -5130,28 +5152,53 @@ class Questioner:
 class ReplyReader:
     CONTRAST = frozenset(('but', 'however', 'except', 'instead', 'rather', 'though', 'although', 'only', 'wait',
                           'actually', 'cheaper', 'different', 'another', 'other'))
-    CONDITIONAL = (('if',), ('unless',), ('provided',), ('providing',), ('assuming',), ('as', 'long', 'as'),
-                   ('so', 'long', 'as'), ('on', 'condition'), ('on', 'the', 'condition'), ('subject', 'to'),
-                   ('given', 'that'), ('in', 'case'))
-    TEMPORAL = (('as', 'soon', 'as'), ('once',), ('whenever',))
-    DEFERENCE = frozenset(('think', 'feel', 'believe', 'like', 'want', 'prefer', 'wish', 'see', 'agree', 'reckon'))
+    SUBORDINATORS = (('if',), ('unless',), ('provided',), ('providing',), ('assuming',), ('as', 'long', 'as'),
+                     ('so', 'long', 'as'), ('subject', 'to'), ('given', 'that'), ('in', 'case'), ('as', 'soon', 'as'),
+                     ('once',), ('whenever',), ('when',), ('after',))
+    READINESS = frozenset(('ready', 'happy', 'okay', 'ok', 'fine', 'good', 'convenient', 'possible', 'suit', 'suits',
+                           'soon', 'sooner', 'asap', 'work', 'works', 'able', 'like', 'want', 'wish', 'prefer',
+                           'please', 'think', 'feel', 'believe', 'reckon', 'agree', 'see', 'can', 'could', 'need'))
+    JUDGES = frozenset(('think', 'feel', 'believe', 'reckon', 'agree', 'see', 'like', 'want', 'prefer', 'wish'))
+    AUXILIARY = frozenset(('re', 'are', 've', 'have', 'll', 'will', 'would', 'do', 'is', 's', 'feel'))
+    GRACE = frozenset(('problem', 'worry', 'worries', 'rush', 'hurry', 'condition', 'objection', 'issue', 'trouble'))
 
     @classmethod
     def conditional(cls, text):
-        pieces = Fold.parts(text)
-        for runs, temporal in ((cls.CONDITIONAL, False), (cls.TEMPORAL, True)):
-            for run in runs:
+        parts = [str(text)]
+        for mark in ',.;:!?\u2014\u2013':
+            parts = [piece for part in parts for piece in part.split(mark)]
+        for part in parts:
+            pieces = Fold.parts(part.replace(' - ', ' , '))
+            for run in cls.SUBORDINATORS:
                 at = Fold.find_run(pieces, list(run))
                 while at >= 0:
-                    after = [piece for piece in pieces[at + len(run):at + len(run) + 4] if piece != 'that']
-                    subject = after[0] if after else None
-                    if subject is not None and subject not in ('possible', 'soon'):
-                        if subject != 'you':
-                            return True
-                        verb = after[1] if len(after) > 1 else None
-                        if not temporal and verb not in cls.DEFERENCE:
-                            return True
+                    clause = [piece for piece in pieces[at + len(run):] if piece != 'that']
+                    if clause and not cls._plain(clause):
+                        return True
                     at = Fold.find_run(pieces, list(run), at + 1)
+            for index, piece in enumerate(pieces):
+                if Fold.singular(piece) == 'condition' and not set(pieces[max(0, index - 2):index]) & {'no', 'without'}:
+                    return True
+        return False
+
+    @classmethod
+    def _plain(cls, clause):
+        content = [piece for piece in clause if piece not in SourceText.FUNCTION and piece not in cls.AUXILIARY and
+                   len(piece) > 1]
+        if set(content) <= cls.READINESS:
+            return True
+        if clause[0] == 'you':
+            rest = [piece for piece in clause[1:] if piece not in cls.AUXILIARY]
+            if rest and rest[0] in cls.JUDGES:
+                return True
+        return False
+
+    @classmethod
+    def graceful(cls, source, index):
+        for token in source.tokens[index + 1:index + 4]:
+            if token.kind == 'function':
+                continue
+            return Fold.singular(token.norm) in cls.GRACE
         return False
     AFFIRM = frozenset(('yes', 'yeah', 'yep', 'sure', 'ok', 'okay', 'fine', 'go', 'ahead', 'please', 'proceed', 'do',
                         'it', 'that', 'great', 'perfect', 'good', 'sounds', 'alright', 'absolutely', 'definitely',
@@ -5234,7 +5281,9 @@ class ReplyReader:
             heard = answer_span is not None and answer_span[0] <= token.index < answer_span[1]
             if token.index in changed or (source.owners[token.index] and not heard):
                 continue
-            if token.kind in ('number', 'unit', 'cue', 'negation') or token.norm in ReplyReader.CONTRAST:
+            if token.kind == 'negation' and ReplyReader.graceful(source, token.index):
+                pass
+            elif token.kind in ('number', 'unit', 'cue', 'negation') or token.norm in ReplyReader.CONTRAST:
                 contrast = True
             if not heard and token.kind != 'function' and token.norm not in ReplyReader.AFFIRM:
                 residue.append(token.norm)
