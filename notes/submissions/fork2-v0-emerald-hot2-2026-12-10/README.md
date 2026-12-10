@@ -23,3 +23,20 @@ The [ledger](ledger.json) holds the receipt, the staging checks, the cost projec
 - Admission is not qualification. Follow the qualifying result on the public status API, and record it here as a new observation.
 
 No key, management key or wallet secret is recorded here.
+
+## Qualifying result (observed 2026-12-10 12:10 UTC)
+
+`ELIGIBLE`, final score **0.9333**, active qualifier in race 50. Both qualifying runs scored 0.9333 (28 of 30 passed
+each), completed 12:01 UTC. The four failed episodes are all `request_not_met`:
+
+| Run | Task | Ending | Steps |
+|---|---|---|---|
+| 0 | `t-6d9462687c` | order | 13 |
+| 0 | `t-fc0b16b797` | order | 31 |
+| 1 | `t-fc0b16b797` | order | 34 |
+| 1 | `t-108fbf1075` | decline | 30 |
+
+`t-fc0b16b797` failed in both runs; it is the glasses task whose correct ending is a decline, still open in the fork_2
+analysis. The per-episode summary is in
+[observations/qualifying-feedback-summary.json](observations/qualifying-feedback-summary.json). The R20 replica scored
+these bytes 28/30 plus 1 unjudged (run22); the real score is 28/30 in each run.

@@ -50,7 +50,7 @@
   "agent_name_in_artifact": "the name 'train' occurs nowhere in the artifact as a word"
  },
  "originality_at_submission": {
-  "vs_source_structural_jaccard": 0.890,
+  "vs_source_structural_jaccard": 0.89,
   "vs_source_prompt_jaccard": 0.946,
   "vs_source_identical_functions": 1004,
   "vs_source_shared_prompt_paragraphs": 177,
@@ -63,14 +63,68 @@
   "rules": "AGENTS.md run-cost rules 1-4",
   "episode_ceiling_usd": 0.0377,
   "qualifying_usd": 0.63,
-  "qualifying_limit_usd": 1.60,
+  "qualifying_limit_usd": 1.6,
   "race_usd_about": 2.29,
-  "race_limit_usd": 4.00,
+  "race_limit_usd": 4.0,
   "basis": "run22 (these exact bytes) $0.0142 per episode on the qualifying replica, plus the validator's $0.0067 per task; race at race 48's item mix taking $0.021 for every multi-item episode"
  },
  "evidence": {
   "run22_qualifying_replica": "28/30 plus 1 unjudged, $0.0142 per episode (max $0.0307)",
   "run20_four_goal_baskets": "15/24 goals, 2 of 6 complete (P-N source; R-O1 and R-O2 do not touch basket paths)"
  },
- "qualifying": null
+ "qualifying": {
+  "observed_utc": "2026-12-10T12:10:26Z",
+  "state": "ELIGIBLE",
+  "final_score": 0.9333,
+  "success_count": 2,
+  "required_successes": 2,
+  "is_active_qualifier": true,
+  "runs": [
+   {
+    "score": 0.9333,
+    "passed": 28,
+    "failed": 2,
+    "completed_at": "2026-12-10T12:01:22Z"
+   },
+   {
+    "score": 0.9333,
+    "passed": 28,
+    "failed": 2,
+    "completed_at": "2026-12-10T12:01:19Z"
+   }
+  ],
+  "failed_episodes": [
+   {
+    "run": 0,
+    "task": "t-6d9462687c",
+    "category": "request_not_met",
+    "termination": "placed_order",
+    "steps": 13
+   },
+   {
+    "run": 0,
+    "task": "t-fc0b16b797",
+    "category": "request_not_met",
+    "termination": "placed_order",
+    "steps": 31
+   },
+   {
+    "run": 1,
+    "task": "t-fc0b16b797",
+    "category": "request_not_met",
+    "termination": "placed_order",
+    "steps": 34
+   },
+   {
+    "run": 1,
+    "task": "t-108fbf1075",
+    "category": "request_not_met",
+    "termination": "declined",
+    "steps": 30
+   }
+  ],
+  "threshold": 0.55,
+  "race": "race 50 (suite 160)",
+  "summary": "observations/qualifying-feedback-summary.json"
+ }
 }
