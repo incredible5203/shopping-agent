@@ -2180,3 +2180,22 @@ honest responders. Real model output had never been measured, and it differs: re
 the code path and the decline rule to wrong outcomes. The real-output episodes on the replica are development data
 (not sealed), and they are the evidence for the next root causes. Using them takes paid real-output runs beyond
 D37's 10-task check; that is the user's decision.
+
+## 79. Decision D39: X2 development stops (user, about 14:45 UTC, December 10)
+
+The user decided: "X2갱신은 중지하시오".
+- The X2 v14 builder was stopped while it was running its final gates. It wrote nothing to the checkout.
+- X2's last integrated state is v13 (`ab74d22c5`, release `6f01f6156`), and its last version file is
+  `xfamily/X2/agent_v2.py`.
+- D38's further sealed run for X2 is not used.
+
+This matches U1 of Kevin's analysis
+[x-family-and-fork1-update-ceiling-2026-12-10.md](../x-family-and-fork1-update-ceiling-2026-12-10.md). That analysis
+argues the X lines have reached their update limit: their model of the world lives in code, and each real
+measurement exposed one more feature that code had not anticipated. It recommends the following:
+- X0: the terminal test of section 4. The approved sealed run decides; below 0.70, X0 is retired.
+- X2: stop now.
+- Kevin's U2 and U3 concern the forks. The X assets (veto audit, sealed protocol, held-out sets, real-output check)
+  become shared gates for the forks.
+
+X0's terminal test awaits the user. Its real-output check (section 78) already shows 2 correct of 10.
