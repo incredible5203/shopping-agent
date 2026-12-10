@@ -1,0 +1,1297 @@
+[
+ {
+  "event": "inference_policy",
+  "pin": null,
+  "brief_lead": "LIGHT",
+  "ceiling": 0.03774444444444445,
+  "call_cap": 36
+ },
+ {
+  "event": "roles",
+  "unsettled": [],
+  "roles": {
+   "contrast_products": [
+    "inspect_many",
+    true
+   ],
+   "submit_purchase": [
+    "buy",
+    true
+   ],
+   "trolley_contents": [
+    "basket_view",
+    true
+   ],
+   "decline": [
+    "decline",
+    true
+   ],
+   "contact_customer": [
+    "message",
+    true
+   ],
+   "detail_product": [
+    "inspect",
+    true
+   ],
+   "find_goods": [
+    "search",
+    true
+   ],
+   "put_quantity/plus": [
+    "basket_add",
+    true
+   ],
+   "put_quantity/discard": [
+    "basket_remove",
+    true
+   ]
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "brief",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.013403,
+  "cited": false,
+  "cost": 0.0003008
+ },
+ {
+  "event": "brief",
+  "status": "accepted",
+  "calls": 1,
+  "repaired": 0,
+  "usable": true,
+  "origin": "model",
+  "items": 1,
+  "musts": 2,
+  "duties": 0,
+  "debts": 0,
+  "unsupported": 0,
+  "unclear": 3,
+  "open_words": 34,
+  "negated_words": 2,
+  "aim": "any"
+ },
+ {
+  "event": "frontier",
+  "decision": 1,
+  "revision": 0,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 1,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "shape",
+  "tool_role": "search",
+  "origin": "witness",
+  "routes": 6
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 2,
+  "revision": 1,
+  "expansions": 4,
+  "probes": 4,
+  "work": 8,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1443,
+  "live": 4,
+  "gaps": {
+   "discover": 5,
+   "open_many": 1,
+   "open": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 2,
+  "value": 0.4607,
+  "question": null
+ },
+ {
+  "event": "shape",
+  "tool_role": "inspect_many",
+  "origin": "witness",
+  "routes": 5
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 3,
+  "revision": 6,
+  "expansions": 1,
+  "probes": 1,
+  "work": 2,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0536,
+  "live": 1,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009979,
+  "cited": false,
+  "cost": 0.0001405
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 4,
+  "revision": 7,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 3,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 5,
+  "revision": 8,
+  "expansions": 4,
+  "probes": 4,
+  "work": 8,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 4,
+  "gaps": {
+   "discover": 5,
+   "open_many": 1,
+   "open": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 4,
+  "value": 0.2309,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 6,
+  "revision": 13,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 5,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 7,
+  "revision": 14,
+  "expansions": 4,
+  "probes": 4,
+  "work": 8,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.5773,
+  "live": 4,
+  "gaps": {
+   "discover": 5,
+   "open_many": 1,
+   "open": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 6,
+  "value": 0.7858,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 8,
+  "revision": 19,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 7,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 9,
+  "revision": 20,
+  "expansions": 1,
+  "probes": 1,
+  "work": 2,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 1,
+  "gaps": {
+   "discover": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 8,
+  "value": 0.1881,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 3,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 10,
+  "revision": 21,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.5773,
+  "live": 3,
+  "gaps": {
+   "discover": 4,
+   "open_many": 1,
+   "open": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 9,
+  "value": 0.3663,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 3,
+  "asked": 3
+ },
+ {
+  "event": "frontier",
+  "decision": 11,
+  "revision": 25,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 10,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 12,
+  "revision": 26,
+  "expansions": 1,
+  "probes": 1,
+  "work": 2,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1155,
+  "live": 1,
+  "gaps": {
+   "discover": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 11,
+  "value": 0.328,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 13,
+  "revision": 27,
+  "expansions": 4,
+  "probes": 4,
+  "work": 8,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.5773,
+  "live": 4,
+  "gaps": {
+   "discover": 4,
+   "open_many": 1,
+   "open": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 12,
+  "value": 0.4312,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 14,
+  "revision": 32,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 13,
+  "value": 0.3844,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 15,
+  "revision": 33,
+  "expansions": 4,
+  "probes": 4,
+  "work": 8,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.5773,
+  "live": 4,
+  "gaps": {
+   "discover": 4,
+   "open_many": 1,
+   "open": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 14,
+  "value": 0.5196,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 16,
+  "revision": 38,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 15,
+  "value": 0.3979,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 17,
+  "revision": 39,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 4
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 16,
+  "value": 0.3974,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 1,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 18,
+  "revision": 40,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 17,
+  "value": 0.2312,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": null
+ },
+ {
+  "event": "frontier",
+  "decision": 19,
+  "revision": 41,
+  "expansions": 2,
+  "probes": 2,
+  "work": 4,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 2,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 18,
+  "value": 0.1389,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 20,
+  "revision": 42,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 3,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 19,
+  "value": 0.1732,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 3,
+  "asked": 3
+ },
+ {
+  "event": "frontier",
+  "decision": 21,
+  "revision": 46,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 20,
+  "value": 0.2661,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 22,
+  "revision": 47,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1155,
+  "live": 3,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 21,
+  "value": 0.302,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 3,
+  "asked": 3
+ },
+ {
+  "event": "frontier",
+  "decision": 23,
+  "revision": 51,
+  "expansions": 0,
+  "probes": 0,
+  "work": 0,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.0,
+  "live": 0,
+  "gaps": {
+   "discover": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 22,
+  "value": 0.3062,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 24,
+  "revision": 52,
+  "expansions": 1,
+  "probes": 1,
+  "work": 2,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1155,
+  "live": 1,
+  "gaps": {
+   "discover": 3
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 23,
+  "value": 0.2572,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 25,
+  "revision": 53,
+  "expansions": 2,
+  "probes": 2,
+  "work": 4,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1155,
+  "live": 2,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 24,
+  "value": 0.2498,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 26,
+  "revision": 54,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 6,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 6
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 25,
+  "value": 0.7342,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 27,
+  "revision": 59,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "inference",
+  "outcome": "delivered",
+  "purpose": "judge",
+  "stage": 0,
+  "model": "anthropic/claude-haiku-5.5",
+  "reservation": 0.009888,
+  "cited": false,
+  "cost": 0.0001308
+ },
+ {
+  "event": "judge",
+  "listings": 1,
+  "status": "accepted",
+  "calls": 1,
+  "applied": 1
+ },
+ {
+  "event": "frontier",
+  "decision": 28,
+  "revision": 60,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 26,
+  "value": 0.269,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 29,
+  "revision": 61,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 6,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 27,
+  "value": 0.2791,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 30,
+  "revision": 62,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 7,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 6
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 28,
+  "value": 0.1867,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 31,
+  "revision": 67,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 3,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 29,
+  "value": 0.2725,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": true,
+  "proof": "null cursor",
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 32,
+  "revision": 68,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 2,
+   "open_many": 1,
+   "open": 2
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 30,
+  "value": 0.1947,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 33,
+  "revision": 69,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 6,
+  "gaps": {
+   "discover": 2,
+   "open_many": 1,
+   "open": 5
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 31,
+  "value": 0.2592,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 34,
+  "revision": 74,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 2,
+   "open": 1,
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 32,
+  "value": 0.2372,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 35,
+  "revision": 75,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.451,
+  "live": 7,
+  "gaps": {
+   "discover": 2,
+   "open_many": 1,
+   "open": 5,
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open_many",
+  "band": 2,
+  "step": 33,
+  "value": 0.7054,
+  "question": null
+ },
+ {
+  "event": "opened",
+  "count": 4,
+  "asked": 4
+ },
+ {
+  "event": "frontier",
+  "decision": 36,
+  "revision": 80,
+  "expansions": 3,
+  "probes": 3,
+  "work": 6,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "reading is worth a step",
+  "score": 0.1425,
+  "live": 3,
+  "gaps": {
+   "discover": 2,
+   "open": 1,
+   "ask": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "discover",
+  "band": 2,
+  "step": 34,
+  "value": 0.2748,
+  "question": null
+ },
+ {
+  "event": "rows",
+  "count": 4,
+  "ended": false,
+  "proof": null,
+  "anomaly": "declared total changed"
+ },
+ {
+  "event": "frontier",
+  "decision": 37,
+  "revision": 81,
+  "expansions": 6,
+  "probes": 6,
+  "work": 12,
+  "truncated": false,
+  "state": "OPEN",
+  "reason": "open the chosen listing before buying",
+  "score": 0.451,
+  "live": 6,
+  "gaps": {
+   "open": 1
+  }
+ },
+ {
+  "event": "gap",
+  "kind": "open",
+  "band": 1,
+  "step": 35,
+  "value": 1.0,
+  "question": null
+ },
+ {
+  "event": "shape",
+  "tool_role": "inspect",
+  "origin": "witness",
+  "routes": 5
+ },
+ {
+  "event": "frontier",
+  "decision": 38,
+  "revision": 82,
+  "expansions": 5,
+  "probes": 5,
+  "work": 10,
+  "truncated": false,
+  "state": "ABSENT",
+  "reason": "no candidate fits and none writes the request",
+  "score": 0.1425,
+  "live": 5,
+  "gaps": {}
+ },
+ {
+  "event": "gap",
+  "kind": "decline",
+  "band": 0,
+  "step": 36,
+  "value": 0.0,
+  "question": null
+ },
+ {
+  "event": "episode",
+  "outcome": "finished",
+  "reason": "decline",
+  "stage": "cycling",
+  "steps": 36,
+  "messages": 0,
+  "calls": 3,
+  "spend": 0.000572,
+  "store": {
+   "categories": 0,
+   "outcome": "unknown",
+   "revision": 0
+  },
+  "dropped": 0
+ }
+]

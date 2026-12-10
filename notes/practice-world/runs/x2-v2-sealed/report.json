@@ -1,0 +1,45 @@
+{
+  "aggregate_score": 0.06666666666666667,
+  "category_counts": {
+    "correct": 2,
+    "did not finish": 25,
+    "request not met": 3
+  },
+  "requirement_violating_orders": 1,
+  "run": {
+    "agent_copy_sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0",
+    "agent_file": "agent_v2.py",
+    "agent_sha256": "383d47f7df5f49f9df2c9a8f256e662eb9f7b3b24bf531708de137cd2ad2aed0",
+    "console_log": "/work/_tensor/oro/practice-runner/run-logs/x2-v2-sealed.console.txt",
+    "error": null,
+    "finished_utc": "2026-12-10T13:07:09Z",
+    "label": "x2-v2-sealed",
+    "local_timeout_s": 300,
+    "max_workers": 30,
+    "pack_sha256": "deea6de0ba52834e6853f7fee913c5b29679a2792561f81b50050df16f3f2dc4",
+    "run_dir": "/work/_tensor/oro/practice-runner/oro-6b1342b/logs/environment-runs/local-2602a11a1c624d8b9fa0d54027100002",
+    "run_id": "local-2602a11a1c624d8b9fa0d54027100002",
+    "runner_commit": "6b1342b52d5172bfa4e04e4ab7aa8f81a12b7e7a",
+    "runner_exit": 0,
+    "sandbox_image": "sha256:1fe4030d5e96266c131aa2e447fb6c62f82225c4350805b31ce7c1c92df81f9d",
+    "started_utc": "2026-12-10T13:06:32Z",
+    "world_id": "w-095308155916"
+  },
+  "schema": "oro-private.practice_report.v1",
+  "spend": {
+    "agent_completion_tokens": 40413,
+    "agent_cost_missing_calls": 0,
+    "agent_inference_calls": 127,
+    "agent_inference_cost_usd": 0.033059,
+    "agent_inference_failed": 16,
+    "agent_prompt_tokens": 122631,
+    "key_usage_after_usd": 2.561327,
+    "key_usage_before_usd": 2.526341,
+    "key_usage_delta_usd": 0.034986,
+    "note": "key_usage_delta covers every call on the key in the window (agent, shopper classifier, and any other user of the key)",
+    "shopper_and_other_usd": 0.001927
+  },
+  "status": "completed",
+  "task_count": 30,
+  "wrong_declines": 2
+}

@@ -2008,3 +2008,42 @@ The record is [x2/x2-package13.md](six-candidate-r19-remediation/x2/x2-package13
 - `tests/test_x2_package13.py` (23 tests) joins the tree.
 - `identities.json` advances X2 from v12 to v13.
 - All X2 test files pass in the checkout (573).
+
+## 72. X2 v2 (v13): real-output check passed, sealed run 0.067 (13:05-13:08 UTC, December 10)
+
+**Real-output check (D37), on the replica, development data.** 10 tasks with real model calls, recorded in
+`notes/qualifying-replica/paid/run3-x2v13-realcheck/`.
+- All 10 episodes finished.
+- Verdicts: 3 correct, 3 unjudged, 2 `needs_not_found`, 2 `request_not_met`.
+- Cost: $0.0147.
+
+The protocol holds on real output, so the check passes.
+
+**Sealed run `x2-v2-sealed`** (`xfamily/X2/agent_v2.py`, `383d47f7…`).
+
+| | Result |
+|---|---|
+| Score | **0.067**: 2 correct, 25 did not finish, 3 request not met |
+| Requirement-violating orders / wrong declines | 1 / 2 |
+| Key total | $0.035 |
+| Wall time | about 40 s |
+
+**Diagnosis from X2's own telemetry only.**
+- **Episode ends:**
+  - 24 of 30 episodes stopped as `delivery_unknown` in the search stage;
+  - the store refused 51 calls in the discovery gap;
+  - 26 BRIEF repairs were refused, and every BRIEF route was exhausted.
+- **Roles:** they were assigned with certainty and without conflict.
+- **Calls:** 16 of 127 model calls returned 429.
+- **The interface.** The practice world is a runtime-4.1.0 pack. Its search tool has a typed mode, and the store
+  refuses X2's search calls. On the qualifying replica (runtime-4.0.0 contract) the same engine finishes every
+  episode.
+
+**Root cause, stated as a hypothesis to confirm from public data.** Both lines were developed and accepted on the
+qualifying contract and the race-48 contract variant. The practice world's runtime-4.1.0 interface differs: a typed or
+structured search argument and the tool shapes of the composite packs. X0's plan-validation failures (section 69) may
+share this cause. The sealed run's details are not used for patching (D23). The interface is to be learnt from public
+sources: harvested race-49 episodes through the unauthenticated public feedback API, and the public runtime
+documentation.
+
+**Consequence.** Neither line meets D30. The submission decision waits.
