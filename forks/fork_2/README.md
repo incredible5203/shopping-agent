@@ -79,6 +79,27 @@ After P-B, structural Jaccard against the public Sasu v1 source is 0.967. The pr
 replaced numeric ceilings with the ORO-aligned checks, but the R3 rejection at 0.95 is a caution. The amount of change
 is decided at freeze.
 
+### P-F. Per-item budgets (December 10, 2026)
+
+Done in the working source.
+- The brief's items carry their own price limit (`budget`, or null). The whole-order `budget` is filled only when the
+  request states a limit for the whole order.
+- With several items, each item's own limit becomes its price requirement (`price: at most <limit / quantity>`). Every
+  check Sasu already applies to price requirements then holds it: search caps, proof, the ruled-out test, fills.
+- A whole-order budget equal to one item's own limit is that limit read twice, and is dropped.
+- With one item, a limit written on the item becomes the budget.
+- Requests with a single total behave as before.
+
+Evidence:
+- The paid comparison: a brief total below the sum of the item budgets declined 7 of 11 baskets, against 2 of 28 read
+  correctly.
+- [`checks/budgets.py`](checks/budgets.py) 7/7. Before: 5/7. It declined when the total was read as one item's limit,
+  and it bought over an item's own limit.
+- Other checks unchanged: finish 13/13, items 5/5, interview 4/4, caps 5/5, decline tasks 3/3; `value_match.py` still
+  picks a correct listing in 17 of 27 tasks.
+- Gate: nothing added. Structural Jaccard 0.950 and prompt Jaccard 0.971 against v8, so the tool's similarity ceiling
+  now passes.
+
 ## Paid comparison (December 10, 2026, on the user's instruction)
 
 The unmodified public v8 (control, `control/agent_v8.py`) and the working source with P-A to P-E (`8eb1e775…`, build
