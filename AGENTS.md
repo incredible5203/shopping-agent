@@ -1770,9 +1770,9 @@ D33 is recorded in "Run cost and key refusals" above.
 ## Decisions D39-D43 (user, December 10, 2026)
 
 - **Sources.**
-  - D39 came from the user's instruction "X2갱신은 중지하시오" (R19 remediation record, section 79).
+  - D39 came from the user's instruction "Stop the X2 updates" (translated) (R19 remediation record, section 79).
   - D40-D43 came from the user's decision on Kevin's
-    [update-ceiling evaluation](notes/x-family-and-fork1-update-ceiling-2026-12-10.md): "권고대로 결정한다"
+    [update-ceiling evaluation](notes/x-family-and-fork1-update-ceiling-2026-12-10.md): "Decided as recommended" (translated)
     (U1-U4).
 - **Records.** Both are in the [R19 remediation record](notes/six-candidate-r19-remediation.md), sections 79
   and 80.

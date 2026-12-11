@@ -1,7 +1,7 @@
 # fork_2 update plan: the version after v1 (`agent_v2.py`), confirmed
 
-**Status.** Written and confirmed at the user's instruction on December 11, 2026, about 00:40 UTC ("현재 판본을
-동결시키고 다음 판본 갱신을 위한 계획을 확정하시오"). It follows the
+**Status.** Written and confirmed at the user's instruction on December 11, 2026, about 00:40 UTC ("Freeze the
+current version and confirm the plan for the next version's update", translated). It follows the
 [train v2 plan](update-plan-train-v2-2026-12-10.md), whose version is now frozen.
 
 **Builder and author.** Kevin's session.
@@ -209,7 +209,7 @@ D-F2-1 is $5. The update to v1 spent $1.5525, leaving **$3.45**.
 | Two four-goal basket runs | about $0.26 |
 
 That is about $1.1, leaving about $2.3 in reserve. The user's standing approval of paid evaluations for updates applies
-("갱신에 필요한 유료판정은 승인한다"). Every run is recorded in the build log with its command, bytes, cost and result.
+("The paid evaluations the update needs are approved", translated). Every run is recorded in the build log with its command, bytes, cost and result.
 
 ## 7. Shared with fork_1
 

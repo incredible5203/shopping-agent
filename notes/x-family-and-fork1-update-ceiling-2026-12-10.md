@@ -236,12 +236,12 @@ D20 fixed the X lines' decision axiom. It did not change where their world model
 
 ## 9. Decisions (user, about 14:50 UTC, December 10)
 
-The user decided "권고대로 결정한다" on U1-U4. They are recorded in AGENTS.md, "Decisions D39-D43", and in the R19
+The user decided "Decided as recommended" (translated) on U1-U4. They are recorded in AGENTS.md, "Decisions D39-D43", and in the R19
 remediation record, sections 79 and 80.
 
 | Here | Decision | Content |
 |---|---|---|
-| U1 (X2) | **D39** | X2 development stops. v14 is not built, and D38's sealed run is not used. The user also gave this directly: "X2갱신은 중지하시오". |
+| U1 (X2) | **D39** | X2 development stops. v14 is not built, and D38's sealed run is not used. The user also gave this directly: "Stop the X2 updates" (translated). |
 | U1 (X0) | **D40** | X0 is retired, and the X-family focus ends. See below. |
 | U2 | **D41** | fork_1 v8 is proposed for `cruz` after the hotkey check. No v9 before its first race score; the thresholds of section 6 then apply. |
 | U3 | **D42** | Development effort concentrates on fork_2. |

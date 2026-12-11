@@ -2203,7 +2203,7 @@ X0's terminal test awaits the user. Its real-output check (section 78) already s
 ## 80. Decisions D40-D43: X0 retired; fork_1 races v8 first; focus on fork_2 (user, about 14:50 UTC, December 10)
 
 **The decision.** On Kevin's [update-ceiling evaluation](x-family-and-fork1-update-ceiling-2026-12-10.md), the user
-decided: "권고대로 결정한다" (U1-U4). The full wording is in AGENTS.md, "Decisions D39-D43".
+decided: "Decided as recommended" (translated; U1-U4). The full wording is in AGENTS.md, "Decisions D39-D43".
 
 - **D40: X0 is retired, and the X-family focus of December 8 ends.** The terminal test of the evaluation's section 4
   was decided at its first stage, the real-output check of section 78:

@@ -7,9 +7,9 @@ it passed. The working source is `agent.py`. Nothing is frozen until the
 gates and paid guards pass.
 
 **Paid runs.** On December 10, 2026 the user approved the paid evaluations
-the update needs and allowed them without asking each time ("갱신에 필요한
-유료판정은 승인한다. 허가를 받지 않고 유료판정을 진행해도 된다. 진행기록은
-정확히 남기시오."). Every paid run is recorded in the table below with its
+the update needs and allowed them without asking each time ("The paid
+evaluations the update needs are approved. They may proceed without asking
+for permission. Keep an exact record of their progress.", translated). Every paid run is recorded in the table below with its
 command, cost and result. The D-F2-1 figure of $5 remains the planned budget.
 
 | Run | When (UTC) | What | Bytes measured | Cost | Result |

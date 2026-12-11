@@ -657,8 +657,9 @@ changed the following:
 
 The user approved the paid evaluations needed for the fork update, and
 allowed them without asking each time. Every run must be recorded exactly
-("갱신에 필요한 유료판정은 승인한다. 허가를 받지 않고 유료판정을 진행해도
-된다. 진행기록은 정확히 남기시오.").
+("The paid evaluations the update needs are approved. They may proceed
+without asking for permission. Keep an exact record of their progress.",
+translated).
 - **Where.** fork_2's runs are logged in
   [forks/fork_2/next-version-log.md](../forks/fork_2/next-version-log.md),
   with command, bytes measured, cost and result.
