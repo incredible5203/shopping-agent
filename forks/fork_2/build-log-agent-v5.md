@@ -8,7 +8,7 @@ at the start. Paid runs fall under the user's standing approval of the paid eval
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
-| run42 | 2026-12-11 09:58-10:24 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build 7a95eff29 --path X0=forks/fork_2/agent.py --artifact X0=b5fd377c… --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v5 working source, `b5fd377c…` | $0.4325 | **28/30**, inside v1-v4's range over runs 27-39 (25 to 29). Lost: `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`, as v4's run39) and `t-e622afe641` (needs not found: the held-back property was never asked). 0 runner refusals, no error, largest episode $0.0251. |
+| run42 | 2026-12-11 09:58-10:16 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build 7a95eff29 --path X0=forks/fork_2/agent.py --artifact X0=b5fd377c… --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v5 working source, `b5fd377c…` | $0.4325 | **28/30**, inside v1-v4's range over runs 27-39 (25 to 29). Lost: `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`, as v4's run39) and `t-e622afe641` (needs not found: the held-back property was never asked). 0 runner refusals, no error, largest episode $0.0251. |
 | run43 | 2026-12-11 09:58-10:09 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path, artifact, workers, limit and calls) | v5 working source, `b5fd377c…` | $0.1177 | **19/24 goals, 0 unjudged**, 3 complete, 0 declined (v3 run38: 16/24 plus 1 unjudged; v4 run40 and run41: 15/24 and 14/24, each plus 1 unjudged). 0 runner refusals, no error. |
 
 ## Build (December 11, 09:33-09:57 UTC)
