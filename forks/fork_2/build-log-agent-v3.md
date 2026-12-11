@@ -11,6 +11,8 @@ their progress.", translated). D-F2-1 has $0.7310 left at the start (build-log-a
 |---|---|---|---|---|---|
 | run35 | 2026-12-11 06:20-06:24 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 0.55 --per-episode-calls 120`) | v3 working source, `d16586b8…` (build `1aaac159a`) | $0.3688 | 28/30 (`t-a9bf915ffc` declined, `t-fa3dff6e42` request not met). **Contaminated:** the runner refused 16 calls at its spend limit, in 8 episodes (see below). No 402 from the provider. |
 | run36 | same, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.17 --per-episode-calls 120`) | same | $0.0812 | 2 complete, 2 incomplete, 2 declined. **Contaminated:** 54 calls refused at the runner's limit, in 3 baskets. Not usable as a guard. |
+| run37 | 2026-12-11 06:28-06:34 | R20 replica, 30 goals (`replica_eval.py --workers 3 --limit-usd 1.2 --per-episode-calls 120`) | v3, `d16586b8…` (build `1aaac159a`) | $0.3872 | **25/30 plus 1 unjudged (a twin of a labelled correct listing): 26/30**, below the 27/30 guard. 0 calls refused by the runner, no error. Largest episode $0.0220. |
+| run38 | 2026-12-11 06:36-06:45 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 1 --limit-usd 0.45 --per-episode-calls 120`) | same | $0.1223 | **16/24 goals plus 1 unjudged, 2 complete, 1 declined**, below v2's 19/24 plus 1 unjudged. 0 calls refused by the runner, no error. Largest episode $0.0313. |
 
 ## Build (December 11, 06:00-06:20 UTC)
 
@@ -70,4 +72,86 @@ So these refusals are the run's setting, not the agent's spend check.
 **Spend.** run35 and run36 cost $0.4500. D-F2-1 spend is now $4.7190, leaving $0.2810. A clean rerun needs the
 runner limits v2 used ($1.2 and $0.9, with expected actual spend about $0.5), which D-F2-1 cannot cover. The plan
 requires the user's word for more budget.
+
+**Budget raised.** At 06:28 UTC the user approved the increase ("The budget increase is approved. Run the gates
+again.", translated): D-F2-1 is raised by $1.00 to $6, leaving $1.2810.
+
+**The rerun.** The runner reserves every call at its default (Sonnet) price with the call's whole `max_tokens`,
+because its price table does not list these models; one call reserves about $0.15-0.30. So the two guards run one
+after the other, each within what is left of D-F2-1:
+- the replica first, at v2's limit of $1.2 with 3 workers instead of 4;
+- the baskets next, at the remaining budget with 2 workers.
+
+The worker count changes only parallelism, not the episodes.
+
+## run37: the replica guard misses by one; none of the losses involves a v3 mechanism
+
+**The result.** 25 correct, 1 unjudged, 4 lost.
+- **The unjudged order.** `t-fa3dff6e42`'s `p-1984f9244b19` has the name, price (107), closure (slip-on) and
+  attributes of `p-0bebc2462d68`, which 45 real episodes label correct. It is judged a twin, as v2's basket
+  adjudication did. That makes **26/30**: one below the guard (v1 28/30, v2 29/30).
+
+**Every lost episode was read** (events of run37 against run33):
+- **No v3 mechanism acted in any of them.** In the whole run:
+  - no `heard_unnamed` drop;
+  - no `check_overruled`;
+  - no `spend_skip`;
+  - three `dear_review_skipped`, all in episodes that were correct.
+
+| Task | v3 (run37) | v2 (run33) | Earlier runs lost (of runs 19-35) |
+|---|---|---|---|
+| `t-6fd2a792df` | needs not found (`p-49ac068a9d5b`) | needs not found | 5 of 10 |
+| `t-3254025544` | request not met: heard "packaging type: cans" (kept by H), carted `p-49ac068a9d5b`, which states no pack type, and the check passed it | correct (the packaging question got a no-preference reply) | 3 of 10 (runs 21, 22, 25) |
+| `t-32cbbe307e` | not the best option: same questions as v2, a dearer listing carted, the check passed it | correct | 1 of 10 (run25) |
+| `t-b47de9595e` | not the best option: other questions (plan variation), a dearer listing | correct | 1 of 10 (run23) |
+| `t-fa3dff6e42` | unjudged twin, judged correct (run35, contaminated: request not met) | correct | 0 of 9 |
+
+**Reading.**
+- The losses are the known variable tasks of this replica, through the brief, the plan and the pick, which are model
+  outputs.
+- fork_2's 30-goal scores over runs 19-37 range from 25 to 29 across builds. At about 92% correct, the binomial
+  noise of one 30-goal run is about 1.5 tasks.
+- The guard is one run against a threshold.
+- **The rule is not changed here.** The result is reported to the user, who decides between:
+  - a second, pre-registered replica sample;
+  - accepting the adjudication;
+  - stopping.
+
+## run38: the basket guard misses; the losses come from the request reading, not from v3
+
+**Basket by basket** (goals correct; v2 run34, v1 run28 in brackets):
+- basket 1: 2/4 (1/4, 1/4);
+- basket 2: declined, 0/4 (4/4, 4/4);
+- basket 3: 4/4 (4/4, 4/4);
+- basket 4: 3/4 (2/4 plus 1 unjudged, 3/4);
+- basket 5: 4/4 (4/4, 4/4);
+- basket 6: 3/4 plus 1 unjudged (4/4, 4/4).
+
+**A'' does not act in these baskets.** With four items and three messages, v1, v2 and v3 all ask one property per
+item (`coverage_short`, width 1). That path is unchanged, and the questions in run34 and run38 have the same shape.
+
+**The two losses that differ from v2 are in the request reading (the brief), a model output:**
+- **Basket 2.** The brief read the four per-item limits as one total of 2800 (`budget_scope: total`; run34 read
+  them per item). Three items took 667 cents, so no 100% cotton hoodie fitted the 2133 left. The loop declined after
+  two decline holds (`decline_filled: false`). This is F (build log v2): a budget scope misread on an ambiguous
+  sentence, known and left without a package.
+- **Basket 6.** The brief dropped the jam's "pack type: large serve pack", and the jam line is unjudged.
+
+**The other v3 mechanisms.**
+- `plan_light` (the plan made on the light model) occurs in all six baskets in v1, v2 and v3 alike.
+- `spend_skip` occurs in v1 (1), v2 (16) and v3 (9).
+- One `check_overruled` (basket 5) dropped problems that claimed a price limit was "not shown to be met". The
+  listing's price proves those limits, and the basket was 4/4.
+- No `heard_unnamed` drop.
+
+**Reading.** v3's mechanisms are almost inert on the replica:
+- E' acted once, correctly;
+- H did not act;
+- A'' is identical to A' on single items with three messages, and does not act on the baskets;
+- P-cost's skips are within v1 and v2's range.
+
+The two guard runs therefore measure the run-to-run variation of the brief, the plan and the pick. Both missed their
+single-run thresholds: 26/30 against 27, and 16/24 against v2's 19. The rule is not changed here; the user decides.
+
+**Spend.** run37 and run38 cost $0.5095. D-F2-1 ($6) spend is $5.2285, leaving $0.7715.
 

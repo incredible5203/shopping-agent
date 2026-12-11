@@ -1,0 +1,1277 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "footwear",
+     "shelf": "Fall/winter footwear",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "closure: slip-on"
+     ]
+    }
+   ],
+   "budget": 550,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only items on the shelf, nothing on back order.",
+    "Wrap up within 38 steps.",
+    "If nothing fits, say so and offer no substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [
+    {
+     "step": "Ask the shopper what they need before choosing products",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on fall/winter footwear\"}"
+   }
+  ],
+  "at": 7.9
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on boots\",\"token_token\":\"vuvepa4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9b6cebd143b9\"}"
+   }
+  ],
+  "at": 10.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on winter boots\"}"
+   }
+  ],
+  "at": 13.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on closure shoes\",\"token_token\":\"vuvepa8\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1dfda59b0111\"}"
+   }
+  ],
+  "at": 15.6
+ },
+ {
+  "kind": "turn",
+  "text": "Listing p-9b6cebd143b9 and p-1dfda59b0111 show no closure attribute, so neither is confirmed as slip-on. I'll search more narrowly for the closure.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on\"}"
+   }
+  ],
+  "at": 18.5
+ },
+ {
+  "kind": "turn",
+  "text": "Results so far are mostly rain boots with no closure attribute. I'll page further through the \"slip-on\" results.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 20.9
+ },
+ {
+  "kind": "turn",
+  "text": "Neither opened listing so far shows a closure attribute. I'll compare the rest of the candidates side by side.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-8e82ed2d8726\",\"p-d3eafba8f346\",\"p-d88489cf73b2\",\"p-9df65756d00c\"]}"
+   }
+  ],
+  "at": 23.8
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ce40713c4854",
+   "p-0bebc2462d68"
+  ],
+  "opened": 2,
+  "at": 24.0
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "occasion",
+    "hint": "a few other acts besides the ledgers"
+   },
+   {
+    "item": 1,
+    "label": "boot type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "shaft height",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "boot shaft height",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "shoes decoration",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "fa pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "options",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "age",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "season",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "gender",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "lining",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "occasion",
+    "boot type",
+    "shaft height",
+    "boot shaft height",
+    "shoes decoration",
+    "fa pattern",
+    "options",
+    "age"
+   ]
+  },
+  "at": 25.9
+ },
+ {
+  "kind": "ask",
+  "q": "What occasion or shaft height would you like for the footwear?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 25.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "occasion",
+   "shaft height"
+  ],
+  "next": [],
+  "short": true,
+  "at": 27.8
+ },
+ {
+  "kind": "ask",
+  "q": "What boot type, boot shaft height or shoes decoration would you like for the footwear?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 27.8
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "boot type",
+   "boot shaft height",
+   "shoes decoration"
+  ],
+  "next": [],
+  "short": true,
+  "at": 29.4
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the closure rule still stands. None of the listings I've opened so far shows a slip-on closure, so I'll search with different wording.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip on shoes\"}"
+   }
+  ],
+  "at": 31.4
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the slip-on closure rule still applies. Nothing I've opened so far states a slip-on closure. I'll try a value-first search for the closure.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on closure fall winter footwear\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 33.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"closure slip-on\"}"
+   }
+  ],
+  "at": 35.1
+ },
+ {
+  "kind": "turn",
+  "text": "The closures in these results are Velcro, not slip-on. I'll try one different term for slip-on footwear.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on loafers winter shoes\"}"
+   }
+  ],
+  "at": 37.4
+ },
+ {
+  "kind": "shorter",
+  "from": "slip-on loafers winter shoes",
+  "to": "slip-on loafers",
+  "rows": 4,
+  "at": 37.7
+ },
+ {
+  "kind": "turn",
+  "text": "The loafers in that result sit under Men's Sneakers and Mary Janes, not the Fall/Winter Footwears category, so they don't qualify. I'll search the category again with different wording.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip on closure type winter boots\"}"
+   }
+  ],
+  "at": 40.7
+ },
+ {
+  "kind": "shorter",
+  "from": "slip on closure type winter boots",
+  "to": "slip on",
+  "rows": 4,
+  "at": 40.7
+ },
+ {
+  "kind": "turn",
+  "text": "Nothing in the Fall/Winter Footwears results so far has a slip-on closure. I'll try one more targeted search before deciding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"slip-on sneakers\"}"
+   }
+  ],
+  "at": 44.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"No fall/winter footwear listing in stock meets the slip-on-only requirement, so nothing has been ordered.\"}"
+   }
+  ],
+  "at": 47.3
+ },
+ {
+  "kind": "read_on",
+  "steps": 6,
+  "sets": 2,
+  "new_rows": 22,
+  "at": 47.3
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 47.3
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 6,
+  "searches": 0,
+  "opened": 4,
+  "at": 47.3
+ },
+ {
+  "kind": "audit_records",
+  "full": 37,
+  "judged": 31,
+  "names": 7,
+  "chars": 18537,
+  "at": 47.3
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "1": [
+     "p-1984f9244b19",
+     "p-ee497ff6a7cc",
+     "p-0bebc2462d68",
+     "p-26eab8688be7"
+    ]
+   },
+   "set_aside": [],
+   "open": [
+    "p-cfbd49b54c89",
+    "p-77f4ebb3b10e",
+    "p-c273e3363c01",
+    "p-c96d35060782",
+    "p-7bce4423395b",
+    "p-4d2fab2fbb64"
+   ],
+   "reason": "Four in-stock, in-budget kids' rain boots (p-1984f9244b19, p-ee497ff6a7cc, p-0bebc2462d68 at 107 cents and p-26eab8688be7 at 193 cents) list a slip-on closure, so the search is not empty; several other in-budget rain-boot rows could not be checked because their pages are unread."
+  },
+  "at": 55.0
+ },
+ {
+  "kind": "turn",
+  "text": "The decline didn't go through, and a review flags four listings that may fit. I'll open them before deciding.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-1984f9244b19\",\"p-ee497ff6a7cc\",\"p-0bebc2462d68\",\"p-26eab8688be7\"]}"
+   }
+  ],
+  "at": 56.8
+ },
+ {
+  "kind": "turn",
+  "text": "The review was right: p-1984f9244b19 states a slip-on closure in its attributes, is in stock, and costs 107 cents, within the 550-cent budget. I'll add it to the cart.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-1984f9244b19\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 59.8
+ },
+ {
+  "kind": "gate",
+  "stage": "choose",
+  "call": {
+   "tool": "contact_customer",
+   "args": {
+    "note_text": "Before I choose, what do you need from the footwear?"
+   }
+  },
+  "steps": [
+   {
+    "step": "Ask the shopper what they need before choosing products",
+    "done": false,
+    "lines": []
+   }
+  ],
+  "hold": "",
+  "told": [],
+  "at": 64.3
+ },
+ {
+  "kind": "ask",
+  "q": "Before I choose, what do you need from the footwear?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 64.3
+ },
+ {
+  "kind": "gate",
+  "stage": "choose",
+  "call": null,
+  "steps": [
+   {
+    "step": "Ask the shopper what they need before choosing products",
+    "done": true,
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "hold": "",
+  "told": [],
+  "at": 67.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds one line, p-1984f9244b19 at 107 cents, which meets the slip-on requirement and the budget. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 69.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1984f9244b19"
+  ],
+  "changed": 0,
+  "at": 69.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1984f9244b19"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 72.0
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 32,
+  "cost": 0.01994,
+  "calls": 26,
+  "at": 72.0
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 6.15,
+    "in": 3350,
+    "cached": 0,
+    "written": 0,
+    "out": 1417,
+    "thought": 1023,
+    "usd": 0.0010435,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.66,
+    "in": 577,
+    "cached": 0,
+    "written": 0,
+    "out": 233,
+    "thought": 193,
+    "usd": 0.0001742,
+    "end": "stop"
+   },
+   {
+    "at": 6.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.72,
+    "in": 4289,
+    "cached": 3608,
+    "written": 431,
+    "out": 167,
+    "thought": 103,
+    "usd": 0.000198455,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.9,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 0.99,
+    "in": 798,
+    "cached": 0,
+    "written": 0,
+    "out": 138,
+    "thought": 82,
+    "usd": 0.0001488,
+    "end": "stop"
+   },
+   {
+    "at": 8.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.69,
+    "in": 5661,
+    "cached": 4039,
+    "written": 1620,
+    "out": 233,
+    "thought": 86,
+    "usd": 0.00035959,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.15,
+    "in": 7914,
+    "cached": 5659,
+    "written": 2253,
+    "out": 215,
+    "thought": 155,
+    "usd": 0.000445915,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.67,
+    "in": 9575,
+    "cached": 7912,
+    "written": 1661,
+    "out": 341,
+    "thought": 192,
+    "usd": 0.000457445,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.63,
+    "in": 10545,
+    "cached": 9573,
+    "written": 970,
+    "out": 272,
+    "thought": 153,
+    "usd": 0.00035318,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.37,
+    "in": 12261,
+    "cached": 10543,
+    "written": 1716,
+    "out": 273,
+    "thought": 154,
+    "usd": 0.00045663,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.85,
+    "in": 13756,
+    "cached": 12259,
+    "written": 1495,
+    "out": 357,
+    "thought": 222,
+    "usd": 0.000488165,
+    "end": "tool_calls"
+   },
+   {
+    "at": 24.0,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.88,
+    "in": 1987,
+    "cached": 0,
+    "written": 0,
+    "out": 250,
+    "thought": 0,
+    "usd": 0.006474,
+    "end": "stop"
+   },
+   {
+    "at": 25.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.87,
+    "in": 1050,
+    "cached": 0,
+    "written": 0,
+    "out": 347,
+    "thought": 293,
+    "usd": 0.0002785,
+    "end": "stop"
+   },
+   {
+    "at": 27.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.65,
+    "in": 1060,
+    "cached": 0,
+    "written": 0,
+    "out": 319,
+    "thought": 230,
+    "usd": 0.0002655,
+    "end": "stop"
+   },
+   {
+    "at": 29.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.95,
+    "in": 16193,
+    "cached": 13754,
+    "written": 2147,
+    "out": 230,
+    "thought": 117,
+    "usd": 0.000550115,
+    "end": "tool_calls"
+   },
+   {
+    "at": 31.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.71,
+    "in": 17437,
+    "cached": 15901,
+    "written": 1534,
+    "out": 247,
+    "thought": 93,
+    "usd": 0.00047446,
+    "end": "tool_calls"
+   },
+   {
+    "at": 33.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.03,
+    "in": 17907,
+    "cached": 17435,
+    "written": 470,
+    "out": 173,
+    "thought": 115,
+    "usd": 0.0003198,
+    "end": "tool_calls"
+   },
+   {
+    "at": 35.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.26,
+    "in": 19232,
+    "cached": 17905,
+    "written": 1325,
+    "out": 234,
+    "thought": 136,
+    "usd": 0.000461875,
+    "end": "tool_calls"
+   },
+   {
+    "at": 37.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.06,
+    "in": 20650,
+    "cached": 19230,
+    "written": 1418,
+    "out": 373,
+    "thought": 250,
+    "usd": 0.00055625,
+    "end": "tool_calls"
+   },
+   {
+    "at": 40.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.32,
+    "in": 22457,
+    "cached": 20648,
+    "written": 1807,
+    "out": 503,
+    "thought": 399,
+    "usd": 0.000684055,
+    "end": "tool_calls"
+   },
+   {
+    "at": 44.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.23,
+    "in": 24068,
+    "cached": 22455,
+    "written": 1611,
+    "out": 455,
+    "thought": 368,
+    "usd": 0.000653625,
+    "end": "tool_calls"
+   },
+   {
+    "at": 47.3,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 7.64,
+    "in": 10718,
+    "cached": 0,
+    "written": 0,
+    "out": 1670,
+    "thought": 1395,
+    "usd": 0.0019068,
+    "end": "stop"
+   },
+   {
+    "at": 55.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.83,
+    "in": 24811,
+    "cached": 24066,
+    "written": 743,
+    "out": 247,
+    "thought": 112,
+    "usd": 0.000457235,
+    "end": "tool_calls"
+   },
+   {
+    "at": 56.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.99,
+    "in": 27208,
+    "cached": 24809,
+    "written": 2397,
+    "out": 392,
+    "thought": 222,
+    "usd": 0.000743915,
+    "end": "tool_calls"
+   },
+   {
+    "at": 59.8,
+    "call": "gate",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>gate",
+    "seconds": 4.5,
+    "in": 1823,
+    "cached": 0,
+    "written": 0,
+    "out": 896,
+    "thought": 798,
+    "usd": 0.0006303,
+    "end": "stop"
+   },
+   {
+    "at": 64.3,
+    "call": "gate",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>gate",
+    "seconds": 3.23,
+    "in": 1893,
+    "cached": 0,
+    "written": 0,
+    "out": 598,
+    "thought": 538,
+    "usd": 0.0004883,
+    "end": "stop"
+   },
+   {
+    "at": 67.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.4,
+    "in": 27938,
+    "cached": 27206,
+    "written": 730,
+    "out": 110,
+    "thought": 33,
+    "usd": 0.00041851,
+    "end": "tool_calls"
+   },
+   {
+    "at": 69.0,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.01,
+    "in": 2534,
+    "cached": 0,
+    "written": 0,
+    "out": 387,
+    "thought": 362,
+    "usd": 0.0004469,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    10.6,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    4,
+    13.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    15.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    15.6,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    18.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    20.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    23.8,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    23.8,
+    "interview>widen",
+    "contrast_products",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    11,
+    25.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    27.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    31.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    33.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    35.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    37.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    37.4,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    40.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    40.7,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    44.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    47.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    47.3,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    64.3,
+    "run_calls>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    67.5,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    69.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    69.0,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    72.0,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    6.15,
+    0.00104
+   ],
+   "forbid": [
+    1,
+    2.66,
+    0.00017
+   ],
+   "loop": [
+    17,
+    39.86,
+    0.00808
+   ],
+   "shape": [
+    1,
+    0.99,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.88,
+    0.00647
+   ],
+   "hear": [
+    2,
+    3.52,
+    0.00055
+   ],
+   "audit": [
+    1,
+    7.64,
+    0.00191
+   ],
+   "gate": [
+    2,
+    7.73,
+    0.00112
+   ],
+   "check": [
+    1,
+    3.01,
+    0.00045
+   ]
+  },
+  "by_part": {
+   "run_calls": 18,
+   "interview>widen": 1,
+   "interview>send": 2,
+   "run_calls>shorter_search": 2,
+   "run_calls>read_set": 6,
+   "run_calls>fill_facts": 1,
+   "run_calls>send": 1,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.99,
+  "waited": 0,
+  "requests": 32,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 72.0
+ }
+]
