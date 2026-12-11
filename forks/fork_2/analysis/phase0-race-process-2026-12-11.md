@@ -115,39 +115,49 @@ Over all agents (6,428 messages), by question form:
 `sasu_v8`'s replies: confused 24%, pacing 15%, no preference 14%, a stated requirement 8%. On the near-universal
 tasks: confused 33%, pacing 18%.
 
-## 7. Three defects in `train` v1 and v1, inherited from `sasu_v8`, on the path of root cause 1
+## 7. Which agent behaviour decides root cause 1: tested within tasks
 
-1. **A confused reply counts as an answer.**
-   - The reply classifier (`HEAR`) separates pacing replies ("crowded") and explicitly excludes replies that did not
-     follow the message, giving them no class.
-   - `settle` then marks every asked property done, as for "no preference".
-   - Race 49: after a confused reply to a property question, `sasu_v8` moved on in 64 cases, had no message left in
-     40, and asked the same property again in 19.
-2. **Questions ask two or three properties.**
-   - v1 asks two per question, three in the last message, and four once widened.
-   - In race worlds the shopper often refuses stacked questions with a pacing reply that states nothing, costing one
-     of two or three messages.
-3. **The asked property is not the held-back one.** The planner chooses properties from the store's attribute names
-   and the request's hints, and often misses the held-back one.
+Three candidate defects in `train` v1 and v1 (inherited from `sasu_v8`) lie on the path of root cause 1. Each was tested
+at the episode level, comparing placed orders on the same task, because an association per message does not show that
+changing the behaviour changes the outcome.
+
+| Candidate defect | Code finding | Within-task test (race 49) | Verdict |
+|---|---|---|---|
+| **D1. A confused reply counts as an answer** | The reply classifier has no class for "say that again more simply". A short cut (`quiet_reply`) settles a reply that shares no word with the question without reading it. `settle` then marks the asked properties done. | After a first confused reply, orders whose next message asked the same properties again heard every held requirement in 7% (n=28). Those that moved on heard them in 29% (n=142). Process misses were 100% and 96%. In the 7 tasks with both choices, asking again changed process misses by +0 points. Asking again recovers a held requirement only when the confused question happened to hold it (26% of 34 cases), and it costs the message another property needed. | **Not a cause of race losses.** No package. |
+| **D2. Several properties per question** | v1 asks two properties per question, three in its last message, and four once widened. | In 44 tasks, orders whose first question asked one property against those asking several: every held requirement heard -1 point, process misses -1 point. On the qualifying replica, v1's stacked questions reached 6 of the 8 hidden needs; one property per question would reach the first three positions of its planned order, holding 3 of them. | **Not a cause of race losses.** No package. |
+| **D3. The held-back property is not asked** | The questions are drawn from the store's attribute names and the request's hints. | In 43 tasks, orders that asked every held-back property had **32 points fewer** process misses than orders on the same task that did not. Over all placed orders: asked every one 51% missed (40% passed), asked some 68%, asked none **93%**. | **The cause.** |
+
+**How often the held-back property is asked.** These are the placed orders on tasks with a known held-back requirement
+that asked every such property:
+
+| Agent | Share |
+|---|---|
+| `sasu_v8` | 55% |
+| VenusWing | 71% |
+| Lenovo | 65% |
+| GLORY | 47% |
+| `cruz` | 9% |
+
+**Asking is necessary, not sufficient.** Orders that asked every held-back property heard every requirement in 59%;
+pacing and confused replies take the rest.
 
 **`sasu_v8`'s 97 process misses on placed orders, by mechanism:**
 
 | Misses | Mechanism |
 |---|---|
-| 44 | No agent drew any requirement out of the task (the right property is never asked) |
-| 29 | Missed a requirement other agents drew out, with a message lost to a pacing or confused reply |
-| 11 | Missed a requirement other agents drew out, with no message lost (the wrong property asked) |
-| 2 | Told a total that was not the final order's |
+| 44 | No agent drew any requirement out of the task: the right property is never asked (D3) |
+| 40 | Missed a requirement other agents drew out (29 with a message lost to a pacing or confused reply, 11 without) |
+| 2 | Told a total that was not the final order's (root cause 2) |
 | 11 | Unexplained |
 
-`cruz` (fork_1) shows the same causes, in the same order: 20, 32, 17, 1 and 1.
+`cruz` (fork_1) shows the same causes: 20, 49, 1 and 1.
 
 ## 8. What the local tests cannot see
 
 - **No process label in the qualifying replica.** 0 of its 3,922 labelled outcomes are `process_requirement_missed`.
 - **Few confused shoppers.** Its shoppers are rarely confused.
 - **A race-shaped check is needed.** It must model held-back requirements, pacing and confused replies, and a message
-  limit of two or three.
+  limit of two or three, and it must test which properties the agent chooses to ask.
 
 ## 9. The practice world
 

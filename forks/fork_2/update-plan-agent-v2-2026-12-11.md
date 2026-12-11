@@ -91,30 +91,27 @@ exceptions, the same products with different labels, isolate what the agent did.
   and different labels. Something the public feedback does not show varies per run.
 - Nothing is built for it.
 
-**How v1 (and `train` v1, from `sasu_v8`) loses RC1: three defects.**
-- **D1. A confused reply counts as an answer.**
-  - The reply classifier has no class for "say that again more simply".
-  - `settle` therefore marks the asked properties done.
-  - Race 49: after a confused reply to a property question, `sasu_v8` moved on in 64 cases, had no message left in
-    40, and asked again in 19.
-- **D2. Questions ask two to four properties.**
-  - Race shoppers often refuse stacked questions with a pacing reply that states nothing.
-  - By question form over all agents, a stated requirement follows 15% of one-property questions, 8% of two-property
-    and 4% of three-or-more. Pacing replies follow 2%, 15% and 22%.
-- **D3. The asked property is not the held-back one.** The questions are drawn from the store's attribute names and the
-  request's hints, and the held-back property is often not among those asked.
+**Which agent behaviour decides RC1: three candidates, tested within tasks.** A per-message association does not show
+that changing a behaviour changes the outcome, so each candidate was tested by comparing placed orders on the same task.
+
+| Candidate defect in v1 (from `sasu_v8`) | Within-task test, race 49 | Verdict |
+|---|---|---|
+| **D1.** A confused reply counts as an answer: no class for it in the reply reader, a short cut that settles a reply sharing no word with the question, and `settle` marking the asked properties done | Asking the same properties again after a first confused reply: every held requirement heard in 7% (n=28) against 29% when moving on (n=142); process misses +0 points in the 7 tasks with both | Not a cause of race losses |
+| **D2.** Several properties per question | First question with one property against several, 44 tasks: heard-all -1 point, process misses -1 point. One property per question would also lose qualifying reach (the replica's hidden needs: 3 of 8 within the first three planned properties, against 6 of 8 asked by v1) | Not a cause of race losses |
+| **D3.** The held-back property is not asked | Orders that asked every held-back property: **32 points fewer** process misses than orders on the same task that did not (43 tasks). Asked none: 93% missed | **The cause** |
+
+`sasu_v8` asked every held-back property in 55% of its placed orders on tasks with a known held-back requirement
+(VenusWing 71%, GLORY 47%, `cruz` 9%). Asking is necessary, not sufficient: orders that asked every one heard every
+requirement in 59%.
 
 **`sasu_v8`'s 97 race-49 process misses on placed orders:**
 
-| Misses | Mechanism | Defect |
-|---|---|---|
-| 44 | No agent drew any requirement out of the task | D3 (the right property is never asked) |
-| 29 | Missed a requirement other agents drew out, with a message lost to a pacing or confused reply | D1, D2 |
-| 11 | Missed a requirement other agents drew out, no message lost | D3 |
-| 2 | Told a total that was not the ordered cart's | RC2 |
-| 11 | Unexplained | — |
-
-`cruz` (fork_1) has the same causes: 20, 32, 17, 1 and 1.
+| Misses | Mechanism |
+|---|---|
+| 44 | No agent drew any requirement out of the task: the right property is never asked (D3) |
+| 40 | Missed a requirement other agents drew out (D3, with pacing and confused replies taking part of the budget) |
+| 2 | Told a total that was not the ordered cart's (RC2) |
+| 11 | Unexplained |
 
 **RC2 in v1's code.**
 - **The model gate re-tells a changed total only while a message is left.** `tell_total` re-tells when the cart has
@@ -135,12 +132,11 @@ exceptions, the same products with different labels, isolate what the agent did.
 
 | Rank | Root cause and defect | Reach (`sasu_v8`, race 49) | Wrong assumption | General change |
 |---|---|---|---|---|
-| **1** | **RC1 through D1: a confused reply settles the asked properties** | Part of 29 misses; 104 of 123 confused property questions lost | A reply without a requirement means the shopper has no preference | **P1.** The reply classifier gains an "unclear" class (did not follow, wants it again, simpler or in other words). An unclear reply settles nothing: the asked properties stay open, the next message asks the first of them alone in plain words, and the episode switches to one-property questions. |
-| **2** | **RC1 through D2: several properties per question** | Part of 29 misses | More properties per message draw out more requirements | **P2.** One property per question by default. A wider question is used only after the shopper has answered one, as v1's widening rule already requires. Phase 1 measures the qualifying cost on the replica's recorded replies. |
-| **3** | **RC1 through D3: the asked property is not the held-back one** | 44 + 11 misses | Any open property is as good a question as another | **P3**, designed in Phase 1 from evidence. Which signal predicts the held-back property is measured on race 49 and 50: properties the request hints at, properties whose values split the item's candidates, and plain names instead of raw attribute keys ("fa general styles"). Built only if a predictor is shown. |
-| 4 | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders | A total told once stays valid | **P4.** The told total must be the ordered cart's. Tell it when the cart is final, and tell it again before checkout if the cart changes, with a message kept for it. `code_gate` checks the told cart, not only that a total was told. |
-| 5 | H8: the check model reads a variant label as the cart line's attribute | One replica case | The check model reads attributes as the code does | Weigh a check refusal against `states_needs`. Built only if Phase 1 finds more cases in runs 20-28. |
-| 6 | H7: value-search queries drop the item's name | Three replica runs, one task | A value search without the noun finds the item's rows | Add the item's name to every value-search query, after checking against the replica's search. |
+| **1** | **RC1 through D3: the held-back property is not asked** | Up to 84 misses (44 + 40) | The properties to ask follow from the store's attribute names and the request's hints, and any open property is as good a question as another | **P3.** Questions go first to the properties most likely to hold a held-back requirement. The predictor is measured before it is built (Phase 1): from race 49 and 50, which properties turn out to be held back, against what an agent can see (the item's category, the attributes whose values split its candidates, the request's hints in our own traces) |
+| 2 | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders | A total told once stays valid | **P4.** The told total must be the ordered cart's. Tell it when the cart is final, and tell it again before checkout if the cart changes, with a message kept for it. `code_gate` checks the told cart, not only that a total was told. |
+| - | D1 and D2 | No within-task effect | | **Withdrawn** (P1, P2): no package |
+| 3 | H8: the check model reads a variant label as the cart line's attribute | One replica case | The check model reads attributes as the code does | Weigh a check refusal against `states_needs`. Built only if Phase 1 finds more cases in runs 20-28. |
+| 4 | H7: value-search queries drop the item's name | Three replica runs, one task | A value search without the noun finds the item's rows | Add the item's name to every value-search query, after checking against the replica's search. |
 
 The unexplained residual and H5 (title contradiction) get no package.
 
@@ -156,13 +152,12 @@ The unexplained residual and H5 (title contradiction) get no package.
 
 ### Phase 1: confirm and design (no paid call)
 
-- **P1 and P2.**
-  - Write the exact reply classes and the follow-up rule.
-  - Measure the requirement yield per question form on race 49 and race 50 by item count and message limit.
-  - Measure on the qualifying replica's recorded shopper replies how often a two-property question revealed a need
-    that a one-property question would have missed.
-- **P3.** Per task, compare the properties agents asked with the held-back properties. Measure whether request hints
-  (from our own traces, where the request is known), splitting properties or plain names predict them.
+- **P3, the predictor of held-back properties.**
+  - From race 49 and 50, collect each task's held-back properties and the properties asked.
+  - Test what predicts a held-back property from what an agent sees: the attributes whose values split the item's
+    candidates on the stated requirements, the item's category, and the order of the store's attribute lists.
+  - Test the request's hints on the qualifying replica, where the request texts are known.
+  - Build only if a predictor beats v1's choice on held-out tasks.
 - **P4.** Confirm the two code paths of RC2 offline: a cart changed after the total was told, with and without a
   message left.
 - **The residual.** On race 50, test whether the per-run variation seen on `t-81a409d2cc` recurs.
@@ -173,10 +168,9 @@ The unexplained residual and H5 (title contradiction) get no package.
 ### Phase 2: build `agent_v2.py`
 
 - Packages in rank order, each in fork_2's own structure with thin hooks.
-- **P1 first.** Its root cause and defect are confirmed, and its change is local (`HEAR`, `settle` and the follow-up
-  queue).
-- **P2 and P4** next, with their Phase 1 measurements.
-- **P3** only if Phase 1 shows a predictor.
+- **P4** first: its code path is confirmed and its change is local.
+- **P3** when Phase 1 shows a predictor.
+- **P1 and P2 are withdrawn.** Their candidate defects showed no within-task effect (section 3).
 - Every new model call passes the pre-call check. Each package shows its four-goal basket cost.
 
 ### Phase 3: gates and acceptance
@@ -185,9 +179,8 @@ The unexplained residual and H5 (title contradiction) get no package.
    cost and refusal rules.
 2. **A race-shaped offline check, new: `checks/race_shopper.py`.** The agent's real interview runs against scripted
    shoppers built from race-49 reply forms:
-   - a shopper who replies confused once, then states the requirement when asked that property alone;
-   - a shopper who refuses a stacked question with a pacing reply;
-   - a shopper who holds back two requirements and states each only when its own property is asked;
+   - a shopper who holds back requirements on the properties the Phase 1 predictor picks, and states each only when
+     its own property is asked, with pacing and confused replies at race-49 rates;
    - a total procedure with a cart that changes after the total was told.
 
    Pass: every held-back requirement is heard and in force at checkout, within a message limit of two or three, and
@@ -215,7 +208,7 @@ The unexplained residual and H5 (title contradiction) get no package.
 |---|---|
 | December 11, about 01:30 | Race 50 completes; Phase 0 harvest and probe |
 | December 11, morning | User's v1 decision; Phase 1 |
-| December 11, by about 15:00 | P1 (and P2 and P4 if confirmed) built, offline checks, paid guards |
+| December 11, by about 15:00 | P4 built; P3 if its predictor is shown; offline checks, paid guards |
 | December 11, 19:00 | Race 51 qualifying closes. `agent_v2.py` goes to race 51 only if it is frozen in time and the user prefers it to v1; otherwise race 52 (about 19:00 UTC on December 12) |
 
 ## 6. Budget
