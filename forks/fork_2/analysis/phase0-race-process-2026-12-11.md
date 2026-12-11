@@ -159,6 +159,32 @@ pacing and confused replies take the rest.
 
 `cruz` (fork_1) shows the same causes: 20, 49, 1 and 1.
 
+## 7b. Predicting the held-back property (P3): no predictor yet
+
+Tool: [`tools/held_property_predictors.py`](tools/held_property_predictors.py). Output:
+[`race49_held_property_predictors.out`](race49_held_property_predictors.out).
+
+**The field asks them often.** A held-back property was asked by 62% of a task's episodes on average (median 73%),
+other properties by 25%. 39 of the 68 held-back properties are among the field's three most-asked. This is biased: a
+held-back property is known only where some agent asked it.
+
+**They are common attributes of their category.**
+- 37 of 74 held-back properties could be matched to an attribute of their item's category in the traces.
+- Those are stated by 69% of the category's listings, against 24% for the other attributes (median 33 attributes per
+  category).
+- By coverage, 24 of the 37 rank in their category's top three.
+
+**But coverage does not beat v1.**
+- `sasu_v8` already asked 21 of the 22 matched held-back properties in its category's top three.
+- What it missed ranks fourth or lower: 4 of 10 not asked.
+- So ordering questions by coverage would add nothing.
+
+**What `sasu_v8` misses.** The held-back properties it misses are the less common ones (heel type, light effects,
+card type, voltage, position), and the field rarely asks them either.
+
+**No predictor of them has been shown.** P3 is not built until one is, on race 50 or the qualifying replica's request
+texts.
+
 ## 8. What the local tests cannot see
 
 - **No process label in the qualifying replica.** 0 of its 3,922 labelled outcomes are `process_requirement_missed`.
