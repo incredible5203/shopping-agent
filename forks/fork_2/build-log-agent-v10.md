@@ -13,5 +13,61 @@ $1.4803 at the start. Paid runs fall under the user's standing approval of the p
 
 ## Plan items and their state
 
+All judges below ran on the working source. `checks/review_v9_cases.py` (new, plan section 3) holds the reviewers'
+scripts and Kevin's probes to the plan's outcomes: the working source passes 23/23, and v9 passes 3/23 (the three
+controls v9 already met).
+
 | Item | State | Judged by |
 |---|---|---|
+| F1 remove Q6 | Built: `title_swap`, `title_conflict` and the sort key removed; `proven_candidates` is v8's again; `checks/title_preference.py` retired (deleted) with it | `d123_replay` gains 7 (v9 4, v8 7); `d2_pick` run35 picks the 3199 listing; `title_cheapest` no swap |
+| F2 the choice-step rewrite only for the shelf offer | Built, with one change from the plan's wording (below) | `step_ask_brand` and `step_ask_item` as written; the cola step names pack type and the subject shopper reveals it |
+| F3 the approval wording only for the approval | Built: a proposed message is replaced only when it is an order question (`ORDER_ASK`) while an approval step (`APPROVAL_STEP`) is open; `APPROVAL_ASK` itself is unchanged for its v8 uses | `order_text`, `order_two_steps` (2 messages), `polarity.py` (as v9), `authority_r1_r2` 13/13 |
+| F4 repair before the approval | Built (`sound_basket` before `gate('order')`; the rebuild's retry is checked and approved again) | C-V2b: one question, for the 1-unit 3500 basket bought; `finish` 13/13 |
+| F5 twins on store evidence | Built with the plan's fallback replaced (below) | `checks/twin_pair.py` 5/5 (v9 2/5); `twin_distinct`, `twin_told`; `twin_keys` 4/4 |
+| F6 the gate's reading grounded | Built, grounded by value (below) | C-V3b buys cotton; `p2_silent` records "black" as v9; `purchase_validation` 7/7 |
+| F7 P1 on every terminal path | Built: "each" per unit; the ten-times unit guard; exact quantities and stray lines (mended by cart calls); `order_proven` checks the actual cart; the loop's checkout holds twice, then closes through `finish`; `bare_finish` does not buy a failing basket | `each_scope`, `unit_budget`, `loop_checkout` (the over-budget cart is rebuilt to the valid one), C-V1a/b |
+| F8 D2's choose step | Built: the choose step after `proven_basket`; a reply naming one listing fixes that item's pick in `order_proven`, `set_cart` and `run_cart` | `f1_choose`: p-h2 bought on both paths (v8 and v9: p-h1) |
+| F9 low items | Built: Mb/s, Gb/s and cl; PLAN's premise in Wesley's wording; withdrawals grounded by a question only when it asked that property alone; the trace's `passed`. H1's "no clamping" withdrawn, as planned | `units.py` no drop; `hearing_layer` 14/14 |
+| F10 (R-A) | Built: proof by an order question after the last basket change; no cached completion while a message is left (the code asks); the order stage reserves the sum | C-V2a asks once; C-V2c unproven; `approval_proof` 4/4 |
+| F11 (R-B) | Built: `DEFER_REPLY` holds like "not yet" and is re-asked once; `CONFUSED_REPLY` is re-asked once in plain words; acknowledgements go ahead | The five R-B probes |
+| F12 (R-C) | Built: `silent_check` when the check model gives no verdict, on both terminal paths | C-V3a declines; the black-hoodie control is bought |
+
+## Where the build departs from the plan's wording, and why
+
+**F2: the trigger is the due step, not the message's text.**
+- **The first build.** It rewrote a message only when it listed two or more read listings of one item.
+- **What run54 showed.** In `t-6fd2a792df` the gate model wrote a shelf summary without listing products: "On the
+  shelf, the sugar-free cola comes in 250ml cans. Which would you like?" The listing test misses that message, which
+  is Q4's defect again.
+- **What is built.** The rewrite applies when a show-the-shelf step (`SHOW_STEP`) is due. It uses that step's item,
+  the same item rule the code's own offer uses (`show_item`).
+- **What it leaves alone.** Steps that ask other things (a delivery slot, a brand) and the "ask what to narrow down"
+  steps.
+
+**F5: the fallback to `twin_keys` would have lost the cola, so a store-evidence rule is built instead.**
+- **The plan's test.** Values that determine each other both ways. Measured on the catalogue, it fails for pack
+  size and pack type: "1" goes with single and with multipack.
+- **The plan's fallback.** `twin_keys` pairs keys that never occur on one listing. Pack size and pack type occur
+  together on 51 cola listings, so the fallback would drop the Q5 pair.
+- **What is built.** One key measured and the other categorical. On the read listings carrying both there must be:
+  - at least two repeated measured values;
+  - at least two different modal kinds;
+  - at least 75% agreement.
+- **Measured on the catalogue.**
+  - It pairs pack size and pack type in three aisles: Cola 0.86, Lollipops 0.76, Still Water 0.75.
+  - It pairs none of the wrong pairs Wesley found. Table size and table features, shoe size and type, and waist
+    have no repeated values or never co-occur. Light, lens and sleeve keys are both categorical.
+- **Never settled.** A twin that is told, required, free or used is never added.
+
+**F6: at the gate a need is grounded by its value, not by its property's name.**
+- **Why.** The interview's H1 grounding needs the property named in the question or the answer. An approval
+  question names no property, so that rule dropped "it must be wool" and "make sure the hoodie is black", and failed
+  P2's own case.
+- **What is built.** At the gate a need stands when its value (numbers, words, units, conversions) is stated in the
+  shopper's reply. The reading "wool" from a reply that accepts cotton is still dropped.
+
+**F10: the approval is open or closed by the record, not by the gate model's step report.**
+- **Why.** The first build read the model's step list. When the model named the step in other words, the approval
+  counted as open and was asked a second time (C-V2b asked twice).
+- **What is built.** The record decides: an order question sent after the last basket change, with its reply,
+  closes the approval. That is the plan's proof rule.
