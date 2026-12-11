@@ -147,7 +147,7 @@ These are `sasu_v8`'s 84 placed orders on race-49 tasks with a held-back require
 | **1** | **RC1, wrong assumption 1: the plan's next properties go together** (corrected on race 50: the position matters, not the width) | **A'. A distinct lead in every message** (A, one property per question, withdrawn) | Every question leads with the best property not yet asked; the rest of the question takes properties ranked below the leads still to come. Width rules, the switch to single questions after a pacing reply, and one property per item when messages are short stay. | Race-shaped check with race-49 and race-50 calibrations; qualifying reach unchanged |
 | **2** | **RC1, wrong assumption 2: hints** | **B. Points first, from the request's hints** | The plan reads the request's hint sentences as hints about a property the shopper has not stated. It is told what a hint is not: the reason for a stated requirement, or the product's name. For each hint it names the property the sentence concerns. Hinted properties are asked first, one per message, before properties without a hint. The message budget goes to hinted properties of any item before an unhinted property of another item. | Planner probe on the 13 requests with known points (6 practice tasks with 8 points, 7 qualifying tasks with 8 hidden needs): points asked alone, against v1 |
 | 3 | RC1, wrong assumption 3: raw keys | **C. Plain property names** | A question uses the property's plain words; a key that is not plain words ("fa pattern") is not sent as it is. | Offline check of question texts |
-| (open) | Race 50: `train` v1 3.9 points below `sasu_v8` | **D, to be decided** | Paired comparison done (analysis, section 7f): dialogue -4 (one property per item in several-item tasks; race 49 and 50 disagree on it, no change), ending -4 (mid-episode events: a stock-out, a price rise). The ending mechanism is the next analysis item; nothing is built before it is found. | Phase 0 |
+| (explained) | Race 50: `train` v1 3.9 points below `sasu_v8` | **D: no package** | Paired comparison (analysis, section 7f): dialogue -4 (one property per item in several-item tasks; race 49 and 50 disagree on it, no change), ending -4. The ending stage has no mechanism of its own (section 7g). Four of the six lost episodes are RC1, and A' covers one of them directly. Two are single episodes the public record cannot explain; the reply reader, the checkout check and v1's near hold were tested on them and ruled out. Events, declines and dropped listings go the same way for `train` v1 and `sasu_v8`. | Phase 0 |
 
 **Why A became A'.** With a corrected reply reader and race 50, a point asked first in a stacked question does
 nearly as well as asked alone (within tasks -7 and -3 points), while a point asked later loses 25 points in both races.
@@ -165,7 +165,7 @@ the stacked questions and fixes the position (build log, "Package A withdrawn").
 - **The paired comparison.** `train` v1 against `sasu_v8`, task by task: same task, two runs each. Find the tasks
   where they differ and read why, at the decision stage that differs.
 - **Outcome.** An exact account of `train` v1's failures, and package D if a root cause in our packages P-A to P-O2
-  is found.
+  is found. **Done:** the account is in the analysis, sections 7f and 7g. No package D (see section 3).
 
 ### Phase 1: the mechanism-faithful check and the planner measurement (before any code)
 
@@ -214,7 +214,7 @@ the stacked questions and fixes the position (build log, "Package A withdrawn").
 
 ## 5. Budget
 
-- D-F2-1 is $5; spent so far is $1.7345, leaving **$3.27**.
+- D-F2-1 is $5. At the plan's confirmation $1.7345 was spent. Now $4.0678 is spent, leaving **$0.93** (build log).
 - **Planned:**
   - planner probes, about $0.30;
   - two R20 replica runs, about $0.85;

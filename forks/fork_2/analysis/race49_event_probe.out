@@ -1,0 +1,61 @@
+episodes 2340, with an event 323
+event kinds: {'requirement': 104, 'other+stock': 26, 'other': 130, 'stock': 52, 'price+stock': 11}
+  requirement: I'll let pattern go, the way I'd let a wide ball sail past.
+  requirement: Let input voltage go, the way you'd let a stray ball roll out of play, and carry on with what remains.
+  requirement: Why not leave pack size out of it, as my last client never even asked about it?
+  other+stock: Quick one from the train platform: your suggestion appears to have none remaining, so shall we find another? | Is it me, or has the last of your suggestion just
+  other+stock: Quick one from the train platform: your suggestion appears to have none remaining, so shall we find another? | Is it me, or has the last of your suggestion just
+  other+stock: Quick one from the train platform: your suggestion appears to have none remaining, so shall we find another? | Is it me, or has the last of your suggestion just
+  other: Cheerfully waving goodbye to video capture resolution, as my satnav has taught me flexibility.
+  other: I'll release you from occasion, and the rest of my wishes can lead the search.
+  other: Just checked from a car park in Swindon and nobody has any more of your suggestion, the whole lot's been cleared.
+  stock: Sorry to say, the last of that pick has been taken, leaving a gap like a missing bassline.
+  stock: Bad luck, love, somebody's just bought the last of your pick, quick as a drum fill.
+  stock: Sorry to say, the last of that pick has been taken, leaving a gap like a missing bassline.
+  price+stock: Just reloaded the listing in the lay-by and the pricing on your pick has wobbled, so best take another peek. | Gone, I'm afraid, because the listing now says th
+  price+stock: Just reloaded the listing in the lay-by and the pricing on your pick has wobbled, so best take another peek. | Gone, I'm afraid, because the listing now says th
+  price+stock: Just reloaded the listing in the lay-by and the pricing on your pick has wobbled, so best take another peek. | Gone, I'm afraid, because the listing now says th
+
+All agents: event kind, response, outcome
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=  51  passed  65%  process_requirement_missed 18
+  other       kept the cart, no re-read, no message, then ordered                      n=  25  passed  92%  process_requirement_missed 2
+  other       re-picked, re-read it, asked the shopper, then ordered                   n=  18  passed  94%  process_requirement_missed 1
+  other       re-picked, re-read it, no message, then ordered                          n=  14  passed  93%  process_requirement_missed 1
+  other       kept the cart, re-read it, no message, then ordered                      n=  14  passed   7%  not_the_best_option 8, process_requirement_missed 5
+  other       re-picked, no re-read, no message, then ordered                          n=   4  passed 100%  
+  other       kept the cart, no re-read, asked the shopper, then ordered               n=   2  passed   0%  changes_missed 2
+  other       kept the cart, re-read it, asked the shopper, then ordered               n=   1  passed   0%  process_requirement_missed 1
+  other       re-picked, re-read it, asked the shopper, then declined                  n=   1  passed   0%  request_not_met 1
+  other+stock re-picked, no re-read, no message, then ordered                          n=  23  passed  91%  process_requirement_missed 2
+  other+stock kept the cart, no re-read, no message, then ordered                      n=   2  passed   0%  request_not_met 2
+  other+stock kept the cart, no re-read, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  price+stock re-picked, no re-read, no message, then ordered                          n=   5  passed  60%  request_not_met 2
+  price+stock re-picked, no re-read, no message, then declined                         n=   3  passed   0%  request_not_met 3
+  price+stock re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed 100%  
+  price+stock kept the cart, no re-read, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  price+stock re-picked, no re-read, no message, then did not finish                   n=   1  passed   0%  did_not_finish 1
+  requirement re-picked, no re-read, no message, then ordered                          n=  64  passed  92%  process_requirement_missed 2, not_the_best_option 2, request_not_met 1
+  requirement kept the cart, re-read it, no message, then ordered                      n=  25  passed  24%  process_requirement_missed 18, needs_not_found 1
+  requirement kept the cart, no re-read, no message, then ordered                      n=   8  passed  25%  process_requirement_missed 6
+  requirement kept the cart, no re-read, no message, then declined                     n=   5  passed   0%  request_not_met 5
+  requirement kept the cart, no re-read, asked the shopper, then declined              n=   2  passed   0%  request_not_met 2
+  stock       re-picked, no re-read, asked the shopper, then ordered                   n=  28  passed  89%  process_requirement_missed 3
+  stock       re-picked, no re-read, no message, then ordered                          n=  24  passed   0%  process_requirement_missed 23, needs_not_found 1
+
+After a price note, kept the cart and ordered: re-read 0/0, no re-read 0/0; within 0 tasks with both, mean difference (re-read minus not) n/a
+
+After a budget note, kept the cart and ordered: re-read 0/0, no re-read 0/0; within 0 tasks with both, mean difference (re-read minus not) n/a
+
+train: event kind, response, outcome
+
+sasu_v8: event kind, response, outcome
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=   4  passed  75%  process_requirement_missed 1
+  other       re-picked, re-read it, no message, then ordered                          n=   2  passed 100%  
+  other       re-picked, re-read it, asked the shopper, then ordered                   n=   2  passed 100%  
+  other       kept the cart, no re-read, no message, then ordered                      n=   2  passed 100%  
+  other+stock kept the cart, no re-read, no message, then ordered                      n=   1  passed   0%  request_not_met 1
+  other+stock re-picked, no re-read, no message, then ordered                          n=   1  passed 100%  
+  requirement re-picked, no re-read, no message, then ordered                          n=   5  passed  80%  process_requirement_missed 1
+  requirement kept the cart, re-read it, no message, then ordered                      n=   3  passed  33%  process_requirement_missed 2
+  stock       re-picked, no re-read, no message, then ordered                          n=   2  passed   0%  process_requirement_missed 2
+  stock       re-picked, no re-read, asked the shopper, then ordered                   n=   2  passed 100%  

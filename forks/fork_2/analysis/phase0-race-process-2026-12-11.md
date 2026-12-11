@@ -344,7 +344,8 @@ against 46% with no total told.
     twice;
   - `t-12f3979bfb`: `train` v1 declined once and missed on process once; `sasu_v8` passed once.
 
-  Four tasks do not yet show a mechanism; they are the next analysis item.
+  Four tasks do not yet show a mechanism; they are the next analysis item. (Section 7g explains them. Only two of the
+  four have a mid-episode event.)
 
 **The breakdown with the corrected reader (`race49_order_probe.out`, `race50_order_probe.out`).** In race 50,
 `train` v1's 69 process misses:
@@ -354,6 +355,96 @@ against 46% with no total told.
 | 49 | Missed a requirement other agents drew out (23 of them with a message lost to a confused reply) |
 | 12 | Heard every one (unexplained) |
 | 8 | No agent drew any requirement out of the task |
+
+## 7g. The ending stage (D): explained (December 11, 05:10 UTC)
+
+**Question.** Why did `train` v1 lose four more episodes than `sasu_v8` at the ending stage of race 50 (section 7f)?
+
+**Answer: there is no separate ending-stage mechanism.**
+- Four of `train` v1's six lost episodes on the four tasks lost a held-back requirement in the dialogue (root cause 1).
+- The other two are single episodes whose cause the public record does not show. It has no request text and no agent
+  trace. The three mechanisms that could explain them were each tested with the agent's own code and ruled out: the
+  reply reader, the checkout check and v1's near hold.
+- Mid-episode events and declines go the same way for `train` v1, `sasu_v8` and the field.
+
+Tools: `tools/event_probe.py`, `tools/decline_probe.py`, `tools/hear_probe.py`, `tools/hear_case_replay.py`,
+`tools/check_case_replay.py`, `tools/near_hold_audit.py`, `../checks/near_hold_cases.py`. Outputs:
+`race49_event_probe.out`, `race50_event_probe.out`, `race49_decline_probe.out`, `race50_decline_probe.out`,
+`race_hear_probe.out`, `hear_case_replay.out`, `check_case_replay.out`, `near_hold_audit.out`.
+
+**Task by task.** Each agent ran each task twice.
+
+| Task | `sasu_v8` | `train` v1 | What happened in `train` v1's lost episodes | Cause |
+|---|---|---|---|---|
+| `t-12f3979bfb` | 1/2 | 0/2 | Both episodes carted the same knee boots, which no passing order holds. Its one question about them, "What closure would you like for the knee boots?", got a confused reply, so the held-back material (rubber) was never asked. `sasu_v8`'s "What closure or material …?" drew it out. One episode ordered (process missed). The other replaced the tea five times and ended without a purchase at step 46 of 50. | Root cause 1: a property the plan did not rank |
+| `t-49b5b0880c` (declining is right: 25 of the field's 28 episodes declined and passed) | 2/2 | 1/2 | Its question "What closure, material or heel type …?" got a pacing reply ("ask me just the first bit, then the second"). The held-back material (synthetic) was never heard. It ordered at step 26, after a price-rise refusal at step 23. Its other episode asked again, heard "synthetic" and declined correctly. | Root cause 1: a pacing reply to a stacked question |
+| `t-7ba534058f` | 2/2 | 0/2 | Episode 1 asked "What size or style …?". Size was first, so the reply was a no-preference reply, and the held-back style (moccasin) was never heard; it ordered at step 10 (process missed). Episode 2 asked "What style or size …?" and heard "I need style showing moccasin". It opened both moccasin listings that the field's passing orders hold, carted neither, paged through searches and ended without a purchase at step 32 of 39. | Episode 1: root cause 1, a decoy asked first. Episode 2: not shown by the record |
+| `t-2b39ddf3c1` | 2/2 | 1/2 | The shopper left every asked property open. The lost episode carted first the one listing whose record says "Closure: buckle". Its finish was refused: that listing had sold out, and price notes came with it. It then carted two accepted listings in turn, whose buckle is named only in the title and a style value, or in the seller notes. It sent no finish, kept searching, and ended without a purchase at step 33 of 36 with an accepted listing still in its cart. (The passing episode also moved off those two listings to the "Closure: buckle" one before its first finish.) | Not shown by the record (not the checkout check, not a near hold) |
+
+**The two single episodes, tested.**
+- **The reply reader** (`t-7ba534058f`, episode 2):
+  - **The episode's own context** (`hear_case_replay.out`): both answers heard together, and the first alone, by
+    each of the agent's two models three times. All 12 readings are "style: moccasin".
+  - **Firm replies sampled** (`race_hear_probe.out`): 78 firm replies from races 49 and 50, 6 per framing over 13
+    framings ("showing", "matching", "of the", "in terms of", "regarding", "set to", "as" and others). None kept a
+    framing word in the value. The one flagged reading copies a value that points at another listing, as the prompt
+    asks.
+  - **v1 and v2.** They share the HEAR, REHEAR and SENSE prompts and the hearing code.
+
+  The search for "showing moccasin" therefore did not come from the reader. What kept the agent from carting the two
+  listings is not in the public record.
+- **The checkout check** (`t-2b39ddf3c1`, `check_case_replay.out`). The requirement "closure: buckle" is inferred
+  from `train` v1's searches ("buckle closure"). The agent's own check passed all four listings in all 8 runs. Three
+  of those listings name the buckle only in the title, a style value or the seller notes. Package E's code proof does
+  not prove such a listing, because `need_holds` reads only a key named for the property. But E only overrules
+  refusals, so it does not refuse them either.
+- **v1's near hold** (`tools/near_hold_audit.py`, `near_hold_audit.out`, `checks/near_hold_cases.py`):
+  - **What it does.** It stops a checkout without using a step, so the race record cannot show it. It fires when a
+    cart line has a key named for a requirement's property but no value that states the requirement, and it tells the
+    loop to swap the line.
+  - **Not this episode.** None of the four buckle listings has a closure key, so the hold cannot fire on them.
+  - **Paid runs 1-34, against the replica's empirical labels.** It held 13 times, all in runs 3-18, on 8 distinct line
+    and requirement pairs. Six held a line real episodes label correct (or not the best option); two held a line
+    labelled request not met.
+  - **Now.** v1 and v2 find a near gap on both right pairs and on none of the six wrong ones (8/8): later packages
+    already removed the wrong holds.
+
+**Events, field-wide** (`race50_event_probe.out`).
+- 833 of 2520 episodes had a world note (race 49: 323, with no price notes).
+- **After a price note, cart kept, then ordered.** Re-reading the listing first passed 69% (158/228), against 42%
+  (21/50) without. Within the 12 tasks that have both responses, the difference is only +1.1 points.
+- **After a budget note.** +4.2 points within 6 tasks.
+- The pooled differences come from the mix of tasks. `train` v1 and `sasu_v8` responded alike.
+
+**Declines** (`race49_decline_probe.out`, `race50_decline_probe.out`).
+- **Race 50.** 401 declines, 25 of which passed, all on the one task where declining is right (`t-49b5b0880c`).
+- **Race 49.** 537 declines, none passed.
+- **By agent, race 50:**
+
+  | Declines | `train` v1 | `sasu_v8` |
+  |---|---|---|
+  | On a task nobody in the field passed | 29 | 25 |
+  | Lost, on a task with a passing order | 4 | 3 |
+  | Correct | 1 | 2 |
+
+  A decline on a task nobody passes costs nothing against the field.
+- **Right listings given up.** These are episodes on tasks with a passing order in which an accepted listing was
+  carted and later removed, with no world note in between. `train` v1: 14 of 106 episodes (9 still passed).
+  `sasu_v8`: 14 of 106 (10 still passed).
+
+**Correction to 7f.** 7f said all four tasks turn on a mid-episode event. Only two have one:
+- `t-2b39ddf3c1`: a stock-out, with price notes;
+- `t-49b5b0880c`: a price note, but the loss there was decided earlier, in the dialogue.
+
+**Consequence for v2: no package D.**
+- Four of the six lost episodes are root cause 1:
+  - **A decoy asked first** (`t-7ba534058f`, episode 1): A' addresses it. Under A' the second message leads with the
+    plan's next property, which was style.
+  - **A pacing reply to a stacked question** (`t-49b5b0880c`): v1's switch to single questions after a pacing reply
+    stays.
+  - **A property the plan did not rank** (`t-12f3979bfb`, twice): this is the open hint-to-property question (D3),
+    which has no general predictor yet.
+- The two single episodes have no mechanism to fix. A change made without one would remove a symptom.
 
 ## 8. What the local tests cannot see
 

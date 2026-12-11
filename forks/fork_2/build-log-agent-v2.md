@@ -2,7 +2,7 @@
 
 Kept by Kevin's session under the [agent_v2 plan](update-plan-agent-v2-2026-12-11.md). The analysis behind the plan is
 [analysis/phase0-race-process-2026-12-11.md](analysis/phase0-race-process-2026-12-11.md). The working source is
-`agent.py`; it still holds v1's bytes (`a98e7064…`), and no package has been built.
+`agent.py`. v2 (v1 + A' + E) is frozen as `agent_v2.py` (`e6d9c0c1…`).
 
 **Paid runs.** The user's standing approval of the paid evaluations an update needs applies ("The paid evaluations the
 update needs are approved. They may proceed without asking for permission. Keep an exact record of their progress.",
@@ -21,8 +21,11 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | run32 | same, in parallel | Six four-goal replica baskets (same command) | same | $0.1167 | 15/24 goals plus 1 unjudged, 2 complete, 1 declined, 3 incomplete. No 402. |
 | run33 | 2026-12-11 04:52-04:58 | R20 replica, 30 goals (same command) | v1 + A' + E, `e6d9c0c1…` (build `c26b17523`) | $0.4378 | **29/30**: only `t-6fd2a792df` needs not found. No 402. |
 | run34 | same, in parallel | Six four-goal replica baskets (same command) | same | $0.1162 | **19/24 goals plus 1 unjudged, 4 complete**, 2 incomplete. No 402. |
+| probe05 | 2026-12-11 05:02-05:04 | `analysis/tools/hear_probe.py --agent agent_v2.py --raw RACE50_RAW --raw RACE49_RAW --key-file KEY --per-frame 6 --limit-usd 0.4`: the agent's `hear` on 78 firm race replies (output `analysis/race_hear_probe.out`) | v2, `e6d9c0c1…` | $0.2684 | 78 calls. No framing word kept in a value (see "D"). No 402. |
+| probe06 | 2026-12-11 05:04-05:05 | `analysis/tools/hear_case_replay.py OUT --agent agent_v2.py --key-file KEY`: `train`'s exact `t-7ba534058f` hearing context, each model three times (run from the scratch copy that became this file; output `analysis/hear_case_replay.out`) | same | $0.0217 | 12 calls, 12/12 "style: moccasin". No 402. |
+| probe07 | 2026-12-11 05:06 | `analysis/tools/check_case_replay.py OUT --agent agent_v2.py --raw RACE50_RAW --key-file KEY --runs 2`: the checkout check on `t-2b39ddf3c1`'s four buckle listings (same; output `analysis/check_case_replay.out`) | same | $0.0028 | 8 calls, all four listings passed 8/8. No 402. |
 
-Total for agent_v2 so far: $2.2225. With v1's update, D-F2-1 spend is $3.7750.
+Total for agent_v2 so far: $2.5153. With v1's update, D-F2-1 spend is $4.0678, leaving $0.9322.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -308,3 +311,29 @@ Withdrawing P4 stands.
     with the same name and price are labelled correct, so the basket stands at v1's level.
   - Basket 4 completed: the brief read the budgets per item this time (F).
   - E overruled two false refusals.
+
+## D: the ending stage, explained; no package
+
+The question: why `train` v1 lost four more episodes than `sasu_v8` at race 50's ending stage. The full account is in
+the analysis, section 7g.
+- **Six lost episodes on the four tasks.**
+  - Four are root cause 1, a held-back requirement never drawn out in the dialogue:
+    - `t-12f3979bfb`, twice: a property the plan did not rank (material);
+    - `t-49b5b0880c`: a pacing reply to a stacked question;
+    - `t-7ba534058f`, episode 1: a decoy asked first. A' addresses this case.
+  - Two are single episodes (`t-7ba534058f` episode 2, `t-2b39ddf3c1`) that the public record cannot explain. Three
+    mechanisms were tested with the agent's own code and ruled out:
+    - the reply reader (probe05 and probe06: no framing word kept, 12/12 on the episode's context);
+    - the checkout check (probe07: 8/8 passes on title-, style- and notes-only evidence);
+    - v1's near hold: the buckle listings have no closure key, so the hold cannot fire.
+- **Field-wide, nothing differs** (`analysis/race50_event_probe.out`, `analysis/race50_decline_probe.out`):
+  - Events: the pooled gain of re-reading after a price note (69% against 42%) is +1.1 points within tasks.
+  - Declines: 29 of `train` v1's 34 were on tasks nobody passed (`sasu_v8`: 25 of 30).
+  - Silent drops of accepted listings: 14 of 106 episodes for each agent.
+- **v1's near hold, audited** (`analysis/near_hold_audit.out`, `checks/near_hold_cases.py`, offline):
+  - In paid runs 1-34 it held 13 times, on 8 distinct line and requirement pairs. Six were wrong by the replica's
+    empirical labels and two were right.
+  - v1 and v2 now hold on exactly the two right pairs (8/8).
+- **Decision.** No package D: there is no mechanism left to fix. The analysis also corrects section 7f: only two of
+  the four tasks had a mid-episode event.
+

@@ -1,0 +1,19 @@
+holds 13
+  right      swapped or no order    4
+  wrong      kept                   2
+  wrong      swapped or no order    7
+distinct (line, requirement) 8 {'wrong': 6, 'right': 2}
+
+run03-v8-vs-f2-replica | t-3254025544 | p-69b1d52e8e6e | pack type: single can or single bottle | pack type=single | correct | wrong | not kept | request_not_met
+run03-v8-vs-f2-replica | t-9dd842ad5e | p-a104c894276b | pattern: embroidery | fa_pattern=barbie picture and embroidered barbie name; pattern=embroidered barbie name | correct | wrong | not kept | correct
+run03-v8-vs-f2-replica | t-a9bf915ffc | p-c91432291428 | size: large | available sizes=S, M, L, XL, XXL, XXXL; size=XS, S, M, L, XL, 2XL, 3XL, 4XL, 5XL | request_not_met | right | not kept | correct
+run07-v8-vs-f2-longbasket4 | basket | p-19e2a107e709 | pack type: large serve pack | pack type=large serve | correct | wrong | kept | correct
+run08-v8-vs-f2pg-longbasket4 | basket | p-f1dd99609db5 | material: 100% cotton, nothing blended | material=100% cotton | correct | wrong | not kept | incomplete
+run08-v8-vs-f2pg-longbasket4 | basket | p-8a1e961fc50a | material: 100% cotton, nothing blended | material=100% cotton | not_the_best_option | wrong | not kept | incomplete
+run10-v8-vs-f2ph-replica | t-9dd842ad5e | p-a104c894276b | pattern: embroidery | fa_pattern=barbie picture and embroidered barbie name; pattern=embroidered barbie name | correct | wrong | not kept | correct
+run14-f2pj-replica | t-3254025544 | p-69b1d52e8e6e | pack type: single can or single bottle | pack type=single | correct | wrong | not kept | request_not_met
+run16-f2pl-replica | t-3254025544 | p-69b1d52e8e6e | pack type: one can or one bottle | pack type=single | correct | wrong | kept | correct
+run17-f2pl-longbasket4 | basket | p-1c4dc8952128 | style: elegant | dress style=kaftan; mus_dress_styles=kaftans | request_not_met | right | not kept | incomplete
+run18-f2rm-longbasket4 | basket | p-69b1d52e8e6e | pack type: single can or single bottle | pack type=single | correct | wrong | not kept | declined
+run18-f2rm-longbasket4 | basket | p-1c4dc8952128 | style: elegant | dress style=kaftan; mus_dress_styles=kaftans | request_not_met | right | not kept | correct
+run30-f2A-longbasket4 | basket | p-1c4dc8952128 | style: elegant | dress style=kaftan; mus_dress_styles=kaftans | request_not_met | right | not kept | correct
