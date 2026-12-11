@@ -1725,7 +1725,7 @@ _register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT
 _register('forbid', (LIGHT,), 600, {LIGHT: {'reasoning': {'effort': FORBID_EFFORT}}})
 _register('brief.again', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
 _register('brief.dear', (HEAVY, LIGHT), 2500)
-_register('brief.check', (HEAVY, LIGHT), 2500)
+_register('brief.check', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
 _register('brief.shelf', (HEAVY,), 2500)
 _register('brief.late', (LIGHT, HEAVY), 2500)
 _register('brief.ends', (LIGHT, HEAVY), 1500)

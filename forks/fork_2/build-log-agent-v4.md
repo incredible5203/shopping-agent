@@ -9,6 +9,7 @@ $0.7715 left at the start (build-log-agent-v3.md).
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
 | run39 | 2026-12-11 07:46-08:02 | R20 replica, 30 goals (`replica_eval.py --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v4 working source, `0681895d…` (build `9338e0d1b`) | $0.4019 | **27/30**, inside v1-v3's range over runs 27-37 (25 to 29). Lost: `t-4c419a2ae3` (needs not found), `t-6d9462687c` (request not met, replica fallback search) and `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`). 0 calls refused by the runner, no error, largest episode $0.0209. |
+| run40 | 2026-12-11 08:23-08:32 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 1 --limit-usd 0.80 --per-episode-calls 120`) | v4, `0681895d…` (build `9338e0d1b`) | $0.1176 | 15/24 goals plus 1 unjudged, 2 complete, 1 declined (v3 run38: 16/24 plus 1, 2 complete). 0 runner refusals. **Basket 2 was starved by D4's re-reading** (below). |
 
 ## Build (December 11, 07:25-07:55 UTC)
 
@@ -54,4 +55,29 @@ The new steps act only where their defects occur, which on this replica run was 
 **Spend.** D-F2-1 ($6) has $0.3696 left. A basket smoke with one worker needs a runner limit of about $0.40, because
 of the runner's reservation of each call at the Sonnet price with its whole `max_tokens`. Below that, the last
 episodes would be refused, as in run36. The basket smoke therefore waits for the user's word on budget.
+
+**Budget raised.** At about 08:06 UTC the user approved the increase ("The budget increase is approved. Run the basket
+check.", translated): D-F2-1 is raised by $0.50 to $6.50, leaving $0.8696. The basket smoke runs with one worker and a
+runner limit of $0.80.
+
+## run40: a defect in D4 found and fixed (the re-reading's model)
+
+**What happened on basket 2** (`t-2f74bb051d+…`).
+- D4 flagged the reading: "the whole-order budget 2800 is below the limit 8300 the request gives the sweatshirt or
+  hoodie alone".
+- The re-reading resolved it correctly: the per-item limits, with the sneakers at 2800, and no whole-order total.
+- But `brief.check` was registered on the heavy model, (HEAVY, LIGHT) with 2500 output tokens. The one call cost
+  $0.0269, 77% of the episode's $0.0377 ceiling.
+- The pre-call check let it through: cost so far plus projection was within the ceiling. Every later loop call was
+  then refused (`spend_skip`, 26 times), and the episode ended without a purchase at $0.035.
+
+**The cause.** My registration put the re-reading on a dearer model than the first reading. The first reading (`brief`)
+runs on the light model with its reasoning setting, and a re-reading with the conflicts named needs no more.
+
+**The fix.** `brief.check` is registered exactly like `brief`: (LIGHT,), 4000 tokens, the same reasoning effort.
+- **Checks rerun:** `brief_conflicts` passed; `ceiling` 7/7, `budgets` 7/7, `finish` 13/13.
+- **Build gate:** `ok`, 783,460 bytes, SHA-256 `d95a7a0c…`.
+- **Not affected:** the replica smoke (run39), where no reading was flagged and `brief.check` never ran.
+
+The basket smoke runs again on the fixed source (run41).
 
