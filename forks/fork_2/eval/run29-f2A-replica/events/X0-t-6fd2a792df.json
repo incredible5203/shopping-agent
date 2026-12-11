@@ -1,0 +1,732 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 5.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sugar free cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "dietary: sugar free"
+     ]
+    }
+   ],
+   "budget": 310,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items currently on the shelf in stock",
+    "Stay within 310 US cents total",
+    "Use at most 3 messages to the shopper",
+    "Finish within 38 steps",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [
+    {
+     "step": "Show the shopper what the shelf offers so they can choose",
+     "when": "choose",
+     "messages": 1
+    }
+   ],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free cola\"}"
+   }
+  ],
+  "at": 6.2
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a87949d87c76\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-1f717736631e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-137822d008c1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-49ac068a9d5b\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-a87949d87c76",
+   "p-1f717736631e",
+   "p-137822d008c1",
+   "p-49ac068a9d5b"
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "storage type",
+    "hint": "how it'll travel, be stored"
+   },
+   {
+    "item": 1,
+    "label": "pack size",
+    "hint": "or be shared on the night"
+   },
+   {
+    "item": 1,
+    "label": "packaging type",
+    "hint": "in whatever forms it comes"
+   }
+  ],
+  "lanes": {
+   "1": [
+    "storage type",
+    "pack size",
+    "packaging type",
+    "capacity",
+    "flavor",
+    "series",
+    "organic",
+    "options"
+   ]
+  },
+  "at": 12.3
+ },
+ {
+  "kind": "ask",
+  "q": "What storage type would you like for the sugar free cola?",
+  "a": "Please keep pack type locked to single, because that part isn't up for debate.",
+  "at": 12.3
+ },
+ {
+  "kind": "ask",
+  "q": "What pack size would you like for the sugar free cola?",
+  "a": "Consider pack type closed, with single and nothing different.",
+  "at": 13.8
+ },
+ {
+  "kind": "value_search",
+  "seen": [
+   "\"single sugar free\": no row of that kind",
+   "\"single\": no row of that kind"
+  ],
+  "at": 15.7
+ },
+ {
+  "kind": "turn",
+  "text": "Pack type is now a firm requirement. None of the four listings I opened has a \"pack type\" attribute, so I'll check the rest of the cola results before deciding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"sugar free cola\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 19.4
+ },
+ {
+  "kind": "turn",
+  "text": "The Vexbelvo cans are packed as \"cans\" with pack sizes of 4, 12, 24 or 1, so none states a single pack type. I'll open the Rite 'n Lite listings to check their pack type and dietary attributes.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-06d9cce41aa6\",\"p-ff5456159000\",\"p-a88fcb99f3cb\",\"p-69148223608b\"]}"
+   }
+  ],
+  "at": 23.1
+ },
+ {
+  "kind": "turn",
+  "text": "The Rite 'n Lite listings state \"pack type: single\" and \"sugar free\", are in stock, and cost 71, within the 310 budget. The Vexbelvo cans have no pack type attribute, so they don't meet the new requirement. I'll put one Rite 'n Lite (p-06d9cce41aa6) in the cart.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-06d9cce41aa6\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 26.2
+ },
+ {
+  "kind": "gate",
+  "stage": "choose",
+  "call": {
+   "tool": "find_goods",
+   "args": {
+    "free_search_for": "sugar free cola"
+   }
+  },
+  "steps": [
+   {
+    "step": "Show the shopper what the shelf offers so they can choose",
+    "done": false,
+    "lines": []
+   }
+  ],
+  "hold": "",
+  "told": [],
+  "at": 29.8
+ },
+ {
+  "kind": "gate",
+  "stage": "choose",
+  "call": {
+   "tool": "contact_customer",
+   "args": {
+    "note_text": "The shelf has 44 sugar free colas in stock now, starting at 18 US cents from Vexbelvo; which would you like?"
+   }
+  },
+  "steps": [
+   {
+    "step": "Show the shopper what the shelf offers so they can choose",
+    "done": false,
+    "lines": []
+   }
+  ],
+  "hold": "",
+  "told": [],
+  "at": 37.2
+ },
+ {
+  "kind": "ask",
+  "q": "The shelf has 44 sugar free colas in stock now, starting at 18 US cents from Vexbelvo; which would you like?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 37.2
+ },
+ {
+  "kind": "gate",
+  "stage": "choose",
+  "call": null,
+  "steps": [
+   {
+    "step": "Show the shopper what the shelf offers so they can choose",
+    "done": false,
+    "lines": []
+   }
+  ],
+  "hold": "",
+  "told": [],
+  "at": 42.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds one Rite 'n Lite Keto-friendly Drink (p-06d9cce41aa6) at 71 cents. It is sugar free, has pack type single, is in stock, and is within the 310-cent budget. I'm checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 44.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-06d9cce41aa6"
+  ],
+  "changed": 0,
+  "at": 44.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-06d9cce41aa6"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 47.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 14,
+  "cost": 0.01458,
+  "calls": 15,
+  "at": 47.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.45,
+    "in": 3318,
+    "cached": 0,
+    "written": 0,
+    "out": 1196,
+    "thought": 782,
+    "usd": 0.0009298,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.53,
+    "in": 545,
+    "cached": 0,
+    "written": 0,
+    "out": 340,
+    "thought": 300,
+    "usd": 0.0002245,
+    "end": "stop"
+   },
+   {
+    "at": 5.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.79,
+    "in": 4286,
+    "cached": 3608,
+    "written": 399,
+    "out": 57,
+    "thought": 0,
+    "usd": 0.000142355,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.2,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.17,
+    "in": 623,
+    "cached": 0,
+    "written": 0,
+    "out": 146,
+    "thought": 90,
+    "usd": 0.0001353,
+    "end": "stop"
+   },
+   {
+    "at": 7.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.31,
+    "in": 4808,
+    "cached": 4007,
+    "written": 799,
+    "out": 239,
+    "thought": 0,
+    "usd": 0.000259645,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 3.53,
+    "in": 1654,
+    "cached": 0,
+    "written": 0,
+    "out": 457,
+    "thought": 0,
+    "usd": 0.007878,
+    "end": "stop"
+   },
+   {
+    "at": 12.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.49,
+    "in": 1044,
+    "cached": 0,
+    "written": 0,
+    "out": 197,
+    "thought": 142,
+    "usd": 0.0002029,
+    "end": "stop"
+   },
+   {
+    "at": 13.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.71,
+    "in": 1038,
+    "cached": 0,
+    "written": 0,
+    "out": 247,
+    "thought": 192,
+    "usd": 0.0002273,
+    "end": "stop"
+   },
+   {
+    "at": 15.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.71,
+    "in": 6844,
+    "cached": 4806,
+    "written": 1753,
+    "out": 557,
+    "thought": 420,
+    "usd": 0.000574185,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.63,
+    "in": 8016,
+    "cached": 6559,
+    "written": 1455,
+    "out": 599,
+    "thought": 421,
+    "usd": 0.000547165,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.12,
+    "in": 10015,
+    "cached": 8014,
+    "written": 1999,
+    "out": 589,
+    "thought": 371,
+    "usd": 0.000624715,
+    "end": "tool_calls"
+   },
+   {
+    "at": 26.2,
+    "call": "gate",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>gate",
+    "seconds": 3.62,
+    "in": 1779,
+    "cached": 0,
+    "written": 0,
+    "out": 661,
+    "thought": 550,
+    "usd": 0.0005084,
+    "end": "stop"
+   },
+   {
+    "at": 29.8,
+    "call": "gate",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>gate",
+    "seconds": 7.33,
+    "in": 1968,
+    "cached": 0,
+    "written": 0,
+    "out": 1499,
+    "thought": 1353,
+    "usd": 0.0009463,
+    "end": "stop"
+   },
+   {
+    "at": 37.2,
+    "call": "gate",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>gate",
+    "seconds": 5.39,
+    "in": 2059,
+    "cached": 0,
+    "written": 0,
+    "out": 1046,
+    "thought": 985,
+    "usd": 0.0007289,
+    "end": "stop"
+   },
+   {
+    "at": 42.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.97,
+    "in": 10897,
+    "cached": 10013,
+    "written": 882,
+    "out": 240,
+    "thought": 127,
+    "usd": 0.00033058,
+    "end": "tool_calls"
+   },
+   {
+    "at": 44.5,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.85,
+    "in": 2074,
+    "cached": 0,
+    "written": 0,
+    "out": 229,
+    "thought": 209,
+    "usd": 0.0003219,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    12.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    13.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    15.5,
+    "interview>value_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    15.5,
+    "interview>value_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    19.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    23.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    29.8,
+    "run_calls>gate",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    37.2,
+    "run_calls>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    42.6,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    44.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    44.5,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    47.4,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.45,
+    0.00093
+   ],
+   "forbid": [
+    1,
+    2.53,
+    0.00022
+   ],
+   "loop": [
+    6,
+    14.53,
+    0.00247
+   ],
+   "shape": [
+    1,
+    1.17,
+    0.00014
+   ],
+   "plan": [
+    1,
+    3.53,
+    0.00788
+   ],
+   "hear": [
+    2,
+    3.2,
+    0.00043
+   ],
+   "gate": [
+    3,
+    16.34,
+    0.00219
+   ],
+   "check": [
+    1,
+    2.85,
+    0.00032
+   ]
+  },
+  "by_part": {
+   "run_calls": 7,
+   "interview>send": 2,
+   "interview>value_search": 2,
+   "run_calls>gate": 1,
+   "run_calls>send": 1,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 14,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 47.4
+ }
+]

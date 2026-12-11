@@ -15,8 +15,10 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | probe02 | 2026-12-11 01:48 | The same, tools wrapped as functions (`eval/probe02-planner-practice`) | same | $0.0963 | See below |
 | probe03 | 2026-12-11 03:24 | `planner_probe.py --runs 2` on the 13 requests with known points (six practice, seven qualifying), recording the request reading and the plan (`eval/probe03-planner-v1-13`) | v1, `a98e7064…` | $0.2085 | v1's recordings for `checks/race_shopper.py` |
 | probe04 | 2026-12-11 03:33 | The same with the A+B+C candidate (`eval/probe04-planner-v2abc-13`) | candidate (kept outside the repository) | $0.2033 | B+C not kept (see "Package A") |
+| run29 | 2026-12-11 03:42-03:48 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | package A, `379a3dee…` (build `9f090a546`) | $0.4140 | **27/30**: `t-20fcb00ff0` needs not found, `t-4c419a2ae3` request not met, `t-a9bf915ffc` declined (request not met). No 402. |
+| run30 | same, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1346 | **12/24 goals, 2 complete, 2 declined, 2 incomplete.** No 402. |
 
-Total for agent_v2 so far: $0.5938. With v1's update, D-F2-1 spend is $2.1463.
+Total for agent_v2 so far: $1.1424. With v1's update, D-F2-1 spend is $2.6949.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -109,3 +111,34 @@ and no practice wording goes into the agent.
 - **What the probe shows about D3.** The planner still ties hints to decoys: "look right on my wrist" to strap, "with
   my feet in plenty of them" to toe shape. The practice world's decoys are plausible properties of the same item. No
   general rule that picks the point over them has been shown.
+
+## Paid guards on package A (run29, run30) and their adjudication
+
+| | v1 (run27, run28) | Package A (run29, run30) | Guard |
+|---|---|---|---|
+| R20 replica | 28/30 | **27/30** | at least 27/30: met |
+| Four-goal baskets | 20/24, 4 complete | **12/24, 2 complete, 2 declined** | not below v1: not met on the count |
+
+**Replica.** `t-20fcb00ff0` lost its held-back table base, which v1 reached by putting it second in a stacked question.
+This is the qualifying cost of A measured in section "Package A". The other two losses also occur in v1's runs: the
+sweatshirt decline (H8 path) and a request-not-met shirt.
+
+**Baskets: neither decline comes from A.**
+- **A changes nothing in these baskets.** With four items and three messages, v1 already asks one property per item
+  (its coverage rule). The questions in run30 have the same form as in run26 and run28.
+- **Basket 4 (`t-2f74bb051d+…`): the request reading misread a budget.**
+  - The brief read the sneakers' own limit (2800) as the basket's total (`"total": 2800`).
+  - The cheapest 100% cotton sweatshirt (3500) then could not fit, and the basket ended without a purchase.
+  - In run26 and run28 the same request was read with per-item limits, and the basket completed with that sweatshirt.
+  - The brief call is not touched by A; this is model variance in reading a budget's scope, present in v1.
+- **Basket 5 (`t-9bcd8e8a37+…`): H8 again.**
+  - The checkout check's model refused `p-6a8a72d6e843` ("its size attribute as m"), a listing whose size list
+    includes large.
+  - The agent then swapped lines until its steps ran out and ended without a purchase.
+  - In run26 the same check refused the same listing for "no in-stock field" and the basket still completed.
+  - H8 has now been seen in run26, run27 and run30.
+
+**Verdict.** Package A stays. Its measured cost is the replica's table base. Two causes already in v1 become package
+candidates, to be explained first:
+- **E: H8**, a check model's refusal that the code's own reading contradicts.
+- **F: the reading of a budget's scope** (per item or for the basket).
