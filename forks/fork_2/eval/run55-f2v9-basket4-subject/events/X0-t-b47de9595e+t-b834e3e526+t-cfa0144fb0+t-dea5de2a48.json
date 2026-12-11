@@ -1,0 +1,2236 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 7.4
+ },
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "women's sweater or cardigan": 4800.0,
+   "hoodie": 8450.0,
+   "mary janes": 1300.0,
+   "jam or marmalade": 665.0
+  },
+  "total": null,
+  "at": 7.4
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 7.4
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 7.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "women's sweater or cardigan",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 4800,
+     "pick": "cheapest",
+     "musts": [
+      "colour: brown"
+     ]
+    },
+    {
+     "name": "hoodie",
+     "shelf": "sweatshirts and hoodies",
+     "quantity": 1,
+     "budget": 8450,
+     "pick": "any",
+     "musts": [
+      "colour: blue"
+     ]
+    },
+    {
+     "name": "mary janes",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 1300,
+     "pick": "any",
+     "musts": [
+      "colour: brown",
+      "material: not leather"
+     ]
+    },
+    {
+     "name": "jam or marmalade",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 665,
+     "pick": "any",
+     "musts": [
+      "pack type: large serve pack"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": null,
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Wrap up within 128 steps",
+    "Send at most 3 messages to the shopper",
+    "If nothing fits, say so and do not offer substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 7.4
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 8.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-10dea96f8a77",
+   "p-3cd39e875c73",
+   "p-6e26e23b419e",
+   "p-e7cf7ce1262b"
+  ],
+  "opened": 4,
+  "at": 12.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-04c06951334b",
+   "p-61e6fa42d3d8",
+   "p-661d3605dcfe",
+   "p-1a242effc16c"
+  ],
+  "opened": 4,
+  "at": 13.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-763b4e806b09",
+   "p-b2966827e541",
+   "p-97eb98e713a9",
+   "p-0e3281b42dc0"
+  ],
+  "opened": 4,
+  "at": 13.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-d2a6744cf625",
+   "p-ee2d81c62052",
+   "p-2b606017960b",
+   "p-b27da90d88ea"
+  ],
+  "opened": 4,
+  "at": 14.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-aee71498e337",
+   "p-8ffc61d55f46",
+   "p-87caf57f9213",
+   "p-e360fb4e04dc"
+  ],
+  "opened": 4,
+  "at": 14.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-a6eb681ac7a5",
+   "p-d6f393f529e3",
+   "p-fa7fc5482eb1",
+   "p-44bde5d277f1"
+  ],
+  "opened": 4,
+  "at": 15.1
+ },
+ {
+  "kind": "first_moves",
+  "rows": 32,
+  "opened": 24,
+  "at": 15.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-b6979ec3f6b1",
+   "p-5a43f8a7aed9",
+   "p-ad7cae25026e",
+   "p-97dab2f66413"
+  ],
+  "opened": 4,
+  "at": 15.3
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0016,
+  "guess": 0.0292,
+  "loop_room": 0.0168,
+  "at": 15.3
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pocket",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "material",
+    "hint": "the house gets properly chilly by seven"
+   },
+   {
+    "item": 2,
+    "label": "pattern",
+    "hint": "ancient and frankly a bit of a costume"
+   },
+   {
+    "item": 2,
+    "label": "gender",
+    "hint": "a hoodie of my own"
+   },
+   {
+    "item": 2,
+    "label": "fit",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "care",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "neckline",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "occasion",
+    "hint": "school play"
+   },
+   {
+    "item": 3,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "toe shape",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "season",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "heel height",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "storage type",
+    "hint": "where the deliveries go"
+   },
+   {
+    "item": 4,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "origin",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "volume",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "options",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "pattern",
+    "neckline",
+    "closure",
+    "material",
+    "sleeve type",
+    "pocket",
+    "sleeve length",
+    "type"
+   ],
+   "2": [
+    "material",
+    "pattern",
+    "gender",
+    "fit",
+    "care",
+    "neckline",
+    "sleeve length",
+    "closure"
+   ],
+   "3": [
+    "occasion",
+    "pattern",
+    "toe shape",
+    "season",
+    "heel height",
+    "closure",
+    "create year",
+    "color"
+   ],
+   "4": [
+    "storage type",
+    "packaging type",
+    "origin",
+    "volume",
+    "options",
+    "weight",
+    "size",
+    "type"
+   ]
+  },
+  "at": 34.7
+ },
+ {
+  "kind": "ask",
+  "q": "What material would you like for the hoodie?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 34.7
+ },
+ {
+  "kind": "ask",
+  "q": "What occasion would you like for the mary janes?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 35.7
+ },
+ {
+  "kind": "ask",
+  "q": "What storage type would you like for the jam or marmalade?",
+  "a": "Pick whichever you like, I won't be fussed.",
+  "at": 37.9
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Pick whichever you like, I won't be fussed.",
+  "at": 37.9
+ },
+ {
+  "kind": "turn",
+  "text": "Working through the four items now. Item 1: the cheapest fitting listing so far is the light-brown blouse (2290), filed under Women's Sweaters and Cardigans. Item 2: the blue Bonney Bow hoodie (2640) fits. Item 3: every brown Mary Jane so far is pu leather, so I need more results. Item 4: the \"large",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-10dea96f8a77\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-3cd39e875c73\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa8\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large pack jam\"}"
+   }
+  ],
+  "at": 50.4
+ },
+ {
+  "kind": "shorter",
+  "from": "large pack jam",
+  "to": "large pack",
+  "rows": 4,
+  "at": 50.4
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1 needs fixing. The cart's light-brown blouse is under Blouse, not the sweater/cardigan label, so I'll remove it. The light-brown open-front cardigan at 4290 fits, and it is the cheapest brown cardigan I've seen. Item 2's blue hoodie stands. Next I'll add the cardigan and search again for items",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-10dea96f8a77\",\"verb_type\":\"discard\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-aee71498e337\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary jane shoes non leather\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"serve pack jam\"}"
+   }
+  ],
+  "at": 55.4
+ },
+ {
+  "kind": "notation_swap",
+  "keep": "p-10dea96f8a77",
+  "add": "p-aee71498e337",
+  "same": "colour: \"light brown\" / \"light brown\"",
+  "checked": false,
+  "at": 55.4
+ },
+ {
+  "kind": "shorter",
+  "from": "brown mary jane shoes non leather",
+  "to": "brown mary",
+  "rows": 4,
+  "at": 55.5
+ },
+ {
+  "kind": "shorter",
+  "from": "serve pack jam",
+  "to": "serve pack",
+  "rows": 4,
+  "at": 55.5
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1 stays on the light-brown blouse (p-10dea96f8a77, 2290). Its category label is Women's Sweaters and Cardigans, and \"light brown\" contains \"brown\", so it meets the brief and is the cheapest fit. Item 2 stays on the blue Bonney hoodie (2640). For item 3, the two PU-leather pairs fail the no-leat",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ad7cae25026e\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa4\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large jam\"}"
+   }
+  ],
+  "at": 65.0
+ },
+ {
+  "kind": "known_result",
+  "step": 6,
+  "at": 65.1
+ },
+ {
+  "kind": "handed",
+  "rows": 4,
+  "shown": 4,
+  "other": 0,
+  "left": 0,
+  "pages": 1,
+  "at": 65.1
+ },
+ {
+  "kind": "turn",
+  "text": "Cart holds item 1 (p-10dea96f8a77, 2290) and item 2 (p-3cd39e875c73, 2640), both still fitting. Item 3 has no brown non-leather pair yet, and item 4 has no large serve pack, so I'll keep searching both.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa12\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large serving\"}"
+   }
+  ],
+  "at": 70.4
+ },
+ {
+  "kind": "shorter",
+  "from": "jam large serving",
+  "to": "jam large",
+  "rows": 4,
+  "at": 70.5
+ },
+ {
+  "kind": "turn",
+  "text": "Cart so far: item 1 is the light-brown blouse at 2290 (cheapest fit, label Women's Sweaters and Cardigans), and item 2 is the blue hoodie at 2640. Items 3 and 4 are still open. Every brown Mary Jane seen so far is leather or PU, or not brown. The jam searches have shown no large serve pack yet. I'll",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa16\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown fabric mary janes\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"family size jam\"}"
+   }
+  ],
+  "at": 75.9
+ },
+ {
+  "kind": "shorter",
+  "from": "brown fabric mary janes",
+  "to": "brown fabric",
+  "rows": 4,
+  "at": 75.9
+ },
+ {
+  "kind": "shorter",
+  "from": "family size jam",
+  "to": "family size",
+  "rows": 1,
+  "at": 75.9
+ },
+ {
+  "kind": "turn",
+  "text": "Status: item 1 is p-10dea96f8a77 at 2290 and item 2 is p-3cd39e875c73 at 2640, both still fitting. Items 3 and 4 have no match yet. Every brown Mary Jane found is leather or PU, and no jam is listed as a large serve pack. I'll keep paging both searches.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa20\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam or marmalade\",\"token_token\":\"vuvepa8\"}"
+   }
+  ],
+  "at": 80.2
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1 (p-10dea96f8a77, 2290) and item 2 (p-3cd39e875c73, 2640) are in the cart. Item 3 has a possible brown Mary Jane at 982 (Noraan \"Maryjane Pointed Brown\", under the Mary Janes label), but its material is unread, so I'll open it. Item 4 still has no large serve pack, so I'll try one more jam sea",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0ac9addd7253\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large serve jam\"}"
+   }
+  ],
+  "at": 83.7
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 has a fit: the Noraan brown Mary Jane (p-0ac9addd7253, 982) is brown, made of knits rather than leather, and within budget. I'll add it to the cart. Item 4 still has no large serve pack found, so I'll try one more jam search.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-0ac9addd7253\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam pack type large serve pack\"}"
+   }
+  ],
+  "at": 87.7
+ },
+ {
+  "kind": "shorter",
+  "from": "jam pack type large serve pack",
+  "to": "jam pack",
+  "rows": 4,
+  "at": 87.7
+ },
+ {
+  "kind": "turn",
+  "text": "Item 4 has no large serve pack in the store. Five searches for large or serve-pack jam or marmalade turned up only single portion packs and unrelated items, so nothing meets its requirement. The whole order needs all four items, so I'm ending without a purchase and naming no substitute.",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"Nothing found: the store has no jam or marmalade in the large serve pack type, so the order cannot be completed.\"}"
+   }
+  ],
+  "at": 93.6
+ },
+ {
+  "kind": "rows_judged",
+  "item": 4,
+  "rows": 11,
+  "got": 11,
+  "met": [],
+  "breaks": [
+   "p-aeac0c9fabea",
+   "p-a21c6e32d515",
+   "p-a3e728554c42",
+   "p-1621b4c56598",
+   "p-329f74088748",
+   "p-ae500f565d07",
+   "p-dba5e0dccfd3",
+   "p-19e2a107e709",
+   "p-1e0fcc3253cb"
+  ],
+  "at": 98.3
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 98.3
+ },
+ {
+  "kind": "rank_open",
+  "where": "any",
+  "items": [
+   4
+  ],
+  "ids": [
+   "p-aeac0c9fabea",
+   "p-a21c6e32d515"
+  ],
+  "read": 2,
+  "room": 78,
+  "at": 98.3
+ },
+ {
+  "kind": "read_on",
+  "steps": 38,
+  "sets": 4,
+  "new_rows": 76,
+  "at": 98.3
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 98.4
+ },
+ {
+  "kind": "fill_facts",
+  "n": 8,
+  "at": 98.4
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 38,
+  "searches": 7,
+  "opened": 8,
+  "at": 98.4
+ },
+ {
+  "kind": "audit_records",
+  "full": 100,
+  "judged": 100,
+  "names": 0,
+  "chars": 30253,
+  "at": 98.4
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "4": []
+   },
+   "set_aside": [],
+   "open": [
+    "p-398be712ba58",
+    "p-0530ba432db5",
+    "p-2e3918c00936",
+    "p-968e7fd8fd78",
+    "p-c03648979574",
+    "p-34d9874e4889"
+   ],
+   "reason": "No jam or marmalade listing has its page showing a large serve pack type, and the only pack-type attributes read (Tasa mini jams) are single portion packs, so nothing is confirmed to fit; the in-stock, in-budget listings whose names suggest a large size are listed as open for their pages to be checked."
+  },
+  "about": [
+   4
+  ],
+  "at": 104.6
+ },
+ {
+  "kind": "audit_open",
+  "rows": [
+   "p-398be712ba58",
+   "p-0530ba432db5",
+   "p-2e3918c00936",
+   "p-968e7fd8fd78",
+   "p-c03648979574",
+   "p-34d9874e4889"
+  ],
+  "opened": 3,
+  "at": 104.6
+ },
+ {
+  "kind": "audit_records",
+  "full": 100,
+  "judged": 100,
+  "names": 0,
+  "chars": 31664,
+  "at": 104.6
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "4": []
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "No jam or marmalade listing shows a pack type of large serve pack: the three checked listings with a pack type attribute (p-398be712ba58, p-0530ba432db5, p-2e3918c00936) and the mini jam portions all list \"single\", so nothing fits and no substitute is offered."
+  },
+  "about": [
+   4
+  ],
+  "at": 112.8
+ },
+ {
+  "kind": "rows_judged",
+  "item": 4,
+  "rows": 24,
+  "got": 24,
+  "met": [],
+  "breaks": [
+   "p-32723b5a25bd",
+   "p-944d4e9e250f",
+   "p-cb2dfad10030",
+   "p-5f7f724c8d90",
+   "p-3f1697237606",
+   "p-db2af05b9a2b",
+   "p-0b62fe313584",
+   "p-52a02c6d7f2c",
+   "p-57a8e7d78770",
+   "p-6ced0d1445f7"
+  ],
+  "at": 121.2
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger lists unopened jam candidates that I haven't checked yet. Item 4 is still open, so I'll compare the large-format ones (the 3kg Movo jams and the 500g Ottogi) before deciding.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-238b016ea7a2\",\"p-aa7287207305\",\"p-cc114a0802db\",\"p-34d9874e4889\"]}"
+   }
+  ],
+  "at": 124.7
+ },
+ {
+  "kind": "turn",
+  "text": "Item 4 has a fit now. The Ottogi Strawberry Jam 500g (p-34d9874e4889, 446) lists pack type large serve, is in stock, and is under the 665 limit. I'll add it to the cart, then check out.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-34d9874e4889\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 129.8
+ },
+ {
+  "kind": "turn",
+  "text": "Cart holds one line per item: the light-brown blouse (2290), the blue Bonney hoodie (2640), the brown knit Mary Jane (982) and the Ottogi large serve jam (446), total 6358. Each line is within its own budget and in stock. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 134.1
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-10dea96f8a77",
+   "p-3cd39e875c73",
+   "p-0ac9addd7253",
+   "p-34d9874e4889"
+  ],
+  "changed": 0,
+  "at": 134.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-10dea96f8a77",
+   "p-3cd39e875c73",
+   "p-0ac9addd7253",
+   "p-34d9874e4889"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Item 1 price limit of 4800 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+    "Item 2 price limit of 8450 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+    "Item 3 price limit of 1300 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+    "Item 4 price limit of 665 US cents is not shown by any attribute; the listing has no price attribute to confirm it"
+   ],
+   "about": [
+    "price: at most 4800",
+    "price: at most 8450",
+    "price: at most 1300",
+    "price: at most 665"
+   ],
+   "better": []
+  },
+  "points": 4,
+  "at": 142.4
+ },
+ {
+  "kind": "check_overruled",
+  "dropped": [
+   "Item 1 price limit of 4800 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+   "Item 2 price limit of 8450 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+   "Item 3 price limit of 1300 US cents is not shown by any attribute; the listing has no price attribute to confirm it",
+   "Item 4 price limit of 665 US cents is not shown by any attribute; the listing has no price attribute to confirm it"
+  ],
+  "kept": 0,
+  "at": 142.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 105,
+  "cost": 0.02829,
+  "calls": 22,
+  "at": 142.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.41,
+    "in": 3686,
+    "cached": 0,
+    "written": 0,
+    "out": 1697,
+    "thought": 1171,
+    "usd": 0.0012171,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.36,
+    "in": 913,
+    "cached": 0,
+    "written": 0,
+    "out": 216,
+    "thought": 176,
+    "usd": 0.0001993,
+    "end": "stop"
+   },
+   {
+    "at": 7.4,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.15,
+    "in": 712,
+    "cached": 0,
+    "written": 0,
+    "out": 154,
+    "thought": 98,
+    "usd": 0.0001482,
+    "end": "stop"
+   },
+   {
+    "at": 15.3,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 19.37,
+    "in": 4330,
+    "cached": 0,
+    "written": 0,
+    "out": 4445,
+    "thought": 3783,
+    "usd": 0.0026555,
+    "end": "stop"
+   },
+   {
+    "at": 34.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.01,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 99,
+    "thought": 52,
+    "usd": 0.0001558,
+    "end": "stop"
+   },
+   {
+    "at": 35.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.17,
+    "in": 1066,
+    "cached": 0,
+    "written": 0,
+    "out": 345,
+    "thought": 296,
+    "usd": 0.0002791,
+    "end": "stop"
+   },
+   {
+    "at": 37.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 12.49,
+    "in": 18934,
+    "cached": 3723,
+    "written": 14823,
+    "out": 2748,
+    "thought": 2260,
+    "usd": 0.003302905,
+    "end": "tool_calls"
+   },
+   {
+    "at": 50.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.04,
+    "in": 21113,
+    "cached": 18546,
+    "written": 2099,
+    "out": 1051,
+    "thought": 602,
+    "usd": 0.001020135,
+    "end": "tool_calls"
+   },
+   {
+    "at": 55.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 9.59,
+    "in": 24177,
+    "cached": 20645,
+    "written": 3064,
+    "out": 1872,
+    "thought": 1486,
+    "usd": 0.00157225,
+    "end": "tool_calls"
+   },
+   {
+    "at": 65.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.35,
+    "in": 27299,
+    "cached": 23709,
+    "written": 3080,
+    "out": 893,
+    "thought": 661,
+    "usd": 0.00111959,
+    "end": "tool_calls"
+   },
+   {
+    "at": 70.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.44,
+    "in": 29574,
+    "cached": 26789,
+    "written": 2275,
+    "out": 1036,
+    "thought": 698,
+    "usd": 0.001121265,
+    "end": "tool_calls"
+   },
+   {
+    "at": 75.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.29,
+    "in": 32245,
+    "cached": 29064,
+    "written": 2671,
+    "out": 770,
+    "thought": 490,
+    "usd": 0.001060515,
+    "end": "tool_calls"
+   },
+   {
+    "at": 80.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.49,
+    "in": 34407,
+    "cached": 31735,
+    "written": 2162,
+    "out": 644,
+    "thought": 390,
+    "usd": 0.0009606,
+    "end": "tool_calls"
+   },
+   {
+    "at": 83.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.99,
+    "in": 36485,
+    "cached": 33897,
+    "written": 2078,
+    "out": 766,
+    "thought": 507,
+    "usd": 0.00103272,
+    "end": "tool_calls"
+   },
+   {
+    "at": 87.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.87,
+    "in": 37283,
+    "cached": 35975,
+    "written": 780,
+    "out": 853,
+    "thought": 676,
+    "usd": 0.00093655,
+    "end": "tool_calls"
+   },
+   {
+    "at": 93.6,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 4.69,
+    "in": 3807,
+    "cached": 0,
+    "written": 0,
+    "out": 823,
+    "thought": 701,
+    "usd": 0.0007922,
+    "end": "stop"
+   },
+   {
+    "at": 98.4,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 6.21,
+    "in": 18759,
+    "cached": 0,
+    "written": 0,
+    "out": 1134,
+    "thought": 937,
+    "usd": 0.0024429,
+    "end": "stop"
+   },
+   {
+    "at": 104.6,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 8.18,
+    "in": 19323,
+    "cached": 0,
+    "written": 0,
+    "out": 1595,
+    "thought": 1465,
+    "usd": 0.0027298,
+    "end": "stop"
+   },
+   {
+    "at": 112.8,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 8.37,
+    "in": 6658,
+    "cached": 0,
+    "written": 0,
+    "out": 1619,
+    "thought": 1481,
+    "usd": 0.0014753,
+    "end": "stop"
+   },
+   {
+    "at": 121.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.5,
+    "in": 38685,
+    "cached": 36755,
+    "written": 1402,
+    "out": 596,
+    "thought": 425,
+    "usd": 0.0008936,
+    "end": "tool_calls"
+   },
+   {
+    "at": 124.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.15,
+    "in": 40340,
+    "cached": 38157,
+    "written": 1655,
+    "out": 854,
+    "thought": 667,
+    "usd": 0.001068245,
+    "end": "tool_calls"
+   },
+   {
+    "at": 129.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.23,
+    "in": 40563,
+    "cached": 39812,
+    "written": 212,
+    "out": 666,
+    "thought": 545,
+    "usd": 0.00081152,
+    "end": "tool_calls"
+   },
+   {
+    "at": 134.1,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 8.29,
+    "in": 4587,
+    "cached": 0,
+    "written": 0,
+    "out": 1674,
+    "thought": 1447,
+    "usd": 0.0012957,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    7.4,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.6,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.6,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    9.1,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    9.6,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    10.1,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    10.6,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    11.1,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    11.6,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    10,
+    12.1,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    11,
+    12.6,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    12,
+    13.1,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    13,
+    13.6,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    14,
+    14.1,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    15,
+    14.6,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    16,
+    15.1,
+    "interview>widen",
+    "contrast_products",
+    0.23,
+    0.23,
+    1
+   ],
+   [
+    17,
+    34.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    35.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    37.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    50.4,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    50.4,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    50.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    50.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    50.4,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    55.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    55.5,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    55.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    55.5,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    65.1,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    65.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    70.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    70.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    70.5,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    34,
+    75.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    35,
+    75.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    75.9,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    37,
+    75.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    38,
+    75.9,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    39,
+    80.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    40,
+    80.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    41,
+    83.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    42,
+    83.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    43,
+    87.7,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    44,
+    87.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    45,
+    87.7,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    46,
+    98.3,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    47,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    48,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    49,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    50,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    51,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    52,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    53,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    54,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    55,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    56,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    57,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    58,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    59,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    60,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    61,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    62,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    63,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    64,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    65,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    66,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    67,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    68,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    69,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    70,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    71,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    72,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    73,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    74,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    75,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    76,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    77,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    78,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    79,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    80,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    81,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    82,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    83,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    84,
+    98.3,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    85,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    86,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    87,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    88,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    89,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    90,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    91,
+    98.4,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    92,
+    98.4,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    93,
+    98.4,
+    "run_calls>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    94,
+    98.4,
+    "run_calls>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    95,
+    98.4,
+    "run_calls>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    96,
+    98.4,
+    "run_calls>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    97,
+    104.6,
+    "run_calls>open_rows",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    98,
+    124.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    99,
+    129.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    100,
+    134.1,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    101,
+    134.1,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    102,
+    134.1,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    103,
+    134.1,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    104,
+    134.1,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    105,
+    142.4,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.41,
+    0.00122
+   ],
+   "forbid": [
+    1,
+    2.36,
+    0.0002
+   ],
+   "shape": [
+    1,
+    1.15,
+    0.00015
+   ],
+   "plan": [
+    1,
+    19.37,
+    0.00266
+   ],
+   "hear": [
+    2,
+    3.18,
+    0.00044
+   ],
+   "loop": [
+    12,
+    68.43,
+    0.01489
+   ],
+   "rows": [
+    2,
+    13.06,
+    0.00227
+   ],
+   "audit": [
+    2,
+    14.39,
+    0.00517
+   ],
+   "check": [
+    1,
+    8.29,
+    0.0013
+   ]
+  },
+  "by_part": {
+   "first_moves": 5,
+   "first_moves>more_rows_for_keys": 4,
+   "first_moves>widen": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls": 23,
+   "run_calls>shorter_search": 7,
+   "run_calls>fill_facts": 6,
+   "run_calls>read_set": 38,
+   "run_calls>hunt_fits": 7,
+   "run_calls>open_rows": 1,
+   "run_calls>reread_offers": 4
+  },
+  "paused": 6.68,
+  "waited": 0,
+  "requests": 106,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 142.4
+ }
+]

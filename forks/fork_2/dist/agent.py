@@ -7993,7 +7993,7 @@ class Interview:
             if _words(label) in {_words(x) for x in out}:
                 continue
             core = _spelled(label) - TWIN_GENERIC
-            twin = next((k for k in kinds if core and _spelled(k) - TWIN_GENERIC == core and _words(k) != _words(label) and _words(k) not in used and _words(k) not in {_words(x) for x in out + labels}), None)
+            twin = next((k for k in kinds if core and _spelled(k) - TWIN_GENERIC == core and _spelled(k) != _spelled(label) and _words(k) not in used and _words(k) not in {_words(x) for x in out + labels}), None)
             if twin is None:
                 out.append(label)
                 continue

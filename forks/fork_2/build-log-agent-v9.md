@@ -30,6 +30,15 @@ cap was raised to $0.12 for the reservation; the spend was $0.0204.
 
 **Spend after probe05.** $9.9332, leaving $1.0668.
 
+| run54-f2v9-subject-replica | 17:33-17:51 | Smoke: v9 on the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --store-variants subject_shopper`), build `310d747c8` | 815,530 (`2f087ea7…`) | $0.4027 | 25/30; held-back revealed 4/8 |
+| run55-f2v9-basket4-subject | 17:33-17:42 | Smoke: v9, six four-goal baskets on the same replica (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1`) | same | $0.0835 | 3/6 baskets complete, 1 declined, 2 incomplete |
+| run56-f2v8-basket4-subject | 17:33-17:43 | The basket baseline: v8 (`1dab23ef…`), same command | 799,695 | $0.1002 | 3/6 complete, 1 declined, 2 incomplete |
+
+The three smoke runs ran in parallel. Their caps sum to $1.04, under the $1.0668 left, so they could not pass the
+budget. No call was refused and no run had an error or a hang.
+
+**Spend after the smoke.** $10.5197 of $11.00, leaving $0.4803.
+
 ## I1 calibration (plan section 1, judge 3)
 
 The judge: one run each of v0 and v8 on the new replica must rank them as the real qualifying did (v0 0.9333 over
@@ -66,8 +75,21 @@ the cola (`t-6fd2a792df`).
 
 ## Plan items and their state
 
-| Item | State |
-|---|---|
+| Item | State | Judged by |
+|---|---|---|
+| I1 the subject shopper | Built (`a536f74f4`, variant `subject_shopper`) | Offline judges passed (`checks/subject_shopper.py`); paid calibration partly met (run53, section above) |
+| I2 one settle rule | First half built (after a reveal, those behind the answered property stay open); second half withdrawn on its own judge; PLAN's premise corrected | `checks/lead_allocation.py`; Wesley's `settle_replay.py` 2/2 |
+| I3 the step names its property | Built (`step_ask`, and `code_gate_text` around the shelf offer) | The cola step on I1's replica: "Which pack type would you like: single or multipack?" reveals pack type in 20 of 20 seeds; v8's "…; which would you like?" in 0 |
+| I4 twin keys together, categorical first | Built (`twin_pair`) | `twin_keys` 4/4; the record's 8/8 with "pack type" first |
+| I5 lead allocation by measured yield | Built: consecutive blocks | `checks/lead_allocation.py`: 23/32 and 23/32, against v8's 19 and 20 |
+| P1 one basket check on every purchase | Built, with the forced buy's rebuild | `checks/purchase_validation.py` 7/7 (v8 1/7); `finish` 13/13 |
+| P2 a new requirement at the approval is re-checked | Built | `purchase_validation` (the C3 wool case: no purchase); controls bought |
+| P3 the approval reserve | The reserve already exists (`keep_messages`); `unproven_steps` probed, reproduced and narrowed | `checks/approval_proof.py` 4/4 (v8 3/4) |
+| P4 D2 runs the choose step | Built | `purchase_validation` |
+| P5 the code writes the approval question | Built | `purchase_validation` |
+| H1 grounding: units, item, withdrawals | Built, with unit conversion and the free-versus-need rule | `checks/hearing_layer.py` 13/13 (v8 6/13); probe05 |
+| H2 the quiet path only for no preference | Built | `hearing_layer` |
+| Q6 title preference | Built (a soft preference, no exclusion) | `checks/title_preference.py` 3/3 |
 
 ## The full check suite after Q6 and H2: one regression found and fixed (P1)
 
@@ -198,4 +220,61 @@ message to the shopper …", made after the cart changed.
 The approval message reserve itself (P3's first change) already exists. `keep_messages` reserves, out of the
 interview's budget, the messages the request's choose-stage and order-stage (or ending) steps need. It is not
 rebuilt.
+
+## The smoke (gate 4), read against the new baseline
+
+| Measure | v9 (run54) | v8 (run53) | v6 (run53) | v0 (run53) |
+|---|---|---|---|---|
+| Correct of 30 | 25 | 26 | 27 | 25 |
+| Held-back properties revealed | 4/8 | 3/8 | 5/8 | 6/8 |
+| Baskets complete (run55, run56) | 3/6 | 3/6 | — | — |
+
+**Per task, against v8 on the same replica.**
+- **Gained.**
+  - The cola (`t-6fd2a792df`, one of the three held-back losses): pack type revealed.
+  - `t-3254025544`.
+- **Still lost.** The router and the dining set.
+  - On the router, this run's plan ranked "max upload speed" first and "maximum download speed" second. Consecutive
+    blocks put both in one message, and the decoy in front blocked the reveal.
+  - On the dining set, "set pieces", a decoy, stood before table base.
+  - Both are the plan's rank (D6). The plan excludes these tasks from deciding I5.
+- **Lost:**
+  - `t-6d9462687c`. v9 bought a Dean set (field "solid", title "Wood Metal Legs"). The run read no listing whose
+    table base says "legs", so Q6's preference had nothing observed to compare the title with. It works only on
+    read records, by design. v8 bought the 2-cent Qidor set, as in all four run52 traces.
+  - `t-e622afe641`. Neither version asked about the held-back neckline. v9 bought a polyester sweater that states
+    no neckline; v8 bought a polyester blouse with a boat neck, which the record labels correct.
+  - `t-fa3dff6e42`. The order is unjudged: the record has no episode for it. v8 bought the same listing in run48.
+- **Baskets.** v9 declined basket 2, where v8 completed it. v9's model picked a cola can that does not state its
+  pack type, and the "ruled" decline, the same code in v8, ruled that line out. v8 completed the basket because its
+  model picked a different cola.
+
+**A defect found in the traces and fixed.** I4's twin pairing paired a key with its own plural: "What sleeves or
+sleeve would you like …?" (`t-e622afe641`), which spends a slot on nothing. A twin must now differ in more than
+spelling. The loss there is not traced to this; the neckline was not in the plan. `checks/twin_pair.py` covers both
+cases: 2/2, where the committed build had 1/2.
+
+**Reading.**
+- No regression is traced to a v9 change. The one-task difference in the correct count is within one run's spread,
+  about 1.6 tasks.
+- The held-back reveal count rose from 3/8 to 4/8. The remaining losses come from the plan's ranking, which this
+  plan leaves alone.
+
+## The final gates (the bytes to freeze)
+
+The working source after the twin fix: 815,534 bytes, SHA-256 `84ad97c03234f468e8cbf1b88c287f4008fba5101af445b4adadc73ac2d3a43d`.
+
+| Gate | Result |
+|---|---|
+| Build gate (`build_fork.py --line fork_2 --all-public`) | ok: no security fault, identity finding or explanatory text; structural Jaccard 0.778 against `sasu_v8` |
+| Team originality (`team_check.py`) | ok, maximum structural Jaccard 0.012 |
+| Every offline check (40, the suite script's list, with `approval_proof` and `twin_pair`) | all pass; `decline_other` 6 declines, the same as v8 |
+| `checks/lead_allocation.py` | built 23/32 practice, 23/32 qualifying (unchanged by the twin fix) |
+| Wesley's `settle_replay.py` | 2 of 2 cases lose nothing |
+| I1's offline judges and paid calibration | passed; partly met (section above) |
+| The paid smoke | read above: no regression traced to a v9 change; held-back reveals 4/8 against v8's 3/8 |
+
+**The smoke ran one change earlier.** run54-56 ran on `2f087ea7…` (build `310d747c8`). The frozen bytes add only the
+twin condition (a twin must differ in more than spelling), judged offline by `twin_pair` and the full suite. No
+further paid run was made for it; $0.4803 of the budget is left.
 

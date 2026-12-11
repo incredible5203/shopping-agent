@@ -1,0 +1,666 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.6
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching dining set is found",
+    "approval": false
+   }
+  ],
+  "at": 5.6
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "table feature: bench seating"
+     ]
+    }
+   ],
+   "budget": 7550,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items that are in stock",
+    "If nothing fits, say so; offer no substitute",
+    "Keep to at most 3 messages",
+    "Finish within 38 steps"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"dining room set bench seating\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bench seating dining set\",\"token_token\":\"vuvepa4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-173fcf1ca02c\"}"
+   }
+  ],
+  "at": 8.4
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 10.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 10.5
+ },
+ {
+  "kind": "fill_facts",
+  "n": 3,
+  "at": 11.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "dining nook's become a proper little production"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "dining nook's become a proper little production"
+   },
+   {
+    "item": 1,
+    "label": "set pieces",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "table base",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "table height",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "seats",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style",
+    "material",
+    "shape",
+    "colour",
+    "set pieces",
+    "table base",
+    "table height",
+    "pack size"
+   ]
+  },
+  "at": 16.7
+ },
+ {
+  "kind": "ask",
+  "q": "What style or material would you like for the dining room set?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 16.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [],
+  "next": [
+   "material"
+  ],
+  "at": 18.3
+ },
+ {
+  "kind": "ask",
+  "q": "What shape or colour would you like for the dining room set?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 18.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [],
+  "next": [
+   "colour"
+  ],
+  "at": 20.1
+ },
+ {
+  "kind": "ask",
+  "q": "What set pieces, table base or table height would you like for the dining room set?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 20.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [],
+  "next": [
+   "table height",
+   "table base"
+  ],
+  "at": 22.2
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper's answers add no new requirements, so the Dean Two Seater (p-173fcf1ca02c) still stands: bench seating, in stock, 2012 cents. The earlier add did not run, so I'm placing it now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-173fcf1ca02c\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "trolley_contents",
+    "arguments": "{}"
+   }
+  ],
+  "at": 24.1
+ },
+ {
+  "kind": "turn",
+  "text": "The bag now holds only the Dean Two Seater Dining Table Set (p-173fcf1ca02c), one at 2012 cents, which is within budget. I'm checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.3
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-173fcf1ca02c"
+  ],
+  "changed": 0,
+  "at": 25.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-173fcf1ca02c"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 27.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 15,
+  "cost": 0.01425,
+  "calls": 12,
+  "at": 27.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.63,
+    "in": 3302,
+    "cached": 0,
+    "written": 0,
+    "out": 1038,
+    "thought": 675,
+    "usd": 0.0008492,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.58,
+    "in": 529,
+    "cached": 0,
+    "written": 0,
+    "out": 148,
+    "thought": 107,
+    "usd": 0.0001269,
+    "end": "stop"
+   },
+   {
+    "at": 5.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.7,
+    "in": 4220,
+    "cached": 3608,
+    "written": 383,
+    "out": 59,
+    "thought": 0,
+    "usd": 0.000136355,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.3,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.08,
+    "in": 777,
+    "cached": 0,
+    "written": 0,
+    "out": 163,
+    "thought": 107,
+    "usd": 0.0001592,
+    "end": "stop"
+   },
+   {
+    "at": 7.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.0,
+    "in": 5400,
+    "cached": 3991,
+    "written": 1407,
+    "out": 147,
+    "thought": 0,
+    "usd": 0.000289485,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.55,
+    "in": 7494,
+    "cached": 5398,
+    "written": 2094,
+    "out": 259,
+    "thought": 54,
+    "usd": 0.00044543,
+    "end": "tool_calls"
+   },
+   {
+    "at": 11.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 5.47,
+    "in": 1784,
+    "cached": 0,
+    "written": 0,
+    "out": 707,
+    "thought": 0,
+    "usd": 0.010638,
+    "end": "stop"
+   },
+   {
+    "at": 16.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.61,
+    "in": 1048,
+    "cached": 0,
+    "written": 0,
+    "out": 264,
+    "thought": 215,
+    "usd": 0.0002368,
+    "end": "stop"
+   },
+   {
+    "at": 18.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.73,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 262,
+    "thought": 198,
+    "usd": 0.0002363,
+    "end": "stop"
+   },
+   {
+    "at": 20.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.16,
+    "in": 1058,
+    "cached": 0,
+    "written": 0,
+    "out": 396,
+    "thought": 314,
+    "usd": 0.0003038,
+    "end": "stop"
+   },
+   {
+    "at": 22.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.9,
+    "in": 8251,
+    "cached": 7492,
+    "written": 488,
+    "out": 288,
+    "thought": 78,
+    "usd": 0.00030702,
+    "end": "tool_calls"
+   },
+   {
+    "at": 24.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.92,
+    "in": 8679,
+    "cached": 7980,
+    "written": 697,
+    "out": 89,
+    "thought": 0,
+    "usd": 0.000211625,
+    "end": "tool_calls"
+   },
+   {
+    "at": 25.3,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.21,
+    "in": 2273,
+    "cached": 0,
+    "written": 0,
+    "out": 173,
+    "thought": 148,
+    "usd": 0.0003138,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.4,
+    "run_calls",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    4,
+    10.2,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    5,
+    10.2,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    6,
+    10.5,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    7,
+    10.7,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    11.0,
+    "interview>fill_facts",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    16.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    18.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    20.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    24.1,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    24.1,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    14,
+    25.3,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    27.5,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.63,
+    0.00085
+   ],
+   "forbid": [
+    1,
+    1.58,
+    0.00013
+   ],
+   "loop": [
+    5,
+    6.07,
+    0.0014
+   ],
+   "shape": [
+    1,
+    1.08,
+    0.00016
+   ],
+   "plan": [
+    1,
+    5.47,
+    0.01064
+   ],
+   "hear": [
+    3,
+    5.5,
+    0.00078
+   ],
+   "check": [
+    1,
+    2.21,
+    0.00031
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>fill_facts": 5,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 1.49,
+  "waited": 0,
+  "requests": 16,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 27.5
+ }
+]
