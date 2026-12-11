@@ -6,6 +6,9 @@ needs them (the v5 review's `common.py` episode, a message-answering store). Run
 Cases:
 - **C-V2b repair after approval.** `finish` with an approval step: the cart holds 2 units where 1 is asked. Which
   basket did the approval question describe, and which basket was bought?
+- **C-V2a no call.** The gate model reports the approval step undone and gives no call, with a message left.
+- **R-B replies at the approval** (the agent_v10 plan): a deferral is re-asked once and held unless a yes follows;
+  a confused reply is re-asked once when a message is left; an acknowledgement goes ahead.
 - **C-V2c proof by an unrelated message.** A due approval step claimed with the line of an informational message sent
   after the cart changed.
 - **C-V3a no check verdict.** The approval reply adds "it must be wool"; the only cart line states cotton; no other
@@ -76,6 +79,22 @@ ep.msg_limit = 2
 gate_reader(ep, shop, needs_after=[{'item': 1, 'need': 'material: wool'}])
 ep.finish()
 print('C-V3b gate reading not grounded (reply accepts cotton): bought', C['bought'](shop) or (shop.ended[0] if shop.ended else None), '| told', ep.items[0].told)
+
+ep, shop = C['episode'](m, client, hoods, [('hoodie', 'Hoodies', 1, ['color: black'])], budget=9000, cart=[('p-h1', 1)], steps=14, process=C['APPROVAL'], replies=['Ta very much, that is logged.'])
+ep.msg_limit = 2
+plain = ep.ask
+ep.ask = lambda kind, prompt, *a, **k: ({'steps': [{'step': C['APPROVAL'][0]['step'], 'done': False, 'lines': []}], 'call': None, 'hold': '', 'needs': []} if kind == 'gate' else plain(kind, prompt, *a, **k))
+ep.finish()
+print('C-V2a the gate model reports the approval undone and gives no call: asked', sent_texts(shop), '| bought', C['bought'](shop))
+
+for replies, limit in ((['Let me think about it.', 'Yes, go ahead.'], 3), (['Let me think about it.', 'Let me think about it.'], 3),
+                       (['Sorry, that went in one ear, can you give it to me in plain English?', 'Yes.'], 3),
+                       (['Sorry, that went in one ear, can you give it to me in plain English?'], 1), (["Ta very much, that's logged."], 3)):
+    ep, shop = C['episode'](m, client, hoods, [('hoodie', 'Hoodies', 1, ['color: black'])], budget=9000, cart=[('p-h1', 1)], steps=16, process=C['APPROVAL'], replies=replies)
+    ep.msg_limit = limit
+    gate_reader(ep, shop)
+    ep.finish()
+    print(f'R-B replies {replies} with {limit} message(s): asked {len(sent_texts(shop))} | bought', C['bought'](shop))
 
 desks = [L('p-d1', 'Desks', 9000, {'width': '120 cm', 'material': 'oak'}), L('p-d2', 'Desks', 7000, {'width': '120 cm', 'material': 'bamboo'})]
 ep, shop = C['episode'](m, client, desks, [('desk', 'Desks', 1, [])], budget=20000)

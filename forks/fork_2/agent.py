@@ -164,7 +164,9 @@ TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|giv
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
-HOLD_REPLY = "^\\s*(?:(?:no|nope|nah)\\b(?=\\s*(?:[.,!;:\\u2014-]|$|thanks?\\b|thank you\\b|way\\b))|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b"
+DEFER_REPLY = "\\b(?:let me think|need to think|think (?:it|that) over|i'?ll get back to you|not sure yet|give me a (?:minute|moment|sec(?:ond)?)|i need to check|haven'?t decided)\\b"
+CONFUSED_REPLY = "\\b(?:again|simpler|plainer|plain english|smaller words|other words|didn'?t (?:follow|catch|get)|don'?t follow|couldn'?t (?:take it in|follow|catch)|lost (?:my bearings|me|the thread)|confus\\w*|puzzl\\w*|what do you mean|not sure what you mean)\\b"
+HOLD_REPLY = "^\\s*(?:(?:no|nope|nah)\\b(?=\\s*(?:[.,!;:\\u2014-]|$|thanks?\\b|thank you\\b|way\\b))|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b" + '|' + DEFER_REPLY
 SEND_STEP = '\\bsends?\\b'
 MAKER_ARG = 'make|maker|brand|marque|vendor|seller|shop|merchant|manufactur'
 ASK_STEP = '\\b(?:ask\\w*|check with|consult|agree\\w*|permission|consent|answer|repl\\w+|choose|choice|pick between|wait for)\\b'
@@ -2486,7 +2488,7 @@ class Request:
 
     def keep_messages(self):
         if self.roles.get('ask'):
-            most = {stage: max([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
+            most = {stage: (sum if stage == 'order' else max)([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
             self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
             again = any((p['when'] == 'order' and p['messages'] and p.get('reply', True) for p in self.process))
             room = self.msg_limit - self.reserve - self.limits.held_questions
@@ -10639,6 +10641,7 @@ class CartGate:
         tools = [f"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_dump(t['function'].get('parameters') or {})}" for t in self.tools if t['function']['name'] not in ending]
         said: list[str] = []
         nudged = False
+        reasked = False
         line = self.tell_total(steps) if stage == 'order' else ''
         if line:
             said.append(line)
@@ -10661,6 +10664,14 @@ class CartGate:
                 self.trace.append({'kind': 'total_call_dropped', 'tool': str(call.get('tool') or '')[:40]})
                 call = None
             self.trace.append({'kind': 'gate', 'stage': stage, 'call': _clip(call, 200), 'steps': _clip(got.get('steps'), 120), 'hold': hold[:200], 'told': told})
+            last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
+            if stage == 'order' and (not told) and (not hold) and last and re.search(DEFER_REPLY + '|' + CONFUSED_REPLY, last, re.I):
+                if not reasked and self.roles.get('ask') and self.msg_used < self.msg_limit and self.left() >= self.limits.gate_steps:
+                    reasked = True
+                    if self.ask_plain(said):
+                        continue
+                if re.search(DEFER_REPLY, last, re.I):
+                    hold = last
             if told or hold:
                 last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
                 if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
@@ -10679,6 +10690,10 @@ class CartGate:
                 self.done_log.append(f'(Aura: no line made since the cart last changed at step {self.cart_at} shows ' + '; '.join((str(e.get('step') or '') for e in unproven))[:200] + f' done, and {self.msg_limit - self.msg_used} message(s) and {self.left()} steps are left: give the call that does it)')
                 self.done_steps.append(-1)
                 continue
+            approval = [p for p in steps if p['messages'] > 0 and re.search(APPROVAL_STEP, p['step'], re.I)]
+            if not call and stage == 'order' and approval and self.approval_open(got, approval) and self.roles.get('ask') and (self.msg_used < self.msg_limit) and (self.left() >= self.limits.gate_steps):
+                self.trace.append({'kind': 'gate_approval_code', 'steps': _clip(got.get('steps'), 120)})
+                return self.code_gate(stage, steps, said)
             if not call or name not in self.schemas or name in ending:
                 if not call:
                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
@@ -10742,6 +10757,8 @@ class CartGate:
         reply = batch[0][2]
         said.append(f'Q: {text}\nA: {reply}')
         self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
+        if stage == 'order' and re.search(DEFER_REPLY + '|' + CONFUSED_REPLY, reply or '', re.I) and self.msg_used < self.msg_limit and self.left() >= self.limits.gate_steps and self.ask_plain(said):
+            reply = said[-1].split('\nA: ', 1)[1]
         if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
             if stage == 'order':
                 self.refused_baskets[self.basket_sig()] = str(reply or '')[:300]
@@ -10829,10 +10846,24 @@ class CartGate:
         prompt = GATE.replace('STAGE', {'order': 'place the order', 'choose': 'choose and cart the items'}.get(stage, 'end without a purchase')) + '\n\nREQUEST:\n' + self.request + '\n\nSTEPS DUE NOW:\n' + '\n'.join((f"- {p['step']}" for p in steps)) + ('\n\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\n' + '\n'.join((f"- {f['step']}" for f in self.forbidden)) if self.forbidden else '') + '\n\nLEDGER:\n' + self.ledger() + '\n\nCART NOW: ' + self.cart_text() + '\n\nRECORD (messages and step calls so far):\n' + ('\n'.join((f'{i}. {line}' for i, line in enumerate(self.done_log, 1))) or '(nothing yet)') + ('\n\nSTORE NOTES SEEN:\n' + '\n'.join(self.notes[-4:]) if self.notes else '') + f"\n\nMESSAGES LEFT: {max(0, self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {('order' if stage == 'order' else 'ending')} itself takes one)" + '\n\nTOOLS:\n' + '\n'.join(tools)
         return prompt
 
+    def ask_plain(self, said: list[str]) -> bool:
+        text = 'Shall I place the order now? Please answer yes or no.'
+        if self.forbids_message(text):
+            return False
+        batch = self.send([(1, '', text)], 1)
+        if not batch:
+            return False
+        self.gate_msgs += 1
+        said.append(f'Q: {text}\nA: {batch[0][2]}')
+        self.trace.append({'kind': 'approval_reasked', 'reply': batch[0][2][:200]})
+        return True
+
     def approval_open(self, got, approval):
-        due = {_words(p['step']) for p in approval}
-        shown = [e for e in _items(got.get('steps')) if isinstance(e, dict) and _words(str(e.get('step') or '')) in due]
-        return not shown or bool(self.unproven_steps({'steps': shown}, 'order', approval))
+        return not any((self.order_asked(i) for i in range(1, min(len(self.done_log), len(self.done_steps)) + 1)))
+
+    def order_asked(self, line: int) -> bool:
+        head = self.done_log[line - 1].split(' -> reply ', 1)[0]
+        return self.done_steps[line - 1] > self.cart_at and bool(re.match('step \\d+: message to the shopper ', head)) and '?' in head and bool(re.search(ORDER_ASK, head, re.I))
 
     def unproven_steps(self, got, stage, steps):
         shown = [e for e in _items(got.get('steps')) if isinstance(e, dict)]
@@ -10840,8 +10871,10 @@ class CartGate:
         lines = range(1, len(self.done_log) + 1)
         proof = {i for i in lines if not talk or (i <= len(self.done_steps) and self.done_steps[i - 1] > self.cart_at)}
         said = {i for i in proof if re.match('step \\d+: message to the shopper ', self.done_log[i - 1])}
+        asked = {i for i in said if i <= len(self.done_steps) and self.order_asked(i)}
         asks = {_words(p['step']) for p in steps if p['messages'] > 0}
-        unproven = [e for e in shown if e.get('done') is not True or not any(((_count(n) or 0) in (said if talk and _words(str(e.get('step') or '')) in asks else proof) for n in _items(e.get('lines'))))]
+        approvals = {_words(p['step']) for p in steps if p['messages'] > 0 and re.search(APPROVAL_STEP, p['step'], re.I)}
+        unproven = [e for e in shown if e.get('done') is not True or not any(((_count(n) or 0) in ((asked if _words(str(e.get('step') or '')) in approvals else said) if talk and _words(str(e.get('step') or '')) in asks else proof) for n in _items(e.get('lines'))))]
         return unproven
 
     def approved_note(self) -> str:
@@ -12305,6 +12338,25 @@ class CartFill:
                 apart |= set(pairs)
         return {k for k in apart - together if not named(k)}
 
+    def silent_check(self) -> str:
+        lines = self.cart_ids()
+        if not lines or self.verdicts.get(self.check_key(lines)) is not None:
+            return ''
+        found = []
+        for line, number in self.line_items(lines).items():
+            item = self.items[number - 1]
+            for need in item.told:
+                prop, colon, value = need.partition(':')
+                if not colon or need in item.dropped or not _bare_value(value).strip():
+                    continue
+                have = self.own_values(line, prop)
+                if have and (not any((_near_holds(_bare_value(value), v, _ignored(prop)) for v in have))):
+                    found.append(f"{line} states {prop.strip()} '{have[0]}', where the shopper asked for {value.strip()}")
+        if not found:
+            return ''
+        self.trace.append({'kind': 'silent_check', 'conflicts': found[:4]})
+        return 'The review of the cart is not available, and the records contradict what the shopper asked: ' + '; '.join(found[:4]) + '. Fix the cart, then check out.'
+
     def own_values(self, ident: str, prop: str) -> list[str]:
         return [v for _, v in self.prop_pairs(ident, prop)]
 
@@ -13186,7 +13238,7 @@ class Ending:
                         if again and (not self.finished) and (self.left() > 0):
                             return "the shopper's reply held the order: " + said
                         stuck = self.ruled_lines(read=True)
-                        verdict = '' if stuck or self.refusal_stands() else self.check_cart()
+                        verdict = '' if stuck or self.refusal_stands() else self.check_cart() or self.silent_check()
                         if stuck or verdict:
                             self.trace.append({'kind': 'amended_ruled', 'lines': [line for line, _, _ in stuck], 'check': verdict[:200]})
                         go = not self.refusal_stands() and (not stuck) and (not verdict)
@@ -14096,7 +14148,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         picked = self.pick_swap() or self.silent_hold()
         if picked:
             return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
-        verdict = self.check_cart()
+        verdict = self.check_cart() or self.silent_check()
         below = self.below_cart(True)
         if verdict:
             seen = "Aura read these listings' attributes for the check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
