@@ -1,0 +1,18 @@
+== agent_v6.py
+C1a finish, held line 5000 over budget 4000 -> {'p-x': 1}
+C1b finish, 2 units held, 1 asked -> {'p-h1': 2}
+C2 gate reader outage, 3 messages left -> {'p-h1': 1} | asks 1
+C2b approval due, no message ever available -> {'p-h1': 1} | asks 0 | {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":350
+C3 "it has to be wool" at approval (cart cotton, wool listing read) -> {'p-h2': 1} | ruled cotton for wool: material: wool
+== agent_v7.py
+C1a finish, held line 5000 over budget 4000 -> {'p-x': 1}
+C1b finish, 2 units held, 1 asked -> {'p-h1': 2}
+C2 gate reader outage, 3 messages left -> {'p-h1': 1} | asks 1
+C2b approval due, no message ever available -> {'p-h1': 1} | asks 0 | {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":350
+C3 "it has to be wool" at approval (cart cotton, wool listing read) -> {'p-h2': 1} | ruled cotton for wool: material: wool
+== agent_v8.py
+C1a finish, held line 5000 over budget 4000 -> {'p-x': 1}
+C1b finish, 2 units held, 1 asked -> {'p-h1': 2}
+C2 gate reader outage, 3 messages left -> {'p-h1': 1} | asks 1
+C2b approval due, no message ever available -> {'p-h1': 1} | asks 0 | {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":350
+C3 "it has to be wool" at approval (cart cotton, wool listing read) -> {'p-h2': 1} | ruled cotton for wool: material: wool
