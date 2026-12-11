@@ -1,0 +1,15 @@
+reported (needs the real check model): reply 'Hmm, it has to be wool, actually.' | needs ['material: wool'] | asks 1 | bought {'p-h1': 1} | stood 0
+ok  R1 refusals at every ask, 3 and 2 messages: no purchase | message limit 3: ended None | asks 3 | calls ['cart_set', 'o / message limit 2: ended None | asks 2 | calls ['cart_set', 'o
+ok  R1 a "no", then the final finish, at every step budget: no purchase | 4 budgets
+ok  R1 "no" at every ask with the loop and finish: no purchase | 4 cases
+ok  R1 control: "wait, not yet", then "yes" later: bought after the second ask | final: ended ('bought', {'p-h1': 1}) | asks 2 | calls ['cart_set', 'message_customer', 'open_item', 'cart_show', 'messag
+ok  F1 code path: consents worded with "no" ("No problem, go ahead.") are bought, 1 and 3 messages | 6 of 6
+ok  F1 code path: "No, please don't order it." is not bought | 2 of 2
+ok  F1 model path: "yes" with a stated requirement the cart meets is bought (last message) | 3 of 3
+ok  F2 the late review names proven fits keyed "1" and "item 1" alike | keys ('1', '2') | line_proven {'p-h1': Tlead True / keys ('item 1', 'item 2') | line_proven lead True
+ok  model path: "No, please don't order it." with hold set -> no purchase | bought None
+ok  model path: "I'll leave that open, because honestly any option suits me." with hold set -> bought | bought {'p-h1': 1}
+ok  model path: 'Kindly ask only one thing at a go.' with hold set -> bought | bought {'p-h1': 1}
+ok  R2 run44's late review: no lead, no purchase on the unproven glasses | lead False, bought [] [], trace ['late_unproven', 'review_unproven']
+ok  R2 control: a fit that states every requirement is named and bought | lead True, bought ['p-c0ntr01aaaa1']
+passed 13 of 13

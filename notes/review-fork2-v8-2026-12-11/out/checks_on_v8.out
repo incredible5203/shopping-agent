@@ -1,0 +1,40 @@
+fork_2 checks on agent_v8.py (1dab23ef), python3 -I CHECK AGENT [DATA]
+data: notes/qualifying-replica/data (catalogue.jsonl.gz); brief_conflicts over fork_2 eval runs 25-38
+
+authority_r1_r2      passed 13 of 13
+brief_conflicts      passed
+budgets              passed 7 of 7
+caps                 passed 5 of 5
+ceiling              passed 7 of 7
+check_overrule       passed 5 of 5
+choose_told          passed 6 of 6
+cost_replay          passed
+d123_replay          passed
+decline_tasks        passed 3 of 3
+decline_verify       passed 6 of 6
+evidence             passed 13 of 13
+finish_rule          passed 6 of 6
+heard_named          passed
+interview            passed 4 of 4
+items                passed 5 of 5
+late_buy             passed 4 of 4
+near_hold_cases      passed 8 of 8
+nested_schemas       passed 7 of 7
+no_wrong_decline     passed 5 of 5
+order_gate           passed 6 of 6
+overrule_strict      passed 20 of 20
+pick_code            passed 9 of 9
+picks                passed 8 of 8
+plan_room            passed 5 of 5
+process_steps        passed 8 of 8
+reading              passed 8 of 8
+refusals             passed 5 of 5
+review_v4_cases      passed 63 of 63
+review_v5_cases      passed 14 of 14
+silent_search        passed 2 of 2
+twin_keys            passed 4 of 4
+vocab_binding        passed
+
+Compared with v7 (8ede13d9) on the same run folders: every output is identical except authority_r1_r2 (v6 6/13, v7 8/13, v8 13/13)
+and one timestamp field in no_wrong_decline ('at': 0.0 -> 0.1).
+Not run: hidden_needs, value_match (no planner-calls file in their format on disk; v8 changes neither the planner nor value matching), race_shopper (needs planner results recorded for this version).

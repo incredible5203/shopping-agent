@@ -1,0 +1,7 @@
+== v8 (1dab23ef)
+"No, please don't order it."         | asks 1 | bought None | refusal_stands 4 | matches HOLD_REPLY: True
+'Please hold off for now.'           | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Cancel that, I changed my mind.'    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"I'd rather you didn't place it."    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Not now, maybe later.'              | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"Let's not order that one."          | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
