@@ -196,3 +196,15 @@ ranking from episode to episode, as the per-task traces above show.
 **Gate 4: no regression against the baseline.** The interview's held-back reveals and the baskets are better.
 **Not established:** a gain on the correct count. One run's spread is about 2 tasks, and v10's own runs span 24-28.
 
+## Frozen
+
+The bytes are frozen as `agent_v10.py` ([record](agent_v10.json)):
+- **Label:** "U11 (v10 plan: the v9 reviews' fixes F1-F9 and the approval rules R-A to R-C)".
+- **Build commit:** `b9f8803c3`.
+- **Size:** 824,536 bytes.
+- **SHA-256:** `6babc4a0f11c745ba6dc645c32df3acd04b854693b990b8bbd963d335648f0cb`, the bytes run61 measured.
+- **Gate report:** `dist/gate-v10.json`.
+
+The version, the agent file and this log carry the same number, as the user asked. Next: Codex's and Wesley's
+reviews. v8 stays the submitted version. The budget has $0.0888 left. Any further paid run needs a raise.
+
