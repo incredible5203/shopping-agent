@@ -1,0 +1,26 @@
+== v3
+dropped | true, value only         | What material would you like for the shirt? -> Cotton only, please. | material: cotton
+dropped | true, value only         | What colour would you like for the shirt? -> Navy, nothing else. | colour: navy
+dropped | true, value only         | What size would you like for the shirt? -> It has to be a large. | size: large
+dropped | true, value only         | What pack type would you like for the cola? -> Singles only, no multipacks. | pack type: single
+kept    | true, template           | What material would you like for the shirt? -> I'm firm on material: cotton. | material: cotton
+dropped | true, a number           | What screen size would you like for the TV? -> Nothing under 43 inches. | screen size: at least 43 inch
+dropped | true, negation           | What colour would you like for the shirt? -> Anything but black. | colour: not black
+kept    | true, other property     | What pack size would you like for the coffee capsules? -> I have thought it through on pack type, and only single will do. | pack type: single
+dropped | invented, filler         | What delivery would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+dropped | invented, filler asked   | What speed would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, no preference  | What colour would you like for the shirt? -> Any colour is fine by me. | colour: any
+kept    | invented, item name      | What season would you like for the fall/winter boots? -> No preference on season. | season: fall/winter
+== v4
+kept    | true, value only         | What material would you like for the shirt? -> Cotton only, please. | material: cotton
+kept    | true, value only         | What colour would you like for the shirt? -> Navy, nothing else. | colour: navy
+kept    | true, value only         | What size would you like for the shirt? -> It has to be a large. | size: large
+kept    | true, value only         | What pack type would you like for the cola? -> Singles only, no multipacks. | pack type: single
+kept    | true, template           | What material would you like for the shirt? -> I'm firm on material: cotton. | material: cotton
+dropped | true, a number           | What screen size would you like for the TV? -> Nothing under 43 inches. | screen size: at least 43 inch
+kept    | true, negation           | What colour would you like for the shirt? -> Anything but black. | colour: not black
+kept    | true, other property     | What pack size would you like for the coffee capsules? -> I have thought it through on pack type, and only single will do. | pack type: single
+dropped | invented, filler         | What delivery would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, filler asked   | What speed would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, no preference  | What colour would you like for the shirt? -> Any colour is fine by me. | colour: any
+dropped | invented, item name      | What season would you like for the fall/winter boots? -> No preference on season. | season: fall/winter

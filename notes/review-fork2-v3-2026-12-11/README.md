@@ -166,6 +166,9 @@ basket". That is the symptom view: the variance is the defect, and the check is 
 
 **Direction.** Code checks of the reading against the request:
 - budget arithmetic (a total below any item's own limit, or a total equal to one item's limit, is read per item);
+  **Correction (v4 review, December 11).** This is not a contradiction in every world: a request may cap the whole order
+  below one item's own limit. Use it to prompt one re-reading with the sentence quoted, never to drop a total by code
+  ([v4 review](../review-fork2-v4-2026-12-11/README.md), section 4);
 - every number with a currency unit lands in a budget;
 - every "has to / must / only / at least" sentence lands in a need.
 

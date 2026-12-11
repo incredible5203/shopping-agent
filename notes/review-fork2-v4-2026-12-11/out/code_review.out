@@ -1,0 +1,174 @@
+===== s3_gate on v3
+reply: No, please don't order it. I've changed my mind. | left 5 gate_due True
+  -> Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and the shopper's reply held the order: Be
+  ended None | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('code_gate', "No, please don't order it. I've changed my mind."), ('forced_buy_held', ''), ('decline_bought', '')]
+reply: Yes, go ahead. | left 5 gate_due True
+  -> Not run: every requested item has a cart line that no record contradicts, and ending without a purchase earns nothing, so Aura checked out the cart instead. [episode fini
+  ended ('bought', {'p-h1': 1}) | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('code_gate', 'Yes, go ahead.'), ('decline_bought', '')]
+===== s3_gate on v4
+reply: No, please don't order it. I've changed my mind. | left 5 gate_due True
+  -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those list
+  ended ('bought', {'p-h1': 1}) | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('proven_order', ''), ('code_gate', "No, please don't order it. I've changed my mind.")]
+reply: Yes, go ahead. | left 5 gate_due True
+  -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those list
+  ended ('bought', {'p-h1': 1}) | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('proven_order', ''), ('code_gate', 'Yes, go ahead.')]
+===== s3b_gate_off on v3
+left 2
+  -> Not run: every requested item has a cart line that no record contradicts, and ending without a purchase earns nothing, s
+  ended ('bought', {'p-h1': 1}) | calls [('cart_set', {'item_id': 'p-h1', 'quantity': 1}), ('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?'), ('checkout', {})]
+===== s3b_gate_off on v4
+left 2
+  -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase
+  ended ('bought', {'p-h1': 1}) | calls [('cart_set', {'item_id': 'p-h1', 'quantity': 1}), ('checkout', {})]
+===== s2c on v3
+scope each left 4 cart_sound False proven_basket n/a
+   -> {"status":"ended"} [episode finished]
+   ended ('declined', {})
+scope total left 4 cart_sound False proven_basket n/a
+   -> {"status":"ended"} [episode finished]
+   ended ('declined', {})
+single item, each scope -> {"status":"ended"} [episode finished] ('declined', {})
+===== s2c on v4
+scope each left 4 cart_sound False proven_basket {'p-h1': 1, 'p-k1': 1}
+   -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]
+   ended ('bought', {'p-h1': 1, 'p-k1': 1})
+scope total left 4 cart_sound False proven_basket None
+   -> {"status":"ended"} [episode finished]
+   ended ('declined', {})
+single item, each scope -> {"status":"ended"} [episode finished] ('declined', {})
+===== s2e on v3
+left 4 basket n/a
+-> {"status":"ended"} [episode finished] ('declined', {})
+===== s2e on v4
+left 4 basket {'p-h1': 1}
+-> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with  ('bought', {'p-h1': 1})
+===== s10b on v3
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v4-2026-12-11/scripts/code/s10b.py", line 8, in <module>
+    print('full', sorted(ep.full), 'basket', ep.proven_basket(), 'cands', ep.proven_candidates(1), ep.proven_candidates(2))
+                                             ^^^^^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'proven_basket'
+===== s10b on v4
+full ['p-a', 'p-c', 'p-h', 'p-h2'] basket {'p-c': 1, 'p-h': 1} cands ['p-c', 'p-a'] ['p-h']
+order_proven -> True | ended ('bought', {'p-h': 1})
+[('cart_set', {'item_id': 'p-h', 'quantity': 1}), ('cart_set', {'item_id': 'p-c', 'quantity': 1}), ('checkout', {})]
+===== s1_shared_shelf on v3
+item_number {'p-a': 1, 'p-b': 1, 'p-c': 1}
+named_ids ['p-a', 'p-b', 'p-c'] ['p-a', 'p-b', 'p-c']
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v4-2026-12-11/scripts/code/s1_shared_shelf.py", line 12, in <module>
+    said = ep.pick_swap()
+           ^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'pick_swap'
+===== s1_shared_shelf on v4
+item_number {'p-a': 1, 'p-b': 1, 'p-c': 1}
+named_ids ['p-a', 'p-b', 'p-c'] ['p-a', 'p-b', 'p-c']
+pick_swap -> Aura swapped the line: p-c costs 1000, less than p-a at 1500, and its record states every requirement of item 1 (cardigan) under the cheapest-pick rule. Check o
+   cart_lines {'p-b': 1, 'p-c': 1} store cart {'p-b': 1, 'p-c': 1}
+pick_swap -> Aura swapped the line: p-c costs 1000, less than p-b at 1200, and its record states every requirement of item 1 (cardigan) under the cheapest-pick rule. Check o
+   cart_lines {'p-c': 1} store cart {'p-c': 1}
+pick_swap -> ''
+   cart_lines {'p-c': 1} store cart {'p-c': 1}
+===== s10_addfail on v3
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v4-2026-12-11/scripts/code/s10_addfail.py", line 8, in <module>
+    said = ep.pick_swap()
+           ^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'pick_swap'
+===== s10_addfail on v4
+pick_swap -> Aura swapped the line: p-c costs 1000, less than p-a at 1500, and its record states every 
+store cart now {'p-h': 1} | agent cart_lines {'p-h': 1}
+[{'kind': 'cart_refused', 'tool': 'cart_set', 'reply': {'error': 'Out of stock: this item cannot be added to the cart.'}, 'at': 0.0}, {'kind': 'pick_swap', 'line': 'p-a', 'best': 'p-c', 'moved': True, 'at': 0.0}]
+order_proven -> False | ended None
+[('cart_set', {'item_id': 'p-h', 'quantity': 1})] []
+===== s8_disc on v3
+nested discriminated union | sent {"change": {"op": "remove", "item_id": "p-1"}} -> shaped {"change": {"op": "remove", "item_id": "p-1"}} []
+top-level discriminated union | sent {"op": "remove", "item_id": "p-1"} -> shaped {"op": "remove", "item_id": "p-1"} []
+enum discriminator | shaped {"op": "remove", "item_id": "p-1"} []
+===== s8_disc on v4
+nested discriminated union | sent {"change": {"op": "remove", "item_id": "p-1"}} -> shaped {"change": {"op": "add", "item_id": "p-1"}} []
+top-level discriminated union | sent {"op": "remove", "item_id": "p-1"} -> shaped {"op": "add", "item_id": "p-1"} []
+enum discriminator | shaped {"op": "remove", "item_id": "p-1"} ["args.op: allowed values are ['add']"]
+===== s7_d8 on v3
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v4-2026-12-11/scripts/code/s7_d8.py", line 4, in <module>
+    R, S = m._resolved, m._shape
+           ^^^^^^^^^^^
+AttributeError: module 'finish_case_agent' has no attribute '_resolved'
+===== s7_d8 on v4
+allOf enum resolved -> {"description": "what to do", "properties": {}, "required": [], "type": "string"}
+shape action=ADD -> {'item_id': 'p-1', 'action': 'ADD'} []
+shape action=delete -> {'item_id': 'p-1', 'action': 'delete'} []
+recursive filter: 0.00s, json size 24775
+self anyOf ref: 0.00s size 260
+six self-refs per node: 0.02s size 1688973
+===== s5_brief on v3
+-- weight in pounds
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v4-2026-12-11/scripts/code/s5_brief.py", line 25, in <module>
+    for c in ep.brief_conflicts(brief):
+             ^^^^^^^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'brief_conflicts'
+===== s5_brief on v4
+   checked budget/scope -> None each ['brief_conflicts']
+-- per-unit limit, qty 2, single total
+   conflict: the request names the amount "$10", and no budget in the reading holds it
+   checked budget/scope -> 20 total ['brief_conflicts']
+-- reference price
+   conflict: the request names the amount "$35", and no budget in the reading holds it
+   checked budget/scope -> 50 total ['brief_conflicts']
+-- legit total below an item limit
+   conflict: the whole-order budget 180 is below the limit 200 the request gives the rain jacket alone; where each item has its own limit, there is no whole-order 
+   checked budget/scope -> None each ['brief_conflicts', 'brief_total_dropped']
+-- must sentence: delivery
+   conflict: the request says "It has to arrive before the weekend.", and nothing in the reading holds it
+   checked budget/scope -> None None ['brief_conflicts']
+-- number + cents in a spec
+   conflict: the request names the amount "50 cents", and no budget in the reading holds it
+   checked budget/scope -> 6 total ['brief_conflicts']
+===== s6_d5 on v3
+kept    | size L normalised | size: large
+DROPPED | number word | capacity: 2 people
+DROPPED | yes to a value in the question | waterproof: yes
+DROPPED | yes to a value in the question 2 | material: cotton
+DROPPED | value-only answer | material: cotton
+DROPPED | plural boxes | packaging: box
+DROPPED | negation | color: not red
+DROPPED | or-list partially said | color: black or navy
+DROPPED | blade length via size question | blade length: 12 inch
+DROPPED | value with unit glued | capacity: 1.5 l
+kept    | pointing need | color: same as the kettle Ovarno sells
+kept    | need with no colon | dishwasher safe
+===== s6_d5 on v4
+DROPPED | size L normalised | size: large
+DROPPED | number word | capacity: 2 people
+kept    | yes to a value in the question | waterproof: yes
+DROPPED | yes to a value in the question 2 | material: cotton
+kept    | value-only answer | material: cotton
+DROPPED | plural boxes | packaging: box
+kept    | negation | color: not red
+DROPPED | or-list partially said | color: black or navy
+DROPPED | blade length via size question | blade length: 12 inch
+kept    | value with unit glued | capacity: 1.5 l
+kept    | pointing need | color: same as the kettle Ovarno sells
+kept    | need with no colon | dishwasher safe
+===== s6b on v3
+kept    | size XL vs extra large | size: XL
+kept    | inches plural | length: 12 inch
+kept    | litres vs liter | capacity: 2 liter
+kept    | pack of six | pack size: 6
+kept    | women sizing | size: 8
+kept    | glasses | material: glass
+kept    | batteries | power source: battery
+===== s6b on v4
+DROPPED | size XL vs extra large | size: XL
+DROPPED | inches plural | length: 12 inch
+DROPPED | litres vs liter | capacity: 2 liter
+DROPPED | pack of six | pack size: 6
+kept    | women sizing | size: 8
+kept    | glasses | material: glass
+DROPPED | batteries | power source: battery
