@@ -91,6 +91,10 @@ label:
 - **Within tasks.** In the 14 tasks with both a wrong and a right told total, a wrong total had 18 points more
   process misses on average (45 wrong-total orders). The per-task differences vary widely, so this is moderate
   evidence.
+- **In v1's code.** v1 already tells a changed total again while a message remains: at every order gate
+  `tell_total` compares the told cart with the current one (offline check, two cases). The race-49 wrong totals came
+  after the last message was spent. Keeping a message in reserve for them would cost the question budget root
+  cause 1 needs, so no change is made.
 
 ## 5. What is left unexplained
 

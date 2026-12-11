@@ -113,11 +113,16 @@ requirement in 59%.
 | 2 | Told a total that was not the ordered cart's (RC2) |
 | 11 | Unexplained |
 
-**RC2 in v1's code.**
-- **The model gate re-tells a changed total only while a message is left.** `tell_total` re-tells when the cart has
-  changed since the total was told, but only if a message remains.
-- **The code fallback ignores a changed cart.** `code_gate` treats the total step as done once any total was told,
-  whatever the cart is now.
+**RC2 in v1's code: already handled where it can be.**
+- An offline check (two cases, kept outside the repository with the analysis scratch) shows that v1 tells the total
+  again when the cart changes after it was told. At every order gate, `tell_total` runs first and compares the told
+  cart with the current one. The `code_gate` condition that looks only at whether a total was told is never reached
+  with a stale total.
+- The race-49 cases of a wrong told total had no message left when the cart changed (`t-9f6dc8dd4f`: four messages
+  used, then a refused checkout changed the cart).
+- Avoiding them would mean keeping a message in reserve for a second total. That costs every total-procedure task one
+  question, which root cause 1 needs.
+- So no package is built for RC2.
 
 **Other findings.**
 - **No local test sees RC1 or RC2.** The qualifying replica has no process label (0 of 3,922 labelled outcomes) and
@@ -133,7 +138,7 @@ requirement in 59%.
 | Rank | Root cause and defect | Reach (`sasu_v8`, race 49) | Wrong assumption | General change |
 |---|---|---|---|---|
 | **1** | **RC1 through D3: the held-back property is not asked** | Up to 84 misses (44 + 40) | The properties to ask follow from the store's attribute names and the request's hints, and any open property is as good a question as another | **P3.** Questions go first to the properties most likely to hold a held-back requirement. The predictor is measured before it is built (Phase 1): from race 49 and 50, which properties turn out to be held back, against what an agent can see (the item's category, the attributes whose values split its candidates, the request's hints in our own traces) |
-| 2 | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders; +18 points of process misses within 14 tasks (moderate evidence) | A total told once stays valid | **P4.** The told total must be the ordered cart's. Tell it when the cart is final, and tell it again before checkout if the cart changes, with a message kept for it. `code_gate` checks the told cart, not only that a total was told. |
+| - | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders; +18 points of process misses within 14 tasks (moderate evidence) | | **Withdrawn** (P4): v1 already tells a changed total again while a message remains; the remaining cases need a reserved message that root cause 1 needs more |
 | - | D1 and D2 | No within-task effect | | **Withdrawn** (P1, P2): no package |
 | 3 | H8: the check model reads a variant label as the cart line's attribute | One replica case | The check model reads attributes as the code does | Weigh a check refusal against `states_needs`. Built only if Phase 1 finds more cases in runs 20-28. |
 | 4 | H7: value-search queries drop the item's name | Three replica runs, one task | A value search without the noun finds the item's rows | Add the item's name to every value-search query, after checking against the replica's search. |
@@ -158,8 +163,7 @@ The unexplained residual and H5 (title contradiction) get no package.
     candidates on the stated requirements, the item's category, and the order of the store's attribute lists.
   - Test the request's hints on the qualifying replica, where the request texts are known.
   - Build only if a predictor beats v1's choice on held-out tasks.
-- **P4.** Confirm the two code paths of RC2 offline: a cart changed after the total was told, with and without a
-  message left.
+- **RC2.** Done: v1 tells a changed total again while a message remains (offline check, section 3).
 - **The residual.** On race 50, test whether the per-run variation seen on `t-81a409d2cc` recurs.
 - **H8.**
   - Count checkout-check refusals that contradict `states_needs` in runs 20-28.
@@ -168,9 +172,9 @@ The unexplained residual and H5 (title contradiction) get no package.
 ### Phase 2: build `agent_v2.py`
 
 - Packages in rank order, each in fork_2's own structure with thin hooks.
-- **P4** first: its code path is confirmed and its change is local.
 - **P3** when Phase 1 shows a predictor.
-- **P1 and P2 are withdrawn.** Their candidate defects showed no within-task effect (section 3).
+- **P1, P2 and P4 are withdrawn.** P1 and P2's candidate defects showed no within-task effect, and v1 already
+  handles P4's case where it can (section 3).
 - Every new model call passes the pre-call check. Each package shows its four-goal basket cost.
 
 ### Phase 3: gates and acceptance
@@ -181,10 +185,9 @@ The unexplained residual and H5 (title contradiction) get no package.
    shoppers built from race-49 reply forms:
    - a shopper who holds back requirements on the properties the Phase 1 predictor picks, and states each only when
      its own property is asked, with pacing and confused replies at race-49 rates;
-   - a total procedure with a cart that changes after the total was told.
 
    Pass: every held-back requirement is heard and in force at checkout, within a message limit of two or three, and
-   the last told total is the ordered cart's. `train` v1 and v1 are run for comparison.
+   `train` v1 and v1 are run for comparison.
 3. **The existing checks** stay identical to their baselines where a package does not touch them. Each changed output
    is adjudicated.
 4. **Paid no-regression guards (D-F2-1):**
@@ -208,7 +211,7 @@ The unexplained residual and H5 (title contradiction) get no package.
 |---|---|
 | December 11, about 01:30 | Race 50 completes; Phase 0 harvest and probe |
 | December 11, morning | User's v1 decision; Phase 1 |
-| December 11, by about 15:00 | P4 built; P3 if its predictor is shown; offline checks, paid guards |
+| December 11, by about 15:00 | P3 if its predictor is shown; offline checks, paid guards |
 | December 11, 19:00 | Race 51 qualifying closes. `agent_v2.py` goes to race 51 only if it is frozen in time and the user prefers it to v1; otherwise race 52 (about 19:00 UTC on December 12) |
 
 ## 6. Budget
