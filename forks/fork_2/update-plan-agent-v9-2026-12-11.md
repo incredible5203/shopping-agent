@@ -222,23 +222,36 @@ controls stay.
 
 **The judge.** Codex's oak and bamboo cases, and the recorded no-preference replies, which must still skip.
 
-## 5. `t-6d9462687c` (Q6): the trace
+## 5. `t-6d9462687c` (Q6): the trace and its result
 
 **Found without a paid call.**
-- The request has no cheapest rule (`cheapest: false`). An order that is valid but dearer would be labelled
+- The request has no cheapest rule (`cheapest: false`), so a valid but dearer order would be labelled
   `not_the_best_option`.
 - The two 2012-cent "Dean … Wood Metal Legs …" listings are labelled `request_not_met`, while their field says "table
-  base: solid".
-- So price does not explain the label. A conflict between the title and the field does: Codex Q2's reading.
+  base: solid". The aisle observes "solid", "legs" and "trestle" under that key.
+- CHECK's own reading rule makes the field decide when it states the wanted value. So the check passes the Dean set,
+  whatever its title says.
 
-**The paid trace (approved, running).** Four replica episodes of the task with v8 (run52), recording:
-- which listing is chosen;
-- whether the check model flags the title.
+**The paid trace (approved; run52, four replica episodes with v8, $0.0369).**
+- All four ordered a 2-cent Qidor set, labelled correct.
+- The replica's search showed Qidor first; the live run 0's search showed the Dean set first.
+- The choice therefore follows the search's order. The check model never saw the Dean set in the replica.
 
-**Its result decides between:**
-- **(a)** a strict-proof refinement: a field value is not proof when the record's title or description states another
-  observed value of the same key in the aisle (a key's value vocabulary, not a word list);
-- **(b)** no change.
+**The rule tested and rejected.** "A field value is not proof when the title states another observed value of the
+same key and not the wanted one", replayed over every labelled replica order
+([title_conflict_replay.py](../../notes/fork2-v8-qualifying-defects-2026-12-11/scripts-kevin/title_conflict_replay.py),
+[out](../../notes/fork2-v8-qualifying-defects-2026-12-11/scripts-kevin/title_conflict_replay.out)):
+- it flags 13 `request_not_met` listings, including both Dean sets;
+- it also flags 8 listings labelled correct. In `t-56b3551396` shoes titled "Red" with a black field are correct, so
+  there the field decided.
+- The labels follow the field in some tasks and not in others. As a hard rule it would refuse correct orders. This
+  agrees with H5 ("no general mechanism found").
+
+**What stays a candidate (not built until judged).** A soft preference, never an exclusion: among candidates that
+are equally eligible, prefer one whose title does not state another observed value of a required key.
+- In `t-6d9462687c` it picks the Qidor set.
+- **Its judge.** A replay over the labelled orders: where a flagged and an unflagged eligible candidate coexist, is
+  the unflagged one labelled correct more often?
 
 ## 6. Gates
 
@@ -252,7 +265,7 @@ controls stay.
 
 ## 7. Spend
 
-- **The balance.** D-F2-1 ($9.00) has $0.3372 before the Q6 trace, which costs about $0.06.
+- **The balance.** D-F2-1 ($9.00) has $0.3003 after the Q6 trace (run52, $0.0369).
 - **The estimate:**
   - I1's calibration and baseline: about $1.30 (v0, v8, v6);
   - the HEAR probe: under $0.05;

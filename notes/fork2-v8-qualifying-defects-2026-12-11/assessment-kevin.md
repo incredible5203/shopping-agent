@@ -90,3 +90,29 @@ shopper holds") already states that.
 - v0's layout copied for its three wins;
 - one property per message as a fixed rule;
 - a better hint reader judged without Q1.
+
+## 4. Q6's trace (December 11, about 16:30-16:45 UTC; paid, approved by the user)
+
+**The trace.** run52: four replica episodes of `t-6d9462687c` with v8, $0.0369 in all.
+- All four ordered a 2-cent Qidor set, labelled correct.
+- The replica's search showed the Qidor sets first; the live run 0's showed the Dean set first. The choice follows the
+  search's order.
+
+**The cause in our code, found by reading.** CHECK's reading rule makes a field that names the required property
+decide whenever it states the wanted value, whatever the title says. The Dean set's field says "table base: solid"
+and its title "Wood Metal Legs". The check therefore passes it by design.
+
+**The rule tested.** A field value is not proof when the title states another observed value of the same key and not
+the wanted one. It was replayed over every labelled replica order
+([title_conflict_replay.py](scripts-kevin/title_conflict_replay.py), [out](scripts-kevin/title_conflict_replay.out)).
+- It flags 13 `request_not_met` listings, both Dean sets among them.
+- It also flags 8 listings labelled correct. In `t-56b3551396` shoes titled "Red" with a black field are labelled
+  correct.
+- The labels follow the field in some tasks and the title (or something unseen) in others.
+
+**The verdict on Q6.**
+- The "implicit cheapest" reading is excluded: there is no cheapest rule, and a dearer valid order would be labelled
+  `not_the_best_option`.
+- A hard title-over-field rule is rejected: it would refuse correct orders.
+- What stays is a soft preference among equally eligible candidates, to be judged by replay
+  ([v9 plan](../../forks/fork_2/update-plan-agent-v9-2026-12-11.md), section 5).
