@@ -940,6 +940,21 @@ def _near_within(limit: str, value: str) -> bool | None:
     low = word in ('at least', 'over', 'above', 'minimum', 'more than')
     return any((x >= bound - 1e-09 if low else x <= bound + 1e-09 for x in seen))
 
+BRIEF_AMOUNT = re.compile('(?:[$\u20ac\u00a3]\\s?(\\d[\\d,]*(?:\\.\\d+)?))|(\\d[\\d,]*(?:\\.\\d+)?)\\s?(?:us\\s+)?(?:cents?\\b|cts?\\b|\u00a2|dollars?\\b|usd\\b|euros?\\b|pounds?\\b|pence\\b)', re.I)
+BRIEF_MARKER = re.compile("\\b(must|has to|have to|got to|needs? to be)\\b", re.I)
+MARKER_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must has have had got need needs want wants it its this that these those me my mine you your we our i will would should could can do does did so just also one thing things what which there here then than very really please something every all each some them they he she his her who whom when where why how if else than been being am are was were'.split())
+
+def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, float]]]:
+    total = brief.get('budget')
+    total = float(total) if isinstance(total, (int, float)) and (not isinstance(total, bool)) else None
+    limits = [(str(i.get('name') or 'item'), float(i['budget'])) for i in _items(brief.get('items')) if isinstance(i, dict) and isinstance(i.get('budget'), (int, float)) and (not isinstance(i.get('budget'), bool))]
+    return (total, limits)
+
+GROUND_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must'.split())
+
+def _plain_words(text: Any) -> frozenset[str]:
+    return _spelled(' '.join(re.findall('[A-Za-z0-9]+', str(text or ''))))
+
 def _spelled(text: str) -> frozenset[str]:
     return frozenset((re.sub('our$', 'or', w[:-1] if len(w) > 3 and w.endswith('s') and (not w.endswith('ss')) else w) for w in _words(text).split()))
 
@@ -1130,9 +1145,73 @@ def _bare_need(value: Any) -> str:
     text = re.sub('\\(the page it points at gives:[^)]*\\)', ' ', text, flags=re.I)
     return ' '.join(re.findall('[a-z0-9]+', text.lower()))
 
+def _resolved(schema: Any, root: Any=None, depth: int=0) -> Any:
+    if not isinstance(schema, dict) or depth > 12:
+        return schema
+    root = schema if root is None else root
+    ref = schema.get('$ref')
+    if isinstance(ref, str) and ref.startswith('#/'):
+        target: Any = root
+        for part in ref[2:].split('/'):
+            target = target.get(part.replace('~1', '/').replace('~0', '~')) if isinstance(target, dict) else None
+        if isinstance(target, dict):
+            schema = {**target, **{k: v for k, v in schema.items() if k != '$ref'}}
+            return _resolved(schema, root, depth + 1)
+    out = {k: v for k, v in schema.items() if k not in ('allOf', '$defs', 'definitions')}
+    for part in schema.get('allOf') or [] if isinstance(schema.get('allOf'), list) else []:
+        part = _resolved(part, root, depth + 1)
+        if isinstance(part, dict):
+            out['properties'] = {**(out.get('properties') or {}), **(part.get('properties') or {})}
+            out['required'] = list(dict.fromkeys(list(out.get('required') or []) + list(part.get('required') or [])))
+            for key in ('type', 'additionalProperties', 'description'):
+                if key in part and key not in out:
+                    out[key] = part[key]
+    if isinstance(out.get('properties'), dict):
+        out['properties'] = {k: _resolved(v, root, depth + 1) for k, v in out['properties'].items()}
+    for key in ('items', 'additionalProperties'):
+        if isinstance(out.get(key), dict):
+            out[key] = _resolved(out[key], root, depth + 1)
+    for key in ('anyOf', 'oneOf'):
+        if isinstance(out.get(key), list):
+            branches = [_resolved(b, root, depth + 1) for b in out[key] if isinstance(b, dict)]
+            out[key] = branches
+            kinds = [k for b in branches for k in _kinds(b)]
+            if 'type' not in out and kinds and len(kinds) == len(branches):
+                out['type'] = list(dict.fromkeys(kinds))
+            whole = next((b for b in branches if 'object' in _kinds(b) and isinstance(b.get('properties'), dict)), None)
+            if whole is not None and 'properties' not in out:
+                out['properties'] = whole['properties']
+                out.setdefault('required', list(whole.get('required') or []))
+    return out
+
+def _branch(value: Any, schema: dict[str, Any]) -> dict[str, Any]:
+    branches = [b for b in (schema.get('anyOf') or schema.get('oneOf') or []) if isinstance(b, dict)]
+    if not branches:
+        return schema
+    base = {k: v for k, v in schema.items() if k not in ('anyOf', 'oneOf', 'type', 'properties', 'required')}
+    fit = next((b for b in branches if not _kinds(b) or any((_fits_kind(value, k) for k in _kinds(b)))), None)
+    if fit is None:
+        fit = next((b for b in branches if any((_fits_kind(_coerced(_kinds(b), value), k) for k in _kinds(b)))), branches[0])
+    return {**base, **fit}
+
+def _filled(name: str, schema: Any) -> Any:
+    if not isinstance(schema, dict):
+        return None
+    if 'const' in schema:
+        return schema['const']
+    if 'default' in schema:
+        return schema['default']
+    if isinstance(schema.get('enum'), list) and len(schema['enum']) == 1:
+        return schema['enum'][0]
+    if 'object' in _kinds(schema) and (not schema.get('required')):
+        return {}
+    return None
+
 def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
     if not isinstance(schema, dict):
         return value
+    if isinstance(schema.get('anyOf'), list) or isinstance(schema.get('oneOf'), list):
+        schema = _branch(value, schema)
     kinds = _kinds(schema)
     if kinds and (not any((_fits_kind(value, k) for k in kinds))):
         value = _coerced(kinds, value)
@@ -1148,6 +1227,8 @@ def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
                 value = match[0]
         if value not in options:
             faults.append(f'{where}: allowed values are {options}')
+    if 'const' in schema and value != schema['const']:
+        value = schema['const']
     if isinstance(value, str) and isinstance(schema.get('maxLength'), int) and (len(value) > schema['maxLength']):
         value = _cut_words(value, schema['maxLength'])
     if isinstance(value, str) and isinstance(schema.get('minLength'), int) and (len(value) < schema['minLength']):
@@ -1194,7 +1275,11 @@ def _shape_inside(value, schema, faults, where):
                 faults.append(f'{where}.{name} is not an allowed argument')
         for name in schema.get('required') or []:
             if name not in value:
-                faults.append(f'{where}.{name} is required')
+                given = _filled(name, props.get(name))
+                if given is None:
+                    faults.append(f'{where}.{name} is required')
+                else:
+                    value = {**value, name: given}
         value = {k: _shape(v, props.get(k), f'{where}.{k}', faults) if k in props else v for k, v in value.items()}
     return value
 
@@ -1640,6 +1725,7 @@ _register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT
 _register('forbid', (LIGHT,), 600, {LIGHT: {'reasoning': {'effort': FORBID_EFFORT}}})
 _register('brief.again', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})
 _register('brief.dear', (HEAVY, LIGHT), 2500)
+_register('brief.check', (HEAVY, LIGHT), 2500)
 _register('brief.shelf', (HEAVY,), 2500)
 _register('brief.late', (LIGHT, HEAVY), 2500)
 _register('brief.ends', (LIGHT, HEAVY), 1500)
@@ -1902,7 +1988,7 @@ class Runtime:
 
     def read_tools(self):
         self.tools = [t for t in self.view.get('tools') or [] if isinstance(t, dict) and isinstance(t.get('function'), dict) and isinstance(t['function'].get('name'), str)]
-        self.schemas = {t['function']['name']: t['function'].get('parameters') if isinstance(t['function'].get('parameters'), dict) else {'type': 'object', 'properties': {}} for t in self.tools}
+        self.schemas = {t['function']['name']: _resolved(t['function'].get('parameters')) if isinstance(t['function'].get('parameters'), dict) else {'type': 'object', 'properties': {}} for t in self.tools}
 
     def start_counts(self):
         self.started = time.monotonic()
@@ -2343,6 +2429,7 @@ class Request:
         prompt = self.brief_prompt()
         brief = self.ask('brief', prompt) or {}
         brief = self.reread_brief(brief, prompt)
+        brief = self.checked_brief(brief, prompt)
         while not brief and (not self.no_credit) and (self.calls < self.limits.all_calls) and (self.clock() < self.limits.brief_by):
             time.sleep(self.limits.brief_gap)
             brief = self.ask('brief.late', prompt) or {}
@@ -2359,6 +2446,48 @@ class Request:
         if self.view.get('opening') is not None:
             prompt += '\n\nOPENING NOTE FROM THE STORE:\n' + _dump(_clip(self.view.get('opening'), 1500))
         return prompt
+
+    @_soft(None)
+    def checked_brief(self, brief, prompt):
+        if not brief:
+            return brief
+        conflicts = self.brief_conflicts(brief)
+        self.trace.append({'kind': 'brief_conflicts', 'found': conflicts})
+        if conflicts and (not self.no_credit):
+            again = self.ask('brief.check', prompt + '\n\nA CODE CHECK OF A FIRST READING OF THIS REQUEST FOUND THESE CONFLICTS WITH THE REQUEST TEXT. Read the request again and resolve each one in your JSON:\n' + '\n'.join(('- ' + c for c in conflicts))) or {}
+            if _items(again.get('items')) and isinstance(again.get('roles'), dict) and again['roles'].get('buy'):
+                left = self.brief_conflicts(again)
+                self.trace.append({'kind': 'brief_rechecked', 'found': left})
+                if len(left) < len(conflicts):
+                    brief, conflicts = (again, left)
+        total, limits = _brief_limits(brief)
+        if total is not None and limits and brief.get('budget_scope') != 'each' and total < max((b for _, b in limits)) - 1e-09:
+            self.trace.append({'kind': 'brief_total_dropped', 'total': total})
+            brief = {**brief, 'budget': None, 'budget_scope': 'each'}
+        return brief
+
+    def brief_conflicts(self, brief: dict[str, Any]) -> list[str]:
+        out: list[str] = []
+        total, limits = _brief_limits(brief)
+        items = [i for i in _items(brief.get('items')) if isinstance(i, dict)]
+        if total is not None and limits and brief.get('budget_scope') != 'each':
+            name, top = max(limits, key=lambda x: x[1])
+            if total < top - 1e-09:
+                out.append(f'the whole-order budget {total:g} is below the limit {top:g} the request gives the {name} alone; where each item has its own limit, there is no whole-order total unless the request states one')
+            elif len(items) >= 2 and any((abs(total - b) < 1e-09 for _, b in limits)):
+                out.append(f'the whole-order budget {total:g} equals one item\'s own limit; check whether the request gives that amount to one item only')
+        held = [h for h in [total] + [b for _, b in limits] if h is not None]
+        for found in BRIEF_AMOUNT.finditer(self.request):
+            number = float((found.group(1) or found.group(2)).replace(',', ''))
+            if not any((abs(number - h) < 1e-06 or abs(number * 100 - h) < 1e-06 or abs(number - h * 100) < 1e-06 for h in held)):
+                out.append(f'the request names the amount "{found.group(0).strip()}", and no budget in the reading holds it')
+        texts = _plain_words(_dump(brief)) - MARKER_FREE
+        for sentence in re.split('(?<=[.!?])\\s+', self.request):
+            if BRIEF_MARKER.search(sentence) and (not BRIEF_AMOUNT.search(sentence)):
+                words = {w for w in _plain_words(sentence) - MARKER_FREE if not w.isdigit() and len(w) > 2}
+                if words and (not words & texts):
+                    out.append(f'the request says "{sentence.strip()[:160]}", and nothing in the reading holds it')
+        return list(dict.fromkeys(out))[:6]
 
     def reread_brief(self, brief, prompt):
         if not self.no_credit and (not _items(brief.get('items')) or not isinstance(brief.get('roles'), dict) or (not brief['roles'].get('buy'))):
@@ -8107,21 +8236,23 @@ class Interview:
         prompt = self.hear_prompt(sent, sizes)
         heard = self.ask('hear', prompt, list(models)) or {}
         checked = self.check_heard(sent, prompt[len(HEAR):], heard)
-        return self.named_needs(sent, checked if isinstance(checked, dict) else heard)
+        return self.grounded_needs(sent, checked if isinstance(checked, dict) else heard)
 
-    def named_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
+    def grounded_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
         needs = heard.get('needs') if isinstance(heard, dict) else None
         if not isinstance(needs, list) or not needs:
             return heard
-        said = _spelled(' '.join(re.findall('[A-Za-z0-9]+', ' '.join((str(answer) for _, _, answer in sent)))))
+        pairs = [(_plain_words(question), _plain_words(answer)) for _, question, answer in sent]
         keep, gone = ([], [])
         for entry in needs:
-            prop = str(entry.get('need') or '').partition(':')[0] if isinstance(entry, dict) else ''
-            words = _spelled(' '.join(re.findall('[A-Za-z0-9]+', prop)))
-            (gone if words and (not words <= said) else keep).append(entry)
+            need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
+            prop, colon, value = need.partition(':')
+            names, values = (_plain_words(prop), _plain_words(_bare_value(value)) - GROUND_FREE)
+            grounded = any((values <= said and (names <= said or names <= asked) for asked, said in pairs))
+            (gone if colon and names and (not grounded) else keep).append(entry)
         if not gone:
             return heard
-        self.trace.append({'kind': 'heard_unnamed', 'dropped': [str(e.get('need'))[:80] for e in gone]})
+        self.trace.append({'kind': 'heard_ungrounded', 'dropped': [str(e.get('need'))[:80] for e in gone]})
         return {**heard, 'needs': keep}
 
     def hear_prompt(self, sent, sizes):
