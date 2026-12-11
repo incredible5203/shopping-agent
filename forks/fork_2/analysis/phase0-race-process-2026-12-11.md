@@ -295,6 +295,66 @@ message limit is estimated from the most messages any agent sent, and the items 
 
 The field fails these tasks because of how it asks, not by chance.
 
+## 7f. Correction and race 50 (December 11, 04:40 UTC)
+
+**The reply reader was wrong in part.**
+- The first measurements counted a reply as stating a requirement only when it held a firmness phrase. Race 50's
+  shoppers state requirements in dialect ("nowt else will do", "I'll not be shifted") that the phrase list missed.
+- The reader now counts a reply that names a property of the task's question vocabulary and is not a no-preference,
+  confused or pacing reply. The tools (`race_order_probe.py`) and outputs are regenerated.
+- The race-49 rates by question form quoted in sections 7b and 7c (83%, 36%, 37%, 10%) undercounted reveals in
+  stacked questions. The corrected rates:
+
+| A held-back property asked | Race 49 revealed | Race 50 revealed |
+|---|---|---|
+| Alone | 96% | 76% |
+| First of several | 56% (24% refused with a pacing reply) | 78% (no pacing replies in race 50) |
+| Later in a stacked question | 49% | 45% |
+
+**Root cause 1 replicates in race 50, more strongly.**
+- Missing a held-back requirement: 97% process missed, 2% passed; hearing every one: 22% missed.
+- In identical-order groups, 90 of 138 process misses missed a held-back requirement.
+
+**What decides it is the position, not the width.**
+
+| Within tasks, process misses | Race 49 | Race 50 |
+|---|---|---|
+| Every point asked alone, against every point alone or first in a stacked question | -7 points (19 tasks) | -3 points (20 tasks) |
+| Every point alone or first, against some only later in a stacked question | **-25 points** (25 tasks) | **-25 points** (35 tasks) |
+
+This is the world's rule: one subject per message, the first listed. Asking alone against first in a stack depends on
+the world: pacing refusals in race 49 favour asking alone, and race 50 has none. In several-item tasks the within-task
+pass rate of single-only questioning against stacked questioning was +7 points in race 49 and -5 points in race 50.
+
+**Root cause 2 does not replicate in race 50.** A told total that differs from the cart's: 52% process missed,
+against 46% with no total told.
+
+**Race 50, `train` v1 against `sasu_v8` (`tools/paired_compare.py`, `race50_paired_train_sasu.out`).**
+- **Passed episodes: 61 against 68.** By the first stage that differs: dialogue -4, ending -4, choice +1.
+- **Dialogue.**
+  - In several-item tasks `train` v1 asked single-property questions (256 single, 32 stacked); `sasu_v8` asked
+    stacked ones (31 single, 257 stacked). Its interview spends one message per item when messages are short.
+  - Both heard every held-back requirement in 17 of 76 episodes; `train` v1 passed 9 and `sasu_v8` 14.
+  - Example, `t-2c03b695f5`: "What closure would you like for the knee boots?" got a confused reply. `sasu_v8`'s
+    "What closure or material …?" drew out the held-back material.
+- **Ending.** All four tasks turn on a mid-episode event:
+  - `t-2b39ddf3c1`: `train` v1 declined after a stock-out notice once, where `sasu_v8` re-picked and ordered twice;
+  - `t-49b5b0880c`, where declining is correct: `train` v1 ordered once after a price-rise notice;
+  - `t-7ba534058f`: `train` v1 ordered at step 10 once and declined once; `sasu_v8` ordered correctly at step 39
+    twice;
+  - `t-12f3979bfb`: `train` v1 declined once and missed on process once; `sasu_v8` passed once.
+
+  Four tasks do not yet show a mechanism; they are the next analysis item.
+
+**The breakdown with the corrected reader (`race49_order_probe.out`, `race50_order_probe.out`).** In race 50,
+`train` v1's 69 process misses:
+
+| Misses | Mechanism |
+|---|---|
+| 49 | Missed a requirement other agents drew out (23 of them with a message lost to a confused reply) |
+| 12 | Heard every one (unexplained) |
+| 8 | No agent drew any requirement out of the task |
+
 ## 8. What the local tests cannot see
 
 - **No process label in the qualifying replica.** 0 of its 3,922 labelled outcomes are `process_requirement_missed`.

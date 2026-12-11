@@ -7344,7 +7344,7 @@ class Interview:
         self.one_product: set[int] = set()
         self.list_asks = 0
         self.follow_up: list[tuple[int, list[str], bool]] = []
-        self.ask_mode = 'single'
+        self.ask_mode = 'lists'
         self.wide_ok = False
         self.mode_set: set[str] = set()
         self.hear_reads = 0
@@ -7705,8 +7705,15 @@ class Interview:
         for number in sorted(lanes, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
             left = [label for label in lanes[number] if _words(label) not in used[number] and (not self.told_about(number, label))]
             if left:
-                return (number, left[:self.list_now() if self.listing else 1])
+                return (number, self.lead_first(left))
         return (0, [])
+
+    def lead_first(self, left: list[str]) -> list[str]:
+        width = self.list_now() if self.listing else 1
+        if width <= 1:
+            return left[:1]
+        leads = max(1, self.msgs_free())
+        return [left[0]] + left[leads:leads + width - 1]
 
     def told_about(self, number: int, label: str) -> bool:
         mine = _spelled(label)

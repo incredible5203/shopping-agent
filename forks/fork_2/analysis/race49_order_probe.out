@@ -4,9 +4,9 @@ episodes 2340, placed orders 1796
   distinct orders 583; repeated 256; one label in every repeat 233; majority agreement 96.7% of 1469 episodes
 
 3. Held-back requirements heard (all placed orders)
-  heard every one                                      n=  421  process missed  33%  passed  53%
-  missed at least one                                  n=  555  process missed  90%  passed   9%
-  task: no requirement ever drawn out                  n=  820  process missed  62%  passed  27%
+  heard every one                                      n=  461  process missed  35%  passed  48%
+  missed at least one                                  n=  654  process missed  88%  passed   9%
+  task: no requirement ever drawn out                  n=  681  process missed  60%  passed  32%
 
 4. Totals told (all placed orders)
   told total matches the final total                   n=  413  process missed  60%  passed  31%
@@ -14,29 +14,25 @@ episodes 2340, placed orders 1796
   no total told                                        n= 1220  process missed  63%  passed  29%
 
 5. Identical orders with process_requirement_missed and another label
-  other label     heard every one, total fine or not told    151
-  other label     missed a held-back requirement             16
-  other label     told a wrong total                         1
+  other label     heard every one, total fine or not told    121
+  other label     missed a held-back requirement             45
+  other label     told a wrong total                         2
   process missed  heard every one, total fine or not told    21
   process missed  missed a held-back requirement             66
   process missed  told a wrong total                         3
 
 6. sasu_v8: 97 process misses on placed orders
-    44  task: no requirement drawn out by any agent
-    29  missed a requirement other agents drew out, with a wasted message
-    11  missed a requirement other agents drew out, no wasted message
-    11  heard every one (unexplained)
+    38  missed a requirement other agents drew out, with a wasted message
+    36  task: no requirement drawn out by any agent
+    14  heard every one (unexplained)
+     7  missed a requirement other agents drew out, no wasted message
      2  heard every one, told a wrong total
 
-6. GLORY: 84 process misses on placed orders
-    41  task: no requirement drawn out by any agent
-    23  missed a requirement other agents drew out, no wasted message
-    12  missed a requirement other agents drew out, with a wasted message
-     8  heard every one (unexplained)
+6. train: 0 process misses on placed orders
 
 6. cruz: 71 process misses on placed orders
-    32  missed a requirement other agents drew out, with a wasted message
-    20  task: no requirement drawn out by any agent
-    17  missed a requirement other agents drew out, no wasted message
-     1  heard every one, told a wrong total
+    34  missed a requirement other agents drew out, with a wasted message
+    18  task: no requirement drawn out by any agent
+    15  missed a requirement other agents drew out, no wasted message
+     3  heard every one, told a wrong total
      1  heard every one (unexplained)

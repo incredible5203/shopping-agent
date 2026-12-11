@@ -239,3 +239,56 @@ purchase. Both were basket 4 (`t-2f74bb051d+…`), in run30 and run32.
 - The replica is at v1's level. Its two losses are the table base A gives up and the cola that v1 also loses.
 - Against v1 the baskets differ only in basket 4, whose decline comes from F, a model variance on an identical prompt.
 - No loss in these runs is caused by A or E.
+
+## Package A withdrawn; A' (a distinct lead in every message) built instead
+
+**What changed the verdict.**
+- **The reply reader.** It undercounted reveals in stacked questions (analysis, section 7f).
+- **Race 50.** It has no pacing replies.
+
+**Corrected rates.**
+
+| Held-back property asked | Race 49 | Race 50 |
+|---|---|---|
+| Alone | 96% | 76% |
+| First of several | 56% | 78% |
+| Later in a stack | 49% | 45% |
+
+**Within tasks in both races.**
+- Every point alone, against every point alone or first in a stack: -7 points (race 49) and -3 points (race 50).
+- Alone or first, against some only later in a stack: -25 points in both races.
+
+**So the cause is the position, not the width.**
+- A held-back property loses its chance when another property comes before it in the same message.
+- Asking alone gains only where shoppers refuse stacked questions.
+
+**The check, recalibrated to both races** (`checks/race_shopper.py`, v1's recorded plans):
+
+| | Mechanism (qualifying-like) | Race 49 | Race 50 |
+|---|---|---|---|
+| v1 | 81% | 39% | 48% |
+| A (one property per question from the start) | 50% | 49% | 41% |
+| **A'** | **81%** | **44%** | **54%** |
+| A' on the practice tasks (hold-out), against v1 | 69% (69%) | 42% (37%) | 53% (48%) |
+| A' on the qualifying tasks (development), against v1 | 94% (94%) | 45% (41%) | 55% (47%) |
+
+**A' (general change).**
+- **Wrong assumption:** "the next properties in the plan go together in one question". The interview filled each
+  question with consecutive properties of its plan, so a likely point often came second, after another property that
+  counts first.
+- **The change:** every question leads with the best property not yet asked. The rest of the question takes
+  properties ranked below the leads still to come (`lead_first`): with three messages, the questions are [1, 4],
+  [2, 5] and [3, 6] instead of [1, 2], [3, 4] and [5, 6].
+- **What stays.**
+  - The width rules stay.
+  - The switch to single questions after a pacing reply stays.
+  - One property per item when messages are short stays. Race 49 and race 50 disagree on it (+7 against -5 points
+    in several-item tasks), so it is not changed.
+- **Regression.**
+  - The 15 earlier checks are identical to the baseline; A's change to `interview` is gone.
+  - The newer checks pass, and `check_overrule` passes 5/5.
+- **Gate** (v1 + A' + E): `ok`, 761,788 bytes, SHA-256
+  `e6d9c0c120d4b2e4b70cab4fc022b60c23917171bee55a9099836cec4b7500c0`.
+
+**Root cause 2 in race 50.** A wrong told total goes with 52% process misses against 46%: it does not replicate.
+Withdrawing P4 stands.

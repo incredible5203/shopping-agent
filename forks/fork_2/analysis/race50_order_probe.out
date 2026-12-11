@@ -1,0 +1,40 @@
+episodes 2520, placed orders 2112
+
+2. Determinism
+  distinct orders 604; repeated 285; one label in every repeat 245; majority agreement 95.8% of 1793 episodes
+
+3. Held-back requirements heard (all placed orders)
+  heard every one                                      n=  738  process missed  22%  passed  67%
+  missed at least one                                  n=  720  process missed  97%  passed   2%
+  task: no requirement ever drawn out                  n=  654  process missed  19%  passed  60%
+
+4. Totals told (all placed orders)
+  told total matches the final total                   n=    6  process missed  67%  passed  33%
+  told total differs from the final total              n=  157  process missed  52%  passed  43%
+  no total told                                        n= 1910  process missed  46%  passed  43%
+
+5. Identical orders with process_requirement_missed and another label
+  other label     heard every one, total fine or not told    196
+  other label     missed a held-back requirement             13
+  other label     told a wrong total                         19
+  process missed  heard every one, total fine or not told    48
+  process missed  missed a held-back requirement             90
+
+6. sasu_v8: 65 process misses on placed orders
+    28  missed a requirement other agents drew out, no wasted message
+    18  missed a requirement other agents drew out, with a wasted message
+    10  heard every one (unexplained)
+     8  task: no requirement drawn out by any agent
+     1  heard every one, told a wrong total
+
+6. train: 69 process misses on placed orders
+    26  missed a requirement other agents drew out, no wasted message
+    23  missed a requirement other agents drew out, with a wasted message
+    12  heard every one (unexplained)
+     8  task: no requirement drawn out by any agent
+
+6. cruz: 93 process misses on placed orders
+    65  missed a requirement other agents drew out, no wasted message
+    16  missed a requirement other agents drew out, with a wasted message
+    11  task: no requirement drawn out by any agent
+     1  heard every one (unexplained)

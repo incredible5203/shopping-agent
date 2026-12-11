@@ -11,7 +11,9 @@ Steps:
    - then every later whole-selection call whose arguments list the cart and whose observation reports success.
 2. **Determinism.** Identical orders on the same task are grouped, to see whether the label follows the order.
 3. **Requirements heard.**
-   - A shopper reply is a stated requirement when it holds a firmness phrase and is not a pacing or confused reply.
+   - A shopper reply states a requirement when it names a property of the task's question vocabulary and is not a
+     pacing, confused or no-preference reply. (A first version also required a firmness phrase; race 50's shoppers
+     state requirements in dialect the phrase list missed, so it was dropped on December 11.)
    - The properties it names are matched against the task's question vocabulary (every property any agent asked).
    - A task's held-back requirements are the properties stated to at least two episodes.
 4. **Totals told.** The last order total an agent told the shopper is compared with the final cart's total.
@@ -147,7 +149,7 @@ def main():
     for e in episodes:
         e['heard'] = set()
         for _, reply in e['pairs']:
-            if reply_kind(reply) != 'requirement':
+            if reply_kind(reply) in ('pacing', 'confused') or P.GENERIC.search(reply):
                 continue
             low, taken = reply.lower(), []
             for prop in vocab[e['task']]:

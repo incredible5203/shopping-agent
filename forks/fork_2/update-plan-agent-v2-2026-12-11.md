@@ -144,15 +144,15 @@ These are `sasu_v8`'s 84 placed orders on race-49 tasks with a held-back require
 
 | Rank | Root cause | Package | General change | Measured by |
 |---|---|---|---|---|
-| **1** | **RC1, wrong assumption 1: stacked questions** | **A. One subject per message** | Each interview question asks one property. A second property goes into the same message only when the agent has no further message for it and the property is not a likely point. The width rules (`list_pair`, `list_last`, `list_wide`, the widening on a two-property answer) are replaced by this. | Race-shaped check; planner probe (points asked alone); qualifying reach on the replica |
+| **1** | **RC1, wrong assumption 1: the plan's next properties go together** (corrected on race 50: the position matters, not the width) | **A'. A distinct lead in every message** (A, one property per question, withdrawn) | Every question leads with the best property not yet asked; the rest of the question takes properties ranked below the leads still to come. Width rules, the switch to single questions after a pacing reply, and one property per item when messages are short stay. | Race-shaped check with race-49 and race-50 calibrations; qualifying reach unchanged |
 | **2** | **RC1, wrong assumption 2: hints** | **B. Points first, from the request's hints** | The plan reads the request's hint sentences as hints about a property the shopper has not stated. It is told what a hint is not: the reason for a stated requirement, or the product's name. For each hint it names the property the sentence concerns. Hinted properties are asked first, one per message, before properties without a hint. The message budget goes to hinted properties of any item before an unhinted property of another item. | Planner probe on the 13 requests with known points (6 practice tasks with 8 points, 7 qualifying tasks with 8 hidden needs): points asked alone, against v1 |
 | 3 | RC1, wrong assumption 3: raw keys | **C. Plain property names** | A question uses the property's plain words; a key that is not plain words ("fa pattern") is not sent as it is. | Offline check of question texts |
-| (open) | Race 50: `train` v1 3.9 points below `sasu_v8` | **D, to be decided** | Decided only after the paired comparison of race 50's episodes (Phase 0). Nothing is built for it before then. | Phase 0 |
+| (open) | Race 50: `train` v1 3.9 points below `sasu_v8` | **D, to be decided** | Paired comparison done (analysis, section 7f): dialogue -4 (one property per item in several-item tasks; race 49 and 50 disagree on it, no change), ending -4 (mid-episode events: a stock-out, a price rise). The ending mechanism is the next analysis item; nothing is built before it is found. | Phase 0 |
 
-**Why A and B go together.** Asking one subject per message helps only when the asked property is a point. Asking
-alone reveals 83% against 36% inside a stack, but a single question on a non-point gets nothing. So A is built with B,
-and their combined effect is measured. A on its own would lose qualifying reach: one property per question reaches
-3 of the replica's 8 hidden needs in v1's present plan order, against 6 with stacks.
+**Why A became A'.** With a corrected reply reader and race 50, a point asked first in a stacked question does
+nearly as well as asked alone (within tasks -7 and -3 points), while a point asked later loses 25 points in both races.
+A, one property per question, gained only where shoppers refuse stacked questions and lost qualifying reach. A' keeps
+the stacked questions and fixes the position (build log, "Package A withdrawn").
 
 **What is not changed.** v1's packages 1-7 stay. The finishing, reading and decline code is not touched by A-C.
 

@@ -1,0 +1,73 @@
+episodes 2520, placed orders 2112, tasks with a placed order 90
+
+1. Tasks by the share of their placed orders labelled process_requirement_missed
+  0.0: 24, 0.1: 7, 0.2: 6, 0.3: 1, 0.4: 6, 0.5: 4, 0.6: 3, 0.7: 1, 0.8: 4, 0.9: 8, 1.0: 26
+  all placed orders missed: 23 tasks; near-universal (90% or more): 29; clean (10% or less): 28; mixed: 33
+
+2. Placed orders by agent
+  Curlew2                                                    n=  152  process missed  43%  passed  52%
+  MINATO                                                     n=  158  process missed  48%  passed  44%
+  ORO8                                                       n=  156  process missed  46%  passed  42%
+  StaffOnly                                                  n=  152  process missed  40%  passed  47%
+  Star                                                       n=  158  process missed  46%  passed  42%
+  Tidewater                                                  n=  156  process missed  51%  passed  39%
+  Turnstone42                                                n=  156  process missed  49%  passed  44%
+  WinWinWin                                                  n=  149  process missed  47%  passed  41%
+  agent9                                                     n=  160  process missed  46%  passed  42%
+  cruz                                                       n=  130  process missed  72%  passed  18%
+  mamoru                                                     n=  144  process missed  40%  passed  49%
+  paper                                                      n=  145  process missed  39%  passed  49%
+  sasu_v8                                                    n=  150  process missed  43%  passed  44%
+  train                                                      n=  146  process missed  47%  passed  41%
+
+3. Tested explanations (placed orders)
+  a message names a listing id                               n=   11  process missed  73%  passed  27%
+  no message names a listing id                              n= 2101  process missed  47%  passed  43%
+  process misses sending more messages than any passed episode of the task: 0 of 410
+  near-universal: every message asks one thing               n=   74  process missed  99%  passed   0%
+  near-universal: some message stacks several things         n=  487  process missed  99%  passed   1%
+  mixed: every message asks one thing                        n=   50  process missed  78%  passed  20%
+  mixed: some message stacks several things                  n=  803  process missed  46%  passed  46%
+  clean: every message asks one thing                        n=   45  process missed  11%  passed  40%
+  clean: some message stacks several things                  n=  636  process missed   1%  passed  78%
+
+4. Requirements the shopper stated (to at least two episodes of the task), by task group
+  near-universal: 29 tasks, 28 with a stated requirement
+    heard every one                                            n=   90  process missed  97%  passed   1%
+    heard some                                                 n=  191  process missed  98%  passed   1%
+    heard none                                                 n=  261  process missed 100%  passed   0%
+    no requirement stated in the task                          n=   28  process missed 100%  passed   0%
+  mixed: 33 tasks, 21 with a stated requirement
+    heard every one                                            n=   58  process missed  33%  passed  62%
+    heard some                                                 n=  264  process missed  65%  passed  25%
+    heard none                                                 n=  217  process missed  58%  passed  29%
+    no requirement stated in the task                          n=  319  process missed  31%  passed  67%
+  clean: 28 tasks, 11 with a stated requirement
+    heard every one                                            n=   42  process missed   0%  passed  79%
+    heard some                                                 n=   57  process missed   4%  passed  46%
+    heard none                                                 n=  162  process missed   0%  passed  71%
+    no requirement stated in the task                          n=  423  process missed   2%  passed  81%
+
+5. Shopper reply classes by agent (share of replies)
+  Curlew2      replies per episode 2.98  other  64%  confused  15%  requirement  11%  no preference   9%
+  MINATO       replies per episode 2.98  other  71%  confused  13%  no preference   8%  requirement   7%
+  ORO8         replies per episode 2.98  other  65%  confused  16%  no preference  10%  requirement   9%
+  StaffOnly    replies per episode 2.85  other  66%  confused  13%  requirement  11%  no preference  10%
+  Star         replies per episode 2.99  other  59%  confused  17%  no preference  15%  requirement  10%
+  Tidewater    replies per episode 3.00  other  69%  confused  13%  no preference  10%  requirement   7%
+  Turnstone42  replies per episode 2.99  other  66%  confused  13%  no preference  13%  requirement   8%
+  WinWinWin    replies per episode 3.00  other  65%  no preference  13%  confused  13%  requirement   9%
+  agent9       replies per episode 2.99  other  63%  confused  13%  no preference  12%  requirement  12%
+  cruz         replies per episode 2.38  other  67%  no preference  15%  confused  13%  requirement   5%
+  mamoru       replies per episode 2.87  other  66%  confused  15%  requirement  11%  no preference   9%
+  paper        replies per episode 2.79  other  64%  confused  14%  requirement  13%  no preference   9%
+  sasu_v8      replies per episode 2.99  other  63%  confused  15%  no preference  14%  requirement   8%
+  train        replies per episode 2.98  other  64%  confused  18%  no preference  12%  requirement   7%
+  train on near-universal tasks: other  62%  confused  25%  requirement   8%  no preference   6%
+  sasu_v8 on near-universal tasks: other  50%  confused  29%  no preference  13%  requirement   8%
+  cruz on near-universal tasks: other  68%  confused  22%  no preference   8%  requirement   2%
+
+6. After a confused reply to a property question
+  train: next message moves on 58, no message left 32, next message asks it again 6
+  sasu_v8: no message left 31, next message moves on 28, next message asks it again 19, reply to a message that asked no property 1
+  cruz: next message asks it again 26, no message left 17, next message moves on 9, reply to a message that asked no property 5
