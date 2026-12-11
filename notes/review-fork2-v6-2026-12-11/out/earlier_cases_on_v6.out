@@ -1,0 +1,117 @@
+===== v1_bind on v6
+jam: need 'halal: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'vegan: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'sugar free: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'no added sugar: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+   D2 order for halal: yes -> None
+trash can: need 'lid: stainless steel' strict-proven {'p-t1': False, 'p-t2': False} | binding [] | proven_candidates [] | proven_basket None
+glasses: need 'lens color: brown' strict-proven {'p-g1': False, 'p-g2': False} | binding [] | proven_candidates [] | proven_basket None
+hoodie: need 'lining: fleece' strict-proven {'p-s1': False, 'p-s2': False} | binding [] | proven_candidates [] | proven_basket None
+hoodie: need 'trim: black' strict-proven {'p-s1': False, 'p-s2': False} | binding [] | proven_candidates [] | proven_basket None
+===== v1_d1 on v6
+{'p-19e2a107e709': (157, 'trans fat free, organic, halal, healthier choice', 'yes'), 'p-021a15295754': (143, 'trans fat free, healthier choice, gmo free, caffeine free, gluten free, saturated fat free', 'yes')}
+D1 pick_swap -> 
+store cart now {'p-19e2a107e709': 1}
+===== v1_lens2 on v6
+strict {'p-471b7a6b143c': False, 'p-2657eca42bec': False} | bindings [] | basket None
+===== v12_overrule on v6
+halal: yes | ruled_out(p-021, loose ruling): 'halal: yes' | strict line_proven: False | ruled_lines: [('p-021a15295754', 1, 'halal: yes')] | overruled: []
+   proven_candidates []  | p-19e2 strict False
+vegan: yes | ruled_out(p-021, loose ruling): 'vegan: yes' | strict line_proven: False | ruled_lines: [('p-021a15295754', 1, 'vegan: yes')] | overruled: []
+   proven_candidates []  | p-19e2 strict False
+===== f5_cases on v6
+OK  invented | Do you have a season in mind for the boots? | No preference on season. | season: fall/winter -> dropped
+OK  invented | Any particular colour you want? | Colour isn't important to me. | colour: black -> dropped
+OK  invented | What material would you like? | I'm not fussy about the material. | material: cotton -> dropped
+OK  invented | Does the size matter? | Size does not matter, honestly. | size: m -> dropped
+OK  invented | What size should it be? | Any size is fine. | size: large -> dropped
+BAD true | Should it be sugar free? | Yes. | dietary: sugar free -> dropped
+BAD true | Do you want the large serve pack? | Yes please, that one. | pack type: large serve -> dropped
+OK  true | Would you like a single can or a multipack? | Single, please. | pack type: single -> kept
+OK  true | How big should the screen be? | Forty-three inches at least. | screen size: at least 43 inch -> kept
+OK  true | How many cans in the pack? | Twenty-four cans. | pack size: 24 -> kept
+BAD true | What capacity? | Half a litre is enough. | capacity: 500 ml -> dropped
+OK  true | What capacity? | Fifteen litres. | capacity: 15 l -> kept
+BAD true | How many pairs? | A pair is enough. | quantity: 2 -> dropped
+BAD true | What colour? | Grey. | colour: gray -> dropped
+OK  true | Which flavour? | Strawberry jam, please. | flavor: strawberry -> kept
+OK  true | Any closure preference? | Slip-ons, nothing with laces. | closure: slip-on -> kept
+===== f1_gate_no on v6
+order_proven -> False | gate_no ('[["p-h1",1]]#1', "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?\nA: Wait, not yet - let me check with my partner first.\nThe shopper's reply asks to hold or change something: act on it before going on.", 2) | version 1 | asks 1
+model checkout #0 -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [Aura] Before going on, Aura did the step | asks so far 2 | finished True
+model checkout #1 -> Not run: the episode is over. | asks so far 2 | finished True
+model checkout #2 -> Not run: the episode is over. | asks so far 2 | finished True
+final: ended ('bought', {'p-h1': 1}) | asks 2 | calls ['cart_set', 'message_customer', 'open_item', 'cart_show', 'message_customer', 'checkout']
+===== f1_no_then_buy on v6
+steps=6 ended=declined asks=1 calls=['cart_set', 'message_customer', 'end_without_buying']
+    refuse -> Not run yet. Aura tried to check out the cart instead, because every requested item has a 
+    refuse -> {"status":"ended"} [episode finished]
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'proven_order_held']
+steps=7 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet. Aura tried to check out the cart instead, because every requested item has a 
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+steps=8 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet. Aura tried to check out the cart instead, because every requested item has a 
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+steps=10 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet (no step used). 8 steps are still left, so search in ways you have not tried b
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+===== f1_stock2 on v6
+D2 order_proven -> False | finished False | calls ['cart_set', 'cart_set'] | sold_out(p-c) True
+   trace ['proven_order', 'proven_order_unmatched']
+D1 pick_swap -> 
+   store cart {'p-a': 1, 'p-h': 1, 'p-c': 1} | sold_out(p-c) True | agent cart_ids ['p-a', 'p-h', 'p-c']
+===== f1_stock on v6
+event | order_proven -> False | ended None | calls ['cart_set', 'cart_set'] | sold_out(p-c) True | unavailable {'p-c'}
+   trace ['proven_order', 'proven_order_unmatched']
+refuse_msg | order_proven -> True | ended ('bought', {'p-h': 1, 'p-a': 1}) | calls ['cart_set', 'cart_set', 'cart_set', 'checkout', 'checkout'] | sold_out(p-c) False | unavailable set()
+   trace ['proven_order', 'cart_refused', 'proven_order_refused', 'proven_order']
+===== f1_choose on v6
+gate_due(choose) before: True
+order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart_set', 'checkout']
+gate_due(choose) before: True
+finish(again=True) | ended ('bought', {'p-h1': 1}) | messages sent 1 | calls ['message_customer', 'cart_set', 'checkout']
+===== f3_cases on v6
+flat case-only const -> {'op': 'add'} []
+flat const bool given as string, no type -> {'confirm': True} []
+allOf enum intersection empty -> {'s': 'a'} ['args.s: allowed values are []']
+allOf integer vs number -> {'q': 1.5} ['args.q should be integer']
+oneOf two objects no discriminator, default filled from first branch -> {'sku': 'x-1'} []
+$ref + allOf enum -> {'c': 'red'} ["args.c: allowed values are ['blue']"]
+===== f4_order on v6
+re-reading in another item order adopted: True
+   adopted item limits: [("men's sneakers", 2800), ('cola', 126), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)]
+   re-reading said:     [('cola', 126), ("men's sneakers", 2800), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)]
+===== d5_cases on v6
+kept    | true, value only         | What material would you like for the shirt? -> Cotton only, please. | material: cotton
+kept    | true, value only         | What colour would you like for the shirt? -> Navy, nothing else. | colour: navy
+kept    | true, value only         | What size would you like for the shirt? -> It has to be a large. | size: large
+kept    | true, value only         | What pack type would you like for the cola? -> Singles only, no multipacks. | pack type: single
+kept    | true, template           | What material would you like for the shirt? -> I'm firm on material: cotton. | material: cotton
+kept    | true, a number           | What screen size would you like for the TV? -> Nothing under 43 inches. | screen size: at least 43 inch
+kept    | true, negation           | What colour would you like for the shirt? -> Anything but black. | colour: not black
+kept    | true, other property     | What pack size would you like for the coffee capsules? -> I have thought it through on pack type, and only single will do. | pack type: single
+dropped | invented, filler         | What delivery would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, filler asked   | What speed would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, no preference  | What colour would you like for the shirt? -> Any colour is fine by me. | colour: any
+dropped | invented, item name      | What season would you like for the fall/winter boots? -> No preference on season. | season: fall/winter
+===== d5_numeric on v6
+kept    | Nothing under 43 inches. | screen size: at least 43 inch
+kept    | At least 43 inches. | screen size: at least 43 inch
+kept    | 43 inches or bigger. | screen size: at least 43 inch
+kept    | It must be 43 inch or more. | screen size: at least 43 inch
+kept    | No less than 30 litres. | capacity: at least 30 l
+kept    | 30 L minimum. | capacity: at least 30 l
+kept    | Under 2 kg, please. | weight: at most 2 kg
+kept    | It has to read 5V. | input voltage: 5V
+kept    | Nothing else will do except 100-499 mbps. | maximum download speed: 100-499 mbps
+===== decline_other_aisle on v6
+t-19e695ad40 | other-aisle listings read: False | ended declined | bought []
+t-19e695ad40 | other-aisle listings read: True | ended declined | bought []
+t-19e695ad40 (recorded reading: no shelf) | other-aisle listings read: False | ended declined | bought []
+t-19e695ad40 (recorded reading: no shelf) | other-aisle listings read: True | ended declined | bought []
+t-43bc201724 | other-aisle listings read: False | ended declined | bought []
+t-43bc201724 | other-aisle listings read: True | ended declined | bought []
