@@ -1,9 +1,9 @@
-# fork_2 update plan: `agent_v2.py` (prepared for the user's confirmation)
+# fork_2 update plan: `agent_v2.py` (confirmed)
 
 **Status.** Rewritten on December 11, 2026, about 02:10 UTC, at the user's instruction after race 50 ("v1 is not
 submitted. Carry out an exact analysis of the failed problems and prepare a v2 update plan that removes the root
-causes", translated). It replaces the earlier drafts of this file, whose analysis it keeps and corrects. It awaits the
-user's confirmation.
+causes", translated). It replaces the earlier drafts of this file, whose analysis it keeps and corrects. The user confirmed
+it on December 11, 2026 ("The v2 update plan is confirmed. Proceed step by step", translated).
 
 **Builder and author.** Kevin's session.
 
