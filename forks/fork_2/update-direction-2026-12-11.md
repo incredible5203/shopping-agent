@@ -100,4 +100,44 @@ Each item names the wrong assumption, the general change, and the **exact decisi
 
 - **v3 and race 51.** The decision is separate from this direction. Wesley's review judges v3 better than v2: it
   removes F1-F7 and the run-cost overshoot. H's template risk is low in the worlds seen, and D5 replaces it.
-- **The first build plan** covers D1-D3. It is written next and confirmed by the user before code.
+- **The first build plan** covers D1-D5 and D8 ([update-plan-agent-v4-2026-12-11.md](update-plan-agent-v4-2026-12-11.md)).
+  The user asked why it first covered only D1-D3 ("Why do you plan to cover only D1-D3 and not build the rest?",
+  translated) and approved the wider scope ("Proceed that way.", translated). D4, D5 and D8 have established causes
+  and offline judges. D6 and D7 needed their analyses first; both are done (section 6).
+
+## 6. D6 and D7: the analyses (no package)
+
+**D6, the held-back property never asked.**
+- **Ground truth.** Only 6 of the practice world's 30 tasks have points; the other 24 have decoys only. With the 7
+  replica tasks that have hidden needs, that is 13 requests and 16 points.
+- **The plan already recorded for them** (probe03, two runs each; the reading and plan prompts are unchanged from v1
+  to v3). Each point's rank in the plan, over 32 point-runs:
+  - 1st: 6;
+  - 2nd: 8;
+  - 3rd: 2;
+  - 4th to 8th: 14;
+  - not in the plan: 2 ("gender", which no read listing's key names).
+- **Why several-item tasks lose most.** With one question per item, only the first rank is asked. That is why the
+  never-asked class dominates there.
+- **Why the plan cannot rank the point first.** The requests show it:
+  - The point's hint sentences are oblique: "photos will go from the church steps ... with my feet in plenty of them"
+    points at pattern; "I pulled someone I've only met twice" points at gender.
+  - The decoys draw the same kind of hint. "every photo's look" fits style, a decoy, as well as pattern, the point.
+  - The plan took decoys (toe shape, style) as hinted properties.
+
+  This matches the earlier findings: no general predictor (7c), and B (points first from hints) lowered the
+  hold-out.
+- **Verdict.** The ranking is limited by the information the request gives, not by a false assumption in our code.
+  No package. The width trade-off (more properties per item) depends on the world's pacing replies and stays
+  excluded (section 4).
+- **Revisit when** more ground truth exists, for example the race tasks' revealed points over several races.
+
+**D7, plain property names.**
+- **The tool and outputs.** `analysis/tools/label_form_probe.py` (`analysis/race49_label_form_probe.out`,
+  `analysis/race50_label_form_probe.out`).
+- **Raw labels are rare in our questions:** 3 of `train` v0's 281 one-property messages in race 50, and 2 of
+  `sasu_v8`'s 76 in race 49.
+- **Within tasks the comparison is small and inconsistent:** +16.7 points of confused replies in race 49 (6 tasks),
+  -50 in race 50 (2 tasks).
+- **Verdict.** Raw labels do not explain our line's higher confused rate (18% against the field's 14% in race 50).
+  No package. The cause of the excess stays open.
