@@ -101,3 +101,41 @@ identity finding, team identity or explanatory text. `sasu_v8` structural Jaccar
 - **Not fixed in v5.** Both are recorded for the next plan.
 
 **Spend.** run42 and run43 cost $0.5502. D-F2-1 ($7.00) spend is $6.5700, leaving $0.4300.
+
+## Wesley's v5 review: the builder's assessment (December 11, 11:10-12:00 UTC)
+
+The review is [notes/review-fork2-v5-2026-12-11](../../notes/review-fork2-v5-2026-12-11/README.md) (`d438c3793`).
+Its verdict: every v4 finding removed at its cause, V2 and V3 sound, and not ready as it stands, mainly because V1
+creates false strict proofs.
+
+**How it was checked.**
+- Every script in the review's `scripts/code/` was rerun on v4 and v5 with `python3 -I`.
+- The substantive results match the review's saved output.
+- The v5 code behind each finding was read.
+- No paid call was made.
+
+| # | Verdict | Cause in v5's code | Fix (working source, v6) |
+|---|---|---|---|
+| B1 | **Confirmed, high.** "halal: yes" binds to `organic`; "lid", "lining", "trim" and "lens color" bind to the whole item's key; D1 swaps the correct halal jam away; the recorded "lens color" reading proves a `request_not_met` listing on the decline-correct glasses task. | `bound_key` decided by the value alone. Its "named" path also took a key whose words are a subset of the property's ("color" for "lens color"), so a part requirement bound to the whole item. | A binding needs property evidence: every non-facet word of the property is in the key, and the key's other words are facet words. The value-only path is removed. |
+| B2 | **Confirmed**, a consequence of B1. | V2 overrules the loose ruling for a strictly proven line, and B1 made the proof false. | B1's fix; V2 unchanged. |
+| B3 | **Confirmed, a regression from v4** (v3's H behaves like v5 here). | F5's rule (a) accepted a need when the answer named its property, without the value. | A need stands only when the answer states its value (numbers in digits or words, inflections). Number words now cover 13-19, the tens and compounds ("forty-three"). |
+| B4 | **Confirmed.** | `budget_fields` paired items by position. | Pair by item name: the unique best word overlap; any tie or a name with no overlap rejects the re-reading. |
+| B5 | **Partially supported.** | <ul><li>**Confirmed and new in v5:** `gate_no` kept a "wait, not yet" for the same cart for the rest of the episode, so no later ask was made before the final buy.</li><li>**Not a v5 claim:** the final `finish` buying after a "no" when no step is left to ask again is v3's and v4's behaviour. F1's rule ("On 'no', there is no checkout. The path returns to the decline it was called from") was stated for the D2 path, where it holds. The review is right that it does not hold end to end.</li></ul> | `gate_no` holds only within the step it was given; a later ask is made again. The end-of-episode buy after a "no" is recorded for the next plan. |
+| B6 | **Confirmed, not a regression.** The build log's "a pick that is sold out after carting stops the checkout" was **overstated**: it held only for a reply with a fail key. | Cart replies on the D1 and D2 paths were noted, not absorbed; `success: false` was not read as a refusal. | <ul><li>Those replies are now absorbed (`observe`).</li><li>A reply whose `success`, `ok`, `succeeded` or `added` is false counts as refused on every cart path.</li><li>The post-cart check also requires the pick to be buyable.</li><li>D1 treats a listing that went out of stock on addition as refused, and gives no advice to swap to it.</li></ul> |
+| B7 | **Confirmed, not a regression** (v4 the same). | D2 does not run the choose-stage step. | Not fixed; recorded for the next plan. |
+| B8 | **Confirmed** for the constant and the integer type (both regressions from v4). Correct as it stands for the empty enum intersection: JSON Schema allows no value there. | `_shape` faulted a constant given as its own text ("true" for true); `_merged` kept number for number and integer. | A value whose text equals the constant's is the constant; number and integer merge to integer. |
+
+**Why the V1 control missed B1.**
+- `checks/vocab_binding.py` skipped every task without a correct listing. That skipped the decline-correct tasks,
+  among them the glasses task that carries "lens color".
+- The recorded readings held no yes/no requirement.
+- The review's general point is accepted: a rule meant for every store is tested against the store's whole
+  vocabulary.
+- The check now covers decline-correct tasks and the review's cases, and adds a sweep of every key name of the
+  replica catalogue put as a requirement on every other aisle.
+
+**The rest of the review.**
+- Sections 2-5 are accepted.
+- The correction to the v4 review's C11 cause is agreed.
+- The confused-reply gap and the two defects the build found (shopper answers inside tool results, D3's value-word
+  search) are recorded as open.

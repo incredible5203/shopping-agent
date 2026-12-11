@@ -16,7 +16,9 @@ Wesley's v4 review (notes/review-fork2-v4-2026-12-11) reproduced eleven code fin
 
 Reported, not judged: "color: black or navy" for the answer "Black." (the answer does not state the or-list), and
 the two "invented" cases where the property was asked or the answer names it ("speed: quick" asked about speed,
-"colour: any").
+"colour: any"). Since v6 also "size: XL" for "The size should be extra large." and "size: large" for "Size L,
+please.": a need stands only when the answer states its value (Wesley's v5 review, B3), and these readers respelled
+the value against HEAR's instruction to copy it word for word.
 
 Usage: python3 -I checks/review_v4_cases.py AGENT_PATH
 """
@@ -208,14 +210,12 @@ def f4(m, client):
 
 
 D5_TRUE = [
-    ('Anything about the size?', 'The size should be extra large.', 'size: XL'),
     ('Anything about the length?', 'The length should be 12 inches.', 'length: 12 inch'),
     ('What capacity?', 'A capacity of two litres.', 'capacity: 2 liter'),
     ('Pack size?', 'A pack size of six, please.', 'pack size: 6'),
     ('Which size?', "Size 8 in women's.", 'size: 8'),
     ('What kind of material?', 'Material should be glass.', 'material: glass'),
     ('Power source?', 'The power source has to be batteries.', 'power source: battery'),
-    ('What size do you need?', 'Size L, please.', 'size: large'),
     ('How many people should the tent sleep?', 'It has to sleep two people.', 'capacity: 2 people'),
     ('Do you need it to be waterproof?', 'Yes, it must be.', 'waterproof: yes'),
     ('Would you like it in cotton?', 'Yes please, cotton is the only thing I wear.', 'material: cotton'),
@@ -249,6 +249,8 @@ D5_INVENTED = [
     ('What length would you like for the cable?', 'The length should be 2 metres.', 'length: 3 m'),
 ]
 D5_REPORTED = [
+    ('Anything about the size?', 'The size should be extra large.', 'size: XL'),
+    ('What size do you need?', 'Size L, please.', 'size: large'),
     ('Which colour?', 'Black.', 'color: black or navy'),
     ('What speed would you like for the router?', "I don't mind, just as long as it's quick.", 'speed: quick'),
     ('What colour would you like for the shirt?', 'Any colour is fine by me.', 'colour: any'),

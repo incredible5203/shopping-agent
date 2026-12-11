@@ -281,7 +281,7 @@ def _cart_refused(observation: Any) -> bool:
         return False
     if not all((v is None or v is False or isinstance(v, str) or (isinstance(v, (int, float)) and (not isinstance(v, bool))) for v in observation.values())):
         return False
-    return any((value and re.search(FAIL_KEY, str(key), re.I) for key, value in observation.items()))
+    return any((value and re.search(FAIL_KEY, str(key), re.I) or (value is False and str(key).lower() in ('success', 'ok', 'succeeded', 'added')) for key, value in observation.items()))
 
 def _plain(text: str) -> Any:
     bare = text.strip()
@@ -955,10 +955,12 @@ GROUND_FREE = frozenset('not no nor a an the of or and to at least most more les
 
 FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'category', 'feature', 'option'})
 
-GROUND_NUMBERS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'hundred': 100}
+GROUND_NUMBERS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90, 'hundred': 100}
+GROUND_TENS = '(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\\s-]+(one|two|three|four|five|six|seven|eight|nine)\\b'
 
 def _ground_parts(text: Any) -> tuple[set[float], frozenset[str], frozenset[str]]:
     low = re.sub('(?<=\\d),(?=\\d)', '', str(text or '').lower())
+    low = re.sub(GROUND_TENS, lambda hit: str(GROUND_NUMBERS[hit.group(1)] + GROUND_NUMBERS[hit.group(2)]), low)
     numbers = {float(x) for x in re.findall('\\d+(?:\\.\\d+)?', low)} | {float(GROUND_NUMBERS[w]) for w in re.findall('[a-z]+', low) if w in GROUND_NUMBERS}
     units = _plain_words(' '.join(re.findall('\\d\\s*-?\\s*([a-z]{1,8})(?![a-z])', low)))
     words = _plain_words(re.sub('\\d+(?:\\.\\d+)?\\s*-?\\s*(?:[a-z]{1,8}(?![a-z]))?', ' ', low)) - GROUND_FREE - frozenset(GROUND_NUMBERS)
@@ -979,17 +981,14 @@ def _ground_held(words: Any, said: frozenset[str]) -> bool:
     return all((any((_ground_alike(w, x) for x in said)) for w in words))
 
 def _need_grounded(names: frozenset[str], value: str, question: str, answer: str) -> bool:
-    said, asked = (_plain_words(answer), _plain_words(question))
+    heard = _ground_parts(answer)
+    said, asked = (_plain_words(answer) | heard[1] | heard[2], _plain_words(question))
     numbers, words, units = _ground_parts(value)
-    if not numbers <= _ground_parts(answer)[0]:
+    if not numbers <= heard[0] or not _ground_held(words, said):
         return False
-    if words and _ground_held(words, asked) and (not _ground_held(words, said)):
-        return False
-    if _ground_held(names, said):
-        return True
-    if not (numbers or words) or not _ground_held(words, said):
-        return False
-    return any((_ground_alike(w, x) for w in names | words | units for x in asked))
+    if not (numbers or words):
+        return _ground_held(names, said)
+    return _ground_held(names, said) or any((_ground_alike(w, x) for w in names | words | units for x in asked))
 
 def _plain_words(text: Any) -> frozenset[str]:
     return _spelled(' '.join(re.findall('[A-Za-z0-9]+', str(text or ''))))
@@ -1236,7 +1235,7 @@ def _merged(out: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
             out[key] = [v for v in have if v in val]
         elif key == 'type':
             mine, theirs = (have if isinstance(have, list) else [have], val if isinstance(val, list) else [val])
-            both = [t for t in mine if t in theirs] or mine
+            both = [t for t in mine if t in theirs] or ['integer' if 'integer' in mine + theirs and 'number' in mine + theirs else mine[0]]
             out[key] = both[0] if len(both) == 1 else both
         elif key in ('minimum', 'exclusiveMinimum', 'minLength', 'minItems') and isinstance(val, (int, float)) and isinstance(have, (int, float)):
             out[key] = max(have, val)
@@ -1294,7 +1293,7 @@ def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
         if value not in options:
             faults.append(f'{where}: allowed values are {options}')
     if 'const' in schema and value != schema['const']:
-        if isinstance(value, str) and isinstance(schema['const'], str) and value.strip().lower() == schema['const'].lower():
+        if isinstance(value, str) and value.strip().lower() == (schema['const'] if isinstance(schema['const'], str) else _dump(schema['const'])).lower():
             value = schema['const']
         else:
             faults.append(f"{where} must be {_dump(schema['const'])}")
@@ -2535,7 +2534,16 @@ class Request:
         theirs = [i for i in _items(again.get('items')) if isinstance(i, dict)] if isinstance(again, dict) else []
         if not mine or len(mine) != len(theirs) or len(mine) != len(_items(brief.get('items'))):
             return None
-        fixed = {**brief, 'budget': again.get('budget'), 'budget_scope': again.get('budget_scope'), 'items': [{**a, 'budget': b.get('budget')} for a, b in zip(mine, theirs)]}
+        pairs: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        free = list(range(len(theirs)))
+        for a in mine:
+            words = _plain_words(a.get('name'))
+            scored = sorted(((len(words & _plain_words(theirs[j].get('name'))) / max(1, len(words | _plain_words(theirs[j].get('name')))), j) for j in free), reverse=True)
+            if not scored or scored[0][0] <= 0 or (len(scored) > 1 and scored[1][0] == scored[0][0]):
+                return None
+            free.remove(scored[0][1])
+            pairs.append((a, theirs[scored[0][1]]))
+        fixed = {**brief, 'budget': again.get('budget'), 'budget_scope': again.get('budget_scope'), 'items': [{**a, 'budget': b.get('budget')} for a, b in pairs]}
         total, limits = _brief_limits(fixed)
         held = [h for h in [total] + [b for _, b in limits] if h is not None]
         said = self.money_said()
@@ -10428,7 +10436,7 @@ class CartGate:
         self.gate_msgs = 0
         self.total_told: tuple[str, float] | None = None
         self.gate_ok: set[tuple[str, str]] = set()
-        self.gate_no: tuple[str, str] | None = None
+        self.gate_no: tuple[str, str, int] | None = None
         self.done_log: list[str] = []
         self.done_steps: list[int] = []
         self.note_sold = False
@@ -10501,7 +10509,7 @@ class CartGate:
         steps = [p for p in self.process if p['when'] == stage]
         if not steps or self.finished or (not self.gate_due(stage)):
             return (True, '')
-        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}':
+        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}' and self.gate_no[2] == self.step:
             return (False, self.gate_no[1])
         ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
         tools = [f"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_dump(t['function'].get('parameters') or {})}" for t in self.tools if t['function']['name'] not in ending]
@@ -11397,14 +11405,11 @@ class CartFit:
             ways = [w for w in re.split('\\s+or\\s+', value, flags=re.I) if w.strip()]
             prose = {k for pool in pools for k, v in pool.items() if any((len(part.split()) > 6 for part in re.split('[,/;|]', v)))}
             holders = sorted({k for pool in pools for k, v in pool.items() if k not in prose and _spelled(k) not in taken and any((_near_holds(w, v, _ignored(prop, k), True) for w in ways))})
-            parts = [k for k in holders if want & _spelled(k) and (not _spelled(k) - want <= FACET_WORDS)]
-            found = [] if parts else holders
-            named = [k for k in found if want & _spelled(k)]
+            core = want - FACET_WORDS
+            named = [k for k in holders if core and core <= _spelled(k) and _spelled(k) - want <= FACET_WORDS]
             letters = lambda k: re.sub('[^a-z0-9]', '', k.lower())
-            for group in (named, found):
-                if group and all((letters(a) in letters(b) or letters(b) in letters(a) for a in group for b in group)):
-                    bound = group
-                    break
+            if named and all((letters(a) in letters(b) or letters(b) in letters(a) for a in named for b in named)):
+                bound = named
         cache[mark] = bound
         if bound:
             self.trace.append({'kind': 'bound_key', 'prop': prop[:40], 'value': value[:40], 'keys': bound[:3]})
@@ -12973,7 +12978,9 @@ class Ending:
                 return False
             seen = reply.get('observation')
             self.note_cart(cart, args, seen)
-            if _cart_refused(seen):
+            if not self.finished:
+                self.observe(cart, seen)
+            if _cart_refused(seen) or (new in _dump(args) and (self.sold_out(new) or not self.buyable(new))):
                 if new in _dump(args):
                     self.proven_refused.add(new)
                 self.trace.append({'kind': 'swap_refused', 'line': old, 'new': new, 'reply': _clip(seen, 200)})
@@ -13002,6 +13009,8 @@ class Ending:
             self.pick_swaps.add((line, best))
             moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
             self.trace.append({'kind': 'pick_swap', 'line': line, 'best': best, 'moved': moved})
+            if not moved and best in self.proven_refused:
+                return ''
             said = f'{best} costs {self.price_of(best):g}, less than {line} at {self.price_of(line):g}, and its record states every requirement of item {number} ({self.items[number - 1].name}) under the cheapest-pick rule'
             return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
         return ''
@@ -13077,6 +13086,8 @@ class Ending:
                 return False
             seen = reply.get('observation')
             self.note_cart(cart, args, seen)
+            if not self.finished:
+                self.observe(cart, seen)
             if _cart_refused(seen):
                 self.proven_refused |= {i for i in picks if i in _dump(args)}
                 self.trace.append({'kind': 'proven_order_refused', 'why': why, 'reply': _clip(seen, 200)})
@@ -13102,13 +13113,13 @@ class Ending:
         if self.left() >= self.limits.gate_steps:
             go, said = self.gate('order')
             if not go:
-                self.gate_no = (self.cart_mark() + f'#{self.version}', said)
+                self.gate_no = (self.cart_mark() + f'#{self.version}', said, self.step)
                 self.trace.append({'kind': 'proven_order_held', 'why': why, 'said': said[:300]})
                 return False
         if self.finished or self.left() <= 0:
             return self.finished
         held = {i for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
-        if held != set(picks) or any((self.sold_out(i) for i in picks)):
+        if held != set(picks) or any((self.sold_out(i) or not self.buyable(i) for i in picks)):
             self.trace.append({'kind': 'proven_order_unmatched', 'why': why, 'cart': sorted(held), 'picks': picks})
             return False
         faults = []
