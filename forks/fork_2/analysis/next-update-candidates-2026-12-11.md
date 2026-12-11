@@ -79,5 +79,23 @@ item, within tasks, item name with "or" against without:
 |---|---|
 | Plain property names in questions (F11, package C) | Not measured alone yet. Race 48 put the cost of raw-key wording at +1.5 points of confused first replies. |
 | Not-the-best-option after a price note | Not measurable: whether a race request asked for the cheapest is not public. |
-| `train` v0's 12 race-50 process misses with every held-back requirement heard | Unexplained (section 7f). This is the next analysis item. |
+| `train` v0's 12 race-50 process misses with every held-back requirement heard | **Explained** (section 4). |
 | Hint to property (D3) | No general predictor found (section 7c). |
+
+## 4. The 12 process misses with "every held-back requirement heard" (section 7f), explained
+
+The 12 episodes cover 9 tasks: `t-4cdbfd0fa3`, `t-18b94e7da4`, `t-b8ae871e0c`, `t-d1e73b0d2c`, `t-dc63f5de12`,
+`t-bc85d2a9be`, `t-1558ade947`, `t-f43bb61750` and one repeat. In each:
+- **Several items.** The task has three or four items.
+- **The whole field fails it.** The field misses on process in 13 to 28 of its 28 episodes, and in most of them in
+  25 to 28.
+- **Only one item's requirement was ever drawn out.** `train` v0 heard it, for example "tea type ... has to land on
+  fruit" or "toe style ... square". Its questions about the other items drew confused replies, for example "What
+  capacity would you like for the computer memory?" and "Could you try that another way?", in its own episodes and
+  across the field.
+
+**The cause is the detector.** `race_order_probe.py` counts as held back only a property stated to at least two
+episodes. A requirement that no agent drew out is invisible to it, so these episodes were classed "heard every one".
+They are the several-item whole-field failures of section 7e (42 of the 45 such tasks in race 49 are several-item),
+not a defect of our line.
+
