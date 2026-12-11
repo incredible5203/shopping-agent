@@ -1,6 +1,7 @@
-# fork_2 update plan: `agent_v3.py` (draft, revised with Wesley's review)
+# fork_2 update plan: `agent_v3.py` (confirmed)
 
-**Status.** Draft for the user's confirmation.
+**Status.** Confirmed by the user on December 11, 2026, about 05:50 UTC ("The v3 plan is confirmed. Start the
+implementation.", translated). The build is recorded in [build-log-agent-v3.md](build-log-agent-v3.md).
 - **Written** on December 11, 2026, about 05:40 UTC, from the inspection of v2: [build-log-agent-v2.md](build-log-agent-v2.md),
   section "Inspection of v2 before submission".
 - **Revised** about 05:55 UTC with Wesley's review of v2:
@@ -10,7 +11,6 @@
   - "When Wesley's review is finished, review it, strengthen the plan, build and verify, then submit to race 51."
     (translated)
   - "Wesley's review is finished. Check its content again and strengthen the plan with it." (translated)
-- **Nothing is built** before the user confirms this plan.
 
 **Builder and author.** Kevin's session. **Reviewer.** Wesley.
 
