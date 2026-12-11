@@ -1,260 +1,233 @@
-# fork_2 update plan: the version after v1 (`agent_v2.py`), confirmed
+# fork_2 update plan: `agent_v2.py` (prepared for the user's confirmation)
 
-**Status.** Written and confirmed at the user's instruction on December 11, 2026, about 00:40 UTC ("Freeze the
-current version and confirm the plan for the next version's update", translated). It follows the
-[train v2 plan](update-plan-train-v2-2026-12-10.md), whose version is now frozen.
+**Status.** Rewritten on December 11, 2026, about 02:10 UTC, at the user's instruction after race 50 ("v1 is not
+submitted. Carry out an exact analysis of the failed problems and prepare a v2 update plan that removes the root
+causes", translated). It replaces the earlier drafts of this file, whose analysis it keeps and corrects. It awaits the
+user's confirmation.
 
 **Builder and author.** Kevin's session.
 
 **Version names.**
-- **v1** (`agent_v1.py`, `a98e7064…`) is frozen and not submitted.
-- **The user decides after race 50** whether v1 is submitted as `train` v2. Race 50 measures `train` v1.
-- **This plan builds `agent_v2.py`.** Its ORO name is `train` v3 if v1 is submitted, else `train` v2.
+- v0 (`agent_v0.py`) is `train` v1. It was eliminated in race 50.
+- v1 (`agent_v1.py`, `a98e7064…`) is frozen and **not submitted** (user decision after race 50).
+- This plan builds `agent_v2.py`, which becomes `train` v2 if submitted.
 
-**Scope.** Similarity stays excluded, as before. It is handled only by the gate and by the wallet and hotkey check at
-submission.
+**Scope.** Similarity stays excluded; the gate and the wallet and hotkey check handle it at submission.
 
-## 1. Method (unchanged and binding)
+**Evidence.** [analysis/phase0-race-process-2026-12-11.md](analysis/phase0-race-process-2026-12-11.md) holds the
+analysis. [build-log-agent-v2.md](build-log-agent-v2.md) holds the paid probes. The tools are in
+[analysis/tools/](analysis/tools/).
 
-Updates come from root causes (AGENTS.md "Standing development guidelines"):
-- each package states the failure stage, the wrong assumption and the general change before code changes;
-- passed episodes are checked for the same latent weakness;
-- a change is judged on the whole task set and on store variants, never framed as "make these tasks pass";
-- causes are ranked by expected race score, with qualifying as a must-pass condition.
+## 1. Method (binding)
 
-The build rules also hold:
-- the run-cost ceiling with its pre-call check, and key refusals read as the validator reads them;
-- no explanatory text and no identity strings;
-- under 900,000 bytes;
-- no code from other lines or unpublished agents;
+Updates come from exactly explained root causes, not from removing symptoms (AGENTS.md "Standing development
+guidelines"; the user's instruction of December 11).
+- **Before code.** Each package states the failure stage, the mechanism, the wrong assumption in our code and the
+  general change.
+- **Test within tasks.** A candidate cause is tested by comparing episodes of the same task. A per-message association
+  is not enough: two candidates (P1, P4) were withdrawn on that test.
+- **Judge on the whole task set.** Changes are judged on store variants too, never framed as "make these tasks pass".
+- **Rank by race score.** Qualifying is a must-pass condition.
+
+The build rules hold:
+- the $0.0377 run-cost ceiling with its pre-call check, and key refusals read as the validator reads them;
+- no explanatory text, no identity strings, under 900,000 bytes;
+- no code from other lines;
 - version files with records;
-- paid runs under D-F2-1.
+- paid runs under D-F2-1;
+- nothing from the practice world copied into the agent, and no grader reimplementation (D44).
 
-## 2. Where v1 stands
+## 2. What failed, exactly
 
-| | v1 (`agent_v1.py`) | `train` v1 (`agent_v0.py`) |
-|---|---|---|
-| R20 replica, 30 goals | run27: 28/30, $0.0138 per episode | run22: 28/30 |
-| Four-goal baskets | run28: 20/24 goals, 4 of 6 complete | run20: 15/24, 2 of 6 |
-| Real qualifying | not submitted | 0.9333 (28/30 twice) |
-| Race | none | race 50, completing about 01:30 UTC on December 11 |
+### 2.1 Race 50 (completed 01:40 UTC on December 11)
 
-v1 added seven packages:
-1. a model decline is checked against what the code has proven;
-2. stated procedures are carried out by code when the gate's model gives no answer;
-3. capability ranges are read correctly;
-4. a contradicted cart line is not ordered when too few steps are left;
-5. a value stated under a twin key stops the silence rule;
-6. a late review cannot hold a decline on a listing the code rules out;
-7. a requirement stated at the choose stage is searched for.
+| Version | Raw | Rank | Delta to anchor 0.3776 | State |
+|---|---|---|---|---|
+| `train` v1 (v0) | 0.3389 | 108 of 171 | -0.0387 | eliminated |
+| `sasu_v8` (the source) | 0.3778 | 32 of 171 | +0.0002 | active |
+| `cruz` v2 (fork_1 v8) | 0.1389 | 167 of 171 | -0.2387 | eliminated |
 
-## 3. The root-cause analysis
+**The score's form.** The weighted score is the anchor plus the mean delta over a three-race window, with a race not
+run seeded at -0.02.
+- This fits all three versions exactly.
+- The eliminated versions had a negative mean delta.
+- So a new version likely needs about **+0.04 over the anchor in its first race** to stay.
 
-The full evidence is in [analysis/phase0-race-process-2026-12-11.md](analysis/phase0-race-process-2026-12-11.md),
-with the tools [race_process_probe.py](analysis/tools/race_process_probe.py) and
-[race_order_probe.py](analysis/tools/race_order_probe.py). Race request texts are not public, so the causes were
-established by a controlled comparison: orders with the same products, on the same task, that got different labels.
+**Not yet known.** Race 50's episode details are not yet released. A watcher harvests them when they are. Two
+questions are open until then:
+- why `train` v1 scored 3.9 points below its own source in the same race (7 of 180 episodes, about one standard
+  deviation);
+- what `train` v1's failure classes were.
 
-**Size.** In race 49, 37 of 88 tasks had every placed order labelled `process_requirement_missed`, and 45 had 90% or
-more. Every agent misses 60-66% of its placed orders on process (`sasu_v8` 64%). It is the race's first failure class
-by far.
+### 2.2 The race's first failure class: why it happens (race 49, practice world)
 
-**The label follows the order.** Of 256 orders placed more than once on a task, 233 always got the same label. The
-exceptions, the same products with different labels, isolate what the agent did.
+- **The class is set by the task.** In race 49, 37 of 88 tasks had every placed order missed on process, and every
+  agent missed 60-66% of its orders (`sasu_v8` 64%).
+- **The label follows the order, except where the dialogue differs.** 233 of 256 repeated orders always got one
+  label. Where identical orders got different labels, 66 of 90 process misses had missed a held-back requirement,
+  and 151 of 168 other labels had heard every one.
 
-**RC1. The shopper's held-back requirements were not drawn out (dialogue).**
-- **The controlled test.** In the identical-order groups with `process_requirement_missed` and another label:
-  - 66 of the 90 process misses had missed a requirement the task's shopper states only when asked;
-  - 151 of the 168 other labels had heard every one.
-- **Same products, different labels.**
-  - `t-db59b4543a`: both passes heard "voltage: at least 1.5 v" as well as the battery type, and all 14 misses heard
-    only the battery type, though the listing meets 1.5 v.
-  - `t-50e2e067d1`: every pass heard both "occasion" and "closure"; every miss heard at most one.
-  - `t-1cc7d14d25` (message limit 2): every pass heard the bulb type; every miss lost both messages to pacing and
-    confused replies.
-- **Over all placed orders.** Missing a held-back requirement goes with 90% process misses (9% passed); hearing every
-  one with 33% (53% passed).
-- **What the race checks.** The race checks that the dialogue drew out each held-back requirement. An order placed
-  without having heard one fails on process even when the listing happens to meet it. That is why `needs_not_found`
-  is only 6 of 2,340 race episodes.
+**The mechanism.** It was read in the practice world's code (D44) and is consistent with every race-49 measurement:
+- **The subject list.** Each task's shopper holds a list of subjects: held-back properties ("points") and decoys.
+- **One subject per message.** Each message is classified to one subject, the first listed one it asks about.
+- **The replies.**
+  - A point gets its reveal reply and is logged as asked.
+  - A decoy or no subject gets a no-preference reply.
+  - A message no classifier can label gets a confused reply.
+  - Race shoppers also refuse stacked questions with a pacing reply.
+- **The race checks the log.** An order placed without every point asked is `process_requirement_missed`, whatever
+  was bought.
+- **The request signals the points.** Five of the six practice tasks with points carry an oblique sentence that
+  points at them, for example "my sister reads every tag" before a held-back material.
 
-**RC2. A told total that is not the ordered cart's total (finishing).**
-- **Over all placed orders.** A told total that differs from the final cart's total goes with 80% process misses (66
-  orders); a matching one with 60%.
-- **Same products, different labels.**
-  - `t-9f6dc8dd4f`: the pass told the changed total again; `sasu_v8` told the old one and missed.
-  - `t-9ddab6e775`: `cruz` told "total 0 cents" and missed.
+**The numbers behind it (race 49):**
+- **A held-back property is revealed:**
+  - 83% of the time when asked alone;
+  - 36% as the first of several;
+  - 10% after another held-back property.
+- **Orders on the same task:**
+  - asking every held-back property alone had 23 points fewer process misses than asking some only inside stacked
+    questions;
+  - asking every one at all had 32 points fewer than not.
+- **Why the whole field fails some tasks.** Clean tasks are mostly tasks with nothing held back (15 of 18).
+  Near-universal tasks are mostly several-item tasks (42 of 45) with two to four messages, and in 23 of them no agent
+  ever asked a point first in a message.
 
-**Unexplained.**
-- 21 of the 90 controlled misses heard everything and told no wrong total.
-- Nine are one task (`t-81a409d2cc`). There, two runs of the same agent have identical messages, replies and orders,
-  and different labels. Something the public feedback does not show varies per run.
-- Nothing is built for it.
+### 2.3 Where our line fails it
 
-**Which agent behaviour decides RC1: three candidates, tested within tasks.** A per-message association does not show
-that changing a behaviour changes the outcome, so each candidate was tested by comparing placed orders on the same task.
-
-| Candidate defect in v1 (from `sasu_v8`) | Within-task test, race 49 | Verdict |
-|---|---|---|
-| **D1.** A confused reply counts as an answer: no class for it in the reply reader, a short cut that settles a reply sharing no word with the question, and `settle` marking the asked properties done | Asking the same properties again after a first confused reply: every held requirement heard in 7% (n=28) against 29% when moving on (n=142); process misses +0 points in the 7 tasks with both | Not a cause of race losses |
-| **D2.** Several properties per question | First tested on the width of the first question (-1 point), which was mis-specified. Tested on how each held-back property was asked: asked alone, it is revealed 83% of the time, first of several 36%, after another held-back property 10%; orders that asked every one alone had **23 points fewer** process misses than orders on the same task that asked some only inside stacked questions (25 tasks) | **A cause** |
-| **D3.** The held-back property is not asked | Orders that asked every held-back property: **32 points fewer** process misses than orders on the same task that did not (43 tasks). Asked none: 93% missed | **The cause** |
-
-**The mechanism, from the practice world's code (opened under D44).**
-- Each task's shopper holds a subject list: the held-back properties ("points") and decoys of the same category.
-- A message is classified to one subject, the first listed one it asks about.
-- A point gets its reveal reply and is logged as asked; a decoy gets a no-preference reply; a message no classifier
-  can label gets a confused reply.
-- The race's process check matches that log.
-- The request signals the points with an oblique sentence: five of the six practice tasks with points have one (for
-  example "my sister reads every tag" before a held-back material).
-
-`sasu_v8`'s 84 placed orders on tasks with a held-back requirement:
-- 38 never asked some held-back property (D3);
-- 35 asked some only inside stacked questions (D2);
+These are `sasu_v8`'s 84 placed orders on race-49 tasks with a held-back requirement. v1 has the same interview.
+- 38 never asked some point;
+- 35 asked some only inside stacked questions;
 - 11 asked every one alone.
 
-`sasu_v8` asked every held-back property in 55% of its placed orders on tasks with a known held-back requirement
-(VenusWing 71%, GLORY 47%, `cruz` 9%). Asking is necessary, not sufficient: orders that asked every one heard every
-requirement in 59%.
+**The same mechanism explains v1's own paid failures:**
+- **Cola (`t-6fd2a792df`), run25.** v1 asked "What flavor or pack size …?": flavor came first and the held-back pack
+  type was lost. In run27 it asked "What pack size, capacity or flavor …?" and the pack type was revealed.
+- **Basket 1, run26 and run28: four held-back needs, none asked.** The three messages went to power consumption,
+  flavor and seats:
+  - for the router, the planner took the reason for a stated requirement ("it'll run off a power bank", explaining
+    5V) as a hint;
+  - for the cola, it took "I'd like a cola" as a hint;
+  - the held-back properties were at positions 2 to 7 of its plan.
+- **The practice probe (probe02).** On six practice tasks with known points, v1 asked 5 of 8 points first in a
+  question.
+  - It lost a second point in the same question (`t-82a9890683`).
+  - It tied the hint "with my feet in plenty of them" to the decoy toe shape and spent two messages on decoys
+    (`t-559c052a99`).
+  - It never asked a point that had no hint (`t-a6d85e34f3`).
+  - It sent raw store keys such as "fa pattern".
 
-**`sasu_v8`'s 97 race-49 process misses on placed orders:**
+### 2.4 The wrong assumptions in v1's code
 
-| Misses | Mechanism |
-|---|---|
-| 44 | No agent drew any requirement out of the task: the right property is never asked (D3) |
-| 40 | Missed a requirement other agents drew out (D3, with pacing and confused replies taking part of the budget) |
-| 2 | Told a total that was not the ordered cart's (RC2) |
-| 11 | Unexplained |
+1. **"A stacked question gets an answer per property."** The interview asks two properties per question, three in its
+   last message and four once widened (`list_pair`, `list_last`, `list_wide`). The shopper answers one subject per
+   message.
+2. **"Any sentence near a property is a hint, and the closest attribute is the property."**
+   - The plan prompt asks for properties with hints but does not separate a hint from the reason for a stated
+     requirement.
+   - It does not ask which property a hint sentence actually concerns.
+   - The lane order then spreads messages over items before it uses the hints.
+3. **"Store keys are fit to show the shopper."** Raw keys ("fa pattern", "fa general styles") go into questions.
 
-**RC2 in v1's code: already handled where it can be.**
-- An offline check (two cases, kept outside the repository with the analysis scratch) shows that v1 tells the total
-  again when the cart changes after it was told. At every order gate, `tell_total` runs first and compares the told
-  cart with the current one. The `code_gate` condition that looks only at whether a total was told is never reached
-  with a stale total.
-- The race-49 cases of a wrong told total had no message left when the cart changed (`t-9f6dc8dd4f`: four messages
-  used, then a refused checkout changed the cart).
-- Avoiding them would mean keeping a message in reserve for a second total. That costs every total-procedure task one
-  question, which root cause 1 needs.
-- So no package is built for RC2.
+### 2.5 Candidates tested and withdrawn
 
-**Other findings.**
-- **No local test sees RC1 or RC2.** The qualifying replica has no process label (0 of 3,922 labelled outcomes) and
-  almost no confused shopper. The paid replica and basket runs guard qualifying-like behaviour only.
-- **Replica-level causes left open by v1's guards.**
-  - H7: value searches drop the item's name when they search several values.
-  - H8: the checkout check's model read a variant label as the cart line's size.
-- **The practice world was opened for this analysis (AGENTS.md, D44).** Its grader's only process check is a
-  substitute named in a decline note, but its code and tasks show the shopper's mechanism and how requests signal
-  points.
+| Candidate | Test | Verdict |
+|---|---|---|
+| P1: a confused reply should be asked again | Within tasks it did not help: every held requirement heard in 7% against 29%, process misses +0 points | Withdrawn |
+| P4: re-telling a changed order total | v1 already does it while a message remains; the rest needs a reserved message the questions need more | Withdrawn |
+| Attribute coverage as the predictor of points | `sasu_v8` already asks the high-coverage points; it misses the less common ones | No gain |
+| The residual of identical dialogues with different labels (`t-81a409d2cc`) | Something per run not visible in public data | No package |
 
-## 4. Root causes and packages, ranked
+## 3. Root causes and v2 packages
 
-| Rank | Root cause and defect | Reach (`sasu_v8`, race 49) | Wrong assumption | General change |
+| Rank | Root cause | Package | General change | Measured by |
 |---|---|---|---|---|
-| **1** | **RC1 through D3 and D2: the held-back properties are not asked, or not asked alone** | 38 + 35 of `sasu_v8`'s 84 orders on such tasks | Any open property is as good a question as another, and asking several at once covers more | **P2+P3, one package.** Turn the request's oblique hint sentences into the properties they point at, and ask those properties one at a time, most likely first, before any other question. Built when Phase 1 has measured how often v1's planner already finds the hinted property (practice and qualifying request texts, where the points are known), and the change beats it on held-out tasks without losing qualifying reach. |
-| - | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders; +18 points of process misses within 14 tasks (moderate evidence) | | **Withdrawn** (P4): v1 already tells a changed total again while a message remains; the remaining cases need a reserved message that root cause 1 needs more |
-| - | D1 | No within-task effect | | **Withdrawn** (P1): no package |
-| 3 | H8: the check model reads a variant label as the cart line's attribute | One replica case | The check model reads attributes as the code does | Weigh a check refusal against `states_needs`. Built only if Phase 1 finds more cases in runs 20-28. |
-| 4 | H7: value-search queries drop the item's name | Three replica runs, one task | A value search without the noun finds the item's rows | Add the item's name to every value-search query, after checking against the replica's search. |
+| **1** | **RC1, wrong assumption 1: stacked questions** | **A. One subject per message** | Each interview question asks one property. A second property goes into the same message only when the agent has no further message for it and the property is not a likely point. The width rules (`list_pair`, `list_last`, `list_wide`, the widening on a two-property answer) are replaced by this. | Race-shaped check; planner probe (points asked alone); qualifying reach on the replica |
+| **2** | **RC1, wrong assumption 2: hints** | **B. Points first, from the request's hints** | The plan reads the request's hint sentences as hints about a property the shopper has not stated. It is told what a hint is not: the reason for a stated requirement, or the product's name. For each hint it names the property the sentence concerns. Hinted properties are asked first, one per message, before properties without a hint. The message budget goes to hinted properties of any item before an unhinted property of another item. | Planner probe on the 13 requests with known points (6 practice tasks with 8 points, 7 qualifying tasks with 8 hidden needs): points asked alone, against v1 |
+| 3 | RC1, wrong assumption 3: raw keys | **C. Plain property names** | A question uses the property's plain words; a key that is not plain words ("fa pattern") is not sent as it is. | Offline check of question texts |
+| (open) | Race 50: `train` v1 3.9 points below `sasu_v8` | **D, to be decided** | Decided only after the paired comparison of race 50's episodes (Phase 0). Nothing is built for it before then. | Phase 0 |
 
-The unexplained residual and H5 (title contradiction) get no package.
+**Why A and B go together.** Asking one subject per message helps only when the asked property is a point. Asking
+alone reveals 83% against 36% inside a stack, but a single question on a non-point gets nothing. So A is built with B,
+and their combined effect is measured. A on its own would lose qualifying reach: one property per question reaches
+3 of the replica's 8 hidden needs in v1's present plan order, against 6 with stacks.
 
-## 5. Phases and schedule
+**What is not changed.** v1's packages 1-7 stay. The finishing, reading and decline code is not touched by A-C.
 
-### Phase 0: race 50 (from about 01:30 UTC on December 11)
+## 4. Phases
 
-- Harvest race 50: `train` v1, `cruz` v2 and the same field ranks as race 49 (D-F2-2, public GETs, no cost).
-- Re-run `race_process_probe.py` and `race_order_probe.py` with `train`, `sasu_v8` and `cruz` named. Confirm RC1,
-  RC2 and D1-D3 on `train` v1's own episodes, and record its race profile beside `sasu_v8`'s.
-- Hand the race-50 profile to the user for the v1 submission decision. That decision is the user's; this plan does not
-  wait for it.
+### Phase 0: race 50 (when its details are released)
 
-### Phase 1: confirm and design (no paid call)
+- Harvest race 50: `train` v1, `sasu_v8`, `cruz` v2, and ranks 1-10, 20 and 40. A watcher polls every ten minutes.
+- Run `race_process_probe.py` and `race_order_probe.py` with `train`, `sasu_v8` and `cruz` named.
+- **The paired comparison.** `train` v1 against `sasu_v8`, task by task: same task, two runs each. Find the tasks
+  where they differ and read why, at the decision stage that differs.
+- **Outcome.** An exact account of `train` v1's failures, and package D if a root cause in our packages P-A to P-O2
+  is found.
 
-- **P2+P3, from the request's hints.**
-  - Run v1's own question planner on the request texts whose points are known: the 30 practice tasks and the 30
-    qualifying replica tasks. This is a paid probe of about one cent per request, under the standing approval.
-  - Measure how often the planner puts a point first, within the first three, or not at all.
-  - Read why it misses: the hint not read, read as another property, or ranked below other properties.
-  - Design the change from that, and judge it on held-out tasks and on the qualifying replica's reach.
-  - Catalogue statistics were tested and do not separate points from decoys (analysis, section 7c).
-- **RC2.** Done: v1 tells a changed total again while a message remains (offline check, section 3).
-- **The residual.** On race 50, test whether the per-run variation seen on `t-81a409d2cc` recurs.
-- **H8.**
-  - Count checkout-check refusals that contradict `states_needs` in runs 20-28.
-  - Build the package only if more than one case is found.
+### Phase 1: the mechanism-faithful check and the planner measurement (before any code)
+
+- **New offline check `checks/race_shopper.py`, built on the mechanism.**
+  - Task material: the 13 requests whose points are known (16 points), plus their decoys where known (practice) and
+    stated requirements.
+  - The shopper classifies each message to one subject, the first listed it asks about.
+  - Points get reveal replies, decoys and unlisted properties no-preference replies.
+  - Pacing refusals of stacked questions, and confused replies, come at race-49 rates.
+  - Pass: every point revealed within the message limit.
+  - The question-making model calls are replayed from recorded probe outputs, so the check is offline and repeatable.
+- **Planner probe, v1 against the v2 candidate,** on the same 13 requests. Paid: about $0.01 per request and run.
 
 ### Phase 2: build `agent_v2.py`
 
-- Packages in rank order, each in fork_2's own structure with thin hooks.
-- **P2+P3** when Phase 1 has measured the planner and the change beats it.
-- **P1 and P4 are withdrawn.** P1's candidate defect showed no within-task effect, and v1 already handles P4's case
-  where it can (section 3).
-- Every new model call passes the pre-call check. Each package shows its four-goal basket cost.
+- Packages A, B and C in fork_2's own structure, with thin hooks, each with its cause written beside it in the build
+  log. Package D only if Phase 0 shows its cause.
 
-### Phase 3: gates and acceptance
+### Phase 3: gates
 
-1. **Build gate** (`build_fork.py --line fork_2`): size, `agent_main`, security, identity, explanatory text, and the
-   cost and refusal rules.
-2. **A race-shaped offline check, new: `checks/race_shopper.py`.** The agent's real interview runs against scripted
-   shoppers built from race-49 reply forms:
-   - a shopper built on the practice world's mechanism: a subject list of points and decoys, one subject per message
-     (the first listed), reveal replies for points, pacing refusals of stacked questions and confused replies at
-     race-49 rates, driven by request texts with oblique hints;
-
-   Pass: every held-back requirement is heard and in force at checkout, within a message limit of two or three, and
-   `train` v1 and v1 are run for comparison.
-3. **The existing checks** stay identical to their baselines where a package does not touch them. Each changed output
-   is adjudicated.
-4. **Paid no-regression guards (D-F2-1):**
-   - R20 replica: at least 27/30, with no new contradicted order;
-   - four-goal baskets: not below v1's 20/24 goals and 4 complete baskets, adjudicated pair by pair.
-5. **Cost.** Every episode within the $0.0377 ceiling. The projected key total for qualifying and for the race stays
-   at or below 80% of the cap, with the validator's share.
-6. **Freeze** with `build_fork.py --freeze` as `agent_v2.py` and `agent_v2.json`.
-
-**The race is the measurement.** A frozen version's race episodes become the next round's evidence, through
-`race_process_probe.py` and `race_order_probe.py`.
+1. Build gate: size, `agent_main`, security, identity, explanatory text, cost and refusal rules.
+2. **`race_shopper.py`.** v2 reveals more points than v1, with no new loss.
+3. The existing checks are identical to their baselines, or each changed output is adjudicated.
+4. **Paid no-regression guards.**
+   - R20 replica: at least 27/30, with no new contradicted order.
+   - Four-goal baskets: not below v1's 20/24 goals and 4 complete.
+   - The interview's qualifying reach: the replica's hidden needs heard, not below v1's.
+5. **Cost.** Every episode within the ceiling; the projected key total at or below 80% of the cap.
+6. **Freeze.** `build_fork.py --freeze` as `agent_v2.py`.
 
 ### Phase 4: submission
 
-- **Wallet and hotkey.** Run the check-and-recommend procedure for `emerald`/`hot2` before any submission.
-- **Decision.** The author (Kevin) decides, and the user uploads.
+- **The bar.** The race likely needs about +0.04 over the anchor in a new version's first race. A version is proposed
+  only when the evidence supports a gain of that size over `sasu_v8`'s race level.
+- **The check.** Wallet and hotkey check for `emerald`/`hot2`.
+- **Decision.** The author decides, and the user uploads.
 
 **Schedule (target, UTC).**
 
 | When | Step |
 |---|---|
-| December 11, about 01:30 | Race 50 completes; Phase 0 harvest and probe |
-| December 11, morning | User's v1 decision; Phase 1 |
-| December 11, by about 15:00 | Planner probe; P2+P3 if the change beats v1's planner; offline checks, paid guards |
-| December 11, 19:00 | Race 51 qualifying closes. `agent_v2.py` goes to race 51 only if it is frozen in time and the user prefers it to v1; otherwise race 52 (about 19:00 UTC on December 12) |
+| December 11, on release | Phase 0 |
+| December 11, morning | Phase 1: the check and the planner measurement |
+| December 11, afternoon | Phase 2 and Phase 3 |
+| Race 52 qualifying (about 19:00 UTC on December 12) | Earliest realistic submission. Race 51 (19:00 UTC today) only if every gate has passed and the user chooses it. |
 
-## 6. Budget
+## 5. Budget
 
-D-F2-1 is $5. The update to v1 spent $1.5525, leaving **$3.45**.
+- D-F2-1 is $5; spent so far is $1.7345, leaving **$3.27**.
+- **Planned:**
+  - planner probes, about $0.30;
+  - two R20 replica runs, about $0.85;
+  - two basket runs, about $0.26.
+- **Total about $1.4.** Every run is recorded in the build log.
 
-| Run | Cost |
-|---|---|
-| Two R20 replica runs | about $0.85 |
-| Two four-goal basket runs | about $0.26 |
+## 6. fork_1
 
-That is about $1.1, leaving about $2.3 in reserve. The user's standing approval of paid evaluations for updates applies
-("The paid evaluations the update needs are approved", translated). Every run is recorded in the build log with its command, bytes, cost and result.
+`cruz` v2 (fork_1 v8) scored 0.1389. Under D41 (0.12 to 0.17): at most one more cycle, only on a cause already solved
+and measured in fork_2. RC1 is common to both lines (`cruz`: 85% of placed orders missed on process). Once packages
+A-C are measured in fork_2, fork_1 may re-implement them in its own structure; nothing is copied.
 
-## 7. Shared with fork_1
+## 7. What this plan does not do
 
-- **RC1 and RC2 hold for `cruz` too, more strongly.** It misses 85% of its placed orders on process, and 32% of its
-  replies are pacing replies.
-- The analysis and the race-shaped check's shopper forms are shared.
-- Each fork writes its own change in its own structure. No code is copied between forks or into an X agent.
-
-## 8. What this plan does not do
-
-- **No similarity work.**
-- **No package for the unexplained residual.**
-- **No grader reimplementation.** The checks test what our agent does against stated duties and scripted replies; they
-  do not rebuild ORO's grading.
-- **No grading from the practice world.** It is opened for analysis (D44), but its grader differs from the race's.
-- **No change to `agent_v0.py`, `agent_v1.py` or their records.** A fix makes the next version.
+- No package before its cause is explained and tested within tasks.
+- No change for the residual of identical dialogues with different labels.
+- No grading from the practice world and nothing from its code in the agent.
+- No change to `agent_v0.py`, `agent_v1.py` or their records.
