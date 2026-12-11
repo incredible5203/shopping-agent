@@ -200,7 +200,7 @@ ranking from episode to episode, as the per-task traces above show.
 
 The bytes are frozen as `agent_v10.py` ([record](agent_v10.json)):
 - **Label:** "U11 (v10 plan: the v9 reviews' fixes F1-F9 and the approval rules R-A to R-C)".
-- **Build commit:** `b9f8803c3`.
+- **Build commit:** `800361b4e`, as the record gives it. The source bytes are unchanged since `b9f8803c3`.
 - **Size:** 824,536 bytes.
 - **SHA-256:** `6babc4a0f11c745ba6dc645c32df3acd04b854693b990b8bbd963d335648f0cb`, the bytes run61 measured.
 - **Gate report:** `dist/gate-v10.json`.
