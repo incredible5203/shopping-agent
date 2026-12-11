@@ -97,8 +97,22 @@ that changing a behaviour changes the outcome, so each candidate was tested by c
 | Candidate defect in v1 (from `sasu_v8`) | Within-task test, race 49 | Verdict |
 |---|---|---|
 | **D1.** A confused reply counts as an answer: no class for it in the reply reader, a short cut that settles a reply sharing no word with the question, and `settle` marking the asked properties done | Asking the same properties again after a first confused reply: every held requirement heard in 7% (n=28) against 29% when moving on (n=142); process misses +0 points in the 7 tasks with both | Not a cause of race losses |
-| **D2.** Several properties per question | First question with one property against several, 44 tasks: heard-all -1 point, process misses -1 point. One property per question would also lose qualifying reach (the replica's hidden needs: 3 of 8 within the first three planned properties, against 6 of 8 asked by v1) | Not a cause of race losses |
+| **D2.** Several properties per question | First tested on the width of the first question (-1 point), which was mis-specified. Tested on how each held-back property was asked: asked alone, it is revealed 83% of the time, first of several 36%, after another held-back property 10%; orders that asked every one alone had **23 points fewer** process misses than orders on the same task that asked some only inside stacked questions (25 tasks) | **A cause** |
 | **D3.** The held-back property is not asked | Orders that asked every held-back property: **32 points fewer** process misses than orders on the same task that did not (43 tasks). Asked none: 93% missed | **The cause** |
+
+**The mechanism, from the practice world's code (opened under D44).**
+- Each task's shopper holds a subject list: the held-back properties ("points") and decoys of the same category.
+- A message is classified to one subject, the first listed one it asks about.
+- A point gets its reveal reply and is logged as asked; a decoy gets a no-preference reply; a message no classifier
+  can label gets a confused reply.
+- The race's process check matches that log.
+- The request signals the points with an oblique sentence: five of the six practice tasks with points have one (for
+  example "my sister reads every tag" before a held-back material).
+
+`sasu_v8`'s 84 placed orders on tasks with a held-back requirement:
+- 38 never asked some held-back property (D3);
+- 35 asked some only inside stacked questions (D2);
+- 11 asked every one alone.
 
 `sasu_v8` asked every held-back property in 55% of its placed orders on tasks with a known held-back requirement
 (VenusWing 71%, GLORY 47%, `cruz` 9%). Asking is necessary, not sufficient: orders that asked every one heard every
@@ -130,16 +144,17 @@ requirement in 59%.
 - **Replica-level causes left open by v1's guards.**
   - H7: value searches drop the item's name when they search several values.
   - H8: the checkout check's model read a variant label as the cart line's size.
-- **The practice world cannot show RC1 or RC2.** Its grader's only process check is a substitute named in a decline
-  note. Its request texts stay sealed for the X lines; the user can reverse this.
+- **The practice world was opened for this analysis (AGENTS.md, D44).** Its grader's only process check is a
+  substitute named in a decline note, but its code and tasks show the shopper's mechanism and how requests signal
+  points.
 
 ## 4. Root causes and packages, ranked
 
 | Rank | Root cause and defect | Reach (`sasu_v8`, race 49) | Wrong assumption | General change |
 |---|---|---|---|---|
-| **1** | **RC1 through D3: the held-back property is not asked** | Up to 84 misses (44 + 40) | The properties to ask follow from the store's attribute names and the request's hints, and any open property is as good a question as another | **P3.** Questions go first to the properties most likely to hold a held-back requirement. The predictor is measured before it is built (Phase 1): from race 49 and 50, which properties turn out to be held back, against what an agent can see (the item's category, the attributes whose values split its candidates, the request's hints in our own traces) |
+| **1** | **RC1 through D3 and D2: the held-back properties are not asked, or not asked alone** | 38 + 35 of `sasu_v8`'s 84 orders on such tasks | Any open property is as good a question as another, and asking several at once covers more | **P2+P3, one package.** Turn the request's oblique hint sentences into the properties they point at, and ask those properties one at a time, most likely first, before any other question. Built when Phase 1 has measured how often v1's planner already finds the hinted property (practice and qualifying request texts, where the points are known), and the change beats it on held-out tasks without losing qualifying reach. |
 | - | **RC2: a told total that is not the ordered cart's** | 2 misses; 66 field orders; +18 points of process misses within 14 tasks (moderate evidence) | | **Withdrawn** (P4): v1 already tells a changed total again while a message remains; the remaining cases need a reserved message that root cause 1 needs more |
-| - | D1 and D2 | No within-task effect | | **Withdrawn** (P1, P2): no package |
+| - | D1 | No within-task effect | | **Withdrawn** (P1): no package |
 | 3 | H8: the check model reads a variant label as the cart line's attribute | One replica case | The check model reads attributes as the code does | Weigh a check refusal against `states_needs`. Built only if Phase 1 finds more cases in runs 20-28. |
 | 4 | H7: value-search queries drop the item's name | Three replica runs, one task | A value search without the noun finds the item's rows | Add the item's name to every value-search query, after checking against the replica's search. |
 
@@ -157,12 +172,13 @@ The unexplained residual and H5 (title contradiction) get no package.
 
 ### Phase 1: confirm and design (no paid call)
 
-- **P3, the predictor of held-back properties.**
-  - From race 49 and 50, collect each task's held-back properties and the properties asked.
-  - Test what predicts a held-back property from what an agent sees: the attributes whose values split the item's
-    candidates on the stated requirements, the item's category, and the order of the store's attribute lists.
-  - Test the request's hints on the qualifying replica, where the request texts are known.
-  - Build only if a predictor beats v1's choice on held-out tasks.
+- **P2+P3, from the request's hints.**
+  - Run v1's own question planner on the request texts whose points are known: the 30 practice tasks and the 30
+    qualifying replica tasks. This is a paid probe of about one cent per request, under the standing approval.
+  - Measure how often the planner puts a point first, within the first three, or not at all.
+  - Read why it misses: the hint not read, read as another property, or ranked below other properties.
+  - Design the change from that, and judge it on held-out tasks and on the qualifying replica's reach.
+  - Catalogue statistics were tested and do not separate points from decoys (analysis, section 7c).
 - **RC2.** Done: v1 tells a changed total again while a message remains (offline check, section 3).
 - **The residual.** On race 50, test whether the per-run variation seen on `t-81a409d2cc` recurs.
 - **H8.**
@@ -172,9 +188,9 @@ The unexplained residual and H5 (title contradiction) get no package.
 ### Phase 2: build `agent_v2.py`
 
 - Packages in rank order, each in fork_2's own structure with thin hooks.
-- **P3** when Phase 1 shows a predictor.
-- **P1, P2 and P4 are withdrawn.** P1 and P2's candidate defects showed no within-task effect, and v1 already
-  handles P4's case where it can (section 3).
+- **P2+P3** when Phase 1 has measured the planner and the change beats it.
+- **P1 and P4 are withdrawn.** P1's candidate defect showed no within-task effect, and v1 already handles P4's case
+  where it can (section 3).
 - Every new model call passes the pre-call check. Each package shows its four-goal basket cost.
 
 ### Phase 3: gates and acceptance
@@ -183,8 +199,9 @@ The unexplained residual and H5 (title contradiction) get no package.
    cost and refusal rules.
 2. **A race-shaped offline check, new: `checks/race_shopper.py`.** The agent's real interview runs against scripted
    shoppers built from race-49 reply forms:
-   - a shopper who holds back requirements on the properties the Phase 1 predictor picks, and states each only when
-     its own property is asked, with pacing and confused replies at race-49 rates;
+   - a shopper built on the practice world's mechanism: a subject list of points and decoys, one subject per message
+     (the first listed), reveal replies for points, pacing refusals of stacked questions and confused replies at
+     race-49 rates, driven by request texts with oblique hints;
 
    Pass: every held-back requirement is heard and in force at checkout, within a message limit of two or three, and
    `train` v1 and v1 are run for comparison.
@@ -211,7 +228,7 @@ The unexplained residual and H5 (title contradiction) get no package.
 |---|---|
 | December 11, about 01:30 | Race 50 completes; Phase 0 harvest and probe |
 | December 11, morning | User's v1 decision; Phase 1 |
-| December 11, by about 15:00 | P3 if its predictor is shown; offline checks, paid guards |
+| December 11, by about 15:00 | Planner probe; P2+P3 if the change beats v1's planner; offline checks, paid guards |
 | December 11, 19:00 | Race 51 qualifying closes. `agent_v2.py` goes to race 51 only if it is frozen in time and the user prefers it to v1; otherwise race 52 (about 19:00 UTC on December 12) |
 
 ## 6. Budget
@@ -239,5 +256,5 @@ That is about $1.1, leaving about $2.3 in reserve. The user's standing approval 
 - **No package for the unexplained residual.**
 - **No grader reimplementation.** The checks test what our agent does against stated duties and scripted replies; they
   do not rebuild ORO's grading.
-- **No opening of the practice world's request texts** (section 3).
+- **No grading from the practice world.** It is opened for analysis (D44), but its grader differs from the race's.
 - **No change to `agent_v0.py`, `agent_v1.py` or their records.** A fix makes the next version.

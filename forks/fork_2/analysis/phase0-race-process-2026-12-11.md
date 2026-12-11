@@ -131,7 +131,7 @@ changing the behaviour changes the outcome.
 | Candidate defect | Code finding | Within-task test (race 49) | Verdict |
 |---|---|---|---|
 | **D1. A confused reply counts as an answer** | The reply classifier has no class for "say that again more simply". A short cut (`quiet_reply`) settles a reply that shares no word with the question without reading it. `settle` then marks the asked properties done. | After a first confused reply, orders whose next message asked the same properties again heard every held requirement in 7% (n=28). Those that moved on heard them in 29% (n=142). Process misses were 100% and 96%. In the 7 tasks with both choices, asking again changed process misses by +0 points. Asking again recovers a held requirement only when the confused question happened to hold it (26% of 34 cases), and it costs the message another property needed. | **Not a cause of race losses.** No package. |
-| **D2. Several properties per question** | v1 asks two properties per question, three in its last message, and four once widened. | In 44 tasks, orders whose first question asked one property against those asking several: every held requirement heard -1 point, process misses -1 point. On the qualifying replica, v1's stacked questions reached 6 of the 8 hidden needs; one property per question would reach the first three positions of its planned order, holding 3 of them. | **Not a cause of race losses.** No package. |
+| **D2. Several properties per question** | v1 asks two properties per question, three in its last message, and four once widened. | First tested on the width of the first question: -1 point within 44 tasks. That test was mis-specified: what matters is how each held-back property was asked (section 7b). | **A cause** (section 7b). |
 | **D3. The held-back property is not asked** | The questions are drawn from the store's attribute names and the request's hints. | In 43 tasks, orders that asked every held-back property had **32 points fewer** process misses than orders on the same task that did not. Over all placed orders: asked every one 51% missed (40% passed), asked some 68%, asked none **93%**. | **The cause.** |
 
 **How often the held-back property is asked.** These are the placed orders on tasks with a known held-back requirement
@@ -159,7 +159,76 @@ pacing and confused replies take the rest.
 
 `cruz` (fork_1) shows the same causes: 20, 49, 1 and 1.
 
-## 7b. Predicting the held-back property (P3): no predictor yet
+## 7b. The shopper's mechanism, and why the question form matters
+
+**The world code.** Under D44 the practice world's code (`world/code/main.star`, made by the same generator) was read
+as text. The shopper's turn works as follows:
+- **Each task holds a subject list.** It mixes held-back properties ("points") with decoy properties of the same
+  category. In `t-5ae33c1dde`, dial size and gender are points; movement and case shape are decoys.
+- **Each message is classified to one subject.**
+  - A per-subject classifier asks of each subject: "does the message ask the shopper what they want for this property?"
+  - When that is ambiguous, a label model takes over. Its rule: "it asks about two or more listed subjects: answer
+    the label of the one it asks about first".
+- **The reply follows the class.**
+  - A point gets that point's reveal reply, and the world logs the point as asked (`ledger_append({"pifi": point})`).
+  - A decoy or no subject gets a no-preference reply.
+  - A message no classifier could label gets a confused reply ("Come again …, could you put that in simpler terms?").
+- **The practice grader does not read the log.** It returns `process requirement missed` only for a decline note
+  that names a listing.
+- **The race grader evidently reads it.** The race-49 controlled test (section 3) shows identical orders failing on
+  process when a held-back requirement was not drawn out. The log of asked points is the record such a check needs.
+
+**What the rule implies.** A message counts for one subject at most. In a stacked question a held-back property
+counts only when no other listed subject comes before it, and race shoppers also refuse stacked questions with a
+pacing reply.
+
+**Race 49, by how a held-back property was asked:**
+
+| How it was asked | Revealed | Pacing reply | Confused |
+|---|---|---|---|
+| Alone (295 questions) | **83%** | 0% | 1% |
+| First of several (595) | 36% | 24% | 5% |
+| Later, after properties that are not held back (417) | 37% | 19% | 9% |
+| Later, after another held-back property (51) | **10%** | 31% | 12% |
+
+**Within tasks, on placed orders:**
+
+| | Heard every held requirement | Process missed |
+|---|---|---|
+| Every held-back property asked alone at least once (150) | 87% | **35%** |
+| Asked, but some only inside stacked questions (377) | 48% | 57% |
+| Some held-back property never asked (449) | 25% | **82%** |
+
+- In the 25 tasks with both of the first two, asking alone had **23 points fewer** process misses.
+- `sasu_v8`'s 84 placed orders on tasks with a held-back requirement:
+  - 38 never asked some held-back property;
+  - 35 asked some only inside stacked questions;
+  - 11 asked every one alone.
+
+**The request signals the points.** Five of the six practice tasks with points carry an oblique sentence pointing at
+them:
+
+| Task | Point | Sentence |
+|---|---|---|
+| `t-70ef000b3f` | material | "My sister … reads every tag like a trail map" |
+| `t-559c052a99` | pattern | "Photos will go from the church steps … with my feet in plenty of them" |
+| `t-31121a0ab9` | pattern | "I tried a skirt unseen once and it clashed with my whole closet" |
+| `t-5ae33c1dde` | gender, dial size | "I pulled someone I've only met twice … I won't guess blind" |
+| `t-82a9890683` | gender, case shape | "A green watch ought to look right on my wrist" |
+
+`t-a6d85e34f3` (gender) has no clear one. The qualifying replica shows the same form ("I haven't blocked out how it'll
+travel, be stored or be shared" before a held-back pack type). The points rank high among the attributes that split
+the stated-only listings, but so do the decoys, so the catalogue alone cannot tell them apart.
+
+**Root cause, stated exactly.**
+- A race task's shopper holds back requirements on a few properties. A message reveals at most one of them, and
+  reliably only when it asks about that property alone.
+- The race checks that each one was asked. An order placed without that fails on process, whatever was bought.
+- v1, like `sasu_v8`, loses them in two ways:
+  - **D3:** it does not ask some of them at all. The request's oblique hint is not turned into the property.
+  - **D2:** it asks them inside stacked questions, where they count only when first and draw pacing refusals.
+
+## 7c. Predicting the held-back property (P3)
 
 Tool: [`tools/held_property_predictors.py`](tools/held_property_predictors.py). Output:
 [`race49_held_property_predictors.out`](race49_held_property_predictors.out).
@@ -182,8 +251,10 @@ held-back property is known only where some agent asked it.
 **What `sasu_v8` misses.** The held-back properties it misses are the less common ones (heel type, light effects,
 card type, voltage, position), and the field rarely asks them either.
 
-**No predictor of them has been shown.** P3 is not built until one is, on race 50 or the qualifying replica's request
-texts.
+**No catalogue statistic predicts them.** The predictor section 7b points to is the request's oblique hint sentence.
+It is measured next by running v1's own question planner on the request texts whose points are known: the 30
+practice tasks and the 30 qualifying replica tasks. P3 is built only if that measurement shows how often v1 turns
+the hint into the right property, and a change that does better on held-out tasks.
 
 ## 8. What the local tests cannot see
 
@@ -192,8 +263,10 @@ texts.
 - **A race-shaped check is needed.** It must model held-back requirements, pacing and confused replies, and a message
   limit of two or three, and it must test which properties the agent chooses to ask.
 
-## 9. The practice world
+## 9. The practice world (opened under D44)
 
-- **Its process check is narrow.** The practice world's grader returns `process requirement missed` only for a
-  decline note that names a catalogue id (see the [replica notes](../../../notes/qualifying-replica/README.md)).
-- **So it cannot show root causes 1 and 2.** Its request texts stay sealed for the X lines.
+- **Opened by the user's decision.** On December 11 the user opened all 30 tasks for this analysis (AGENTS.md, D44).
+- **What it holds.** Its tasks hold request texts, subject lists (points and decoys) and answer sets. Six of the 30
+  have points.
+- **Its grader differs from the race's.** It returns `process requirement missed` only for a decline note that names a
+  listing. So it shows the shopper's mechanism and how requests signal points, not the race's grading.
