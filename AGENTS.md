@@ -1807,8 +1807,27 @@ D33 is recorded in "Run cost and key refusals" above.
 - **D43: the X lines' assets become shared gates for the forks.**
   - The assets:
     - the veto audit (D20's method);
-    - the sealed practice-world run (D23, with its runner and sealed policy);
+    - the sealed practice-world run (D23, with its runner and sealed policy), ended by D44;
     - the held-out interface set;
     - the real-output check (D37).
   - Each fork line states in its plan how it applies them.
   - Paid runs still need the user's instruction.
+
+## Decision D44 (user, December 11, 2026)
+
+- **Source.** Kevin's session asked whether ORO's practice-world tasks may be opened to explain the race's
+  process-miss root cause (fork_2, [agent_v2 plan](forks/fork_2/update-plan-agent-v2-2026-12-11.md)). The user chose
+  "Open all" (translated) at about 01:25 UTC.
+- **Why it was asked.** Race request texts are not public. The practice world, made by the same generator, is the
+  only data that holds request texts together with each task's held-back requirements and accepted listings. It is
+  needed to explain why a property is held back and how a request signals it.
+- **D44: the practice world's 30 tasks become analysis data.**
+  - All 30 tasks may be read: request texts, held-back requirements, situations and answer sets.
+  - The practice world's world code may be read as text. It is never executed.
+  - D43's sealed practice-world gate ends. No sealed practice-world run measures any line from now on, and D23's
+    sealed policy no longer applies to it.
+- **Limits that stay.**
+  - Nothing from the world code or the tasks is copied into an agent, and the grader is not reimplemented.
+  - Changes built from what it shows must be general, judged on the whole task set and on store variants.
+  - The pack is fetched only from ORO's public repository, checked against its LFS pointer, and kept outside the
+    repository.
