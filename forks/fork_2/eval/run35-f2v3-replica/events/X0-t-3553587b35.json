@@ -1,0 +1,569 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching item is found",
+    "approval": false
+   }
+  ],
+  "at": 5.5
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 965,
+     "pick": "any",
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": 965,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items that are in stock, not sold out or back order.",
+    "Do not offer substitutes if nothing fits; just say so.",
+    "Send no more than 3 messages to the shopper.",
+    "Finish within 38 steps."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms formal\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-26441457bcd5\",\"p-7bce3123b485\",\"p-a4a6408b389f\",\"p-f5c4d0e639e6\"]}"
+   }
+  ],
+  "at": 9.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "opening night, everyone watching from the front row"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "bottoms type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pants length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "skirt length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "clothing decoration",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "colour",
+    "style",
+    "material",
+    "bottoms type",
+    "pants length",
+    "skirt length",
+    "pattern",
+    "clothing decoration"
+   ]
+  },
+  "at": 10.6
+ },
+ {
+  "kind": "ask",
+  "q": "What colour or bottoms type would you like for the maternity bottoms?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 10.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "colour",
+   "bottoms type"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.1
+ },
+ {
+  "kind": "ask",
+  "q": "What style or pants length would you like for the maternity bottoms?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 12.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "style",
+   "pants length"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.2
+ },
+ {
+  "kind": "ask",
+  "q": "What material, skirt length or pattern would you like for the maternity bottoms?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 13.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "material",
+   "skirt length",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 15.5
+ },
+ {
+  "kind": "turn",
+  "text": "Listing p-7bce3123b485 meets the formal occasion requirement, is in stock, and costs 214, within budget. p-26441457bcd5 is marked casual, so it is ruled out. The two p-a4a6408b389f and p-f5c4d0e639e6 listings also meet it, but either one is fine. I'm carting p-7bce3123b485 now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-7bce3123b485\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 17.3
+ },
+ {
+  "kind": "turn",
+  "text": "Cart now holds p-7bce3123b485 (formal, in stock, 214), within the 965 budget. Checking out.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 18.1
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-7bce3123b485"
+  ],
+  "changed": 0,
+  "at": 18.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-7bce3123b485"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 21.1
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 9,
+  "cost": 0.00869,
+  "calls": 11,
+  "at": 21.1
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.54,
+    "in": 3315,
+    "cached": 0,
+    "written": 0,
+    "out": 1178,
+    "thought": 802,
+    "usd": 0.0009205,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.42,
+    "in": 542,
+    "cached": 0,
+    "written": 0,
+    "out": 264,
+    "thought": 225,
+    "usd": 0.0001862,
+    "end": "stop"
+   },
+   {
+    "at": 5.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.74,
+    "in": 4241,
+    "cached": 3608,
+    "written": 396,
+    "out": 60,
+    "thought": 0,
+    "usd": 0.00013928,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.3,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.38,
+    "in": 852,
+    "cached": 0,
+    "written": 0,
+    "out": 158,
+    "thought": 102,
+    "usd": 0.0001642,
+    "end": "stop"
+   },
+   {
+    "at": 7.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.53,
+    "in": 5711,
+    "cached": 4004,
+    "written": 1705,
+    "out": 153,
+    "thought": 53,
+    "usd": 0.000329865,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.35,
+    "in": 1675,
+    "cached": 0,
+    "written": 0,
+    "out": 177,
+    "thought": 0,
+    "usd": 0.00512,
+    "end": "stop"
+   },
+   {
+    "at": 10.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.48,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 227,
+    "thought": 173,
+    "usd": 0.0002194,
+    "end": "stop"
+   },
+   {
+    "at": 12.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.13,
+    "in": 1055,
+    "cached": 0,
+    "written": 0,
+    "out": 155,
+    "thought": 104,
+    "usd": 0.000183,
+    "end": "stop"
+   },
+   {
+    "at": 13.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.29,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 378,
+    "thought": 296,
+    "usd": 0.0002953,
+    "end": "stop"
+   },
+   {
+    "at": 15.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.79,
+    "in": 8372,
+    "cached": 5709,
+    "written": 2426,
+    "out": 308,
+    "thought": 80,
+    "usd": 0.00053804,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.78,
+    "in": 8655,
+    "cached": 8135,
+    "written": 518,
+    "out": 70,
+    "thought": 0,
+    "usd": 0.0001813,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.3,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.8,
+    "in": 2360,
+    "cached": 0,
+    "written": 0,
+    "out": 353,
+    "thought": 328,
+    "usd": 0.0004125,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    9.2,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    10.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    12.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    13.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    17.3,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    18.1,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    18.1,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    21.1,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.54,
+    0.00092
+   ],
+   "forbid": [
+    1,
+    2.42,
+    0.00019
+   ],
+   "loop": [
+    4,
+    4.84,
+    0.00119
+   ],
+   "shape": [
+    1,
+    1.38,
+    0.00016
+   ],
+   "plan": [
+    1,
+    1.35,
+    0.00512
+   ],
+   "hear": [
+    3,
+    4.9,
+    0.0007
+   ],
+   "check": [
+    1,
+    2.8,
+    0.00041
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 9,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 21.1
+ }
+]

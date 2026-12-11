@@ -9,6 +9,8 @@ their progress.", translated). D-F2-1 has $0.7310 left at the start (build-log-a
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run35 | 2026-12-11 06:20-06:24 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 0.55 --per-episode-calls 120`) | v3 working source, `d16586b8…` (build `1aaac159a`) | $0.3688 | 28/30 (`t-a9bf915ffc` declined, `t-fa3dff6e42` request not met). **Contaminated:** the runner refused 16 calls at its spend limit, in 8 episodes (see below). No 402 from the provider. |
+| run36 | same, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.17 --per-episode-calls 120`) | same | $0.0812 | 2 complete, 2 incomplete, 2 declined. **Contaminated:** 54 calls refused at the runner's limit, in 3 baskets. Not usable as a guard. |
 
 ## Build (December 11, 06:00-06:20 UTC)
 
@@ -38,3 +40,34 @@ The working source `agent.py` is v2 plus the five packages of the plan. It is 76
 - No security fault, identity finding, team identity or explanatory text.
 - Similarity: `sasu_v8` structural Jaccard 0.846 (v2 0.859); `similarity_ok`.
 - Team originality (`team_check.py`): at most 0.012, 0 identical functions, 0 shared prompt paragraphs.
+
+## Paid guards run35 and run36: contaminated by the runner's spend limit
+
+**The cause.**
+- To stay inside the $0.731 left in D-F2-1, the runs were given limits of $0.55 and $0.17. v2's runs had $1.2 and
+  $0.9.
+- The runner (`paid_eval.py`, `Budget.reserve`) reserves, before each call, an upper estimate: the prompt plus the
+  whole `max_tokens` at a conservative price. It refuses the call when spend plus all in-flight reservations plus that
+  estimate would pass the limit.
+- With four workers, several in-flight Sonnet reservations passed the low limit late in the run. Actual spend was far
+  below it ($0.369 and $0.081).
+- A refused call reaches the agent as "no response (network error or timeout)" and is logged as `llm_fail`.
+
+So these refusals are the run's setting, not the agent's spend check.
+
+**What is still clean.**
+- **run35.** 22 episodes had no refused call. 21 are correct.
+- **The clean loss.** `t-a9bf915ffc` had no spend skip, no overrule and no dropped need. Its plan and first cart
+  differed from v2's run by model variation:
+  - The check correctly refused a dearer listing as not the cheapest (about "", better: the labelled listing).
+  - The loop then carted another listing, and v1's `late_ruled_decline` ended the episode at step 38 of 38.
+  - The same task was lost the same way with v1 (run27) and package A (run29). It is not attributed to v3's changes.
+- **The 8 episodes with refused calls:** `t-6d9462687c`, `t-b47de9595e`, `t-cfa0144fb0`, `t-dea5de2a48`,
+  `t-e0ee1dc390`, `t-e622afe641`, `t-fa3dff6e42` (lost) and `t-fc0b16b797`.
+- **P-cost in run35.** It skipped two heavy reviews (`dear_review_skipped`; v2's run33 skipped one). No episode
+  exceeded $0.0228. In run36 the largest was $0.0183.
+
+**Spend.** run35 and run36 cost $0.4500. D-F2-1 spend is now $4.7190, leaving $0.2810. A clean rerun needs the
+runner limits v2 used ($1.2 and $0.9, with expected actual spend about $0.5), which D-F2-1 cannot cover. The plan
+requires the user's word for more budget.
+

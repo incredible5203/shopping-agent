@@ -1,0 +1,1438 @@
+[
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "men's sneakers": 2800.0,
+   "cola": 126.0,
+   "sweatshirt or hoodie": 8300.0,
+   "maternity bottoms": 965.0
+  },
+  "total": null,
+  "at": 10.6
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the request",
+    "approval": false
+   }
+  ],
+  "at": 10.6
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 10.6
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "men's sneakers",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 2800,
+     "pick": "any",
+     "musts": [
+      "toe style: round toe"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 126,
+     "pick": "any",
+     "musts": [
+      "pack type: one can or one bottle"
+     ]
+    },
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 8300,
+     "pick": "cheapest",
+     "musts": [
+      "material: 100% cotton"
+     ]
+    },
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 965,
+     "pick": "any",
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": null,
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Total of 3 messages from your side, no more",
+    "Wrap up inside 128 steps",
+    "Ask one question at a time",
+    "Only show items that are in stock",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "locate_listings",
+    "open": "open",
+    "offer": null,
+    "compare": "line_up_options",
+    "ask": "ask_buyer",
+    "cart": "stash_to_cart",
+    "cart_view": null,
+    "buy": "order_item",
+    "refuse": "pass_request"
+   },
+   "search_words": {
+    "tool": "locate_listings",
+    "field": "search_for_string",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 10.6
+ },
+ {
+  "kind": "shape",
+  "tool": "locate_listings",
+  "shape": {
+   "rows": "entries",
+   "count": "tally",
+   "next": "onward_key",
+   "next_arg": "result_results_page",
+   "price": "price",
+   "stock": "in_stock"
+  },
+  "at": 14.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ff8f5c26c79a",
+   "p-26441457bcd5",
+   "p-1e19c28c3132",
+   "p-461880415d96"
+  ],
+  "opened": 4,
+  "at": 15.0
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-f1dd99609db5",
+   "p-7bce3123b485",
+   "p-aab96baeb46c",
+   "p-3b21626173d3"
+  ],
+  "opened": 4,
+  "at": 15.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae616979bfe8",
+   "p-a4a6408b389f",
+   "p-baa650961a1e",
+   "p-137822d008c1"
+  ],
+  "opened": 4,
+  "at": 16.0
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-8a1e961fc50a",
+   "p-f5c4d0e639e6",
+   "p-a7cb907965b6",
+   "p-49ac068a9d5b"
+  ],
+  "opened": 4,
+  "at": 16.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-eb4d46dfb609",
+   "p-fd4dfa741d43",
+   "p-4a7c90241773",
+   "p-9e8d66c01d31"
+  ],
+  "opened": 4,
+  "at": 17.0
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-4806cd8dc6a0",
+   "p-d67cafb39b01",
+   "p-47ad4ce4c539",
+   "p-60372369538f"
+  ],
+  "opened": 4,
+  "at": 17.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-c91432291428",
+   "p-a64200ceecce"
+  ],
+  "opened": 2,
+  "at": 18.0
+ },
+ {
+  "kind": "first_moves",
+  "rows": 26,
+  "opened": 26,
+  "at": 18.0
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0021,
+  "guess": 0.0285,
+  "loop_room": 0.0171,
+  "at": 18.0
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "Whatever goes into them will get a proper workout"
+   },
+   {
+    "item": 1,
+    "label": "lifestyle",
+    "hint": "backstage crew, community hall"
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "series",
+    "hint": "I stick to water"
+   },
+   {
+    "item": 2,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "capacity",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fit",
+    "hint": "feels wrong the moment I'm in it"
+   },
+   {
+    "item": 3,
+    "label": "color",
+    "hint": "looks fine on the hanger"
+   },
+   {
+    "item": 3,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fabric weight",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "care",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "pants length",
+    "hint": "standing at the registry table"
+   },
+   {
+    "item": 4,
+    "label": "bottoms type",
+    "hint": "the wardrobe I'd normally use isn't playing its part"
+   },
+   {
+    "item": 4,
+    "label": "style",
+    "hint": "treating it like opening night"
+   },
+   {
+    "item": 4,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "clothing decoration",
+    "hint": "everyone watching from the front row"
+   },
+   {
+    "item": 4,
+    "label": "pattern",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "material",
+    "lifestyle",
+    "closure",
+    "style",
+    "color",
+    "size",
+    "width",
+    "pattern"
+   ],
+   "2": [
+    "flavor",
+    "series",
+    "packaging type",
+    "dietary needs",
+    "capacity",
+    "organic",
+    "pack size",
+    "color family"
+   ],
+   "3": [
+    "fit",
+    "color",
+    "size",
+    "sleeve length",
+    "fabric weight",
+    "care",
+    "available sizes",
+    "hem"
+   ],
+   "4": [
+    "pants length",
+    "bottoms type",
+    "style",
+    "material",
+    "clothing decoration",
+    "pattern",
+    "skirt length",
+    "fa general styles"
+   ]
+  },
+  "at": 29.9
+ },
+ {
+  "kind": "ask",
+  "q": "What material would you like for the men's sneakers?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 29.9
+ },
+ {
+  "kind": "ask",
+  "q": "What flavor would you like for the cola?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 30.9
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 30.9
+ },
+ {
+  "kind": "ask",
+  "q": "What fit would you like for the sweatshirt or hoodie?",
+  "a": "Too many questions are landing together; could we do them in turn?",
+  "at": 31.1
+ },
+ {
+  "kind": "lists_off",
+  "item": 3,
+  "at": 32.3
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-haiku-5.5",
+  "status": null,
+  "body": "no response (network error or timeout)",
+  "at": 32.3
+ },
+ {
+  "kind": "turn",
+  "text": "Items 1, 2 and 4 already have listings that meet every requirement, so I'll cart them now. For item 3 (the cheapest 100% cotton sweatshirt or hoodie), I still need to check the rest of that category.",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-1e19c28c3132\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-49ac068a9d5b\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-7bce3123b485\",\"number_wanted\":1}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt hoodie\"}"
+   }
+  ],
+  "at": 43.6
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton sweatshirt hoodie",
+  "to": "100% cotton",
+  "rows": 4,
+  "at": 43.6
+ },
+ {
+  "kind": "turn",
+  "text": "Item 4 (p-7bce3123b485) is a formal maternity bottom at 214, and item 2 (p-49ac068a9d5b) is a single 320ml can at 18. Both stay in the cart. For item 3, the cheapest 100% cotton sweatshirt found so far is the Waffle Lounge Jogger at 3500, so I'll search for cheaper cotton sweatshirts and hoodies.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton sweatshirt\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton hoodie\"}"
+   }
+  ],
+  "at": 48.4
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1 (Rata, round toe, 435), item 2 (320ml Vexbelvo Zero Sugar can, 18) and item 4 (formal maternity pants, 214) are in the cart. For item 3, the only 100% cotton sweatshirt or hoodie I've confirmed so far is the Waffle Lounge Jogger at 3500. I'll cart it as the current pick and check page 2 of th",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-f1dd99609db5\",\"number_wanted\":1}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt hoodie\",\"result_results_page\":2}"
+   }
+  ],
+  "at": 53.3
+ },
+ {
+  "kind": "turn",
+  "text": "Items 1, 2 and 4 are in the cart, and item 3 is the Waffle Lounge Jogger at 3500. Its material is 100% cotton, and page 2 of the cotton search starts at 4818, so nothing cheaper turned up. The cart totals 4167, so I'll check out.",
+  "calls": [
+   {
+    "name": "order_item",
+    "arguments": "{}"
+   }
+  ],
+  "at": 59.2
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 59.2
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1e19c28c3132",
+   "p-49ac068a9d5b",
+   "p-7bce3123b485",
+   "p-f1dd99609db5"
+  ],
+  "changed": 0,
+  "at": 59.2
+ },
+ {
+  "kind": "turn",
+  "text": "Item 2 needs a cola that is a single can or bottle, and the store has ruled out my current cola line. Both other cola listings I've seen are multipacks, so I'll search for a single-pack cola.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cola single can\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cola bottle\"}"
+   }
+  ],
+  "at": 62.5
+ },
+ {
+  "kind": "turn",
+  "text": "Item 2's cart line (p-49ac068a9d5b) was refused for its pack type, so I'll check the cola listings I haven't read yet to find a single can or bottle.",
+  "calls": [
+   {
+    "name": "line_up_options",
+    "arguments": "{\"target_skus\":[\"p-270870b0a594\",\"p-361d8da5721d\",\"p-e1b30d1f9444\",\"p-69b1d52e8e6e\"]}"
+   }
+  ],
+  "at": 66.3
+ },
+ {
+  "kind": "turn",
+  "text": "Item 2's cart line (p-49ac068a9d5b) is refused because it's a multipack, so I'll remove it and cart the Pepsi Cola (320mL) can at 59, which is a single pack and the cheapest qualifying cola. Items 1, 3 and 4 stay as they are.",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-49ac068a9d5b\",\"number_wanted\":0}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-69b1d52e8e6e\",\"number_wanted\":1}"
+   }
+  ],
+  "at": 71.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart now holds one listing for each item, and each one meets its requirements. I'm checking out.",
+  "calls": [
+   {
+    "name": "order_item",
+    "arguments": "{}"
+   }
+  ],
+  "at": 75.3
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1e19c28c3132",
+   "p-7bce3123b485",
+   "p-f1dd99609db5",
+   "p-69b1d52e8e6e"
+  ],
+  "changed": 0,
+  "at": 75.3
+ },
+ {
+  "kind": "rows_judged",
+  "item": 2,
+  "rows": 2,
+  "got": 2,
+  "met": [
+   "p-06d9cce41aa6"
+  ],
+  "breaks": [],
+  "at": 77.9
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 77.9
+ },
+ {
+  "kind": "rank_open",
+  "where": "unstated",
+  "items": [
+   2
+  ],
+  "lines": {
+   "p-69b1d52e8e6e": "pack type: one can or one bottle"
+  },
+  "ids": [
+   "p-06d9cce41aa6",
+   "p-f7a3ce088ba4"
+  ],
+  "read": 2,
+  "room": 85,
+  "at": 77.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1e19c28c3132",
+   "p-7bce3123b485",
+   "p-f1dd99609db5",
+   "p-69b1d52e8e6e"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 4,
+  "at": 90.1
+ },
+ {
+  "kind": "llm_fail",
+  "model": "anthropic/claude-haiku-5.5",
+  "status": null,
+  "body": "no response (network error or timeout)",
+  "at": 90.1
+ },
+ {
+  "kind": "turn",
+  "text": "Items 1, 2 and 4 are settled, and item 3 is the Waffle Lounge Jogger at 3500, the cheapest 100% cotton sweatshirt I've confirmed. Before I check out, I'll search once more for a cheaper 100% cotton sweatshirt or hoodie.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie\"}"
+   }
+  ],
+  "at": 101.0
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton hoodie",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 101.0
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds one listing per item, and the ledger shows no new requirements. The cola line is now the single-can Pepsi at 59, and the Waffle Lounge Jogger at 3500 is still the cheapest 100% cotton sweatshirt or hoodie I've found. Checking out the 4208 total.",
+  "calls": [
+   {
+    "name": "order_item",
+    "arguments": "{}"
+   }
+  ],
+  "at": 104.6
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1e19c28c3132",
+   "p-7bce3123b485",
+   "p-f1dd99609db5",
+   "p-69b1d52e8e6e"
+  ],
+  "changed": 0,
+  "at": 104.6
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 48,
+  "cost": 0.01752,
+  "calls": 17,
+  "at": 104.6
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 10.61,
+    "in": 4016,
+    "cached": 0,
+    "written": 0,
+    "out": 2432,
+    "thought": 1901,
+    "usd": 0.0016176,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 3.2,
+    "in": 1171,
+    "cached": 0,
+    "written": 0,
+    "out": 288,
+    "thought": 248,
+    "usd": 0.0002611,
+    "end": "stop"
+   },
+   {
+    "at": 13.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.4,
+    "in": 861,
+    "cached": 0,
+    "written": 0,
+    "out": 219,
+    "thought": 162,
+    "usd": 0.0001956,
+    "end": "stop"
+   },
+   {
+    "at": 18.0,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 11.86,
+    "in": 3984,
+    "cached": 0,
+    "written": 0,
+    "out": 2646,
+    "thought": 2022,
+    "usd": 0.0017214,
+    "end": "stop"
+   },
+   {
+    "at": 29.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.97,
+    "in": 1068,
+    "cached": 0,
+    "written": 0,
+    "out": 107,
+    "thought": 60,
+    "usd": 0.0001603,
+    "end": "stop"
+   },
+   {
+    "at": 31.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.12,
+    "in": 1071,
+    "cached": 0,
+    "written": 0,
+    "out": 138,
+    "thought": 104,
+    "usd": 0.0001761,
+    "end": "stop"
+   },
+   {
+    "at": 32.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.01,
+    "status": null
+   },
+   {
+    "at": 35.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 7.63,
+    "in": 19021,
+    "cached": 0,
+    "written": 18614,
+    "out": 1626,
+    "thought": 1229,
+    "usd": 0.00318045,
+    "end": "tool_calls"
+   },
+   {
+    "at": 43.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.78,
+    "in": 22175,
+    "cached": 18614,
+    "written": 3060,
+    "out": 917,
+    "thought": 661,
+    "usd": 0.00107724,
+    "end": "tool_calls"
+   },
+   {
+    "at": 48.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.97,
+    "in": 24481,
+    "cached": 21674,
+    "written": 2306,
+    "out": 997,
+    "thought": 670,
+    "usd": 0.00105359,
+    "end": "tool_calls"
+   },
+   {
+    "at": 53.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.88,
+    "in": 26261,
+    "cached": 23980,
+    "written": 1766,
+    "out": 1075,
+    "thought": 949,
+    "usd": 0.00104955,
+    "end": "tool_calls"
+   },
+   {
+    "at": 59.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.22,
+    "in": 26593,
+    "cached": 25746,
+    "written": 332,
+    "out": 586,
+    "thought": 410,
+    "usd": 0.00064346,
+    "end": "tool_calls"
+   },
+   {
+    "at": 62.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.82,
+    "in": 28470,
+    "cached": 26078,
+    "written": 1877,
+    "out": 628,
+    "thought": 473,
+    "usd": 0.000860905,
+    "end": "tool_calls"
+   },
+   {
+    "at": 66.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.95,
+    "in": 30084,
+    "cached": 27955,
+    "written": 1614,
+    "out": 968,
+    "thought": 693,
+    "usd": 0.0010168,
+    "end": "tool_calls"
+   },
+   {
+    "at": 71.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.96,
+    "in": 30917,
+    "cached": 29569,
+    "written": 832,
+    "out": 539,
+    "thought": 482,
+    "usd": 0.00072079,
+    "end": "tool_calls"
+   },
+   {
+    "at": 75.3,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 2.6,
+    "in": 1359,
+    "cached": 0,
+    "written": 0,
+    "out": 283,
+    "thought": 252,
+    "usd": 0.0002774,
+    "end": "stop"
+   },
+   {
+    "at": 78.0,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 12.11,
+    "in": 4667,
+    "cached": 0,
+    "written": 0,
+    "out": 2277,
+    "thought": 2252,
+    "usd": 0.0016052,
+    "end": "stop"
+   },
+   {
+    "at": 90.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.0,
+    "status": null
+   },
+   {
+    "at": 94.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.28,
+    "in": 31823,
+    "cached": 30401,
+    "written": 867,
+    "out": 1084,
+    "thought": 922,
+    "usd": 0.001009885,
+    "end": "tool_calls"
+   },
+   {
+    "at": 101.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.65,
+    "in": 33935,
+    "cached": 31268,
+    "written": 2112,
+    "out": 519,
+    "thought": 391,
+    "usd": 0.00089168,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    10.6,
+    "first_moves",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.6,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    11.1,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    11.6,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    12.1,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    12.6,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    14.5,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    14.5,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    15.0,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    10,
+    15.5,
+    "first_moves>widen",
+    "line_up_options",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    11,
+    16.0,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    12,
+    16.5,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    13,
+    17.0,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    14,
+    17.5,
+    "first_moves>widen",
+    "line_up_options",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    15,
+    29.9,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    30.9,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    30.9,
+    "interview>send",
+    "ask_buyer",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    18,
+    43.6,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    43.6,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    43.6,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    43.6,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    43.6,
+    "run_calls>shorter_search",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    48.4,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    48.4,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    53.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    53.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    59.2,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    28,
+    59.2,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    59.2,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    59.2,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    62.5,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    62.5,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    66.3,
+    "run_calls",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    34,
+    71.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    35,
+    71.3,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    75.3,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    37,
+    75.3,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    38,
+    75.3,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    39,
+    75.3,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    40,
+    77.9,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    41,
+    77.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    42,
+    77.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    43,
+    101.0,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    44,
+    104.6,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    45,
+    104.6,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    46,
+    104.6,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    47,
+    104.6,
+    "run_calls>reread_offers",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    48,
+    104.6,
+    "run_calls",
+    "order_item",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    10.61,
+    0.00162
+   ],
+   "forbid": [
+    1,
+    3.2,
+    0.00026
+   ],
+   "shape": [
+    1,
+    1.4,
+    0.0002
+   ],
+   "plan": [
+    1,
+    11.86,
+    0.00172
+   ],
+   "hear": [
+    2,
+    2.09,
+    0.00034
+   ],
+   "loop": [
+    12,
+    49.15,
+    0.0115
+   ],
+   "rows": [
+    1,
+    2.6,
+    0.00028
+   ],
+   "check": [
+    1,
+    12.11,
+    0.00161
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "first_moves>more_rows_for_keys": 1,
+   "first_moves>widen": 7,
+   "interview>send": 3,
+   "run_calls": 15,
+   "run_calls>shorter_search": 1,
+   "run_calls>reread_offers": 12,
+   "run_calls>fill_facts": 3
+  },
+  "paused": 6.21,
+  "waited": 8,
+  "requests": 49,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 104.6
+ }
+]
