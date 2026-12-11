@@ -62,3 +62,28 @@ explanatory text. `sasu_v8` structural Jaccard 0.798. Team originality: at most 
 - **The choose stage behaved as in v1-v7.** Its one hold was a pacing reply, not a consent read as a postponement.
 
 **Spend.** run50 and run51 cost $0.5181. D-F2-1 ($9.00) spend is $8.6628, leaving $0.3372.
+
+## Wesley's v8 review: the builder's assessment (December 11, 15:25-15:40 UTC)
+
+The review is [notes/review-fork2-v8-2026-12-11](../../notes/review-fork2-v8-2026-12-11/README.md) (`ff6b6482c`).
+Its verdict: v8 removes every finding of the v7 review at its cause and adds no defect with a recorded case. It is fit
+to replace v6 as the race candidate. Two new findings are low: G1 and G2.
+
+**How it was checked.**
+- `refusal_paths.py` and `polarity.py` were rerun on v6, v7 and v8. v8's outputs equal the review's saved outputs,
+  apart from a header line.
+- The gate code at line 10550 was read.
+- `hold_on_race_replies.py` was not rerun: its input, the race-phase message table, is not in the repository. Its
+  counts are taken as reported (v6 and v7: 86 matches over 10,943 race replies, all "No special demand on that
+  matter, madam, so carry on."; v8: none).
+
+| Finding | Verdict | Note |
+|---|---|---|
+| The v7 review's F1 and F2, and run49's finding, fixed at their cause; no regression | **Agreed.** | `authority_r1_r2` 13/13 (v7 8/13, v6 6/13); the earlier review cases unchanged from v7. |
+| **G1** Refusals worded outside `HOLD_REPLY` ("Please hold off for now.", "Cancel that, I changed my mind.", and three more) are not remembered; v8 buys, as v6 does | **Confirmed. Accepted as the review says, not fixed.** | This is v8's design: a veto needs the model's signal and the reply's grammar to agree. A missed refusal costs a task only on a paraphrased refusal, of which the race record holds none (0 of 67). A false veto costs every consent it misreads, and those are the most common race reply (38 of 67). Extending the word list would trade one for the other with no recorded case. |
+| **G2** "No" is read without the question's polarity on the model path. To "Is there anything you would like to change before I place the order?", "No, just make sure it is black." is vetoed | **Confirmed, low.** | A stated requirement (`told`) alone opens the lexical test (`if told or hold`, line 10550). The 67 race approval questions were all positive, and no recorded paid gate asked for approval. **Next plan:** test the reply only after the model's `hold`, or let the code write the approval question in its fixed yes/no form. |
+| The paid smoke (29/30, 20/24) is not read as a gain | **Agreed.** | |
+| Still open (B7, answers inside tool results, D3's value-word search, the power scale, confused replies, G1, G2) | **Agreed.** | |
+
+**Decision.** The user made v8 the current submission candidate at about 15:30 UTC ("The current submission
+candidate is v8.", translated). v8's bytes are unchanged by this assessment; G2 goes to the next plan.
