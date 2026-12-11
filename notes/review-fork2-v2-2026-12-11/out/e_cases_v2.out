@@ -1,0 +1,36 @@
+1 shared need, problem about item 2 (navy backpack in title, no colour attribute)
+   cart=['p-s00001', 'p-b00001'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["p-b00001 title says Navy Backpack; colour is navy, not black"], "kept": 0, "at": 0.0}]
+1b same, model copies the item prefix "item 2: color: black"
+   cart=['p-s00001', 'p-b00001'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["p-b00001 title says Navy Backpack; colour is navy, not black"], "kept": 0, "at": 0.0}]
+1c control: single backpack item, same problem
+   cart=['p-b00001'] verdict=False text='A careful review says this cart is not right yet: p-b00001 title says Navy Backpack; colour is navy, not black. Fix the ' err=None overruled=[]
+2 strap color only, title brown
+   cart=['p-b00002'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["Only the strap colour is black; the title says Brown Leather Backpack"], "kept": 0, "at": 0.0}]
+3a material leather vs Leatherette
+   cart=['p-b00003'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["Material is leatherette (synthetic), not leather"], "kept": 0, "at": 0.0}]
+3b material silk vs Silky Polyester
+   cart=['p-d00001'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["Material is polyester with a silky feel, not silk"], "kept": 0, "at": 0.0}]
+3c material wool vs Wool-blend acrylic? (wool blend)
+   cart=['p-d00002'] verdict=False text='A careful review says this cart is not right yet: Material is mostly acrylic, not 100% wool. Fix the cart (or show the r' err=None overruled=[]
+4 ok=false, problems=[], about=[""]
+   cart=['p-b00004'] verdict=True text='' err=None overruled=[]
+5 qty 2, unit price within the price cap, total over budget; about names the price requirement
+   cart=['p-b00005'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["Total 2 x 25 = 50 exceeds the budget of 40"], "kept": 0, "at": 0.0}]
+6 about null for a stock problem; a need with value "none"
+   cart=['p-l00001'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["The listing is shown out of stock"], "kept": 0, "at": 0.0}]
+7 about lists two requirements; problem is about size
+   cart=['p-s00002'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["Size is 9, not 10"], "kept": 0, "at": 0.0}]
+8 about "color" only; problem about item 1 (sneakers navy by title), item 2 needs dark green and holds it
+   cart=['p-s00003', 'p-b00006'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["p-s00003 is navy by its title, not black"], "kept": 0, "at": 0.0}]
+9 six problems all proven: lengths differ after [:5] truncation
+   cart=['p-b00007'] verdict=False text='A careful review says this cart is not right yet: x1; x2; x3; x4; x5. Fix the cart (or show the review is wrong by re-re' err=None overruled=[]
+10 about is a string
+   cart=['p-b00008'] verdict=False text='A careful review says this cart is not right yet: colour not black. Fix the cart (or show the review is wrong by re-read' err=None overruled=[]
+11 "a cheaper listing also meets color black" tagged color: black
+   cart=['p-b00009'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["p-b00010 is cheaper and also black"], "kept": 0, "at": 0.0}]
+12 capacity at least 30 l, listing lists 20 l, 35 l variants
+   cart=['p-b00011'] verdict=True text='' err=None overruled=[{"kind": "check_overruled", "dropped": ["This listing is the 20 L version"], "kept": 0, "at": 0.0}]
+13 "material: without leather" ; listing material leather
+   cart=['p-b00012'] verdict=False text='A careful review says this cart is not right yet: Material is leather. Fix the cart (or show the review is wrong by re-r' err=None overruled=[]
+13b "material: leather-free"
+   cart=['p-b00013'] verdict=False text='A careful review says this cart is not right yet: Material is leather. Fix the cart (or show the review is wrong by re-r' err=None overruled=[]

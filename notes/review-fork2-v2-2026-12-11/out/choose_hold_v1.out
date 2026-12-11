@@ -1,0 +1,6 @@
+reserve 2 msg_limit 3
+attempt 0 set_cart -> False | msg_used 1 | gate_due(choose) True
+attempt 1 set_cart -> False | msg_used 2 | gate_due(choose) True
+attempt 2 set_cart -> False | msg_used 3 | gate_due(choose) True
+attempt 3 set_cart -> True | msg_used 3 | gate_due(choose) True
+[('message_customer', 'Before I choose, could you tell me which brand you prefer?'), ('message_customer', 'Before I choose, could you tell me which brand you prefer?'), ('message_customer', 'Before I choose, could you tell me which brand you prefer?')]
