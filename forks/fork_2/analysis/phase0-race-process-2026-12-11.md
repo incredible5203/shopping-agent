@@ -88,6 +88,9 @@ label:
 - **`t-9f6dc8dd4f`, same order.** GLORY told the changed total again (662) and passed. `sasu_v8` had told 1241, then
   changed the cart and ordered without telling it again; it missed.
 - **`t-9ddab6e775`, same order.** `sasu_v8` told "54 cents" and passed. `cruz` told "total 0 cents" and missed.
+- **Within tasks.** In the 14 tasks with both a wrong and a right told total, a wrong total had 18 points more
+  process misses on average (45 wrong-total orders). The per-task differences vary widely, so this is moderate
+  evidence.
 
 ## 5. What is left unexplained
 
