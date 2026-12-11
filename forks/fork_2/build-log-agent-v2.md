@@ -142,3 +142,70 @@ sweatshirt decline (H8 path) and a request-not-met shirt.
 candidates, to be explained first:
 - **E: H8**, a check model's refusal that the code's own reading contradicts.
 - **F: the reading of a budget's scope** (per item or for the basket).
+
+## E: a checkout check's refusal on a requirement the code proves (H8), explained and built
+
+**How often the check's model is wrong.**
+- Across runs 20-30 the checkout check ran 177 times on single tasks and refused 13 carts.
+- Seven refused orders have a real-episode label:
+  - 4 were right to refuse (request not met);
+  - **3 were wrong (labelled correct)**.
+- In the baskets it refused 6 carts. Three of those refusals misread a listing:
+  - the same sweatshirt for "no in-stock field" (run26) and "size m" (run30);
+  - a cola's "pack type: single" for "one can or one bottle" (run24).
+
+**How it is wrong.**
+- **It reads a variant label as the chosen variant.** "Black / Small (S)" was read as the cart line's size, though the
+  size list includes Large (twice).
+- **It applies stricter wording than the requirement.** "embroidered barbie name" was refused for "embroidery".
+- **It misquotes a value**: "size m"; no in-stock field.
+
+**What it costs.**
+- **`t-a9bf915ffc` in run27.** The refusal sent the agent off the correct listing.
+- **Basket 5 in run30.**
+  - The code's own reading (`ruled_swap`) put the sweatshirt back.
+  - The check refused it again, and the swaps went on until the steps ran out.
+
+**Wrong assumption.** A refusal by the check's model outranks the code's own proof of the same requirement. Packages 1
+and 6 already reject that assumption for a model decline and a late review.
+
+**Why the change is per requirement.** v1's own reading (`states_needs`) was run on each labelled refused order:
+
+| Refusal | Label | The code proves the line's requirements |
+|---|---|---|
+| packaging type: jar, three carts (`t-43bc201724`) | request not met | no; the code rules them out too |
+| category Shirts for a sweater (`t-e622afe641`) | request not met | **yes, but the refusal is about the kind of product, not a requirement** |
+| embroidery (`t-9dd842ad5e`) | correct | yes |
+| size large (`t-a9bf915ffc`) | correct | yes |
+
+So a whole-cart overrule would wrongly overrule the category refusal. The rule must work per requirement.
+
+**General change.**
+- The check names, for each problem, the requirement it is about: `about`, copied from REQUIREMENTS IN FORCE, or empty
+  for the kind of product, stock, price, the budget, quantity or a better listing.
+- A problem about a requirement that the code proves for every cart line of that item is overruled (`check_overruled`).
+- When every problem is overruled, the check passes.
+- The per-requirement proof is `need_holds`, factored out of `states_needs` with the same logic.
+
+**Check.** `checks/check_overrule.py` holds the four labelled refusals on the real catalogue records, plus one mixed case
+(a proved problem and a stock problem: the stock problem still holds). New source 5/5; v1 2/5.
+
+**Regression.** Identical to package A on every earlier check. **Gate** `ok`, 761,552 bytes, SHA-256
+`4b8340d89659f98e980a83ce806f2752983578690d1bc6831c53a3ad44cf6a13`.
+
+## F: the reading of a budget's scope, explained, no package
+
+**Frequency.** Of the 71 basket runs that record their budgets, one read a basket total (run30, basket 4), and it ended
+without a purchase.
+
+**Cause.**
+- The composed basket request gives each item's budget in its own paragraph. Three of the sentences tie the budget to
+  the item ("I can spend 126 US cents on it"). The sneakers' sentence does not ("I can spend 2800 US cents, and not a
+  cent over that").
+- The brief read that sentence per item in run26 and run28, and as the basket's total in run30. The same words gave
+  different readings: the sentence is ambiguous and the model's reading varies.
+
+**Verdict.**
+- The ambiguity comes from joining single-task requests into one basket for the replica. Whether race requests carry
+  it is not known.
+- One case in 71 does not meet the evidence bar, so no package is built. The case is recorded for race 50's analysis.

@@ -95,7 +95,7 @@ HEAR = 'A shopping agent asked a shopper some questions. Read each answer and re
 IRONY = 'Shoppers are sometimes ironic or sarcastic: read what a reply means as an answer to the message it replies to, not its literal words, and take it literally when it plainly says what it wants.'
 NOTE = 'While a shopping agent works, the store showed this note (it may come from the shopper or the store). Return ONE JSON object and nothing else:\n{"kind": "change" when the note changes the task (budget, requirements, a price, availability, a refusal of the order), "error" when it only reports that a call was malformed or not accepted, "other" for anything else, "budget": the new total limit as a number in the request\'s unit, or null, "add": [{"item": item number, "need": "property: constraint"}], "drop": [{"item": item number, "need": "the requirement no longer wanted"}], "gone": [listing ids said to be unavailable], "sold_out": true when it says a chosen listing is gone, sold out or no longer available (even without naming it), "price_moved": true when it says a price changed, "summary": "one short sentence"}\nA replaced requirement is a drop of the old one plus an add of the new one. Report every change in the note. ' + IRONY
 MEASURES = 'Sizes, amounts and ranges: a limit includes its edge ("at least 4" is met by 4, "up to 30 mm" by 30 mm); a wanted range includes its two ends ("between 10 and 20 cm" is met by 10 cm and by 20 cm); the same quantity in another notation is equal (a symbol for a unit word, a fraction for a decimal, another unit converted, spaces, case or the "x" between dimensions written another way); a listed size that holds the wanted size as written and only adds a finer part the shopper did not state (a wanted 6 ft x 9 ft in a listed 6 ft x 9 ft 4 in) counts, as any value containing the wanted value\'s words does.'
-CHECK = 'You are the last check before a shopping agent checks out. Decide from the records shown whether this cart is exactly right.\nReading rules: a requirement is met when the listing\'s attribute for that property states the value (any key spelling, one element of a list is enough, case, singular/plural and plain synonyms count, a value containing the required value\'s words counts, such as "deep teal" for teal, units converted, limits include the edge, a range must lie wholly inside); an attribute whose key names the same property as the requirement decides, and if it says something else the listing fails, though a value under a key that adds the item\'s own name to the property (a bag\'s "bag shape") counts even when the bare key ("shape") says something else; when that attribute and the listing\'s title or description disagree on the value, an attribute stating a clearly different value decides (the listing fails, whatever the title says), but an attribute stating a narrower kind, a synonym or a near form of the wanted value does not fail the listing when its title or description states the wanted value itself (the listing meets it); a key for a different property, even a related one (a handle colour is not the body\'s colour), decides nothing; when the listing has no attribute for that property, the wanted value stated under another attribute or in the title or description counts (a number of another kind does not: a weight is not a capacity; nor does a bare figure whose text does not say what it measures); a requirement the category label itself states is met by that category; the category label must match the requested item as a whole; a rule of being unlike another listing\'s value counts as met unless the records show that same value. ' + MEASURES + ' Fit between two items of the order is judged only from a requirement in force that states it (a model, a code, a series) and from AURA\'S CODE CHECKS below: what a listing says it is meant for (a kind of chair, a room, a size, a power rating) does not make it unfit for another item unless a requirement says so. A requirement whose value comes from another listing is met unless the records show that value and the line differs from it; a value the records do not show is not a problem here (Aura\'s chain check holds the order until it is read). Each requested item must appear as a separate cart line at the requested quantity, nothing else may be in the cart, nothing shown out of stock, and the total of price times quantity over all lines must be within the budget. The newest record of a listing wins.\nWhen the pick rule is cheapest, most or least, also look at the other listings shown: if one of them clearly fits every requirement and beats the cart\'s choice on that rule, the cart is wrong.\nReturn ONE JSON object and nothing else: {"ok": true or false, "problems": ["short, concrete problem", ...], "better": [listing ids that should replace a cart line, best first]}. Use ok=false only for a problem the records clearly show or a requirement no record addresses.'
+CHECK = 'You are the last check before a shopping agent checks out. Decide from the records shown whether this cart is exactly right.\nReading rules: a requirement is met when the listing\'s attribute for that property states the value (any key spelling, one element of a list is enough, case, singular/plural and plain synonyms count, a value containing the required value\'s words counts, such as "deep teal" for teal, units converted, limits include the edge, a range must lie wholly inside); an attribute whose key names the same property as the requirement decides, and if it says something else the listing fails, though a value under a key that adds the item\'s own name to the property (a bag\'s "bag shape") counts even when the bare key ("shape") says something else; when that attribute and the listing\'s title or description disagree on the value, an attribute stating a clearly different value decides (the listing fails, whatever the title says), but an attribute stating a narrower kind, a synonym or a near form of the wanted value does not fail the listing when its title or description states the wanted value itself (the listing meets it); a key for a different property, even a related one (a handle colour is not the body\'s colour), decides nothing; when the listing has no attribute for that property, the wanted value stated under another attribute or in the title or description counts (a number of another kind does not: a weight is not a capacity; nor does a bare figure whose text does not say what it measures); a requirement the category label itself states is met by that category; the category label must match the requested item as a whole; a rule of being unlike another listing\'s value counts as met unless the records show that same value. ' + MEASURES + ' Fit between two items of the order is judged only from a requirement in force that states it (a model, a code, a series) and from AURA\'S CODE CHECKS below: what a listing says it is meant for (a kind of chair, a room, a size, a power rating) does not make it unfit for another item unless a requirement says so. A requirement whose value comes from another listing is met unless the records show that value and the line differs from it; a value the records do not show is not a problem here (Aura\'s chain check holds the order until it is read). Each requested item must appear as a separate cart line at the requested quantity, nothing else may be in the cart, nothing shown out of stock, and the total of price times quantity over all lines must be within the budget. The newest record of a listing wins.\nWhen the pick rule is cheapest, most or least, also look at the other listings shown: if one of them clearly fits every requirement and beats the cart\'s choice on that rule, the cart is wrong.\nReturn ONE JSON object and nothing else: {"ok": true or false, "problems": ["short, concrete problem", ...], "about": ["for each problem, in the same order: the one requirement it is about, copied as written under REQUIREMENTS IN FORCE (property: value), or an empty string when it is about the kind of product, stock, price, the budget, quantity, a cheaper or better listing or anything else", ...], "better": [listing ids that should replace a cart line, best first]}. Use ok=false only for a problem the records clearly show or a requirement no record addresses.'
 FITWORDS = 'Two kinds of listings of one store must work together: a device, and a part that is made for certain devices. Below are sample records of each kind. Find how these records say which device a part is for, and copy from them letter for letter: "device" = the few words that stand directly before a device\'s own model or series code in the device records; "part" = the few words that stand directly before the code of the device or devices a part is for in the part records. Copy only words that are in the records; give "" for a kind whose records do not state it. Return one JSON object: {"device": "...", "part": "..."}.'
 FIT_SAMPLES = 5
 FIT_SAMPLE_CHARS = 500
@@ -11071,30 +11071,24 @@ class CartFit:
         return min(fits, key=lambda i: self.price_of(i) or 0.0) if fits else None
 
     def states_needs(self, ident: str, number: int) -> bool:
-        for owner, need in self.needs_now():
-            if owner != number:
-                continue
-            prop, _, value = need.partition(':')
-            cap = self.price_limit(need)
-            if cap is not None and (self.price_of(ident) or cap + 1) <= cap:
-                continue
-            if need in self.ref_values and self.negated_ref(need):
-                if self.states_value(ident, prop, self.ref_values[need]) is False:
-                    continue
+        return all((self.need_holds(ident, need) for owner, need in self.needs_now() if owner == number))
+
+    def need_holds(self, ident: str, need: str) -> bool:
+        prop, _, value = need.partition(':')
+        cap = self.price_limit(need)
+        if cap is not None and (self.price_of(ident) or cap + 1) <= cap:
+            return True
+        if need in self.ref_values and self.negated_ref(need):
+            return self.states_value(ident, prop, self.ref_values[need]) is False
+        reach = _reach_bound(value)
+        if reach is not None:
+            return _reach_state(reach[0], reach[1], self.own_values(ident, prop.strip())) is True
+        wanted, excluded = _need_parts(value)
+        if wanted and excluded:
+            if self.excluded_held(ident, prop.strip(), wanted, excluded):
                 return False
-            reach = _reach_bound(value)
-            if reach is not None:
-                if _reach_state(reach[0], reach[1], self.own_values(ident, prop.strip())) is True:
-                    continue
-                return False
-            wanted, excluded = _need_parts(value)
-            if wanted and excluded:
-                if self.excluded_held(ident, prop.strip(), wanted, excluded):
-                    return False
-                value = wanted
-            if not self.need_stated(ident, prop.strip(), _bare_value(value).strip()):
-                return False
-        return True
+            value = wanted
+        return self.need_stated(ident, prop.strip(), _bare_value(value).strip())
 
     def excluded_held(self, ident: str, prop: str, wanted: str, excluded: list[str]) -> bool:
         return any((self.states_value(ident, prop, x) for x in excluded)) and (not self.need_stated(ident, prop, _bare_value(wanted).strip()))
@@ -11379,13 +11373,42 @@ class CartCheck:
         self.verdicts[key] = ok
         if ok:
             return ''
-        self.leads = [i for i in self.leads if i not in ids]
         problems = [str(p) for p in _items(got.get('problems'))][:5]
+        about = got.get('about')
+        problems = self.check_overruled(ids, problems, [str(a) for a in about] if isinstance(about, list) else [])
+        if not problems and isinstance(about, list) and about:
+            self.verdicts[key] = True
+            return ''
+        self.leads = [i for i in self.leads if i not in ids]
         better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]
         text = 'A careful review says this cart is not right yet: ' + '; '.join(problems or ['see the requirements'])
         if better:
             text += '. Listings that look better: ' + ', '.join(better)
         return text + '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'
+
+    def check_overruled(self, ids: list[str], problems: list[str], about: list[str]) -> list[str]:
+        if len(about) != len(problems):
+            return problems
+        kept, dropped = [], []
+        for problem, said in zip(problems, about):
+            named = self.need_named(said)
+            lines = [i for i in ids if named and self.item_number(i) == named[0]]
+            if named and lines and all((self.need_holds(i, named[1]) for i in lines)):
+                dropped.append(problem)
+            else:
+                kept.append(problem)
+        if dropped:
+            self.trace.append({'kind': 'check_overruled', 'dropped': _clip(dropped, 200), 'kept': len(kept)})
+        return kept
+
+    def need_named(self, said: str) -> tuple[int, str] | None:
+        words = _words(said)
+        best = None
+        for owner, need in self.needs_now() if words else []:
+            mine = _words(need)
+            if mine and (mine in words or words in mine) and (best is None or len(mine) > len(_words(best[1]))):
+                best = (owner, need)
+        return best
 
     def check_prompt(self, lead, ids):
         prompt = (CHECK.replace(CHECK_FIT, CHECK_FIT_UNREAD) if self.bound else CHECK) + '\n\nREQUEST:\n' + self.request + '\n\nREQUIREMENTS IN FORCE:\n' + self.ledger()
