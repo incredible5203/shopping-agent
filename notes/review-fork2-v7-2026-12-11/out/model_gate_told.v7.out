@@ -1,0 +1,15 @@
+== v7 (8ede13d9)
+reply 'Yes, go ahead.' | needs [] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Yes, go ahead, as long as it is black.' | needs ['color: black'] | asks 1 | bought None | stood 4
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the 
+   checkout -> Not run yet. At the approval step the shopper held this basket ("color: black"), and no me
+   checkout -> Not run yet. At the approval step the shopper held this basket ("color: black"), and no me
+reply 'Yes, go ahead. Oh, and it has to be cotton.' | needs ['material: cotton'] | asks 1 | bought None | stood 4
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the 
+   checkout -> Not run yet. At the approval step the shopper held this basket ("material: cotton"), and n
+   checkout -> Not run yet. At the approval step the shopper held this basket ("material: cotton"), and n
+reply 'Hmm, it has to be wool, actually.' | needs ['material: wool'] | asks 1 | bought None | stood 2
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the 
+   checkout -> Not run yet. At the approval step the shopper held this basket ("material: wool"), and no 
+   checkout -> Not run yet. At the approval step the shopper held this basket ("material: wool"), and no 

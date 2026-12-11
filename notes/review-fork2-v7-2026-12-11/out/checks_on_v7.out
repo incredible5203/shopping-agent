@@ -1,0 +1,48 @@
+fork_2 checks on the v7 working source (8ede13d9), python3 -I CHECK AGENT [DATA]
+data: notes/qualifying-replica/data (catalogue.jsonl.gz, tasks.json.gz); brief_conflicts over fork_2 eval runs 25-38
+
+authority_r1_r2      passed 6 of 6
+budgets              passed 7 of 7
+caps                 passed 5 of 5
+ceiling              passed 7 of 7
+cost_replay          passed
+d123_replay          passed
+decline_verify       passed 6 of 6
+evidence             passed 13 of 13
+finish_rule          passed 6 of 6
+heard_named          passed
+interview            passed 4 of 4
+items                passed 5 of 5
+nested_schemas       passed 7 of 7
+no_wrong_decline     passed 5 of 5
+order_gate           passed 6 of 6
+overrule_strict      passed 20 of 20
+pick_code            passed 9 of 9
+picks                passed 8 of 8
+plan_room            passed 5 of 5
+process_steps        passed 8 of 8
+reading              passed 8 of 8
+refusals             passed 5 of 5
+review_v4_cases      passed 63 of 63
+review_v5_cases      passed 14 of 14
+silent_search        passed 2 of 2
+twin_keys            passed 4 of 4
+vocab_binding        passed
+check_overrule       passed 5 of 5 (v6: passed 5 of 5; outputs identical: yes)
+choose_told          passed 6 of 6 (v6: passed 6 of 6; outputs identical: yes)
+decline_tasks        passed 3 of 3 (v6: passed 3 of 3; outputs identical: yes)
+late_buy             passed 4 of 4 (v6: passed 4 of 4; outputs identical: yes)
+near_hold_cases      passed 8 of 8 (v6: passed 8 of 8; outputs identical: yes)
+brief_conflicts      passed (v6: passed; outputs identical: yes)
+hidden_needs         not run: needs a planner calls file in the run format (episode 'SLOT:task', call 1 the plan); none on disk matches. v7 changes neither the planner nor value matching.
+value_match          not run: same input as hidden_needs.
+race_shopper         not run: needs planner_probe results recorded for this agent version.
+
+== authority_r1_r2 (the builder's R1/R2 replay)
+ok  R1 refusals at every ask, 3 and 2 messages: no purchase | message limit 3: ended None | asks 3 | calls ['cart_set', 'o / message limit 2: ended None | asks 2 | calls ['cart_set', 'o
+ok  R1 a "no", then the final finish, at every step budget: no purchase | 4 budgets
+ok  R1 "no" at every ask with the loop and finish: no purchase | 4 cases
+ok  R1 control: "wait, not yet", then "yes" later: bought after the second ask | final: ended ('bought', {'p-h1': 1}) | asks 2 | calls ['cart_set', 'message_customer', 'open_item', 'cart_show', 'messag
+ok  R2 run44's late review: no lead, no purchase on the unproven glasses | lead False, bought [] [], trace ['late_unproven', 'review_unproven']
+ok  R2 control: a fit that states every requirement is named and bought | lead True, bought ['p-c0ntr01aaaa1']
+passed 6 of 6

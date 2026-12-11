@@ -1,0 +1,19 @@
+build gate: python3 -I forks/fork_1/build_fork.py --line fork_2 --json OUT (dist = agent.py = 8ede13d9 before and after)
+  artifact_bytes: 799465
+  artifact_sha256: 8ede13d9dff857e7a668c66cd8dcdce2440e0f92f7aa4d74f1ccf9143f883dfb
+  size_ok: True
+  agent_main: True
+  security_faults: []
+  identity_findings: []
+  explanatory_text: []
+  team_identity: []
+  similarity_ok: True
+  ok: True
+  similarity {'against': 'source.sasu_v8', 'structural_jaccard': 0.798038, 'prompt_jaccard': 0.930267, 'identical_functions': 979}
+  similarity {'against': 'public.sasu_v1', 'structural_jaccard': 0.777365, 'prompt_jaccard': 0.938966, 'identical_functions': 959}
+  similarity {'against': 'team.mixed_adaptive.repaired_primary', 'structural_jaccard': 0.012408, 'prompt_jaccard': 0.0, 'identical_functions': 0}
+team check: python3 -I forks/fork_1/analysis/tools/team_check.py --artifact forks/fork_2/dist/agent.py --json OUT
+  max_structural_jaccard: 0.012408
+  identical_functions: 0
+  shared_prompt_paragraphs: 0
+  ok: True
