@@ -941,8 +941,9 @@ def _near_within(limit: str, value: str) -> bool | None:
     return any((x >= bound - 1e-09 if low else x <= bound + 1e-09 for x in seen))
 
 BRIEF_AMOUNT = re.compile('(?:[$\u20ac\u00a3]\\s?(\\d[\\d,]*(?:\\.\\d+)?))|(\\d[\\d,]*(?:\\.\\d+)?)\\s?(?:us\\s+)?(?:cents?\\b|cts?\\b|\u00a2|dollars?\\b|usd\\b|euros?\\b|pounds?\\b|pence\\b)', re.I)
-BRIEF_MARKER = re.compile("\\b(must|has to|have to|got to|needs? to be)\\b", re.I)
-MARKER_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must has have had got need needs want wants it its this that these those me my mine you your we our i will would should could can do does did so just also one thing things what which there here then than very really please something every all each some them they he she his her who whom when where why how if else than been being am are was were'.split())
+
+def _same_money(said: float, held: float) -> bool:
+    return abs(said - held) < 1e-06 or abs(said * 100 - held) < 1e-06 or abs(said - held * 100) < 1e-06
 
 def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, float]]]:
     total = brief.get('budget')
@@ -951,6 +952,42 @@ def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, 
     return (total, limits)
 
 GROUND_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must'.split())
+
+GROUND_NUMBERS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'hundred': 100}
+
+def _ground_parts(text: Any) -> tuple[set[float], frozenset[str], frozenset[str]]:
+    low = re.sub('(?<=\\d),(?=\\d)', '', str(text or '').lower())
+    numbers = {float(x) for x in re.findall('\\d+(?:\\.\\d+)?', low)} | {float(GROUND_NUMBERS[w]) for w in re.findall('[a-z]+', low) if w in GROUND_NUMBERS}
+    units = _plain_words(' '.join(re.findall('\\d\\s*-?\\s*([a-z]{1,8})(?![a-z])', low)))
+    words = _plain_words(re.sub('\\d+(?:\\.\\d+)?\\s*-?\\s*(?:[a-z]{1,8}(?![a-z]))?', ' ', low)) - GROUND_FREE - frozenset(GROUND_NUMBERS)
+    return (numbers, words, units)
+
+def _ground_forms(word: str) -> set[str]:
+    out = {word}
+    if word.endswith('ie'):
+        out.add(word[:-2] + 'y')
+    if word.endswith('e') and len(word) > 3:
+        out.add(word[:-1])
+    return out
+
+def _ground_alike(a: str, b: str) -> bool:
+    return bool(_ground_forms(a) & _ground_forms(b)) or _word_alike(a, b) or _word_alike(b, a)
+
+def _ground_held(words: Any, said: frozenset[str]) -> bool:
+    return all((any((_ground_alike(w, x) for x in said)) for w in words))
+
+def _need_grounded(names: frozenset[str], value: str, question: str, answer: str) -> bool:
+    said, asked = (_plain_words(answer), _plain_words(question))
+    numbers, words, units = _ground_parts(value)
+    if not numbers <= _ground_parts(answer)[0]:
+        return False
+    if words and _ground_held(words, asked) and (not _ground_held(words, said)):
+        return False
+    if _ground_held(names, said):
+        return True
+    if not (numbers or words) or not _ground_held(words, said):
+        return False
+    return any((_ground_alike(w, x) for w in names | words | units for x in asked))
 
 def _plain_words(text: Any) -> frozenset[str]:
     return _spelled(' '.join(re.findall('[A-Za-z0-9]+', str(text or ''))))
@@ -1161,11 +1198,7 @@ def _resolved(schema: Any, root: Any=None, depth: int=0) -> Any:
     for part in schema.get('allOf') or [] if isinstance(schema.get('allOf'), list) else []:
         part = _resolved(part, root, depth + 1)
         if isinstance(part, dict):
-            out['properties'] = {**(out.get('properties') or {}), **(part.get('properties') or {})}
-            out['required'] = list(dict.fromkeys(list(out.get('required') or []) + list(part.get('required') or [])))
-            for key in ('type', 'additionalProperties', 'description'):
-                if key in part and key not in out:
-                    out[key] = part[key]
+            out = _merged(out, part)
     if isinstance(out.get('properties'), dict):
         out['properties'] = {k: _resolved(v, root, depth + 1) for k, v in out['properties'].items()}
     for key in ('items', 'additionalProperties'):
@@ -1184,12 +1217,43 @@ def _resolved(schema: Any, root: Any=None, depth: int=0) -> Any:
                 out.setdefault('required', list(whole.get('required') or []))
     return out
 
+def _merged(out: dict[str, Any], part: dict[str, Any]) -> dict[str, Any]:
+    out = dict(out)
+    for key, val in part.items():
+        have = out.get(key)
+        if key == 'properties' and isinstance(val, dict):
+            props = dict(have) if isinstance(have, dict) else {}
+            for name, sub in val.items():
+                props[name] = _merged(props[name], sub) if isinstance(props.get(name), dict) and isinstance(sub, dict) else sub
+            out[key] = props
+        elif key == 'required' and isinstance(val, list):
+            out[key] = list(dict.fromkeys(list(have or []) + val))
+        elif key not in out:
+            out[key] = val
+        elif key == 'enum' and isinstance(val, list) and isinstance(have, list):
+            out[key] = [v for v in have if v in val]
+        elif key == 'type':
+            mine, theirs = (have if isinstance(have, list) else [have], val if isinstance(val, list) else [val])
+            both = [t for t in mine if t in theirs] or mine
+            out[key] = both[0] if len(both) == 1 else both
+        elif key in ('minimum', 'exclusiveMinimum', 'minLength', 'minItems') and isinstance(val, (int, float)) and isinstance(have, (int, float)):
+            out[key] = max(have, val)
+        elif key in ('maximum', 'exclusiveMaximum', 'maxLength', 'maxItems') and isinstance(val, (int, float)) and isinstance(have, (int, float)):
+            out[key] = min(have, val)
+    return out
+
 def _branch(value: Any, schema: dict[str, Any]) -> dict[str, Any]:
     branches = [b for b in (schema.get('anyOf') or schema.get('oneOf') or []) if isinstance(b, dict)]
     if not branches:
         return schema
     base = {k: v for k, v in schema.items() if k not in ('anyOf', 'oneOf', 'type', 'properties', 'required')}
-    fit = next((b for b in branches if not _kinds(b) or any((_fits_kind(value, k) for k in _kinds(b)))), None)
+    kinded = [b for b in branches if not _kinds(b) or any((_fits_kind(value, k) for k in _kinds(b)))]
+    for b in kinded + [b for b in branches if b not in kinded]:
+        trial: list[str] = []
+        _shape(value, {**base, **b}, 'args', trial)
+        if not trial:
+            return {**base, **b}
+    fit = kinded[0] if kinded else None
     if fit is None:
         fit = next((b for b in branches if any((_fits_kind(_coerced(_kinds(b), value), k) for k in _kinds(b)))), branches[0])
     return {**base, **fit}
@@ -1228,7 +1292,10 @@ def _shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
         if value not in options:
             faults.append(f'{where}: allowed values are {options}')
     if 'const' in schema and value != schema['const']:
-        value = schema['const']
+        if isinstance(value, str) and isinstance(schema['const'], str) and value.strip().lower() == schema['const'].lower():
+            value = schema['const']
+        else:
+            faults.append(f"{where} must be {_dump(schema['const'])}")
     if isinstance(value, str) and isinstance(schema.get('maxLength'), int) and (len(value) > schema['maxLength']):
         value = _cut_words(value, schema['maxLength'])
     if isinstance(value, str) and isinstance(schema.get('minLength'), int) and (len(value) < schema['minLength']):
@@ -2455,16 +2522,33 @@ class Request:
         self.trace.append({'kind': 'brief_conflicts', 'found': conflicts})
         if conflicts and (not self.no_credit):
             again = self.ask('brief.check', prompt + '\n\nA CODE CHECK OF A FIRST READING OF THIS REQUEST FOUND THESE CONFLICTS WITH THE REQUEST TEXT. Read the request again and resolve each one in your JSON:\n' + '\n'.join(('- ' + c for c in conflicts))) or {}
-            if _items(again.get('items')) and isinstance(again.get('roles'), dict) and again['roles'].get('buy'):
-                left = self.brief_conflicts(again)
-                self.trace.append({'kind': 'brief_rechecked', 'found': left})
-                if len(left) < len(conflicts):
-                    brief, conflicts = (again, left)
-        total, limits = _brief_limits(brief)
-        if total is not None and limits and brief.get('budget_scope') != 'each' and total < max((b for _, b in limits)) - 1e-09:
-            self.trace.append({'kind': 'brief_total_dropped', 'total': total})
-            brief = {**brief, 'budget': None, 'budget_scope': 'each'}
+            fixed = self.budget_fields(brief, again)
+            self.trace.append({'kind': 'brief_rechecked', 'taken': fixed is not None, 'budget': (fixed or again).get('budget'), 'scope': (fixed or again).get('budget_scope')})
+            if fixed is not None:
+                brief = fixed
         return brief
+
+    def budget_fields(self, brief: dict[str, Any], again: Any) -> dict[str, Any] | None:
+        mine = [i for i in _items(brief.get('items')) if isinstance(i, dict)]
+        theirs = [i for i in _items(again.get('items')) if isinstance(i, dict)] if isinstance(again, dict) else []
+        if not mine or len(mine) != len(theirs) or len(mine) != len(_items(brief.get('items'))):
+            return None
+        fixed = {**brief, 'budget': again.get('budget'), 'budget_scope': again.get('budget_scope'), 'items': [{**a, 'budget': b.get('budget')} for a, b in zip(mine, theirs)]}
+        total, limits = _brief_limits(fixed)
+        held = [h for h in [total] + [b for _, b in limits] if h is not None]
+        said = self.money_said()
+        quoted = self.money_said(self.money_sentences(brief))
+        if self.brief_conflicts(fixed) or any((not any((_same_money(x, h) for x in said)) for h in held)) or any((not any((_same_money(x, h) for h in held)) for x in quoted)):
+            return None
+        return fixed
+
+    def money_said(self, sentences: list[str] | None=None) -> list[float]:
+        return [float((found.group(1) or found.group(2)).replace(',', '')) for text in (sentences if sentences is not None else [self.request]) for found in BRIEF_AMOUNT.finditer(text)]
+
+    def money_sentences(self, brief: dict[str, Any]) -> list[str]:
+        total, limits = _brief_limits(brief)
+        held = [h for h in [total] + [b for _, b in limits] if h is not None]
+        return [s for s in re.split('(?<=[.!?])\\s+', self.request) if any((_same_money(x, h) for x in self.money_said([s]) for h in held))]
 
     def brief_conflicts(self, brief: dict[str, Any]) -> list[str]:
         out: list[str] = []
@@ -2472,21 +2556,11 @@ class Request:
         items = [i for i in _items(brief.get('items')) if isinstance(i, dict)]
         if total is not None and limits and brief.get('budget_scope') != 'each':
             name, top = max(limits, key=lambda x: x[1])
+            quoted = ' '.join((f'"{s.strip()[:160]}"' for s in self.money_sentences(brief)))
             if total < top - 1e-09:
-                out.append(f'the whole-order budget {total:g} is below the limit {top:g} the request gives the {name} alone; where each item has its own limit, there is no whole-order total unless the request states one')
+                out.append(f'the whole-order budget {total:g} is below the limit {top:g} the reading gives the {name} alone; keep a whole-order total only if the request\'s own words state one for the whole order. The request says: ' + quoted)
             elif len(items) >= 2 and any((abs(total - b) < 1e-09 for _, b in limits)):
-                out.append(f'the whole-order budget {total:g} equals one item\'s own limit; check whether the request gives that amount to one item only')
-        held = [h for h in [total] + [b for _, b in limits] if h is not None]
-        for found in BRIEF_AMOUNT.finditer(self.request):
-            number = float((found.group(1) or found.group(2)).replace(',', ''))
-            if not any((abs(number - h) < 1e-06 or abs(number * 100 - h) < 1e-06 or abs(number - h * 100) < 1e-06 for h in held)):
-                out.append(f'the request names the amount "{found.group(0).strip()}", and no budget in the reading holds it')
-        texts = _plain_words(_dump(brief)) - MARKER_FREE
-        for sentence in re.split('(?<=[.!?])\\s+', self.request):
-            if BRIEF_MARKER.search(sentence) and (not BRIEF_AMOUNT.search(sentence)):
-                words = {w for w in _plain_words(sentence) - MARKER_FREE if not w.isdigit() and len(w) > 2}
-                if words and (not words & texts):
-                    out.append(f'the request says "{sentence.strip()[:160]}", and nothing in the reading holds it')
+                out.append(f'the whole-order budget {total:g} equals one item\'s own limit; check whether the request gives that amount to one item only. The request says: ' + quoted)
         return list(dict.fromkeys(out))[:6]
 
     def reread_brief(self, brief, prompt):
@@ -8242,13 +8316,12 @@ class Interview:
         needs = heard.get('needs') if isinstance(heard, dict) else None
         if not isinstance(needs, list) or not needs:
             return heard
-        pairs = [(_plain_words(question), _plain_words(answer)) for _, question, answer in sent]
         keep, gone = ([], [])
         for entry in needs:
             need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
             prop, colon, value = need.partition(':')
-            names, values = (_plain_words(prop), _plain_words(_bare_value(value)) - GROUND_FREE)
-            grounded = any((values <= said and (names <= said or names <= asked) for asked, said in pairs))
+            names = _plain_words(prop)
+            grounded = any((_need_grounded(names, _bare_value(value), question, answer) for _, question, answer in sent))
             (gone if colon and names and (not grounded) else keep).append(entry)
         if not gone:
             return heard
@@ -10353,6 +10426,7 @@ class CartGate:
         self.gate_msgs = 0
         self.total_told: tuple[str, float] | None = None
         self.gate_ok: set[tuple[str, str]] = set()
+        self.gate_no: tuple[str, str] | None = None
         self.done_log: list[str] = []
         self.done_steps: list[int] = []
         self.note_sold = False
@@ -10425,6 +10499,8 @@ class CartGate:
         steps = [p for p in self.process if p['when'] == stage]
         if not steps or self.finished or (not self.gate_due(stage)):
             return (True, '')
+        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}':
+            return (False, self.gate_no[1])
         ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
         tools = [f"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_dump(t['function'].get('parameters') or {})}" for t in self.tools if t['function']['name'] not in ending]
         said: list[str] = []
@@ -11572,7 +11648,8 @@ class CartCheck:
         for problem, said in zip(problems, about):
             owners = sorted({n for n, _ in self.needs_named(said)}) if not any((i in problem for i in others)) else []
             need = self.needs_named(said)[0][1] if owners else ''
-            lines = {n: [i for i in ids if self.item_number(i) == n] for n in owners}
+            owned = self.line_items(ids)
+            lines = {n: [i for i in ids if owned.get(i) == n] for n in owners}
             if owners and all(lines.values()) and all((self.need_holds(i, need, True) for n in owners for i in lines[n])):
                 dropped.append(problem)
             else:
@@ -12275,6 +12352,7 @@ class Ending:
         self.late_held = False
         self.pick_swaps: set[tuple[str, str]] = set()
         self.silent_searched: set[tuple[int, str]] = set()
+        self.proven_refused: set[str] = set()
         self.lead_items: dict[str, list[str]] = {}
         self.confirmed: str | None = None
         self.completed = False
@@ -12758,6 +12836,23 @@ class Ending:
                 self.trace.append({'kind': 'short_cart_refused', 'lines': self.cart_ids()})
         return whole
 
+    def line_items(self, ids: list[str] | None=None) -> dict[str, int]:
+        lines = list(ids) if ids is not None else [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        owners = {i: [n for n in mine if n] for i, mine in self.line_owners(lines).items()}
+        for line, mine in owners.items():
+            if not mine and self.item_number(line):
+                owners[line] = [self.item_number(line)]
+            elif len(mine) > 1:
+                proven = [n for n in mine if self.line_proven(line, n)]
+                if len(proven) == 1:
+                    owners[line] = proven
+        taken = {mine[0] for mine in owners.values() if len(mine) == 1}
+        for line, mine in owners.items():
+            rest = [n for n in mine if n not in taken]
+            if len(mine) > 1 and len(rest) == 1:
+                owners[line] = rest
+        return {line: mine[0] for line, mine in owners.items() if len(mine) == 1}
+
     def proven_candidates(self, number: int, others: float=0.0) -> list[str]:
         item = self.items[number - 1]
         each = self.brief.get('budget_scope') == 'each'
@@ -12766,7 +12861,7 @@ class Ending:
         out = []
         for i in self.named_ids(number):
             price = self.price_of(i)
-            if i not in self.full or price is None or (not self.buyable(i)) or self.sold_out(i):
+            if i not in self.full or price is None or (not self.buyable(i)) or self.sold_out(i) or (i in self.proven_refused):
                 continue
             if cap is not None and price > cap + 1e-09:
                 continue
@@ -12787,13 +12882,21 @@ class Ending:
         calls = self.cart_calls(lines, [old]) if cart else None
         if not calls or len(calls) + keep > self.left():
             return False
+        if len(calls) > 1:
+            calls = calls[1:] + calls[:1]
         for args in calls:
             faults: list[str] = []
             args = _shape(args, self.schemas.get(cart), 'args', faults)
             reply = None if faults else self.act(cart, args)
             if reply is None:
                 return False
-            self.note_cart(cart, args, reply.get('observation'))
+            seen = reply.get('observation')
+            self.note_cart(cart, args, seen)
+            if _cart_refused(seen):
+                if new in _dump(args):
+                    self.proven_refused.add(new)
+                self.trace.append({'kind': 'swap_refused', 'line': old, 'new': new, 'reply': _clip(seen, 200)})
+                return False
             if self.finished:
                 return False
         return True
@@ -12806,8 +12909,9 @@ class Ending:
         if self.finished or self.left() <= self.tail() + 1:
             return ''
         cart = self.cart_ids()
+        owned = self.line_items()
         for line in cart:
-            number = self.item_number(line)
+            number = owned.get(line, 0)
             if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
                 continue
             pool = [i for i in self.proven_candidates(number, self.others_cost(cart, line)) if i != line]
@@ -12835,8 +12939,9 @@ class Ending:
         if self.finished or self.left() < self.tail() + self.limits.value_room:
             return ''
         cart = self.cart_ids()
+        owned = self.line_items()
         for line in cart:
-            number = self.item_number(line)
+            number = owned.get(line, 0)
             if not number:
                 continue
             for owner, need in self.needs_now():
@@ -12861,31 +12966,25 @@ class Ending:
         each = self.brief.get('budget_scope') == 'each'
         picks: dict[str, int] = {}
         spent = 0.0
-        cart = self.cart_ids()
+        owned = self.line_items()
         for number, item in enumerate(self.items, 1):
-            held = [i for i in cart if self.item_number(i) == number and i in self.full and self.buyable(i) and (not self.sold_out(i)) and self.line_proven(i, number)]
-            pool = held or self.proven_candidates(number, 0.0 if each else spent)
-            if not pool:
+            pool = self.proven_candidates(number, 0.0 if each else spent)
+            held = [i for i in pool if owned.get(i) == number]
+            pick = (held or pool or [''])[0]
+            if not pick:
                 return None
-            picks[pool[0]] = item.qty
-            spent += (self.price_of(pool[0]) or 0.0) * item.qty
+            picks[pick] = picks.get(pick, 0) + item.qty
+            spent += (self.price_of(pick) or 0.0) * item.qty
         if isinstance(self.budget, (int, float)) and (not each) and spent > self.budget + 1e-09:
             return None
         return picks
 
-    @_soft(False)
-    def order_proven(self, why: str) -> bool:
-        buy = self.roles.get('buy')
-        if self.finished or not buy or (not self.items):
-            return False
-        picks = self.proven_basket()
-        if not picks:
-            return False
+    def cart_basket(self, picks: dict[str, int], why: str) -> bool | None:
         cart = self.roles.get('cart') or ''
-        lines = {i: self.cart_lines.get(i, 0) for i in self.cart_ids()}
-        drop = [i for i in self.cart_ids() if i not in picks and (lines.get(i) or 0) > 0]
+        drop = [i for i in self.cart_ids() if i not in picks and (self.held_units(i) or 0) > 0]
         calls = self.cart_calls(picks, drop) if cart else None
-        if calls is None or len(calls) + 1 > self.left():
+        approval = self.limits.gate_steps - 1 if any((p['when'] == 'order' for p in self.process)) else 0
+        if calls is None or len(calls) + 1 + approval > self.left():
             self.trace.append({'kind': 'proven_order_no_room', 'why': why, 'picks': picks})
             return False
         self.trace.append({'kind': 'proven_order', 'why': why, 'picks': picks})
@@ -12895,11 +12994,42 @@ class Ending:
             reply = None if faults else self.act(cart, args)
             if reply is None or self.finished:
                 return False
-            self.note_cart(cart, args, reply.get('observation'))
-        if self.left() >= self.limits.gate_steps + 1:
-            self.gate('order')
+            seen = reply.get('observation')
+            self.note_cart(cart, args, seen)
+            if _cart_refused(seen):
+                self.proven_refused |= {i for i in picks if i in _dump(args)}
+                self.trace.append({'kind': 'proven_order_refused', 'why': why, 'reply': _clip(seen, 200)})
+                return None
+        return True
+
+    @_soft(False)
+    def order_proven(self, why: str) -> bool:
+        buy = self.roles.get('buy')
+        if self.finished or not buy or (not self.items):
+            return False
+        picks: dict[str, int] | None = None
+        carted: bool | None = None
+        for _ in range(2):
+            picks = self.proven_basket()
+            if not picks:
+                return False
+            carted = self.cart_basket(picks, why)
+            if carted is not None:
+                break
+        if not carted or not picks:
+            return False
+        if self.left() >= self.limits.gate_steps:
+            go, said = self.gate('order')
+            if not go:
+                self.gate_no = (self.cart_mark() + f'#{self.version}', said)
+                self.trace.append({'kind': 'proven_order_held', 'why': why, 'said': said[:300]})
+                return False
         if self.finished or self.left() <= 0:
             return self.finished
+        held = {i for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
+        if held != set(picks) or any((self.sold_out(i) for i in picks)):
+            self.trace.append({'kind': 'proven_order_unmatched', 'why': why, 'cart': sorted(held), 'picks': picks})
+            return False
         faults = []
         args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
         if faults:

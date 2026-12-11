@@ -1,6 +1,8 @@
-# fork_2 update plan: `agent_v5.py` (draft)
+# fork_2 update plan: `agent_v5.py` (confirmed)
 
-**Status.** Draft for the user's confirmation, written December 11, 2026, about 09:30 UTC. The user asked for it after
+**Status.** Confirmed by the user on December 11, 2026, about 09:33 UTC, with the spend raise of section 5 ("The v5 plan is
+confirmed and the budget raise is approved. Start the build.", translated). The build is recorded in
+[build-log-agent-v5.md](build-log-agent-v5.md). The draft was written about 09:30 UTC. The user asked for it after
 [Wesley's v4 review](../../notes/review-fork2-v4-2026-12-11/README.md) and the builder's
 [assessment of it](build-log-agent-v4.md) (the last section there):
 - "Write the v5 plan draft." (translated)
