@@ -20,6 +20,10 @@ $1.4803 at the start. Paid runs fall under the user's standing approval of the p
 
 **Spend after run59-60.** $11.5069 of $12.00, leaving $0.4931.
 
+| run61-f2v10-subject-replica | 21:00-21:20 | Smoke on the bytes to freeze (`6babc4a0`, build `b9f8803c3`), replica only, `--limit-usd 0.48` (the balance did not fit the baskets as well) | 824,536 | $0.4043 | 27/30; held-back revealed 6/8; **10 calls refused by the cap** in the last five episodes (below) |
+
+**Spend after run61.** $11.9112 of $12.00, leaving $0.0888.
+
 ## Plan items and their state
 
 All judges below ran on the working source. `checks/review_v9_cases.py` (new, plan section 3) holds the reviewers'
@@ -154,4 +158,41 @@ frozen, as the plan requires.
 `review_v9_cases`' cola case now carries an "options" key and the run59 message:
 - `70428f69d`'s bytes fail it (22/23);
 - the fixed bytes pass it (23/23).
+
+## run61 on the bytes to freeze, and the smoke's reading (gate 4)
+
+**run61.** 27/30, with held-back properties revealed 6/8.
+- **The router, the dining set and `t-108fbf1075` are correct, and their held-back properties are revealed.**
+- **The cap's effect.** The runner refused 10 calls, two in each of the last five episodes. Its cap of $0.48 was
+  set to fit the remaining budget, and its reservations ran into it.
+  - `t-e622afe641` ended in a decline at $0.006, so the refusals likely caused that loss.
+  - `t-fa3dff6e42` is unjudged: the same listing v8 bought in run48.
+  - The other three are correct.
+- **`t-6fd2a792df`.** It is still lost in all three v10 runs.
+  - In run61 the plan's lane held "pack size", not "pack type". "Form" came first in the first message, and the
+    message was blocked.
+  - The shelf-offer rewrite fired ("which flavor would you like?"), but it takes the plan's next property, and pack
+    type was not in the plan.
+  - Too few listings were read for the twin evidence, so no pack-type twin was added.
+  - This is Q5's residual. It is recorded, not fixed here.
+
+**The reading against the baseline.**
+
+| Measure | v10 (run57, run59, run61) | v9 (run54) | v8 (run53) | v6 (run53) | v0 (run53) |
+|---|---|---|---|---|---|
+| Correct of 30 | 28, 24, 27 (mean 26.3) | 25 | 26 | 27 | 25 |
+| Held-back revealed | 6, 3, 6 of 8 (mean 5) | 4 | 3 | 5 | 6 |
+| Basket goals of 24 | 18, 20 (run58, run60) | 16 | 16 | — | — |
+| Baskets declined | 0, 0 | 1 | 1 | — | — |
+
+**The three runs' code.**
+- run57: before the trigger and question-test fixes.
+- run59: before the question-test fix.
+- run61: the frozen bytes.
+
+Each later change only widens the shelf-offer rewrite. The differences between the runs follow the planner's
+ranking from episode to episode, as the per-task traces above show.
+
+**Gate 4: no regression against the baseline.** The interview's held-back reveals and the baskets are better.
+**Not established:** a gain on the correct count. One run's spread is about 2 tasks, and v10's own runs span 24-28.
 

@@ -1,0 +1,654 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.7
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching dining set is found",
+    "approval": false
+   }
+  ],
+  "at": 5.7
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room sets",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 5100,
+     "pick": "cheapest",
+     "musts": [
+      "material: plastic"
+     ]
+    }
+   ],
+   "budget": 5100,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up within 38 steps or it does not count",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic dining room set\"}"
+   }
+  ],
+  "at": 6.9
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 8.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-239119046405\",\"p-6b10840a20f0\",\"p-33e8e52c5d52\",\"p-e39da671f26a\"]}"
+   }
+  ],
+  "at": 10.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "rearrange the dining area like a stage set"
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style",
+    "color",
+    "shape",
+    "size",
+    "warranty type"
+   ]
+  },
+  "at": 11.6
+ },
+ {
+  "kind": "ask",
+  "q": "What style or color would you like for the dining room sets?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 11.6
+ },
+ {
+  "kind": "heard_ungrounded",
+  "dropped": [
+   "free {'item': 1, 'property': 'style or color'}"
+  ],
+  "at": 12.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [],
+  "passed": [
+   "style",
+   "color"
+  ],
+  "next": [
+   "color"
+  ],
+  "at": 12.9
+ },
+ {
+  "kind": "ask",
+  "q": "What shape or size would you like for the dining room sets?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 12.9
+ },
+ {
+  "kind": "heard_ungrounded",
+  "dropped": [
+   "free {'item': 1, 'property': 'shape or size'}"
+  ],
+  "at": 14.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [],
+  "passed": [
+   "shape",
+   "size"
+  ],
+  "next": [
+   "size"
+  ],
+  "at": 14.6
+ },
+ {
+  "kind": "ask",
+  "q": "What warranty type would you like for the dining room sets?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 14.6
+ },
+ {
+  "kind": "quiet_reply",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 14.6
+ },
+ {
+  "kind": "turn",
+  "text": "The cheapest listing that meets the plastic requirement is p-239119046405 at 170 cents, and it is in stock. The shopper's answers added no new requirements, so I'll add it to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-239119046405\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 18.4
+ },
+ {
+  "kind": "turn",
+  "text": "The bag now holds p-239119046405 at 170 cents, the cheapest in-stock plastic listing within budget. Checking out.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 19.9
+ },
+ {
+  "kind": "hunt",
+  "steps": 7,
+  "new_rows": 9,
+  "cart": [
+   "p-239119046405"
+  ],
+  "at": 21.4
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-239119046405"
+  ],
+  "changed": 0,
+  "at": 21.7
+ },
+ {
+  "kind": "read_on",
+  "steps": 3,
+  "sets": 1,
+  "new_rows": 0,
+  "at": 22.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-239119046405"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 26.1
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 19,
+  "cost": 0.01335,
+  "calls": 10,
+  "at": 26.1
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.72,
+    "in": 3233,
+    "cached": 0,
+    "written": 0,
+    "out": 1177,
+    "thought": 829,
+    "usd": 0.0009118,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.51,
+    "in": 460,
+    "cached": 0,
+    "written": 0,
+    "out": 228,
+    "thought": 187,
+    "usd": 0.00016,
+    "end": "stop"
+   },
+   {
+    "at": 5.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.16,
+    "in": 4119,
+    "cached": 3608,
+    "written": 314,
+    "out": 58,
+    "thought": 0,
+    "usd": 0.00012403,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.9,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.28,
+    "in": 653,
+    "cached": 0,
+    "written": 0,
+    "out": 178,
+    "thought": 122,
+    "usd": 0.0001543,
+    "end": "stop"
+   },
+   {
+    "at": 8.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.05,
+    "in": 4965,
+    "cached": 3922,
+    "written": 1041,
+    "out": 170,
+    "thought": 74,
+    "usd": 0.000254545,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.2,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.33,
+    "in": 1498,
+    "cached": 0,
+    "written": 0,
+    "out": 93,
+    "thought": 0,
+    "usd": 0.003926,
+    "end": "stop"
+   },
+   {
+    "at": 11.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.34,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 185,
+    "thought": 136,
+    "usd": 0.0001978,
+    "end": "stop"
+   },
+   {
+    "at": 12.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.64,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 227,
+    "thought": 177,
+    "usd": 0.0002188,
+    "end": "stop"
+   },
+   {
+    "at": 14.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.81,
+    "in": 6475,
+    "cached": 4963,
+    "written": 1315,
+    "out": 394,
+    "thought": 226,
+    "usd": 0.000430705,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.53,
+    "in": 6692,
+    "cached": 6278,
+    "written": 412,
+    "out": 98,
+    "thought": 25,
+    "usd": 0.00016348,
+    "end": "tool_calls"
+   },
+   {
+    "at": 22.7,
+    "call": "check.judges",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.44,
+    "in": 1845,
+    "cached": 0,
+    "written": 0,
+    "out": 312,
+    "thought": 287,
+    "usd": 0.00681,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.2,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    11.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    12.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    14.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    18.4,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    19.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    19.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    9,
+    20.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    10,
+    20.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    20.7,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    20.9,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    13,
+    21.2,
+    "run_calls>read_through",
+    "find_goods",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    14,
+    21.4,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    15,
+    21.7,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    21.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    17,
+    22.2,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    18,
+    22.4,
+    "run_calls>read_set",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    19,
+    26.1,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.72,
+    0.00091
+   ],
+   "forbid": [
+    1,
+    2.51,
+    0.00016
+   ],
+   "loop": [
+    4,
+    8.55,
+    0.00096
+   ],
+   "shape": [
+    1,
+    1.28,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.33,
+    0.00393
+   ],
+   "hear": [
+    2,
+    2.98,
+    0.00042
+   ],
+   "check": [
+    1,
+    3.44,
+    0.00681
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "run_calls>read_through": 7,
+   "run_calls>reread_offers": 1,
+   "run_calls>read_set": 3
+  },
+  "paused": 2.72,
+  "waited": 0,
+  "requests": 19,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 26.1
+ }
+]
