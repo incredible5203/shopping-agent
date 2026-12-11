@@ -4,6 +4,11 @@ Kept by Kevin's session. v9 is v8 with the cause of run49's finding removed
 ([build-log-agent-v8.md](build-log-agent-v8.md), the last section), within the user's instruction to prepare a version
 that fixes R1 and R2. v6 stays the race-51 candidate.
 
+**Naming.** The bytes built here under the working name "v9" (`1dab23ef…`) are frozen as **`agent_v8.py`**
+([record](agent_v8.json), label "U9 (R1, R2 with the v7 review's fixes)"). The freeze tool numbers the versions it
+freezes in order. The working source called "v8" ([build-log-agent-v8.md](build-log-agent-v8.md), `0620bab4…`) was
+never frozen, so the next frozen version is 8. From here on, v8 means `agent_v8.py`, these bytes.
+
 ## The rule
 
 **A refusal is read from the shopper's own words, by one grammar, on both paths.**

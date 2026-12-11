@@ -5,6 +5,8 @@ Kept by Kevin's session. v8 is v7 with the fixes for Wesley's
 version that fixes R1 and R2 (the [agent_v7 plan](update-plan-agent-v7-2026-12-11.md)). The assessment is in
 [build-log-agent-v7.md](build-log-agent-v7.md) (the last section). v6 stays the race-51 candidate.
 
+**Naming.** This working source (`0620bab4…`) was never frozen. Its successor, built as "v9" ([build-log-agent-v9.md](build-log-agent-v9.md)), is frozen as `agent_v8.py` (`1dab23ef…`).
+
 ## Changes (December 11, 13:25-13:35 UTC)
 
 | Finding | Change | Where |
