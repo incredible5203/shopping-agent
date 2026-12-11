@@ -93,7 +93,7 @@ NOTATION = ' The same value written another way (spelling, word order, a hyphen,
 GUIDE = GUIDE.replace(NOTATION_EDGE, NOTATION_EDGE + NOTATION, 1)
 SEVERAL = "\n- A reply may carry several tool calls: they run in the order written, one step each, and their results come back together. Each reply takes time, so put into one reply all the reads you already know you need that do not wait on each other's results (the searches for different items, every listing you have decided to open); a read that depends on what another shows waits for the next reply. Never add a read you would not have made anyway."
 BRIEF = 'You prepare a shopping task for an agent. Read the shopper\'s request and the store\'s tools and return ONE JSON object (compact, no indentation, nothing else) with these keys:\n\n"items": a list with one entry per distinct product the shopper wants bought, each {"name": the kind of product in the request\'s words, "shelf": the store\'s category label for it when a tool lists labels (copy it exactly), or the category the request itself names for it ("a coat in rainwear" gives "rainwear"), else "", "quantity": units of that one listing (integer, 1 when not stated; a pair or a set that is one listing counts as 1), "budget": the most the shopper will pay for this item when the request gives this item its own price limit (a number in the request\'s own unit, for all of its units together), else null, "pick": "cheapest" when the request asks for this item at its lowest price, "most" or "least" when it asks for the extreme of some measure for this item, else "any", "musts": a list of firm requirements on that product, each "property: constraint" with the exact value, limit, exclusion or closed list. Name the property with the request\'s own word for it ("meant for a lakeside occasion" gives "occasion: lakeside", "a 12-inch blade" gives "blade length: 12 inch"); do not swap it for a neighbouring property. Words that only explain or restate a requirement already given (what it means, how it works, what it rules out) belong to that one must and are never a must of their own ("a cordless drill, one that runs on its own battery with no plug needed" is the one must "power source: cordless"). A must whose value is read from another listing is ONE must holding the whole description of that listing ("rim colour: unlike the rim colour of the kettle Ovarno sells with a glass lid"): words that describe that other listing (its shop, its kind, "with <property> <value> and <property> <value>" after it) stay inside that one must and are never musts of this product. Keep how the request relates this product\'s value to that listing\'s value in the request\'s own words: "the same as", "unlike", or a pairing such as "a good fit for", "goes together with", "suits" or "matches up with" stays as written ("connector: a good fit for the connector of the speaker Ovarno sells"), never rewritten as "same as", since the listing\'s page can name another value that goes together with its own}. Never put price, budget, stock or quantity into musts. The story around the request (the person meant to use it, where it will stand, what went wrong before, the occasion behind it) is context, not a must, unless it states a property\'s value or limit outright; and never turn words that are part of what the product is called (a season or an audience named with the product) into musts: those belong to "name". A use or occasion the request makes a property of the product itself ("blazers for business wear", "a dress made for parties", "a bag, and it is for a wedding", "the occasion has to be party") IS a must on that property ("occasion: business"), unless the store\'s category label already names it; a particular person\'s event, a person or a setting the product is bought for ("to wear at his wedding", "for a colleague"), and how it should sit, feel or look in use, stay context. Keep only sentences that state a requirement of the item: a sentence that tells the story (where or when the shopper will take or wear it, the outings or events of their life, who will see it, what happened before) gives no must even when it names a value or an occasion ("we will take them to the beach and to my cousin\'s party" gives none; "the red one is for the guest room" gives none). The values that describe a listing the request points at (its shop, its kind and the values named with it) identify that listing only: they are never musts of the wanted item, also where another sentence repeats them about a product from that shop. A product the request names in one phrase joined by "and" (one "I want ..." with one quantity, often the name of one store department) is ONE item; make separate items only when the request gives each product its own quantity or its own requirements. A store department named by two kinds joined by "and" or "&" ("pots and pans") is ONE item named by the whole phrase, even when a later sentence speaks of only one of the two kinds.\n"budget": the most the shopper will pay for the whole order as a number in the request\'s own unit, or null. When the request gives several items each their own limit, those limits go on the items and this stays null unless the request also states a limit for the whole order.\n"budget_unit": that unit in words (for example "cents"), or null.\n"budget_scope": "total" when the limit covers the whole order, "each" when it is per item, null when there is no limit.\n"in_stock_only": true unless the request clearly accepts items that are not available.\n"pick": "cheapest" when the request asks for the lowest price or smallest total, "most" or "least" when it asks for the extreme of some measure, else "any". Remarks that money is tight are not a pick rule.\n"pick_measure": what is maximised or minimised for "most"/"least", else "".\n"messages": how many messages the shopper allows the agent to send (integer), or null when not stated.\n"steps": how many steps, moves or tool calls the request allows (integer), or null.\n"lookups": a list of the musts (copied exactly) whose value must first be read from another listing the request points at, else [].\n"rules": a list of every instruction the request gives about how to work or how to end, each in at most 12 words.\n"wishes": a list of things the shopper would merely like.\n"ask_first": a list of things the request explicitly says to check with the shopper before choosing (empty when none).\n"process": a list of the steps the request requires the agent to take besides finding and buying the right items (getting the shopper\'s approval, telling or showing the shopper something, checking something with them, reading something first, using a particular tool), each {"step": what must be done, in at most 15 words, "when": "choose" (before the products are chosen), "order" (right before checking out) or "end" (just before ending without a purchase), "messages": how many messages to the shopper it takes (0 when none)}; [] when the request asks for no such step. Requirements on the items, the budget, stock, the limits on messages and steps, and how to end when nothing fits are not steps.\n"quiet_decline": true when the request says not to suggest or name alternatives when nothing fits, false when it asks for them, null when it says nothing.\n"fits": a list of {"item": item number, "with": item number} for each requested item that the request says must work with, fit or suit ANOTHER requested item (the one the agent picks); [] when none.\n"roles": an object naming the exact tool for each job, or null when no tool does it: "search", "open" (shows one listing\'s attributes or properties; when two single-listing tools exist, the one whose description promises attributes, properties or specifications), "offer" (shows one listing\'s current offer, such as its price and stock, when that is a different tool from "open"), "compare" (several listings in full), "ask" (sends a message to the shopper), "cart" (changes the cart), "cart_view" (shows the cart), "buy" (checks out), "refuse" (ends without a purchase).\n"search_words": {"tool": the tool that searches listings by free words (when one tool lists a category and another takes words, the one that takes words), "field": its parameter that takes the words, "args": the fixed arguments that make it search by words (for a tool with a mode argument, that mode), else {}}.\n"buy_args": the fixed arguments that make the "buy" tool check out (for a tool with a mode argument, that mode), else {}.\n"refuse_args": the fixed arguments that make the "refuse" tool end without a purchase, else {}.\n'
-PLAN = 'You choose the questions a shopping agent sends to a shopper. Shoppers hold a few firm preferences they did not write down, each about one property of one requested product. A question reveals a preference only when it names that exact property; a property the shopper has no view on gets "don\'t mind", and one the shopper does not think about at all gets a puzzled reply, so every property named spends part of a message.\n\nYou get the request, the items with what the request already settles for each, and a numbered list of attribute keys seen on opened listings of each item\'s category, with how many of the read listings carry the key, how many different values it takes and example values. An unwritten preference may be on a property that no listed key names.\n\nChoose the properties in this order:\n0. What the request itself asks you to check with the shopper (listed under ASK FIRST when there is any), each named by the property it is about.\n1. Hinted properties. The request\'s story often points at an unwritten preference without giving its value: a sentence about something the shopper cannot judge or leaves to you, someone whose taste decides, the product\'s looks or the setting it belongs in, the person meant to use or wear it, or what is inside it. For each such sentence, name the one property it points at and the item it is about, in the order the story gives them.\nName a hinted property by a listed key of that item when one fits the hint (a hint about who will wear it: the key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry); a property no listing of the item carries comes after the item\'s three most carried keys.\n2. Then the listed keys, ranked: favour keys carried by most of the item\'s read listings whose values repeat across them in a handful of different values (a type, style, form, finish, pack or similar choice of that kind of product); then the other keys carried by most of them. A key on which nearly every read listing shows a different value, or marked one value on nearly all, comes after those. Once five or more listings were read, avoid keys seen on only one or two of them.\nSkip a property the request already settles for that item (a requirement names that property; a key whose values only repeat a required value, such as a pattern key showing the required decoration, is NOT settled), a second name for a property already chosen, a key whose values each list several purchase options at once, identifiers, model names, warranty and other logistics. Pack sizes, counts and quantities per pack are properties like any other, and a key marked [not the stated ...] is another property than that requirement, whatever words its name shares with it. Rank every item on its own: its hinted properties first, then its listed keys.\n"label" is the property\'s plain name: for a listed key, all of the key\'s words in plain spelling ("lid colour" for lidColour, "rim finish" for rim_finish; never shortened to "colour" or "finish"); only the property\'s name, no example values, no brackets, no second property.\nChoose up to COUNT for each item, best first. Return ONE JSON object and nothing else: {"ask": [{"item": item number, "label": "...", "hint": "at most 8 of the story\'s words it comes from, or an empty string"}]}, each item\'s picks in rank order'
+PLAN = 'You choose the questions a shopping agent sends to a shopper. Shoppers hold a few firm preferences they did not write down, each about one property of one requested product. A question reveals a preference only when it names that exact property; a property the shopper has no view on gets "don\'t mind", and one the shopper does not think about at all gets a puzzled reply, so every property named spends part of a message. A message is answered for one property only: the first one it names that the shopper has a view on, so a property named after a "don\'t mind" one goes unanswered.\n\nYou get the request, the items with what the request already settles for each, and a numbered list of attribute keys seen on opened listings of each item\'s category, with how many of the read listings carry the key, how many different values it takes and example values. An unwritten preference may be on a property that no listed key names.\n\nChoose the properties in this order:\n0. What the request itself asks you to check with the shopper (listed under ASK FIRST when there is any), each named by the property it is about.\n1. Hinted properties. The request\'s story often points at an unwritten preference without giving its value: a sentence about something the shopper cannot judge or leaves to you, someone whose taste decides, the product\'s looks or the setting it belongs in, the person meant to use or wear it, or what is inside it. For each such sentence, name the one property it points at and the item it is about, in the order the story gives them.\nName a hinted property by a listed key of that item when one fits the hint (a hint about who will wear it: the key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry); a property no listing of the item carries comes after the item\'s three most carried keys.\n2. Then the listed keys, ranked: favour keys carried by most of the item\'s read listings whose values repeat across them in a handful of different values (a type, style, form, finish, pack or similar choice of that kind of product); then the other keys carried by most of them. A key on which nearly every read listing shows a different value, or marked one value on nearly all, comes after those. Once five or more listings were read, avoid keys seen on only one or two of them.\nSkip a property the request already settles for that item (a requirement names that property; a key whose values only repeat a required value, such as a pattern key showing the required decoration, is NOT settled), a second name for a property already chosen, a key whose values each list several purchase options at once, identifiers, model names, warranty and other logistics. Pack sizes, counts and quantities per pack are properties like any other, and a key marked [not the stated ...] is another property than that requirement, whatever words its name shares with it. Rank every item on its own: its hinted properties first, then its listed keys.\n"label" is the property\'s plain name: for a listed key, all of the key\'s words in plain spelling ("lid colour" for lidColour, "rim finish" for rim_finish; never shortened to "colour" or "finish"); only the property\'s name, no example values, no brackets, no second property.\nChoose up to COUNT for each item, best first. Return ONE JSON object and nothing else: {"ask": [{"item": item number, "label": "...", "hint": "at most 8 of the story\'s words it comes from, or an empty string"}]}, each item\'s picks in rank order'
 HEAR = 'A shopping agent asked a shopper some questions. Read each answer and return ONE JSON object and nothing else:\n{"needs": [{"item": item number, "need": "property: constraint", "points": true when the value is to be read from another listing, else false}], "drop": [{"item": item number, "property": "a requirement the shopper now gives up"}], "free": [{"item": item number, "property": "..."}], "crowded": [numbers of the questions whose answer is about how many things the message asked at once instead of the product: it asks for the questions fewer at a time, one at a time, in turn, split up or the first only, or objects to how many came together, or only tells the agent to slow down, ease off or hold back without saying it did not follow the message, in any tone, thanks or praise for holding the others back after a message that asked about several things included; not answers that say they did not follow it or want the message again, shorter, simpler or in other words, and not answers that leave the choice to the agent], "budget": the new limit of the budget when an answer changes it, as a number in the unit of BUDGET NOW below (an amount the answer gives in another unit is converted to that unit), else null}\n- "needs": every firm preference an answer states, with the exact value or limit and its unit ("at least 30 cm", "oval", "not wicker"). Name the need by the property the answer itself names, which may differ from the one asked about; several answers about one property make one need. Copy the value word for word as the answer says it, keeping its nouns and units ("at least 3 shelves", not "at least 3"); the value is only what a listing could state, from the wanted value or its limit word to its end, without the framing the answer puts around it ("oval" for "matching oval", "settled, with oval" or "oval and nothing else", "at least 30 cm" for "equal to at least 30 cm").\n- An answer can give the value by pointing at another listing (a value like, unlike or near the one on some shop\'s product, that product picked out by a few of its properties): that is ONE need on the property the answer names, with "points": true. Its value is the answer\'s own words copied exactly, from the comparison words to the end of that description, including what it says about a listing that page may name; never shorten or reword it. The properties describing the other product are not needs of this item.\n- "free": the property of each question the shopper said they do not mind about.\n- Folksy or roundabout wording that names a value still states that value. Wording that refuses to bargain over a value (it will not be traded, given up or changed) states that value as wanted; write "not X" only when the answer rejects X itself.\n- Shoppers are sometimes ironic or sarcastic: read what each answer means as a reply to its question and to how many things that message asked, not its literal words. Thanks or praise for something the message did not do asks for it; mock enthusiasm or mock agreement about a value rejects that value. Take an answer literally when it plainly says what it wants.'
 IRONY = 'Shoppers are sometimes ironic or sarcastic: read what a reply means as an answer to the message it replies to, not its literal words, and take it literally when it plainly says what it wants.'
 NOTE = 'While a shopping agent works, the store showed this note (it may come from the shopper or the store). Return ONE JSON object and nothing else:\n{"kind": "change" when the note changes the task (budget, requirements, a price, availability, a refusal of the order), "error" when it only reports that a call was malformed or not accepted, "other" for anything else, "budget": the new total limit as a number in the request\'s unit, or null, "add": [{"item": item number, "need": "property: constraint"}], "drop": [{"item": item number, "need": "the requirement no longer wanted"}], "gone": [listing ids said to be unavailable], "sold_out": true when it says a chosen listing is gone, sold out or no longer available (even without naming it), "price_moved": true when it says a price changed, "summary": "one short sentence"}\nA replaced requirement is a drop of the old one plus an add of the new one. Report every change in the note. ' + IRONY
@@ -955,6 +955,11 @@ GROUND_FREE = frozenset('not no nor a an the of or and to at least most more les
 
 FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'category', 'feature', 'option'})
 
+MEASURED_VALUE = '^\\s*[\\d.,/x -]+\\s*[a-z]{0,6}\\s*$'
+TWIN_GENERIC = frozenset({'type', 'size', 'style', 'kind', 'class', 'family', 'category', 'feature', 'option', 'need', 'number', 'count'})
+
+NO_PREFERENCE_CUE = "\\b(?:any|anything|anyone|whichever|whatever|either|open|surprise|fussed|mind|matter|matters|preferences?|opinion|choose|pick|fine|care|up to you|leave|favou?rite|blank|bothered|happy with)\\b"
+
 GROUND_NUMBERS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90, 'hundred': 100}
 GROUND_TENS = '(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\\s-]+(one|two|three|four|five|six|seven|eight|nine)\\b'
 
@@ -980,11 +985,32 @@ def _ground_alike(a: str, b: str) -> bool:
 def _ground_held(words: Any, said: frozenset[str]) -> bool:
     return all((any((_ground_alike(w, x) for x in said)) for w in words))
 
+UNIT_CANON = {'mm': 'mm', 'millimetre': 'mm', 'millimeter': 'mm', 'cm': 'cm', 'centimetre': 'cm', 'centimeter': 'cm', 'm': 'm', 'metre': 'm', 'meter': 'm', 'km': 'km', 'in': 'in', 'inch': 'in', 'inche': 'in', 'ft': 'ft', 'foot': 'ft', 'feet': 'ft', 'ml': 'ml', 'millilitre': 'ml', 'milliliter': 'ml', 'l': 'l', 'litre': 'l', 'liter': 'l', 'litr': 'l', 'g': 'g', 'gram': 'g', 'kg': 'kg', 'kilogram': 'kg', 'lb': 'lb', 'pound': 'lb', 'oz': 'oz', 'ounce': 'oz', 'v': 'v', 'volt': 'v', 'w': 'w', 'watt': 'w', 'mah': 'mah', 'gb': 'gb', 'tb': 'tb', 'mb': 'mb', 'mbp': 'mbps', 'mbps': 'mbps', 'gbps': 'gbps', 'hz': 'hz', 'khz': 'khz', 'mhz': 'mhz', 'ghz': 'ghz'}
+
+def _unit_pairs(text: Any) -> list[tuple[float, str]]:
+    low = re.sub('(?<=\\d),(?=\\d)', '', str(text or '').lower())
+    out = []
+    for hit in re.finditer('(\\d+(?:\\.\\d+)?)\\s*-?\\s*([a-z]{1,11})(?![a-z])', low):
+        word = hit.group(2)
+        for form in (word, word[:-1] if word.endswith('s') else word, word[:-2] if word.endswith('es') else word):
+            if form in UNIT_CANON:
+                out.append((float(hit.group(1)), UNIT_CANON[form]))
+                break
+    return out
+
+def _units_agree(value: str, answer: str) -> bool:
+    said = _unit_pairs(answer)
+    for number, unit in _unit_pairs(value):
+        theirs = {u for n, u in said if abs(n - number) < 1e-09}
+        if theirs and unit not in theirs:
+            return False
+    return True
+
 def _need_grounded(names: frozenset[str], value: str, question: str, answer: str) -> bool:
     heard = _ground_parts(answer)
     said, asked = (_plain_words(answer) | heard[1] | heard[2], _plain_words(question))
     numbers, words, units = _ground_parts(value)
-    if not numbers <= heard[0] or not _ground_held(words, said):
+    if not numbers <= heard[0] or not _ground_held(words, said) or not _units_agree(value, answer):
         return False
     if not (numbers or words):
         return _ground_held(names, said)
@@ -1578,7 +1604,6 @@ class _Limits:
         self.list_last = 3
         self.list_wide = 4
         self.wide_msgs = 4
-        self.list_short = 3
         self.set_times(steps)
         self.ask_turns = 2
         self.set_routine_steps()
@@ -7940,8 +7965,33 @@ class Interview:
         live = {n: [label for label in lanes[n] if _words(label) not in used[n] and (not self.told_about(n, label))] for n in lanes}
         live = {n: left for n, left in live.items() if left}
         for number in sorted(live, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
-            return (number, self.lead_first(live[number], -(-max(1, self.msgs_free()) // len(live)), self.lane_asked.get(number, set())))
+            labels = self.lead_first(live[number], -(-max(1, self.msgs_free()) // len(live)), self.lane_asked.get(number, set()))
+            return (number, self.twin_pair(number, labels, used.get(number, set())))
         return (0, [])
+
+    def twin_pair(self, number: int, labels: list[str], used: Any=frozenset()) -> list[str]:
+        if not labels:
+            return labels
+        width = max(len(labels), self.list_now() if self.listing else 1)
+        kinds: dict[str, bool] = {}
+        for label, key, _, values in self.key_table():
+            if self.owner_of(label) == number or len(self.items) == 1:
+                kinds.setdefault(key, sum((1 for v in values if re.match(MEASURED_VALUE, v))) * 2 > len(values))
+        out: list[str] = []
+        for label in labels:
+            if _words(label) in {_words(x) for x in out}:
+                continue
+            core = _spelled(label) - TWIN_GENERIC
+            twin = next((k for k in kinds if core and _spelled(k) - TWIN_GENERIC == core and _words(k) != _words(label) and _words(k) not in used and _words(k) not in {_words(x) for x in out + labels}), None)
+            if twin is None:
+                out.append(label)
+                continue
+            pair = [twin, label] if kinds.get(_words(label), False) and (not kinds.get(twin, False)) else [label, twin]
+            if width <= 1:
+                pair = pair[:1]
+            self.trace.append({'kind': 'twin_pair', 'item': number, 'label': label, 'twin': twin, 'first': pair[0]})
+            out.extend(pair)
+        return out[:width]
 
     def lead_first(self, left: list[str], share: int=1, asked: Any=frozenset()) -> list[str]:
         width = self.list_now() if self.listing else 1
@@ -7996,6 +8046,11 @@ class Interview:
         return batch
 
     def settle(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
+        self.settle_lane(number, labels, shown, new, crowded)
+        used = self.lane_used.get(number, set())
+        self.lane_asked[number] = {w for w in self.lane_asked.get(number, set()) if w in used}
+
+    def settle_lane(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
         self.lane_asked.setdefault(number, set()).update((_words(label) for label in labels))
         used = self.lane_used.setdefault(number, set())
         if len(labels) == 1:
@@ -8015,10 +8070,6 @@ class Interview:
             first = next((label for label in labels if _words(label) not in used), None)
             if first is not None:
                 self.follow_up.insert(0, (number, [first], False))
-            return
-        if not crowded and len(labels) <= self.limits.list_short:
-            used.update((_words(label) for label in labels))
-            self.trace.append({'kind': 'list_settled', 'item': number, 'done': list(labels), 'next': [], 'short': True})
             return
         if not crowded and self.wide_ok and new:
             free = [label for label in labels if any((_same_property(label, prop.split(':')[0]) for prop in self.__dict__.get('list_free') or []))]
@@ -8323,20 +8374,54 @@ class Interview:
         return self.grounded_needs(sent, checked if isinstance(checked, dict) else heard)
 
     def grounded_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
-        needs = heard.get('needs') if isinstance(heard, dict) else None
-        if not isinstance(needs, list) or not needs:
+        if not isinstance(heard, dict):
             return heard
-        keep, gone = ([], [])
-        for entry in needs:
-            need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
-            prop, colon, value = need.partition(':')
-            names = _plain_words(prop)
-            grounded = any((_need_grounded(names, _bare_value(value), question, answer) for _, question, answer in sent))
-            (gone if colon and names and (not grounded) else keep).append(entry)
-        if not gone:
-            return heard
-        self.trace.append({'kind': 'heard_ungrounded', 'dropped': [str(e.get('need'))[:80] for e in gone]})
-        return {**heard, 'needs': keep}
+        out = dict(heard)
+        dropped: list[str] = []
+        needs = heard.get('needs')
+        if isinstance(needs, list) and needs:
+            keep = []
+            for entry in needs:
+                need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
+                prop, colon, value = need.partition(':')
+                names = _plain_words(prop)
+                grounded = any((_need_grounded(names, _bare_value(value), question, answer) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
+                if colon and names and (not grounded):
+                    dropped.append(need[:80])
+                else:
+                    keep.append(entry)
+            out['needs'] = keep
+        for field in ('drop', 'free'):
+            entries = heard.get(field)
+            if isinstance(entries, list) and entries:
+                keep = []
+                for entry in entries:
+                    prop = _plain_words(str(entry.get('property') or '').split(':')[0]) if isinstance(entry, dict) else frozenset()
+                    grounded = bool(prop) and any(((_ground_held(prop, _plain_words(answer)) or _ground_held(prop, _plain_words(question))) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
+                    if grounded:
+                        keep.append(entry)
+                    else:
+                        dropped.append(f'{field} {str(entry)[:60]}')
+                out[field] = keep
+        budget = heard.get('budget')
+        if isinstance(budget, (int, float)) and (not isinstance(budget, bool)):
+            said = {n for _, _, answer in sent for n in _ground_parts(answer)[0]}
+            if not any((abs(n - budget) < 1e-06 or abs(n * 100 - budget) < 1e-06 or abs(n - budget * 100) < 1e-06 for n in said)):
+                out['budget'] = None
+                dropped.append(f'budget {budget}')
+        if dropped:
+            self.trace.append({'kind': 'heard_ungrounded', 'dropped': dropped})
+        return out
+
+    def owns_reply(self, entry: Any, number: int, answer: str) -> bool:
+        if len(self.items) <= 1:
+            return True
+        raw = _count(entry.get('item')) if isinstance(entry, dict) else None
+        if raw is None or not 1 <= raw <= len(self.items):
+            return False
+        if not number or raw == number:
+            return True
+        return bool(_roots(self.items[raw - 1].name) & _plain_words(answer))
 
     def hear_prompt(self, sent, sizes):
         prompt = HEAR + '\n\nITEMS:\n' + '\n'.join((f'item {n}: {it.name}' for n, it in enumerate(self.items, 1)))
@@ -8404,7 +8489,7 @@ class Interview:
             asked = re.sub('\\b(?:what|which|would|you|like|for|the|please|tell|me|and|or)\\b', ' ', question, flags=re.I)
             mine = known | _spelled(' '.join(re.findall('[A-Za-z0-9]+', asked)))
             said = _spelled(' '.join(re.findall('[A-Za-z0-9]+', answer)))
-            if re.search('\\d', answer) or said & mine or re.search(ASK_WORDS, answer, re.I):
+            if re.search('\\d', answer) or said & mine or re.search(ASK_WORDS, answer, re.I) or (not re.search(NO_PREFERENCE_CUE, answer, re.I)):
                 return False
         return True
 
@@ -10581,6 +10666,11 @@ class CartGate:
                 text = max(_strings(args), key=len, default='')
                 if not text:
                     break
+                if stage == 'choose':
+                    text = self.step_ask(text)
+                approval = [p for p in steps if p['messages'] > 0 and re.search(APPROVAL_ASK, p['step'], re.I)]
+                if stage == 'order' and approval:
+                    text = self.code_gate_text('order', approval)
                 barred = self.forbids_message(text)
                 if barred:
                     self.trace.append({'kind': 'forbidden_message', 'where': 'gate', 'step': barred, 'text': text[:200]})
@@ -10647,12 +10737,33 @@ class CartGate:
         if stage == 'choose':
             shown = self.shelf_offer_text(due)
             if shown:
-                return shown
+                return self.step_ask(shown)
             if core and any((re.search(ASK_STEP, p['step'], re.I) for p in due)):
                 return f'Before I choose, could you tell me {core}?'
             return f'Before I choose, as you asked: {core}.'
         missing = [item.name for number, item in enumerate(self.items, 1) if not self.has_candidate(number)] or [item.name for item in self.items]
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
+
+    def step_ask(self, text: str) -> str:
+        said = _plain_words(text)
+        keys = [key for _, key, _, _ in self.key_table()]
+        if not self.lanes or any((_spelled(k) and _spelled(k) <= said for k in keys)):
+            return text
+        number, labels = self.next_ask(self.lanes, self.lane_found, self.lane_spent, self.lane_used)
+        if not number or not labels:
+            return text
+        label = labels[0]
+        values = []
+        for owner, key, _, seen in self.key_table():
+            if _words(key) == _words(label) and (self.owner_of(owner) == number or len(self.items) == 1):
+                values += [v for v in seen if v and v not in values]
+        values = values[:3]
+        ask = f'which {label} would you like' + (f": {', '.join(values[:-1])} or {values[-1]}" if len(values) >= 2 else '') + '?'
+        hit = re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I)
+        head = text[:hit.start()] if hit else text.rstrip() + ' '
+        out = head + (ask[0].upper() + ask[1:] if not head.strip() or head.rstrip().endswith(('.', '!', '?')) else ask)
+        self.trace.append({'kind': 'step_ask', 'item': number, 'label': label, 'text': out[:200]})
+        return out
 
     def shelf_offer_text(self, due) -> str:
         showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
@@ -12156,6 +12267,67 @@ class CartFill:
         stating = sum((1 for i in read if any((_names(_spelled(prop), _spelled(k)) for k in set(self.full[i]) | set(_fact_block(self.full[i]) or {})))))
         return stating >= 1 and 10 * stating >= len(read)
 
+    def basket_faults(self, lines: dict[str, int] | None=None) -> list[str]:
+        if lines is None:
+            lines = {i: self.held_units(i) or 0 for i in self.cart_ids()}
+        lines = {i: q for i, q in lines.items() if q and q > 0}
+        if not lines:
+            return ['the cart is empty']
+        owned = self.line_items(list(lines))
+        each = self.brief.get('budget_scope') == 'each'
+        capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
+        faults: list[str] = []
+        units: collections.Counter = collections.Counter()
+        spend = 0.0
+        for ident, qty in lines.items():
+            number = owned.get(ident, 0)
+            price = self.price_of(ident)
+            if self.sold_out(ident) or not self.buyable(ident):
+                faults.append(f'{ident} is not available to buy')
+            if price is not None:
+                spend += price * qty
+            if not number:
+                continue
+            units[number] += qty
+            cap = self.price_cap(number)
+            if cap is not None and price is not None and price > cap + 1e-09:
+                faults.append(f'{ident} costs {price:g}, above the limit {cap:g} for item {number}')
+            if capped and each and price is not None and price * qty > self.budget + 1e-09:
+                faults.append(f'{ident} costs {price * qty:g} for its units, above the budget {self.budget:g} for item {number}')
+        for number, item in enumerate(self.items, 1):
+            if units.get(number, 0) > item.qty:
+                faults.append(f'quantity: item {number} ({item.name}) has {units[number]} units where the request asks for {item.qty}')
+        if capped and (not each) and spend > self.budget + 1e-09:
+            faults.append(f'the total {spend:g} is above the budget {self.budget:g}')
+        return faults + self.fit_faults(list(lines))
+
+    def mend_quantities(self, faults: list[str]) -> bool:
+        cart = self.roles.get('cart') or ''
+        if not faults or not cart or not all((f.startswith('quantity:') for f in faults)):
+            return False
+        lines = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
+        owned = self.line_items(list(lines))
+        fixed = {i: (self.items[owned[i] - 1].qty if owned.get(i) else q) for i, q in lines.items()}
+        if any((sum((q for i, q in fixed.items() if owned.get(i) == n)) != item.qty for n, item in enumerate(self.items, 1) if any((owned.get(i) == n for i in fixed)))):
+            return False
+        calls = self.cart_calls(fixed, [])
+        if not calls or len(calls) + 1 > self.left():
+            return False
+        for args in calls:
+            shaped: list[str] = []
+            args = _shape(args, self.schemas.get(cart), 'args', shaped)
+            reply = None if shaped else self.act(cart, args)
+            if reply is None or self.finished:
+                return False
+            seen = reply.get('observation')
+            self.note_cart(cart, args, seen)
+            if not self.finished:
+                self.observe(cart, seen)
+            if _cart_refused(seen):
+                return False
+        self.trace.append({'kind': 'quantities_mended', 'lines': fixed})
+        return True
+
     def cart_sound(self) -> bool:
         lines = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
         if not lines or not self.know_prices():
@@ -12391,6 +12563,10 @@ class CartFill:
                 if held:
                     self.trace.append({'kind': 'review_bought_held', 'why': held, 'lines': lines, 'confirmed': self.confirmed, 'attempt': attempt})
                     break
+            found = self.basket_faults()
+            if found:
+                self.trace.append({'kind': 'basket_invalid', 'where': 'review purchase', 'faults': found[:4]})
+                break
             go, said = self.gate('order')
             if said:
                 replies.append(said)
@@ -12911,10 +13087,23 @@ class Ending:
                         self.trace.append({'kind': 'forced_buy_held', 'again': again, 'said': said[:300]})
                         if again and (not self.finished) and (self.left() > 0):
                             return "the shopper's reply held the order: " + said
-                        go = not self.refusal_stands()
+                        stuck = self.ruled_lines(read=True)
+                        verdict = '' if stuck or self.refusal_stands() else self.check_cart()
+                        if stuck or verdict:
+                            self.trace.append({'kind': 'amended_ruled', 'lines': [line for line, _, _ in stuck], 'check': verdict[:200]})
+                        go = not self.refusal_stands() and (not stuck) and (not verdict)
                 elif self.refusal_stands():
                     go = False
                     self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
+                if go and holding:
+                    found = self.basket_faults()
+                    if found and self.mend_quantities(found):
+                        found = self.basket_faults()
+                    if found and (not self.finished) and self.rebuild_cart():
+                        found = self.basket_faults()
+                    if found:
+                        go = False
+                        self.trace.append({'kind': 'basket_invalid', 'where': 'finish', 'faults': found[:4]})
                 if self.finished or self.left() <= 0:
                     return ''
                 reply = self.act(buy, args) if go else None
@@ -12993,7 +13182,42 @@ class Ending:
                 continue
             if all((self.need_holds(i, need, True) for owner, need in self.needs_now() if owner == number)):
                 out.append(i)
-        return sorted(out, key=lambda i: (self.price_of(i) or 0.0, i))
+        return sorted(out, key=lambda i: (self.title_conflict(i, number), self.price_of(i) or 0.0, i))
+
+    def title_conflict(self, ident: str, number: int) -> bool:
+        record = self.full.get(ident) or self.rows.get(ident) or {}
+        title = _plain_words(str(record.get('title') or record.get('name') or ''))
+        if not title:
+            return False
+        for owner, need in self.needs_now():
+            prop, colon, value = need.partition(':')
+            want = _plain_words(_bare_value(value))
+            if owner != number or not colon or not want or want <= title:
+                continue
+            observed = {str(v).strip().lower() for i in self.named_ids(number) if i in self.full for k, v in self.fact_keys(i).items() if _spelled(k) == _spelled(prop) and str(v).strip()}
+            if any((_plain_words(o) and _plain_words(o) <= title and (not _plain_words(o) <= want) for o in observed)):
+                return True
+        return False
+
+    @_soft('')
+    def title_swap(self) -> str:
+        if self.finished or self.left() <= self.tail() + 1:
+            return ''
+        owned = self.line_items()
+        for line in self.cart_ids():
+            number = owned.get(line, 0)
+            if not number or (line, 'title') in self.pick_swaps or not self.title_conflict(line, number):
+                continue
+            pool = [i for i in self.proven_candidates(number, self.others_cost(self.cart_ids(), line)) if i != line and (not self.title_conflict(i, number))]
+            if not pool:
+                continue
+            self.pick_swaps.add((line, 'title'))
+            best = pool[0]
+            moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
+            self.trace.append({'kind': 'title_swap', 'line': line, 'best': best, 'moved': moved})
+            said = f"{line}'s title names another value of a required property than its record field states, and {best}'s record states every requirement of item {number} ({self.items[number - 1].name}) with no such conflict"
+            return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
+        return ''
 
     def line_proven(self, line: str, number: int) -> bool:
         return all((self.need_holds(line, need, True) for owner, need in self.needs_now() if owner == number))
@@ -13103,8 +13327,26 @@ class Ending:
                 return None
             picks[pick] = picks.get(pick, 0) + item.qty
             spent += (self.price_of(pick) or 0.0) * item.qty
+        picks = self.fitted_basket(picks, each)
+        spent = sum(((self.price_of(i) or 0.0) * q for i, q in picks.items()))
         if isinstance(self.budget, (int, float)) and (not each) and spent > self.budget + 1e-09:
             return None
+        return picks
+
+    def fitted_basket(self, picks: dict[str, int], each: bool) -> dict[str, int]:
+        if not self.bound or not self.fit_faults(list(picks)):
+            return picks
+        for part, main in self.bound:
+            qty = self.items[part - 1].qty
+            current = next((i for i in picks if i in self.item_ids(part)), None)
+            others = sum(((self.price_of(i) or 0.0) * q for i, q in picks.items() if i != current))
+            for cand in self.proven_candidates(part, 0.0 if each else others):
+                trial = {i: q for i, q in picks.items() if i != current}
+                trial[cand] = trial.get(cand, 0) + qty
+                if not self.fit_faults(list(trial)):
+                    self.trace.append({'kind': 'fitted_basket', 'part': part, 'out': current, 'in': cand})
+                    picks = trial
+                    break
         return picks
 
     def cart_basket(self, picks: dict[str, int], why: str) -> bool | None:
@@ -13139,6 +13381,11 @@ class Ending:
             return False
         picks: dict[str, int] | None = None
         carted: bool | None = None
+        if self.gate_due('choose') and self.left() >= self.limits.gate_steps + 1:
+            go, said = self.gate('choose')
+            if not go:
+                self.trace.append({'kind': 'proven_order_held', 'why': why, 'stage': 'choose', 'said': said[:300]})
+                return False
         for _ in range(2):
             picks = self.proven_basket()
             if not picks:
@@ -13147,6 +13394,10 @@ class Ending:
             if carted is not None:
                 break
         if not carted or not picks:
+            return False
+        found = self.basket_faults(picks)
+        if found:
+            self.trace.append({'kind': 'basket_invalid', 'where': 'proven order', 'faults': found[:4]})
             return False
         if self.left() >= self.limits.gate_steps:
             go, said = self.gate('order')
@@ -13506,6 +13757,10 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
     def swap_checkout(self, buy, line, ident, calls, done):
         faults = []
         args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        found = self.basket_faults()
+        if found:
+            faults = found
+            self.trace.append({'kind': 'basket_invalid', 'where': 'late swap', 'faults': found[:4]})
         go, said = self.gate('order') if not faults else (False, '')
         self.trace.append({'kind': 'late_swap', 'line': line, 'with': ident, 'calls': len(calls), 'go': go})
         if not go or self.left() < 1:
@@ -13767,7 +14022,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if near:
             seen = "Aura read these listings' attributes for this check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
-        picked = self.pick_swap() or self.silent_hold()
+        picked = self.title_swap() or self.pick_swap() or self.silent_hold()
         if picked:
             return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
         verdict = self.check_cart()

@@ -1,0 +1,1310 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 4.8
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the requirements",
+    "approval": false
+   }
+  ],
+  "at": 4.8
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "multipacks and sharing bags",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "cheapest",
+     "musts": [
+      "packaging type: plastic bottles"
+     ]
+    }
+   ],
+   "budget": 260,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps, otherwise it doesn't count.",
+    "If nothing is found, say so and do not offer a substitute.",
+    "Only show items actually on the shelf, not waiting in the wings."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack sharing bags plastic bottle\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"multipack sharing bags\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottles multipacks sharing bags\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 9.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-87dddca34b52\",\"p-6a97461b90d1\",\"p-64a59494a3c5\",\"p-d8a781d964c1\"]}"
+   }
+  ],
+  "at": 11.4
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-5d7517db27da",
+   "p-901670ed2707",
+   "p-cc09b6a4e65f",
+   "p-dabe53907888"
+  ],
+  "opened": 4,
+  "at": 11.6
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "storage type",
+    "hint": "didn't suit our office kitchen"
+   },
+   {
+    "item": 1,
+    "label": "pack type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "chocolate type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "weight",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color family",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "storage type",
+    "pack type",
+    "chocolate type",
+    "dietary needs",
+    "organic",
+    "weight",
+    "pack size",
+    "color family"
+   ]
+  },
+  "at": 16.1
+ },
+ {
+  "kind": "ask",
+  "q": "What storage type or dietary needs would you like for the multipacks or sharing bags?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 16.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "storage type",
+   "dietary needs"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.9
+ },
+ {
+  "kind": "ask",
+  "q": "What pack type or organic would you like for the multipacks or sharing bags?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 17.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "pack type",
+   "organic"
+  ],
+  "next": [],
+  "short": true,
+  "at": 19.2
+ },
+ {
+  "kind": "ask",
+  "q": "What chocolate type, weight or pack size would you like for the multipacks or sharing bags?",
+  "a": "I haven't a favourite there, so go ahead and choose.",
+  "at": 19.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "chocolate type",
+   "weight",
+   "pack size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 21.2
+ },
+ {
+  "kind": "turn",
+  "text": "The four opened listings all list packaging type as \"bag\", so none meets the plastic-bottle requirement. The shopper's new answers add no firm requirements. I'll search for bottle-packed listings.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottle chocolate\"}"
+   }
+  ],
+  "at": 23.2
+ },
+ {
+  "kind": "turn",
+  "text": "The first page shows only out-of-stock bottle listings so far. Checking the next page.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottle chocolate\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 25.4
+ },
+ {
+  "kind": "turn",
+  "text": "Every in-stock listing so far is either packaged in bags or over budget. I'll try one more search aimed at bottle-packed multipacks.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bottle multipack sharing\"}"
+   }
+  ],
+  "at": 27.9
+ },
+ {
+  "kind": "turn",
+  "text": "The new listing \"Choco Stones/Chewy\" at 62 is in stock and mentions bottles in its title. I need to open it to check its packaging attribute.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0c843f16b68b\"}"
+   }
+  ],
+  "at": 29.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Choco Stones listing has no packaging-type attribute. Its only mention is \"300ml bottles\" under options, which does not say plastic, so it does not meet the requirement. I'll page through the rest of the 18-result set.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bottle multipack sharing\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 33.4
+ },
+ {
+  "kind": "turn",
+  "text": "The four Mr Candy listings at 177 are in stock and their titles mention bottles. I'll open all four to check their packaging attribute.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-1fb2aaab5090\",\"p-55b507ca6bbd\",\"p-eb91efcbd587\",\"p-5eda1de4f3d7\"]}"
+   }
+  ],
+  "at": 35.1
+ },
+ {
+  "kind": "turn",
+  "text": "The Mr Candy listings state packaging type \"bottle\", not \"plastic bottles\". I'll check the remaining results for an explicit plastic value.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bottle multipack sharing\",\"token_token\":\"vuvepa8\"}"
+   }
+  ],
+  "at": 38.7
+ },
+ {
+  "kind": "turn",
+  "text": "Two in-stock candidates remain under budget: Rata at 196 and Votor at 248. I'll open both to check their packaging attribute.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-2ac6bd3df7d7\",\"p-ece2a412b795\"]}"
+   }
+  ],
+  "at": 40.3
+ },
+ {
+  "kind": "turn",
+  "text": "The Rata listing says \"bottle\", and Votor's packaging attribute is missing. Neither states \"plastic bottles\", so neither meets the requirement yet. Checking the remaining pages.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bottle multipack sharing\",\"token_token\":\"vuvepa12\"}"
+   }
+  ],
+  "at": 44.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Rata and Votor listings don't state \"plastic\", and the rest of this page is over budget. Two results remain, so I'll check the last page.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"bottle multipack sharing\",\"token_token\":\"vuvepa16\"}"
+   }
+  ],
+  "at": 48.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"No listing in stock and within budget states plastic bottles as its packaging type, so nothing was added to the bag.\"}"
+   }
+  ],
+  "at": 51.8
+ },
+ {
+  "kind": "rank_open",
+  "where": "any",
+  "items": [
+   1
+  ],
+  "ids": [],
+  "read": 0,
+  "room": 15,
+  "at": 51.8
+ },
+ {
+  "kind": "read_on",
+  "steps": 7,
+  "sets": 2,
+  "new_rows": 23,
+  "at": 51.9
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 51.9
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 7,
+  "searches": 0,
+  "opened": 4,
+  "at": 51.9
+ },
+ {
+  "kind": "audit_records",
+  "full": 38,
+  "judged": 34,
+  "names": 7,
+  "chars": 16186,
+  "at": 51.9
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "1": []
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "No listing fits: every listing that shows plastic bottles is out of stock, and the in-stock ones show plain bottle, bag, or no packaging type, so nothing is offered."
+  },
+  "at": 60.3
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 19,
+  "got": 19,
+  "met": [],
+  "breaks": [
+   "p-d1d7751d14af",
+   "p-369ca23aee8f",
+   "p-85f814a118dd"
+  ],
+  "at": 64.5
+ },
+ {
+  "kind": "turn",
+  "text": "The decline didn't go through: there are 19 unopened listings, and the cheapest ones are under budget. I'll open the first four in one step.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-4e44dcb833be\",\"p-85e389f5df90\",\"p-97cb2a43c4f4\",\"p-fde1f44c2fb0\"]}"
+   }
+  ],
+  "at": 66.5
+ },
+ {
+  "kind": "turn",
+  "text": "None of these four states a bottle packaging type. The packaging on p-97cb2a43c4f4 is \"bag\", and the others carry no packaging attribute. Three of the seven flagged listings are still unopened, so I'll check them.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-847b157a0b15\",\"p-d1d7751d14af\",\"p-369ca23aee8f\"]}"
+   }
+  ],
+  "at": 69.6
+ },
+ {
+  "kind": "turn",
+  "text": "None of the seven flagged listings meets the requirement, and I'm down to 10 steps. I'll run one search for an explicit \"plastic\" bottle listing before deciding.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"plastic bottle\"}"
+   }
+  ],
+  "at": 73.1
+ },
+ {
+  "kind": "turn",
+  "text": "These results are drinks, not multipacks or sharing bags, so they don't count. Nothing in stock, within budget, in the multipack category, states plastic bottles as its packaging type, so I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"Nothing in stock, within budget, matched multipacks or sharing bags with plastic bottle packaging. No purchase made.\"}"
+   }
+  ],
+  "at": 75.0
+ },
+ {
+  "kind": "read_on",
+  "steps": 2,
+  "sets": 1,
+  "new_rows": 7,
+  "at": 75.1
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 7,
+  "got": 7,
+  "met": [],
+  "breaks": [
+   "p-4e1f9b898287"
+  ],
+  "at": 80.8
+ },
+ {
+  "kind": "turn",
+  "text": "The store says two more unopened listings are in the set, so I'll open them before ending.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-4e1f9b898287\",\"p-67c95bffdb39\"]}"
+   }
+  ],
+  "at": 83.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "decline",
+    "arguments": "{\"explanation_note\":\"No in-stock multipack or sharing bag within budget states plastic bottles as its packaging type. Nothing added to the bag.\"}"
+   }
+  ],
+  "at": 86.0
+ },
+ {
+  "kind": "decline_filled",
+  "filled": false,
+  "lines": [],
+  "at": 86.1
+ },
+ {
+  "kind": "decline_judged_fill",
+  "line": null,
+  "tried": [],
+  "at": 86.1
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 33,
+  "cost": 0.02402,
+  "calls": 29,
+  "at": 86.2
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.77,
+    "in": 3231,
+    "cached": 0,
+    "written": 0,
+    "out": 1011,
+    "thought": 622,
+    "usd": 0.0008286,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 3.18,
+    "in": 458,
+    "cached": 0,
+    "written": 0,
+    "out": 200,
+    "thought": 158,
+    "usd": 0.0001458,
+    "end": "stop"
+   },
+   {
+    "at": 4.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.22,
+    "in": 4168,
+    "cached": 3920,
+    "written": 0,
+    "out": 121,
+    "thought": 0,
+    "usd": 0.0001245,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.0,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.61,
+    "in": 715,
+    "cached": 0,
+    "written": 0,
+    "out": 175,
+    "thought": 119,
+    "usd": 0.000159,
+    "end": "stop"
+   },
+   {
+    "at": 7.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.63,
+    "in": 6333,
+    "cached": 3920,
+    "written": 2411,
+    "out": 132,
+    "thought": 37,
+    "usd": 0.000406775,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.12,
+    "in": 7521,
+    "cached": 6331,
+    "written": 1188,
+    "out": 222,
+    "thought": 120,
+    "usd": 0.00032301,
+    "end": "tool_calls"
+   },
+   {
+    "at": 11.6,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 4.45,
+    "in": 1846,
+    "cached": 0,
+    "written": 0,
+    "out": 610,
+    "thought": 0,
+    "usd": 0.009792,
+    "end": "stop"
+   },
+   {
+    "at": 16.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.76,
+    "in": 1068,
+    "cached": 0,
+    "written": 0,
+    "out": 275,
+    "thought": 220,
+    "usd": 0.0002443,
+    "end": "stop"
+   },
+   {
+    "at": 17.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.38,
+    "in": 1065,
+    "cached": 0,
+    "written": 0,
+    "out": 196,
+    "thought": 144,
+    "usd": 0.0002045,
+    "end": "stop"
+   },
+   {
+    "at": 19.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.98,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 301,
+    "thought": 243,
+    "usd": 0.0002574,
+    "end": "stop"
+   },
+   {
+    "at": 21.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.0,
+    "in": 9527,
+    "cached": 7519,
+    "written": 1760,
+    "out": 203,
+    "thought": 78,
+    "usd": 0.00042149,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.16,
+    "in": 10815,
+    "cached": 9279,
+    "written": 1534,
+    "out": 226,
+    "thought": 109,
+    "usd": 0.00039774,
+    "end": "tool_calls"
+   },
+   {
+    "at": 25.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.53,
+    "in": 11786,
+    "cached": 10813,
+    "written": 971,
+    "out": 232,
+    "thought": 126,
+    "usd": 0.000345705,
+    "end": "tool_calls"
+   },
+   {
+    "at": 27.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.8,
+    "in": 13315,
+    "cached": 11784,
+    "written": 1529,
+    "out": 214,
+    "thought": 99,
+    "usd": 0.000416165,
+    "end": "tool_calls"
+   },
+   {
+    "at": 29.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.64,
+    "in": 14017,
+    "cached": 13313,
+    "written": 702,
+    "out": 458,
+    "thought": 297,
+    "usd": 0.00045008,
+    "end": "tool_calls"
+   },
+   {
+    "at": 33.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.73,
+    "in": 15295,
+    "cached": 14015,
+    "written": 1278,
+    "out": 209,
+    "thought": 58,
+    "usd": 0.0004046,
+    "end": "tool_calls"
+   },
+   {
+    "at": 35.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.62,
+    "in": 16906,
+    "cached": 15293,
+    "written": 1611,
+    "out": 556,
+    "thought": 420,
+    "usd": 0.000632505,
+    "end": "tool_calls"
+   },
+   {
+    "at": 38.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.56,
+    "in": 18173,
+    "cached": 16904,
+    "written": 1267,
+    "out": 158,
+    "thought": 32,
+    "usd": 0.000406615,
+    "end": "tool_calls"
+   },
+   {
+    "at": 40.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.35,
+    "in": 19267,
+    "cached": 18171,
+    "written": 1094,
+    "out": 621,
+    "thought": 471,
+    "usd": 0.00062916,
+    "end": "tool_calls"
+   },
+   {
+    "at": 44.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.61,
+    "in": 20624,
+    "cached": 19265,
+    "written": 1357,
+    "out": 648,
+    "thought": 514,
+    "usd": 0.000686475,
+    "end": "tool_calls"
+   },
+   {
+    "at": 48.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.52,
+    "in": 21343,
+    "cached": 20622,
+    "written": 719,
+    "out": 392,
+    "thought": 307,
+    "usd": 0.000492295,
+    "end": "tool_calls"
+   },
+   {
+    "at": 51.9,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 8.4,
+    "in": 9663,
+    "cached": 0,
+    "written": 0,
+    "out": 1694,
+    "thought": 1604,
+    "usd": 0.0018133,
+    "end": "stop"
+   },
+   {
+    "at": 60.3,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 4.18,
+    "in": 4485,
+    "cached": 0,
+    "written": 0,
+    "out": 589,
+    "thought": 538,
+    "usd": 0.000743,
+    "end": "stop"
+   },
+   {
+    "at": 64.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.0,
+    "in": 22165,
+    "cached": 21341,
+    "written": 822,
+    "out": 225,
+    "thought": 75,
+    "usd": 0.00042886,
+    "end": "tool_calls"
+   },
+   {
+    "at": 66.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.07,
+    "in": 23868,
+    "cached": 22163,
+    "written": 1703,
+    "out": 381,
+    "thought": 217,
+    "usd": 0.000625205,
+    "end": "tool_calls"
+   },
+   {
+    "at": 69.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.45,
+    "in": 25116,
+    "cached": 23866,
+    "written": 1248,
+    "out": 371,
+    "thought": 258,
+    "usd": 0.00058036,
+    "end": "tool_calls"
+   },
+   {
+    "at": 73.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.98,
+    "in": 26298,
+    "cached": 25114,
+    "written": 1182,
+    "out": 216,
+    "thought": 55,
+    "usd": 0.00050709,
+    "end": "tool_calls"
+   },
+   {
+    "at": 75.1,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 5.7,
+    "in": 2322,
+    "cached": 0,
+    "written": 0,
+    "out": 723,
+    "thought": 695,
+    "usd": 0.0005937,
+    "end": "stop"
+   },
+   {
+    "at": 80.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.38,
+    "in": 26964,
+    "cached": 26296,
+    "written": 666,
+    "out": 191,
+    "thought": 87,
+    "usd": 0.00044191,
+    "end": "tool_calls"
+   },
+   {
+    "at": 83.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.87,
+    "in": 27986,
+    "cached": 26962,
+    "written": 1022,
+    "out": 233,
+    "thought": 142,
+    "usd": 0.00051407,
+    "end": "tool_calls"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    9.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    11.4,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    11.4,
+    "interview>widen",
+    "contrast_products",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    6,
+    16.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    17.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    19.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    23.2,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    25.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    27.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    29.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    33.4,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    35.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    38.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    40.3,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    44.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    48.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.05,
+    0.0,
+    1
+   ],
+   [
+    25,
+    51.9,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    51.9,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    66.5,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    69.6,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    73.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    75.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    75.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    83.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    86.2,
+    "run_calls",
+    "decline",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.77,
+    0.00083
+   ],
+   "forbid": [
+    1,
+    3.18,
+    0.00015
+   ],
+   "loop": [
+    20,
+    51.24,
+    0.00924
+   ],
+   "shape": [
+    1,
+    1.61,
+    0.00016
+   ],
+   "plan": [
+    1,
+    4.45,
+    0.00979
+   ],
+   "hear": [
+    3,
+    5.12,
+    0.0007
+   ],
+   "audit": [
+    1,
+    8.4,
+    0.00181
+   ],
+   "rows": [
+    2,
+    9.88,
+    0.00133
+   ]
+  },
+  "by_part": {
+   "run_calls": 19,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>read_set": 9,
+   "run_calls>fill_facts": 1
+  },
+  "paused": 0.24,
+  "waited": 0,
+  "requests": 33,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 86.2
+ }
+]

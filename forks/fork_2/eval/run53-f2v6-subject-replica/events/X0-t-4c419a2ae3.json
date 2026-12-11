@@ -1,0 +1,634 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.1
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching shirt is found",
+    "approval": false
+   }
+  ],
+  "at": 5.1
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "shirts",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 396,
+     "pick": "any",
+     "musts": [
+      "collar: square neck"
+     ]
+    }
+   ],
+   "budget": 396,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps, otherwise it doesn't count.",
+    "Total of 3 messages from your side, no more.",
+    "Only items that are on the shelf, in stock.",
+    "If nothing fits, say so and do not offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"square neck shirt\"}"
+   }
+  ],
+  "at": 5.9
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-0c1c16301837\",\"p-90f551cef4a1\",\"p-ed81710d0d70\",\"p-9d7e80858d7c\"]}"
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "occasion",
+    "hint": "which part this shirt should play"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "my wardrobe's like a full cast"
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeves",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size class",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "options",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "occasion",
+    "style",
+    "pattern",
+    "sleeves",
+    "material",
+    "size class",
+    "options",
+    "fa general styles"
+   ]
+  },
+  "at": 10.3
+ },
+ {
+  "kind": "ask",
+  "q": "What occasion or sleeves would you like for the shirts?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 10.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "occasion",
+   "sleeves"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.4
+ },
+ {
+  "kind": "ask",
+  "q": "What style or material would you like for the shirts?",
+  "a": "Consider style closed, with basic and nothing different.",
+  "at": 12.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "style",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.2
+ },
+ {
+  "kind": "ask",
+  "q": "What pattern, size class or options would you like for the shirts?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 14.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "pattern",
+   "size class",
+   "options"
+  ],
+  "next": [],
+  "short": true,
+  "at": 16.0
+ },
+ {
+  "kind": "rows_judged",
+  "item": 1,
+  "rows": 2,
+  "got": 2,
+  "met": [
+   "p-431c96ad3ad9"
+  ],
+  "breaks": [
+   "p-02ca6eb95dfb"
+  ],
+  "at": 20.9
+ },
+ {
+  "kind": "fill_facts",
+  "n": 2,
+  "at": 20.9
+ },
+ {
+  "kind": "value_search",
+  "seen": [
+   "\"basic square neck\": p-431c96ad3ad9, p-9d7e80858d7c, p-02ca6eb95dfb",
+   "opened: p-431c96ad3ad9: {\"about_text\":\"TSHIRT SQUAREPANTS TERNUHAN for WOmen plain color Fit up to xxl PLUS SIZEDurable with affordable priceMaganda ang tahi at qualityComfortable to wear Malambot,mag"
+  ],
+  "at": 20.9
+ },
+ {
+  "kind": "turn",
+  "text": "The Beautique Piper listing (p-9d7e80858d7c) is the only one I've checked so far that meets both square neck and the new basic style, at 123, within budget. The other square-neck options fail on style (casual, sexy) or collar (round neck). I'll add it to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-9d7e80858d7c\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 23.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Beautique Piper top (p-9d7e80858d7c) is in the bag at 123, within the 396 budget. It is square neck and basic style, and it is in stock. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 25.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-9d7e80858d7c"
+  ],
+  "changed": 0,
+  "at": 25.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-9d7e80858d7c"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 28.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.00889,
+  "calls": 12,
+  "at": 28.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.14,
+    "in": 3226,
+    "cached": 0,
+    "written": 0,
+    "out": 1038,
+    "thought": 657,
+    "usd": 0.0008416,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.75,
+    "in": 453,
+    "cached": 0,
+    "written": 0,
+    "out": 157,
+    "thought": 116,
+    "usd": 0.0001238,
+    "end": "stop"
+   },
+   {
+    "at": 5.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.79,
+    "in": 4159,
+    "cached": 3915,
+    "written": 0,
+    "out": 57,
+    "thought": 0,
+    "usd": 9.205e-05,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.9,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.08,
+    "in": 625,
+    "cached": 0,
+    "written": 0,
+    "out": 161,
+    "thought": 105,
+    "usd": 0.000143,
+    "end": "stop"
+   },
+   {
+    "at": 7.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.5,
+    "in": 4881,
+    "cached": 3915,
+    "written": 964,
+    "out": 161,
+    "thought": 61,
+    "usd": 0.00024035,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.76,
+    "in": 1641,
+    "cached": 0,
+    "written": 0,
+    "out": 159,
+    "thought": 0,
+    "usd": 0.004872,
+    "end": "stop"
+   },
+   {
+    "at": 10.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.14,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 367,
+    "thought": 313,
+    "usd": 0.0002888,
+    "end": "stop"
+   },
+   {
+    "at": 12.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.72,
+    "in": 1043,
+    "cached": 0,
+    "written": 0,
+    "out": 232,
+    "thought": 178,
+    "usd": 0.0002203,
+    "end": "stop"
+   },
+   {
+    "at": 14.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.86,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 292,
+    "thought": 212,
+    "usd": 0.0002513,
+    "end": "stop"
+   },
+   {
+    "at": 16.0,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>value_search",
+    "seconds": 4.87,
+    "in": 1556,
+    "cached": 0,
+    "written": 0,
+    "out": 712,
+    "thought": 667,
+    "usd": 0.0005116,
+    "end": "stop"
+   },
+   {
+    "at": 20.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.8,
+    "in": 7785,
+    "cached": 4879,
+    "written": 2657,
+    "out": 518,
+    "thought": 317,
+    "usd": 0.000664815,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.31,
+    "in": 8044,
+    "cached": 7536,
+    "written": 506,
+    "out": 142,
+    "thought": 50,
+    "usd": 0.00020981,
+    "end": "tool_calls"
+   },
+   {
+    "at": 25.3,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.03,
+    "in": 2211,
+    "cached": 0,
+    "written": 0,
+    "out": 410,
+    "thought": 385,
+    "usd": 0.0004261,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.9,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.5,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    10.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    12.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    14.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    16.0,
+    "interview>value_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    20.9,
+    "interview>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    23.7,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    25.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    25.0,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    28.3,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.14,
+    0.00084
+   ],
+   "forbid": [
+    1,
+    1.75,
+    0.00012
+   ],
+   "loop": [
+    4,
+    6.4,
+    0.0012
+   ],
+   "shape": [
+    1,
+    1.08,
+    0.00014
+   ],
+   "plan": [
+    1,
+    1.76,
+    0.00487
+   ],
+   "hear": [
+    3,
+    5.72,
+    0.00076
+   ],
+   "rows": [
+    1,
+    4.87,
+    0.00051
+   ],
+   "check": [
+    1,
+    3.03,
+    0.00043
+   ]
+  },
+  "by_part": {
+   "run_calls": 5,
+   "interview>send": 3,
+   "interview>value_search": 1,
+   "interview>fill_facts": 1,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 28.3
+ }
+]

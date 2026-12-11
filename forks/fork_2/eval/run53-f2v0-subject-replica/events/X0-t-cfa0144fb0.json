@@ -1,0 +1,886 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the request",
+    "approval": false
+   }
+  ],
+  "at": 4.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "mary janes",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 1300,
+     "pick": "any",
+     "musts": [
+      "color: brown",
+      "material: not leather"
+     ]
+    }
+   ],
+   "budget": 1300,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items actually on the shelf, in stock",
+    "Total of 3 messages from the agent",
+    "Wrap up within 38 steps",
+    "Do not spend over 1300 US cents total",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\"}"
+   }
+  ],
+  "at": 5.1
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 6.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-6e26e23b419e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-2b606017960b\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 7.7
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-6e26e23b419e",
+   "p-2b606017960b"
+  ],
+  "at": 7.7
+ },
+ {
+  "kind": "turn",
+  "text": "Both listings opened so far are made of \"pu leather\", so they're out. Checking the next candidates.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-87caf57f9213\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-fa7fc5482eb1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ad7cae25026e\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-628ee2e4cb19\"}"
+   }
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-87caf57f9213",
+   "p-fa7fc5482eb1",
+   "p-ad7cae25026e",
+   "p-628ee2e4cb19"
+  ],
+  "at": 10.3
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-661d3605dcfe",
+   "p-97eb98e713a9"
+  ],
+  "opened": 2,
+  "at": 10.6
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "size",
+    "hint": "the person meant to use or wear it"
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": "the product's looks"
+   },
+   {
+    "item": 1,
+    "label": "toe shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "season",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "occasion",
+    "hint": "school play"
+   },
+   {
+    "item": 1,
+    "label": "heel height",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "type of heels",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "create year",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "size",
+    "pattern",
+    "toe shape",
+    "season",
+    "occasion",
+    "heel height",
+    "closure",
+    "type of heels"
+   ]
+  },
+  "at": 11.9
+ },
+ {
+  "kind": "ask",
+  "q": "What size or pattern would you like for the mary janes?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 11.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "size",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.5
+ },
+ {
+  "kind": "ask",
+  "q": "What toe shape or season would you like for the mary janes?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 13.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "toe shape",
+   "season"
+  ],
+  "next": [],
+  "short": true,
+  "at": 15.5
+ },
+ {
+  "kind": "ask",
+  "q": "What occasion, heel height or closure would you like for the mary janes?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 15.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "occasion",
+   "heel height",
+   "closure"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.2
+ },
+ {
+  "kind": "turn",
+  "text": "So far every opened listing fails: the pu leather and leather ones are cut for material, and the rubber one (p-fa7fc5482eb1) lists its colour as silver. I'll read the next page of results.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa8\"}"
+   }
+  ],
+  "at": 19.8
+ },
+ {
+  "kind": "turn",
+  "text": "Zenanko listings are leather, so they're out. Opening the two LuxLane listings and fetching the next page.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-9a1f665b2db5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ed35419a45e1\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa12\"}"
+   }
+  ],
+  "at": 21.4
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-9a1f665b2db5",
+   "p-ed35419a45e1"
+  ],
+  "at": 21.4
+ },
+ {
+  "kind": "turn",
+  "text": "Still no match. The two LuxLane listings are red with pu leather, and the Zenanko ones are leather, so all are out. Reading the next page.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa16\"}"
+   }
+  ],
+  "at": 23.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Student JK listings are the next candidates. Their title says \"Soft Leather\", so I need to open one to check its material and colour.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-15adabe81084\"}"
+   }
+  ],
+  "at": 25.7
+ },
+ {
+  "kind": "turn",
+  "text": "The Student JK listing (p-15adabe81084) is out: its material is \"pu\" with material filter \"pu leather\", and its title says \"Soft Leather\". The other Student JK copies share that listing, so they're out too. Checking the next page.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"brown mary janes\",\"token_token\":\"vuvepa20\"}"
+   }
+  ],
+  "at": 28.6
+ },
+ {
+  "kind": "turn",
+  "text": "The Noraan \"Maryjane Pointed Brown\" listings at 982 are brown by title. I need to check their material before anything else.",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-0ac9addd7253\"}"
+   }
+  ],
+  "at": 29.9
+ },
+ {
+  "kind": "turn",
+  "text": "The Noraan \"Maryjane Pointed Brown\" listing (p-0ac9addd7253) fits: colour brown, material knits (not leather), in stock, 982 cents, within budget. Adding it to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-0ac9addd7253\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 31.7
+ },
+ {
+  "kind": "turn",
+  "text": "The bag holds one Noraan \"Maryjane Pointed Brown\" (p-0ac9addd7253): brown, knits, in stock, 982 cents against a 1300 budget. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.9
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-0ac9addd7253"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 34.8
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 18,
+  "cost": 0.01226,
+  "calls": 18,
+  "at": 34.8
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.41,
+    "in": 3225,
+    "cached": 0,
+    "written": 0,
+    "out": 973,
+    "thought": 588,
+    "usd": 0.000809,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.48,
+    "in": 452,
+    "cached": 0,
+    "written": 0,
+    "out": 294,
+    "thought": 254,
+    "usd": 0.0001922,
+    "end": "stop"
+   },
+   {
+    "at": 4.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.72,
+    "in": 4166,
+    "cached": 3914,
+    "written": 0,
+    "out": 57,
+    "thought": 0,
+    "usd": 9.284e-05,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.07,
+    "in": 856,
+    "cached": 0,
+    "written": 0,
+    "out": 158,
+    "thought": 102,
+    "usd": 0.0001646,
+    "end": "stop"
+   },
+   {
+    "at": 6.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.45,
+    "in": 5627,
+    "cached": 3914,
+    "written": 1711,
+    "out": 203,
+    "thought": 0,
+    "usd": 0.000354715,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.39,
+    "in": 8001,
+    "cached": 5625,
+    "written": 2374,
+    "out": 458,
+    "thought": 181,
+    "usd": 0.0005822,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.6,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.36,
+    "in": 1759,
+    "cached": 0,
+    "written": 0,
+    "out": 197,
+    "thought": 0,
+    "usd": 0.005488,
+    "end": "stop"
+   },
+   {
+    "at": 11.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.52,
+    "in": 1053,
+    "cached": 0,
+    "written": 0,
+    "out": 255,
+    "thought": 204,
+    "usd": 0.0002328,
+    "end": "stop"
+   },
+   {
+    "at": 13.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.07,
+    "in": 1054,
+    "cached": 0,
+    "written": 0,
+    "out": 353,
+    "thought": 301,
+    "usd": 0.0002819,
+    "end": "stop"
+   },
+   {
+    "at": 15.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.65,
+    "in": 1058,
+    "cached": 0,
+    "written": 0,
+    "out": 292,
+    "thought": 210,
+    "usd": 0.0002518,
+    "end": "stop"
+   },
+   {
+    "at": 17.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.63,
+    "in": 10210,
+    "cached": 7999,
+    "written": 1959,
+    "out": 434,
+    "thought": 283,
+    "usd": 0.000567065,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.61,
+    "in": 11113,
+    "cached": 9958,
+    "written": 1153,
+    "out": 343,
+    "thought": 100,
+    "usd": 0.000415405,
+    "end": "tool_calls"
+   },
+   {
+    "at": 21.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.02,
+    "in": 13351,
+    "cached": 11111,
+    "written": 2238,
+    "out": 223,
+    "thought": 90,
+    "usd": 0.00050256,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.01,
+    "in": 14677,
+    "cached": 13349,
+    "written": 1326,
+    "out": 218,
+    "thought": 116,
+    "usd": 0.00040844,
+    "end": "tool_calls"
+   },
+   {
+    "at": 25.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.91,
+    "in": 15487,
+    "cached": 14675,
+    "written": 810,
+    "out": 525,
+    "thought": 364,
+    "usd": 0.0005107,
+    "end": "tool_calls"
+   },
+   {
+    "at": 28.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.26,
+    "in": 16936,
+    "cached": 15485,
+    "written": 1449,
+    "out": 146,
+    "thought": 40,
+    "usd": 0.000409175,
+    "end": "tool_calls"
+   },
+   {
+    "at": 29.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.79,
+    "in": 17782,
+    "cached": 16934,
+    "written": 846,
+    "out": 257,
+    "thought": 77,
+    "usd": 0.00040379,
+    "end": "tool_calls"
+   },
+   {
+    "at": 31.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.18,
+    "in": 18309,
+    "cached": 17780,
+    "written": 527,
+    "out": 121,
+    "thought": 25,
+    "usd": 0.000304375,
+    "end": "tool_calls"
+   },
+   {
+    "at": 32.9,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 1.92,
+    "in": 2039,
+    "cached": 0,
+    "written": 0,
+    "out": 169,
+    "thought": 149,
+    "usd": 0.0002884,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    7.7,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    4,
+    10.3,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    10.3,
+    "interview>widen",
+    "contrast_products",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    6,
+    11.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    13.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    15.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    19.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    21.4,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    21.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    23.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    25.7,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    28.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    29.9,
+    "run_calls",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    31.7,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    32.9,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    34.8,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.41,
+    0.00081
+   ],
+   "forbid": [
+    1,
+    2.48,
+    0.00019
+   ],
+   "loop": [
+    11,
+    19.97,
+    0.00454
+   ],
+   "shape": [
+    1,
+    1.07,
+    0.00016
+   ],
+   "plan": [
+    1,
+    1.36,
+    0.00549
+   ],
+   "hear": [
+    3,
+    5.24,
+    0.00076
+   ],
+   "check": [
+    1,
+    1.92,
+    0.00029
+   ]
+  },
+  "by_part": {
+   "run_calls": 14,
+   "interview>widen": 1,
+   "interview>send": 3
+  },
+  "paused": 0.74,
+  "waited": 0,
+  "requests": 18,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 34.8
+ }
+]

@@ -31,11 +31,12 @@ class Reply:
 
 
 class Store:
-    def __init__(self, listings, refuse_first=False):
+    def __init__(self, listings, refuse_first=False, limit=None):
         self.listings = listings
         self.cart = {}
         self.step = 0
         self.refusals = 1 if refuse_first else 0
+        self.limit = limit
         self.ended = None
         self.calls = []
 
@@ -57,7 +58,7 @@ class Store:
         elif name == 'open_item':
             seen = self.listings.get(args.get('item_id'), {'error': 'no such item'})
         elif name == 'checkout':
-            if self.refusals:
+            if self.refusals and (self.limit is None or self.cart_state()['total'] > self.limit):
                 self.refusals -= 1
                 seen = {'status': 'refused', 'reason': 'The order total is over what I can spend.'}
             else:
@@ -99,7 +100,7 @@ def listing(ident, category, price, facts, stock=True):
 
 
 def episode(m, client, listings, items, budget=None, scope='total', pick='any', steps=40, refuse_first=False, cart=()):
-    store = Store({l['item_id']: l for l in listings}, refuse_first)
+    store = Store({l['item_id']: l for l in listings}, refuse_first, budget if scope == 'total' else None)
     client.handler = store.respond
     tools = [{'type': 'function', 'function': {'name': n, 'description': n.replace('_', ' '),
                                                'parameters': {'type': 'object', 'properties': p, 'required': r}}} for n, p, r in TOOLS]
