@@ -278,3 +278,10 @@ The working source after the twin fix: 815,534 bytes, SHA-256 `84ad97c03234f468e
 twin condition (a twin must differ in more than spelling), judged offline by `twin_pair` and the full suite. No
 further paid run was made for it; $0.4803 of the budget is left.
 
+## Frozen
+
+These bytes are frozen as `agent_v9.py` ([record](agent_v9.json), label "U10 (v9 plan: subject replica, interview,
+purchase validation, hearing, title preference)"), build commit `994bd9ea2`, 815,534 bytes, SHA-256
+`84ad97c03234f468e8cbf1b88c287f4008fba5101af445b4adadc73ac2d3a43d`. The gate report is `dist/gate-v9.json`. Next:
+Wesley's review. v8 stays the submitted version until a decision is made.
+
