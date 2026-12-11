@@ -12273,6 +12273,8 @@ class Ending:
         self.refuse_blocks = 0
         self.pushed = False
         self.late_held = False
+        self.pick_swaps: set[tuple[str, str]] = set()
+        self.silent_searched: set[tuple[int, str]] = set()
         self.lead_items: dict[str, list[str]] = {}
         self.confirmed: str | None = None
         self.completed = False
@@ -12731,6 +12733,8 @@ class Ending:
                         self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
                     if self.finished or self.left() <= 0:
                         return ''
+        if self.order_proven('finish'):
+            return ''
         return self.decline_now(refuse)
 
     def cart_holding(self, read: bool=False):
@@ -12753,6 +12757,158 @@ class Ending:
             if not whole:
                 self.trace.append({'kind': 'short_cart_refused', 'lines': self.cart_ids()})
         return whole
+
+    def proven_candidates(self, number: int, others: float=0.0) -> list[str]:
+        item = self.items[number - 1]
+        each = self.brief.get('budget_scope') == 'each'
+        capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
+        cap = self.price_cap(number)
+        out = []
+        for i in self.named_ids(number):
+            price = self.price_of(i)
+            if i not in self.full or price is None or (not self.buyable(i)) or self.sold_out(i):
+                continue
+            if cap is not None and price > cap + 1e-09:
+                continue
+            if capped and (price * item.qty > self.budget + 1e-09 if each else others + price * item.qty > self.budget + 1e-09):
+                continue
+            if all((self.need_holds(i, need, True) for owner, need in self.needs_now() if owner == number)):
+                out.append(i)
+        return sorted(out, key=lambda i: (self.price_of(i) or 0.0, i))
+
+    def line_proven(self, line: str, number: int) -> bool:
+        return all((self.need_holds(line, need, True) for owner, need in self.needs_now() if owner == number))
+
+    @_part
+    def swap_line(self, old: str, new: str, qty: int, keep: int) -> bool:
+        cart = self.roles.get('cart') or ''
+        lines = {i: self.cart_lines.get(i, 1) for i in self.cart_ids() if i != old and (self.cart_lines.get(i, 1) or 0) > 0}
+        lines[new] = qty
+        calls = self.cart_calls(lines, [old]) if cart else None
+        if not calls or len(calls) + keep > self.left():
+            return False
+        for args in calls:
+            faults: list[str] = []
+            args = _shape(args, self.schemas.get(cart), 'args', faults)
+            reply = None if faults else self.act(cart, args)
+            if reply is None:
+                return False
+            self.note_cart(cart, args, reply.get('observation'))
+            if self.finished:
+                return False
+        return True
+
+    def others_cost(self, cart: list[str], line: str) -> float:
+        return float(sum(((self.price_of(i) or 0.0) * (self.held_units(i) or 0) for i in cart if i != line)))
+
+    @_soft('')
+    def pick_swap(self) -> str:
+        if self.finished or self.left() <= self.tail() + 1:
+            return ''
+        cart = self.cart_ids()
+        for line in cart:
+            number = self.item_number(line)
+            if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
+                continue
+            pool = [i for i in self.proven_candidates(number, self.others_cost(cart, line)) if i != line]
+            best = pool[0] if pool else None
+            if best is None or (self.price_of(best) or 0.0) >= (self.price_of(line) or 0.0) - 1e-09 or (line, best) in self.pick_swaps:
+                continue
+            self.pick_swaps.add((line, best))
+            moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
+            self.trace.append({'kind': 'pick_swap', 'line': line, 'best': best, 'moved': moved})
+            said = f'{best} costs {self.price_of(best):g}, less than {line} at {self.price_of(line):g}, and its record states every requirement of item {number} ({self.items[number - 1].name}) under the cheapest-pick rule'
+            return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
+        return ''
+
+    def silent_on(self, line: str, need: str) -> bool:
+        prop, _, value = need.partition(':')
+        value = _bare_value(value).strip()
+        if not value or self.prop_pairs(line, prop.strip()):
+            return False
+        record = self.full.get(line) or self.rows.get(line) or {}
+        text = ' '.join((str(v) for k, v in record.items() if isinstance(v, str)))
+        return not _near_holds(value, text)
+
+    @_soft('')
+    def silent_hold(self) -> str:
+        if self.finished or self.left() < self.tail() + self.limits.value_room:
+            return ''
+        cart = self.cart_ids()
+        for line in cart:
+            number = self.item_number(line)
+            if not number:
+                continue
+            for owner, need in self.needs_now():
+                if owner != number or ':' not in need or (number, need) in self.silent_searched or self.need_holds(line, need, True) or (not self.silent_on(line, need)):
+                    continue
+                self.silent_searched.add((number, need))
+                value = _bare_value(need.split(':', 1)[1]).strip()
+                seen = self.value_search([number], {number: {value: value}})
+                pool = [i for i in self.proven_candidates(number, self.others_cost(self.cart_ids(), line)) if i != line]
+                best = pool[0] if pool else None
+                moved = bool(best) and self.swap_line(line, best, self.items[number - 1].qty, self.tail())
+                self.trace.append({'kind': 'silent_search', 'line': line, 'need': need, 'best': best, 'moved': moved})
+                if moved:
+                    return f'{line} states nothing for "{need}". Aura searched for "{value}" and swapped in {best}, whose record states every requirement of item {number}. Check out again.'
+                if best:
+                    return f'{line} states nothing for "{need}", and {best} states every requirement of item {number}: swap the line for it, then check out.'
+                if seen:
+                    return f'{line} states nothing for "{need}". Aura searched for "{value}"; no listing read states it yet:\n' + seen + '\nSwap to a listing that states it if one fits; otherwise check out as the cart stands.'
+        return ''
+
+    def proven_basket(self) -> dict[str, int] | None:
+        each = self.brief.get('budget_scope') == 'each'
+        picks: dict[str, int] = {}
+        spent = 0.0
+        cart = self.cart_ids()
+        for number, item in enumerate(self.items, 1):
+            held = [i for i in cart if self.item_number(i) == number and i in self.full and self.buyable(i) and (not self.sold_out(i)) and self.line_proven(i, number)]
+            pool = held or self.proven_candidates(number, 0.0 if each else spent)
+            if not pool:
+                return None
+            picks[pool[0]] = item.qty
+            spent += (self.price_of(pool[0]) or 0.0) * item.qty
+        if isinstance(self.budget, (int, float)) and (not each) and spent > self.budget + 1e-09:
+            return None
+        return picks
+
+    @_soft(False)
+    def order_proven(self, why: str) -> bool:
+        buy = self.roles.get('buy')
+        if self.finished or not buy or (not self.items):
+            return False
+        picks = self.proven_basket()
+        if not picks:
+            return False
+        cart = self.roles.get('cart') or ''
+        lines = {i: self.cart_lines.get(i, 0) for i in self.cart_ids()}
+        drop = [i for i in self.cart_ids() if i not in picks and (lines.get(i) or 0) > 0]
+        calls = self.cart_calls(picks, drop) if cart else None
+        if calls is None or len(calls) + 1 > self.left():
+            self.trace.append({'kind': 'proven_order_no_room', 'why': why, 'picks': picks})
+            return False
+        self.trace.append({'kind': 'proven_order', 'why': why, 'picks': picks})
+        for args in calls:
+            faults: list[str] = []
+            args = _shape(args, self.schemas.get(cart), 'args', faults)
+            reply = None if faults else self.act(cart, args)
+            if reply is None or self.finished:
+                return False
+            self.note_cart(cart, args, reply.get('observation'))
+        if self.left() >= self.limits.gate_steps + 1:
+            self.gate('order')
+        if self.finished or self.left() <= 0:
+            return self.finished
+        faults = []
+        args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
+        if faults:
+            return False
+        reply = self.act(buy, args)
+        if reply is not None:
+            self.buys += 1
+            self.observe(buy, reply.get('observation'))
+        return self.finished
 
     def decline_now(self, refuse):
         if refuse:
@@ -13235,9 +13391,13 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             stuck = self.ruled_lines(read=True)
             if stuck:
                 self.trace.append({'kind': 'late_ruled_decline', 'lines': [line for line, _, _ in stuck], 'left': self.left()})
+                if self.order_proven('late ruled decline'):
+                    return 'Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]'
                 self.decline_now(self.roles.get('refuse'))
                 if self.finished:
                     return f'Not run: with {self.left()} step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
+        if self.is_refuse(name, args) and self.order_proven('refuse call'):
+            return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
         late = self.late_review() if self.is_refuse(name, args) and self.left() <= self.limits.late_refuse_steps else ''
         if late:
             return 'Not run yet (no step used). ' + late
@@ -13341,6 +13501,9 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if near:
             seen = "Aura read these listings' attributes for this check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
+        picked = self.pick_swap() or self.silent_hold()
+        if picked:
+            return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
         verdict = self.check_cart()
         below = self.below_cart(True)
         if verdict:

@@ -8,3 +8,30 @@ $0.7715 left at the start (build-log-agent-v3.md).
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+
+## Build (December 11, 07:25-07:55 UTC)
+
+The working source `agent.py` is v3 plus the six packages of the plan. It is 783,416 bytes, SHA-256 `0681895d…`, and
+`dist/agent.py` holds the same bytes.
+
+| Package | What changed | Decision replay |
+|---|---|---|
+| **D5** | `named_needs` became `grounded_needs`. A need stands when one question and answer pair has its value words in the answer (letters and digits, the agent's spelling, without function words) and its property words in that answer or its question. | `checks/heard_named.py`: 83 true needs kept, including Wesley's four value-only answers, which v3 drops. 11 invented needs dropped. "speed: quick" is kept where the question itself asked about speed: the filler word then reads as a value of the asked property, and no code rule separates the two without a dialect phrase list. That case is reported, not judged. The race-50 loss (speed never asked) is dropped. |
+| **D8** | `_resolved` at tool intake: local `$ref` inlined, `allOf` merged, simple `anyOf`/`oneOf` exposed as a type list, object branches' fields exposed. `_shape` picks the branch a value fits. It fills a missing required argument that has a `const`, a `default`, a single allowed value, or an object type with nothing required, and applies `const`. The tool list shown to the model is unchanged. | `checks/nested_schemas.py`: 7/7 (v3 2/7). D43's interface set is still to be run by a non-builder. |
+| **D4** | `checked_brief` after the reading. `brief_conflicts` checks: (1) a whole-order budget below, or equal to, an item's own limit; (2) a currency amount no budget holds; (3) a "must / has to / have to / got to / needs to be" sentence without an amount that shares no content word with the reading. On a conflict the request is read once more (`brief.check`) with the conflicts named, and the re-reading is adopted if it has fewer. A whole-order total below an item's own limit is dropped by code if it survives. | `checks/brief_conflicts.py` over 252 recorded readings of runs 25-38: 4 flagged, all real. The 2800 total was read on basket 2 in run30, run32 and run38 (3 of 3 flagged), and the 2800 limit was dropped in run34. Check 3 flags none. It does not catch run38's dropped "large serve pack", which the request states without a marker ("I'd like a jam ... in the large serve pack type"). |
+| **D1** | `pick_swap` in `buy_holds`, before the model check. Under a cheapest pick, when a read listing of the item is cheaper than the line and strictly proves every requirement in force (within the caps and the budget), the code swaps it in (`swap_line`). It swaps only to a cheaper proven listing. A dearer proven listing is not preferred over an unproven line, because strict proof is stricter than the grade: a correct line named only in its title could be lost to a dearer one. | `checks/pick_code.py`: 9/9. In the four recorded not-best losses the code ends with the cheaper correct listing. With every record of the aisle read, it ends with a listing the replica labels correct. A cheapest proven line is kept. v3 has no such step. |
+| **D3** | `silent_hold` in `buy_holds`. For a line silent on a requirement (no key named for the property, and the value not in its text), once per item and requirement, the code runs `value_search` with that value and swaps in the cheapest strictly proven listing. | `checks/silent_search.py`: 2/2. `t-6fd2a792df` with "pack type: single" heard: the code searched "single sugar free" and swapped `p-49ac068a9d5b` for `p-06d9cce41aa6` (correct). Control: with no listing stating the value, the silent line stays. `t-3254025544` is not fixed by D3. Its readings write the request's explanation ("one can or one bottle", "single can or single bottle") as the value, which no record states ("single"). That is a reading defect still open. |
+| **D2** | `proven_basket` and `order_proven`. Before an ending without a purchase (`finish`, `late_ruled_decline`, the loop's refuse call), the code carts and checks out a basket in which every item has a read, buyable, in-stock listing strictly proving every requirement, within the caps and the budget, when the steps allow. | `checks/no_wrong_decline.py`, from each recorded decline's cart and call with three steps left: 3/3 (v3 1/3). Reported, not judged: `t-3254025544` run12 and run14 (the same reading defect); run35, whose swap came with one step left. |
+
+**All checks on the working source:**
+- the 25 earlier checks pass, with identical output to v3 except `heard_named`, now the D5 version;
+- the new `nested_schemas` 7/7, `brief_conflicts` passed, `pick_code` 9/9, `silent_search` 2/2 and
+  `no_wrong_decline` 3/3;
+- the decline controls are unchanged: `decline_tasks` 3/3, `decline_verify` 9/9.
+
+**Build gate.** `ok`, 783,416 bytes, no fault or finding. `sasu_v8` structural Jaccard 0.823. Team check at most
+0.012, 0 identical functions.
+
+**Found while building.** These are open and outside the plan:
+- the reading writes a requirement's explanation as its value (`t-3254025544`);
+- a requirement stated without a marker word is not covered by check 3.
