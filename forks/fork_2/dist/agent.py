@@ -162,7 +162,7 @@ TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|giv
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
-HOLD_REPLY = "^\\s*(?:no\\b(?! (?:opinion|preference|strong|real|particular))|nope\\b|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b"
+HOLD_REPLY = "^\\s*(?:(?:no|nope|nah)\\b(?=\\s*(?:[.,!;:\\u2014-]|$|thanks?\\b|thank you\\b|way\\b))|wait\\b|hold on\\b|stop\\b)|\\b(?:don'?t|do not|please don'?t) (?:order|buy|check out|go ahead|proceed|place)\\b|\\bnot yet\\b|\\binstead\\b|\\bchange (?:it|that|the|my)\\b"
 SEND_STEP = '\\bsends?\\b'
 MAKER_ARG = 'make|maker|brand|marque|vendor|seller|shop|merchant|manufactur'
 ASK_STEP = '\\b(?:ask\\w*|check with|consult|agree\\w*|permission|consent|answer|repl\\w+|choose|choice|pick between|wait for)\\b'
@@ -10548,8 +10548,9 @@ class CartGate:
                 call = None
             self.trace.append({'kind': 'gate', 'stage': stage, 'call': _clip(call, 200), 'steps': _clip(got.get('steps'), 120), 'hold': hold[:200], 'told': told})
             if told or hold:
-                if stage == 'order':
-                    self.refused_baskets[self.basket_sig()] = (hold or '; '.join(told))[:300]
+                last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
+                if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
+                    self.refused_baskets[self.basket_sig()] = last[:300]
                 self.version += 1
                 if stage == 'choose':
                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
@@ -12493,11 +12494,11 @@ class Ending:
         return self.late_lead(named, got)
 
     def fit_proven(self, ident: str, item: Any) -> bool:
-        number = _count(item) or (1 if len(self.items) == 1 else 0)
+        number = _item_number(item) or (1 if len(self.items) == 1 else 0)
         return bool(number) and 1 <= number <= len(self.items) and self.line_proven(ident, number)
 
     def code_rules_out(self, ident: str, item: Any) -> bool:
-        number = _count(item)
+        number = _item_number(item)
         if not number or not 1 <= number <= len(self.items):
             return False
         why = self.ruled_out(ident, number, True)
@@ -12910,6 +12911,7 @@ class Ending:
                         self.trace.append({'kind': 'forced_buy_held', 'again': again, 'said': said[:300]})
                         if again and (not self.finished) and (self.left() > 0):
                             return "the shopper's reply held the order: " + said
+                        go = not self.refusal_stands()
                 elif self.refusal_stands():
                     go = False
                     self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})

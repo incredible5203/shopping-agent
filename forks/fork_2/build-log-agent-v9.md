@@ -33,3 +33,26 @@ smoke.
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run50 | 2026-12-11 13:47-14:05 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build a50e257d4 --path X0=forks/fork_2/agent.py --artifact X0=1dab23ef… --workers 1 --limit-usd 0.75 --per-episode-calls 120`) | v9 working source, `1dab23ef…` | $0.4118 | **29/30**, at the top of the range over runs 27-48 (25 to 29). Lost: `t-e622afe641` (request not met). 0 runner refusals, no error, largest episode $0.0244. No gate hold. |
+| run51 | 2026-12-11 13:47-13:57 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path and artifact, `--workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v9 working source, `1dab23ef…` | $0.1063 | **20/24 goals, 0 unjudged**, 4 complete, 0 declined. One choose-stage hold: "Ask the shopper only one thing at a time." (a pacing reply, as in v1-v7). |
+
+**All checks on the working source pass:** `authority_r1_r2` 13/13, `review_v4_cases` 63/63, `review_v5_cases`
+14/14, `d123_replay` (0 lost, 5 gained), `vocab_binding`, `heard_named`, `no_wrong_decline` 5/5, and the 26 earlier
+checks, `brief_conflicts`, `cost_replay` and the v4 review's `decline_other_aisle` (6 of 6).
+
+**Build gate:** `ok`, 799,695 bytes, SHA-256 `1dab23ef…`. No security fault, identity finding, team identity or
+explanatory text. `sasu_v8` structural Jaccard 0.798. Team originality: at most 0.0124, 0 identical functions.
+
+## The paid smoke reading (gate 4)
+
+| Smoke | v9 | v1 to v8, runs 27-49 |
+|---|---|---|
+| Replica (run50) | 29/30 | 25 to 29 (v6 27, v7 25 plus 1, v8 27 plus 1) |
+| Baskets (run51) | 20/24, 0 unjudged | 12 to 20 (v6 15, v7 19 plus 1, v8 19 plus 1) |
+
+- **Gate 4 is met.** Both runs are at the top of the range.
+- **Not read as a gain.** One run's noise is about 1.5 tasks in 30, and v9's changes act only at the approval step:
+  the order-stage gate ran 6 times in 913 recorded episodes, and not at all here.
+- **The choose stage behaved as in v1-v7.** Its one hold was a pacing reply, not a consent read as a postponement.
+
+**Spend.** run50 and run51 cost $0.5181. D-F2-1 ($9.00) spend is $8.6628, leaving $0.3372.
