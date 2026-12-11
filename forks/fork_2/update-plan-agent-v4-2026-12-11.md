@@ -1,8 +1,8 @@
-# fork_2 update plan: `agent_v4.py` (draft for confirmation)
+# fork_2 update plan: `agent_v4.py` (confirmed)
 
-**Status.** Draft, written on December 11, 2026, about 07:35 UTC. It follows the
-[confirmed direction](update-direction-2026-12-11.md) and the user's approval of the scope: D1-D5 and D8 ("Proceed
-that way.", translated). Nothing is built before the user confirms this plan.
+**Status.** Confirmed by the user on December 11, 2026, about 07:25 UTC ("The v4 plan is confirmed. Start the
+build.", translated). It follows the [confirmed direction](update-direction-2026-12-11.md). The build is recorded in
+[build-log-agent-v4.md](build-log-agent-v4.md).
 
 **Builder and author.** Kevin's session. **Reviewer.** Wesley.
 
