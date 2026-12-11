@@ -9,6 +9,8 @@
 - "capacity: 0.75 l" read from "750 ml ..." stands (the unit converted within its family); "7.5 l" is dropped.
 - From "I'm not fussed about colour, but it has to be leather.", `free: material` is dropped because the same reading
   requires leather; `free: colour` and the need stand. (Both found by the hear grounding probe's offline dry check.)
+- To "What colour or material …?" (two properties), "Any material is fine." keeps a colour requirement: a withdrawal
+  is grounded by the question only when the question asked that property alone (agent_v10 plan F9, Codex V6).
 
 **H2. The quiet path only for a positive no-preference reading.**
 - "Oak, please." goes to the reader (v8 skips it: "oak" is shorter than four letters and was left out of the known
@@ -47,6 +49,10 @@ def cases(m, client):
     ep, _ = LIB['episode'](m, client, [L('p-so', 'Sofas', 60000, {'color': 'brown', 'material': 'leather'})], [('sofa', 'Sofas', 1, [])], budget=90000)
     q = [(1, 'What colour or material would you like for the sofa?', "I'm not fussed about colour, but it has to be leather.")]
     got = ep.grounded_needs(q, {'needs': [{'item': 1, 'need': 'material: leather'}], 'free': [{'item': 1, 'property': 'colour'}, {'item': 1, 'property': 'material'}]})
+    q2 = [(1, 'What colour or material would you like for the sofa?', 'Any material is fine.')]
+    got2 = ep.grounded_needs(q2, {'free': [{'item': 1, 'property': 'colour'}, {'item': 1, 'property': 'material'}]}, sizes=[2])
+    out.append(('H1 a withdrawal named only by a two-property question is dropped; the one the answer names stands',
+                [e['property'] for e in got2.get('free') or []] == ['material'], ''))
     out.append(('H1 a no-preference entry for a property the same reply requires is dropped; the other stands',
                 [e['property'] for e in got.get('free') or []] == ['colour'] and bool(got.get('needs')), ''))
     ep, _ = LIB['episode'](m, client, [L('p-d1', 'Desks', 9000, {'width': '120 cm', 'material': 'oak'}), L('p-d2', 'Desks', 7000, {'width': '120 cm', 'material': 'bamboo'})], [('desk', 'Desks', 1, [])], budget=20000)
