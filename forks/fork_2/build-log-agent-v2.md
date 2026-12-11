@@ -19,8 +19,10 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | run30 | same, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1346 | **12/24 goals, 2 complete, 2 declined, 2 incomplete.** No 402. |
 | run31 | 2026-12-11 03:50-03:56 | R20 replica, 30 goals (same command) | packages A and E, `4b8340d8…` (build `d1f540b61`) | $0.4094 | **28/30**: `t-20fcb00ff0` and `t-6fd2a792df` needs not found. No 402. |
 | run32 | same, in parallel | Six four-goal replica baskets (same command) | same | $0.1167 | 15/24 goals plus 1 unjudged, 2 complete, 1 declined, 3 incomplete. No 402. |
+| run33 | 2026-12-11 04:52-04:58 | R20 replica, 30 goals (same command) | v1 + A' + E, `e6d9c0c1…` (build `c26b17523`) | $0.4378 | **29/30**: only `t-6fd2a792df` needs not found. No 402. |
+| run34 | same, in parallel | Six four-goal replica baskets (same command) | same | $0.1162 | **19/24 goals plus 1 unjudged, 4 complete**, 2 incomplete. No 402. |
 
-Total for agent_v2 so far: $1.6685. With v1's update, D-F2-1 spend is $3.2210.
+Total for agent_v2 so far: $2.2225. With v1's update, D-F2-1 spend is $3.7750.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -292,3 +294,17 @@ purchase. Both were basket 4 (`t-2f74bb051d+…`), in run30 and run32.
 
 **Root cause 2 in race 50.** A wrong told total goes with 52% process misses against 46%: it does not replicate.
 Withdrawing P4 stands.
+
+## Paid guards on v1 + A' + E (run33, run34): met
+
+| | v1 (run27, run28) | v1 + A' + E (run33, run34) | Guard |
+|---|---|---|---|
+| R20 replica | 28/30 | **29/30** | at least 27/30: met |
+| Four-goal baskets | 20/24, 4 complete | **19/24 plus 1 unjudged, 4 complete** | not below v1: met |
+
+- **Replica.** The only loss is the cola (`t-6fd2a792df`), lost in every run since run25.
+- **Baskets.**
+  - Basket 3's unjudged line is the dining set `p-9669d2ceec5b` (Qidor, price 2, table base solid). Three listings
+    with the same name and price are labelled correct, so the basket stands at v1's level.
+  - Basket 4 completed: the brief read the budgets per item this time (F).
+  - E overruled two false refusals.

@@ -1,0 +1,879 @@
+[
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when the requested item is not found",
+    "approval": false
+   }
+  ],
+  "at": 4.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "jam or marmalade",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 665,
+     "pick": "any",
+     "musts": [
+      "pack type: large serve pack"
+     ]
+    }
+   ],
+   "budget": 665,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only show items that are in stock",
+    "Wrap up within 38 steps",
+    "Send at most 3 messages to the shopper",
+    "If nothing fits, say so without offering substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 4.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large serve pack\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade large serve pack\"}"
+   }
+  ],
+  "at": 5.1
+ },
+ {
+  "kind": "shorter",
+  "from": "jam large serve pack",
+  "to": "jam large",
+  "rows": 4,
+  "at": 5.4
+ },
+ {
+  "kind": "shorter",
+  "from": "marmalade large serve pack",
+  "to": "marmalade large",
+  "rows": 4,
+  "at": 5.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"large serve pack\"}"
+   }
+  ],
+  "at": 7.8
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 8.9
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam pack type large serve pack\"}"
+   }
+  ],
+  "at": 10.8
+ },
+ {
+  "kind": "shorter",
+  "from": "jam pack type large serve pack",
+  "to": "jam pack",
+  "rows": 4,
+  "at": 11.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"jam large\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 13.7
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-683bc1d2149a\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-ae12eb82abca\"}"
+   }
+  ],
+  "at": 15.5
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-683bc1d2149a",
+   "p-ae12eb82abca"
+  ],
+  "at": 15.5
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae500f565d07",
+   "p-dba5e0dccfd3",
+   "p-e7cf7ce1262b",
+   "p-1a242effc16c"
+  ],
+  "opened": 4,
+  "at": 15.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "storage type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "intended consumer",
+    "hint": "Who finishes a big pack of jam?"
+   },
+   {
+    "item": 1,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "color family",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "organic",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "packaging type",
+    "storage type",
+    "intended consumer",
+    "flavor",
+    "dietary needs",
+    "color family",
+    "organic",
+    "series"
+   ]
+  },
+  "at": 21.8
+ },
+ {
+  "kind": "ask",
+  "q": "What packaging type or flavor would you like for the jam or marmalade?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 21.8
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "packaging type",
+   "flavor"
+  ],
+  "next": [],
+  "short": true,
+  "at": 23.4
+ },
+ {
+  "kind": "ask",
+  "q": "What storage type or dietary needs would you like for the jam or marmalade?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 23.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "storage type",
+   "dietary needs"
+  ],
+  "next": [],
+  "short": true,
+  "at": 25.5
+ },
+ {
+  "kind": "ask",
+  "q": "What intended consumer, color family or organic would you like for the jam or marmalade?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 25.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "intended consumer",
+   "color family",
+   "organic"
+  ],
+  "next": [],
+  "short": true,
+  "at": 27.6
+ },
+ {
+  "kind": "turn",
+  "text": "Both opened listings (Baguio City strawberry and Gannys coco jam) list pack type as \"single\", so neither meets the large serve pack requirement. The \"large 500g\" wording is under options, not pack type. I'll search for a serve-pack listing next.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"serve pack jam\"}"
+   }
+  ],
+  "at": 30.3
+ },
+ {
+  "kind": "shorter",
+  "from": "serve pack jam",
+  "to": "serve pack",
+  "rows": 4,
+  "at": 30.5
+ },
+ {
+  "kind": "turn",
+  "text": "The two opened jams are \"single\" pack type, so neither qualifies. I'll check marmalade listings next.",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"marmalade\"}"
+   }
+  ],
+  "at": 32.6
+ },
+ {
+  "kind": "turn",
+  "text": "The marmalade search turned up no serve-pack listings. I'll check the LUDYS coco jam listings' pack type next.",
+  "calls": [
+   {
+    "name": "contrast_products",
+    "arguments": "{\"chosen_listings\":[\"p-ae500f565d07\",\"p-19e2a107e709\",\"p-1e0fcc3253cb\",\"p-ce3c6d20c451\"]}"
+   }
+  ],
+  "at": 34.9
+ },
+ {
+  "kind": "turn",
+  "text": "Three LUDYS coco jam listings (p-19e2a107e709, p-1e0fcc3253cb, p-ce3c6d20c451) show pack type \"large serve\", are in stock, and cost 157 cents, within the 665 budget. I'll add p-1e0fcc3253cb to the bag.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-1e0fcc3253cb\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 36.8
+ },
+ {
+  "kind": "turn",
+  "text": "I've put one LUDYS coco jam (p-1e0fcc3253cb, large serve, in stock, 157 cents) in the bag. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 37.8
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-1e0fcc3253cb"
+  ],
+  "changed": 0,
+  "at": 37.8
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-1e0fcc3253cb"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 40.3
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 21,
+  "cost": 0.01763,
+  "calls": 17,
+  "at": 40.3
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 4.21,
+    "in": 3222,
+    "cached": 0,
+    "written": 0,
+    "out": 908,
+    "thought": 542,
+    "usd": 0.0007762,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.27,
+    "in": 449,
+    "cached": 0,
+    "written": 0,
+    "out": 161,
+    "thought": 121,
+    "usd": 0.0001254,
+    "end": "stop"
+   },
+   {
+    "at": 4.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.92,
+    "in": 4138,
+    "cached": 3608,
+    "written": 303,
+    "out": 115,
+    "thought": 0,
+    "usd": 0.000154155,
+    "end": "tool_calls"
+   },
+   {
+    "at": 5.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.87,
+    "in": 6262,
+    "cached": 3911,
+    "written": 2349,
+    "out": 153,
+    "thought": 96,
+    "usd": 0.000409435,
+    "end": "tool_calls"
+   },
+   {
+    "at": 7.8,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.15,
+    "in": 711,
+    "cached": 0,
+    "written": 0,
+    "out": 156,
+    "thought": 100,
+    "usd": 0.0001491,
+    "end": "stop"
+   },
+   {
+    "at": 8.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.86,
+    "in": 7368,
+    "cached": 6260,
+    "written": 1106,
+    "out": 159,
+    "thought": 97,
+    "usd": 0.00028055,
+    "end": "tool_calls"
+   },
+   {
+    "at": 11.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.63,
+    "in": 8099,
+    "cached": 7366,
+    "written": 731,
+    "out": 252,
+    "thought": 169,
+    "usd": 0.000291235,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.81,
+    "in": 9734,
+    "cached": 8097,
+    "written": 1635,
+    "out": 201,
+    "thought": 77,
+    "usd": 0.000386045,
+    "end": "tool_calls"
+   },
+   {
+    "at": 15.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 6.08,
+    "in": 1865,
+    "cached": 0,
+    "written": 0,
+    "out": 822,
+    "thought": 0,
+    "usd": 0.01195,
+    "end": "stop"
+   },
+   {
+    "at": 21.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.57,
+    "in": 1061,
+    "cached": 0,
+    "written": 0,
+    "out": 241,
+    "thought": 187,
+    "usd": 0.0002266,
+    "end": "stop"
+   },
+   {
+    "at": 23.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.12,
+    "in": 1067,
+    "cached": 0,
+    "written": 0,
+    "out": 357,
+    "thought": 302,
+    "usd": 0.0002852,
+    "end": "stop"
+   },
+   {
+    "at": 25.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.04,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 327,
+    "thought": 244,
+    "usd": 0.0002704,
+    "end": "stop"
+   },
+   {
+    "at": 27.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.7,
+    "in": 11079,
+    "cached": 9732,
+    "written": 1120,
+    "out": 426,
+    "thought": 286,
+    "usd": 0.00047302,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.09,
+    "in": 12098,
+    "cached": 10852,
+    "written": 1244,
+    "out": 215,
+    "thought": 125,
+    "usd": 0.00037172,
+    "end": "tool_calls"
+   },
+   {
+    "at": 32.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.27,
+    "in": 12971,
+    "cached": 12096,
+    "written": 873,
+    "out": 290,
+    "thought": 146,
+    "usd": 0.000375285,
+    "end": "tool_calls"
+   },
+   {
+    "at": 34.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.88,
+    "in": 14969,
+    "cached": 12969,
+    "written": 1998,
+    "out": 321,
+    "thought": 110,
+    "usd": 0.00054014,
+    "end": "tool_calls"
+   },
+   {
+    "at": 36.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.99,
+    "in": 15463,
+    "cached": 14967,
+    "written": 494,
+    "out": 82,
+    "thought": 0,
+    "usd": 0.00025262,
+    "end": "tool_calls"
+   },
+   {
+    "at": 38.0,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.29,
+    "in": 2218,
+    "cached": 0,
+    "written": 0,
+    "out": 179,
+    "thought": 154,
+    "usd": 0.0003113,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    5.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    5.1,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    3,
+    5.4,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    4,
+    5.6,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    5,
+    7.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    10.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    10.8,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    8,
+    13.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    15.5,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    15.5,
+    "interview>widen",
+    "contrast_products",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    21.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    12,
+    23.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    13,
+    25.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    14,
+    30.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    30.3,
+    "run_calls>shorter_search",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    16,
+    32.6,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    34.9,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    36.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    37.8,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    37.8,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    21,
+    40.3,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    4.21,
+    0.00078
+   ],
+   "forbid": [
+    1,
+    2.27,
+    0.00013
+   ],
+   "loop": [
+    10,
+    19.02,
+    0.00353
+   ],
+   "shape": [
+    1,
+    1.15,
+    0.00015
+   ],
+   "plan": [
+    1,
+    6.08,
+    0.01195
+   ],
+   "hear": [
+    3,
+    5.73,
+    0.00079
+   ],
+   "check": [
+    1,
+    2.29,
+    0.00031
+   ]
+  },
+  "by_part": {
+   "run_calls": 12,
+   "run_calls>shorter_search": 4,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 1.74,
+  "waited": 0,
+  "requests": 21,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 40.3
+ }
+]
