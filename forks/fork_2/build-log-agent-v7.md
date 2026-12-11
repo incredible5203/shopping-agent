@@ -9,6 +9,8 @@ checks.", translated). It is recorded as +$0.50 to $8.00, the step of the earlie
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run46 | 2026-12-11 12:43-13:03 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build c0d0fc959 --path X0=forks/fork_2/agent.py --artifact X0=8ede13d9… --workers 1 --limit-usd 0.75 --per-episode-calls 120`) | v7 working source, `8ede13d9…` | $0.4206 | **25/30 plus 1 unjudged**, at the bottom of v1-v6's range over runs 27-44 (25 to 29). Lost: `t-3254025544` (declined), `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`), `t-b47de9595e` (not the best option), `t-e622afe641` (declined); `t-fa3dff6e42` unjudged. 0 runner refusals, no error, largest episode $0.0280. |
+| run47 | 2026-12-11 12:43-12:54 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path and artifact, `--workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v7 working source, `8ede13d9…` | $0.1072 | **19/24 goals plus 1 unjudged**, 3 complete, 0 declined. 0 runner refusals, no error. |
 
 
 ## Build (December 11, 12:30-12:50 UTC)
@@ -23,3 +25,38 @@ checks.", translated). It is recorded as +$0.50 to $8.00, the step of the earlie
 | R2: the review purchase buys only lines that strictly prove every requirement of their item, except the listing the shopper confirmed | Built (`review_unproven` trace), checked after the lines' records are filled and before the check model | `complete_cart` |
 
 ## Checks on the working source
+
+The working source is 799,465 bytes, SHA-256 `8ede13d9…`, and `dist/agent.py` holds the same bytes.
+
+| Check | Result |
+|---|---|
+| `authority_r1_r2` (new) | **6 of 6** (v6: 1 of 6). R1: no purchase after refusals at every ask with 3 or 2 messages, nor after a "no" and the final `finish` at any step budget, nor with "no" at every ask through the loop; the control "wait, not yet", then "yes", buys after the second ask. R2: run44's late review rebuilt on the replica's glasses aisle with the recorded audit reply names no lead and buys nothing (`late_unproven`, `review_unproven`); the control fit that states every requirement is named and bought. v6 names the unproven glasses as a lead. |
+| The review cases | `review_v4_cases` 63/63, `review_v5_cases` 14/14 |
+| The decision replays | `d123_replay` passed (0 correct orders lost, 5 gained); `vocab_binding` passed; `heard_named` passed; `no_wrong_decline` 5/5 |
+| All other checks | pass, as in the v6 log (26 checks), plus `brief_conflicts` and `cost_replay` (run37, run38, run44, run45); the v4 review's `decline_other_aisle` declines 6 of 6 |
+
+**Build gate:** `ok`, 799,465 bytes. No security fault, identity finding, team identity or explanatory text.
+`sasu_v8` structural Jaccard 0.798. Team originality: at most 0.0124, 0 identical functions.
+
+## The paid smoke reading (gate 4)
+
+| Smoke | v7 | v1 to v6, runs 27-45 |
+|---|---|---|
+| Replica (run46) | 25/30 plus 1 unjudged | 25 to 29 (v3 26, v4 27, v5 28, v6 27) |
+| Baskets (run47) | 19/24 plus 1 unjudged | 12 to 20 (v3 16 plus 1, v4 15 and 14 plus 1, v5 19, v6 15) |
+
+- **Gate 4 is met** as a no-regression reading: both are inside the range. The replica is at its bottom.
+- **What v7's changes did.** No `refusal_stands`, `late_unproven` or `review_unproven` event occurred in either run.
+  R1 and R2 did not act; no approval step was refused and no late review ran.
+- **The losses, read in full.** None involves v7's changes:
+  - **`t-b47de9595e`.** D1 swapped the 4290 cardigan for the cheaper 2290 listing, which the replica labels
+    correct. The loop model put the dearer one back, objecting that the cheaper one's record names a blouse. A
+    kind-of-product objection stands under the order of authority (V2), so the swap-back was allowed.
+  - **`t-3254025544`.** The open explanation-value defect: the reading's "pack type: one can or one bottle" made the
+    code refuse a listing stating "single", and the episode ended in `ruled_decline`.
+  - **`t-e622afe641`.** The check model held a cart on an arrival date no record states, and the loop then found
+    only blouses under the sweaters label and declined.
+  - **`t-6fd2a792df`.** The pack type was never asked (as in run44).
+- **The replica's 25** is one run's reading at the bottom of the range. v3 reached 26 and v6 27 on the same runner.
+
+**Spend.** run46 and run47 cost $0.5278. D-F2-1 ($8.00) spend is $7.6292, leaving $0.3708.

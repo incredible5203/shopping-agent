@@ -10437,6 +10437,7 @@ class CartGate:
         self.total_told: tuple[str, float] | None = None
         self.gate_ok: set[tuple[str, str]] = set()
         self.gate_no: tuple[str, str, int] | None = None
+        self.refused_baskets: dict[str, str] = {}
         self.done_log: list[str] = []
         self.done_steps: list[int] = []
         self.note_sold = False
@@ -10505,12 +10506,22 @@ class CartGate:
         return f'Q: {text}\nA: {batch[0][2]}'
 
     @_part
+    def basket_sig(self) -> str:
+        return self.cart_mark() + '|' + _dump(sorted(((owner, str(need)) for owner, need in self.needs_now())))
+
+    def refusal_stands(self) -> str:
+        return self.refused_baskets.get(self.basket_sig(), '') if self.refused_baskets else ''
+
     def gate(self, stage: str) -> tuple[bool, str]:
         steps = [p for p in self.process if p['when'] == stage]
         if not steps or self.finished or (not self.gate_due(stage)):
             return (True, '')
         if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}' and self.gate_no[2] == self.step:
             return (False, self.gate_no[1])
+        stood = self.refusal_stands() if stage == 'order' else ''
+        if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
+            self.trace.append({'kind': 'refusal_stands', 'reply': stood[:160]})
+            return (False, f'At the approval step the shopper held this basket ("{stood[:200]}"), and no message is left to ask again. Change the cart, or end without a purchase.')
         ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
         tools = [f"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_dump(t['function'].get('parameters') or {})}" for t in self.tools if t['function']['name'] not in ending]
         said: list[str] = []
@@ -10537,6 +10548,8 @@ class CartGate:
                 call = None
             self.trace.append({'kind': 'gate', 'stage': stage, 'call': _clip(call, 200), 'steps': _clip(got.get('steps'), 120), 'hold': hold[:200], 'told': told})
             if told or hold:
+                if stage == 'order':
+                    self.refused_baskets[self.basket_sig()] = (hold or '; '.join(told))[:300]
                 self.version += 1
                 if stage == 'choose':
                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
@@ -10554,6 +10567,8 @@ class CartGate:
             if not call or name not in self.schemas or name in ending:
                 if not call:
                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                    if stage == 'order' and said:
+                        self.refused_baskets.pop(self.basket_sig(), None)
                 break
             if self.left() < self.limits.gate_steps or (name == self.roles.get('ask') and self.msg_used >= self.msg_limit):
                 break
@@ -10606,11 +10621,15 @@ class CartGate:
         said.append(f'Q: {text}\nA: {reply}')
         self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
         if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
+            if stage == 'order':
+                self.refused_baskets[self.basket_sig()] = str(reply or '')[:300]
             self.version += 1
             if stage == 'choose':
                 self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
             return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
         self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+        if stage == 'order':
+            self.refused_baskets.pop(self.basket_sig(), None)
         return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))
 
     def code_gate_text(self, stage, due):
@@ -12328,6 +12347,11 @@ class CartFill:
                 return ''
             self.fill_facts(list(lines), len(calls) + self.limits.cart_facts_keep)
             self.show_links(list(lines), len(calls) + self.limits.cart_facts_keep)
+        owned = self.line_items(list(lines))
+        unproven = [i for i in lines if i != self.confirmed and (not any((self.fit_proven(i, n) for n in [index for index, options in entries if i in options and index] + ([owned[i]] if i in owned else []) or [None])))]
+        if unproven:
+            self.trace.append({'kind': 'review_unproven', 'lines': unproven})
+            return ''
         self.check_cart(list(lines), self.limits.spend_hard)
         if self.confirmed and (not self.verdicts.get(self.check_key(list(lines)))):
             return ''
@@ -12460,10 +12484,17 @@ class Ending:
             return ''
         got = self.audit_call()
         named = {k: [i for i in v if i in self.full and i not in self.dropped and (not self.code_rules_out(i, k))] for k, v in self.audit_fits(got).items()}
-        named = {k: v for k, v in named.items() if v}
+        proven = {k: [i for i in v if self.fit_proven(i, k)] for k, v in named.items()}
+        if proven != named:
+            self.trace.append({'kind': 'late_unproven', 'dropped': {str(k): [i for i in v if i not in proven[k]] for k, v in named.items()}})
+        named = {k: v for k, v in proven.items() if v}
         if len(named) < len(self.audit_scope() or self.items):
             return ''
         return self.late_lead(named, got)
+
+    def fit_proven(self, ident: str, item: Any) -> bool:
+        number = _count(item) or (1 if len(self.items) == 1 else 0)
+        return bool(number) and 1 <= number <= len(self.items) and self.line_proven(ident, number)
 
     def code_rules_out(self, ident: str, item: Any) -> bool:
         number = _count(item)
@@ -12872,16 +12903,21 @@ class Ending:
             faults: list[str] = []
             args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
             if not faults:
+                go = True
                 if self.left() >= self.limits.gate_steps:
                     go, said = self.gate('order')
                     if not go:
                         self.trace.append({'kind': 'forced_buy_held', 'again': again, 'said': said[:300]})
                         if again and (not self.finished) and (self.left() > 0):
                             return "the shopper's reply held the order: " + said
+                elif self.refusal_stands():
+                    go = False
+                    self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
                 if self.finished or self.left() <= 0:
                     return ''
-                reply = self.act(buy, args)
-                self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
+                reply = self.act(buy, args) if go else None
+                if go:
+                    self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
                 if self.finished or self.left() <= 0:
                     return ''
                 if reply is not None and again:
@@ -13650,6 +13686,9 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             late = self.late_question()
             if late:
                 return 'Not run yet. ' + late + '\nCart now: ' + self.cart_text()
+        if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
+            self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
+            return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
         if ending and self.left() >= self.limits.gate_steps:
             go, said = self.gate('order' if self.is_buy(name, args) else 'end')
             if not go:
