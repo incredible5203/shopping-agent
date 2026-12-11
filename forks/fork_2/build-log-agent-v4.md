@@ -10,6 +10,7 @@ $0.7715 left at the start (build-log-agent-v3.md).
 |---|---|---|---|---|---|
 | run39 | 2026-12-11 07:46-08:02 | R20 replica, 30 goals (`replica_eval.py --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v4 working source, `0681895d…` (build `9338e0d1b`) | $0.4019 | **27/30**, inside v1-v3's range over runs 27-37 (25 to 29). Lost: `t-4c419a2ae3` (needs not found), `t-6d9462687c` (request not met, replica fallback search) and `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`). 0 calls refused by the runner, no error, largest episode $0.0209. |
 | run40 | 2026-12-11 08:23-08:32 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 1 --limit-usd 0.80 --per-episode-calls 120`) | v4, `0681895d…` (build `9338e0d1b`) | $0.1176 | 15/24 goals plus 1 unjudged, 2 complete, 1 declined (v3 run38: 16/24 plus 1, 2 complete). 0 runner refusals. **Basket 2 was starved by D4's re-reading** (below). |
+| run41 | 2026-12-11 08:41-08:50 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v4 fixed, `d95a7a0c…` (build `da24511fc`) | $0.1118 | 14/24 goals plus 1 unjudged, 1 complete, 1 declined. 0 runner refusals, no error. Basket 2 now 3/4 plus 1 unjudged (D4's re-reading on the light model); basket 6 declined (below). |
 
 ## Build (December 11, 07:25-07:55 UTC)
 
@@ -80,4 +81,33 @@ runs on the light model with its reasoning setting, and a re-reading with the co
 - **Not affected:** the replica smoke (run39), where no reading was flagged and `brief.check` never ran.
 
 The basket smoke runs again on the fixed source (run41).
+
+## run41 and the paid smoke reading
+
+**Basket 6's decline** (`t-b47de9595e+…`, $0.0319).
+- No v4 mechanism acted in it: no reading conflict, no swap, no search, no overrule.
+- The loop spent $0.031 over 20 light calls. The pre-call check (P-cost, v3) then refused the next loop call: its
+  projection is $0.0071 at the uncached rate.
+- With three of four lines carted, the finish refused a short cart and ended without a purchase.
+- **The same profile in earlier builds.** v3's run38 completed this basket at 3/4 plus 1 unjudged. v2's run34 had 16
+  spend skips across its baskets.
+- **Why.** The basket's cost runs close to the ceiling. P-cost's projection of cached loop calls at the uncached rate
+  is the price of rule 3's guarantee (v3 build log).
+
+**Reading against the earlier builds' range** (the plan's gate 4):
+
+| Smoke | v4 | v1 to v3, runs 27-38 |
+|---|---|---|
+| Replica (run39) | 27/30 | 25 to 29 (v1 28, v2 29, v3 26) |
+| Baskets (run40, run41) | 15/24 plus 1; 14/24 plus 1 | 12/24 (run30) to 20/24 (run28); v3 16/24 plus 1 |
+
+- No loss in either smoke involves a v4 mechanism.
+- run40's basket 2 loss came from D4's re-reading model, which is fixed. On the fixed bytes, run41's basket 2 is 3/4
+  plus 1 unjudged (v3: declined).
+- Gate 4 is met as a no-regression reading.
+
+**Which bytes were measured.** run39 measured `0681895d…`, before the `brief.check` registration fix. No reading was
+flagged in run39, so the fix's code path did not run there. run41 measured the final bytes, `d95a7a0c…`.
+
+**Spend.** run40 and run41 cost $0.2294. D-F2-1 ($6.50) spend is $6.0198, leaving $0.4802.
 
