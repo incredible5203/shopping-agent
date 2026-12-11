@@ -4,6 +4,10 @@
 UTC). This version supersedes the draft of `7f3200e2a`, which it
 re-ranks and re-schedules on the Phase 0 evidence.
 
+**Outcome (December 11, 2026).** Built as version 1 ([`agent_v1.py`](agent_v1.py), packages 1-7; see the
+[build log](next-version-log.md)). The next version follows the
+[`agent_v2.py` plan](update-plan-agent-v2-2026-12-11.md).
+
 **Builder and author.** Kevin's session. The fork handover took effect at
 14:12 UTC (`ddebc7998`).
 

@@ -1,0 +1,70 @@
+episodes 2340, placed orders 1796, tasks with a placed order 88
+
+1. Tasks by the share of their placed orders labelled process_requirement_missed
+  0.0: 14, 0.1: 7, 0.2: 4, 0.3: 1, 0.4: 2, 0.5: 4, 0.6: 2, 0.7: 3, 0.8: 6, 0.9: 7, 1.0: 38
+  all placed orders missed: 37 tasks; near-universal (90% or more): 45; clean (10% or less): 18; mixed: 25
+
+2. Placed orders by agent
+  GLORY                                                      n=  141  process missed  60%  passed  29%
+  Heron                                                      n=  146  process missed  62%  passed  27%
+  KISAME                                                     n=  138  process missed  61%  passed  28%
+  Lenovo                                                     n=  142  process missed  64%  passed  29%
+  MAGIC                                                      n=  133  process missed  63%  passed  29%
+  Mel                                                        n=  151  process missed  60%  passed  26%
+  ORO8                                                       n=  137  process missed  64%  passed  31%
+  Tidewater                                                  n=  150  process missed  61%  passed  29%
+  VenusWing                                                  n=  140  process missed  64%  passed  27%
+  WinWinWin                                                  n=  142  process missed  63%  passed  30%
+  cruz                                                       n=   84  process missed  85%  passed   7%
+  sasu_v8                                                    n=  151  process missed  64%  passed  30%
+  silver                                                     n=  141  process missed  66%  passed  27%
+
+3. Tested explanations (placed orders)
+  a message names a listing id                               n=    3  process missed  33%  passed  33%
+  no message names a listing id                              n= 1793  process missed  64%  passed  27%
+  process misses sending more messages than any passed episode of the task: 0 of 355
+  near-universal: every message asks one thing               n=   54  process missed  93%  passed   7%
+  near-universal: some message stacks several things         n=  861  process missed  99%  passed   1%
+  mixed: every message asks one thing                        n=   36  process missed  58%  passed  25%
+  mixed: some message stacks several things                  n=  463  process missed  45%  passed  40%
+  clean: every message asks one thing                        n=   18  process missed  11%  passed  56%
+  clean: some message stacks several things                  n=  361  process missed   2%  passed  78%
+
+4. Requirements the shopper stated (to at least two episodes of the task), by task group
+  near-universal: 45 tasks, 25 with a stated requirement
+    heard every one                                            n=   74  process missed  89%  passed  11%
+    heard some                                                 n=  153  process missed  99%  passed   0%
+    heard none                                                 n=  239  process missed 100%  passed   0%
+    no requirement stated in the task                          n=  452  process missed  99%  passed   1%
+  mixed: 25 tasks, 12 with a stated requirement
+    heard every one                                            n=   53  process missed   0%  passed  77%
+    heard some                                                 n=   90  process missed  38%  passed  41%
+    heard none                                                 n=   92  process missed  87%  passed  11%
+    no requirement stated in the task                          n=  264  process missed  44%  passed  39%
+  clean: 18 tasks, 8 with a stated requirement
+    heard every one                                            n=   67  process missed   3%  passed  81%
+    heard none                                                 n=   95  process missed   5%  passed  73%
+    no requirement stated in the task                          n=  217  process missed   2%  passed  77%
+
+5. Shopper reply classes by agent (share of replies)
+  GLORY        replies per episode 2.57  other  36%  confused  27%  no preference  16%  requirement   8%  pacing   7%  acknowledgement   6%
+  Heron        replies per episode 2.89  other  35%  confused  26%  pacing  15%  no preference  11%  requirement   7%  acknowledgement   6%
+  KISAME       replies per episode 2.84  other  32%  confused  27%  pacing  15%  no preference  13%  requirement   7%  acknowledgement   5%
+  Lenovo       replies per episode 2.87  other  31%  confused  27%  no preference  15%  pacing  12%  requirement   9%  acknowledgement   7%
+  MAGIC        replies per episode 2.86  other  37%  confused  28%  no preference  15%  pacing   8%  requirement   7%  acknowledgement   5%
+  Mel          replies per episode 2.90  other  33%  confused  26%  no preference  15%  pacing  11%  requirement   8%  acknowledgement   7%
+  ORO8         replies per episode 2.84  other  36%  confused  25%  pacing  12%  no preference  12%  requirement   8%  acknowledgement   6%
+  Tidewater    replies per episode 2.89  other  36%  confused  26%  no preference  13%  pacing  11%  requirement   8%  acknowledgement   5%
+  VenusWing    replies per episode 2.84  other  38%  confused  27%  pacing  15%  no preference   9%  acknowledgement   6%  requirement   5%
+  WinWinWin    replies per episode 2.87  other  31%  confused  25%  no preference  16%  pacing  15%  requirement   7%  acknowledgement   6%
+  cruz         replies per episode 1.61  other  34%  pacing  32%  no preference  14%  confused  13%  acknowledgement   3%  requirement   3%
+  sasu_v8      replies per episode 2.88  other  33%  confused  24%  pacing  15%  no preference  14%  requirement   8%  acknowledgement   5%
+  silver       replies per episode 2.86  other  33%  confused  28%  no preference  14%  pacing  13%  requirement   7%  acknowledgement   6%
+  sasu_v8 on near-universal tasks: confused  33%  other  32%  pacing  18%  no preference   6%  requirement   6%  acknowledgement   5%
+  cruz on near-universal tasks: pacing  45%  other  28%  confused  19%  no preference   6%  requirement   2%
+  GLORY on near-universal tasks: confused  37%  other  35%  requirement   9%  acknowledgement   7%  pacing   6%  no preference   6%
+
+6. After a confused reply to a property question
+  sasu_v8: next message moves on 64, no message left 40, next message asks it again 19, reply to a message that asked no property 4
+  cruz: reply to a message that asked no property 26, next message moves on 8, no message left 5
+  GLORY: next message moves on 72, no message left 27, reply to a message that asked no property 18, next message asks it again 7
