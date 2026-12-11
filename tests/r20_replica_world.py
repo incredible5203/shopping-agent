@@ -42,6 +42,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -510,6 +511,130 @@ class Shopper:
         return self.generic[(digest + index) % len(self.generic)], "generic"
 
 
+SUBJECT_SHARED = {"type", "size", "speed", "table", "maximum", "minimum", "max", "min", "the", "of", "a", "an", "any",
+                  "particular"}
+LIST_PATTERNS = (re.compile(r"\b(?:what|which)\s+(.*?)\s+(?:would|do|should|are|is|might|could)\b", re.I),
+                 re.compile(r"preference (?:on|for)\s+(.*?)(?:\?|$| for )", re.I),
+                 re.compile(r"particular\s+(.*?)(?:\?|$| for |\. )", re.I))
+
+
+def listed_properties(text):
+    """The properties a question lists, in order ("What a, b or c would you like ...?" -> [a, b, c]); [] if none."""
+    for pattern in LIST_PATTERNS:
+        match = pattern.search(str(text))
+        if match and match.group(1).strip():
+            parts = [re.sub(r"^(?:a|an|the|any)\s+", "", p.strip(" ,.?").lower())
+                     for p in re.split(r",|\bor\b|\band\b|/", match.group(1))]
+            return [p for p in parts if p]
+    return []
+
+
+def _subject_words(field):
+    return [w for w in words(field) if w not in SUBJECT_SHARED and w not in SEARCH_STOP]
+
+
+class SubjectShopper(Shopper):
+    """subject_shopper: the qualifying shopper's rule (fork_2 v9 plan, I1; measured on the qualifying record).
+
+    1. a question recorded at least ``RECORDED_MIN`` times for this task gets a reply drawn from its recorded replies
+       (by count, per question, seed and message index); a question recorded fewer times is answered by the rule,
+       because one recorded reply is a single draw of a shopper the rule is fitted to;
+    2. a new question is classified to one subject, the first listed property the shopper holds:
+       - a held-back property (its name, an alias, or its distinguishing word) gets its reveal; a listed name that
+         carries only the distinguishing word (a twin, "pack size" for pack type) reveals at the rate the record
+         measures for that name when first, by how many properties the question lists (alone, two, three or more),
+         drawn per question;
+       - a decoy gets a no-preference reply; decoys are the names the record shows blocking a held-back property
+         listed after them, and an unmeasured name is a decoy with the task's measured blocking share, drawn per
+         task, name and seed (``REPLICA_SHOPPER_SEED``);
+       - any other listed name is passed over;
+    3. a question whose list holds no subject gets a no-preference reply.
+    """
+
+    def __init__(self, task, model=None, seed=None):
+        super().__init__(task, model)
+        self.seed = str(os.environ.get("REPLICA_SHOPPER_SEED", "0") if seed is None else seed)
+        votes = collections.defaultdict(collections.Counter)
+        firsts = collections.defaultdict(collections.Counter)
+        for row in task.get("shopper", {}).get("qa", []):
+            listed = listed_properties(row["q"])
+            if not listed:
+                continue
+            n = row.get("n", 1)
+            for need in self.needs:
+                revealed = self._is_reveal(row["a"], need)
+                hit = [i for i, name in enumerate(listed) if self._names(name, need) != "none"]
+                if not hit:
+                    continue
+                if hit[0] == 0 and self._names(listed[0], need) == "word":
+                    for key in ((need["field"], listed[0], min(len(listed), 3)), (need["field"], listed[0], 0)):
+                        firsts[key]["asked"] += n
+                        firsts[key]["revealed"] += n * revealed
+                if hit[0] > 0 and all(self._held(name) is None for name in listed[:hit[0]]):
+                    votes[listed[0]]["pass" if revealed else "block"] += n
+        self.decoy_votes = votes
+        self.first_rates = {key: c["revealed"] / c["asked"] for key, c in firsts.items() if c["asked"] >= 3}
+        blocks = sum(1 for c in votes.values() if c["block"] > c["pass"])
+        self.block_share = blocks / len(votes) if votes else 0.5
+
+    @staticmethod
+    def _is_reveal(reply, need):
+        reveals = set(need.get("reveals") or {}) | {need.get("reveal") or ""}
+        return reply in reveals or str(need.get("field", "")).lower() in str(reply).lower()
+
+    @staticmethod
+    def _names(name, need):
+        """How a listed name names a held-back need: "full" (every content word of the field or an alias),
+        "word" (its distinguishing word only), or "none"."""
+        said = set(words(name))
+        for label in [need.get("field", "")] + list(need.get("aliases") or []):
+            content = [w for w in words(label) if w not in SEARCH_STOP]
+            if content and all(w in said for w in content):
+                return "full"
+        key = _subject_words(need.get("field", ""))
+        return "word" if key and any(w in said for w in key) else "none"
+
+    def _held(self, name):
+        for need in self.needs:
+            if self._names(name, need) != "none":
+                return need
+        return None
+
+    def _decoy(self, name):
+        vote = self.decoy_votes.get(name)
+        if vote:
+            return vote["block"] > vote["pass"]
+        return _unit_draw("decoy", self.task.get("task_id", ""), name, self.seed) < self.block_share
+
+    RECORDED_MIN = 3
+
+    def reply(self, text, index):
+        recorded = self.qa.get(normalise_question(text))
+        if recorded and sum(recorded.values()) >= self.RECORDED_MIN:
+            draw = _unit_draw("recorded", self.task.get("task_id", ""), normalise_question(text), self.seed, index)
+            total, edge = sum(recorded.values()), 0.0
+            for reply, count in sorted(recorded.items(), key=lambda kv: (-kv[1], kv[0])):
+                edge += count / total
+                if draw < edge:
+                    return reply, "recorded"
+            return sorted(recorded.items(), key=lambda kv: (-kv[1], kv[0]))[0][0], "recorded"
+        digest = int(hashlib.sha256(normalise_question(text).encode()).hexdigest(), 16)
+        generic = self.generic[(digest + index) % len(self.generic)]
+        for position, name in enumerate(listed_properties(text)):
+            need = self._held(name)
+            if need is not None:
+                if self._names(name, need) == "full":
+                    return need["reveal"], "hidden_need"
+                width = min(len(listed_properties(text)), 3)
+                rate = self.first_rates.get((need["field"], name, width), self.first_rates.get((need["field"], name, 0), 1.0))
+                if _unit_draw("word", self.task.get("task_id", ""), name, normalise_question(text), self.seed) < rate:
+                    return need["reveal"], "hidden_need"
+                return generic, "subject_decoy"
+            if self._decoy(name):
+                return generic, "subject_decoy"
+        return generic, "generic"
+
+
 # ---------------------------------------------------------------------------- the world
 
 # ---------------------------------------------------------------------------- store variants
@@ -532,6 +657,8 @@ STORE_VARIANTS = {
     "confused_shopper": "about one question in three gets a confused reply in race wording and must be asked again "
                         "(the message still counts)",
     "one_at_a_time_shopper": "a question listing several properties is answered for the first one only",
+    "subject_shopper": "a new question is answered for one subject: the first listed property the shopper holds (a "
+                       "held-back property or a decoy, measured on the qualifying record); other names are passed over",
 }
 STORE_VARIANTS.update({
     "text_records": "listings and details serialised as race-48 text records ('k: v | k: v', facts as 'a=b; c=d')",
@@ -740,7 +867,8 @@ class ReplicaWorld:
         self.fallback_enabled, self.fallback_detail_only = fallback, fallback_detail_only
         self.max_steps = max_steps or self.task.get("step_limit") or STEP_LIMIT
         self.message_limit = message_limit or self.task.get("message_limit") or MESSAGE_LIMIT
-        self.shopper = Shopper(self.task, self.store.shopper_model)
+        self.variants = expand_variants(variants)
+        self.shopper = (SubjectShopper if "subject_shopper" in self.variants else Shopper)(self.task, self.store.shopper_model)
         self.canonical_tools = (observed_tools() if search == "observed"
                                 else r16_style_tools(search, unit, self.store.terminal))
         self.tools = self.canonical_tools

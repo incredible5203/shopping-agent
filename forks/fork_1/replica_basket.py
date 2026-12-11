@@ -83,6 +83,9 @@ class ReplicaBasket(RW.ReplicaWorld):
         super().__init__(tasks[0], search=search, variants=variants, max_steps=steps, message_limit=3)
         self.tasks = list(tasks)
         self.parts = [RW.ReplicaWorld(task, search=search, max_steps=steps, message_limit=3) for task in tasks]
+        if "subject_shopper" in self.variants:
+            for part in self.parts:
+                part.shopper = RW.SubjectShopper(part.task, part.store.shopper_model)
         self.aisles = [aisle_of(task, self.store) for task in tasks]
         self.kinds = [_words(RW.L.GoalSpec.load(task).kind) | _words(aisle) for task, aisle in zip(tasks, self.aisles)]
         body = " Also, ".join(_strip_rules(part.task["goal_text"]) for part in self.parts)
