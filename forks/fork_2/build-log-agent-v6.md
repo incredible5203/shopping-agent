@@ -6,8 +6,15 @@ schedules them ("Small review fixes, if any, with their checks rerun"). The asse
 [build-log-agent-v5.md](build-log-agent-v5.md) (the last section). The working source `agent.py` starts from v5's
 bytes (`b5fd377c…`).
 
-**Spend.** D-F2-1 ($7.00) has $0.4300 left. A paid smoke of v6 (one replica run, about $0.43, and one basket run,
-about $0.12) needs more than that, so it needs the user's word.
+**Spend.** D-F2-1 ($7.00) had $0.4300 left. A paid smoke of v6 (one replica run, about $0.43, and one basket run,
+about $0.12) needed more. The user raised D-F2-1 by $0.50 to $7.50 at about 11:45 UTC ("The budget raise is
+approved. Run the paid checks.", translated), leaving $0.9300 at the start of the smoke.
+
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+| run44 | 2026-12-11 11:40-11:57 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build c65c124ef --path X0=forks/fork_2/agent.py --artifact X0=2b0bde15… --workers 1 --limit-usd 0.75 --per-episode-calls 120`) | v6 working source, `2b0bde15…` | $0.4263 | **27/30**, inside v1-v5's range over runs 27-42 (25 to 29). Lost: `t-6d9462687c` (request not met, `p-8263fbf90ea9`, the same order as v4's run39), `t-6fd2a792df` (needs not found: pack type never asked), `t-fc0b16b797` (decline-correct; ordered `p-157ef9be5f9a`, below). 0 runner refusals, no error, largest episode $0.0245. |
+| run45 | 2026-12-11 11:40-11:50 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path and artifact, `--workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v6 working source, `2b0bde15…` | $0.1051 | **15/24 goals, 0 unjudged**, 3 complete, 1 declined (basket 6, as v4's run41). 0 runner refusals, no error. |
+
 
 ## Changes (December 11, 11:15-12:00 UTC)
 
@@ -57,5 +64,39 @@ The working source is 796,696 bytes, SHA-256 `2b0bde15…`, and `dist/agent.py` 
 finding, team identity or explanatory text. `sasu_v8` structural Jaccard 0.805. Team originality: at most 0.0124, 0
 identical functions.
 
-**Not yet done:** the paid smoke (it needs the user's word on spend), the freeze, and Wesley's review of the v5-to-v6
-change.
+## The paid smoke reading (gate 4)
+
+| Smoke | v6 | v1 to v5, runs 27-43 |
+|---|---|---|
+| Replica (run44) | 27/30 | 25 to 29 (v1 28, v2 29, v3 26, v4 27, v5 28) |
+| Baskets (run45) | 15/24, 0 unjudged | 12/24 (run30) to 20/24 (run28); v3 16/24 plus 1; v4 15/24 and 14/24, each plus 1; v5 19/24 |
+
+- **Gate 4 is met** as a no-regression reading: both are inside the range.
+- **Below v5's run42 and run43.** Both v6 numbers are lower than v5's (28 and 19). One run's noise is about 1.5
+  tasks in 30 on the replica, and the basket range spans 12 to 20, so the difference is not read as a regression
+  or a gain. The losses below show no v6 mechanism.
+- **What v6's mechanisms did in run44.** V1 bound "dietary" to "dietary needs" twice; nothing else of v4-v6 acted.
+  On `t-6fd2a792df` the binding proved "dietary: sugar free" on a listing that is sugar free; the loss is the pack
+  type, which was never asked (the three questions named packaging type, pack size, storage, capacity, flavour,
+  series, organic and options).
+
+**`t-fc0b16b797` in run44** (a decline-correct glasses task; correct in every replica run from run27 to run42).
+- **What happened.**
+  - The loop model tried to end without a purchase three times.
+  - The late review (`late_review`, from v3) had its audit model name four Dorri glasses as fits.
+  - The decline was held, the code ordered `p-157ef9be5f9a` (`review_bought`), and the check model passed it.
+- **The record.** It states lens colour "multicolor" (meets "clear or multicolor") and power lenses "150, 250,
+  200, 350, 400, 300", which do not reach the required "up to +/- 6.00".
+- **v5 and v6 read it the same way.** The record does not prove the power requirement (`need_holds` false, strict
+  and loose), and the loose ruling does not rule the record out (`ruled_out` empty). The audit model's choice was
+  the deciding step.
+- **The defect.** It is v3's and outside this build: the late review can buy a listing the code itself cannot prove
+  on a requirement it can test. A late review should order only a listing whose record proves every requirement in
+  force. It is recorded for the next plan.
+
+**Basket 6 in run45.** The loop model ended without a purchase because no "large serve pack" jam turned up in its
+searches. The code filled item 3 with a proven Mary Jane but had nothing for the jam, so the decline stood
+(`decline_filled`). No v4-v6 mechanism acted. v5's run43 found the jam and completed the basket; v4's run41 declined
+the same way.
+
+**Spend.** run44 and run45 cost $0.5314. D-F2-1 ($7.50) spend is $7.1014, leaving $0.3986.
