@@ -256,6 +256,25 @@ It is measured next by running v1's own question planner on the request texts wh
 practice tasks and the 30 qualifying replica tasks. P3 is built only if that measurement shows how often v1 turns
 the hint into the right property, and a change that does better on held-out tasks.
 
+## 7d. What v1 asks when the held-back properties are known (paid probe)
+
+The full table is in the [agent_v2 build log](../build-log-agent-v2.md) (probe02, $0.0963). v1 read each of the six
+practice requests with points, was given the first eight listings meeting the stated requirements, and sent its three
+questions. Read with the world's rule (one subject per message, the first listed one):
+
+| Point | Result |
+|---|---|
+| `t-5ae33c1dde` dial size, gender; `t-70ef000b3f` material; `t-82a9890683` case shape | Asked first in a question: counted |
+| `t-82a9890683` gender | Second point in the same question: lost (D2) |
+| `t-559c052a99` pattern | The hint ("with my feet in plenty of them") tied to a decoy; two messages went to decoys first (D3) |
+| `t-31121a0ab9` pattern | Asked only under the raw key "fa pattern", second in its question |
+| `t-a6d85e34f3` gender | No hint, never asked (D3) |
+
+**The wrong assumptions in v1's design.**
+- Its questions stack two or three properties as if each got an answer, while the world answers one subject per
+  message.
+- It ties a request's hint to the closest attribute it sees, which can be a decoy.
+
 ## 8. What the local tests cannot see
 
 - **No process label in the qualifying replica.** 0 of its 3,922 labelled outcomes are `process_requirement_missed`.
