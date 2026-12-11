@@ -18,7 +18,17 @@ Command for each (run in parallel, `$v` in 0, 8, 6; the key file is passed by pa
 a536f74f4 --path X0=forks/fork_2/agent_v$v.py --artifact X0=<sha256> --key-file <key file> --limit-usd 0.75
 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`.
 
+| probe05-hear-grounding | 17:22 | H1's HEAR probe: 7 constructed cases, the agent's own `hear` with one real call each; v8's and v9's grounding applied to the same output (`analysis/tools/hear_grounding_probe.py`) | 815,288 (working source `af181f38…`) | $0.0204 | Model reading errors 0 of 7 cases; v8 grounding 0; v9 grounding 0 (no correct reading dropped) |
+
+Command (probe05): `python3 -I forks/fork_2/analysis/tools/hear_grounding_probe.py --v9 forks/fork_2/agent.py --v8
+forks/fork_2/agent_v8.py --key-file <key file> --out forks/fork_2/eval/probe05-hear-grounding --limit-usd 0.12`. A first
+attempt at 17:22 with `--limit-usd 0.05` was refused call by call by the runner ($0, no call sent): the runner reserves
+each call's worst case (prompt plus the maximum output tokens at the Sonnet price), which alone exceeds $0.05. The
+cap was raised to $0.12 for the reservation; the spend was $0.0204.
+
 **Spend after run53.** $9.9128 of $11.00 ($1.2131 for the three runs), leaving $1.0872.
+
+**Spend after probe05.** $9.9332, leaving $1.0668.
 
 ## I1 calibration (plan section 1, judge 3)
 
@@ -58,3 +68,134 @@ the cola (`t-6fd2a792df`).
 
 | Item | State |
 |---|---|
+
+## The full check suite after Q6 and H2: one regression found and fixed (P1)
+
+`finish` failed one case: "last checkout refused over budget: a cheaper fitting basket exists" (want bought, got
+declined).
+- **The cause.** P1's basket check in `finish`'s forced buy found the over-budget total and did not buy. v8 checked
+  out first, was refused, and then `rebuild_cart` swapped in the cheaper fitting cardigan. Under P1 that rebuild was
+  never reached.
+- **The fix.** When the basket check finds faults that quantity mending does not clear, the forced buy runs
+  `rebuild_cart` and checks again. This is the plan's own P1 path list ("`finish`'s forced buy and its rebuild"). A
+  blind buy, where the cart's lines are unknown, is not checked, as in v8.
+- **The check's mock store.** Its checkout refused the first checkout whatever the basket. v9 now checks out only
+  the rebuilt basket, and the mock refused that one too. The mock now refuses only a total over the budget, as the
+  refusal reason it returns says. v8 and v9 both pass 13/13 on the corrected mock.
+
+## I5 and I2: the settle rule and the lead allocation, chosen by measured yield
+
+**The measurement** (`checks/lead_allocation.py`, offline).
+- The agent's own interview code runs on the 13 requests with known points, the same setup as `race_shopper.py`:
+  the recorded request readings and plans of probe03 (v1) and probe04 (v2abc), two recordings each.
+- The shopper follows the one-subject rule:
+  - qualifying: I1's `SubjectShopper`, 40 seeds;
+  - practice: the practice world's rule with its own subject list.
+- Each arm replaces the lead choice and wraps the settle in the episode object only. The same arm is therefore
+  measured whatever the working source builds.
+
+| Arm | Lead | Settle after a no-preference reply | Practice (hold-out) | Qualifying (development) |
+|---|---|---|---|---|
+| `v8` | A' | every listed property | 19/32 | 20/32 |
+| `a_open` | A' | every listed property; after a reveal, those behind it stay open | 19/32 | 20/32 |
+| `i2` (the plan's I2) | A' | the first only | 19/32 | 20/32 |
+| `i2_tested` (the first v9 build) | A' | the first only, fillers judged by tested properties | 15/32 | 22/32 |
+| `promote` | A' | the first only; the passed-over ones lead next | 13/32 | 19/32 |
+| `blocks_v0` | consecutive | every listed property | 23/32 | 23/32 |
+| `blocks_i2` | consecutive | the first only | 15/32 | 20/32 |
+| **`blocks_open` (built)** | **consecutive** | **every listed property; after a reveal, those behind it stay open** | **23/32** | **23/32** |
+
+**The choice.**
+- On the development world (qualifying), the consecutive allocation is best: `blocks_open` and `blocks_v0` at 23.
+- The hold-out world (practice) confirms it: 23 for both, against 19 or less for every other arm.
+- `blocks_open` is built, not `blocks_v0`. The two tie, and a property listed behind a revealed one is certainly
+  untested, so it stays open, as `reorder_lane` already did for longer lists.
+- Excluding the three tasks v8 lost (the plan's "not decided by"), qualifying is `blocks_open` 14/16, `i2_tested`
+  14/16, `v8` 12/16. The hold-out world decides it.
+
+**What this does to I2.**
+- I2's first half (after a reveal, those behind stay open) is kept.
+- I2's second half (after a no-preference reply only the first is settled) is withdrawn on I2's own second judge,
+  "I1's replica, on all known-point requests":
+  - with A' it gains nothing (19 and 20, the same as v8);
+  - with consecutive blocks it loses (15 and 20 against 23 and 23): an unsettled follower leads the next message and
+    shifts every later block.
+- The first build's narrower "asked" (only tested properties count, for the choice of fillers) is removed with it.
+  It made A' refill the same follower in every message: "movement country origin" three times in `t-5ae33c1dde`.
+- I2's PLAN prompt correction (one message is answered for one property) is kept. It states the world's rule, and
+  the measurement above replays recorded plans, so it does not judge that sentence.
+
+**The code.**
+- `lead_first` takes the next ranks in order: `left[:width]`.
+- `settle` is one rule for every length:
+  - a reveal settles the properties up to and including the answered one;
+  - a no-preference reply settles every listed property.
+- `lane_asked` and the short-list branch are gone.
+
+**The judges, rerun.**
+- `checks/lead_allocation.py` arm `built`: 23/32 and 23/32 (matches `blocks_open`).
+- Wesley's `settle_replay.py`: the dining set now reveals table base, and the router reveals maximum download speed
+  and network. The as-built I2 had recovered network but lost the dining set.
+
+**A caveat, recorded.** `race_shopper.py`'s older shopper, which has no decoys and uses position-only reveal rates
+calibrated on races 49 and 50, scores the consecutive allocation lower than v8:
+
+| | v9 | v8 |
+|---|---|---|
+| Race 49 calibration | 39% | 44% |
+| Race 50 calibration | 48% | 54% |
+| Deterministic mechanism | 26/32 | 26/32 |
+
+That model puts the plan's top ranks first in every message. It does not have decoys blocking the properties behind
+them, which is the mechanism the qualifying record and the practice world's code show. The plan judges by I1's rule.
+
+**The sample.** 13 requests, with two distinct recorded plans each (each probe's two runs gave the same plan). The
+qualifying shopper's outcomes did not vary across seeds for these questions: every decoy they name is measured on
+the record.
+
+## H1: two gaps found by the probe's offline dry check, then the paid probe
+
+Before the paid call, hand-written model outputs were scored through both groundings. Two gaps showed:
+- **Units.** "capacity: 0.75 l" read from "750 ml" was dropped by v9's grounding too. The number check ran before
+  any unit comparison, and the plan's "by unit family and conversion" had been built only as the rejection of the
+  same number in another unit. Now a value's number also counts as stated when the answer states the same quantity
+  in another unit of its family (length, volume, mass, data, rate, frequency). The same number in another unit of
+  the family is still rejected.
+- **A contradiction within one reading.** From "I'm not fussed about colour, but it has to be leather.", a `free:
+  material` entry was kept because the question names material. A `free` entry is now dropped when the same reading
+  keeps a need for that property on that item.
+
+`checks/hearing_layer.py` gains both cases: v9 13/13, v8 6/13.
+
+**The paid probe (probe05).** The model read all 7 cases correctly:
+- "750 ml" as "capacity: 750 ml";
+- the hoodie's black on item 2, with the cardigan's colour free;
+- leather as a need, with colour free;
+- the withdrawal as drop and free;
+- 6500 cents.
+
+So on these kinds the model's error rate is 0 of 7. Neither grounding changed a reading, and v9's grounding dropped
+no correct one. H1's guards cover rarer errors, which Codex's C4 reports as mechanisms; this probe did not measure
+their rate.
+
+## P3: `unproven_steps` probed, the case reproduced, the matcher narrowed
+
+**The probe** (`checks/approval_proof.py`, offline).
+- An order-stage approval step needs one message; a slot-check step needs a tool call.
+- The gate model claims the approval done and cites the slot check's line, made after the cart changed.
+- v8 and the v9 build both accepted the claim as proven. The gate then adds its approval mark and sends no
+  question, and the order goes out unapproved.
+- **Reproduced.**
+
+**The change.** A claimed step that the due list says needs a message is proved only by a message line, "step N:
+message to the shopper …", made after the cart changed.
+- Other steps keep the old rule.
+- A step text the model does not copy exactly also keeps the old rule, so the change can only add the one nudge
+  the gate already has. It never adds a message.
+
+`approval_proof` passes 4/4 (v8 3/4); the three controls are unchanged.
+
+The approval message reserve itself (P3's first change) already exists. `keep_messages` reserves, out of the
+interview's budget, the messages the request's choose-stage and order-stage (or ending) steps need. It is not
+rebuilt.
+

@@ -6,6 +6,9 @@
   stands.
 - `free: colour` from "I'm not fussy about the material." is dropped; `free: material` stands.
 - A budget change the replies do not state is dropped; "I can go to $30 now." keeps 3000 (cents).
+- "capacity: 0.75 l" read from "750 ml ..." stands (the unit converted within its family); "7.5 l" is dropped.
+- From "I'm not fussed about colour, but it has to be leather.", `free: material` is dropped because the same reading
+  requires leather; `free: colour` and the need stand. (Both found by the hear grounding probe's offline dry check.)
 
 **H2. The quiet path only for a positive no-preference reading.**
 - "Oak, please." goes to the reader (v8 skips it: "oak" is shorter than four letters and was left out of the known
@@ -37,6 +40,15 @@ def cases(m, client):
     out.append(('H1 control: the withdrawal the reply names stands', bool(ep.grounded_needs(q, {'free': [{'item': 1, 'property': 'material'}]}).get('free')), ''))
     out.append(('H1 a budget change no reply states is dropped', ep.grounded_needs(q, {'budget': 3000}).get('budget') is None, ''))
     out.append(('H1 control: a stated budget change stands', ep.grounded_needs([(1, 'Budget?', 'I can go to $30 now.')], {'budget': 3000}).get('budget') == 3000, ''))
+    ep, _ = LIB['episode'](m, client, [L('p-b1', 'Bottles', 900, {'capacity': '750 ml'})], [('water bottle', 'Bottles', 1, [])], budget=3000)
+    q = [(1, 'What capacity would you like for the water bottle?', '750 ml is the size my bag pocket takes.')]
+    out.append(('H1 a need stated in a converted unit (0.75 l for 750 ml) stands', bool(ep.grounded_needs(q, {'needs': [{'item': 1, 'need': 'capacity: 0.75 l'}]}).get('needs')), ''))
+    out.append(('H1 control: a wrong conversion (7.5 l) is dropped', not ep.grounded_needs(q, {'needs': [{'item': 1, 'need': 'capacity: 7.5 l'}]}).get('needs'), ''))
+    ep, _ = LIB['episode'](m, client, [L('p-so', 'Sofas', 60000, {'color': 'brown', 'material': 'leather'})], [('sofa', 'Sofas', 1, [])], budget=90000)
+    q = [(1, 'What colour or material would you like for the sofa?', "I'm not fussed about colour, but it has to be leather.")]
+    got = ep.grounded_needs(q, {'needs': [{'item': 1, 'need': 'material: leather'}], 'free': [{'item': 1, 'property': 'colour'}, {'item': 1, 'property': 'material'}]})
+    out.append(('H1 a no-preference entry for a property the same reply requires is dropped; the other stands',
+                [e['property'] for e in got.get('free') or []] == ['colour'] and bool(got.get('needs')), ''))
     ep, _ = LIB['episode'](m, client, [L('p-d1', 'Desks', 9000, {'width': '120 cm', 'material': 'oak'}), L('p-d2', 'Desks', 7000, {'width': '120 cm', 'material': 'bamboo'})], [('desk', 'Desks', 1, [])], budget=20000)
     ep.hear_reads = 1
     out.append(('H2 a short value goes to the reader', not ep.quiet_reply([(1, 'What material would you like for the desk?', 'Oak, please.')]), ''))

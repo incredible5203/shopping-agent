@@ -998,6 +998,18 @@ def _unit_pairs(text: Any) -> list[tuple[float, str]]:
                 break
     return out
 
+UNIT_SCALE = {'mm': ('length', 0.001), 'cm': ('length', 0.01), 'm': ('length', 1.0), 'km': ('length', 1000.0), 'in': ('length', 0.0254), 'ft': ('length', 0.3048), 'ml': ('volume', 0.001), 'l': ('volume', 1.0), 'g': ('mass', 0.001), 'kg': ('mass', 1.0), 'lb': ('mass', 0.45359237), 'oz': ('mass', 0.028349523125), 'mb': ('data', 1.0), 'gb': ('data', 1000.0), 'tb': ('data', 1000000.0), 'mbps': ('rate', 1.0), 'gbps': ('rate', 1000.0), 'hz': ('frequency', 1.0), 'khz': ('frequency', 1000.0), 'mhz': ('frequency', 1000000.0), 'ghz': ('frequency', 1000000000.0)}
+
+def _converted(value: str, answer: str) -> set[float]:
+    said = [(n * UNIT_SCALE[u][1], UNIT_SCALE[u][0]) for n, u in _unit_pairs(answer) if u in UNIT_SCALE]
+    out = set()
+    for number, unit in _unit_pairs(value):
+        if unit in UNIT_SCALE:
+            size, family = (number * UNIT_SCALE[unit][1], UNIT_SCALE[unit][0])
+            if any((f == family and abs(n - size) <= 1e-06 * max(abs(n), abs(size), 1e-09) for n, f in said)):
+                out.add(number)
+    return out
+
 def _units_agree(value: str, answer: str) -> bool:
     said = _unit_pairs(answer)
     for number, unit in _unit_pairs(value):
@@ -1010,7 +1022,7 @@ def _need_grounded(names: frozenset[str], value: str, question: str, answer: str
     heard = _ground_parts(answer)
     said, asked = (_plain_words(answer) | heard[1] | heard[2], _plain_words(question))
     numbers, words, units = _ground_parts(value)
-    if not numbers <= heard[0] or not _ground_held(words, said) or not _units_agree(value, answer):
+    if not numbers <= heard[0] | _converted(value, answer) or not _ground_held(words, said) or not _units_agree(value, answer):
         return False
     if not (numbers or words):
         return _ground_held(names, said)
@@ -7593,7 +7605,6 @@ class Interview:
         self.asked = False
         self.lane_misses: dict[int, int] = {}
         self.lane_rank: dict[int, dict[str, int]] = {}
-        self.lane_asked: dict[int, set[str]] = {}
         self.plan_order: list[int] = []
         self.lanes: dict[int, list[str]] = {}
         self.lane_found: dict[int, int] = {}
@@ -7965,7 +7976,7 @@ class Interview:
         live = {n: [label for label in lanes[n] if _words(label) not in used[n] and (not self.told_about(n, label))] for n in lanes}
         live = {n: left for n, left in live.items() if left}
         for number in sorted(live, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
-            labels = self.lead_first(live[number], -(-max(1, self.msgs_free()) // len(live)), self.lane_asked.get(number, set()))
+            labels = self.lead_first(live[number])
             return (number, self.twin_pair(number, labels, used.get(number, set())))
         return (0, [])
 
@@ -7993,14 +8004,9 @@ class Interview:
             out.extend(pair)
         return out[:width]
 
-    def lead_first(self, left: list[str], share: int=1, asked: Any=frozenset()) -> list[str]:
+    def lead_first(self, left: list[str]) -> list[str]:
         width = self.list_now() if self.listing else 1
-        if width <= 1:
-            return left[:1]
-        leads = 1 if self.late_asked else max(1, share)
-        rest = left[leads:]
-        fill = [label for label in rest if _words(label) not in asked] + [label for label in rest if _words(label) in asked]
-        return [left[0]] + fill[:width - 1]
+        return left[:max(1, width)]
 
     def told_about(self, number: int, label: str) -> bool:
         mine = _spelled(label)
@@ -8046,12 +8052,6 @@ class Interview:
         return batch
 
     def settle(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
-        self.settle_lane(number, labels, shown, new, crowded)
-        used = self.lane_used.get(number, set())
-        self.lane_asked[number] = {w for w in self.lane_asked.get(number, set()) if w in used}
-
-    def settle_lane(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
-        self.lane_asked.setdefault(number, set()).update((_words(label) for label in labels))
         used = self.lane_used.setdefault(number, set())
         if len(labels) == 1:
             used.add(_words(labels[0]))
@@ -8083,7 +8083,7 @@ class Interview:
         if self.listing:
             self.quiet_lists.append((number, [label for i, label in enumerate(labels) if i != hit]))
         ahead = labels[hit + 1:] if hit >= 0 else labels[:0:-1]
-        used.update((_words(label) for label in labels[:max(hit, 0) + 1]))
+        used.update((_words(label) for label in (labels[:hit + 1] if hit >= 0 else labels)))
         rest = [label for label in self.lanes.get(number) or [] if label not in labels]
         self.lane_misses[number] = 0 if hit >= 0 else self.lane_misses.get(number, 0) + 1
         merged = ahead + rest
@@ -8391,6 +8391,7 @@ class Interview:
                 else:
                     keep.append(entry)
             out['needs'] = keep
+        held = [(self.entry_item(e), str(e.get('need') or '').split(':')[0]) for e in _items(out.get('needs')) if isinstance(e, dict)]
         for field in ('drop', 'free'):
             entries = heard.get(field)
             if isinstance(entries, list) and entries:
@@ -8398,6 +8399,8 @@ class Interview:
                 for entry in entries:
                     prop = _plain_words(str(entry.get('property') or '').split(':')[0]) if isinstance(entry, dict) else frozenset()
                     grounded = bool(prop) and any(((_ground_held(prop, _plain_words(answer)) or _ground_held(prop, _plain_words(question))) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
+                    if grounded and field == 'free' and any((n == self.entry_item(entry) and _same_property(p, str(entry.get('property') or '').split(':')[0]) for n, p in held)):
+                        grounded = False
                     if grounded:
                         keep.append(entry)
                     else:
@@ -10793,7 +10796,9 @@ class CartGate:
         talk = stage == 'order' and any((p['messages'] > 0 for p in steps))
         lines = range(1, len(self.done_log) + 1)
         proof = {i for i in lines if not talk or (i <= len(self.done_steps) and self.done_steps[i - 1] > self.cart_at)}
-        unproven = [e for e in shown if e.get('done') is not True or not any(((_count(n) or 0) in proof for n in _items(e.get('lines'))))]
+        said = {i for i in proof if re.match('step \\d+: message to the shopper ', self.done_log[i - 1])}
+        asks = {_words(p['step']) for p in steps if p['messages'] > 0}
+        unproven = [e for e in shown if e.get('done') is not True or not any(((_count(n) or 0) in (said if talk and _words(str(e.get('step') or '')) in asks else proof) for n in _items(e.get('lines'))))]
         return unproven
 
     def approved_note(self) -> str:
