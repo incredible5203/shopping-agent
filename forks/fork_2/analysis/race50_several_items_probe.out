@@ -1,0 +1,21 @@
+pacing replies by the number of properties a message asked (all tasks):
+  1 properties:  1999 messages, pacing   0.9%
+  2 properties:  2176 messages, pacing  10.5%
+  3 properties:  1252 messages, pacing  10.7%
+  4 properties:    43 messages, pacing  11.6%
+  5+ properties:  1331 messages, pacing  14.4%
+
+several-item tasks: 49 of 90
+  single                       n= 264  passed  5.7%  process missed 56.1%  properties asked 2.5
+  single first, later stacked  n=  33  passed 15.2%  process missed 75.8%  properties asked 5.0
+  stacked, no pacing           n= 735  passed 18.0%  process missed 55.1%  properties asked 9.8
+  stacked, then pacing         n= 238  passed  0.0%  process missed 55.0%  properties asked 5.2
+
+within several-item tasks, against "single" (mean of per-task differences, tasks with both):
+  stacked, no pacing           tasks  42: passed +7.2%, process missed -5.3%, properties asked +6.8
+  stacked, then pacing         tasks  13: passed +0.0%, process missed +1.8%, properties asked +3.0
+  single first, later stacked  tasks  17: passed +5.9%, process missed +5.9%, properties asked +2.5
+
+train: single 66, single first, later stacked 32
+
+sasu_v8: stacked, no pacing 78, stacked, then pacing 20
