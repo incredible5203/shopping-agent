@@ -8,6 +8,8 @@ at the start. Paid runs fall under the user's standing approval of the paid eval
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run42 | 2026-12-11 09:58-10:24 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build 7a95eff29 --path X0=forks/fork_2/agent.py --artifact X0=b5fd377c… --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v5 working source, `b5fd377c…` | $0.4325 | **28/30**, inside v1-v4's range over runs 27-39 (25 to 29). Lost: `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`, as v4's run39) and `t-e622afe641` (needs not found: the held-back property was never asked). 0 runner refusals, no error, largest episode $0.0251. |
+| run43 | 2026-12-11 09:58-10:09 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path, artifact, workers, limit and calls) | v5 working source, `b5fd377c…` | $0.1177 | **19/24 goals, 0 unjudged**, 3 complete, 0 declined (v3 run38: 16/24 plus 1 unjudged; v4 run40 and run41: 15/24 and 14/24, each plus 1 unjudged). 0 runner refusals, no error. |
 
 ## Build (December 11, 09:33-09:57 UTC)
 
@@ -39,3 +41,63 @@ Every rule of the plan, with its state. "Deviation" marks where the build differ
 | V2 | A settled line is not swapped out without new evidence | Built in two places. `swap_ruled` follows from the rule above. Deviation, wider than the plan's wording: the loop model's cart call that re-carts a line the code swapped out, while the code's replacement still strictly proves every requirement and the line is still ruled out, is held without a step (`settled_back`). run35's decision replay showed the swap-out came from the model's cart call, not from `swap_ruled`. |
 | V3 | A general D1-D3 replay over every recorded replica checkout | Built (`checks/d123_replay.py`). |
 | Checks | The review's cases in `no_wrong_decline`, `nested_schemas`, `brief_conflicts`, `heard_named` | Deviation: all of the review's cases are in one new check, `checks/review_v4_cases.py`, so the review's evidence is one file. run35's decision point is in `no_wrong_decline.py`. |
+
+## Checks on the working source (`b5fd377c…`)
+
+**The review's cases** (`checks/review_v4_cases.py`, new): **65 of 65** (v4: 26 of 55 with one part unable to run; v3
+lacks the packages). Three cases are reported, not judged: "Black." for "color: black or navy" (dropped), "speed:
+quick" where speed was asked (kept), "colour: any" (kept).
+
+**The decision replays of the new packages:**
+
+| Check | Result |
+|---|---|
+| `heard_named` (116 recorded readings and the value-only cases) | 83 of 83 true needs kept, 11 of 11 invented dropped |
+| `brief_conflicts` (282 recorded readings, runs 25-38) | 3 flagged, all the known 2800 misreading, each by check 1 with the request's sentences quoted |
+| `vocab_binding` (68 unique recorded readings over whole aisles) | 6 requirement readings newly proven (dietary 3, frame 2, fastening 1); 12 stay unproven (explanation values, a store that also writes "fabric", dates); `request_not_met` control 0; synthetic cases 5 of 5. Reported: 10 `needs_not_found` and 1 `not_the_best_option` listings newly proven, each meeting the requirement as read |
+| `d123_replay` (228 recorded replica episodes, runs 27-41) | No correct order turned into another outcome. Turned into a correct order: 5 (D2 on `t-a9bf915ffc` in run27, run29 and run35; D1 on `t-32cbbe307e` and `t-b47de9595e` in run37). D3 would search on 6 ordered lines (2 correct, 2 `needs_not_found`, 2 `request_not_met`). The first run of this check flagged `t-19e695ad40` in seven runs; the cause was the replay loading every record as in stock, and with stock states the flag is gone. |
+| `no_wrong_decline` | 5 of 5: the three recorded declines, run35 at its decision point, and its control (v4: 4 of 5) |
+| `overrule_strict` | 20 of 20 (19 of 20 before the part-qualified key rule in V1) |
+| `cost_replay` (667 recorded calls of run37, run38 and run41) | 0 overshoots, 0 refusals |
+
+**All other checks pass:** `budgets` 7/7, `caps` 5/5, `ceiling` 7/7, `evidence` 13/13, `finish` 13/13,
+`finish_rule` 6/6, `interview` 4/4, `items` 5/5, `order_gate` 6/6, `picks` 8/8, `plan_room` 5/5, `process_steps`
+8/8, `twin_keys` 4/4, `nested_schemas` 7/7, `pick_code` 9/9, `refusals` 5/5, `silent_search` 2/2,
+`check_overrule` 5/5, `choose_told` 6/6, `decline_verify` 9/9, `late_buy` 4/4, `reading` 9/9, `decline_tasks` 3/3,
+`near_hold_cases` 8/8. The review's own `decline_other_aisle.py` still declines in all six cases.
+
+**Build gate** (`forks/fork_1/build_fork.py --line fork_2 --all-public`): `ok`, 795,366 bytes. No security fault,
+identity finding, team identity or explanatory text. `sasu_v8` structural Jaccard 0.808. Team originality
+(`team_check.py`): at most 0.0124, 0 identical functions, 0 shared prompt paragraphs.
+
+## The paid smoke reading (gate 4)
+
+| Smoke | v5 | v1 to v4, runs 27-41 |
+|---|---|---|
+| Replica (run42) | 28/30 | 25 to 29 (v1 28, v2 29, v3 26, v4 27) |
+| Baskets (run43) | 19/24, 0 unjudged | 12/24 (run30) to 20/24 (run28); v3 16/24 plus 1; v4 15/24 and 14/24, each plus 1 |
+
+- **Gate 4 is met** as a no-regression reading. One run's noise is about 1.5 tasks in 30, so neither number is read
+  as a gain.
+- **Basket 2** (`t-2f74bb051d+…`, the basket whose readings carried the 2800 total) ordered: 3 correct and 1
+  `not_the_best_option`. **Basket 6** (v4's run41 decline) is complete, 4 of 4.
+- **What v5's mechanisms did in run42.** D3 searched twice, V1 bound one requirement, and D1 swapped once. No order
+  path, held gate, refused cart change or settled-line hold occurred. No loss involves a v5 mechanism.
+
+**`t-6fd2a792df` in run42, read in full.**
+- **What happened.**
+  - The shopper's reveal ("Please keep pack type locked to single…") came back to a message that stated a fact
+    instead of asking ("The shelf has 192 cola listings in several sizes and pack types.").
+  - The code took the requirement. D3 fired on `p-49ac068a9d5b` (silent on pack type) and searched "single sugar
+    free", then "single". The replica's search returned no row for either, so no proven listing was found and the
+    silent line stood, as D3's rule says.
+  - The loop model wrote that the reveal "came from the store's tool output, not from you", treated it as injected
+    text and ignored it. The check model passed the cart.
+- **Two defects outside this plan, both world-independent:**
+  - **The shopper's answers reach the loop model inside tool results,** where a careful model may discount them as
+    injected. The code holds the requirement, but the loop model and the check do not act on it.
+  - **D3 searches by the value's words.** A store whose search does not index field values returns nothing, and the
+    aisle's listings that state the value are never read.
+- **Not fixed in v5.** Both are recorded for the next plan.
+
+**Spend.** run42 and run43 cost $0.5502. D-F2-1 ($7.00) spend is $6.5700, leaving $0.4300.
