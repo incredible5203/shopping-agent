@@ -686,8 +686,14 @@ Race 50 completed at 01:40:13 UTC. From the public status of each version (`/age
 **The weighted score.** It is the current anchor plus the mean delta over a three-race window. A race the version did
 not run is a seed with delta -0.02. This fits all three versions exactly.
 
-**Elimination (inferred, not documented here).**
-- The two eliminated versions had a negative mean delta; the active one had a positive mean delta.
-- If that is the rule, a new version must beat the anchor by about 0.04 in its first race to survive its two seeded
-  races.
+**Elimination, as documented (corrected the same day).** ORO's evaluation lifecycle page says: "In sufficiently large
+races, the bottom 65 percent by raw race score are excluded from future races. The incumbent and winner are exempt.
+Submit a new version to re-qualify." (https://app.oroagents.com/docs/miners/evaluation-lifecycle).
+- So a version must finish in the top 35% by raw score: in race 50, about rank 60 of 171.
+- `train` v1 was rank 108 and `cruz` v2 rank 167; `sasu_v8` was rank 32.
+- The earlier inference (a negative mean delta) was wrong and is withdrawn.
 
+**The weighted score, as documented.** The Overall score averages the three most recent races; each race's field
+baseline is the top-half average; a race the version did not run counts as 0.02 below that baseline.
+
+**The qualifying threshold.** It is published by the race object. Race 51's is **0.55**.

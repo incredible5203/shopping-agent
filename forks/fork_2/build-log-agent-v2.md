@@ -13,8 +13,10 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | probe01 | 2026-12-11 01:44 | `analysis/tools/planner_probe.py --runs 2` on the six practice tasks with held-back properties (`eval/probe01-planner-practice-tools-unbound`) | v1, `a98e7064…` | $0.0802 | The practice tools were passed unwrapped, so the agent bound no tool role and sent no question. Only the request reading and the question plan are valid. |
 | debug | 2026-12-11 01:46 | The same, one task, with the trace kept (scratch folder, not committed) | same | $0.0055 | Found the unbound tools (`roles {}`, every question `ask_too_long`) |
 | probe02 | 2026-12-11 01:48 | The same, tools wrapped as functions (`eval/probe02-planner-practice`) | same | $0.0963 | See below |
+| probe03 | 2026-12-11 03:24 | `planner_probe.py --runs 2` on the 13 requests with known points (six practice, seven qualifying), recording the request reading and the plan (`eval/probe03-planner-v1-13`) | v1, `a98e7064…` | $0.2085 | v1's recordings for `checks/race_shopper.py` |
+| probe04 | 2026-12-11 03:33 | The same with the A+B+C candidate (`eval/probe04-planner-v2abc-13`) | candidate (kept outside the repository) | $0.2033 | B+C not kept (see "Package A") |
 
-Total for agent_v2 so far: $0.1820. With v1's update, D-F2-1 spend is $1.7345.
+Total for agent_v2 so far: $0.5938. With v1's update, D-F2-1 spend is $2.1463.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -46,3 +48,64 @@ rule then decides what each question counts for: one subject per message, the fi
 
 The shopper's pacing refusals of stacked questions (race 49: 24% of stacked questions holding a held-back property)
 are not modelled here; they lower what the stacked questions count for.
+
+## The mechanism-faithful check (`checks/race_shopper.py`)
+
+- **The agent side.** The agent's own interview code runs on the 13 requests of `analysis/tools/known_points.py`
+  (16 points). Its request reading and question plan are replayed from a probe's recordings. Its reply reading
+  follows its own prompt's contract.
+- **The shopper side**, in two forms:
+  - the mechanism: one subject per message, the first listed one;
+  - calibrated to race 49's measured rates: alone 0.83, first of several 0.36, later 0.37, after another point 0.10,
+    and a pacing refusal of a stacked question 20% of the time.
+- **Why the calibration.** The practice world's code alone predicts a far smaller gap between a point asked alone and
+  first in a stacked question than race 49 shows.
+
+**Development and hold-out split.** The seven qualifying tasks are used to develop; the six practice tasks are held out,
+and no practice wording goes into the agent.
+
+| Version | Practice (hold-out), race-49 calibrated | Practice, mechanism | Qualifying (development), race-49 calibrated | Qualifying, mechanism |
+|---|---|---|---|---|
+| v1 | 23% | 69% | 26% | 94% |
+| A only (v1's plans replayed) | **42%** | 50% | **42%** | 50% |
+| A+B+C (probe04's plans) | 37% | 44% | 53% | 62% |
+
+## Package A: one subject per message
+
+- **Root cause.** RC1 through wrong assumption 1 (plan, section 2.4):
+  - the interview asks two to four properties per question, as if each got an answer;
+  - race shoppers answer one subject per message, refuse stacked questions with pacing replies, and reveal a point
+    asked first in a stacked question 36% of the time, against 83% alone.
+- **General change.** The interview starts in its single-question mode. That mode already exists in v1, which enters
+  it only after a pacing reply (`lists_off`). The change is one line: `ask_mode` starts as `'single'`.
+- **Evidence.**
+  - Points revealed under race-49 rates: 24% to 42%, on both the hold-out and the development tasks.
+  - Race 49 within tasks: asking every point alone had 23 points fewer process misses than asking some only inside
+    stacked questions.
+- **The cost, measured.**
+  - Under the plain mechanism the stacked questions reach more points: a property the shopper does not list is
+    skipped, and the next one counts. A reaches 50% against v1's 69-94%.
+  - Real qualifying shoppers behave like the mechanism. Of the qualifying questions that revealed a hidden need, the
+    need was later in a stacked question 248 times, first 162 times and alone 76 times.
+  - So A costs qualifying reach. The published qualifying threshold for race 51 is 0.55, and `train` v1 qualified at
+    0.9333. The paid R20 replica run measures the cost.
+- **Regression.**
+  - 14 of the 15 earlier checks are identical to the baseline.
+  - `interview` changed in one line, as intended: its fourth question in the "3 items, 4 messages" case is now "What
+    color …?" instead of "What color or material …?", and draws no pacing complaint. Still 4/4.
+  - The newer checks pass: `decline_verify` 9/9, `process_steps` 8/8, `reading` 9/9, `late_buy` 4/4, `twin_keys`
+    4/4.
+- **Gate.** `ok`, 760,061 bytes, SHA-256 `379a3deec2940cf10b01d44c24c0599e7e2daad43e4984b7f4f3468de7d74cba`.
+
+## B and C (the plan prompt): measured and not kept
+
+- **What was tried.** The candidate (probe04) changed the plan prompt in three ways:
+  - stating the one-subject rule;
+  - excluding from hints the reason for a stated requirement and the product's name, and asking for the property a
+    hint sentence is about;
+  - asking for plain names without store codes.
+- **Result.** It raised the development tasks (42% to 53%) but lowered the hold-out (42% to 37%). The rule is to build
+  only what beats v1 on held-out tasks, so it is not kept.
+- **What the probe shows about D3.** The planner still ties hints to decoys: "look right on my wrist" to strap, "with
+  my feet in plenty of them" to toe shape. The practice world's decoys are plausible properties of the same item. No
+  general rule that picks the point over them has been shown.

@@ -47,11 +47,13 @@ The build rules hold:
 | `sasu_v8` (the source) | 0.3778 | 32 of 171 | +0.0002 | active |
 | `cruz` v2 (fork_1 v8) | 0.1389 | 167 of 171 | -0.2387 | eliminated |
 
-**The score's form.** The weighted score is the anchor plus the mean delta over a three-race window, with a race not
-run seeded at -0.02.
-- This fits all three versions exactly.
-- The eliminated versions had a negative mean delta.
-- So a new version likely needs about **+0.04 over the anchor in its first race** to stay.
+**The rules, as documented.**
+- **Elimination.** ORO's evaluation lifecycle: "the bottom 65 percent by raw race score are excluded from future
+  races", the incumbent and winner exempt. A version must finish in the top 35% by raw score: in race 50 about rank
+  60 of 171. `sasu_v8` was rank 32.
+- **The Overall score.** The mean of the last three races, with a race not run counted as 0.02 below that race's
+  field baseline (the top-half average).
+- **The qualifying threshold** is published per race; race 51's is 0.55.
 
 **Not yet known.** Race 50's episode details are not yet released. A watcher harvests them when they are. Two
 questions are open until then:
@@ -196,8 +198,8 @@ and their combined effect is measured. A on its own would lose qualifying reach:
 
 ### Phase 4: submission
 
-- **The bar.** The race likely needs about +0.04 over the anchor in a new version's first race. A version is proposed
-  only when the evidence supports a gain of that size over `sasu_v8`'s race level.
+- **The bar.** A version stays only in the top 35% by raw race score. It is proposed only when the evidence supports
+  a race score at least at `sasu_v8`'s level (race 50: 0.3778, rank 32).
 - **The check.** Wallet and hotkey check for `emerald`/`hot2`.
 - **Decision.** The author decides, and the user uploads.
 

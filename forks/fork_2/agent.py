@@ -7344,7 +7344,7 @@ class Interview:
         self.one_product: set[int] = set()
         self.list_asks = 0
         self.follow_up: list[tuple[int, list[str], bool]] = []
-        self.ask_mode = 'lists'
+        self.ask_mode = 'single'
         self.wide_ok = False
         self.mode_set: set[str] = set()
         self.hear_reads = 0
