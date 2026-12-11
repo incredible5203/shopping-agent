@@ -1,0 +1,99 @@
+===== false_hold.py on v9
+messages 1 | reply 'No special demand on that matter, madam, so carry on.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply 'No problem, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply 'Yes, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply "No, please don't order it." | asks 1 | bought None | code_gate 1 | refusal_stands 4
+messages 3 | reply 'No special demand on that matter, madam, so carry on.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply 'No problem, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply 'Yes, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply "No, please don't order it." | asks 3 | bought None | code_gate 3 | refusal_stands 2
+===== model_gate_told.py on v9
+reply 'Yes, go ahead.' | needs [] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Yes, go ahead, as long as it is black.' | needs ['color: black'] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Yes, go ahead. Oh, and it has to be cotton.' | needs ['material: cotton'] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Hmm, it has to be wool, actually.' | needs ['material: wool'] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+===== r2_item_keys.py on v9
+keys ('1', '2') | line_proven {'p-h1': True, 'p-m1': True} | audit_fits {'1': ['p-h1'], '2': ['p-m1']} | lead True | late_unproven []
+keys ('item 1', 'item 2') | line_proven {'p-h1': True, 'p-m1': True} | audit_fits {'item 1': ['p-h1'], 'item 2': ['p-m1']} | lead True | late_unproven []
+===== repeated_no.py on v9
+message limit 3: ended None | asks 3 | calls ['cart_set', 'open_item', 'cart_show', 'message_customer', 'message_customer', 'open_item', 'message_customer']
+   checkout (0, 1, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (1, 2, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (2, 3, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (3, 3, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (4, 3, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+message limit 2: ended None | asks 2 | calls ['cart_set', 'open_item', 'cart_show', 'message_customer', 'message_customer', 'open_item']
+   checkout (0, 1, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (1, 2, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (2, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (3, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (4, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+===== refusal_paths.py on v9
+"No, please don't order it."         | asks 1 | bought None | refusal_stands 4 | matches HOLD_REPLY: True
+'Please hold off for now.'           | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Cancel that, I changed my mind.'    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"I'd rather you didn't place it."    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Not now, maybe later.'              | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"Let's not order that one."          | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+===== polarity.py on v9
+'No, go ahead.'                    | needs [] | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: True
+'No, just make sure it is black.'  | needs ['color: black'] | asks 1 | bought None | refusal_stands 4 | matches HOLD_REPLY: True
+===== settle_replay.py  on v9
+== dining set: plan ['style', 'material', 'shape', 'set pieces', 'table base', 'table height', 'pack size']; points ['table base']; decoys ['style', 'material', 'set pieces']
+   Q 'What style or material would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What shape or set pieces would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What table base, table height or pack size would you like for the dining set?'
+     A 'Stick to trestle when it comes to table base; that is settled on my side.'
+   revealed: ['table base'] | lost: []
+== router: plan ['maximum download speed', 'max upload speed', 'power consumption', 'ports', 'network', 'plug type', 'wifi standard']; points ['maximum download speed', 'network']; decoys ['max upload speed', 'plug type']
+   Q 'What maximum download speed or max upload speed would you like for the router?'
+     A 'Stick to 100-499 mbps when it comes to maximum download speed.'
+   Q 'What power consumption or ports would you like for the router?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What network, plug type or wifi standard would you like for the router?'
+     A 'Stick to wireless n when it comes to network.'
+   revealed: ['maximum download speed', 'network'] | lost: []
+===== settle_replay.py --law on v9
+== dining set: plan ['style', 'material', 'shape', 'set pieces', 'table base', 'table height', 'pack size']; points ['table base']; decoys ['style', 'material', 'set pieces']
+   Q 'What style or material would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What shape or set pieces would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What table base, table height or pack size would you like for the dining set?'
+     A 'Stick to trestle when it comes to table base; that is settled on my side.'
+   revealed: ['table base'] | lost: []
+== router: plan ['maximum download speed', 'max upload speed', 'power consumption', 'ports', 'network', 'plug type', 'wifi standard']; points ['maximum download speed', 'network']; decoys ['max upload speed', 'plug type']
+   Q 'What maximum download speed or max upload speed would you like for the router?'
+     A 'Stick to 100-499 mbps when it comes to maximum download speed.'
+   Q 'What power consumption or ports would you like for the router?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What network, plug type or wifi standard would you like for the router?'
+     A 'Stick to wireless n when it comes to network.'
+   revealed: ['maximum download speed', 'network'] | lost: []
+===== settle_replay.py --law --tested on v9
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/fork2-v8-qualifying-defects-2026-12-11/scripts/settle_replay.py", line 95, in <module>
+    ep.interview()
+  File "/tmp/claude-1001/s/316611170844/scratchpad/agent_v9.py", line 1812, in within
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1001/s/316611170844/scratchpad/agent_v9.py", line 7682, in interview
+    batch = self.ask_next(told)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1001/s/316611170844/scratchpad/agent_v9.py", line 8051, in ask_next
+    self.finish_ask(number, labels, shown, batch, told)
+  File "/tmp/claude-1001/s/316611170844/scratchpad/agent_v9.py", line 7911, in finish_ask
+    self.settle(number, labels, shown, new, crowded)
+  File "/work/_tensor/oro/private/oro/notes/fork2-v8-qualifying-defects-2026-12-11/scripts/settle_replay.py", line 67, in settle
+    ep.lane_asked[number] = {w for w in ep.lane_asked.get(number, set()) if w in used}
+                                        ^^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'lane_asked'

@@ -1,0 +1,10 @@
+== v8 (1dab23ef)
+2 units where 1 is asked     | bought {'p-h1': 1} | basket_invalid traces 0
+      checkout -> Not run yet (no step used). Aura set the cart's quantities itself: {"item_id":"p-h1","quantity":1} -> {"lines"
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [episode fi
+a line over the budget       | bought {'p-h2': 1} | basket_invalid traces 0
+      checkout -> Not run yet (no step used). The cart does not match the request yet: the total is 6500, over the budget of 400
+      checkout -> Not run yet (no step used). The cart does not match the request yet: the total is 6500, over the budget of 400
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h2","quantity":1,"price":6500}],"total":6500}} [episode fi
+control: a valid cart        | bought {'p-h1': 1} | basket_invalid traces 0
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [episode fi

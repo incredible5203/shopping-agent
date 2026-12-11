@@ -1,0 +1,51 @@
+fork_2 checks on agent_v9.py (84ad97c0) and agent_v8.py (1dab23ef), python3 -I CHECK AGENT [DATA]
+data: notes/qualifying-replica/data (catalogue.jsonl.gz); brief_conflicts over fork_2 eval runs 25-38
+
+approval_proof       v9: passed 4 of 4        v8: passed 3 of 4       
+authority_r1_r2      v9: passed 13 of 13      v8: passed 13 of 13     
+brief_conflicts      v9: passed               v8: passed              
+budgets              v9: passed 7 of 7        v8: passed 7 of 7       
+caps                 v9: passed 5 of 5        v8: passed 5 of 5       
+ceiling              v9: passed 7 of 7        v8: passed 7 of 7       
+check_overrule       v9: passed 5 of 5        v8: passed 5 of 5       
+choose_told          v9: passed 6 of 6        v8: passed 6 of 6       
+cost_replay          v9: passed               v8: passed              
+d123_replay          v9: passed               v8: passed              
+decline_tasks        v9: passed 3 of 3        v8: passed 3 of 3       
+decline_verify       v9: passed 6 of 6        v8: passed 6 of 6       
+evidence             v9: passed 13 of 13      v8: passed 13 of 13     
+finish_rule          v9: passed 6 of 6        v8: passed 6 of 6       
+heard_named          v9: passed               v8: passed              
+hearing_layer        v9: passed 13 of 13      v8: passed 6 of 13      
+interview            v9: passed 4 of 4        v8: passed 4 of 4       
+items                v9: passed 5 of 5        v8: passed 5 of 5       
+late_buy             v9: passed 4 of 4        v8: passed 4 of 4       
+near_hold_cases      v9: passed 8 of 8        v8: passed 8 of 8       
+nested_schemas       v9: passed 7 of 7        v8: passed 7 of 7       
+no_wrong_decline     v9: passed 5 of 5        v8: passed 5 of 5       
+order_gate           v9: passed 6 of 6        v8: passed 6 of 6       
+overrule_strict      v9: passed 20 of 20      v8: passed 20 of 20     
+pick_code            v9: passed 9 of 9        v8: passed 9 of 9       
+picks                v9: passed 8 of 8        v8: passed 8 of 8       
+plan_room            v9: passed 5 of 5        v8: passed 5 of 5       
+process_steps        v9: passed 8 of 8        v8: passed 8 of 8       
+purchase_validation  v9: passed 7 of 7        v8: passed 1 of 7       
+reading              v9: passed 8 of 8        v8: passed 8 of 8       
+refusals             v9: passed 5 of 5        v8: passed 5 of 5       
+review_v4_cases      v9: passed 63 of 63      v8: passed 63 of 63     
+review_v5_cases      v9: passed 14 of 14      v8: passed 14 of 14     
+silent_search        v9: passed 2 of 2        v8: passed 2 of 2       
+title_preference     v9: passed 3 of 3        v8: passed 2 of 3       
+twin_keys            v9: passed 4 of 4        v8: passed 4 of 4       
+twin_pair            v9: passed 2 of 2        v8:                     
+vocab_binding        v9: passed               v8: passed              
+
+subject_shopper (no agent): passed
+Judge 1, the position table (the rule on every recorded question, as if new):
+  named alone              asked   108 | record  99.1% | rule  99.1%
+  named first of several   asked   248 | record  87.9% | rule  85.1%
+  named after others       asked   611 | record  46.0% | rule  37.6%
+  not named                asked  1777 | record  12.7% | rule   0.0%
+
+Outputs that differ between v8 and v9 beyond the new checks: d123_replay (see review section 4), review_v5_cases (f1_choose sends the choose step first: P4).
+Not run: hidden_needs, value_match (no input in their format), race_shopper and lead_allocation (run separately, out/), held_back_reveals (run folders).

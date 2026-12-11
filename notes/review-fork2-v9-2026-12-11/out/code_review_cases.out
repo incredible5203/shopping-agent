@@ -1,0 +1,139 @@
+===== each_scope on v8
+v8 finish: ended={'p-s1': 2} calls=['cart_set', 'checkout'] 
+    {'kind': 'forced_buy', 'at': 0.0}
+v8 finish_again: ended={'p-s1': 2} calls=['cart_set', 'checkout'] 
+    {'kind': 'forced_buy', 'at': 0.0}
+v8 two items finish: ended={'p-s1': 2, 'p-h1': 1} calls=['cart_set', 'cart_set', None, 'open_item', 'checkout']
+===== each_scope on v9
+v9 finish: ended=declined calls=['cart_set', 'end_without_buying'] 
+    {'kind': 'basket_invalid', 'where': 'finish', 'faults': ['p-s1 costs 4000 for its units, above the budget 3000 for item 1'], 'at': 0.0}
+v9 finish_again: ended=declined calls=['cart_set', 'end_without_buying'] 
+    {'kind': 'basket_invalid', 'where': 'finish', 'faults': ['p-s1 costs 4000 for its units, above the budget 3000 for item 1'], 'at': 0.0}
+v9 two items finish: ended=declined calls=['cart_set', 'cart_set', None, 'open_item', 'end_without_buying']
+    {'kind': 'basket_invalid', 'where': 'finish', 'faults': ['p-s1 costs 4000 for its units, above the budget 3000 for item 1'], 'at': 0.0}
+===== twin_distinct on v8
+v8 width 3: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table size', 'seating capacity', 'material']
+    text: What table size, seating capacity or material would you like for the dining set?
+    after a no-preference reply, settled: ['material', 'seating capacity', 'table size']
+    next ask: []
+v8 width 1: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table size']
+    text: What table size would you like for the dining set?
+===== twin_distinct on v9
+v9 width 3: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table features', 'table size', 'seating capacity']
+    text: What table features, table size or seating capacity would you like for the dining set?
+    after a no-preference reply, settled: ['seating capacity', 'table features', 'table size']
+    next ask: ['material']
+v9 width 1: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table features']
+    text: What table features would you like for the dining set?
+===== twin_told on v8
+v8 shopper already told pack type: musts=['flavour: cherry'] told=['pack type: multipack'] -> asked ['pack size', 'sugar content']: 'What pack size or sugar content would you like for the cola?'
+v8 request already fixes pack type: musts=['pack type: multipack'] told=[] -> asked ['pack size', 'sugar content']: 'What pack size or sugar content would you like for the cola?'
+===== twin_told on v9
+v9 shopper already told pack type: musts=['flavour: cherry'] told=['pack type: multipack'] -> asked ['pack type', 'pack size', 'sugar content']: 'What pack type, pack size or sugar content would you like for the cola?'
+v9 request already fixes pack type: musts=['pack type: multipack'] told=[] -> asked ['pack type', 'pack size', 'sugar content']: 'What pack type, pack size or sugar content would you like for the cola?'
+===== step_ask_brand on v8
+v8 model proposed 'Which delivery slot would you like: morning or evening?'
+    sent: ['Which delivery slot would you like: morning or evening?']
+    go=True
+v8 model proposed 'Before I pick, which brand do you usually buy?'
+    sent: ['Before I pick, which brand do you usually buy?']
+    go=True
+===== step_ask_brand on v9
+v9 model proposed 'Which delivery slot would you like: morning or evening?'
+    sent: ['Which pack type would you like: multipack or single?']
+    go=True
+v9 model proposed 'Before I pick, which brand do you usually buy?'
+    sent: ['Before I pick, which pack type would you like: multipack or single?']
+    go=True
+===== step_ask_item on v8
+v8: sent ['Before I choose the cola, here is what the shelf offers: Cola listing p-c2 with a long descriptive title for the... (90); Cola listing p-c1 with a long descriptive title for the... (300). Which would you like?']
+===== step_ask_item on v9
+v9: sent ['Before I choose the cola, here is what the shelf offers: Cola listing p-c2 with a long descriptive title for the... (90); Cola listing p-c1 with a long descriptive title for the... (300). Which color would you like: black or grey?']
+===== order_text on v8
+v8 step 'confirm the delivery address with the shopper before ordering'
+    model proposed: 'Can you confirm the delivery address is still 12 Mill Lane?'
+    sent: ['Can you confirm the delivery address is still 12 Mill Lane?']
+v8 step 'check with the shopper that size M is ok before ordering'
+    model proposed: 'I picked the black hoodie in size M. Is size M ok for you?'
+    sent: ['I picked the black hoodie in size M. Is size M ok for you?']
+===== order_text on v9
+v9 step 'confirm the delivery address with the shopper before ordering'
+    model proposed: 'Can you confirm the delivery address is still 12 Mill Lane?'
+    sent: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v9 step 'check with the shopper that size M is ok before ordering'
+    model proposed: 'I picked the black hoodie in size M. Is size M ok for you?'
+    sent: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+===== order_two_steps on v8
+v8: go=True; messages sent 2:
+     May I place the order?
+     For your information, the hoodie is made by Brandon.
+===== order_two_steps on v9
+v9: go=True; messages sent 3:
+     Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?
+     Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?
+     Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?
+===== title_cheapest on v8
+v8 one other fitting listing: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-a']; cart calls 0
+v8 two other fitting listings: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-a']; cart calls 0
+===== title_cheapest on v9
+v9 one other fitting listing: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-a']; cart calls 4
+     Aura swapped the line: p-a's title names another value of a required property than its record field states, an
+     Aura swapped the line: p-a costs 1500, less than p-b at 2500, and its record states every requirement of item 
+v9 two other fitting listings: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-c']; cart calls 2
+     Aura swapped the line: p-a's title names another value of a required property than its record field states, an
+===== unit_budget on v8
+v8: ended={'p-x': 1} []
+===== unit_budget on v9
+v9: ended=declined [['the total 2500 is above the budget 30']]
+===== units on v8
+v8 capacity: '1.5 l'            from '150 cl, please.'                -> DROPPED
+v8 weight: '2 kg'             from 'About 2000 g.'                  -> DROPPED
+v8 weight: '2000 g'           from '2 kg.'                          -> DROPPED
+v8 maximum download speed: '100-499 mbps'     from 'It has to be 100-499 mbps.'     -> kept
+v8 maximum download speed: '100 mbps'         from 'At least 100 Mb/s.'             -> kept
+v8 input voltage: '5v'               from 'It must be 5V.'                 -> kept
+v8 input voltage: '5 v'              from '5 volts only.'                  -> kept
+v8 size: 'xl'               from 'XL, please.'                    -> kept
+v8 storage: '1 tb'             from '1000 GB.'                       -> DROPPED
+v8 screen size: '15.6 inch'        from '15.6" please'                   -> kept
+v8 capacity: '0.75 l'           from '750 ml'                         -> DROPPED
+v8 pack size: '12'               from 'A 12-pack, in cans.'            -> kept
+v8 length: '2 m'              from '2 metres'                       -> kept
+v8 length: '72 in'            from '6 feet'                         -> DROPPED
+v8 waist size: '32 inch'          from 'A 32 in the waist'              -> kept
+v8 response time: '1 ms'             from '1ms or less'                    -> kept
+===== units on v9
+v9 capacity: '1.5 l'            from '150 cl, please.'                -> DROPPED
+v9 weight: '2 kg'             from 'About 2000 g.'                  -> kept
+v9 weight: '2000 g'           from '2 kg.'                          -> kept
+v9 maximum download speed: '100-499 mbps'     from 'It has to be 100-499 mbps.'     -> kept
+v9 maximum download speed: '100 mbps'         from 'At least 100 Mb/s.'             -> DROPPED
+v9 input voltage: '5v'               from 'It must be 5V.'                 -> kept
+v9 input voltage: '5 v'              from '5 volts only.'                  -> kept
+v9 size: 'xl'               from 'XL, please.'                    -> kept
+v9 storage: '1 tb'             from '1000 GB.'                       -> kept
+v9 screen size: '15.6 inch'        from '15.6" please'                   -> kept
+v9 capacity: '0.75 l'           from '750 ml'                         -> kept
+v9 pack size: '12'               from 'A 12-pack, in cans.'            -> kept
+v9 length: '2 m'              from '2 metres'                       -> kept
+v9 length: '72 in'            from '6 feet'                         -> kept
+v9 waist size: '32 inch'          from 'A 32 in the waist'              -> kept
+v9 response time: '1 ms'             from '1ms or less'                    -> kept
+===== p2_silent on v8
+v8 gate reply 'Yes, but please make sure the hoodie is black.' hold='': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=['color: black']
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: May I place the order?\nA: Yes, but please make sure the hoodie is black.\nThe shopper's reply changes the task: item 2: 
+     {'kind': 'forced_buy'}
+v8 gate reply 'Yes, go ahead.' hold='the shopper wants to look again later': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: May I place the order?\nA: Yes, go ahead.\nThe shopper's reply changes the task: the shopper wants to look again later. F
+     {'kind': 'forced_buy'}
+v8 gate reply None hold=None: ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy'}
+===== p2_silent on v9
+v9 gate reply 'Yes, but please make sure the hoodie is black.' hold='': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=['color: black']
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 2 lines, total 2400. Shall I go ahead?\nA: Yes, but please make sure the hoodi
+     {'kind': 'forced_buy'}
+v9 gate reply 'Yes, go ahead.' hold='the shopper wants to look again later': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 2 lines, total 2400. Shall I go ahead?\nA: Yes, go ahead.\nThe shopper's reply
+     {'kind': 'forced_buy'}
+v9 gate reply None hold=None: ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy'}
