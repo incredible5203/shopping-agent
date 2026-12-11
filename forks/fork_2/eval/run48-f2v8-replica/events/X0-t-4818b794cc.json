@@ -1,0 +1,664 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 6.1
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dress",
+     "shelf": "Dresses & Jumpsuits",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "style: elegant"
+     ]
+    }
+   ],
+   "budget": 1050,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only in-stock items, nothing sold out or back-ordered",
+    "Wrap up inside 38 steps",
+    "Say so if nothing fits; do not offer substitutes"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 6.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"elegant dress\"}"
+   }
+  ],
+  "at": 9.8
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 11.0
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"elegant long sleeve dress\"}"
+   }
+  ],
+  "at": 13.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8fb92fe9dfeb\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4870309abef3\"}"
+   }
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-8fb92fe9dfeb",
+   "p-4870309abef3"
+  ],
+  "at": 17.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-b48b1a5477d6",
+   "p-ad0ba7d9a505",
+   "p-b4dabdeaec9b",
+   "p-1c4dc8952128"
+  ],
+  "opened": 4,
+  "at": 20.5
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "sleeve length",
+    "hint": "Everything from my shoulders down to my wrists"
+   },
+   {
+    "item": 1,
+    "label": "neckline",
+    "hint": "Everything from my shoulders down to my wrists"
+   },
+   {
+    "item": 1,
+    "label": "color",
+    "hint": "spotlight with the photographer right in front"
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": "spotlight with the photographer right in front"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "gesturing and handing over envelopes"
+   },
+   {
+    "item": 1,
+    "label": "length",
+    "hint": "lectern hides everything below the waist"
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "clothing material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "sleeves",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "sleeve length",
+    "neckline",
+    "color",
+    "pattern",
+    "material",
+    "length",
+    "size",
+    "closure"
+   ]
+  },
+  "at": 22.3
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length or pattern would you like for the dress?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 22.3
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "sleeve length",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 24.6
+ },
+ {
+  "kind": "ask",
+  "q": "What neckline or material would you like for the dress?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 24.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "neckline",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 26.4
+ },
+ {
+  "kind": "ask",
+  "q": "What color, length or size would you like for the dress?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 26.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "color",
+   "length",
+   "size"
+  ],
+  "next": [],
+  "short": true,
+  "at": 28.1
+ },
+ {
+  "kind": "turn",
+  "text": "The interviewer's answers add no new requirements, so the black maxi dress (p-4870309abef3) still stands: elegant style, long sleeves covering shoulder to wrist, in stock, 552 cents. I'm adding it to the bag now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-4870309abef3\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 30.9
+ },
+ {
+  "kind": "turn",
+  "text": "The black maxi dress is in the bag at 552 cents, within the 1050 budget. I'm checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 32.3
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-4870309abef3"
+  ],
+  "changed": 0,
+  "at": 32.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-4870309abef3"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 35.5
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.0112,
+  "calls": 13,
+  "at": 35.5
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 6.05,
+    "in": 3346,
+    "cached": 0,
+    "written": 0,
+    "out": 1175,
+    "thought": 806,
+    "usd": 0.0009221,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.2,
+    "in": 573,
+    "cached": 0,
+    "written": 0,
+    "out": 183,
+    "thought": 143,
+    "usd": 0.0001488,
+    "end": "stop"
+   },
+   {
+    "at": 6.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.79,
+    "in": 4262,
+    "cached": 3608,
+    "written": 427,
+    "out": 351,
+    "thought": 294,
+    "usd": 0.000287655,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.9,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.16,
+    "in": 819,
+    "cached": 0,
+    "written": 0,
+    "out": 138,
+    "thought": 82,
+    "usd": 0.0001509,
+    "end": "stop"
+   },
+   {
+    "at": 11.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.75,
+    "in": 5411,
+    "cached": 4035,
+    "written": 1374,
+    "out": 220,
+    "thought": 158,
+    "usd": 0.0003223,
+    "end": "tool_calls"
+   },
+   {
+    "at": 13.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.36,
+    "in": 6745,
+    "cached": 5409,
+    "written": 1334,
+    "out": 404,
+    "thought": 279,
+    "usd": 0.00042304,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.33,
+    "in": 8295,
+    "cached": 6743,
+    "written": 1550,
+    "out": 505,
+    "thought": 334,
+    "usd": 0.00051388,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.8,
+    "in": 1982,
+    "cached": 0,
+    "written": 0,
+    "out": 278,
+    "thought": 0,
+    "usd": 0.006744,
+    "end": "stop"
+   },
+   {
+    "at": 22.3,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.38,
+    "in": 1052,
+    "cached": 0,
+    "written": 0,
+    "out": 415,
+    "thought": 347,
+    "usd": 0.0003127,
+    "end": "stop"
+   },
+   {
+    "at": 24.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.73,
+    "in": 1047,
+    "cached": 0,
+    "written": 0,
+    "out": 258,
+    "thought": 194,
+    "usd": 0.0002337,
+    "end": "stop"
+   },
+   {
+    "at": 26.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.68,
+    "in": 1047,
+    "cached": 0,
+    "written": 0,
+    "out": 276,
+    "thought": 199,
+    "usd": 0.0002427,
+    "end": "stop"
+   },
+   {
+    "at": 28.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.81,
+    "in": 8894,
+    "cached": 8293,
+    "written": 374,
+    "out": 354,
+    "thought": 168,
+    "usd": 0.00032938,
+    "end": "tool_calls"
+   },
+   {
+    "at": 30.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.41,
+    "in": 9133,
+    "cached": 8667,
+    "written": 464,
+    "out": 97,
+    "thought": 31,
+    "usd": 0.00019337,
+    "end": "tool_calls"
+   },
+   {
+    "at": 32.5,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.98,
+    "in": 2412,
+    "cached": 0,
+    "written": 0,
+    "out": 270,
+    "thought": 245,
+    "usd": 0.0003762,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    9.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    13.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    17.1,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    20.5,
+    "interview>widen",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    22.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    24.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    26.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    30.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    32.3,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    32.3,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    35.5,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    6.05,
+    0.00092
+   ],
+   "forbid": [
+    1,
+    2.2,
+    0.00015
+   ],
+   "loop": [
+    6,
+    17.45,
+    0.00206
+   ],
+   "shape": [
+    1,
+    1.16,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.8,
+    0.00674
+   ],
+   "hear": [
+    3,
+    5.79,
+    0.00078
+   ],
+   "check": [
+    1,
+    2.98,
+    0.00038
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 35.5
+ }
+]

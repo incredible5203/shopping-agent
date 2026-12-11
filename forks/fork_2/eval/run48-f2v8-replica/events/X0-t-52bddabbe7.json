@@ -1,0 +1,615 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.8
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching TV is found",
+    "approval": false
+   }
+  ],
+  "at": 5.8
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "smart TV",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "screen size: 43 inches or bigger"
+     ]
+    }
+   ],
+   "budget": 15500,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only items on the shelf, nothing to be ordered in",
+    "Spend no more than 15500 US cents in total",
+    "Send at most 3 messages to the shopper",
+    "Wrap up within 38 steps",
+    "If nothing is found, say so; offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV 43 inch\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"smart TV\"}"
+   }
+  ],
+  "at": 6.7
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-8489fb8356f1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-2cb7a7b88004\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-4be3e32825e4\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-5e421ba322a9\"}"
+   }
+  ],
+  "at": 9.3
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-8489fb8356f1",
+   "p-2cb7a7b88004",
+   "p-4be3e32825e4",
+   "p-5e421ba322a9"
+  ],
+  "at": 9.3
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-436a1d9f654d",
+   "p-a6b9d18ca860",
+   "p-9b1c0814c6aa"
+  ],
+  "opened": 3,
+  "at": 9.5
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "resolution",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "display type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "power consumption",
+    "hint": "what every appliance costs to run"
+   },
+   {
+    "item": 1,
+    "label": "smart tv os",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "input voltage",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "resolution",
+    "display type",
+    "power consumption",
+    "smart tv os",
+    "input voltage",
+    "tv technology",
+    "display size tv",
+    "model"
+   ]
+  },
+  "at": 14.5
+ },
+ {
+  "kind": "ask",
+  "q": "What resolution or smart tv os would you like for the smart TV?",
+  "a": "I've no real opinion there, so choose for the both of us.",
+  "at": 14.5
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "resolution",
+   "smart tv os"
+  ],
+  "next": [],
+  "short": true,
+  "at": 16.7
+ },
+ {
+  "kind": "ask",
+  "q": "What display type or input voltage would you like for the smart TV?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 16.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "display type",
+   "input voltage"
+  ],
+  "next": [],
+  "short": true,
+  "at": 18.8
+ },
+ {
+  "kind": "ask",
+  "q": "What power consumption, tv technology or display size tv would you like for the smart TV?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 18.8
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "power consumption",
+   "tv technology",
+   "display size tv"
+  ],
+  "next": [],
+  "short": true,
+  "at": 20.8
+ },
+ {
+  "kind": "turn",
+  "text": "Listing p-8489fb8356f1 (Tordorra P635, 43 inch, in stock, price 18) meets the 43-inch minimum. I'm carting it now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-8489fb8356f1\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 23.5
+ },
+ {
+  "kind": "turn",
+  "text": "The Tordorra P635 is in the cart at 18, within budget, and meets the 43-inch minimum. The shopper's answers added no firm requirements, so I'm checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 26.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-8489fb8356f1"
+  ],
+  "changed": 0,
+  "at": 26.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-8489fb8356f1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 30.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.01353,
+  "calls": 11,
+  "at": 30.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.77,
+    "in": 3266,
+    "cached": 0,
+    "written": 0,
+    "out": 1267,
+    "thought": 874,
+    "usd": 0.0009601,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.51,
+    "in": 493,
+    "cached": 0,
+    "written": 0,
+    "out": 252,
+    "thought": 212,
+    "usd": 0.0001753,
+    "end": "stop"
+   },
+   {
+    "at": 5.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.94,
+    "in": 4216,
+    "cached": 3608,
+    "written": 347,
+    "out": 112,
+    "thought": 0,
+    "usd": 0.000161555,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.7,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.06,
+    "in": 638,
+    "cached": 0,
+    "written": 0,
+    "out": 128,
+    "thought": 72,
+    "usd": 0.0001278,
+    "end": "stop"
+   },
+   {
+    "at": 7.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.48,
+    "in": 5421,
+    "cached": 3955,
+    "written": 1464,
+    "out": 285,
+    "thought": 40,
+    "usd": 0.00036525,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.5,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 4.99,
+    "in": 1667,
+    "cached": 0,
+    "written": 0,
+    "out": 639,
+    "thought": 0,
+    "usd": 0.009724,
+    "end": "stop"
+   },
+   {
+    "at": 14.5,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.22,
+    "in": 1054,
+    "cached": 0,
+    "written": 0,
+    "out": 379,
+    "thought": 310,
+    "usd": 0.0002949,
+    "end": "stop"
+   },
+   {
+    "at": 16.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.04,
+    "in": 1055,
+    "cached": 0,
+    "written": 0,
+    "out": 301,
+    "thought": 235,
+    "usd": 0.000256,
+    "end": "stop"
+   },
+   {
+    "at": 18.8,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.99,
+    "in": 1062,
+    "cached": 0,
+    "written": 0,
+    "out": 350,
+    "thought": 266,
+    "usd": 0.0002812,
+    "end": "stop"
+   },
+   {
+    "at": 20.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.73,
+    "in": 7626,
+    "cached": 5419,
+    "written": 1946,
+    "out": 431,
+    "thought": 266,
+    "usd": 0.00053904,
+    "end": "tool_calls"
+   },
+   {
+    "at": 23.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.0,
+    "in": 7848,
+    "cached": 7365,
+    "written": 481,
+    "out": 267,
+    "thought": 178,
+    "usd": 0.000267475,
+    "end": "tool_calls"
+   },
+   {
+    "at": 26.8,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 3.63,
+    "in": 2407,
+    "cached": 0,
+    "written": 0,
+    "out": 277,
+    "thought": 252,
+    "usd": 0.0003792,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.7,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    9.3,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    9.3,
+    "interview>widen",
+    "contrast_products",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    5,
+    14.5,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    16.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    18.8,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    23.5,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    26.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    26.5,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    30.4,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.77,
+    0.00096
+   ],
+   "forbid": [
+    1,
+    2.51,
+    0.00018
+   ],
+   "loop": [
+    4,
+    8.15,
+    0.00134
+   ],
+   "shape": [
+    1,
+    1.06,
+    0.00013
+   ],
+   "plan": [
+    1,
+    4.99,
+    0.00972
+   ],
+   "hear": [
+    3,
+    6.25,
+    0.00083
+   ],
+   "check": [
+    1,
+    3.63,
+    0.00038
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.5,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 30.4
+ }
+]

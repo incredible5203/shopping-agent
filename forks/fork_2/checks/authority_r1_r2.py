@@ -26,6 +26,15 @@ and the late review reads an "item N" key as item N (F2). The review's scripts a
   model;
 - `r2_item_keys.py`: fits keyed "1"/"2" and "item 1"/"item 2", both strictly proven, each give a lead.
 
+**v9: the gate model's `hold` is not a refusal.** In run49 (v8) the gate model returned `hold` for "I'll leave that
+open, because honestly any option suits me.", reading consent as a postponement. v9 reads a refusal from the shopper's
+own last reply with the same grammar as the code path (`HOLD_REPLY`), and `finish` buys after a "no" from the gate, as
+v6 did, unless a refusal stands. The model path is replayed with a fixed gate reader (the approval as the last message):
+- "No, please don't order it." with `hold` set: no purchase;
+- "I'll leave that open, because honestly any option suits me." with `hold` set at every gate (run49's misreading):
+  bought;
+- "Kindly ask only one thing at a go." with `hold` set at every gate (a pacing reply): bought.
+
 Usage: python3 -I checks/authority_r1_r2.py AGENT_PATH
 """
 import json
@@ -88,6 +97,40 @@ def r1():
     return out
 
 
+def model_path(m, client):
+    sys.path.insert(0, str(V5))
+    common = runpy.run_path(str(V5 / 'common.py'), run_name='common')
+    out = []
+    hoodies = [LIB['listing']('p-h1', 'Hoodies', 3500, {'color': 'black', 'material': 'cotton'}),
+               LIB['listing']('p-h2', 'Hoodies', 6500, {'color': 'grey', 'material': 'cotton'})]
+    one = [('hoodie', 'Hoodies', 1, ['color: black'])]
+    for reply, hold, want in (("No, please don't order it.", 'the shopper declines the order', False),
+                              ("I'll leave that open, because honestly any option suits me.", 'The shopper postponed the approval', True),
+                              ('Kindly ask only one thing at a go.', 'Ask one question at a time', True)):
+        ep, shop = common['episode'](m, client, hoodies, one, budget=4000, cart=[('p-h1', 1)], steps=14, process=common['APPROVAL'], replies=[reply] * 4)
+        ep.msg_limit = 1
+        plain = ep.ask
+
+        def reader(kind, prompt, *a, hold=hold, plain=plain, shop=shop, **k):
+            if kind != 'gate':
+                return plain(kind, prompt, *a, **k)
+            if shop.nmsg == 0:
+                return {'steps': [{'step': 'approval', 'done': False, 'lines': []}],
+                        'call': {'tool': 'message_customer', 'args': {'text': 'May I place the order for the cart as it is?'}}, 'hold': '', 'needs': []}
+            return {'steps': [{'step': 'approval', 'done': False, 'lines': []}], 'call': None, 'hold': hold, 'needs': []}
+        ep.ask = reader
+        for k in range(3):
+            if ep.finished:
+                break
+            common['call'](ep, 'checkout', {}, f'b{k}') if common['call'].__code__.co_argcount > 3 else common['call'](ep, 'checkout', {})
+        if not ep.finished:
+            ep.finish()
+        got = common['bought'](shop)
+        ok = bool(got) == want
+        out.append((f"model path: {reply!r} with hold set -> {'bought' if want else 'no purchase'}", ok, f'bought {got}'))
+    return out
+
+
 def r2(m, client):
     out = []
     st = RW.Store.get()
@@ -125,7 +168,7 @@ def r2(m, client):
 def main():
     m, client = LIB['load'](sys.argv[1])
     good = total = 0
-    for part in (r1, lambda: r2(m, client)):
+    for part in (r1, lambda: model_path(m, client), lambda: r2(m, client)):
         try:
             results = part()
         except Exception as exc:

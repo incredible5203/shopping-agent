@@ -48,6 +48,8 @@ def episodes():
         number = int(re.search(r'run(\d+)', d).group(1))
         if number < 27:
             continue
+        if not os.path.exists(os.path.join(d, 'episodes.jsonl')):
+            continue
         plan = json.load(open(os.path.join(d, 'plan.json')))
         slots = {s for s, (p, _) in plan['artifacts'].items() if 'fork_2' in p and 'control' not in p}
         results = {}

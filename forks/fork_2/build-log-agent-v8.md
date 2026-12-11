@@ -36,3 +36,32 @@ smoke.
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run48 | 2026-12-11 13:26-13:44 | R20 replica, 30 goals (`replica_eval.py --slots X0 --build a041d55b7 --path X0=forks/fork_2/agent.py --artifact X0=0620bab4… --workers 1 --limit-usd 0.75 --per-episode-calls 120`) | v8 working source, `0620bab4…` | $0.4048 | **27/30 plus 1 unjudged**, inside the range. Lost: `t-6fd2a792df` (needs not found), `t-e622afe641` (request not met); `t-fa3dff6e42` unjudged. Six choose-stage gates, no hold. |
+| run49 | 2026-12-11 13:26-13:37 | Six four-goal replica baskets (`fork_eval.py --replica-basket 4`, same build, path and artifact, `--workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v8 working source, `0620bab4…` | $0.1107 | **19/24 goals plus 1 unjudged**, 3 complete, 0 declined. **One choose-stage gate returned `hold` for a consent** (below). |
+
+**Other checks on the working source:**
+- every check passes: the review cases, the decision replays, the gate (`ok`, 799,502 bytes, `sasu_v8` 0.798) and
+  the team check (at most 0.0124);
+- `d123_replay` first failed on run48's folder, which was still being written. The check now skips unfinished run
+  folders, and it passes.
+
+## A finding in run49: v8's prompt change made the gate model read consent as a postponement
+
+- **What happened.** Basket 4 (`t-56b3551396+…`), at the choose stage:
+  - the shopper answered "I'll leave that open, because honestly any option suits me.";
+  - the gate model returned `hold`: "The shopper postponed the shelf overview".
+- **How unusual it is.** Over v1-v7's runs:
+  - the gate ran 92 times at the choose stage and 6 at the order stage;
+  - its 6 holds were all a stated requirement or a request for fewer questions;
+  - none read a no-preference reply as a postponement.
+- **The cause.** v8 widened GATE's `hold` to "what a reply refuses, postpones or asks to change". Some of the most
+  common race replies leave the choice to the agent (38 of the 67 approval replies in the v7 review's count). The
+  widened definition invites reading those as postponing.
+- **Why it matters for R1.** v8 remembers a refusal from `hold`. At the order stage, this misreading would turn a
+  consent into a veto once the messages run out: the v7 review's F1, through the model.
+- **A second path with the same effect.** v7 and v8 changed `finish` to buy only when the gate says "go". A
+  persistent `hold` therefore blocked the final buy even when no refusal was recorded. With the fixed gate reader of
+  `authority_r1_r2`, v8 does not buy for a consent or a pacing reply that the model marks `hold` (11 of 13).
+- **Decision.** v8 is not frozen. v9 removes the cause (build-log-agent-v9.md).
+
+**Spend.** run48 and run49 cost $0.5155. D-F2-1 ($8.50) spend is $8.1447, leaving $0.3553.
