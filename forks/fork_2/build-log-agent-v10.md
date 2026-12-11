@@ -10,6 +10,10 @@ $1.4803 at the start. Paid runs fall under the user's standing approval of the p
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run57-f2v10-subject-replica | 19:53-20:10 | Smoke: the working source on the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --store-variants subject_shopper`), build `bd8a97fbe` | 824,244 (`2fd1bea7…`) | $0.4113 | **28/30**; held-back revealed 6/8 |
+| run58-f2v10-basket4-subject | 19:53-20:03 | Smoke: six four-goal baskets on the same replica (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1`) | same | $0.0999 | 2/6 complete, **18/24 goals** plus 1 unjudged, no basket declined |
+
+**Spend after run57-58.** $11.0309 of $12.00, leaving $0.9691.
 
 ## Plan items and their state
 
@@ -71,3 +75,48 @@ controls v9 already met).
   counted as open and was asked a second time (C-V2b asked twice).
 - **What is built.** The record decides: an order question sent after the last basket change, with its reply,
   closes the approval. That is the plan's proof rule.
+
+## The smoke on `2fd1bea7` (run57, run58), read against the baseline
+
+| Measure | v10 (run57, run58) | v9 (run54, run55) | v8 (run53, run56) | v6 (run53) | v0 (run53) |
+|---|---|---|---|---|---|
+| Correct of 30 | **28** | 25 | 26 | 27 | 25 |
+| Held-back properties revealed | **6/8** | 4/8 | 3/8 | 5/8 | 6/8 |
+| Basket goals correct of 24 | **18** (+1 unjudged) | 16 | 16 | — | — |
+| Baskets complete / declined | 2 / 0 | 3 / 1 | 3 / 1 | — | — |
+
+**Per task.**
+- **Gained against v8 and v9:**
+  - the router (`t-0040fbe66b`) and the dining set (`t-20fcb00ff0`), the two held-back losses that were left;
+  - `t-3254025544`, `t-e622afe641` and `t-6d9462687c` (v9's losses).
+- **Lost: the two pack-type colas.**
+  - **`t-108fbf1075`.** The plan put "organic" in front of "pack type", which blocked it. Two listings were read, too
+    few for the twin evidence. This is the plan's ranking.
+  - **`t-6fd2a792df`.** The step reads "Tell the shopper the in-stock cola options and wait for their choice". F2's
+    trigger, `SHOW_STEP`, accepts "tell the shopper what/which …" only, so the gate model's "… so which would you
+    like?" went out naming no property. That is Q4's defect again, caused by this build's narrow trigger. Fixed below.
+- **Baskets.** The one fewer complete basket comes from one `not_the_best_option` goal and one unjudged goal.
+  Counted by goals, v10 is 2 ahead of both v9 and v8, and it declined no basket where each of them declined one.
+
+## The F2 trigger widened after run57
+
+**The defect.** `show_item` recognised a shelf-offer step only by `SHOW_STEP` ("show", "list", "present", ... or
+"tell the shopper what/which"). run57's step "Tell the shopper the in-stock cola options and wait for their choice"
+did not match, and its offer went out naming no property.
+
+**The change.** `OFFER_STEP` is added. A step that starts with a telling verb (tell, show, send, list, present,
+share, give, offer, lay out, run through) and names the options it tells (options, choices, offers, shelf,
+available, in stock, selection, range) is a shelf-offer step too.
+- On every step wording fork_2's runs have read, it accepts the four offer steps.
+- It rejects:
+  - "ask the shopper which delivery slot …";
+  - "ask the shopper what to narrow the jars by";
+  - "tell the shopper the brand …";
+  - "give the shopper the television's running cost …".
+
+**The judge.** `review_v9_cases`' cola case now also rewrites the gate model's run57 offer, "… so which would you
+like?", to name pack type: 23/23.
+
+**The smoke.** run57-58 ran on `2fd1bea7`, one change before these bytes. The smoke is repeated on the bytes to be
+frozen, as the plan requires.
+

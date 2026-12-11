@@ -163,6 +163,7 @@ AUDIT_TOKENS = 8000
 TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|give|read out|let (?:the shopper|them|him|her|me) know)\\b'
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
+OFFER_STEP = '^\\s*(?:show|list|present|offer|share|send|give|lay out|run through|tell)\\b(?=.*\\b(?:options?|choices?|offers?|shelf|available|in-stock|in stock|selection|range|what there is)\\b)'
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
 DEFER_REPLY = "\\b(?:let me think|need to think|think (?:it|that) over|i'?ll get back to you|not sure yet|give me a (?:minute|moment|sec(?:ond)?)|i need to check|haven'?t decided)\\b"
 CONFUSED_REPLY = "\\b(?:again|simpler|plainer|plain english|smaller words|other words|didn'?t (?:follow|catch|get)|don'?t follow|couldn'?t (?:take it in|follow|catch)|lost (?:my bearings|me|the thread)|confus\\w*|puzzl\\w*|what do you mean|not sure what you mean)\\b"
@@ -10793,7 +10794,7 @@ class CartGate:
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
 
     def show_item(self, due) -> int:
-        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
+        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I) or re.match(OFFER_STEP, p['step'], re.I)]
         if not showing:
             return 0
         words = set(_words(' '.join((p['step'] for p in showing))).split())

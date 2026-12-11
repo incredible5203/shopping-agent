@@ -6,7 +6,8 @@ agent_v10 plan sets:
 - Wesley's code-review cases (notes/review-fork2-v9-2026-12-11/scripts/code_review/), loaded on this agent;
 - Wesley's `loop_checkout.py` and `d2_pick.py`, the v5 review's `f1_choose.py` and the v8 review's `polarity.py`;
 - Kevin's `codex_probes.py` (scripts-kevin/), including the R-A, R-B and R-C probes;
-- the cola's shelf-offer step: it names pack type, and the replica's subject shopper reveals pack type.
+- the cola's shelf-offer step: it names pack type, and the replica's subject shopper reveals pack type; the gate
+  model's own offer under run57's step wording ("Tell the shopper the in-stock cola options ...") is rewritten too.
 
 Each case prints ok or BAD with the line that decides it.
 
@@ -64,7 +65,9 @@ def cola_step():
     text = ep.code_gate_text('choose', show)
     store = RW.Store.get()
     _, how = RW.SubjectShopper(store.tasks['t-6fd2a792df'], store.shopper_model, seed='0').reply(text, 2)
-    return f'message: {text}\nsubject shopper: {how}'
+    tell = [{'step': 'Tell the shopper the in-stock cola options and wait for their choice', 'when': 'choose', 'messages': 1, 'reply': True, 'conditional': False}]
+    model = ep.step_ask('The in-stock sugar free cola I found includes Vexbelvo Zero Sugar Soft Drink, so which would you like?', ep.show_item(tell))
+    return f'message: {text}\nsubject shopper: {how}\nmodel message (run57 t-6fd2a792df step): {model}'
 
 
 def main():
@@ -76,7 +79,7 @@ def main():
          lambda o: "sent: ['Which delivery slot would you like: morning or evening?']" in o and "sent: ['Before I pick, which brand do you usually buy?']" in o),
         ("F2 step_ask_item: the cola's offer does not take the hoodie's colour", code_review('step_ask_item'), lambda o: 'color' not in o.lower() and 'ERROR' not in o),
         ('F2 cola step: names pack type and the subject shopper reveals it', cola_step(),
-         lambda o: 'Which pack type would you like: single or multipack?' in o and 'subject shopper: hidden_need' in o),
+         lambda o: o.count('which pack type would you like: single or multipack?') + o.count('Which pack type would you like: single or multipack?') == 2 and 'subject shopper: hidden_need' in o),
         ('F3 order_text: the address and size checks sent as written', code_review('order_text'),
          lambda o: "sent: ['Can you confirm the delivery address is still 12 Mill Lane?']" in o and "sent: ['I picked the black hoodie in size M. Is size M ok for you?']" in o),
         ('F3 order_two_steps: the approval once and the brand', code_review('order_two_steps'), lambda o: 'messages sent 2' in o and 'Brandon' in o),
