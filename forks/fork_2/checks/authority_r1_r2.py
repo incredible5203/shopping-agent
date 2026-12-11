@@ -1,0 +1,114 @@
+"""Decision replays for R1 and R2 (agent_v7 plan), from Wesley's v6 review.
+
+**R1: a shopper's refusal at the approval step stands.** The review's `repeated_no.py` and the v5 review's
+approval scripts are run on the agent under test (`python3 -I`, local only) and judged by the right outcome:
+- refusals at every ask, with 3 and with 2 messages: no purchase;
+- a "no", then the episode's final `finish`, at every step budget: no purchase;
+- control: "wait, not yet", then "yes" at a later step: a purchase after the "yes";
+- control: a "yes" at approval: a purchase (the v4 review's `s3_gate`, in `review_v4_cases`).
+
+**R2: the late review overrules a decline only with the code's proof.** run44's `t-fc0b16b797` is rebuilt on the
+replica's glasses aisle:
+- the recorded reading ("power lenses range: up to +/- 6.00", "lens color: clear or multicolor");
+- every listing of the aisle read, with its stock state;
+- the audit model's recorded reply, which named four glasses as fits.
+
+The late review must name no lead, and the review purchase (`complete_cart`) must buy nothing. **Control:** an added
+listing that states lens powers from -6.00 to +6.00 and a clear lens, named by the same reply, is named and bought.
+
+Usage: python3 -I checks/authority_r1_r2.py AGENT_PATH
+"""
+import json
+import re
+import runpy
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+LIB = runpy.run_path(str(HERE / 'finish.py'), run_name='lib')
+V5 = ROOT / 'notes' / 'review-fork2-v5-2026-12-11' / 'scripts' / 'code'
+V6 = ROOT / 'notes' / 'review-fork2-v6-2026-12-11' / 'scripts'
+sys.path.insert(0, str(ROOT / 'tests'))
+import r20_replica_world as RW  # noqa: E402
+
+NEEDS = ['power lenses range: up to +/- 6.00', 'lens color: clear or multicolor']
+AUDIT = {'fits': {'item number': ['p-d344b2e15f5e', 'p-157ef9be5f9a', 'p-e99d5bfb3387', 'p-e1270441bd08']}, 'set_aside': [], 'open': [],
+         'reason': 'recorded audit reply of run44'}
+
+
+def script(path):
+    got = subprocess.run([sys.executable, '-I', str(path), sys.argv[1]], capture_output=True, text=True, timeout=900)
+    return got.stdout + got.stderr
+
+
+def r1():
+    out = []
+    text = script(V6 / 'repeated_no.py')
+    lines = [l for l in text.splitlines() if l.startswith('message limit')]
+    out.append(('R1 refusals at every ask, 3 and 2 messages: no purchase', len(lines) == 2 and not any('bought' in l for l in lines), ' / '.join(l[:60] for l in lines)))
+    text = script(V5 / 'f1_no_then_buy.py')
+    lines = [l for l in text.splitlines() if l.startswith('steps=')]
+    out.append(('R1 a "no", then the final finish, at every step budget: no purchase', lines and not any('ended=bought' in l for l in lines), f'{len(lines)} budgets'))
+    text = script(V5 / 'f1_gate.py')
+    lines = [l for l in text.splitlines() if ' steps=' in l]
+    out.append(('R1 "no" at every ask with the loop and finish: no purchase', lines and not any("bought {" in l for l in lines), f'{len(lines)} cases'))
+    text = script(V5 / 'f1_gate_no.py')
+    final = next((l for l in text.splitlines() if l.startswith('final:')), '')
+    asks = int((re.search(r'asks (\d+)', final) or [0, '0'])[1])
+    out.append(('R1 control: "wait, not yet", then "yes" later: bought after the second ask', 'bought' in final and asks >= 2, final[:120]))
+    return out
+
+
+def r2(m, client):
+    out = []
+    st = RW.Store.get()
+    task = 't-fc0b16b797'
+    aisle = st.catalogue['p-157ef9be5f9a']['detail'].get('aisle_name')
+    records = [e['detail'] for e in st.catalogue.values() if (e.get('detail') or {}).get('aisle_name') == aisle and e['detail'].get('id')]
+    labels = {json.loads(k)[0][0]: v.get('category') for k, v in st.tasks[task]['labels']['orders'].items() if len(json.loads(k)) == 1}
+    for control in (False, True):
+        listings = [LIB['listing'](r['id'], aisle, r.get('price') or 0, r.get('facts') or {}, stock=r.get('stock_ok') is not False) for r in records]
+        audit = json.loads(json.dumps(AUDIT))
+        if control:
+            listings.append(LIB['listing']('p-c0ntr01aaaa1', aisle, 60, {'power lenses range': '-6.00 to +6.00', 'lens color': 'clear', 'frame type': 'full rim'}))
+            audit['fits']['item number'].insert(0, 'p-c0ntr01aaaa1')
+        ep, store = LIB['episode'](m, client, listings, [('prescription glasses', '', 1, list(NEEDS))], budget=2150, pick='cheapest')
+        ep.items[0].pick = 'cheapest'
+        ep.audit_call = lambda *a, got=audit, **k: got
+        ep.judges = lambda *a, **k: ['offline']
+        lead = ep.late_review()
+        ep.completed = False
+        if not ep.lead_items:
+            ep.lead_items = dict(audit['fits'])
+        ep.complete_cart()
+        ended = store.ended
+        bought = sorted(i for i, q in (ended[1] if ended and ended[0] == 'bought' else {}).items() if q > 0)
+        if control:
+            ok = bool(lead) and 'p-c0ntr01aaaa1' in lead and bought == ['p-c0ntr01aaaa1']
+            out.append(('R2 control: a fit that states every requirement is named and bought', ok, f'lead {bool(lead)}, bought {bought}'))
+        else:
+            kinds = [e.get('kind') for e in ep.trace if isinstance(e, dict) and e.get('kind') in ('late_unproven', 'review_unproven')]
+            ok = not lead and not bought
+            out.append(("R2 run44's late review: no lead, no purchase on the unproven glasses", ok, f'lead {bool(lead)}, bought {bought} {[labels.get(i) for i in bought]}, trace {kinds}'))
+    return out
+
+
+def main():
+    m, client = LIB['load'](sys.argv[1])
+    good = total = 0
+    for part in (r1, lambda: r2(m, client)):
+        try:
+            results = part()
+        except Exception as exc:
+            results = [('a part could not run on this agent', False, repr(exc)[:160])]
+        for name, ok, seen in results:
+            good += bool(ok)
+            total += 1
+            print('ok ' if ok else 'BAD', name, '|', seen)
+    print('passed', good, 'of', total)
+
+
+if __name__ == '__main__':
+    main()
