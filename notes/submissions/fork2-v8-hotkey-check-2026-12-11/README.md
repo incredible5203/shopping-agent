@@ -42,8 +42,9 @@ the candidate, and from the build gate at the freeze.
 
 ### Binding checks of the fork track (AGENTS.md, public-winner forks, rule 3)
 
-1. **Source public first.** `sasu_v8`'s code has been public since 2026-12-10 01:31:23 UTC. Re-check it on the public
-   status API at staging.
+1. **Source public first.** `sasu_v8`'s code has been public since 2026-12-10 01:31:23 UTC. The user decided that no
+   re-check is needed at staging, because public code stays public (December 11, about 15:35 UTC: "sasu_v8 was made
+   public once, so there is no need to check whether it is still public.", translated).
 2. **No unpublished code or prompts.** Pass: 0 identical functions and 0 shared long prompt paragraphs against the
    team sources, structural Jaccard at most 0.0124.
 3. **Substantive reachable change.** Pass. Each change from v4 to v8 is decision logic reachable from `agent_main`,
@@ -56,5 +57,27 @@ the candidate, and from the build gate at the freeze.
 - **The paid smoke on these bytes.**
   - run50 (replica): $0.0137 per episode on average, at most $0.0244.
   - run51 (baskets): $0.0177 on average, at most $0.0307.
+
+## Upload (the user runs it; never record keys)
+
+**Staging facts.**
+- The bytes are checked by hash and size below.
+- The agent name `train` occurs nowhere in the artifact as a word (`grep -cw train`: 0).
+- The ORO CLI is at `.venv-oro-cli/bin/oro`; `oro` is not on the PATH of this session's shell.
+
+```bash
+cd /work/_tensor/oro/private/oro
+F=forks/fork_2/agent_v8.py
+test "$(sha256sum "$F" | cut -d' ' -f1)" = 1dab23efda5ac369ae9c0045b50c0ef3b59fd5c3e0b88b7b5454d1c705adf5cd \
+  && test "$(wc -c < "$F")" = 799695 && echo staged-ok
+.venv-oro-cli/bin/oro inference status --wallet-name emerald --wallet-hotkey hot2 --base-url https://api.oroagents.com
+.venv-oro-cli/bin/oro submit --wallet-name emerald --wallet-hotkey hot2 --agent-name train \
+  --agent-file forks/fork_2/agent_v8.py --base-url https://api.oroagents.com
+```
+
+**Afterwards.**
+- Record the receipt (version id, `next_allowed_at`) in a new ledger under `notes/submissions/`, as for v0
+  (`fork2-v0-emerald-hot2-2026-12-10`).
+- Follow the qualifying result on the public status API.
 
 No key, management key or wallet secret is recorded here.
