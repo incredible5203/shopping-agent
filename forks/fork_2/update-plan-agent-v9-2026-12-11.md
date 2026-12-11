@@ -1,6 +1,8 @@
-# fork_2 update plan: `agent_v9.py` (draft)
+# fork_2 update plan: `agent_v9.py` (confirmed)
 
-**Status.** Draft for the user's confirmation, written December 11, 2026, about 16:30 UTC. The user's instruction:
+**Status.** Confirmed by the user on December 11, 2026, about 16:35 UTC, with the spend raise of section 7 ("The v9
+plan is confirmed and the budget raise is approved. Start the build.", translated). The build is recorded in
+[build-log-agent-v9.md](build-log-agent-v9.md). The draft was written about 16:30 UTC. The user's instruction:
 "Write the v9 update plan draft in that order. For the items that need an execution trace, the paid evaluation is
 approved; proceed with it." (translated). "That order" is the order proposed in the
 [assessment of the post-qualifying reviews](../../notes/fork2-v8-qualifying-defects-2026-12-11/assessment-kevin.md),
