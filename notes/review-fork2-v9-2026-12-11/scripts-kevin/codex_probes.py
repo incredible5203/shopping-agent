@@ -15,7 +15,7 @@ Cases:
 - **C-V6i the quiet path.** "Anything but oak." to a material question.
 - **C-V1a/b the basket check.** One unit carted where two are asked; an extra line no item owns.
 
-Usage: python3 -I codex_probes.py 8|9
+Usage: python3 -I codex_probes.py 8|9|AGENT_PATH
 """
 import os
 import runpy
@@ -26,7 +26,7 @@ C = runpy.run_path(os.path.join(HERE, '..', '..', 'review-fork2-v5-2026-12-11', 
 L = C['L']
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 v = sys.argv[1]
-m, client = C['load'](f'{ROOT}/forks/fork_2/agent_v{v}.py')
+m, client = C['load'](v if v.endswith('.py') else f'{ROOT}/forks/fork_2/agent_v{v}.py')
 
 
 def sent_texts(shop):

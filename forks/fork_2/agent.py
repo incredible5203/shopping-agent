@@ -54,6 +54,8 @@ FORBID = 'Read the shopper\'s request below. List the steps it says NOT to take 
 FORBID_EFFORT = 'low'
 APPROVAL_ASK = '\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\\b'
 APPROVAL_OF = '\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
+APPROVAL_STEP = '\\b(?:approv\\w*|consent|permission|sign[- ]?off|go[- ]?ahead|green light)\\b|\\b(?:confirm\\w*|ok(?:ay)?)\\b(?:\\W+\\w+){0,3}?\\W+(?:basket|cart|order|checkout|purchase|selection|picks)\\b'
+ORDER_ASK = '\\b(?:place|placing|order|check ?out|checking out|purchase|buy|go ahead|proceed)\\b'
 STORE_ORDERED = ' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
 COMPARE_SAID = '\\b(?:up to|at most|no more than|maximum of|max\\.?)\\s+(\\d{1,2})\\b'
 STORE_SINGLE = " MEASURED IN THIS STORE: a keyword search lists the listings of EVERY word in the query added together, in id order, not by fit, and shows only the first few rows, so each word you add buries the wanted listing deeper. Search with ONE word at a time: the rarest word the wanted listing must carry (a required value's own word, a brand or shop name, a model code), read that result to its end, then try the next word. The value-plus-noun advice does not hold in this store."
@@ -957,6 +959,7 @@ FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'ca
 
 MEASURED_VALUE = '^\\s*[\\d.,/x -]+\\s*[a-z]{0,6}\\s*$'
 TWIN_GENERIC = frozenset({'type', 'size', 'style', 'kind', 'class', 'family', 'category', 'feature', 'option', 'need', 'number', 'count'})
+TWIN_AGREE = 0.75
 
 NO_PREFERENCE_CUE = "\\b(?:any|anything|anyone|whichever|whatever|either|open|surprise|fussed|mind|matter|matters|preferences?|opinion|choose|pick|fine|care|up to you|leave|favou?rite|blank|bothered|happy with)\\b"
 
@@ -1017,6 +1020,11 @@ def _units_agree(value: str, answer: str) -> bool:
         if theirs and unit not in theirs:
             return False
     return True
+
+def _value_grounded(value: str, answer: str) -> bool:
+    heard = _ground_parts(answer)
+    numbers, words, _ = _ground_parts(value)
+    return bool(numbers or words) and numbers <= heard[0] | _converted(value, answer) and _ground_held(words, _plain_words(answer) | heard[1] | heard[2]) and _units_agree(value, answer)
 
 def _need_grounded(names: frozenset[str], value: str, question: str, answer: str) -> bool:
     heard = _ground_parts(answer)
@@ -7987,22 +7995,36 @@ class Interview:
         kinds: dict[str, bool] = {}
         for label, key, _, values in self.key_table():
             if self.owner_of(label) == number or len(self.items) == 1:
-                kinds.setdefault(key, sum((1 for v in values if re.match(MEASURED_VALUE, v))) * 2 > len(values))
+                kinds.setdefault(_words(key), sum((1 for v in values if re.match(MEASURED_VALUE, v))) * 2 > len(values))
+        item = self.items[number - 1]
+        settled = {_words(str(m).split(':', 1)[0]) for m in item.musts + item.told + item.free}
         out: list[str] = []
         for label in labels:
             if _words(label) in {_words(x) for x in out}:
                 continue
             core = _spelled(label) - TWIN_GENERIC
-            twin = next((k for k in kinds if core and _spelled(k) - TWIN_GENERIC == core and _spelled(k) != _spelled(label) and _words(k) not in used and _words(k) not in {_words(x) for x in out + labels}), None)
+            mine = kinds.get(_words(label))
+            taken = {_words(x) for x in out + labels}
+            twin = next((k for k in kinds if core and mine is not None and kinds[k] != mine and _spelled(k) - TWIN_GENERIC == core and _spelled(k) != _spelled(label) and k not in used and k not in settled and k not in taken and (not self.told_about(number, k)) and self.twin_evidence(number, *((label, k) if mine else (k, label)))), None)
             if twin is None:
                 out.append(label)
                 continue
-            pair = [twin, label] if kinds.get(_words(label), False) and (not kinds.get(twin, False)) else [label, twin]
+            pair = [twin, label] if mine else [label, twin]
             if width <= 1:
                 pair = pair[:1]
             self.trace.append({'kind': 'twin_pair', 'item': number, 'label': label, 'twin': twin, 'first': pair[0]})
             out.extend(pair)
         return out[:width]
+
+    def twin_evidence(self, number: int, measured: str, categorical: str) -> bool:
+        groups: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        for ident in self.named_ids(number):
+            facts = {_words(k): ' '.join(str(v).lower().split()) for k, v in self.fact_keys(ident).items()}
+            if _words(measured) in facts and _words(categorical) in facts:
+                groups[facts[_words(measured)]][facts[_words(categorical)]] += 1
+        repeated = [c for c in groups.values() if sum(c.values()) >= 2]
+        seen = sum((sum(c.values()) for c in repeated))
+        return len(repeated) >= 2 and len({c.most_common(1)[0][0] for c in repeated}) >= 2 and sum((max(c.values()) for c in repeated)) >= TWIN_AGREE * seen
 
     def lead_first(self, left: list[str]) -> list[str]:
         width = self.list_now() if self.listing else 1
@@ -8373,7 +8395,7 @@ class Interview:
         checked = self.check_heard(sent, prompt[len(HEAR):], heard)
         return self.grounded_needs(sent, checked if isinstance(checked, dict) else heard)
 
-    def grounded_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
+    def grounded_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any], by_value: bool=False) -> dict[str, Any]:
         if not isinstance(heard, dict):
             return heard
         out = dict(heard)
@@ -8385,7 +8407,7 @@ class Interview:
                 need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
                 prop, colon, value = need.partition(':')
                 names = _plain_words(prop)
-                grounded = any((_need_grounded(names, _bare_value(value), question, answer) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
+                grounded = any(((_value_grounded(_bare_value(value), answer) if by_value else _need_grounded(names, _bare_value(value), question, answer)) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
                 if colon and names and (not grounded):
                     dropped.append(need[:80])
                 else:
@@ -10628,7 +10650,8 @@ class CartGate:
             hold = ''
             had = [len(item.told) for item in self.items]
             if said:
-                self.take_heard({'needs': got.get('needs')}, told)
+                talk = [(0, x[3:].split('\nA: ', 1)[0], x.split('\nA: ', 1)[1]) for x in said if x.startswith('Q: ') and '\nA: ' in x]
+                self.take_heard(self.grounded_needs(talk, {'needs': got.get('needs')}, True), told)
                 hold = str(got.get('hold') or '').strip()
             call = got.get('call') if isinstance(got.get('call'), dict) else None
             if call and stage == 'order' and self.total_done(steps):
@@ -10670,9 +10693,11 @@ class CartGate:
                 if not text:
                     break
                 if stage == 'choose':
-                    text = self.step_ask(text)
-                approval = [p for p in steps if p['messages'] > 0 and re.search(APPROVAL_ASK, p['step'], re.I)]
-                if stage == 'order' and approval:
+                    offered = self.show_item(steps)
+                    if offered:
+                        text = self.step_ask(text, offered)
+                approval = [p for p in steps if p['messages'] > 0 and re.search(APPROVAL_STEP, p['step'], re.I)]
+                if stage == 'order' and approval and '?' in text and re.search(ORDER_ASK, text, re.I) and self.approval_open(got, approval):
                     text = self.code_gate_text('order', approval)
                 barred = self.forbids_message(text)
                 if barred:
@@ -10734,26 +10759,39 @@ class CartGate:
             amount = '' if total is None else (str(int(total)) if float(total).is_integer() else f'{total:.2f}')
             lines = len([i for i in self.cart_ids() if (self.held_units(i) or 0) > 0])
             basket = f" The basket holds {lines} line{'s' if lines != 1 else ''}" + (f', total {amount} {unit}'.rstrip() if amount else '') + '.'
-            if any((re.search(APPROVAL_ASK, p['step'], re.I) for p in due)):
+            if any((re.search(APPROVAL_STEP, p['step'], re.I) for p in due)):
                 return f'Before I place the order:{basket} Shall I go ahead?'
             return f'Before I place the order, as you asked: {core}.{basket} Is that all right?'
         if stage == 'choose':
-            shown = self.shelf_offer_text(due)
+            number, shown = self.shelf_offer(due)
             if shown:
-                return self.step_ask(shown)
+                return self.step_ask(shown, number)
             if core and any((re.search(ASK_STEP, p['step'], re.I) for p in due)):
                 return f'Before I choose, could you tell me {core}?'
             return f'Before I choose, as you asked: {core}.'
         missing = [item.name for number, item in enumerate(self.items, 1) if not self.has_candidate(number)] or [item.name for item in self.items]
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
 
-    def step_ask(self, text: str) -> str:
+    def show_item(self, due) -> int:
+        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
+        if not showing:
+            return 0
+        words = set(_words(' '.join((p['step'] for p in showing))).split())
+        named = [n for n, item in enumerate(self.items, 1) if set(_words(item.name).split()) & words]
+        return named[0] if named else next((n for n in range(1, len(self.items) + 1) if not any((self.item_number(i) == n for i in self.cart_ids()))), 1)
+
+    def item_ask(self, number: int) -> list[str]:
+        used = self.lane_used.get(number, set())
+        live = [label for label in self.lanes.get(number) or [] if _words(label) not in used and (not self.told_about(number, label))]
+        return self.twin_pair(number, self.lead_first(live), used) if live else []
+
+    def step_ask(self, text: str, number: int) -> str:
         said = _plain_words(text)
         keys = [key for _, key, _, _ in self.key_table()]
-        if not self.lanes or any((_spelled(k) and _spelled(k) <= said for k in keys)):
+        if not number or not self.lanes or not re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I) or any((_spelled(k) and _spelled(k) <= said for k in keys)):
             return text
-        number, labels = self.next_ask(self.lanes, self.lane_found, self.lane_spent, self.lane_used)
-        if not number or not labels:
+        labels = self.item_ask(number)
+        if not labels:
             return text
         label = labels[0]
         values = []
@@ -10768,16 +10806,13 @@ class CartGate:
         self.trace.append({'kind': 'step_ask', 'item': number, 'label': label, 'text': out[:200]})
         return out
 
-    def shelf_offer_text(self, due) -> str:
-        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
-        if not showing:
-            return ''
-        words = set(_words(' '.join((p['step'] for p in showing))).split())
-        named = [n for n, item in enumerate(self.items, 1) if set(_words(item.name).split()) & words]
-        number = named[0] if named else next((n for n in range(1, len(self.items) + 1) if not any((self.item_number(i) == n for i in self.cart_ids()))), 1)
+    def shelf_offer(self, due) -> tuple[int, str]:
+        number = self.show_item(due)
+        if not number:
+            return (0, '')
         options = (self.ranked_fits(number) or self.unruled(number))[:3]
         if not options:
-            return ''
+            return (0, '')
         rows = []
         for ident in options:
             record = self.full.get(ident) or self.rows.get(ident) or {}
@@ -10785,11 +10820,16 @@ class CartGate:
             title = title if len(title) <= 60 else title[:57].rsplit(' ', 1)[0] + '...'
             price = self.price_of(ident)
             rows.append(title + (f' ({price:g})' if isinstance(price, (int, float)) else ''))
-        return f"Before I choose the {self.items[number - 1].name}, here is what the shelf offers: " + '; '.join(rows) + '. Which would you like?'
+        return (number, f"Before I choose the {self.items[number - 1].name}, here is what the shelf offers: " + '; '.join(rows) + '. Which would you like?')
 
     def gate_prompt(self, stage, steps, tools):
         prompt = GATE.replace('STAGE', {'order': 'place the order', 'choose': 'choose and cart the items'}.get(stage, 'end without a purchase')) + '\n\nREQUEST:\n' + self.request + '\n\nSTEPS DUE NOW:\n' + '\n'.join((f"- {p['step']}" for p in steps)) + ('\n\nSTEPS THE REQUEST FORBIDS (never give a call that does one):\n' + '\n'.join((f"- {f['step']}" for f in self.forbidden)) if self.forbidden else '') + '\n\nLEDGER:\n' + self.ledger() + '\n\nCART NOW: ' + self.cart_text() + '\n\nRECORD (messages and step calls so far):\n' + ('\n'.join((f'{i}. {line}' for i, line in enumerate(self.done_log, 1))) or '(nothing yet)') + ('\n\nSTORE NOTES SEEN:\n' + '\n'.join(self.notes[-4:]) if self.notes else '') + f"\n\nMESSAGES LEFT: {max(0, self.msg_limit - self.msg_used)}   STEPS LEFT: {self.left()} (the {('order' if stage == 'order' else 'ending')} itself takes one)" + '\n\nTOOLS:\n' + '\n'.join(tools)
         return prompt
+
+    def approval_open(self, got, approval):
+        due = {_words(p['step']) for p in approval}
+        shown = [e for e in _items(got.get('steps')) if isinstance(e, dict) and _words(str(e.get('step') or '')) in due]
+        return not shown or bool(self.unproven_steps({'steps': shown}, 'order', approval))
 
     def unproven_steps(self, got, stage, steps):
         shown = [e for e in _items(got.get('steps')) if isinstance(e, dict)]
@@ -12306,6 +12346,16 @@ class CartFill:
             faults.append(f'the total {spend:g} is above the budget {self.budget:g}')
         return faults + self.fit_faults(list(lines))
 
+    def sound_basket(self, where: str, rebuild: bool=True) -> list[str]:
+        found = self.basket_faults()
+        if found and self.mend_quantities(found):
+            found = self.basket_faults()
+        if found and rebuild and (not self.finished) and self.rebuild_cart():
+            found = self.basket_faults()
+        if found:
+            self.trace.append({'kind': 'basket_invalid', 'where': where, 'faults': found[:4]})
+        return found
+
     def mend_quantities(self, faults: list[str]) -> bool:
         cart = self.roles.get('cart') or ''
         if not faults or not cart or not all((f.startswith('quantity:') for f in faults)):
@@ -13085,8 +13135,10 @@ class Ending:
             faults: list[str] = []
             args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
             if not faults:
-                go = True
-                if self.left() >= self.limits.gate_steps:
+                go = not (holding and self.sound_basket('finish'))
+                if self.finished or self.left() <= 0:
+                    return ''
+                if go and self.left() >= self.limits.gate_steps:
                     go, said = self.gate('order')
                     if not go:
                         self.trace.append({'kind': 'forced_buy_held', 'again': again, 'said': said[:300]})
@@ -13097,18 +13149,9 @@ class Ending:
                         if stuck or verdict:
                             self.trace.append({'kind': 'amended_ruled', 'lines': [line for line, _, _ in stuck], 'check': verdict[:200]})
                         go = not self.refusal_stands() and (not stuck) and (not verdict)
-                elif self.refusal_stands():
+                elif go and self.refusal_stands():
                     go = False
                     self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
-                if go and holding:
-                    found = self.basket_faults()
-                    if found and self.mend_quantities(found):
-                        found = self.basket_faults()
-                    if found and (not self.finished) and self.rebuild_cart():
-                        found = self.basket_faults()
-                    if found:
-                        go = False
-                        self.trace.append({'kind': 'basket_invalid', 'where': 'finish', 'faults': found[:4]})
                 if self.finished or self.left() <= 0:
                     return ''
                 reply = self.act(buy, args) if go else None
@@ -13124,9 +13167,11 @@ class Ending:
                 if reply is not None:
                     self.buys += 1
                     self.observe(buy, reply.get('observation'))
-                    if self.rebuild_cart() and (not self.finished) and (self.left() > 0):
-                        last = self.act(buy, args)
-                        self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
+                    if self.rebuild_cart() and (not self.finished) and (self.left() > 0) and (not self.sound_basket('rebuilt', False)):
+                        again_go = self.gate('order')[0] if self.left() >= self.limits.gate_steps else not self.refusal_stands()
+                        if again_go and (not self.finished) and (self.left() > 0):
+                            last = self.act(buy, args)
+                            self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
                     if self.finished or self.left() <= 0:
                         return ''
         if self.order_proven('finish'):
@@ -13187,42 +13232,7 @@ class Ending:
                 continue
             if all((self.need_holds(i, need, True) for owner, need in self.needs_now() if owner == number)):
                 out.append(i)
-        return sorted(out, key=lambda i: (self.title_conflict(i, number), self.price_of(i) or 0.0, i))
-
-    def title_conflict(self, ident: str, number: int) -> bool:
-        record = self.full.get(ident) or self.rows.get(ident) or {}
-        title = _plain_words(str(record.get('title') or record.get('name') or ''))
-        if not title:
-            return False
-        for owner, need in self.needs_now():
-            prop, colon, value = need.partition(':')
-            want = _plain_words(_bare_value(value))
-            if owner != number or not colon or not want or want <= title:
-                continue
-            observed = {str(v).strip().lower() for i in self.named_ids(number) if i in self.full for k, v in self.fact_keys(i).items() if _spelled(k) == _spelled(prop) and str(v).strip()}
-            if any((_plain_words(o) and _plain_words(o) <= title and (not _plain_words(o) <= want) for o in observed)):
-                return True
-        return False
-
-    @_soft('')
-    def title_swap(self) -> str:
-        if self.finished or self.left() <= self.tail() + 1:
-            return ''
-        owned = self.line_items()
-        for line in self.cart_ids():
-            number = owned.get(line, 0)
-            if not number or (line, 'title') in self.pick_swaps or not self.title_conflict(line, number):
-                continue
-            pool = [i for i in self.proven_candidates(number, self.others_cost(self.cart_ids(), line)) if i != line and (not self.title_conflict(i, number))]
-            if not pool:
-                continue
-            self.pick_swaps.add((line, 'title'))
-            best = pool[0]
-            moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
-            self.trace.append({'kind': 'title_swap', 'line': line, 'best': best, 'moved': moved})
-            said = f"{line}'s title names another value of a required property than its record field states, and {best}'s record states every requirement of item {number} ({self.items[number - 1].name}) with no such conflict"
-            return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
-        return ''
+        return sorted(out, key=lambda i: (self.price_of(i) or 0.0, i))
 
     def line_proven(self, line: str, number: int) -> bool:
         return all((self.need_holds(line, need, True) for owner, need in self.needs_now() if owner == number))
@@ -14027,7 +14037,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if near:
             seen = "Aura read these listings' attributes for this check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
-        picked = self.title_swap() or self.pick_swap() or self.silent_hold()
+        picked = self.pick_swap() or self.silent_hold()
         if picked:
             return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
         verdict = self.check_cart()
