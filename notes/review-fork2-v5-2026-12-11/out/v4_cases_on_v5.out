@@ -1,0 +1,127 @@
+===== s3_gate on v5
+reply: No, please don't order it. I've changed my mind. | left 5 gate_due True
+  -> Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and the shopper's reply held the order: Be
+  ended None | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('proven_order', ''), ('code_gate', "No, please don't order it. I've changed my mind."), ('forced_buy_held', ''), ('decline_bought', '')]
+reply: Yes, go ahead. | left 5 gate_due True
+  -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those list
+  ended ('bought', {'p-h1': 1}) | messages [('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?')]
+  trace [('proven_order', ''), ('code_gate', 'Yes, go ahead.')]
+===== s3b_gate_off on v5
+left 2
+  -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase
+  ended ('bought', {'p-h1': 1}) | calls [('cart_set', {'item_id': 'p-h1', 'quantity': 1}), ('message_customer', 'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?'), ('checkout', {})]
+===== s2c on v5
+scope each left 4 cart_sound False proven_basket None
+   -> {"status":"ended"} [episode finished]
+   ended ('declined', {})
+scope total left 4 cart_sound False proven_basket None
+   -> {"status":"ended"} [episode finished]
+   ended ('declined', {})
+single item, each scope -> {"status":"ended"} [episode finished] ('declined', {})
+===== s2e on v5
+left 4 basket None
+-> {"status":"ended"} [episode finished] ('declined', {})
+===== s10b on v5
+full ['p-a', 'p-c', 'p-h', 'p-h2'] basket {'p-c': 1, 'p-h': 1} cands ['p-c', 'p-a'] ['p-h']
+order_proven -> True | ended ('bought', {'p-h': 1, 'p-a': 1})
+[('cart_set', {'item_id': 'p-h', 'quantity': 1}), ('cart_set', {'item_id': 'p-c', 'quantity': 1}), ('cart_set', {'item_id': 'p-a', 'quantity': 1}), ('checkout', {})]
+===== s1_shared_shelf on v5
+item_number {'p-a': 1, 'p-b': 1, 'p-c': 1}
+named_ids ['p-a', 'p-b', 'p-c'] ['p-a', 'p-b', 'p-c']
+pick_swap -> Aura swapped the line: p-c costs 1000, less than p-a at 1500, and its record states every requirement of item 1 (cardigan) under the cheapest-pick rule. Check o
+   cart_lines {'p-b': 1, 'p-c': 1} store cart {'p-b': 1, 'p-c': 1}
+pick_swap -> ''
+   cart_lines {'p-b': 1, 'p-c': 1} store cart {'p-b': 1, 'p-c': 1}
+pick_swap -> ''
+   cart_lines {'p-b': 1, 'p-c': 1} store cart {'p-b': 1, 'p-c': 1}
+===== s10_addfail on v5
+pick_swap -> Swap the line: p-c costs 1000, less than p-a at 1500, and its record states every requirem
+store cart now {'p-a': 1, 'p-h': 1} | agent cart_lines {'p-a': 1, 'p-h': 1}
+[{'kind': 'cart_refused', 'tool': 'cart_set', 'reply': {'error': 'Out of stock: this item cannot be added to the cart.'}, 'at': 0.0}, {'kind': 'pick_swap', 'line': 'p-a', 'best': 'p-c', 'moved': False, 'at': 0.0}]
+order_proven -> False | ended None
+[('cart_set', {'item_id': 'p-h', 'quantity': 1})] []
+===== s8_disc on v5
+nested discriminated union | sent {"change": {"op": "remove", "item_id": "p-1"}} -> shaped {"change": {"op": "remove", "item_id": "p-1"}} []
+top-level discriminated union | sent {"op": "remove", "item_id": "p-1"} -> shaped {"op": "remove", "item_id": "p-1"} []
+enum discriminator | shaped {"op": "remove", "item_id": "p-1"} []
+===== s7_d8 on v5
+allOf enum resolved -> {"description": "what to do", "title": "Action", "enum": ["add", "remove"], "type": "string"}
+shape action=ADD -> {'item_id': 'p-1', 'action': 'add'} []
+shape action=delete -> {'item_id': 'p-1', 'action': 'delete'} ["args.action: allowed values are ['add', 'remove']"]
+recursive filter: 0.00s, json size 24775
+self anyOf ref: 0.00s size 260
+six self-refs per node: 0.02s size 1688973
+===== s5_brief on v5
+-- weight in pounds
+   checked budget/scope -> 45 total ['brief_conflicts']
+-- per-unit limit, qty 2 (item budget for all units, as BRIEF asks)
+   checked budget/scope -> None each ['brief_conflicts']
+-- per-unit limit, qty 2, single total
+   checked budget/scope -> 20 total ['brief_conflicts']
+-- reference price
+   checked budget/scope -> 50 total ['brief_conflicts']
+-- legit total below an item limit
+   conflict: the whole-order budget 180 is below the limit 200 the reading gives the rain jacket alone; keep a whole-order total only if the request's own words st
+   checked budget/scope -> 180 total ['brief_conflicts']
+-- must sentence: delivery
+   checked budget/scope -> None None ['brief_conflicts']
+-- number + cents in a spec
+   checked budget/scope -> 6 total ['brief_conflicts']
+===== s6_d5 on v5
+kept    | size L normalised | size: large
+kept    | number word | capacity: 2 people
+kept    | yes to a value in the question | waterproof: yes
+kept    | yes to a value in the question 2 | material: cotton
+kept    | value-only answer | material: cotton
+kept    | plural boxes | packaging: box
+kept    | negation | color: not red
+DROPPED | or-list partially said | color: black or navy
+kept    | blade length via size question | blade length: 12 inch
+kept    | value with unit glued | capacity: 1.5 l
+kept    | pointing need | color: same as the kettle Ovarno sells
+kept    | need with no colon | dishwasher safe
+===== s6b on v5
+kept    | size XL vs extra large | size: XL
+kept    | inches plural | length: 12 inch
+kept    | litres vs liter | capacity: 2 liter
+kept    | pack of six | pack size: 6
+kept    | women sizing | size: 8
+kept    | glasses | material: glass
+kept    | batteries | power source: battery
+===== d5_cases on v5
+kept    | true, value only         | What material would you like for the shirt? -> Cotton only, please. | material: cotton
+kept    | true, value only         | What colour would you like for the shirt? -> Navy, nothing else. | colour: navy
+kept    | true, value only         | What size would you like for the shirt? -> It has to be a large. | size: large
+kept    | true, value only         | What pack type would you like for the cola? -> Singles only, no multipacks. | pack type: single
+kept    | true, template           | What material would you like for the shirt? -> I'm firm on material: cotton. | material: cotton
+kept    | true, a number           | What screen size would you like for the TV? -> Nothing under 43 inches. | screen size: at least 43 inch
+kept    | true, negation           | What colour would you like for the shirt? -> Anything but black. | colour: not black
+kept    | true, other property     | What pack size would you like for the coffee capsules? -> I have thought it through on pack type, and only single will do. | pack type: single
+dropped | invented, filler         | What delivery would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, filler asked   | What speed would you like for the router? -> I don't mind, just as long as it's quick. | speed: quick
+kept    | invented, no preference  | What colour would you like for the shirt? -> Any colour is fine by me. | colour: any
+dropped | invented, item name      | What season would you like for the fall/winter boots? -> No preference on season. | season: fall/winter
+===== d5_numeric on v5
+kept    | Nothing under 43 inches. | screen size: at least 43 inch
+kept    | At least 43 inches. | screen size: at least 43 inch
+kept    | 43 inches or bigger. | screen size: at least 43 inch
+kept    | It must be 43 inch or more. | screen size: at least 43 inch
+kept    | No less than 30 litres. | capacity: at least 30 l
+kept    | 30 L minimum. | capacity: at least 30 l
+kept    | Under 2 kg, please. | weight: at most 2 kg
+kept    | It has to read 5V. | input voltage: 5V
+kept    | Nothing else will do except 100-499 mbps. | maximum download speed: 100-499 mbps
+===== decline_other_aisle on v5
+t-19e695ad40 | other-aisle listings read: False | ended declined | bought []
+t-19e695ad40 | other-aisle listings read: True | ended declined | bought []
+t-19e695ad40 (recorded reading: no shelf) | other-aisle listings read: False | ended declined | bought []
+t-19e695ad40 (recorded reading: no shelf) | other-aisle listings read: True | ended declined | bought []
+t-43bc201724 | other-aisle listings read: False | ended declined | bought []
+t-43bc201724 | other-aisle listings read: True | ended declined | bought []
+===== strict_proof_replay on v5 (correct listings only: overstates the binding)
+requirements read (all runs): {'True': 548, 'False': 31}
+  t-3254025544 {'pack type: one can or one bottle, not a multipack': 10, 'pack type: one can or one bottle': 8, 'pack type: single can or single bottle': 1}
+  t-e622afe641 {'arrival: before the 15th': 6, 'delivery date: arrives before the 15th': 1, 'delivery date: before the 15th': 1}
+  t-fa3dff6e42 {'closure: slip-on only, no laces, buckles or straps': 1, 'closure: slip-on only, no laces, no buckles, no straps': 1, 'fastening: slip-on only, no laces, buckles or straps': 1}
+  t-b47de9595e {"gender: women's": 1}

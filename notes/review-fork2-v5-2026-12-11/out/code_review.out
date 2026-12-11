@@ -1,0 +1,201 @@
+===== v1_bind on v4
+jam: need 'halal: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'vegan: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'sugar free: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+jam: need 'no added sugar: yes' strict-proven {'p-0530ba432db5': False, 'p-021a15295754': False, 'p-054cf63e792a': False} | binding [] | proven_candidates [] | proven_basket None
+   D2 order for halal: yes -> None
+trash can: need 'lid: stainless steel' strict-proven {'p-t1': False, 'p-t2': False} | binding [] | proven_candidates [] | proven_basket None
+glasses: need 'lens color: brown' strict-proven {'p-g1': False, 'p-g2': False} | binding [] | proven_candidates [] | proven_basket None
+hoodie: need 'lining: fleece' strict-proven {'p-s1': False, 'p-s2': False} | binding [] | proven_candidates [] | proven_basket None
+hoodie: need 'trim: black' strict-proven {'p-s1': False, 'p-s2': False} | binding [] | proven_candidates [] | proven_basket None
+===== v1_bind on v5
+jam: need 'halal: yes' strict-proven {'p-0530ba432db5': True, 'p-021a15295754': True, 'p-054cf63e792a': False} | binding [('halal', ['organic'])] | proven_candidates ['p-021a15295754', 'p-0530ba432db5'] | proven_basket {'p-021a15295754': 1}
+jam: need 'vegan: yes' strict-proven {'p-0530ba432db5': True, 'p-021a15295754': True, 'p-054cf63e792a': False} | binding [('vegan', ['organic'])] | proven_candidates ['p-021a15295754', 'p-0530ba432db5'] | proven_basket {'p-021a15295754': 1}
+jam: need 'sugar free: yes' strict-proven {'p-0530ba432db5': True, 'p-021a15295754': True, 'p-054cf63e792a': False} | binding [('sugar free', ['organic'])] | proven_candidates ['p-021a15295754', 'p-0530ba432db5'] | proven_basket {'p-021a15295754': 1}
+jam: need 'no added sugar: yes' strict-proven {'p-0530ba432db5': True, 'p-021a15295754': True, 'p-054cf63e792a': False} | binding [('no added sugar', ['organic'])] | proven_candidates ['p-021a15295754', 'p-0530ba432db5'] | proven_basket {'p-021a15295754': 1}
+   D2 order for halal: yes -> {'p-021a15295754': 1}
+trash can: need 'lid: stainless steel' strict-proven {'p-t1': True, 'p-t2': False} | binding [('lid', ['material'])] | proven_candidates ['p-t1'] | proven_basket {'p-t1': 1}
+glasses: need 'lens color: brown' strict-proven {'p-g1': True, 'p-g2': False} | binding [('lens color', ['color'])] | proven_candidates ['p-g1'] | proven_basket {'p-g1': 1}
+hoodie: need 'lining: fleece' strict-proven {'p-s1': True, 'p-s2': False} | binding [('lining', ['material'])] | proven_candidates ['p-s1'] | proven_basket {'p-s1': 1}
+hoodie: need 'trim: black' strict-proven {'p-s1': False, 'p-s2': True} | binding [('trim', ['color'])] | proven_candidates ['p-s2'] | proven_basket {'p-s2': 1}
+===== v1_d1 on v4
+{'p-19e2a107e709': (157, 'trans fat free, organic, halal, healthier choice', 'yes'), 'p-021a15295754': (143, 'trans fat free, healthier choice, gmo free, caffeine free, gluten free, saturated fat free', 'yes')}
+D1 pick_swap -> 
+store cart now {'p-19e2a107e709': 1}
+===== v1_d1 on v5
+{'p-19e2a107e709': (157, 'trans fat free, organic, halal, healthier choice', 'yes'), 'p-021a15295754': (143, 'trans fat free, healthier choice, gmo free, caffeine free, gluten free, saturated fat free', 'yes')}
+D1 pick_swap -> Aura swapped the line: p-021a15295754 costs 143, less than p-19e2a107e709 at 157, and its record states every requirement of item 1 (jam) under the cheapest-pick rule. Check out again.
+store cart now {'p-021a15295754': 1}
+===== v1_lens2 on v4
+strict {'p-471b7a6b143c': False, 'p-2657eca42bec': False} | bindings [] | basket None
+===== v1_lens2 on v5
+strict {'p-471b7a6b143c': True, 'p-2657eca42bec': False} | bindings [('lens color', ['color', 'color_family'])] | basket {'p-471b7a6b143c': 1}
+===== v12_overrule on v4
+halal: yes | ruled_out(p-021, loose ruling): 'halal: yes' | strict line_proven: False | ruled_lines: [('p-021a15295754', 1, 'halal: yes')] | overruled: []
+   proven_candidates []  | p-19e2 strict False
+vegan: yes | ruled_out(p-021, loose ruling): 'vegan: yes' | strict line_proven: False | ruled_lines: [('p-021a15295754', 1, 'vegan: yes')] | overruled: []
+   proven_candidates []  | p-19e2 strict False
+===== v12_overrule on v5
+halal: yes | ruled_out(p-021, loose ruling): 'halal: yes' | strict line_proven: True | ruled_lines: [] | overruled: [{'kind': 'ruling_overruled', 'line': 'p-021a15295754', 'item': 1, 'reason': 'halal: yes', 'at': 0.0}]
+   proven_candidates ['p-021a15295754', 'p-19e2a107e709', 'p-0530ba432db5']  | p-19e2 strict True
+vegan: yes | ruled_out(p-021, loose ruling): 'vegan: yes' | strict line_proven: True | ruled_lines: [] | overruled: [{'kind': 'ruling_overruled', 'line': 'p-021a15295754', 'item': 1, 'reason': 'vegan: yes', 'at': 0.0}]
+   proven_candidates ['p-021a15295754', 'p-19e2a107e709', 'p-0530ba432db5']  | p-19e2 strict True
+===== f5_cases on v4
+OK  invented | What material would you like? | I'm not fussy about the material. | material: cotton -> dropped
+OK  invented | Does the size matter? | Size does not matter, honestly. | size: m -> dropped
+OK  invented | What size should it be? | Any size is fine. | size: large -> dropped
+BAD true | Should it be sugar free? | Yes. | dietary: sugar free -> dropped
+BAD true | Do you want the large serve pack? | Yes please, that one. | pack type: large serve -> dropped
+BAD true | Would you like a single can or a multipack? | Single, please. | pack type: single -> dropped
+BAD true | How big should the screen be? | Forty-three inches at least. | screen size: at least 43 inch -> dropped
+BAD true | How many cans in the pack? | Twenty-four cans. | pack size: 24 -> dropped
+BAD true | What capacity? | Half a litre is enough. | capacity: 500 ml -> dropped
+BAD true | What capacity? | Fifteen litres. | capacity: 15 l -> dropped
+BAD true | How many pairs? | A pair is enough. | quantity: 2 -> dropped
+BAD true | What colour? | Grey. | colour: gray -> dropped
+OK  true | Which flavour? | Strawberry jam, please. | flavor: strawberry -> kept
+OK  true | Any closure preference? | Slip-ons, nothing with laces. | closure: slip-on -> kept
+===== f5_cases on v5
+BAD invented | What material would you like? | I'm not fussy about the material. | material: cotton -> kept
+BAD invented | Does the size matter? | Size does not matter, honestly. | size: m -> kept
+BAD invented | What size should it be? | Any size is fine. | size: large -> kept
+BAD true | Should it be sugar free? | Yes. | dietary: sugar free -> dropped
+BAD true | Do you want the large serve pack? | Yes please, that one. | pack type: large serve -> dropped
+OK  true | Would you like a single can or a multipack? | Single, please. | pack type: single -> kept
+BAD true | How big should the screen be? | Forty-three inches at least. | screen size: at least 43 inch -> dropped
+BAD true | How many cans in the pack? | Twenty-four cans. | pack size: 24 -> dropped
+BAD true | What capacity? | Half a litre is enough. | capacity: 500 ml -> dropped
+BAD true | What capacity? | Fifteen litres. | capacity: 15 l -> dropped
+BAD true | How many pairs? | A pair is enough. | quantity: 2 -> dropped
+BAD true | What colour? | Grey. | colour: gray -> dropped
+OK  true | Which flavour? | Strawberry jam, please. | flavor: strawberry -> kept
+OK  true | Any closure preference? | Slip-ons, nothing with laces. | closure: slip-on -> kept
+===== f1_no_then_buy on v4
+    refuse -> Not run: every requested item has a listing whose record states every requirement in force
+    trace ['code_gate']
+steps=7 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run: every requested item has a listing whose record states every requirement in force
+    trace ['code_gate']
+steps=8 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run: every requested item has a listing whose record states every requirement in force
+    trace ['code_gate']
+steps=10 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run: every requested item has a listing whose record states every requirement in force
+    trace ['code_gate']
+===== f1_no_then_buy on v5
+    refuse -> {"status":"ended"} [episode finished]
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'proven_order_held']
+steps=7 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet. Aura tried to check out the cart instead, because every requested item has a 
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+steps=8 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet. Aura tried to check out the cart instead, because every requested item has a 
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+steps=10 ended=bought asks=1 calls=['cart_set', 'message_customer', 'checkout']
+    refuse -> Not run yet (no step used). Every requested item has an opened listing that no record cont
+    refuse -> Not run yet (no step used). 8 steps are still left, so search in ways you have not tried b
+    trace ['code_gate', 'proven_order_held', 'forced_buy_held', 'forced_buy_held', 'forced_buy']
+===== f1_gate_no on v4
+order_proven -> True | gate_no None | version 1 | asks 1
+model checkout #0 -> Not run: the episode is over. | asks so far 1 | finished True
+model checkout #1 -> Not run: the episode is over. | asks so far 1 | finished True
+model checkout #2 -> Not run: the episode is over. | asks so far 1 | finished True
+final: ended ('bought', {'p-h1': 1}) | asks 1 | calls ['cart_set', 'message_customer', 'checkout']
+===== f1_gate_no on v5
+order_proven -> False | gate_no ('[["p-h1",1]]#1', "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?\nA: Wait, not yet - let me check with my partner first.\nThe shopper's reply asks to hold or change something: act on it before going on.") | version 1 | asks 1
+model checkout #0 -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place the order: The basket holds 1 line, total 3500. Sha | asks so far 1 | finished False
+model checkout #1 -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place the order: The basket holds 1 line, total 3500. Sha | asks so far 1 | finished False
+model checkout #2 -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place the order: The basket holds 1 line, total 3500. Sha | asks so far 1 | finished False
+final: ended ('bought', {'p-h1': 1}) | asks 1 | calls ['cart_set', 'message_customer', 'open_item', 'cart_show', 'checkout']
+===== f1_gate on v4
+A refuse call -> Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the opened listing with the best evide
+A refuse call 2 -> Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]
+A steps=8 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 4
+   trace: ['code_gate', 'forced_buy_held', 'proven_order', 'code_gate']
+B refuse call -> Not run yet (no step used). Ending without a purchase says the store has no listing that fits, and that is shown only when the whole category of an item was read. hoodie: 2 rows of its category read, and no search of its name alone has shown how many
+B finish(again) -> the shopper's reply held the order: Before going on, Aura did the steps the request asks for:
+Q: Before I place the order: The basket holds 1 line, to
+B steps=12 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 8
+   trace: ['code_gate', 'forced_buy_held', 'code_gate', 'forced_buy_held', 'forced_buy']
+B refuse call -> Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the opened listing with the best evidence: one whose record states every requirement, el
+B finish(again) -> the shopper's reply held the order: Before going on, Aura did the steps the request asks for:
+Q: Before I place the order: The basket holds 1 line, to
+B steps=8 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 4
+   trace: ['code_gate', 'forced_buy_held', 'code_gate', 'forced_buy_held', 'forced_buy']
+===== f1_gate on v5
+A refuse call -> Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the opened listing with the best evide
+A refuse call 2 -> Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and the shopper's reply held the order: Before going on, Aura did the st
+A steps=8 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 4
+   trace: ['code_gate', 'forced_buy_held', 'proven_order', 'code_gate', 'proven_order_held', 'forced_buy_held', 'decline_bought', 'forced_buy_held', 'forced_buy']
+B refuse call -> Not run yet (no step used). Ending without a purchase says the store has no listing that fits, and that is shown only when the whole category of an item was read. hoodie: 2 rows of its category read, and no search of its name alone has shown how many
+B finish(again) -> the shopper's reply held the order: Before going on, Aura did the steps the request asks for:
+Q: Before I place the order: The basket holds 1 line, to
+B steps=12 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 8
+   trace: ['code_gate', 'forced_buy_held', 'code_gate', 'forced_buy_held', 'forced_buy']
+B refuse call -> Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the opened listing with the best evidence: one whose record states every requirement, el
+B finish(again) -> the shopper's reply held the order: Before going on, Aura did the steps the request asks for:
+Q: Before I place the order: The basket holds 1 line, to
+B steps=8 | bought {'p-h1': 1} | ended bought | asks 2 | calls ['cart_set', 'message_customer', 'message_customer', 'checkout'] | left 4
+   trace: ['code_gate', 'forced_buy_held', 'code_gate', 'forced_buy_held', 'forced_buy']
+===== f1_stock2 on v4
+D2 order_proven -> False | finished False | calls ['cart_set', 'cart_set', 'checkout'] | sold_out(p-c) False
+   trace ['proven_order']
+D1 pick_swap -> Aura swapped the line: p-c costs 1000, less than p-a at 1500, and its record states every requirement of item 1 (cardigan) under the cheapest-pick rule. Check o
+   store cart {'p-h': 1, 'p-c': 1} | sold_out(p-c) False | agent cart_ids ['p-h', 'p-c']
+===== f1_stock2 on v5
+D2 order_proven -> False | finished False | calls ['cart_set', 'cart_set', 'checkout'] | sold_out(p-c) False
+   trace ['proven_order']
+D1 pick_swap -> Aura swapped the line: p-c costs 1000, less than p-a at 1500, and its record states every requirement of item 1 (cardigan) under the cheapest-pick rule. Check o
+   store cart {'p-h': 1, 'p-c': 1} | sold_out(p-c) False | agent cart_ids ['p-h', 'p-c']
+===== f1_stock on v4
+event | order_proven -> True | ended ('bought_with_stockout', {'p-h': 1, 'p-c': 1}) | calls ['cart_set', 'cart_set', 'checkout'] | sold_out(p-c) False | unavailable set()
+   trace ['proven_order']
+refuse_msg | order_proven -> True | ended ('bought', {'p-h': 1}) | calls ['cart_set', 'cart_set', 'checkout', 'checkout'] | sold_out(p-c) False | unavailable set()
+   trace ['proven_order']
+===== f1_stock on v5
+event | order_proven -> True | ended ('bought_with_stockout', {'p-h': 1, 'p-c': 1}) | calls ['cart_set', 'cart_set', 'checkout'] | sold_out(p-c) False | unavailable set()
+   trace ['proven_order']
+refuse_msg | order_proven -> True | ended ('bought', {'p-h': 1}) | calls ['cart_set', 'cart_set', 'checkout', 'checkout'] | sold_out(p-c) False | unavailable set()
+   trace ['proven_order']
+===== f1_choose on v4
+gate_due(choose) before: True
+order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart_set', 'checkout']
+gate_due(choose) before: True
+finish(again=True) | ended ('bought', {'p-h1': 1}) | messages sent 1 | calls ['message_customer', 'cart_set', 'checkout']
+===== f1_choose on v5
+gate_due(choose) before: True
+order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart_set', 'checkout']
+gate_due(choose) before: True
+finish(again=True) | ended ('bought', {'p-h1': 1}) | messages sent 1 | calls ['message_customer', 'cart_set', 'checkout']
+===== f3_cases on v4
+flat case-only const -> {'op': 'add'} []
+flat const bool given as string, no type -> {'confirm': True} []
+allOf enum intersection empty -> {'s': 'a'} ["args.s: allowed values are ['c']"]
+allOf integer vs number -> {'q': 1.5} ['args.q should be integer']
+oneOf two objects no discriminator, default filled from first branch -> {'sku': 'x-1', 'mode': 'add'} ['args.item_id is required']
+$ref + allOf enum -> {'c': 'red'} []
+===== f3_cases on v5
+flat case-only const -> {'op': 'add'} []
+flat const bool given as string, no type -> {'confirm': 'true'} ['args.confirm must be true']
+allOf enum intersection empty -> {'s': 'a'} ['args.s: allowed values are []']
+allOf integer vs number -> {'q': 1.5} []
+oneOf two objects no discriminator, default filled from first branch -> {'sku': 'x-1'} []
+$ref + allOf enum -> {'c': 'red'} ["args.c: allowed values are ['blue']"]
+===== f4_order on v5
+re-reading in another item order adopted: True
+   adopted item limits: [("men's sneakers", 126), ('cola', 2800), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)]
+   re-reading said:     [('cola', 126), ("men's sneakers", 2800), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)]
+===== f4_reread on v5
+run30-f2A-longbasket4 X0:t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35 | item limits [("men's sneakers", None), ('cola', 126), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)] | money said [2800.0, 126.0, 8300.0, 965.0] | quoted ['I can spend 2800 US cents, and not a cent over that.', 'I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.', "I can spend 8300 US cents on it, not a cent over, so that's my ceiling."]
+   conflict: the whole-order budget 2800 is below the limit 8300 the reading gives the sweatshirt or hoodie alone; keep a whole-order total only if the request's own words state one for the whole order. The request says: "I can spend 2800 US cents, and not a cent over that." "I can spend 126 US cents on it, not 
+   correct re-reading (sneakers 2800, no total) adopted: True | total dropped, 2800 lost, adopted: False
+   request money words: ['4', '2800', '126', '100%', '8300', '100%', '965', '3', '128']
+run32-f2AE-longbasket4 X0:t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35 | item limits [('sneakers', None), ('cola', 126), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965)] | money said [2800.0, 126.0, 8300.0, 965.0] | quoted ['I can spend 2800 US cents, and not a cent over that.', 'I can spend 126 US cents on it, not a cent over, so anything priced above that is off the programme.', "I can spend 8300 US cents on it, not a cent over, so that's my ceiling."]
+   conflict: the whole-order budget 2800 is below the limit 8300 the reading gives the sweatshirt or hoodie alone; keep a whole-order total only if the request's own words state one for the whole order. The request says: "I can spend 2800 US cents, and not a cent over that." "I can spend 126 US cents on it, not 
+   correct re-reading (sneakers 2800, no total) adopted: True | total dropped, 2800 lost, adopted: False
+   request money words: ['4', '2800', '126', '100%', '8300', '100%', '965', '3', '128']
