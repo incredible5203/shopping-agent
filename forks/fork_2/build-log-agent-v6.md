@@ -100,3 +100,35 @@ searches. The code filled item 3 with a proven Mary Jane but had nothing for the
 the same way.
 
 **Spend.** run44 and run45 cost $0.5314. D-F2-1 ($7.50) spend is $7.1014, leaving $0.3986.
+
+## Wesley's v6 review: the builder's assessment (December 11, 12:25-12:40 UTC)
+
+The review is [notes/review-fork2-v6-2026-12-11](../../notes/review-fork2-v6-2026-12-11/README.md) (`a57d742e7`).
+Its verdict: the v5 findings are fixed as assessed, there is no regression in the v5-to-v6 change, and v6 is the
+cleanest version of the line. Two invariant defects remain, R1 and R2, and both are also in v3.
+
+**How it was checked.**
+- The v5 review's cases on v6 are the builder's own `review_v5_cases` (14 of 14). The review's table matches them.
+- The review's new script `repeated_no.py` was rerun on v3, v4, v5 and v6.
+- `code_gate`, `late_review`, `audit_call` and `dear_review` were compared between v3 and v6: the function bodies
+  are byte-identical.
+- The late review's purchases were counted over every recorded run. No paid call was made.
+
+| Finding | Verdict | Evidence |
+|---|---|---|
+| The v5 findings fixed; no regression | **Agreed.** | `review_v5_cases` 14/14, `review_v4_cases` 63/63; all checks as in this log. |
+| **R1** A refusal at approval becomes a purchase once the messages run out, and the final `finish` buys after a "no" (B5) | **Confirmed**, identical in v3-v6. | `repeated_no.py`: with 3 messages the fourth checkout orders after three refusals, with 2 the third. `code_gate` returns "go" when `msg_used >= msg_limit` without consulting the last answer for the same cart; a hold also bumps `version`, so the cart mark alone does not remember the refusal. |
+| **R2** A model buys a listing the code cannot prove on a requirement it reads | **Confirmed**, identical in v3-v6 (the build log reported the same case). | **Frequency.** Over every recorded run (replica runs 25-44, baskets 26-45) the late review bought once: run44's wrong order. **The record.** The code read the power requirement as neither proven nor ruled out. Its power values ("150 … 400") are a scale the reach reading compares with 6.00 as numbers, so it never rules the record out. |
+| R3, the builder's two findings, the confused-reply gap, the low B3 losses | **Agreed**, as recorded. | |
+
+**On R2's direction.** The review says a purchase decided by a model should be limited to lines whose records prove
+every requirement. For the main checkout that would block correct orders: strict proof is stricter than the grade,
+and v3's audit counted 191 correct orders that a strict clause would have refused. The defect has a narrower,
+exact form. The late review overrules the loop model's own decision to decline, so two models disagree, and the
+code's proof is the authority that settles it (the same rule as D2). The late review should therefore order only
+lines that strictly prove every requirement in force. On the recorded runs this costs no correct order (the late
+review's one purchase was wrong). The power-scale reading ("150" for 1.50) is a separate reading defect.
+
+**Status.**
+- v6 stays the frozen candidate.
+- R1 and R2 are the first items of the next plan, with the review's script and the run44 case as their checks.
