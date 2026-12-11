@@ -111,3 +111,76 @@ flagged in run39, so the fix's code path did not run there. run41 measured the f
 
 **Spend.** run40 and run41 cost $0.2294. D-F2-1 ($6.50) spend is $6.0198, leaving $0.4802.
 
+
+## Wesley's v4 review: the builder's assessment (December 11, 09:20 UTC)
+
+The review is [notes/review-fork2-v4-2026-12-11](../../notes/review-fork2-v4-2026-12-11/README.md) (`a9affe23d`). Its
+verdict: the direction is right, v4 is not ready to submit, and v3 is the safer candidate. The user asked Kevin's
+session to examine the review ("Review the review", translated).
+
+**How it was checked.**
+- Every script was rerun locally with `python3 -I`: the twelve code reproductions on v3 and on v4,
+  `strict_proof_replay.py`, `d5_cases.py`, `d5_numeric.py` (on v4 and on v3) and `decline_other_aisle.py`.
+- The outputs match the review's saved outputs. The differences are headers, the order of blocks and one timing
+  digit.
+- The v4 code behind each finding was read. No paid call was made.
+
+**Verdicts on the code findings.**
+
+| # | Verdict | The code that causes it |
+|---|---|---|
+| C1 | Confirmed | `order_proven` calls `self.gate('order')` and ignores its `(go, said)`. `s3_gate`: v4 buys after "No, please don't order it". Every other order path (`forced_buy`, `swap_checkout`, the review checkout) stops on `go == False`. |
+| C2 | Confirmed | `order_proven` gates only when `left() >= gate_steps + 1`. The forced-buy path and `gate_due` use `gate_steps` (2). |
+| C3 | Confirmed; a deviation from the plan | `proven_basket` takes a held line on proof alone. The plan's candidate rule ("within its cap, and within the budget together") is applied only to `proven_candidates`, and the total check is skipped under an "each" scope. |
+| C4 | Confirmed | `note_cart` records a refused cart change (`cart_refused`) and returns. `order_proven` does not look and checks out. |
+| C5 | Confirmed | `item_number` returns the first item that owns the shelf. `proven_basket` keys picks by listing, so two items can collapse into one line. `line_owners`, which already exists, was not used. |
+| C6 | Confirmed | `swap_line` drops the old line first and counts any non-`None` reply as success. |
+| C7 | Confirmed; a regression | `_branch` takes the first branch whose type fits, and `_shape` overwrites a value with the branch's `const`. `{"op": "remove"}` becomes `{"op": "add"}` with no fault. v3 passed it unchanged. |
+| C8 | Confirmed; not a regression | The `allOf` merge copies only properties, required, type, additionalProperties and description. |
+| C9 | Confirmed | `checked_brief` drops a whole-order total below the largest item limit by code (`brief_total_dropped`). |
+| C10 | Confirmed | Checks 2 and 3 are lexical ("20 pounds" of weight, "$10 each", a reference price, "50 cents" in a specification, a delivery "has to"). The real defect is the adoption rule: a re-reading with fewer conflicts is adopted, and fewer conflicts does not mean a better reading. |
+| C11 | Confirmed, as a trade | HEAR tells the reader to write the store's spelling; `grounded_needs` then asks for the answer's own words. Two rules of our code contradict each other. |
+
+**C11 in numbers.**
+- **On the recorded readings** (`checks/heard_named.py`, 116 readings with their questions): v4 keeps 83 of 83 true
+  needs and drops all 11 invented ones.
+- **On the review's cases:**
+  - v4 drops a value the reader respelled when the answer names the property ("extra large" as XL, "12 inches",
+    "two litres", "six", "batteries"). v3 kept all of these.
+  - v4 keeps value-only answers and negations, which v3 dropped.
+  - On the nine numeric answers (`d5_numeric.py`), v3 drops 9 and v4 drops 4.
+- **The reading.** The defect is real and holds in every world. It has not yet shown in a recorded race reply.
+
+**The principle-level finding (strict proof against the store's vocabulary).**
+- **Reproduced.** 81 of 548 recorded requirements are proven by no correct listing.
+- **Accepted as the largest remaining defect.** Strict proof is the authority for E', D1, D2 and D3, and on these
+  requirements none of them can act.
+- **One correction to the evidence.** The run41 basket 6 search "large serving jam", shortened to "large serving"
+  with 0 rows, was the loop model's own search (event 61, then v3's `shorter`), not D3. No `silent_search`, `pick_swap`
+  or `proven_order` event occurs in that basket, so the verdict above ("no v4 mechanism acted") stands.
+- The search is still a case of the same gap: the reading's words against the store's.
+
+**The process findings.**
+- **D2's order of authority was not built. Accepted, and it was not disclosed.**
+  - The plan's D2 row includes two rules: "the code's strict proof … outranks a model objection" and "a line the code
+    has strictly proven is not swapped out again without new evidence".
+  - `swap_ruled` is byte-identical to v3. The build section above did not say this part was left out. It should have.
+- **D4's check 1 must not change the reading by code. Accepted.**
+- **D1-D3 need a replay over all recorded checkouts, not rebuilt cases only. Accepted.**
+
+**What the review found sound, and this session agrees.**
+- D2 does not turn a correct decline into an order (`decline_other_aisle.py`: v3 and v4 both decline in all six
+  cases).
+- The whole-order budget check, `pick_swaps` against swap-back loops, D3's step room, and `$ref` recursion are
+  sound.
+
+**Status.**
+- v4 is not a submission candidate.
+- v3 (`d16586b8…`) stays the frozen candidate.
+- The fixes are grouped by cause for the next plan:
+  - **D2: a second checkout path that re-implemented the checks instead of reusing them** (C1-C4, C3's deviation).
+  - **D1 and D3: the line-to-item mapping and unverified cart replies** (C5, C6).
+  - **D8: choosing a union branch by type alone, and rewriting values** (C7, C8).
+  - **D4: a code override, and an adoption rule that rewards fewer conflicts** (C9, C10).
+  - **D5: the contradiction with HEAR** (C11).
+  - **The store-vocabulary binding,** the order of authority, and a general D1-D3 replay.
