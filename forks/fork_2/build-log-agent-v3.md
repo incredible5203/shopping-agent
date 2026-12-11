@@ -155,3 +155,14 @@ single-run thresholds: 26/30 against 27, and 16/24 against v2's 19. The rule is 
 
 **Spend.** run37 and run38 cost $0.5095. D-F2-1 ($6) spend is $5.2285, leaving $0.7715.
 
+## Decision: the adjudication is accepted; v3 is frozen as the submission candidate
+
+At 06:50 UTC the user accepted the adjudication of run37 and run38 ("The adjudication is accepted. Freeze v3 to make
+the submission candidate, and continue the update.", translated). v3 (`d16586b8…`, build `1aaac159a`, the bytes
+run37 and run38 measured) is frozen with `build_fork.py --freeze`.
+
+**Before upload, still open:**
+- Wesley's short review of the v2-to-v3 change;
+- the wallet and hotkey check for `emerald`/`hot2`;
+- the user's decision and upload.
+
