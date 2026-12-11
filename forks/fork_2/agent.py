@@ -953,6 +953,8 @@ def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, 
 
 GROUND_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must'.split())
 
+FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'category', 'feature', 'option'})
+
 GROUND_NUMBERS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'dozen': 12, 'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'hundred': 100}
 
 def _ground_parts(text: Any) -> tuple[set[float], frozenset[str], frozenset[str]]:
@@ -11349,6 +11351,8 @@ class CartFit:
 
     def need_stated(self, ident: str, prop: str, value: str, strict: bool=False) -> bool:
         pairs = self.prop_pairs(ident, prop, strict)
+        if strict and (not pairs):
+            pairs = self.bound_pairs(ident, prop, value)
         if not pairs or not value:
             return False
         if re.match(NEAR_NEGATED, value, re.I):
@@ -11363,6 +11367,53 @@ class CartFit:
             return False
         ways = [w for w in re.split('\\s+or\\s+', value, flags=re.I) if w.strip() and (not split(w) & STATED_LOOSE)]
         return any((_near_holds(w, v, _ignored(prop, k), strict) for w in ways for k, v in pairs))
+
+    def fact_keys(self, ident: str) -> dict[str, str]:
+        record = self.full.get(ident) or {}
+        block = _fact_block(record)
+        if block is not None:
+            return {k: str(v) for k, v in block.items() if str(v).strip()}
+        skip = {self.category_key(), self.price_key, self.stock_key, self.id_key} - {None}
+        return {k: str(v) for k, v in record.items() if k not in skip and isinstance(v, (str, int, float)) and (not isinstance(v, bool)) and str(v).strip() and len(str(v)) <= 40}
+
+    def bound_key(self, ident: str, prop: str, value: str) -> list[str]:
+        value = _bare_value(value).strip()
+        words = set(re.sub('[,/;|]', ' ', _words(value)).split())
+        if not value or re.search('\\d', value) or re.match(NEAR_NEGATED, value, re.I) or (words & STATED_LOOSE) or (words & {'not', 'no', 'least', 'most', 'under', 'over', 'unlike', 'different', 'min', 'max', 'minimum', 'maximum'}):
+            return []
+        cat_key = self.category_key()
+        label = str((self.rows.get(ident) or self.full.get(ident) or {}).get(cat_key) or '') if cat_key else ''
+        aisle = [i for i in self.full if not cat_key or str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or '') == label]
+        cache = self.__dict__.setdefault('bindings', {})
+        mark = (label, _spelled(prop), value, len(aisle))
+        if mark in cache:
+            return cache[mark]
+        want = _spelled(prop)
+        pools = [self.fact_keys(i) for i in aisle]
+        owners = [n for n, item in enumerate(self.items, 1) if not cat_key or self.owns(item, label)]
+        taken = {_spelled(need.partition(':')[0]) for owner, need in self.needs_now() if owner in owners} - {want}
+        bound: list[str] = []
+        if want and (not any((_spelled(k) == want for pool in pools for k in pool))):
+            ways = [w for w in re.split('\\s+or\\s+', value, flags=re.I) if w.strip()]
+            prose = {k for pool in pools for k, v in pool.items() if any((len(part.split()) > 6 for part in re.split('[,/;|]', v)))}
+            holders = sorted({k for pool in pools for k, v in pool.items() if k not in prose and _spelled(k) not in taken and any((_near_holds(w, v, _ignored(prop, k), True) for w in ways))})
+            parts = [k for k in holders if want & _spelled(k) and (not _spelled(k) - want <= FACET_WORDS)]
+            found = [] if parts else holders
+            named = [k for k in found if want & _spelled(k)]
+            letters = lambda k: re.sub('[^a-z0-9]', '', k.lower())
+            for group in (named, found):
+                if group and all((letters(a) in letters(b) or letters(b) in letters(a) for a in group for b in group)):
+                    bound = group
+                    break
+        cache[mark] = bound
+        if bound:
+            self.trace.append({'kind': 'bound_key', 'prop': prop[:40], 'value': value[:40], 'keys': bound[:3]})
+        return bound
+
+    def bound_pairs(self, ident: str, prop: str, value: str) -> list[tuple[str, str]]:
+        keys = self.bound_key(ident, prop, value)
+        pool = self.fact_keys(ident) if keys else {}
+        return [(k, pool[k]) for k in keys if k in pool]
 
     def prop_pairs(self, ident: str, prop: str, exact: bool=False) -> list[tuple[str, str]]:
         record = self.full.get(ident) or {}
@@ -12608,6 +12659,13 @@ class Ending:
             owners = [n for n in owners if n]
             reasons = [self.ruled_out(ident, n, read, loose) for n in owners]
             if owners and all(reasons):
+                settled = [n for n in owners if ident in self.full and self.price_of(ident) is not None and self.buyable(ident) and (not self.sold_out(ident)) and self.line_proven(ident, n)]
+                if settled:
+                    seen = self.__dict__.setdefault('overruled_lines', set())
+                    if ident not in seen:
+                        seen.add(ident)
+                        self.trace.append({'kind': 'ruling_overruled', 'line': ident, 'item': settled[0], 'reason': str(reasons[0])[:120]})
+                    continue
                 out.append((ident, owners[0], reasons[0]))
         return out
 
@@ -12635,6 +12693,29 @@ class Ending:
             if self.finished:
                 break
         return (swapped, stuck, again)
+
+    def settled_back(self, name: str, args: dict[str, Any]) -> str:
+        if not self.ruled_swapped:
+            return ''
+        spec = self.schemas.get(name, {}).get('properties') or {}
+        if any((isinstance((spec.get(k) or {}).get('enum'), list) and len(spec[k]['enum']) >= 2 and (v in spec[k]['enum'][1:]) for k, v in args.items())):
+            return ''
+        if any(((_count(v) or 0) <= 0 for v in args.values() if not isinstance(v, (str, list, dict)) and _count(v) is not None)):
+            return ''
+        ids = [v for v in args.values() if isinstance(v, str) and v in self.rows]
+        ids += [x for v in args.values() if isinstance(v, list) for line in v if isinstance(line, dict) and all(((_count(c) or 0) > 0 for c in line.values() if not isinstance(c, str) and _count(c) is not None)) for x in line.values() if isinstance(x, str) and x in self.rows]
+        cart = set(self.cart_ids())
+        owned = self.line_items()
+        for line in ids:
+            kept = self.ruled_swapped.get(line)
+            number = owned.get(kept, 0) if kept else 0
+            if not number or kept not in cart or line in cart or (not self.buyable(kept)) or self.sold_out(kept) or (not self.line_proven(kept, number)):
+                continue
+            why = self.ruled_out(line, number, True)
+            if why:
+                self.trace.append({'kind': 'settled_kept', 'line': kept, 'back': line, 'reason': str(why)[:120]})
+                return f'{line} is ruled out for item {number} ({why}): its own record does not state it. {kept}, which Aura put in its place, states every requirement of item {number} in its record. Keep {kept} and check out.'
+        return ''
 
     def ruled_hold(self) -> str:
         if self.left() <= self.tail() + 2:
@@ -12928,7 +13009,7 @@ class Ending:
     def silent_on(self, line: str, need: str) -> bool:
         prop, _, value = need.partition(':')
         value = _bare_value(value).strip()
-        if not value or self.prop_pairs(line, prop.strip()):
+        if not value or self.prop_pairs(line, prop.strip()) or self.bound_pairs(line, prop.strip(), value):
             return False
         record = self.full.get(line) or self.rows.get(line) or {}
         text = ' '.join((str(v) for k, v in record.items() if isinstance(v, str)))
@@ -13452,6 +13533,9 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 return f'Not run (no step used): the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
         if name == self.roles.get('cart'):
             args = self.whole_removal(name, args)
+            back = self.settled_back(name, args)
+            if back:
+                return 'Not run (no step used): ' + back
         trimmed = self.cut_note(name, asked, args)
         many = self.compare_target() if name == self.roles.get('compare') else None
         if many and isinstance(args.get(many), list) and (len(args[many]) > self.compare_room()) and self.compare_bad:

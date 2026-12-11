@@ -21,9 +21,12 @@ gets the call the episode made: a checkout that ran into `late_ruled_decline`, o
 whose recorded reading states the requirement in words no listing's record states (`t-3254025544`'s "one can or one
 bottle" for a store that writes "single") is reported, not judged: no proof can exist there.
 
-run35 (v3) is reported too. Its swap to the proven listing came with one step left, and its ruled line in this replay
-is not ruled, because the replay lacks the episode's cart view. No ending code can swap a line and check out in one
-step.
+run35 (v3) is reported too at its decline step: with one step left, no ending code can swap a line and check out.
+**run35 at its decision point (v5 plan, V2).** The code had ruled out `p-47ad4ce4c539` ("size: large" not stated)
+and put `p-6a8a72d6e843` in its place, which strictly states every requirement. The loop model then carted
+`p-47ad4ce4c539` again, and the episode declined at the step limit. The case replays that cart call with three steps
+left: the call must be held without a step, and the checkout must order `p-6a8a72d6e843` (labelled correct). The
+control: when the line in the cart is not strictly proven, the model's cart call goes through.
 
 **The controls** are the existing decline cases: `checks/decline_tasks.py` and `checks/decline_verify.py`. They must
 still decline.
@@ -102,7 +105,59 @@ def main():
             print('ok ' if ok else 'BAD', name, '| ended', ended[0] if ended else None, bought, 'labelled', verdict, '|', trace[-1:] if trace else '')
         else:
             print('reported', name, '| ended', ended[0] if ended else None, bought, 'labelled', verdict, '(reported, not judged: see the module text)')
+    for name, ok, seen in settled_cases(m, client, catalog, tasks):
+        good += ok
+        judged += 1
+        print('ok ' if ok else 'BAD', name, '|', seen)
     print('passed', good, 'of', judged)
+
+
+def settled_cases(m, client, catalog, tasks):
+    out = []
+    task, ruled, kept = 't-a9bf915ffc', 'p-47ad4ce4c539', 'p-6a8a72d6e843'
+    orders = tasks[task]['labels']['orders']
+    labelled = {json.loads(k)[0][0]: v.get('category') for k, v in orders.items() if len(json.loads(k)) == 1}
+    aisle = catalog[kept].get('aisle_name')
+    shelf = [r for r in catalog.values() if r.get('aisle_name') == aisle]
+    for proven in (True, False):
+        store = LIB['Store']({r['id']: {'price': r.get('price') or 0} for r in shelf})
+        client.handler = store.respond
+        tools = [{'type': 'function', 'function': {'name': n, 'description': n.replace('_', ' '), 'parameters': {'type': 'object', 'properties': p, 'required': r}}}
+                 for n, p, r in LIB['TOOLS']]
+        ep = m.Loom({'environment': {'policy_view': {'query': 'offline case', 'tools': tools, 'max_steps': 38}, 'binding': {}}})
+        ep.no_credit = True
+        ep.env.groups = False
+        ep.roles = dict(LIB['ROLES'])
+        ep.brief = {'roles': dict(LIB['ROLES']), 'buy_args': {}, 'refuse_args': {'reason': 'Nothing fits.'}, 'pick': 'cheapest', 'budget_scope': 'total', 'process': []}
+        ep.budget = 6550
+        ep.items = [m.Item('sweatshirts and hoodies', aisle, 1, ['size: large', 'sleeve length: not short'])]
+        ep.items[0].pick = 'cheapest'
+        ep.price_key, ep.stock_key = 'price', 'stock_ok'
+        ep.absorb({'results': [{k: r.get(k) for k in ('id', 'name', 'aisle_name', 'price', 'stock_ok')} for r in shelf]})
+        for i in (ruled, kept):
+            record = dict(catalog[i])
+            if i == kept and not proven:
+                record['facts'] = {k: v for k, v in (record.get('facts') or {}).items() if 'sleeve' not in k}
+            ep.absorb(record)
+        ep.set_cart({kept: 1}, 0)
+        ep.ruled_swapped[ruled] = kept
+        ep.max_steps = ep.step + 3
+        before = len(store.calls)
+        add = {'id': 'c1', 'function': {'name': 'cart_set', 'arguments': json.dumps({'item_id': ruled, 'quantity': 1})}}
+        said = ep.call_reply([add], 0, add, {})
+        held = len(store.calls) == before and said.startswith('Not run (no step used)')
+        if proven:
+            buy = {'id': 'c2', 'function': {'name': 'checkout', 'arguments': '{}'}}
+            ep.call_reply([buy], 0, buy, {})
+            if not ep.finished:
+                ep.finish()
+            ended = store.ended
+            got = sorted(i for i, q in (ended[1] if ended and ended[0] == 'bought' else {}).items() if q > 0)
+            ok = held and got == [kept] and labelled.get(kept) == 'correct'
+            out.append(('t-a9bf915ffc run35 at its decision point: the re-cart of the ruled line is held and the proven line ordered', ok, f'held {held}, bought {got}, labelled {labelled.get(kept)}'))
+        else:
+            out.append(('control: the line in the cart is not strictly proven, so the model\'s cart call goes through', not held, f'held {held}: {said[:100]}'))
+    return out
 
 
 if __name__ == '__main__':
