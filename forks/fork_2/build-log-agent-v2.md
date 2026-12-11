@@ -24,8 +24,10 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | probe05 | 2026-12-11 05:02-05:04 | `analysis/tools/hear_probe.py --agent agent_v2.py --raw RACE50_RAW --raw RACE49_RAW --key-file KEY --per-frame 6 --limit-usd 0.4`: the agent's `hear` on 78 firm race replies (output `analysis/race_hear_probe.out`) | v2, `e6d9c0c1…` | $0.2684 | 78 calls. No framing word kept in a value (see "D"). No 402. |
 | probe06 | 2026-12-11 05:04-05:05 | `analysis/tools/hear_case_replay.py OUT --agent agent_v2.py --key-file KEY`: `train`'s exact `t-7ba534058f` hearing context, each model three times (run from the scratch copy that became this file; output `analysis/hear_case_replay.out`) | same | $0.0217 | 12 calls, 12/12 "style: moccasin". No 402. |
 | probe07 | 2026-12-11 05:06 | `analysis/tools/check_case_replay.py OUT --agent agent_v2.py --raw RACE50_RAW --key-file KEY --runs 2`: the checkout check on `t-2b39ddf3c1`'s four buckle listings (same; output `analysis/check_case_replay.out`) | same | $0.0028 | 8 calls, all four listings passed 8/8. No 402. |
+| probe08 | 2026-12-11 05:26 | `analysis/tools/hear_case_replay.py OUT --agent agent_v2.py --key-file KEY --case quick`: `train`'s `t-0ccd06e841` hearing context (run from a scratch copy with the case's texts, since folded into the file as `--case quick`; output `analysis/hear_case_replay_quick.out`) | v2, `e6d9c0c1…` | $0.0384 | 12 calls; 12/12 readings invent a requirement ("speed: quick" 11, "latency: quick" 1). No 402. |
+| probe09 | 2026-12-11 05:28-05:30 | `analysis/tools/hear_probe.py --agent agent_v2.py --raw RACE50_RAW --raw RACE49_RAW --key-file KEY --plain 20 --match "as long as\|usual\|handy\|…" --runs 2 --limit-usd 0.3`: 19 frequent replies that name no asked property (output `analysis/race_hear_plain_probe.out`) | same | $0.1628 | 38 calls; only "… just as long as it's quick." invents a requirement (2/2). No 402. |
 
-Total for agent_v2 so far: $2.5153. With v1's update, D-F2-1 spend is $4.0678, leaving $0.9322.
+Total for agent_v2 so far: $2.7165. With v1's update, D-F2-1 spend is $4.2690, leaving $0.7310.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -336,4 +338,77 @@ the analysis, section 7g.
   - v1 and v2 now hold on exactly the two right pairs (8/8).
 - **Decision.** No package D: there is no mechanism left to fix. The analysis also corrects section 7f: only two of
   the four tasks had a mid-episode event.
+
+## Inspection of v2 before submission (December 11, from 05:20 UTC)
+
+At the user's request ("Before deciding whether to submit v2, check once more whether v2 has other weaknesses, then
+decide whether to update or submit", translated), v2 was inspected in two ways:
+- an independent correctness review of the v1 to v2 change, run offline by a separate agent that was given the code
+  but not our conclusions;
+- the race-50 failure classes not yet explained.
+
+**1. Package E's requirement matching is loose (new in v2).** `need_named` (agent_v2.py 11411-11418) compares the
+check's "about" text with the live needs as plain substrings, in both directions and without word boundaries. It keeps
+the longest need, and on a tie the first item. The independent review confirmed these with the agent's own code:
+- **A need shared by two items is tested only on the first item's lines.** A desk and a chair both need
+  "color: black" and the chair is brown. The chair's problem is dropped and the cart is accepted.
+- **A shorter need resolves to a longer need that contains it.** "color: black" resolves to "frame color: black", or
+  to another item's "seat color: black".
+- **Fragments match inside words.** "red" matches "shredded".
+- **Empty problems are accepted.** With ok=false, no problems and a non-empty about list, the cart is accepted; v1
+  refused.
+- **Contract breaks match needs.** A null about becomes "None", and "price" matches a per-item price cap.
+- **A better listing is thrown away.** A problem the check tags with a requirement is dropped even when the check names
+  a better listing.
+
+Code reading confirms the matching rule. Each of these can turn a right refusal into a wrong order. They are fixed only
+by matching a need exactly and testing every item that owns it.
+
+**2. Package A' breaks an assumption of `reorder_lane` (new in v2).**
+- **The assumption.** After a stacked question that is answered while the shopper also asks for fewer questions, or
+  after a question of four or more properties, `reorder_lane` moves the unanswered asked labels to the front of the
+  lane. That is v1's assumption that a question's labels are the next ranks in order. Under A' they are deep fillers,
+  so a rank-5 to rank-8 property can lead the next message while ranks 2-4 wait. The review simulated v2's leads 1, 2,
+  7, 3, 5 against v1's 1, 3, 4, 5, 6.
+- **Too many leads in several-item tasks.** `lead_first` counts every free message as a future lead for this item, so
+  fillers come from too deep and middle ranks are never asked. With 3 items and 7 messages, item 2 is asked ranks 1, 2
+  and 5.
+- **Why the race-shaped check missed it.** Its shopper never answers in a pacing reply and the plans it replays are
+  three wide at most, so neither path ran there. How often real shoppers take these paths was not measured; they are
+  reachable.
+
+**3. The reply reader invents a requirement from a no-preference reply (since v1).**
+- **The reply.** Race 50's shopper sent the fixed no-preference reply "I'm happy with whichever you land on, just as
+  long as it's quick." 74 times across the field. `train` v1 got it twice, both on `t-0ccd06e841`. Both times it
+  searched for "quick" and ordered a listing no passing order holds; the field passed 26 of 28.
+- **The reader.** It returns "speed: quick" (or "latency: quick") in 14 of 14 readings (probe08, probe09). The other 18
+  frequent no-preference, confused and pacing replies of races 49 and 50 invent nothing (36 of 36 readings, probe09).
+- **The rule it breaks.** HEAR asks for a need to be named "by the property the answer itself names". The reply names
+  no property.
+- **Every true reveal names its property:**
+  - all 78 true needs read from race 49 and 50 reveals (probe05);
+  - all 64 point reveals of the practice world (its task data, read under D44).
+  The three needs whose property the reply does not name are all invented: "speed: quick" twice, and "season:
+  fall/winter", taken from an item name in "… closure of the fall/winter footwear".
+- **The general fix.** Drop a heard need whose property the reply does not name. It keeps 78 of 78 true needs and
+  drops 3 of 3 invented ones.
+
+**4. `not_the_best_option` after a price note (since v1; not actionable yet).**
+- **What the note does** (`analysis/tools/price_note_probe.py`, `analysis/race50_price_note_probe.out`). A price note
+  changes the price of the first listing in the cart at that moment: up in 256 of 460 episodes and down in 204, by a
+  factor of 0.43 to 1.79.
+- **The pattern.** On the cheapest-pick tasks that produce `not_the_best_option` (`t-f60df63ace`, `t-6c758b487e`),
+  only episodes that had the cheapest acceptable listing in the cart when the note came passed.
+  - In `t-f60df63ace` the note lowered that listing from 566 to 413 for those episodes, and all 11 that kept it passed.
+  - The 14 episodes that had carted a dearer listing first saw that listing lowered (1282 to 935). They moved to the
+    cheapest listing at 566 and were all judged not the best option, `train` v1 twice among them.
+  - The grade's best price seems to assume that the change hit the cheapest listing.
+- **The open question.** The lever would be to cart nothing but the cheapest acceptable listing under a cheapest pick.
+  The race request texts are not public, so whether a request asked for the cheapest cannot be checked. This is
+  recorded, not built.
+
+**Recommendation to the user.** Update rather than submit v2 as it is:
+- fix 1 and 2, which are regressions that v2 introduced;
+- add 3, a general guard with a clean offline record;
+- then rerun the offline checks and the two paid guards (about $0.56 of the $0.73 left).
 

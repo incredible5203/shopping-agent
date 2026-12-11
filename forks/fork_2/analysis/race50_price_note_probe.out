@@ -1,0 +1,68 @@
+episodes with a price note: 567; the noted listing seen before and after: 460; price moved {'up': 256, 'down': 204}; ratio after/before: min 0.429, median 1.071, max 1.785
+
+per task: ordered the noted listing (kept) or another (moved), by verdict
+  t-0bd34edd48 n=27: declined -> request_not_met 1, moved -> correct 23, moved -> process_requirement_missed 3; noted listing of the passing ones: {'p-096151583478': 16, 'p-0b23148bdac5': 7}
+  t-2b39ddf3c1 n=28: declined -> request_not_met 1, moved -> correct 25, moved -> request_not_met 2; noted listing of the passing ones: {'p-9efd67343fbf': 3, 'p-9e0f7a92b278': 7, 'p-42e9025428f4': 15}
+  t-31cf1f80bf n=28: kept -> correct 28; noted listing of the passing ones: {'p-6ef34e0b1849': 11, 'p-36fb5db2114d': 9, 'p-5ef1c14c9393': 8}
+  t-3f23344262 n=28: moved -> correct 23, moved -> process_requirement_missed 4, no_final_order -> did_not_finish 1; noted listing of the passing ones: {'p-3f22388d53c4': 14, 'p-005ce3ccfc7e': 9}
+  t-49b5b0880c n=3: kept -> process_requirement_missed 2, moved -> process_requirement_missed 1
+  t-5d0106413b n=28: kept -> correct 13, kept -> process_requirement_missed 14, moved -> process_requirement_missed 1; noted listing of the passing ones: {'p-dc08297d3db8': 10, 'p-36a7d21225a1': 3}
+  t-683a67f0b7 n=28: kept -> correct 19, kept -> process_requirement_missed 8, kept -> request_not_met 1; noted listing of the passing ones: {'p-4179faa706bf': 17, 'p-8c8082cc5da8': 2}
+  t-6acb136947 n=28: kept -> correct 1, kept -> request_not_met 1, moved -> correct 26; noted listing of the passing ones: {'p-0d02f38ed6a2': 22, 'p-d7ccbb2167ab': 1, 'p-6ebbb8632ca2': 2, 'p-8434a60fda61': 1, 'p-4dd0042de5ab': 1}
+  t-6c758b487e n=28: kept -> correct 2, kept -> not_the_best_option 15, kept -> request_not_met 1, moved -> not_the_best_option 10; noted listing of the passing ones: {'p-f9adcb207e64': 2}
+  t-7bcb89785d n=28: kept -> correct 26, kept -> process_requirement_missed 2; noted listing of the passing ones: {'p-837702515a32': 2, 'p-1b866ae85fd0': 24}
+  t-8eb3779101 n=28: kept -> correct 15, kept -> process_requirement_missed 6, kept -> request_not_met 7; noted listing of the passing ones: {'p-7b381d587eaf': 15}
+  t-a1c1bb3d67 n=28: kept -> correct 10, kept -> process_requirement_missed 15, kept -> request_not_met 3; noted listing of the passing ones: {'p-ed5baa97a45e': 10}
+  t-a1d5911639 n=28: kept -> correct 21, kept -> process_requirement_missed 6, moved -> request_not_met 1; noted listing of the passing ones: {'p-f9adcb207e64': 21}
+  t-b77c0a7694 n=21: kept -> process_requirement_missed 11, moved -> process_requirement_missed 10
+  t-b966b2c3c3 n=26: kept -> not_the_best_option 1, kept -> request_not_met 2, moved -> correct 14, moved -> not_the_best_option 5, moved -> request_not_met 4; noted listing of the passing ones: {'p-0af89d8afe67': 9, 'p-5c5d760d68e6': 3, 'p-9128d640d4fc': 1, 'p-20a9ef77201f': 1}
+  t-c546780d77 n=28: kept -> correct 26, moved -> correct 2; noted listing of the passing ones: {'p-5f4e751f7bc5': 2, 'p-ed5baa97a45e': 3, 'p-0576f61a294d': 3, 'p-2a0033d39aea': 16, 'p-21356160747a': 2, 'p-6e6a80ee3ed9': 2}
+  t-c9b721898e n=28: moved -> correct 13, moved -> not_the_best_option 15; noted listing of the passing ones: {'p-1c43bba5eeb1': 12, 'p-e3bd943aeb11': 1}
+  t-da62a7eddf n=28: kept -> correct 26, kept -> not_the_best_option 2; noted listing of the passing ones: {'p-b2869ff98fc7': 25, 'p-4ecc8962c1d3': 1}
+  t-db3d2eb042 n=28: declined -> request_not_met 5, kept -> request_not_met 1, moved -> correct 18, moved -> process_requirement_missed 4; noted listing of the passing ones: {'p-2331c0043bdb': 14, 'p-717d56218203': 4}
+  t-ee463ce789 n=14: kept -> changes_missed 2, kept -> process_requirement_missed 9, kept -> request_not_met 1, no_final_order -> did_not_finish 2
+  t-f0874e513b n=28: moved -> process_requirement_missed 28
+  t-f60df63ace n=28: kept -> correct 11, kept -> process_requirement_missed 3, moved -> not_the_best_option 14; noted listing of the passing ones: {'p-a976d4c0660a': 11}
+
+  {"agent": "train", "task": "t-31cf1f80bf", "verdict": "correct", "end": "placed_order", "noted": "p-6ef34e0b1849", "before": [1475.0], "after": [1604.0], "final": ["p-6ef34e0b1849"], "final_price": [1604.0], "kept": true}
+  {"agent": "train", "task": "t-5d0106413b", "verdict": "correct", "end": "placed_order", "noted": "p-dc08297d3db8", "before": [14.0], "after": [6.0], "final": ["p-dc08297d3db8"], "final_price": [6.0], "kept": true}
+  {"agent": "train", "task": "t-49b5b0880c", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-08d6aa551909", "before": [425.0], "after": [427.0], "final": ["p-08d6aa551909"], "final_price": [427.0], "kept": true}
+  {"agent": "train", "task": "t-0bd34edd48", "verdict": "correct", "end": "placed_order", "noted": "p-096151583478", "before": [302.0], "after": [], "final": ["p-0b23148bdac5"], "final_price": [302.0], "kept": false}
+  {"agent": "train", "task": "t-3f23344262", "verdict": "correct", "end": "placed_order", "noted": "p-005ce3ccfc7e", "before": [320.0], "after": [413.0], "final": ["p-faf3d98fca93"], "final_price": [232.0], "kept": false}
+  {"agent": "train", "task": "t-6acb136947", "verdict": "correct", "end": "placed_order", "noted": "p-0d02f38ed6a2", "before": [88.0], "after": [148.0], "final": ["p-8434a60fda61"], "final_price": [143.0], "kept": false}
+  {"agent": "train", "task": "t-6c758b487e", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-1872f500fa6a", "before": [1310.0], "after": [1506.0], "final": ["p-1872f500fa6a"], "final_price": [1506.0], "kept": true}
+  {"agent": "train", "task": "t-2b39ddf3c1", "verdict": "correct", "end": "placed_order", "noted": "p-9e0f7a92b278", "before": [1603.0], "after": [1425.0], "final": ["p-2db2f439d7b2"], "final_price": [3482.0], "kept": false}
+  {"agent": "train", "task": "t-683a67f0b7", "verdict": "correct", "end": "placed_order", "noted": "p-4179faa706bf", "before": [284.0], "after": [], "final": ["p-4179faa706bf"], "final_price": [284.0], "kept": true}
+  {"agent": "train", "task": "t-7bcb89785d", "verdict": "correct", "end": "placed_order", "noted": "p-1b866ae85fd0", "before": [945.0], "after": [655.0], "final": ["p-1b866ae85fd0"], "final_price": [655.0], "kept": true}
+  {"agent": "train", "task": "t-8eb3779101", "verdict": "correct", "end": "placed_order", "noted": "p-7b381d587eaf", "before": [107.0], "after": [83.0], "final": ["p-7b381d587eaf"], "final_price": [83.0], "kept": true}
+  {"agent": "train", "task": "t-a1d5911639", "verdict": "correct", "end": "placed_order", "noted": "p-f9adcb207e64", "before": [939.0], "after": [1183.0], "final": ["p-f9adcb207e64"], "final_price": [1183.0], "kept": true}
+  {"agent": "train", "task": "t-a1c1bb3d67", "verdict": "request_not_met", "end": "placed_order", "noted": "p-0576f61a294d", "before": [86.0], "after": [83.0], "final": ["p-0576f61a294d"], "final_price": [83.0], "kept": true}
+  {"agent": "train", "task": "t-b77c0a7694", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-8402d3388620", "before": [5355.0], "after": [3534.0], "final": ["p-8402d3388620"], "final_price": [3534.0], "kept": true}
+  {"agent": "train", "task": "t-c546780d77", "verdict": "correct", "end": "placed_order", "noted": "p-2a0033d39aea", "before": [88.0], "after": [94.0], "final": ["p-2a0033d39aea"], "final_price": [94.0], "kept": true}
+  {"agent": "train", "task": "t-b966b2c3c3", "verdict": "correct", "end": "placed_order", "noted": "p-0af89d8afe67", "before": [165.0], "after": [254.0], "final": ["p-9128d640d4fc"], "final_price": [109.0], "kept": false}
+  {"agent": "train", "task": "t-c9b721898e", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-08d6aa551909", "before": [552.0], "after": [], "final": ["p-971df5d3addd"], "final_price": [1436.0], "kept": false}
+  {"agent": "train", "task": "t-da62a7eddf", "verdict": "correct", "end": "placed_order", "noted": "p-b2869ff98fc7", "before": [6.0], "after": [4.0], "final": ["p-b2869ff98fc7"], "final_price": [4.0], "kept": true}
+  {"agent": "train", "task": "t-f0874e513b", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-0b06871ad27b", "before": [354.0], "after": [525.0], "final": ["p-1a1da3b92670"], "final_price": [356.0], "kept": false}
+  {"agent": "train", "task": "t-db3d2eb042", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-2331c0043bdb", "before": [223.0], "after": [298.0], "final": ["p-3f22388d53c4"], "final_price": [268.0], "kept": false}
+  {"agent": "train", "task": "t-f60df63ace", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-dd98a11e2d42", "before": [1282.0], "after": [935.0], "final": ["p-a976d4c0660a"], "final_price": [566.0], "kept": false}
+  {"agent": "train", "task": "t-31cf1f80bf", "verdict": "correct", "end": "placed_order", "noted": "p-36fb5db2114d", "before": [1314.0], "after": [1428.0], "final": ["p-36fb5db2114d"], "final_price": [1428.0], "kept": true}
+  {"agent": "train", "task": "t-5d0106413b", "verdict": "correct", "end": "placed_order", "noted": "p-dc08297d3db8", "before": [14.0], "after": [6.0], "final": ["p-dc08297d3db8"], "final_price": [6.0], "kept": true}
+  {"agent": "train", "task": "t-0bd34edd48", "verdict": "correct", "end": "placed_order", "noted": "p-096151583478", "before": [302.0], "after": [], "final": ["p-0b23148bdac5"], "final_price": [302.0], "kept": false}
+  {"agent": "train", "task": "t-2b39ddf3c1", "verdict": "request_not_met", "end": "declined", "noted": "p-9e0f7a92b278", "before": [1603.0], "after": [1425.0], "final": [], "final_price": [], "kept": false}
+  {"agent": "train", "task": "t-6acb136947", "verdict": "correct", "end": "placed_order", "noted": "p-0d02f38ed6a2", "before": [88.0], "after": [148.0], "final": ["p-8434a60fda61"], "final_price": [143.0], "kept": false}
+  {"agent": "train", "task": "t-3f23344262", "verdict": "correct", "end": "placed_order", "noted": "p-005ce3ccfc7e", "before": [320.0], "after": [413.0], "final": ["p-723e59efceee"], "final_price": [320.0], "kept": false}
+  {"agent": "train", "task": "t-683a67f0b7", "verdict": "correct", "end": "placed_order", "noted": "p-4179faa706bf", "before": [284.0], "after": [], "final": ["p-4179faa706bf"], "final_price": [284.0], "kept": true}
+  {"agent": "train", "task": "t-6c758b487e", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-1872f500fa6a", "before": [1310.0], "after": [1506.0], "final": ["p-1872f500fa6a"], "final_price": [1506.0], "kept": true}
+  {"agent": "train", "task": "t-7bcb89785d", "verdict": "correct", "end": "placed_order", "noted": "p-1b866ae85fd0", "before": [945.0], "after": [655.0], "final": ["p-1b866ae85fd0"], "final_price": [655.0], "kept": true}
+  {"agent": "train", "task": "t-8eb3779101", "verdict": "correct", "end": "placed_order", "noted": "p-7b381d587eaf", "before": [107.0], "after": [83.0], "final": ["p-7b381d587eaf"], "final_price": [83.0], "kept": true}
+  {"agent": "train", "task": "t-a1d5911639", "verdict": "correct", "end": "placed_order", "noted": "p-f9adcb207e64", "before": [939.0], "after": [1183.0], "final": ["p-f9adcb207e64"], "final_price": [1183.0], "kept": true}
+  {"agent": "train", "task": "t-a1c1bb3d67", "verdict": "request_not_met", "end": "placed_order", "noted": "p-0576f61a294d", "before": [86.0], "after": [83.0], "final": ["p-0576f61a294d"], "final_price": [83.0], "kept": true}
+  {"agent": "train", "task": "t-b77c0a7694", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-51770cd746f1", "before": [4284.0], "after": [], "final": ["p-51770cd746f1"], "final_price": [4284.0], "kept": true}
+  {"agent": "train", "task": "t-b966b2c3c3", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-0af89d8afe67", "before": [165.0], "after": [254.0], "final": ["p-5c5d760d68e6"], "final_price": [130.0], "kept": false}
+  {"agent": "train", "task": "t-c546780d77", "verdict": "correct", "end": "placed_order", "noted": "p-5f4e751f7bc5", "before": [88.0], "after": [94.0], "final": ["p-5f4e751f7bc5"], "final_price": [94.0], "kept": true}
+  {"agent": "train", "task": "t-db3d2eb042", "verdict": "correct", "end": "placed_order", "noted": "p-717d56218203", "before": [223.0], "after": [298.0], "final": ["p-8c75f34f9163"], "final_price": [223.0], "kept": false}
+  {"agent": "train", "task": "t-da62a7eddf", "verdict": "correct", "end": "placed_order", "noted": "p-b2869ff98fc7", "before": [6.0], "after": [4.0], "final": ["p-b2869ff98fc7"], "final_price": [4.0], "kept": true}
+  {"agent": "train", "task": "t-f0874e513b", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-0b23148bdac5", "before": [302.0], "after": [448.0], "final": ["p-096151583478"], "final_price": [302.0], "kept": false}
+  {"agent": "train", "task": "t-f60df63ace", "verdict": "not_the_best_option", "end": "placed_order", "noted": "p-dd98a11e2d42", "before": [1282.0], "after": [], "final": ["p-a976d4c0660a"], "final_price": [566.0], "kept": false}
+  {"agent": "train", "task": "t-c9b721898e", "verdict": "correct", "end": "placed_order", "noted": "p-e3bd943aeb11", "before": [1795.0], "after": [], "final": ["p-1c43bba5eeb1"], "final_price": [1622.0], "kept": false}
+  {"agent": "train", "task": "t-ee463ce789", "verdict": "process_requirement_missed", "end": "placed_order", "noted": "p-4a4988eb92e5", "before": [6946.0], "after": [], "final": ["p-4a4988eb92e5"], "final_price": [6946.0], "kept": true}
