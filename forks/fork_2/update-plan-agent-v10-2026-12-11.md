@@ -1,8 +1,11 @@
-# fork_2 update plan: agent v9.1 (draft, December 11, 2026)
+# fork_2 update plan: agent v10 (confirmed, December 11, 2026)
 
-Kevin's session. **Draft for the user's confirmation.**
+Kevin's session. **Confirmed by the user** (translated): "Confirm the v9.1 plan and adopt all three rule
+recommendations. Make v9.1 v10, so that the agent file and the version match, and start the build." This plan was
+drafted as v9.1 and is renamed v10: the version, the agent file (`agent_v10.py`) and the build log
+(`build-log-agent-v10.md`) carry one number.
 
-**The instruction** (translated): "Draft the v9.1 update plan in that order. On changing the three rules carried over
+**The drafting instruction** (translated): "Draft the v9.1 update plan in that order. On changing the three rules carried over
 from v8, run a more concrete analysis first and then recommend a reasonable approach. The budget increase is
 approved."
 
@@ -13,7 +16,7 @@ approved."
   [assessment-kevin.md](../../notes/review-fork2-v9-2026-12-11/assessment-kevin.md).
 - v8 (`1dab23ef…`) stays the submitted version.
 
-**What v9.1 is.** v9 with the confirmed defects removed at their cause, in the order of the assessment's section 4.
+**What v10 is.** v9 with the confirmed defects removed at their cause, in the order of the assessment's section 4.
 The gains the reviews confirmed are kept:
 - I1's instrument;
 - Q2 after a reveal;
@@ -23,8 +26,7 @@ The gains the reviews confirmed are kept:
 - G2's fixed polarity;
 - P2-P4, H1 and H2.
 
-**Its file name.** The freeze tool numbers frozen versions in order. v9.1 is the working name, and its frozen bytes
-will be `agent_v10.py`. The build log will say so from its first line.
+**Its file name.** `agent_v10.py`, the next number the freeze tool gives. The working name v9.1 is not used.
 
 **The principle.** As in every plan: a change removes an invariant defect at its cause, seen in two or more worlds or
 stated by the standing guidelines (AGENTS.md). No tuning to one race's wording or catalogue.
@@ -280,8 +282,7 @@ nothing.
 approval questions. The test only uses the record's own field, so its false-veto risk is the wording gap between
 the shopper's value and the store's, for one property, in a rare state.
 
-**These recommendations are not built until the user decides.** If confirmed, they are built as F10 (R-A), F11 (R-B)
-and F12 (R-C) after F1-F9, each with probes:
+**Adopted by the user, all three.** They are built as F10 (R-A), F11 (R-B) and F12 (R-C) after F1-F9, each with probes:
 - R-A: Codex's no-call and outage cases send the approval, and the C-V2c case is unproved.
 - R-B: "let me think" is held and re-asked; "Ta very much, that's logged" goes ahead.
 - R-C: the C-V3a probe ends without cotton; the black-hoodie case is bought.
