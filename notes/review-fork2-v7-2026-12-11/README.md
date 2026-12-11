@@ -5,7 +5,8 @@
   It carries the two changes of [update-plan-agent-v7](../../forks/fork_2/update-plan-agent-v7-2026-12-11.md):
   - **R1:** a refusal at the approval step stands;
   - **R2:** the late review needs the code's proof.
-- It is a working source, not yet frozen as `agent_v7.py`.
+- It was reviewed as the working source. While this review ran, the builder froze it as `agent_v7.py` (commit
+  `e905a656f`) with the same bytes, so everything below applies to `agent_v7.py`.
 - The builder's checks and paid smoke are recorded in
   [build-log-agent-v7.md](../../forks/fork_2/build-log-agent-v7.md) (commit `667e7fdac`).
 - The baseline is v6 (`agent_v6.py`, `2b0bde15…`), which stays the race-51 candidate.
