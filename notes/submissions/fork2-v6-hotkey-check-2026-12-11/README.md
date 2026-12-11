@@ -7,7 +7,7 @@ together with the fork track's binding originality checks. It repeats the
 
 | | |
 |---|---|
-| Candidate | [`forks/fork_2/agent_v6.py`](../../../forks/fork_2/agent_v6.py) (U6), 796,696 bytes, SHA-256 `2b0bde153b6d70559a88d5a16272420bb067f0f85d098b3aaef7d190e240bb14`, frozen from build `c65c124ef` (the freeze commit follows this note's) |
+| Candidate | [`forks/fork_2/agent_v6.py`](../../../forks/fork_2/agent_v6.py) (U6), 796,696 bytes, SHA-256 `2b0bde153b6d70559a88d5a16272420bb067f0f85d098b3aaef7d190e240bb14`, frozen in `dcdb7563a` from build `c65c124ef` |
 | Line | fork_2, the fork of `sasu_v8` (public since 2026-12-10 01:31:23 UTC) |
 | Proposed | Wallet `emerald`, hotkey **`hot2`** (UID 188), agent `train`: the hotkey that carries fork_2 |
 | Recommendation | **Recommended**, on the conditions below. The same hotkey and agent as the v3 check, which stays valid for v3 |
