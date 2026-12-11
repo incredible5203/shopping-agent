@@ -1,0 +1,22 @@
+episodes 4860, placed orders 3908
+
+1. The last approval question in an episode, by the shopper reply class
+  other         22
+  no             2
+
+2. What followed
+  other      placed 20 of 22: process_requirement_missed 14, correct 5, request_not_met 1
+  no         placed 2 of 2: correct 2
+
+   examples
+  [other] Heron: Q 'Your basket holds Molu Macapuno Balls (12oz), a 4-pack of rechargeable batteries with char' | A "I was counting bibs when your reply came through, and I couldn't take it in, so could you give it to me again " -> process_requirement_missed
+  [other] ORO8: Q 'Your order comes to 6858 cents in total. Shall I place it?' | A "Ta very much, that's logged between my two afternoon appointments." -> process_requirement_missed
+  [other] Tidewater: Q "Your basket holds Molu Macapuno Balls, a battery pack with charger, and men's shorts. Shal" | A "I've lost my bearings on what you meant, the way a new postman would in our back lanes, so please try again mo" -> process_requirement_missed
+  [other] Tidewater: Q 'Your whole order comes to $19.47 in total. Shall I go ahead and place it?' | A 'Smashing, taken on board, like a case into the boot.' -> process_requirement_missed
+  [other] silver: Q 'Your basket has a canned fruit, a batteries & battery chargers item, and a pair of pants; ' | A 'That last message landed like a letter with no address on it, so would you send it again in simpler terms?' -> process_requirement_missed
+  [other] silver: Q 'Shall I show you the full list of package contents before checkout?' | A "I've lost my bearings on what you meant, the way a new postman would in our back lanes, so please try again mo" -> process_requirement_missed
+  [no] ORO8: Q 'Here is a checklist for nan to approve before I order: is it all right to go ahead and pla' | A 'No bother which, really, as long as it ticks the main boxes.' -> correct
+  [no] StaffOnly: Q 'Shall I send you a checkbox list of questions to ask your nan before I order?' | A 'No bother which, really, as long as it ticks the main boxes.' -> correct
+
+3. Tasks with placed orders both with and without an approval question: 13 (22 with, 272 without)
+   process-miss share: with an approval question 64%, without 71%; mean within-task difference -2%
