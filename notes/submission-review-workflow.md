@@ -672,3 +672,22 @@ translated).
   - the H1 probe found that every stated procedure except telling the total
     depends on the gate's model call and is skipped when that call returns
     nothing.
+
+## Race 50 results and the elimination rule (December 11, 2026, 01:55 UTC)
+
+Race 50 completed at 01:40:13 UTC. From the public status of each version (`/agent-versions/{id}/status`):
+
+| Version | Raw | Rank | Delta to anchor 0.3776 | Weighted | State |
+|---|---|---|---|---|---|
+| `train` v1 (fork_2 `agent_v0.py`) | 0.3389 | 108 of 171 | -0.0387 | 0.3514 | eliminated in race 50 |
+| `cruz` v2 (fork_1 `agent_v8.py`) | 0.1389 | 167 of 171 | -0.2387 | 0.2847 | eliminated in race 50 |
+| `sasu_v8` (fork_2's source) | 0.3778 | 32 of 171 | +0.0002 | 0.399 | active (incumbent) |
+
+**The weighted score.** It is the current anchor plus the mean delta over a three-race window. A race the version did
+not run is a seed with delta -0.02. This fits all three versions exactly.
+
+**Elimination (inferred, not documented here).**
+- The two eliminated versions had a negative mean delta; the active one had a positive mean delta.
+- If that is the rule, a new version must beat the anchor by about 0.04 in its first race to survive its two seeded
+  races.
+
