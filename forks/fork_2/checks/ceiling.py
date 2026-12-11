@@ -2,8 +2,9 @@
 
 The ceiling is the smaller of `(0.8 × cap − share × n) / n` for qualifying ($2 over 30 tasks) and the race ($5 over 90),
 with the conservative validator share of $0.0067 per task. Before each model call the guard adds that call's expected
-cost (the model's observed cost per request character in this episode, with a margin, or a fixed room before the
-model has been seen), so the last call cannot carry the episode over the ceiling; actual reported cost is counted
+cost (v0-v2: the model's observed cost per request character in this episode, with a margin, or a fixed room before the
+model has been seen; from v3: the model's observed input cost per character plus the largest output cost seen for that
+model and call kind, or a prior from fork_2's paid runs, with the margin), so the last call cannot carry the episode over the ceiling; actual reported cost is counted
 after each call. Each case scripts the proxy's answers and checks what the agent sent. Offline: no network.
 
 Usage: python3 -I checks/ceiling.py AGENT_PATH
@@ -50,11 +51,15 @@ def main():
     m = load(sys.argv[1], script)
     results = []
 
-    def episode(cost=0.0, paid=None):
+    def episode(cost=0.0, paid=None, rates=None):
         ep = m.Loom({'environment': {'policy_view': {'query': 'offline case', 'tools': [], 'max_steps': 30}, 'binding': {}}})
         ep.cost = cost
         if paid:
             ep.model_paid = {k: list(v) for k, v in paid.items()}
+        if rates and hasattr(ep, 'out_seen'):
+            for model, (per_char, outs) in rates.items():
+                ep.in_rate[model] = per_char
+                ep.out_seen.update({(model, kind): out for kind, out in outs.items()})
         script['answers'], script['sent'] = [], []
         return ep
 
@@ -72,13 +77,17 @@ def main():
     got = ep.think('brief', prompt, [m.LIGHT], 800)
     results.append(('a first light call that would cross the ceiling is not sent', got is None and script['sent'] == [], script['sent']))
 
-    ep = episode(cost=ceiling - 0.003, paid={m.LIGHT: [0.002, 20000]})
+    ep = episode(cost=ceiling - 0.003, paid={m.LIGHT: [0.002, 20000]}, rates={m.LIGHT: (5e-08, {'brief': 0.0005})})
     got = ep.think('brief', prompt, [m.LIGHT], 800)
     results.append(('a light call whose observed cost fits is sent', got is not None and script['sent'] == [m.LIGHT], script['sent']))
 
     ep = episode(cost=ceiling - 0.010, paid={m.HEAVY: [0.02, 4000]})
     got = ep.think('brief', [{'role': 'user', 'content': 'x' * 8000}], [m.HEAVY], 800)
     results.append(('a heavy call expected at twice its last cost is not sent near the ceiling', got is None and script['sent'] == [], script['sent']))
+
+    ep = episode(cost=0.0144, paid={m.HEAVY: [0.0016, 3000]}, rates={m.HEAVY: (5.3e-07, {'plan': 0.0016})})
+    got = ep.think('audit.dear', [{'role': 'user', 'content': 'x' * 24000}], [m.HEAVY], 4000)
+    results.append(('run25: a heavy review of a large prompt at $0.0144 spent, after one small heavy call, is not sent', got is None and script['sent'] == [], script['sent']))
 
     ep = episode()
     script['answers'] = [ok(0.0123)]

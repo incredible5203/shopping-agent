@@ -30,6 +30,9 @@ SPEND_CEILING = min((CAP_SHARE * cap / tasks - VALIDATOR_SHARE for cap, tasks in
 SOFT_SHARE = 0.7
 GUESS_MARGIN = 1.25
 HEAVY_CHAR = 1.8e-06
+IN_PRIOR = {HEAVY: 1e-06, LIGHT: 6e-08}
+OUT_PRIOR = {HEAVY: 0.012, LIGHT: 0.0025}
+OUT_PRIOR_OTHER = 0.012
 STEP_ROOM = 0.00015
 SHELF_LEAD = 2
 SHELF_MIN_READ = 30
@@ -819,23 +822,28 @@ def _near_words(text: str, camel: bool=True) -> list[str]:
     text = (_words(str(text)) if camel else str(text).lower()).replace('&', ' and ')
     return [_singular(w) for w in re.sub('[^a-z0-9.]+', ' ', text).split() if w.strip('.') and w not in NEAR_SMALL]
 
-def _near_holds(want: str, have: str, ignore: frozenset[str]=frozenset()) -> bool:
+def _near_holds(want: str, have: str, ignore: frozenset[str]=frozenset(), strict: bool=False) -> bool:
     forms = (_near_words(have), _near_words(have, False))
     h = set(forms[0]) | set(forms[1])
-    return _words_held(_bare_value(want), h, forms, ignore)
+    return _words_held(_bare_value(want), h, forms, ignore, strict)
 
-def _words_held(want, h, forms, ignore=frozenset()):
+def _words_held(want, h, forms, ignore=frozenset(), strict=False):
     for w in (_near_words(want), _near_words(want, False)):
         w = [x for x in w if not any((_word_alike(x, d) for d in ignore))] or w
         if not w:
             continue
         if _negated_in(w, forms):
             continue
-        if all((x in h or (len(x) >= 4 and any((y.startswith(x) or _word_alike(x, y) for y in h))) for x in w)):
+        if all((x in h or (len(x) >= 4 and any(((not strict and y.startswith(x)) or _word_alike(x, y) for y in h))) for x in w)):
             return True
-        if len(w) >= 2 and any((''.join(w) in ''.join(f) for f in forms)):
+        if len(w) >= 2 and any((_joined_in(''.join(w), f, strict) for f in forms)):
             return True
     return False
+
+def _joined_in(joined: str, words: list[str], whole: bool) -> bool:
+    if not whole:
+        return joined in ''.join(words)
+    return any((''.join(words[i:j]) == joined for i in range(len(words)) for j in range(i + 1, len(words) + 1)))
 
 def _negated_in(want: list[str], forms: Any) -> bool:
     if HELD_NOT & set(want):
@@ -1904,6 +1912,8 @@ class Runtime:
         self.misses = 0
         self.cost = 0.0
         self.model_paid: dict[str, list[float]] = {}
+        self.in_rate: dict[str, float] = {}
+        self.out_seen: dict[tuple[str, str], float] = {}
         self.thin = THIN
         self.replies: dict[tuple[str, str], str] = {}
         self.loop_seen: tuple[int, int] | None = None
@@ -1948,26 +1958,25 @@ class Runtime:
         talk = any((p['when'] == 'order' and p['messages'] > 0 for p in self.process))
         return 2 if talk and self.msg_used < self.msg_limit and self.gate_due('order') else 1
 
-    def heavy_guess(self, prompt: str) -> float:
-        paid, chars = self.model_paid.get(HEAVY) or (0.0, 0)
-        return max(self.limits.heavy_room, paid / chars * len(prompt)) if chars else self.limits.heavy_room
+    def heavy_guess(self, prompt: str, kind: str='') -> float:
+        return max(self.limits.heavy_room, self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}], kind))
 
-    def call_guess(self, model: str, messages: list[dict[str, Any]]) -> float:
-        paid, chars = self.model_paid.get(model) or (0.0, 0)
-        if chars and paid > 0:
-            return paid / chars * _chars(messages) * GUESS_MARGIN
-        return _chars(messages) * HEAVY_CHAR * GUESS_MARGIN if model == HEAVY else self.limits.light_room
+    def call_guess(self, model: str, messages: list[dict[str, Any]], kind: str='') -> float:
+        rate = self.in_rate.get(model) or IN_PRIOR.get(model, HEAVY_CHAR)
+        seen = [v for (m, k), v in self.out_seen.items() if m == model and k == kind]
+        out = max(seen) if seen else max([OUT_PRIOR.get(model, OUT_PRIOR_OTHER)] + [v for (m, _), v in self.out_seen.items() if m == model])
+        return (_chars(messages) * rate + out) * GUESS_MARGIN
 
     def heavy_plan_fits(self, prompt: str) -> bool:
-        guess = self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}])
+        guess = self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}], 'plan')
         room = max(0, self.left()) * STEP_ROOM
         if self.cost + guess + room <= self.limits.spend_hard:
             return True
         self.trace.append({'kind': 'plan_light', 'cost': round(self.cost, 4), 'guess': round(guess, 4), 'loop_room': round(room, 4)})
         return False
 
-    def fits(self, model: str, messages: list[dict[str, Any]]) -> bool:
-        guess = self.call_guess(model, messages)
+    def fits(self, model: str, messages: list[dict[str, Any]], kind: str='') -> bool:
+        guess = self.call_guess(model, messages, kind)
         if self.cost + guess <= self.limits.spend_hard:
             return True
         self.trace.append({'kind': 'spend_skip', 'model': model, 'cost': round(self.cost, 4), 'guess': round(guess, 4)})
@@ -1991,7 +2000,7 @@ class Runtime:
             if self.model_room() < self.limits.call_floor:
                 self.trace.append({'kind': 'late_call_skipped', 'at': round(self.clock(), 1)})
                 return None
-            if not self.fits(model, messages):
+            if not self.fits(model, messages, kind):
                 continue
             self.calls += 1
             tries = 0
@@ -2066,6 +2075,16 @@ class Runtime:
             paid = self.model_paid.setdefault(model, [0.0, 0])
             paid[0] += float(usage['cost'])
             paid[1] += _chars(messages)
+            self.note_rates(usage, model, ticket.kind, _chars(messages))
+
+    def note_rates(self, usage, model, kind, chars):
+        split = usage.get('cost_details') if isinstance(usage.get('cost_details'), dict) else {}
+        given, made = (split.get('upstream_inference_prompt_cost'), split.get('upstream_inference_completions_cost'))
+        if not isinstance(given, (int, float)) or not isinstance(made, (int, float)):
+            given, made = (float(usage['cost']), float(usage['cost']))
+        if chars > 0:
+            self.in_rate[model] = max(self.in_rate.get(model, 0.0), float(given) / chars)
+        self.out_seen[model, kind] = max(self.out_seen.get((model, kind), 0.0), float(made))
 
     def failed_call(self, result, data, row, model):
         error = result.error or {}
@@ -2355,7 +2374,7 @@ class Request:
         if self.no_credit:
             return None
         messages = [{'role': 'user', 'content': FORBID + '\n\nREQUEST:\n' + self.request}]
-        if not self.fits(LIGHT, messages):
+        if not self.fits(LIGHT, messages, 'forbid'):
             return None
         ticket = _Ticket('forbid', LIGHT, _request('forbid', LIGHT, messages, CALLS['forbid'].tokens, None), self.where(), round(self.clock(), 1))
         return (self.models.send(ticket, self.model_room()), messages)
@@ -7335,6 +7354,8 @@ class Interview:
     def _state(self) -> None:
         self.asked = False
         self.lane_misses: dict[int, int] = {}
+        self.lane_rank: dict[int, dict[str, int]] = {}
+        self.lane_asked: dict[int, set[str]] = {}
         self.plan_order: list[int] = []
         self.lanes: dict[int, list[str]] = {}
         self.lane_found: dict[int, int] = {}
@@ -7696,24 +7717,27 @@ class Interview:
 
     def set_lanes(self, lanes: dict[int, list[str]]) -> None:
         self.lanes = lanes
+        self.lane_rank = {n: {label: i for i, label in enumerate(labels)} for n, labels in lanes.items()}
         self.lane_found = {n: 0 for n in self.lanes}
         self.lane_spent = {n: 0 for n in self.lanes}
         self.lane_used = {n: set() for n in self.lanes}
 
     def next_ask(self, lanes: dict[int, list[str]], found: dict[int, int], spent: dict[int, int], used: dict[int, set[str]]) -> tuple[int, list[str]]:
         first = {n: i for i, n in enumerate(self.plan_order)}
-        for number in sorted(lanes, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
-            left = [label for label in lanes[number] if _words(label) not in used[number] and (not self.told_about(number, label))]
-            if left:
-                return (number, self.lead_first(left))
+        live = {n: [label for label in lanes[n] if _words(label) not in used[n] and (not self.told_about(n, label))] for n in lanes}
+        live = {n: left for n, left in live.items() if left}
+        for number in sorted(live, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
+            return (number, self.lead_first(live[number], -(-max(1, self.msgs_free()) // len(live)), self.lane_asked.get(number, set())))
         return (0, [])
 
-    def lead_first(self, left: list[str]) -> list[str]:
+    def lead_first(self, left: list[str], share: int=1, asked: Any=frozenset()) -> list[str]:
         width = self.list_now() if self.listing else 1
         if width <= 1:
             return left[:1]
-        leads = max(1, self.msgs_free())
-        return [left[0]] + left[leads:leads + width - 1]
+        leads = 1 if self.late_asked else max(1, share)
+        rest = left[leads:]
+        fill = [label for label in rest if _words(label) not in asked] + [label for label in rest if _words(label) in asked]
+        return [left[0]] + fill[:width - 1]
 
     def told_about(self, number: int, label: str) -> bool:
         mine = _spelled(label)
@@ -7759,6 +7783,7 @@ class Interview:
         return batch
 
     def settle(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
+        self.lane_asked.setdefault(number, set()).update((_words(label) for label in labels))
         used = self.lane_used.setdefault(number, set())
         if len(labels) == 1:
             used.add(_words(labels[0]))
@@ -7797,11 +7822,9 @@ class Interview:
         used.update((_words(label) for label in labels[:max(hit, 0) + 1]))
         rest = [label for label in self.lanes.get(number) or [] if label not in labels]
         self.lane_misses[number] = 0 if hit >= 0 else self.lane_misses.get(number, 0) + 1
-        if self.lane_misses[number] and self.lane_misses[number] % 2 == 0:
-            ahead = [label for _, _, label in sorted(((abs(i - (len(ahead) - 1) / 2), i, label) for i, label in enumerate(ahead)))]
-            self.lanes[number] = rest + ahead
-        else:
-            self.lanes[number] = ahead + rest
+        merged = ahead + rest
+        rank = self.lane_rank.get(number) or {}
+        self.lanes[number] = sorted(merged, key=lambda label: (rank.get(label, len(rank)), merged.index(label)))
         self.trace.append({'kind': 'list_settled', 'item': number, 'done': labels[:hit + 1], 'next': ahead[:4]})
 
     def answered_label(self, labels: list[str], new: list[str]) -> int:
@@ -8084,7 +8107,22 @@ class Interview:
         prompt = self.hear_prompt(sent, sizes)
         heard = self.ask('hear', prompt, list(models)) or {}
         checked = self.check_heard(sent, prompt[len(HEAR):], heard)
-        return checked if isinstance(checked, dict) else heard
+        return self.named_needs(sent, checked if isinstance(checked, dict) else heard)
+
+    def named_needs(self, sent: list[tuple[int, str, str]], heard: dict[str, Any]) -> dict[str, Any]:
+        needs = heard.get('needs') if isinstance(heard, dict) else None
+        if not isinstance(needs, list) or not needs:
+            return heard
+        said = _spelled(' '.join(re.findall('[A-Za-z0-9]+', ' '.join((str(answer) for _, _, answer in sent)))))
+        keep, gone = ([], [])
+        for entry in needs:
+            prop = str(entry.get('need') or '').partition(':')[0] if isinstance(entry, dict) else ''
+            words = _spelled(' '.join(re.findall('[A-Za-z0-9]+', prop)))
+            (gone if words and (not words <= said) else keep).append(entry)
+        if not gone:
+            return heard
+        self.trace.append({'kind': 'heard_unnamed', 'dropped': [str(e.get('need'))[:80] for e in gone]})
+        return {**heard, 'needs': keep}
 
     def hear_prompt(self, sent, sizes):
         prompt = HEAR + '\n\nITEMS:\n' + '\n'.join((f'item {n}: {it.name}' for n, it in enumerate(self.items, 1)))
@@ -8519,7 +8557,7 @@ class Chains:
         return records
 
     def trail_models(self, prompt: str) -> list[str]:
-        guess = self.heavy_guess(prompt)
+        guess = self.heavy_guess(prompt, 'trail')
         if self.cost + guess <= self.limits.spend_hard:
             return [LIGHT, HEAVY]
         self.trace.append({'kind': 'dear_trail_skipped', 'guess': round(guess, 4), 'cost': round(self.cost, 4)})
@@ -10352,6 +10390,8 @@ class CartGate:
         self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
         if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
             self.version += 1
+            if stage == 'choose':
+                self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
             return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
         self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
         return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))
@@ -11080,7 +11120,7 @@ class CartFit:
     def states_needs(self, ident: str, number: int) -> bool:
         return all((self.need_holds(ident, need) for owner, need in self.needs_now() if owner == number))
 
-    def need_holds(self, ident: str, need: str) -> bool:
+    def need_holds(self, ident: str, need: str, strict: bool=False) -> bool:
         prop, _, value = need.partition(':')
         cap = self.price_limit(need)
         if cap is not None and (self.price_of(ident) or cap + 1) <= cap:
@@ -11092,16 +11132,16 @@ class CartFit:
             return _reach_state(reach[0], reach[1], self.own_values(ident, prop.strip())) is True
         wanted, excluded = _need_parts(value)
         if wanted and excluded:
-            if self.excluded_held(ident, prop.strip(), wanted, excluded):
+            if self.excluded_held(ident, prop.strip(), wanted, excluded, strict):
                 return False
             value = wanted
-        return self.need_stated(ident, prop.strip(), _bare_value(value).strip())
+        return self.need_stated(ident, prop.strip(), _bare_value(value).strip(), strict)
 
-    def excluded_held(self, ident: str, prop: str, wanted: str, excluded: list[str]) -> bool:
-        return any((self.states_value(ident, prop, x) for x in excluded)) and (not self.need_stated(ident, prop, _bare_value(wanted).strip()))
+    def excluded_held(self, ident: str, prop: str, wanted: str, excluded: list[str], strict: bool=False) -> bool:
+        return any((self.states_value(ident, prop, x) for x in excluded)) and (not self.need_stated(ident, prop, _bare_value(wanted).strip(), strict))
 
-    def need_stated(self, ident: str, prop: str, value: str) -> bool:
-        pairs = self.prop_pairs(ident, prop)
+    def need_stated(self, ident: str, prop: str, value: str, strict: bool=False) -> bool:
+        pairs = self.prop_pairs(ident, prop, strict)
         if not pairs or not value:
             return False
         if re.match(NEAR_NEGATED, value, re.I):
@@ -11115,7 +11155,7 @@ class CartFit:
         if split(value) & barred:
             return False
         ways = [w for w in re.split('\\s+or\\s+', value, flags=re.I) if w.strip() and (not split(w) & STATED_LOOSE)]
-        return any((_near_holds(w, v, _ignored(prop, k)) for w in ways for k, v in pairs))
+        return any((_near_holds(w, v, _ignored(prop, k), strict) for w in ways for k, v in pairs))
 
     def prop_pairs(self, ident: str, prop: str, exact: bool=False) -> list[tuple[str, str]]:
         record = self.full.get(ident) or {}
@@ -11381,11 +11421,11 @@ class CartCheck:
         if ok:
             return ''
         problems = [str(p) for p in _items(got.get('problems'))][:5]
-        about = got.get('about')
-        problems = self.check_overruled(ids, problems, [str(a) for a in about] if isinstance(about, list) else [])
-        if not problems and isinstance(about, list) and about:
+        kept = self.check_overruled(ids, problems, got.get('about'), got.get('better'))
+        if problems and (not kept):
             self.verdicts[key] = True
             return ''
+        problems = kept
         self.leads = [i for i in self.leads if i not in ids]
         better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]
         text = 'A careful review says this cart is not right yet: ' + '; '.join(problems or ['see the requirements'])
@@ -11393,14 +11433,16 @@ class CartCheck:
             text += '. Listings that look better: ' + ', '.join(better)
         return text + '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'
 
-    def check_overruled(self, ids: list[str], problems: list[str], about: list[str]) -> list[str]:
-        if len(about) != len(problems):
+    def check_overruled(self, ids: list[str], problems: list[str], about: Any, better: Any) -> list[str]:
+        if not problems or not isinstance(about, list) or len(about) != len(problems) or _items(better) or self.overrule_barred(ids):
             return problems
-        kept, dropped = [], []
+        kept, dropped = ([], [])
+        others = [i for i in self.rows if i not in ids]
         for problem, said in zip(problems, about):
-            named = self.need_named(said)
-            lines = [i for i in ids if named and self.item_number(i) == named[0]]
-            if named and lines and all((self.need_holds(i, named[1]) for i in lines)):
+            owners = sorted({n for n, _ in self.needs_named(said)}) if not any((i in problem for i in others)) else []
+            need = self.needs_named(said)[0][1] if owners else ''
+            lines = {n: [i for i in ids if self.item_number(i) == n] for n in owners}
+            if owners and all(lines.values()) and all((self.need_holds(i, need, True) for n in owners for i in lines[n])):
                 dropped.append(problem)
             else:
                 kept.append(problem)
@@ -11408,14 +11450,28 @@ class CartCheck:
             self.trace.append({'kind': 'check_overruled', 'dropped': _clip(dropped, 200), 'kept': len(kept)})
         return kept
 
-    def need_named(self, said: str) -> tuple[int, str] | None:
-        words = _words(said)
-        best = None
-        for owner, need in self.needs_now() if words else []:
-            mine = _words(need)
-            if mine and (mine in words or words in mine) and (best is None or len(mine) > len(_words(best[1]))):
-                best = (owner, need)
-        return best
+    def needs_named(self, said: Any) -> list[tuple[int, str]]:
+        if not isinstance(said, str):
+            return []
+        text = _bare_need(re.sub('^\\s*item\\s*#?\\d+\\s*[:,.-]\\s*', '', said, flags=re.I))
+        if not text:
+            return []
+        return [(owner, need) for owner, need in self.needs_now() if _bare_need(need) == text]
+
+    def overrule_barred(self, ids: list[str]) -> bool:
+        each = self.brief.get('budget_scope') == 'each'
+        for i in ids:
+            n = self.item_number(i)
+            if not n or self.sold_out(i) or self.held_units(i) != self.items[n - 1].qty:
+                return True
+            cap = self.price_cap(n)
+            price = self.price_of(i)
+            if cap is not None and (price is None or price > cap + 1e-09):
+                return True
+            if each and isinstance(self.budget, (int, float)) and (price is None or price * self.items[n - 1].qty > self.budget + 1e-09):
+                return True
+        total = self.cart_total()
+        return isinstance(self.budget, (int, float)) and (not each) and (total is None or total > self.budget + 1e-09)
 
     def check_prompt(self, lead, ids):
         prompt = (CHECK.replace(CHECK_FIT, CHECK_FIT_UNREAD) if self.bound else CHECK) + '\n\nREQUEST:\n' + self.request + '\n\nREQUIREMENTS IN FORCE:\n' + self.ledger()
@@ -12245,7 +12301,7 @@ class Ending:
 
     def dear_review(self, judges, scope, got, prompt):
         if HEAVY in judges and (not scope) and (not self.no_credit) and (not self.audit_fits(got)):
-            guess = self.heavy_guess(prompt)
+            guess = self.heavy_guess(prompt, 'audit.dear')
             if self.cost + guess <= self.limits.spend_hard:
                 got = self.ask('audit.dear', prompt) or got
             else:
