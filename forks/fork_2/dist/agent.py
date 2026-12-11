@@ -10807,9 +10807,10 @@ class CartGate:
         return self.twin_pair(number, self.lead_first(live), used) if live else []
 
     def step_ask(self, text: str, number: int) -> str:
-        said = _plain_words(text)
+        tail = re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I)
+        said = _plain_words(tail.group(0)) if tail else frozenset()
         keys = [key for _, key, _, _ in self.key_table()]
-        if not number or not self.lanes or not re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I) or any((_spelled(k) and _spelled(k) <= said for k in keys)):
+        if not number or not self.lanes or not tail or any((_spelled(k) and _spelled(k) <= said for k in keys)):
             return text
         labels = self.item_ask(number)
         if not labels:

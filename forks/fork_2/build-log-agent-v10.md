@@ -15,6 +15,11 @@ $1.4803 at the start. Paid runs fall under the user's standing approval of the p
 
 **Spend after run57-58.** $11.0309 of $12.00, leaving $0.9691.
 
+| run59-f2v10-subject-replica | 20:21-20:44 | Smoke repeated on the widened trigger (`828e42d8`, build `70428f69d`), same command with `--limit-usd 0.55` | 824,482 | $0.3851 | 24/30; held-back revealed 3/8 |
+| run60-f2v10-basket4-subject | 20:21-20:37 | Baskets on the same bytes, `--limit-usd 0.20` | same | $0.0909 | **4/6 complete, 20/24 goals**, none declined |
+
+**Spend after run59-60.** $11.5069 of $12.00, leaving $0.4931.
+
 ## Plan items and their state
 
 All judges below ran on the working source. `checks/review_v9_cases.py` (new, plan section 3) holds the reviewers'
@@ -119,4 +124,34 @@ like?", to name pack type: 23/23.
 
 **The smoke.** run57-58 ran on `2fd1bea7`, one change before these bytes. The smoke is repeated on the bytes to be
 frozen, as the plan requires.
+
+## run59-60 on `828e42d8`: run-to-run spread, and one more F2 defect
+
+**The two v10 runs.** Their code differs only in the shelf-offer trigger.
+
+| | run57 (`2fd1bea7`) | run59 (`828e42d8`) |
+|---|---|---|
+| Correct of 30 | 28 | 24 |
+| Held-back revealed | 6/8 | 3/8 |
+| Basket goals | 18/24 | 20/24 |
+
+**Where they differ.**
+- **Decoy-first plans (the LLM's own ranking).** On the router, the dining set and the shirt, run59's planner put a
+  decoy before the held-back property in its block:
+  - "set pieces, pack size or table base";
+  - "plug type, wifi standard or network";
+  - "sleeves or style".
+
+  run57's plans did not. This is the plan-rank spread that the reviews and the I5 measurement name. It is not a code
+  difference.
+- **`t-fa3dff6e42`.** It bought a 2-cent listing, labelled `request_not_met`. That is a selection difference with no
+  v10 mechanism in its trace.
+- **`t-6fd2a792df`.** This one is a defect of this build. The gate model's offer was "The shelf has 44 sugar free cola
+  options; which one would you like?". `step_ask` tested the whole message for a listed key, and "options" is a cola
+  key, so it took the message as naming a property and left it.
+
+**The fix.** The key test now reads only the trailing question ("which one would you like?").
+`review_v9_cases`' cola case now carries an "options" key and the run59 message:
+- `70428f69d`'s bytes fail it (22/23);
+- the fixed bytes pass it (23/23).
 
