@@ -1,0 +1,60 @@
+{
+ "track": "fork_2 (fork of sasu_v8), agent train",
+ "receipt": {
+  "status": "ACCEPTED",
+  "agent_version_id": "06b1c18e-4993-77b8-8000-9f3b3fb20d6a",
+  "agent_name": "train",
+  "message": "Agent submitted successfully",
+  "next_allowed_at": "2026-12-12T09:38:14Z",
+  "submitted_by": "the user, with the ORO CLI (.venv-oro-cli/bin/oro submit)",
+  "inference": "connected=openrouter, default=openrouter"
+ },
+ "artifact": {
+  "path": "forks/fork_2/agent_v8.py",
+  "bytes": 799695,
+  "bytes_in_receipt": 799695,
+  "sha256": "1dab23efda5ac369ae9c0045b50c0ef3b59fd5c3e0b88b7b5454d1c705adf5cd",
+  "frozen_in": "c1a74c231",
+  "build": "a50e257d4",
+  "label": "U9 (R1, R2 with the v7 review's fixes)"
+ },
+ "hotkey_choice": {
+  "proposed": "emerald/hot2",
+  "final": "emerald/hot2",
+  "recommendation": "recommended (notes/submissions/fork2-v8-hotkey-check-2026-12-11)",
+  "followed": true
+ },
+ "staging": {
+  "source_public": "not re-checked, by the user's decision (sasu_v8 public since 2026-12-10T01:31:23Z)",
+  "agent_name_in_artifact": "0 occurrences of train as a word",
+  "size_in_receipt_matches": true
+ },
+ "server_status_2026-12-11T15:45Z": {
+  "version_number": 2,
+  "suite_id": 160,
+  "submitted_at": "2026-12-11T15:38:12.802359",
+  "state": "ELIGIBLE",
+  "required_successes": 2,
+  "success_count": 2,
+  "is_closed": true,
+  "final_score": 0.8834,
+  "is_active_qualifier": true,
+  "release_state": "HIDDEN",
+  "code_available_at": "2026-12-16T15:38:12.802359",
+  "eliminated_at": null
+ },
+ "pin": {
+  "decision": "not needed",
+  "why": [
+   "this version is the active qualifier on hot2 (is_active_qualifier true)",
+   "the earlier version on hot2 (train version 1, 06b1a93e-1129-7e5d-8000-8f587de472cd, agent_v0.py) was eliminated in race 50, so auto-pick can only choose this version",
+   "no earlier pin on hot2 is recorded (an existing pin survives new uploads; notes/cli-registration-and-submission.md)"
+  ],
+  "note": "pin and unpin are locked during QUALIFYING_CLOSED and RACE_RUNNING"
+ },
+ "evidence": [
+  "forks/fork_2/build-log-agent-v8.md",
+  "notes/review-fork2-v8-2026-12-11/README.md",
+  "notes/submissions/fork2-v8-hotkey-check-2026-12-11/README.md"
+ ]
+}
