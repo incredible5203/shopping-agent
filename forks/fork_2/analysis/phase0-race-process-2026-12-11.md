@@ -275,6 +275,26 @@ questions. Read with the world's rule (one subject per message, the first listed
   message.
 - It ties a request's hint to the closest attribute it sees, which can be a decoy.
 
+## 7e. Why some tasks fail for the whole field
+
+Race 49, by task group. A held-back requirement is "seen" when the shopper stated it to at least two episodes. The
+message limit is estimated from the most messages any agent sent, and the items from the most common order size.
+
+| Group | Tasks | Held-back requirements seen per task | Message limit | Items per task |
+|---|---|---|---|---|
+| Clean (10% or less process misses) | 18 | none in 15, one in 2, two in 1 | 2: 7, 3: 3, 4: 8 | one item in 10 |
+| Mixed | 25 | none in 2, one in 13, two or more in 10 | 2: 7, 3: 12, 4: 6 | one item in 12 |
+| Near-universal (90% or more) | 45 | **none in 23**, one in 17, two in 5 | 2: 16, 3: 15, 4: 14 | **several items in 42** |
+
+**Clean tasks are mostly tasks with nothing held back.** With no point to draw out, there is no process to miss.
+
+**Near-universal tasks are mostly several-item tasks.**
+- Each item can hold points, and the message limit is two to four.
+- One message counts for one subject, so every point needs its own message, asked first, on the right property.
+- In 23 of these tasks no agent ever drew a requirement out: no agent asked the right property first in a message.
+
+The field fails these tasks because of how it asks, not by chance.
+
 ## 8. What the local tests cannot see
 
 - **No process label in the qualifying replica.** 0 of its 3,922 labelled outcomes are `process_requirement_missed`.
