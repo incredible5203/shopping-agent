@@ -8,6 +8,7 @@ $0.7715 left at the start (build-log-agent-v3.md).
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run39 | 2026-12-11 07:46-08:02 | R20 replica, 30 goals (`replica_eval.py --workers 1 --limit-usd 0.70 --per-episode-calls 120`) | v4 working source, `0681895d…` (build `9338e0d1b`) | $0.4019 | **27/30**, inside v1-v3's range over runs 27-37 (25 to 29). Lost: `t-4c419a2ae3` (needs not found), `t-6d9462687c` (request not met, replica fallback search) and `t-6fd2a792df` (needs not found, `p-49ac068a9d5b`). 0 calls refused by the runner, no error, largest episode $0.0209. |
 
 ## Build (December 11, 07:25-07:55 UTC)
 
@@ -35,3 +36,22 @@ The working source `agent.py` is v3 plus the six packages of the plan. It is 783
 **Found while building.** These are open and outside the plan:
 - the reading writes a requirement's explanation as its value (`t-3254025544`);
 - a requirement stated without a marker word is not covered by check 3.
+
+## run39: the replica smoke
+
+**What v4's mechanisms did.**
+- One `silent_search` (`t-9bcd8e8a37`, correct).
+- No `pick_swap`, `proven_order` or `heard_ungrounded`.
+- No reading conflict.
+- Three `dear_review_skipped`, all in correct episodes.
+
+The new steps act only where their defects occur, which on this replica run was rare.
+
+**The three losses are the dialogue's held-back needs and a replica fallback, not v4's targets.**
+- `t-6fd2a792df` lost again on `p-49ac068a9d5b`. The held-back "pack type: single" was not drawn out in this run,
+  so there was no heard requirement for D3 to search on. D3 acts once it is heard (`checks/silent_search.py`).
+
+**Spend.** D-F2-1 ($6) has $0.3696 left. A basket smoke with one worker needs a runner limit of about $0.40, because
+of the runner's reservation of each call at the Sonnet price with its whole `max_tokens`. Below that, the last
+episodes would be refused, as in run36. The basket smoke therefore waits for the user's word on budget.
+
