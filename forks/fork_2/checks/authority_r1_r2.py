@@ -16,6 +16,16 @@ replica's glasses aisle:
 The late review must name no lead, and the review purchase (`complete_cart`) must buy nothing. **Control:** an added
 listing that states lens powers from -6.00 to +6.00 and a clear lens, named by the same reply, is named and bought.
 
+**v8: Wesley's v7 review.** A refusal is remembered only from a reply that refuses, postpones or asks a change (F1),
+and the late review reads an "item N" key as item N (F2). The review's scripts are run and judged by their tables:
+- `false_hold.py` (code path): "No special demand on that matter, madam, so carry on." and "No problem, go ahead."
+  are consents, so the order is bought with 1 or 3 messages; "Yes, go ahead." is bought; "No, please don't order it."
+  is not;
+- `model_gate_told.py` (model path, the approval as the last message): "yes" with a stated requirement, met by the
+  cart, is bought. "Hmm, it has to be wool, actually." is reported, not judged: the right outcome needs the real check
+  model;
+- `r2_item_keys.py`: fits keyed "1"/"2" and "item 1"/"item 2", both strictly proven, each give a lead.
+
 Usage: python3 -I checks/authority_r1_r2.py AGENT_PATH
 """
 import json
@@ -30,6 +40,7 @@ ROOT = HERE.parents[2]
 LIB = runpy.run_path(str(HERE / 'finish.py'), run_name='lib')
 V5 = ROOT / 'notes' / 'review-fork2-v5-2026-12-11' / 'scripts' / 'code'
 V6 = ROOT / 'notes' / 'review-fork2-v6-2026-12-11' / 'scripts'
+V7 = ROOT / 'notes' / 'review-fork2-v7-2026-12-11' / 'scripts'
 sys.path.insert(0, str(ROOT / 'tests'))
 import r20_replica_world as RW  # noqa: E402
 
@@ -58,6 +69,22 @@ def r1():
     final = next((l for l in text.splitlines() if l.startswith('final:')), '')
     asks = int((re.search(r'asks (\d+)', final) or [0, '0'])[1])
     out.append(('R1 control: "wait, not yet", then "yes" later: bought after the second ask', 'bought' in final and asks >= 2, final[:120]))
+    text = script(V7 / 'false_hold.py')
+    rows = [l for l in text.splitlines() if l.startswith('messages')]
+    consent = [l for l in rows if "No, please" not in l]
+    refusal = [l for l in rows if "No, please" in l]
+    out.append(('F1 code path: consents worded with "no" ("No problem, go ahead.") are bought, 1 and 3 messages', len(consent) == 6 and all("bought {'p-h1': 1}" in l for l in consent), f'{sum("bought {" in l for l in consent)} of {len(consent)}'))
+    out.append(('F1 code path: "No, please don\'t order it." is not bought', len(refusal) == 2 and all('bought None' in l for l in refusal), f'{sum("bought None" in l for l in refusal)} of {len(refusal)}'))
+    text = script(V7 / 'model_gate_told.py')
+    rows = [l for l in text.splitlines() if l.startswith('reply')]
+    consent = [l for l in rows if 'wool' not in l]
+    out.append(('F1 model path: "yes" with a stated requirement the cart meets is bought (last message)', len(consent) == 3 and all("bought {'p-h1': 1}" in l for l in consent), f'{sum("bought {" in l for l in consent)} of {len(consent)}'))
+    for l in rows:
+        if 'wool' in l:
+            print('reported (needs the real check model):', l[:120])
+    text = script(V7 / 'r2_item_keys.py')
+    rows = [l for l in text.splitlines() if l.startswith('keys')]
+    out.append(('F2 the late review names proven fits keyed "1" and "item 1" alike', len(rows) == 2 and all('lead True' in l for l in rows), ' / '.join(l[:40] + ('lead True' if 'lead True' in l else 'lead False') for l in rows)))
     return out
 
 

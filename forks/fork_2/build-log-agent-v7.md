@@ -60,3 +60,34 @@ The working source is 799,465 bytes, SHA-256 `8ede13d9…`, and `dist/agent.py` 
 - **The replica's 25** is one run's reading at the bottom of the range. v3 reached 26 and v6 27 on the same runner.
 
 **Spend.** run46 and run47 cost $0.5278. D-F2-1 ($8.00) spend is $7.6292, leaving $0.3708.
+
+## Wesley's v7 review: the builder's assessment (December 11, 13:20-13:40 UTC)
+
+The review is [notes/review-fork2-v7-2026-12-11](../../notes/review-fork2-v7-2026-12-11/README.md) (`1845f825f`,
+`40d121faa`). Its verdict: R1 works for real refusals and R2 works as planned, but v7 as built should not replace v6.
+F1 turns a consent at the approval step into no purchase.
+
+**How it was checked.**
+- `false_hold.py`, `model_gate_told.py` and `r2_item_keys.py` were rerun on v6 and v7.
+- `paid_run_counts.py` was rerun on the repository.
+- `HOLD_REPLY`, `gate`, `fit_proven` and `code_rules_out` were read.
+- `approval_replies.py` was not rerun: its input, the race-phase message table, is not in the repository. Its counts
+  are taken as reported.
+
+| Finding | Verdict | Cause |
+|---|---|---|
+| R1 fixed for real refusals; R2 done as planned | **Agreed.** | |
+| **F1** A consent at approval ends without a purchase | **Confirmed, on both paths, a regression from v6.** <ul><li>Code path: "No special demand on that matter, madam, so carry on." and "No problem, go ahead." are not bought with 1 or 3 messages (v6 buys).</li><li>Model path: "Yes, go ahead, as long as it is black." and "Yes, go ahead. Oh, and it has to be cotton." as the last message are not bought (v6 buys).</li></ul> | R1 records whatever stops the order-stage gate as a refusal. <ul><li>`HOLD_REPLY` reads any "no" that opens a reply as a hold, except before five listed words.</li><li>The model path records `told`, a stated requirement, as a refusal.</li><li>The GATE prompt defines `hold` only as "what a reply asks to change". A pure refusal therefore has no field of its own.</li></ul> |
+| **F2** The late review drops proven fits keyed "item N" | **Confirmed.** | `fit_proven` read the key with `_count`, while `audit_fits` uses `_item_number`. `code_rules_out` has the same mismatch, from v3. |
+| The exposure (gate at the order stage 6 times in 913 recorded episodes; no hold; 0 refusals among 67 race approval replies) | **Agreed**, with `paid_run_counts.py` reproduced. | |
+| Still open (B7, answers inside tool results, D3's value-word search, the power scale, confused replies) | **Agreed.** | |
+
+**Fixes, in the working source (v8):**
+- **"No" is read as a refusal only as an interjection:** followed by punctuation, the end, "thanks", "thank you" or
+  "way". As the determiner of a noun phrase ("No problem", "No special demand", "No opinion") it is consent. One
+  grammatical rule replaces the five-word exempt list, so no dialect word needs adding.
+- **A refusal is remembered only from the model's `hold`,** never from `told`. A stated requirement is a re-check
+  again, as in v6.
+- **The GATE prompt's `hold`** is "what a reply refuses, postpones or asks to change before going on", so a refusal
+  has a field that means it.
+- **`fit_proven` and `code_rules_out` read the item key with `_item_number`,** the same parser as `audit_fits`.
