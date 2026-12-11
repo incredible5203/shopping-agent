@@ -82,12 +82,12 @@ the cola (`t-6fd2a792df`).
 | I3 the step names its property | Built (`step_ask`, and `code_gate_text` around the shelf offer) | The cola step on I1's replica: "Which pack type would you like: single or multipack?" reveals pack type in 20 of 20 seeds; v8's "…; which would you like?" in 0 |
 | I4 twin keys together, categorical first | Built (`twin_pair`) | `twin_keys` 4/4; the record's 8/8 with "pack type" first |
 | I5 lead allocation by measured yield | Built: consecutive blocks | `checks/lead_allocation.py`: 23/32 and 23/32, against v8's 19 and 20 |
-| P1 one basket check on every purchase | Built, with the forced buy's rebuild | `checks/purchase_validation.py` 7/7 (v8 1/7); `finish` 13/13 |
+| P1 one basket check on every purchase | Built on `finish`'s forced buy (with its rebuild), `order_proven`, the review purchase and `swap_checkout`. **Not** on the loop's checkout, the rebuild's retry or `bare_finish`, though the plan lists them (corrected after the reviews: Wesley V6, Codex V1) | `checks/purchase_validation.py` 7/7 (v8 1/7); `finish` 13/13 |
 | P2 a new requirement at the approval is re-checked | Built | `purchase_validation` (the C3 wool case: no purchase); controls bought |
 | P3 the approval reserve | The reserve already exists (`keep_messages`); `unproven_steps` probed, reproduced and narrowed | `checks/approval_proof.py` 4/4 (v8 3/4) |
 | P4 D2 runs the choose step | Built | `purchase_validation` |
 | P5 the code writes the approval question | Built | `purchase_validation` |
-| H1 grounding: units, item, withdrawals | Built, with unit conversion and the free-versus-need rule | `checks/hearing_layer.py` 13/13 (v8 6/13); probe05 |
+| H1 grounding: units, item, withdrawals | Built, with unit conversion and the free-versus-need rule. The plan's "no clamping" in `entry_item` was **not** built; `owns_reply` rejects an invalid item number first (corrected after the reviews) | `checks/hearing_layer.py` 13/13 (v8 6/13); probe05 |
 | H2 the quiet path only for no preference | Built | `hearing_layer` |
 | Q6 title preference | Built (a soft preference, no exclusion) | `checks/title_preference.py` 3/3 |
 
@@ -284,4 +284,13 @@ These bytes are frozen as `agent_v9.py` ([record](agent_v9.json), label "U10 (v9
 purchase validation, hearing, title preference)"), build commit `994bd9ea2`, 815,534 bytes, SHA-256
 `84ad97c03234f468e8cbf1b88c287f4008fba5101af445b4adadc73ac2d3a43d`. The gate report is `dist/gate-v9.json`. Next:
 Wesley's review. v8 stays the submitted version until a decision is made.
+
+## After the reviews
+
+Codex ([review_KevinC.md](../../notes/review-fork2-v9-2026-12-11/review_KevinC.md)) and Wesley
+([README.md](../../notes/review-fork2-v9-2026-12-11/README.md)) reviewed these bytes. Both conclude that v9 should
+not replace v8. The assessment is
+[assessment-kevin.md](../../notes/review-fork2-v9-2026-12-11/assessment-kevin.md): the high findings V1-V3, the
+repair after approval and the ungrounded gate reading are confirmed. The two rows above were corrected where this log
+had overclaimed.
 

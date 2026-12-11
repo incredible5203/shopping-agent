@@ -1,0 +1,8 @@
+== v9
+C-V2b repair after approval: asked ['Before I place the order: The basket holds 1 line, total 7000. Shall I go ahead?'] | bought {'p-h1': 1} | messages left 1
+C-V2c proof by an unrelated message: unproven 0 (0 = the informational message proves the approval)
+C-V3a no check verdict (only cotton stated): bought {'p-k1': 1} | musts [] told ['material: wool']
+C-V3b gate reading not grounded (reply accepts cotton): bought {'p-k3': 1} | told ['material: wool']
+C-V6i quiet path on "Anything but oak.": skipped the reader = True
+C-V1a one unit where two are asked: faults []
+C-V1b an extra line no item owns: faults []
