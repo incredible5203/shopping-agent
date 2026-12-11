@@ -1,0 +1,2220 @@
+[
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "cola": 126.0,
+   "sweatshirt or hoodie": 8300.0,
+   "maternity bottoms": 965.0
+  },
+  "total": 2800,
+  "at": 9.3
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matches the requirements",
+    "approval": false
+   }
+  ],
+  "at": 9.3
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 9.3
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sneakers",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "toe style: round toe"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 126,
+     "pick": "any",
+     "musts": [
+      "pack type: single can or bottle"
+     ]
+    },
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 8300,
+     "pick": "cheapest",
+     "musts": [
+      "material: 100% cotton"
+     ]
+    },
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 965,
+     "pick": "any",
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": 2800,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Finish within 128 steps",
+    "Send at most 3 messages",
+    "Ask one question at a time"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "locate_listings",
+    "open": "open",
+    "offer": null,
+    "compare": "line_up_options",
+    "ask": "ask_buyer",
+    "cart": "stash_to_cart",
+    "cart_view": null,
+    "buy": "order_item",
+    "refuse": "pass_request"
+   },
+   "search_words": {
+    "tool": "locate_listings",
+    "field": "search_for_string",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 9.3
+ },
+ {
+  "kind": "shape",
+  "tool": "locate_listings",
+  "shape": {
+   "rows": "entries",
+   "count": "tally",
+   "next": "onward_key",
+   "next_arg": "result_results_page",
+   "price": "price",
+   "stock": "in_stock"
+  },
+  "at": 13.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ff8f5c26c79a",
+   "p-26441457bcd5",
+   "p-1e19c28c3132",
+   "p-461880415d96"
+  ],
+  "opened": 4,
+  "at": 13.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-f1dd99609db5",
+   "p-7bce3123b485",
+   "p-aab96baeb46c",
+   "p-3b21626173d3"
+  ],
+  "opened": 4,
+  "at": 14.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae616979bfe8",
+   "p-a4a6408b389f",
+   "p-baa650961a1e",
+   "p-137822d008c1"
+  ],
+  "opened": 4,
+  "at": 14.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-8a1e961fc50a",
+   "p-f5c4d0e639e6",
+   "p-a7cb907965b6",
+   "p-49ac068a9d5b"
+  ],
+  "opened": 4,
+  "at": 15.1
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-eb4d46dfb609",
+   "p-fd4dfa741d43",
+   "p-9e8d66c01d31",
+   "p-4806cd8dc6a0"
+  ],
+  "opened": 4,
+  "at": 15.6
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-47ad4ce4c539",
+   "p-60372369538f",
+   "p-c91432291428",
+   "p-a64200ceecce"
+  ],
+  "opened": 4,
+  "at": 16.1
+ },
+ {
+  "kind": "first_moves",
+  "rows": 28,
+  "opened": 24,
+  "at": 16.1
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0019,
+  "guess": 0.0242,
+  "loop_room": 0.0172,
+  "at": 16.1
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "Whatever goes into them"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "dietary needs",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fit",
+    "hint": "feels wrong the moment I'm in it"
+   },
+   {
+    "item": 3,
+    "label": "color",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "sleeve length",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "waist",
+    "hint": "six months along and the wardrobe I'd normally use isn't playing its part"
+   },
+   {
+    "item": 4,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "bottoms type",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "material",
+    "style",
+    "closure",
+    "size",
+    "color",
+    "lifestyle",
+    "width",
+    "pattern"
+   ],
+   "2": [
+    "flavor",
+    "packaging type",
+    "dietary needs",
+    "series",
+    "capacity",
+    "pack size",
+    "color family",
+    "organic"
+   ],
+   "3": [
+    "fit",
+    "color",
+    "size",
+    "sleeve length",
+    "fabric weight",
+    "available sizes",
+    "care",
+    "hem"
+   ],
+   "4": [
+    "waist",
+    "style",
+    "bottoms type",
+    "material",
+    "pants length",
+    "skirt length",
+    "fa general styles",
+    "fit"
+   ]
+  },
+  "at": 26.9
+ },
+ {
+  "kind": "ask",
+  "q": "What material would you like for the sneakers?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 26.9
+ },
+ {
+  "kind": "ask",
+  "q": "What fit would you like for the sweatshirt or hoodie?",
+  "a": "Ask me singly, please, since I am typing with chalk on my fingers.",
+  "at": 28.0
+ },
+ {
+  "kind": "ask",
+  "q": "What waist would you like for the maternity bottoms?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 29.6
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton hoodie\"}"
+   }
+  ],
+  "at": 39.3
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton sweatshirt",
+  "to": "100% cotton",
+  "rows": 4,
+  "at": 39.6
+ },
+ {
+  "kind": "turn",
+  "text": "Item 4 (maternity bottoms) is the Ice Silk formal pants at 214. The sweatshirt is the problem: the only 100% cotton candidate so far is 3500, which breaks the 2800 total. I'll look for a cheaper 100% cotton sweatshirt and read the candidates before carting.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":2}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton crewneck hoodie\"}"
+   }
+  ],
+  "at": 48.1
+ },
+ {
+  "kind": "shorter",
+  "from": "cotton crewneck hoodie",
+  "to": "cotton crewneck",
+  "rows": 4,
+  "at": 48.1
+ },
+ {
+  "kind": "turn",
+  "text": "Settled so far: sneakers pick is Rata p-1e19c28c3132 (round toe, in stock, 435). Cola pick is Vexbelvo Zero Sugar p-49ac068a9d5b (single can, 18). Maternity bottoms pick is Ice Silk p-7bce3123b485 (formal, 214). The sweatshirt is still open: the cheapest 100% cotton listing seen so far is 3500, whic",
+  "calls": [
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-1e19c28c3132\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-49ac068a9d5b\",\"number_wanted\":1}"
+   },
+   {
+    "name": "stash_to_cart",
+    "arguments": "{\"listing_number\":\"p-7bce3123b485\",\"number_wanted\":1}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie\"}"
+   }
+  ],
+  "at": 54.8
+ },
+ {
+  "kind": "turn",
+  "text": "Cart so far: sneakers (435), cola (18) and maternity bottoms (214), total 667. The ledger caps the whole order at 2800, so the sweatshirt has to be 100% cotton and at most 2133. None of the 100% cotton sweatshirts I've read so far fit that, so I'll check the next page of results.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":3}"
+   }
+  ],
+  "at": 60.0
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton sweatshirt",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 60.0
+ },
+ {
+  "kind": "turn",
+  "text": "Cart holds the sneakers (435), cola (18) and maternity bottoms (214), total 667. That leaves 2133 for the sweatshirt. Every 100% cotton sweatshirt I've read so far costs more than that, so I'm running one more search for a cheaper one.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton fleece sweatshirt\"}"
+   }
+  ],
+  "at": 64.2
+ },
+ {
+  "kind": "turn",
+  "text": "Cart holds sneakers (435), cola (18) and maternity bottoms (214), total 667. The sweatshirt must be 100% cotton and at most 2133 to stay inside the 2800 total. Every 100% cotton sweatshirt read so far costs more than that. I'll check the remaining pages before deciding.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":4}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton fleece sweatshirt\",\"result_results_page\":2}"
+   }
+  ],
+  "at": 68.6
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton sweatshirt",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 68.6
+ },
+ {
+  "kind": "turn",
+  "text": "The sweatshirt can't fit within the 2800 total. The cheapest 100% cotton sweatshirt-department listing I found is the Waffle Lounge Jogger at 3500, and the other three items already take 667, so the total would be 4167. Nothing at 100% cotton costs 2133 or less, so I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "pass_request",
+    "arguments": "{}"
+   }
+  ],
+  "at": 77.4
+ },
+ {
+  "kind": "rank_open",
+  "where": "any",
+  "items": [
+   2
+  ],
+  "ids": [],
+  "read": 0,
+  "room": 91,
+  "at": 77.4
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 77.4
+ },
+ {
+  "kind": "read_on",
+  "steps": 13,
+  "sets": 4,
+  "new_rows": 24,
+  "at": 77.4
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 77.4
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 13,
+  "searches": 12,
+  "opened": 4,
+  "at": 77.4
+ },
+ {
+  "kind": "audit_records",
+  "full": 31,
+  "judged": 15,
+  "names": 20,
+  "chars": 15161,
+  "at": 77.4
+ },
+ {
+  "kind": "audit",
+  "got": {
+   "fits": {
+    "3": []
+   },
+   "set_aside": [],
+   "open": [],
+   "reason": "No sweatshirt or hoodie among the opened listings is both 100% cotton and in stock within the 8300 US cent ceiling: the cotton-blend ones fail on material, and the two 100% cotton items are a T-shirt and joggers, not sweatshirts or hoodies."
+  },
+  "about": [
+   3
+  ],
+  "at": 89.4
+ },
+ {
+  "kind": "rows_judged",
+  "item": 3,
+  "rows": 6,
+  "got": 6,
+  "met": [
+   "p-89f33bbdec52",
+   "p-9dff15eed775"
+  ],
+  "breaks": [
+   "p-5a9ed3fc8951",
+   "p-eed2cdbc196f",
+   "p-8566d81c7c8d",
+   "p-bf53490850c9"
+  ],
+  "at": 94.5
+ },
+ {
+  "kind": "turn",
+  "text": "The earlier pass_request returned \"not run yet\", so the episode is still open. The sweatshirt is still unfilled, and the budget left for it is 2133 (2800 minus the 667 already in the cart). Four unopened candidates are at or under that, so I'll open them side by side to check cotton content and stoc",
+  "calls": [
+   {
+    "name": "line_up_options",
+    "arguments": "{\"target_skus\":[\"p-eed2cdbc196f\",\"p-8566d81c7c8d\",\"p-89f33bbdec52\",\"p-5a9ed3fc8951\"]}"
+   }
+  ],
+  "at": 97.5
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the sneakers, cola and maternity pants, for 667. The sweatshirt has 2133 left, and two unopened candidates fall under that: p-89f33bbdec52 at 1605 and p-5a9ed3fc8951 at 1945. I'll open both to check their cotton content and stock.",
+  "calls": [
+   {
+    "name": "line_up_options",
+    "arguments": "{\"target_skus\":[\"p-89f33bbdec52\",\"p-5a9ed3fc8951\"]}"
+   }
+  ],
+  "at": 100.3
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 can't be filled within the 2800 total. The only 100% cotton sweatshirt candidates are priced at 3500 or more, and the other sweatshirts I checked are blends. Items 1, 2 and 4 are in the cart at 667, but without a sweatshirt the request can't be completed, so I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "pass_request",
+    "arguments": "{}"
+   }
+  ],
+  "at": 104.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 21,
+  "sets": 5,
+  "new_rows": 24,
+  "at": 104.5
+ },
+ {
+  "kind": "rows_judged",
+  "item": 3,
+  "rows": 5,
+  "got": 5,
+  "met": [],
+  "breaks": [
+   "p-3cd39e875c73"
+  ],
+  "at": 108.5
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 is still unfilled. The sweatshirt has to be 100% cotton and fit within the 2800 total, so it can cost at most 2133 with the other three lines at 667. The only unopened listings under that limit are not worth checking, because the remaining ones cost 2190 or more. Nothing I've read is both 100",
+  "calls": [
+   {
+    "name": "pass_request",
+    "arguments": "{}"
+   }
+  ],
+  "at": 111.8
+ },
+ {
+  "kind": "decline_held",
+  "hold": 1,
+  "read": {
+   "3": [
+    75,
+    109
+   ]
+  },
+  "at": 111.8
+ },
+ {
+  "kind": "turn",
+  "text": "The ledger confirms item 3 is the only open line, and the sweatshirt must be 100% cotton and at most 2133 cents once the 667 already in the cart is counted. About 75 of the 109 sweatshirt rows are still unread, so I'll search the item name alone and page through it.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"sweatshirt\"}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"hoodie\"}"
+   }
+  ],
+  "at": 115.1
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 is still open. The ledger caps the whole order at 2800, so the sweatshirt must be 100% cotton and at most 2133 once the 667 already in the cart is counted. I'll check the next page of the 100% cotton sweatshirt search and try a cotton hoodie query.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":5}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton hoodie sweatshirt\"}"
+   }
+  ],
+  "at": 120.3
+ },
+ {
+  "kind": "shorter",
+  "from": "100% cotton hoodie sweatshirt",
+  "to": "100% cotton",
+  "rows": 4,
+  "known": true,
+  "at": 120.3
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds the sneakers, cola and maternity bottoms (667). The sweatshirt must be 100% cotton and at most 2133 to keep the total within 2800. I'll read the last unread page of the 100% cotton sweatshirt search before deciding.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"100% cotton sweatshirt\",\"result_results_page\":6}"
+   }
+  ],
+  "at": 123.6
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 still has no fitting listing. The cart holds 667, so the sweatshirt has to be 100% cotton and at most 2133. I'll run one more search for cotton sweatshirts before deciding.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"organic cotton sweatshirt\"}"
+   }
+  ],
+  "at": 126.9
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 still has no fitting listing. Within the 2800 total, the sweatshirt must be 100% cotton and cost at most 2133. The cheapest 100% cotton sweatshirt I've read is 3500, and the rest are blends or cost more. I'm ending without a purchase.",
+  "calls": [
+   {
+    "name": "pass_request",
+    "arguments": "{}"
+   }
+  ],
+  "at": 133.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 5,
+  "sets": 1,
+  "new_rows": 0,
+  "at": 133.5
+ },
+ {
+  "kind": "decline_held",
+  "hold": 2,
+  "read": {
+   "3": [
+    75,
+    222
+   ]
+  },
+  "at": 133.5
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 has no cart line yet, and the only fitting 100% cotton candidate so far (Waffle Lounge Jogger, 3500) would take the total over 2800. Before carting anything over budget, I'll search the unread sweatshirt rows for a cheaper 100% cotton one.",
+  "calls": [
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"cotton crewneck sweatshirt\",\"result_results_page\":2}"
+   },
+   {
+    "name": "locate_listings",
+    "arguments": "{\"search_for_string\":\"sweatshirt 100% cotton men\"}"
+   }
+  ],
+  "at": 139.1
+ },
+ {
+  "kind": "turn",
+  "text": "Item 3 can't fit. The cheapest 100% cotton sweatshirt or hoodie I've read costs 3500, and the total budget leaves only 2133 after the 667 already in the cart. Adding it would break the 2800 limit, so I'm ending without a purchase and not naming any listing.",
+  "calls": [
+   {
+    "name": "pass_request",
+    "arguments": "{}"
+   }
+  ],
+  "at": 142.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 5,
+  "sets": 1,
+  "new_rows": 2,
+  "at": 142.5
+ },
+ {
+  "kind": "rows_judged",
+  "item": 3,
+  "rows": 1,
+  "got": 1,
+  "met": [],
+  "breaks": [
+   "p-e42eb14c2a26"
+  ],
+  "at": 144.9
+ },
+ {
+  "kind": "fill_facts",
+  "n": 6,
+  "at": 144.9
+ },
+ {
+  "kind": "near_open",
+  "item": 3,
+  "need": "fill",
+  "rows": 6,
+  "opened": [
+   "p-9dff15eed775",
+   "p-30cb3480e554",
+   "p-e99af3beed68",
+   "p-e42eb14c2a26",
+   "p-bf53490850c9",
+   "p-3cd39e875c73"
+  ],
+  "left": 22,
+  "at": 144.9
+ },
+ {
+  "kind": "decline_filled",
+  "filled": false,
+  "lines": [
+   "p-1e19c28c3132",
+   "p-49ac068a9d5b",
+   "p-7bce3123b485"
+  ],
+  "at": 145.0
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 107,
+  "cost": 0.02898,
+  "calls": 28,
+  "at": 145.0
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 9.28,
+    "in": 4016,
+    "cached": 0,
+    "written": 0,
+    "out": 2072,
+    "thought": 1577,
+    "usd": 0.0014376,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 3.15,
+    "in": 1171,
+    "cached": 0,
+    "written": 0,
+    "out": 366,
+    "thought": 324,
+    "usd": 0.0003001,
+    "end": "stop"
+   },
+   {
+    "at": 11.8,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.29,
+    "in": 861,
+    "cached": 0,
+    "written": 0,
+    "out": 209,
+    "thought": 152,
+    "usd": 0.0001906,
+    "end": "stop"
+   },
+   {
+    "at": 16.1,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 10.75,
+    "in": 3973,
+    "cached": 0,
+    "written": 0,
+    "out": 2272,
+    "thought": 1947,
+    "usd": 0.0015333,
+    "end": "stop"
+   },
+   {
+    "at": 26.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.16,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 122,
+    "thought": 75,
+    "usd": 0.0001679,
+    "end": "stop"
+   },
+   {
+    "at": 28.0,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.6,
+    "in": 1083,
+    "cached": 0,
+    "written": 0,
+    "out": 214,
+    "thought": 180,
+    "usd": 0.0002153,
+    "end": "stop"
+   },
+   {
+    "at": 29.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.2,
+    "in": 1076,
+    "cached": 0,
+    "written": 0,
+    "out": 143,
+    "thought": 95,
+    "usd": 0.0001791,
+    "end": "stop"
+   },
+   {
+    "at": 30.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 8.51,
+    "in": 18817,
+    "cached": 0,
+    "written": 18440,
+    "out": 1681,
+    "thought": 1561,
+    "usd": 0.0031832,
+    "end": "tool_calls"
+   },
+   {
+    "at": 39.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 8.21,
+    "in": 21997,
+    "cached": 18440,
+    "written": 3178,
+    "out": 1731,
+    "thought": 1479,
+    "usd": 0.00148505,
+    "end": "tool_calls"
+   },
+   {
+    "at": 48.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.7,
+    "in": 25581,
+    "cached": 21618,
+    "written": 3584,
+    "out": 1395,
+    "thought": 910,
+    "usd": 0.00139958,
+    "end": "tool_calls"
+   },
+   {
+    "at": 54.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.26,
+    "in": 27706,
+    "cached": 25202,
+    "written": 2033,
+    "out": 974,
+    "thought": 778,
+    "usd": 0.001040245,
+    "end": "tool_calls"
+   },
+   {
+    "at": 60.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.16,
+    "in": 30010,
+    "cached": 27235,
+    "written": 2304,
+    "out": 800,
+    "thought": 644,
+    "usd": 0.00100745,
+    "end": "tool_calls"
+   },
+   {
+    "at": 64.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.35,
+    "in": 31281,
+    "cached": 29539,
+    "written": 1271,
+    "out": 867,
+    "thought": 588,
+    "usd": 0.000934865,
+    "end": "tool_calls"
+   },
+   {
+    "at": 68.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 8.78,
+    "in": 34590,
+    "cached": 30810,
+    "written": 3309,
+    "out": 1751,
+    "thought": 1611,
+    "usd": 0.001644325,
+    "end": "tool_calls"
+   },
+   {
+    "at": 77.4,
+    "call": "audit",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>audit_call",
+    "seconds": 12.02,
+    "in": 11162,
+    "cached": 0,
+    "written": 0,
+    "out": 2779,
+    "thought": 2648,
+    "usd": 0.0025057,
+    "end": "stop"
+   },
+   {
+    "at": 89.4,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 5.02,
+    "in": 2743,
+    "cached": 0,
+    "written": 0,
+    "out": 951,
+    "thought": 856,
+    "usd": 0.0007498,
+    "end": "stop"
+   },
+   {
+    "at": 94.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.04,
+    "in": 35122,
+    "cached": 34119,
+    "written": 532,
+    "out": 456,
+    "thought": 252,
+    "usd": 0.00068279,
+    "end": "tool_calls"
+   },
+   {
+    "at": 97.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.75,
+    "in": 36409,
+    "cached": 34651,
+    "written": 1287,
+    "out": 472,
+    "thought": 291,
+    "usd": 0.000790485,
+    "end": "tool_calls"
+   },
+   {
+    "at": 100.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.19,
+    "in": 37656,
+    "cached": 35938,
+    "written": 1247,
+    "out": 713,
+    "thought": 573,
+    "usd": 0.000918855,
+    "end": "tool_calls"
+   },
+   {
+    "at": 104.5,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 3.99,
+    "in": 1989,
+    "cached": 0,
+    "written": 0,
+    "out": 608,
+    "thought": 580,
+    "usd": 0.0005029,
+    "end": "stop"
+   },
+   {
+    "at": 108.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.28,
+    "in": 38071,
+    "cached": 37185,
+    "written": 415,
+    "out": 526,
+    "thought": 372,
+    "usd": 0.000733825,
+    "end": "tool_calls"
+   },
+   {
+    "at": 111.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.35,
+    "in": 38389,
+    "cached": 37600,
+    "written": 318,
+    "out": 551,
+    "thought": 346,
+    "usd": 0.00073835,
+    "end": "tool_calls"
+   },
+   {
+    "at": 115.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.18,
+    "in": 40747,
+    "cached": 37918,
+    "written": 2358,
+    "out": 1020,
+    "thought": 772,
+    "usd": 0.00123103,
+    "end": "tool_calls"
+   },
+   {
+    "at": 120.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.29,
+    "in": 44027,
+    "cached": 40276,
+    "written": 3280,
+    "out": 538,
+    "thought": 364,
+    "usd": 0.00112886,
+    "end": "tool_calls"
+   },
+   {
+    "at": 123.7,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.21,
+    "in": 45304,
+    "cached": 43556,
+    "written": 1277,
+    "out": 521,
+    "thought": 389,
+    "usd": 0.000902785,
+    "end": "tool_calls"
+   },
+   {
+    "at": 126.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.58,
+    "in": 45976,
+    "cached": 44833,
+    "written": 672,
+    "out": 1161,
+    "thought": 1038,
+    "usd": 0.00115993,
+    "end": "tool_calls"
+   },
+   {
+    "at": 133.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 5.61,
+    "in": 46343,
+    "cached": 45505,
+    "written": 287,
+    "out": 949,
+    "thought": 700,
+    "usd": 0.001020525,
+    "end": "tool_calls"
+   },
+   {
+    "at": 139.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.41,
+    "in": 48082,
+    "cached": 45792,
+    "written": 1739,
+    "out": 502,
+    "thought": 376,
+    "usd": 0.000981395,
+    "end": "tool_calls"
+   },
+   {
+    "at": 142.6,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 2.32,
+    "in": 1061,
+    "cached": 0,
+    "written": 0,
+    "out": 211,
+    "thought": 182,
+    "usd": 0.0002116,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    9.3,
+    "first_moves",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    9.3,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    3,
+    9.8,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    10.3,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    10.8,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    11.3,
+    "first_moves",
+    "locate_listings",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    13.1,
+    "first_moves>more_rows_for_keys",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    13.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    13.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    10,
+    14.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    11,
+    14.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    12,
+    15.1,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    13,
+    15.6,
+    "first_moves>widen",
+    "line_up_options",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    14,
+    26.9,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    15,
+    28.0,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    16,
+    29.6,
+    "interview>send",
+    "ask_buyer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    39.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    39.4,
+    "run_calls>shorter_search",
+    "locate_listings",
+    0.25,
+    0.24,
+    1
+   ],
+   [
+    19,
+    39.6,
+    "run_calls",
+    "locate_listings",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    20,
+    48.1,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    48.1,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    48.1,
+    "run_calls>shorter_search",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    54.8,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    54.8,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    54.8,
+    "run_calls",
+    "stash_to_cart",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    54.8,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    27,
+    60.0,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    64.2,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    68.6,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    68.6,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    33,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    34,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    35,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    37,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    38,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    39,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    40,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    41,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    42,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    43,
+    77.4,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    44,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    45,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    46,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    47,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    48,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    49,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    50,
+    77.4,
+    "run_calls>read_on",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    51,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    52,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    53,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    54,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    55,
+    77.4,
+    "run_calls>hunt_fits",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    56,
+    77.4,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    57,
+    77.4,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    58,
+    77.4,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    59,
+    77.4,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    60,
+    97.5,
+    "run_calls",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    61,
+    100.3,
+    "run_calls",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    62,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    63,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    64,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    65,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    66,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    67,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    68,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    69,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    70,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    71,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    72,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    73,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    74,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    75,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    76,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    77,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    78,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    79,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    80,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    81,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    82,
+    104.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    83,
+    115.1,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    84,
+    115.2,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    85,
+    120.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    86,
+    120.3,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    87,
+    123.6,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    88,
+    126.9,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    89,
+    133.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    90,
+    133.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    91,
+    133.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    92,
+    133.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    93,
+    133.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    94,
+    139.1,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    95,
+    139.1,
+    "run_calls",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    96,
+    142.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    97,
+    142.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    98,
+    142.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    99,
+    142.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    100,
+    142.5,
+    "run_calls>read_set",
+    "locate_listings",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    101,
+    144.9,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    102,
+    144.9,
+    "run_calls>fill_facts",
+    "line_up_options",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    103,
+    144.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    104,
+    144.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    105,
+    144.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    106,
+    144.9,
+    "run_calls>fill_facts",
+    "open",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    107,
+    145.0,
+    "run_calls",
+    "pass_request",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    9.28,
+    0.00144
+   ],
+   "forbid": [
+    1,
+    3.15,
+    0.0003
+   ],
+   "shape": [
+    1,
+    1.29,
+    0.00019
+   ],
+   "plan": [
+    1,
+    10.75,
+    0.00153
+   ],
+   "hear": [
+    3,
+    3.96,
+    0.00057
+   ],
+   "loop": [
+    18,
+    89.86,
+    0.02097
+   ],
+   "audit": [
+    1,
+    12.02,
+    0.00251
+   ],
+   "rows": [
+    3,
+    11.33,
+    0.00146
+   ]
+  },
+  "by_part": {
+   "first_moves": 6,
+   "first_moves>more_rows_for_keys": 1,
+   "first_moves>widen": 6,
+   "interview>send": 3,
+   "run_calls": 23,
+   "run_calls>shorter_search": 2,
+   "run_calls>read_set": 44,
+   "run_calls>hunt_fits": 6,
+   "run_calls>read_on": 6,
+   "run_calls>fill_facts": 10
+  },
+  "paused": 5.94,
+  "waited": 0,
+  "requests": 108,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 145.0
+ }
+]

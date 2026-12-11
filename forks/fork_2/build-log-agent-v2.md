@@ -17,8 +17,10 @@ translated). D-F2-1 is $5. The update to v1 spent $1.5525.
 | probe04 | 2026-12-11 03:33 | The same with the A+B+C candidate (`eval/probe04-planner-v2abc-13`) | candidate (kept outside the repository) | $0.2033 | B+C not kept (see "Package A") |
 | run29 | 2026-12-11 03:42-03:48 | R20 replica, 30 goals (`replica_eval.py --workers 4 --limit-usd 1.2 --per-episode-calls 120`) | package A, `379a3dee…` (build `9f090a546`) | $0.4140 | **27/30**: `t-20fcb00ff0` needs not found, `t-4c419a2ae3` request not met, `t-a9bf915ffc` declined (request not met). No 402. |
 | run30 | same, in parallel | Six four-goal replica baskets (`fork_eval.py --replica-basket 4 --workers 3 --limit-usd 0.9 --per-episode-calls 120`) | same | $0.1346 | **12/24 goals, 2 complete, 2 declined, 2 incomplete.** No 402. |
+| run31 | 2026-12-11 03:50-03:56 | R20 replica, 30 goals (same command) | packages A and E, `4b8340d8…` (build `d1f540b61`) | $0.4094 | **28/30**: `t-20fcb00ff0` and `t-6fd2a792df` needs not found. No 402. |
+| run32 | same, in parallel | Six four-goal replica baskets (same command) | same | $0.1167 | 15/24 goals plus 1 unjudged, 2 complete, 1 declined, 3 incomplete. No 402. |
 
-Total for agent_v2 so far: $1.1424. With v1's update, D-F2-1 spend is $2.6949.
+Total for agent_v2 so far: $1.6685. With v1's update, D-F2-1 spend is $3.2210.
 
 ## probe02: what v1 asks on requests whose held-back properties are known
 
@@ -195,17 +197,45 @@ So a whole-cart overrule would wrongly overrule the category refusal. The rule m
 
 ## F: the reading of a budget's scope, explained, no package
 
-**Frequency.** Of the 71 basket runs that record their budgets, one read a basket total (run30, basket 4), and it ended
-without a purchase.
+**Frequency.** Of the 72 basket runs that record their budgets, two read a basket total, and both ended without a
+purchase. Both were basket 4 (`t-2f74bb051d+…`), in run30 and run32.
 
 **Cause.**
 - The composed basket request gives each item's budget in its own paragraph. Three of the sentences tie the budget to
   the item ("I can spend 126 US cents on it"). The sneakers' sentence does not ("I can spend 2800 US cents, and not a
   cent over that").
-- The brief read that sentence per item in run26 and run28, and as the basket's total in run30. The same words gave
-  different readings: the sentence is ambiguous and the model's reading varies.
+- **The brief's prompt was byte-identical in run26, run28 and run30** (SHA-256 prefix `085f1b2d7940`, 12,592
+  characters).
+- The model read the sentence per item in run26 and run28, and as the basket's total in run30 and run32.
+- So it is not a change of ours. The sentence is ambiguous, and the model's reading of it varies: twice in four runs.
 
 **Verdict.**
 - The ambiguity comes from joining single-task requests into one basket for the replica. Whether race requests carry
   it is not known.
-- One case in 71 does not meet the evidence bar, so no package is built. The case is recorded for race 50's analysis.
+- There is a logical sign of the misreading: the "total" of 2800 is below the sweatshirt's own limit of 8300.
+- No package is built on one basket of the replica. The case and that sign are carried to race 50's analysis.
+
+## Paid guards on packages A and E (run31, run32) and their adjudication
+
+| | v1 (run26, run28) | A (run29, run30) | A+E (run31, run32) |
+|---|---|---|---|
+| R20 replica | 28/30, 28/30 | 27/30 | **28/30** |
+| Basket 1 | 1/4, 1/4 | 1/4 | 1/4 |
+| Basket 2 | 4/4, 4/4 | 4/4 | 4/4 |
+| Basket 3 | 3/4, 3/4 | 3/4 | 3/4 |
+| Basket 4 | 4/4, 4/4 | declined (F) | declined (F) |
+| Basket 5 | 4/4, 4/4 | declined (H8) | **4/4** |
+| Basket 6 | 4/4, 4/4 | 4/4 | 4/4, one line unjudged |
+
+**E did its work.**
+- In run32 the check's model refused two basket carts because "the price limit is not shown by any attribute". The
+  code proved each price within its limit and overruled them (`check_overruled`).
+- Basket 5, lost to H8 in run30, completed.
+- Basket 6's unjudged jam, `p-cc114a0802db` (Movo Fruit Jam 3kg, 579, large serve, in stock), is a twin of
+  `p-61a91e6814bb`. That listing has the same name, price and pack type and is labelled correct in real episodes, so
+  the overrule was right.
+
+**Verdict.**
+- The replica is at v1's level. Its two losses are the table base A gives up and the cola that v1 also loses.
+- Against v1 the baskets differ only in basket 4, whose decline comes from F, a model variance on an identical prompt.
+- No loss in these runs is caused by A or E.
