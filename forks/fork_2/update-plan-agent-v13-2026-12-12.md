@@ -1,248 +1,251 @@
-# fork_2 update plan: agent v13 (draft for review, December 12, 2026)
+# fork_2 update plan: agent v13 (revised after the three reviews, approved, December 12, 2026)
 
-Kevin's session. **Status: draft for the three reviews, with the user's decisions of December 12 recorded (section
-7).** No part of it is built. The build starts on the user's confirmation after the reviews.
+Kevin's session.
 
-**The drafting instruction** (translated): "Commit the recommended update options as the v13 update plan draft. The
-three reviews will examine the current v12 and the plan draft together."
+**Status: approved as revised.** The user's instruction (translated): "I approve the v13 plan revision. Correct the
+records. Whether v12 or v13 is submitted will be decided by when v13 is complete, and the paid checks needed are
+approved."
 
-**The user's decisions on it** (translated): "The control-copy run and the paid measurements are to be tried. Whether
-v12 is submitted will be decided by how far v13 gets; for now it stays a candidate. For the remaining items, reflect
-the recommendations in the plan and commit."
+**History.**
+- **The draft:** `8210aa0b5`, `f4ce3f448`, `d0d70f64c`.
+- **The three reviews** examined it with v12:
+  - [Wesley's Claude session](../../notes/review-fork2-v12-v13plan-2026-12-12/review_KevinClaude.md);
+  - [Codex](../../notes/review-fork2-v12-2026-12-12/v12-and-v13-plan-review_KevinClaude.md);
+  - [Kevin's Claude session](../../notes/review-fork2-v12-2026-12-12/v12-v13-verified-review_KevinClaude.md).
+- **This revision follows the [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md).** The record
+  corrections it lists are made (`ea612f1e2`).
 
 **The starting point.**
-- **v12** (`agent_v12.py`, `4569ca72…`) is frozen and is the submission candidate. It is v8 with the source's
-  question-width and lead rules (C1 removes P-D, C2 reverts A').
-  - [Plan](update-plan-agent-v12-2026-12-12.md), [build log](build-log-agent-v12.md).
-  - The v8-to-v12 diff is five places in three functions.
-  - Every offline check gives v8's output, except `source_width` (10/10, v8 0/10) and `interview` (1/4, no longer a
-    gate).
-  - Smoke on the exact bytes: replica 30/30, held-back reveals 7/8, baskets 20/24.
-- **The race analysis** behind both plans:
-  [failure-mechanisms-race51-2026-12-12.md](analysis/failure-mechanisms-race51-2026-12-12.md) (races 49-51, public
-  feedback).
-
-**What v13 is.** v13 is a programme in two stages:
-- **First, an instrument and three analyses, with no agent change.** The largest losses are field-wide, and no
-  instrument the line has can judge a change aimed at them.
-- **Then agent changes**, only those the analyses support.
+- **v12** (`agent_v12.py`, `4569ca72…`) is frozen. It is the submission candidate until v13 is complete.
+- **v12 runs the source's question schedule** (C1, C2) **on fork_2's own lanes.**
 
 **The principle.**
-- As in every plan: a change removes a defect seen in two or more races (worlds), at its cause, with no tuning to one
-  race's wording or catalogue.
-- **Learned from race data, judged on a held-out race.** Anything learned from race records is built on races 49 and
-  50 and judged on race 51 before it goes into the agent.
-- **One change at a time**, each judged against v12 on the race-shaped instrument. Changes that move toward the source
-  are preferred.
-- **No layer comes back without race evidence**, including those v12 dropped.
+- **What a change may do.** It removes a defect seen in two or more races (worlds) at its cause, or returns a
+  fork-only departure that has a measured cost.
+- **Learned from race records, judged out of sample.** Anything learned from race records is fitted on races 49 and
+  50, checked on race 51 retrospectively, and claimed only on a later race.
+- **One change at a time** against v12, and against the source where it can be run. Source-ward changes are
+  preferred.
+- **No layer comes back without race incidence.**
 
-## 1. What the race data say, and what is not yet known
+## 0. What the reviews changed
 
-| Finding (races 49-51) | Evidence | What is not known |
+| Draft item | Now | Why (assessment section) |
 |---|---|---|
-| **The wall is the several-item tasks.** The field passes 48-66% of one-item tasks and 9-15% of several-item tasks; the tasks no run passed are almost all several-item (47/52, 33/36, 38/39) | Analysis 4, 10b | Which question policy draws out more there |
-| **The shopper's subject is an (item, property) pair.** A held-back property asked of the item that holds it gets a stated requirement in 64-72%; asked of another item, a confused reply | Analysis 10a | How an agent should choose the pair with 2-3 messages |
-| **A confused reply in a several-item task mostly means "nothing I hold".** A question naming no held-back property got a confused reply in 50/68/82% of several-item cases and a no-preference reply in one-item tasks | Analysis 4 | Whether reading it that way, and moving on, gains anything |
-| **Requirements no run draws out.** In several-item tasks of races 49 and 50, 59% and 57% of the failures after hearing every known held-back requirement were process misses | Analysis 10b | Which property they are on, and how the request hints at it |
-| **Race 51's declines.** Accepted listings never shown; on the same query, passing runs found them on the 9th call | Analysis 10c | Whether this recurs; deep paging by habit does not help |
-| **P-D**, now removed in v12 | Analysis 5 | Its race effect after removal (v12's next race) |
+| E2, the `ruled_out` veto, a watch item | **The first stage-two candidate, and v13's main change** | Replayed at a single cause in all three races; the stage counts cited for "no cost" cannot see it (3) |
+| M1, two dialects by race, calibrated on races 49-51 | **Rebuilt** on world types, per-task reply pools and hidden subjects; fitted on 49-50; validated free first; not needed for v13's build | Pacing is a world trait; each task has one reply pool; the old validation passed by construction (1, 3) |
+| A1 (R1-R4) | **Closed with a negative result.** R4 dropped | R1 and R3 are v12's rules; R2 has no field contrast; no category recurs across races (3) |
+| A2 | **A regression guard;** paid probe dropped | Its hold-out cannot accept a rule (3) |
+| A3 | **Closed ("none")** with reopening triggers; R-A to R-C stay out | Zero race incidence of each group; Codex's witnesses kept on record (2, 3) |
+| E3 | **Pre-registered** (section 4) for whichever version races | A race cannot test passes at this effect size (3) |
+| Spend | Recorded plans reused; no A2 probe | The basket runs already hold their plans (1) |
 
-## 2. Stage one: the instrument and the analyses (no agent change)
+## 1. v13: v12 with E2 resolved, and housekeeping
 
-**The order** (recommended, recorded as decided in section 7):
-1. M1 and A1's analysis of the public race records start together. A1's first step needs no instrument.
-2. A3's incidence counts run alongside. They are free and read only the public records.
-3. A1's judging on M1, A2's planner work and every stage-two change wait until M1 has reproduced the race (M1's
-   validation below).
+v13 is v12 with two kinds of change, and nothing else.
 
-### M1. A race-shaped offline check: the several-item subject shopper
+### E2. The `ruled_out` veto at checkout
 
-**Why first.** Every candidate in A1-A3 acts in several-item tasks. Neither the qualifying replica nor the four-goal
-baskets reproduce the race's several-item shopper.
+**What it is.** A fork-only rule (P-A, from v0; `late_ruled_decline` from v8); the source has none of it. At checkout
+it acts in three places:
+- `ruled_hold` holds the checkout, swaps the line, or declines;
+- the `late_ruled_decline` block in the checkout path declines at the last steps;
+- `finish`'s `swap_ruled(..., loose=True)` stops a buy.
 
-**The shopper, from race measurements:**
-- Subjects are (item, property) pairs: each item's held-back properties ("points") and decoys.
-- A message counts for one subject.
-  - A question naming no subject gets a confused reply in a several-item task, and a no-preference reply in a
-    one-item task.
-  - A decoy gets a no-preference reply.
-  - A point gets its stated requirement.
-- **A question naming two or more subjects** is answered in one of two dialects, both run:
-  - **Pacing:** it gets a pacing reply, as in races 49 and 51.
-  - **One answered:** one of the named subjects is answered, as in about half of race 50's cases (50%, with 45%
-    pacing). The practice-world code's label model answers the first listed one.
-- Reveal rates by position are calibrated to races 49-51 with the dialect-free reader (`analysis/tools/shopper_replies.py`),
-  replacing `race_shopper.py`'s phrase-list calibrations.
+It uses `ruled_out`: a listing is ruled out when its record states an excluded value, holds another value for the
+property, or leaves the property unstated while the shelf states it (the key-absent clause).
 
-**The tasks:**
-- Several-item tasks with known points: the four-goal baskets of the qualifying replica (each goal's hidden needs) and
-  the D44 practice-world tasks, combined two to four per request.
-- Message limits of 2 and 3, as in the races.
-- The agent's request reading and plan come from recorded planner outputs. Baskets have none, so one planner probe on
-  the basket requests is needed (paid, about $0.10-0.20; section 5).
+**The evidence** (Kevin's Claude session, replay of v12's own gate on the field's placed orders, each run's own heard
+needs; `notes/review-fork2-v12-2026-12-12/evidence_KevinClaude/e2-veto/`):
 
-**The instrument must reproduce the race before it judges anything:**
-- the confused share by task shape (about 0% in one-item tasks, 50-80% in several-item tasks);
-- the direction of v8 against v12: more held-back properties never asked under v8 in several-item tasks;
-- the control copy and v12 asking alike in several-item tasks, since v12 restored the source's question rules there.
+| | Race 49 | Race 50 | Race 51 |
+|---|---|---|---|
+| Passing orders the veto would hold | 1 of 494 | 61 of 901 | 21 of 1,093 |
+| Of those, ending in a decline or a swap to a listing no passing run bought | 1 | 49 | 15 |
+| Failing orders it would rescue (a swap to an all-accepted cart) | about 0-1 | (replay) | 0 at the inferred steps; 1 with 20 steps left |
 
-**It reports, per agent version:** points drawn out per run, messages used, and the reply classes, by dialect.
+- **Clauses.** The key-absent clause acts in all three races. The own-value clause acts in race 50 only.
+- **Realised cost.** `train` v2's own race-51 runs show no demonstrated veto action on an accepted line, so the
+  realised cost is 0 to about 2 runs.
 
-**What it is not.** It is our measurement code, built from public race data and D44 data. It does not run the world
-code, does not reimplement the grader, and nothing from it is copied into the agent.
+**The two arms.**
+- **V1, source-ward.** Remove the veto's checkout actions: the three places above. The checkout returns to the
+  source's model-judged path.
+  - `ruled_out` stays where it ranks or filters candidates in the fill paths (P-A). There it is ranking evidence, as
+    the v11 assessment recommended.
+  - Code with no caller left is deleted.
+- **V2, the narrow fix.** Keep the veto, but its key-absent clause no longer rules out a listing whose record states
+  the wanted value elsewhere: in its title, its description, or under a differently named key.
 
-### A1. Question allocation in several-item tasks (from the public race records)
+**How the arm is chosen.** This is pre-registered here, before any arm is run.
+- **The judge.** The replay engine on races 49, 50 and 51, run on v12, V1 and V2, on each run's own heard needs,
+  both at the inferred steps left and with 20 steps of room.
+- **The measure.** For each arm:
+  - **harms:** passing orders turned into a decline or into a swap to a listing no passing run bought;
+  - **rescues:** failing orders turned into an all-accepted cart.
+- **The net** is rescues minus harms, summed over the three races.
+- **The rule.** V1 is chosen unless V2's net is higher by at least 3 runs over the three races and V2 harms no more
+  passing orders than V1 in any race. The source-ward preference and the size of the replay's noise set this margin.
+- **The replay's validity.** It must reproduce the reviewed figures for v12 (the table above) before it judges.
+- **Its known blind spots** are recorded with the result:
+  - it sees only revealed requirements;
+  - it misses 11 of 18 Crucible declines with a non-empty cart;
+  - it has no positive match on Crucible.
 
-**The question.** With two or three messages and two to four items, which allocation draws out the held-back (item,
-property) pairs?
+**Offline checks for E2.** Every fork_2 check, v12 against v13, line by line. The checks written for P-A's veto
+(`no_wrong_decline`, `finish`, `decline_tasks`, `review_v4_cases` and the others that touch it) are read case by case:
+- a case that changes must be one the veto decided;
+- each such change is recorded with the source's behaviour on it (read as code);
+- a check whose pass mark encodes the veto changes role, as `interview.py` did for P-D.
 
-**The candidates, judged on what the field actually sent and heard:**
-- **R1 (v12, the source):** stack the item's next properties; after a pacing reply, ask the first alone.
-- **R2:** one stacked question per item before any item gets a second.
-- **R3:** after a confused reply in a several-item task, move to the next item or the next properties, never re-ask
-  the same ones.
-- **R4:** a per-category prior of the properties that tend to be held back.
-  - Built on races 49 and 50, judged on race 51.
-  - It is kept only if it beats the hold-out baseline. It is a store-category statistic, not one race's wording.
+### H. Housekeeping (no behaviour change)
 
-**The method.**
-- **Within-task comparisons** of the field's runs that followed each candidate's pattern: held-back pairs drawn out
-  and passes.
-- **Then on M1**, with the agent's own interviewer.
+These are deleted:
+- `CartFit.unheld_kinds`, unused since P-C;
+- the writes to `lane_asked` and `lane_misses`, which nothing reads.
 
-**A candidate goes forward only if** its sign holds in at least two races and in the hold-out, and on M1 in both
-dialects.
+The checks must give the same output before and after.
 
-### A2. Hints to properties (requirements no run draws out)
+### Gates and order
 
-**The question.** How does a request's hint sentence point at a held-back property? This revisits D3 and Q5, earlier
-deferred: for a hinted property, prefer the key whose values are kinds.
+1. **The E2 judge,** with V1 and V2 built in the working source and run on the replay; the arm chosen by the rule
+   above.
+2. **The build:** v12's bytes, then the chosen arm, then H.
+3. **The offline gates:**
+   - the build gate, team originality and the originality check (`source_similarity.py`, with the execution trace of
+     each changed function cited from the smoke);
+   - every offline check against v12, read as above.
+4. **The paid smoke on the exact bytes:** the replica and the four-goal baskets, with v12's stop conditions.
+5. **Freeze** as `agent_v13.py`, with its record, a README row and a build log.
+6. **The three reviews,** if time allows before a submission window.
+7. **Submission:** v12 or v13, decided by the user by when v13 is complete. The operational checks of section 5 come
+   first.
 
-**The data.** The 13 requests with known points and request texts (six practice-world, seven qualifying replica), and
-the D44 practice-world tasks.
+## 2. M1, rebuilt (after v13; free validation first)
 
-**The method.**
-- The planner's choice is measured offline on the recorded plans first.
-- One paid planner probe follows, if a candidate rule needs it (about $0.20).
-- The rule is developed on the qualifying requests and judged on the practice-world requests, which are held out.
+M1 is the race-shaped dialogue instrument for later interviewer changes. It is not needed to build v13.
 
-**A rule goes forward only if** it reaches more points on the held-out requests and on M1, without fewer elsewhere.
+**The shopper:**
+- **Subjects** are (item, property) pairs: points and decoys, with a hidden-subject density fitted to the races
+  (about 0.40 in race 51).
+- **One subject per message.** A held-back property's chance to be answered falls with the number of properties
+  listed before it (race 51: 99%, 58%, 32% and 21% after 0, 1, 2 and 3 or more).
+- **World types.** A pacing world paces stacked questions at a rate rising with their width (about 40% at two, 60% at
+  three or four, 75% at five or more). Other worlds never pace.
+- **Reply pools.** Each task has one pool for a question that names no subject: confused or no preference.
+- **Race replies** are classed by exact pool membership, not by phrase lists. `shopper_replies.py` misses some
+  pacing texts.
 
-### A3. Triage of the v8 defects v12 brought back
+**Calibration.** Fit on races 49-50, check on race 51 retrospectively, predict race 52 prospectively.
 
-v12's base is v8, so the review findings v9-v11 had fixed are present again:
+**Its validation, before it judges anything:**
+- the first-question split by world type, with intervals;
+- the raced fork versions against the control: properties per run and held-back never asked;
+- Star as a single-question reference;
+- tolerances and minimum support frozen before the comparison.
 
-| Group | Fixed earlier by |
-|---|---|
-| Approval and order: a reserved approval message, a requirement stated at approval checked before buying, a changed basket approved again, R-A to R-C | v9 P1-P5, v10 F4 and R-A to R-C |
-| Reply reading: grounding with units and item ownership; the quiet path only on a positive no-preference reading | v9 H1-H2, v11 G3-G4 |
-| The purchase boundary: line ownership, count mending, a check at every dispatch, the ten-times rule | v11 G1 |
-| Codex's unresolved items: a partial add booked as the command's quantity, fees in the payable total, numeric stock counts, line ownership in several-item baskets | v11 plan section 4 |
+**The material:**
+- synthetic several-item requests from the known-point tasks, including shared property names and five-item
+  requests;
+- limits of 2-4 messages;
+- race 49's four-message world modelled as three questions plus an order-total message.
 
-**The method.**
-- For each group, measure its incidence in races 49-51:
-  - how many tasks carry an approval duty, and how the runs that met or missed it ended;
-  - orders with a line of uncertain ownership, fees, partial adds.
-- Then compare `train` with `sasu_v8` and the field on those tasks.
+**Its primary measure** is the share of runs that draw out every known point, of the task and of each item. M1
+deltas are never translated into passes.
 
-**A group comes back only if** the races show a loss it would remove.
-- It comes back as one change, rebuilt from the code the reviews confirmed sound, with the reviews' later findings
-  on it fixed.
-- R-A to R-C were the user's own decisions. Their return is put to the user with the triage result.
+**What it cannot see:** order-stage readings, the veto and endings.
 
-## 3. Stage two: agent changes (only what stage one supports)
+**Recordings.**
+- Plans already recorded are reused: the baskets in run56, run63 and run65; the control in run07, run08 and run11 for
+  the baskets and in run03 and run10 for the qualifying requests.
+- Only missing plans are bought, at the real step limits, with the model logged.
+- Basket plans run on Haiku through `heavy_plan_fits`, and the recordings must keep that route.
 
-**Every candidate change from A1-A3 is judged against v12, one at a time:**
-1. **M1 in both dialects:** points drawn out, with no loss in one-item tasks.
-2. **Every offline check:** v12's outputs are unchanged except where the change is meant to act.
-3. **The paid smoke on the exact bytes:** the replica and the four-goal baskets, as a safety check with v12's
-   stop conditions.
-4. **Freeze**, then the three reviews.
+**The control copy** runs here under the user's approval (December 12, translated: "The control-copy run and the paid
+measurements are to be tried"). Its bytes are hash-checked and unedited, and nothing from it enters the agent.
 
-**Housekeeping in the first v13 build.** Delete `CartFit.unheld_kinds`, the source's function, which has been unused
-since P-C (`d2447ed6f`) rewrote its only caller. Fork rule 2 says a removal must not leave unreachable code. The
-similarity check found it ([build log v12](build-log-agent-v12.md), originality section).
+**Deferred interviewer candidates** are judged only on the validated M1, each with an exact-rule gate (section 3):
+- **Wesley's R5:** re-ask the paced properties first.
+- **Codex's re-ask:** ask an unresolved held-back property again with its own item. It drew one out 12 of 12 times in
+  race 51, on 3 tasks.
+- **The capture loss behind both.** `settle` marks every property of an unpaced short list as used.
 
-**The `sasu_v8` control copy** (`control/agent_v8.py`) makes M1 a paired comparison against the source.
-- **The user's word.** AGENTS.md says "Do not execute the archived agents to inspect them". The user approved running
-  the copy for measurement on December 12 (section 7), as on December 10 for the paid comparison in the README.
-- **How it is run.** It is an unmodified measurement subject:
-  - its bytes are not edited and stay checked against their hash;
-  - it runs only inside M1 and the paid comparisons of this plan;
-  - nothing from it is copied into the agent.
-- **What it needs.** Its own planner recordings, because its request-reading and plan prompts differ from fork_2's
-  (section 5).
-- **What it is for.** Each stage-two candidate is judged against v12 and against the control copy, so a change cannot
-  pass by beating only our own earlier version.
+## 3. Closed, demoted, and on the register
 
-## 4. Watch items (no change now)
+**Closed or demoted:**
+- **A1 is closed with a negative result,** and R4 is dropped.
+- **A2 is a regression guard:** a hint rule may not lose points on the 13 known-point requests. It cannot accept a
+  rule.
+- **A3 is closed with no change.**
+  - Codex's contract witnesses stay on record: approval delivery and amendments, budget enforcement at the last buy,
+    per-unit caps, fees, stock, ownership and grounding. They reproduce on v8 and v12.
+  - **It reopens** on approval or consent wording in a race's replies, on a measured loss, or on an observed fee,
+    partial add or numeric stock in a race.
+  - R-A to R-C stay out.
 
-- **E1. Race 51's never-shown declines** (analysis 10c). Re-measured in the next race. A paging rule is considered
-  only if the pattern recurs and separates passing runs from failing ones.
-- **E2. The `ruled_out` veto and `late_ruled_decline`.**
-  - The offline replay falsely ruled out 11 of 293 accepted listings.
-  - The race shows no ending-stage cost against the source: race 51, 15 against 16; race 50, 3 against 2.
-  - The decision is revisited if the next race shows one.
-- **E3. v12's own race, if submitted.** v12 stays the submission candidate, and whether it is submitted depends on how
-  far v13 gets (section 7). If it races, its runs are traced with the same tools (`field_divergence.py`,
-  `properties_per_run.py`, `message_yield.py`). This is the real test of C1 and C2: whether several-item runs ask as
-  many distinct properties as the source, and whether held-back properties are still left unasked.
+**The exact-rule gate for interviewer changes.** A before-state oracle encodes the intended rule and is compared with
+the agent question by question. `source_width` stays as a necessary-condition check only.
+
+**The register of v12's non-source inputs.** These are measured or inert in races, with no package now:
+- the PLAN ranking rule, `spread_text` and the category key (the first property asked per item matches `sasu_v8`'s
+  58.5% against 77.9%, with no cost in held-back points found);
+- the Haiku plan route in long several-item tasks;
+- the v1 choose+end reserve (7 race-51 tasks; one race);
+- the shelf-order lead, inert in races;
+- `reorder_lane`'s re-sort, with zero race exposure.
+
+**Watch items:**
+- **E1:** race 51's never-shown declines;
+- **`HOLD_REPLY`'s** refusal record;
+- **the end-path re-buy** after a refused checkout (8 times in race 51, 7 on the outage run, none passed);
+- **last-step swaps** of the `t-52f68bb8ca` kind;
+- **the choose-gate cost;**
+- **a relaxation note followed by a second decline** (both `train` and the source, once each);
+- **the Haiku plan route.**
+
+## 4. E3, pre-registered: what the next race of v12 or v13 can show
+
+**The nature of the test.** An equivalence and mechanism test against `sasu_v8`, paired by task. It is **not a test of
+passes**: two agents differ on a median of 13 of 90 tasks, and C1's band is about 0-4 runs per 180.
+
+**Measures, on the next race's public feedback, with the tools frozen by commit hash at submission:**
+1. **Distinct properties asked per several-item run.** Within ±0.5 of `sasu_v8`'s (the paired standard error is
+   about 0.2; P-D's gap was 2.1-2.3).
+2. **Questions naming a held-back property.**
+3. **Held-back properties never asked.**
+4. **The share of runs hearing every known point.**
+5. **One-item held-back properties heard against `sasu_v8`** (C2's own measure).
+6. **The Haiku-plan watch:** long against short tasks.
+7. **If v13 races, E2's own measure:**
+   - the E2 replay on the same harvest;
+   - passing-order shapes the veto would have held under v12, against what v13 did on them.
+8. **Split by world type** (pacing and non-pacing).
+
+The pass band and the world split are reported descriptively only. Each pacing world holds about 12 several-item
+tasks.
 
 ## 5. Operations and spend
 
-**Before any submission** (unchanged from the v12 plan):
+**Before any submission:**
 - the inference account's balance against a race cycle (about $6.5 expected, $10 at worst);
-- no local paid run on that account while a race runs.
+- no local paid run on that account while a race runs;
+- by the pattern of races 49-51, qualifying for the next race closes about 19:00 UTC.
 
-**The 402 handling.** In-flight 402 refusals are retried without setting `no_credit` (`agent_v12.py`, from v8).
-- **Not built in v13** (recommended, recorded in section 7). Its benefit is limited, because race 51's outage came
-  from the account balance. The operational checks above come first.
-- It is reconsidered only if those checks cannot secure the account for a race cycle.
+**The 402 handling** stays as it is.
 
-**Spend.** D-F2-1 is at $12.8414 of $13.50, so $0.6586 is left.
+**Spend.**
+- The paid checks v13 needs are approved by the user (translated above).
+- D-F2-1 is at $12.8414 of $13.50, with $0.6586 left.
+- v13's smoke is about $0.47, under caps of $0.82.
+- Any raise that a second smoke or M1's missing recordings need is recorded with the run, under that approval.
 
-| Item | Estimate |
-|---|---|
-| M1's planner recordings for v12 on the basket requests | about $0.10-0.20 |
-| M1's planner recordings for the control copy (the basket requests and the 13 known-point requests) | about $0.10-0.30 |
-| A2's planner probe, if needed | about $0.20 |
-| One stage-two smoke on exact bytes | about $0.47, under caps of $0.82 |
-
-**How stage one is paid for.**
-- The paid measurements are approved for trial (section 7), and every run is recorded with its command, bytes, cost
-  and result.
-- Stage one is planned within the remaining $0.6586, in this order: the recordings for v12 and the control copy
-  first, then A2's probe.
-- If the recordings cost more than estimated, A2's probe waits. A raise is then asked for with the measured cost.
-- A stage-two smoke needs a raise, asked for with the candidate.
-
-## 6. For the three reviews
-
-The reviews examine v12 and this draft together. The questions this session most wants checked:
-
-**v12:**
-1. Does the diff change anything beyond the intended functions? For example:
-   - `lane_asked` is still written but no longer read;
-   - the single-question mode after a pacing reply now applies in several-item tasks too.
-2. Do any of the v8 defects v12 brought back (A3's table) carry a race-relevant risk large enough to restore before
-   v12 is submitted, rather than through A3?
-
-**This draft:**
-
-3. Is M1's shopper faithful to the race measurements, and are the two dialects the right bracket?
-4. Is the hold-out design for A1's R4 and for A2 adequate to keep race-learned rules from fitting one race?
-5. Is A3's triage the right test for bringing a dropped layer back?
-6. What is missing from the list of deferred items?
-
-## 7. Decisions recorded (the user, December 12)
+## 6. Decisions recorded
 
 | Item | Decision |
 |---|---|
-| Running the `sasu_v8` control copy for measurement | **Approved for trial** (section 3) |
-| The paid measurements of stage one | **Approved for trial**, within the remaining budget; a raise is asked for when needed (section 5) |
-| v12 | **Stays the submission candidate.** Whether it is submitted is decided by how far v13 gets |
-| The scope and order of stage one | As recommended: M1 and A1's record analysis together, A3's counts alongside, the rest after M1's validation (section 2) |
-| R-A to R-C | As recommended: they come back only if A3 shows a race loss they would remove. The triage result goes to the user before any return |
-| The 402 handling | As recommended: not built in v13; the operational checks come first (section 5) |
-| The watch items E1-E3 | As recommended (section 4) |
-| The plan's status | A draft for the three reviews, which examine v12 and this plan together. The build starts on the user's confirmation after them |
+| The v13 revision | Approved (the user, December 12) |
+| The record corrections | Approved and made (`ea612f1e2`) |
+| v12 or v13 for submission | Decided by the user by when v13 is complete; v12 stays the candidate until then |
+| Paid checks | Approved as needed |
+| The control copy | Approved for measurement (December 12) |
+| R-A to R-C | Out (A3 closed) |
