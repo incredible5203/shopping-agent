@@ -208,3 +208,14 @@ The bytes are frozen as `agent_v10.py` ([record](agent_v10.json)):
 The version, the agent file and this log carry the same number, as the user asked. Next: Codex's and Wesley's
 reviews. v8 stays the submitted version. The budget has $0.0888 left. Any further paid run needs a raise.
 
+## After the reviews
+
+Codex ([review_KevinC.md](../../notes/review-fork2-v10-2026-12-11/review_KevinC.md)) and Wesley
+([README.md](../../notes/review-fork2-v10-2026-12-11/README.md)) reviewed these bytes. Both conclude that v10 should
+not replace v8 as it stands. The assessment is
+[assessment-kevin.md](../../notes/review-fork2-v10-2026-12-11/assessment-kevin.md).
+
+**A correction to this log's gate-4 reading.** The plan required the replica and basket smoke on the frozen bytes.
+run61 covered the replica only, because the balance did not fit the baskets too. Gate 4 was therefore met only in
+part, and this log should have said so where it read the smoke.
+
