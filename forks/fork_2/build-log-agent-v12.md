@@ -1,0 +1,82 @@
+# fork_2 `agent_v12.py`: build log
+
+Kept by Kevin's session under the [agent_v12 plan](update-plan-agent-v12-2026-12-12.md), which the user confirmed
+(translated): "Confirm the plan and start the build."
+
+**The starting point.**
+- **The working source.** `agent.py` starts from v8's bytes (`1dab23ef…`), the version that raced in race 51 as
+  `train` version 2. Before this build `agent.py` held v11's bytes (`731d6dfa…`), which stay frozen as `agent_v11.py`.
+- **v11** is not a candidate.
+- **v8** remains the last submitted version; it was eliminated in race 51.
+
+**Spend.** D-F2-1 is at $12.3762 of $13.50, so $1.1238 is left. Paid runs fall under the user's standing approval of
+the paid evaluations an update needs.
+
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+
+## The build: C1 and C2 against v8
+
+The whole diff against `agent_v8.py`:
+
+| Plan item | v8 line | Change |
+|---|---|---|
+| C1 | 7881-7882 (`list_now`) | Deleted: `if len(self.items) > 1 and self.coverage_short(): return 1` |
+| C1 | 7888-7894 | Deleted: `uncovered` and `coverage_short`, which have no other caller |
+| C1 | 7975 (`ask_next`) | `if self.follow_up and (not (len(self.items) > 1 and self.coverage_short(...))):` becomes `if self.follow_up:` |
+| C2 | 7943 (`next_ask`) | `self.lead_first(live[number], …)` becomes `live[number][:self.list_now() if self.listing else 1]` |
+| C2 | 7946-7954 | Deleted: `lead_first`, which has no other caller |
+
+**The result.** `list_now`, `next_ask` and `ask_next`'s follow-up branch now make the source's decisions
+(`control/agent_v8.py:7364-7368, 7412-7418, 7439-7441`), read from the code. `lane_asked` is still written by
+`settle` and no longer read; it is left as it is, as the plan says.
+
+## The offline gates
+
+**The build gate** (`build_fork.py --line fork_2 --all-public`, report `dist/gate-v12.json`). It passes:
+- 798,660 bytes, SHA-256 `4569ca72a1b252ca849e031ebccbe165378e383431b29c188152ac7a21902dc5`, the size limit met;
+- no security fault, identity finding or explanatory text;
+- structural Jaccard 0.801 against `sasu_v8` (v8: 0.798).
+
+**Team originality** (`team_check.py`) passes: at most 0.0124, no identical function, no shared prompt paragraph.
+
+**Every offline check, on v8 and on v12 side by side** (the suite's 44 entries):
+- **Identical except two.** Every check gives the same output for v12 as for v8, line for line, except
+  `source_width` and `interview`.
+- **v8's checks** at its freeze (`authority_r1_r2` 13/13, `review_v5_cases` 14/14, `review_v4_cases` 63/63,
+  `d123_replay`, `finish` 13/13, `items` 5/5, `decline_tasks` 3/3 and the rest) all pass. `decline_other` gives 6,
+  as v8.
+- **The checks written for v9-v11** fail alike on both, because they test layers v12 does not carry. These are
+  `purchase_validation` 1/7, `hearing_layer` 0/1, `approval_proof` 3/4 and `review_v10_cases` 12/25.
+  `twin_pair`, `review_v9_cases` and `step_wordings` stop on a missing v9-v11 attribute. They are recorded, not gated,
+  as the plan says.
+
+**`checks/source_width.py` (new, plan section 2.4)** passes on v12, 10 of 10. v8 fails all 10.
+- In several-item cases v8 asks one property per question (P-D).
+- In the toy store's one-item case, too, v8 asks single questions. There A' reserves a lead for every free message
+  and leaves no filler with three properties.
+- v12 asks two properties per question until a pacing complaint, then the first one alone about the same item, then
+  single questions. That is the source's rule.
+
+**`checks/interview.py` changes role** (plan section 2.3). v12 scores 1/4 where v8 scored 4/4, as expected. After the
+first pacing complaint v12 asks single questions, so with two to four messages it does not reach every item. Its pass
+mark was P-D's premise and is no longer a gate.
+
+**Recorded for comparison** (plan section 2.5). Both use the 13 known-point requests, which are one-item tasks, so only
+C2 acts:
+
+| Check | v12 | v8 |
+|---|---|---|
+| `lead_allocation.py`, agent's own arm (practice / qualifying) | **23/32, 23/32** | 19/32, 20/32 |
+| `race_shopper.py`, without noise | 26/32 | 26/32 |
+| `race_shopper.py`, race-49 calibration | 12.5/32 (39%) | 13.9/32 (44%) |
+| `race_shopper.py`, race-50 calibration | 15.2/32 (48%) | 17.1/32 (54%) |
+
+**Why the two readings differ.**
+- **`lead_allocation`** counts points reached under the one-subject rule. There the source's lead order reaches more
+  of them: it matches the v9-v11 I5 result.
+- **`race_shopper`'s calibrations** reward a point placed first in a stacked question. A' places a distinct lead
+  first in each message.
+- **Neither instrument has several-item tasks.** A''s race record on one-item tasks was about 0 (plan C2).
+
+These readings are not gates.

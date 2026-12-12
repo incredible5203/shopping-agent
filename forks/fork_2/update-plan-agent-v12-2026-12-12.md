@@ -1,6 +1,6 @@
-# fork_2 update plan: agent v12 (draft, December 12, 2026)
+# fork_2 update plan: agent v12 (confirmed, December 12, 2026)
 
-Kevin's session. **Status: draft, awaiting the user's confirmation.**
+Kevin's session. **Confirmed by the user** (translated): "Confirm the plan and start the build."
 
 **The drafting instruction** (translated): "Write it as recommended." It accepts the recommendations given in the
 session after the race-51 failure-mechanism analysis. Those recommendations are recorded here as this plan's
@@ -192,4 +192,3 @@ stops and the cause is traced before freezing if any of these occurs:
    - **The account.** The inference account's balance covers a race cycle: about $6.5 expected, $10 at worst.
    - **No overlap.** No local paid run uses that account while a race runs.
 
-**To confirm:** this plan, to start the build.
