@@ -1,0 +1,54 @@
+fork_2 v8
+{"case": "approval", "valid_args": false, "questions_delivered": 0, "checkout_calls": 1, "purchased": true}
+{"case": "approval", "valid_args": true, "questions_delivered": 1, "checkout_calls": 1, "purchased": true}
+{"price": 100, "faults": 0, "held": false, "bought": true}
+{"price": 101, "faults": 1, "held": true, "bought": true}
+{"price": 1000, "faults": 1, "held": true, "bought": true}
+{"price": 1001, "faults": 0, "held": false, "bought": true}
+{"finding": "changed_line", "path": "recovery_from_decline", "max_steps": 2, "view_declared": true, "held_after_receipt": null, "held_after_explicit_view": null, "held_at_end": 2, "ordered_quantity": 1, "calls": [{"tool": "put_quantity", "delta": 2, "verb": "plus", "receipt_quantity": 1}, {"tool": "submit_purchase"}]}
+{"units": 1, "candidates": 1, "bought": {"p-a101": 1}}
+{"finding": "changed_line", "path": "recovery_from_decline", "max_steps": 2, "view_declared": true, "held_after_receipt": null, "held_after_explicit_view": null, "held_at_end": 2, "ordered_quantity": 2, "calls": [{"tool": "put_quantity", "delta": 2, "verb": "plus", "receipt_quantity": 2}, {"tool": "submit_purchase"}]}
+{"units": 2, "candidates": 0, "bought": null}
+{"fee": 15, "stock": true, "requested": 1, "quote": 105, "computed": 90.0, "charges": 105, "checkouts": 1, "rejected": 0}
+{"fee": 5, "stock": true, "requested": 1, "quote": 95, "computed": 90.0, "charges": 95, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": true, "requested": 1, "quote": 90, "computed": 90.0, "charges": 90, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": 1, "requested": 2, "quote": 40, "computed": 40.0, "charges": null, "checkouts": 2, "rejected": 2}
+{"fee": null, "stock": 2, "requested": 2, "quote": 40, "computed": 40.0, "charges": 40, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": 0, "requested": 2, "quote": 40, "computed": 40.0, "charges": null, "checkouts": 0, "rejected": 0}
+{"extra": null, "assigned": 2, "bought": 2, "extra_bought": false}
+{"extra": "unknown", "assigned": 0, "bought": 3, "extra_bought": true}
+{"extra": "other", "assigned": 2, "bought": 3, "extra_bought": true}
+{"asked_item": 2, "read_item": 1, "kept": true}
+{"asked_item": 2, "read_item": 2, "kept": true}
+{"stated": "cm", "read": "mm", "kept": true}
+{"stated": "cm", "read": "cm", "kept": true}
+{"reply": "Oak, please.", "quiet": true}
+{"reply": "Bamboo, please.", "quiet": false}
+{"reply": "Pick whichever you like, I won't be fussed.", "quiet": true}
+fork_2 v12
+{"case": "approval", "valid_args": false, "questions_delivered": 0, "checkout_calls": 1, "purchased": true}
+{"case": "approval", "valid_args": true, "questions_delivered": 1, "checkout_calls": 1, "purchased": true}
+{"price": 100, "faults": 0, "held": false, "bought": true}
+{"price": 101, "faults": 1, "held": true, "bought": true}
+{"price": 1000, "faults": 1, "held": true, "bought": true}
+{"price": 1001, "faults": 0, "held": false, "bought": true}
+{"finding": "changed_line", "path": "recovery_from_decline", "max_steps": 2, "view_declared": true, "held_after_receipt": null, "held_after_explicit_view": null, "held_at_end": 2, "ordered_quantity": 1, "calls": [{"tool": "put_quantity", "delta": 2, "verb": "plus", "receipt_quantity": 1}, {"tool": "submit_purchase"}]}
+{"units": 1, "candidates": 1, "bought": {"p-a101": 1}}
+{"finding": "changed_line", "path": "recovery_from_decline", "max_steps": 2, "view_declared": true, "held_after_receipt": null, "held_after_explicit_view": null, "held_at_end": 2, "ordered_quantity": 2, "calls": [{"tool": "put_quantity", "delta": 2, "verb": "plus", "receipt_quantity": 2}, {"tool": "submit_purchase"}]}
+{"units": 2, "candidates": 0, "bought": null}
+{"fee": 15, "stock": true, "requested": 1, "quote": 105, "computed": 90.0, "charges": 105, "checkouts": 1, "rejected": 0}
+{"fee": 5, "stock": true, "requested": 1, "quote": 95, "computed": 90.0, "charges": 95, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": true, "requested": 1, "quote": 90, "computed": 90.0, "charges": 90, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": 1, "requested": 2, "quote": 40, "computed": 40.0, "charges": null, "checkouts": 2, "rejected": 2}
+{"fee": null, "stock": 2, "requested": 2, "quote": 40, "computed": 40.0, "charges": 40, "checkouts": 1, "rejected": 0}
+{"fee": null, "stock": 0, "requested": 2, "quote": 40, "computed": 40.0, "charges": null, "checkouts": 0, "rejected": 0}
+{"extra": null, "assigned": 2, "bought": 2, "extra_bought": false}
+{"extra": "unknown", "assigned": 0, "bought": 3, "extra_bought": true}
+{"extra": "other", "assigned": 2, "bought": 3, "extra_bought": true}
+{"asked_item": 2, "read_item": 1, "kept": true}
+{"asked_item": 2, "read_item": 2, "kept": true}
+{"stated": "cm", "read": "mm", "kept": true}
+{"stated": "cm", "read": "cm", "kept": true}
+{"reply": "Oak, please.", "quiet": true}
+{"reply": "Bamboo, please.", "quiet": false}
+{"reply": "Pick whichever you like, I won't be fussed.", "quiet": true}
