@@ -1,0 +1,47 @@
+== race49-2026-12-10
+   message limits (shape, limit: tasks): {('one item', 2): 8, ('one item', 3): 13, ('one item', 4): 6, ('several items', 2): 22, ('several items', 3): 19, ('several items', 4): 22}
+   held-back properties known against the message limit: tasks, field pass rate, runs that heard every one
+     one item      equal to the limit           tasks   1  passed  85%  heard every one  96%
+     one item      fewer than the limit         tasks  18  passed  33%  heard every one  62%
+     one item      more than the limit          tasks   1  passed  58%  heard every one  88%
+     one item      no held-back property known  tasks   7  passed  81%  heard every one   0%
+     several items fewer than the limit         tasks  34  passed   9%  heard every one  39%
+     several items more than the limit          tasks   1  passed   0%  heard every one   0%
+     several items no held-back property known  tasks  28  passed  10%  heard every one   0%
+   failed runs that heard every known held-back property, by label and ending:
+     one item       149  request_not_met (declined) 51%, not_the_best_option (placed) 23%, process_requirement_missed (placed) 20%, request_not_met (placed) 3%
+     several items  265  process_requirement_missed (placed) 59%, request_not_met (declined) 31%, request_not_met (placed) 9%, needs_not_found (placed) 1%
+   several-item tasks by items (most common order size) against the message limit:
+     items equal to the limit   tasks  17  passed   8%  runs that heard every known held-back property  113, of which passed  26%
+     items fewer than the limit tasks  20  passed  12%  runs that heard every known held-back property  183, of which passed  20%
+     items more than the limit  tasks  26  passed   9%  runs that heard every known held-back property   50, of which passed  30%
+== race50-2026-12-11
+   message limits (shape, limit: tasks): {('one item', 3): 41, ('several items', 3): 49}
+   held-back properties known against the message limit: tasks, field pass rate, runs that heard every one
+     one item      fewer than the limit         tasks  21  passed  66%  heard every one  70%
+     one item      more than the limit          tasks   2  passed  45%  heard every one  55%
+     one item      no held-back property known  tasks  18  passed  69%  heard every one   0%
+     several items fewer than the limit         tasks  40  passed  11%  heard every one  35%
+     several items no held-back property known  tasks   9  passed  18%  heard every one   0%
+   failed runs that heard every known held-back property, by label and ending:
+     one item        53  request_not_met (placed) 34%, request_not_met (declined) 28%, not_the_best_option (placed) 26%, process_requirement_missed (placed) 8%
+     several items  274  process_requirement_missed (placed) 57%, request_not_met (declined) 21%, not_the_best_option (placed) 16%, request_not_met (placed) 4%
+   several-item tasks by items (most common order size) against the message limit:
+     items equal to the limit   tasks  19  passed   9%  runs that heard every known held-back property  225, of which passed  22%
+     items fewer than the limit tasks  18  passed  19%  runs that heard every known held-back property  152, of which passed  48%
+     items more than the limit  tasks  12  passed   7%  runs that heard every known held-back property   20, of which passed   0%
+== race51-2026-12-12
+   message limits (shape, limit: tasks): {('one item', 2): 9, ('one item', 3): 22, ('several items', 2): 21, ('several items', 3): 38}
+   held-back properties known against the message limit: tasks, field pass rate, runs that heard every one
+     one item      fewer than the limit         tasks  20  passed  41%  heard every one  60%
+     one item      more than the limit          tasks   2  passed   3%  heard every one  75%
+     one item      no held-back property known  tasks   9  passed  82%  heard every one   0%
+     several items fewer than the limit         tasks  41  passed  16%  heard every one  36%
+     several items no held-back property known  tasks  18  passed  13%  heard every one   0%
+   failed runs that heard every known held-back property, by label and ending:
+     one item       292  request_not_met (declined) 48%, not_the_best_option (placed) 33%, process_requirement_missed (placed) 12%, request_not_met (placed) 4%
+     several items  384  request_not_met (declined) 47%, process_requirement_missed (placed) 31%, not_the_best_option (placed) 18%, request_not_met (placed) 3%
+   several-item tasks by items (most common order size) against the message limit:
+     items equal to the limit   tasks  17  passed  13%  runs that heard every known held-back property  256, of which passed  40%
+     items fewer than the limit tasks  18  passed  21%  runs that heard every known held-back property  298, of which passed  47%
+     items more than the limit  tasks  24  passed  12%  runs that heard every known held-back property  145, of which passed  50%

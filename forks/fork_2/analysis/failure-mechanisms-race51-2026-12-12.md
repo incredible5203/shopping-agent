@@ -34,6 +34,10 @@ every test compares what runs did, heard and bought.
 | [`question_width.py`](tools/question_width.py), [`properties_per_run.py`](tools/properties_per_run.py), [`width_within_task.py`](tools/width_within_task.py) | Single against stacked questions: share per agent, replies, distinct properties per run, and a within-task comparison |
 | [`message_yield.py`](tools/message_yield.py) | What each message bought, by question width and by agent; messages left unsent |
 | [`decline_probe.py`](tools/decline_probe.py) (existing) | Declines, and how far a declining run got with an accepted listing |
+| [`item_match_probe.py`](tools/item_match_probe.py) | Several-item questions naming a held-back property: for the item that holds it, another item, or an item the shopper never named (section 10) |
+| [`points_vs_messages.py`](tools/points_vs_messages.py) | Held-back properties and items against the message limit; how runs that heard every known one still failed (section 10) |
+| [`decline_search_probe.py`](tools/decline_search_probe.py), [`paging_depth.py`](tools/paging_depth.py) | Failed declines on passable tasks: reach of an accepted listing, how passing runs found it, query paging depth (section 10) |
+| [`refusal_notes.py`](tools/refusal_notes.py) | Runs whose no-purchase call was answered with a note, and what they did next (section 10) |
 | [`failure_mechanisms.py`](tools/failure_mechanisms.py), [`coverage_lever.py`](tools/coverage_lever.py) | First drafts with phrase-list reply classes, kept for the record; superseded by the tools above |
 
 Outputs are the `race49_*.out`, `race50_*.out`, `race51_*.out` and `races49-51_*.out` files of this folder
@@ -307,15 +311,113 @@ question. Two of the three `train` wins are choices after nothing was drawn out.
 
 The rest of the gap is noise. The much larger loss, for every agent, is the several-item wall.
 
-**Next analyses (no paid call):**
-1. **What the passing several-item runs did.** In races 49-51, take the passing runs on several-item tasks with a
-   held-back requirement. Check which property they asked first, whether they named the item in the shopper's
-   category words, how they spread messages over items, and what they did after a confused reply.
-2. **The ending stage's search failures.** Accepted listings never shown: which queries passing runs used.
-3. **The `t-908d998fcc` pattern** (a relaxation note on a refusal, then a second refusal): count it in races 49-51
-   before it becomes a target.
+**Next analyses (no paid call):** the three listed on December 12 were run the same day; see section 10.
 
 **For the update plan.**
 - Removing P-D is supported (sections 3 and 5).
-- No other fork_2-specific defect is confirmed by race data yet.
+- No other fork_2-specific defect is confirmed by race data yet (section 10 adds none).
 - The decision on the scope of the next version stays with the user.
+
+## 10. Follow-up analyses (December 12, the user's instruction to continue)
+
+### 10a. Several-item tasks: the shopper's subject is an item and a property
+
+**What was measured** ([`race49_item_match_probe.out`](race49_item_match_probe.out),
+[`race50_item_match_probe.out`](race50_item_match_probe.out), [`race51_item_match_probe.out`](race51_item_match_probe.out)).
+A stated requirement in a several-item task names its item by a store category ("material of the fall/winter
+footwear"). A question naming a held-back property was classed by the item it named:
+
+| Race | For the item that holds the property: requirement stated | For another held-back item: confused | For an item the shopper never named: requirement / confused |
+|---|---|---|---|
+| 49 | 67% (629) | 1 of 1 | 30% / 47% (66) |
+| 50 | 72% (942) | 74% (50) | 25% / 62% (315) |
+| 51 | 64% (1,771) | 100% (89) | 10% / 69% (461) |
+
+On the same task and the same held-back property (7, 17 and 19 pairs), the requirement was stated in 60%, 69% and
+68% of questions naming the holding item, against 14%, 34% and 17% for another name.
+
+**What it means, and what it does not.**
+- **It means:** the subject is an (item, property) pair. A held-back property asked of the wrong item gets a confused
+  reply, like a property that is no subject at all (section 4).
+- **It does not mean** the item's name matters.
+  - Most questions in the third column ask about another item of the task: one with no held-back requirement, which
+    the shopper therefore never named. Examples are "rings" when the held-back size belongs to the women's boots, or
+    "workwear & suits" when the held-back style belongs to the boots.
+  - The same item under another name ("work trousers" or "pants" for "workwear & suits") is a small part of it.
+- **No agent stands out.** Every agent named the holding item in 69-92% of such questions; `train` did in 76% (race
+  50) and 87% (race 51). `train` asked held-back properties far less often (52 such questions in race 51; Star, which
+  also asks single questions, 44; the other agents 85-135), which is P-D (section 5).
+- **The store shows the category.** 55 of 61 category phrases the race-51 shopper used appear verbatim as a listing's
+  `category` value in the runs' records. An agent can therefore tell which category an item's listings are in.
+- **Status.** This refines section 4; it is no new defect.
+
+### 10b. Several-item runs that heard every known held-back requirement still fail
+
+From [`races49-51_points_vs_messages.out`](races49-51_points_vs_messages.out):
+- **Counts are not the limit.** In 34-41 several-item tasks per race, fewer held-back properties are known than
+  messages allowed.
+- **Hearing everything known is not enough.**
+  - In several-item tasks, 35-39% of runs heard every known one, but only 9-16% passed.
+  - Runs that heard every known one passed 20-50%, by item count against the message limit.
+- **How those runs failed:**
+
+  | Race | Several-item tasks | One-item tasks |
+  |---|---|---|
+  | 49 | process missed 59%, declined 31% | declined 51%, not the best option 23% |
+  | 50 | process missed 57%, declined 21% | ordered, request not met 34%, declined 28% |
+  | 51 | declined 47%, process missed 31% | declined 48%, not the best option 33% |
+
+- **Reading.** In several-item tasks, a process miss after hearing every known requirement points to requirements no
+  run in the field drew out: the field-wide gap of section 4. In race 51, declines dominate in both shapes (10c).
+
+### 10c. Declines in race 51: search depth, shared with the source
+
+From [`race51_decline_search_probe.out`](race51_decline_search_probe.out) and
+[`race51_paging_depth.out`](race51_paging_depth.out); races 49 and 50 likewise.
+
+**Failed declines on tasks some run bought and passed** (six agents: `train`, `sasu_v8`, Curlew2, kittiwake2,
+ORO8, Heron):
+
+| Race | Failed declines | The passing runs' listing was never shown | Shown | Opened | Carted |
+|---|---|---|---|---|---|
+| 49 | 22 | 5% | 23% | 0% | 73% |
+| 50 | 12 | 0% | 0% | 17% | 83% |
+| 51 | 104 | 39% | 24% | 6% | 31% |
+
+**Never shown, in race 51.**
+- In 19 of the 41 cases the declining run sent the very query with which a passing run found the listing.
+- The passing run found it on the 9th call of that query (median). The declining run sent it twice (median) and
+  stopped before that page in 17 of 19.
+- The stores report a median of 942 results per query.
+
+**Paging depth does not separate agents.**
+- **Agents that page deep by habit.** 15 of 24 agents passed less often in runs that sent one query five or more
+  times. Deep paging marks a hard search.
+- **Agents that rarely page that deep** (kittiwake2, Curlew2, MINATO among the other 9) passed more often in the runs
+  where they did.
+- Whether paging only when needed helps is not settled by this data.
+- `sasu_v8` pages as deep as any agent (median 7 calls of its deepest query; `train` 5).
+- Never-shown declines are 50% of `sasu_v8`'s and 40% of `train`'s.
+
+**Status.** Shared with the source and the field, and concentrated in race 51's stores. It is not a fork_2 target. The
+carted-then-declined share (31% in race 51, most of the few in races 49 and 50) is the judgment side of the same
+stage. It is also shared: `sasu_v8` 20%, `train` 25%.
+
+### 10d. A relaxation note on a no-purchase call
+
+From `race49_refusal_notes.out`, `race50_refusal_notes.out` and `race51_refusal_notes.out`:
+- **Where it occurs.** Only in race 51, where the world answered a no-purchase call with a note such as "I have
+  loosened up on color …" and let the run go on.
+- **The response.** 46 runs got such a note. 44 ordered next and all passed; 2 declined again and failed (one
+  `train`, one `sasu_v8`).
+- **Status.** Rare and shared with the source: not a target.
+
+### 10e. What the follow-ups change
+
+- **No new fork_2-specific defect.** P-D (section 5) remains the only one race data confirm in two races.
+- **The field-wide losses are now located:**
+  1. Several-item tasks, where only questions naming a held-back (item, property) pair draw anything out.
+  2. Requirements no run draws out (process misses after hearing every known one).
+  3. In race 51, declines after deep, unranked search results.
+
+  None of the three separates `train` from `sasu_v8`.
