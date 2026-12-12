@@ -1,0 +1,134 @@
+{
+ "id": "RC1",
+ "title": "Acceptance process: packages were accepted on qualifying-world instruments that cannot discriminate builds, with no sasu_v8 control and no race-shaped outcome test",
+ "stage": "Validation and acceptance of every package, v0 through v11 (paid R20 replica, 4-goal basket world, race_shopper and lead_allocation simulations, offline rule checks, reviewer case suites)",
+ "failing_assumption": "Two assumptions failed. (1) A faithful replica of qualifying, plus 'not below the previous fork version', stands in for 'not below sasu_v8 in the race'. (2) One paid run of 30 single goals or 6 baskets can rank versions that differ by 1-2 tasks.",
+ "mechanism": "The instruments measured a different world from the race:\n- R20 replica: single-item, 3 messages, graded on the product only; 7/30 goals hold back a requirement; 0 of 3,922 labels are process_requirement_missed.\n- Its shopper reveals a held-back property anywhere in a stacked message (59/51/49% by position vs the real record's 99/88/45%).\n- Basket world: pacing_shopper answers 100% of multi-property messages with a pacing reply (race 50: 10.5%), so it rewarded P-D and penalised sasu's stacking.\n- race_shopper had no decoys for qualifying tasks and flat position rates, so A' looked free.\n- sasu_v8 was dropped as control after run11; AGENTS.md:24 was read as forbidding it.\n\nThe race differs: 54% multi-item tasks with 9-16% pass rates; grading is on process (process_requirement_missed is 62% of field failures); the shopper answers one subject per message.\n\nResult: every change that altered what sasu does well (question width, question layout, budget, ending authority) passed every gate, and the only fork-vs-base evidence came from races, after submission.",
+ "evidence": [
+  "MEASURED: rank inversion. Real qualifying v0 0.9333 > v8 0.8834 > sasu_v8 0.8167 (race-selection.json). Replica v8 29 > v0 28 > sasu 26.5. Race: sasu 0.3778 > v0 0.3389 (race 50); sasu 27.78% > v8 21.67% (race 51, reported).",
+  "MEASURED (instruments/stats.out): 21 R20 runs of fork_2 builds have chi2 9.33 on 20 df, p=0.979. Observed SD 1.06 is below the binomial SD of 1.56. sasu control vs builds: Fisher p=0.48. v8 was chosen as 'top of the range' on 29/30 (README.md:986).",
+  "MEASURED: sasu_v8 control appears only in runs 03-11 (instruments/runs_table.out). update-plan-agent-v3:43 says 'No estimate against sasu_v8's level exists'. AGENTS.md:24 says 'Do not execute the archived agents'.",
+  "MEASURED: the basket world's pacing_shopper (tests/r20_replica_world.py:1246) scored fork builds above the sasu control: 329/480 vs 40/72, Fisher p=0.032. Race 50 multi-item went the other way: 9/98 vs 14/98.",
+  "MEASURED: race_shopper's qualifying tasks have 'decoys': [] (analysis/tools/known_points.py:93). In the races, the reply to a later-listed property follows the first-listed property: race 50 unanimity 61% vs 27% expected, race 49 37% vs 13%, p<0.001 (instruments/race_decoy_test.out).",
+  "MEASURED: P-D was accepted on checks/interview.py 4/4 and the race-48 coverage_probe (pass effect +0.8 pp); no outcome test (README.md:61-73). one_at_a_time_shopper has existed since 2026-12-09 and was never used by fork_2.",
+  "MEASURED: 21 replica episodes on hidden-need tasks were judged correct without every hidden need heard (instruments/process_overcredit.out).",
+  "MEASURED and re-verified: the race shopper's replies are fixed per agent. Identical first reply 350/352 within an agent across validators vs 162/1681 across agents (synth/det.py). An agent's two runs are not independent, and each new version redraws its luck."
+ ],
+ "symptoms_explained": [
+  "train v1 -7 of 180 episodes vs sasu_v8 in race 50; train v2 -5 of 90 on Crucible in race 51 (reported)",
+  "P-D, the spend ceiling, A', the procedure reserve and the ending gates all passed acceptance",
+  "Qualifying-optimised v0 had the best qualifying score of the three lines but lost in the race",
+  "v8 was selected over v6 on noise",
+  "v9-v11 'gains' are not significant (reveals 5/8 vs 3/8 p=0.62; 28/30 vs 26/30 p=0.67)"
+ ],
+ "counter_evidence": "- The replica was built as a qualifying gate (D12) and did that job; the misuse was treating it as a race proxy.\n- H2 and H6 were confirmed in real qualifying.\n- The fork did use race 48-50 data for some decisions (A', D5, withdrawing P1/P4).\n- The qualifying-vs-race inversion rests on three agents.\n- Neither race gap is significant alone (race 50 tasks 8 vs 11, p=0.65; race 51 Crucible 3 vs 8, p=0.23; pooled 11 vs 19, p about 0.20). The case rests on a consistent direction across two races and two versions.\n- Race 49 could not have informed v0: its harvest postdates the v0 freeze.",
+ "confidence": "high",
+ "countermeasure": "Replace the acceptance gate with a base-controlled, race-shaped comparison whose validity is shown before use:\n(a) Run unmodified sasu_v8 as a standing control in every paid comparison. This needs an explicit user decision on AGENTS.md:24 for the control copy; runs 03-11 already ran it.\n(b) Build the instrument from harvested race-49/50 shapes: about 54% multi-item tasks with 2-5 items and 2-4 messages. Calibrate the shopper on race replies (first held subject is answered; pacing and confused dialects as separate worlds) and add a process_requirement_missed judge.\n(c) The instrument must first reproduce known race orderings, e.g. sasu_v8 > train v1 on multi-item tasks (14 vs 9 of 98) and stacking > single questions in the race-50 world, before it may accept anything.\n(d) Accept per package by ablation (sasu_v8 plus one package) against a pre-stated effect.\n(e) Use mechanism metrics as the primary gate: held-back requirements named and heard per multi-item episode. These separated train from sasu at p=0.013 on 49 race tasks, and are a necessary condition for a multi-item pass (0 field passes without them). Pass rate is too coarse: with about 21% of tasks discordant, a 4-pp gap needs roughly 1,000 paired tasks to resolve.",
+ "why_countermeasure": "The cause was that no gate could see a race cost relative to the base. A validated race-shaped instrument with sasu_v8 in every comparison makes any change that underperforms the base on race-shaped tasks fail before submission. Mechanism metrics give the statistical power the outcome metric lacks. Ablation stops a harmful package from hiding behind a helpful one."
+}
+-----
+{
+ "id": "RC2",
+ "title": "Interview messages allocated by structural quotas instead of by what the race shopper answers (P-D one-property-per-item width cap; A' lead lanes; procedure-message reserve)",
+ "stage": "Dialogue (interview). P-D acts on multi-item tasks; A' and the reserve act on single-item tasks too.",
+ "failing_assumption": "That three things draw out more held-back requirements than sasu_v8's adaptive questioning in a 3-message race dialogue: naming every item once with a single property; leading each message with a different top-ranked property; and holding messages back for stated procedure steps. sasu asks 2 properties per message, 3 in the last, in consecutive plan order, and narrows only after a pacing reply.",
+ "mechanism": "The race shopper answers one subject per message: the first listed property it holds. Names it does not hold are passed over, so a second slot is still a live draw. Each fork rule spends that resource on a structural criterion.\n- P-D: list_now returns 1 when len(items)>1 and coverage_short() (msgs_free <= uncovered items + 1). Its 'every item asked first' rule also suppresses follow-up re-asks (ask_next, v0:7671-7695). With 3 messages, the schedule becomes (1,1,3) for 2 items and (1,1,1) for 3+, instead of sasu's (2,2,3). The trailing-slot draws are lost.\n- Two deciders govern width; P-D wins whenever an item is unasked, so sasu's pacing-adaptive switch (lists_off) never acts.\n- A' (v2-v8) moved plan ranks 4+ behind decoys.\n- The choose-stage reserve (v1+) spends one of 3 messages on a shelf offer that names no property.",
+ "evidence": [
+  "MEASURED and re-verified: list_now/uncovered/coverage_short have identical AST hashes in agent_v0.py:7589-7602, agent_v8.py:7880-7893 and agent_v11.py:7974-7987. sasu agent.py:7364-7368 has no coverage clause.",
+  "MEASURED, race 50 multi-item, train v1 vs sasu_v8: question widths 255 one-property / 0 two / 32 three vs 30 / 179 / 78; properties per episode 3.59 vs 6.36; held-back requirements named 70 vs 89 of 144 (task sign p=0.013), heard 66 vs 79 (p=0.021); every one heard 24 vs 35 of 80 episodes; passes 9/98 vs 14/98. sasu look-alikes reach 13.5% multi-item and lose only 1 episode each there.",
+  "MEASURED: all 4 multi-item tasks train lost on dialogue show train [1,1,x] vs sasu [2,2,3]: t-2c03b695f5 -2, t-a437e82a3b -2, t-f58fcc9969 -1, t-12f3979bfb -1, total -6 (paired50/attribution.tsv). The only multi-item gain, t-aab0ad5754 +1, is at the choice stage.",
+  "MEASURED: across all agents, 0 multi-item passes without hearing every held-back need.",
+  "MEASURED: field within-task, stacked-first minus single-first-two. Race 50 +5.5 pp (excluding train: 13 tasks better / 2 worse, p about 0.004). Race 49 -0.1 pp (v0diff/style_within.out).",
+  "MEASURED, A' in qualifying: v8 lost the dining set and router (4 episodes). Dec 9 record: material before table base revealed 0/13, max upload speed before network 0/10. Subject replica held-back reveals: v0 6/8, v8 3/8.",
+  "MEASURED, reserve: sasu keep_messages (agent.py:2024) reserves the largest order-stage count. v8 (2442) reserves choose + max(order, end). v11 (2534-2542) reserves choose + up to 1 approval + up to 1 other order duty. On qualifying cola t-6fd2a792df, v8's third message was 'The shelf has 44 sugar free colas in stock; which would you like?' (needs_not_found in both runs; -2 episodes).",
+  "DOCUMENTED: update-plan-agent-v3:106-107 recorded P-D as 'the main dialogue difference from sasu_v8' and kept it. No v9-v11 plan revisits it."
+ ],
+ "symptoms_explained": [
+  "Race 50 multi-item deficit, 9 vs 14 of 98, which is -6 of the -7 episode gap",
+  "train's 'heard all held needs' rate is the lowest among competitive race-50 agents",
+  "v8 qualifying 0.8834 vs v0 0.9333 (3 tasks lost in both runs)",
+  "The basket replica shows the same 4 needs_not_found goals and 17/18 one-property questions in every v8-v11 run"
+ ],
+ "counter_evidence": "- Race 49 is neutral on width (-0.1 pp within task), and pacing replies were more frequent there (16.6%+), so P-D could help in a pacing-heavy race 51 whose dialect is unknown.\n- Star asks [1,1,1] and got 11/98.\n- The multi-item gap alone is p=0.375.\n- A property asked alone reveals well; the loss comes from the missing second slot and the choice of property, not from the one-property form.\n- A''s race cost is unproven: reconstructions on race-50 plans are neutral to positive (+11/-3 lead moves; 127.9 vs 118 reveals of 288 favouring the interleaved layout).\n- Procedure messages were rare in race 50 (5-6/180) but common in race 49 (sasu told a total in 46/180).\n- Replies are fixed per agent, so some of the 6 episodes could flip under another draw.",
+ "confidence": "high",
+ "countermeasure": "Give question width and order back to sasu_v8's adaptive mechanism:\n- Remove the coverage_short clause from list_now and its follow-up suppression in ask_next.\n- Keep v11's consecutive layout.\n- Admit any interview rule only as a change to one objective: expected held-back requirements heard per message under the race-calibrated shopper (first held subject answered; narrow after a pacing reply). Measure it on race-shaped multi-item tasks against sasu (RC1).\n- If item coverage is wanted, rotate items inside stacked questions, as sasu's next_ask already does, rather than cutting width.\n- Reserve messages only for procedure steps the race grader is shown to check, and make any such message name a property (v9 I3).",
+ "why_countermeasure": "The measured loss is the discarded second slot plus a fixed bet on a pacing dialect. sasu's policy narrows only when a pacing reply is actually observed, so it fits both the race-49 and race-50 worlds; it ranked first in races 49-51. A single measured objective prevents the next structural quota from overriding it again."
+}
+-----
+{
+ "id": "RC3",
+ "title": "Code-evidence gates and forced fills given authority over sasu's model-judged ending (buy, decline, swap), calibrated on replica listings and on one decline-correct task",
+ "stage": "Ending: the model's checkout, the model's decline and the forced finish",
+ "failing_assumption": "That a word-evidence test in code judges a listing better than the model, and that an order the code cannot rule out is always worth more than a decline (v0 P-A/P-H/P-N). In v8, also that vetoes against wrong orders on decline-correct tasks are worth their cost.",
+ "mechanism": "v0's ruled_out silence rule rules a listing out when it has no key named after the property and 10% or more of the read listings carry that key. Values stated in titles or style fields count as silent. ruled_out, cart_sound, ruled_hold, sound_end and ruled_finish run before sasu's rank_unstated, near_hold and decline_hold, and P-A's fill buys instead of declining.\n\nv8 adds 12 gates or vetoes and 6 override paths pointing both ways: decline to buy (P1, D2, E'), buy to decline (late_ruled_decline), and refusing the model's re-cart (V2). Each path re-implements part of the checkout's checks. v11 grows the surface again.",
+ "evidence": [
+  "MEASURED, offline replay with the agents' own code (paired50/offline/gate_2b39.py): on t-2b39ddf3c1, v0 rules out all 3 field-accepted listings. sasu has no such gate; v8 and v11 accept them. Train churned the cart and declined with an accepted line in it: -1 episode.",
+  "MEASURED: t-49b5b0880c is race 50's only decline-correct task (25 of 28 field episodes declined, 20 of them passed). Train filled and bought; sasu, with the same missed need, declined correctly: -1 episode.",
+  "MEASURED, broader count (v0diff/endings_r50.out): endings differ on 22 tasks, net -4. This includes t-7ba534058f -2, which paired50 attributes to an inherited search defect plus reply luck, so the fork-attributable ending loss is -2 to -3. Declines: 34 vs 30.",
+  "MEASURED: decline-correct tasks are 3/30 on the replica, 1/90 in race 50 and 0/90 in race 49. Yet v8's veto cluster (P3, P4/P6, R1, R2, the refusal grammar) was built around the glasses task t-fc0b16b797.",
+  "MEASURED: basket_faults call sites go 0 (v8) to 13 (v11); hold/decline trace kinds 44 to 51; v11 has 52 kinds not in sasu, 37 of them stop/hold/swap/end (v9-v11/gates.out; notes/review-fork2-v11-2026-12-12/out/decision_surface.out).",
+  "REVIEW: Codex C1-C3 on v8: a terminal buy over budget or quantity, a missing approval accepted, a late requirement ignored. Reviews found 14 (v9) and 16 (v10) new confirmed defects, mostly in gates ('fail-unsafe defaults', 'lexical triggers').",
+  "MEASURED: HOLD_REPLY (v8:165, still in v11) matches the race confused-reply template 'Hold on, ...' in 83 of 7,340 race-50 replies. This is a latent false refusal record.",
+  "DOCUMENTED: gate calibration used replica-judged listings (0 of 115 accepted lines stopped), never race-accepted listings."
+ ],
+ "symptoms_explained": [
+  "Race 50: -2 episodes at the ending (t-2b39ddf3c1, t-49b5b0880c), possibly t-12f3979bfb run0's tea churn",
+  "train's extra empty-cart declines",
+  "v8-v10 review defects concentrated in gate and override paths",
+  "the growth of the hold/decline surface relative to sasu"
+ ],
+ "counter_evidence": "- Choice-level code evidence is net slightly positive in race 50: choice-stage tasks 4 better / 2 worse; not-the-best-option 12 vs 13.\n- P-A cut full-cart declines (9 vs 14).\n- 29 of 34 train declines were on tasks nobody passed, so the direct cost is small.\n- R2 and H6 produced the glasses qualifying gain (+2).\n- The fork's phase0 \u00a77g found no separate ending-stage mechanism, though it tested the check model, not the code gate.\n- v8 and v11 gate firings in race 51 are unknown.",
+ "confidence": "medium",
+ "countermeasure": "Restore one ending authority: sasu_v8's model-judged checkout and decline path. Turn the code gates into evidence the model reads instead of vetoes or overrides.\n\nA gate keeps veto power only if it passes a free offline test on harvested data: replay it over every field-accepted order line in races 49/50 (and qualifying) with zero false rule-outs, and show it changes a non-trivial number of race tasks in the right direction.\n\nRemove decline-correct protections whose race exposure is about 1% of tasks.",
+ "why_countermeasure": "The measured losses come from code gates overruling correct model decisions on listings whose evidence the gate cannot read, and from forced fills on the rare decline-correct task. One authority removes the contradictory paths. Testing gates on race-accepted listings closes the calibration gap (replica-judged listings) that hid the false rule-outs."
+}
+-----
+{
+ "id": "RC4",
+ "title": "A $0.0377 per-episode spend ceiling (AGENTS.md rule 3) imposed on an architecture designed for a $0.078 hard limit",
+ "stage": "Cost and budget layer; binds in long multi-item episodes (plan model choice, Sonnet check judgements, loop calls)",
+ "failing_assumption": "That every episode must fit the run's worst-case average share, and that sasu's mechanisms still work inside it.",
+ "mechanism": "SPEND_CEILING = min(0.8*2/30, 0.8*5/90) - 0.0067 = 0.0377 (agent_v0/v8/v11:26-30); spend_soft = 0.0264.\n- judges() allows Sonnet only while cost <= soft and cost + 0.02 <= hard, so the Sonnet window is $0.0177 (sasu: $0.055; sasu agent.py:1351-1352, 1773).\n- heavy_plan_fits adds 0.00015 x steps left as loop room (v11:2216-2223), which sends the question plan to Haiku in long baskets.\n- v8's P-cost projection skips Sonnet further.\n- The ceiling acts on exactly the long multi-item tasks where sasu's breadth and checks matter. Several packages (R-M1, P-E gating, P-N code_pass) exist to work around it.",
+ "evidence": [
+  "MEASURED and re-verified: constant and limits are identical in v0, v8 and v11 (v11:1781-1783 spend_soft = SPEND_CEILING*0.7, heavy_room 0.02).",
+  "MEASURED, replica: the plan went to Haiku (plan_light) in 6 of 6 four-item baskets in every fork version (run20-run63). sasu control: Sonnet plan in 30 of 30 basket episodes. Sonnet check judgements per 6 baskets: fork 0-1, sasu 12-14. spend_skip in 2-4 of 6 basket episodes for v8-v11 (v9-v11/evscan.out).",
+  "MEASURED: when the ceiling was first applied (run16/17), four-item basket goals fell from 16/20 to 7/24 (README.md).",
+  "MEASURED, race 50 3+ item tasks: episodes with no cart call, train 12/62 vs sasu 1/62; empty-cart declines 14 vs 5; median share of the field's maximum steps 0.82 vs 0.92 (v0diff/steps_r50.out). Multi-item listing reads 17.7 vs 19.1-20.0.",
+  "REPORTED, race 51 Crucible (Codex draft quoting the public API): train $0.0224/task vs sasu $0.0365/task. sasu's run, about $3.9 including shopper, stayed under the $5 key."
+ ],
+ "symptoms_explained": [
+  "Less store work and more empty-cart declines in race-50 long baskets",
+  "Sonnet-free basket planning",
+  "Workaround packages and their defects"
+ ],
+ "counter_evidence": "- No race score loss is measured: sasu also failed the 12 never-carted tasks.\n- The effect is confounded with P-D, which also acts only on multi-item tasks.\n- Whether the ceiling or the model ended those episodes is not observable.\n- After R-M1, basket goals recovered to about 15/24.\n- Rule 3 is a user-confirmed rule against run-key truncation: sasu's uncapped worst case is $7.62 per run, above the $5 key.\n- Haiku vs Sonnet planning on race tasks has never been compared.",
+ "confidence": "low",
+ "countermeasure": "This is a user decision on AGENTS.md rule 3. Re-derive the limits from the binding constraint: size the per-episode limits from the measured spend distribution so that a 90-task run plus the shopper fits the $5 key with a stated margin. sasu_v8's measured run cost (about $3.9 per run under a $0.078 hard limit) shows this is feasible. Do not size them from the worst case of every task spending its maximum. Then run a paired race-shaped multi-item A/B with the ceiling as the only difference before choosing.",
+ "why_countermeasure": "The ceiling binds because it turns the worst-case average into a hard per-episode limit, which bites exactly in long baskets. A distribution-based limit keeps the protection against key truncation that the rule exists for, while returning sasu's budget where its mechanisms need it. The A/B turns an assumed trade into a measured one."
+}
+-----
+{
+ "id": "RC5",
+ "title": "Versions planned from replica losses and reviewer findings with add-only layering, not from the race's failure ledger",
+ "stage": "Planning and target selection, v1-v11",
+ "failing_assumption": "That fixing every replica loss and every code-review finding moves the agent toward race readiness.",
+ "mechanism": "Each round fixed the previous layer with a new layer, and nothing was withdrawn (v0 to v8: 68 functions added, 45 changed, 0 removed). Review case suites pass by construction. New mechanisms rarely fire in paid runs, and each review finds new defects in the fixes. Effort therefore went to replica-only losses and synthetic cases. The race's dominant failure class (undrawn held-back requirements on multi-item tasks) and the recorded main dialogue difference (P-D) were never revisited.",
+ "evidence": [
+  "MEASURED: size 747,005 to 799,695 to 835,888 bytes (92.9% of the 900,000-byte limit). Structural Jaccard against sasu 0.890 to 0.798 to 0.756.",
+  "MEASURED: v9-v11 packages were triggered by qualifying observations or review findings, none by race 50/51 data. review_v9_cases 23/23 (v9 3/23); review_v10_cases 25/25 (v10 0/25). 0 of the 16 v9-v11 trace kinds fired in 36 v11 smoke episodes (v9-v11/evscan.out).",
+  "MEASURED: 22 of 40 replica failures (runs 22-50) fall on tasks v0 and v8 never failed in 4 real qualifying runs. The router loss appeared in 0 of 15 replica runs. v4's D1-D3 targeted replica-only losses.",
+  "DOCUMENTED: U1-P2 (choose gate and reserve) was kept after the v2 plan \u00a72.2 contradicted its premise. The approval rules (R-A..R-C, G2b, G4, G5) target a duty seen in 0/30 qualifying requests and 0/1,121 fork episodes; DEFER_REPLY matched 0 of about 22,000 replies.",
+  "MEASURED: process_requirement_missed is 62% of field failures in races 49 and 50. 90 of 138 race-50 process misses were undrawn held-back requirements (phase0 \u00a77f)."
+ ],
+ "symptoms_explained": [
+  "v9-v11 leave P-D, the ceiling and P-G untouched",
+  "the growing hold/decline surface and defect count per round",
+  "v9 and v10 judged not to replace v8",
+  "no measured race gain in any version after v0"
+ ],
+ "counter_evidence": "- Review fixes removed real wrong-order paths (v7 R1; Codex A1/A2).\n- v9's I5 (consecutive blocks) was a correct, data-driven reversion.\n- Race 51 logs are not public, so race-driven planning could use only races 49 and 50.\n- The race effect of this cause is inferred; it works through RC2-RC4.",
+ "confidence": "medium",
+ "countermeasure": "Plan from the race failure ledger: rank work by race exposure times the measured effect on race-shaped tasks, multi-item process misses first.\n\nAdopt a subtract-first rule. A package with no measured race benefit over sasu is removed, not patched, and a reviewer defect in such a package is fixed by removing it.\n\nCap the number of decision kinds that override sasu; the cap may grow only with a measured benefit.",
+ "why_countermeasure": "The defect cycle comes from answering each finding with a new layer. Removing unmeasured layers shrinks both the defect surface and the drift away from sasu's race-proven behaviour. Planning from the ledger points effort at the failure class that actually eliminates agents."
+}
+-----

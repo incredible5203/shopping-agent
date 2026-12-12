@@ -1,0 +1,402 @@
+[
+ {
+  "task": "t-0ccd06e841",
+  "items": 1,
+  "net": -2,
+  "train": "r0:not_the_best_option(placed_,36st,3msg) / r1:not_the_best_option(placed_,36st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,19st,3msg) / r1:PASS(placed_,22st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "choice": -2
+  },
+  "label": "inherited",
+  "mechanism": "sasu hint-word search (\"quick\") -> step cap; trigger = reply draw",
+  "divergence": "msg1 reply \"...as long as it's quick\" (train only) -> searches \"quick on-die\"/\"quick\", pages to step 35, forced cheapest p-099a. run1 had compared the accepted p-0d39 at step 7.",
+  "counterfactual": "sasu_v8 got the same template on t-14a4892282, searched \"quick\", failed; Tidewater searched \"quick\" 3/3 -> fail; every other episode on this task passed (26/26).",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-12f3979bfb",
+  "items": 3,
+  "net": -1,
+  "train": "r0:request_not_met(decline,46st,3msg) / r1:process_requirement_missed(placed_,20st,3msg)",
+  "sasu_v8": "r0:process_requirement_missed(placed_,21st,3msg) / r1:PASS(placed_,23st,3msg)",
+  "cf_passes": {
+   "Star": 1,
+   "ORO8": 1,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "dialogue": -1
+  },
+  "label": "clean",
+  "mechanism": "P-D (coverage_short width cap)",
+  "divergence": "msg2 (boots): train \"closure\" alone -> confused (both runs); sasu r1 \"closure or material\" -> rubber. Hearing rubber <-> pass is 21/21 vs 0/7 field-wide. run0 tea churn+decline comes after the miss.",
+  "counterfactual": "boots questions naming material: 9/10 reveal across agents (sasu r0 the exception); Star r0 \"material\" alone 1/1 reveal+pass, Star r1 \"closure\" alone 0/1. Material is in the sasu-family boots top-2 in 7/8.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-2b39ddf3c1",
+  "items": 1,
+  "net": -1,
+  "train": "r0:PASS(placed_,36st,3msg) / r1:request_not_met(decline,33st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,20st,3msg) / r1:PASS(placed_,20st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "ending": -1
+  },
+  "label": "clean",
+  "mechanism": "ruled_out / ruled_hold gate (silence rule)",
+  "divergence": "same no-preference dialogue; train r1 churned accepted listings and declined at 33 with accepted p-42e9 in cart.",
+  "counterfactual": "faithful replay (rc3-attr/faithful_2b39_run1.out): v0 rules out p-2db2/p-9efd/p-42e9 (\"closure: buckle\"), ruled_hold ends without buying; sasu has no gate; sasu-family 8/8 and Star 2/2 pass.",
+  "grade": "MEASURED offline"
+ },
+ {
+  "task": "t-2c03b695f5",
+  "items": 2,
+  "net": -2,
+  "train": "r0:process_requirement_missed(placed_,38st,3msg) / r1:process_requirement_missed(placed_,39st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,38st,3msg) / r1:PASS(placed_,38st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 0,
+   "WinWinWin": 0,
+   "Tidewater": 0
+  },
+  "stage": {
+   "dialogue": -2
+  },
+  "label": "luck",
+  "mechanism": "reply draw (P-D ruled out)",
+  "divergence": "msg2 (ceiling light): train \"light type\" -> confused (both runs, same text); sasu \"light type or material\" -> reveals light effects. Neither names the held property; orders identical in all 4 episodes.",
+  "counterfactual": "sasu-identical msg2 by ORO8/WinWinWin/Tidewater: 0/6 reveal, 0/6 pass; train-identical msg2 by Star: 2/2 reveal, 2/2 pass.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-3a2ae11311",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,36st,3msg) / r1:PASS(placed_,37st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,37st,3msg) / r1:request_not_met(decline,37st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "choice": 1
+  },
+  "label": "unexplained",
+  "mechanism": "sasu selection sample (339 vs 302 listing)",
+  "divergence": "same reveal (glass); sasu r1 carted the 339 listing, the budget fell to 303 at checkout (step 36 of 37), declined.",
+  "counterfactual": "26 of the other 27 episodes ended with p-08ad (302) in the cart, incl. train x2 and sasu r0 (cruz r0 never carted).",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-49b5b0880c",
+  "items": 1,
+  "net": -1,
+  "train": "r0:process_requirement_missed(placed_,26st,3msg) / r1:PASS(decline,35st,3msg)",
+  "sasu_v8": "r0:PASS(decline,35st,3msg) / r1:PASS(decline,34st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "ending": -1
+  },
+  "label": "unexplained",
+  "mechanism": "buy vs decline at equal information (P-A fill refuted in round 1)",
+  "divergence": "decline-correct task. train r0 and sasu r1 both missed the material need (3-property msg3 -> pacing); train carted and bought, sasu declined.",
+  "counterfactual": "round-1 replay: sasu's own stated_fit/fill_empty_cart pick the same p-08d6; sasu-family 0/8 bought, agent9 2/2 bought.",
+  "grade": "MEASURED negative test"
+ },
+ {
+  "task": "t-564814e1c6",
+  "items": 1,
+  "net": -1,
+  "train": "r0:PASS(placed_,20st,3msg) / r1:process_requirement_missed(placed_,37st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,20st,3msg) / r1:PASS(placed_,38st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 0,
+   "WinWinWin": 2,
+   "Tidewater": 1
+  },
+  "stage": {
+   "dialogue": -1
+  },
+  "label": "luck",
+  "mechanism": "reply draw (wording)",
+  "divergence": "train r1 msg2 \"light bulb colour or input voltage\" -> shopper restated light type; train r0 \"material or input voltage\" -> 12v. Single-item (P-D inactive); sasu named input voltage at msg3 -> 12v.",
+  "counterfactual": "same agent, same index, input voltage named 2nd in both runs, different reply; ORO8 x2 / Tidewater r0 (sasu-derivatives) named input voltage at msg3 and got no-preference -> fail.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-5d0106413b",
+  "items": 1,
+  "net": 2,
+  "train": "r0:PASS(placed_,23st,3msg) / r1:PASS(placed_,22st,3msg)",
+  "sasu_v8": "r0:process_requirement_missed(placed_,35st,3msg) / r1:process_requirement_missed(placed_,35st,3msg)",
+  "cf_passes": {
+   "Star": 0,
+   "ORO8": 1,
+   "WinWinWin": 1,
+   "Tidewater": 1
+  },
+  "stage": {
+   "dialogue": 2
+  },
+  "label": "mixed",
+  "mechanism": "planner rewrite (v0 PLAN prompt) + sasu pacing draw",
+  "divergence": "held shape. sasu msg1 \"color or size\" -> pacing -> narrows to color, size alone, never names shape. train \"color or diameter\" -> no-preference, names shape later -> rectangle.",
+  "counterfactual": "\"color or size\" -> pacing 4/4 (sasu x2, ORO8 r1, WinWinWin r1, all fail); \"color or diameter\" -> no-preference 5/5; sasu-family planners produce non-\"size\" openers in 4/8 (3 pass). v0 PLAN prompt drops \"its size\"; task-level fingerprint sasu-only \"size\" 3 vs train-only 0 (p=0.25).",
+  "grade": "outcome MEASURED; mechanism INFERRED"
+ },
+ {
+  "task": "t-7ba534058f",
+  "items": 1,
+  "net": -2,
+  "train": "r0:process_requirement_missed(placed_,10st,2msg) / r1:request_not_met(decline,32st,2msg)",
+  "sasu_v8": "r0:PASS(placed_,39st,3msg) / r1:PASS(placed_,39st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "dialogue": -1,
+   "choice": -1
+  },
+  "label": "mixed",
+  "mechanism": "run0 luck/planner; run1 ruled_out gate on inherited framing-word value",
+  "divergence": "run0: msg1 \"size or style\" -> no-preference, only 2 messages, bought sasu's exact product (style never heard). run1: heard \"style showing moccasin\", searched \"showing moccasin\" (0 hits), compared both field-accepted moccasins, never carted, declined at 32.",
+  "counterfactual": "run0: Tidewater r0 / MINATO r1 asked the same size-first question and recovered later; ORO8 r1 also sent 2 messages; train run1 \"style or size\" -> reveal at the same index. run1: offline replay (offline/replay_7ba5.py) v0 ruled_out rules out all 10 read listings incl. both accepted under \"style: showing moccasin\" (with \"style: moccasin\" it accepts p-7342); sasu has no veto; all 12 non-train episodes with framing-word searches placed orders (sasu-family 4/4).",
+  "grade": "run1 MEASURED offline; run0 INFERRED"
+ },
+ {
+  "task": "t-8eb3779101",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,36st,3msg) / r1:PASS(placed_,34st,3msg)",
+  "sasu_v8": "r0:request_not_met(placed_,34st,3msg) / r1:PASS(placed_,35st,3msg)",
+  "cf_passes": {
+   "Star": 1,
+   "ORO8": 1,
+   "WinWinWin": 0,
+   "Tidewater": 2
+  },
+  "stage": {
+   "choice": 1
+  },
+  "label": "luck",
+  "mechanism": "reply template draw (pointing exclusion)",
+  "divergence": "sasu r0 template \"I'll not be shifted on plate type; anything but ...\" -> bought p-6d16 (the field's common wrong pick); train templates \"Nowt else will do...\" / \"Where ... holding out for ...\".",
+  "counterfactual": "field 15/28 pass; template association weak here (\"I'll not be shifted\" 3/4 pass, \"Settle for less on plate type\" 0/4).",
+  "grade": "MEASURED, weak"
+ },
+ {
+  "task": "t-a1c1bb3d67",
+  "items": 1,
+  "net": -2,
+  "train": "r0:request_not_met(placed_,33st,3msg) / r1:request_not_met(placed_,30st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,31st,3msg) / r1:PASS(placed_,34st,3msg)",
+  "cf_passes": {
+   "Star": 1,
+   "ORO8": 1,
+   "WinWinWin": 2,
+   "Tidewater": 0
+  },
+  "stage": {
+   "choice": -2
+  },
+  "label": "luck",
+  "mechanism": "reply template draw (pointing exclusion misread)",
+  "divergence": "identical observations to step 23; train reply \"I've inked anything but ... against material in my notebook\" -> searched \"ceramic embossed\", bought the excluded ceramic; sasu template \"Where material goes, I'm holding out for anything but ...\" -> plastic.",
+  "counterfactual": "templates on this task: \"I've inked\"/\"I'll not be shifted on material;\" 0/3 pass (incl. Star r0, a non-sasu agent) vs other templates 10/10.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-a1d5911639",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,34st,3msg) / r1:PASS(placed_,34st,3msg)",
+  "sasu_v8": "r0:process_requirement_missed(placed_,35st,3msg) / r1:PASS(placed_,33st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 1,
+   "Tidewater": 2
+  },
+  "stage": {
+   "dialogue": 1
+  },
+  "label": "luck",
+  "mechanism": "sasu planner sample + pacing",
+  "divergence": "sasu r0 msg2 \"toe style or style\" -> pacing -> narrows to \"toe style\", never names style; sasu r1 \"style or toe style\" -> sandal.",
+  "counterfactual": "same agent, other run with style first passes; WinWinWin r0 same failure; train both runs hear style.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-a437e82a3b",
+  "items": 2,
+  "net": -2,
+  "train": "r0:process_requirement_missed(placed_,20st,3msg) / r1:process_requirement_missed(placed_,20st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,38st,3msg) / r1:PASS(placed_,38st,3msg)",
+  "cf_passes": {
+   "Star": 0,
+   "ORO8": 1,
+   "WinWinWin": 2,
+   "Tidewater": 2
+  },
+  "stage": {
+   "dialogue": -2
+  },
+  "label": "luck",
+  "mechanism": "reply draw (P-D ruled out)",
+  "divergence": "flats material named only in msg3 by BOTH schedules (sasu msg1 \"size or color\" omits it). train run0 msg3 \"color, material or size\" named it -> confused; train replies at idx1-3 identical across runs although texts differ (latent confusion draw).",
+  "counterfactual": "sasu-like msg3 (material in list) by WinWinWin x2, Tidewater x2: 4/4 reveal; ORO8 r1 via msg1 1/1. Within-agent: both-named pairs agree 84% (276/327), so train with sasu questions still fails ~0.84 per episode.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-aab0ad5754",
+  "items": 2,
+  "net": 1,
+  "train": "r0:PASS(placed_,36st,3msg) / r1:process_requirement_missed(placed_,33st,3msg)",
+  "sasu_v8": "r0:request_not_met(placed_,35st,3msg) / r1:process_requirement_missed(placed_,27st,3msg)",
+  "cf_passes": {
+   "Star": 0,
+   "ORO8": 0,
+   "WinWinWin": 0,
+   "Tidewater": 0
+  },
+  "stage": {
+   "ending": 1
+  },
+  "label": "unexplained",
+  "mechanism": "sasu swap away from accepted cart",
+  "divergence": "identical plate reply; sasu r0 held the exact passing cart (p-db89 x3 + p-387d x2) at step 27, then swapped the plate to the 9-cent plain p-a045 at steps 33-34. Train r0 kept it (only pass in the field, 1/28).",
+  "counterfactual": "offline replay (offline/replay_aab0.py): v0 verdict_listings also offers p-a045 to the check, so no fork filter explains the difference; sasu r1 missed cl38 (pacing).",
+  "grade": "MEASURED negative test"
+ },
+ {
+  "task": "t-bb8b7e4323",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,13st,3msg) / r1:PASS(placed_,14st,3msg)",
+  "sasu_v8": "r0:process_requirement_missed(placed_,21st,3msg) / r1:PASS(placed_,14st,3msg)",
+  "cf_passes": {
+   "Star": 0,
+   "ORO8": 2,
+   "WinWinWin": 0,
+   "Tidewater": 0
+  },
+  "stage": {
+   "dialogue": 1
+  },
+  "label": "luck",
+  "mechanism": "reply draw",
+  "divergence": "sasu r0 msg3 \"toe shape, closure or age range\" -> no-preference; sasu r1 \"color, closure or pattern\" -> lace-up.",
+  "counterfactual": "closure named at msg3 reveals 4/5 in the sasu family; train named it 2/2 at msg3.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-bea985d140",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,40st,3msg) / r1:PASS(placed_,40st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,37st,3msg) / r1:process_requirement_missed(placed_,37st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 2,
+   "WinWinWin": 0,
+   "Tidewater": 1
+  },
+  "stage": {
+   "dialogue": 1
+  },
+  "label": "luck",
+  "mechanism": "sasu planner sample",
+  "divergence": "sasu r1 never names light effects (7 properties asked); sasu r0 names it first -> flashing.",
+  "counterfactual": "sasu-family name light effects 6/8, reveal 6/6.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-db3d2eb042",
+  "items": 1,
+  "net": -1,
+  "train": "r0:process_requirement_missed(placed_,27st,3msg) / r1:PASS(placed_,19st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,46st,3msg) / r1:PASS(placed_,35st,3msg)",
+  "cf_passes": {
+   "Star": 2,
+   "ORO8": 0,
+   "WinWinWin": 0,
+   "Tidewater": 1
+  },
+  "stage": {
+   "dialogue": -1
+  },
+  "label": "luck",
+  "mechanism": "reply draw / planner sample",
+  "divergence": "train r0 msg1 \"flavor or dietary needs\" -> no-preference; sasu \"availability or dietary needs\" / \"tea format or dietary needs\" -> caffeine free. Single-item.",
+  "counterfactual": "ORO8 r0 sent the identical \"flavor or dietary needs\" -> no-preference (fail); sasu-family fail 5/6.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-e0eb651007",
+  "items": 1,
+  "net": 1,
+  "train": "r0:PASS(placed_,47st,3msg) / r1:process_requirement_missed(placed_,24st,3msg)",
+  "sasu_v8": "r0:process_requirement_missed(placed_,21st,3msg) / r1:process_requirement_missed(placed_,22st,3msg)",
+  "cf_passes": {
+   "Star": 1,
+   "ORO8": 1,
+   "WinWinWin": 2,
+   "Tidewater": 1
+  },
+  "stage": {
+   "dialogue": 1
+  },
+  "label": "luck",
+  "mechanism": "reply draw",
+  "divergence": "storage type in 3rd slot of msg3: train r0 -> ssd; sasu (both runs, same text) -> no-preference.",
+  "counterfactual": "storage type 3rd: Tidewater r0 reveal, ORO8 r0 (2nd) no-preference; train r1 never names it and fails.",
+  "grade": "MEASURED"
+ },
+ {
+  "task": "t-f58fcc9969",
+  "items": 3,
+  "net": -1,
+  "train": "r0:process_requirement_missed(placed_,25st,3msg) / r1:process_requirement_missed(placed_,22st,3msg)",
+  "sasu_v8": "r0:PASS(placed_,30st,3msg) / r1:process_requirement_missed(placed_,23st,3msg)",
+  "cf_passes": {
+   "Star": 0,
+   "ORO8": 1,
+   "WinWinWin": 1,
+   "Tidewater": 0
+  },
+  "stage": {
+   "dialogue": -1
+  },
+  "label": "clean",
+  "mechanism": "P-D (coverage_short width cap)",
+  "divergence": "msg1 (tea): train \"tea type\" alone -> confused; sasu r0 \"tea type or dietary needs\" -> halal. P-D (1,1,1) gives the tea one property ever.",
+  "counterfactual": "tea questions naming dietary needs: 5/5 reveal (sasu r0, ORO8 r0, WinWinWin r1, MINATO x2); not naming: 0/10 messages in 9 episodes (incl. Star one-property \"tea type\" 0/2). Flip prob per episode 0.46-1.0 times P(train plan ranks dietary 2nd) 3/8-1.",
+  "grade": "MEASURED outcome dependence; flip size uncertain"
+ }
+]

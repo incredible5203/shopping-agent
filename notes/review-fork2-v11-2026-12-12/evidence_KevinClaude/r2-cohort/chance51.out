@@ -1,0 +1,33 @@
+--- r49 sigma = 2.66 (outage cases add sdL 2.8 in quadrature)
+  H0s equal to sasu, no outage             mu 50.00 sd 2.66: P(elim) 0.070  [tie all eliminated 0.095; tie all survive 0.046]
+  H0s equal to sasu, outage L=5            mu 45.00 sd 3.87: P(elim) 0.601  [tie all eliminated 0.651; tie all survive 0.551]
+  H0s equal to sasu, outage proportional   mu 44.32 sd 3.87: P(elim) 0.667  [tie all eliminated 0.714; tie all survive 0.620]
+  H0c cohort mean, no outage               mu 46.16 sd 2.66: P(elim) 0.476  [tie all eliminated 0.550; tie all survive 0.401]
+  H0c cohort mean, outage L=5              mu 41.16 sd 3.87: P(elim) 0.893  [tie all eliminated 0.916; tie all survive 0.869]
+  H1 deficit 10/180, no outage             mu 40.00 sd 2.66: P(elim) 0.987  [tie all eliminated 0.993; tie all survive 0.980]
+  H1 deficit 10/180, outage                mu 35.00 sd 3.87: P(elim) 0.998  [tie all eliminated 0.999; tie all survive 0.997]
+  H1 deficit 6/180, no outage              mu 44.00 sd 2.66: P(elim) 0.770  [tie all eliminated 0.826; tie all survive 0.713]
+  H1 deficit 6/180, outage                 mu 39.00 sd 3.87: P(elim) 0.964  [tie all eliminated 0.974; tie all survive 0.954]
+  elimination-event LR, deficit 10, outage: vs sasu 0.998/0.601 = 1.66; vs cohort 1.12
+  elimination-event LR, deficit 10, no outage: vs sasu 0.987/0.070 = 14.08; vs cohort 2.07
+  elimination-event LR, deficit 6, outage: vs sasu 0.964/0.601 = 1.60; vs cohort 1.08
+  elimination-event LR, deficit 6, no outage: vs sasu 0.770/0.070 = 10.98; vs cohort 1.62
+--- r50 sigma = 3.72 (outage cases add sdL 2.8 in quadrature)
+  H0s equal to sasu, no outage             mu 50.00 sd 3.72: P(elim) 0.143  [tie all eliminated 0.173; tie all survive 0.113]
+  H0s equal to sasu, outage L=5            mu 45.00 sd 4.66: P(elim) 0.585  [tie all eliminated 0.626; tie all survive 0.543]
+  H0s equal to sasu, outage proportional   mu 44.32 sd 4.66: P(elim) 0.640  [tie all eliminated 0.680; tie all survive 0.600]
+  H0c cohort mean, no outage               mu 46.16 sd 3.72: P(elim) 0.482  [tie all eliminated 0.536; tie all survive 0.429]
+  H0c cohort mean, outage L=5              mu 41.16 sd 4.66: P(elim) 0.849  [tie all eliminated 0.874; tie all survive 0.824]
+  H1 deficit 10/180, no outage             mu 40.00 sd 3.72: P(elim) 0.945  [tie all eliminated 0.960; tie all survive 0.930]
+  H1 deficit 10/180, outage                mu 35.00 sd 4.66: P(elim) 0.991  [tie all eliminated 0.993; tie all survive 0.988]
+  H1 deficit 6/180, no outage              mu 44.00 sd 3.72: P(elim) 0.703  [tie all eliminated 0.749; tie all survive 0.657]
+  H1 deficit 6/180, outage                 mu 39.00 sd 4.66: P(elim) 0.933  [tie all eliminated 0.946; tie all survive 0.919]
+  elimination-event LR, deficit 10, outage: vs sasu 0.991/0.585 = 1.69; vs cohort 1.17
+  elimination-event LR, deficit 10, no outage: vs sasu 0.945/0.143 = 6.60; vs cohort 1.96
+  elimination-event LR, deficit 6, outage: vs sasu 0.933/0.585 = 1.60; vs cohort 1.10
+  elimination-event LR, deficit 6, no outage: vs sasu 0.703/0.143 = 4.91; vs cohort 1.46
+Crucible paired: discordant 8 vs 3; exact binomial LR at MLE 3.25; normal z 1.51 LR 3.12; one-sided sign p 0.113
+vs cohort-adjusted reference (sasu - 1.92 per run): z 0.93 LR 1.54
+pooled vs sasu (per-run deficit): race50 3.5 (SE 3.04), race51 5 (SE 3.32); common deficit 4.19/90, z 1.87, LR 5.71, one-sided p 0.031; product of separate max-LRs 6.04
+pooled vs cohort mean: race50 2.25 (SE 2.08, cohort4), race51 3.08 (SE 3.32); common 2.49/90, z 1.41, LR 2.70, one-sided p 0.079
+pooled vs cohort6 (score-level race 50): race50 1.25 (SE 2.01); common 1.74/90, z 1.01, LR 1.67, one-sided p 0.155

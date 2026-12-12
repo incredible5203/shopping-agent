@@ -1,0 +1,70 @@
+== race 50, train v1 plans (v0 planner = v8 planner) (train)
+   measured slot rates (width, slot): (1, 1):0.79(n=406), (2, 1):0.85(n=388), (2, 2):0.71(n=201), (3, 1):0.88(n=432), (3, 2):0.67(n=174), (3, 3):0.53(n=107), (3, 4):0.48(n=52), (3, 5):0.29(n=41), (3, 6):0.35(n=23)
+   all_heard_v0                 26
+   all_heard_v8                 28
+   held_points                  50
+   layout_changed               64
+   multi_item                   98
+   observed_v0_heard            39
+   regular                      64
+   single                       82
+   single_pacing_excluded       10
+   single_reask_excluded        8
+   v0_first                     40
+   v0_layout_reproduced         63
+   v0_slot_x400                 12903.0
+   v8_first                     43
+   v8_slot_x400                 14192.0
+   with_points                  35
+   slot-model expected reveals: v0 32.3  v8 35.5
+   task level (first-held rule): tasks 34; all-heard v8>v0 2, v8<v0 1; reveals v8>v0 3, v8<v0 1
+     t-5d0106413b run 0 passed points ['shape'] | v0 [['color', 'diameter'], ['cookware material', 'shape'], ['plate type', 'number of pieces', 'microwave safe']] | v8 [['color', 'shape'], ['diameter', 'plate type'], ['cookware material', 'number of pieces', 'microwave safe']] | told v0 [] v8 ['shape'] | confused [False, True, False]
+     t-564814e1c6 run 0 passed points ['input voltage', 'light type'] | v0 [['light type', 'light bulb colour'], ['material', 'input voltage'], ['light fixture width', 'plug type', 'fixture width']] | v8 [['light type', 'input voltage'], ['light bulb colour', 'light fixture width'], ['material', 'plug type', 'fixture width']] | told v0 ['input voltage', 'light type'] v8 ['light type'] | confused [False, False, False]
+     t-5fcbe2e8c5 run 0 failed points ['light type', 'material'] | v0 [['material', 'light type'], ['input voltage', 'power consumption'], ['plug type', 'switch type', 'fixture width']] | v8 [['material', 'power consumption'], ['light type', 'plug type'], ['input voltage', 'switch type', 'fixture width']] | told v0 ['material'] v8 ['light type', 'material'] | confused [False, False, False]
+     t-5d0106413b run 1 passed points ['shape'] | v0 [['color', 'diameter'], ['pack size', 'material'], ['shape', 'plate type', 'options']] | v8 [['color', 'material'], ['diameter', 'shape'], ['pack size', 'plate type', 'options']] | told v0 [] v8 ['shape'] | confused [False, False, True]
+     t-5fcbe2e8c5 run 1 failed points ['light type', 'material'] | v0 [['light type', 'material'], ['light fixture width', 'input voltage'], ['light effects', 'power consumption', 'bulb color']] | v8 [['light type', 'input voltage'], ['material', 'light effects'], ['light fixture width', 'power consumption', 'bulb color']] | told v0 ['light type'] v8 ['light type', 'material'] | confused [False, False, False]
+     t-564814e1c6 run 1 failed points ['input voltage', 'light type'] | v0 [['light type', 'material'], ['light bulb colour', 'input voltage'], ['light fixture width', 'light effects', 'plug type']] | v8 [['light type', 'input voltage'], ['material', 'light fixture width'], ['light bulb colour', 'light effects', 'plug type']] | told v0 ['input voltage', 'light type'] v8 ['light type'] | confused [False, False, False]
+     t-8eb3779101 run 1 passed points ['diameter', 'material', 'plate type', 'shape'] | v0 [['plate type', 'shape'], ['material', 'diameter'], ['pack size', 'color', 'microwave safe']] | v8 [['plate type', 'diameter'], ['shape', 'pack size'], ['material', 'color', 'microwave safe']] | told v0 ['material', 'plate type'] v8 ['material', 'plate type', 'shape'] | confused [False, False, False]
+== race 50, sasu plans (sensitivity) (sasu_v8)
+   measured slot rates (width, slot): (1, 1):0.79(n=406), (2, 1):0.85(n=388), (2, 2):0.71(n=201), (3, 1):0.88(n=432), (3, 2):0.67(n=174), (3, 3):0.53(n=107), (3, 4):0.48(n=52), (3, 5):0.29(n=41), (3, 6):0.35(n=23)
+   all_heard_v0                 25
+   all_heard_v8                 27
+   held_points                  42
+   layout_changed               55
+   multi_item                   99
+   observed_v0_heard            33
+   regular                      55
+   single                       81
+   single_pacing_excluded       16
+   single_reask_excluded        10
+   v0_first                     36
+   v0_layout_reproduced         55
+   v0_slot_x400                 11447.0
+   v8_first                     38
+   v8_slot_x400                 12485.0
+   with_points                  31
+   slot-model expected reveals: v0 28.6  v8 31.2
+   task level (first-held rule): tasks 29; all-heard v8>v0 1, v8<v0 0; reveals v8>v0 1, v8<v0 0
+     t-5fcbe2e8c5 run 0 failed points ['light type', 'material'] | v0 [['material', 'light type'], ['light fixture width', 'input voltage'], ['power consumption', 'color temperature', 'shape']] | v8 [['material', 'input voltage'], ['light type', 'power consumption'], ['light fixture width', 'color temperature', 'shape']] | told v0 ['material'] v8 ['light type', 'material'] | confused [False, False, False]
+     t-5fcbe2e8c5 run 1 failed points ['light type', 'material'] | v0 [['light type', 'material'], ['light fixture width', 'power consumption'], ['input voltage', 'light effects', 'beam angle']] | v8 [['light type', 'power consumption'], ['material', 'input voltage'], ['light fixture width', 'light effects', 'beam angle']] | told v0 ['light type'] v8 ['light type', 'material'] | confused [False, False, False]
+== race 49, sasu plans (sensitivity) (sasu_v8)
+   measured slot rates (width, slot): (1, 1):0.99(n=319), (2, 1):0.84(n=279), (2, 2):0.82(n=170), (3, 1):0.87(n=109), (3, 2):0.63(n=68), (3, 3):0.57(n=44), (3, 5):0.40(n=10)
+   all_heard_v0                 12
+   all_heard_v8                 12
+   held_points                  25
+   layout_changed               26
+   multi_item                   103
+   observed_v0_heard            23
+   regular                      28
+   single                       76
+   single_pacing_excluded       46
+   single_reask_excluded        2
+   unparsed                     1
+   v0_first                     19
+   v0_layout_reproduced         28
+   v0_slot_x400                 6131.0
+   v8_first                     19
+   v8_slot_x400                 6079.0
+   with_points                  16
+   slot-model expected reveals: v0 15.3  v8 15.2
+   task level (first-held rule): tasks 15; all-heard v8>v0 0, v8<v0 0; reveals v8>v0 0, v8<v0 0

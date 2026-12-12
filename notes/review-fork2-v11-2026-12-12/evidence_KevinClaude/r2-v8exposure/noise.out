@@ -1,0 +1,18 @@
+race 50 runs: {('sasu_v8', '5DZseyPD', 0): 33, ('sasu_v8', '5Et5W6p3', 1): 35, ('ORO8', '5CAQAgXx', 0): 32, ('ORO8', '5FRa6jo5', 1): 36, ('Star', '5Et5W6p3', 0): 34, ('Star', '5Hpw7Skt', 1): 34, ('Tidewater', '5CAQAgXx', 0): 31, ('Tidewater', '5E2LP6En', 1): 32, ('WinWinWin', '5FRa6jo5', 0): 32, ('WinWinWin', '5Hpw7Skt', 1): 31, ('train', '5CAQAgXx', 0): 32, ('train', '5FRa6jo5', 1): 29}
+  train 5CAQAgXx vs sasu 5DZseyPD: diff -1 (train-only 7, sasu-only 8), sd~3.9, sign p 1.00
+  train 5CAQAgXx vs sasu 5Et5W6p3: diff -3 (train-only 6, sasu-only 9), sd~3.9, sign p 0.61
+  train 5FRa6jo5 vs sasu 5DZseyPD: diff -4 (train-only 5, sasu-only 9), sd~3.7, sign p 0.42
+  train 5FRa6jo5 vs sasu 5Et5W6p3: diff -6 (train-only 3, sasu-only 9), sd~3.5, sign p 0.15
+  mean per-run deficit vs sasu -3.50
+  same validator 5CAQAgXx: train vs ORO8 +0 (sd~3.2)
+  same validator 5CAQAgXx: train vs Tidewater +1 (sd~3.3)
+  same validator 5FRa6jo5: train vs ORO8 -7 (sd~4.1)
+  same validator 5FRa6jo5: train vs WinWinWin -3 (sd~3.9)
+  mean same-validator deficit vs sasu derivatives -2.25
+  clone-vs-clone same validator 5Hpw7Skt: Star vs WinWinWin +3
+  clone-vs-clone same validator 5Et5W6p3: sasu_v8 vs Star +1
+  clone-vs-clone same validator 5FRa6jo5: ORO8 vs WinWinWin +4
+  clone-vs-clone same validator 5CAQAgXx: ORO8 vs Tidewater +1
+  RMS clone-vs-clone same-validator difference 2.60 (n=4)
+race 51 Crucible v8 vs sasu -5, sd~3.3, sign p 0.23
+v8 minus v0 per-run deficit -1.50, sd~4.2, z -0.35

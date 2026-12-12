@@ -1,0 +1,45 @@
+=== r49 sasu_v8: 519 replies; classes {'nopref': 123, 'pacing': 89, 'confused': 181, 'firm': 85, 'ack': 41}
+  property questions 472; size<=1: 76
+  quiet gate (class, sasu/v8 quiet, v11 quiet): count
+     ('confused', True, False) 15
+     ('confused', True, True) 3
+     ('nopref', True, False) 1
+     ('nopref', True, True) 5
+  sasu/v8 skip read but v11 reads: 16 {'confused': 15, 'nopref': 1} tasks 10
+  classifier hits by class (HOLD, CONFUSED, DEFER, YES, NOPREF_CUE):
+    firm      n=  85 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 5, 'NOPREF_CUE': 15}
+    nopref    n= 123 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 4, 'NOPREF_CUE': 102}
+    confused  n= 181 {'HOLD': 6, 'CONFUSED': 89, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 17}
+    pacing    n=  89 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 6}
+    ack       n=  41 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 0}
+  firm reveals 85: kept v8 85, v11 hear 85, v11 gate path 68; polarity_ok 68
+    multi-item tasks: 46: v11 hear kept 46, v11 gate kept 38
+=== r50 sasu_v8: 539 replies; classes {'nopref': 213, 'pacing': 49, 'confused': 156, 'firm': 121}
+  property questions 532; size<=1: 65
+  quiet gate (class, sasu/v8 quiet, v11 quiet): count
+     ('confused', True, False) 10
+     ('nopref', True, False) 4
+     ('nopref', True, True) 10
+  sasu/v8 skip read but v11 reads: 14 {'confused': 10, 'nopref': 4} tasks 9
+  classifier hits by class (HOLD, CONFUSED, DEFER, YES, NOPREF_CUE):
+    firm      n= 121 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 9, 'NOPREF_CUE': 21}
+    nopref    n= 213 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 3, 'NOPREF_CUE': 168}
+    confused  n= 156 {'HOLD': 12, 'CONFUSED': 62, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 10}
+    pacing    n=  49 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 2, 'NOPREF_CUE': 11}
+  firm reveals 121: kept v8 121, v11 hear 121, v11 gate path 95; polarity_ok 99
+    multi-item tasks: 74: v11 hear kept 74, v11 gate kept 61
+=== r50 train: 537 replies; classes {'nopref': 220, 'pacing': 30, 'firm': 110, 'confused': 177}
+  property questions 532; size<=1: 281
+  quiet gate (class, sasu/v8 quiet, v11 quiet): count
+     ('confused', True, False) 66
+     ('confused', True, True) 2
+     ('nopref', True, False) 6
+     ('nopref', True, True) 24
+  sasu/v8 skip read but v11 reads: 72 {'confused': 66, 'nopref': 6} tasks 28
+  classifier hits by class (HOLD, CONFUSED, DEFER, YES, NOPREF_CUE):
+    firm      n= 110 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 6, 'NOPREF_CUE': 27}
+    nopref    n= 220 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 176}
+    confused  n= 177 {'HOLD': 9, 'CONFUSED': 62, 'DEFER': 0, 'YES': 0, 'NOPREF_CUE': 5}
+    pacing    n=  30 {'HOLD': 0, 'CONFUSED': 0, 'DEFER': 0, 'YES': 2, 'NOPREF_CUE': 4}
+  firm reveals 110: kept v8 110, v11 hear 110, v11 gate path 85; polarity_ok 89
+    multi-item tasks: 60: v11 hear kept 60, v11 gate kept 42

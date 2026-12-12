@@ -1,0 +1,24 @@
+train width/sasu width, train kind/sasu kind, msg pairs (both runs):
+    ('?', '?', 'answ', 'answ') 1
+    ('?', '?', 'conf', 'conf') 1
+    ('M', '?', 'conf', 'conf') 1
+    ('M', 'M', 'answ', 'conf') 2
+    ('M', 'M', 'conf', 'answ') 2
+    ('M', 'M', 'conf', 'conf') 4
+    ('M', 'M', 'paci', 'conf') 2
+    ('M', 'S', 'answ', 'conf') 1
+    ('M', 'S', 'paci', 'conf') 3
+    ('S', 'M', 'answ', 'answ') 15
+    ('S', 'M', 'answ', 'conf') 7
+    ('S', 'M', 'answ', 'paci') 5
+    ('S', 'M', 'conf', 'answ') 17
+    ('S', 'M', 'conf', 'conf') 117
+    ('S', 'M', 'conf', 'paci') 14
+    ('S', 'M', 'paci', 'conf') 2
+    ('S', 'S', 'answ', 'answ') 3
+    ('S', 'S', 'answ', 'conf') 3
+    ('S', 'S', 'conf', 'answ') 7
+    ('S', 'S', 'conf', 'conf') 13
+  train S / sasu M: msg pairs 177 in 37 tasks; confused train 148 sasu 126 (discordant 31 vs 9); answer train 27 sasu 32; pacing train 2 sasu 19; tasks train-more-confused 16 vs sasu-more 5, sign p=0.0266
+  train S / sasu S: msg pairs 26 in 10 tasks; confused train 20 sasu 16 (discordant 7 vs 3); answer train 6 sasu 10; pacing train 0 sasu 0; tasks train-more-confused 4 vs sasu-more 1, sign p=0.3750
+  train M / sasu M: msg pairs 10 in 5 tasks; confused train 6 sasu 8 (discordant 2 vs 4); answer train 2 sasu 2; pacing train 2 sasu 0; tasks train-more-confused 1 vs sasu-more 2, sign p=1.0000

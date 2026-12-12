@@ -1,0 +1,12 @@
+== label ranking proxy: sasu-order
+  sasu                                       tasks 49 eps 98: props/ep 6.61; held units 174; held named 90.6; exp reveals 59.9; exp eps hearing all held 20.6; widths [((2, 2, 3), 36), ((2, 2, 1), 5), ((2, 2, 2), 4), ((2, 1, 3), 2)]
+  v0=v8=v11 (reserve 0)                      tasks 49 eps 98: props/ep 3.58; held units 174; held named 70.4; exp reveals 52.1; exp eps hearing all held 17.7; widths [((1, 1, 1), 34), ((1, 1, 3), 14), ((1, 1, 2), 1)]
+  v11 reserve 1                              tasks 49 eps 98: props/ep 2.00; held units 174; held named 42.0; exp reveals 33.6; exp eps hearing all held 7.7; widths [((1, 1), 49)]
+  v11 reserve 1 + step_ask (gate keep 0.70)  tasks 49 eps 98: props/ep 2.00; held units 174; held named 42.0; exp reveals 44.4; exp eps hearing all held 12.6; widths [((1, 1), 49)]
+== label ranking proxy: train-order
+  sasu                                       tasks 49 eps 98: props/ep 6.62; held units 174; held named 94.3; exp reveals 58.8; exp eps hearing all held 18.0; widths [((2, 2, 3), 36), ((2, 2, 2), 5), ((2, 2, 1), 4), ((2, 1, 3), 2)]
+  v0=v8=v11 (reserve 0)                      tasks 49 eps 98: props/ep 3.58; held units 174; held named 63.1; exp reveals 45.7; exp eps hearing all held 12.7; widths [((1, 1, 1), 34), ((1, 1, 3), 14), ((1, 1, 2), 1)]
+  v11 reserve 1                              tasks 49 eps 98: props/ep 2.00; held units 174; held named 34.0; exp reveals 27.2; exp eps hearing all held 2.9; widths [((1, 1), 49)]
+  v11 reserve 1 + step_ask (gate keep 0.70)  tasks 49 eps 98: props/ep 2.00; held units 174; held named 34.0; exp reveals 37.0; exp eps hearing all held 7.8; widths [((1, 1), 49)]
+sasu-order: tasks where sasu schedule expects more reveals than v11 13, fewer 17, equal 19; per-task mean diff 0.080; v11 r1 vs r0 mean diff -0.188
+train-order: tasks where sasu schedule expects more reveals than v11 17, fewer 13, equal 19; per-task mean diff 0.134; v11 r1 vs r0 mean diff -0.189

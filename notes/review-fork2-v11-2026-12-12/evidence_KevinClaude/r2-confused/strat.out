@@ -1,0 +1,80 @@
+UNSTRATIFIED multi-item:
+  all multi-item                             tasks 49  train  9/ 98  sasu 14/ 98  diff -5  task W/L (train better/worse) 1/4 sign p=0.375  field conf share 0.52
+A. task-level confusion draw: total confused replies over both runs (train vs sasu)
+  train more confused                        tasks 16  train  0/ 32  sasu  6/ 32  diff -6  task W/L (train better/worse) 0/4 sign p=0.125  field conf share 0.62
+  equal confused (all)                       tasks 29  train  9/ 58  sasu  8/ 58  diff +1  task W/L (train better/worse) 1/0 sign p=1.000  field conf share 0.43
+     equal, both 0 (no-confusion tasks)      tasks 12  train  7/ 24  sasu  6/ 24  diff +1  task W/L (train better/worse) 1/0 sign p=1.000  field conf share 0.00
+     equal, >0                               tasks 17  train  2/ 34  sasu  2/ 34  diff +0  task W/L (train better/worse) 0/0 sign p=1.000  field conf share 0.74
+  sasu more confused                         tasks  4  train  0/  8  sasu  0/  8  diff +0  task W/L (train better/worse) 0/0 sign p=1.000  field conf share 0.84
+   distribution of (train, sasu) total confused per task: [((0, 0), 12), ((2, 2), 2), ((3, 1), 1), ((4, 2), 4), ((4, 4), 6), ((4, 5), 2), ((4, 6), 2), ((5, 4), 4), ((5, 5), 2), ((6, 3), 1), ((6, 4), 4), ((6, 5), 2), ((6, 6), 7)]
+B. per-episode equal-confusion pairs (same task, run index paired 0-0, 1-1; runs on different validators):
+     ('A>', 'A') 0
+     ('A>', 'B') 6
+     ('A>', 'pairs') 28
+     ('B>', 'A') 0
+     ('B>', 'B') 0
+     ('B>', 'pairs') 8
+     ('eq', 'A') 9
+     ('eq', 'B') 8
+     ('eq', 'pairs') 62
+     ('eq', 0, 'A') 7
+     ('eq', 0, 'B') 6
+     ('eq', 0, 'pairs') 24
+     ('eq', 1, 'A') 0
+     ('eq', 1, 'B') 0
+     ('eq', 1, 'pairs') 4
+     ('eq', 2, 'A') 0
+     ('eq', 2, 'B') 0
+     ('eq', 2, 'pairs') 15
+     ('eq', 3, 'A') 2
+     ('eq', 3, 'B') 2
+     ('eq', 3, 'pairs') 19
+C. pre-treatment strata (persona from the field excluding train, sasu, cruz):
+  confused-persona multi tasks               tasks 37  train  2/ 74  sasu  8/ 74  diff -6  task W/L (train better/worse) 0/4 sign p=0.125  field conf share 0.70
+  no-confusion multi tasks                   tasks 12  train  7/ 24  sasu  6/ 24  diff +1  task W/L (train better/worse) 1/0 sign p=1.000  field conf share 0.00
+  persona tasks, field-confusion tertile 1   tasks 12  train  0/ 24  sasu  3/ 24  diff -3  task W/L (train better/worse) 0/2 sign p=0.500  field conf share 0.49
+  persona tasks, field-confusion tertile 2   tasks 12  train  0/ 24  sasu  1/ 24  diff -1  task W/L (train better/worse) 0/1 sign p=1.000  field conf share 0.68
+  persona tasks, field-confusion tertile 3   tasks 13  train  2/ 26  sasu  4/ 26  diff -2  task W/L (train better/worse) 0/1 sign p=1.000  field conf share 0.91
+D. answers heard per episode (multi-item):
+    train    persona  answers 37/221 msgs  confused 177/221  eps 74
+    train    no-conf  answers 23/72 msgs  confused 0/72  eps 24
+    sasu_v8  persona  answers 46/221 msgs  confused 156/221  eps 74
+    sasu_v8  no-conf  answers 28/72 msgs  confused 0/72  eps 24
+E. task list, persona multi tasks: (task, items, train conf r0/r1, sasu conf r0/r1, train pass, sasu pass, field conf share)
+     t-f8df48594f 3 [2, 2] [3, 3] [0, 0] [0, 0] 0.79
+     t-c87b4f90cf 4 [2, 2] [3, 3] [0, 0] [0, 0] 0.97
+     t-32578e4625 4 [3, 1] [3, 2] [0, 0] [0, 0] 0.89
+     t-13db82a504 3 [3, 1] [3, 2] [0, 0] [0, 0] 0.71
+     t-70212c00d7 5 [2, 2] [2, 2] [0, 0] [0, 0] 0.7
+     t-db5514f2ef 3 [3, 3] [3, 3] [0, 0] [0, 0] 1.0
+     t-e59051e62e 2 [2, 2] [2, 2] [0, 0] [0, 0] 0.54
+     t-6063c4eb39 5 [3, 3] [3, 3] [0, 0] [0, 0] 0.85
+     t-7fd0eff3fc 2 [1, 1] [1, 1] [0, 0] [0, 0] 0.38
+     t-db4139f273 3 [3, 3] [3, 3] [0, 0] [0, 0] 0.82
+     t-b198aa97fa 5 [3, 3] [3, 3] [0, 0] [0, 0] 1.0
+     t-c827e4c7a3 4 [3, 3] [3, 3] [0, 0] [0, 0] 0.97
+     t-e7ed4e2964 4 [3, 3] [3, 3] [0, 0] [0, 0] 1.0
+     t-b8ae871e0c 3 [2, 2] [2, 2] [0, 0] [0, 0] 0.68
+     t-44dd20a1da 2 [2, 3] [3, 2] [0, 0] [0, 0] 0.66
+     t-18b94e7da4 2 [1, 1] [1, 1] [0, 0] [0, 0] 0.32
+     t-dc63f5de12 3 [2, 2] [2, 2] [0, 0] [0, 0] 0.66
+     t-70974029ed 4 [3, 3] [3, 3] [1, 1] [1, 1] 1.0
+     t-1558ade947 3 [3, 2] [2, 3] [0, 0] [0, 0] 0.7
+     t-c5d0b163a9 3 [2, 2] [2, 2] [0, 0] [0, 0] 0.65
+     t-3e72e323d1 2 [2, 2] [2, 2] [0, 0] [0, 0] 0.73
+     t-12f3979bfb 3 [3, 3] [3, 2] [0, 0] [0, 1] 0.7
+     t-44d4e54f84 4 [3, 3] [2, 3] [0, 0] [0, 0] 0.66
+     t-f43bb61750 4 [3, 2] [2, 2] [0, 0] [0, 0] 0.86
+     t-5b586056e0 3 [3, 2] [2, 2] [0, 0] [0, 0] 0.64
+     t-bfd8a00879 2 [2, 3] [2, 2] [0, 0] [0, 0] 0.58
+     t-f58fcc9969 3 [2, 3] [1, 3] [0, 0] [1, 0] 0.52
+     t-d1e73b0d2c 3 [2, 2] [1, 1] [0, 0] [0, 0] 0.47
+     t-2c03b695f5 2 [2, 2] [1, 1] [0, 0] [1, 1] 0.61
+     t-f1c0a63a39 5 [3, 3] [2, 2] [0, 0] [0, 0] 0.64
+     t-52d012794a 3 [2, 2] [1, 1] [0, 0] [0, 0] 0.41
+     t-a437e82a3b 2 [3, 3] [2, 2] [0, 0] [1, 1] 0.86
+     t-2529cb2b2d 3 [3, 3] [2, 2] [0, 0] [0, 0] 0.8
+     t-bc85d2a9be 2 [2, 2] [1, 1] [0, 0] [0, 0] 0.52
+     t-eaa188d6e2 5 [3, 3] [2, 2] [0, 0] [0, 0] 0.7
+     t-1fc4e17870 3 [2, 1] [1, 0] [0, 0] [0, 0] 0.45
+     t-68a35115f7 3 [3, 3] [2, 1] [0, 0] [0, 0] 0.44

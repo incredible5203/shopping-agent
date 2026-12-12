@@ -1,0 +1,63 @@
+=== race 50 (confusion tasks only)
+   ('diffQ', 'both_conf_same_text') 626
+   ('diffQ', 'held', (False, False), 'n') 609
+   ('diffQ', 'held', (False, False), 'samekind') 541
+   ('diffQ', 'held', (False, True), 'n') 66
+   ('diffQ', 'held', (False, True), 'samekind') 32
+   ('diffQ', 'held', (True, False), 'n') 64
+   ('diffQ', 'held', (True, False), 'samekind') 36
+   ('diffQ', 'held', (True, True), 'n') 229
+   ('diffQ', 'held', (True, True), 'samekind') 189
+   ('diffQ', 'kinds', ('answer', 'answer')) 103
+   ('diffQ', 'kinds', ('answer', 'confused')) 131
+   ('diffQ', 'kinds', ('answer', 'pacing')) 7
+   ('diffQ', 'kinds', ('confused', 'confused')) 626
+   ('diffQ', 'kinds', ('confused', 'pacing')) 32
+   ('diffQ', 'kinds', ('pacing', 'pacing')) 69
+   ('diffQ', 'pairs') 968
+   ('diffQ', 'same_kind') 798
+   ('diffQ', 'same_text') 792
+   ('sameQ', 'pairs') 493
+   ('sameQ', 'same_kind') 492
+   ('sameQ', 'same_text') 492
+   ex ('sasu_v8', 't-1fc4e17870', 1, 'What material would you like for the plates?', 'confused', 'What plate type would you like for the plates?', 'answer')
+   ex ('sasu_v8', 't-d1e73b0d2c', 0, 'What table or material would you like for the plates?', 'confused', 'What size or material would you like for the plates?', 'pacing')
+   ex ('sasu_v8', 't-d1e73b0d2c', 1, "What style or material would you like for the women's flats or heels?", 'pacing', 'What size would you like for the plates?', 'confused')
+   ex ('sasu_v8', 't-32578e4625', 0, 'What graphics memory new or display size would you like for the traditional & gaming laptops?', 'confused', 'What display size or storage would you like for the traditional & gaming laptops?', 'answer')
+   ex ('sasu_v8', 't-44d4e54f84', 0, 'What storage type or storage would you like for the traditional & gaming laptops?', 'pacing', 'What storage type or model would you like for the traditional & gaming laptops?', 'confused')
+   ex ('sasu_v8', 't-bfd8a00879', 2, 'Which spotlight should I check the electrical rating for?', 'answer', 'The spotlights need a power consumption of 5000 and up, so write that rating down for each one.', 'confused')
+   ex ('sasu_v8', 't-eaa188d6e2', 0, 'What storage or display size would you like for the laptop?', 'confused', 'What display size or graphics memory would you like for the traditional & gaming laptops?', 'pacing')
+   ex ('sasu_v8', 't-eaa188d6e2', 1, 'What system memory or speed would you like for the ram?', 'pacing', 'What display size would you like for the traditional & gaming laptops?', 'confused')
+  cross-agent, same task/idx/question text (run 0): {'pairs': 554, 'same_kind': 536, 'same_text': 42}
+=== race 49 (confusion tasks only)
+   ('diffQ', 'both_conf_same_text') 578
+   ('diffQ', 'held', (False, False), 'n') 884
+   ('diffQ', 'held', (False, False), 'samekind') 717
+   ('diffQ', 'held', (False, True), 'n') 65
+   ('diffQ', 'held', (False, True), 'samekind') 21
+   ('diffQ', 'held', (True, False), 'n') 58
+   ('diffQ', 'held', (True, False), 'samekind') 17
+   ('diffQ', 'held', (True, True), 'n') 95
+   ('diffQ', 'held', (True, True), 'samekind') 69
+   ('diffQ', 'kinds', ('ack', 'ack')) 61
+   ('diffQ', 'kinds', ('answer', 'answer')) 37
+   ('diffQ', 'kinds', ('answer', 'confused')) 92
+   ('diffQ', 'kinds', ('answer', 'pacing')) 24
+   ('diffQ', 'kinds', ('confused', 'confused')) 578
+   ('diffQ', 'kinds', ('confused', 'pacing')) 162
+   ('diffQ', 'kinds', ('pacing', 'pacing')) 148
+   ('diffQ', 'pairs') 1102
+   ('diffQ', 'same_kind') 824
+   ('diffQ', 'same_text') 815
+   ('sameQ', 'pairs') 580
+   ('sameQ', 'same_kind') 574
+   ('sameQ', 'same_text') 574
+   ex ('sasu_v8', 't-6139681458', 0, 'What width or material would you like for the neckties or scarves?', 'pacing', 'What material or color would you like for the neckties or scarves?', 'confused')
+   ex ('sasu_v8', 't-6139681458', 1, 'What width would you like for the neckties or scarves?', 'confused', 'What battery type, color family or input voltage would you like for the batteries & battery chargers?', 'pacing')
+   ex ('sasu_v8', 't-993657cfec', 0, 'What wheels or weight would you like for the luggage and suitcases?', 'pacing', 'What material or capacity would you like for the luggage and suitcases?', 'confused')
+   ex ('sasu_v8', 't-993657cfec', 1, 'What wheels would you like for the luggage and suitcases?', 'confused', 'What material, sleeve length or season would you like for the lightweight jackets?', 'pacing')
+   ex ('sasu_v8', 't-05afc8c0e5', 1, 'What material or color would you like for the floor lamps?', 'confused', 'What bulb shape, bulb size or color temperature would you like for the led light bulbs?', 'pacing')
+   ex ('sasu_v8', 't-b731e0b31e', 0, 'What capacity or size would you like for the luggage and suitcases?', 'pacing', 'What material or toe shape would you like for the pumps?', 'confused')
+   ex ('sasu_v8', 't-b731e0b31e', 1, 'What capacity would you like for the luggage and suitcases?', 'confused', 'What sleeve length, pattern or clothing material would you like for the lightweight jackets?', 'pacing')
+   ex ('sasu_v8', 't-bcce580013', 0, 'What battery type or plug type would you like for the batteries & battery chargers?', 'pacing', 'What battery type or input voltage would you like for the batteries & battery chargers?', 'confused')
+  cross-agent, same task/idx/question text (run 0): {'pairs': 1027, 'same_kind': 1010, 'same_text': 102}

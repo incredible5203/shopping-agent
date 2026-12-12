@@ -1,0 +1,243 @@
+train run1 @step32 v0 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+train run1 @step32 v8 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket None
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+train run1 @step32 v11 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket None
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+train run0 @step35 v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+train run0 @step35 v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+train run0 @step35 v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Curlew2 run0 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+Curlew2 run0 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+Curlew2 run0 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+Curlew2 run1 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+Curlew2 run1 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+Curlew2 run1 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+MINATO run0 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+MINATO run0 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+MINATO run0 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+MINATO run1 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+MINATO run1 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+MINATO run1 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+ORO8 run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+ORO8 run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+ORO8 run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+ORO8 run1 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+ORO8 run1 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+ORO8 run1 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+StaffOnly run0 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+StaffOnly run0 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+StaffOnly run0 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+StaffOnly run1 final v0 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+StaffOnly run1 final v8 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+StaffOnly run1 final v11 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Star run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+Star run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Star run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Star run1 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+Star run1 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Star run1 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Tidewater run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+Tidewater run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Tidewater run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Tidewater run1 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+Tidewater run1 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Tidewater run1 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Turnstone42 run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+Turnstone42 run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-7b94a1241662': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Turnstone42 run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-7b94a1241662': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+Turnstone42 run1 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+Turnstone42 run1 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+Turnstone42 run1 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+WinWinWin run0 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+WinWinWin run0 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+WinWinWin run0 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+WinWinWin run1 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+WinWinWin run1 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+WinWinWin run1 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+agent9 run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+agent9 run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+agent9 run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+agent9 run1 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+agent9 run1 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+agent9 run1 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+mamoru run0 final v0 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+mamoru run0 final v8 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+mamoru run0 final v11 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+mamoru run1 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+mamoru run1 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+mamoru run1 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "not read in this episode", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+paper run0 final v0 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+paper run0 final v8 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+paper run0 final v11 keys fee orderable cat item_section | cart {'p-42e9025428f4': 1} cart_sound False ruled_lines(read) [('p-42e9025428f4', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-42e9025428f4 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+paper run1 final v0 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "buyable": true, "named": true}
+paper run1 final v8 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults - | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+paper run1 final v11 keys fee orderable cat item_section | cart {'p-9e0f7a92b278': 1} cart_sound True ruled_lines(read) [] | basket_faults [] | late_branch False proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": ""}
+    line p-9e0f7a92b278 {"ruled_out": "", "ruled_out_read": "", "near_hold_gap": null, "states_needs": true, "line_proven": true, "buyable": true, "named": true}
+sasu_v8 run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+sasu_v8 run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+sasu_v8 run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": "not read in this episode"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+sasu_v8 run1 final v0 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+sasu_v8 run1 final v8 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+sasu_v8 run1 final v11 keys fee orderable cat item_section | cart {'p-9efd67343fbf': 1} cart_sound False ruled_lines(read) [('p-9efd67343fbf', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-9e0f7a92b278': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "not read in this episode", "p-9e0f7a92b278": ""}
+    line p-9efd67343fbf {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+train run0 final v0 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch - proven_basket -
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "buyable": true, "named": true}
+train run0 final v8 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults - | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}
+train run0 final v11 keys fee orderable cat item_section | cart {'p-2db2f439d7b2': 1} cart_sound False ruled_lines(read) [('p-2db2f439d7b2', 1, 'closure: buckle')] | basket_faults [] | late_branch True proven_basket {'p-634171c440e6': 1}
+    ruled_out of the 4 field-accepted listings: {"p-2db2f439d7b2": "closure: buckle", "p-9efd67343fbf": "closure: buckle", "p-42e9025428f4": "closure: buckle", "p-9e0f7a92b278": "not read, not priced or not on the shelf"}
+    line p-2db2f439d7b2 {"ruled_out": "closure: buckle", "ruled_out_read": "closure: buckle", "near_hold_gap": null, "states_needs": false, "line_proven": false, "buyable": true, "named": true}

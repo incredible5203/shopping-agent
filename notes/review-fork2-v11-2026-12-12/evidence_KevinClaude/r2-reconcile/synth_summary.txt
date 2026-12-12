@@ -1,0 +1,15 @@
+['summary', 'root_causes', 'v11_assessment', 'operational_issues', 'hypothesis_verdict']
+Synthesis of the seven analyses, with key claims re-checked read-only. Checks: P-D's list_now, coverage_short and uncovered have identical AST hashes in agent_v0, v8 and v11. SPEND_CEILING works out to $0.0377 in all three. keep_messages reserves grow from sasu (largest order-stage count, normally 1) to v8 (choose + max(order, end), up to 2) to v11 (choose + 1 approval + 1 other order duty, up to 3). The per-agent shopper-reply determinism reproduces exactly: 350/352 within an agent vs 162/1681 across agents (/tmp/claude-0/s/135468745016/scratchpad/fork2-rca/synth/det.py).
+
+Bottom line:
+- train v1 and v2 were eliminated by a small but consistent deficit to sasu_v8: race 50 -7 of 180 episodes; race 51 Crucible -5 of 90 (reported). sasu clears the survival cut by only 1.7-2.2 pp, so that deficit is decisive.
+- About -6 of the -7 race-50 episodes come from fork rules that took decisions away from sasu's race-earning mechanisms. Inherited sasu behaviour plus per-agent reply luck nets about -1.
+- Ranked by race effect:
+  - RC1 (process): every package was accepted on qualifying-world instruments that could not tell builds apart, were biased against sasu's own behaviour, and dropped sasu as a control after Dec 10. RC1 let all the agent causes through.
+  - RC2: interview messages allocated by structural quotas. P-D one-property-per-item in baskets: -6 race-50 episodes, unchanged in v11. A' and the procedure reserve: -6 qualifying episodes, race effect unmeasured.
+  - RC3: code gates and forced fills overriding sasu's ending. -2 race-50 episodes measured; the gate surface grows in v8 and v11.
+  - RC4: the $0.0377 ceiling halves sasu's budget. Behaviour change measured, score loss not isolated.
+  - RC5: add-only, review-driven planning that never revisited RC2 or RC4.
+- The credit outage on tao.bot is operational. It cost at most 5 tasks (2.78 pp raw). With full inference, train v2 would most likely still have been eliminated: 44/180 = 24.44% vs a 25.56% boundary, survival chance about 0.2.
+- The user's hypothesis is partly supported. The base was not broken. Our rules were placed above sasu's mechanisms as competing deciders and accepted without any base-controlled, race-shaped test.
+- v11 reverts A' and nothing else of substance. P-D, the ceiling and the ending authority remain, and the reserve and gate surface grow. On race-50 evidence it would carry the same multi-item deficit that eliminated v0.

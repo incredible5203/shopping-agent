@@ -1,0 +1,141 @@
+
+    def finish_ask(self, number: int, labels: list[str], shown: bool, batch: list[tuple[int, str, str]], told: list[str]) -> None:
+        self.lane_spent[number] = self.lane_spent.get(number, 0) + 1
+        self.count_ask()
+        had = [len(item.told) for item in self.items]
+        heard = self.hear(batch, (LIGHT, HEAVY), [len(labels)] * len(batch))
+        self.list_free = [str(e['property']) for e in _items(heard.get('free')) if isinstance(e, dict) and e.get('property')]
+        if len(labels) > 1:
+            heard.pop('free', None)
+        self.take_heard(heard, told)
+        new = [need for item, size in zip(self.items, had) for need in item.told[size:]]
+        for n, (item, size) in enumerate(zip(self.items, had), 1):
+            if len(item.told) > size:
+                self.lane_found[n] = self.lane_found.get(n, 0) + 1
+        crowded = any((_count(x) == 1 for x in _items(heard.get('crowded'))))
+        answered = {self.answered_label(labels, [need]) for need in new} - {-1}
+        if len(labels) > 1 and (not crowded) and (len(answered) >= 2) and self.listing and (not self.wide_ok):
+            self.wide_ok = True
+            self.trace.append({'kind': 'wide_on', 'item': number, 'new': len(new), 'msgs': self.msg_limit})
+        self.settle(number, labels, shown, new, crowded)
+
+    def list_cap(self) -> int:
+        return LIST_SIZE if len(self.items) == 1 else LIST_MIXED
+
+    def list_now(self) -> int:
+        wide = self.wide_ok
+        if self.msgs_free() <= 1:
+            return max(self.limits.list_last, self.limits.list_wide if wide else 0)
+        return self.limits.list_wide if wide else self.limits.list_pair
+
+    @property
+    def listing(self) -> bool:
+        return self.ask_mode != 'single'
+
+    def lists_off(self, number: int) -> None:
+        self.wide_ok = False
+        if self.listing:
+            self.ask_mode = 'single'
+            self.trace.append({'kind': 'lists_off', 'item': number})
+        self.clear_quiet()
+
+    def clear_quiet(self) -> None:
+        if not self.quiet_lists:
+            return
+        cleared = 0
+        for number, labels in self.quiet_lists:
+            used = self.lane_used.setdefault(number, set())
+            for label in labels:
+                if _words(label) not in used:
+                    used.add(_words(label))
+                    cleared += 1
+        self.follow_up = [f for f in self.follow_up if _words(f[1][0]) not in self.lane_used.get(f[0], set())]
+        self.trace.append({'kind': 'quiet_cleared', 'lists': len(self.quiet_lists), 'labels': cleared})
+        self.quiet_lists = []
+
+    def count_ask(self) -> None:
+        if self.ask_mode == 'probe':
+            self.ask_mode = 'lists'
+        self.list_asks += 1
+
+    def probe_first(self, stage: str) -> None:
+        if stage in self.mode_set or not self.listing or (not self.roles.get('ask')) or (self.msg_used > 0):
+            return
+        self.mode_set.add(stage)
+        self.ask_mode = 'probe'
+
+    def set_lanes(self, lanes: dict[int, list[str]]) -> None:
+        self.lanes = lanes
+        self.lane_found = {n: 0 for n in self.lanes}
+        self.lane_spent = {n: 0 for n in self.lanes}
+        self.lane_used = {n: set() for n in self.lanes}
+
+    def next_ask(self, lanes: dict[int, list[str]], found: dict[int, int], spent: dict[int, int], used: dict[int, set[str]]) -> tuple[int, list[str]]:
+        first = {n: i for i, n in enumerate(self.plan_order)}
+        for number in sorted(lanes, key=lambda n: (found.get(n, 0) > 0, spent.get(n, 0), first.get(n, len(first) + n))):
+            left = [label for label in lanes[number] if _words(label) not in used[number] and (not self.told_about(number, label))]
+            if left:
+                return (number, left[:self.list_now() if self.listing else 1])
+        return (0, [])
+
+    def told_about(self, number: int, label: str) -> bool:
+        mine = _spelled(label)
+        return any((_names(mine, _spelled(t.split(':', 1)[0])) for t in self.items[number - 1].told))
+
+    def ask_text(self, number: int, labels: list[str], shown: bool=False) -> str:
+        if len(labels) >= 2:
+            return f"What {', '.join(labels[:-1])} or {labels[-1]} would you like for the {self.item_said(number)}?"
+        return self.question(number, labels[0], self.samples(number, labels[0]) if shown else None)
+
+    def fit_ask(self, number: int, labels: list[str], shown: bool) -> tuple[list[str], str]:
+        for size in range(len(labels), 0, -1):
+            text = self.ask_text(number, labels[:size], shown)
+            args = self.message_args(text)
+            if args and _says(args, text):
+                return (labels[:size], text)
+        return ([], '')
+
+    def ask_next(self, told: list[str], floor: int=6) -> list[tuple[int, str, str]]:
+        for _ in range(LIST_SIZE):
+            self.follow_up = [f for f in self.follow_up if not self.told_about(f[0], f[1][0])]
+            if self.follow_up:
+                number, labels, shown = self.follow_up.pop(0)
+            else:
+                number, labels = self.next_ask(self.lanes, self.lane_found, self.lane_spent, self.lane_used)
+                shown = False
+            if not labels:
+                return []
+            fitted, text = self.fit_ask(number, labels, shown)
+            if not fitted and shown:
+                fitted, text = self.fit_ask(number, labels, False)
+            if fitted:
+                break
+            self.lane_used.setdefault(number, set()).add(_words(labels[0]))
+            self.trace.append({'kind': 'ask_too_long', 'item': number, 'label': labels[0]})
+        else:
+            return []
+        labels = fitted
+        batch = self.send([(number, labels[0], text)], floor)
+        if not batch:
+            return []
+        self.finish_ask(number, labels, shown, batch, told)
+        return batch
+
+    def settle(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
+        used = self.lane_used.setdefault(number, set())
+        if len(labels) == 1:
+            used.add(_words(labels[0]))
+            if crowded:
+                self.lists_off(number)
+            if new or not crowded:
+                return
+            if number not in self.one_product and self.name_parts(number):
+                self.one_product.add(number)
+                self.trace.append({'kind': 'one_product', 'item': number, 'said': self.item_said(number)})
+                self.follow_up.insert(0, (number, labels, shown))
+            return
+        if crowded and (not new):
+            self.lists_off(number)
+            used = self.lane_used.get(number, set())
+            first = next((label for label in labels if _words(label) not in used), None)
+            if first is not None:

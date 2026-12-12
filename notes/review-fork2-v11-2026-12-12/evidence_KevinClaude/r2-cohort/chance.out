@@ -1,0 +1,37 @@
+=== luck-redraw SD for a new version (episodes per 180) ===
+race 49: cohort K=6 per-task sigma 2.66 (derivatives only 2.76); single-run sigma per 90 1.94; SD of cohort realised scores [45, 40, 39, 42, 43, 42] = 2.14; pairwise sum d^2/2: cohort mean -> 2.66, all 12 harvested agents median -> 3.16
+   single: per-task sigma 1.84 over 26 tasks
+   multi: per-task sigma 1.92 over 62 tasks
+race 50: cohort K=4 per-task sigma 3.72 (derivatives only 3.74); single-run sigma per 90 2.43; SD of cohort realised scores [68, 68, 63, 63, 60, 59] = 3.83; pairwise sum d^2/2: cohort mean -> 3.72, all 13 harvested agents median -> 4.64
+   single: per-task sigma 3.30 over 41 tasks
+   multi: per-task sigma 1.71 over 49 tasks
+
+=== train v1 vs sasu and cohort, race 50, task level ===
+all    n=90 train-sasu -7 (better 8, worse 11), sum d^2 37, z -1.15; train-cohort4 -4.50 (better 15, worse 16), SD under H0c sqrt(sigma^2*(1+1/K)) 4.16, z -1.08
+single n=41 train-sasu -2 (better 7, worse 7), sum d^2 26, z -0.39; train-cohort4 -0.25 (better 13, worse 9), SD under H0c sqrt(sigma^2*(1+1/K)) 3.69, z -0.07
+multi  n=49 train-sasu -5 (better 1, worse 4), sum d^2 11, z -1.51; train-cohort4 -4.25 (better 2, worse 7), SD under H0c sqrt(sigma^2*(1+1/K)) 1.91, z -2.23
+one-sided task-level sign-flip p (train <= sasu, race 50): 0.164
+
+=== P(eliminated), races 49 and 50 ===
+race 49: cut 35 (survival share at cut 0.667); sasu 45; cohort mean K6 41.83; 6-agent 41.83
+  H0s equal to sasu_v8                     mu  45.00: A 0.000 [sigma 2.66] | A score-SD 0.000 [2.14] | A pw-all 0.001 [3.16] | A-MC 0.000 | B moving cut 0.001 (SD 3.41) | B fixed cut 0.087 (SD 7.49)
+  H0c cohort mean (task-level K=6)         mu  41.83: A 0.005 [sigma 2.66] | A score-SD 0.001 [2.14] | A pw-all 0.014 [3.16] | A-MC 0.002 | B moving cut 0.017 (SD 3.41) | B fixed cut 0.176 (SD 7.49)
+  H0c cohort mean (score-level 6 agents)   mu  41.83: A 0.005 [sigma 2.66] | A score-SD 0.001 [2.14] | A pw-all 0.014 [3.16] | A-MC 0.002 | B moving cut 0.017 (SD 3.41) | B fixed cut 0.176 (SD 7.49)
+   field proxy for B: ['silver', 'MAGIC', 'Lenovo', 'Mel', 'GLORY', 'VenusWing']
+race 50: cut 65 (survival share at cut 0.182); sasu 68; cohort mean K4 65.50; 6-agent 63.50
+  H0s equal to sasu_v8                     mu  68.00: A 0.237 [sigma 3.72] | A score-SD 0.243 [3.83] | A pw-all 0.282 [4.64] | A-MC 0.205 | B moving cut 0.297 (SD 5.17) | B fixed cut 0.355 (SD 8.57)
+  H0c cohort mean (task-level K=4)         mu  65.50: A 0.481 [sigma 3.72] | A score-SD 0.481 [3.83] | A pw-all 0.484 [4.64] | A-MC 0.475 | B moving cut 0.478 (SD 5.17) | B fixed cut 0.494 (SD 8.57)
+  H0c cohort mean (score-level 6 agents)   mu  63.50: A 0.687 [sigma 3.72] | A score-SD 0.682 [3.83] | A pw-all 0.652 [4.64] | A-MC 0.711 | B moving cut 0.635 (SD 5.17) | B fixed cut 0.589 (SD 8.57)
+  H1 observed train                        mu  61.00: A 0.876 [sigma 3.72] | A score-SD 0.869 [3.83] | A pw-all 0.823 [4.64] | A-MC 0.907 | B moving cut 0.796 (SD 5.17) | B fixed cut 0.679 (SD 8.57)
+   field proxy for B: ['Turnstone42', 'Star', 'Curlew2', 'StaffOnly', 'paper', 'agent9', 'mamoru', 'MINATO']
+
+=== likelihood ratios, race 50 ===
+  elimination-event LR (mu 61 vs 68) A: 0.876/0.237 = 3.70
+  elimination-event LR (mu 61 vs 68) A score-SD: 0.869/0.243 = 3.57
+  elimination-event LR (mu 61 vs 68) A pw-all: 0.823/0.282 = 2.92
+  elimination-event LR (mu 61 vs cohort4 65.5) A: 0.876/0.481 = 1.82
+  elimination-event LR (mu 61 vs cohort6 63.5) A: 0.876/0.687 = 1.28
+  score LR vs sasu, sign-flip variance sum d^2=37: z=-1.15 LR=exp(z^2/2)=1.94
+  score LR vs sasu, 2*sigma_A^2: z=-1.33 LR=2.42
+  score LR vs cohort4 mean: z=-1.08 LR=1.80
+  score LR vs cohort6 mean: z=-0.62 LR=1.21

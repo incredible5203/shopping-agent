@@ -1,0 +1,53 @@
+
+=== race 49: cut 35 share 0.667 sigma 2.665 cohort mean 41.83 6-agent mean 41.83; field proxy ['silver', 'MAGIC', 'Lenovo', 'Mel', 'GLORY', 'VenusWing']
+   SDs: A sigma 2.66; A-MC 2.43 (= sqrt(3/4)? ratio 0.911); B moving 3.39; B fixed 7.51
+   H0s sasu      mu  45.00: A 0.000 | A scoreSD 0.000 | A pw 0.001 | A-MC interp 0.000 round 0.000 | B moving 0.001 | B fixed 0.088
+   H0c cohort-K  mu  41.83: A 0.005 | A scoreSD 0.001 | A pw 0.014 | A-MC interp 0.003 round 0.003 | B moving 0.018 | B fixed 0.179
+   H0c 6-agent   mu  41.83: A 0.005 | A scoreSD 0.001 | A pw 0.014 | A-MC interp 0.003 round 0.003 | B moving 0.018 | B fixed 0.179
+
+=== race 50: cut 65 share 0.182 sigma 3.719 cohort mean 65.50 6-agent mean 63.50; field proxy ['Turnstone42', 'Star', 'Curlew2', 'StaffOnly', 'paper', 'agent9', 'mamoru', 'MINATO']
+   SDs: A sigma 3.72; A-MC 3.21 (= sqrt(3/4)? ratio 0.864); B moving 5.12; B fixed 8.60
+   H0s sasu      mu  68.00: A 0.237 | A scoreSD 0.243 | A pw 0.282 | A-MC interp 0.206 round 0.176 | B moving 0.292 | B fixed 0.382
+   H0c cohort-K  mu  65.50: A 0.481 | A scoreSD 0.481 | A pw 0.484 | A-MC interp 0.476 round 0.476 | B moving 0.478 | B fixed 0.492
+   H0c 6-agent   mu  63.50: A 0.687 | A scoreSD 0.682 | A pw 0.652 | A-MC interp 0.710 round 0.710 | B moving 0.633 | B fixed 0.582
+   H1 train      mu  61.00: A 0.876 | A scoreSD 0.869 | A pw 0.823 | A-MC interp 0.906 round 0.892 | B moving 0.796 | B fixed 0.692
+
+race-50 elimination-event LR (A): vs sasu 3.70, vs cohort4 1.82, vs cohort6 1.28; scoreSD vs sasu 3.58; pw vs sasu 2.92; B moving vs sasu 2.73
+   score LR sign-flip sum d^2=37: z -1.15 LR 1.94
+   score LR 2 sigma^2: z -1.33 LR 2.42
+   score LR cohort4: z -1.08 LR 1.80
+   score LR cohort6: z -0.62 LR 1.21
+
+=== race 51 (reported: sasu 27+23=50; train 22+17=39; cut 46; share unknown -> 0.5 and bounds)
+   cohort offset 3.833 -> cohort mu 46.17; proportional loss 5.68
+   sigma 2.66: sasu no outage     mu  50.00 sd 2.66 P 0.070 [ties elim 0.094, ties survive 0.045]
+   sigma 2.66: sasu outage        mu  45.00 sd 3.86 P 0.601 [ties elim 0.651, ties survive 0.552]
+   sigma 2.66: sasu outage prop   mu  44.32 sd 3.86 P 0.667 [ties elim 0.714, ties survive 0.620]
+   sigma 2.66: cohort no outage   mu  46.17 sd 2.66 P 0.475 [ties elim 0.550, ties survive 0.401]
+   sigma 2.66: cohort outage      mu  41.17 sd 3.86 P 0.893 [ties elim 0.916, ties survive 0.869]
+   sigma 2.66: H1 d10 no outage   mu  40.00 sd 2.66 P 0.987 [ties elim 0.993, ties survive 0.981]
+   sigma 2.66: H1 d10 outage      mu  35.00 sd 3.86 P 0.998 [ties elim 0.999, ties survive 0.997]
+   sigma 2.66: H1 d6 no outage    mu  44.00 sd 2.66 P 0.770 [ties elim 0.826, ties survive 0.714]
+   sigma 2.66: H1 d6 outage       mu  39.00 sd 3.86 P 0.964 [ties elim 0.974, ties survive 0.954]
+   LR d10 outage vs sasu 1.66 vs cohort 1.12; d6 outage vs sasu 1.60 vs cohort 1.08
+   LR no outage d10 vs sasu 14.15 vs cohort 2.08; d6 vs sasu 11.04 vs cohort 1.62
+   pooled elim LR vs sasu d10 6.14 d6 5.93; vs cohort4 2.04 cohort6 1.43
+   P(both elim | sasu) 0.142; | cohort4 0.429; | cohort6 0.613
+   sigma 3.72: sasu no outage     mu  50.00 sd 3.72 P 0.143 [ties elim 0.173, ties survive 0.113]
+   sigma 3.72: sasu outage        mu  45.00 sd 4.66 P 0.585 [ties elim 0.626, ties survive 0.543]
+   sigma 3.72: sasu outage prop   mu  44.32 sd 4.66 P 0.640 [ties elim 0.680, ties survive 0.600]
+   sigma 3.72: cohort no outage   mu  46.17 sd 3.72 P 0.482 [ties elim 0.536, ties survive 0.429]
+   sigma 3.72: cohort outage      mu  41.17 sd 4.66 P 0.849 [ties elim 0.874, ties survive 0.824]
+   sigma 3.72: H1 d10 no outage   mu  40.00 sd 3.72 P 0.945 [ties elim 0.960, ties survive 0.930]
+   sigma 3.72: H1 d10 outage      mu  35.00 sd 4.66 P 0.991 [ties elim 0.993, ties survive 0.988]
+   sigma 3.72: H1 d6 no outage    mu  44.00 sd 3.72 P 0.703 [ties elim 0.749, ties survive 0.657]
+   sigma 3.72: H1 d6 outage       mu  39.00 sd 4.66 P 0.933 [ties elim 0.946, ties survive 0.919]
+   LR d10 outage vs sasu 1.69 vs cohort 1.17; d6 outage vs sasu 1.60 vs cohort 1.10
+   LR no outage d10 vs sasu 6.60 vs cohort 1.96; d6 vs sasu 4.91 vs cohort 1.46
+   pooled elim LR vs sasu d10 6.27 d6 5.90; vs cohort4 2.13 cohort6 1.49
+   P(both elim | sasu) 0.138; | cohort4 0.408; | cohort6 0.583
+
+Crucible pairing: exact binomial LR 3.25; normal z 1.51 LR 3.12; one-sided sign p 0.113; cohort-adjusted (sasu - 1.92/run) z 0.93 LR 1.54
+pooled vs sasu: inputs [(3.5, 3.04), (5, 3.32)] -> common deficit 4.19/90 z 1.87 LR 5.71 one-sided p 0.031
+pooled vs cohort4: inputs [(2.25, 2.08), (3.08, 3.32)] -> common deficit 2.49/90 z 1.41 LR 2.70 one-sided p 0.079
+pooled vs cohort6: inputs [(1.25, 2.01), (3.08, 3.32)] -> common deficit 1.74/90 z 1.01 LR 1.67 one-sided p 0.155

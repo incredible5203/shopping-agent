@@ -1,0 +1,125 @@
+
+######## race 49: tasks 90 single 26 multi 62 unknown ['t-b8a1451033', 't-e8a40d1049']
+episodes without any agent message: 61; agent-tasks with no message in either run: 20
+sasu run0 vs run1 identical first message: 34/90 = 0.378
+agent         any  pair s-any m-any | score single multi unk | idx-eps elim
+GLORY           0 0.000     0     0 |    41  25/52  16/124 0/4 | None None
+Heron          62 0.375    15    46 |    40  29/52  11/124 0/4 | 40 False
+KISAME         62 0.367    17    43 |    39  26/52  13/124 0/4 | 39 False
+Lenovo         18 0.114    16     2 |    41  30/52  11/124 0/4 | 41 False
+MAGIC          21 0.108     6    15 |    39  29/52  10/124 0/4 | 39 False
+Mel             0 0.000     0     0 |    40  26/52  14/124 0/4 | None None
+ORO8           55 0.336    12    41 |    42  28/52  14/124 0/4 | 42 False
+Tidewater      49 0.278    10    38 |    43  30/52  13/124 0/4 | 43 False
+VenusWing       0 0.000     0     0 |    38  28/52  10/124 0/4 | None None
+WinWinWin      60 0.389    14    44 |    42  26/52  16/124 0/4 | 42 False
+cruz            0 0.000     0     0 |     6   6/52   0/124 0/4 | None None
+sasu_v8        90 0.689    26    62 |    45  29/52  16/124 0/4 | 45 False
+silver         28 0.175    11    17 |    38  28/52  10/124 0/4 | 38 False
+  (alt band: ambiguous 1.5-line task as multi -> single 25 multi 63)
+matrix any-identity (diag = run0 vs run1):
+             GLORY Heron KISAM Lenov MAGIC   Mel  ORO8 Tidew Venus WinWi  cruz sasu_ silve
+GLORY           53     0     0     0    33     0     0     0     0     0     0     0     0
+Heron            0    28    68    21    20     0    63    46     0    60     0    62    34
+KISAME           0    68    26    17    22     0    61    48     0    60     0    62    31
+Lenovo           0    21    17    36     5     0    14    15     0    19     0    18    14
+MAGIC           33    20    22     5    48     0    17    10     0    17     0    21     6
+Mel              0     0     0     0     0    36     0     0     0     0     0     0     0
+ORO8             0    63    61    14    17     0    34    46     0    66     0    55    30
+Tidewater        0    46    48    15    10     0    46    33     0    41     0    49    33
+VenusWing        0     0     0     0     0     0     0     0     6     0     0     0     0
+WinWinWin        0    60    60    19    17     0    66    41     0    36     0    60    28
+cruz             0     0     0     0     0     0     0     0     0     0    19     0     0
+sasu_v8          0    62    62    18    21     0    55    49     0    60     0    34    28
+silver           0    34    31    14     6     0    30    33     0    28     0    28    39
+  runs GLORY        same-outcome 83/90 run0 20 run1 21
+  runs Heron        same-outcome 82/90 run0 21 run1 19
+  runs KISAME       same-outcome 81/90 run0 20 run1 19
+  runs Lenovo       same-outcome 87/90 run0 20 run1 21
+  runs MAGIC        same-outcome 81/90 run0 18 run1 21
+  runs Mel          same-outcome 82/90 run0 19 run1 21
+  runs ORO8         same-outcome 82/90 run0 20 run1 22
+  runs Tidewater    same-outcome 83/90 run0 24 run1 19
+  runs VenusWing    same-outcome 86/90 run0 19 run1 19
+  runs WinWinWin    same-outcome 82/90 run0 22 run1 20
+  runs cruz         same-outcome 90/90 run0 3 run1 3
+  runs sasu_v8      same-outcome 81/90 run0 24 run1 21
+  runs silver       same-outcome 82/90 run0 19 run1 19
+  run0-run1 diffs excl cruz [-1, 2, 1, -1, -3, -2, -2, 5, 0, 2, 3, 0]: RMS 2.27; same-outcome range 81-87
+luck SD: cohort K=6 per-task sigma 2.66; derivatives only 2.76; single-run (2K agent-runs pooled) 1.96; run0-only 2.11; SD of 6 realised index scores [45, 42, 42, 43, 40, 39] = 2.14
+   band single: sigma 1.84 over 26 tasks
+   band multi: sigma 1.92 over 62 tasks
+   pairwise sum d^2/2: cohort mean -> sqrt 2.66; all 12 non-cruz agents median sqrt 3.16
+sasu 45 vs 5 derivatives [42, 42, 43, 40, 39] mean 41.20: +3.80, SD sigma*sqrt(1+1/5) 2.92 z 1.30 p 0.096; derivative score SD 1.64
+
+######## race 50: tasks 90 single 41 multi 49 unknown []
+episodes without any agent message: 28; agent-tasks with no message in either run: 9
+sasu run0 vs run1 identical first message: 27/90 = 0.300
+agent         any  pair s-any m-any | score single multi unk | idx-eps elim
+Curlew2         6 0.036     6     0 |    81  67/82  14/98 0/0 | None None
+MINATO          9 0.042     9     0 |    71  62/82   9/98 0/0 | 71 False
+ORO8           67 0.375    29    38 |    68  55/82  13/98 0/0 | 68 False
+StaffOnly       0 0.000     0     0 |    74  58/82  16/98 0/0 | None None
+Star           18 0.075    18     0 |    68  57/82  11/98 0/0 | 68 False
+Tidewater      43 0.208    20    23 |    63  50/82  13/98 0/0 | 63 True
+Turnstone42    19 0.097     8    11 |    70  58/82  12/98 0/0 | 70 False
+WinWinWin      57 0.311    21    36 |    63  50/82  13/98 0/0 | 63 True
+agent9          0 0.000     0     0 |    68  52/82  16/98 0/0 | None None
+cruz            0 0.000     0     0 |    25  25/82   0/98 0/0 | None None
+mamoru          0 0.000     0     0 |    73  57/82  16/98 0/0 | None None
+paper           0 0.000     0     0 |    73  61/82  12/98 0/0 | None None
+sasu_v8        90 0.650    41    49 |    68  54/82  14/98 0/0 | 68 False
+train          18 0.083    18     0 |    61  52/82   9/98 0/0 | 61 True
+matrix any-identity (diag = run0 vs run1):
+             Curle MINAT  ORO8 Staff  Star Tidew Turns WinWi agent  cruz mamor paper sasu_ train
+Curlew2         40    58     8     0    12    12    30     9     0     0     0     0     6    12
+MINATO          58    41    13     0    12     9    25     9     0     0     0     0     9     8
+ORO8             8    13    36     0    18    40    26    64     0     0     0     0    67    22
+StaffOnly        0     0     0     7     0     0     0     0     0     0     0    23     0     0
+Star            12    12    18     0    37    22    14    16     0     0     0     0    18    51
+Tidewater       12     9    40     0    22    26    23    36     0     0     0     0    43    18
+Turnstone42     30    25    26     0    14    23    37    22     0     0     0     0    19    12
+WinWinWin        9     9    64     0    16    36    22    29     0     0     0     0    57    24
+agent9           0     0     0     0     0     0     0     0    13     0     0     0     0     0
+cruz             0     0     0     0     0     0     0     0     0     8     0     0     0     0
+mamoru           0     0     0     0     0     0     0     0     0     0    10     0     0     0
+paper            0     0     0    23     0     0     0     0     0     0     0     9     0     0
+sasu_v8          6     9    67     0    18    43    19    57     0     0     0     0    27    18
+train           12     8    22     0    51    18    12    24     0     0     0     0    18    32
+train~Star any identity single: 22/41
+train~Star any identity multi: 29/49
+train nearest neighbours: [(51, 'Star'), (24, 'WinWinWin'), (22, 'ORO8'), (18, 'sasu_v8')]
+  runs Curlew2      same-outcome 87/90 run0 41 run1 40
+  runs MINATO       same-outcome 83/90 run0 36 run1 35
+  runs ORO8         same-outcome 78/90 run0 32 run1 36
+  runs StaffOnly    same-outcome 82/90 run0 38 run1 36
+  runs Star         same-outcome 82/90 run0 34 run1 34
+  runs Tidewater    same-outcome 81/90 run0 31 run1 32
+  runs Turnstone42  same-outcome 80/90 run0 34 run1 36
+  runs WinWinWin    same-outcome 83/90 run0 32 run1 31
+  runs agent9       same-outcome 84/90 run0 37 run1 31
+  runs cruz         same-outcome 83/90 run0 12 run1 13
+  runs mamoru       same-outcome 77/90 run0 40 run1 33
+  runs paper        same-outcome 81/90 run0 38 run1 35
+  runs sasu_v8      same-outcome 80/90 run0 33 run1 35
+  runs train        same-outcome 81/90 run0 32 run1 29
+  run0-run1 diffs excl cruz [1, 1, -4, 2, 0, -1, -2, 1, 6, 7, 3, -2, 3]: RMS 3.22; same-outcome range 77-87
+luck SD: cohort K=4 per-task sigma 3.72; derivatives only 3.74; single-run (2K agent-runs pooled) 2.38; run0-only 2.45; SD of 6 realised index scores [68, 68, 63, 63, 60, 59] = 3.83
+   band single: sigma 3.30 over 41 tasks
+   band multi: sigma 1.71 over 49 tasks
+   pairwise sum d^2/2: cohort mean -> sqrt 3.72; all 13 non-cruz agents median sqrt 4.64
+sasu 68 vs 5 derivatives [68, 63, 63, 60, 59] mean 62.60: +5.40, SD sigma*sqrt(1+1/5) 4.07 z 1.33 p 0.093; derivative score SD 3.51
+   vs 3 harvested derivatives mean 64.67: +3.33 z 0.78
+
+######## train v1 vs sasu / cohort4 (race 50)
+all    n=90 train-sasu -7 (better 8, worse 11) sum d^2 37 z -1.15 | train-cohort4 -4.50 (better 15, worse 16) SD 4.16 z -1.08
+   exact one-sided sign-flip p(sum <= -7) = 0.164
+single n=41 train-sasu -2 (better 7, worse 7) sum d^2 26 z -0.39 | train-cohort4 -0.25 (better 13, worse 9) SD 3.69 z -0.07
+multi  n=49 train-sasu -5 (better 1, worse 4) sum d^2 11 z -1.51 | train-cohort4 -4.25 (better 2, worse 7) SD 1.91 z -2.23
+cohort6 mean 63.50 train-61 -2.50 z -0.62; derivatives-only (5) mean 62.60 diff -1.60
+cohort4 mean 65.50; single 52.25 multi 13.25
+wider family (8, excl sasu): [68, 63, 63, 60, 59, 61, 60, 56] mean 61.25, survived 1
+race-49 cohort6 mean 41.83 single 28.00 multi 13.83
+field multi diffs vs cohort4 (8 others): {'Curlew2': 0.75, 'MINATO': -4.25, 'StaffOnly': 2.75, 'Star': -2.25, 'Turnstone42': -1.25, 'agent9': 2.75, 'mamoru': 2.75, 'paper': -1.25}; mean 0.00 SD 2.66; train -4.25 -> -1.60 SD
+   MINATO: multi 9/98 index eps 71 elim False
+   Star: multi 11/98 index eps 68 elim False

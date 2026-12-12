@@ -1,0 +1,20 @@
+task	items	train_pass	sasu_pass	diff_eps	stage	mechanism	fork_specific	evidence
+t-2c03b695f5	2	0	2	-2	dialogue	L1 one-property cap (P-D): closure/light type asked alone, both confused; held light effects never named	yes	identical final orders in all 4 episodes; sasu 'closure or material' and 'light type or material' drew both needs
+t-a437e82a3b	2	0	2	-2	dialogue	L1 one-property cap: closure, then material for the wrong item; material for flats only in 3rd question, not first	yes	sasu 'material, closure or style' (material first) revealed leather in both runs
+t-f58fcc9969	3	0	1	-1	dialogue	L1 one-property cap: 'tea type' alone (confused) instead of 'tea type or dietary needs'	yes	sasu run0 heard halal and slip-on
+t-12f3979bfb	3	0	1	-1	dialogue(+ending)	L1 one-property cap: boots asked 'closure' alone, material never named; run0 also churned tea 6 times and declined at 46/50	yes	sasu run1 'closure or material' revealed rubber
+t-2b39ddf3c1	1	1	2	-1	ending	L2 title-blind silence gate: v0 ruled_out/cart_sound reject the accepted buckle mules and loafer ('closure: buckle' not under a Closure key) -> churn, decline with accepted line	yes	offline replay offline/gate_2b39.py: v0 rules out p-2db2/p-9efd/p-42e9, sasu has no gate, v8/v11 accept them
+t-49b5b0880c	1	1	2	-1	ending	L3 purchase-over-decline fill (P-A): decline-correct task; filled grey flat, rebought after stock-out and price note	yes	sasu run1 also never heard material yet declined (correct)
+t-0ccd06e841	1	0	2	-2	choice	inherited hint-word search ('quick') -> step cap 36 -> forced cheapest fill -> not_the_best_option; trigger is the shopper draw	no	sasu_v8 searched 'quick' itself on t-14a4892282 (request_not_met); identical first question got different replies
+t-7ba534058f	1	0	2	-2	dialogue+choice	run0: no reveal to 'size or style' (draw), ordered at step 10; run1: inherited framing-word search 'showing moccasin' -> 0 hits -> decline	no	sasu_v8 searched 'lace-up matching pink' on t-b8ae871e0c; Tidewater 'matching moccasin' on this task
+t-a1c1bb3d67	1	0	2	-2	choice	bought the excluded referenced material (ceramic); searched 'ceramic embossed'	unknown	offline/gate_a1c1.py: with the chain resolved, both codes rule ceramic out; cause upstream (reading), not in record
+t-564814e1c6	1	1	2	-1	dialogue	shopper restated light type instead of input voltage (draw)	no	equivalent question composition
+t-db3d2eb042	1	1	2	-1	dialogue	'flavor or dietary needs' got no-preference (draw)	no	sasu same composition revealed
+t-5d0106413b	1	2	0	+2	dialogue	G1 question choice (PLAN/P-G): train named shape; sasu asked color/size	yes	held shape never named by sasu
+t-a1d5911639	1	2	1	+1	dialogue	draw: sasu run0 asked 'toe style' half after pacing	no	sasu run1 same plan succeeded
+t-bb8b7e4323	1	2	1	+1	dialogue	draw: sasu run0 3-prop with closure got no-preference	no	
+t-bea985d140	1	2	1	+1	dialogue	sasu run1 did not ask light effects	no	
+t-e0eb651007	1	1	0	+1	dialogue	draw: same 3-prop with storage type; train got reveal	no	
+t-3a2ae11311	1	2	1	+1	ending	sasu run1 carted 339 listing, budget dropped to 303 at step 36, declined	no	sasu run0 picked the 302 listing
+t-8eb3779101	1	2	1	+1	choice	sasu run0 picked a different melamine plate	no	sasu run1 correct
+t-aab0ad5754	2	1	0	+1	choice	both heard all five needs; sasu run0 bought wrong memory	no	
