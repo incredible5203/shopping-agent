@@ -1,0 +1,69 @@
+== listings (each task weighted 1, split evenly over its readings), flags read=True
+  accepted (reza), also in lita                key-absent: 7.5 | not ruled: 17.0 | own-value: 0.5 | total 25.0
+  accepted (reza), not in lita                 key-absent: 20.5 | not ruled: 95.0 | own-value: 5.5 | total 121.0
+  not accepted, in stock and within budget     key-absent: 552.5 | not ruled: 438.5 | other:near_need shelf words: 96.5 | other:negated value held: 1.0 | own-value: 2094.5 | total 3183.0
+  not accepted, out of stock or over budget    key-absent: 275.5 | not ruled: 276.5 | other:near_need shelf words: 39.5 | own-value: 1132.5 | total 1724.0
+
+== per task and reading: S ruled / S | (U-S) ruled / (U-S) | swap pick (cheapest-first proven affordable)
+  t-31121a0ab9 [["waist: elasticated waist"]]                                 owners-ok=category | S 2/41 | U-S 439/444 | out ruled 375/404 | proven 44 first S | tele True
+  t-31121a0ab9 [["waist: elasticated"]]                                       owners-ok=category | S 2/41 | U-S 439/444 | out ruled 375/404 | proven 44 first S | tele True
+  t-559c052a99 [["occasion: wedding"]]                                        owners-ok=category | S 13/19 | U-S 502/505 | out ruled 236/241 | proven 6 first S | tele False
+  t-559c052a99 [[]]                                                           owners-ok=category | S 0/19 | U-S 0/505 | out ruled 0/241 | proven 521 first not S | tele False
+  t-5ae33c1dde [["dial glass: sapphire", "color family: not multicolor"]]     owners-ok=category | S 15/58 | U-S 572/572 | out ruled 102/131 | proven 43 first S | tele False
+  t-70ef000b3f [["style: youth fashion"]]                                     owners-ok=category | S 1/2 | U-S 528/538 | out ruled 380/389 | proven 11 first not S | tele True
+  t-82a9890683 [["color family: green"]]                                      owners-ok=category | S 8/22 | U-S 445/446 | out ruled 298/314 | proven 14 first S | tele False
+  t-a6d85e34f3 [["closure: double breasted or zipper"]]                       owners-ok=category | S 0/4 | U-S 342/678 | out ruled 105/245 | proven 339 first not S | tele False
+  t-a6d85e34f3 [["style: trench coat", "closure: double breasted or zipper"]] owners-ok=category | S 3/4 | U-S 677/678 | out ruled 244/245 | proven 1 first S | tele False
+
+== false vetoes (S listings ruled), clause and reason
+   t-5ae33c1dde p-115eccddbcad L KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-38a3e43f1ece L KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-444889f2fb43 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-491b0d7c32ef L KEY-ABSENT | dial glass: sapphire
+   t-5ae33c1dde p-62c04f9404cb - KEY-ABSENT | dial glass: sapphire
+   t-5ae33c1dde p-6349dd51dba0 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-730db9752c32 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-8372c06a351d L KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-8a20893a370b - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-9822ad62b5ea - KEY-ABSENT | dial glass: sapphire
+   t-5ae33c1dde p-98f80eefdb41 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-9d0477c8e0ac L KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-b51edd954e33 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-ce5507121de0 - KEY-ABSENT (negated need) | color family: not multicolor
+   t-5ae33c1dde p-fab753d7729f L KEY-ABSENT (negated need) | color family: not multicolor
+   t-31121a0ab9 p-4e0f4f0fb81a - OWN-VALUE differs | waist: elasticated
+   t-31121a0ab9 p-a3a47348a86d - OWN-VALUE differs | waist: elasticated
+   t-559c052a99 p-05d67820dbf8 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-0db901e795df - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-2e9bafbd6531 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-49b2cfc60f76 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-67632c002ad9 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-9968298a71bc - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-a13d8fa05720 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-a556ba22bad6 L KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-ac32c04dc2c4 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-c1cffa9dd291 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-c493bd23e7a2 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-cc23167c9273 - KEY-ABSENT | occasion: wedding
+   t-559c052a99 p-fd220398f02d - KEY-ABSENT | occasion: wedding
+   t-82a9890683 p-278b2accde7e - OWN-VALUE differs | color family: green
+   t-82a9890683 p-28cb769996a1 - KEY-ABSENT | color family: green
+   t-82a9890683 p-2daa143c6c1c L KEY-ABSENT | color family: green
+   t-82a9890683 p-2fcd9d6358f4 - KEY-ABSENT | color family: green
+   t-82a9890683 p-4d9367d812c6 - KEY-ABSENT | color family: green
+   t-82a9890683 p-7ff5acf2d49e - KEY-ABSENT | color family: green
+   t-82a9890683 p-a03ec4478f2e - KEY-ABSENT | color family: green
+   t-82a9890683 p-af68a4596ed4 - OWN-VALUE differs | color family: green
+   t-31121a0ab9 p-4e0f4f0fb81a - OWN-VALUE differs | waist: elasticated waist
+   t-31121a0ab9 p-a3a47348a86d - OWN-VALUE differs | waist: elasticated waist
+   t-a6d85e34f3 p-626474830287 - OWN-VALUE differs | style: trench coat
+   t-a6d85e34f3 p-63543b806d2a L OWN-VALUE differs | style: trench coat
+   t-a6d85e34f3 p-cc47d36969f1 - KEY-ABSENT | style: trench coat
+   t-70ef000b3f p-53d856ff5a82 - OWN-VALUE differs | style: youth fashion
+
+== hold-path outcome of ruled listings (listing counts, each reading weighted 1/readings of its task)
+   ('accepted', 'swap to reza only (fails a held-back need)') 31.0
+   ('accepted', 'swap, but a decline is right') 3.0
+   ('not accepted', 'swap to not accepted') 171.0
+   ('not accepted', 'swap to reza only (fails a held-back need)') 1606.5
+   ('not accepted', 'swap, but a decline is right') 967.0

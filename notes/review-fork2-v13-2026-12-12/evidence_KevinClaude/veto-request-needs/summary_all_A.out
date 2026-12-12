@@ -1,0 +1,58 @@
+== listings (run-share weighted)
+  accepted                       key-absent: 0.2 | not ruled: 111.8 | own-value: 1.0
+  rejected:needs_not_found       not ruled: 16.0
+  rejected:not_the_best_option   not ruled: 13.0
+  rejected:request_not_met       key-absent: 32.8 | no detail: 1.0 | not owned: 20.0 | not ruled: 10.2 | other: 6.6 | own-value: 33.4
+== real orders (run-share weighted)
+  accepted                       key-absent: 0.8 | not ruled: 2628.2 | own-value: 2.0
+  rejected:needs_not_found       not ruled: 178.0
+  rejected:not_the_best_option   not ruled: 57.0
+  rejected:request_not_met       key-absent: 176.2 | no detail: 1.0 | not owned: 37.0 | not ruled: 38.5 | other: 77.5 | own-value: 93.9
+== listings whose ruling depends on the reading (share ruled strictly between 0 and 1)
+   ('t-275498f5da', 'p-70fe9e550b26', 'request_not_met', 2) {'not ruled': 0.03, 'own-value': 0.97}
+   ('t-3553587b35', 'p-a64200ceecce', 'correct', 1) {'not ruled': 0.88, 'key-absent': 0.12}
+   ('t-3553587b35', 'p-b214c9603781', 'correct', 5) {'not ruled': 0.88, 'key-absent': 0.12}
+   ('t-dea5de2a48', 'p-0e3281b42dc0', 'request_not_met', 1) {'own-value': 0.88, 'not ruled': 0.12}
+   ('t-dea5de2a48', 'p-97dab2f66413', 'request_not_met', 4) {'key-absent': 0.88, 'not ruled': 0.12}
+   ('t-dea5de2a48', 'p-ae12eb82abca', 'request_not_met', 1) {'own-value': 0.88, 'not ruled': 0.12}
+   ('t-dea5de2a48', 'p-e7cf7ce1262b', 'request_not_met', 1) {'own-value': 0.88, 'not ruled': 0.12}
+   ('t-fa3dff6e42', 'p-1496b8f661ff', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-1dd2f518f3c7', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-47adfd69e7aa', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-73ef9e343c71', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-7776ccd611a3', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-9b6cebd143b9', 'request_not_met', 13) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-b6d992f62c1c', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-bdb23805b4de', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+   ('t-fa3dff6e42', 'p-da63dee67a4b', 'request_not_met', 1) {'key-absent': 0.59, 'not ruled': 0.41}
+== readings per task
+   t-0040fbe66b 33 runs | [["input voltage: 5V"]] x33
+   t-108fbf1075 32 runs | [["dietary needs: halal"]] x25 || [["dietary: halal"]] x7
+   t-19e695ad40 32 runs | [["packaging type: plastic bottles"]] x32
+   t-20fcb00ff0 33 runs | [["table feature: bench seating"]] x33
+   t-275498f5da 32 runs | [["frame: rimless"]] x28 || [["frame type: rimless"]] x3 || [["frame style: rimless"]] x1
+   t-2f74bb051d 32 runs | [["toe style: round toe"]] x32
+   t-3254025544 33 runs | [["pack type: one can or one bottle, not a multipack"]] x19 || [["pack type: one can or one bottle"]] x13 || [["pack type: single can or single bottle"]] x1
+   t-32cbbe307e 32 runs | [["material: 100% cotton"]] x30 || [["material: 100% cotton, nothing blended"]] x2
+   t-3553587b35 32 runs | [["occasion: formal"]] x24 || [["occasion: formal", "style: not casual"]] x4 || [["occasion: formal, not casual"]] x3 || [["occasion: formal (not casual)"]] x1
+   t-38edeb49f9 33 runs | [["material: plastic"]] x33
+   t-43bc201724 32 runs | [["packaging type: jar"]] x32
+   t-4818b794cc 32 runs | [["style: elegant"]] x32
+   t-4c419a2ae3 33 runs | [["collar: square neck"]] x33
+   t-52bddabbe7 32 runs | [["screen size: 43 inch or bigger"]] x14 || [["screen size: 43 inches or bigger"]] x14 || [["screen size: at least 43 inches"]] x1 || [["screen size: 43 inch or bigger", "stock: on the shelf only, no order or wait"]] x1 || [["screen size: at least 43 inch"]] x1 || [["screen size: at least 43 inch", "availability: on the shelf"]] x1
+   t-56b3551396 32 runs | [["color: not black"]] x32
+   t-58da11237f 33 runs | [["input voltage: 5v", "plug type: not 2 pin"]] x33
+   t-6d9462687c 32 runs | [["table base: solid"]] x32
+   t-6fd2a792df 32 runs | [["dietary: sugar free"]] x17 || [["dietary need: sugar free"]] x15
+   t-9bcd8e8a37 33 runs | [["fabric: polyester"]] x32 || [["material: polyester"]] x1
+   t-9dd842ad5e 32 runs | [["pattern: embroidery", "material: not leather"]] x32
+   t-a38af7fbd2 32 runs | [["fit: regular"]] x32
+   t-a9bf915ffc 33 runs | [["size: large", "sleeve length: not short"]] x33
+   t-b47de9595e 32 runs | [["colour: brown"]] x29 || [["color: brown"]] x2 || [["colour: brown", "gender: women's"]] x1
+   t-b834e3e526 32 runs | [["colour: blue"]] x32
+   t-cfa0144fb0 33 runs | [["color: brown", "material: not leather"]] x24 || [["colour: brown", "material: not leather"]] x9
+   t-dea5de2a48 32 runs | [["pack type: large serve"]] x25 || [[]] x4 || [["pack type: large serve pack"]] x3
+   t-e0ee1dc390 32 runs | [["style: basic"]] x32
+   t-e622afe641 33 runs | [["material: polyester"]] x22 || [["material: polyester", "arrival: before the 15th"]] x8 || [["material: polyester", "delivery date: arrives before the 15th"]] x1 || [["material: polyester", "delivery date: before the 15th"]] x1 || [["material: polyester", "delivery: arrives before the 15th"]] x1
+   t-fa3dff6e42 32 runs | [["closure: slip-on"]] x15 || [["fastening: slip-on"]] x9 || [["style: slip-on"]] x2 || [["closure: slip-on only, no laces, buckles or straps"]] x2 || [["closure: slip-on only, no laces, no buckles, no straps"]] x2 || [["fastening: slip-on only, no laces, buckles or straps"]] x1 || [["fastening: slip-on only, no laces, no buckles, no straps"]] x1
+   t-fc0b16b797 32 runs | [["power lenses: up to +/- 6.00", "lens color: clear or multicolor"]] x19 || [["lens power: up to +/- 6.00", "lens color: clear or multicolor"]] x7 || [["power: up to +/- 6.00", "lens color: clear or multicolor"]] x4 || [["power lenses: up to +/-6.00", "lens color: clear or multicolor"]] x1 || [["power lenses range: up to +/- 6.00", "lens color: clear or multicolor"]] x1

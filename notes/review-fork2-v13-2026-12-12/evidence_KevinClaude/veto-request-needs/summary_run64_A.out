@@ -1,0 +1,52 @@
+
+== flags=hold (read=True), listings
+  accepted                         not ruled: 112 | ruled: own-value: 1 | total 113
+  rejected:needs_not_found         not ruled: 16 | total 16
+  rejected:not_the_best_option     not ruled: 13 | total 13
+  rejected:request_not_met         no detail record: 1 | not owned (veto cannot apply): 20 | not ruled: 15 | ruled: key-absent: 26 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 2 | ruled: other:numeric bound contradicted: 3 | ruled: own-value: 36 | total 104
+  ALL                              no detail record: 1 | not owned (veto cannot apply): 20 | not ruled: 156 | ruled: key-absent: 26 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 2 | ruled: other:numeric bound contradicted: 3 | ruled: own-value: 37 | total 246
+
+== flags=hold (read=True), weighted by real orders
+  accepted                         not ruled: 2629 | ruled: own-value: 2 | total 2631
+  rejected:needs_not_found         not ruled: 178 | total 178
+  rejected:not_the_best_option     not ruled: 57 | total 57
+  rejected:request_not_met         no detail record: 1 | not owned (veto cannot apply): 37 | not ruled: 50 | ruled: key-absent: 148 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 4 | ruled: other:numeric bound contradicted: 79 | ruled: own-value: 104 | total 424
+  ALL                              no detail record: 1 | not owned (veto cannot apply): 37 | not ruled: 2914 | ruled: key-absent: 148 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 4 | ruled: other:numeric bound contradicted: 79 | ruled: own-value: 106 | total 3290
+
+== flags=finish (read=False, loose=True), listings
+  accepted                         not ruled: 112 | ruled: own-value: 1 | total 113
+  rejected:needs_not_found         not ruled: 16 | total 16
+  rejected:not_the_best_option     not ruled: 13 | total 13
+  rejected:request_not_met         no detail record: 1 | not owned (veto cannot apply): 20 | not ruled: 15 | ruled: key-absent: 26 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 2 | ruled: other:numeric bound contradicted: 3 | ruled: own-value: 36 | total 104
+  ALL                              no detail record: 1 | not owned (veto cannot apply): 20 | not ruled: 156 | ruled: key-absent: 26 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 2 | ruled: other:numeric bound contradicted: 3 | ruled: own-value: 37 | total 246
+
+== flags=finish (read=False, loose=True), weighted by real orders
+  accepted                         not ruled: 2629 | ruled: own-value: 2 | total 2631
+  rejected:needs_not_found         not ruled: 178 | total 178
+  rejected:not_the_best_option     not ruled: 57 | total 57
+  rejected:request_not_met         no detail record: 1 | not owned (veto cannot apply): 37 | not ruled: 50 | ruled: key-absent: 148 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 4 | ruled: other:numeric bound contradicted: 79 | ruled: own-value: 104 | total 424
+  ALL                              no detail record: 1 | not owned (veto cannot apply): 37 | not ruled: 2914 | ruled: key-absent: 148 | ruled: other:near_need shelf words: 1 | ruled: other:negated value held: 4 | ruled: other:numeric bound contradicted: 79 | ruled: own-value: 106 | total 3290
+
+== hold path with room: what each ruled order becomes (weighted by real orders; listings in brackets)
+   ('accepted', 'swap', 'correct') 2 [1]
+   ('rejected', 'hold, then decline unless the model re-carts', 'correct') 132 [19]
+   ('rejected', 'hold, then decline unless the model re-carts', 'request_not_met') 73 [3]
+   ('rejected', 'swap', 'correct') 107 [34]
+   ('rejected', 'swap', 'needs_not_found') 4 [3]
+   ('rejected', 'swap', 'unlabelled') 20 [9]
+  correct -> not correct (hold path): 0 | wrong -> correct (hold path): 239 | net 239
+
+== late path (order_proven -> proven_basket, else decline)
+   ('accepted', 'proven basket', 'correct') 2
+   ('rejected', 'decline', 'correct') 132
+   ('rejected', 'decline', 'request_not_met') 73
+   ('rejected', 'proven basket', 'correct') 107
+   ('rejected', 'proven basket', 'needs_not_found') 4
+   ('rejected', 'proven basket', 'unlabelled') 20
+  correct -> not correct (late path): 0 | wrong -> correct (late path): 239 | net 239
+
+== hold note (no code swap): open listings it names, by label (weighted by orders of the held listing)
+   ('t-19e695ad40', 'request_not_met', 'no open listing') 9
+   ('t-3254025544', 'request_not_met', 'open names: correct,correct,correct') 73
+   ('t-43bc201724', 'request_not_met', 'no open listing') 5
+   ('t-fc0b16b797', 'request_not_met', 'no open listing') 118

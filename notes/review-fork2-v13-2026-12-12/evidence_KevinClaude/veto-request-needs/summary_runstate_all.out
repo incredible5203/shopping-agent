@@ -1,0 +1,27 @@
+run42-f2v5-replica                 b5fd377c {'episodes': 30, 'ledger': 30, 'correct not ruled': 25, 'no single-line order': 3, 'wrong not ruled': 2}
+run44-f2v6-replica                 2b0bde15 {'episodes': 30, 'ledger': 30, 'correct not ruled': 25, 'no single-line order': 2, 'wrong not ruled': 3}
+run46-f2v7-replica                 8ede13d9 {'episodes': 30, 'ledger': 30, 'correct not ruled': 22, 'no single-line order': 5, 'wrong not ruled': 3}
+run48-f2v8-replica                 0620bab4 {'episodes': 30, 'ledger': 30, 'correct not ruled': 24, 'no single-line order': 3, 'wrong not ruled': 3}
+run50-f2v9-replica                 1dab23ef {'episodes': 30, 'ledger': 30, 'correct not ruled': 26, 'no single-line order': 3, 'wrong not ruled': 1}
+run53-f2v0-subject-replica         7c605e8d {'episodes': 30, 'ledger': 30, 'correct not ruled': 23, 'no single-line order': 2, 'wrong not ruled': 4, 'wrong ruled': 1}
+run53-f2v6-subject-replica         2b0bde15 {'episodes': 30, 'ledger': 30, 'correct not ruled': 24, 'no single-line order': 3, 'wrong not ruled': 3}
+run53-f2v8-subject-replica         1dab23ef {'episodes': 30, 'ledger': 30, 'wrong not ruled': 4, 'correct not ruled': 23, 'no single-line order': 3}
+run54-f2v9-subject-replica         2f087ea7 {'episodes': 30, 'ledger': 30, 'wrong not ruled': 5, 'correct not ruled': 22, 'no single-line order': 3}
+run57-f2v10-subject-replica        2fd1bea7 {'episodes': 30, 'ledger': 30, 'correct not ruled': 25, 'wrong not ruled': 2, 'no single-line order': 3}
+run59-f2v10-subject-replica        828e42d8 {'episodes': 30, 'ledger': 30, 'wrong not ruled': 6, 'no single-line order': 3, 'correct not ruled': 21}
+run61-f2v10-subject-replica        6babc4a0 {'episodes': 30, 'ledger': 30, 'correct not ruled': 24, 'no single-line order': 4, 'wrong not ruled': 2}
+run62-f2v11-subject-replica        731d6dfa {'episodes': 30, 'ledger': 30, 'wrong not ruled': 2, 'correct not ruled': 25, 'no single-line order': 3}
+run64-f2v12-subject-replica        4569ca72 {'episodes': 30, 'ledger': 30, 'correct not ruled': 27, 'no single-line order': 3}
+run66-f2v13-subject-replica        e40decee {'episodes': 30, 'ledger': 30, 'correct not ruled': 24, 'no single-line order': 2, 'wrong ruled': 2, 'wrong not ruled': 2}
+TOTAL
+   ('wrong ruled', 'key-absent') 1
+   ('wrong ruled', 'numeric bound contradicted') 2
+   ('wrong ruled', 'outcome', 'hold note, no read replacement -> decline (correct) unless the model finds one') 2
+   ('wrong ruled', 'outcome', 'hold note, no read replacement -> decline (request_not_met) unless the model finds one') 1
+   correct not ruled 360
+   wrong not ruled 42
+   wrong ruled 3
+ruled episodes:
+   run53-f2v0-subject-replica t-fc0b16b797 request_not_met p-749e25fece7c numeric bound contradicted | power lenses: up to +/- 6.00 | pick None None | open []
+   run66-f2v13-subject-replica t-3254025544 request_not_met p-49ac068a9d5b KEY-ABSENT | pack type: one can or one bottle, not a multipack | pick None None | open []
+   run66-f2v13-subject-replica t-fc0b16b797 request_not_met p-749e25fece7c numeric bound contradicted | power lenses: up to +/- 6.00 | pick None None | open []
