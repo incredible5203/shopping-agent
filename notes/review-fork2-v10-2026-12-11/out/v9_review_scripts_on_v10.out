@@ -1,0 +1,19 @@
+===== title_swap_replay on v10
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v9-2026-12-11/scripts/title_swap_replay.py", line 68, in <module>
+    said = ep.title_swap()
+           ^^^^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'title_swap'
+===== d2_pick on v10
+  run27: pick {'p-6a8a72d6e843': 1} -> ['correct']; pick rule 'cheapest'; needs [(1, 'size: large'), (1, 'sleeve length: not short')]
+  run29: pick {'p-6a8a72d6e843': 1} -> ['correct']; pick rule 'cheapest'; needs [(1, 'size: large'), (1, 'sleeve length: not short')]
+  run35: pick {'p-6a8a72d6e843': 1} -> ['correct']; pick rule 'cheapest'; needs [(1, 'size: large'), (1, 'sleeve length: not short')]
+===== loop_checkout on v10
+2 units where 1 is asked     | bought {'p-h1': 1} | basket_invalid traces 0
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [episode fi
+a line over the budget       | bought {'p-h1': 1} | basket_invalid traces 1
+      checkout -> Not run yet (no step used). The basket does not pass the purchase check: the total 6500 is above the budget 40
+      checkout -> Not run yet (no step used). The basket does not pass the purchase check: the total 6500 is above the budget 40
+      checkout -> Not run: the basket failed the purchase check again (the total 6500 is above the budget 4000), so Aura closed 
+control: a valid cart        | bought {'p-h1': 1} | basket_invalid traces 0
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [episode fi

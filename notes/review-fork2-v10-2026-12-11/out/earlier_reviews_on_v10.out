@@ -1,0 +1,48 @@
+===== false_hold.py on v10
+messages 1 | reply 'No special demand on that matter, madam, so carry on.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply 'No problem, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply 'Yes, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 1 | reply "No, please don't order it." | asks 1 | bought None | code_gate 1 | refusal_stands 4
+messages 3 | reply 'No special demand on that matter, madam, so carry on.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply 'No problem, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply 'Yes, go ahead.' | asks 1 | bought {'p-h1': 1} | code_gate 1 | refusal_stands 0
+messages 3 | reply "No, please don't order it." | asks 3 | bought None | code_gate 3 | refusal_stands 2
+===== model_gate_told.py on v10
+reply 'Yes, go ahead.' | needs [] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Yes, go ahead, as long as it is black.' | needs ['color: black'] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Yes, go ahead. Oh, and it has to be cotton.' | needs ['material: cotton'] | asks 1 | bought {'p-h1': 1} | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total
+reply 'Hmm, it has to be wool, actually.' | needs ['material: wool'] | asks 1 | bought None | stood 0
+   checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place t
+   checkout -> Not run yet. The review of the cart is not available, and the records contradict what the 
+   checkout -> Not run yet. The review of the cart is not available, and the records contradict what the 
+===== r2_item_keys.py on v10
+keys ('1', '2') | line_proven {'p-h1': True, 'p-m1': True} | audit_fits {'1': ['p-h1'], '2': ['p-m1']} | lead True | late_unproven []
+keys ('item 1', 'item 2') | line_proven {'p-h1': True, 'p-m1': True} | audit_fits {'item 1': ['p-h1'], 'item 2': ['p-m1']} | lead True | late_unproven []
+===== repeated_no.py on v10
+message limit 3: ended None | asks 3 | calls ['cart_set', 'open_item', 'cart_show', 'message_customer', 'message_customer', 'open_item', 'message_customer']
+   checkout (0, 1, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (1, 2, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (2, 3, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (3, 3, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (4, 3, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+message limit 2: ended None | asks 2 | calls ['cart_set', 'open_item', 'cart_show', 'message_customer', 'message_customer', 'open_item']
+   checkout (0, 1, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (1, 2, 'Not run yet. Before going on, Aura did the steps the request asks for:')
+   checkout (2, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (3, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+   checkout (4, 2, 'Not run yet. At the approval step the shopper held this basket ("No, p')
+===== refusal_paths.py on v10
+"No, please don't order it."         | asks 1 | bought None | refusal_stands 4 | matches HOLD_REPLY: True
+'Please hold off for now.'           | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Cancel that, I changed my mind.'    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"I'd rather you didn't place it."    | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+'Not now, maybe later.'              | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+"Let's not order that one."          | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: False
+===== polarity.py on v10
+'No, go ahead.'                    | needs [] | asks 1 | bought {'p-h1': 1} | refusal_stands 0 | matches HOLD_REPLY: True
+'No, just make sure it is black.'  | needs ['color: black'] | asks 1 | bought None | refusal_stands 4 | matches HOLD_REPLY: True

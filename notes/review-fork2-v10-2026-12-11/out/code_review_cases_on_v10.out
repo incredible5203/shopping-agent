@@ -1,0 +1,65 @@
+===== each_scope on v10
+v10 finish: ended={'p-s1': 2} calls=['cart_set', 'checkout'] 
+    {'kind': 'forced_buy', 'at': 0.0}
+v10 finish_again: ended={'p-s1': 2} calls=['cart_set', 'checkout'] 
+    {'kind': 'forced_buy', 'at': 0.0}
+v10 two items finish: ended={'p-s1': 2, 'p-h1': 1} calls=['cart_set', 'cart_set', None, 'open_item', 'checkout']
+===== twin_distinct on v10
+v10 width 3: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table size', 'seating capacity', 'material']
+    text: What table size, seating capacity or material would you like for the dining set?
+    after a no-preference reply, settled: ['material', 'seating capacity', 'table size']
+    next ask: []
+v10 width 1: planned lane ['table size', 'seating capacity', 'material'] -> asked ['table size']
+    text: What table size would you like for the dining set?
+===== twin_told on v10
+v10 shopper already told pack type: musts=['flavour: cherry'] told=['pack type: multipack'] -> asked ['pack size', 'sugar content']: 'What pack size or sugar content would you like for the cola?'
+v10 request already fixes pack type: musts=['pack type: multipack'] told=[] -> asked ['pack size', 'sugar content']: 'What pack size or sugar content would you like for the cola?'
+===== step_ask_brand on v10
+v10 model proposed 'Which delivery slot would you like: morning or evening?'
+    sent: ['Which delivery slot would you like: morning or evening?']
+    go=True
+v10 model proposed 'Before I pick, which brand do you usually buy?'
+    sent: ['Before I pick, which brand do you usually buy?']
+    go=True
+===== step_ask_item on v10
+v10: sent ['Before I choose the cola, here is what the shelf offers: Cola listing p-c2 with a long descriptive title for the... (90); Cola listing p-c1 with a long descriptive title for the... (300). Which would you like?']
+===== order_text on v10
+v10 step 'confirm the delivery address with the shopper before ordering'
+    model proposed: 'Can you confirm the delivery address is still 12 Mill Lane?'
+    sent: ['Can you confirm the delivery address is still 12 Mill Lane?']
+v10 step 'check with the shopper that size M is ok before ordering'
+    model proposed: 'I picked the black hoodie in size M. Is size M ok for you?'
+    sent: ['I picked the black hoodie in size M. Is size M ok for you?']
+===== order_two_steps on v10
+v10: go=True; messages sent 2:
+     Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?
+     For your information, the hoodie is made by Brandon.
+===== title_cheapest on v10
+v10 one other fitting listing: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-a']; cart calls 0
+v10 two other fitting listings: cheapest fitting p-a 1500 (field black, title "Grey Marl") -> cart at checkout ['p-a']; cart calls 0
+===== unit_budget on v10
+v10: ended={'p-x': 1} []
+===== units on v10
+v10 weight: '2000 g'           from '2 kg.'                          -> kept
+v10 maximum download speed: '100-499 mbps'     from 'It has to be 100-499 mbps.'     -> kept
+v10 maximum download speed: '100 mbps'         from 'At least 100 Mb/s.'             -> kept
+v10 input voltage: '5v'               from 'It must be 5V.'                 -> kept
+v10 input voltage: '5 v'              from '5 volts only.'                  -> kept
+v10 size: 'xl'               from 'XL, please.'                    -> kept
+v10 storage: '1 tb'             from '1000 GB.'                       -> kept
+v10 screen size: '15.6 inch'        from '15.6" please'                   -> kept
+v10 capacity: '0.75 l'           from '750 ml'                         -> kept
+v10 pack size: '12'               from 'A 12-pack, in cans.'            -> kept
+v10 length: '2 m'              from '2 metres'                       -> kept
+v10 length: '72 in'            from '6 feet'                         -> kept
+v10 waist size: '32 inch'          from 'A 32 in the waist'              -> kept
+v10 response time: '1 ms'             from '1ms or less'                    -> kept
+===== p2_silent on v10
+v10 gate reply 'Yes, but please make sure the hoodie is black.' hold='': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=['color: black']
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 2 lines, total 2400. Shall I go ahead?\nA: Yes, but please make sure the hoodi
+     {'kind': 'forced_buy'}
+v10 gate reply 'Yes, go ahead.' hold='the shopper wants to look again later': ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy_held', 'said': "Before going on, Aura did the steps the request asks for:\nQ: Before I place the order: The basket holds 2 lines, total 2400. Shall I go ahead?\nA: Yes, go ahead.\nThe shopper's reply
+     {'kind': 'forced_buy'}
+v10 gate reply None hold=None: ended={'p-c00001': 1, 'p-h00001': 1}; musts2=['color: black'] told2=[]
+     {'kind': 'forced_buy'}

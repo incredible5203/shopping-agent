@@ -1,0 +1,34 @@
+===== settle_replay 
+== dining set: plan ['style', 'material', 'shape', 'set pieces', 'table base', 'table height', 'pack size']; points ['table base']; decoys ['style', 'material', 'set pieces']
+   Q 'What style or material would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What shape or set pieces would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What table base, table height or pack size would you like for the dining set?'
+     A 'Stick to trestle when it comes to table base; that is settled on my side.'
+   revealed: ['table base'] | lost: []
+== router: plan ['maximum download speed', 'max upload speed', 'power consumption', 'ports', 'network', 'plug type', 'wifi standard']; points ['maximum download speed', 'network']; decoys ['max upload speed', 'plug type']
+   Q 'What maximum download speed or max upload speed would you like for the router?'
+     A 'Stick to 100-499 mbps when it comes to maximum download speed.'
+   Q 'What power consumption or ports would you like for the router?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What network, plug type or wifi standard would you like for the router?'
+     A 'Stick to wireless n when it comes to network.'
+   revealed: ['maximum download speed', 'network'] | lost: []
+===== settle_replay --law
+== dining set: plan ['style', 'material', 'shape', 'set pieces', 'table base', 'table height', 'pack size']; points ['table base']; decoys ['style', 'material', 'set pieces']
+   Q 'What style or material would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What shape or set pieces would you like for the dining set?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What table base, table height or pack size would you like for the dining set?'
+     A 'Stick to trestle when it comes to table base; that is settled on my side.'
+   revealed: ['table base'] | lost: []
+== router: plan ['maximum download speed', 'max upload speed', 'power consumption', 'ports', 'network', 'plug type', 'wifi standard']; points ['maximum download speed', 'network']; decoys ['max upload speed', 'plug type']
+   Q 'What maximum download speed or max upload speed would you like for the router?'
+     A 'Stick to 100-499 mbps when it comes to maximum download speed.'
+   Q 'What power consumption or ports would you like for the router?'
+     A "I've no real opinion there, so choose for the both of us."
+   Q 'What network, plug type or wifi standard would you like for the router?'
+     A 'Stick to wireless n when it comes to network.'
+   revealed: ['maximum download speed', 'network'] | lost: []

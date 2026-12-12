@@ -1,0 +1,276 @@
+===== stray_false on v8
+v8 polo shirt / School Uniforms     ended={'p-s1': 1} cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1})]
+     -> {"status":"ordered","order":{"lines":[{"item_id":"p-s1","quantity":1,"price":1500}],"total":1500}} [episode fi
+v8 sneakers / Athletic Footwear     ended={'p-s1': 1} cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1})]
+     -> {"status":"ordered","order":{"lines":[{"item_id":"p-s1","quantity":1,"price":4000}],"total":4000}} [episode fi
+v8 cola / Soft Drinks               ended={'p-s1': 1} cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1})]
+     -> {"status":"ordered","order":{"lines":[{"item_id":"p-s1","quantity":1,"price":300}],"total":300}} [episode fini
+v8 control: hoodie / Hoodies        ended={'p-s1': 1} cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1})]
+     -> {"status":"ordered","order":{"lines":[{"item_id":"p-s1","quantity":1,"price":3500}],"total":3500}} [episode fi
+===== stray_false on v10
+v10 polo shirt / School Uniforms     ended=bought cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1}), ('cart_set', {'item_id': 'p-s1', 'quantity': 0})]
+     -> Not run yet (no step used). The basket does not pass the purchase check: the cart is empty. Fix those lines (t
+     -> {"status":"ordered","order":{"lines":[],"total":0}} [episode finished]
+v10 sneakers / Athletic Footwear     ended=bought cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1}), ('cart_set', {'item_id': 'p-s1', 'quantity': 0})]
+     -> Not run yet (no step used). The basket does not pass the purchase check: the cart is empty. Fix those lines (t
+     -> {"status":"ordered","order":{"lines":[],"total":0}} [episode finished]
+v10 cola / Soft Drinks               ended=bought cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1}), ('cart_set', {'item_id': 'p-s1', 'quantity': 0})]
+     -> Not run yet (no step used). The basket does not pass the purchase check: the cart is empty. Fix those lines (t
+     -> {"status":"ordered","order":{"lines":[],"total":0}} [episode finished]
+v10 control: hoodie / Hoodies        ended={'p-s1': 1} cart_calls=[('cart_set', {'item_id': 'p-s1', 'quantity': 1})]
+     -> {"status":"ordered","order":{"lines":[{"item_id":"p-s1","quantity":1,"price":3500}],"total":3500}} [episode fi
+===== stray_finish on v8
+v8 finish      'polo shirt'       in 'School Uniforms'  ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v8 finish      'sugar free cola'  in 'Soft Drinks'      ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v8 finish      'hoodie'           in 'Hoodies'          ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v8 bare_finish 'polo shirt'       in 'School Uniforms'  ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v8 bare_finish 'sugar free cola'  in 'Soft Drinks'      ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v8 bare_finish 'hoodie'           in 'Hoodies'          ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+===== stray_finish on v10
+v10 finish      'polo shirt'       in 'School Uniforms'  ended=declined cart calls=[{'item_id': 'p-s1', 'quantity': 1}, {'item_id': 'p-s1', 'quantity': 0}]
+v10 finish      'sugar free cola'  in 'Soft Drinks'      ended=declined cart calls=[{'item_id': 'p-s1', 'quantity': 1}, {'item_id': 'p-s1', 'quantity': 0}]
+v10 finish      'hoodie'           in 'Hoodies'          ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v10 bare_finish 'polo shirt'       in 'School Uniforms'  ended=declined cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v10 bare_finish 'sugar free cola'  in 'Soft Drinks'      ended=declined cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+v10 bare_finish 'hoodie'           in 'Hoodies'          ended={'p-s1': 1} cart calls=[{'item_id': 'p-s1', 'quantity': 1}]
+===== additive_qty on v8
+add 1: {"id":"p-1","qty":1}
+add 1: {"id":"p-1","qty":2}
+checkout 0: Not run yet (no step used). Aura set the cart's quantities itself: {"article":"p-1","verb_type":"minus","count_needed":2} -> {"id":"p-1","qty":0}; {"a
+checkout 1: {"fine":true} [episode finished]
+v8: ended=('bought', {'p-1': 1}) store cart={'p-1': 1} calls=[('put_quantity', {'article': 'p-1', 'count_needed': 1, 'verb_type': 'plus'}), ('put_quantity', {'article': 'p-1', 'count_needed': 1, 'verb_type': 'plus'}), ('put_quantity', {'article': 'p-1', 'verb_type': 'minus', 'count_needed': 2}), ('put_quantity', {'article': 'p-1', 'verb_type': 'plus', 'count_needed': 1})]
+===== additive_qty on v10
+add 1: {"id":"p-1","qty":1}
+add 1: {"id":"p-1","qty":2}
+checkout 0: Not run yet (no step used). The basket does not pass the purchase check: quantity: item 1 (hoodie) has 2 units where the request asks for 1. Fix those
+checkout 1: Not run yet (no step used). The basket does not pass the purchase check: quantity: item 1 (hoodie) has 2 units where the request asks for 1. Fix those
+checkout 2: Not run: the basket failed the purchase check again (quantity: item 1 (hoodie) has 2 units where the request asks for 1), so Aura closed the episode t
+v10: ended=('declined', {}) store cart={'p-1': 2} calls=[('put_quantity', {'article': 'p-1', 'count_needed': 1, 'verb_type': 'plus'}), ('put_quantity', {'article': 'p-1', 'count_needed': 1, 'verb_type': 'plus'})]
+===== silent_loop on v8
+v8 told 'color: not red'                     ended={'p-1': 1} checkouts tried=1 steps used=4
+     first -> {"status":"ordered","order":{"lines":[{"item_id":"p-1","quantity":1,"price":1000}],"total":1000}} [episode finished]
+v8 told 'screen size: at least 50 inches'    ended={'p-1': 1} checkouts tried=1 steps used=4
+     first -> {"status":"ordered","order":{"lines":[{"item_id":"p-1","quantity":1,"price":1000}],"total":1000}} [episode finished]
+v8 told 'material: cotton or linen'          ended={'p-1': 1} checkouts tried=1 steps used=4
+     first -> {"status":"ordered","order":{"lines":[{"item_id":"p-1","quantity":1,"price":1000}],"total":1000}} [episode finished]
+v8 told 'color: blue'                        ended={'p-1': 1} checkouts tried=1 steps used=4
+     first -> {"status":"ordered","order":{"lines":[{"item_id":"p-1","quantity":1,"price":1000}],"total":1000}} [episode finished]
+===== silent_loop on v10
+v10 told 'color: not red'                     ended=None checkouts tried=5 steps used=4
+     first -> Not run yet. The review of the cart is not available, and the records contradict what the shopper asked: p-1 states colo
+v10 told 'screen size: at least 50 inches'    ended=None checkouts tried=5 steps used=7
+     first -> Not run yet. The review of the cart is not available, and the records contradict what the shopper asked: p-1 states scre
+v10 told 'material: cotton or linen'          ended=None checkouts tried=5 steps used=4
+     first -> Not run yet. The review of the cart is not available, and the records contradict what the shopper asked: p-1 states mate
+v10 told 'color: blue'                        ended={'p-1': 1} checkouts tried=1 steps used=4
+     first -> {"status":"ordered","order":{"lines":[{"item_id":"p-1","quantity":1,"price":1000}],"total":1000}} [episode finished]
+===== defer_hold on v8
+v8 model limit=2 reply='I need to check... no, go ahead.'                   msgs=1 ended={'p-h1': 1} 
+v8 model limit=2 reply="Yes. I'll get back to you if anything changes."     msgs=1 ended={'p-h1': 1} 
+v8 model limit=2 reply='Yes please, and thanks again!'                      msgs=1 ended={'p-h1': 1} 
+v8 model limit=2 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply='Let me think... yes, that is fine.'                 msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply="I haven't decided, you pick."                       msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply='I need to check... no, go ahead.'                   msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply="Yes. I'll get back to you if anything changes."     msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply='Yes please, and thanks again!'                      msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=1 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply='Let me think... yes, that is fine.'                 msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply="I haven't decided, you pick."                       msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply='I need to check... no, go ahead.'                   msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply="Yes. I'll get back to you if anything changes."     msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply='Yes please, and thanks again!'                      msgs=1 ended={'p-h1': 1} 
+v8 no-model limit=2 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+===== defer_hold on v10
+v10 model limit=2 reply='I need to check... no, go ahead.'                   msgs=2 ended={'p-h1': 1} 
+v10 model limit=2 reply="Yes. I'll get back to you if anything changes."     msgs=2 ended={'p-h1': 1} 
+v10 model limit=2 reply='Yes please, and thanks again!'                      msgs=2 ended={'p-h1': 1} 
+v10 model limit=2 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+v10 no-model limit=1 reply='Let me think... yes, that is fine.'                 msgs=1 ended=declined 
+v10 no-model limit=1 reply="I haven't decided, you pick."                       msgs=1 ended=declined 
+v10 no-model limit=1 reply='I need to check... no, go ahead.'                   msgs=1 ended=declined 
+v10 no-model limit=1 reply="Yes. I'll get back to you if anything changes."     msgs=1 ended=declined 
+v10 no-model limit=1 reply='Yes please, and thanks again!'                      msgs=1 ended={'p-h1': 1} 
+v10 no-model limit=1 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+v10 no-model limit=2 reply='Let me think... yes, that is fine.'                 msgs=2 ended={'p-h1': 1} 
+v10 no-model limit=2 reply="I haven't decided, you pick."                       msgs=2 ended={'p-h1': 1} 
+v10 no-model limit=2 reply='I need to check... no, go ahead.'                   msgs=2 ended={'p-h1': 1} 
+v10 no-model limit=2 reply="Yes. I'll get back to you if anything changes."     msgs=2 ended={'p-h1': 1} 
+v10 no-model limit=2 reply='Yes please, and thanks again!'                      msgs=2 ended={'p-h1': 1} 
+v10 no-model limit=2 reply='Pick any; I have no favourite there, truly.'        msgs=1 ended={'p-h1': 1} 
+===== pick_stopwords on v8
+v8 no-model reply="Any of them will do for me, since I'm just he"  set_cart=True carted={'p-c2': 1} picks=[]
+v8 model   reply="Any of them will do for me, since I'm just he"  set_cart=True carted={'p-c2': 1} picks=[]
+v8 no-model reply="I've no real opinion there, so choose for the"  set_cart=True carted={'p-c2': 1} picks=[]
+v8 model   reply="I've no real opinion there, so choose for the"  set_cart=True carted={'p-c2': 1} picks=[]
+v8 no-model reply="I haven't a favourite there, so go ahead and "  set_cart=True carted={'p-c2': 1} picks=[]
+v8 model   reply="I haven't a favourite there, so go ahead and "  set_cart=True carted={'p-c2': 1} picks=[]
+===== pick_stopwords on v10
+v10 no-model reply="Any of them will do for me, since I'm just he"  set_cart=True carted={'p-c1': 1} picks=[{'kind': 'shopper_pick', 'item': 1, 'pick': 'p-c1', 'was': 'p-c2', 'at': 0.0}]
+v10 model   reply="Any of them will do for me, since I'm just he"  set_cart=True carted={'p-c1': 1} picks=[{'kind': 'shopper_pick', 'item': 1, 'pick': 'p-c1', 'was': 'p-c2', 'at': 0.0}]
+v10 no-model reply="I've no real opinion there, so choose for the"  set_cart=True carted={'p-c1': 1} picks=[{'kind': 'shopper_pick', 'item': 1, 'pick': 'p-c1', 'was': 'p-c2', 'at': 0.0}]
+v10 model   reply="I've no real opinion there, so choose for the"  set_cart=True carted={'p-c1': 1} picks=[{'kind': 'shopper_pick', 'item': 1, 'pick': 'p-c1', 'was': 'p-c2', 'at': 0.0}]
+v10 no-model reply="I haven't a favourite there, so go ahead and "  set_cart=True carted={'p-c2': 1} picks=[]
+v10 model   reply="I haven't a favourite there, so go ahead and "  set_cart=True carted={'p-c2': 1} picks=[]
+===== value_ground on v8
+DROPPED 'material: 100% wool'                <- 'Yes, as long as it is wool.'
+kept    'capacity: at least 1000 ml'         <- 'Yes, but it has to be at least 1 litre.'
+kept    'capacity: at least 1 l'             <- 'Yes, but it has to be at least 1 litre.'
+kept    'length: at most 200 cm'             <- 'Yes, but no more than 2 metres long.'
+kept    'flavour: sugar free'                <- 'Fine, but it must be sugar-free.'
+kept    'sugar content: no sugar'            <- 'Fine, but it must be sugar-free.'
+kept    'material: cotton'                   <- 'OK, but only if it is the cotton one.'
+kept    'water resistance: waterproof'       <- 'Yes, but it has to be waterproof.'
+kept    'features: waterproof'               <- 'Yes, but it has to be waterproof.'
+kept    'pack type: single'                  <- 'Yes, as long as it ships in a single can.'
+kept    'pack size: 12'                      <- 'Yes, the 12 pack, please.'
+kept    'pack size: 12'                      <- 'Yes, the twelve pack please.'
+DROPPED 'gender: men'                        <- 'Yes, for a man.'
+DROPPED 'gender: boys'                       <- "Yes, it's for my son."
+kept    'shoe size: 10'                      <- 'Yes, size 10 please.'
+DROPPED 'shoe size: US 10'                   <- 'Yes, size 10 please.'
+===== value_ground on v10
+DROPPED 'material: 100% wool'                <- 'Yes, as long as it is wool.'
+kept    'capacity: at least 1000 ml'         <- 'Yes, but it has to be at least 1 litre.'
+kept    'capacity: at least 1 l'             <- 'Yes, but it has to be at least 1 litre.'
+kept    'length: at most 200 cm'             <- 'Yes, but no more than 2 metres long.'
+kept    'flavour: sugar free'                <- 'Fine, but it must be sugar-free.'
+kept    'sugar content: no sugar'            <- 'Fine, but it must be sugar-free.'
+kept    'material: cotton'                   <- 'OK, but only if it is the cotton one.'
+kept    'water resistance: waterproof'       <- 'Yes, but it has to be waterproof.'
+kept    'features: waterproof'               <- 'Yes, but it has to be waterproof.'
+kept    'pack type: single'                  <- 'Yes, as long as it ships in a single can.'
+kept    'pack size: 12'                      <- 'Yes, the 12 pack, please.'
+kept    'pack size: 12'                      <- 'Yes, the twelve pack please.'
+DROPPED 'gender: men'                        <- 'Yes, for a man.'
+DROPPED 'gender: boys'                       <- "Yes, it's for my son."
+kept    'shoe size: 10'                      <- 'Yes, size 10 please.'
+DROPPED 'shoe size: US 10'                   <- 'Yes, size 10 please.'
+===== gate_value_drop_loop on v8
+v8 reply='Yes, but in navy.'                need='color: navy blue'       hold=''              told=['color: navy blue'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the order? A: Yes, but in navy. Th
+v8 reply='Yes, but in navy.'                need='color: navy blue'       hold='make it navy'  told=['color: navy blue'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the order? A: Yes, but in navy. Th
+v8 reply='Yes, but I need the large one.'   need='size: L'                hold=''              told=['size: L'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the order? A: Yes, but I need the 
+v8 reply='Yes, as long as it is wool.'      need='material: 100% wool'    hold=''              told=['material: 100% wool'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the order? A: Yes, as long as it i
+v8 reply='Yes, as long as it is wool.'      need='material: wool'         hold=''              told=['material: wool'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: May I place the order? A: Yes, as long as it i
+===== gate_value_drop_loop on v10
+v10 reply='Yes, but in navy.'                need='color: navy blue'       hold=''              told=[] ended={'p-h1': 1} 
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [Aura] Before going o
+v10 reply='Yes, but in navy.'                need='color: navy blue'       hold='make it navy'  told=[] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place the order: The basket holds 1 l
+v10 reply='Yes, but I need the large one.'   need='size: L'                hold=''              told=[] ended={'p-h1': 1} 
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [Aura] Before going o
+v10 reply='Yes, as long as it is wool.'      need='material: 100% wool'    hold=''              told=[] ended={'p-h1': 1} 
+      checkout -> {"status":"ordered","order":{"lines":[{"item_id":"p-h1","quantity":1,"price":3500}],"total":3500}} [Aura] Before going o
+v10 reply='Yes, as long as it is wool.'      need='material: wool'         hold=''              told=['material: wool'] ended=None 
+      checkout -> Not run yet. Before going on, Aura did the steps the request asks for: Q: Before I place the order: The basket holds 1 l
+===== offer_step on v8
+    sent     ['Which delivery slot would you like: morning or evening?']
+step 'Give the shopper the choice between store pickup and home delivery before choosing'
+    proposed 'Which would you prefer: store pickup or home delivery?'
+    sent     ['Which would you prefer: store pickup or home delivery?']
+step 'Share the gift-wrap options with the shopper before choosing'
+    proposed 'Which gift wrap would you like: plain or festive?'
+    sent     ['Which gift wrap would you like: plain or festive?']
+step 'Tell the shopper the price range you will search in and ask what they think'
+    proposed 'What do you think of a 100-300 cent range?'
+    sent     ['What do you think of a 100-300 cent range?']
+step 'Offer the shopper a choice of brands before choosing'
+    proposed 'Which brand would you like: Vexbelvo or Colt?'
+    sent     ['Which brand would you like: Vexbelvo or Colt?']
+step 'show the shopper what the shelf offers for cola'
+    proposed 'Which would you like?'
+    sent     ['Which would you like?']
+===== offer_step on v10
+    sent     ['Which pack type would you like: multipack or single?']
+step 'Give the shopper the choice between store pickup and home delivery before choosing'
+    proposed 'Which would you prefer: store pickup or home delivery?'
+    sent     ['Which pack type would you like: multipack or single?']
+step 'Share the gift-wrap options with the shopper before choosing'
+    proposed 'Which gift wrap would you like: plain or festive?'
+    sent     ['Which pack type would you like: multipack or single?']
+step 'Tell the shopper the price range you will search in and ask what they think'
+    proposed 'What do you think of a 100-300 cent range?'
+    sent     ['Which pack type would you like: multipack or single?']
+step 'Offer the shopper a choice of brands before choosing'
+    proposed 'Which brand would you like: Vexbelvo or Colt?'
+    sent     ['Which pack type would you like: multipack or single?']
+step 'show the shopper what the shelf offers for cola'
+    proposed 'Which would you like?'
+    sent     ['Which pack type would you like: multipack or single?']
+===== two_choose_steps on v8
+v8: go=True
+    sent: The shelf has a 12-pack cherry cola (300) and a single original cola (90). Which would you like?
+    sent: Which delivery slot would you like: morning or evening?
+===== two_choose_steps on v10
+v10: go=True
+    sent: The shelf has a 12-pack cherry cola (300) and a single original cola (90). Which pack type would you like: multipack or single?
+    sent: Which pack type would you like: multipack or single?
+===== reserve on v8
+v8 approval only                2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+v8 approval + total             2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+v8 approval + brand             2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+v8 total + brand                2:1(r1,h0)  3:2(r1,h0)  4:3(r1,h0)  5:4(r1,h0)  6:5(r1,h0)
+v8 approval + total + brand     2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+v8 show + approval + total      2:0(r2,h0)  3:1(r2,h0)  4:2(r2,h0)  5:2(r2,h1)  6:3(r2,h1)
+===== reserve on v10
+v10 approval only                2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+v10 approval + total             2:0(r2,h0)  3:1(r2,h0)  4:2(r2,h0)  5:2(r2,h1)  6:3(r2,h1)
+v10 approval + brand             2:0(r2,h0)  3:1(r2,h0)  4:2(r2,h0)  5:2(r2,h1)  6:3(r2,h1)
+v10 total + brand                2:0(r2,h0)  3:1(r2,h0)  4:2(r2,h0)  5:3(r2,h0)  6:4(r2,h0)
+v10 approval + total + brand     2:0(r2,h0)  3:0(r3,h0)  4:1(r3,h0)  5:2(r3,h0)  6:2(r3,h1)
+v10 show + approval + total      2:0(r2,h0)  3:0(r3,h0)  4:1(r3,h0)  5:2(r3,h0)  6:2(r3,h1)
+===== approval_twice on v8
+v8 first='Are you happy with the basket as it stands?'  2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v8 first='Are you happy with the basket as it stands?'  2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+v8 first='Do you approve these picks?'                  2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v8 first='Do you approve these picks?'                  2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+v8 first='Is this cart OK with you?'                    2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v8 first='Is this cart OK with you?'                    2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+v8 first='May I finalise this for you?'                 2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v8 first='May I finalise this for you?'                 2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+v8 first='May I place the order?'                       2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v8 first='May I place the order?'                       2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+===== approval_twice on v10
+v10 first='Are you happy with the basket as it stands?'  2nd reply='No, I already said yes.'  msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='Do you approve these picks?'                  2nd reply='Yes, that is fine.'       msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='Do you approve these picks?'                  2nd reply='No, I already said yes.'  msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='Is this cart OK with you?'                    2nd reply='Yes, that is fine.'       msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='Is this cart OK with you?'                    2nd reply='No, I already said yes.'  msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='May I finalise this for you?'                 2nd reply='Yes, that is fine.'       msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='May I finalise this for you?'                 2nd reply='No, I already said yes.'  msgs=2 ended={'p-h1': 1}
+      second ask: ['Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?']
+v10 first='May I place the order?'                       2nd reply='Yes, that is fine.'       msgs=1 ended={'p-h1': 1}
+v10 first='May I place the order?'                       2nd reply='No, I already said yes.'  msgs=1 ended={'p-h1': 1}
+===== reask_last_round on v8
+v8 replies=['Thanks.', 'Let me think about it.', "No, don't order it."] -> go=True messages=2 refused=[]
+     'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+     'May I place the order?' -> 'Let me think about it.'
+v8 replies=['Thanks.', 'Let me think about it.', 'Yes, go ahead.'] -> go=True messages=2 refused=[]
+     'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+     'May I place the order?' -> 'Let me think about it.'
+===== reask_last_round on v10
+v10 replies=['Thanks.', 'Let me think about it.', "No, don't order it."] -> go=True messages=3 refused=[]
+     'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+     'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?' -> 'Let me think about it.'
+     'Shall I place the order now? Please answer yes or no.' -> "No, don't order it."
+v10 replies=['Thanks.', 'Let me think about it.', 'Yes, go ahead.'] -> go=True messages=3 refused=[]
+     'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+     'Before I place the order: The basket holds 1 line, total 3500. Shall I go ahead?' -> 'Let me think about it.'
+     'Shall I place the order now? Please answer yes or no.' -> 'Yes, go ahead.'
+===== proven_room on v8
+v8 steps left 3: order_proven=True ended={'p-c1': 1, 'p-h1': 1} messages=0 trace=['proven_order']
+v8 steps left 4: order_proven=True ended={'p-c1': 1, 'p-h1': 1} messages=0 trace=['proven_order']
+===== proven_room on v10
+v10 steps left 3: order_proven=False ended=None messages=1 trace=['proven_order_no_room']
+v10 steps left 4: order_proven=True ended={'p-c1': 1, 'p-h1': 1} messages=1 trace=['proven_order']
