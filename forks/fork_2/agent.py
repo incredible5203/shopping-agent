@@ -967,7 +967,7 @@ GROUND_FREE = frozenset('not no nor a an the of or and to at least most more les
 GROUND_ONLY = "\\b(?:(?:nothing|no ?one|anything|none) else|no other(?: \\w+)?|(?:won'?t|will not|wouldn'?t|would not|can'?t|cannot|don'?t|do not) (?:settle for|take|accept|want|go for|consider|have) (?:anything|any \\w+|something) (?:but|other than|except)|nothing (?:but|except|other than)|not (?:negotiable|up for debate|changing))\\b"
 GROUND_NOT = "\\b(?:not|no|nothing|never|none|except|without|anything but|other than|rather than|instead of|avoid)\\b|n't\\b"
 GROUND_NOT_VALUE = "(?:not|no|non|except|without|anything but|other than|avoid|excluding)\\b"
-GROUND_IRREGULAR = {'men': 'man', 'women': 'woman', 'children': 'child', 'feet': 'foot', 'teeth': 'tooth', 'mice': 'mouse', 'male': 'man', 'female': 'woman', 'mens': 'man', 'womens': 'woman'}
+GROUND_IRREGULAR = {'men': 'man', 'women': 'woman', 'feet': 'foot', 'teeth': 'tooth', 'mice': 'mouse', 'male': 'man', 'female': 'woman', 'mens': 'man', 'womens': 'woman'}
 GROUND_SIZES = {'s': 'small', 'm': 'medium', 'l': 'large', 'xl': 'large', 'xs': 'small'}
 
 FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'category', 'feature', 'option'})

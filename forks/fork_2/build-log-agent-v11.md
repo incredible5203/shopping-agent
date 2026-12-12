@@ -9,3 +9,77 @@ $1.5888 at the start. Paid runs fall under the user's standing approval of the p
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+
+## Plan items and their state
+
+All judges ran on the working source. `checks/review_v10_cases.py` (new, G6) holds Wesley's v10 code-review
+scripts and `codex_v10_probes.py` to this plan's outcomes: the working source passes 25/25, v10 0/25.
+`review_v9_cases` stays 23/23.
+
+| Item | State | Judged by |
+|---|---|---|
+| G1a a line never removed for want of an owner | Built: one item owns every line (`line_items`); in a several-item basket an untied line is reported once (`stray_told`), never zeroed | `stray_false`, `stray_finish` (v8's outcomes); the "Hoodies" control |
+| G1b v8's count fix first | Built: `mend_quantities` falls back to `fix_counts` when the cart tool cannot set a count | `additive_qty` buys 1 unit |
+| G1c one check at every dispatch | Built: `dispatch_hold` before every loop buy, whatever the steps left (hold twice, then close through `finish`); `bare_finish` honours a recorded refusal; `finish` and `order_proven` recheck after the gate, and `order_proven` honours a recorded refusal | Probes A1 (declined; the valid control bought) and A2 (declined) |
+| G1d the ten-times rule on unit evidence | Built (below) | Probe B: a same-unit cap holds; `unit_budget` (dollars against cents) still buys |
+| G2a the shelf-offer rewrite | Built: `_offer_step` (a telling step about the item's products) and `BARE_ASK` (a question with no subject) | `offer_step`, `two_choose_steps`; the cola cases of `review_v9_cases` |
+| G2b the approval by role | Built: `APPROVAL_MSG` (an approval verb whose object is the order, basket, cart or picks, or a pronoun for them); `ORDER_ASK` removed | Probe F3 (the address question as written, the approval separately); `approval_twice` (one approval) |
+| G3a picks | Built: a positive id, ordinal or two own title words among the offered listings; a negated clause excludes; no-preference never picks; the pick kept on retry (`apply_choice`) | `pick_stopwords`; probe D (p-h1); `f1_choose` (p-h2) |
+| G3b grounding at the gate | Built, polarity at the gate only (below) | `value_ground` (28 of 30 kept, below); `gate_value_drop_loop`; probe F6; C-V3b; `p2_silent` |
+| G4a a hold released only by a yes | Built: the deferral is kept, the re-ask's reply read at once | Probe C3 (declined); `reask_last_round` (the refusal read); the R-B probes unchanged |
+| G4b consent after deferral words | Built: `deferred()` | `defer_hold` (every mixed reply buys) |
+| G4c `silent_check` | Built, narrowed further (below) | `silent_loop`, `silent_veto` (2 vetoes, the controls); C-V3a declines |
+| G5 | Built: the order-stage reserve, the approval bound to the total, unknown gate calls and failed sends, MB/s, D2's room | `reserve`; probes C1, C2a, C2b; `units`; `proven_room` |
+| G6 | Built: `review_v10_cases`, `step_wordings` | — |
+
+## Where the build departs from the plan's wording, and why
+
+**G1d: the evidence is the brief's budget unit.**
+- **The rule built.** The exemption applies only when the budget is not stated in a minor money unit: cents,
+  pence and the like (`MINOR_UNIT`).
+- **Why.** A cap stated in cents cannot be a larger unit than the prices, so a total ten times over it is over the
+  cap. A cap in dollars, or with no unit, keeps v8's rule.
+- **The reason for this proxy.** The store's own money unit is rarely stated in its records, so the plan's "the
+  store's prices do not use" test has nothing to read.
+
+**G3b: polarity at the gate only.**
+- **What happened.** Applied to the interview's grounding too, as the plan said, it dropped recorded true needs in
+  `heard_named`. Shoppers reveal with emphatic negations: "I'm after crystal and nothing else", "I won't settle for
+  anything but track lights", "the bit I won't let slide".
+- **The attempt.** A list of emphatic forms (`GROUND_ONLY`) cut the drops from four to one, but not to zero.
+- **What is built.** The rule stays at the gate, where F6 and W5 arise and the replies are short approvals.
+- **Two inferred readings are still dropped at the gate.** "gender: boys" from "for my son" and "pack type:
+  multipack" from "the 2-pack" state no word of their value. Grounding cannot verify an inference.
+
+**G4c: a veto needs a genuine contradiction.**
+- **What `need_holds` alone left.** It still vetoed "50 inches or more" against 55, "1 litre" against 1000 ml,
+  "large" against L, and "male" against men.
+- **What is built.** The veto also needs:
+  - no number on either side (numeric needs are `need_holds`' job);
+  - no shared value word after the size letters and gender forms (`GROUND_SIZES`, `GROUND_IRREGULAR`). "Unisex"
+    never contradicts.
+
+**G6: `step_wordings` found five offers the trigger missed.** "Tell the shopper their options …", "… the available
+sneaker options …", "… the options found …". `_offer_step` now does two more things:
+- it matches item words in singular form;
+- it reads "the/their/available/found options" with no other noun as a product offer. "Gift-wrap options" still
+  does not match.
+
+All 55 recorded offer wordings are placed, and none twice.
+
+**G5: D2's room.** The choose step needs one step for its message, one per cart call and one for the buy, so
+`len(picks) + 2` steps.
+
+## The gates before the smoke
+
+- **Every offline check passes on the working source, 43 in all.** That includes `review_v9_cases` 23/23,
+  `review_v10_cases` 25/25 and `step_wordings`. `lead_allocation` stays 23/32 and 23/32, `settle_replay` 2/2,
+  `d123_replay` gains 7, and `decline_other` gives 6 (v8 6).
+- **The build gate first failed on team identity.** The string `'child'`, in G3b's irregular-plural table
+  (`'children': 'child'`), matches another team's agent name. That entry was removed. The gate then passed:
+  - 835,888 bytes, SHA-256 `731d6dfa20f6e757e1e12ed7fddcbac6e905ac320eddc7cfa4c42370991707bb`;
+  - no security fault, identity finding, team identity or explanatory text;
+  - structural Jaccard 0.756 against `sasu_v8`; team check at most 0.0126.
+
+  The checks the removal could touch (`hearing_layer`, `heard_named`, `review_v10_cases`) were rerun, and all pass.
+
