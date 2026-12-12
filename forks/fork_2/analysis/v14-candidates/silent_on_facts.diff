@@ -1,0 +1,13 @@
+--- forks/fork_2/agent_v13.py	2026-12-12 13:42:34.767461222 +0100
++++ prototype/agent_v13_silentfacts2.py	2026-12-12 16:50:15.458603824 +0100
+@@ -12942,7 +12942,9 @@
+             return False
+         record = self.full.get(line) or self.rows.get(line) or {}
+         text = ' '.join((str(v) for k, v in record.items() if isinstance(v, str)))
+-        return not _near_holds(value, text)
++        if _near_holds(value, text):
++            return False
++        return not any((_near_holds(value, str(v)) for v in (_fact_block(record) or {}).values()))
+ 
+     @_soft('')
+     def silent_hold(self) -> str:

@@ -1,0 +1,34 @@
+recorded runs: 72
+candidate 1: {'episodes with a negative check': 116, 'same cart ordered after a negative check: correct': 36, 'same cart ordered after a negative check: wrong': 13}
+    ('run03-v8-vs-f2-replica', 'agent_v8.py', 't-a9bf915ffc', 'correct')
+    ('run06-f2-replica', 'agent.py', 't-0040fbe66b', 'correct')
+    ('run06-f2-replica', 'agent.py', 't-a9bf915ffc', 'correct')
+    ('run07-v8-vs-f2-longbasket4', 'agent_v8.py', 't-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t', 'wrong')
+    ('run07-v8-vs-f2-longbasket4', 'agent_v8.py', 't-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t', 'wrong')
+    ('run08-v8-vs-f2pg-longbasket4', 'agent_v8.py', 't-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t', 'wrong')
+    ('run10-v8-vs-f2ph-replica', 'agent.py', 't-0040fbe66b', 'correct')
+    ('run10-v8-vs-f2ph-replica', 'agent.py', 't-a9bf915ffc', 'correct')
+    ('run10-v8-vs-f2ph-replica', 'agent.py', 't-e622afe641', 'correct')
+    ('run11-v8-vs-f2ph-longbasket4', 'agent.py', 't-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t', 'correct')
+    ('run12-f2pi-replica', 'agent.py', 't-a9bf915ffc', 'correct')
+    ('run12-f2pi-replica', 'agent.py', 't-e622afe641', 'correct')
+candidate 1 by agent:
+    ('agent.py', 'correct') 32
+    ('agent.py', 'wrong') 9
+    ('agent_v8.py', 'correct') 4
+    ('agent_v8.py', 'wrong') 4
+candidate 1 by the first problem of the last negative check on the bought cart:
+    ('cheaper listing', 'correct') 11
+    ('cheaper listing', 'wrong') 2
+    ('other', 'correct') 8
+    ('other', 'wrong') 1
+    ('requirement not stated', 'correct') 16
+    ('requirement not stated', 'wrong') 10
+    ('stock', 'correct') 1
+candidate 2:
+    ('pick_swap', 'moved', 'correct') 15
+    ('pick_swap', 'moved', 'wrong') 19
+    ('silent_search', 'fired, no move', 'correct') 22
+    ('silent_search', 'fired, no move', 'wrong') 5
+    ('silent_search', 'moved', 'correct') 2
+    ('silent_search', 'moved', 'wrong') 1

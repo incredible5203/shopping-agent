@@ -1,0 +1,22 @@
+pick_swap      rescue                                        6
+pick_swap      same                                          1
+pick_swap      swapped-in listing not in the final order; that part ended correct 18
+pick_swap      swapped-in listing not in the final order; that part ended not_the_best_option 4
+pick_swap      unjudged                                      5
+silent_search  rescue                                        2
+silent_search  swapped-in listing not in the final order; that part ended correct 1
+
+   run42-f2v5-replica | agent.py | t-b47de9595e | pick_swap | p-a6eb681ac7a5 | p-10dea96f8a77 | not_the_best_option | correct | rescue
+   run50-f2v9-replica | agent.py | t-a9bf915ffc | pick_swap | p-4251b5126d82 | p-6a8a72d6e843 | unlabelled | correct | unjudged
+   run50-f2v9-replica | agent.py | t-cfa0144fb0 | pick_swap | p-0ac9addd7253 | p-97eb98e713a9 | correct | correct | same
+   run53-f2v6-subject-replica | agent_v6.py | t-a9bf915ffc | pick_swap | p-4251b5126d82 | p-6a8a72d6e843 | unlabelled | correct | unjudged
+   run53-f2v8-subject-replica | agent_v8.py | t-a9bf915ffc | pick_swap | p-4251b5126d82 | p-6a8a72d6e843 | unlabelled | correct | unjudged
+   run54-f2v9-subject-replica | agent.py | t-a9bf915ffc | pick_swap | p-4251b5126d82 | p-6a8a72d6e843 | unlabelled | correct | unjudged
+   run59-f2v10-subject-replica | agent.py | t-a9bf915ffc | pick_swap | p-4251b5126d82 | p-6a8a72d6e843 | unlabelled | correct | unjudged
+   run63-f2v11-basket4-subject | agent.py | t-32cbbe307e (basket part) | pick_swap | p-b015bb8aa16a | p-f1dd99609db5 | not_the_best_option | correct | rescue
+   run63-f2v11-basket4-subject | agent.py | t-b47de9595e (basket part) | pick_swap | p-a6eb681ac7a5 | p-10dea96f8a77 | not_the_best_option | correct | rescue
+   run64-f2v12-subject-replica | agent.py | t-32cbbe307e | pick_swap | p-8a1e961fc50a | p-f1dd99609db5 | not_the_best_option | correct | rescue
+   run64-f2v12-subject-replica | agent.py | t-b47de9595e | pick_swap | p-a6eb681ac7a5 | p-10dea96f8a77 | not_the_best_option | correct | rescue
+   run66-f2v13-subject-replica | agent.py | t-a9bf915ffc | silent_search | p-eb4d46dfb609 | p-6a8a72d6e843 | request_not_met | correct | rescue
+   run66-f2v13-subject-replica | agent.py | t-b47de9595e | pick_swap | p-a6eb681ac7a5 | p-10dea96f8a77 | not_the_best_option | correct | rescue
+   run67-f2v13-basket4-subject | agent.py | t-a9bf915ffc (basket part) | silent_search | p-eb4d46dfb609 | p-6a8a72d6e843 | request_not_met | correct | rescue
