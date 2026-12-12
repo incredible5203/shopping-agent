@@ -71,3 +71,24 @@ rescues: failing orders turned into an all-accepted cart):
 - It misses 11 of 18 Crucible declines with a non-empty cart.
 - It covers race worlds only. The qualifying world's decline-correct tasks are not in it: see the build log for the
   offline checks V1 changes.
+
+## Reproducible from the public harvests (December 12, before race 52)
+
+[`replay/run_pipeline.sh`](replay/run_pipeline.sh) `RACE RAW_DIR WORK_DIR [VERSION ...]` rebuilds the replay's inputs
+from a race's public harvest, then replays each version named.
+- **The steps:** `load.py`, `replies.py`, `vocab.py`, `reveals_run2.py`, `searches.py`, `needs.py` and
+  `field_own.py`.
+- **The code.** They are copies of the review engine (`notes/review-fork2-v12-2026-12-12/evidence_KevinClaude/
+  e2-veto/`) with the scratch paths made arguments, plus `v13` added to the engine's versions.
+- **The working directory** holds the pickles outside the repository.
+
+**Rebuilt and compared with the replay summaries above:**
+
+| Race | Result |
+|---|---|
+| 51 | Identical, line for line. The revealed requirements, replies and searches are identical. Two tasks differ in the search-inferred set (RS2) by a tie broken in set order, which the replay does not use |
+| 50 | Identical counts; one line differs only in dictionary order |
+| 49 | Identical |
+
+The earlier inputs from another session's scratch are no longer needed.
+
