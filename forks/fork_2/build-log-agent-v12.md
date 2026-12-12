@@ -14,6 +14,10 @@ the paid evaluations an update needs.
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run64-f2v12-subject-replica | 08:31-08:47 | Smoke on the bytes to freeze (`4569ca72`, build `004f7e576`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 798,660 | $0.3741 | **30/30**; held-back revealed 7/8; no call refused |
+| run65-f2v12-basket4-subject | 08:31-08:40 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0911 | 4/6 complete, **20/24 goals**, none declined, none unjudged |
+
+**Spend after run64-65.** $12.8414 of $13.50, leaving $0.6586.
 
 ## The build: C1 and C2 against v8
 
@@ -80,3 +84,52 @@ C2 acts:
 - **Neither instrument has several-item tasks.** A''s race record on one-item tasks was about 0 (plan C2).
 
 These readings are not gates.
+
+## The smoke on the bytes to freeze (plan section 3)
+
+Both parts ran on the exact bytes, as the plan requires. The caps refused no call (`refused_by_limit` 0 in both
+summaries), no episode erred or hung, and every replica episode sent 3 messages, within its task's limit.
+
+| Measure | v12 (run64, run65) | v11 (run62, run63) | v8 (run53, run56) |
+|---|---|---|---|
+| Correct of 30 | **30** | 28 | 26 |
+| Held-back revealed (`checks/held_back_reveals.py`) | **7/8** | 5/8 | 3/8 |
+| Basket goals of 24 | **20** | 19 (+1 unjudged) | 16 |
+| Baskets complete | 4/6 | 3/6 | 3/6 |
+| Baskets declined | 0 | 0 | 1 |
+
+**The plan's stop conditions.** None occurred:
+- no error, refused call or message over a limit;
+- the replica result is above the line's observed range floor (24/30);
+- every basket goal v8 bought right, v12 bought right too, and nothing was declined.
+
+**Held-back reveals.** v12 drew out two that v11 missed (`t-0040fbe66b` network, `t-4c419a2ae3` style). It missed
+`t-0040fbe66b`'s maximum download speed, which v8 drew out.
+
+**The four basket goals lost.** They are `needs_not_found` on the two baskets that hold `t-0040fbe66b`,
+`t-108fbf1075`, `t-20fcb00ff0` and `t-6fd2a792df`, the same goals v11 and v8 lost.
+
+**How this reading is used.** It is a safety check, not a ranking. The replica cannot rank builds (21 runs, chi²
+p = 0.98), and one run's spread is about 2 tasks. Neither instrument has the race's several-item shape, where C1
+acts. The result says that v12 broke nothing the instrument sees. It says nothing about the race gain, which the plan
+puts at a few runs in 180.
+
+## Frozen
+
+The bytes are frozen as `agent_v12.py` ([record](agent_v12.json)):
+- **Label:** "U13 (v12 plan: v8 with the source's question width and lead rules, C1-C2)".
+- **Build commit:** `004f7e576`. These are the bytes run64 and run65 measured.
+- **Size:** 798,660 bytes.
+- **SHA-256:** `4569ca72a1b252ca849e031ebccbe165378e383431b29c188152ac7a21902dc5`.
+- **Gate report:** `dist/gate-v12.json`. The record's gates all pass, with the same accepted identifier collisions
+  as earlier versions ("free").
+
+**Next (plan section 6).**
+1. Codex's and Wesley's reviews of the v8-to-v12 diff.
+2. The operational checks before any submission:
+   - the inference account's balance against a race cycle (about $6.5 expected, $10 at worst);
+   - no local paid run on that account while a race runs.
+3. Submission is the user's decision, in a window after the reviews. v12 is not submitted.
+
+The budget has $0.6586 left.
+
