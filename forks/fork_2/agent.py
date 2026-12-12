@@ -12942,7 +12942,9 @@ class Ending:
             return False
         record = self.full.get(line) or self.rows.get(line) or {}
         text = ' '.join((str(v) for k, v in record.items() if isinstance(v, str)))
-        return not _near_holds(value, text)
+        if _near_holds(value, text):
+            return False
+        return not any((_near_holds(value, str(v)) for v in (_fact_block(record) or {}).values()))
 
     @_soft('')
     def silent_hold(self) -> str:

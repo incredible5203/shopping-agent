@@ -1,10 +1,13 @@
-# fork_2 update plan: agent v14 (draft, December 12, 2026)
+# fork_2 update plan: agent v14 (approved, December 12, 2026)
 
 Kevin's session.
 
-**Status: draft.**
-- **The user's instruction** (translated): "Put the silent_on fix into the v14 plan draft and commit."
-- **Still open:** the user's approval, and whether the three reviews examine the draft first.
+**Status: approved; the build has started.**
+- **The draft.** The user's instruction (translated): "Put the silent_on fix into the v14 plan draft and commit."
+  The draft is `af3917430`.
+- **The approval** (translated): "I approve the v14 plan draft. Start the build."
+- **No reviews before the build.** The build follows the approval directly, and the three reviews come after the
+  freeze (section 1, gate 6).
 
 **The evidence.** All of it is in [the v14 candidate preparation](analysis/v14-candidates/README.md). It is offline
 and free, and it ran while race 52 was open.
@@ -157,7 +160,7 @@ v14.
 | Item | Decision |
 |---|---|
 | F1 in the v14 draft | The user, December 12 |
-| Approval of this plan | Pending |
-| Reviews of the draft before the build | The user's choice |
-| D-F2-1 raise of $0.50 for the smoke | With the plan's approval |
+| Approval of this plan | Approved (the user, December 12); the build has started |
+| Reviews of the draft before the build | None; the build follows the approval, and the reviews come after the freeze |
+| D-F2-1 raise of $0.50 for the smoke | Approved with the plan |
 | Submission of v14 | The user's, after the smoke and the reviews |
