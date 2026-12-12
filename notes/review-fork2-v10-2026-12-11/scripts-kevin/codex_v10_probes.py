@@ -6,7 +6,8 @@ where needed). Run on v8 and v10.
 Cases:
 - **A1 last-step checkout.** The loop's checkout with one step left, on an over-budget cart.
 - **A2 emergency after a refusal.** `bare_finish` after the approval reply refused this basket.
-- **B ten-times rule.** A total budget of 100 and a cart of one listing at 1100, the same unit.
+- **B ten-times rule.** A total budget of 100 and a cart of one listing at 1100: with the budget stated in US cents
+  (the same unit as the prices), and with no unit stated.
 - **C3 deferral then acknowledgement.** "Let me think about it." then "Ta very much, that's logged."
 - **D exclusion read as a pick.** To the choose step: "Not p-h2, anything else is fine."
 - **F6 polarity at the gate.** The reply "Yes, but nothing in red." and the reading "color: red".
@@ -43,15 +44,21 @@ ep, shop = C['episode'](m, client, HOODS, ONE, budget=3000, cart=[('p-h1', 1)], 
 ep.env.step = shop.step = 39
 out = C['call'](ep, 'checkout', {})
 print('A1 last-step checkout over budget 3000 (cart 3500): ended', bought(shop))
+ep, shop = C['episode'](m, client, HOODS, ONE, budget=4000, cart=[('p-h1', 1)], steps=40)
+ep.env.step = shop.step = 39
+C['call'](ep, 'checkout', {})
+print('A1 control: last-step checkout within budget 4000 (cart 3500): ended', bought(shop))
 
 ep, shop = C['episode'](m, client, HOODS, ONE, budget=9000, cart=[('p-h1', 1)], steps=40, process=C['APPROVAL'])
 ep.refused_baskets[ep.basket_sig()] = "No, don't order that one."
 ep.bare_finish()
 print('A2 bare_finish after a recorded refusal: ended', bought(shop))
 
-ep, shop = C['episode'](m, client, [L('p-x', 'Hoodies', 1100, {'color': 'black'})], ONE, budget=100, cart=[('p-x', 1)], steps=40)
-ep.finish()
-print('B a 1100 cart against a total budget of 100: ended', bought(shop))
+for unit in ('US cents', None):
+    ep, shop = C['episode'](m, client, [L('p-x', 'Hoodies', 1100, {'color': 'black'})], ONE, budget=100, cart=[('p-x', 1)], steps=40)
+    ep.brief['budget_unit'] = unit
+    ep.finish()
+    print(f'B a 1100 cart against a total budget of 100 ({unit or "no unit stated"}): ended', bought(shop))
 
 ep, shop = C['episode'](m, client, HOODS, ONE, budget=9000, cart=[('p-h1', 1)], steps=16, process=C['APPROVAL'], replies=['Let me think about it.', "Ta very much, that's logged."])
 ep.msg_limit = 3

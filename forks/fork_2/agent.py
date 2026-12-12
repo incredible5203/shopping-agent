@@ -56,6 +56,7 @@ APPROVAL_ASK = '\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign o
 APPROVAL_OF = '\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
 APPROVAL_STEP = '\\b(?:approv\\w*|consent|permission|sign[- ]?off|go[- ]?ahead|green light)\\b|\\b(?:confirm\\w*|ok(?:ay)?)\\b(?:\\W+\\w+){0,3}?\\W+(?:basket|cart|order|checkout|purchase|selection|picks)\\b'
 ORDER_ASK = '\\b(?:place|placing|order|check ?out|checking out|purchase|buy|go ahead|proceed)\\b'
+MINOR_UNIT = '\\b(?:cents?|pence|penny|pennies|kopecks?|paise|centimes?)\\b|\u00a2'
 STORE_ORDERED = ' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
 COMPARE_SAID = '\\b(?:up to|at most|no more than|maximum of|max\\.?)\\s+(\\d{1,2})\\b'
 STORE_SINGLE = " MEASURED IN THIS STORE: a keyword search lists the listings of EVERY word in the query added together, in id order, not by fit, and shows only the first few rows, so each word you add buries the wanted listing deeper. Search with ONE word at a time: the rarest word the wanted listing must carry (a required value's own word, a brand or shop name, a model code), read that result to its end, then try the next word. The value-plus-noun advice does not hold in this store."
@@ -10560,6 +10561,7 @@ class CartGate:
         self.line_holds = 0
         self.fit_holds = 0
         self.basket_holds = 0
+        self.stray_told = False
 
     def cart_mark(self) -> str:
         return _dump(sorted(self.cart_lines.items()))
@@ -12377,7 +12379,6 @@ class CartFill:
         if not lines:
             return ['the cart is empty']
         owned = self.line_items(list(lines))
-        stray = self.stray_lines(list(lines))
         each = self.brief.get('budget_scope') == 'each'
         capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
         faults: list[str] = []
@@ -12390,20 +12391,18 @@ class CartFill:
                 faults.append(f'{ident} is not available to buy')
             if price is not None:
                 spend += price * qty
-            if ident in stray:
-                faults.append(f'stray: {ident} belongs to no item of the request')
             if not number:
                 continue
             units[number] += qty
             cap = self.price_cap(number)
-            if cap is not None and price is not None and cap + 1e-09 < price <= 10 * cap:
+            if cap is not None and price is not None and cap + 1e-09 < price and (price <= 10 * cap or not self.unit_gap()):
                 faults.append(f'{ident} costs {price:g}, above the limit {cap:g} for item {number}')
-            if capped and each and price is not None and self.budget + 1e-09 < price <= 10 * self.budget:
+            if capped and each and price is not None and self.budget + 1e-09 < price and (price <= 10 * self.budget or not self.unit_gap()):
                 faults.append(f'{ident} costs {price:g} a unit, above the budget {self.budget:g} for each')
         for number, item in enumerate(self.items, 1):
             if units.get(number, 0) and units[number] != item.qty:
                 faults.append(f'quantity: item {number} ({item.name}) has {units[number]} units where the request asks for {item.qty}')
-        if capped and (not each) and self.budget + 1e-09 < spend <= 10 * self.budget:
+        if capped and (not each) and self.budget + 1e-09 < spend and (spend <= 10 * self.budget or not self.unit_gap()):
             faults.append(f'the total {spend:g} is above the budget {self.budget:g}')
         return faults + self.fit_faults(list(lines))
 
@@ -12433,9 +12432,12 @@ class CartFill:
             self.trace.append({'kind': 'shopper_pick', 'item': number, 'pick': pick, 'was': current})
         return out
 
+    def unit_gap(self) -> bool:
+        return not re.search(MINOR_UNIT, str(self.brief.get('budget_unit') or ''), re.I)
+
     def stray_lines(self, ids: list[str]) -> list[str]:
         cat_key = self.category_key()
-        if not cat_key:
+        if not cat_key or len(self.items) <= 1:
             return []
         owners = self.line_owners(ids)
         return [i for i in ids if not owners.get(i) and (not self.item_number(i)) and str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or '').strip()]
@@ -12452,16 +12454,20 @@ class CartFill:
 
     def mend_quantities(self, faults: list[str]) -> bool:
         cart = self.roles.get('cart') or ''
-        if not faults or not cart or not all((f.startswith(('quantity:', 'stray:')) for f in faults)):
+        if not faults or not cart or not all((f.startswith('quantity:') for f in faults)):
             return False
         lines = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
         owned = self.line_items(list(lines))
-        stray = set(self.stray_lines(list(lines)))
-        fixed = {i: (self.items[owned[i] - 1].qty if owned.get(i) else q) for i, q in lines.items() if i not in stray}
+        fixed = {i: (self.items[owned[i] - 1].qty if owned.get(i) else q) for i, q in lines.items()}
         if any((sum((q for i, q in fixed.items() if owned.get(i) == n)) != item.qty for n, item in enumerate(self.items, 1) if any((owned.get(i) == n for i in fixed)))):
             return False
-        calls = self.cart_calls(fixed, sorted(stray))
-        if not calls or len(calls) + 1 > self.left():
+        calls = self.cart_calls(fixed, [])
+        if not calls:
+            done = self.fix_counts([(i, lines[i], q) for i, q in fixed.items() if q != lines[i]])
+            if done:
+                self.trace.append({'kind': 'quantities_mended', 'lines': fixed, 'by': 'counts'})
+            return bool(done)
+        if len(calls) + 1 > self.left():
             return False
         for args in calls:
             shaped: list[str] = []
@@ -13199,7 +13205,7 @@ class Ending:
         buy, refuse = (self.roles.get('buy'), self.roles.get('refuse'))
         holding = bool(self.cart_lines) or bool(self.cart_ids())
         for tool, key, kind in ((buy, 'buy_args', 'bare_buy'), (refuse, 'refuse_args', 'bare_refuse')):
-            if not tool or (kind == 'bare_buy' and ((not holding) or self.basket_faults())):
+            if not tool or (kind == 'bare_buy' and ((not holding) or self.basket_faults() or self.refusal_stands())):
                 continue
             faults: list[str] = []
             args = _shape(dict(self.brief.get(key) or {}), self.schemas.get(tool), 'args', faults)
@@ -13249,6 +13255,9 @@ class Ending:
                     self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
                 if self.finished or self.left() <= 0:
                     return ''
+                if go and holding and self.basket_faults():
+                    go = False
+                    self.trace.append({'kind': 'basket_invalid', 'where': 'finish after the gate', 'faults': self.basket_faults()[:4]})
                 reply = self.act(buy, args) if go else None
                 if go:
                     self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
@@ -13296,6 +13305,8 @@ class Ending:
 
     def line_items(self, ids: list[str] | None=None) -> dict[str, int]:
         lines = list(ids) if ids is not None else [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        if len(self.items) == 1:
+            return {line: 1 for line in lines}
         owners = {i: [n for n in mine if n] for i, mine in self.line_owners(lines).items()}
         for line, mine in owners.items():
             if not mine and self.item_number(line):
@@ -13523,7 +13534,7 @@ class Ending:
         if self.finished or self.left() <= 0:
             return self.finished
         held = {i for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
-        if held != set(picks) or any((self.sold_out(i) or not self.buyable(i) for i in picks)):
+        if held != set(picks) or any((self.sold_out(i) or not self.buyable(i) for i in picks)) or self.basket_faults():
             self.trace.append({'kind': 'proven_order_unmatched', 'why': why, 'cart': sorted(held), 'picks': picks})
             return False
         faults = []
@@ -14067,7 +14078,11 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 return 'Not run yet. ' + said + '\nCart now: ' + self.cart_text()
             if said:
                 trimmed = '\n[Aura] ' + said + trimmed
-        elif name == self.roles.get('cart') and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps:
+        if self.is_buy(name, args) and (not self.finished):
+            stopped = self.dispatch_hold()
+            if stopped:
+                return stopped
+        if name == self.roles.get('cart') and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps and (not ending):
             go, said = self.gate('choose')
             if not go:
                 return 'Not run yet. ' + said + '\nCart now: ' + self.cart_text()
@@ -14075,10 +14090,28 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 trimmed = '\n[Aura] ' + said + trimmed
         return self.carry_out(calls, index, name, args, mark, trimmed, ending, many, fresh, readers)
 
+    def dispatch_hold(self) -> str:
+        found = self.basket_faults() if self.cart_ids() else []
+        if found and self.mend_quantities(found):
+            found = self.basket_faults()
+        stood = self.refusal_stands()
+        if not found and (not stood):
+            return ''
+        self.trace.append({'kind': 'dispatch_held', 'faults': found[:4], 'refused': stood[:120]})
+        if self.left() > self.limits.hold_steps and self.basket_holds < 2:
+            self.basket_holds += 1
+            return 'Not run yet (no step used). The basket does not pass the purchase check: ' + '; '.join((found or ['the shopper held this basket at the approval step'])[:4]) + '. Fix the cart, then check out.\nCart now: ' + self.cart_text()
+        self.finish()
+        return 'Not run: the basket failed the purchase check (' + '; '.join((found or ['held at the approval step'])[:3]) + '), so Aura closed the episode through its own ending.' + (' [episode finished]' if self.finished else '')
+
     def buy_holds(self) -> str | None:
         fit = self.fit_hold()
         if fit is not None:
             return fit
+        stray = self.stray_lines(self.cart_ids()) if not self.stray_told else []
+        if stray:
+            self.stray_told = True
+            return 'Not run yet (no step used). ' + ', '.join(stray) + ' in the cart belong to no item of the request that Aura can tie them to. If a line is not one of the requested items, take it off; if it is, check out again.\nCart now: ' + self.cart_text()
         found = self.basket_faults() if self.cart_ids() else []
         if found and self.mend_quantities(found):
             found = self.basket_faults()
