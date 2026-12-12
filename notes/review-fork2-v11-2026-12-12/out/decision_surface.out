@@ -1,0 +1,21 @@
+source sasu_v8: 176 trace kinds
+v0: 190 kinds; 14 not in the source, 8 of them on stopping, holding, swapping or ending
+v8: 212 kinds; 36 not in the source, 25 of them on stopping, holding, swapping or ending
+v11: 228 kinds; 52 not in the source, 37 of them on stopping, holding, swapping or ending
+v11 acting kinds not in the source: amended_ruled, approval_reasked, audit_fit_dropped, basket_invalid, cart_rebuilt, check_overruled, code_gate, decline_bought, decline_proven_basket, dispatch_held, gate_approval_code, gate_call_unknown, late_ruled_decline, late_unproven, pick_swap, proven_order, proven_order_held, proven_order_no_room, proven_order_refused, proven_order_unmatched, quantities_mended, rebuilt_buy, refusal_stands, review_unproven, ruled_again, ruled_decline, ruled_finish, ruled_swap, ruling_overruled, shopper_pick, shopper_pick_barred, shopper_pick_lost, shopper_pick_unproven, silent_check, silent_search, surplus_dropped, swap_refused
+
+v8 runs run5[03]-f2v[89]*-subject-replica: 30 episodes; an added acting kind fired in 4 (13%)
+   correct where it fired 3/4, elsewhere 23/26
+   most frequent: pick_swap 2, late_ruled_decline 1, silent_search 1
+
+v8 runs run48-f2v8-replica: 30 episodes; an added acting kind fired in 3 (10%)
+   correct where it fired 3/3, elsewhere 24/27
+   most frequent: audit_fit_dropped 1, ruled_decline 1, pick_swap 1, ruled_swap 1
+
+v11 runs run62-f2v11-subject-replica: 30 episodes; an added acting kind fired in 5 (17%)
+   correct where it fired 5/5, elsewhere 23/25
+   most frequent: silent_search 3, audit_fit_dropped 1, ruled_swap 1
+
+v11 runs run63-f2v11-basket4-subject: 6 episodes; an added acting kind fired in 6 (100%)
+   correct where it fired 3/6, elsewhere 0/0
+   most frequent: check_overruled 4, pick_swap 3, ruled_swap 2, silent_search 1
