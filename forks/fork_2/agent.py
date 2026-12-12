@@ -1003,10 +1003,11 @@ def _ground_alike(a: str, b: str) -> bool:
 def _ground_held(words: Any, said: frozenset[str]) -> bool:
     return all((any((_ground_alike(w, x) for x in said)) for w in words))
 
-UNIT_CANON = {'mm': 'mm', 'millimetre': 'mm', 'millimeter': 'mm', 'cm': 'cm', 'centimetre': 'cm', 'centimeter': 'cm', 'm': 'm', 'metre': 'm', 'meter': 'm', 'km': 'km', 'in': 'in', 'inch': 'in', 'inche': 'in', 'ft': 'ft', 'foot': 'ft', 'feet': 'ft', 'ml': 'ml', 'millilitre': 'ml', 'milliliter': 'ml', 'dollar': 'usd', 'usd': 'usd', 'cent': 'cent', 'cl': 'cl', 'centilitre': 'cl', 'centiliter': 'cl', 'l': 'l', 'litre': 'l', 'liter': 'l', 'litr': 'l', 'g': 'g', 'gram': 'g', 'kg': 'kg', 'kilogram': 'kg', 'lb': 'lb', 'pound': 'lb', 'oz': 'oz', 'ounce': 'oz', 'v': 'v', 'volt': 'v', 'w': 'w', 'watt': 'w', 'mah': 'mah', 'gb': 'gb', 'tb': 'tb', 'mb': 'mb', 'mbp': 'mbps', 'mbps': 'mbps', 'gbps': 'gbps', 'hz': 'hz', 'khz': 'khz', 'mhz': 'mhz', 'ghz': 'ghz'}
+UNIT_CANON = {'mm': 'mm', 'millimetre': 'mm', 'millimeter': 'mm', 'cm': 'cm', 'centimetre': 'cm', 'centimeter': 'cm', 'm': 'm', 'metre': 'm', 'meter': 'm', 'km': 'km', 'in': 'in', 'inch': 'in', 'inche': 'in', 'ft': 'ft', 'foot': 'ft', 'feet': 'ft', 'ml': 'ml', 'millilitre': 'ml', 'milliliter': 'ml', 'dollar': 'usd', 'usd': 'usd', 'cent': 'cent', 'cl': 'cl', 'centilitre': 'cl', 'centiliter': 'cl', 'l': 'l', 'litre': 'l', 'liter': 'l', 'litr': 'l', 'g': 'g', 'gram': 'g', 'kg': 'kg', 'kilogram': 'kg', 'lb': 'lb', 'pound': 'lb', 'oz': 'oz', 'ounce': 'oz', 'v': 'v', 'volt': 'v', 'w': 'w', 'watt': 'w', 'mah': 'mah', 'gb': 'gb', 'tb': 'tb', 'mb': 'mb', 'mbp': 'mbps', 'mbps': 'mbps', 'gbps': 'gbps', 'kbps': 'kbps', 'kbyps': 'kbyps', 'mbyps': 'mbyps', 'gbyps': 'gbyps', 'hz': 'hz', 'khz': 'khz', 'mhz': 'mhz', 'ghz': 'ghz'}
 
 def _unit_pairs(text: Any) -> list[tuple[float, str]]:
-    low = re.sub('\\b([kmg])b\\s*/\\s*s\\b', '\\1bps', re.sub('(?<=\\d),(?=\\d)', '', str(text or '').lower()))
+    raw = re.sub('\\b([KMGkmg])B\\s*/\\s*s\\b', lambda hit: hit.group(1).lower() + 'byps', str(text or ''))
+    low = re.sub('\\b([kmg])b\\s*/\\s*s\\b', '\\1bps', re.sub('(?<=\\d),(?=\\d)', '', raw.lower()))
     out = []
     for hit in re.finditer('(\\d+(?:\\.\\d+)?)\\s*-?\\s*([a-z]{1,11})(?![a-z])', low):
         word = hit.group(2)
@@ -1016,7 +1017,7 @@ def _unit_pairs(text: Any) -> list[tuple[float, str]]:
                 break
     return out
 
-UNIT_SCALE = {'mm': ('length', 0.001), 'cm': ('length', 0.01), 'm': ('length', 1.0), 'km': ('length', 1000.0), 'in': ('length', 0.0254), 'ft': ('length', 0.3048), 'ml': ('volume', 0.001), 'usd': ('money', 1.0), 'cent': ('money', 0.01), 'cl': ('volume', 0.01), 'l': ('volume', 1.0), 'g': ('mass', 0.001), 'kg': ('mass', 1.0), 'lb': ('mass', 0.45359237), 'oz': ('mass', 0.028349523125), 'mb': ('data', 1.0), 'gb': ('data', 1000.0), 'tb': ('data', 1000000.0), 'mbps': ('rate', 1.0), 'gbps': ('rate', 1000.0), 'hz': ('frequency', 1.0), 'khz': ('frequency', 1000.0), 'mhz': ('frequency', 1000000.0), 'ghz': ('frequency', 1000000000.0)}
+UNIT_SCALE = {'mm': ('length', 0.001), 'cm': ('length', 0.01), 'm': ('length', 1.0), 'km': ('length', 1000.0), 'in': ('length', 0.0254), 'ft': ('length', 0.3048), 'ml': ('volume', 0.001), 'usd': ('money', 1.0), 'cent': ('money', 0.01), 'cl': ('volume', 0.01), 'l': ('volume', 1.0), 'g': ('mass', 0.001), 'kg': ('mass', 1.0), 'lb': ('mass', 0.45359237), 'oz': ('mass', 0.028349523125), 'mb': ('data', 1.0), 'gb': ('data', 1000.0), 'tb': ('data', 1000000.0), 'mbps': ('rate', 1.0), 'gbps': ('rate', 1000.0), 'kbps': ('rate', 0.001), 'kbyps': ('rate', 0.008), 'mbyps': ('rate', 8.0), 'gbyps': ('rate', 8000.0), 'hz': ('frequency', 1.0), 'khz': ('frequency', 1000.0), 'mhz': ('frequency', 1000000.0), 'ghz': ('frequency', 1000000000.0)}
 
 def _converted(value: str, answer: str) -> set[float]:
     said = [(n * UNIT_SCALE[u][1], UNIT_SCALE[u][0]) for n, u in _unit_pairs(answer) if u in UNIT_SCALE]
@@ -2526,7 +2527,9 @@ class Request:
 
     def keep_messages(self):
         if self.roles.get('ask'):
-            most = {stage: (sum if stage == 'order' else max)([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
+            most = {stage: max([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
+            duties = [p for p in self.process if p['when'] == 'order' and p['messages']]
+            most['order'] = min(1, sum((1 for p in duties if re.search(APPROVAL_STEP, p['step'], re.I)))) + min(1, sum((1 for p in duties if not re.search(APPROVAL_STEP, p['step'], re.I))))
             self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
             again = any((p['when'] == 'order' and p['messages'] and p.get('reply', True) for p in self.process))
             room = self.msg_limit - self.reserve - self.limits.held_questions
@@ -5867,7 +5870,7 @@ class SearchRank:
     def cheaper_rows(self) -> list[str]:
         if self.brief.get('pick') != 'cheapest':
             return []
-        mark = self.cart_mark() + f'#{self.version}'
+        mark = self.approval_mark()
         cat_key = self.category_key()
         if mark in self.cheaper_marks or not cat_key:
             return []
@@ -8384,10 +8387,14 @@ class Interview:
     def note_reply(self, reply, sent, number, text):
         self.msg_used += 1
         answer = reply.get('observation')
+        if isinstance(answer, dict) and answer.get('error'):
+            self.trace.append({'kind': 'message_failed', 'q': text[:200], 'error': _clip(answer.get('error'), 120)})
+            return answer
         words = self.spoken(answer)
         sent.append((number, text, words))
         self.done_log.append(f'step {self.step}: message to the shopper {text!r} -> reply {words[:300]!r} (cart then: {self.cart_mark()})')
         self.done_steps.append(self.step)
+        self.asked_totals[len(self.done_log)] = self.cart_total()
         self.trace.append({'kind': 'ask', 'q': text, 'a': words[:300]})
         return answer
 
@@ -10600,14 +10607,19 @@ class CartGate:
         self.stray_told = False
         self.chosen: dict[int, str] = {}
         self.silent_held: set[str] = set()
+        self.asked_totals: dict[int, float | None] = {}
 
     def cart_mark(self) -> str:
         return _dump(sorted(self.cart_lines.items()))
 
+    def approval_mark(self) -> str:
+        total = self.cart_total()
+        return self.cart_mark() + f'#{self.version}' + ('' if total is None else f'@{total:g}')
+
     def gate_due(self, stage: str) -> bool:
         if stage == 'choose':
             return any((p['when'] == 'choose' for p in self.process)) and (not any((done == 'choose' for done, _ in self.gate_ok)))
-        return any((p['when'] == stage for p in self.process)) and (stage, self.cart_mark() + f'#{self.version}') not in self.gate_ok
+        return any((p['when'] == stage for p in self.process)) and (stage, self.approval_mark()) not in self.gate_ok
 
     def cart_empty(self) -> bool:
         return not any(((self.held_units(i) or 0) > 0 for i in self.cart_ids()))
@@ -10672,7 +10684,7 @@ class CartGate:
         steps = [p for p in self.process if p['when'] == stage]
         if not steps or self.finished or (not self.gate_due(stage)):
             return (True, '')
-        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}' and self.gate_no[2] == self.step:
+        if stage == 'order' and self.gate_no and self.gate_no[0] == self.approval_mark() and self.gate_no[2] == self.step:
             return (False, self.gate_no[1])
         stood = self.refusal_stands() if stage == 'order' else ''
         if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
@@ -10727,11 +10739,14 @@ class CartGate:
                     self.refused_baskets[self.basket_sig()] = (last if re.search(HOLD_REPLY, last, re.I) or self.deferred(last) else deferral)[:300]
                 self.version += 1
                 if stage == 'choose':
-                    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                    self.gate_ok.add((stage, self.approval_mark()))
                 searched = self.late_value_search(had) if told and stage in ('choose', 'order') else ''
                 fix = 'Choose the product for it before anything goes in the cart.' if stage == 'choose' else 'Fix the cart for it, then check out again.'
                 return (False, ('Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. ' + fix) + ('\n' + searched if searched else ''))
             name = str((call or {}).get('tool') or '')
+            if call and name not in self.schemas:
+                self.trace.append({'kind': 'gate_call_unknown', 'tool': name[:40]})
+                call, name = (None, '')
             unproven = self.unproven_steps(got, stage, steps)
             if not call and unproven and (not said) and (not nudged) and self.roles.get('ask') and (self.msg_used < self.msg_limit) and (self.left() >= self.limits.gate_steps):
                 nudged = True
@@ -10745,7 +10760,7 @@ class CartGate:
                 return self.code_gate(stage, steps, said)
             if not call or name not in self.schemas or name in ending:
                 if not call:
-                    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                    self.gate_ok.add((stage, self.approval_mark()))
                     if stage == 'order' and said:
                         self.refused_baskets.pop(self.basket_sig(), None)
                 break
@@ -10774,6 +10789,8 @@ class CartGate:
                     break
                 batch = self.send([(1, '', text)], 1)
                 if not batch:
+                    if stage == 'order' and approval and self.approval_open(got, approval) and self.msg_used < self.msg_limit and self.left() >= self.limits.gate_steps:
+                        return self.code_gate(stage, steps, said)
                     break
                 self.gate_msgs += 1
                 said.append(f'Q: {text}\nA: {batch[0][2]}')
@@ -10815,9 +10832,9 @@ class CartGate:
                 self.refused_baskets[self.basket_sig()] = str(reply or '')[:300]
             self.version += 1
             if stage == 'choose':
-                self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                self.gate_ok.add((stage, self.approval_mark()))
             return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
-        self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+        self.gate_ok.add((stage, self.approval_mark()))
         if stage == 'order':
             self.refused_baskets.pop(self.basket_sig(), None)
         return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))
@@ -10917,6 +10934,9 @@ class CartGate:
 
     def order_asked(self, line: int) -> bool:
         head = self.done_log[line - 1].split(' -> reply ', 1)[0]
+        then, now = (self.asked_totals.get(line), self.cart_total())
+        if then is not None and now is not None and abs(then - now) > 1e-09:
+            return False
         return self.done_steps[line - 1] > self.cart_at and bool(re.match('step \\d+: message to the shopper ', head)) and '?' in head and bool(re.search(APPROVAL_MSG, head, re.I))
 
     def unproven_steps(self, got, stage, steps):
@@ -13595,7 +13615,7 @@ class Ending:
         picks = self.proven_basket()
         if not picks:
             return False
-        if self.gate_due('choose') and self.left() >= self.limits.gate_steps + 1:
+        if self.gate_due('choose') and self.left() >= len(picks) + 2:
             go, said = self.gate('choose')
             if not go:
                 self.trace.append({'kind': 'proven_order_held', 'why': why, 'stage': 'choose', 'said': said[:300]})
@@ -13618,7 +13638,7 @@ class Ending:
         if self.left() >= self.limits.gate_steps:
             go, said = self.gate('order')
             if not go:
-                self.gate_no = (self.cart_mark() + f'#{self.version}', said, self.step)
+                self.gate_no = (self.approval_mark(), said, self.step)
                 self.trace.append({'kind': 'proven_order_held', 'why': why, 'said': said[:300]})
                 return False
         if self.finished or self.left() <= 0:

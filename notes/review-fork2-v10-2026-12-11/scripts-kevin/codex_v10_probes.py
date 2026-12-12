@@ -11,6 +11,7 @@ Cases:
 - **C3 deferral then acknowledgement.** "Let me think about it." then "Ta very much, that's logged."
 - **D exclusion read as a pick.** To the choose step: "Not p-h2, anything else is fine."
 - **F6 polarity at the gate.** The reply "Yes, but nothing in red." and the reading "color: red".
+- **C1 a quote change**, **C2a an unknown gate call**, **C2b a failed send** (v11's G5).
 - **F3 an address check that says "order".** The model proposes "Can you confirm the delivery address for this
   order?" while an approval step is due.
 
@@ -88,3 +89,47 @@ plain = ep.ask
 ep.ask = lambda kind, prompt, *a, **k: ({'steps': [{'step': s['step'], 'done': False, 'lines': []} for s in ADDR], 'call': {'tool': 'message_customer', 'args': {'text': 'Can you confirm the delivery address for this order?'}}, 'hold': '', 'needs': []} if kind == 'gate' and shop.nmsg == 0 else {'steps': [{'step': s['step'], 'done': True, 'lines': [1]} for s in ADDR], 'call': None, 'hold': '', 'needs': []} if kind == 'gate' else plain(kind, prompt, *a, **k))
 ep.gate('order')
 print('F3 an address question that says "order": sent', sent(shop))
+
+def approval_reader(ep, shop, first_call):
+    plain = ep.ask
+    def reader(kind, prompt, *a, **k):
+        if kind == 'gate':
+            if shop.nmsg == 0 and not getattr(reader, 'used', False):
+                reader.used = True
+                return {'steps': [{'step': 'approval', 'done': False, 'lines': []}], 'call': first_call, 'hold': '', 'needs': []}
+            return {'steps': [{'step': 'approval', 'done': True, 'lines': [1]}], 'call': None, 'hold': '', 'needs': []}
+        return plain(kind, prompt, *a, **k)
+    ep.ask = reader
+
+ep, shop = C['episode'](m, client, HOODS, ONE, budget=9000, cart=[('p-h1', 1)], steps=20, process=C['APPROVAL'], replies=['Yes, go ahead.', 'Yes, still fine.'])
+ep.msg_limit = 3
+approval_reader(ep, shop, {'tool': 'message_customer', 'args': {'text': 'May I place the order?'}})
+ep.gate('order')
+for row in (ep.rows.get('p-h1'), ep.full.get('p-h1'), shop.listings.get('p-h1')):
+    if isinstance(row, dict):
+        row['price'] = 3800
+ep.gate('order')
+print('C1 a price change after the approval: asked', len(sent(shop)), sent(shop)[-1:])
+
+ep, shop = C['episode'](m, client, HOODS, ONE, budget=9000, cart=[('p-h1', 1)], steps=20, process=C['APPROVAL'], replies=['Yes, go ahead.'])
+ep.msg_limit = 3
+approval_reader(ep, shop, {'tool': 'compose_shopper_note', 'args': {'text': 'May I place the order?'}})
+go, _ = ep.gate('order')
+print('C2a a gate call no schema knows: go', go, '| asked', len(sent(shop)))
+
+ep, shop = C['episode'](m, client, HOODS, ONE, budget=9000, cart=[('p-h1', 1)], steps=20, process=C['APPROVAL'], replies=['Yes, go ahead.'])
+ep.msg_limit = 3
+respond = shop.respond
+def failing(body, state={'n': 0}):
+    action = body.get('action') or {}
+    if action.get('name') == 'message_customer' and state['n'] == 0:
+        state['n'] += 1
+        shop.step += 1
+        shop.log.append((action.get('name'), dict(action.get('args') or {})))
+        return {'observation': {'error': 'the message service is unavailable'}, 'finished': False, 'step': shop.step}
+    return respond(body)
+client.handler = failing
+approval_reader(ep, shop, {'tool': 'message_customer', 'args': {'text': 'May I place the order?'}})
+go, _ = ep.gate('order')
+print('C2b a failed send: go', go, '| message calls', len(sent(shop)), '| replies heard', shop.nmsg)
+
