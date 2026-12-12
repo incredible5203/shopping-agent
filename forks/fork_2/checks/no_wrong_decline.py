@@ -105,10 +105,13 @@ def main():
             print('ok ' if ok else 'BAD', name, '| ended', ended[0] if ended else None, bought, 'labelled', verdict, '|', trace[-1:] if trace else '')
         else:
             print('reported', name, '| ended', ended[0] if ended else None, bought, 'labelled', verdict, '(reported, not judged: see the module text)')
-    for name, ok, seen in settled_cases(m, client, catalog, tasks):
-        good += ok
-        judged += 1
-        print('ok ' if ok else 'BAD', name, '|', seen)
+    if hasattr(m.Loom, 'settled_back'):
+        for name, ok, seen in settled_cases(m, client, catalog, tasks):
+            good += ok
+            judged += 1
+            print('ok ' if ok else 'BAD', name, '|', seen)
+    else:
+        print('retired: settled_cases test settled_back, which the agent no longer has (fork_2 v13, E2 V1)')
     print('passed', good, 'of', judged)
 
 

@@ -53,6 +53,19 @@ rescues: failing orders turned into an all-accepted cart):
   | V2's decline rescues | 0 | 0 | 0 |
 - **The result.** v12's net becomes −64 and −59. The decision does not change.
 
+> **Corrections (December 12, after the v13 reviews; [v13 review assessment](../../../../notes/review-fork2-v13-2026-12-12/assessment-kevin.md)).**
+> - **v12's rescues.** "Rescues 0" holds at the inferred steps only. With 20 steps of room v12 has 4 (races 49/50/51:
+>   1/2/1). The net column already counts them.
+> - **A larger blind spot.** The replay installs only revealed requirements, never those stated in the request, which
+>   are the veto's main domain. Its harm counts are therefore partial, and its "0 rescues" is not evidence that the
+>   veto never rescues.
+> - **The decision also rests on two grounds outside the replay:**
+>   - **Race scoring.** A veto gains only on decline-correct tasks (0-2 per 90) or by swapping to an accepted listing.
+>   - **The practice world, made by the race generator.** There the veto wrongly rules out 9-23% of accepted listings
+>     (Kevin's Claude session's measurement).
+> - **The size of the harm is uncertain.** Weighting replacement baskets nobody ordered at zero gives −38 and −9
+>   instead of −64 and −59 (Codex).
+
 **What the replay cannot see.**
 - It sees only revealed requirements.
 - It misses 11 of 18 Crucible declines with a non-empty cart.

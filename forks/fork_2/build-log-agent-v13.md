@@ -120,11 +120,35 @@ bought right. The plan requires the cause to be traced before freezing.
 - **The other losses are run-to-run variance of the interview and the fill.**
 - **Two different worlds.**
   - In the races' replay, the same key-absent clause held 82 passing orders (1, 61 and 21) and rescued almost none.
+    *(Correction, December 12: 83 orders, and the 83 include own-value holds; see the note below.)*
   - In the qualifying replica, silent listings fail by its empirical labels.
 - **Qualifying.** The threshold has been 0.55. 26/30 is 0.867, inside the line's observed range (24-29) and well
   above it.
 - **The stop condition is traced.** Its cause is the trade-off the E2 judge accepted: race net 0 against −64. The
   qualifying world's veto wins are given up.
+
+> **Corrections (December 12, after the v13 reviews; [v13 review assessment](../../notes/review-fork2-v13-2026-12-12/assessment-kevin.md)).**
+> - **The terminal outcomes are unresolved.** Codex's strict cross-replay of run66's states on v12 shows the following.
+>   - **The glasses task.** v12 reaches the ordinary `ruled_hold` with eight steps left, not `late_ruled_decline`, and
+>     holds.
+>   - **The cola task.** v12 holds with no ranked replacement, so no automatic swap to `p-69b1d52e8e6e` follows.
+>
+>   V1 changed the decision at both points, but "two losses are V1's" overstates: whether v12 would have ended right
+>   is unknown.
+> - **The cola task's dialogue part.** The replica's reply came from a recorded answer pool with no disclosures for
+>   that question. Its mechanism is unresolved.
+> - **The two interview losses.** `t-4c419a2ae3` and `t-6fd2a792df` are the capture path, not plain variance. The
+>   held-back property was second in "sleeves or style" and "storage type or pack size", the reply was no preference,
+>   and `settle` marked both used. v12 has the same path; run64's plan avoided it.
+> - **The passing orders held.** There were 83, not 82.
+> - **`d123_replay` and `vocab_binding`.** Their differences came from the run folders added between the two suite
+>   runs (run64-65), not from V1. With fixed inputs they are identical (Wesley, Codex).
+> - **`no_wrong_decline`.** It now retires only its `settled_cases`, which test the removed `settled_back`, and keeps
+>   the rest running: v12 5/5, v13 2/3. The failing case is `t-a9bf915ffc` run27, a correction the veto made.
+> - **"Ranking evidence" understates what remains.** `ruled_out` also blocks the code's own recovery buys
+>   (`plan_holds`) and stops `sound_end` from converting a decline into a purchase (`cart_sound`).
+> - **Binding check 3's execution trace.** Codex's `notes/review-fork2-v13-2026-12-12/function-entries.csv` records
+>   it. Native replay entered 132 of the 166 substantive functions, and fixtures cover the rest.
 
 ## Frozen
 
