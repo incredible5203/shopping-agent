@@ -8,6 +8,8 @@ the candidates listed in `notes/review-fork2-v13-2026-12-12/assessment-kevin.md`
 - **Principle.** The plan principle holds. A change must fix a world-independent defect seen in two or more worlds,
   and no race's wording or rates are fitted.
 
+The `silent_on` fix (3b) is F1 of the [v14 plan draft](../../update-plan-agent-v14-2026-12-12.md).
+
 | # | Candidate | Result | Proposal for the v14 plan |
 |---|---|---|---|
 | 1 | Keep a negative cart review in force while the cart is unchanged | Overriding the review was right far more often than wrong | **Not pursued** |
