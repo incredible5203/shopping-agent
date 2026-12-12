@@ -1,8 +1,8 @@
-# fork_2 update plan: agent v11 (draft, December 12, 2026)
+# fork_2 update plan: agent v11 (confirmed, December 12, 2026)
 
-Kevin's session. **Draft for the user's confirmation.**
+Kevin's session. **Confirmed by the user** (translated): "Confirm the v11 plan. Start the build."
 
-**The instruction** (translated): "Write the v11 update plan. The budget increase is approved."
+**The drafting instruction** (translated): "Write the v11 update plan. The budget increase is approved."
 
 **The starting point.**
 - v10 (`agent_v10.py`, `6babc4a0…`) is frozen and is not a candidate as it stands.
