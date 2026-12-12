@@ -9,6 +9,10 @@ $1.5888 at the start. Paid runs fall under the user's standing approval of the p
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run62-f2v11-subject-replica | 03:23-03:39 | Smoke on the bytes to freeze (`731d6dfa`, build `75dfb5576`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --store-variants subject_shopper`) | 835,888 | $0.3741 | **28/30**; held-back revealed 5/8; no call refused |
+| run63-f2v11-basket4-subject | 03:23-03:32 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1`) | same | $0.0908 | 3/6 complete, **19/24 goals** plus 1 unjudged, none declined |
+
+**Spend after run62-63.** $12.3762 of $13.50, leaving $1.1238.
 
 ## Plan items and their state
 
@@ -82,4 +86,25 @@ All 55 recorded offer wordings are placed, and none twice.
   - structural Jaccard 0.756 against `sasu_v8`; team check at most 0.0126.
 
   The checks the removal could touch (`hearing_layer`, `heard_named`, `review_v10_cases`) were rerun, and all pass.
+
+## The smoke on the bytes to freeze (gate 3), read against the baseline
+
+Both parts ran on the exact bytes, as the plan requires, with caps that refused no call.
+
+| Measure | v11 (run62, run63) | v10 (run57, run59, run61; run58, run60) | v8 (run53, run56) |
+|---|---|---|---|
+| Correct of 30 | **28** | 28, 24, 27 | 26 |
+| Held-back revealed | 5/8 | 6, 3, 6 | 3/8 |
+| Basket goals of 24 | **19** (+1 unjudged) | 18, 20 | 16 |
+| Baskets declined | 0 | 0, 0 | 1 |
+
+**Per task.**
+- **The pack-type cola `t-6fd2a792df` is correct for the first time in any fork_2 run.** Pack type was revealed.
+- **The two losses carry no v11 mechanism in their traces.** No `dispatch_held`, pick, `silent_check`, basket fault
+  or approval event appears. Both are the plan's ranking with a decoy in front:
+  - `t-4c419a2ae3`: "sleeves or style";
+  - `t-0040fbe66b`: "max upload speed or maximum download speed".
+
+**Gate 3: no regression against v8 or v10.** A gain on the correct count is still not established. One run's
+spread is about 2 tasks.
 

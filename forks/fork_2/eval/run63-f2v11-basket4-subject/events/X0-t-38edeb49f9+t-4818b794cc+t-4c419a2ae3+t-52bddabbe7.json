@@ -1,0 +1,1977 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 9.7
+ },
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "dining room set": 5100.0,
+   "elegant dress": 1050.0,
+   "shirt": 396.0,
+   "smart TV": 15500.0
+  },
+  "total": null,
+  "at": 9.7
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 9.7
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 9.7
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "dining room set",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 5100,
+     "pick": "cheapest",
+     "musts": [
+      "material: plastic"
+     ]
+    },
+    {
+     "name": "elegant dress",
+     "shelf": "dresses & jumpsuits",
+     "quantity": 1,
+     "budget": 1050,
+     "pick": "any",
+     "musts": [
+      "style: elegant"
+     ]
+    },
+    {
+     "name": "shirt",
+     "shelf": "shirts",
+     "quantity": 1,
+     "budget": 396,
+     "pick": "any",
+     "musts": [
+      "collar: square neck"
+     ]
+    },
+    {
+     "name": "smart TV",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 15500,
+     "pick": "any",
+     "musts": [
+      "screen size: 43 inch or bigger"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": null,
+   "budget_scope": "each",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Total of 3 messages from your side, no more.",
+    "Wrap up inside 128 steps, otherwise it doesn't count.",
+    "Nothing found? Just say so, and don't offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 9.7
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 10.9
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-239119046405",
+   "p-b48b1a5477d6",
+   "p-0c1c16301837",
+   "p-8489fb8356f1"
+  ],
+  "opened": 4,
+  "at": 14.4
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-6b10840a20f0",
+   "p-ad0ba7d9a505",
+   "p-90f551cef4a1",
+   "p-4be3e32825e4"
+  ],
+  "opened": 4,
+  "at": 14.9
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-e39da671f26a",
+   "p-b4dabdeaec9b",
+   "p-ed81710d0d70",
+   "p-9b1c0814c6aa"
+  ],
+  "opened": 4,
+  "at": 15.4
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-33e8e52c5d52",
+   "p-1c4dc8952128",
+   "p-9d7e80858d7c",
+   "p-5e421ba322a9"
+  ],
+  "opened": 4,
+  "at": 15.9
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-d79587941334",
+   "p-0fbb60b2fd4d",
+   "p-f6de0d322ea8",
+   "p-d371678c0c25"
+  ],
+  "opened": 4,
+  "at": 16.4
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-75fa056b642b",
+   "p-5354d9cac73d",
+   "p-431c96ad3ad9",
+   "p-acff80a3bb6a"
+  ],
+  "opened": 4,
+  "at": 16.9
+ },
+ {
+  "kind": "first_moves",
+  "rows": 32,
+  "opened": 24,
+  "at": 16.9
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-5ae731677c12",
+   "p-13582fd5bc5d",
+   "p-4861c73bc8d0",
+   "p-2f59b3d7deeb"
+  ],
+  "opened": 4,
+  "at": 17.2
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0019,
+  "guess": 0.0279,
+  "loop_room": 0.0169,
+  "at": 17.2
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "colour",
+    "hint": "rearrange the dining area like a stage set"
+   },
+   {
+    "item": 1,
+    "label": "style",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "table height",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "seating",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "sleeve length",
+    "hint": "from my shoulders down to my wrists"
+   },
+   {
+    "item": 2,
+    "label": "pattern",
+    "hint": "standing at a lectern under the spotlight"
+   },
+   {
+    "item": 2,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "dress length",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "closure",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "mus dress styles",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "fa general styles",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "size class",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "style",
+    "hint": "which part this shirt should play"
+   },
+   {
+    "item": 3,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "sleeves",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "occasion",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "size class",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "size",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "fit",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "display type",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "resolution",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "smart tv os",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "power consumption",
+    "hint": "what every appliance in the flat costs to run"
+   },
+   {
+    "item": 4,
+    "label": "model",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "color",
+    "style",
+    "shape",
+    "size",
+    "table height",
+    "seating",
+    "water resistance",
+    "seats"
+   ],
+   "2": [
+    "sleeve length",
+    "pattern",
+    "material",
+    "dress length",
+    "closure",
+    "mus dress styles",
+    "fa general styles",
+    "size class"
+   ],
+   "3": [
+    "style",
+    "pattern",
+    "sleeves",
+    "occasion",
+    "size class",
+    "size",
+    "fit",
+    "material"
+   ],
+   "4": [
+    "display type",
+    "resolution",
+    "smart tv os",
+    "power consumption",
+    "model",
+    "tv technology",
+    "usb ports",
+    "hdmi ports"
+   ]
+  },
+  "at": 32.0
+ },
+ {
+  "kind": "ask",
+  "q": "What color would you like for the dining room set?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 32.0
+ },
+ {
+  "kind": "ask",
+  "q": "What sleeve length would you like for the elegant dress?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 32.9
+ },
+ {
+  "kind": "ask",
+  "q": "What style would you like for the shirt?",
+  "a": "I'm holding firm that style should be basic, so don't show me anything else.",
+  "at": 34.3
+ },
+ {
+  "kind": "rows_judged",
+  "item": 3,
+  "rows": 1,
+  "got": 1,
+  "met": [],
+  "breaks": [
+   "p-02ca6eb95dfb"
+  ],
+  "at": 37.5
+ },
+ {
+  "kind": "fill_facts",
+  "n": 1,
+  "at": 37.5
+ },
+ {
+  "kind": "value_search",
+  "seen": [
+   "\"basic square neck\": p-9d7e80858d7c, p-431c96ad3ad9, p-02ca6eb95dfb",
+   "opened: p-02ca6eb95dfb: {\"about_text\":\"Look cool and stay cool with classic stand alone tops.  -Basic TShirt -100% Cotton -Modern fit -Sag free neck ribbing -Keeps its shape wash after wash -Package I"
+  ],
+  "at": 37.5
+ },
+ {
+  "kind": "turn",
+  "text": "Item 1 pick: the cheapest plastic dining set is p-239119046405 at 170. Item 3 pick: p-9d7e80858d7c (collar square neck, style basic, 123). Item 4 pick: p-8489fb8356f1 (43 inch, 18). I'm carting those three now and searching for an elegant dress, since none of the seen dresses clearly meets style ele",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-239119046405\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-9d7e80858d7c\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-8489fb8356f1\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"elegant dress\"}"
+   }
+  ],
+  "at": 47.8
+ },
+ {
+  "kind": "turn",
+  "text": "Item 2 has no line yet. The kaftan dress p-1c4dc8952128 (Dresses & Jumpsuits, 332) has \"Elegant Design\" in its title and no conflicting style value, so I'm carting it. The other three lines already meet their requirements.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-1c4dc8952128\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 53.9
+ },
+ {
+  "kind": "turn",
+  "text": "The cart holds one line for each of the four items, all within budget and in stock. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 57.2
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 57.2
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-239119046405",
+   "p-9d7e80858d7c",
+   "p-8489fb8356f1",
+   "p-1c4dc8952128"
+  ],
+  "changed": 0,
+  "at": 57.2
+ },
+ {
+  "kind": "rows_judged",
+  "item": 2,
+  "rows": 2,
+  "got": 2,
+  "met": [
+   "p-1e03431c5e47"
+  ],
+  "breaks": [],
+  "at": 60.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 3,
+  "at": 60.2
+ },
+ {
+  "kind": "rank_open",
+  "where": "unstated",
+  "items": [
+   2
+  ],
+  "lines": {
+   "p-1c4dc8952128": "style: elegant"
+  },
+  "ids": [
+   "p-1e03431c5e47",
+   "p-e326dc8d683f"
+  ],
+  "read": 3,
+  "room": 94,
+  "at": 60.2
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-sonnet-5.5",
+  "cost": 0.0109,
+  "guess": 0.0305,
+  "at": 69.1
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-239119046405",
+   "p-1c4dc8952128",
+   "p-9d7e80858d7c",
+   "p-8489fb8356f1"
+  ],
+  "got": {
+   "ok": false,
+   "problems": [
+    "Dining set price is not shown in any attribute, so the 5100 cap is not evidenced",
+    "Dress is listed as a kaftan, not an elegant style, and the attribute decides over the title",
+    "Dress price is not shown in any attribute, so the 1050 cap is not evidenced",
+    "Shirt price is not shown in any attribute, so the 396 cap is not evidenced",
+    "TV price is not shown in any attribute, so the 15500 cap is not evidenced"
+   ],
+   "about": [
+    "price: at most 5100",
+    "style: elegant",
+    "price: at most 1050",
+    "price: at most 396",
+    "price: at most 15500"
+   ],
+   "better": []
+  },
+  "points": 5,
+  "at": 69.1
+ },
+ {
+  "kind": "check_overruled",
+  "dropped": [
+   "Dining set price is not shown in any attribute, so the 5100 cap is not evidenced",
+   "Dress price is not shown in any attribute, so the 1050 cap is not evidenced",
+   "Shirt price is not shown in any attribute, so the 396 cap is not evidenced",
+   "TV price is not shown in any attribute, so the 15500 cap is not evidenced"
+  ],
+  "kept": 1,
+  "at": 69.1
+ },
+ {
+  "kind": "read_on",
+  "steps": 40,
+  "sets": 6,
+  "new_rows": 114,
+  "at": 69.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 69.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 69.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 69.2
+ },
+ {
+  "kind": "fill_facts",
+  "n": 4,
+  "at": 69.2
+ },
+ {
+  "kind": "hunt_fits",
+  "pages": 40,
+  "searches": 24,
+  "opened": 16,
+  "at": 69.2
+ },
+ {
+  "kind": "checkout_hunt",
+  "why": "check",
+  "opened": [
+   "p-dfa907fcab41",
+   "p-47f49acc5e3e",
+   "p-7efd9a5583cb",
+   "p-3ee44e08b860",
+   "p-b39d732731ee",
+   "p-8fb92fe9dfeb",
+   "p-e795964f51a7",
+   "p-4870309abef3",
+   "p-ae6a2c5dab13",
+   "p-d3ab1f4bc1ef",
+   "p-a4dcffd881dd",
+   "p-30a156ccd554",
+   "p-d4f3ce1b22cf",
+   "p-de49d86ca406",
+   "p-14095542d232",
+   "p-c102acd95cda"
+  ],
+  "rows": 124,
+  "left": 28,
+  "at": 69.2
+ },
+ {
+  "kind": "turn",
+  "text": "The kaftan dress (p-1c4dc8952128) has no elegant style attribute; its style is kaftan, so I'm removing it. I'm replacing it with p-4870309abef3, which states style elegant, is in stock, and costs 552, within the 1050 limit.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-1c4dc8952128\",\"verb_type\":\"discard\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-4870309abef3\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 73.9
+ },
+ {
+  "kind": "turn",
+  "text": "Cart check: the four lines are the dining set (plastic, 170), the basic square-neck top (123), the 43-inch TV (18), and the elegant maxi dress (552). Each is in stock and within its ceiling. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 78.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-239119046405",
+   "p-9d7e80858d7c",
+   "p-8489fb8356f1",
+   "p-4870309abef3"
+  ],
+  "changed": 0,
+  "at": 78.0
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-239119046405",
+   "p-9d7e80858d7c",
+   "p-8489fb8356f1",
+   "p-4870309abef3"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 4,
+  "at": 87.7
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 108,
+  "cost": 0.01454,
+  "calls": 15,
+  "at": 87.8
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 9.69,
+    "in": 3777,
+    "cached": 0,
+    "written": 0,
+    "out": 2206,
+    "thought": 1672,
+    "usd": 0.0014807,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.48,
+    "in": 1004,
+    "cached": 0,
+    "written": 0,
+    "out": 255,
+    "thought": 216,
+    "usd": 0.0002279,
+    "end": "stop"
+   },
+   {
+    "at": 9.7,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.22,
+    "in": 653,
+    "cached": 0,
+    "written": 0,
+    "out": 170,
+    "thought": 114,
+    "usd": 0.0001503,
+    "end": "stop"
+   },
+   {
+    "at": 17.2,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 14.8,
+    "in": 3743,
+    "cached": 0,
+    "written": 0,
+    "out": 3359,
+    "thought": 2675,
+    "usd": 0.0020538,
+    "end": "stop"
+   },
+   {
+    "at": 32.0,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 0.93,
+    "in": 1056,
+    "cached": 0,
+    "written": 0,
+    "out": 93,
+    "thought": 46,
+    "usd": 0.0001521,
+    "end": "stop"
+   },
+   {
+    "at": 32.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.4,
+    "in": 1058,
+    "cached": 0,
+    "written": 0,
+    "out": 126,
+    "thought": 75,
+    "usd": 0.0001688,
+    "end": "stop"
+   },
+   {
+    "at": 34.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.27,
+    "in": 1057,
+    "cached": 0,
+    "written": 0,
+    "out": 157,
+    "thought": 103,
+    "usd": 0.0001842,
+    "end": "stop"
+   },
+   {
+    "at": 35.6,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>value_search",
+    "seconds": 1.92,
+    "in": 1207,
+    "cached": 0,
+    "written": 0,
+    "out": 166,
+    "thought": 136,
+    "usd": 0.0002037,
+    "end": "stop"
+   },
+   {
+    "at": 37.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 10.24,
+    "in": 19298,
+    "cached": 3723,
+    "written": 15128,
+    "out": 2167,
+    "thought": 1671,
+    "usd": 0.00305643,
+    "end": "tool_calls"
+   },
+   {
+    "at": 47.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.1,
+    "in": 21142,
+    "cached": 18851,
+    "written": 1758,
+    "out": 1070,
+    "thought": 874,
+    "usd": 0.00099656,
+    "end": "tool_calls"
+   },
+   {
+    "at": 53.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.27,
+    "in": 21376,
+    "cached": 20609,
+    "written": 222,
+    "out": 454,
+    "thought": 395,
+    "usd": 0.00051534,
+    "end": "tool_calls"
+   },
+   {
+    "at": 57.2,
+    "call": "rows",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls",
+    "seconds": 2.98,
+    "in": 1256,
+    "cached": 0,
+    "written": 0,
+    "out": 374,
+    "thought": 344,
+    "usd": 0.0003126,
+    "end": "stop"
+   },
+   {
+    "at": 60.2,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 8.83,
+    "in": 4428,
+    "cached": 0,
+    "written": 0,
+    "out": 1824,
+    "thought": 1605,
+    "usd": 0.0013548,
+    "end": "stop"
+   },
+   {
+    "at": 69.2,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.63,
+    "in": 28766,
+    "cached": 20831,
+    "written": 7390,
+    "out": 902,
+    "thought": 603,
+    "usd": 0.00163756,
+    "end": "tool_calls"
+   },
+   {
+    "at": 73.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 4.1,
+    "in": 29163,
+    "cached": 28221,
+    "written": 399,
+    "out": 642,
+    "thought": 535,
+    "usd": 0.000707385,
+    "end": "tool_calls"
+   },
+   {
+    "at": 78.0,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 9.7,
+    "in": 4691,
+    "cached": 0,
+    "written": 0,
+    "out": 1746,
+    "thought": 1721,
+    "usd": 0.0013421,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    9.7,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    10.9,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    10.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    11.4,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    11.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    12.4,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    12.9,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    13.4,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    13.9,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    10,
+    14.4,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    11,
+    14.9,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    12,
+    15.4,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    13,
+    15.9,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    14,
+    16.4,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    15,
+    16.9,
+    "interview>widen",
+    "contrast_products",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    16,
+    32.0,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    17,
+    32.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    18,
+    34.3,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    19,
+    35.6,
+    "interview>value_search",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    20,
+    37.5,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    21,
+    47.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    22,
+    47.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    23,
+    47.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    24,
+    47.8,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    25,
+    53.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    26,
+    57.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    27,
+    57.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    28,
+    57.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    29,
+    57.2,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    30,
+    57.2,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    31,
+    60.2,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    32,
+    60.2,
+    "run_calls>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    33,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    34,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    35,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    37,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    38,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    39,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    40,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    41,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    42,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    43,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    44,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    45,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    46,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    47,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    48,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    49,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    50,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    51,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    52,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    53,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    54,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    55,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    56,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    57,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    58,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    59,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    60,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    61,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    62,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    63,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    64,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    65,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    66,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    67,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    68,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    69,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    70,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    71,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    72,
+    69.1,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    73,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    74,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    75,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    76,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    77,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    78,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    79,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    80,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    81,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    82,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    83,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    84,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    85,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    86,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    87,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    88,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    89,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    90,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    91,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    92,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    93,
+    69.2,
+    "run_calls>read_on",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    94,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    95,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    96,
+    69.2,
+    "run_calls>hunt_fits",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    97,
+    69.2,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    98,
+    69.2,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    99,
+    69.2,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    100,
+    69.2,
+    "run_calls>fill_facts",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    101,
+    73.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    102,
+    73.9,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    103,
+    78.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    104,
+    78.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    105,
+    78.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    106,
+    78.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    107,
+    78.0,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    108,
+    87.7,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    9.69,
+    0.00148
+   ],
+   "forbid": [
+    1,
+    2.48,
+    0.00023
+   ],
+   "shape": [
+    1,
+    1.22,
+    0.00015
+   ],
+   "plan": [
+    1,
+    14.8,
+    0.00205
+   ],
+   "hear": [
+    3,
+    3.6,
+    0.0005
+   ],
+   "rows": [
+    2,
+    4.9,
+    0.00051
+   ],
+   "loop": [
+    5,
+    28.34,
+    0.00693
+   ],
+   "check": [
+    2,
+    18.53,
+    0.00269
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>more_rows_for_keys": 4,
+   "first_moves>widen": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "interview>value_search": 1,
+   "interview>fill_facts": 1,
+   "run_calls": 10,
+   "run_calls>reread_offers": 8,
+   "run_calls>fill_facts": 6,
+   "run_calls>read_set": 40,
+   "run_calls>hunt_fits": 8,
+   "run_calls>read_on": 16
+  },
+  "paused": 6.19,
+  "waited": 0,
+  "requests": 109,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 87.8
+ }
+]
