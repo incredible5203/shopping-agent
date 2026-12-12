@@ -55,7 +55,7 @@ FORBID_EFFORT = 'low'
 APPROVAL_ASK = '\\b(?:approv\\w*|confirm\\w*|okay|ok|go ahead|green light|sign off|happy (?:for me )?to|good to go|shall i|should i|can i|may i)\\b'
 APPROVAL_OF = '\\b(?:basket|cart|order|checkout|check out|purchase|buy|selection|picks)\\b'
 APPROVAL_STEP = '\\b(?:approv\\w*|consent|permission|sign[- ]?off|go[- ]?ahead|green light)\\b|\\b(?:confirm\\w*|ok(?:ay)?)\\b(?:\\W+\\w+){0,3}?\\W+(?:basket|cart|order|checkout|purchase|selection|picks)\\b'
-ORDER_ASK = '\\b(?:place|placing|order|check ?out|checking out|purchase|buy|go ahead|proceed)\\b'
+APPROVAL_MSG = '\\b(?:place|submit|finali[sz]e|complete|confirm|approve|okay|ok|proceed with|go ahead with|check ?out|buy|purchase)\\s+(?:(?:the|this|these|your|my|our|that)\\s+)?(?:order|basket|cart|picks|selection|purchase|items?|it|this|these|them)\\b|\\b(?:order|basket|cart|picks|selection)\\b[^?.]{0,30}\\b(?:ok|okay|all right|alright|good to go|fine)\\b|\\b(?:shall|should|may|can) i\\s+(?:go ahead|proceed|check ?out|order|buy)\\b|\\b(?:happy|ok|okay|fine|good|content|satisfied)\\s+(?:with|about)\\s+(?:(?:the|this|these|your|my)\\s+)?(?:order|basket|cart|picks|selection|items?)\\b'
 MINOR_UNIT = '\\b(?:cents?|pence|penny|pennies|kopecks?|paise|centimes?)\\b|\u00a2'
 STORE_ORDERED = ' MEASURED IN THIS STORE: a keyword search must match every word of the query and lists its matches in id order, not by fit; a result can be paged to its first REACH rows only. A search that counts more than REACH matches shows just the lowest ids, so the wanted or the cheapest listing is often past the last page: add a word of a required value (or a brand or shop) until the count is REACH or fewer, then read every page of that search.'
 COMPARE_SAID = '\\b(?:up to|at most|no more than|maximum of|max\\.?)\\s+(\\d{1,2})\\b'
@@ -165,6 +165,8 @@ TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|giv
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
 OFFER_STEP = '^\\s*(?:show|list|present|offer|share|send|give|lay out|run through|tell)\\b(?=.*\\b(?:options?|choices?|offers?|shelf|available|in-stock|in stock|selection|range|what there is)\\b)'
+PRODUCT_STEP = '\\b(?:shelf|shelves|products?|listings?|in-stock|in stock|matching|what (?:the store|it) (?:has|sells|offers|carries))\\b'
+BARE_ASK = '(?:which|what)(?:\\s+(?:one|ones|of (?:them|these|those)))?\\s+(?:would|do|should|shall|will|can)\\s+(?:you|i)\\b[^?.;]*\\?\\s*$'
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
 DEFER_REPLY = "\\b(?:let me think|need to think|think (?:it|that) over|i'?ll get back to you|not sure yet|give me a (?:minute|moment|sec(?:ond)?)|i need to check|haven'?t decided)\\b"
 CONFUSED_REPLY = "\\b(?:again|simpler|plainer|plain english|smaller words|other words|didn'?t (?:follow|catch|get)|don'?t follow|couldn'?t (?:take it in|follow|catch)|lost (?:my bearings|me|the thread)|confus\\w*|puzzl\\w*|what do you mean|not sure what you mean)\\b"
@@ -10718,7 +10720,7 @@ class CartGate:
                     if offered:
                         text = self.step_ask(text, offered)
                 approval = [p for p in steps if p['messages'] > 0 and re.search(APPROVAL_STEP, p['step'], re.I)]
-                if stage == 'order' and approval and '?' in text and re.search(ORDER_ASK, text, re.I) and self.approval_open(got, approval):
+                if stage == 'order' and approval and '?' in text and re.search(APPROVAL_MSG, text, re.I) and self.approval_open(got, approval):
                     text = self.code_gate_text('order', approval)
                 barred = self.forbids_message(text)
                 if barred:
@@ -10796,7 +10798,8 @@ class CartGate:
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
 
     def show_item(self, due) -> int:
-        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I) or re.match(OFFER_STEP, p['step'], re.I)]
+        tells = [p for p in due if re.match(SHOW_STEP, p['step'], re.I) or re.match(OFFER_STEP, p['step'], re.I)]
+        showing = [p for p in tells if re.search(PRODUCT_STEP, p['step'], re.I) or any((len(w) >= 3 and w in set(_words(p['step']).split()) for item in self.items for w in _words(item.name).split()))]
         if not showing:
             return 0
         words = set(_words(' '.join((p['step'] for p in showing))).split())
@@ -10809,10 +10812,8 @@ class CartGate:
         return self.twin_pair(number, self.lead_first(live), used) if live else []
 
     def step_ask(self, text: str, number: int) -> str:
-        tail = re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I)
-        said = _plain_words(tail.group(0)) if tail else frozenset()
-        keys = [key for _, key, _, _ in self.key_table()]
-        if not number or not self.lanes or not tail or any((_spelled(k) and _spelled(k) <= said for k in keys)):
+        tail = re.search(BARE_ASK, text, re.I)
+        if not number or not self.lanes or not tail:
             return text
         labels = self.item_ask(number)
         if not labels:
@@ -10824,8 +10825,7 @@ class CartGate:
                 values += [v for v in seen if v and v not in values]
         values = values[:3]
         ask = f'which {label} would you like' + (f": {', '.join(values[:-1])} or {values[-1]}" if len(values) >= 2 else '') + '?'
-        hit = re.search('(?:which|what)\\b[^?.;]*\\?\\s*$', text, re.I)
-        head = text[:hit.start()] if hit else text.rstrip() + ' '
+        head = text[:tail.start()]
         out = head + (ask[0].upper() + ask[1:] if not head.strip() or head.rstrip().endswith(('.', '!', '?')) else ask)
         self.trace.append({'kind': 'step_ask', 'item': number, 'label': label, 'text': out[:200]})
         return out
@@ -10867,7 +10867,7 @@ class CartGate:
 
     def order_asked(self, line: int) -> bool:
         head = self.done_log[line - 1].split(' -> reply ', 1)[0]
-        return self.done_steps[line - 1] > self.cart_at and bool(re.match('step \\d+: message to the shopper ', head)) and '?' in head and bool(re.search(ORDER_ASK, head, re.I))
+        return self.done_steps[line - 1] > self.cart_at and bool(re.match('step \\d+: message to the shopper ', head)) and '?' in head and bool(re.search(APPROVAL_MSG, head, re.I))
 
     def unproven_steps(self, got, stage, steps):
         shown = [e for e in _items(got.get('steps')) if isinstance(e, dict)]
