@@ -108,3 +108,14 @@ Both parts ran on the exact bytes, as the plan requires, with caps that refused 
 **Gate 3: no regression against v8 or v10.** A gain on the correct count is still not established. One run's
 spread is about 2 tasks.
 
+## Frozen
+
+The bytes are frozen as `agent_v11.py` ([record](agent_v11.json)):
+- **Label:** "U12 (v11 plan: the v10 reviews' fixes G1-G6)".
+- **Build commit:** `49e33edaa`, as the record gives it. The source bytes are unchanged since `75dfb5576`.
+- **Size:** 835,888 bytes.
+- **SHA-256:** `731d6dfa20f6e757e1e12ed7fddcbac6e905ac320eddc7cfa4c42370991707bb`, the bytes run62 and run63 measured.
+- **Gate report:** `dist/gate-v11.json`.
+
+Next: Codex's and Wesley's reviews. v8 stays the submitted version. The budget has $1.1238 left.
+
