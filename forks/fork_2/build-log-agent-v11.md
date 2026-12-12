@@ -119,3 +119,13 @@ The bytes are frozen as `agent_v11.py` ([record](agent_v11.json)):
 
 Next: Codex's and Wesley's reviews. v8 stays the submitted version. The budget has $1.1238 left.
 
+## After the reviews (race 51)
+
+`train` v2 (v8) was eliminated in race 51, and `sasu_v8` was ranked first. Codex, Wesley's Claude session and
+Kevin's Claude session reviewed the race gap and these bytes. The assessment is
+[assessment-kevin.md](../../notes/review-fork2-v11-2026-12-12/assessment-kevin.md).
+
+**What it means for this log's gate-3 reading.** "No regression against v8 or v10" compared fork versions only.
+`sasu_v8` was not in the smoke, and the instrument has no several-item race-shaped task. The reading says nothing
+about the race.
+
