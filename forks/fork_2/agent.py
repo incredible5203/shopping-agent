@@ -167,6 +167,8 @@ SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:t
 OFFER_STEP = '^\\s*(?:show|list|present|offer|share|send|give|lay out|run through|tell)\\b(?=.*\\b(?:options?|choices?|offers?|shelf|available|in-stock|in stock|selection|range|what there is)\\b)'
 PRODUCT_STEP = '\\b(?:shelf|shelves|products?|listings?|in-stock|in stock|matching|what (?:the store|it) (?:has|sells|offers|carries))\\b'
 BARE_ASK = '(?:which|what)(?:\\s+(?:one|ones|of (?:them|these|those)))?\\s+(?:would|do|should|shall|will|can)\\s+(?:you|i)\\b[^?.;]*\\?\\s*$'
+PICK_NOT = "\\b(?:not|no|don'?t|never|except|without|rather not|anything but|other than|instead of)\\b"
+PICK_STOP = frozenset({'the', 'and', 'for', 'with', 'you', 'any', 'one', 'them', 'will', 'that', 'this', 'from', 'have', 'just', 'here', 'there', 'both', 'choose', 'pick', 'like', 'would', 'your', 'our', 'its', 'are', 'was', 'all', 'some', 'only', 'what', 'which', 'these', 'those', 'they', 'thing', 'things', 'whatever', 'whichever', 'either', 'mind', 'fine', 'happy'})
 CONDITIONAL_STEP = '^\\s*(?:if|when|whenever|should|in case|unless)\\b|\\b(?:if|in case|whenever) (?:the|a|an|any|it|something|anything)\\b'
 DEFER_REPLY = "\\b(?:let me think|need to think|think (?:it|that) over|i'?ll get back to you|not sure yet|give me a (?:minute|moment|sec(?:ond)?)|i need to check|haven'?t decided)\\b"
 CONFUSED_REPLY = "\\b(?:again|simpler|plainer|plain english|smaller words|other words|didn'?t (?:follow|catch|get)|don'?t follow|couldn'?t (?:take it in|follow|catch)|lost (?:my bearings|me|the thread)|confus\\w*|puzzl\\w*|what do you mean|not sure what you mean)\\b"
@@ -960,6 +962,11 @@ def _brief_limits(brief: dict[str, Any]) -> tuple[float | None, list[tuple[str, 
     return (total, limits)
 
 GROUND_FREE = frozenset('not no nor a an the of or and to at least most more less than under over only with without any anything but up from in on for by as is be must'.split())
+GROUND_ONLY = "\\b(?:(?:nothing|no ?one|anything|none) else|no other(?: \\w+)?|(?:won'?t|will not|wouldn'?t|would not|can'?t|cannot|don'?t|do not) (?:settle for|take|accept|want|go for|consider|have) (?:anything|any \\w+|something) (?:but|other than|except)|nothing (?:but|except|other than)|not (?:negotiable|up for debate|changing))\\b"
+GROUND_NOT = "\\b(?:not|no|nothing|never|none|except|without|anything but|other than|rather than|instead of|avoid)\\b|n't\\b"
+GROUND_NOT_VALUE = "(?:not|no|non|except|without|anything but|other than|avoid|excluding)\\b"
+GROUND_IRREGULAR = {'men': 'man', 'women': 'woman', 'children': 'child', 'feet': 'foot', 'teeth': 'tooth', 'mice': 'mouse'}
+GROUND_SIZES = {'s': 'small', 'm': 'medium', 'l': 'large', 'xl': 'large', 'xs': 'small'}
 
 FACET_WORDS = frozenset({'type', 'style', 'kind', 'need', 'class', 'family', 'category', 'feature', 'option'})
 
@@ -981,7 +988,7 @@ def _ground_parts(text: Any) -> tuple[set[float], frozenset[str], frozenset[str]
     return (numbers, words, units)
 
 def _ground_forms(word: str) -> set[str]:
-    out = {word}
+    out = {word, GROUND_IRREGULAR.get(word, word)}
     if word.endswith('ie'):
         out.add(word[:-2] + 'y')
     if word.endswith('e') and len(word) > 3:
@@ -994,7 +1001,7 @@ def _ground_alike(a: str, b: str) -> bool:
 def _ground_held(words: Any, said: frozenset[str]) -> bool:
     return all((any((_ground_alike(w, x) for x in said)) for w in words))
 
-UNIT_CANON = {'mm': 'mm', 'millimetre': 'mm', 'millimeter': 'mm', 'cm': 'cm', 'centimetre': 'cm', 'centimeter': 'cm', 'm': 'm', 'metre': 'm', 'meter': 'm', 'km': 'km', 'in': 'in', 'inch': 'in', 'inche': 'in', 'ft': 'ft', 'foot': 'ft', 'feet': 'ft', 'ml': 'ml', 'millilitre': 'ml', 'milliliter': 'ml', 'cl': 'cl', 'centilitre': 'cl', 'centiliter': 'cl', 'l': 'l', 'litre': 'l', 'liter': 'l', 'litr': 'l', 'g': 'g', 'gram': 'g', 'kg': 'kg', 'kilogram': 'kg', 'lb': 'lb', 'pound': 'lb', 'oz': 'oz', 'ounce': 'oz', 'v': 'v', 'volt': 'v', 'w': 'w', 'watt': 'w', 'mah': 'mah', 'gb': 'gb', 'tb': 'tb', 'mb': 'mb', 'mbp': 'mbps', 'mbps': 'mbps', 'gbps': 'gbps', 'hz': 'hz', 'khz': 'khz', 'mhz': 'mhz', 'ghz': 'ghz'}
+UNIT_CANON = {'mm': 'mm', 'millimetre': 'mm', 'millimeter': 'mm', 'cm': 'cm', 'centimetre': 'cm', 'centimeter': 'cm', 'm': 'm', 'metre': 'm', 'meter': 'm', 'km': 'km', 'in': 'in', 'inch': 'in', 'inche': 'in', 'ft': 'ft', 'foot': 'ft', 'feet': 'ft', 'ml': 'ml', 'millilitre': 'ml', 'milliliter': 'ml', 'dollar': 'usd', 'usd': 'usd', 'cent': 'cent', 'cl': 'cl', 'centilitre': 'cl', 'centiliter': 'cl', 'l': 'l', 'litre': 'l', 'liter': 'l', 'litr': 'l', 'g': 'g', 'gram': 'g', 'kg': 'kg', 'kilogram': 'kg', 'lb': 'lb', 'pound': 'lb', 'oz': 'oz', 'ounce': 'oz', 'v': 'v', 'volt': 'v', 'w': 'w', 'watt': 'w', 'mah': 'mah', 'gb': 'gb', 'tb': 'tb', 'mb': 'mb', 'mbp': 'mbps', 'mbps': 'mbps', 'gbps': 'gbps', 'hz': 'hz', 'khz': 'khz', 'mhz': 'mhz', 'ghz': 'ghz'}
 
 def _unit_pairs(text: Any) -> list[tuple[float, str]]:
     low = re.sub('\\b([kmg])b\\s*/\\s*s\\b', '\\1bps', re.sub('(?<=\\d),(?=\\d)', '', str(text or '').lower()))
@@ -1007,7 +1014,7 @@ def _unit_pairs(text: Any) -> list[tuple[float, str]]:
                 break
     return out
 
-UNIT_SCALE = {'mm': ('length', 0.001), 'cm': ('length', 0.01), 'm': ('length', 1.0), 'km': ('length', 1000.0), 'in': ('length', 0.0254), 'ft': ('length', 0.3048), 'ml': ('volume', 0.001), 'cl': ('volume', 0.01), 'l': ('volume', 1.0), 'g': ('mass', 0.001), 'kg': ('mass', 1.0), 'lb': ('mass', 0.45359237), 'oz': ('mass', 0.028349523125), 'mb': ('data', 1.0), 'gb': ('data', 1000.0), 'tb': ('data', 1000000.0), 'mbps': ('rate', 1.0), 'gbps': ('rate', 1000.0), 'hz': ('frequency', 1.0), 'khz': ('frequency', 1000.0), 'mhz': ('frequency', 1000000.0), 'ghz': ('frequency', 1000000000.0)}
+UNIT_SCALE = {'mm': ('length', 0.001), 'cm': ('length', 0.01), 'm': ('length', 1.0), 'km': ('length', 1000.0), 'in': ('length', 0.0254), 'ft': ('length', 0.3048), 'ml': ('volume', 0.001), 'usd': ('money', 1.0), 'cent': ('money', 0.01), 'cl': ('volume', 0.01), 'l': ('volume', 1.0), 'g': ('mass', 0.001), 'kg': ('mass', 1.0), 'lb': ('mass', 0.45359237), 'oz': ('mass', 0.028349523125), 'mb': ('data', 1.0), 'gb': ('data', 1000.0), 'tb': ('data', 1000000.0), 'mbps': ('rate', 1.0), 'gbps': ('rate', 1000.0), 'hz': ('frequency', 1.0), 'khz': ('frequency', 1000.0), 'mhz': ('frequency', 1000000.0), 'ghz': ('frequency', 1000000000.0)}
 
 def _converted(value: str, answer: str) -> set[float]:
     said = [(n * UNIT_SCALE[u][1], UNIT_SCALE[u][0]) for n, u in _unit_pairs(answer) if u in UNIT_SCALE]
@@ -1028,9 +1035,27 @@ def _units_agree(value: str, answer: str) -> bool:
     return True
 
 def _value_grounded(value: str, answer: str) -> bool:
+    value = re.sub('\\b100\\s*%', ' ', str(value or ''))
     heard = _ground_parts(answer)
     numbers, words, _ = _ground_parts(value)
-    return bool(numbers or words) and numbers <= heard[0] | _converted(value, answer) and _ground_held(words, _plain_words(answer) | heard[1] | heard[2]) and _units_agree(value, answer)
+    said = _plain_words(answer) | heard[1] | heard[2]
+    if not (numbers or words) or not numbers <= heard[0] | _converted(value, answer) or not _units_agree(value, answer):
+        return False
+    if words and (not numbers) and (not any((_value_word(w, x) for w in words for x in said))):
+        return False
+    return _polarity_agrees(value, answer, words)
+
+def _value_word(w: str, x: str) -> bool:
+    return _ground_alike(w, x) or GROUND_SIZES.get(w) == x
+
+def _polarity_agrees(value: str, answer: str, words: Any) -> bool:
+    plain = re.sub(GROUND_ONLY, ' only ', str(answer or '').lower())
+    hits = [c for c in re.split('[.;!?]|,', plain) if any((_value_word(w, x) for w in words for x in _plain_words(c)))]
+    if not hits:
+        return True
+    free = bool(re.search('\\bfree\\b', _words(str(value or ''))))
+    said = any((bool(re.search(GROUND_NOT, c)) or (not free and bool(re.search('\\bfree\\b', _words(c)))) for c in hits))
+    return said == bool(re.match(GROUND_NOT_VALUE, str(value or '').strip(), re.I))
 
 def _need_grounded(names: frozenset[str], value: str, question: str, answer: str) -> bool:
     heard = _ground_parts(answer)
@@ -8414,7 +8439,7 @@ class Interview:
                 need = str(entry.get('need') or '') if isinstance(entry, dict) else ''
                 prop, colon, value = need.partition(':')
                 names = _plain_words(prop)
-                grounded = any(((_value_grounded(_bare_value(value), answer) if by_value else _need_grounded(names, _bare_value(value), question, answer)) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
+                grounded = any(((_value_grounded(_bare_value(value), answer) and (len(self.items) <= 1 or bool(_roots(self.items[self.entry_item(entry) - 1].name) & _plain_words(answer))) if by_value else _need_grounded(names, _bare_value(value), question, answer)) and self.owns_reply(entry, number, answer) for number, question, answer in sent))
                 if colon and names and (not grounded):
                     dropped.append(need[:80])
                 else:
@@ -10564,6 +10589,7 @@ class CartGate:
         self.fit_holds = 0
         self.basket_holds = 0
         self.stray_told = False
+        self.chosen: dict[int, str] = {}
 
     def cart_mark(self) -> str:
         return _dump(sorted(self.cart_lines.items()))
@@ -12407,29 +12433,68 @@ class CartFill:
         return faults + self.fit_faults(list(lines))
 
     def shopper_pick(self, said: str, lines: dict[str, int]) -> dict[str, int] | None:
-        replies = ' '.join(re.findall('\\nA: (.*?)(?=\\nQ: |\\n[\\w-]+ \\{|\\Z)', '\n' + str(said or ''), re.S))
-        if not replies.strip():
+        text = '\n' + str(said or '')
+        asked = ' '.join(re.findall('\\nQ: (.*?)(?=\\nA: |\\Z)', text, re.S))
+        replies = ' '.join(re.findall('\\nA: (.*?)(?=\\nQ: |\\n[\\w-]+ \\{|\\Z)', text, re.S))
+        if not replies.strip() or not asked.strip():
             return lines
-        heard = set(_words(replies).split())
         owned = self.line_items(list(lines))
         out = dict(lines)
+        clauses = [c for c in re.split('[.;!?]|\\bbut\\b|,', replies.lower()) if c.strip()]
         for number, item in enumerate(self.items, 1):
-            ids = list(dict.fromkeys(self.named_ids(number)))
-            titles = {i: {w for w in _words(str((self.full.get(i) or self.rows.get(i) or {}).get('title') or (self.full.get(i) or self.rows.get(i) or {}).get('name') or '')).split() if len(w) >= 3} for i in ids}
-            named = []
-            for i in ids:
-                own = titles[i] - set().union(*(titles[j] for j in ids if j != i))
-                if i in replies or len(own & heard) >= 2:
-                    named.append(i)
-            current = next((i for i in out if owned.get(i) == number), None)
-            if len(named) != 1 or named[0] == current:
+            offered = self.offered_ids(number, asked)
+            if len(offered) < 2:
                 continue
-            pick = named[0]
+            titles = {i: {w for w in _words(str((self.full.get(i) or self.rows.get(i) or {}).get('title') or (self.full.get(i) or self.rows.get(i) or {}).get('name') or '')).split() if len(w) >= 3 and w not in PICK_STOP} for i in offered}
+            named, barred = [], []
+            for clause in clauses:
+                words = set(_words(clause).split())
+                for k, i in enumerate(offered):
+                    own = titles[i] - set().union(*(titles[j] for j in offered if j != i))
+                    ordinal = re.search('\\b' + ('first|1st' if k == 0 else 'second|2nd' if k == 1 else 'third|3rd' if k == 2 else 'fourth|4th') + '\\b', clause)
+                    if i in clause or ordinal or len(own & words) >= 2:
+                        (barred if re.search(PICK_NOT, clause) else named).append(i)
+            named = [i for i in dict.fromkeys(named) if i not in barred]
+            current = next((i for i in out if owned.get(i) == number), None)
+            pick = named[0] if len(named) == 1 else (current if current not in barred else None)
+            if pick is None and barred:
+                pick = next((i for i in self.proven_candidates(number) if i not in barred), None)
+                if pick is None:
+                    self.trace.append({'kind': 'shopper_pick_barred', 'item': number, 'barred': barred})
+                    return None
+            if pick is None or pick == current:
+                continue
             if not self.line_proven(pick, number) or self.sold_out(pick) or (not self.buyable(pick)):
                 self.trace.append({'kind': 'shopper_pick_unproven', 'item': number, 'pick': pick})
                 return None
             out[pick] = out.pop(current) if current else item.qty
-            self.trace.append({'kind': 'shopper_pick', 'item': number, 'pick': pick, 'was': current})
+            self.chosen[number] = pick
+            self.trace.append({'kind': 'shopper_pick', 'item': number, 'pick': pick, 'was': current, 'barred': barred})
+        return out
+
+    def offered_ids(self, number: int, asked: str) -> list[str]:
+        low = ' '.join(_words(asked).split())
+        found = []
+        for ident in dict.fromkeys(self.named_ids(number)):
+            record = self.full.get(ident) or self.rows.get(ident) or {}
+            head = ' '.join(_words(str(record.get('title') or record.get('name') or '')).split()[:4])
+            at = asked.find(ident) if ident in asked else (low.find(head) if len(head) >= 12 and head in low else -1)
+            if at >= 0:
+                found.append((at, ident))
+        return [i for _, i in sorted(found)]
+
+    def apply_choice(self, picks: dict[str, int] | None) -> dict[str, int] | None:
+        if not picks or not self.chosen:
+            return picks
+        owned = self.line_items(list(picks))
+        out = dict(picks)
+        for number, pick in self.chosen.items():
+            if pick in self.proven_refused or self.sold_out(pick):
+                self.trace.append({'kind': 'shopper_pick_lost', 'item': number, 'pick': pick})
+                return None
+            current = next((i for i in out if owned.get(i) == number), None)
+            if current and current != pick:
+                out[pick] = out.pop(current)
         return out
 
     def unit_gap(self) -> bool:
@@ -13515,7 +13580,7 @@ class Ending:
                 return False
         for attempt in range(2):
             if attempt:
-                picks = self.proven_basket()
+                picks = self.apply_choice(self.proven_basket())
             if not picks:
                 return False
             carted = self.cart_basket(picks, why)
