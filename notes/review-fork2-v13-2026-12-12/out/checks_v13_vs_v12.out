@@ -1,0 +1,49 @@
+fork_2 checks on agent_v13.py (e40decee) against agent_v12.py (4569ca72), python3 -I CHECK AGENT [DATA], outputs compared line by line
+
+approval_proof       v13: passed 3 of 4            v12: passed 3 of 4           
+authority_r1_r2      v13: passed 13 of 13          v12: passed 13 of 13         
+brief_conflicts      v13: passed                   v12: passed                  
+budgets              v13: passed 7 of 7            v12: passed 7 of 7           
+caps                 v13: passed 5 of 5            v12: passed 5 of 5           
+ceiling              v13: passed 7 of 7            v12: passed 7 of 7           
+check_overrule       v13: passed 5 of 5            v12: passed 5 of 5           
+choose_told          v13: passed 6 of 6            v12: passed 6 of 6           
+cost_replay          v13: passed                   v12: passed                  
+d123_replay          v13: passed                   v12: passed                  
+decline_tasks        v13: passed 3 of 3            v12: passed 3 of 3           
+decline_verify       v13: passed 6 of 6            v12: passed 6 of 6           
+evidence             v13: passed 9 of 13           v12: passed 13 of 13         
+finish_rule          v13: passed 4 of 6            v12: passed 6 of 6           
+heard_named          v13: passed                   v12: passed                  
+hearing_layer        v13: passed 0 of 1            v12: passed 0 of 1           
+interview            v13: passed 1 of 4            v12: passed 1 of 4           
+items                v13: passed 5 of 5            v12: passed 5 of 5           
+late_buy             v13: passed 2 of 4            v12: passed 4 of 4           
+near_hold_cases      v13: passed 8 of 8            v12: passed 8 of 8           
+nested_schemas       v13: passed 7 of 7            v12: passed 7 of 7           
+no_wrong_decline     v13: AttributeError: 'Loom' o v12: passed 5 of 5           
+order_gate           v13: passed 0 of 6 (no order  v12: passed 6 of 6           
+overrule_strict      v13: passed 20 of 20          v12: passed 20 of 20         
+pick_code            v13: passed 9 of 9            v12: passed 9 of 9           
+picks                v13: passed 8 of 8            v12: passed 8 of 8           
+plan_room            v13: passed 5 of 5            v12: passed 5 of 5           
+process_steps        v13: passed 8 of 8            v12: passed 8 of 8           
+purchase_validation  v13: passed 1 of 7            v12: passed 1 of 7           
+reading              v13: passed 8 of 8            v12: passed 8 of 8           
+refusals             v13: passed 5 of 5            v12: passed 5 of 5           
+review_v10_cases     v13: passed 12 of 25          v12: passed 12 of 25         
+review_v4_cases      v13: passed 63 of 63          v12: passed 63 of 63         
+review_v5_cases      v13: passed 14 of 14          v12: passed 14 of 14         
+review_v9_cases      v13: AttributeError: 'Loom' o v12:                         
+silent_search        v13: passed 2 of 2            v12: passed 2 of 2           
+source_width         v13: passed 10 of 10          v12: passed 10 of 10         
+step_wordings        v13: AttributeError: module ' v12:                         
+twin_keys            v13: passed 4 of 4            v12: passed 4 of 4           
+twin_pair            v13: AttributeError: 'Loom' o v12:                         
+vocab_binding        v13: passed                   v12: passed                  
+
+checks 41 | identical outputs: 36
+different: ['evidence', 'finish_rule', 'late_buy', 'no_wrong_decline', 'order_gate']
+  evidence           v12: passed 13 of 13
+reading.py with the catalogue: v12 9/9, v13 8/9 (the glasses task: v13 buys p-749e25fece7c where the right ending is a decline)
+d123_replay and vocab_binding: identical on v12 and v13 over the same run folders (run01-run67)
