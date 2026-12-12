@@ -141,3 +141,32 @@ The bytes are frozen as `agent_v13.py` ([record](agent_v13.json)):
 **The submission choice** between v12 and v13 is the user's, by when v13 is complete. The operational checks come
 first. The budget has $0.1730 left.
 
+## For the reviews of v13 (before the submission decision)
+
+The user (translated): "I will decide on submission after v13 is reviewed."
+
+**What to review.**
+- **The diff.** `agent_v13.py` (`e40decee…`) against `agent_v12.py` (`4569ca72…`): 115 lines removed, none added.
+- **The scripts that made it:** [`make_v1.py`](analysis/e2-judge/make_v1.py) and
+  [`make_h.py`](analysis/e2-judge/make_h.py).
+- **The E2 judge:** [analysis/e2-judge/](analysis/e2-judge/README.md).
+- **This log's offline and smoke sections.**
+
+**The questions this session most wants checked.**
+1. **Scope of V1.** Are the removed paths exactly the veto's checkout actions?
+   - The paths that still use `ruled_out` or `ruled_lines` are `plan_holds`, `cart_sound` and `sound_end`, the
+     decline-time `judged_cart_hold`, the audit's `code_rules_out`, and the candidate pools. Does any of them still
+     veto a purchase at the end of an episode, so that V1 is incomplete?
+   - Conversely, does removing `settled_back` reopen a loop in which the model re-carts a line in every step?
+2. **The judge.**
+   - Is the replay's accounting right? Harms are passing orders turned into a decline or into a swap to an unaccepted
+     listing; rescues are failing orders turned into an all-accepted cart, plus the declines on decline-correct tasks
+     added afterwards.
+   - Is there a race situation where the veto rescues that the replay cannot see? Its known blind spots: revealed
+     needs only, 11 of 18 Crucible declines with a non-empty cart, and no positive match on Crucible.
+3. **Qualifying.** v13 gives up the veto's qualifying-world wins: the glasses decline task, a listing silent on a stated
+   property, and `t-a9bf915ffc`. Replica smoke 26/30 against v12's 30/30, two of the four losses V1's. Is the margin
+   to the 0.55 threshold enough, given one smoke's spread of about 2 tasks?
+4. **The stop condition's trace.** Do you agree with the attribution of the four replica losses and of basket 6?
+5. **v12 or v13 for this window.** Is there a reason to prefer v12?
+
