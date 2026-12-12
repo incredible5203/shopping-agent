@@ -176,6 +176,17 @@ task's held-back properties:
   - In 13 tasks of race 51 no run passed and no run drew out any requirement; 71% of the replies there were confused
     ([`race51_confusion_by_task.out`](race51_confusion_by_task.out)).
 
+> **Correction (December 12, after the v12 and v13-draft reviews; [assessment](../../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).**
+> - **The mechanism is the task's reply pool, not the task's shape.** Each task answers a question that names none of
+>   its subjects from one pool, confused or no preference, never both. Race 50: 37 tasks confused only, 53
+>   no-preference only.
+> - **Why the shape tables split.** Confused-pool tasks are mostly the several-item tasks.
+> - **Decoys.** In a confused-pool task, decoys get confused replies too.
+> - **What still holds.** In a confused-pool task a confused reply mostly means "nothing I hold".
+> - **Pacing is a trait of a world.** In each race one world paces stacked questions (race 50: 50%; race 51: 40%) and
+>   the others never do.
+> - Checked in `notes/review-fork2-v12-2026-12-12/scripts-kevin/world_pools.out`.
+
 **Status.** The mechanism is world-independent (races 49, 50 and 51). It explains the field's ceiling rather than a
 fork_2 regression. No package is proposed yet: what the few passing several-item runs did differently is the next
 analysis (section 9).
@@ -229,6 +240,18 @@ ones on the same task:
 | 50 | 38 | -20% | -6 points |
 | 51 | 39 | -8% | -2 points |
 
+> **Correction (December 12; [assessment](../../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).**
+> - **This table classes runs by their whole history**, a post-treatment split. A run that switched to single
+>   questions after a pacing reply counts as "single".
+> - **Classed by the first question**, stacked minus single in held-back properties heard:
+>   - race 50: +11.5;
+>   - race 51: +8.6;
+>   - race 49: a null.
+> - **By world type:** +12.6 to +15.0 where the shopper never paces; no detectable effect in pacing worlds.
+> - **No pass-rate effect** is established.
+> - **The never-asked excess** in section 3 (+6, +7) is not significant per race; pooled over races 50-51 by task it is
+>   (15 against 4, p = 0.019).
+
 **Status.**
 - **Confirmed as a fork_2 defect in two races (50 and 51)**, with no gain in race 49. This agrees with the v11
   assessment's first recommendation (remove P-D).
@@ -259,6 +282,14 @@ ones on the same task:
 
   This fits the `ruled_out` / `late_ruled_decline` path the v11 assessment found. It is one case here, so it is not
   counted as race evidence.
+
+  > **Correction (December 12; [assessment](../../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** The attribution to the veto is withdrawn. `ruled_lines` skips a line
+  > whose full record was not read (`agent_v12.py:12674`), and `train` carted that listing without opening it. The
+  > second decline's cause is unresolved.
+  >
+  > The statement above that the ending stage shows no `train` excess is not evidence that the veto costs nothing.
+  > Stage counts cannot see it. A replay of v12's gate on the field's passing orders holds 1, 61 and 21 of them in races
+  > 49-51 (v13 plan, E2).
 - **The outage.** On the tao.bot run:
   - `train`'s losing declines ended sooner: median 28 steps (minimum 13), against 33 (minimum 31) on Crucible.
   - The run had 12 choice-stage failures, against 4 on Crucible.
@@ -292,7 +323,7 @@ ones on the same task:
 | `t-41307896fc` | `sasu_v8` | Dialogue: P-D single questions confused; packaging type never asked |
 | `t-bf5645d595` | `sasu_v8` | Dialogue: P-D single question confused, then an offer message |
 | `t-e0bc813fa3` | `sasu_v8` | Dialogue: `train` led with two decoys; collar type came in a stack on the last message (pacing reply) |
-| `t-908d998fcc` | `sasu_v8` | Ending: after the refusal note relaxed colour, `train` declined again |
+| `t-908d998fcc` | `sasu_v8` | Ending: after the refusal note relaxed colour, `train` declined again (cause unresolved; not a demonstrated veto case, see the correction in section 6) |
 | `t-52f68bb8ca` | `sasu_v8` | Choice: nothing drawn out by either; `train` rebuilt the cart six times in 121 steps and bought another mat |
 | `t-b6ef554be8` | `train` | Dialogue: `sasu_v8` put water resistance after strap material (a point) in one stack |
 | `t-255250c2cf` | `train` | Choice: after a stock-out, the two re-picked different rings |

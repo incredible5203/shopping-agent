@@ -43,6 +43,11 @@ decisions:
   chi² p = 0.98).
 - **v11 carries new defects** that Codex reproduced (for example, a malformed approval reply gets no question and the
   order still goes out; a per-unit cap with quantity 2 leaves no candidate).
+
+  > **Correction (December 12, after the v12 and v13-draft reviews; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** These two faults are
+  > not new in v11. They reproduce identically on v8 and v12, as do the over-cap final buys: Codex's
+  > `inherited_checks.py` gives the same result for both on all 26 observations. This reason for the v8 base is
+  > withdrawn. The other three reasons stand.
 - **One change makes the next race readable.** With a single, source-ward change, the next race result can be
   attributed.
 
@@ -87,6 +92,22 @@ before it is rebuilt.
   | 51 | -8% | -2 points |
   | 49 | +1% | +4 points |
 
+  > **Correction (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).**
+  > - **The classification was post-treatment.** These rows class runs by their whole history. A source-rule run that
+  >   switched to single questions after a pacing reply counted as "single".
+  > - **Classed by the first question, before any reply** (Codex and Kevin's Claude session, independently), stacked
+  >   minus single in held-back properties heard:
+  >   - race 50: +11.5 points;
+  >   - race 51: +8.6 points;
+  >   - race 49: a null, −0.7 with a CI of −13.0 to +11.5.
+  > - **By world type.** In worlds whose shopper never paces, the gain is +12.6 to +15.0. In pacing worlds no effect is
+  >   detectable.
+  > - **Passes.** No pass-rate effect is established in any race.
+  > - **The never-asked excess.** +6 and +7 are not significant per race; pooled over races 50-51 by task it is (15
+  >   against 4, p = 0.019).
+  > - **The principle's clause for C1** therefore reads "a measured hearing cost", not "no measured benefit" on the
+  >   race-49 row.
+
 **The expected effect.** Small: one to four more passes per 180 runs. Stacked questions lose some held-back
 properties to an earlier subject in the same question, so the net dialogue excess was +3 (race 50) and +4 (race 51),
 not +6 and +7.
@@ -112,6 +133,12 @@ not +6 and +7.
 **After C1 and C2.** `list_now`, `next_ask` and `ask_next`'s follow-up branch make the source's decisions
 (`control/agent_v8.py:7364-7368, 7412-7418, 7439-7441`). This is read from the code, not by running the control copy.
 `next_ask` filters the lanes before sorting; the source sorts and skips empty lanes, and both return the same lane.
+
+> **Correction (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** v12 runs the source's *schedule* on fork_2's own *lanes*: the PLAN ranking
+> rule, the category key, the Haiku plan route, the v1 reserve, the shelf-order lead and `reorder_lane` all still
+> differ from the source. "The source's race record stands in" (section 5) holds for the schedule only. The lane
+> departure is measured in race 51 with no cost in held-back points found, and it is on v13's register of non-source
+> inputs.
 
 ## 2. Offline checks (no cost)
 
@@ -167,6 +194,17 @@ stops and the cause is traced before freezing if any of these occurs:
   - ending-stage failures: race 51, 15 against 16 (shared validator 7 against 7); race 50, 3 against 2;
   - a carted accepted listing, then a decline: 5 against 4;
   - a relaxation note, then a second decline: 1 against 1.
+
+  > **Correction (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** "No cost" is withdrawn. These stage counts cannot see the veto:
+  > - the divergence tool tests the dialogue first;
+  > - veto swaps count as choice;
+  > - the paired spread exceeds the veto's effect;
+  > - race 50 raced v0, which has no `late_ruled_decline`.
+  >
+  > Kevin's Claude session replayed v12's own gate on the field's passing orders. The veto would hold 1 of 494, 61 of
+  > 901 and 21 of 1,093, of which 1, 49 and 15 end in a decline or a swap to a listing no passing run bought. Its
+  > key-absent clause acts in all three races. `train` v2's realised race-51 cost is 0 to about 2 runs. The veto (E2)
+  > is v13's first stage-two candidate.
 - **The `sasu_v8` control copy is not run.**
   - The replica cannot rank builds, so one paired run would decide nothing.
   - C1 and C2 return to the source's own code. The source's races 49-51 record is their evidence.

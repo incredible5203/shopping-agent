@@ -57,6 +57,13 @@ Both worlds send pacing replies to stacked messages. Race 49 sends more of them,
   pacing-heavy world. The two analyses do not agree on its sign in race 49. This stays the world-dependent rule it
   was in 7f.
 
+> **Superseded (December 12; [assessment](../../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** "Whether to stack depends on the world" rested on splits by the pacing
+> reply, a post-treatment variable.
+> - **Classed by the first question,** stacking hears more held-back properties in races 50 and 51 (+11.5, +8.6) and
+>   is a null in race 49.
+> - **By world.** Pacing is a trait of one world per race, and no effect is detectable there.
+> - **The consequence.** fork_2 v12 returned to the source's stacking (C1).
+
 ## 2. Item names with "or" in questions (Wesley's F10)
 
 **Tool.** `tools/item_or_probe.py` (`race49_item_or_probe.out`, `race50_item_or_probe.out`). Messages about one

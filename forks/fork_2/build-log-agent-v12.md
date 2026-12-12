@@ -109,6 +109,10 @@ summaries), no episode erred or hung, and every replica episode sent 3 messages,
 **The four basket goals lost.** They are `needs_not_found` on the two baskets that hold `t-0040fbe66b`,
 `t-108fbf1075`, `t-20fcb00ff0` and `t-6fd2a792df`, the same goals v11 and v8 lost.
 
+> **Correction (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** The basket gain over v8 is basket 6 alone. Baskets 1-5 have the
+> same 20 outcomes in v8, v11 and v12. Basket 6 has no known held-back requirement, and v8 declined it. The +4 is not
+> evidence for C1 or C2.
+
 **How this reading is used.** It is a safety check, not a ranking. The replica cannot rank builds (21 runs, chi²
 p = 0.98), and one run's spread is about 2 tasks. Neither instrument has the race's several-item shape, where C1
 acts. The result says that v12 broke nothing the instrument sees. It says nothing about the race gain, which the plan
@@ -198,6 +202,10 @@ Run on the user's instruction (translated): "Run a similarity check of v12 again
   below.
 - **Method.** The build gate counts identical functions as pairs (981); this tool counts distinct normalized functions
   (953). The whole-file Jaccard is the same in both (0.8008).
+
+> **Addition (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** **Binding check 3's execution trace.** v12's changed lines run in every
+> smoke episode. The short-list branch of `settle` ran on 88 of 90 replica messages (run64) and 17 of 18 basket messages
+> (run65). Name-based reachability alone is not the trace the rule asks for.
 
 **Reading.**
 - **The binding checks pass.**

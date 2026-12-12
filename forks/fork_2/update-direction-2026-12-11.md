@@ -91,6 +91,11 @@ Each item names the wrong assumption, the general change, and the **exact decisi
 ## 4. Not built (world-dependent or field-wide)
 
 - stacking questions in several-item tasks (+4.8 points in race 50, -3.1 in race 49);
+
+  > **Superseded (December 12; [assessment](../../notes/review-fork2-v12-2026-12-12/assessment-kevin.md)).** This split runs on a post-treatment variable, the pacing reply.
+  > Neither figure excluded zero, and no agent ever stacked again after a pacing reply. Classed by the first
+  > question, stacking hears more held-back properties: +11.5 (race 50), +8.6 (race 51), a null in race 49, and
+  > +12.6 to +15.0 in worlds that never pace. fork_2 v12 returned to stacking (C1).
 - item names with "or" (the race 47-48 effect not repeated in races 49-50);
 - the not-best grade after a price note when the cheapest listing was not carted first;
 - declines on tasks nobody passes;
