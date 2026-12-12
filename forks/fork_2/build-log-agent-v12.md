@@ -133,3 +133,9 @@ The bytes are frozen as `agent_v12.py` ([record](agent_v12.json)):
 
 The budget has $0.6586 left.
 
+## Status
+
+**v12 is the submission candidate.** The user decided this on December 12 (translated): "Keep v12 as a submission
+candidate and tell me the next update options that were put off." The reviews, the operational checks and the
+submission decision of section 6 still come first.
+
