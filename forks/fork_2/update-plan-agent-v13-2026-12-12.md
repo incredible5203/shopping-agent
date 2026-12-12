@@ -224,6 +224,23 @@ passes**: two agents differ on a median of 13 of 90 tasks, and C1's band is abou
 The pass band and the world split are reported descriptively only. Each pacing world holds about 12 several-item
 tasks.
 
+**Pre-registration record (December 12, about 14:00 UTC, before v13's submission on emerald/hot2).**
+- **Frozen at commit `6ce9488d1e7d1687c539ac702cce0bb14c00b666`:**
+  - the measures 1-8 above;
+  - the tools `analysis/tools/field_divergence.py`, `properties_per_run.py`, `message_yield.py`, `shopper_replies.py`,
+    `question_width.py` and `item_match_probe.py`;
+  - the E2 scripts in `analysis/e2-judge/`;
+  - the replay engine at `notes/review-fork2-v12-2026-12-12/evidence_KevinClaude/e2-veto/`.
+- **Additions from the v13 reviews:**
+  - pair by task and validator;
+  - mark inference completeness;
+  - count our own checkout attempts and lines held, missing-only against contradicted;
+  - report concentration per task.
+- **Interpretation.**
+  - **The equivalence band.** Measure 1's band of ±0.5 is the pre-registered equivalence margin.
+  - **What is diagnostic.** Measures 2-7 are diagnostic, and none is a pass-rate claim.
+  - **Any later change** to a tool or a definition is recorded as a departure, with its commit.
+
 ## 5. Operations and spend
 
 **Before any submission:**
