@@ -159,6 +159,10 @@ v12's base is v8, so the review findings v9-v11 had fixed are present again:
    stop conditions.
 4. **Freeze**, then the three reviews.
 
+**Housekeeping in the first v13 build.** Delete `CartFit.unheld_kinds`, the source's function, which has been unused
+since P-C (`d2447ed6f`) rewrote its only caller. Fork rule 2 says a removal must not leave unreachable code. The
+similarity check found it ([build log v12](build-log-agent-v12.md), originality section).
+
 **The `sasu_v8` control copy** (`control/agent_v8.py`) makes M1 a paired comparison against the source.
 - **The user's word.** AGENTS.md says "Do not execute the archived agents to inspect them". The user approved running
   the copy for measurement on December 12 (section 7), as on December 10 for the paid comparison in the README.
