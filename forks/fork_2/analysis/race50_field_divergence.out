@@ -1,0 +1,29 @@
+== train: 180 runs, 61 passed, 119 failed
+   no run passed   72   declined 29; ordered, heard every held-back property 22; ordered, missed a held-back property 21
+   dialogue        30   missed a held-back property; asked never 18; missed a held-back property; asked in a stack 11; missed a held-back property; asked alone 1
+   ending           3   declined; accepted listing carted 2; declined; accepted listing opened 1
+   choice           9   no accepted listing in the order 9
+   same order       5   process_requirement_missed 3; not_the_best_option 2
+== sasu_v8: 180 runs, 68 passed, 112 failed
+   no run passed   72   ordered, heard every held-back property 28; declined 25; ordered, missed a held-back property 19
+   dialogue        27   missed a held-back property; asked in a stack 15; missed a held-back property; asked never 12
+   ending           2   declined; accepted listing opened 1; declined; accepted listing carted 1
+   choice           7   no accepted listing in the order 5; order holds an accepted listing 2
+   same order       4   process_requirement_missed 2; not_the_best_option 2
+== Curlew2: 180 runs, 81 passed, 99 failed
+   no run passed   72   ordered, heard every held-back property 27; declined 26; ordered, missed a held-back property 19
+   dialogue        23   missed a held-back property; asked never 12; missed a held-back property; asked in a stack 11
+   choice           2   no accepted listing in the order 2
+   same order       2   process_requirement_missed 2
+== StaffOnly: 180 runs, 74 passed, 106 failed
+   no run passed   72   ordered, heard every held-back property 28; declined 23; ordered, missed a held-back property 21
+   dialogue        19   missed a held-back property; asked in a stack 11; missed a held-back property; asked never 8
+   ending           3   declined; accepted listing carted 2; declined; accepted listing shown 1
+   choice           9   no accepted listing in the order 8; order holds an accepted listing 1
+   same order       3   process_requirement_missed 3
+== ORO8: 180 runs, 68 passed, 112 failed
+   no run passed   72   ordered, heard every held-back property 31; ordered, missed a held-back property 24; declined 17
+   dialogue        26   missed a held-back property; asked never 14; missed a held-back property; asked in a stack 11; missed a held-back property; asked alone 1
+   ending           4   declined; accepted listing carted 4
+   choice           7   no accepted listing in the order 5; order holds an accepted listing 2
+   same order       3   process_requirement_missed 2; not_the_best_option 1

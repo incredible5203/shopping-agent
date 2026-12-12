@@ -1,0 +1,762 @@
+====================================================================================================
+t-255250c2cf
+-- sasu_v8 [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=34 issues=[]
+  FIND ExploreShelf: 'rings' hits=None (pages 3)
+  FIND SearchListings: 'cushion cut ring' hits=None (pages 1)
+  FIND SearchListings: 'cushion' hits=None (pages 1)
+  FIND SearchListings: 'cut' hits=None (pages 1)
+  FIND SearchListings: 'cushion' hits=None (pages 6)
+  LOOK TechnicalData: p-02b8acc90f48
+  LOOK TechnicalData: p-2074e4844562
+  LOOK TechnicalData: p-4253b7e86724
+  FIND SearchListings: 'cushion cut' hits=None (pages 1)
+  MSG  What material or color would you like for the ring?
+       -> [other] I could not tell you which I would pick there, and I am quite relaxed about it.
+  MSG  What size or stone type would you like for the ring?
+       -> [other] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+  MSG  What stone size or plating would you like for the ring?
+       -> [no preference] Honestly, I have not given that a thought, so pick whatever suits.
+  CART HoldSelection: [('p-2074e4844562', 1)] total=434
+  LOOK DescribeItem: p-2074e4844562
+  CART MyItemsSummary: [('p-2074e4844562', 1)] total=434
+  FIND SearchListings: 'cushion' hits=None (pages 5)
+  LOOK TechnicalData: p-05e6b9964d79
+  LOOK TechnicalData: p-6378cd30a44d
+  LOOK TechnicalData: p-89715cb298ec
+  CART HoldSelection: [('p-02b8acc90f48', 1)] total=656
+  CALL OrderItem: {} -> {"observation": {"fine_result": true}, "refusal": ["That pick is gone, mate, stalled right at the starting line, so we will need a new one.", "While I was stacking boxes out the back, the dollar amoun
+  CART HoldSelection: [('p-b93c3374c4d5', 1)] total=None
+  CALL OrderItem: {} -> {"fine_result": true}
+-- train [5CAQAgXx] passed label=None end=placed_order steps=33 issues=[]
+  FIND ExploreShelf: 'rings' hits=None (pages 3)
+  LOOK TechnicalData: p-02b8acc90f48
+  LOOK TechnicalData: p-0469b8817742
+  LOOK DescribeItem: p-02b8acc90f48
+  LOOK TechnicalData: p-0532056e9051
+  LOOK TechnicalData: p-00f22a401f29
+  LOOK TechnicalData: p-001a3fec2017
+  MSG  What color or size would you like for the ring?
+       -> [no preference] Leave that open, please, since I have never given it a second thought in all my years behind the counter.
+  MSG  What material or carat weight would you like for the ring?
+       -> [no preference] Honestly, I have not given that a thought, so pick whatever suits.
+  MSG  What stone type, plating or clarity would you like for the ring?
+       -> [no preference] You choose on that one, because I am cruising with no destination in mind.
+  FIND SearchListings: 'cushion cut ring' hits=None (pages 1)
+  FIND SearchListings: 'cushion' hits=None (pages 8)
+  LOOK TechnicalData: p-2074e4844562
+  LOOK TechnicalData: p-4253b7e86724
+  LOOK TechnicalData: p-05e6b9964d79
+  CART HoldSelection: [('p-2074e4844562', 1)] total=434
+  LOOK DescribeItem: p-2074e4844562
+  CART MyItemsSummary: [('p-2074e4844562', 1)] total=434
+  FIND SearchListings: 'cushion' hits=None (pages 2)
+  CALL OrderItem: {} -> {"observation": {"fine_result": true}, "refusal": ["That pick is gone, mate, stalled right at the starting line, so we will need a new one.", "While I was stacking boxes out the back, the dollar amoun
+  CART HoldSelection: [('p-05e6b9964d79', 1)] total=None
+  CART HoldSelection: [('p-4253b7e86724', 1)] total=505
+  CALL OrderItem: {} -> {"fine_result": true}
+====================================================================================================
+t-36bbeb0166
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=42 issues=[]
+  FIND hunt: 'VIT-1120' hits=2 (pages 1)
+  FIND hunt: 'leatherette VIT-1120 floor mats & cargo liners' hits=1000 (pages 5)
+  FIND hunt: 'Sorento front stabilizers' hits=1000 (pages 1)
+  FIND hunt: 'original VIT-1120 bearings, bushings & seals' hits=1000 (pages 5)
+  FIND hunt: '1 pair VIT-1120 hood scoops & vents' hits=468 (pages 5)
+  LOOK listingsLineUp: p-70570d2fdf80 p-7addc964fb0b
+  LOOK listingsLineUp: p-4ca20941abb0 p-580d33b4f270
+  LOOK listingsLineUp: p-a52f485d9dd1 p-af82a1944169
+  LOOK listingsLineUp: p-a95f5dc0550e p-dd59c6e7bba1
+  LOOK listingsLineUp: p-3a99ff77db40 p-dc7fc320e97b
+  LOOK listingsLineUp: p-13947ea665ec p-22e572153419
+  LOOK listingsLineUp: p-2f774575edcf p-3f98216eb8e7
+  LOOK listingsLineUp: p-71221f86b028 p-df84af385d50
+  LOOK listingsLineUp: p-0c784b9359c0 p-3131b86cf8a8
+  LOOK listingsLineUp: p-2a77b9ebf019 p-a396753cb8b3
+  LOOK listingsLineUp: p-0fa080feb407 p-8a90332a6b57
+  LOOK listingsLineUp: p-b842caa58624 p-f0d59a056466
+  LOOK listingsLineUp: p-15ab04aa4f3f p-9762835fbfc5
+  MSG  What type or pack size would you like for the stabilizers?
+       -> [pacing] Begging your pardon, but you're throwing more at me than I can catch, so might we take them in turn?
+  MSG  What type would you like for the stabilizers?
+       -> [requirement] Whatever else we trim, type of the stabilizers stays pinned to stabilizer bushing like a mooring line.
+  FIND hunt: 'Sorento front stabilizer bushing' hits=1000 (pages 1)
+  LOOK listingsLineUp: p-2bc1cf9ac4d2 p-d64833c30e92
+  LOOK itemInspect: p-e27f4ab44a5b
+  SET  selectionAdd: [('p-7addc964fb0b', 2), ('p-e27f4ab44a5b', 1), ('p-70570d2fdf80', 1), ('p-a95f5dc0550e', 1)] -> {"applied": true}
+  LOOK itemInspect: p-7addc964fb0b
+  LOOK itemInspect: p-e27f4ab44a5b
+  LOOK itemInspect: p-70570d2fdf80
+  LOOK itemInspect: p-a95f5dc0550e
+  CART itemsBag: [('p-70570d2fdf80', None), ('p-7addc964fb0b', None), ('p-a95f5dc0550e', None), ('p-e27f4ab44a5b', None)] total=2201
+  CALL buy: {} -> {"applied": true}
+-- train [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=73 issues=[]
+  FIND hunt: 'VIT-1120' hits=2 (pages 1)
+  FIND hunt: 'leatherette VIT-1120 floor mats & cargo liners' hits=1000 (pages 5)
+  FIND hunt: 'Sorento front stabilizers' hits=1000 (pages 1)
+  FIND hunt: 'original VIT-1120 bearings, bushings & seals' hits=1000 (pages 5)
+  FIND hunt: '1 pair VIT-1120 hood scoops & vents' hits=468 (pages 5)
+  LOOK listingsLineUp: p-70570d2fdf80 p-7addc964fb0b
+  LOOK listingsLineUp: p-4ca20941abb0 p-580d33b4f270
+  LOOK listingsLineUp: p-a52f485d9dd1 p-af82a1944169
+  LOOK listingsLineUp: p-a95f5dc0550e p-dd59c6e7bba1
+  LOOK listingsLineUp: p-3a99ff77db40 p-dc7fc320e97b
+  LOOK listingsLineUp: p-13947ea665ec p-22e572153419
+  LOOK listingsLineUp: p-2f774575edcf p-3f98216eb8e7
+  LOOK listingsLineUp: p-71221f86b028 p-df84af385d50
+  LOOK listingsLineUp: p-0c784b9359c0 p-3131b86cf8a8
+  LOOK listingsLineUp: p-2a77b9ebf019 p-a396753cb8b3
+  LOOK listingsLineUp: p-0fa080feb407 p-8a90332a6b57
+  LOOK listingsLineUp: p-b842caa58624 p-f0d59a056466
+  LOOK listingsLineUp: p-15ab04aa4f3f p-9762835fbfc5
+  MSG  What patterned would you like for the floor mats & cargo liners?
+       -> [confused] Begging your pardon, but that last message went over like Greek to a joiner; might you put it another way?
+  MSG  For the wobble on the lanes, the part you need is a stabilizer, the kind you fit under the car.
+       -> [confused] Pardon? I was halfway through sanding a door, and I'm afraid I've no idea what you were driving at.
+  SET  selectionAdd: [('p-7addc964fb0b', 2), ('p-a396753cb8b3', 1), ('p-70570d2fdf80', 1), ('p-a95f5dc0550e', 1)] -> {"applied": true}
+  LOOK itemInspect: p-7addc964fb0b
+  LOOK itemInspect: p-a396753cb8b3
+  LOOK itemInspect: p-70570d2fdf80
+  LOOK itemInspect: p-a95f5dc0550e
+  CART itemsBag: [('p-70570d2fdf80', None), ('p-7addc964fb0b', None), ('p-a396753cb8b3', None), ('p-a95f5dc0550e', None)] total=3635
+  FIND hunt: 'VIT-1120 leatherette' hits=47 (pages 1)
+  LOOK listingsLineUp: p-06012e7f24cf p-7b0ad0a15e98
+  LOOK itemInspect: p-17106e0e5e69
+  LOOK itemInspect: p-7addc964fb0b
+  LOOK itemInspect: p-a396753cb8b3
+  LOOK itemInspect: p-70570d2fdf80
+  LOOK itemInspect: p-a95f5dc0550e
+  FIND hunt: 'VIT-1120 original' hits=215 (pages 1)
+  LOOK listingsLineUp: p-01b9f9688226 p-0c5efa21eafa
+  LOOK itemInspect: p-11152133bda3
+  FIND hunt: 'VIT-1120 leatherette floor mats' hits=1000 (pages 1)
+  FIND hunt: 'VIT-1120' hits=832 (pages 1)
+  FIND hunt: 'VIT-1120 original bearing' hits=917 (pages 1)
+  FIND hunt: 'VIT-1120 hood vent pair' hits=458 (pages 1)
+  FIND hunt: 'VIT-1120' hits=730 (pages 2)
+  FIND hunt: 'VIT-1120 Sorento' hits=921 (pages 1)
+  FIND hunt: 'Sorento' hits=38 (pages 1)
+  FIND hunt: 'leatherette' hits=45 (pages 1)
+  FIND hunt: 'vit' hits=0 (pages 1)
+  FIND hunt: '1120' hits=2 (pages 1)
+  FIND hunt: 'leatherette' hits=45 (pages 3)
+  LOOK listingsLineUp: p-85550068d663 p-c6485e5ede43
+  LOOK itemInspect: p-904ba58f5e89
+  FIND hunt: 'sorento' hits=38 (pages 1)
+  FIND hunt: 'front' hits=721 (pages 1)
+  FIND hunt: 'sorento' hits=38 (pages 3)
+  LOOK listingsLineUp: p-74324568a453 p-d100d2f7848f
+  LOOK itemInspect: p-2bc1cf9ac4d2
+  FIND hunt: 'original' hits=213 (pages 1)
+  CALL buy: {} -> {"applied": true}
+====================================================================================================
+t-3b44b6a7d6
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=33 issues=[]
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-005838659065
+  LOOK read: p-005a42633156
+  LOOK read: p-00f83391a3b4
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-026d37aa40a8
+  LOOK read: p-02179c829794
+  LOOK read: p-03121145e419
+  MSG  What style or width would you like for the bookshelf?
+       -> [no preference] Open season on that one; I'll accept whatever you find.
+  MSG  What color or material would you like for the bookshelf?
+       -> [other] Skip that matter for me, because any option sits well with me.
+  MSG  What assembly, depth or drawers would you like for the bookshelf?
+       -> [requirement] I'm sticking with depth matching at most 33.1 cm, firm as lake ice in January.
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-0313ce3277bd
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-05ae980b4dc9
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 2)
+  LOOK read: p-0dd405b030c9
+  LOOK read: p-0e9e753ad5e0
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-188af04d0388
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 2)
+  LOOK read: p-1eae8320e279
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-227e1b9bfe44
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-245c78ca9ce7
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-2a31b13f885c
+  CART setToCart: [('p-2a31b13f885c', 1)] total=None
+  CART bagList: [('p-2a31b13f885c', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+-- train [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=15 issues=[]
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-005838659065
+  LOOK read: p-005a42633156
+  LOOK read: p-00f83391a3b4
+  FIND queryItems: 'bookshelves and wall shelves' hits=None (pages 1)
+  LOOK read: p-026d37aa40a8
+  LOOK read: p-02179c829794
+  LOOK read: p-03121145e419
+  MSG  What damp resistance or color would you like for the bookshelf?
+       -> [no preference] Open season on that one; I'll accept whatever you find.
+  MSG  What style or material would you like for the bookshelf?
+       -> [no preference] Honestly, that topic hasn't crossed my mind since the last snowfall, so pick whatever suits.
+  MSG  What width, depth or drawers would you like for the bookshelf?
+       -> [no preference] I'm happy with anything on that front, just as I'm happy with any weather in May.
+  CART setToCart: [('p-026d37aa40a8', 1)] total=None
+  LOOK read: p-026d37aa40a8
+  CART bagList: [('p-026d37aa40a8', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+====================================================================================================
+t-3d691c0a0b
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=46 issues=[]
+  FIND queryItems: 'character queen sheets' hits=None (pages 1)
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-00437f961cb5
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-012942e83dd7
+  FIND queryItems: 'bed sheets' hits=None (pages 7)
+  LOOK read: p-cbdc3861673d
+  LOOK read: p-597c05edd166
+  LOOK read: p-000a781f030f
+  LOOK read: p-012fb364694f
+  MSG  What recommended gender or material would you like for the bed sheets?
+       -> [no preference] I've no opinion there; the cat chooses everything in this house anyway.
+  MSG  What sheet type or age group would you like for the bed sheets?
+       -> [other] I'm drawing the line at anything but children when it comes to age group.
+  MSG  What thread count, pack size or color would you like for the bed sheets?
+       -> [other] Call me stubborn as a prairie wind, but thread count should come out to at most 300 thread count.
+  FIND queryItems: 'children character' hits=None (pages 1)
+  FIND queryItems: 'children' hits=None (pages 1)
+  FIND queryItems: 'bed sheets' hits=None (pages 6)
+  FIND queryItems: 'children character' hits=None (pages 1)
+  FIND queryItems: 'bed sheets' hits=None (pages 3)
+  LOOK read: p-08769169d6bf
+  LOOK read: p-0962daef3996
+  FIND queryItems: 'character queen sheets' hits=None (pages 6)
+  LOOK read: p-a1ab9f74af8b
+  LOOK read: p-07195a8ae5ec
+  LOOK read: p-03833651e873
+  LOOK read: p-11308687abeb
+  CART setToCart: [('p-07195a8ae5ec', 1)] total=None
+  LOOK read: p-07195a8ae5ec
+  CALL buyItem: {} -> {"fine_flag": true}
+-- train [5CAQAgXx] failed label=request_not_met end=declined steps=48 issues=[]
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-000a781f030f
+  LOOK read: p-002970aa0fa8
+  LOOK read: p-00437f961cb5
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-012942e83dd7
+  LOOK read: p-005a23270388
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-012fb364694f
+  MSG  What recommended gender or pack size would you like for the bed sheets?
+       -> [no preference] Leave that open; I won't be picky about it.
+  MSG  What material or color would you like for the bed sheets?
+       -> [other] Not something I care about, as I've got a dentist appointment to worry about instead.
+  MSG  What sheet type, thread count or size would you like for the bed sheets?
+       -> [other] Put thread count down as at most 300 thread count, and I mean that.
+  FIND queryItems: 'bed sheets' hits=None (pages 5)
+  CART queryItems: [('p-597c05edd166', None), ('p-68baf7427988', None), ('p-cbdc3861673d', None)] total=None
+  FIND queryItems: 'character twin' hits=None (pages 1)
+  FIND queryItems: 'character bedsheet' hits=None (pages 1)
+  FIND queryItems: 'bed sheets' hits=None (pages 15)
+  LOOK read: p-15f4f1e0937d
+  FIND queryItems: 'bed sheets' hits=None (pages 1)
+  LOOK read: p-168ffba28a36
+  FIND queryItems: 'bed sheets' hits=None (pages 3)
+  LOOK read: p-07195a8ae5ec
+  LOOK read: p-08769169d6bf
+  CART queryItems: [('p-773199e493ce', None), ('p-7fc71a71fdfd', None), ('p-aa2915835bb6', None)] total=None
+  LOOK read: p-18f31a5b4800
+  LOOK read: p-03833651e873
+  LOOK read: p-0962daef3996
+  CALL passOrder: {} -> {"fine_flag": true}
+====================================================================================================
+t-41307896fc
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=33 issues=[]
+  FIND SearchListings: 'skinny workwear & suits' hits=None (pages 1)
+  FIND SearchListings: 'skinny' hits=None (pages 7)
+  FIND SearchListings: 'carton' hits=None (pages 5)
+  LOOK TechnicalData: p-2c627a1354c5
+  LOOK TechnicalData: p-cb325ce3eeed
+  LOOK TechnicalData: p-77fd64e1ac0a
+  MSG  What style or length would you like for the workwear & suits?
+       -> [other] I cannot go past ankle when it comes to pants length of the workwear & suits, no matter how nice the rest looks.
+  MSG  What material or pack size would you like for the food containers?
+       -> [other] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+  MSG  What packaging or warranty type would you like for the food containers?
+       -> [requirement] When I think about packaging type of the food containers, I picture box and nothing else, even while I am stacking shelves.
+  FIND SearchListings: 'box' hits=None (pages 1)
+  LOOK TechnicalData: p-02a38f9822d7
+  LOOK TechnicalData: p-00cf509966e3
+  LOOK TechnicalData: p-037cbf5003a2
+  LOOK TechnicalData: p-6aef6c4e8931
+  LOOK TechnicalData: p-82e81e01c5f9
+  LOOK TechnicalData: p-3ad36d447a07
+  LOOK TechnicalData: p-abc4d02a3a09
+  FIND SearchListings: 'box' hits=None (pages 2)
+  LOOK TechnicalData: p-597c8f8d050a
+  LOOK TechnicalData: p-bda6ad281861
+  CART HoldSelection: [('p-6aef6c4e8931', 3), ('p-82e81e01c5f9', 2)] total=771
+  CALL OrderItem: {} -> {"fine_result": true}
+-- train [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=27 issues=[]
+  FIND SearchListings: 'skinny workwear & suits' hits=None (pages 1)
+  FIND SearchListings: 'skinny' hits=None (pages 7)
+  FIND SearchListings: 'carton' hits=None (pages 5)
+  LOOK TechnicalData: p-2c627a1354c5
+  LOOK TechnicalData: p-cb325ce3eeed
+  LOOK TechnicalData: p-77fd64e1ac0a
+  MSG  What style would you like for the workwear & suits?
+       -> [confused] Sorry love, the jargon has me spinning my wheels, so could you break it down for me?
+  MSG  What material would you like for the food containers?
+       -> [other] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+  MSG  What length, pattern or clothing material would you like for the workwear & suits?
+       -> [other] I cannot go past ankle when it comes to pants length of the workwear & suits, no matter how nice the rest looks.
+  CART HoldSelection: [('p-2c627a1354c5', 3), ('p-cb325ce3eeed', 2)] total=964
+  LOOK TechnicalData: p-6aef6c4e8931
+  LOOK TechnicalData: p-14b00f057124
+  CART HoldSelection: [('p-6aef6c4e8931', 3), ('p-cb325ce3eeed', 2)] total=745
+  LOOK DescribeItem: p-6aef6c4e8931
+  LOOK DescribeItem: p-cb325ce3eeed
+  CART MyItemsSummary: [('p-6aef6c4e8931', 3), ('p-cb325ce3eeed', 2)] total=745
+  CALL OrderItem: {} -> {"fine_result": true}
+====================================================================================================
+t-52f68bb8ca
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=47 issues=[]
+  FIND queryItems: 'LUR 7640' hits=None (pages 1)
+  FIND queryItems: 'innova stabilizers' hits=None (pages 8)
+  FIND queryItems: 'leatherette patterned floor mats & cargo liners' hits=None (pages 2)
+  FIND queryItems: 'silver hood scoops & vents' hits=None (pages 8)
+  FIND queryItems: 'chevrolet ball joints' hits=None (pages 2)
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-d2ed4bf051ec
+  LOOK read: p-69af41e85625
+  LOOK read: p-bbc59e1fd7ad
+  LOOK read: p-46374aa0fac7
+  LOOK read: p-b0b323d64e2f
+  LOOK read: p-87a113ea4f9b
+  LOOK read: p-6f8d11ce5cbc
+  LOOK read: p-575a8b0265b6
+  LOOK read: p-0f4018a84951
+  LOOK read: p-54f8fd2df820
+  LOOK read: p-712439299aef
+  LOOK read: p-44bbf0fb273e
+  LOOK read: p-7b2940a06528
+  LOOK read: p-27966ba683e1
+  LOOK read: p-8eb6eb05d2f0
+  MSG  What colour or patterned would you like for the floor mats & cargo liners?
+       -> [confused] I'm properly lost after your last reply; can you explain it in simpler terms?
+  MSG  What pack size or type would you like for the stabilizers?
+       -> [other] Could you put that in shorter words, as I'm completely at sea?
+  MSG  What material, type or hood type would you like for the hood scoops & vents?
+       -> [confused] I'm properly lost after your last reply; can you explain it in simpler terms?
+  CART setToCart: [('p-575a8b0265b6', 2), ('p-7b2940a06528', 1), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  LOOK read: p-b0b323d64e2f
+  LOOK read: p-575a8b0265b6
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-7b2940a06528
+  CART bagList: [('p-575a8b0265b6', 2), ('p-7b2940a06528', 1), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+-- train [5CAQAgXx] failed label=request_not_met end=placed_order steps=121 issues=[]
+  FIND queryItems: 'LUR 7640' hits=None (pages 1)
+  FIND queryItems: 'innova stabilizers' hits=None (pages 8)
+  FIND queryItems: 'leatherette floor mats & cargo liners' hits=None (pages 2)
+  FIND queryItems: 'silver hood scoops & vents' hits=None (pages 8)
+  FIND queryItems: 'chevrolet ball joints' hits=None (pages 2)
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-d2ed4bf051ec
+  LOOK read: p-69af41e85625
+  LOOK read: p-bbc59e1fd7ad
+  LOOK read: p-46374aa0fac7
+  LOOK read: p-b0b323d64e2f
+  LOOK read: p-9f343afdf69b
+  LOOK read: p-6f8d11ce5cbc
+  LOOK read: p-87a113ea4f9b
+  LOOK read: p-0f4018a84951
+  LOOK read: p-54f8fd2df820
+  LOOK read: p-712439299aef
+  LOOK read: p-66b39956b1dc
+  LOOK read: p-7b2940a06528
+  LOOK read: p-27966ba683e1
+  LOOK read: p-8eb6eb05d2f0
+  MSG  What patterned would you like for the floor mats & cargo liners?
+       -> [other] Mist on the windshield, that's how your last message struck me; please clear it up.
+  MSG  What pack size would you like for the stabilizers?
+       -> [other] Mist on the windshield, that's how your last message struck me; please clear it up.
+  MSG  What material would you like for the hood scoops & vents?
+       -> [confused] Too many fancy terms for a Tuesday morning, so give me that again in simple language.
+  CART setToCart: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  LOOK read: p-b0b323d64e2f
+  LOOK read: p-9f343afdf69b
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-7b2940a06528
+  CART bagList: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  CART setToCart: [('p-712439299aef', 1), ('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-f7b0c2baaf14', 1)] total=None
+  LOOK read: p-712439299aef
+  LOOK read: p-9f343afdf69b
+  LOOK read: p-f7b0c2baaf14
+  CART bagList: [('p-712439299aef', 1), ('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-f7b0c2baaf14', 1)] total=None
+  FIND queryItems: 'innova front stabilizer' hits=None (pages 1)
+  CART setToCart: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-d2ed4bf051ec', 1), ('p-f7b0c2baaf14', 1)] total=None
+  LOOK read: p-d2ed4bf051ec
+  LOOK read: p-9f343afdf69b
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-7b2940a06528
+  CART bagList: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-d2ed4bf051ec', 1), ('p-f7b0c2baaf14', 1)] total=None
+  FIND queryItems: 'innova rear stabilizer' hits=None (pages 1)
+  FIND queryItems: 'innova front 7640' hits=None (pages 1)
+  LOOK read: p-27af9d3ce71b
+  LOOK read: p-7b7d1a4714dc
+  LOOK read: p-5ecc9b98f5b0
+  FIND queryItems: 'stabilizers' hits=None (pages 6)
+  FIND queryItems: 'innova stabilizer link 7640' hits=None (pages 1)
+  FIND queryItems: 'toyota innova front stabilizer link set' hits=None (pages 1)
+  CART setToCart: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  LOOK read: p-b0b323d64e2f
+  LOOK read: p-9f343afdf69b
+  LOOK read: p-f7b0c2baaf14
+  LOOK read: p-7b2940a06528
+  CART bagList: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-b0b323d64e2f', 1), ('p-f7b0c2baaf14', 1)] total=None
+  FIND queryItems: 'stabilizers' hits=None (pages 6)
+  LOOK read: p-0405915bada8
+  LOOK read: p-256f2fdca2f0
+  LOOK read: p-f4960b3c964b
+  LOOK read: p-e0c705636cfb
+  FIND queryItems: 'innova stabilizers' hits=None (pages 17)
+  FIND queryItems: 'innova' hits=None (pages 1)
+  FIND queryItems: 'front stabilizers' hits=None (pages 1)
+  FIND queryItems: 'leatherette liners' hits=None (pages 8)
+  LOOK read: p-b993e604e569
+  LOOK read: p-983b06d108dc
+  LOOK read: p-9335c452a5c0
+  LOOK read: p-079b5020068a
+  LOOK read: p-2ee011f53643
+  CART setToCart: [('p-7b2940a06528', 1), ('p-9f343afdf69b', 2), ('p-b993e604e569', 1), ('p-f7b0c2baaf14', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+====================================================================================================
+t-908d998fcc
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=35 issues=[]
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  FIND SearchListings: 'silver boots' hits=None (pages 1)
+  FIND SearchListings: 'silver' hits=None (pages 1)
+  LOOK DescribeItem: p-007428dfc106
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  FIND SearchListings: "silver women's boots" hits=None (pages 1)
+  CART SearchListings: [('p-0015c79bd4e9', None), ('p-007428dfc106', None), ('p-00af63e39f40', None), ('p-00ce75a35e72', None), ('p-02659f819efe', None), ('p-027400b1d01f', None), ('p-02a3156c6e06', None), ('p-02b7046f744b', None)] total=None
+  LOOK TechnicalData: p-0314c2f49802
+  LOOK TechnicalData: p-004406eb1915
+  LOOK TechnicalData: p-007428dfc106
+  MSG  What size or style would you like for the boots?
+       -> [no preference] Surprise me on that front, because I am not attached to any option.
+  MSG  What heel type or material would you like for the boots?
+       -> [no preference] Anything goes on that, love, because I am as open as the shop door on a Saturday.
+  MSG  What color or heel style would you like for the boots?
+       -> [no preference] You choose on that one, because I am cruising with no destination in mind.
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  FIND SearchListings: 'silver ankle boots' hits=None (pages 1)
+  FIND ExploreShelf: "women's boots" hits=None (pages 4)
+  FIND SearchListings: 'silver boot women' hits=None (pages 1)
+  FIND SearchListings: 'metallic silver women ankle bootie' hits=None (pages 1)
+  FIND ExploreShelf: "women's boots" hits=None (pages 6)
+  LOOK TechnicalData: p-1f310cb1e804
+  LOOK TechnicalData: p-1759613ecbe3
+  FIND SearchListings: 'silver boots' hits=None (pages 1)
+  LOOK TechnicalData: p-053b6d72f26a
+  LOOK TechnicalData: p-041de8ddde5e
+  CALL RefuseNow: {} -> {"observation": {"fine_result": true}, "refusal": ["I have loosened up on color, the way you ease off the clutch on a hill."]}
+  CART HoldSelection: [('p-0314c2f49802', 1)] total=None
+  CALL OrderItem: {} -> {"fine_result": true}
+-- train [5CAQAgXx] failed label=request_not_met end=declined steps=33 issues=[]
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  FIND SearchListings: "silver women's boots" hits=None (pages 1)
+  FIND SearchListings: 'silver' hits=None (pages 1)
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  FIND SearchListings: 'silver boots' hits=None (pages 1)
+  FIND SearchListings: 'silver ankle boot women' hits=None (pages 1)
+  FIND SearchListings: 'colour silver' hits=None (pages 1)
+  FIND ExploreShelf: "women's boots" hits=None (pages 1)
+  LOOK DescribeItem: p-0314c2f49802
+  LOOK DescribeItem: p-004406eb1915
+  MSG  What size or material would you like for the women's boots?
+       -> [no preference] You choose on that one, because I am cruising with no destination in mind.
+  MSG  What boot style or shaft height would you like for the women's boots?
+       -> [no preference] You choose on that one, because I am cruising with no destination in mind.
+  MSG  What heel height, closure type or width would you like for the women's boots?
+       -> [other] I could not tell you which I would pick there, and I am quite relaxed about it.
+  FIND ExploreShelf: "women's boots" hits=None (pages 2)
+  CART SearchListings: [('p-0015c79bd4e9', None), ('p-00ce75a35e72', None), ('p-02a5ab12f8df', None), ('p-02b7046f744b', None), ('p-02fa4330f873', None), ('p-031a19ebbbfd', None), ('p-04676492fe0d', None), ('p-04cb804015ff', None)] total=None
+  FIND ExploreShelf: "women's boots" hits=None (pages 3)
+  FIND SearchListings: 'silver leather women boots' hits=None (pages 1)
+  FIND ExploreShelf: "women's boots" hits=None (pages 2)
+  CART SearchListings: [('p-0015c79bd4e9', None), ('p-007428dfc106', None), ('p-00af63e39f40', None), ('p-00ce75a35e72', None), ('p-02659f819efe', None), ('p-027400b1d01f', None), ('p-02a3156c6e06', None), ('p-02b7046f744b', None)] total=None
+  FIND ExploreShelf: "women's boots" hits=None (pages 6)
+  FIND SearchListings: "silver women's boots" hits=None (pages 1)
+  CALL RefuseNow: {} -> {"observation": {"fine_result": true}, "refusal": ["I have loosened up on color, the way you ease off the clutch on a hill."]}
+  CART HoldSelection: [('p-0c8017cd7c16', 1)] total=None
+  CALL RefuseNow: {} -> {"fine_result": true}
+====================================================================================================
+t-b6ef554be8
+-- sasu_v8 [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=36 issues=[]
+  FIND queryItems: 'formal' hits=None (pages 3)
+  FIND queryItems: 'China movement watch' hits=None (pages 3)
+  FIND queryItems: 'China watch' hits=None (pages 3)
+  FIND queryItems: 'movement country China' hits=None (pages 1)
+  LOOK read: p-03cb314e4549
+  LOOK read: p-05a12c6e7b14
+  LOOK read: p-076e3d20d8b6
+  LOOK read: p-079f2d226984
+  LOOK read: p-08e747575617
+  LOOK read: p-0a870b4df83e
+  LOOK read: p-ead6506efdbf
+  LOOK read: p-acf6cf28c583
+  LOOK read: p-4709edf9d505
+  MSG  What watch dial size or gender would you like for the watch?
+       -> [no preference] Open season on that one; I'll accept whatever you find.
+  MSG  What color or case shape would you like for the watch?
+       -> [no preference] I've no opinion there; the cat chooses everything in this house anyway.
+  MSG  What strap material, dial glass or water resistance would you like for the watch?
+       -> [requirement] After forty years of Saturday errands, I'll only accept strap material that comes to leather.
+  FIND queryItems: 'leather China' hits=None (pages 1)
+  FIND queryItems: 'leather strap watch' hits=None (pages 1)
+  LOOK read: p-e4214ce8f0e0
+  LOOK read: p-eff73fee9016
+  CART setToCart: [('p-acf6cf28c583', 1)] total=None
+  FIND queryItems: 'leather strap watch' hits=None (pages 2)
+  LOOK read: p-2a1b2a19db92
+  FIND queryItems: 'leather strap watch' hits=None (pages 3)
+  LOOK read: p-acf6cf28c583
+  CART bagList: [('p-acf6cf28c583', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+-- train [5CAQAgXx] passed label=None end=placed_order steps=32 issues=[]
+  FIND queryItems: 'formal' hits=None (pages 3)
+  FIND queryItems: 'China movement' hits=None (pages 3)
+  FIND queryItems: 'China' hits=None (pages 3)
+  LOOK read: p-05a12c6e7b14
+  LOOK read: p-076e3d20d8b6
+  LOOK read: p-08e747575617
+  LOOK read: p-0a870b4df83e
+  LOOK read: p-2a2a0bef6092
+  LOOK read: p-2fd9a7cfe10e
+  LOOK read: p-4709edf9d505
+  LOOK read: p-5625cc4646f6
+  MSG  What watch dial size or case shape would you like for the watch?
+       -> [no preference] Honestly, that topic hasn't crossed my mind since the last snowfall, so pick whatever suits.
+  MSG  What gender or strap material would you like for the watch?
+       -> [requirement] I'm sticking with strap material matching leather, firm as lake ice in January.
+  MSG  What color, dial glass or water resistance would you like for the watch?
+       -> [other] Put water resistance down as no waterproof, and I mean that.
+  FIND queryItems: 'leather China' hits=None (pages 1)
+  FIND queryItems: 'leather no waterproof' hits=None (pages 1)
+  LOOK read: p-eff73fee9016
+  LOOK read: p-74a359eaae17
+  CART setToCart: [('p-eff73fee9016', 1)] total=None
+  FIND queryItems: 'leather no waterproof' hits=None (pages 1)
+  LOOK read: p-7f6e3982d07f
+  LOOK read: p-83115dea6314
+  LOOK read: p-8b3b94d7d869
+  LOOK read: p-eff73fee9016
+  CART bagList: [('p-eff73fee9016', 1)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+====================================================================================================
+t-bf5645d595
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=31 issues=[]
+  FIND hunt: 'bed sheets' hits=1000 (pages 1)
+  FIND hunt: '16.7 inch clothes hangers' hits=1000 (pages 1)
+  FIND hunt: 'clothes hangers' hits=687 (pages 1)
+  FIND hunt: '16.7 inch clothes hangers' hits=1000 (pages 1)
+  LOOK listingsLineUp: p-3e7e53eb4b7b p-46169c7da230
+  LOOK listingsLineUp: p-912416e7233c p-da5bc2297ef3
+  LOOK listingsLineUp: p-2578889ba9b8 p-9e15c76a4167
+  LOOK listingsLineUp: p-3ddd145b4cc3 p-dbaec3be084f
+  LOOK listingsLineUp: p-5bb2d428e64b p-86ffada46f1f
+  LOOK listingsLineUp: p-7443d8a6080f p-fee7a0777e18
+  LOOK listingsLineUp: p-50752e5ed8be p-84057d871bfa
+  MSG  What color or material would you like for the clothes hangers?
+       -> [pacing] Could we take it a bit steadier, with one matter put to me and then the next?
+  MSG  What color would you like for the clothes hangers?
+       -> [requirement] Whatever else we trim, color of the clothes hangers stays pinned to walnut like a mooring line.
+  FIND hunt: 'walnut clothes hangers' hits=690 (pages 1)
+  LOOK listingsLineUp: p-e6be4573df0b p-fd49e24b9dca
+  LOOK itemInspect: p-696a0c4374ec
+  LOOK listingsLineUp: p-696a0c4374ec p-d18a5647b24b
+  LOOK itemInspect: p-e800259b6a8f
+  LOOK itemInspect: p-b8b5c4398b22
+  FIND hunt: 'plain bed sheets' hits=1000 (pages 1)
+  SET  selectionAdd: [('p-e800259b6a8f', 1)] -> {"applied": true}
+  LOOK listingsLineUp: p-80aa61b7ff10 p-d5988df21ecb
+  SET  selectionAdd: [('p-e800259b6a8f', 1), ('p-80aa61b7ff10', 3)] -> {"applied": true}
+  LOOK itemInspect: p-e800259b6a8f
+  LOOK itemInspect: p-80aa61b7ff10
+  CART itemsBag: [('p-80aa61b7ff10', None), ('p-e800259b6a8f', None)] total=4730
+  LOOK listingsLineUp: p-36a24836db41 p-48040a2386a0
+  LOOK listingsLineUp: p-8921986d58ab p-a94de005d482
+  LOOK listingsLineUp: p-18e5d9f9fbc9 p-e9a4b17b95cf
+  LOOK listingsLineUp: p-2d357a7d0245 p-706c4a86a8bc
+  CALL buy: {} -> {"applied": true}
+-- train [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=19 issues=[]
+  FIND hunt: 'plain bed sheets' hits=1000 (pages 1)
+  FIND hunt: '16.7 inch clothes hangers' hits=1000 (pages 1)
+  FIND hunt: 'clothes hangers' hits=687 (pages 1)
+  FIND hunt: '16.7 inch clothes hangers' hits=1000 (pages 1)
+  LOOK listingsLineUp: p-3e7e53eb4b7b p-a94de005d482
+  LOOK listingsLineUp: p-da5bc2297ef3 p-e9a4b17b95cf
+  LOOK listingsLineUp: p-9e15c76a4167 p-d5988df21ecb
+  LOOK listingsLineUp: p-3ddd145b4cc3 p-d40aa2b5e9f2
+  LOOK listingsLineUp: p-18e5d9f9fbc9 p-5bb2d428e64b
+  LOOK listingsLineUp: p-36a24836db41 p-7443d8a6080f
+  LOOK listingsLineUp: p-48040a2386a0 p-84057d871bfa
+  MSG  What size would you like for the bed sheets?
+       -> [confused] My old head's not taking it in, so could we have that once more, nice and simple?
+  FIND hunt: 'clothes hangers 16.7 inch wide' hits=1000 (pages 1)
+  MSG  Shall I show you the clothes hangers that measure at least 16.7 inches across?
+       -> [confused] Begging your pardon, but that last message went over like Greek to a joiner; might you put it another way?
+  SET  selectionAdd: [('p-36a24836db41', 3), ('p-5bb2d428e64b', 1)] -> {"applied": true}
+  LOOK itemInspect: p-36a24836db41
+  LOOK itemInspect: p-5bb2d428e64b
+  CART itemsBag: [('p-36a24836db41', None), ('p-5bb2d428e64b', None)] total=5841
+  CALL buy: {} -> {"applied": true}
+====================================================================================================
+t-e0bc813fa3
+-- sasu_v8 [5CAQAgXx] passed label=None end=placed_order steps=35 issues=[]
+  FIND hunt: 'blazers and vests' hits=0 (pages 1)
+  FIND hunt: 'party blazer vest' hits=959 (pages 3)
+  LOOK listingsLineUp: p-a8041659dbab p-af1f897c529e
+  LOOK listingsLineUp: p-2168827bac45 p-3566d99a9223
+  LOOK itemInspect: p-a45b3ecb2cfd
+  LOOK listingsLineUp: p-20839bb9f956 p-669dfef1e141
+  MSG  What collar type or pattern would you like for the blazer or vest?
+       -> [other] I'm reading this on my dinner break, so I'd be grateful for a short question apiece.
+  MSG  What collar type would you like for the blazer or vest?
+       -> [requirement] I'd be obliged if you'd stick to v-neck regarding collar type, for I'll go no other road.
+  FIND hunt: 'v-neck party' hits=442 (pages 1)
+  LOOK listingsLineUp: p-15196fec2283 p-32aceaa5f3c0
+  LOOK itemInspect: p-5df7dbfe4d88
+  FIND hunt: 'party v-neck vest blazer' hits=965 (pages 4)
+  SET  selectionAdd: [('p-a45b3ecb2cfd', 1)] -> {"applied": true}
+  LOOK itemInspect: p-a60be5509f81
+  FIND hunt: 'Blazers & Vests' hits=63 (pages 6)
+  LOOK listingsLineUp: p-50127906a5cb p-b7b853e50516
+  SET  selectionAdd: [('p-a8041659dbab', 1)] -> {"applied": true}
+  LOOK listingsLineUp: p-5d0cc48598df p-ae1fc85b6ac0
+  LOOK itemInspect: p-5d0cc48598df
+  FIND hunt: 'v-neck party' hits=442 (pages 2)
+  LOOK listingsLineUp: p-5d0cc48598df p-b9136f2e087b
+  SET  selectionAdd: [('p-b9136f2e087b', 1)] -> {"applied": true}
+  CALL buy: {} -> {"observation": {"applied": true}, "refusal": ["Pardon me for interrupting, but that suggestion of yours is marked differently now, and I thought it only civil to say."]}
+  CALL buy: {} -> {"rari": ["Pardon me for interrupting, but that suggestion of yours is marked differently now, and I thought it only civil to say."], "tajudi": {"applied": true}}
+-- train [5CAQAgXx] failed label=process_requirement_missed end=placed_order steps=34 issues=[]
+  FIND hunt: 'party blazer vest' hits=959 (pages 3)
+  FIND hunt: 'blazers' hits=0 (pages 1)
+  LOOK listingsLineUp: p-a8041659dbab p-af1f897c529e
+  LOOK itemInspect: p-3566d99a9223
+  LOOK itemInspect: p-a45b3ecb2cfd
+  FIND hunt: 'Blazers & Vests' hits=656 (pages 3)
+  LOOK listingsLineUp: p-20839bb9f956 p-669dfef1e141
+  MSG  What color or closure would you like for the blazer or vest?
+       -> [other] Pick what you like on that front, for I've never given it a second thought.
+  MSG  What collar type, pattern or size class would you like for the blazer or vest?
+       -> [other] If you'd be so kind, pick the most pressing matter and put just that to me.
+  LOOK listingsLineUp: p-0178d859a1eb p-059d9000ebf2
+  SET  selectionAdd: [('p-a45b3ecb2cfd', 1)] -> {"applied": true}
+  FIND hunt: 'party blazers' hits=957 (pages 7)
+  LOOK itemInspect: p-a45b3ecb2cfd
+  CART itemsBag: [('p-a45b3ecb2cfd', None)] total=270
+  FIND hunt: 'Blazers & Vests' hits=63 (pages 5)
+  LOOK listingsLineUp: p-50127906a5cb p-b7b853e50516
+  SET  selectionAdd: [('p-50127906a5cb', 1)] -> {"applied": true}
+  CALL buy: {} -> {"observation": {"applied": true}, "refusal": ["Pardon me for interrupting, but that suggestion of yours is marked differently now, and I thought it only civil to say."]}
+  CALL itemsBag: {} -> {"rari": ["Pardon me for interrupting, but that suggestion of yours is marked differently now, and I thought it only civil to say."], "tajudi": {"cart_total_cost": 73, "trolley_lines": [{"charge_amoun
+  CALL buy: {} -> {"applied": true}
+====================================================================================================
+t-fe02ea0df3
+-- sasu_v8 [5CAQAgXx] failed label=request_not_met end=placed_order steps=44 issues=[]
+  FIND queryItems: 'bedding sets' hits=None (pages 2)
+  FIND queryItems: 'silk mattress pads and pillows' hits=None (pages 2)
+  FIND queryItems: 'wool blend cribs & cots' hits=None (pages 2)
+  FIND queryItems: 'geometric bed sheets' hits=None (pages 2)
+  FIND queryItems: 'bed sheets' hits=None (pages 2)
+  FIND queryItems: 'deep pocket mattress pads, protectors & toppers' hits=None (pages 2)
+  LOOK read: p-233cab7f6394
+  LOOK read: p-1818a9949405
+  LOOK read: p-19507941d3d8
+  LOOK read: p-064af7c4eff8
+  LOOK read: p-7808ff7591a9
+  LOOK read: p-d2ad2e8aa388
+  LOOK read: p-df3b7cd288dd
+  LOOK read: p-1f287621bfac
+  LOOK read: p-369efe47363e
+  LOOK read: p-19ed68bb83e9
+  LOOK read: p-a8cd92657dfd
+  LOOK read: p-b84d7ab1b3b9
+  LOOK read: p-76b9dfc12d4b
+  LOOK read: p-abbca9b44f81
+  LOOK read: p-f75a8f68db29
+  LOOK read: p-50d910168d4e
+  LOOK read: p-42a24b19e2a3
+  LOOK read: p-68535091d9f8
+  LOOK read: p-b4211009725b
+  LOOK read: p-e5559a273109
+  MSG  What colour or weight would you like for the cribs & cots?
+       -> [other] Hold on, that last bit blew right by me like a prairie gust; please repeat it.
+  MSG  What pattern or material would you like for the bedding sets?
+       -> [confused] Your last note left me in a whiteout, so kindly explain it again.
+  MSG  What color, size or pattern would you like for the mattress pads or pillows?
+       -> [confused] That message was fog to me, so please try it again in everyday words.
+  CART setToCart: [('p-064af7c4eff8', 2), ('p-1f287621bfac', 1), ('p-50d910168d4e', 2), ('p-7808ff7591a9', 2)] total=None
+  LOOK read: p-f55aafc6da25
+  CART setToCart: [('p-064af7c4eff8', 2), ('p-1f287621bfac', 1), ('p-50d910168d4e', 2), ('p-7808ff7591a9', 2), ('p-f55aafc6da25', 2)] total=None
+  LOOK read: p-1f287621bfac
+  LOOK read: p-50d910168d4e
+  LOOK read: p-7808ff7591a9
+  LOOK read: p-064af7c4eff8
+  CART bagList: [('p-064af7c4eff8', 2), ('p-1f287621bfac', 1), ('p-50d910168d4e', 2), ('p-7808ff7591a9', 2), ('p-f55aafc6da25', 2)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+-- train [5CAQAgXx] passed label=None end=placed_order steps=51 issues=[]
+  FIND queryItems: 'bedding sets' hits=None (pages 2)
+  FIND queryItems: 'silk pillows' hits=None (pages 2)
+  FIND queryItems: 'pillows' hits=None (pages 1)
+  FIND queryItems: 'wool blend cribs & cots' hits=None (pages 2)
+  FIND queryItems: 'geometric bed sheets' hits=None (pages 2)
+  FIND queryItems: 'bed sheets' hits=None (pages 2)
+  FIND queryItems: 'deep pocket mattress pads' hits=None (pages 2)
+  FIND queryItems: 'mattress pads' hits=None (pages 2)
+  LOOK read: p-233cab7f6394
+  LOOK read: p-df3b7cd288dd
+  LOOK read: p-064af7c4eff8
+  LOOK read: p-19507941d3d8
+  LOOK read: p-7808ff7591a9
+  LOOK read: p-d2ad2e8aa388
+  LOOK read: p-39b13280240a
+  LOOK read: p-19ed68bb83e9
+  LOOK read: p-abbca9b44f81
+  LOOK read: p-369efe47363e
+  LOOK read: p-a8cd92657dfd
+  LOOK read: p-71580f47e8cd
+  LOOK read: p-06464d42c8b7
+  LOOK read: p-1f287621bfac
+  LOOK read: p-f75a8f68db29
+  LOOK read: p-50d910168d4e
+  LOOK read: p-8928b9082329
+  LOOK read: p-76b9dfc12d4b
+  LOOK read: p-b4211009725b
+  LOOK read: p-e5559a273109
+  MSG  What pattern would you like for the pillows?
+       -> [confused] Pardon me, but I couldn't work out your last message; could you send it differently?
+  MSG  What weight would you like for the cribs & cots?
+       -> [confused] My glasses were on the counter and your message was Greek besides, so once more please.
+  MSG  What pattern would you like for the bedding sets?
+       -> [confused] Your last note left me in a whiteout, so kindly explain it again.
+  LOOK read: p-42a24b19e2a3
+  LOOK read: p-b84d7ab1b3b9
+  FIND queryItems: 'LIK-3410 bedding sets' hits=None (pages 1)
+  FIND queryItems: 'Vimo 341 bedding set' hits=None (pages 1)
+  FIND queryItems: 'bedding sets' hits=None (pages 1)
+  LOOK read: p-01c2b38005de
+  CART setToCart: [('p-01c2b38005de', 2), ('p-064af7c4eff8', 2), ('p-369efe47363e', 1), ('p-42a24b19e2a3', 2), ('p-7808ff7591a9', 2)] total=None
+  LOOK read: p-369efe47363e
+  LOOK read: p-42a24b19e2a3
+  LOOK read: p-7808ff7591a9
+  LOOK read: p-064af7c4eff8
+  CART bagList: [('p-01c2b38005de', 2), ('p-064af7c4eff8', 2), ('p-369efe47363e', 1), ('p-42a24b19e2a3', 2), ('p-7808ff7591a9', 2)] total=None
+  CALL buyItem: {} -> {"fine_flag": true}
+
+11 tasks
