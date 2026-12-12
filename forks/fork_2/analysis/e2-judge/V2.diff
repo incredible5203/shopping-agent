@@ -1,0 +1,15 @@
+12093c12093
+<             if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))) and (not self.held_under_twin(ident, prop, value, number)):
+---
+>             if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))) and (not self.held_under_twin(ident, prop, value, number)) and (not self.value_elsewhere(ident, prop, value)):
+12099a12100,12109
+> 
+>     def value_elsewhere(self, ident: str, prop: str, value: str) -> bool:
+>         want = _bare_value(value).strip()
+>         if not want or re.search('\\d', want) or re.match(NEAR_NEGATED, want, re.I):
+>             return False
+>         record = self.full.get(ident) or {}
+>         if any((_near_holds(want, str(v), _ignored(prop, k)) for k, v in self.short_pairs(ident).items() if str(v).strip())):
+>             return True
+>         text = ' '.join((str(record.get(k) or '') for k in record if re.search('title|name|heading|headline|description|detail|summary', str(k), re.I)))
+>         return bool(text) and _near_holds(want, text, _ignored(prop))

@@ -20,7 +20,6 @@ QUIET_WORD = 4
 PAGE_ATTR_CHARS = 700
 PAGE_REST_CHARS = 300
 NO_NAME = ('none', 'null', 'n/a', 'unknown')
-RULED_HOLDS = 2
 AFFORD_SHARE = 0.8
 AFFORD_FLOOR = 256
 RUN_CAPS = ((2.0, 30), (5.0, 90))
@@ -7566,9 +7565,7 @@ class Interview:
 
     def _state(self) -> None:
         self.asked = False
-        self.lane_misses: dict[int, int] = {}
         self.lane_rank: dict[int, dict[str, int]] = {}
-        self.lane_asked: dict[int, set[str]] = {}
         self.plan_order: list[int] = []
         self.lanes: dict[int, list[str]] = {}
         self.lane_found: dict[int, int] = {}
@@ -7978,7 +7975,6 @@ class Interview:
         return batch
 
     def settle(self, number: int, labels: list[str], shown: bool, new: list[str], crowded: bool) -> None:
-        self.lane_asked.setdefault(number, set()).update((_words(label) for label in labels))
         used = self.lane_used.setdefault(number, set())
         if len(labels) == 1:
             used.add(_words(labels[0]))
@@ -8016,7 +8012,6 @@ class Interview:
         ahead = labels[hit + 1:] if hit >= 0 else labels[:0:-1]
         used.update((_words(label) for label in labels[:max(hit, 0) + 1]))
         rest = [label for label in self.lanes.get(number) or [] if label not in labels]
-        self.lane_misses[number] = 0 if hit >= 0 else self.lane_misses.get(number, 0) + 1
         merged = ahead + rest
         rank = self.lane_rank.get(number) or {}
         self.lanes[number] = sorted(merged, key=lambda label: (rank.get(label, len(rank)), merged.index(label)))
@@ -11313,11 +11308,6 @@ class CartFit:
         held = [str((self.rows.get(i) or self.full.get(i) or {}).get(cat_key) or '') for i in ids]
         return [n for n, item in enumerate(self.items, 1) if not any((self.owns(item, label) for label in held))]
 
-    def unheld_kinds(self, cat_key, ids):
-        labels = [str(r.get(cat_key) or '') for r in self.rows.values()]
-        held = [str((self.rows.get(i) or {}).get(cat_key) or '') for i in ids]
-        return [n for n, item in enumerate(self.items, 1) if any((self.owns(item, label) for label in labels)) and (not any((self.owns(item, label) for label in held)))]
-
     def unheld_items(self) -> list[int]:
         return self.missing_items() if self.cart_ids() else list(range(1, len(self.items) + 1))
 
@@ -12420,8 +12410,6 @@ class Ending:
         self.confirmed: str | None = None
         self.completed = False
         self.sound_tried = False
-        self.ruled_held: dict[str, int] = {}
-        self.ruled_swapped: dict[str, str] = {}
 
     def audit(self) -> str:
         mark = self.state_mark()
@@ -12688,87 +12676,6 @@ class Ending:
                 out.append((ident, owners[0], reasons[0]))
         return out
 
-    def swap_ruled(self, keep: int, hold: bool=False, loose: bool=False) -> tuple[list[tuple[str, str, int, str]], list[tuple[str, int, str]], list[tuple[str, int, str]]]:
-        swapped: list[tuple[str, str, int, str]] = []
-        stuck: list[tuple[str, int, str]] = []
-        again: list[tuple[str, int, str]] = []
-        if not self.roles.get('cart') or self.finished:
-            return (swapped, stuck, again)
-        for line, number, reason in self.ruled_lines(read=hold, loose=loose):
-            if hold and line in self.ruled_swapped and self.ruled_held.get(line, 0) < RULED_HOLDS:
-                again.append((line, number, reason))
-                continue
-            others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
-            qty = self.items[number - 1].qty
-            pick = next((i for i in self.ranked_fits(number, set(others) | {line}) if (not hold or self.states_needs(i, number)) and self.plan_affordable({**others, i: qty})), None)
-            if pick is None and loose:
-                pick = next((i for i in self.unruled(number, set(others) | {line}) if self.plan_affordable({**others, i: qty})), None)
-            if pick and self.run_cart({**others, pick: qty}, [line], keep):
-                swapped.append((line, pick, number, reason))
-                self.trace.append({'kind': 'ruled_swap', 'item': number, 'out': line, 'in': pick, 'reason': reason[:120], 'again': line in self.ruled_swapped})
-                self.ruled_swapped[line] = pick
-            else:
-                stuck.append((line, number, reason))
-            if self.finished:
-                break
-        return (swapped, stuck, again)
-
-    def settled_back(self, name: str, args: dict[str, Any]) -> str:
-        if not self.ruled_swapped:
-            return ''
-        spec = self.schemas.get(name, {}).get('properties') or {}
-        if any((isinstance((spec.get(k) or {}).get('enum'), list) and len(spec[k]['enum']) >= 2 and (v in spec[k]['enum'][1:]) for k, v in args.items())):
-            return ''
-        if any(((_count(v) or 0) <= 0 for v in args.values() if not isinstance(v, (str, list, dict)) and _count(v) is not None)):
-            return ''
-        ids = [v for v in args.values() if isinstance(v, str) and v in self.rows]
-        ids += [x for v in args.values() if isinstance(v, list) for line in v if isinstance(line, dict) and all(((_count(c) or 0) > 0 for c in line.values() if not isinstance(c, str) and _count(c) is not None)) for x in line.values() if isinstance(x, str) and x in self.rows]
-        cart = set(self.cart_ids())
-        owned = self.line_items()
-        for line in ids:
-            kept = self.ruled_swapped.get(line)
-            number = owned.get(kept, 0) if kept else 0
-            if not number or kept not in cart or line in cart or (not self.buyable(kept)) or self.sold_out(kept) or (not self.line_proven(kept, number)):
-                continue
-            why = self.ruled_out(line, number, True)
-            if why:
-                self.trace.append({'kind': 'settled_kept', 'line': kept, 'back': line, 'reason': str(why)[:120]})
-                return f'{line} is ruled out for item {number} ({why}): its own record does not state it. {kept}, which Aura put in its place, states every requirement of item {number} in its record. Keep {kept} and check out.'
-        return ''
-
-    def ruled_hold(self) -> str:
-        if self.left() <= self.tail() + 2:
-            return ''
-        before = dict(self.ruled_swapped)
-        swapped, stuck, again = self.swap_ruled(self.tail() + 1, True)
-        text = ' '.join((f'{old} was ruled out for item {number} ({why}), so Aura replaced it with {new}, which no record rules out.' for old, new, number, why in swapped if old not in before))
-        for line, number, why in again:
-            self.ruled_held[line] = self.ruled_held.get(line, 0) + 1
-            self.trace.append({'kind': 'ruled_again', 'item': number, 'line': line, 'held': self.ruled_held[line]})
-        text += ' ' + ' '.join((f'{line} was carted again, but its record has not changed: it is ruled out for item {number} ({why}). Keep {before.get(line)} or another listing whose own record meets it, then check out.' for line, number, why in again))
-        fresh = [(line, number, why) for line, number, why in stuck if self.ruled_held.get(line, 0) < RULED_HOLDS]
-        if fresh:
-            for line, _, _ in fresh:
-                self.ruled_held[line] = self.ruled_held.get(line, 0) + 1
-            text += ' ' + ' '.join((self.ruled_note(line, number, why) for line, number, why in fresh))
-        elif stuck:
-            self.trace.append({'kind': 'ruled_decline', 'lines': [line for line, _, _ in stuck]})
-            said = self.decline_now(self.roles.get('refuse'))
-            if self.finished:
-                return 'Not run: an item has no listing that meets its requirements (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '), so Aura ended without a purchase. [episode finished]'
-            return 'Not run yet. ' + (said or 'Ending without a purchase did not go through.')
-        return 'Not run yet. ' + text.strip() + ' Check out again.' if text.strip() else ''
-
-    def ruled_note(self, line: str, number: int, why: str) -> str:
-        others = {i: self.held_units(i) or 1 for i in self.cart_ids() if i != line and (self.held_units(i) or 0) > 0}
-        qty = self.items[number - 1].qty
-        taken = set(others) | {line}
-        open_ = sorted((i for i in self.named_ids(number) if i in self.full and i not in taken and self.buyable(i) and self.price_of(i) is not None and (not self.ruled_out(i, number, True)) and self.plan_affordable({**others, i: qty})), key=lambda i: self.price_of(i) or 0.0)[:3]
-        if not open_:
-            return f'{line} is ruled out for item {number} ({why}) and no listing read so far can replace it: find a listing of that item whose own record meets it, then check out.'
-        named = ', '.join((f'{i} at {self.price_of(i):g}' for i in open_))
-        return f'{line} is ruled out for item {number} ({why}), and no listing read so far is proven to meet it. Read listings that no record rules out: {named}. Choose one whose own record fits the request, or find another, then check out.'
-
     def proven_picks(self) -> dict[str, int]:
         if not self.items or not self.roles.get('cart') or (not self.know_prices()):
             return {}
@@ -12875,13 +12782,6 @@ class Ending:
         whole = self.whole_cart(holding, True)
         if self.finished or self.left() <= 0:
             return ''
-        if whole and holding:
-            _, stuck, _ = self.swap_ruled(1, loose=True)
-            if stuck:
-                self.trace.append({'kind': 'ruled_finish', 'lines': stuck})
-                whole = False
-            if self.finished or self.left() <= 0:
-                return ''
         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
             faults: list[str] = []
             args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
@@ -13564,9 +13464,6 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 return f'Not run (no step used): the request says not to do this ({barred}). Place the order without asking the shopper to approve it.'
         if name == self.roles.get('cart'):
             args = self.whole_removal(name, args)
-            back = self.settled_back(name, args)
-            if back:
-                return 'Not run (no step used): ' + back
         trimmed = self.cut_note(name, asked, args)
         many = self.compare_target() if name == self.roles.get('compare') else None
         if many and isinstance(args.get(many), list) and (len(args[many]) > self.compare_room()) and self.compare_bad:
@@ -13632,15 +13529,6 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
                 held = self.refuse_holds()
                 if held is not None:
                     return held
-        if ending and self.is_buy(name, args) and 1 <= self.left() <= max(self.limits.hold_steps, self.tail() + 2) and self.roles.get('refuse'):
-            stuck = self.ruled_lines(read=True)
-            if stuck:
-                self.trace.append({'kind': 'late_ruled_decline', 'lines': [line for line, _, _ in stuck], 'left': self.left()})
-                if self.order_proven('late ruled decline'):
-                    return 'Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]'
-                self.decline_now(self.roles.get('refuse'))
-                if self.finished:
-                    return f'Not run: with {self.left()} step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
         if self.is_refuse(name, args) and self.order_proven('refuse call'):
             return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
         late = self.late_review() if self.is_refuse(name, args) and self.left() <= self.limits.late_refuse_steps else ''
@@ -13740,9 +13628,6 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         read = self.fill_facts(lines, self.tail() + (1 if len(lines) >= 2 else self.limits.single_line_keep))
         self.show_links(lines, self.tail() + 1)
         read += self.cheaper_rows()
-        ruled = self.ruled_hold()
-        if ruled:
-            return ruled + ('' if self.finished else '\nCart now: ' + self.cart_text())
         ranked = self.rank_unstated()
         read += ranked[1:-1]
         near = self.near_hold()

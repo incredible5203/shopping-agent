@@ -1,0 +1,23 @@
+race 50 version v12: placed orders 2112
+  at the inferred steps left:
+     ('failed', 'declined') 6
+     ('failed', 'late: declined') 14
+     ('failed', 'late: proven basket bought -> not all accepted') 3
+     ('failed', 'not held') 1178
+     ('failed', 'swap -> not all accepted') 10
+     ('passed', 'declined') 4
+     ('passed', 'late: declined') 22
+     ('passed', 'late: proven basket bought -> all accepted') 1
+     ('passed', 'late: proven basket bought -> not all accepted') 2
+     ('passed', 'not held') 840
+     ('passed', 'swap -> all accepted') 11
+     ('passed', 'swap -> not all accepted') 21
+  with 20 steps left (room):
+     ('failed', 'declined') 15
+     ('failed', 'swap -> all accepted') 2
+     ('failed', 'swap -> not all accepted') 16
+     ('passed', 'declined') 4
+     ('passed', 'swap -> all accepted') 13
+     ('passed', 'swap -> not all accepted') 44
+   sasu_v8 {('passed', 'swap -> not all accepted'): 3, ('failed', 'late: proven basket bought -> not all accepted'): 1, ('passed', 'late: declined'): 3, ('passed', 'declined'): 1}
+   train {('failed', 'swap -> not all accepted'): 1, ('passed', 'late: declined'): 2}

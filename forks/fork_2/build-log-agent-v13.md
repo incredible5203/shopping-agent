@@ -1,0 +1,85 @@
+# fork_2 `agent_v13.py`: build log
+
+Kept by Kevin's session under the [agent_v13 plan](update-plan-agent-v13-2026-12-12.md), revised after the three
+reviews. The user approved it (translated): "I approve the v13 plan revision. Correct the records. Whether v12 or v13
+is submitted will be decided by when v13 is complete, and the paid checks needed are approved."
+
+**The starting point.** `agent.py` starts from v12's bytes (`4569ca72…`). v12 stays the submission candidate until
+v13 is complete.
+
+**Spend.** D-F2-1 is at $12.8414 of $13.50, so $0.6586 is left. The paid checks v13 needs are approved.
+
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+
+## E2: the judge, before the build
+
+[analysis/e2-judge/](analysis/e2-judge/README.md). The replay of the field's placed orders in races 49-51 reproduces
+the reviewed v12 figures exactly, and so meets the plan's validity condition.
+
+| | Harms, races 49 / 50 / 51 | Rescues | Net, inferred steps | Net, 20 steps of room |
+|---|---|---|---|---|
+| v12 | 1 / 49 / 15 | 0 (1 decline rescue in race 51) | −64 | −59 |
+| V2, the narrow fix | 1 / 21 / 1 | 0 | −23 | −17 |
+| **V1, source-ward** | 0 / 0 / 0 | 0 | **0** | **0** |
+
+**V1 is chosen by the pre-registered rule.** V2 does not beat V1's net by 3, and it harms more passing orders in every
+race.
+
+**A departure, recorded.**
+- **The pre-registered rescue counted only swaps.** A failing order declined on a task where declining is right is
+  also a rescue.
+- **Counted afterwards.** v12 has one such rescue (race 51) and V2 none. The decision does not change.
+
+## The build
+
+`agent.py` = v12, then:
+- **V1** ([`make_v1.py`](analysis/e2-judge/make_v1.py)). The veto's checkout actions are removed:
+  - `ruled_hold` in the buy path;
+  - the `late_ruled_decline` block;
+  - `finish`'s `swap_ruled` stop.
+
+  So is what they leave with no caller or no effect: `swap_ruled`, `ruled_hold`, `ruled_note`, `settled_back` and its
+  call, the `ruled_held` and `ruled_swapped` state, and `RULED_HOLDS`. `ruled_out` and `ruled_lines` stay where they
+  rank or filter candidates and where `plan_holds` judges a proposed basket.
+- **H** ([`make_h.py`](analysis/e2-judge/make_h.py)): `CartFit.unheld_kinds`, and the unread `lane_asked` and
+  `lane_misses` writes, are deleted.
+
+**The size of the diff against v12.** 115 lines are removed and none added. The result is 790,036 bytes.
+
+## The offline gates
+
+**The build gate** (`build_fork.py --line fork_2 --all-public`, `dist/gate-v13.json`) passes:
+- SHA-256 `e40decee0d44fadcb00ab5f0950e017828760bdecbab67c815e601f4037a2975`;
+- no security fault, identity finding or team identity;
+- structural Jaccard 0.811 against `sasu_v8` (v12: 0.801).
+
+**Team originality** (`team_check.py`) passes: at most 0.0124, no identical function, no shared prompt paragraph.
+
+**The originality check** (`source_similarity.py`) against `sasu_v8`:
+- 166 functions changed in logic or added, all reachable;
+- none added or changed that never runs;
+- 2 unreachable functions, the same 2 that are unreachable in the source.
+
+**Every offline check, v12 against v13, line by line** (the suite's 44 entries). 36 give identical output. The other
+eight, case by case:
+
+| Check | v12 → v13 | What changed |
+|---|---|---|
+| `order_gate` | 6/6 → 0/6 ("no order gate in this source") | It tests `ruled_hold` itself. Every case is a veto action, so it **changes role**, as `interview.py` did for P-D |
+| `no_wrong_decline` | 5/5 → stops on the missing `ruled_swapped` | Its `settled_cases` test `settled_back`, which is removed, so they **change role**. Before it stops: `t-a9bf915ffc` run27 now buys `p-eb4d46dfb609` (request not met), where v12's late-ruled-decline path bought the proven `p-6a8a72d6e843` (correct). **A qualifying-world case the veto won** |
+| `late_buy` | 4/4 → 2/4 | The two glasses cases (a cart line "lens power 0.1" against "up to +/- 6.00", the right ending a decline). v12 declined through `late_ruled_decline`; v13 buys. **Qualifying-world cases the veto won** |
+| `reading` | 9/9 → 8/9 | The same glasses task: v13 buys the carted "0.1-0.4" listing |
+| `evidence` | 13/13 → 9/13 | Four synthetic cases of the checkout holding a silent line, holding it with no proven replacement, or holding a re-carted replaced line. All are veto actions |
+| `finish_rule` | 6/6 → 4/6 | Two synthetic cases of `finish`'s swap: a contradicted multipack swapped for the single, and an unread listing read and ordered. Both are veto actions |
+| `d123_replay` | passed → passed | "Turned from correct into something else: 0". Three correct categories grow (127 → 134, 58 → 61, 353 → 373) |
+| `vocab_binding` | passed → passed | One requirement reading moves from unproven to proven without binding (61 → 62) |
+
+**Reading.**
+- **Every case that changed is one the veto decided.** `sasu_v8` has no veto, so it would buy in each, as v13 does.
+- **What V1 gives up.** The veto wins some qualifying-world cases: `t-a9bf915ffc` and the glasses decline task. In the
+  races' replay its net is −64 (section above).
+- **The qualifying risk.** The qualifying threshold has been 0.55. v8 qualified at 0.8834 and v12's replica smoke was
+  30/30, so a loss of one or two qualifying tasks leaves a wide margin. The replica smoke measures it next.
+- **The four checks that encode the veto** (`order_gate`, the `settled_cases` of `no_wrong_decline`, and the veto
+  cases of `evidence` and `finish_rule`) are recorded, not gated, from v13 on.
