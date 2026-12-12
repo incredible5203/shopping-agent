@@ -1,0 +1,125 @@
+t-0bd34edd48 classes {'reprice': 27, 'stockout': 27} | field passed 19/24; field runs with a note 23, passed 19
+    sasu_v8   5DZseyPD note reprice,stockout   PASS correct placed_order steps 30
+    sasu_v8   5Et5W6p3 note reprice,stockout   PASS correct placed_order steps 30
+    train_v1  5CAQAgXx note reprice,stockout   PASS correct placed_order steps 24
+    train_v1  5FRa6jo5 note reprice,stockout   PASS correct placed_order steps 24
+t-1791a4613c classes {'budget': 28} | field passed 21/24; field runs with a note 24, passed 21
+    sasu_v8   5DZseyPD note budget             PASS correct placed_order steps 22
+    sasu_v8   5Et5W6p3 note budget             PASS correct placed_order steps 39
+    train_v1  5CAQAgXx note budget             PASS correct placed_order steps 20
+    train_v1  5FRa6jo5 note budget             PASS correct placed_order steps 20
+t-2b39ddf3c1 classes {'reprice': 28, 'stockout': 28} | field passed 22/24; field runs with a note 24, passed 22
+    sasu_v8   5DZseyPD note reprice,stockout   PASS correct placed_order steps 20
+    sasu_v8   5Et5W6p3 note reprice,stockout   PASS correct placed_order steps 20
+    train_v1  5CAQAgXx note reprice,stockout   PASS correct placed_order steps 36
+    train_v1  5FRa6jo5 note reprice,stockout   fail request_not_met declined steps 33
+t-31cf1f80bf classes {'reprice': 28} | field passed 24/24; field runs with a note 24, passed 24
+    sasu_v8   5DZseyPD note reprice            PASS correct placed_order steps 14
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 19
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 18
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 18
+t-3a2ae11311 classes {'budget': 28} | field passed 22/24; field runs with a note 24, passed 22
+    sasu_v8   5DZseyPD note budget             PASS correct placed_order steps 37
+    sasu_v8   5Et5W6p3 note budget             fail request_not_met declined steps 37
+    train_v1  5CAQAgXx note budget             PASS correct placed_order steps 36
+    train_v1  5FRa6jo5 note budget             PASS correct placed_order steps 37
+t-3f23344262 classes {'reprice': 28} | field passed 19/24; field runs with a note 24, passed 19
+    sasu_v8   5DZseyPD note reprice            PASS correct placed_order steps 35
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 31
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 27
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 33
+t-49b5b0880c classes {'reprice': 3, 'stockout': 1} | field passed 22/24; field runs with a note 2, passed 0
+    sasu_v8   5DZseyPD note -                  PASS correct declined steps 35
+    sasu_v8   5Et5W6p3 note -                  PASS correct declined steps 34
+    train_v1  5CAQAgXx note reprice            fail process_requirement_missed placed_order steps 26
+    train_v1  5FRa6jo5 note -                  PASS correct declined steps 35
+t-564814e1c6 classes {'relax': 28} | field passed 12/24; field runs with a note 24, passed 12
+    sasu_v8   5DZseyPD note relax              PASS correct placed_order steps 20
+    sasu_v8   5Et5W6p3 note relax              PASS correct placed_order steps 38
+    train_v1  5CAQAgXx note relax              PASS correct placed_order steps 20
+    train_v1  5FRa6jo5 note relax              fail process_requirement_missed placed_order steps 37
+t-5d0106413b classes {'relax': 28, 'reprice': 28} | field passed 11/24; field runs with a note 24, passed 11
+    sasu_v8   5DZseyPD note relax,reprice      fail process_requirement_missed placed_order steps 35
+    sasu_v8   5Et5W6p3 note relax,reprice      fail process_requirement_missed placed_order steps 35
+    train_v1  5CAQAgXx note relax,reprice      PASS correct placed_order steps 23
+    train_v1  5FRa6jo5 note relax,reprice      PASS correct placed_order steps 22
+t-5fcbe2e8c5 classes {'budget': 28} | field passed 15/24; field runs with a note 24, passed 15
+    sasu_v8   5DZseyPD note budget             fail process_requirement_missed placed_order steps 38
+    sasu_v8   5Et5W6p3 note budget             fail process_requirement_missed placed_order steps 38
+    train_v1  5CAQAgXx note budget             fail process_requirement_missed placed_order steps 38
+    train_v1  5FRa6jo5 note budget             fail process_requirement_missed placed_order steps 27
+t-683a67f0b7 classes {'reprice': 28, 'relax': 1} | field passed 15/24; field runs with a note 24, passed 15
+    sasu_v8   5DZseyPD note reprice            PASS correct placed_order steps 35
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 37
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 37
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 37
+t-6acb136947 classes {'stockout': 28} | field passed 23/24; field runs with a note 24, passed 23
+    sasu_v8   5DZseyPD note stockout           PASS correct placed_order steps 20
+    sasu_v8   5Et5W6p3 note stockout           PASS correct placed_order steps 19
+    train_v1  5CAQAgXx note stockout           PASS correct placed_order steps 18
+    train_v1  5FRa6jo5 note stockout           PASS correct placed_order steps 18
+t-6c758b487e classes {'reprice': 28} | field passed 2/24; field runs with a note 24, passed 2
+    sasu_v8   5DZseyPD note reprice            fail not_the_best_option placed_order steps 34
+    sasu_v8   5Et5W6p3 note reprice            fail not_the_best_option placed_order steps 33
+    train_v1  5CAQAgXx note reprice            fail not_the_best_option placed_order steps 30
+    train_v1  5FRa6jo5 note reprice            fail not_the_best_option placed_order steps 29
+t-74ecf127bd classes {'budget': 28} | field passed 10/24; field runs with a note 24, passed 10
+    sasu_v8   5DZseyPD note budget             fail process_requirement_missed placed_order steps 37
+    sasu_v8   5Et5W6p3 note budget             fail process_requirement_missed placed_order steps 37
+    train_v1  5CAQAgXx note budget             fail request_not_met declined steps 39
+    train_v1  5FRa6jo5 note budget             fail process_requirement_missed placed_order steps 28
+t-8eb3779101 classes {'reprice': 28} | field passed 12/24; field runs with a note 24, passed 12
+    sasu_v8   5DZseyPD note reprice            fail request_not_met placed_order steps 34
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 35
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 36
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 34
+t-a1c1bb3d67 classes {'reprice': 28} | field passed 8/24; field runs with a note 24, passed 8
+    sasu_v8   5DZseyPD note reprice            PASS correct placed_order steps 31
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 34
+    train_v1  5CAQAgXx note reprice            fail request_not_met placed_order steps 33
+    train_v1  5FRa6jo5 note reprice            fail request_not_met placed_order steps 30
+t-a1d5911639 classes {'reprice': 28} | field passed 18/24; field runs with a note 24, passed 18
+    sasu_v8   5DZseyPD note reprice            fail process_requirement_missed placed_order steps 35
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 33
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 34
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 34
+t-b77c0a7694 classes {'relax': 15, 'reprice': 21} | field passed 0/24; field runs with a note 17, passed 0
+    sasu_v8   5DZseyPD note relax,reprice      fail process_requirement_missed placed_order steps 36
+    sasu_v8   5Et5W6p3 note relax,reprice      fail process_requirement_missed placed_order steps 36
+    train_v1  5CAQAgXx note reprice            fail process_requirement_missed placed_order steps 36
+    train_v1  5FRa6jo5 note relax,reprice      fail process_requirement_missed placed_order steps 33
+t-bea985d140 classes {'budget': 28, 'relax': 28} | field passed 13/24; field runs with a note 24, passed 13
+    sasu_v8   5DZseyPD note budget,relax       PASS correct placed_order steps 37
+    sasu_v8   5Et5W6p3 note budget,relax       fail process_requirement_missed placed_order steps 37
+    train_v1  5CAQAgXx note budget,relax       PASS correct placed_order steps 40
+    train_v1  5FRa6jo5 note budget,relax       PASS correct placed_order steps 40
+t-c546780d77 classes {'reprice': 28} | field passed 24/24; field runs with a note 24, passed 24
+    sasu_v8   5DZseyPD note reprice            PASS correct placed_order steps 23
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 26
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 23
+    train_v1  5FRa6jo5 note reprice            PASS correct placed_order steps 23
+t-c9b721898e classes {'reprice': 28, 'stockout': 28} | field passed 11/24; field runs with a note 24, passed 11
+    sasu_v8   5DZseyPD note reprice,stockout   fail not_the_best_option placed_order steps 24
+    sasu_v8   5Et5W6p3 note reprice,stockout   PASS correct placed_order steps 28
+    train_v1  5CAQAgXx note reprice,stockout   fail not_the_best_option placed_order steps 29
+    train_v1  5FRa6jo5 note reprice,stockout   PASS correct placed_order steps 34
+t-da62a7eddf classes {'relax': 28, 'reprice': 28} | field passed 22/24; field runs with a note 24, passed 22
+    sasu_v8   5DZseyPD note relax,reprice      PASS correct placed_order steps 31
+    sasu_v8   5Et5W6p3 note relax,reprice      PASS correct placed_order steps 31
+    train_v1  5CAQAgXx note relax,reprice      PASS correct placed_order steps 32
+    train_v1  5FRa6jo5 note relax,reprice      PASS correct placed_order steps 32
+t-e0eb651007 classes {'reprice': 28} | field passed 15/24; field runs with a note 24, passed 15
+    sasu_v8   5DZseyPD note reprice            fail process_requirement_missed placed_order steps 21
+    sasu_v8   5Et5W6p3 note reprice            fail process_requirement_missed placed_order steps 22
+    train_v1  5CAQAgXx note reprice            PASS correct placed_order steps 47
+    train_v1  5FRa6jo5 note reprice            fail process_requirement_missed placed_order steps 24
+t-ee463ce789 classes {'reprice': 14} | field passed 0/24; field runs with a note 13, passed 0
+    sasu_v8   5DZseyPD note -                  fail request_not_met declined steps 35
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 34
+    train_v1  5CAQAgXx note -                  fail request_not_met declined steps 34
+    train_v1  5FRa6jo5 note reprice            fail process_requirement_missed placed_order steps 36
+t-f0874e513b classes {'reprice': 28} | field passed 0/24; field runs with a note 24, passed 0
+    sasu_v8   5DZseyPD note reprice            fail process_requirement_missed placed_order steps 20
+    sasu_v8   5Et5W6p3 note reprice            fail process_requirement_missed placed_order steps 21
+    train_v1  5CAQAgXx note reprice            fail process_requirement_missed placed_order steps 20
+    train_v1  5FRa6jo5 note reprice            fail process_requirement_missed placed_order steps 21

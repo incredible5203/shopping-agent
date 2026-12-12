@@ -1,0 +1,85 @@
+== race 49
+  AddToCart          dict records    2400 keys: ['count_total', 'pid_ref']
+  BagList            dict records    5294 keys: ['catalog_pid', 'item_amount', 'name_line', 'price']
+  DataProperties     row  records   14719 keys: ['features_map', 'item_label', 'pid_ref']
+  ExaminePage        dict records    4968 keys: ['area', 'brand', 'can_buy', 'catalog_pid', 'facts', 'fine_print', 'listing_storefront', 'name_line', 'price', 'write_up']
+  ItemInspect        row  records    2464 keys: ['brand', 'cost_amount', 'in_stock', 'item_label', 'kind', 'pid_ref', 'product_desc', 'seller', 'seller_notes_text']
+  ItemsBag           dict records    1709 keys: ['cost_amount', 'count_total', 'item_label', 'pid_ref']
+  ItemsHunt          row  records  122209 keys: ['Expiration Date', 'NUVO', 'brand', 'cost_amount', 'in_stock', 'item_label', 'kind', 'pid_ref', 'product_desc', 'seller']
+  RangeScreen        row  records    7147 keys: ['NUVO', 'brand', 'cost_amount', 'in_stock', 'item_label', 'kind', 'pid_ref', 'product_desc', 'seller']
+  SearchListings     dict records  136810 keys: ['area', 'brand', 'can_buy', 'catalog_pid', 'listing_storefront', 'name_line', 'price', 'write_up']
+  WeighItems         dict records   17689 keys: ['area', 'brand', 'can_buy', 'catalog_pid', 'facts', 'fine_print', 'listing_storefront', 'name_line', 'price', 'write_up']
+  itemRead           dict records   18083 keys: ['category', 'charge_cents', 'heading', 'id', 'item_comments', 'manufacturer_label', 'offer_sold_by', 'on_hand', 'properties_table', 'write_up']
+  itemsQuery         dict records  176977 keys: ['category', 'charge_cents', 'heading', 'id', 'manufacturer_label', 'offer_sold_by', 'on_hand', 'write_up']
+  stashToBasket      dict records    2488 keys: ['id', 'item_amount']
+  summaryBag         dict records    1614 keys: ['charge_cents', 'heading', 'id', 'item_amount']
+  stock-like keys:
+     ('AddToCart', 'dict', 'count_total') {'int': 2400}
+     ('ExaminePage', 'dict', 'can_buy') {'bool': 4968}
+     ('ItemInspect', 'row', 'in_stock') {'bool': 2464}
+     ('ItemsBag', 'dict', 'count_total') {'int': 1709}
+     ('ItemsHunt', 'row', 'in_stock') {'bool': 122209}
+     ('RangeScreen', 'row', 'in_stock') {'bool': 7147}
+     ('SearchListings', 'dict', 'can_buy') {'bool': 136810}
+     ('WeighItems', 'dict', 'can_buy') {'bool': 17689}
+     ('itemRead', 'dict', 'on_hand') {'bool': 18083}
+     ('itemsQuery', 'dict', 'on_hand') {'bool': 176977}
+== race 50
+  addToCart          dict records    2156 keys: ['count', 'id']
+  bagItems           dict records    1360 keys: ['count', 'fee', 'id', 'title']
+  examine_offer      row  records    4226 keys: ['Models', 'category', 'description', 'facts', 'has_stock', 'id', 'listing_shop', 'make', 'price', 'seller_notes_text', 'title']
+  hunt               dict records   40694 keys: ['brand', 'fee', 'id', 'item_desc', 'item_section', 'offer_storefront', 'orderable', 'title']
+  hunt_items         row  records  118038 keys: ['Brand', 'Capacity', 'DDR4Memory Capacity', 'Model', 'Models', 'category', 'description', 'has_stock', 'id', 'listing_shop', 'make', 'price', 'title']
+  inspectOffer       dict records   13168 keys: ['brand', 'facts', 'fee', 'id', 'item_desc', 'item_section', 'offer_storefront', 'orderable', 'seller_notes_text', 'title']
+  itemsSeek          dict records  114957 keys: ['catalog_product_id', 'category', 'description', 'make_name', 'on_hand', 'seller', 'title', 'unit_charge']
+  listBag            dict records    4526 keys: ['amount_total', 'catalog_product_id', 'title', 'unit_charge']
+  match_up_items     row  records   15221 keys: ['Models', 'category', 'description', 'facts', 'has_stock', 'id', 'listing_shop', 'make', 'price', 'seller_notes_text', 'title']
+  my_items_summary   dict records    1420 keys: ['id', 'item_count', 'price', 'title']
+  offerRead          dict records    5432 keys: ['catalog_product_id', 'category', 'description', 'fine_print', 'item_properties', 'make_name', 'on_hand', 'seller', 'title', 'unit_charge']
+  optionsLineUp      dict records   19313 keys: ['catalog_product_id', 'category', 'description', 'fine_print', 'item_properties', 'make_name', 'on_hand', 'seller', 'title', 'unit_charge']
+  set_selection      dict records    2342 keys: ['id', 'item_count']
+  stashToCart        dict records    5737 keys: ['amount_total', 'catalog_product_id']
+  stock-like keys:
+     ('addToCart', 'dict', 'count') {'int': 2156}
+     ('bagItems', 'dict', 'count') {'int': 1360}
+     ('examine_offer', 'row', 'has_stock') {'bool': 4226}
+     ('hunt', 'dict', 'orderable') {'bool': 40694}
+     ('hunt_items', 'row', 'has_stock') {'bool': 118038}
+     ('inspectOffer', 'dict', 'orderable') {'bool': 13168}
+     ('itemsSeek', 'dict', 'on_hand') {'bool': 114957}
+     ('match_up_items', 'row', 'has_stock') {'bool': 15221}
+     ('my_items_summary', 'dict', 'item_count') {'int': 1420}
+     ('offerRead', 'dict', 'on_hand') {'bool': 5432}
+     ('optionsLineUp', 'dict', 'on_hand') {'bool': 19313}
+     ('set_selection', 'dict', 'item_count') {'int': 2342}
+== race 51
+  DescribeItem       dict records    2989 keys: ['category', 'dealer', 'description', 'id', 'list_price', 'manufacturer', 'orderable', 'shop_comments', 'title']
+  ExploreShelf       dict records   29128 keys: ['category', 'dealer', 'description', 'id', 'list_price', 'manufacturer', 'orderable', 'title']
+  HoldSelection      dict records    3299 keys: ['id', 'list_price', 'number', 'title']
+  MyItemsSummary     dict records    1154 keys: ['id', 'list_price', 'number', 'title']
+  SearchListings     dict records  158834 keys: ['category', 'dealer', 'description', 'id', 'list_price', 'manufacturer', 'orderable', 'title']
+  TechnicalData      dict records   17837 keys: ['attributes_table', 'id', 'title']
+  bagList            dict records    2701 keys: ['heading', 'key', 'price_cents', 'qty_total']
+  hunt               row  records  310717 keys: ['PART NUMBER', 'Size', 'Sizes', 'brand', 'category', 'charge_amount', 'headline_text', 'id', 'in_stock', 'offer_sold_by', 'overview_text']
+  itemInspect        row  records    8001 keys: ['PART NUMBER', 'Size', 'Sizes', 'brand', 'category', 'charge_amount', 'features_map', 'good_to_know_text', 'headline_text', 'id', 'in_stock', 'offer_sold_by', 'overview_text']
+  itemsBag           dict records    2380 keys: ['charge_amount', 'headline_text', 'id', 'pieces']
+  listingsLineUp     row  records   33001 keys: ['PART NUMBER', 'Size', 'brand', 'category', 'charge_amount', 'features_map', 'good_to_know_text', 'headline_text', 'id', 'in_stock', 'offer_sold_by', 'overview_text']
+  queryItems         dict records   83367 keys: ['category', 'description', 'heading', 'in_stock', 'key', 'price_cents', 'producer_name', 'seller']
+  read               dict records   27276 keys: ['category', 'description', 'facts', 'heading', 'in_stock', 'key', 'price_cents', 'producer_name', 'seller', 'shop_remarks']
+  setToCart          dict records    4034 keys: ['key', 'qty_total']
+  stock-like keys:
+     ('DescribeItem', 'dict', 'orderable') {'bool': 2989}
+     ('ExploreShelf', 'dict', 'orderable') {'bool': 29128}
+     ('HoldSelection', 'dict', 'number') {'int': 3299}
+     ('MyItemsSummary', 'dict', 'number') {'int': 1154}
+     ('SearchListings', 'dict', 'orderable') {'bool': 158834}
+     ('bagList', 'dict', 'qty_total') {'int': 2701}
+     ('hunt', 'row', 'PART NUMBER') {'str': 571}
+     ('hunt', 'row', 'in_stock') {'bool': 310717}
+     ('itemInspect', 'row', 'PART NUMBER') {'str': 2}
+     ('itemInspect', 'row', 'in_stock') {'bool': 8001}
+     ('listingsLineUp', 'row', 'PART NUMBER') {'str': 43}
+     ('listingsLineUp', 'row', 'in_stock') {'bool': 33001}
+     ('queryItems', 'dict', 'in_stock') {'bool': 83367}
+     ('read', 'dict', 'in_stock') {'bool': 27276}
+     ('setToCart', 'dict', 'qty_total') {'int': 4034}

@@ -1,0 +1,56 @@
+== race 49
+  race 49 adaptive family vs GLORY only: tasks 35, runs A 700 / B 70
+     held-back heard A-B -0.032  t95 [-0.196,+0.132] p=0.693  boot95 [-0.187,+0.123]
+     passed A-B (task mean) -0.061  t95 [-0.172,+0.049] p=0.266  boot95 [-0.174,+0.034]  sign 6+/5- p=1.000
+     passed, MH risk difference -0.061  Sato95% [-0.137,+0.014]  task-boot95% [-0.173,+0.034]  CMH p=0.032  MH-OR 0.43; pooled A 67/700  B 11/70
+     A agents: sasu_v8 70, Heron 70, ORO8 70, Tidewater 70, silver 70, WinWinWin 70 ...
+     B agents: GLORY 70
+  race 49 adaptive family vs MAGIC only: tasks 35, runs A 700 / B 70
+     held-back heard A-B +0.035  t95 [-0.070,+0.140] p=0.503  boot95 [-0.061,+0.139]
+     passed A-B (task mean) +0.053  t95 [-0.022,+0.127] p=0.159  boot95 [-0.013,+0.130]  sign 6+/2- p=0.289
+     passed, MH risk difference +0.053  Sato95% [+0.006,+0.100]  task-boot95% [-0.013,+0.129]  CMH p=0.056  MH-OR 2.72; pooled A 67/700  B 3/70
+     A agents: sasu_v8 70, Heron 70, ORO8 70, Tidewater 70, silver 70, WinWinWin 70 ...
+     B agents: MAGIC 70
+   within MAGIC: stacked-first (10) minus single-first (60) runs, residual on task mean: held-back heard +0.201 [-0.048,+0.449] p=0.104; passed +0.045 [-0.232,+0.322] p=0.725
+   GLORY: too few runs (70 single-first, 0 stacked-first)
+== race 50
+  race 50 adaptive family vs train only: tasks 40, runs A 800 / B 80
+     held-back heard A-B +0.128  t95 [+0.032,+0.223] p=0.010  boot95 [+0.038,+0.219]
+     passed A-B (task mean) +0.064  t95 [-0.011,+0.138] p=0.092  boot95 [-0.005,+0.140]  sign 10+/2- p=0.039
+     passed, MH risk difference +0.064  Sato95% [+0.023,+0.104]  task-boot95% [-0.003,+0.140]  CMH p=0.014  MH-OR 3.83; pooled A 101/800  B 5/80
+     A agents: sasu_v8 80, ORO8 80, Curlew2 80, StaffOnly 80, paper 80, agent9 80 ...
+     B agents: train 80
+  race 50 adaptive family vs Star only: tasks 40, runs A 800 / B 80
+     held-back heard A-B +0.103  t95 [+0.005,+0.200] p=0.040  boot95 [+0.010,+0.196]
+     passed A-B (task mean) +0.014  t95 [-0.067,+0.094] p=0.732  boot95 [-0.065,+0.089]  sign 8+/3- p=0.227
+     passed, MH risk difference +0.014  Sato95% [-0.039,+0.066]  task-boot95% [-0.068,+0.089]  CMH p=0.597  MH-OR 1.27; pooled A 101/800  B 9/80
+     A agents: sasu_v8 80, ORO8 80, Curlew2 80, StaffOnly 80, paper 80, agent9 80 ...
+     B agents: Star 80
+   within Turnstone42: stacked-first (66) minus single-first (14) runs, residual on task mean: held-back heard +0.115 [-0.033,+0.262] p=0.121; passed -0.009 [-0.071,+0.053] p=0.777
+== race 51
+  race 51 adaptive family vs train only: tasks 41, runs A 1558 / B 82
+     held-back heard A-B +0.048  t95 [-0.056,+0.153] p=0.353  boot95 [-0.051,+0.148]
+     passed A-B (task mean) +0.046  t95 [+0.001,+0.092] p=0.046  boot95 [+0.011,+0.096]  sign 12+/3- p=0.035
+     passed, MH risk difference +0.046  Sato95% [+0.008,+0.085]  task-boot95% [+0.011,+0.097]  CMH p=0.060  MH-OR 3.00; pooled A 262/1558  B 10/82
+     A agents: sasu_v8 82, Curlew2 82, Love You 82, ORO8 82, MINATO 82, kittiwake2 82 ...
+     B agents: train 82
+  race 51 adaptive family vs Star only: tasks 41, runs A 1558 / B 82
+     held-back heard A-B +0.128  t95 [+0.014,+0.242] p=0.029  boot95 [+0.014,+0.236]
+     passed A-B (task mean) +0.034  t95 [-0.030,+0.098] p=0.293  boot95 [-0.024,+0.098]  sign 11+/4- p=0.118
+     passed, MH risk difference +0.034  Sato95% [-0.008,+0.076]  task-boot95% [-0.024,+0.099]  CMH p=0.166  MH-OR 2.14; pooled A 262/1558  B 11/82
+     A agents: sasu_v8 82, Curlew2 82, Love You 82, ORO8 82, MINATO 82, kittiwake2 82 ...
+     B agents: Star 82
+  race 51 adaptive family vs Meridian only: tasks 41, runs A 1558 / B 82
+     held-back heard A-B +0.128  t95 [+0.000,+0.255] p=0.049  boot95 [+0.007,+0.249]
+     passed A-B (task mean) +0.119  t95 [+0.017,+0.222] p=0.024  boot95 [+0.024,+0.221]  sign 14+/2- p=0.004
+     passed, MH risk difference +0.119  Sato95% [+0.079,+0.159]  task-boot95% [+0.024,+0.218]  CMH p=0.000  MH-OR 6.47; pooled A 262/1558  B 4/82
+     A agents: sasu_v8 82, Curlew2 82, Love You 82, ORO8 82, MINATO 82, kittiwake2 82 ...
+     B agents: Meridian 82
+  race 51 adaptive family vs train+Star (Meridian out): tasks 41, runs A 1558 / B 164
+     held-back heard A-B +0.088  t95 [-0.003,+0.179] p=0.057  boot95 [-0.003,+0.172]
+     passed A-B (task mean) +0.040  t95 [-0.008,+0.088] p=0.101  boot95 [+0.001,+0.092]  sign 11+/4- p=0.118
+     passed, MH risk difference +0.040  Sato95% [+0.010,+0.070]  task-boot95% [+0.000,+0.092]  CMH p=0.024  MH-OR 2.52; pooled A 262/1558  B 21/164
+     A agents: sasu_v8 82, Curlew2 82, Love You 82, ORO8 82, MINATO 82, kittiwake2 82 ...
+     B agents: Star 82, train 82
+   within Turnstone42: stacked-first (62) minus single-first (20) runs, residual on task mean: held-back heard -0.077 [-0.204,+0.049] p=0.224; passed -0.065 [-0.142,+0.011] p=0.093
+   within brindle_v9: stacked-first (57) minus single-first (24) runs, residual on task mean: held-back heard +0.117 [+0.001,+0.233] p=0.049; passed -0.058 [-0.142,+0.025] p=0.168

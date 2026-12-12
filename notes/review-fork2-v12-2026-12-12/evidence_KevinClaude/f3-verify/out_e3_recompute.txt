@@ -1,0 +1,23 @@
+== race 49: several-item tasks 63, with a held-back property 35; validators {('sasu_v8', '5DZseyPD'): 90, ('sasu_v8', '5Hpw7Skt'): 90}
+  sasu_v8  props/run 4.75 SE 0.22 (runs 126, tasks 63) | named-held 20.1% SE 3.5% (q 328, tasks 63) | never-asked 38.6% SE 7.5% (runs 70, tasks 35)
+== race 50: several-item tasks 49, with a held-back property 40; validators {('sasu_v8', '5DZseyPD'): 90, ('sasu_v8', '5Et5W6p3'): 90, ('train', '5CAQAgXx'): 90, ('train', '5FRa6jo5'): 90}
+  sasu_v8  props/run 5.60 SE 0.19 (runs 98, tasks 49) | named-held 35.4% SE 4.4% (q 288, tasks 49) | never-asked 33.1% SE 6.2% (runs 80, tasks 40)
+  train    props/run 3.46 SE 0.16 (runs 98, tasks 49) | named-held 24.3% SE 3.7% (q 288, tasks 49) | never-asked 46.2% SE 7.0% (runs 80, tasks 40)
+  Star     props/run 2.74 SE 0.05 (runs 98, tasks 49) | named-held 22.5% SE 3.5% (q 289, tasks 49) | never-asked 53.1% SE 6.3% (runs 80, tasks 40)
+  PAIRED sasu_v8 - train props/run   : diff +2.143 SE 0.209 -> 10.2 SE (tasks 49)
+  PAIRED sasu_v8 - train named-held  : diff +0.113 SE 0.028 -> 4.1 SE (tasks 49)
+  PAIRED sasu_v8 - train never-asked : diff -0.131 SE 0.060 -> 2.2 SE (tasks 40)
+== race 51: several-item tasks 59, with a held-back property 41; validators {('sasu_v8', '5Et5W6p3'): 90, ('sasu_v8', '5CAQAgXx'): 90, ('train', '5CAQAgXx'): 90, ('train', '5E2LP6En'): 90}
+  sasu_v8  props/run 4.98 SE 0.22 (runs 118, tasks 59) | named-held 31.2% SE 4.4% (q 301, tasks 59) | never-asked 40.9% SE 6.1% (runs 82, tasks 41)
+  train    props/run 2.70 SE 0.17 (runs 118, tasks 59) | named-held 18.6% SE 3.2% (q 280, tasks 57) | never-asked 60.4% SE 5.9% (runs 82, tasks 41)
+  Star     props/run 2.35 SE 0.08 (runs 118, tasks 59) | named-held 14.7% SE 3.2% (q 300, tasks 58) | never-asked 66.5% SE 6.6% (runs 82, tasks 41)
+  PAIRED sasu_v8 - train props/run   : diff +2.280 SE 0.180 -> 12.6 SE (tasks 59)
+  PAIRED sasu_v8 - train named-held  : diff +0.130 SE 0.032 -> 4.1 SE (tasks 57)
+  PAIRED sasu_v8 - train never-asked : diff -0.195 SE 0.057 -> 3.4 SE (tasks 41)
+  train on 5CAQAgXx: props/run 2.75 SE 0.18 (runs 59) | named-held 18.8% | never-asked 59.8% SE 6.8% (runs 41)
+  train on 5E2LP6En: props/run 2.66 SE 0.18 (runs 59) | named-held 18.4% | never-asked 61.0% SE 6.9% (runs 41)
+  sasu_v8 on 5CAQAgXx: props/run 5.00 SE 0.24 (runs 59) | named-held 30.0% | never-asked 42.7% SE 6.7% (runs 41)
+  sasu_v8 on 5Et5W6p3: props/run 4.97 SE 0.24 (runs 59) | named-held 32.5% | never-asked 39.0% SE 6.4% (runs 41)
+  PAIRED on 5CAQAgXx sasu_v8 - train props/run   : diff +2.254 SE 0.214 -> 10.5 SE (tasks 59)
+  PAIRED on 5CAQAgXx sasu_v8 - train named-held  : diff +0.128 SE 0.037 -> 3.5 SE (tasks 56)
+  PAIRED on 5CAQAgXx sasu_v8 - train never-asked : diff -0.171 SE 0.057 -> 3.0 SE (tasks 41)

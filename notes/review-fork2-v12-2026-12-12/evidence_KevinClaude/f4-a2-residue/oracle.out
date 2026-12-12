@@ -1,0 +1,38 @@
+class | states | full_diff | live_diff | next1/2/3/4 order diff | next1/2/3/4 set diff
+hit>=0 - k=2 no_rest_live | 12276 | 6432 | 0 | 0/0/0/0 | 0/0/0/0
+hit>=0 - k=2 rest_live | 14796 | 5184 | 0 | 0/0/0/0 | 0/0/0/0
+hit>=0 - k=3 no_rest_live | 21532 | 14544 | 0 | 0/0/0/0 | 0/0/0/0
+hit>=0 - k=3 rest_live | 12992 | 6072 | 0 | 0/0/0/0 | 0/0/0/0
+hit>=0 - k=4 no_rest_live | 21060 | 14448 | 0 | 0/0/0/0 | 0/0/0/0
+hit>=0 - k=4 rest_live | 6780 | 3024 | 0 | 0/0/0/0 | 0/0/0/0
+miss even k=2 no_rest_live | 2046 | 1002 | 0 | 0/0/0/0 | 0/0/0/0
+miss even k=2 rest_live | 2466 | 2466 | 2466 | 2466/2466/2466/2466 | 2466/928/226/32
+miss even k=3 no_rest_live | 1538 | 1538 | 1538 | 1538/1538/1538/1538 | 1538/0/0/0
+miss even k=3 rest_live | 928 | 928 | 928 | 928/928/928/928 | 928/928/226/32
+miss even k=4 no_rest_live | 1404 | 1404 | 1404 | 1404/1404/1404/1404 | 1404/1404/0/0
+miss even k=4 rest_live | 452 | 452 | 452 | 452/452/452/452 | 452/452/452/64
+miss odd k=2 no_rest_live | 2046 | 1608 | 0 | 0/0/0/0 | 0/0/0/0
+miss odd k=2 rest_live | 2466 | 1296 | 0 | 0/0/0/0 | 0/0/0/0
+miss odd k=3 no_rest_live | 1538 | 1538 | 1538 | 1538/1538/1538/1538 | 1538/0/0/0
+miss odd k=3 rest_live | 928 | 928 | 928 | 928/928/928/928 | 928/0/0/0
+miss odd k=4 no_rest_live | 1404 | 1404 | 1404 | 1404/1404/1404/1404 | 1404/1404/0/0
+miss odd k=4 rest_live | 452 | 452 | 452 | 452/452/452/452 | 452/452/0/0
+
+('miss', 'even', 'k=2', 'rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': [], 'labels': ['p0', 'p1'], 'hit': -1, 'misses_prev': 1, 'v12': ['p1', 'p2'], 'src': ['p2', 'p1']}
+('miss', 'odd', 'k=3', 'no_rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': [], 'labels': ['p0', 'p1', 'p2'], 'hit': -1, 'misses_prev': 0, 'v12': ['p1', 'p2'], 'src': ['p2', 'p1']}
+('miss', 'even', 'k=3', 'no_rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': [], 'labels': ['p0', 'p1', 'p2'], 'hit': -1, 'misses_prev': 1, 'v12': ['p1', 'p2'], 'src': ['p2', 'p1']}
+('fullonly', 'miss', 'odd', 'k=2', 'no_rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': ['p0'], 'labels': ['p1', 'p2'], 'hit': -1, 'told_more': (), 'v12_full': ['p0', 'p2'], 'src_full': ['p2', 'p0'], 'live': ['p2']}
+('fullonly', 'hit>=0', '-', 'k=2', 'no_rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': ['p0'], 'labels': ['p1', 'p2'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2'], 'src_full': ['p2', 'p0'], 'live': ['p2']}
+('fullonly', 'miss', 'even', 'k=2', 'no_rest_live') {'lane': ['p0', 'p1', 'p2'], 'dead': ['p2'], 'labels': ['p0', 'p1'], 'hit': -1, 'told_more': (), 'v12_full': ['p1', 'p2'], 'src_full': ['p2', 'p1'], 'live': ['p1']}
+('miss', 'odd', 'k=3', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': [], 'labels': ['p0', 'p1', 'p2'], 'hit': -1, 'misses_prev': 0, 'v12': ['p1', 'p2', 'p3'], 'src': ['p2', 'p1', 'p3']}
+('miss', 'even', 'k=3', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': [], 'labels': ['p0', 'p1', 'p2'], 'hit': -1, 'misses_prev': 1, 'v12': ['p1', 'p2', 'p3'], 'src': ['p3', 'p2', 'p1']}
+('miss', 'odd', 'k=4', 'no_rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': [], 'labels': ['p0', 'p1', 'p2', 'p3'], 'hit': -1, 'misses_prev': 0, 'v12': ['p1', 'p2', 'p3'], 'src': ['p3', 'p2', 'p1']}
+('miss', 'even', 'k=4', 'no_rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': [], 'labels': ['p0', 'p1', 'p2', 'p3'], 'hit': -1, 'misses_prev': 1, 'v12': ['p1', 'p2', 'p3'], 'src': ['p2', 'p3', 'p1']}
+('fullonly', 'miss', 'odd', 'k=2', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': ['p0'], 'labels': ['p1', 'p2'], 'hit': -1, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3'], 'src_full': ['p2', 'p0', 'p3'], 'live': ['p2', 'p3']}
+('fullonly', 'hit>=0', '-', 'k=2', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': ['p0'], 'labels': ['p1', 'p2'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3'], 'src_full': ['p2', 'p0', 'p3'], 'live': ['p2', 'p3']}
+('fullonly', 'hit>=0', '-', 'k=3', 'no_rest_live') {'lane': ['p0', 'p1', 'p2', 'p3'], 'dead': ['p0'], 'labels': ['p1', 'p2', 'p3'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3'], 'src_full': ['p2', 'p3', 'p0'], 'live': ['p2', 'p3']}
+('miss', 'odd', 'k=4', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3', 'p4'], 'dead': [], 'labels': ['p0', 'p1', 'p2', 'p3'], 'hit': -1, 'misses_prev': 0, 'v12': ['p1', 'p2', 'p3', 'p4'], 'src': ['p3', 'p2', 'p1', 'p4']}
+('miss', 'even', 'k=4', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3', 'p4'], 'dead': [], 'labels': ['p0', 'p1', 'p2', 'p3'], 'hit': -1, 'misses_prev': 1, 'v12': ['p1', 'p2', 'p3', 'p4'], 'src': ['p4', 'p2', 'p3', 'p1']}
+('fullonly', 'hit>=0', '-', 'k=3', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3', 'p4'], 'dead': ['p0'], 'labels': ['p1', 'p2', 'p3'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3', 'p4'], 'src_full': ['p2', 'p3', 'p0', 'p4'], 'live': ['p2', 'p3', 'p4']}
+('fullonly', 'hit>=0', '-', 'k=4', 'no_rest_live') {'lane': ['p0', 'p1', 'p2', 'p3', 'p4'], 'dead': ['p0'], 'labels': ['p1', 'p2', 'p3', 'p4'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3', 'p4'], 'src_full': ['p2', 'p3', 'p4', 'p0'], 'live': ['p2', 'p3', 'p4']}
+('fullonly', 'hit>=0', '-', 'k=4', 'rest_live') {'lane': ['p0', 'p1', 'p2', 'p3', 'p4', 'p5'], 'dead': ['p0'], 'labels': ['p1', 'p2', 'p3', 'p4'], 'hit': 0, 'told_more': (), 'v12_full': ['p0', 'p2', 'p3', 'p4', 'p5'], 'src_full': ['p2', 'p3', 'p4', 'p0', 'p5'], 'live': ['p2', 'p3', 'p4', 'p5']}

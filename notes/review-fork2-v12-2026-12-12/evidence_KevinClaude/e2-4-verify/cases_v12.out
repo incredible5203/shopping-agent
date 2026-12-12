@@ -1,0 +1,137 @@
+sasu_v8 t-7ba534058f 5DZ pass=True checkout@39 limit=39 left=1 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: with 0 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-a79a24e34dbb: style: moccasin). Such an order cannot be right, so Aura ended without a purchase. [episode finished]
+    trace=['late_ruled_decline', 'proven_order_no_room', 'forced_refuse']
+sasu_v8 t-7ba534058f 5DZ pass=True checkout@39 limit=40 left=2 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-a6c0fc078e7d': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-7ba534058f 5DZ pass=True checkout@39 limit=41 left=3 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-a6c0fc078e7d': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-7ba534058f 5DZ pass=True checkout@39 limit=42 left=4 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}')] ended=None
+       says: Not run yet. p-a79a24e34dbb was ruled out for item 1 (style: moccasin), so Aura replaced it with p-a6c0fc078e7d, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-a6c0fc078e7d":1}
+    trace=['ruled_swap']
+sasu_v8 t-7ba534058f 5Et pass=True checkout@39 limit=39 left=1 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: with 0 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-a79a24e34dbb: style: moccasin). Such an order cannot be right, so Aura ended without a purchase. [episode finished]
+    trace=['late_ruled_decline', 'proven_order_no_room', 'forced_refuse']
+sasu_v8 t-7ba534058f 5Et pass=True checkout@39 limit=40 left=2 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-a6c0fc078e7d': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-7ba534058f 5Et pass=True checkout@39 limit=41 left=3 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-a6c0fc078e7d': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-7ba534058f 5Et pass=True checkout@39 limit=42 left=4 cart={'p-a79a24e34dbb': 1}
+    needs=[("Women's Flats and Heels", ['style: moccasin'])] stuck=[('p-a79a24e34dbb', 1, 'style: moccasin')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-a6c0fc078e7d", "item_amount": 1}]}')] ended=None
+       says: Not run yet. p-a79a24e34dbb was ruled out for item 1 (style: moccasin), so Aura replaced it with p-a6c0fc078e7d, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-a6c0fc078e7d":1}
+    trace=['ruled_swap']
+sasu_v8 t-90248eebd2 5DZ pass=True checkout@29 limit=39 left=11 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('examine_offer', '{"chosen_id": "p-7342ff488efa"}'), ('examine_offer', '{"chosen_id": "p-d13cf6b1722e"}')] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 2: acts=[] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 3: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: an item has no listing that meets its requirements (p-d13cf6b1722e: form factor: sodimm), so Aura ended without a purchase. [episode finished]
+    trace=['ruled_decline', 'forced_refuse']
+sasu_v8 t-90248eebd2 5DZ pass=True checkout@29 limit=40 left=12 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('examine_offer', '{"chosen_id": "p-7342ff488efa"}'), ('examine_offer', '{"chosen_id": "p-d13cf6b1722e"}')] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 2: acts=[] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 3: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: an item has no listing that meets its requirements (p-d13cf6b1722e: form factor: sodimm), so Aura ended without a purchase. [episode finished]
+    trace=['ruled_decline', 'forced_refuse']
+sasu_v8 t-90248eebd2 5DZ pass=True checkout@29 limit=41 left=13 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('examine_offer', '{"chosen_id": "p-7342ff488efa"}'), ('examine_offer', '{"chosen_id": "p-d13cf6b1722e"}')] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 2: acts=[] ended=None
+       says: Not run yet. p-d13cf6b1722e is ruled out for item 2 (form factor: sodimm), and no listing read so far is proven to meet it. Read listings that no record rules out: p-667ff99bf54d at 7500, p-099fce8dd080 at 8850, p-1c18bb4ab855 at 9253. Choose one whose own rec
+    attempt 3: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: an item has no listing that meets its requirements (p-d13cf6b1722e: form factor: sodimm), so Aura ended without a purchase. [episode finished]
+    trace=['ruled_decline', 'forced_refuse']
+sasu_v8 t-90248eebd2 5Et pass=True checkout@38 limit=39 left=2 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-7342ff488efa", "item_amount": 3}, {"chosen_item": "p-03a4cc2a68c9", "item_amount": 3}]}'), ('finalize_order', '{}')] ended=('bought', {'p-7342ff488efa': 3, 'p-03a4cc2a68c9': 3})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-90248eebd2 5Et pass=True checkout@38 limit=40 left=3 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-7342ff488efa", "item_amount": 3}, {"chosen_item": "p-03a4cc2a68c9", "item_amount": 3}]}'), ('finalize_order', '{}')] ended=('bought', {'p-7342ff488efa': 3, 'p-03a4cc2a68c9': 3})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+sasu_v8 t-90248eebd2 5Et pass=True checkout@38 limit=41 left=4 cart={'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3}
+    needs=[("Women's Flats and Heels", ['style: moccasin']), ('Computer Memory', ['form factor: sodimm'])] stuck=[('p-d13cf6b1722e', 2, 'form factor: sodimm')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-7342ff488efa", "item_amount": 3}, {"chosen_item": "p-03a4cc2a68c9", "item_amount": 3}]}')] ended=None
+       says: Not run yet. p-d13cf6b1722e was ruled out for item 2 (form factor: sodimm), so Aura replaced it with p-03a4cc2a68c9, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-7342ff488efa":3,"p-03a4cc2
+    trace=['ruled_swap']
+sasu_v8 t-3f23344262 5DZ pass=True checkout@35 limit=50 left=16 cart={'p-005ce3ccfc7e': 1}
+    needs=[('Green, Black & Classic Tea', ['tea format: loose leaf', 'pack type: large serve'])] stuck=[('p-005ce3ccfc7e', 1, 'tea format: loose leaf')]
+    attempt 1: acts=[('offerRead', '{"whichProduct": "p-005ce3ccfc7e"}'), ('stashToCart', '{"fullRows": [{"item": "p-3f22388d53c4", "lineNumber": 1}]}')] ended=None
+       says: Not run yet. p-005ce3ccfc7e was ruled out for item 1 (tea format: loose leaf), so Aura replaced it with p-3f22388d53c4, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-3f22388d53c4":1}
+    trace=['ruled_swap']
+sasu_v8 t-3f23344262 5Et pass=True checkout@31 limit=50 left=20 cart={'p-005ce3ccfc7e': 1}
+    needs=[('Green, Black & Classic Tea', ['tea format: loose leaf', 'pack type: large serve'])] stuck=[('p-005ce3ccfc7e', 1, 'tea format: loose leaf')]
+    attempt 1: acts=[('offerRead', '{"whichProduct": "p-005ce3ccfc7e"}'), ('stashToCart', '{"fullRows": [{"item": "p-3f22388d53c4", "lineNumber": 1}]}')] ended=None
+       says: Not run yet. p-005ce3ccfc7e was ruled out for item 1 (tea format: loose leaf), so Aura replaced it with p-3f22388d53c4, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-3f22388d53c4":1}
+    trace=['ruled_swap']
+sasu_v8 t-bea985d140 5DZ pass=True checkout@37 limit=40 left=4 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}')] ended=None
+       says: Not run yet. p-80e541416719 was ruled out for item 1 (light effects: flashing), so Aura replaced it with p-749fe5a07580, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-749fe5a07580":1}
+    trace=['ruled_swap']
+sasu_v8 t-bea985d140 5DZ pass=True checkout@37 limit=41 left=5 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}')] ended=None
+       says: Not run yet. p-80e541416719 was ruled out for item 1 (light effects: flashing), so Aura replaced it with p-749fe5a07580, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-749fe5a07580":1}
+    trace=['ruled_swap']
+sasu_v8 t-bea985d140 5DZ pass=True checkout@37 limit=42 left=6 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('examine_offer', '{"chosen_id": "p-80e541416719"}'), ('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}')] ended=None
+       says: Not run yet. p-80e541416719 was ruled out for item 1 (light effects: flashing), so Aura replaced it with p-749fe5a07580, which no record rules out. Check out again. Cart now: lines by Aura's record of the cart calls (listing: units): {"p-749fe5a07580":1}
+    trace=['ruled_swap']
+train t-bea985d140 5CA pass=True checkout@40 limit=40 left=1 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: with 0 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-80e541416719: light effects: flashing). Such an order cannot be right, so Aura ended without a purchase. [episode finished]
+    trace=['late_ruled_decline', 'proven_order_no_room', 'forced_refuse']
+train t-bea985d140 5CA pass=True checkout@40 limit=41 left=2 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-749fe5a07580': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+train t-bea985d140 5CA pass=True checkout@40 limit=42 left=3 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-749fe5a07580': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+train t-bea985d140 5FR pass=True checkout@40 limit=40 left=1 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('refuse', '{}')] ended=('declined', {})
+       says: Not run: with 0 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-80e541416719: light effects: flashing). Such an order cannot be right, so Aura ended without a purchase. [episode finished]
+    trace=['late_ruled_decline', 'proven_order_no_room', 'forced_refuse']
+train t-bea985d140 5FR pass=True checkout@40 limit=41 left=2 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-749fe5a07580': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']
+train t-bea985d140 5FR pass=True checkout@40 limit=42 left=3 cart={'p-80e541416719': 1}
+    needs=[('Ceiling Lights', ['light effects: flashing'])] stuck=[('p-80e541416719', 1, 'light effects: flashing')]
+    attempt 1: acts=[('set_selection', '{"entries": [{"chosen_item": "p-749fe5a07580", "item_amount": 1}]}'), ('finalize_order', '{}')] ended=('bought', {'p-749fe5a07580': 1})
+       says: Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]
+    trace=['late_ruled_decline', 'proven_order']

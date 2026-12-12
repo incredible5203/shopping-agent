@@ -1,0 +1,14 @@
+race 49: listing categories (>=20 sightings) 16; categories named in requirement replies and matching a listing category 8
+    ['batteries & battery chargers', 'compact fluorescent bulbs', 'led bulbs & strip', 'light fixtures', 'memory cards', 'point & shoot cameras', 'tie rod ends & parts', 'tripods']
+race 50: listing categories (>=20 sightings) 20; categories named in requirement replies and matching a listing category 6
+    ['ceiling lights', 'computer memory', 'fall/winter footwear', 'internal hdd/sdd', 'ram', 'traditional & gaming laptops']
+race 51: listing categories (>=20 sightings) 24; categories named in requirement replies and matching a listing category 10
+    ['bed sheets', 'blazers & vests', 'clothes hangers', 'computer glasses', 'food containers', 'formal', 'rings', 'stabilizers', "women's boots", 'workwear & suits']
+
+races 49 vs 50: exact shared listing categories 0 []; word-overlap pairs 10: [('camera batteries and chargers', 'backup cameras & sensors'), ('dash cams', 'dash navigation'), ('engine mounts', 'transmission assembly, parts & mounts'), ('led light bulbs', 'ceiling lights'), ('light fixtures', 'ceiling lights'), ('memory cards', 'computer memory'), ('point & shoot cameras', 'backup cameras & sensors'), ('springs & parts', 'transmission assembly, parts & mounts'), ('tie rod ends & parts', 'transmission assembly, parts & mounts'), ('tripods and camera supports', 'backup cameras & sensors')]
+races 49 vs 51: exact shared listing categories 0 []; word-overlap pairs 0: []
+races 50 vs 51: exact shared listing categories 0 []; word-overlap pairs 4: [('computer memory', 'computer glasses'), ('dog wet food', 'food containers'), ('wall clocks', 'bookshelves and wall shelves'), ("women's flats and heels", "women's boots")]
+
+race 49: held-back property names by number of categories they occur in: [('plug type', 2), ('color', 2), ('light bulb type', 2), ('megapixels', 1), ('video capture resolution', 1), ('video capture format', 1), ('connectivity', 1), ('condition', 1), ('depth', 1), ('height', 1)]
+race 50: held-back property names by number of categories they occur in: [('material', 2), ('capacity', 2), ('form factor', 2), ('closure', 1), ('boot shaft height', 1), ('pattern', 1), ('light effects', 1), ('light type', 1), ('power consumption', 1), ('light fixture width', 1)]
+race 51: held-back property names by number of categories they occur in: [('color', 5), ('material', 4), ('style', 2), ('pants length', 1), ('fit', 1), ('size', 1), ('closure', 1), ('packaging type', 1), ('shape', 1), ('food container features', 1)]

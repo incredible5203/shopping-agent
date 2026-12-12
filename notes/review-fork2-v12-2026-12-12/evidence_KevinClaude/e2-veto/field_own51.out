@@ -1,0 +1,91 @@
+race 51: placed orders 3100
+  at the inferred steps left:
+     ('failed', 'declined') 2
+     ('failed', 'late: declined') 18
+     ('failed', 'late: proven basket bought -> not all accepted') 3
+     ('failed', 'not held') 1958
+     ('failed', 'swap -> not all accepted') 26
+     ('passed', 'late: declined') 4
+     ('passed', 'late: proven basket bought -> all accepted') 1
+     ('passed', 'not held') 1072
+     ('passed', 'swap -> all accepted') 5
+     ('passed', 'swap -> not all accepted') 11
+  with 20 steps left (room):
+     ('failed', 'declined') 4
+     ('failed', 'swap -> all accepted') 1
+     ('failed', 'swap -> not all accepted') 44
+     ('passed', 'declined') 1
+     ('passed', 'swap -> all accepted') 6
+     ('passed', 'swap -> not all accepted') 14
+   sasu_v8 {('failed', 'late: declined'): 1}
+   train {('failed', 'swap -> not all accepted'): 4}
+    FAIL late: declined | swap -> not all accepted | ('t-121761df9c', 'Love You', 0, 2, [('p-0c6954fb1f4c', 'packaging type: pack', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-121761df9c', 'Love You', 1, 2, [('p-0c6954fb1f4c', 'packaging type: pack', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-121761df9c', 'Marklatte', 0, 5, [('p-0eebe6f1ad14', 'packaging type: pack', 'failed-only')])
+    FAIL declined | declined | ('t-121761df9c', 'sk8', 1, 4, [('p-0c6954fb1f4c', 'packaging type: pack', 'failed-only')])
+    FAIL late: declined | declined | ('t-121761df9c', 'emerald', 0, 2, [('p-0c6954fb1f4c', 'packaging type: pack', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-2dd56887da', 'train', 1, 17, [('p-d97186d9c6e9', 'pattern: geometric', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-3295e60518', 'Star', 0, 2, [('p-04667ea5d425', 'style: business', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-3295e60518', 'Star', 1, 2, [('p-04667ea5d425', 'style: business', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-41307896fc', 'Honi', 1, 5, [('p-01dd9ac201f9', 'pants length: ankle', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-41307896fc', 'Meridian', 0, 1, [('p-025bd72b9cf7', 'packaging type: box', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-54e17bd921', 'train', 1, 25, [('p-24ef723b5e94', 'feature: stop watch', 'failed-only')])
+    FAIL declined | declined | ('t-5b06cfabdf', 'Star', 0, 5, [('p-5dcbf51d4908', 'style: school uniform', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'Curlew2', 0, 6, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'Turnstone42', 0, 5, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'MINATO', 1, 5, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'kittiwake2', 0, 5, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'Massachusetts', 0, 4, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'Massachusetts', 1, 6, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'Heron', 1, 5, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL late: proven basket bought -> not all accepted | swap -> not all accepted | ('t-5bcbd6e37a', 'emerald', 0, 3, [('p-22edfcd3a91a', 'jackets closure type: double breasted', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'sasu_v8', 1, 2, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'Curlew2', 1, 6, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'brindle_v9', 0, 6, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'brindle_v9', 1, 6, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'Love You', 0, 4, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'Star', 1, 2, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'MINATO', 0, 5, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'Massachusetts', 0, 2, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'sk8', 1, 1, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'emerald', 0, 2, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'Pinnacle', 0, 1, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-8bbf61b537', 'Pinnacle', 1, 2, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'Why bad luck', 1, 8, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'Cooooool', 0, 10, [('p-686341870a31', 'material: velvet', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-8bbf61b537', 'train', 1, 19, [('p-1704f721d81d', 'material: velvet', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-9a03db726f', 'Janbi', 0, 1, [('p-b16e84ddec19', 'depth: at most 34.93 cm', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-9a03db726f', 'Lecoo', 0, 2, [('p-24ef723b5e94', 'feature: luminous', 'failed-only')])
+    FAIL late: declined | swap -> all accepted | ('t-ab6b4f744f', 'Meridian', 0, 2, [('p-2df2378d057f', 'material: cotton', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'brindle_v9', 0, 7, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'brindle_v9', 1, 4, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Love You', 1, 4, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    FAIL late: declined | declined | ('t-b4bce4585f', 'Meridian', 1, 1, [('p-00f22a401f29', 'color: platinum plated silver', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'train', 1, 6, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-b5df315308', 'I am gonna wake up', 1, 4, [('p-d0b5121b566b', 'pack size: 25 hangers', 'failed-only')])
+    FAIL late: declined | swap -> not all accepted | ('t-ce5a839272', 'Janbi', 0, 1, [('p-c61e9540a625', 'pack size: 3 hangers', 'failed-only')])
+    FAIL late: proven basket bought -> not all accepted | swap -> not all accepted | ('t-fbf9515863', 'Love You', 0, 3, [('p-07936ee0a2ef', 'width: at most 73.66 cm', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-fbf9515863', 'Massachusetts', 0, 4, [('p-07936ee0a2ef', 'width: at most 73.66 cm', 'failed-only')])
+    FAIL swap -> not all accepted | swap -> not all accepted | ('t-fbf9515863', 'Heron', 0, 4, [('p-07936ee0a2ef', 'width: at most 73.66 cm', 'failed-only')])
+    FAIL late: proven basket bought -> not all accepted | swap -> not all accepted | ('t-fbf9515863', 'I am gonna wake up', 0, 3, [('p-07936ee0a2ef', 'width: at most 73.66 cm', 'failed-only')])
+    PASS late: declined | declined | ('t-5f773bdbce', 'MERCURY', 1, 2, [('p-f9bbc08fd2ba', 'pants length: ankle', 'accepted')])
+    PASS late: proven basket bought -> all accepted | swap -> all accepted | ('t-7607b7ee0e', 'Honi', 0, 3, [('p-6c8849af281c', 'material: bamboo', 'accepted')])
+    PASS swap -> all accepted | swap -> all accepted | ('t-7607b7ee0e', 'Honi', 1, 5, [('p-6c8849af281c', 'material: bamboo', 'accepted')])
+    PASS swap -> all accepted | swap -> all accepted | ('t-7607b7ee0e', 'Why bad luck', 1, 5, [('p-6c8849af281c', 'material: bamboo', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Curlew2', 1, 7, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS late: declined | swap -> not all accepted | ('t-b4bce4585f', 'MINATO', 1, 3, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'kittiwake2', 0, 7, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'kittiwake2', 1, 8, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS late: declined | swap -> not all accepted | ('t-b4bce4585f', 'I am gonna wake up', 1, 2, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Janbi', 1, 4, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Why bad luck', 0, 7, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Why bad luck', 1, 8, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Cooooool', 0, 7, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b4bce4585f', 'Cooooool', 1, 8, [('p-05e6b9964d79', 'color: platinum plated silver', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-b6ef554be8', 'Love You', 1, 12, [('p-19dae71db5d1', 'water resistance: no waterproof', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-fd9aca7269', 'Love You', 0, 10, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])
+    PASS swap -> all accepted | swap -> all accepted | ('t-fd9aca7269', 'Honi', 0, 5, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])
+    PASS swap -> all accepted | swap -> all accepted | ('t-fd9aca7269', 'Honi', 1, 6, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])
+    PASS swap -> not all accepted | swap -> not all accepted | ('t-fd9aca7269', 'Marklatte', 1, 15, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])
+    PASS swap -> all accepted | swap -> all accepted | ('t-fd9aca7269', 'Why bad luck', 0, 15, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])
+    PASS late: declined | swap -> not all accepted | ('t-fd9aca7269', 'Lecoo', 1, 1, [('p-a70ffae8c3e9', 'fit: loose', 'accepted')])

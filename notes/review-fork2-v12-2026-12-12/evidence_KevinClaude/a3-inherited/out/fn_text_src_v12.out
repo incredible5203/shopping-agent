@@ -1,0 +1,42 @@
+note_cart: same  A CartLines:10318-10354  B CartLines:10958-10994
+buyable: same  A CatalogRows:2773-2779  B CatalogRows:3289-3295
+cart_total: same  A CartGate:9881-9887  B CartGate:10457-10463
+quiet_reply: same  A Interview:7812-7822  B Interview:8381-8391
+take_changes: same  A Interview:7723-7740  B Interview:8276-8293
+entry_item: same  A CatalogRows:2758-2759  B CatalogRows:3274-3275
+line_owners: same  A CartLines:10058-10061  B CartLines:10726-10729
+unproven_steps: same  A CartGate:9994-10000  B CartGate:10662-10668
+bare_finish: same  A Ending:11714-11729  B Ending:12852-12867
+fix_counts: same  A CartLines:10175-10195  B CartLines:10815-10835
+line_faults: same  A CartFit:10757-10794  B CartFit:11466-11503
+clear_quiet: same  A Interview:7381-7393  B Interview:7897-7909
+price_faults: same  A CartFit:10802-10819  B CartFit:11511-11528
+budget_or_words_hold: same  A CartFill:11290-11303  B CartFill:12225-12238
+rows_in_budget: same  A SearchStore:3910-3916  B SearchStore:4426-4432
+rows_to_open: same  A SearchQuery:7017-7029  B SearchQuery:7531-7543
+held_units: same  A CartLines:10074-10087  B CartLines:10742-10755
+msgs_free: same  A Runtime:1762-1763  B Runtime:2108-2109
+list_now: same  A Interview:7364-7368  B Interview:7880-7884
+ask_next: same  A Interview:7437-7461  B Interview:7954-7978
+next_ask: DIFFERENT  A Interview:7412-7418 (7 stmts)  B Interview:7929-7935 (7 stmts)  -4 +4
+settle: DIFFERENT  A Interview:7463-7492 (30 stmts)  B Interview:7980-8010 (31 stmts)  -0 +1
+finish: DIFFERENT  A Ending:11732-11761 (31 stmts)  B Ending:12870-12922 (54 stmts)  -3 +26
+gate: DIFFERENT  A CartGate:9915-9988 (75 stmts)  B CartGate:10497-10588 (92 stmts)  -3 +20
+buy_holds: DIFFERENT  A Loom:12291-12362 (72 stmts)  B Loom:13690-13767 (78 stmts)  -0 +6
+keep_messages: DIFFERENT  A Request:2024-2030 (7 stmts)  B Request:2442-2448 (7 stmts)  -2 +2
+call_reply: DIFFERENT  A Loom:12155-12289 (135 stmts)  B Loom:13528-13688 (161 stmts)  -0 +26
+end_episode: DIFFERENT  A Loom:12560-12567 (8 stmts)  B Loom:13988-13996 (9 stmts)  -0 +1
+whole_cart: DIFFERENT  A Ending:11771-11781 (11 stmts)  B Ending:12932-12943 (12 stmts)  -2 +3
+check_cart: DIFFERENT  A CartCheck:10956-10985 (31 stmts)  B CartCheck:11665-11699 (36 stmts)  -1 +6
+category_key: DIFFERENT  A CatalogRows:2597-2616 (20 stmts)  B CatalogRows:3109-3129 (21 stmts)  -2 +3
+hear: DIFFERENT  A Interview:7743-7752 (11 stmts)  B Interview:8296-8305 (11 stmts)  -1 +1
+owner_of: same  A CatalogRows:2874-2884  B CatalogRows:3390-3400
+fit_faults: same  A CartFit:10514-10523  B CartFit:11154-11163
+refusal_stands: only in B [('CartGate', 10494)]
+rebuild_cart: only in B [('Ending', 12820)]
+order_proven: only in B [('Ending', 13118)]
+proven_basket: only in B [('Ending', 13075)]
+code_gate: only in B [('CartGate', 10590)]
+code_pass: only in B [('Loom', 13973)]
+ruled_out: only in B [('CartFill', 12054)]
+swap_ruled: only in B [('Ending', 12691)]

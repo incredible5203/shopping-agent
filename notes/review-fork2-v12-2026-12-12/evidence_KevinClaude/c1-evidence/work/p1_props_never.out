@@ -1,0 +1,22 @@
+== race 50
+   distinct properties per run, one item: train 6.12  sasu_v8 5.87  (41 tasks) paired diff +0.26 t95 [-0.16,+0.67] p=0.22; sign 11+/5- p=0.21; wilcoxon p=0.27
+   distinct properties per run, several items: train 3.46  sasu_v8 5.60  (49 tasks) paired diff -2.14 t95 [-2.56,-1.72] p=1.2e-13; sign 3+/42- p=8.7e-10; wilcoxon p=3.2e-08
+   train-sasu, one item: held-back heard +0.109 t95 [-0.040,+0.257] p=0.144 sign 7+/3- p=0.344 (23 tasks with held); passed -0.024 t95 [-0.151,+0.103] p=0.700 sign 7+/7- p=1.000 (41 tasks)
+   train-sasu, several items: held-back heard -0.138 t95 [-0.237,-0.038] p=0.008 sign 3+/13- p=0.021 (40 tasks with held); passed -0.051 t95 [-0.118,+0.016] p=0.133 sign 1+/4- p=0.375 (49 tasks)
+   [both validators] dialogue/never: train 18, sasu_v8 12 (excess +6); runs-level exact binomial p=0.362; tasks train>sasu 7, sasu>train 2, sign p=0.180; paired-run sign-flip p=0.246
+   [both validators] all dialogue-stage: train 30, sasu_v8 27 (excess +3); runs-level exact binomial p=0.791; tasks train>sasu 8, sasu>train 6, sign p=0.791
+      dialogue split: sasu_v8 in a stack 15, sasu_v8 never 12, train alone 1, train in a stack 11, train never 18
+      never-asked by task shape: sasu_v8 one 3, sasu_v8 several 9, train one 1, train several 17
+== race 51
+   distinct properties per run, one item: train 6.05  sasu_v8 6.11  (31 tasks) paired diff -0.06 t95 [-0.39,+0.26] p=0.69; sign 6+/5- p=1; wilcoxon p=0.79
+   distinct properties per run, several items: train 2.70  sasu_v8 4.98  (59 tasks) paired diff -2.28 t95 [-2.64,-1.92] p=2.5e-18; sign 0+/54- p=1.1e-16; wilcoxon p=1.4e-10
+   train-sasu, one item: held-back heard -0.057 t95 [-0.159,+0.045] p=0.261 sign 2+/5- p=0.453 (22 tasks with held); passed -0.097 t95 [-0.207,+0.013] p=0.083 sign 2+/7- p=0.180 (31 tasks)
+   train-sasu, several items: held-back heard -0.006 t95 [-0.135,+0.123] p=0.924 sign 11+/13- p=0.839 (41 tasks with held); passed -0.042 t95 [-0.108,+0.023] p=0.199 sign 3+/6- p=0.508 (59 tasks)
+   [both validators] dialogue/never: train 23, sasu_v8 16 (excess +7); runs-level exact binomial p=0.337; tasks train>sasu 8, sasu>train 2, sign p=0.109; paired-run sign-flip p=0.172
+   [both validators] all dialogue-stage: train 30, sasu_v8 26 (excess +4); runs-level exact binomial p=0.689; tasks train>sasu 9, sasu>train 5, sign p=0.424
+      dialogue split: sasu_v8 alone 2, sasu_v8 in a stack 8, sasu_v8 never 16, train in a stack 7, train never 23
+      never-asked by task shape: sasu_v8 one 5, sasu_v8 several 11, train one 7, train several 16
+   [Crucible (shared) only] dialogue/never: train 13, sasu_v8 7 (excess +6); runs-level exact binomial p=0.263; tasks train>sasu 7, sasu>train 1, sign p=0.070; paired-run sign-flip p=0.070
+   [Crucible (shared) only] all dialogue-stage: train 18, sasu_v8 11 (excess +7); runs-level exact binomial p=0.265; tasks train>sasu 9, sasu>train 2, sign p=0.065
+      dialogue split: sasu_v8 alone 1, sasu_v8 in a stack 3, sasu_v8 never 7, train in a stack 5, train never 13
+      never-asked by task shape: sasu_v8 one 1, sasu_v8 several 6, train one 3, train several 10

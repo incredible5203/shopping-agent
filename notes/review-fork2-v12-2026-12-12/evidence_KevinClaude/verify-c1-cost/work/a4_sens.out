@@ -1,0 +1,65 @@
+== race 50: leave-one-agent-out (run units, task-level t)
+   drop None                 tasks=38  heard  -19.9 [-27.8,-12.0] p=0.000   passed   -6.2 [-12.6,+0.2] p=0.058
+   drop Curlew2              tasks=38  heard  -20.3 [-28.4,-12.1] p=0.000   passed   -6.2 [-12.6,+0.2] p=0.058
+   drop MINATO               tasks=38  heard  -20.8 [-28.6,-13.0] p=0.000   passed   -6.7 [-13.1,-0.3] p=0.039
+   drop ORO8                 tasks=38  heard  -20.0 [-28.0,-12.1] p=0.000   passed   -6.3 [-12.7,+0.2] p=0.057
+   drop StaffOnly            tasks=38  heard  -19.7 [-27.6,-11.7] p=0.000   passed   -5.8 [-12.2,+0.6] p=0.074
+   drop Star                 tasks=38  heard  -24.3 [-32.9,-15.8] p=0.000   passed  -10.3 [-17.4,-3.3] p=0.005
+   drop Tidewater            tasks=38  heard  -19.9 [-27.9,-12.0] p=0.000   passed   -6.3 [-12.8,+0.2] p=0.057
+   drop Turnstone42          tasks=38  heard  -19.9 [-28.3,-11.5] p=0.000   passed   -6.5 [-13.3,+0.3] p=0.062
+   drop WinWinWin            tasks=38  heard  -20.9 [-28.7,-13.0] p=0.000   passed   -6.3 [-12.6,-0.1] p=0.048
+   drop agent9               tasks=38  heard  -19.7 [-27.4,-12.0] p=0.000   passed   -5.9 [-12.1,+0.3] p=0.063
+   drop cruz                 tasks=38  heard  -14.4 [-22.6,-6.1] p=0.001   passed   -4.4 [-11.1,+2.3] p=0.194
+   drop mamoru               tasks=38  heard  -19.5 [-27.3,-11.7] p=0.000   passed   -5.8 [-11.9,+0.4] p=0.066
+   drop paper                tasks=38  heard  -19.3 [-27.2,-11.3] p=0.000   passed   -6.2 [-12.6,+0.3] p=0.062
+   drop sasu_v8              tasks=38  heard  -19.1 [-27.3,-10.9] p=0.000   passed   -6.1 [-12.8,+0.5] p=0.070
+   drop train                tasks=38  heard  -20.8 [-29.4,-12.2] p=0.000   passed   -4.0 [-12.2,+4.2] p=0.333
+   agent-task units, drop []: heard  -20.1 [-28.2,-12.0] p=0.000  passed   -6.3 [-12.8,+0.2] p=0.056
+   agent-task units, drop ['cruz']: heard  -14.7 [-23.2,-6.2] p=0.001  passed   -4.5 [-11.3,+2.3] p=0.188
+   single group = one agent only (stacked group = every stacked run):
+      train      tasks=38  heard  -14.7 [-24.5,-5.0] p=0.004  passed   -6.6 [-14.5,+1.3] p=0.100
+      Star       tasks=38  heard  -11.4 [-21.8,-1.0] p=0.032  passed   -1.3 [-9.5,+6.9] p=0.743
+      cruz       tasks=29  heard  -48.0 [-59.9,-36.1] p=0.000  passed  -12.3 [-21.6,-2.9] p=0.012
+   without ['Star', 'cruz', 'train'] (single runs of mostly-stacked agents only): tasks=17 heard  -22.2 [-40.0,-4.3] p=0.018  passed   -6.9 [-16.5,+2.7] p=0.145
+   agent-cluster bootstrap, drop [] (2000 reps): heard [-37.6,-11.6] P(>=0)=0.000; passed [-12.6,-1.0] P(>=0)=0.002
+   agent-cluster bootstrap, drop ['cruz'] (2000 reps): heard [-24.6,-10.1] P(>=0)=0.000; passed [-8.9,-0.3] P(>=0)=0.012
+== race 51: leave-one-agent-out (run units, task-level t)
+   drop None                 tasks=39  heard   -7.9 [-17.4,+1.5] p=0.097   passed   -2.1 [-7.5,+3.2] p=0.426
+   drop Cooooool             tasks=39  heard   -7.7 [-17.0,+1.7] p=0.105   passed   -2.0 [-7.3,+3.3] p=0.449
+   drop Curlew2              tasks=39  heard   -7.6 [-17.0,+1.7] p=0.107   passed   -2.1 [-7.5,+3.2] p=0.421
+   drop Heron                tasks=39  heard   -7.9 [-17.2,+1.5] p=0.096   passed   -2.1 [-7.4,+3.3] p=0.441
+   drop Honi                 tasks=39  heard   -7.7 [-17.0,+1.7] p=0.105   passed   -2.3 [-7.8,+3.1] p=0.390
+   drop I am gonna wake up   tasks=39  heard   -9.0 [-19.0,+0.9] p=0.073   passed   -2.4 [-7.8,+3.0] p=0.374
+   drop Janbi                tasks=39  heard   -8.1 [-17.6,+1.3] p=0.088   passed   -2.1 [-7.4,+3.3] p=0.442
+   drop Lecoo                tasks=39  heard   -9.4 [-19.6,+0.9] p=0.071   passed   -3.4 [-10.4,+3.6] p=0.327
+   drop Love You             tasks=39  heard   -7.3 [-16.7,+2.2] p=0.127   passed   -1.2 [-6.1,+3.6] p=0.615
+   drop MERCURY              tasks=39  heard   -7.9 [-17.5,+1.6] p=0.101   passed   -1.8 [-7.1,+3.5] p=0.500
+   drop MINATO               tasks=39  heard   -7.7 [-17.1,+1.6] p=0.103   passed   -2.3 [-7.7,+3.1] p=0.401
+   drop Marklatte            tasks=39  heard   -7.6 [-17.0,+1.8] p=0.108   passed   -2.3 [-7.7,+3.1] p=0.399
+   drop Massachusetts        tasks=39  heard   -7.9 [-17.4,+1.6] p=0.099   passed   -2.1 [-7.5,+3.4] p=0.448
+   drop Meridian             tasks=38  heard   -7.0 [-16.7,+2.6] p=0.149   passed   -0.6 [-6.9,+5.7] p=0.847
+   drop ORO8                 tasks=39  heard   -7.8 [-17.3,+1.6] p=0.102   passed   -2.1 [-7.6,+3.4] p=0.440
+   drop Pinnacle             tasks=39  heard   -7.9 [-17.3,+1.5] p=0.096   passed   -2.0 [-7.4,+3.3] p=0.445
+   drop Star                 tasks=39  heard   -6.6 [-17.2,+4.0] p=0.216   passed   -2.4 [-8.5,+3.6] p=0.418
+   drop Turnstone42          tasks=39  heard   -7.9 [-17.3,+1.5] p=0.098   passed   -2.5 [-7.7,+2.7] p=0.334
+   drop Why bad luck         tasks=39  heard   -7.8 [-17.1,+1.5] p=0.098   passed   -2.2 [-7.5,+3.2] p=0.420
+   drop brindle_v9           tasks=39  heard   -7.4 [-16.7,+1.9] p=0.115   passed   -3.1 [-8.0,+1.9] p=0.215
+   drop emerald              tasks=39  heard   -7.7 [-17.2,+1.8] p=0.108   passed   -2.0 [-7.4,+3.4] p=0.457
+   drop kittiwake2           tasks=39  heard   -7.7 [-17.1,+1.7] p=0.107   passed   -2.2 [-7.8,+3.4] p=0.435
+   drop sasu_v8              tasks=39  heard   -8.3 [-17.9,+1.4] p=0.093   passed   -2.1 [-7.5,+3.3] p=0.437
+   drop sk8                  tasks=39  heard   -8.0 [-17.5,+1.5] p=0.095   passed   -2.0 [-7.4,+3.4] p=0.454
+   drop train                tasks=39  heard  -10.0 [-20.6,+0.6] p=0.063   passed   -2.1 [-8.4,+4.1] p=0.497
+   agent-task units, drop []: heard   -9.1 [-18.6,+0.4] p=0.060  passed   -2.1 [-7.4,+3.2] p=0.425
+   agent-task units, drop ['Meridian']: heard   -7.5 [-17.3,+2.2] p=0.126  passed   -0.6 [-6.8,+5.6] p=0.842
+   single group = one agent only (stacked group = every stacked run):
+      train      tasks=37  heard   -2.0 [-14.2,+10.2] p=0.738  passed   -2.5 [-7.1,+2.0] p=0.268
+      Star       tasks=38  heard  -10.8 [-23.5,+2.0] p=0.095  passed   -1.1 [-8.8,+6.5] p=0.763
+      Meridian   tasks=38  heard  -10.1 [-25.1,+4.9] p=0.182  passed   -7.7 [-16.7,+1.2] p=0.088
+   without ['Meridian', 'Star', 'train'] (single runs of mostly-stacked agents only): tasks=12 heard   +6.9 [-23.7,+37.5] p=0.628  passed  +13.0 [-13.8,+39.7] p=0.309
+   agent-cluster bootstrap, drop [] (2000 reps): heard [-12.2,+2.6] P(>=0)=0.034; passed [-5.7,+9.1] P(>=0)=0.158
+   agent-cluster bootstrap, drop ['Meridian'] (1999 reps): heard [-12.2,+9.7] P(>=0)=0.108; passed [-3.3,+15.9] P(>=0)=0.408
+== pooled races 50+51 (inverse-variance of task-level means)
+   all  heard : -15.0 [-20.8,-9.1] p=0.000
+   all  passed: -3.8 [-7.8,+0.2] p=0.060
+   drop heard : -11.3 [-17.3,-5.2] p=0.000
+   drop passed: -2.4 [-6.8,+2.1] p=0.297

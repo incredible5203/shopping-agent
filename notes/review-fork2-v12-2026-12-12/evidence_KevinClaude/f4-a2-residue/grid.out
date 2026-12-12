@@ -1,0 +1,24 @@
+{
+ "runs": 2016,
+ "errors": 0,
+ "runs with a reorder call": 434,
+ "reorder calls": 782,
+ "runs: full-list diff": 24,
+ "runs: live-order diff": 12,
+ "runs: full-list diff only (no live diff)": 12,
+ "runs: schedule differs (v12 vs srcro arm)": 2,
+ "runs: question property sets differ": 0,
+ "runs: revealed points differ": 0
+}
+full-list diff by dialect {('all', 'nopref'): 18, ('all', 'confused'): 6}
+live diff by dialect {('all', 'nopref'): 9, ('all', 'confused'): 3}
+live diff by pattern {'two@1,2': 12}
+full-only by pattern {'three@1,2,4': 12}
+
+SCHED DIFF none 1 3 all nopref two@1,2 set_diff False
+  v12  : lamp[style+finish]->all | lamp[bulb type+height+shade material+switch type]->nopref | lamp[height+shade material+switch type]->nopref
+  srcro: lamp[style+finish]->all | lamp[bulb type+height+shade material+switch type]->nopref | lamp[switch type+shade material+height]->nopref
+
+SCHED DIFF none 1 4 all nopref two@1,2 set_diff False
+  v12  : lamp[style+finish]->all | lamp[bulb type+height+shade material+switch type]->nopref | lamp[height+shade material+switch type]->nopref
+  srcro: lamp[style+finish]->all | lamp[bulb type+height+shade material+switch type]->nopref | lamp[switch type+shade material+height]->nopref

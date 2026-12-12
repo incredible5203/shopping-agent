@@ -1,0 +1,12 @@
+race 49: held-back (task,item,property) pairs 73 in 56 tasks; unassigned 0; phrase-only 4; top props [('battery type', 7), ('color', 6), ('voltage', 5), ('depth', 4), ('occasion', 3), ('position', 3), ('height', 3), ('video capture format', 3)]
+race 50: held-back (task,item,property) pairs 94 in 64 tasks; unassigned 0; phrase-only 1; top props [('material', 15), ('size', 6), ('style', 5), ('capacity', 5), ('cas latency', 5), ('light type', 4), ('form factor', 4), ('power consumption', 4)]
+race 51: held-back (task,item,property) pairs 85 in 63 tasks; unassigned 0; phrase-only 1; top props [('material', 9), ('style', 6), ('color', 5), ('pattern', 5), ('type', 4), ('depth', 4), ('packaging type', 4), ('size', 3)]
+49-50 global prior top 12 [('material', 16), ('color', 8), ('battery type', 7), ('capacity', 6), ('size', 6), ('closure', 5), ('voltage', 5), ('style', 5), ('cas latency', 5), ('depth', 4), ('light type', 4), ('form factor', 4)]
+49-50 per-category prior: categories 29 ; tasks contributing per category [(1, 8), (2, 3), (3, 4), (4, 1), (5, 2), (6, 2), (7, 2), (8, 2), (9, 1), (12, 1), (13, 2), (18, 1)]
+   categories whose entries come from 1 task: 8 ; from <=3 tasks: 15
+race 51 assigned held-back pairs 85; with a 49-50 category prior 0
+   global prior unrestricted top-1 ['material']: 9/85 = 10.6%
+   global prior unrestricted top-2 ['material', 'color']: 14/85 = 16.5%
+   global prior unrestricted top-3 ['material', 'color', 'battery type']: 14/85 = 16.5%
+   restricted to item candidates, top-1: prior 10.0/83 = 12.0%; random 2.5/83 = 3.1%
+   restricted to item candidates, top-3: prior 17.0/83 = 20.5%; random 7.6/83 = 9.2%

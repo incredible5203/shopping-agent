@@ -1,0 +1,8 @@
+BAD P1 finish: a held line over the budget is not bought | bought {'p-x': 1}
+BAD P1 finish: 2 units held where 1 is asked: mended to 1 and bought | bought {'p-h1': 2}
+BAD P1 D2: the cartridge is chosen jointly with the printer | bought {'p-pr1': 1, 'p-ca1': 1}
+BAD P2 finish's own approval draws 'Hmm, it has to be wool, actually.' -> no purchase | bought {'p-h1': 1}
+ok  P2 finish's own approval draws 'Yes, go ahead. Oh, and it has to be cott' -> bought | bought {'p-h1': 1}
+BAD P4 D2 sends the choose-stage message before carting | order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart_set', 'checkout']
+BAD P5 the approval message is the code's yes/no question | sent ['May I place the order?']
+passed 1 of 7

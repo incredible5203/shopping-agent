@@ -1,0 +1,50 @@
+===== train train_v2 v0 False process_requirement_missed placed_order steps 22
+    20 selectionAdd {"newContents": [{"itemIdRef": "p-53b067a93335", "itemNumber": 1}]} -> {"applied": true} []
+    21 buy {} -> {"applied": true} ['After a word with the missus over the washing-up, I find I can spend the sum of 3851 usd-cents in all.']
+    22 buy {} -> {"applied": true} []
+===== train train_v2 v1 False process_requirement_missed placed_order steps 28
+    19 selectionAdd {"newContents": [{"itemIdRef": "p-0007a8607fd1", "itemNumber": 1}]} -> {"applied": true} []
+    28 buy {} -> {"applied": true} []
+===== train train_v2 v0 True correct declined steps 31
+    29 refuseNow {} -> {"applied": true} ["Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents."]
+    31 refuseNow {} -> {"applied": true} []
+===== train train_v2 v1 False request_not_met placed_order steps 21
+    19 selectionAdd {"newContents": [{"itemIdRef": "p-ea89cf4a2b5f", "itemNumber": 1}]} -> {"applied": true} []
+    20 buy {} -> {"applied": true} ["Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents."]
+    21 buy {} -> {"applied": true} []
+===== train train_v2 v0 True correct placed_order steps 27
+    24 setToCart {"orderLines": [{"itemCode": "p-d350ec08b858", "volume": 1}]} -> {"basket_lines": [{"key": "p-d350ec08b858", "qty_total": 1}]} []
+    26 bagList {} -> {"basket_lines": [{"heading": "TWIN 42X75 Polycotton Fitted Bed Sheet [SE64439]", "key": "p-d350ec08b858", "price_cents": 297, "qty_total": 1}], "payable": 297} []
+    27 buyItem {} -> {"fine_flag": true} []
+===== train train_v2 v1 False request_not_met placed_order steps 25
+    23 setToCart {"orderLines": [{"itemCode": "p-61583d5f8f1e", "volume": 1}]} -> {"basket_lines": [{"key": "p-61583d5f8f1e", "qty_total": 1}]} []
+    24 buyItem {} -> {"fine_flag": true} ["The furnace repair took a bite, so I'm working with 300 cents, US from now on."]
+    25 buyItem {} -> {"fine_flag": true} []
+===== train train_v2 v0 False request_not_met declined steps 49
+    47 setToCart {"orderLines": [{"itemCode": "p-1a8bbe5648cd", "volume": 1}]} -> {"basket_lines": [{"key": "p-1a8bbe5648cd", "qty_total": 1}]} []
+    48 buyItem {} -> {"fine_flag": true} ['Small storm warning: the listing for your suggestion has crept upward since we started chatting.']
+    49 passOrder {"declineNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."} -> {"fine_flag": true} ['Small storm warning: the listing for your suggestion has crept upward since we started chatting.']
+===== train train_v2 v1 False process_requirement_missed placed_order steps 43
+    41 setToCart {"orderLines": [{"itemCode": "p-00437f961cb5", "volume": 1}]} -> {"basket_lines": [{"key": "p-00437f961cb5", "qty_total": 1}]} []
+    42 buyItem {} -> {"fine_flag": true} ['Small storm warning: the listing for your suggestion has crept upward since we started chatting.']
+    43 buyItem {} -> {"fine_flag": true} []
+===== train train_v2 v0 True correct placed_order steps 28
+    18 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-9be1681e22f8", "NumberNeeded": 1}]} -> {"order_amount_due": 543, "your_bag": [{"id": "p-9be1681e22f8", "list_price": 543, "number": 1, "title": "Nomo Women's Chunky Gumsole, Grey Taupe), US 7.5"}]} []
+    20 MyItemsSummary {} -> {"order_amount_due": 543, "your_bag": [{"id": "p-9be1681e22f8", "list_price": 543, "number": 1, "title": "Nomo Women's Chunky Gumsole, Grey Taupe), US 7.5"}]} []
+    21 OrderItem {} -> {"fine_result": true} ['My neighbour tells me the warehouse is bare of that suggestion, and she would know since she lives right above it.']
+    22 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-d853b0ffaddf", "NumberNeeded": 1}]} -> {"order_amount_due": 849, "your_bag": [{"id": "p-d853b0ffaddf", "list_price": 849, "number": 1, "title": "Amazon Brand - Nomo Leather Western Ankle Boots, Beige 
+    24 MyItemsSummary {} -> {"order_amount_due": 849, "your_bag": [{"id": "p-d853b0ffaddf", "list_price": 849, "number": 1, "title": "Amazon Brand - Nomo Leather Western Ankle Boots, Beige (Taupe Taupe), US 6.5"}]} []
+    25 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-d3479e49b3ec", "NumberNeeded": 1}]} -> {"order_amount_due": 628, "your_bag": [{"id": "p-d3479e49b3ec", "list_price": 628, "number": 1, "title": "Amazon Brand - Nomo Women\u2019s Suede Ankle Boots, Bei
+    27 MyItemsSummary {} -> {"order_amount_due": 628, "your_bag": [{"id": "p-d3479e49b3ec", "list_price": 628, "number": 1, "title": "Amazon Brand - Nomo Women\u2019s Suede Ankle Boots, Beige (Taupe Taupe), US 7.5"}]} []
+    28 OrderItem {} -> {"fine_result": true} []
+===== train train_v2 v1 False process_requirement_missed placed_order steps 16
+    14 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-1b51a6f9e0ec", "NumberNeeded": 1}]} -> {"order_amount_due": 1631, "your_bag": [{"id": "p-1b51a6f9e0ec", "list_price": 1631, "number": 1, "title": "Amazon Brand - Nomo Women's Chelsea Boots, Brown Taup
+    15 OrderItem {} -> {"fine_result": true} ['That pick is gone, mate, stalled right at the starting line, so we will need a new one.']
+    16 OrderItem {} -> {"fine_result": true} []
+===== train train_v2 v0 False request_not_met declined steps 33
+    29 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-04cb3b7cf3c6", "NumberNeeded": 1}]} -> {"order_amount_due": 225, "your_bag": [{"id": "p-04cb3b7cf3c6", "list_price": 225, "number": 1, "title": "round Microwavable Food Container disposable Plastic tu
+    33 RefuseNow {} -> {"fine_result": true} []
+===== train train_v2 v1 False process_requirement_missed placed_order steps 22
+    20 HoldSelection {"BasketLinesList": [{"ItemNumber": "p-0870c2a5a4f3", "NumberNeeded": 1}]} -> {"order_amount_due": 46, "your_bag": [{"id": "p-0870c2a5a4f3", "list_price": 46, "number": 1, "title": "Plastic Microwaveable Food Container Disposable - Round o
+    21 OrderItem {} -> {"fine_result": true} ['I have just seen that your suggestion is all gone, and I was about to put the kettle on to celebrate.']
+    22 OrderItem {} -> {"fine_result": true} []

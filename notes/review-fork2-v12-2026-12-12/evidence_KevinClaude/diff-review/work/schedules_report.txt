@@ -1,0 +1,72 @@
+1 item(s), limit 2, open  | v8 : lamp[style+bulb type]->np | lamp[finish+height+shade material]->np  [rev 0/1]
+                           | v12: lamp[style+finish]->np | lamp[bulb type+height+shade material]->np  [rev 0/1]
+1 item(s), limit 2, pacing| v8 : lamp[style+bulb type]->PACE | lamp[style]->REV  [rev 1/1]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV  [rev 1/1]  lists_off
+1 item(s), limit 2, one   | v8 : lamp[style+bulb type]->REV | lamp[finish+height+shade material]->np  [rev 1/1]
+                           | v12: lamp[style+finish]->REV | lamp[bulb type+height+shade material]->np  [rev 1/1]
+1 item(s), limit 3, open  | v8 : lamp[style+height]->np | lamp[finish+shade material]->np | lamp[bulb type+switch type]->np  [rev 0/1]
+                           | v12: lamp[style+finish]->np | lamp[bulb type+height]->np | lamp[shade material+switch type]->np  [rev 0/1]
+1 item(s), limit 3, pacing| v8 : lamp[style+height]->PACE | lamp[style]->REV | lamp[finish]->np  [rev 1/1]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | lamp[finish]->np  [rev 1/1]  lists_off
+1 item(s), limit 3, one   | v8 : lamp[style+height]->REV | lamp[finish+shade material]->np | lamp[bulb type+switch type]->np  [rev 1/1]
+                           | v12: lamp[style+finish]->REV | lamp[bulb type+height]->np | lamp[shade material+switch type]->np  [rev 1/1]
+1 item(s), limit 4, open  | v8 : lamp[style+shade material]->np | lamp[finish+switch type]->np | lamp[bulb type]->np | lamp[height]->np  [rev 0/1]
+                           | v12: lamp[style+finish]->np | lamp[bulb type+height]->np | lamp[shade material+switch type]->np  [rev 0/1]  late_ask
+1 item(s), limit 4, pacing| v8 : lamp[style+shade material]->PACE | lamp[style]->REV | lamp[finish]->np | lamp[bulb type]->np  [rev 1/1]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | lamp[finish]->np | lamp[bulb type]->np  [rev 1/1]  lists_off
+1 item(s), limit 4, one   | v8 : lamp[style+shade material]->REV | lamp[finish+switch type]->np | lamp[bulb type]->np | lamp[height]->np  [rev 1/1]
+                           | v12: lamp[style+finish]->REV | lamp[bulb type+height]->np | lamp[shade material+switch type]->np  [rev 1/1]  late_ask
+2 item(s), limit 2, open  | v8 : lamp[style]->np | rug[pattern]->np  [rev 0/2]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height+shape]->np  [rev 0/2]
+2 item(s), limit 2, pacing| v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/2]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV  [rev 1/2]  lists_off
+2 item(s), limit 2, one   | v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/2]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height+shape]->REV  [rev 2/2]
+2 item(s), limit 3, open  | v8 : lamp[style]->np | rug[pattern]->np | lamp[finish+bulb type+height]->np  [rev 0/2]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | lamp[bulb type+height+shade material]->np  [rev 0/2]
+2 item(s), limit 3, pacing| v8 : lamp[style]->REV | rug[pattern]->cf | rug[pile height+shape+fiber]->PACE  [rev 1/2]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf  [rev 1/2]  lists_off
+2 item(s), limit 3, one   | v8 : lamp[style]->REV | rug[pattern]->cf | rug[pile height+shape+fiber]->REV  [rev 2/2]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | lamp[bulb type+height+shade material]->cf  [rev 2/2]
+2 item(s), limit 4, open  | v8 : lamp[style+bulb type]->np | rug[pattern+shape]->np | lamp[finish+height]->np | rug[pile height+fiber+backing]->np  [rev 0/2]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | lamp[bulb type+height]->np | rug[shape+fiber+backing]->np  [rev 0/2]
+2 item(s), limit 4, pacing| v8 : lamp[style+bulb type]->PACE | lamp[style]->REV | rug[pattern]->cf | rug[pile height]->REV  [rev 2/2]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf | rug[pile height]->REV  [rev 2/2]  lists_off
+2 item(s), limit 4, one   | v8 : lamp[style+bulb type]->REV | rug[pattern+shape]->cf | rug[pile height+fiber]->REV | lamp[finish+height+shade material]->cf  [rev 2/2]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | lamp[bulb type+height]->cf | rug[shape+fiber+backing]->cf  [rev 2/2]
+3 item(s), limit 2, open  | v8 : lamp[style]->np | rug[pattern]->np  [rev 0/3]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height+shape]->np  [rev 0/3]
+3 item(s), limit 2, pacing| v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/3]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV  [rev 1/3]  lists_off
+3 item(s), limit 2, one   | v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/3]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height+shape]->REV  [rev 2/3]
+3 item(s), limit 3, open  | v8 : lamp[style]->np | rug[pattern]->np | kettle[capacity]->np  [rev 0/3]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | kettle[capacity+body material+power]->np  [rev 0/3]
+3 item(s), limit 3, pacing| v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/3]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf  [rev 1/3]  lists_off
+3 item(s), limit 3, one   | v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/3]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | kettle[capacity+body material+power]->REV  [rev 3/3]
+3 item(s), limit 4, open  | v8 : lamp[style]->np | rug[pattern]->np | kettle[capacity]->np | lamp[finish+bulb type+height]->np  [rev 0/3]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | kettle[capacity+body material]->np | lamp[bulb type+height+shade material]->np  [rev 0/3]
+3 item(s), limit 4, pacing| v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf | rug[pile height+shape+fiber]->PACE  [rev 1/3]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/3]  lists_off
+3 item(s), limit 4, one   | v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf | rug[pile height+shape+fiber]->REV  [rev 2/3]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | kettle[capacity+body material]->cf | kettle[power+colour+shutoff]->REV  [rev 3/3]
+4 item(s), limit 2, open  | v8 : lamp[style]->np | rug[pattern]->np  [rev 0/4]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height+shape]->np  [rev 0/4]
+4 item(s), limit 2, pacing| v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/4]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV  [rev 1/4]  lists_off
+4 item(s), limit 2, one   | v8 : lamp[style]->REV | rug[pattern]->cf  [rev 1/4]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height+shape]->REV  [rev 2/4]
+4 item(s), limit 3, open  | v8 : lamp[style]->np | rug[pattern]->np | kettle[capacity]->np  [rev 0/4]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | kettle[capacity+body material+power]->np  [rev 0/4]
+4 item(s), limit 3, pacing| v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/4]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf  [rev 1/4]  lists_off
+4 item(s), limit 3, one   | v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/4]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | kettle[capacity+body material+power]->REV  [rev 3/4]
+4 item(s), limit 4, open  | v8 : lamp[style]->np | rug[pattern]->np | kettle[capacity]->np | towel[weave]->np  [rev 0/4]
+                           | v12: lamp[style+finish]->np | rug[pattern+pile height]->np | kettle[capacity+body material]->np | towel[weave+fabric+size]->np  [rev 0/4]
+4 item(s), limit 4, pacing| v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf | towel[weave]->REV  [rev 2/4]
+                           | v12: lamp[style+finish]->PACE | lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf  [rev 1/4]  lists_off
+4 item(s), limit 4, one   | v8 : lamp[style]->REV | rug[pattern]->cf | kettle[capacity]->cf | towel[weave]->REV  [rev 2/4]
+                           | v12: lamp[style+finish]->REV | rug[pattern+pile height]->REV | kettle[capacity+body material]->cf | towel[weave+fabric+size]->REV  [rev 3/4]

@@ -1,0 +1,79 @@
+    def ruled_out(self, ident: str, number: int, read: bool=False, loose: bool=False) -> str:
+        if ident not in self.full or not self.buyable(ident) or self.price_of(ident) is None:
+            return 'not read, not priced or not on the shelf'
+        price = self.price_of(ident) or 0.0
+        record = self.full.get(ident) or {}
+        keys = set(record) | set(_fact_block(record) or {})
+        for owner, need in self.needs_now():
+            if owner != number:
+                continue
+            cap = self.price_limit(need)
+            if cap is not None:
+                if price > cap + 1e-09:
+                    return need
+                continue
+            prop, _, value = need.partition(':')
+            wanted, excluded = _need_parts(value)
+            prop, value = (prop.strip(), _bare_value(value).strip())
+            if need in self.ref_values:
+                if self.negated_ref(need) and self.states_value(ident, prop, self.ref_values[need]):
+                    return need
+                continue
+            if wanted and excluded:
+                if self.excluded_held(ident, prop, wanted, excluded):
+                    return need
+                value = _bare_value(wanted).strip()
+            elif re.match(NEAR_NEGATED, value, re.I):
+                barred = re.sub(NEAR_NEGATED, '', value, count=1, flags=re.I).strip()
+                if barred and self.states_value(ident, prop, barred):
+                    return need
+                if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
+                    return need
+                continue
+            if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
+                return need
+            own = self.own_values(ident, prop)
+            if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
+                return need
+        gap = self.near_need(ident, number, True, read, loose)
+        return gap[0] if gap else ''
+
+    def own_values(self, ident: str, prop: str) -> list[str]:
+        return [v for _, v in self.prop_pairs(ident, prop)]
+
+    def shelf_says(self, number: int, prop: str, value: str) -> bool:
+        return any((_near_holds(value, v, _ignored(prop)) for i in self.named_ids(number) if i in self.full for v in self.own_values(i, prop)))
+
+    def shelf_states(self, number: int, prop: str) -> bool:
+        read = [i for i in self.named_ids(number) if i in self.full]
+        stating = sum((1 for i in read if any((_names(_spelled(prop), _spelled(k)) for k in set(self.full[i]) | set(_fact_block(self.full[i]) or {})))))
+        return stating >= 1 and 10 * stating >= len(read)
+
+    def cart_sound(self) -> bool:
+        lines = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        if not lines or not self.know_prices():
+            return False
+        each = self.brief.get('budget_scope') == 'each'
+        capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
+        spend = 0.0
+        for number in range(1, len(self.items) + 1):
+            mine = [i for i in lines if i in self.named_ids(number)]
+            if not any((not self.ruled_out(i, number) for i in mine)):
+                return False
+        for ident in lines:
+            cost = (self.price_of(ident) or 0.0) * (1 if each else self.held_units(ident) or 0)
+            if capped and each and cost > self.budget + 1e-09:
+                return False
+            spend += cost
+        return each or not capped or spend <= self.budget + 1e-09
+
+    def early_line(self) -> str:
+        cart = self.roles.get('cart')
+        if self.early_lined or not cart or self.brief.get('pick') != 'cheapest' or self.finished or self.rushed() or self.cart_touched or self.cart_ids() or self.cart_lines or self.buys or (self.refused_at >= 0) or self.bound:
+            return ''
+        if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0):
+            return ''
+        left = self.left()
+        if left > self.max_steps - self.max_steps // self.limits.early_line_share or left <= self.finish_keep() + self.limits.hunt_keep:
+            return ''
+        each = self.brief.get('budget_scope') == 'each'

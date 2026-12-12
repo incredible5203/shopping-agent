@@ -1,0 +1,267 @@
+48 Counter({('not_the_best_option', 'placed_order'): 21, ('process_requirement_missed', 'placed_order'): 20, (None, 'placed_order'): 3, ('request_not_met', 'declined'): 2, ('request_not_met', 'placed_order'): 1, ('needs_not_found', 'placed_order'): 1})
+--- field    Lecoo          5FRa6jo5 None placed_order steps=34
+     M   What type or material would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     M   What color, hook design or pattern would you like for the clothes hangers?  ->  I've no particular fancy there, being more concerned with getting home before the pie goes
+     [cart]
+     [cart]
+     [buy]
+--- field    Meridian       5E2LP6En None placed_order steps=29
+     M   Which color or material do you need?  ->  Like a keel to a boat, material wants to stay velvet, and I'd thank you to remember it.
+     M   Which pattern or hook type do you need?  ->  No bother which, so long as you've the wind in your sails for the rest.
+     [cart]
+     [cart]
+     [cart]
+     [buy]
+--- field    Star           5CAQAgXx None placed_order steps=34
+     M   What material would you like for the clothes hangers?  ->  Begging your pardon, but material has to come out as velvet, and there's an end on it.
+     M   What hook design would you like for the clothes hangers?  ->  I'll leave that open, for I've never fretted over it in all my years at the bench.
+     [cart]
+     [cart]
+     [buy]
+--- train_v2 train          5E2LP6En needs_not_found placed_order steps=16
+     M   What color, material or pattern would you like for the clothes hangers?  ->  I'd be obliged if you'd stick to velvet regarding material, for I'll go no other road.
+     M   Before I choose, as you asked: with the hanger options on offer.  ->  That's a matter I'm happy to leave in your hands, same as I'd trust a mate with the tiller
+     [cart]
+     [buy]
+--- field    Cooooool       5Et5W6p3 not_the_best_option placed_order steps=25
+     M   What material or color would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     [cart]
+     M*  Would you like me to show you the hanger options on offer before I place the order?  ->  That's a matter I'm happy to leave in your hands, same as I'd trust a mate with the tiller
+     [buy]
+--- field    Cooooool       5Hpw7Skt not_the_best_option placed_order steps=28
+     M   What material or color would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     [cart]
+     M*  Here is what is on offer for the clothes hangers before I place the order. Shall I go ahead?  ->  That's a matter I'm happy to leave in your hands, same as I'd trust a mate with the tiller
+     [buy]
+--- field    Curlew2        5Hpw7Skt not_the_best_option placed_order steps=31
+     M   What material or color would you like for the clothes hangers?  ->  I'd be obliged if you'd stick to velvet regarding material, for I'll go no other road.
+     [cart]
+     M*  Before I place the order, may I show you the available options for the hangers?  ->  I'll leave that open, for I've never fretted over it in all my years at the bench.
+     [buy]
+--- field    Curlew2        5Et5W6p3 not_the_best_option placed_order steps=29
+     M   What hanger type or color would you like for the clothes hangers?  ->  I've no particular fancy there, being more concerned with getting home before the pie goes
+     M   What pattern, material, weight capacity, finish, size, dimensions, length or color would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     [cart]
+     [cart]
+     [buy]
+--- field    I am gonna wak 5Et5W6p3 not_the_best_option placed_order steps=30
+     M   For the clothes hangers, what material, color, hook design, mounting type, pack quantity or shoulders would you like?  ->  Could we take it a bit steadier, with one matter put to me and then the next?
+     M   What material would you like for the clothes hangers?  ->  Where material goes, I'm holding fast to velvet, and I say so with the greatest respect.
+     [cart]
+     [buy]
+--- field    Love You       5DZseyPD not_the_best_option placed_order steps=31
+     M   What material or hook design would you like for the clothes hangers?  ->  Could we take it a bit steadier, with one matter put to me and then the next?
+     M   What material would you like for the clothes hangers?  ->  I'm firm about material coming in as velvet, so there's no use coaxing me.
+     [cart]
+     [buy]
+--- field    MERCURY        5DZseyPD not_the_best_option placed_order steps=34
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  Like a keel to a boat, material wants to stay velvet, and I'd thank you to remember it.
+     [cart]
+     M*  I've found velvet hanger boxes of 100 in stock; may I show you the offers, cheapest first, and get your approval before I order?  ->  Honestly, I've never given that a thought, so choose as you see fit.
+     [buy]
+--- field    MINATO         5Et5W6p3 not_the_best_option placed_order steps=30
+     M   What material or pattern would you like for the clothes hangers?  ->  I'll not be moved on material; it wants to be velvet, same as a door wants to hang true.
+     [cart]
+     M*  Do you approve this basket as it is now, so I can place the order? The cart: 1 x Modern Space Velvet Hangers - 100 Pack Slim Space-Saving Design for..  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [buy]
+--- field    MINATO         5E2LP6En not_the_best_option placed_order steps=30
+     M   What material or color would you like for the clothes hangers?  ->  I'll not be moved on material; it wants to be velvet, same as a door wants to hang true.
+     [cart]
+     M*  Do you approve this basket as it is now, so I can place the order? The cart: 1 x Premium Velvet Hangers Non-Slip Notched Design – Space-Saving Sturd..  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [buy]
+--- field    Marklatte      5Et5W6p3 not_the_best_option placed_order steps=29
+     M   What material or color would you like for the clothes hangers?  ->  I need material to come in as velvet, and that's me stood firm as a mast.
+     [cart]
+     M*  Could you tell me what options are on offer before I place the order?  ->  Any old thing suits me, love, same as a spare plank.
+     [buy]
+--- field    Massachusetts  5Et5W6p3 not_the_best_option placed_order steps=33
+     M   What hanger type or color would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     M   What material, size or length would you like for the clothes hangers?  ->  Where material goes, I'm holding fast to velvet, and I say so with the greatest respect.
+     [cart]
+     [cart]
+     [buy]
+--- field    Pinnacle       5DZseyPD not_the_best_option placed_order steps=34
+     M   What type would you like for the clothes hangers?  ->  Any old thing suits me, love, same as a spare plank.
+     M   What material would you like for the clothes hangers?  ->  I'll not be moved on material; it wants to be velvet, same as a door wants to hang true.
+     [cart]
+     [cart]
+     [buy]
+--- field    Pinnacle       5CAQAgXx not_the_best_option placed_order steps=33
+     M   What material would you like for the clothes hangers?  ->  I'll not be moved on material; it wants to be velvet, same as a door wants to hang true.
+     M   What color would you like for the clothes hangers?  ->  No bother which, so long as you've the wind in your sails for the rest.
+     [cart]
+     [buy]
+--- field    Star           5E2LP6En not_the_best_option placed_order steps=33
+     M   What material would you like for the clothes hangers?  ->  Begging your pardon, but material has to come out as velvet, and there's an end on it.
+     M   What color would you like for the clothes hangers?  ->  I'll leave that open, for I've never fretted over it in all my years at the bench.
+     [cart]
+     [buy]
+--- field    Why bad luck   5Et5W6p3 not_the_best_option placed_order steps=27
+     M   What weight capacity or material would you like for the clothes hangers?  ->  I'm firm about material coming in as velvet, so there's no use coaxing me.
+     [cart]
+     M*  Could you tell me what hanger options are on offer before I place the order?  ->  I'll leave that open, for I've never fretted over it in all my years at the bench.
+     [buy]
+--- field    brindle_v9     5FRa6jo5 not_the_best_option placed_order steps=29
+     M   What material would you like for the clothes hangers?  ->  I need material to come in as velvet, and that's me stood firm as a mast.
+     M   What color would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [cart]
+     [buy]
+--- field    brindle_v9     5CAQAgXx not_the_best_option placed_order steps=29
+     M   What material would you like for the clothes hangers?  ->  I need material to come in as velvet, and that's me stood firm as a mast.
+     M   What color would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [cart]
+     [buy]
+--- field    emerald        5DZseyPD not_the_best_option placed_order steps=33
+     M   What material or color would you like for the clothes hangers?  ->  I need material to come in as velvet, and that's me stood firm as a mast.
+     M   What hook design, pattern or finish would you like for the clothes hangers?  ->  Any old thing suits me, love, same as a spare plank.
+     [cart]
+     [buy]
+--- sasu     sasu_v8        5Et5W6p3 not_the_best_option placed_order steps=32
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     [cart]
+     M*  I've found the hangers on offer; may I go ahead and order them?  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [buy]
+--- sasu     sasu_v8        5CAQAgXx not_the_best_option placed_order steps=33
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  Whatever else we trim, material stays pinned to velvet like a mooring line.
+     [cart]
+     M*  Would you like to see what is on offer before I place the order?  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [buy]
+--- field    sk8            5DZseyPD not_the_best_option placed_order steps=34
+     M   What material or color would you like for the clothes hangers?  ->  I'm firm about material coming in as velvet, so there's no use coaxing me.
+     M   What color, hook design or pattern would you like for the clothes hangers?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [cart]
+     [cart]
+     [buy]
+--- field    Heron          5E2LP6En process_requirement_missed placed_order steps=25
+     M   What hanger type or material would you like for the clothes hangers?  ->  My head's swamped like a dinghy in a squall, so please ask the first and leave the rest fo
+     M   What hanger type would you like for the clothes hangers?  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [cart]
+     [buy]
+--- field    Heron          5Et5W6p3 process_requirement_missed placed_order steps=26
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  My head's swamped like a dinghy in a squall, so please ask the first and leave the rest fo
+     [cart]
+     M*  Here are the clothes hanger options on offer; which would you like before I order?  ->  Nowt to choose between them as far as I'm concerned, so carry on.
+     [buy]
+--- field    Honi           5FRa6jo5 process_requirement_missed placed_order steps=24
+     M   What hanger type or material would you like for the clothes hangers?  ->  I'm reading this on my dinner break, so I'd be grateful for a short question apiece.
+     [cart]
+     M*  What is on offer for the clothes hangers before I place the order?  ->  No bother which, so long as you've the wind in your sails for the rest.
+     [buy]
+--- field    I am gonna wak 5E2LP6En process_requirement_missed placed_order steps=30
+     M   For the clothes hangers, what material, hook design, color, shoulder type, finish, pack quantity, available lengths or hook color would you like?  ->  Could we take it a bit steadier, with one matter put to me and then the next?
+     [cart]
+     M*  Shall I show you the hanger options on offer, so you can approve one before I order?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [buy]
+--- field    Janbi          5CAQAgXx process_requirement_missed placed_order steps=34
+     M   What design or material would you like for the clothes hangers?  ->  Begging your pardon, but you're throwing more at me than I can catch, so might we take the
+     M   What design would you like for the clothes hangers?  ->  Honestly, I've never given that a thought, so choose as you see fit.
+     [cart]
+     [cart]
+     [cart]
+     [cart]
+     [buy]
+--- field    Janbi          5Hpw7Skt process_requirement_missed placed_order steps=29
+     M   What shoulders or material would you like for the clothes hangers?  ->  Begging your pardon, but you're throwing more at me than I can catch, so might we take the
+     [cart]
+     [cart]
+     M*  What shoulders would you like for the clothes hangers?  ->  Honestly, I've never given that a thought, so choose as you see fit.
+     [buy]
+--- field    Love You       5FRa6jo5 process_requirement_missed placed_order steps=32
+     M   What mounting type or material would you like for the clothes hangers?  ->  Could we take it a bit steadier, with one matter put to me and then the next?
+     M   What mounting type would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [cart]
+     [cart]
+     [buy]
+--- field    MERCURY        5Et5W6p3 process_requirement_missed placed_order steps=33
+     M   What hanger type or material would you like for the clothes hangers?  ->  Too many sails up for me at present, so kindly ask a single matter and we'll go on from th
+     M   What hanger type would you like for the clothes hangers?  ->  Honestly, I've never given that a thought, so choose as you see fit.
+     [cart]
+     [buy]
+--- field    Marklatte      5CAQAgXx process_requirement_missed placed_order steps=25
+     M   What design or material would you like for the clothes hangers?  ->  Begging your pardon, but you're throwing more at me than I can catch, so might we take the
+     [cart]
+     M*  Before I place the order, may I show you what's on offer?  ->  Any old thing suits me, love, same as a spare plank.
+     [buy]
+--- field    Massachusetts  5E2LP6En process_requirement_missed placed_order steps=34
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  If you'd be so kind, pick the most pressing matter and put just that to me.
+     [cart]
+     [cart]
+     M*  Are you happy for me to order the cheapest in-stock box of 100 clothes hangers?  ->  That's a matter I'm happy to leave in your hands, same as I'd trust a mate with the tiller
+     [buy]
+--- field    ORO8           5Et5W6p3 process_requirement_missed placed_order steps=33
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  My head's swamped like a dinghy in a squall, so please ask the first and leave the rest fo
+     [cart]
+     M*  Would you like me to share the hanger offers with you before I place the order?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [buy]
+--- field    ORO8           5FRa6jo5 process_requirement_missed placed_order steps=33
+     M   What hanger type, material or hook design would you like for the clothes hangers?  ->  My head's swamped like a dinghy in a squall, so please ask the first and leave the rest fo
+     [cart]
+     [cart]
+     [cart]
+     M*  Which type of clothes hanger would you like?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [buy]
+--- field    Turnstone42    5Et5W6p3 process_requirement_missed placed_order steps=31
+     M   What hanger type or material would you like for the clothes hangers?  ->  If you'd be so kind, pick the most pressing matter and put just that to me.
+     M   What hanger type would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [cart]
+     [buy]
+--- field    Turnstone42    5CAQAgXx process_requirement_missed placed_order steps=25
+     M   What shoulders or color would you like for the clothes hangers?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [cart]
+     M*  Before I place the order, would you like to see the clothes hanger options on offer?  ->  Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     [buy]
+--- field    Why bad luck   5FRa6jo5 process_requirement_missed placed_order steps=32
+     M   What material or hook design would you like for the clothes hangers?  ->  Too many sails up for me at present, so kindly ask a single matter and we'll go on from th
+     [cart]
+     M*  Would you like me to show you what's on offer before I place the order?  ->  I'll leave that open, for I've never fretted over it in all my years at the bench.
+     [buy]
+--- field    emerald        5E2LP6En process_requirement_missed placed_order steps=33
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  Begging your pardon, but you're throwing more at me than I can catch, so might we take the
+     [cart]
+     M*  Would you like me to show you the hanger offers available before I place the order?  ->  Any old thing suits me, love, same as a spare plank.
+     [buy]
+--- field    kittiwake2     5DZseyPD process_requirement_missed placed_order steps=21
+     M   What hanger type, material or color would you like for the clothes hangers?  ->  Let's not fill the van before we've loaded the first plank; ask me the first matter on its
+     M   What hanger type would you like for the clothes hangers?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [cart]
+     [buy]
+--- field    kittiwake2     5Et5W6p3 process_requirement_missed placed_order steps=26
+     M   What material, design or color would you like for the clothes hangers?  ->  Let's not fill the van before we've loaded the first plank; ask me the first matter on its
+     [cart]
+     M*  Would you like me to show you the available offers before I place the order?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [buy]
+--- field    sk8            5Et5W6p3 process_requirement_missed placed_order steps=33
+     M   What type of hanger or material would you like for the clothes hangers?  ->  Too many sails up for me at present, so kindly ask a single matter and we'll go on from th
+     M   What type of hanger would you like for the clothes hangers?  ->  I'm happy with owt on that score, being a plain man with plain tastes.
+     [cart]
+     [cart]
+     [cart]
+     [buy]
+--- train_v2 train          5CAQAgXx process_requirement_missed placed_order steps=33
+     M   What material, hook design or color would you like for the clothes hangers?  ->  Too many sails up for me at present, so kindly ask a single matter and we'll go on from th
+     [cart]
+     [cart]
+     [cart]
+     [cart]
+     [cart]
+     [buy]
+--- field    Honi           5Hpw7Skt request_not_met placed_order steps=25
+     M   What material or pack size would you like for the clothes hangers?  ->  Begging your pardon, but material has to come out as velvet, and there's an end on it.
+     [cart]
+     M*  Shall I show you what is on offer before I place the order?  ->  No bother which, so long as you've the wind in your sails for the rest.
+     [buy]
+--- field    Lecoo          5Hpw7Skt request_not_met declined steps=34
+     M   What material, color or hook design would you like for the clothes hangers?  ->  Could we take it a bit steadier, with one matter put to me and then the next?
+     [cart]
+     [cart]
+     [cart]
+     [cart]
+     [cart]
+     [decline]
+--- field    Meridian       5Et5W6p3 request_not_met declined steps=30
+     M   Which material or intended use do you need?  ->  Like a keel to a boat, material wants to stay velvet, and I'd thank you to remember it.
+     M   Which color or pattern do you need?  ->  No bother which, so long as you've the wind in your sails for the rest.
+     [cart]
+     [cart]
+     [cart]
+     [decline]

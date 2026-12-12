@@ -1,0 +1,32 @@
+== race 50 [all]
+   counts: {'sasu_v8:all': 27, 'sasu_v8:never': 12, 'sasu_v8:stack': 15, 'train:all': 30, 'train:alone': 1, 'train:never': 18, 'train:stack': 11}
+   never: train 18 sasu 12 excess +6; run-level exact two-sided p=0.362 (one-sided 0.181); tasks train>sasu 7 sasu>train 2 sign p=0.180 (one-sided 0.090); sign-flip on per-task diffs p=0.246
+          Fisher 2x2 vs all runs (180,180): p=0.341
+   all  : train 30 sasu 27 excess +3; run-level exact two-sided p=0.791 (one-sided 0.396); tasks train>sasu 8 sasu>train 6 sign p=0.791 (one-sided 0.395); sign-flip on per-task diffs p=0.683
+          Fisher 2x2 vs all runs (180,180): p=0.773
+   never-asked by shape: {('sasu_v8', 'one'): 3, ('sasu_v8', 'several'): 9, ('train', 'one'): 1, ('train', 'several'): 17}
+      several: never train 17 sasu 9 run p=0.169; tasks 6 vs 0 p=0.031
+      one    : never train 1 sasu 3 run p=0.625; tasks 1 vs 2 p=1.000
+== race 51 [all]
+   counts: {'sasu_v8:all': 26, 'sasu_v8:alone': 2, 'sasu_v8:never': 16, 'sasu_v8:stack': 8, 'train:all': 30, 'train:never': 23, 'train:stack': 7}
+   never: train 23 sasu 16 excess +7; run-level exact two-sided p=0.337 (one-sided 0.168); tasks train>sasu 8 sasu>train 2 sign p=0.109 (one-sided 0.055); sign-flip on per-task diffs p=0.172
+          Fisher 2x2 vs all runs (180,180): p=0.309
+   all  : train 30 sasu 26 excess +4; run-level exact two-sided p=0.689 (one-sided 0.344); tasks train>sasu 9 sasu>train 5 sign p=0.424 (one-sided 0.212); sign-flip on per-task diffs p=0.510
+          Fisher 2x2 vs all runs (180,180): p=0.663
+   never-asked by shape: {('sasu_v8', 'one'): 5, ('sasu_v8', 'several'): 11, ('train', 'one'): 7, ('train', 'several'): 16}
+      several: never train 16 sasu 11 run p=0.442; tasks 6 vs 2 p=0.289
+      one    : never train 7 sasu 5 run p=0.774; tasks 2 vs 0 p=0.500
+== race 51 [Crucible]
+   counts: {'sasu_v8:all': 11, 'sasu_v8:alone': 1, 'sasu_v8:never': 7, 'sasu_v8:stack': 3, 'train:all': 18, 'train:never': 13, 'train:stack': 5}
+   never: train 13 sasu 7 excess +6; run-level exact two-sided p=0.263 (one-sided 0.132); tasks train>sasu 7 sasu>train 1 sign p=0.070 (one-sided 0.035); sign-flip on per-task diffs p=0.070
+          Fisher 2x2 vs all runs (90,90): p=0.235
+   all  : train 18 sasu 11 excess +7; run-level exact two-sided p=0.265 (one-sided 0.132); tasks train>sasu 9 sasu>train 2 sign p=0.065 (one-sided 0.033); sign-flip on per-task diffs p=0.065
+          Fisher 2x2 vs all runs (90,90): p=0.223
+   never-asked by shape: {('sasu_v8', 'one'): 1, ('sasu_v8', 'several'): 6, ('train', 'one'): 3, ('train', 'several'): 10}
+      several: never train 10 sasu 6 run p=0.454; tasks 5 vs 1 p=0.219
+      one    : never train 3 sasu 1 run p=0.625; tasks 2 vs 0 p=0.500
+== pooled races 50+51 (all validators)
+   never        : runs 41 vs 28 p=0.1480 (one-sided 0.0740); tasks 15 vs 4 p=0.0192 (one-sided 0.0096)
+   all          : runs 60 vs 53 p=0.5727 (one-sided 0.2863); tasks 17 vs 11 p=0.3449 (one-sided 0.1725)
+   never-several: runs 33 vs 20 p=0.0984 (one-sided 0.0492); tasks 12 vs 2 p=0.0129 (one-sided 0.0065)
+   never-one    : runs 8 vs 8 p=1.0000 (one-sided 0.5982); tasks 3 vs 2 p=1.0000 (one-sided 0.5000)

@@ -1,0 +1,39 @@
+== note_cart: reached 16 names within depth 2; differing: 1
+    fn _cart_refused (differs) via note_cart
+== buyable: reached 6 names within depth 2; differing: 0
+== cart_total: reached 10 names within depth 2; differing: 0
+== quiet_reply: reached 17 names within depth 2; differing: 0
+== take_changes: reached 9 names within depth 2; differing: 0
+== entry_item: reached 2 names within depth 2; differing: 0
+== line_owners: reached 10 names within depth 2; differing: 2
+    fn category_key (differs) via line_owners
+    fn better_key (differs) via category_key
+== unproven_steps: reached 3 names within depth 2; differing: 0
+== bare_finish: reached 25 names within depth 2; differing: 3
+    fn _shape (differs) via bare_finish
+    fn _shape_inside (differs) via _shape
+    fn _branch (only B) via _shape
+== fix_counts: reached 22 names within depth 2; differing: 1
+    fn _shape (differs) via run_count_calls
+== line_faults: reached 41 names within depth 2; differing: 7
+    fn category_key (differs) via line_faults
+    fn states_value (differs) via line_faults
+    fn better_key (differs) via category_key
+    fn _ignored (only B) via states_value
+    fn _near_holds (differs) via states_value
+    fn prop_pairs (only B) via states_value
+    fn _bare_value (only B) via states_value
+== clear_quiet: reached 10 names within depth 2; differing: 0
+== price_faults: reached 14 names within depth 2; differing: 0
+== budget_or_words_hold: reached 8 names within depth 2; differing: 1
+    fn near_gap (differs) via near_lines
+== rows_in_budget: reached 10 names within depth 2; differing: 0
+== rows_to_open: reached 22 names within depth 2; differing: 1
+    fn category_key (differs) via home_label
+== held_units: reached 7 names within depth 2; differing: 0
+== msgs_free: reached 1 names within depth 2; differing: 0
+== list_now: reached 2 names within depth 2; differing: 0
+== ask_next: reached 39 names within depth 2; differing: 3
+    fn next_ask (differs) via ask_next
+    fn hear (differs) via finish_ask
+    fn settle (differs) via finish_ask

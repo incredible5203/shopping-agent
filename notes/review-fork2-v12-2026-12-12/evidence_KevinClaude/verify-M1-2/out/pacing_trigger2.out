@@ -1,0 +1,68 @@
+== race 49
+   all                    tasks  33 single runs  189 stacked runs  550 | heard +1% (tasks +16/-15) passed +4%
+   pacing world           tasks  18 single runs  145 stacked runs  250 | heard +11% (tasks +11/-6) passed +12%
+   non-pacing world       tasks  15 single runs   44 stacked runs  300 | heard -11% (tasks +5/-9) passed -4%
+   pacing task (>=3)      tasks  18 single runs  145 stacked runs  250 | heard +11% (tasks +11/-6) passed +12%
+   no-pacing task (<3)    tasks  15 single runs   44 stacked runs  300 | heard -11% (tasks +5/-9) passed -4%
+   confused pool          tasks  21 single runs  115 stacked runs  359 | heard +6% (tasks +12/-9) passed +9%
+   nopref pool            tasks  12 single runs   74 stacked runs  191 | heard -8% (tasks +4/-6) passed -4%
+== race 50
+   all                    tasks  38 single runs  324 stacked runs  714 | heard -20% (tasks +8/-28) passed -6%
+   pacing world           tasks   7 single runs  141 stacked runs   55 | heard -10% (tasks +2/-5) passed +1%
+   non-pacing world       tasks  31 single runs  183 stacked runs  659 | heard -23% (tasks +6/-23) passed -8%
+   pacing task (>=3)      tasks   7 single runs  141 stacked runs   55 | heard -10% (tasks +2/-5) passed +1%
+   no-pacing task (<3)    tasks  31 single runs  183 stacked runs  659 | heard -23% (tasks +6/-23) passed -8%
+   confused pool          tasks  27 single runs  253 stacked runs  483 | heard -23% (tasks +7/-19) passed -8%
+   nopref pool            tasks  11 single runs   71 stacked runs  231 | heard -15% (tasks +1/-9) passed -2%
+== race 51
+   all                    tasks  39 single runs  258 stacked runs 1345 | heard -8% (tasks +14/-22) passed -2%
+   pacing world           tasks  10 single runs   94 stacked runs  153 | heard +10% (tasks +7/-2) passed +3%
+   non-pacing world       tasks  29 single runs  164 stacked runs 1192 | heard -14% (tasks +7/-20) passed -4%
+   pacing task (>=3)      tasks  10 single runs   94 stacked runs  153 | heard +10% (tasks +7/-2) passed +3%
+   no-pacing task (<3)    tasks  29 single runs  164 stacked runs 1192 | heard -14% (tasks +7/-20) passed -4%
+   confused pool          tasks  38 single runs  252 stacked runs 1303 | heard -8% (tasks +14/-22) passed -2%
+   nopref pool            tasks   1 single runs    6 stacked runs   42 | heard +0% (tasks +0/-0) passed +0%
+== race 49 (pacing worlds): pacing share by shape, width, held-back named (0/1/2+)
+   one      w1    held-named 0  n=  346 pacing   5% specific  44% confused   0% nopref  51%
+   one      w2    held-named 0  n=  526 pacing  29% specific  29% confused   0% nopref  42%
+   one      w3-4  held-named 0  n=  204 pacing  27% specific   7% confused   0% nopref  65%
+   one      w5+   held-named 0  n=   71 pacing  70% specific   4% confused   0% nopref  25%
+   several  w1    held-named 0  n=  636 pacing   0% specific   6% confused  85% nopref  10%
+   several  w1    held-named 1  n=  139 pacing   0% specific 100% confused   0% nopref   0%
+   several  w2    held-named 0  n=  762 pacing  37% specific   3% confused  50% nopref  10%
+   several  w2    held-named 1  n=  164 pacing  46% specific  43% confused  10% nopref   0%
+   several  w3-4  held-named 0  n=  386 pacing  53% specific   1% confused  36% nopref  10%
+   several  w3-4  held-named 1  n=   70 pacing  77% specific  23% confused   0% nopref   0%
+   several  w5+   held-named 0  n=   95 pacing  65% specific   0% confused  28% nopref   6%
+   several  w5+   held-named 1  n=   33 pacing  82% specific  18% confused   0% nopref   0%
+   questions naming 2+ held-back properties, pacing world     n=   6: pacing 100%
+   questions naming 2+ held-back properties, non-pacing world n=  43: confused 67%, specific 33%
+== race 50 (pacing worlds): pacing share by shape, width, held-back named (0/1/2+)
+   one      w1    held-named 0  n=  646 pacing   2% specific  20% confused   7% nopref  71%
+   one      w2    held-named 0  n=  485 pacing  31% specific  10% confused   1% nopref  59%
+   one      w3-4  held-named 0  n=  169 pacing  42% specific   7% confused   1% nopref  51%
+   one      w5+   held-named 0  n=  168 pacing  89% specific   0% confused   0% nopref  11%
+   several  w1    held-named 0  n=  500 pacing   2% specific  11% confused  83% nopref   4%
+   several  w1    held-named 1  n=   98 pacing   0% specific  94% confused   6% nopref   0%
+   several  w2    held-named 0  n=  122 pacing  45% specific   1% confused  44% nopref  10%
+   several  w2    held-named 1  n=   61 pacing  44% specific  56% confused   0% nopref   0%
+   several  w3-4  held-named 0  n=   49 pacing  61% specific   0% confused  29% nopref  10%
+   several  w3-4  held-named 1  n=   51 pacing  69% specific  24% confused   8% nopref   0%
+   several  w5+   held-named 0  n=   50 pacing  76% specific   0% confused  24% nopref   0%
+   several  w5+   held-named 1  n=   46 pacing 100% specific   0% confused   0% nopref   0%
+   questions naming 2+ held-back properties, non-pacing world n=  30: specific 97%, confused 3%
+   questions naming 2+ held-back properties, pacing world     n=  11: pacing 100%
+== race 51 (pacing worlds): pacing share by shape, width, held-back named (0/1/2+)
+   one      w1    held-named 0  n=  218 pacing   0% specific  44% confused   0% nopref  56%
+   one      w2    held-named 0  n=  350 pacing  25% specific  40% confused   0% nopref  35%
+   one      w3-4  held-named 0  n=  170 pacing  22% specific  13% confused   0% nopref  65%
+   one      w5+   held-named 0  n=  101 pacing  77% specific   8% confused   0% nopref  15%
+   several  w1    held-named 0  n=  647 pacing   4% specific   2% confused  94% nopref   0%
+   several  w1    held-named 1  n=  236 pacing   3% specific  78% confused  19% nopref   0%
+   several  w2    held-named 0  n=  277 pacing  45% specific   1% confused  53% nopref   0%
+   several  w2    held-named 1  n=  113 pacing  61% specific  17% confused  22% nopref   0%
+   several  w3-4  held-named 0  n=  380 pacing  68% specific   0% confused  32% nopref   0%
+   several  w3-4  held-named 1  n=  199 pacing  99% specific   1% confused   1% nopref   0%
+   several  w5+   held-named 0  n=   91 pacing  84% specific   1% confused  15% nopref   0%
+   several  w5+   held-named 1  n=   39 pacing 100% specific   0% confused   0% nopref   0%
+   questions naming 2+ held-back properties, non-pacing world n=  86: specific 58%, confused 42%

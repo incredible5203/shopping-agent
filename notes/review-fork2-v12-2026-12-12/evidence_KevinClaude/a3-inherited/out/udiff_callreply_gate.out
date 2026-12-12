@@ -1,0 +1,108 @@
+##### call_reply  A:12155  B:13528
+--- A:call_reply
++++ B:call_reply
+@@ -39,2 +39,5 @@
+             args = self.whole_removal(name, args)
++            back = self.settled_back(name, args)
++            if back:
++                return 'Not run (no step used): ' + back
+         trimmed = self.cut_note(name, asked, args)
+@@ -104,2 +107,13 @@
+                     return held
++        if ending and self.is_buy(name, args) and 1 <= self.left() <= max(self.limits.hold_steps, self.tail() + 2) and self.roles.get('refuse'):
++            stuck = self.ruled_lines(read=True)
++            if stuck:
++                self.trace.append({'kind': 'late_ruled_decline', 'lines': [line for line, _, _ in stuck], 'left': self.left()})
++                if self.order_proven('late ruled decline'):
++                    return 'Not run: the cart held a line its own record contradicts, and every requested item has a listing whose record states every requirement, so Aura checked out with those. [episode finished]'
++                self.decline_now(self.roles.get('refuse'))
++                if self.finished:
++                    return f'Not run: with {self.left()} step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (' + '; '.join((f'{line}: {why}' for line, _, why in stuck)) + '). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
++        if self.is_refuse(name, args) and self.order_proven('refuse call'):
++            return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
+         late = self.late_review() if self.is_refuse(name, args) and self.left() <= self.limits.late_refuse_steps else ''
+@@ -120,2 +134,5 @@
+         if self.is_refuse(name, args):
++            turned = self.sound_end()
++            if turned:
++                return turned
+             done = self.complete_cart()
+@@ -128,2 +145,5 @@
+                 return 'Not run yet. ' + late + '\nCart now: ' + self.cart_text()
++        if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
++            self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
++            return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
+         if ending and self.left() >= self.limits.gate_steps:
+@@ -134,2 +154,8 @@
+                 trimmed = '\n[Aura] ' + said + trimmed
++        elif name == self.roles.get('cart') and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps:
++            go, said = self.gate('choose')
++            if not go:
++                return 'Not run yet. ' + said + '\nCart now: ' + self.cart_text()
++            if said:
++                trimmed = '\n[Aura] ' + said + trimmed
+         return self.carry_out(calls, index, name, args, mark, trimmed, ending, many, fresh, readers)
+
+##### gate  A:9915  B:10497
+--- A:gate
++++ B:gate
+@@ -1,2 +1 @@
+-    @_part
+     def gate(self, stage: str) -> tuple[bool, str]:
+@@ -5,2 +4,8 @@
+             return (True, '')
++        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}' and self.gate_no[2] == self.step:
++            return (False, self.gate_no[1])
++        stood = self.refusal_stands() if stage == 'order' else ''
++        if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
++            self.trace.append({'kind': 'refusal_stands', 'reply': stood[:160]})
++            return (False, f'At the approval step the shopper held this basket ("{stood[:200]}"), and no message is left to ask again. Change the cart, or end without a purchase.')
+         ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
+@@ -12,2 +17,3 @@
+             said.append(line)
++        answered = False
+         for _ in range(self.limits.gate_rounds):
+@@ -17,2 +23,3 @@
+                 break
++            answered = True
+             told: list[str] = []
+@@ -29,5 +36,11 @@
+             if told or hold:
++                last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
++                if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
++                    self.refused_baskets[self.basket_sig()] = last[:300]
+                 self.version += 1
+-                searched = self.late_value_search(had) if told and stage == 'order' else ''
+-                return (False, ('Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. Fix the cart for it, then check out again.') + ('\n' + searched if searched else ''))
++                if stage == 'choose':
++                    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
++                searched = self.late_value_search(had) if told and stage in ('choose', 'order') else ''
++                fix = 'Choose the product for it before anything goes in the cart.' if stage == 'choose' else 'Fix the cart for it, then check out again.'
++                return (False, ('Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. ' + fix) + ('\n' + searched if searched else ''))
+             name = str((call or {}).get('tool') or '')
+@@ -43,2 +56,4 @@
+                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
++                    if stage == 'order' and said:
++                        self.refused_baskets.pop(self.basket_sig(), None)
+                 break
+@@ -74,2 +89,4 @@
+             said.append(f'{name} {_dump(args)} -> {self.show(seen)[:400]}')
++        if not answered:
++            return self.code_gate(stage, steps, said)
+         return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else '')
+
+##### check_cart  A:10956  B:11665
+--- A:check_cart
++++ B:check_cart
+@@ -24,4 +24,9 @@
+             return ''
++        problems = [str(p) for p in _items(got.get('problems'))][:5]
++        kept = self.check_overruled(ids, problems, got.get('about'), got.get('better'))
++        if problems and (not kept):
++            self.verdicts[key] = True
++            return ''
++        problems = kept
+         self.leads = [i for i in self.leads if i not in ids]
+-        problems = [str(p) for p in _items(got.get('problems'))][:5]
+         better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]
+

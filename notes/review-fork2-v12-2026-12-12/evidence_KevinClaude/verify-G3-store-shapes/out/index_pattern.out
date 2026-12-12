@@ -1,0 +1,56 @@
+('49', 'field') {'runs_with_1..n_call': 396, '1..n_calls': 976, 'placed_other_cart': 313, 'BOUGHT_1..n_cart': 39, 'BOUGHT_1..n_cart_after_setting_other_counts': 23, 'BOUGHT_1..n_cart_passed': 0, 'no_order(term=declined)': 39, 'no_order(term=no_final_order)': 5}
+('49', 'sasu_v8') {'runs_with_1..n_call': 38, '1..n_calls': 83, 'placed_other_cart': 36, 'BOUGHT_1..n_cart': 1, 'BOUGHT_1..n_cart_after_setting_other_counts': 0, 'BOUGHT_1..n_cart_passed': 0, 'no_order(term=declined)': 1}
+('50', 'field') {'runs_with_1..n_call': 282, '1..n_calls': 500, 'placed_other_cart': 257, 'no_order(term=declined)': 19, 'BOUGHT_1..n_cart': 5, 'BOUGHT_1..n_cart_after_setting_other_counts': 1, 'BOUGHT_1..n_cart_passed': 0, 'no_order(term=no_final_order)': 1}
+('50', 'sasu_v8') {'runs_with_1..n_call': 34, '1..n_calls': 78, 'placed_other_cart': 25, 'no_order(term=declined)': 8, 'BOUGHT_1..n_cart': 1, 'BOUGHT_1..n_cart_after_setting_other_counts': 1, 'BOUGHT_1..n_cart_passed': 0}
+('50', 'train_v1') {'runs_with_1..n_call': 29, '1..n_calls': 49, 'placed_other_cart': 23, 'no_order(term=declined)': 6}
+('51', 'field') {'runs_with_1..n_call': 93, '1..n_calls': 132, 'BOUGHT_1..n_cart': 44, 'BOUGHT_1..n_cart_after_setting_other_counts': 1, 'BOUGHT_1..n_cart_passed': 0, 'placed_other_cart': 40, 'no_order(term=declined)': 9}
+('51', 'sasu_v8') {'runs_with_1..n_call': 2, '1..n_calls': 2, 'placed_other_cart': 1, 'BOUGHT_1..n_cart': 1, 'BOUGHT_1..n_cart_after_setting_other_counts': 0, 'BOUGHT_1..n_cart_passed': 0}
+('51', 'train_v2') {'runs_with_1..n_call': 3, '1..n_calls': 3, 'placed_other_cart': 2, 'BOUGHT_1..n_cart': 1, 'BOUGHT_1..n_cart_after_setting_other_counts': 0, 'BOUGHT_1..n_cart_passed': 0}
+multi-line (>=3) set calls by race/tool/group:
+   ('49', 'StashItem', 'field') 1700
+   ('49', 'StashItem', 'sasu_v8') 153
+   ('50', 'set_selection', 'field') 226
+   ('50', 'set_selection', 'sasu_v8') 28
+   ('50', 'set_selection', 'train_v1') 23
+   ('50', 'stashToCart', 'field') 976
+   ('50', 'stashToCart', 'sasu_v8') 120
+   ('50', 'stashToCart', 'train_v1') 89
+   ('51', 'HoldSelection', 'field') 346
+   ('51', 'HoldSelection', 'sasu_v8') 16
+   ('51', 'HoldSelection', 'train_v2') 14
+   ('51', 'selectionAdd', 'field') 1134
+   ('51', 'selectionAdd', 'sasu_v8') 55
+   ('51', 'selectionAdd', 'train_v2') 44
+   ('51', 'setToCart', 'field') 662
+   ('51', 'setToCart', 'sasu_v8') 36
+   ('51', 'setToCart', 'train_v2') 42
+bought 1..n carts (non-field first):
+   ('49', 'sasu_v8', 'sasu_v8', 't-005607be6e', 'process_requirement_missed', False, '', 55)
+   ('50', 'sasu_v8', 'sasu_v8', 't-e7ed4e2964', 'request_not_met', False, 'other_counts_set_before', 85)
+   ('51', 'sasu_v8', 'sasu_v8', 't-cfc1663db5', 'process_requirement_missed', False, '', 33)
+   ('51', 'train_v2', 'train', 't-cfc1663db5', 'process_requirement_missed', False, '', 33)
+   ('49', 'field', 'GLORY', 't-f1ff33a11b', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Heron', 't-2b67ac81ef', 'process_requirement_missed', False, 'other_counts_set_before', 35)
+   ('49', 'field', 'Heron', 't-c38c9620b5', 'process_requirement_missed', False, 'other_counts_set_before', 89)
+   ('49', 'field', 'Heron', 't-f1ff33a11b', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'KISAME', 't-005607be6e', 'process_requirement_missed', False, 'other_counts_set_before', 59)
+   ('49', 'field', 'KISAME', 't-6c90d3713e', 'request_not_met', False, 'other_counts_set_before', 102)
+   ('49', 'field', 'KISAME', 't-f1ff33a11b', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Lenovo', 't-46f3291e86', 'process_requirement_missed', False, 'other_counts_set_before', 42)
+   ('49', 'field', 'Lenovo', 't-b731e0b31e', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Mel', 't-3927233f70', 'request_not_met', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Mel', 't-b731e0b31e', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Mel', 't-c38c9620b5', 'process_requirement_missed', False, 'other_counts_set_before', 105)
+   ('49', 'field', 'ORO8', 't-5ce73558a8', 'process_requirement_missed', False, 'other_counts_set_before', 28)
+   ('49', 'field', 'Tidewater', 't-993657cfec', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Tidewater', 't-bdb87c8a02', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'Tidewater', 't-d8a34d001d', 'process_requirement_missed', False, 'other_counts_set_before', 85)
+   ('49', 'field', 'Tidewater', 't-f1ff33a11b', 'process_requirement_missed', False, 'other_counts_set_before', 41)
+   ('49', 'field', 'VenusWing', 't-b731e0b31e', 'process_requirement_missed', False, 'other_counts_set_before', 42)
+   ('49', 'field', 'VenusWing', 't-b731e0b31e', 'process_requirement_missed', False, 'other_counts_set_before', 42)
+   ('49', 'field', 'WinWinWin', 't-46f3291e86', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('49', 'field', 'WinWinWin', 't-b731e0b31e', 'process_requirement_missed', False, 'other_counts_set_before', 41)
+   ('49', 'field', 'silver', 't-d8a34d001d', 'process_requirement_missed', False, 'other_counts_set_before', 100)
+   ('49', 'field', 'silver', 't-f1ff33a11b', 'process_requirement_missed', False, 'other_counts_set_before', 43)
+   ('50', 'field', 'WinWinWin', 't-6063c4eb39', 'process_requirement_missed', False, 'other_counts_set_before', 84)
+   ('51', 'field', 'Meridian', 't-36bbeb0166', 'process_requirement_missed', False, 'other_counts_set_before', 52)

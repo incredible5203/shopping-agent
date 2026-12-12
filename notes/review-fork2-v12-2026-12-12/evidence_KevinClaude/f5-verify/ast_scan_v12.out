@@ -1,0 +1,27 @@
+== Attribute nodes named lane_asked
+7571 Store parent=AnnAssign  ('Interview', '_state')
+7981 Load parent=Attribute then .setdefault (call); call parent=Attribute .update (call); its parent=Expr ('Interview', 'settle')
+== Name nodes named lane_asked (local variables)
+== keyword/arg names lane_asked
+== string constants mentioning asked / lane
+7738 'asked'
+8541 'asked'
+9824 'asked'
+== reflection-capable builtin names used (Name nodes)
+getattr 1 [9663]
+property 5 [2083, 2087, 2091, 7886, 9204]
+super 2 [1467, 1472]
+type 10 [259, 1444, 1444, 14085, 14089, 14102, 1459, 14004, 14094, 14098]
+== __dict__ attribute uses with their key argument
+11397 self .setdefault key='bindings' ('CartFit', 'bound_key')
+12683 self .setdefault key='overruled_lines' ('Ending', 'ruled_lines')
+8006 self .get key='list_free' ('Interview', 'settle')
+== getattr calls with their arguments
+9663 getattr(sweep, 'vdone', False)
+== dunder methods / slots / metaclass / class-level attributes named lane_asked
+== methods named settle (all classes)
+7980 ('Interview', None)
+== calls to .settle(
+7875 self.settle(number, labels, shown, new, crowded) ('Interview', 'finish_ask')
+7844 self.settle(number, labels, False, list(new), False) ('Interview', 'ask_group')
+== every Attribute access whose attr is computed from a variable via __dict__[x] / __dict__.get(x)

@@ -1,0 +1,4 @@
+import re
+KW = re.compile(r"\bone (?:at a time|at once|thing|question|matter|enquiry|query|item|subject|point|topic)\b|\bsingle (?:matter|question|enquiry|query|file|thing|point|topic|subject)\b|\bfirst (?:question|matter|thing|bit|one|point|enquiry|query)\b|\bjust the one\b|\bonly the first\b|\bone by one\b|\bone after (?:another|the other)\b|\bin turn\b|\bin sequence\b|\blone (?:query|question)\b|\bgive me the first\b|\bthe first and\b|\bstack(?:ed|ing)? (?:your |of |up )?questions\b|\bpile of questions\b|\bheap of questions\b|\bquestions in one go\b|\bin one go\b|\bhold the rest\b|\bbefore the next\b|\bthen (?:my|the) (?:answer|reply)\b|\bone question\b|\bone matter\b|\bone enquiry\b|\bone query\b|\bapiece\b|\bfirst of (?:those|them|these)\b|\bseparately\b|\bone at a go\b")
+def is_pacing(text):
+    return bool(KW.search(' '.join(str(text).lower().split())))

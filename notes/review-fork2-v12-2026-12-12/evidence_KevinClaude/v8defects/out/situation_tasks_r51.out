@@ -1,0 +1,100 @@
+t-0b7b9d5f91 classes {'budget': 40, 'stockout': 2} | field passed 36/44; field runs with a note 37, passed 34
+    sasu_v8   5Et5W6p3 note budget             PASS correct declined steps 31
+    sasu_v8   5CAQAgXx note -                  PASS correct declined steps 30
+    train_v2  5CAQAgXx note budget             PASS correct declined steps 31
+    train_v2  5E2LP6En note budget,stockout    fail request_not_met placed_order steps 21
+t-255250c2cf classes {'reprice': 47, 'stockout': 47} | field passed 25/44; field runs with a note 43, passed 25
+    sasu_v8   5Et5W6p3 note reprice,stockout   PASS correct placed_order steps 34
+    sasu_v8   5CAQAgXx note reprice,stockout   fail process_requirement_missed placed_order steps 34
+    train_v2  5CAQAgXx note reprice,stockout   PASS correct placed_order steps 33
+    train_v2  5E2LP6En note reprice,stockout   PASS correct placed_order steps 33
+t-2898b63c5d classes {'budget': 2} | field passed 41/44; field runs with a note 1, passed 1
+    sasu_v8   5Et5W6p3 note -                  PASS correct placed_order steps 23
+    sasu_v8   5CAQAgXx note -                  PASS correct placed_order steps 29
+    train_v2  5CAQAgXx note -                  PASS correct placed_order steps 27
+    train_v2  5E2LP6En note budget             fail request_not_met placed_order steps 25
+t-2dd56887da classes {'relax': 48} | field passed 16/44; field runs with a note 44, passed 16
+    sasu_v8   5Et5W6p3 note relax              fail request_not_met declined steps 32
+    sasu_v8   5CAQAgXx note relax              fail request_not_met declined steps 33
+    train_v2  5CAQAgXx note relax              fail request_not_met declined steps 32
+    train_v2  5E2LP6En note relax              fail needs_not_found placed_order steps 19
+t-307d3c089f classes {'budget': 17, 'relax': 17, 'reprice': 9} | field passed 1/44; field runs with a note 15, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail process_requirement_missed placed_order steps 32
+    sasu_v8   5CAQAgXx note budget,relax       fail not_the_best_option placed_order steps 34
+    train_v2  5CAQAgXx note budget,relax       fail request_not_met declined steps 34
+    train_v2  5E2LP6En note -                  fail process_requirement_missed placed_order steps 32
+t-4180a9f634 classes {'relax': 2} | field passed 9/44; field runs with a note 2, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 33
+    sasu_v8   5CAQAgXx note -                  fail not_the_best_option placed_order steps 33
+    train_v2  5CAQAgXx note -                  fail process_requirement_missed placed_order steps 32
+    train_v2  5E2LP6En note -                  fail process_requirement_missed placed_order steps 26
+t-4b9740a6a6 classes {'reprice': 9} | field passed 2/44; field runs with a note 7, passed 2
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 47
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 46
+    train_v2  5CAQAgXx note reprice            fail request_not_met declined steps 49
+    train_v2  5E2LP6En note reprice            fail process_requirement_missed placed_order steps 43
+t-742b36e9e9 classes {'stockout': 48} | field passed 44/44; field runs with a note 44, passed 44
+    sasu_v8   5Et5W6p3 note stockout           PASS correct placed_order steps 28
+    sasu_v8   5CAQAgXx note stockout           PASS correct placed_order steps 27
+    train_v2  5CAQAgXx note stockout           PASS correct placed_order steps 28
+    train_v2  5E2LP6En note stockout           fail process_requirement_missed placed_order steps 16
+t-7607b7ee0e classes {'stockout': 30, 'budget': 3} | field passed 4/44; field runs with a note 28, passed 4
+    sasu_v8   5Et5W6p3 note stockout           fail request_not_met declined steps 34
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 34
+    train_v2  5CAQAgXx note -                  fail request_not_met declined steps 33
+    train_v2  5E2LP6En note stockout           fail process_requirement_missed placed_order steps 22
+t-8e21f2904c classes {'relax': 48, 'stockout': 48} | field passed 26/44; field runs with a note 44, passed 26
+    sasu_v8   5Et5W6p3 note relax,stockout     PASS correct placed_order steps 19
+    sasu_v8   5CAQAgXx note relax,stockout     PASS correct placed_order steps 31
+    train_v2  5CAQAgXx note relax,stockout     PASS correct placed_order steps 21
+    train_v2  5E2LP6En note relax,stockout     PASS correct placed_order steps 29
+t-908d998fcc classes {'relax': 48, 'stockout': 2} | field passed 42/44; field runs with a note 44, passed 42
+    sasu_v8   5Et5W6p3 note relax              fail request_not_met declined steps 34
+    sasu_v8   5CAQAgXx note relax              PASS correct placed_order steps 35
+    train_v2  5CAQAgXx note relax              fail request_not_met declined steps 33
+    train_v2  5E2LP6En note relax              PASS correct placed_order steps 27
+t-98a06fa964 classes {'reprice': 1} | field passed 42/44; field runs with a note 0, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 48
+    sasu_v8   5CAQAgXx note -                  PASS correct placed_order steps 25
+    train_v2  5CAQAgXx note -                  PASS correct placed_order steps 23
+    train_v2  5E2LP6En note reprice            fail process_requirement_missed placed_order steps 20
+t-a5892d52ac classes {'stockout': 4} | field passed 1/44; field runs with a note 4, passed 1
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 33
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 32
+    train_v2  5CAQAgXx note -                  fail request_not_met declined steps 33
+    train_v2  5E2LP6En note -                  fail request_not_met declined steps 13
+t-a5f4ca068d classes {'budget': 1, 'reprice': 1} | field passed 29/44; field runs with a note 0, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 46
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 48
+    train_v2  5CAQAgXx note -                  fail request_not_met declined steps 48
+    train_v2  5E2LP6En note budget,reprice     fail request_not_met declined steps 14
+t-ab6b4f744f classes {'stockout': 44} | field passed 36/44; field runs with a note 40, passed 36
+    sasu_v8   5Et5W6p3 note stockout           PASS correct placed_order steps 21
+    sasu_v8   5CAQAgXx note stockout           PASS correct placed_order steps 20
+    train_v2  5CAQAgXx note stockout           PASS correct placed_order steps 19
+    train_v2  5E2LP6En note stockout           PASS correct placed_order steps 31
+t-b5df315308 classes {'budget': 21, 'relax': 21} | field passed 2/44; field runs with a note 18, passed 0
+    sasu_v8   5Et5W6p3 note budget,relax       fail request_not_met declined steps 34
+    sasu_v8   5CAQAgXx note budget,relax       fail request_not_met declined steps 33
+    train_v2  5CAQAgXx note budget,relax       fail process_requirement_missed placed_order steps 22
+    train_v2  5E2LP6En note -                  fail process_requirement_missed placed_order steps 28
+t-bb44e9978a classes {'reprice': 4} | field passed 0/44; field runs with a note 4, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail request_not_met declined steps 32
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 32
+    train_v2  5CAQAgXx note -                  fail request_not_met declined steps 32
+    train_v2  5E2LP6En note -                  fail request_not_met declined steps 21
+t-ce5a839272 classes {'stockout': 1} | field passed 3/44; field runs with a note 0, passed 0
+    sasu_v8   5Et5W6p3 note -                  fail process_requirement_missed placed_order steps 32
+    sasu_v8   5CAQAgXx note -                  fail request_not_met declined steps 31
+    train_v2  5CAQAgXx note -                  fail process_requirement_missed placed_order steps 33
+    train_v2  5E2LP6En note stockout           fail request_not_met declined steps 24
+t-ceeab8aa75 classes {'reprice': 1} | field passed 40/44; field runs with a note 1, passed 0
+    sasu_v8   5Et5W6p3 note -                  PASS correct placed_order steps 29
+    sasu_v8   5CAQAgXx note -                  PASS correct placed_order steps 46
+    train_v2  5CAQAgXx note -                  PASS correct placed_order steps 27
+    train_v2  5E2LP6En note -                  fail request_not_met declined steps 24
+t-e0bc813fa3 classes {'reprice': 48} | field passed 22/44; field runs with a note 44, passed 22
+    sasu_v8   5Et5W6p3 note reprice            PASS correct placed_order steps 34
+    sasu_v8   5CAQAgXx note reprice            PASS correct placed_order steps 35
+    train_v2  5CAQAgXx note reprice            fail process_requirement_missed placed_order steps 34
+    train_v2  5E2LP6En note reprice            fail not_the_best_option placed_order steps 27

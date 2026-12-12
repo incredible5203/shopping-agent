@@ -1,0 +1,21 @@
+(a) property question right after a pacing reply
+   race 49: single 429/429 (several-item tasks)
+   race 50: single 246/246 (several-item tasks)
+   race 51: single 518/518 (several-item tasks)
+(b) passes by task shape
+   race 49 sasu_v8  one-item 29/54  several 16/126
+   race 50 train    one-item 52/82  several 9/98
+   race 50 sasu_v8  one-item 54/82  several 14/98
+   race 50 Star     one-item 57/82  several 11/98
+   race 51 train    one-item 24/62  several 15/118
+   race 51 sasu_v8  one-item 30/62  several 20/118
+   race 51 Star     one-item 32/62  several 16/118
+(c) pooled exact tests, races 50+51: never-asked runs 41 vs 28 p=0.148; tasks 15 vs 4 p=0.0192; all dialogue runs 60 vs 53 p=0.573; tasks 17 vs 11 p=0.345
+(d)
+  race 51 first stacked vs first single, without Meridian: tasks 40, runs A 1600 / B 218
+     held-back heard A-B +0.080  t95 [+0.009,+0.150] p=0.028  boot95 [+0.012,+0.146]
+     passed A-B (task mean) +0.020  t95 [-0.026,+0.067] p=0.382  boot95 [-0.024,+0.065]  sign 11+/4- p=0.118
+     passed, MH risk difference -0.003  Sato95% [-0.036,+0.031]  task-boot95% [-0.070,+0.058]  CMH p=0.875  MH-OR 0.95; pooled A 264/1600  B 47/218
+(e) race 51, source-rule family minus train, by validator
+   family[5CAQ] - train[5CAQ] passed: several +0.021, one-item +0.081; DiD -0.059 [-0.194,+0.076] p=0.381
+   family[all] - train[5E2L] passed: several +0.038, one-item +0.198; DiD -0.159 [-0.314,-0.005] p=0.043

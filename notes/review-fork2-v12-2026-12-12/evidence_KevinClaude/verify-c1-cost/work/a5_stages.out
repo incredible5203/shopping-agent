@@ -1,0 +1,12 @@
+race 50 both validators  never   : train 18, sasu_v8 12 (excess +6); run-level exact binomial p=0.362; tasks train>sasu 7, sasu>train 2, sign p=0.180
+race 50 both validators  dialogue: train 30, sasu_v8 27 (excess +3); run-level exact binomial p=0.791; tasks train>sasu 8, sasu>train 6, sign p=0.791
+      train stages {'dialogue': 30, 'dialogue/never': 18, 'no run passed': 72, 'later': 17, 'dialogue/in a stack': 11, 'dialogue/alone': 1}
+      sasu  stages {'dialogue': 27, 'dialogue/in a stack': 15, 'no run passed': 72, 'dialogue/never': 12, 'later': 13}
+race 51 both validators  never   : train 23, sasu_v8 16 (excess +7); run-level exact binomial p=0.337; tasks train>sasu 8, sasu>train 2, sign p=0.109
+race 51 both validators  dialogue: train 30, sasu_v8 26 (excess +4); run-level exact binomial p=0.689; tasks train>sasu 9, sasu>train 5, sign p=0.424
+      train stages {'no run passed': 78, 'dialogue': 30, 'dialogue/never': 23, 'dialogue/in a stack': 7, 'later': 33}
+      sasu  stages {'no run passed': 78, 'dialogue': 26, 'dialogue/never': 16, 'later': 26, 'dialogue/in a stack': 8, 'dialogue/alone': 2}
+race 51 Crucible only    never   : train 13, sasu_v8 7 (excess +6); run-level exact binomial p=0.263; tasks train>sasu 7, sasu>train 1, sign p=0.070
+race 51 Crucible only    dialogue: train 18, sasu_v8 11 (excess +7); run-level exact binomial p=0.265; tasks train>sasu 9, sasu>train 2, sign p=0.065
+      train stages {'no run passed': 39, 'dialogue': 18, 'dialogue/never': 13, 'dialogue/in a stack': 5, 'later': 11}
+      sasu  stages {'no run passed': 39, 'dialogue': 11, 'dialogue/never': 7, 'later': 13, 'dialogue/in a stack': 3, 'dialogue/alone': 1}

@@ -1,0 +1,10 @@
+    def end_episode(self):
+        self.code_pass()
+        if not self.finished:
+            turned = self.finish(again=True)
+            if turned and (not self.finished) and (not self.broke) and (not self.no_credit) and (self.left() > 1):
+                self.chat.append({'role': 'user', 'content': '[Aura] Aura tried to end the episode and ' + turned + '\nApply what the store says, then finish.' + self.aside()})
+                self.work(self.loop_calls + self.limits.again_calls, self.limits.spend_hard + self.limits.again_spend)
+            if not self.finished:
+                self.finish()
+

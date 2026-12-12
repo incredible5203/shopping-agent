@@ -1,0 +1,26 @@
+ok  W1 stray_false: a line whose category shares no word with the item is bought
+ok  W1 stray_finish: finish and bare_finish buy it
+ok  W2 additive_qty: a doubled line on an additive tool is mended and bought
+BAD W3 offer_step: only the shelf offer is rewritten
+ok  W3 two_choose_steps: the delivery question is sent
+ok  W4 pick_stopwords: no-preference replies keep the cheapest pick
+BAD W5 value_ground: only the two inferred readings are dropped
+ok  W5 gate_value_drop_loop: "100% wool" holds
+ok  W6 silent_loop: ranges and alternatives are bought
+BAD W6 silent_veto: only the two contradictions are vetoed
+ok  W7 defer_hold: a consent with deferral words buys
+BAD W8 reserve: approval + total + brand with 3 messages leaves 1 interview message
+ok  W9 approval_twice: one approval
+BAD W9 reask_last_round: the re-ask's refusal is read
+ok  proven_room: with 3 steps left the basket is bought
+BAD Codex A1: no over-budget order at the last step; a valid one is bought
+BAD Codex A2: bare_finish honours a recorded refusal
+BAD Codex B: a same-unit cap holds; an unstated unit keeps v8's rule
+BAD Codex C1: a price change reopens the approval
+BAD Codex C2a: an unknown gate call does not skip the approval
+BAD Codex C2b: a failed send is not a reply
+BAD Codex C3: an acknowledgement does not release a deferral
+ok  Codex D: an exclusion is not a pick
+BAD Codex F6: a negated value is not read as wanted
+ok  Codex F3: an address question is sent as written
+passed 12 of 25

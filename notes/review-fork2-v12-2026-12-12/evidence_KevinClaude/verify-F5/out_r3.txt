@@ -1,0 +1,81 @@
+== race 49: events n=950
+   same prop, same item   n=   67 requirement 1.5%
+   same prop, other item  n=  176 requirement 11.4%
+   only new properties    n=  707 requirement 5.8%
+  contrast ANY (treated = re-ask): n=950, treated=243
+    LPM FE=pooled        b=+2.8%  SE[task 4.2%, agent 1.4%, agent_task 2.3%, twoway 3.7%]  rows with variation 950
+    LPM FE=task          b=+5.3%  SE[task 3.3%, agent 1.9%, agent_task 2.2%, twoway 3.2%]  rows with variation 736
+    LPM FE=agent         b=+3.4%  SE[task 4.2%, agent 1.4%, agent_task 2.4%, twoway 3.8%]  rows with variation 943
+    LPM FE=agent+task    b=+6.2%  SE[task 3.3%, agent 2.0%, agent_task 2.3%, twoway 3.1%]  rows with variation 948
+    LPM FE=agent x task  b=+2.2%  SE[task 2.8%, agent 3.0%, agent_task 3.0%, twoway 2.7%]  rows with variation 309
+    MH within task        : +5.3% over 30 strata (+5 -3 =22)
+    MH within agent       : +3.4% over 12 strata (+8 -4 =0)
+    MH within agent x task: +2.2% over 95 strata (+6 -6 =83)
+  contrast SAME (treated = re-ask): n=950, treated=67
+    LPM FE=pooled        b=-5.4%  SE[task 2.1%, agent 1.7%, agent_task 1.8%, twoway 2.0%]  rows with variation 950
+    LPM FE=task          b=-5.1%  SE[task 2.4%, agent 1.9%, agent_task 2.8%, twoway 1.4%]  rows with variation 398
+    LPM FE=agent         b=-4.9%  SE[task 2.3%, agent 1.6%, agent_task 1.9%, twoway 2.0%]  rows with variation 897
+    LPM FE=agent+task    b=-3.7%  SE[task 2.7%, agent 2.1%, agent_task 2.9%, twoway 1.8%]  rows with variation 948
+    LPM FE=agent x task  b=-7.1%  SE[task 4.3%, agent 4.3%, agent_task 4.7%, twoway 3.9%]  rows with variation 121
+    MH within task        : -5.1% over 14 strata (+0 -5 =9)
+    MH within agent       : -4.9% over 11 strata (+1 -10 =0)
+    MH within agent x task: -7.1% over 34 strata (+1 -5 =28)
+   R2 of treatment ANY explained by: agent 2.8%; task 27.2%; agent+task 31.9%; agent x task 60.9%; named_held0 6.0%; w0 3.0%; pos 3.2%; task x named_held0 x w0 44.1%; hist 90.5%
+   R2 of treatment SAME explained by: agent 3.7%; task 19.9%; agent+task 23.3%; agent x task 56.5%; named_held0 2.6%; w0 3.6%; pos 4.3%; task x named_held0 x w0 50.0%; hist 90.5%
+   per-agent ANY re-ask share: min 0% (cruz, n=7), max 47% (VenusWing, n=57), pooled 25.6%
+   history-matched pairs: across concordant 697, across discordant 68, within concordant 155, within discordant 14; across mean diff re-ask minus new +0.16 (n=68, +11 -0); within mean diff re-ask minus new +0.00 (n=14, +1 -1)
+   histories shared by >=2 events: 165; events in them 521
+== race 50: events n=1309
+   same prop, same item   n=  128 requirement 2.3%
+   same prop, other item  n=  360 requirement 18.3%
+   only new properties    n=  821 requirement 21.8%
+  contrast ANY (treated = re-ask): n=1309, treated=488
+    LPM FE=pooled        b=-7.7%  SE[task 4.6%, agent 2.9%, agent_task 2.7%, twoway 4.7%]  rows with variation 1309
+    LPM FE=task          b=-2.7%  SE[task 3.4%, agent 4.1%, agent_task 2.5%, twoway 4.7%]  rows with variation 1293
+    LPM FE=agent         b=-9.3%  SE[task 5.3%, agent 2.8%, agent_task 2.9%, twoway 5.2%]  rows with variation 1309
+    LPM FE=agent+task    b=-2.5%  SE[task 3.8%, agent 3.0%, agent_task 2.8%, twoway 3.9%]  rows with variation 1309
+    LPM FE=agent x task  b=-3.3%  SE[task 5.6%, agent 4.4%, agent_task 3.8%, twoway 6.1%]  rows with variation 482
+    MH within task        : -2.7% over 36 strata (+12 -15 =9)
+    MH within agent       : -9.3% over 14 strata (+3 -11 =0)
+    MH within agent x task: -3.3% over 137 strata (+18 -24 =95)
+  contrast SAME (treated = re-ask): n=1309, treated=128
+    LPM FE=pooled        b=-18.4%  SE[task 4.4%, agent 1.8%, agent_task 2.0%, twoway 4.3%]  rows with variation 1309
+    LPM FE=task          b=-19.4%  SE[task 5.1%, agent 2.8%, agent_task 3.2%, twoway 4.9%]  rows with variation 1255
+    LPM FE=agent         b=-17.5%  SE[task 4.7%, agent 2.1%, agent_task 3.0%, twoway 4.2%]  rows with variation 997
+    LPM FE=agent+task    b=-16.2%  SE[task 5.6%, agent 2.0%, agent_task 3.6%, twoway 4.8%]  rows with variation 1309
+    LPM FE=agent x task  b=-13.9%  SE[task 5.6%, agent 2.4%, agent_task 4.6%, twoway 4.0%]  rows with variation 179
+    MH within task        : -19.4% over 35 strata (+2 -24 =9)
+    MH within agent       : -17.5% over 11 strata (+0 -11 =0)
+    MH within agent x task: -13.9% over 49 strata (+0 -10 =39)
+   R2 of treatment ANY explained by: agent 14.5%; task 22.8%; agent+task 35.7%; agent x task 64.4%; named_held0 7.4%; w0 11.8%; pos 0.0%; task x named_held0 x w0 49.7%; hist 96.6%
+   R2 of treatment SAME explained by: agent 23.6%; task 7.3%; agent+task 31.1%; agent x task 64.3%; named_held0 0.0%; w0 1.1%; pos 0.1%; task x named_held0 x w0 26.9%; hist 95.2%
+   per-agent ANY re-ask share: min 7% (train, n=121), max 74% (cruz, n=84), pooled 37.3%
+   history-matched pairs: across concordant 312, across discordant 31, within concordant 127, within discordant 3; across mean diff re-ask minus new -0.06 (n=31, +0 -2); within mean diff re-ask minus new +0.00 (n=3, +0 -0)
+   histories shared by >=2 events: 186; events in them 486
+== race 51: events n=2951
+   same prop, same item   n=  112 requirement 33.0%
+   same prop, other item  n=  817 requirement 22.6%
+   only new properties    n= 2022 requirement 15.2%
+  contrast ANY (treated = re-ask): n=2951, treated=929
+    LPM FE=pooled        b=+8.7%  SE[task 5.3%, agent 2.2%, agent_task 2.1%, twoway 5.4%]  rows with variation 2951
+    LPM FE=task          b=-0.4%  SE[task 4.5%, agent 1.4%, agent_task 1.9%, twoway 4.3%]  rows with variation 2824
+    LPM FE=agent         b=+9.6%  SE[task 5.9%, agent 2.3%, agent_task 2.1%, twoway 6.0%]  rows with variation 2809
+    LPM FE=agent+task    b=-0.8%  SE[task 5.0%, agent 1.3%, agent_task 1.9%, twoway 4.8%]  rows with variation 2950
+    LPM FE=agent x task  b=+6.7%  SE[task 7.0%, agent 1.6%, agent_task 2.5%, twoway 6.8%]  rows with variation 1006
+    MH within task        : -0.4% over 48 strata (+10 -21 =17)
+    MH within agent       : +9.6% over 23 strata (+16 -7 =0)
+    MH within agent x task: +6.7% over 270 strata (+47 -32 =191)
+  contrast SAME (treated = re-ask): n=2951, treated=112
+    LPM FE=pooled        b=+15.7%  SE[task 8.8%, agent 7.5%, agent_task 5.2%, twoway 10.3%]  rows with variation 2951
+    LPM FE=task          b=+0.2%  SE[task 9.4%, agent 6.1%, agent_task 5.2%, twoway 9.9%]  rows with variation 1206
+    LPM FE=agent         b=+15.1%  SE[task 9.3%, agent 8.0%, agent_task 5.3%, twoway 11.1%]  rows with variation 1568
+    LPM FE=agent+task    b=-1.4%  SE[task 9.9%, agent 6.6%, agent_task 5.3%, twoway 10.6%]  rows with variation 2950
+    LPM FE=agent x task  b=+1.5%  SE[task 7.3%, agent 9.2%, agent_task 9.2%, twoway 7.3%]  rows with variation 95
+    MH within task        : +0.2% over 19 strata (+6 -7 =6)
+    MH within agent       : +15.1% over 13 strata (+8 -5 =0)
+    MH within agent x task: +1.5% over 32 strata (+7 -9 =16)
+   R2 of treatment ANY explained by: agent 12.5%; task 19.9%; agent+task 31.7%; agent x task 64.3%; named_held0 6.8%; w0 12.9%; pos 1.1%; task x named_held0 x w0 47.2%; hist 90.0%
+   R2 of treatment SAME explained by: agent 5.3%; task 18.4%; agent+task 24.0%; agent x task 79.3%; named_held0 0.7%; w0 2.2%; pos 3.6%; task x named_held0 x w0 39.0%; hist 85.0%
+   per-agent ANY re-ask share: min 0% (Meridian, n=142), max 71% (kittiwake2, n=107), pooled 31.5%
+   history-matched pairs: across concordant 3631, across discordant 453, within concordant 491, within discordant 13; across mean diff re-ask minus new +0.06 (n=453, +68 -41); within mean diff re-ask minus new +0.08 (n=13, +2 -1)
+   histories shared by >=2 events: 458; events in them 1781

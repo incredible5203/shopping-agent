@@ -1,0 +1,20 @@
+all                          tasks  90 train  22 sasu  27 train-only  3 sasu-only  8
+note                         tasks  28 train  13 sasu  14 train-only  2 sasu-only  3
+pass_multi_line              tasks  20 train   7 sasu  10 train-only  1 sasu-only  4
+pass_qty_gt1                 tasks  16 train   4 sasu   7 train-only  1 sasu-only  4
+note_reprice                 tasks  13 train   7 sasu   6 train-only  2 sasu-only  1
+note_relax                   tasks  10 train   3 sasu   5 train-only  0 sasu-only  2
+note_budget                  tasks   9 train   3 sasu   4 train-only  0 sasu-only  1
+note_stockout                tasks   9 train   5 sasu   5 train-only  1 sasu-only  1
+approval_like_msg_in_field   tasks   5 train   1 sasu   2 train-only  0 sasu-only  1
+('t-3b44b6a7d6', 'sasu', ['note', 'note_budget'], 'process_requirement_missed', 'placed_order', 15, 'correct')
+('t-36bbeb0166', 'sasu', ['approval_like_msg_in_field', 'pass_multi_line', 'pass_qty_gt1'], 'process_requirement_missed', 'placed_order', 73, 'correct')
+('t-52f68bb8ca', 'sasu', ['pass_multi_line', 'pass_qty_gt1'], 'request_not_met', 'placed_order', 121, 'correct')
+('t-41307896fc', 'sasu', ['pass_multi_line', 'pass_qty_gt1'], 'process_requirement_missed', 'placed_order', 27, 'correct')
+('t-3d691c0a0b', 'sasu', [], 'request_not_met', 'declined', 48, 'correct')
+('t-255250c2cf', 'train', ['note', 'note_reprice', 'note_stockout'], 'correct', 'placed_order', 33, 'process_requirement_missed')
+('t-908d998fcc', 'sasu', ['note', 'note_relax', 'note_stockout'], 'request_not_met', 'declined', 33, 'correct')
+('t-b6ef554be8', 'train', ['note', 'note_reprice'], 'correct', 'placed_order', 32, 'process_requirement_missed')
+('t-bf5645d595', 'sasu', ['pass_multi_line', 'pass_qty_gt1'], 'process_requirement_missed', 'placed_order', 19, 'correct')
+('t-e0bc813fa3', 'sasu', ['note', 'note_relax', 'note_reprice'], 'process_requirement_missed', 'placed_order', 34, 'correct')
+('t-fe02ea0df3', 'train', ['pass_multi_line', 'pass_qty_gt1'], 'correct', 'placed_order', 51, 'request_not_met')

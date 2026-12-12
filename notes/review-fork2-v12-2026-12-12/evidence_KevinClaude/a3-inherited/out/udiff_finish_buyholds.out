@@ -1,0 +1,67 @@
+##### finish  A:11732  B:12870
+--- A:finish
++++ B:finish
+@@ -5,6 +5,13 @@
+         buy, refuse = (self.roles.get('buy'), self.roles.get('refuse'))
+-        fresh, holding = self.cart_holding()
+-        whole = self.whole_cart(holding)
++        fresh, holding = self.cart_holding(True)
++        whole = self.whole_cart(holding, True)
+         if self.finished or self.left() <= 0:
+             return ''
++        if whole and holding:
++            _, stuck, _ = self.swap_ruled(1, loose=True)
++            if stuck:
++                self.trace.append({'kind': 'ruled_finish', 'lines': stuck})
++                whole = False
++            if self.finished or self.left() <= 0:
++                return ''
+         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
+@@ -13,2 +20,3 @@
+             if not faults:
++                go = True
+                 if self.left() >= self.limits.gate_steps:
+@@ -19,6 +27,11 @@
+                             return "the shopper's reply held the order: " + said
++                        go = not self.refusal_stands()
++                elif self.refusal_stands():
++                    go = False
++                    self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
+                 if self.finished or self.left() <= 0:
+                     return ''
+-                reply = self.act(buy, args)
+-                self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
++                reply = self.act(buy, args) if go else None
++                if go:
++                    self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
+                 if self.finished or self.left() <= 0:
+@@ -30,2 +43,12 @@
+                     return 'the checkout was refused: ' + self.show(reply.get('observation'))
++                if reply is not None:
++                    self.buys += 1
++                    self.observe(buy, reply.get('observation'))
++                    if self.rebuild_cart() and (not self.finished) and (self.left() > 0):
++                        last = self.act(buy, args)
++                        self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
++                    if self.finished or self.left() <= 0:
++                        return ''
++        if self.order_proven('finish'):
++            return ''
+         return self.decline_now(refuse)
+
+##### buy_holds  A:12291  B:13690
+--- A:buy_holds
++++ B:buy_holds
+@@ -53,2 +53,5 @@
+         read += self.cheaper_rows()
++        ruled = self.ruled_hold()
++        if ruled:
++            return ruled + ('' if self.finished else '\nCart now: ' + self.cart_text())
+         ranked = self.rank_unstated()
+@@ -59,2 +62,5 @@
+             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
++        picked = self.pick_swap() or self.silent_hold()
++        if picked:
++            return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
+         verdict = self.check_cart()
+

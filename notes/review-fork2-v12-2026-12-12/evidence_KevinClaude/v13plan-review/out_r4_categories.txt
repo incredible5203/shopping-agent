@@ -1,0 +1,14 @@
+race 49: tasks 90 (several-item 63), worlds {'w-823bc041ccd4': 30, 'w-9f10cef41426': 30, 'w-0e005e1ce82b': 30}; distinct listing categories in orders 28; shopper category phrases 51; tasks with a held-back property 55
+race 50: tasks 90 (several-item 49), worlds {'w-fd20e8e53ab7': 30, 'w-211220fc0605': 30, 'w-9cae654f0769': 30}; distinct listing categories in orders 10; shopper category phrases 27; tasks with a held-back property 63
+race 51: tasks 90 (several-item 59), worlds {'w-4b2b46dc392f': 30, 'w-796213a6028e': 30, 'w-6000c8c0d806': 30}; distinct listing categories in orders 17; shopper category phrases 17; tasks with a held-back property 63
+   listing-category overlap race 49 vs 50: 0 shared of 28 / 10 (Jaccard 0.00): []
+   listing-category overlap race 49 vs 51: 0 shared of 28 / 17 (Jaccard 0.00): []
+   listing-category overlap race 50 vs 51: 0 shared of 10 / 17 (Jaccard 0.00): []
+   race-51 task items (task, listing category): 128; category seen in races 49-50: 0 (0%)
+   race-51 tasks with at least one item category seen in races 49-50: 0 of 90
+   looser match (shares a content word with any 49-50 category): 25 of 128
+   49-50 global held-back property prior (top 12): [('material', 14), ('color', 10), ('capacity', 9), ('battery type', 8), ('size', 7), ('pattern', 5), ('position', 5), ('shape', 5), ('power consumption', 5), ('cas latency', 5), ('depth', 4), ('occasion', 4)]
+   race-51 held-back (item, property) pairs 86: in the top-1 of the category prior (global when unseen) 8 (9%); in the top-1 of the global prior 8 (9%)
+   race-51 held-back (item, property) pairs 86: in the top-2 of the category prior (global when unseen) 14 (16%); in the top-2 of the global prior 14 (16%)
+   race-51 held-back (item, property) pairs 86: in the top-3 of the category prior (global when unseen) 14 (16%); in the top-3 of the global prior 14 (16%)
+   race-51 held-back pairs whose category has a 49-50 prior: 0; of those, property also held back for that category in 49-50: 0

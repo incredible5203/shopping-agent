@@ -1,0 +1,88 @@
+== ('RS1', 'v12')
+   episodes                                                       1093
+   lines                                                          1737
+   line_proven                                                    1668
+   ruled_out: not read/priced/buyable (state)                     16
+   cart_sound False                                               37
+   ruled_out (requirement)                                        21
+   ruled_out (requirement) by revealed need                       21
+   ruled_out read=True (requirement)                              21
+   in ruled_lines(read=True) = checkout gate holds it             21
+   late branch fires (ruled_lines non-empty)                      21
+     late: proven basket exists (swap possible only with room)    20
+     late: no proven basket -> decline                            1
+   unique (race,task,listing) all            194
+   unique (race,task,listing) ruled_out      5
+   unique (race,task,listing) ruled_out_read 5
+   unique (race,task,listing) gate           5
+   unique (race,task,listing) near           0
+   tasks with >=1 ruled_out          5
+   tasks with >=1 gate               5
+   tasks with >=1 cart_sound_false   9
+== ('RS1', 'v8')
+   episodes                                                       1093
+   lines                                                          1737
+   line_proven                                                    1668
+   ruled_out: not read/priced/buyable (state)                     16
+   cart_sound False                                               37
+   ruled_out (requirement)                                        21
+   ruled_out (requirement) by revealed need                       21
+   ruled_out read=True (requirement)                              21
+   in ruled_lines(read=True) = checkout gate holds it             21
+   late branch fires (ruled_lines non-empty)                      21
+     late: proven basket exists (swap possible only with room)    20
+     late: no proven basket -> decline                            1
+   unique (race,task,listing) all            194
+   unique (race,task,listing) ruled_out      5
+   unique (race,task,listing) ruled_out_read 5
+   unique (race,task,listing) gate           5
+   unique (race,task,listing) near           0
+   tasks with >=1 ruled_out          5
+   tasks with >=1 gate               5
+   tasks with >=1 cart_sound_false   9
+== ('RS2', 'v12')
+   episodes                                                       1093
+   lines                                                          1737
+   line_proven                                                    1516
+   ruled_out: not read/priced/buyable (state)                     16
+   cart_sound False                                               103
+   ruled_out (requirement)                                        87
+   ruled_out (requirement) by inferred need                       66
+   ruled_out read=True (requirement)                              81
+   in ruled_lines(read=True) = checkout gate holds it             81
+   late branch fires (ruled_lines non-empty)                      81
+     late: proven basket exists (swap possible only with room)    59
+   near_hold gap (near_need shelf words)                          18
+   ruled_out (requirement) by revealed need                       21
+     late: no proven basket -> decline                            22
+   unique (race,task,listing) all            194
+   unique (race,task,listing) ruled_out      28
+   unique (race,task,listing) ruled_out_read 28
+   unique (race,task,listing) gate           28
+   unique (race,task,listing) near           8
+   tasks with >=1 ruled_out          21
+   tasks with >=1 gate               21
+   tasks with >=1 cart_sound_false   24
+== ('RS2', 'v8')
+   episodes                                                       1093
+   lines                                                          1737
+   line_proven                                                    1516
+   ruled_out: not read/priced/buyable (state)                     16
+   cart_sound False                                               103
+   ruled_out (requirement)                                        87
+   ruled_out (requirement) by inferred need                       66
+   ruled_out read=True (requirement)                              81
+   in ruled_lines(read=True) = checkout gate holds it             81
+   late branch fires (ruled_lines non-empty)                      81
+     late: proven basket exists (swap possible only with room)    59
+   near_hold gap (near_need shelf words)                          18
+   ruled_out (requirement) by revealed need                       21
+     late: no proven basket -> decline                            22
+   unique (race,task,listing) all            194
+   unique (race,task,listing) ruled_out      28
+   unique (race,task,listing) ruled_out_read 28
+   unique (race,task,listing) gate           28
+   unique (race,task,listing) near           8
+   tasks with >=1 ruled_out          21
+   tasks with >=1 gate               21
+   tasks with >=1 cart_sound_false   24

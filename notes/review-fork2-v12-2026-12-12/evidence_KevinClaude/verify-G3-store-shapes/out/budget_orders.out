@@ -1,0 +1,24 @@
+('50', 'field') {'note_on_checkout_or_decline': 111, 'note_roles=buy': 61, 'note_roles=buy+cart': 3, 'note_roles=buy+cartview': 27, 'note_roles=buy+search': 17, 'note_roles=buy+view': 4, 'note_roles=cart+decline': 1, 'note_roles=cartview': 1, 'note_roles=cartview+decline': 1, 'note_roles=decline': 6, 'note_roles=search': 15, 'placed_after_note': 127, 'placed_after_note_total_prices': 18, 'placed_after_note_total_view': 109, 'runs_with_budget_note': 136, 'term=declined': 8, 'term=no_final_order': 1}
+('50', 'sasu_v8') {'note_on_checkout_or_decline': 9, 'note_roles=buy': 2, 'note_roles=buy+cartview': 3, 'note_roles=buy+decline': 1, 'note_roles=buy+search': 4, 'note_roles=search': 1, 'placed_after_note': 10, 'placed_after_note_total_prices': 2, 'placed_after_note_total_view': 8, 'runs_with_budget_note': 11, 'term=declined': 1}
+('50', 'train_v1') {'note_on_checkout_or_decline': 9, 'note_roles=buy': 5, 'note_roles=buy+cart': 2, 'note_roles=buy+cartview': 1, 'note_roles=buy+search': 1, 'note_roles=decline': 1, 'note_roles=search': 2, 'placed_after_note': 11, 'placed_after_note_total_prices': 4, 'placed_after_note_total_view': 7, 'runs_with_budget_note': 12, 'term=declined': 1}
+('51', 'field') {'note_on_checkout_or_decline': 23, 'note_roles=buy': 12, 'note_roles=buy+cart': 2, 'note_roles=buy+decline': 1, 'note_roles=buy+view': 1, 'note_roles=cart': 10, 'note_roles=cart+decline': 9, 'note_roles=cartview': 50, 'note_roles=cartview+decline': 8, 'note_roles=decline': 38, 'note_roles=decline+search': 2, 'note_roles=decline+view': 1, 'note_roles=search': 113, 'note_roles=view': 98, 'placed_after_note': 268, 'placed_after_note_total_prices': 64, 'placed_after_note_total_view': 204, 'runs_with_budget_note': 345, 'term=declined': 76, 'term=no_final_order': 1}
+('51', 'sasu_v8') {'note_on_checkout_or_decline': 1, 'note_roles=cart+decline': 1, 'note_roles=cartview': 2, 'note_roles=cartview+decline': 2, 'note_roles=decline': 1, 'note_roles=search': 6, 'note_roles=view': 4, 'placed_after_note': 9, 'placed_after_note_total_prices': 3, 'placed_after_note_total_view': 6, 'runs_with_budget_note': 16, 'term=declined': 7}
+('51', 'train_v2') {'note_on_checkout_or_decline': 3, 'note_roles=buy': 4, 'note_roles=cartview': 1, 'note_roles=decline': 1, 'note_roles=decline+search': 1, 'note_roles=search': 4, 'note_roles=view': 4, 'placed_after_note': 11, 'placed_after_note_total_prices': 7, 'placed_after_note_total_view': 4, 'runs_with_budget_note': 15, 'term=declined': 4}
+orders after a budget note with a known total: 436 max ratio 0.9979226175019476
+over the limit:
+   ('51', 'field', 't-b5df315308', 3851.0, 3843.0, 0.9979226175019476, False, 'process_requirement_missed', 'prices', ['cart'])
+   ('51', 'field', 't-b5df315308', 3851.0, 3843.0, 0.9979226175019476, False, 'process_requirement_missed', 'prices', ['decline'])
+   ('51', 'field', 't-b5df315308', 3851.0, 3843.0, 0.9979226175019476, False, 'process_requirement_missed', 'prices', ['decline', 'cart'])
+   ('51', 'field', 't-b5df315308', 3851.0, 3843.0, 0.9979226175019476, False, 'process_requirement_missed', 'prices', ['search'])
+   ('50', 'sasu_v8', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy', 'search'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy', 'cartview'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy', 'search'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+   ('50', 'field', 't-3a2ae11311', 303.0, 302, 0.9966996699669967, True, 'correct', 'view', ['buy'])
+orders whose budget notes all came on non-checkout calls: 280

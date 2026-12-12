@@ -1,0 +1,13 @@
+49 sasu_v8 {'placed': 151, 'qty_gt1': 82, 'qty_gt1_passed': 14, 'multi_line': 105, 'with_ref': 70, 'no_ref': 81, 'same_skus': 47}
+49 field {'placed': 1645, 'qty_gt1': 891, 'qty_gt1_passed': 114, 'multi_line': 1115, 'no_ref': 830, 'with_ref': 815, 'same_skus': 472, 'QTY_PROFILE_UNLIKE_ANY_PASS': 17, 'QPROF_passed': 0, 'TOTAL_UNITS_UNLIKE_ANY_PASS': 17, 'MORE_LINES': 3, 'SAME_SKUS_DIFF_QTY': 2}
+50 train_v1 {'placed': 146, 'qty_gt1': 67, 'qty_gt1_passed': 9, 'multi_line': 69, 'with_ref': 101, 'same_skus': 64, 'no_ref': 45}
+50 sasu_v8 {'placed': 150, 'qty_gt1': 72, 'qty_gt1_passed': 14, 'multi_line': 73, 'with_ref': 103, 'same_skus': 72, 'no_ref': 47}
+50 field {'placed': 1816, 'qty_gt1': 879, 'qty_gt1_passed': 145, 'multi_line': 881, 'with_ref': 1212, 'same_skus': 815, 'no_ref': 604, 'QTY_PROFILE_UNLIKE_ANY_PASS': 10, 'QPROF_passed': 0, 'TOTAL_UNITS_UNLIKE_ANY_PASS': 10, 'FEWER_LINES': 7}
+51 train_v2 {'placed': 120, 'qty_gt1': 66, 'qty_gt1_passed': 8, 'multi_line': 74, 'with_ref': 78, 'same_skus': 39, 'no_ref': 42}
+51 sasu_v8 {'placed': 120, 'qty_gt1': 70, 'qty_gt1_passed': 12, 'multi_line': 78, 'with_ref': 78, 'same_skus': 47, 'no_ref': 42}
+51 field {'placed': 2860, 'qty_gt1': 1558, 'qty_gt1_passed': 239, 'multi_line': 1771, 'with_ref': 1813, 'same_skus': 1033, 'no_ref': 1047, 'FEWER_LINES': 5, 'QTY_PROFILE_UNLIKE_ANY_PASS': 6, 'QPROF_passed': 0, 'TOTAL_UNITS_UNLIKE_ANY_PASS': 6}
+field examples:
+('qprof', 'field') 33 [('49', 't-2b67ac81ef', 'process_requirement_missed', False, [1, 2, 3], [[1, 1, 1], [1, 1, 1]]), ('49', 't-654a698fe2', 'request_not_met', False, [1, 1, 2], [[1, 2, 3], [1, 2, 3], [1, 2, 3]])]
+('more', 'field') 3 [('49', 't-126df47c1b', 'process_requirement_missed', {'p-96651363bc07': 1, 'p-4c81540bf560': 1}, {'p-4c81540bf560': 1}), ('49', 't-db59b4543a', 'process_requirement_missed', {'p-b9354c30f043': 1, 'p-0335cf6726d0': 1}, {'p-589396a8b624': 1})]
+('sameskus', 'field') 2 [('49', 't-654a698fe2', 'process_requirement_missed', {'p-2fe5d24ed61e': 1, 'p-29fa38b7f2f4': 2, 'p-032693b7c6a6': 1}, {'p-2fe5d24ed61e': 1, 'p-29fa38b7f2f4': 2, 'p-032693b7c6a6': 3}), ('49', 't-6c90d3713e', 'request_not_met', {'p-56dd096a1389': 1, 'p-13ef1c41704c': 2, 'p-742d9850a17d': 3}, {'p-56dd096a1389': 1, 'p-13ef1c41704c': 1, 'p-742d9850a17d': 1})]
+('fewer', 'field') 12 [('50', 't-2c03b695f5', 'process_requirement_missed', {'p-0679540b00bb': 2}, {'p-59463330ea2e': 1, 'p-c0fde7f15432': 2}), ('50', 't-90248eebd2', 'process_requirement_missed', {'p-03a4cc2a68c9': 3}, {'p-7342ff488efa': 3, 'p-d13cf6b1722e': 3})]

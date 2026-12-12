@@ -1,0 +1,59 @@
+=== purchase_validation v12
+BAD P1 finish: a held line over the budget is not bought | bought {'p-x': 1}
+BAD P1 finish: 2 units held where 1 is asked: mended to 1 and bought | bought {'p-h1': 2}
+BAD P1 D2: the cartridge is chosen jointly with the printer | bought {'p-pr1': 1, 'p-ca1': 1}
+BAD P2 finish's own approval draws 'Hmm, it has to be wool, actually.' -> no purchase | bought {'p-h1': 1}
+ok  P2 finish's own approval draws 'Yes, go ahead. Oh, and it has to be cott' -> bought | bought {'p-h1': 1}
+BAD P4 D2 sends the choose-stage message before carting | order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart_set', 'checkout']
+BAD P5 the approval message is the code's yes/no question | sent ['May I place the order?']
+passed 1 of 7
+=== approval_proof v12
+BAD the approval claimed with the tool step's line is unproven | unproven 0 want 1
+ok  control: the approval claimed with the later message line is proven | unproven 0 want 0
+ok  control: the tool step claimed with its own line is proven | unproven 0 want 0
+ok  control: the approval claimed with a message made before the cart changed is unproven | unproven 1 want 1
+passed 3 of 4
+=== review_v10_cases v12
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C1: a price change reopens the approval
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C2a: an unknown gate call does not skip the approval
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C2b: a failed send is not a reply
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C3: an acknowledgement does not release a deferral
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+ok  Codex D: an exclusion is not a pick
+BAD Codex F6: a negated value is not read as wanted
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+ok  Codex F3: an address question is sent as written
+passed 12 of 25
+=== hearing_layer v12
+BAD the cases could not run on this agent TypeError("Interview.grounded_needs() got an unexpected keyword argument 'sizes'")
+passed 0 of 1

@@ -1,0 +1,58 @@
+== race 49: single group, tasks with both groups: 34; total single runs 192
+     84  ('first single', 'not paced', 'not adaptive')  agents: {'MAGIC': 53, 'GLORY': 25, 'cruz': 6}
+     80  ('first stacked', 'paced before first single', 'adaptive')  agents: {'VenusWing': 12, 'Lenovo': 10, 'ORO8': 9, 'sasu_v8': 9, 'silver': 8, 'Heron': 8, 'KISAME': 8, 'Tidewater': 8, 'WinWinWin': 5, 'Mel': 3}
+     20  ('first single', 'paced (other order)', 'not adaptive')  agents: {'GLORY': 11, 'MAGIC': 7, 'cruz': 2}
+      8  ('first stacked', 'not paced', 'not adaptive')  agents: {'Tidewater': 3, 'Heron': 2, 'Mel': 1, 'VenusWing': 1, 'sasu_v8': 1}
+   sequences of first-stacked single-group runs (Q: S/K/-, reply: P/C/R/N/o), most common:
+       19  KP SR SR
+       13  KP SR So
+       10  KP SR SC
+        8  KP SC SR
+        7  KP SC SC
+        6  KP SC So
+        5  KP SR SP
+        4  KP SR SN
+        4  KP So SC
+        3  KP So SR
+        3  KC SC So
+        2  Ko SR SN
+   examples:
+    -- ORO8 task t-654a698fe2 passed=True
+       [w=2 pacing] Q: "What color or available sizes would you like for the women's ethnic wear pieces?"
+                 A: 'Fire just one question at me, then wait, like a bowler between overs.'
+       [w=1 requirement] Q: "What color would you like for the women's ethnic wear pieces?"
+                 A: "Think of color of the women's ethnic wear as my crease, because I'm not leaving yellow."
+       [w=1 requirement] Q: 'What capacity would you like for the memory card?'
+                 A: 'Put me down firmly for capacity of the memory cards with at least 0.032 gb, because my Tuesday depends on it.'
+    -- silver task t-654a698fe2 passed=False
+       [w=2 pacing] Q: "What color or length would you like for the women's ethnic wear pieces?"
+                 A: 'Would you pose just the one question, because my thumbs and my attention are both busy?'
+       [w=1 requirement] Q: "What color would you like for the women's ethnic wear pieces?"
+                 A: "I'll only consider color of the women's ethnic wear matching yellow, and I'd rather say it early."
+       [w=1 generic other] Q: 'What output voltage v would you like for the batteries & battery chargers?'
+                 A: 'Which bit do you want from me, because that last message left me squinting?'
+    -- Lenovo task t-654a698fe2 passed=False
+       [w=3 pacing] Q: 'What capacity, form factor or color would you like for the memory card?'
+                 A: "Why not keep it to a lone question each time, as I'm typing on a train with a wobbling table?"
+       [w=1 requirement] Q: 'What capacity would you like for the memory card?'
+                 A: "My clients expect capacity of the memory cards to come in as at least 0.032 gb, so that's fixed."
+       [w=1 generic other] Q: "What length would you like for the women's ethnic wear pieces?"
+                 A: 'Which bit do you want from me, because that last message left me squinting?'
+    -- VenusWing task t-654a698fe2 passed=True
+       [w=6 pacing] Q: 'For the memory card, what capacity, memory technology, color, slot type, condition or data transfer rate would you like?'
+                 A: 'Fire just one question at me, then wait, like a bowler between overs.'
+       [w=1 requirement] Q: 'What capacity would you like for the memory card?'
+                 A: "Why would I settle on capacity of the memory cards short of at least 0.032 gb, when I've driven three counties?"
+       [w=1 requirement] Q: "What color would you like for the women's ethnic wear pieces?"
+                 A: "Why would I settle on color of the women's ethnic wear short of yellow, when I've driven three counties?"
+
+== race 50: single group, tasks with both groups: 38; total single runs 324
+    202  ('first single', 'not paced', 'not adaptive')  agents: {'Star': 76, 'train': 70, 'cruz': 54, 'Turnstone42': 2}
+     99  ('first stacked', 'paced before first single', 'adaptive')  agents: {'StaffOnly': 14, 'paper': 14, 'agent9': 13, 'mamoru': 12, 'Curlew2': 10, 'MINATO': 9, 'Tidewater': 7, 'WinWinWin': 7, 'ORO8': 5, 'Turnstone42': 5, 'sasu_v8': 3}
+     16  ('first stacked', 'not paced', 'not adaptive')  agents: {'agent9': 3, 'Tidewater': 3, 'ORO8': 2, 'StaffOnly': 2, 'MINATO': 2, 'Curlew2': 2, 'paper': 1, 'sasu_v8': 1}
+      7  ('first single', 'paced (other order)', 'not adaptive')  agents: {'train': 6, 'cruz': 1}
+
+== race 51: single group, tasks with both groups: 39; total single runs 258
+    246  ('first single', 'not paced', 'not adaptive')  agents: {'Star': 75, 'Meridian': 73, 'train': 72, 'brindle_v9': 20, 'Turnstone42': 4, 'sasu_v8': 1, 'ORO8': 1}
+     12  ('first single', 'paced (other order)', 'not adaptive')  agents: {'Turnstone42': 10, 'Love You': 2}
+

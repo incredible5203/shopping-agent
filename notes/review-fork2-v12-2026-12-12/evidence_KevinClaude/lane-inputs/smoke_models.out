@@ -1,0 +1,159 @@
+probe01-planner-practice-tools-unbound {('probe', 'plan', 'sonnet-5.5'): 12}
+     plan ('probe', 'sonnet-5.5'): calls 12 prompt chars median 5726 cost median $0.0055
+probe02-planner-practice {('probe', 'hear', 'haiku-5.5'): 36, ('probe', 'plan', 'sonnet-5.5'): 12}
+     plan ('probe', 'sonnet-5.5'): calls 12 prompt chars median 5691 cost median $0.0058
+probe03-planner-v1-13 {('probe', 'hear', 'haiku-5.5'): 76, ('probe', 'plan', 'sonnet-5.5'): 26}
+     plan ('probe', 'sonnet-5.5'): calls 26 prompt chars median 5635 cost median $0.0058
+probe04-planner-v2abc-13 {('probe', 'hear', 'haiku-5.5'): 26, ('probe', 'plan', 'sonnet-5.5'): 26}
+     plan ('probe', 'sonnet-5.5'): calls 26 prompt chars median 6150 cost median $0.0058
+probe05-hear-grounding {('probe', 'hear', 'sonnet-5.5'): 7}
+run03-v8-vs-f2-replica {('X0', 'hear', 'haiku-5.5'): 85, ('X0', 'plan', 'sonnet-5.5'): 30, ('X1', 'hear', 'haiku-5.5'): 30, ('X1', 'plan', 'sonnet-5.5'): 10}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 4662 cost median $0.0050
+     plan ('X1', 'sonnet-5.5'): calls 10 prompt chars median 4560 cost median $0.0046
+run04-v8-vs-f2-basket2-race48 {('X0', 'hear', 'haiku-5.5'): 26, ('X0', 'plan', 'sonnet-5.5'): 15, ('X1', 'hear', 'haiku-5.5'): 28, ('X1', 'plan', 'sonnet-5.5'): 15}
+     plan ('X0', 'sonnet-5.5'): calls 15 prompt chars median 4754 cost median $0.0043
+     plan ('X1', 'sonnet-5.5'): calls 15 prompt chars median 4774 cost median $0.0054
+run05-v8-vs-f2-basket3-race48 {('X0', 'hear', 'haiku-5.5'): 25, ('X0', 'plan', 'sonnet-5.5'): 10, ('X1', 'hear', 'haiku-5.5'): 13, ('X1', 'plan', 'sonnet-5.5'): 10}
+     plan ('X0', 'sonnet-5.5'): calls 10 prompt chars median 5450 cost median $0.0062
+     plan ('X1', 'sonnet-5.5'): calls 10 prompt chars median 5384 cost median $0.0051
+run06-f2-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 4683 cost median $0.0048
+run07-v8-vs-f2-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'sonnet-5.5'): 6, ('X1', 'hear', 'haiku-5.5'): 12, ('X1', 'plan', 'sonnet-5.5'): 6}
+     plan ('X0', 'sonnet-5.5'): calls 6 prompt chars median 9036 cost median $0.0134
+     plan ('X1', 'sonnet-5.5'): calls 6 prompt chars median 9198 cost median $0.0130
+run08-v8-vs-f2pg-longbasket4 {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'sonnet-5.5'): 6, ('X1', 'hear', 'haiku-5.5'): 12, ('X1', 'plan', 'sonnet-5.5'): 6}
+     plan ('X0', 'sonnet-5.5'): calls 6 prompt chars median 8938 cost median $0.0134
+     plan ('X1', 'sonnet-5.5'): calls 6 prompt chars median 9061 cost median $0.0133
+run09-planner-probe {('before', 'plan', 'sonnet-5.5'): 7, ('now', 'plan', 'sonnet-5.5'): 7}
+     plan ('before', 'sonnet-5.5'): calls 7 prompt chars median 4699 cost median $0.0067
+     plan ('now', 'sonnet-5.5'): calls 7 prompt chars median 5284 cost median $0.0081
+run10-v8-vs-f2ph-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30, ('X1', 'hear', 'haiku-5.5'): 89, ('X1', 'plan', 'haiku-5.5'): 10, ('X1', 'plan', 'sonnet-5.5'): 43}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 4634 cost median $0.0049
+     plan ('X1', 'haiku-5.5'): calls 10 prompt chars median 5046 cost median $0.0007
+     plan ('X1', 'sonnet-5.5'): calls 43 prompt chars median 5154 cost median $0.0046
+run11-v8-vs-f2ph-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'sonnet-5.5'): 6, ('X1', 'hear', 'haiku-5.5'): 14, ('X1', 'hear', 'sonnet-5.5'): 2, ('X1', 'plan', 'haiku-5.5'): 4, ('X1', 'plan', 'sonnet-5.5'): 9}
+     plan ('X0', 'sonnet-5.5'): calls 6 prompt chars median 8934 cost median $0.0142
+     plan ('X1', 'haiku-5.5'): calls 4 prompt chars median 11444 cost median $0.0000
+     plan ('X1', 'sonnet-5.5'): calls 9 prompt chars median 11179 cost median $0.0000
+run12-f2pi-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5180 cost median $0.0056
+run13-f2pi-longbasket4 {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'sonnet-5.5'): 6}
+     plan ('X0', 'sonnet-5.5'): calls 6 prompt chars median 11270 cost median $0.0155
+run14-f2pj-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5180 cost median $0.0055
+run15-f2pj-longbasket4 {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'sonnet-5.5'): 6}
+     plan ('X0', 'sonnet-5.5'): calls 6 prompt chars median 11279 cost median $0.0152
+run16-f2pl-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5145 cost median $0.0052
+run17-f2pl-longbasket4 {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'haiku-5.5'): 1, ('X0', 'plan', 'sonnet-5.5'): 5}
+     plan ('X0', 'haiku-5.5'): calls 1 prompt chars median 10785 cost median $0.0019
+     plan ('X0', 'sonnet-5.5'): calls 5 prompt chars median 10727 cost median $0.0143
+run18-f2rm-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10698 cost median $0.0021
+run19-f2pn-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5180 cost median $0.0056
+run20-f2pn-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10570 cost median $0.0020
+run21-f2o1-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5228 cost median $0.0055
+run22-f2o2-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5258 cost median $0.0057
+run23-f2next-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 34}
+     plan ('X0', 'sonnet-5.5'): calls 34 prompt chars median 5250 cost median $0.0053
+run24-f2next-longbasket4 {('X0', 'hear', 'haiku-5.5'): 14, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10798 cost median $0.0021
+run25-f2final-replica {('X0', 'hear', 'haiku-5.5'): 86, ('X0', 'plan', 'haiku-5.5'): 22, ('X0', 'plan', 'sonnet-5.5'): 97}
+     plan ('X0', 'haiku-5.5'): calls 22 prompt chars median 5094 cost median $0.0008
+     plan ('X0', 'sonnet-5.5'): calls 97 prompt chars median 5077 cost median $0.0000
+run26-f2final-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10626 cost median $0.0020
+run27-f2p7-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5154 cost median $0.0052
+run28-f2p7-longbasket4 {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10832 cost median $0.0022
+run29-f2A-replica {('X0', 'hear', 'haiku-5.5'): 50, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5218 cost median $0.0077
+run30-f2A-longbasket4 {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10752 cost median $0.0018
+run31-f2AE-replica {('X0', 'hear', 'haiku-5.5'): 49, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5122 cost median $0.0071
+run32-f2AE-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10734 cost median $0.0017
+run33-f2ApE-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5132 cost median $0.0056
+run34-f2ApE-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10623 cost median $0.0019
+run35-f2v3-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'haiku-5.5'): 6, ('X0', 'plan', 'sonnet-5.5'): 37}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 5220 cost median $0.0008
+     plan ('X0', 'sonnet-5.5'): calls 37 prompt chars median 5154 cost median $0.0050
+run36-f2v3-longbasket4 {('X0', 'hear', 'haiku-5.5'): 14, ('X0', 'plan', 'haiku-5.5'): 7}
+     plan ('X0', 'haiku-5.5'): calls 7 prompt chars median 10774 cost median $0.0017
+run37-f2v3-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5132 cost median $0.0053
+run38-f2v3-longbasket4 {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10649 cost median $0.0020
+run39-f2v4-replica {('X0', 'hear', 'haiku-5.5'): 86, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5132 cost median $0.0056
+run40-f2v4-longbasket4 {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10736 cost median $0.0020
+run41-f2v4-longbasket4 {('X0', 'hear', 'haiku-5.5'): 10, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10692 cost median $0.0021
+run42-f2v5-replica {('X0', 'hear', 'haiku-5.5'): 86, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5257 cost median $0.0058
+run43-f2v5-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10656 cost median $0.0021
+run44-f2v6-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5278 cost median $0.0054
+run45-f2v6-longbasket4 {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10590 cost median $0.0020
+run46-f2v7-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5144 cost median $0.0055
+run47-f2v7-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10686 cost median $0.0020
+run48-f2v8-replica {('X0', 'hear', 'haiku-5.5'): 86, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5180 cost median $0.0053
+run49-f2v8-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10688 cost median $0.0022
+run50-f2v9-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5144 cost median $0.0053
+run51-f2v9-longbasket4 {('X0', 'hear', 'haiku-5.5'): 12, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10690 cost median $0.0024
+run52-f2v8-q6trace-1 {('X0', 'hear', 'haiku-5.5'): 3, ('X0', 'plan', 'sonnet-5.5'): 1}
+     plan ('X0', 'sonnet-5.5'): calls 1 prompt chars median 5135 cost median $0.0079
+run52-f2v8-q6trace-2 {('X0', 'hear', 'haiku-5.5'): 3, ('X0', 'plan', 'sonnet-5.5'): 1}
+     plan ('X0', 'sonnet-5.5'): calls 1 prompt chars median 5205 cost median $0.0049
+run52-f2v8-q6trace-3 {('X0', 'hear', 'haiku-5.5'): 3, ('X0', 'plan', 'sonnet-5.5'): 1}
+     plan ('X0', 'sonnet-5.5'): calls 1 prompt chars median 5135 cost median $0.0047
+run52-f2v8-q6trace-4 {('X0', 'hear', 'haiku-5.5'): 3, ('X0', 'plan', 'sonnet-5.5'): 1}
+     plan ('X0', 'sonnet-5.5'): calls 1 prompt chars median 5205 cost median $0.0050
+run53-f2v0-subject-replica {('X0', 'hear', 'haiku-5.5'): 89, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5180 cost median $0.0057
+run53-f2v6-subject-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5132 cost median $0.0053
+run53-f2v8-subject-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5110 cost median $0.0053
+run54-f2v9-subject-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5256 cost median $0.0053
+run55-f2v9-basket4-subject {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10746 cost median $0.0022
+run56-f2v8-basket4-subject {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10570 cost median $0.0020
+run57-f2v10-subject-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5454 cost median $0.0055
+run58-f2v10-basket4-subject {('X0', 'hear', 'haiku-5.5'): 11, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10901 cost median $0.0019
+run59-f2v10-subject-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5540 cost median $0.0058
+run60-f2v10-basket4-subject {('X0', 'hear', 'haiku-5.5'): 10, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10912 cost median $0.0021
+run61-f2v10-subject-replica {('X0', 'hear', 'haiku-5.5'): 84, ('X0', 'plan', 'haiku-5.5'): 5, ('X0', 'plan', 'sonnet-5.5'): 35}
+     plan ('X0', 'haiku-5.5'): calls 5 prompt chars median 5428 cost median $0.0007
+     plan ('X0', 'sonnet-5.5'): calls 35 prompt chars median 5403 cost median $0.0051
+run62-f2v11-subject-replica {('X0', 'hear', 'haiku-5.5'): 87, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5495 cost median $0.0055
+run63-f2v11-basket4-subject {('X0', 'hear', 'haiku-5.5'): 13, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10870 cost median $0.0019
+run64-f2v12-subject-replica {('X0', 'hear', 'haiku-5.5'): 88, ('X0', 'plan', 'sonnet-5.5'): 30}
+     plan ('X0', 'sonnet-5.5'): calls 30 prompt chars median 5210 cost median $0.0055
+run65-f2v12-basket4-subject {('X0', 'hear', 'haiku-5.5'): 17, ('X0', 'plan', 'haiku-5.5'): 6}
+     plan ('X0', 'haiku-5.5'): calls 6 prompt chars median 10570 cost median $0.0019

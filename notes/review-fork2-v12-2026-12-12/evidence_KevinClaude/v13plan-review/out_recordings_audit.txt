@@ -1,0 +1,56 @@
+run03-v8-vs-f2-replica: artifacts {'X0': '5f958d10', 'X1': '8eb1e775'}; requests with the one-at-a-time sentence 0; episodes 40, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 30}, mean cost $0.00079
+    X0 plan: {'claude-sonnet-5.5': 30}, mean cost $0.00521
+    X1 brief: {'claude-haiku-5.5': 10}, mean cost $0.00077
+    X1 plan: {'claude-sonnet-5.5': 10}, mean cost $0.00488
+run07-v8-vs-f2-longbasket4: artifacts {'X0': '5f958d10', 'X1': '5dc04476'}; requests with the one-at-a-time sentence 12; episodes 12, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00140
+    X0 plan: {'claude-sonnet-5.5': 6}, mean cost $0.01368
+    X1 brief: {'claude-haiku-5.5': 6}, mean cost $0.00139
+    X1 plan: {'claude-sonnet-5.5': 6}, mean cost $0.01342
+run08-v8-vs-f2pg-longbasket4: artifacts {'X0': '5f958d10', 'X1': '7cec4cc3'}; requests with the one-at-a-time sentence 12; episodes 12, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00138
+    X0 plan: {'claude-sonnet-5.5': 6}, mean cost $0.01349
+    X1 brief: {'claude-haiku-5.5': 6}, mean cost $0.00144
+    X1 plan: {'claude-sonnet-5.5': 6}, mean cost $0.01380
+run10-v8-vs-f2ph-replica: artifacts {'X0': '5f958d10', 'X1': 'cf6388b2'}; requests with the one-at-a-time sentence 0; episodes 60, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 30}, mean cost $0.00079
+    X0 plan: {'claude-sonnet-5.5': 30}, mean cost $0.00520
+    X1 brief: {'claude-haiku-5.5': 31}, mean cost $0.00084
+    X1 plan: {'claude-sonnet-5.5': 43, 'claude-haiku-5.5': 10}, mean cost $0.00263
+run11-v8-vs-f2ph-longbasket4: artifacts {'X0': '5f958d10', 'X1': 'cf6388b2'}; requests with the one-at-a-time sentence 12; episodes 12, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00133
+    X0 plan: {'claude-sonnet-5.5': 6}, mean cost $0.01404
+    X1 brief: {'claude-haiku-5.5': 6}, mean cost $0.00138
+    X1 plan: {'claude-sonnet-5.5': 9, 'claude-haiku-5.5': 4}, mean cost $0.00437
+run51-f2v9-longbasket4: artifacts {'X0': '1dab23ef'}; requests with the one-at-a-time sentence 6; episodes 6, plan_light in 6
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00137
+    X0 plan: {'claude-haiku-5.5': 6}, mean cost $0.00235
+run53-f2v8-subject-replica: artifacts {'X0': '1dab23ef'}; requests with the one-at-a-time sentence 0; episodes 30, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 30}, mean cost $0.00087
+    X0 plan: {'claude-sonnet-5.5': 30}, mean cost $0.00614
+run56-f2v8-basket4-subject: artifacts {'X0': '1dab23ef'}; requests with the one-at-a-time sentence 0; episodes 6, plan_light in 6
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00139
+    X0 plan: {'claude-haiku-5.5': 6}, mean cost $0.00205
+run63-f2v11-basket4-subject: artifacts {'X0': '731d6dfa'}; requests with the one-at-a-time sentence 0; episodes 6, plan_light in 6
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00135
+    X0 plan: {'claude-haiku-5.5': 6}, mean cost $0.00197
+run64-f2v12-subject-replica: artifacts {'X0': '4569ca72'}; requests with the one-at-a-time sentence 0; episodes 30, plan_light in 0
+    X0 brief: {'claude-haiku-5.5': 30}, mean cost $0.00086
+    X0 plan: {'claude-sonnet-5.5': 30}, mean cost $0.00618
+run65-f2v12-basket4-subject: artifacts {'X0': '4569ca72'}; requests with the one-at-a-time sentence 0; episodes 6, plan_light in 6
+    X0 brief: {'claude-haiku-5.5': 6}, mean cost $0.00140
+    X0 plan: {'claude-haiku-5.5': 6}, mean cost $0.00194
+request-text identity, control (run03/run10) vs v12 (run64), 7 qualifying known-point tasks:
+    run03-v8-vs-f2-replica: identical 7/7
+    run10-v8-vs-f2ph-replica: identical 7/7
+v8 (run56) vs v12 (run65) identical 'You prepare a shopping task' prompts: 6/6
+v8 (run56) vs v12 (run65) identical 'You choose the questions' prompts: 3/6
+probe04 (v2abc) vs v12 question-plan prompt, first 3000 chars: difflib ratio 0.80
+run65-f2v12-basket4-subject: plan prompt chars min 10038 median 10570.0 max 11395
+run64-f2v12-subject-replica: plan prompt chars min 4451 median 5209.5 max 5811
+  plan prompt 5400 chars: heavy guess 0.0217; heavy plan only if steps left <= 95
+  plan prompt 6500 chars: heavy guess 0.0231; heavy plan only if steps left <= 86
+  plan prompt 8500 chars: heavy guess 0.0256; heavy plan only if steps left <= 69
+  plan prompt 10400 chars: heavy guess 0.0280; heavy plan only if steps left <= 53
+  plan prompt 12500 chars: heavy guess 0.0306; heavy plan only if steps left <= 36

@@ -1,0 +1,72 @@
+== race 49: runs 813 (breadth 629, depth 184); tasks 34
+   pooled share: breadth 50.5% vs depth 46.2%
+   pooled pass: breadth 10.3% vs depth 6.5%
+  outcome share: n=813, treated=629
+    LPM FE=pooled        b=+4.3%  SE[task 10.6%, agent 3.7%, agent_task 4.9%, twoway 10.0%]  rows with variation 813
+    LPM FE=task          b=+7.9%  SE[task 4.2%, agent 4.4%, agent_task 4.3%, twoway 4.3%]  rows with variation 573
+    LPM FE=agent         b=+2.8%  SE[task 11.0%, agent 3.3%, agent_task 5.0%, twoway 10.3%]  rows with variation 813
+    LPM FE=agent+task    b=+5.4%  SE[task 4.1%, agent 3.8%, agent_task 4.2%, twoway 3.7%]  rows with variation 813
+    LPM FE=agent x task  b=+2.0%  SE[task 8.0%, agent 5.4%, agent_task 7.1%, twoway 6.6%]  rows with variation 102
+    MH within task        : +7.9% over 24 strata (+15 -7 =2)
+    MH within agent       : +2.8% over 13 strata (+7 -5 =1)
+    MH within agent x task: +2.0% over 51 strata (+9 -7 =35)
+  outcome pass: n=813, treated=629
+    LPM FE=pooled        b=+3.8%  SE[task 4.5%, agent 2.5%, agent_task 2.4%, twoway 4.5%]  rows with variation 813
+    LPM FE=task          b=+3.2%  SE[task 2.7%, agent 2.0%, agent_task 1.9%, twoway 2.7%]  rows with variation 573
+    LPM FE=agent         b=+3.6%  SE[task 4.8%, agent 2.4%, agent_task 2.5%, twoway 4.7%]  rows with variation 813
+    LPM FE=agent+task    b=+3.4%  SE[task 3.2%, agent 2.0%, agent_task 2.2%, twoway 3.0%]  rows with variation 813
+    LPM FE=agent x task  b=+3.9%  SE[task 4.8%, agent 3.6%, agent_task 3.9%, twoway 4.6%]  rows with variation 102
+    MH within task        : +3.2% over 24 strata (+5 -1 =18)
+    MH within agent       : +3.6% over 13 strata (+8 -4 =1)
+    MH within agent x task: +3.9% over 51 strata (+3 -1 =47)
+   R2 of breadth explained by: agent 5.1%; task 44.6%; agent+task 50.4%; agent x task 82.1%
+   tasks mixed: 24 tasks, 573 runs, pass 7.3%; all depth: 0 tasks, 0 runs, pass 0.0%; all breadth: 10 tasks, 240 runs, pass 14.6%
+   depth runs concentrated: top-5 tasks hold 91 of 184 depth runs: t-9740fa31cb:20/24 (task pass 0%), t-68cb953824:18/24 (task pass 0%), t-81a409d2cc:18/24 (task pass 0%), t-267e86ef96:18/20 (task pass 0%), t-5949306063:17/24 (task pass 0%)
+== race 50: runs 1095 (breadth 884, depth 211); tasks 40
+   pooled share: breadth 55.4% vs depth 37.2%
+   pooled pass: breadth 13.9% vs depth 0.0%
+  outcome share: n=1095, treated=884
+    LPM FE=pooled        b=+18.2%  SE[task 6.8%, agent 7.3%, agent_task 3.9%, twoway 9.1%]  rows with variation 1095
+    LPM FE=task          b=+23.2%  SE[task 5.2%, agent 8.4%, agent_task 4.1%, twoway 9.0%]  rows with variation 887
+    LPM FE=agent         b=+12.3%  SE[task 8.3%, agent 2.1%, agent_task 4.5%, twoway 7.3%]  rows with variation 935
+    LPM FE=agent+task    b=+15.8%  SE[task 6.1%, agent 3.6%, agent_task 4.5%, twoway 5.5%]  rows with variation 1095
+    LPM FE=agent x task  b=+21.7%  SE[task 9.9%, agent 6.8%, agent_task 8.6%, twoway 8.5%]  rows with variation 46
+    MH within task        : +23.2% over 32 strata (+26 -5 =1)
+    MH within agent       : +12.3% over 12 strata (+11 -1 =0)
+    MH within agent x task: +21.7% over 23 strata (+7 -1 =15)
+  outcome pass: n=1095, treated=884
+    LPM FE=pooled        b=+13.9%  SE[task 4.3%, agent 1.2%, agent_task 1.5%, twoway 4.2%]  rows with variation 1095
+    LPM FE=task          b=+6.3%  SE[task 2.5%, agent 2.5%, agent_task 1.9%, twoway 3.0%]  rows with variation 887
+    LPM FE=agent         b=+15.6%  SE[task 4.7%, agent 1.3%, agent_task 1.9%, twoway 4.5%]  rows with variation 935
+    LPM FE=agent+task    b=+5.4%  SE[task 3.1%, agent 1.8%, agent_task 1.9%, twoway 3.1%]  rows with variation 1095
+    LPM FE=agent x task  b=+8.7%  SE[task 5.9%, agent 5.4%, agent_task 5.9%, twoway 5.5%]  rows with variation 46
+    MH within task        : +6.3% over 32 strata (+11 -0 =21)
+    MH within agent       : +15.6% over 12 strata (+11 -0 =1)
+    MH within agent x task: +8.7% over 23 strata (+2 -0 =21)
+   R2 of breadth explained by: agent 24.1%; task 40.4%; agent+task 62.6%; agent x task 93.2%
+   tasks mixed: 32 tasks, 887 runs, pass 9.7%; all depth: 0 tasks, 0 runs, pass 0.0%; all breadth: 8 tasks, 208 runs, pass 17.8%
+   depth runs concentrated: top-5 tasks hold 104 of 211 depth runs: t-1fc4e17870:23/27 (task pass 0%), t-18b94e7da4:21/28 (task pass 0%), t-f1c0a63a39:21/27 (task pass 0%), t-d1e73b0d2c:21/28 (task pass 0%), t-52d012794a:18/28 (task pass 0%)
+== race 51: runs 1903 (breadth 1591, depth 312); tasks 41
+   pooled share: breadth 47.6% vs depth 49.8%
+   pooled pass: breadth 11.9% vs depth 39.4%
+  outcome share: n=1903, treated=1591
+    LPM FE=pooled        b=-2.2%  SE[task 14.3%, agent 2.9%, agent_task 4.1%, twoway 14.0%]  rows with variation 1903
+    LPM FE=task          b=-8.6%  SE[task 6.5%, agent 3.7%, agent_task 4.0%, twoway 6.4%]  rows with variation 629
+    LPM FE=agent         b=-0.6%  SE[task 15.1%, agent 3.2%, agent_task 4.2%, twoway 14.8%]  rows with variation 1678
+    LPM FE=agent+task    b=-5.0%  SE[task 7.5%, agent 4.0%, agent_task 4.4%, twoway 7.3%]  rows with variation 1903
+    LPM FE=agent x task  b=-8.6%  SE[task 19.0%, agent 11.5%, agent_task 12.9%, twoway 18.1%]  rows with variation 58
+    MH within task        : -8.6% over 14 strata (+4 -9 =1)
+    MH within agent       : -0.6% over 21 strata (+12 -9 =0)
+    MH within agent x task: -8.6% over 29 strata (+6 -9 =14)
+  outcome pass: n=1903, treated=1591
+    LPM FE=pooled        b=-27.5%  SE[task 14.8%, agent 1.8%, agent_task 3.9%, twoway 14.4%]  rows with variation 1903
+    LPM FE=task          b=-10.4%  SE[task 5.7%, agent 4.6%, agent_task 3.3%, twoway 6.6%]  rows with variation 629
+    LPM FE=agent         b=-28.4%  SE[task 15.3%, agent 1.9%, agent_task 3.9%, twoway 14.9%]  rows with variation 1678
+    LPM FE=agent+task    b=-9.9%  SE[task 5.8%, agent 4.0%, agent_task 3.3%, twoway 6.2%]  rows with variation 1903
+    LPM FE=agent x task  b=-13.8%  SE[task 12.2%, agent 8.0%, agent_task 9.4%, twoway 11.2%]  rows with variation 58
+    MH within task        : -10.4% over 14 strata (+2 -5 =7)
+    MH within agent       : -28.4% over 21 strata (+1 -20 =0)
+    MH within agent x task: -13.8% over 29 strata (+2 -6 =21)
+   R2 of breadth explained by: agent 5.4%; task 58.7%; agent+task 64.1%; agent x task 94.4%
+   tasks mixed: 14 tasks, 629 runs, pass 31.5%; all depth: 0 tasks, 0 runs, pass 0.0%; all breadth: 27 tasks, 1274 runs, pass 8.9%
+   depth runs concentrated: top-5 tasks hold 178 of 312 depth runs: t-b697dc6f32:40/48 (task pass 96%), t-89629fa213:38/46 (task pass 0%), t-bf5645d595:36/45 (task pass 78%), t-79c6286124:34/48 (task pass 2%), t-1962d55d84:30/48 (task pass 0%)

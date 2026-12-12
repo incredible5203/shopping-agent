@@ -1,0 +1,56 @@
+== race 49: tasks with a note class: {'reprice': 1, 'stockout': 3, 'budget': 0, 'relax': 6}
+  sasu_v8   runs   180 passed   45 | any note   11 passed    5
+     stockout runs    4 passed    1 (25%)  {'process_requirement_missed': 2, 'request_not_met': 1, 'correct': 1}
+     relax    runs    7 passed    4 (57%)  {'correct': 4, 'process_requirement_missed': 3}
+  field     runs  2160 passed  449 | any note  138 passed   63
+     reprice  runs   11 passed    4 (36%)  {'rebuy': 6, 'request_not_met': 6, 'correct': 4, 'did_not_finish': 1, 'rebuy_blind': 0, 'rebuy_blind_passed': 0}
+     stockout runs   59 passed   25 (42%)  {'correct': 25, 'process_requirement_missed': 24, 'request_not_met': 8, 'needs_not_found': 1, 'did_not_finish': 1}
+     relax    runs   79 passed   38 (48%)  {'correct': 38, 'process_requirement_missed': 34, 'request_not_met': 5, 'needs_not_found': 1, 'changes_missed': 1}
+     reprice then a clean buy: 6, with no view/cart call after the note: 0 (passed 0)
+== race 50: tasks with a note class: {'reprice': 18, 'stockout': 5, 'budget': 5, 'relax': 6}
+  train_v1  runs   180 passed   61 | any note   48 passed   30
+     reprice  runs   34 passed   21 (62%)  {'rebuy': 29, 'correct': 21, 'process_requirement_missed': 7, 'not_the_best_option': 3, 'request_not_met': 3, 'rebuy_blind': 1, 'rebuy_blind_passed': 0}
+     stockout runs    8 passed    6 (75%)  {'correct': 6, 'not_the_best_option': 1, 'request_not_met': 1}
+     budget   runs   10 passed    6 (60%)  {'placed': 9, 'placed_total_known': 9, 'correct': 6, 'process_requirement_missed': 3, 'request_not_met': 1, 'declined': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs    9 passed    7 (78%)  {'correct': 7, 'process_requirement_missed': 2}
+     reprice then a clean buy: 29, with no view/cart call after the note: 1 (passed 0)
+     budget note then placed 9 (total known 9), over the new limit 0 (passed anyway 0), over 10x 0; declined 1
+  sasu_v8   runs   180 passed   68 | any note   46 passed   27
+     reprice  runs   32 passed   19 (59%)  {'rebuy': 31, 'correct': 19, 'process_requirement_missed': 9, 'not_the_best_option': 3, 'request_not_met': 1, 'rebuy_blind': 0, 'rebuy_blind_passed': 0}
+     stockout runs    8 passed    7 (88%)  {'correct': 7, 'not_the_best_option': 1}
+     budget   runs   10 passed    4 (40%)  {'placed': 8, 'placed_total_known': 8, 'process_requirement_missed': 5, 'correct': 4, 'request_not_met': 1, 'declined': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs   10 passed    5 (50%)  {'correct': 5, 'process_requirement_missed': 5}
+     reprice then a clean buy: 31, with no view/cart call after the note: 0 (passed 0)
+     budget note then placed 8 (total known 8), over the new limit 0 (passed anyway 0), over 10x 0; declined 1
+  field     runs  2160 passed  797 | any note  559 passed  338
+     reprice  runs  391 passed  222 (57%)  {'rebuy': 380, 'correct': 222, 'process_requirement_missed': 114, 'not_the_best_option': 36, 'request_not_met': 14, 'rebuy_blind': 6, 'did_not_finish': 3, 'changes_missed': 2, 'rebuy_blind_passed': 0}
+     stockout runs   96 passed   75 (78%)  {'correct': 75, 'not_the_best_option': 13, 'process_requirement_missed': 4, 'request_not_met': 4}
+     budget   runs  120 passed   81 (68%)  {'placed': 98, 'placed_total_known': 98, 'correct': 81, 'process_requirement_missed': 27, 'request_not_met': 11, 'declined': 8, 'did_not_finish': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs  109 passed   58 (53%)  {'correct': 58, 'process_requirement_missed': 45, 'request_not_met': 4, 'not_the_best_option': 2}
+     reprice then a clean buy: 380, with no view/cart call after the note: 6 (passed 0)
+     budget note then placed 98 (total known 98), over the new limit 0 (passed anyway 0), over 10x 0; declined 8
+== race 51: tasks with a note class: {'reprice': 8, 'stockout': 9, 'budget': 6, 'relax': 6}
+  train_v2  runs   180 passed   39 | any note   25 passed    9
+     reprice  runs    8 passed    2 (25%)  {'rebuy': 5, 'process_requirement_missed': 3, 'correct': 2, 'request_not_met': 2, 'rebuy_blind': 1, 'not_the_best_option': 1, 'rebuy_blind_passed': 0}
+     stockout runs   11 passed    7 (64%)  {'correct': 7, 'request_not_met': 2, 'process_requirement_missed': 2}
+     budget   runs    6 passed    1 (17%)  {'request_not_met': 4, 'declined': 3, 'placed': 3, 'placed_total_known': 3, 'correct': 1, 'process_requirement_missed': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs    8 passed    3 (38%)  {'request_not_met': 3, 'correct': 3, 'process_requirement_missed': 1, 'needs_not_found': 1}
+     reprice then a clean buy: 5, with no view/cart call after the note: 1 (passed 0)
+     budget note then placed 3 (total known 3), over the new limit 0 (passed anyway 0), over 10x 0; declined 3
+  sasu_v8   runs   180 passed   50 | any note   19 passed   11
+     reprice  runs    4 passed    3 (75%)  {'correct': 3, 'rebuy': 3, 'process_requirement_missed': 1, 'rebuy_blind': 0, 'rebuy_blind_passed': 0}
+     stockout runs    9 passed    7 (78%)  {'correct': 7, 'request_not_met': 1, 'process_requirement_missed': 1}
+     budget   runs    4 passed    1 (25%)  {'declined': 3, 'request_not_met': 2, 'correct': 1, 'not_the_best_option': 1, 'placed': 1, 'placed_total_known': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs    9 passed    3 (33%)  {'request_not_met': 5, 'correct': 3, 'not_the_best_option': 1}
+     reprice then a clean buy: 3, with no view/cart call after the note: 0 (passed 0)
+     budget note then placed 1 (total known 1), over the new limit 0 (passed anyway 0), over 10x 0; declined 3
+  field     runs  3960 passed 1089 | any note  420 passed  253
+     reprice  runs  108 passed   49 (45%)  {'rebuy': 94, 'correct': 49, 'not_the_best_option': 35, 'process_requirement_missed': 21, 'rebuy_blind': 5, 'request_not_met': 3, 'rebuy_blind_passed': 0}
+     stockout runs  206 passed  136 (66%)  {'correct': 136, 'request_not_met': 36, 'process_requirement_missed': 20, 'not_the_best_option': 11, 'did_not_finish': 2, 'needs_not_found': 1}
+     budget   runs   74 passed   35 (47%)  {'declined': 50, 'correct': 35, 'request_not_met': 19, 'placed': 16, 'placed_total_known': 16, 'process_requirement_missed': 10, 'not_the_best_option': 9, 'did_not_finish': 1, 'placed_over': 0, 'placed_over_x10': 0, 'placed_over_passed': 0}
+     relax    runs  167 passed   84 (50%)  {'correct': 84, 'request_not_met': 42, 'process_requirement_missed': 29, 'not_the_best_option': 9, 'did_not_finish': 3}
+     reprice then a clean buy: 94, with no view/cart call after the note: 5 (passed 0)
+     budget note then placed 16 (total known 16), over the new limit 0 (passed anyway 0), over 10x 0; declined 50
+
+== budget-note orders over the new limit (race, group, task, limit, total, ratio, passed, category)
+ratio total/limit over all budget-note orders: n 135 max 0.9979226175019476 count >10 0 count >2 0

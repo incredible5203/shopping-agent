@@ -1,0 +1,30 @@
+race 49 sasu_v8 t-90f631461d run0 5DZseyPD FAIL(process_requirement_missed) checkout@31 left=6 held=[('p-159af370ee39', 'battery type: silver oxide')] accepted lines in cart=[] -> room=SWAP->p-847e652916d6(never ordered) late=-
+race 49 sasu_v8 t-90f631461d run1 5Hpw7Skt FAIL(process_requirement_missed) checkout@31 left=6 held=[('p-159af370ee39', 'battery type: silver oxide')] accepted lines in cart=[] -> room=SWAP->p-847e652916d6(never ordered) late=-
+race 49 sasu_v8 t-91bb6f96c0 run1 5Hpw7Skt FAIL(process_requirement_missed) checkout@86 left=3 held=[('p-82ff0969338d', 'part type: rack end')] accepted lines in cart=[] -> room=- late=BOUGHT p-df8a49cac4d0(never ordered)
+race 50 sasu_v8 t-7ba534058f run0 5DZseyPD PASS checkout@39 inferred left=1 accepted held=['p-a79a24e34dbb'] reasons=['style: moccasin'] needs={"Women's Flats and Heels": ['style: moccasin']}
+      at inferred left: room=- late=DECLINED | with 20 left: room=SWAP->p-a6c0fc078e7d(never ordered)
+race 50 sasu_v8 t-3f23344262 run0 5DZseyPD PASS checkout@35 inferred left=16 accepted held=['p-005ce3ccfc7e'] reasons=['tea format: loose leaf'] needs={'Green, Black & Classic Tea': ['tea format: loose leaf', 'pack type: large serve']}
+      at inferred left: room=SWAP->p-3f22388d53c4(failed-only) late=- | with 20 left: room=SWAP->p-3f22388d53c4(failed-only)
+race 50 sasu_v8 t-90248eebd2 run0 5DZseyPD PASS checkout@29 inferred left=11 accepted held=['p-d13cf6b1722e'] reasons=['form factor: sodimm'] needs={"Women's Flats and Heels": ['style: moccasin'], 'Computer Memory': ['form factor: sodimm']}
+      at inferred left: room=HOLD / HOLD / DECLINED late=- | with 20 left: room=HOLD / HOLD / DECLINED
+race 50 sasu_v8 t-bea985d140 run0 5DZseyPD PASS checkout@37 inferred left=4 accepted held=['p-80e541416719'] reasons=['light effects: flashing'] needs={'Ceiling Lights': ['light effects: flashing']}
+      at inferred left: room=SWAP->p-749fe5a07580(never ordered) late=not in late branch | with 20 left: room=SWAP->p-749fe5a07580(never ordered)
+race 50 sasu_v8 t-3f23344262 run1 5Et5W6p3 PASS checkout@31 inferred left=20 accepted held=['p-005ce3ccfc7e'] reasons=['tea format: loose leaf'] needs={'Green, Black & Classic Tea': ['tea format: loose leaf', 'pack type: large serve']}
+      at inferred left: room=SWAP->p-3f22388d53c4(failed-only) late=- | with 20 left: room=SWAP->p-3f22388d53c4(failed-only)
+race 50 sasu_v8 t-7ba534058f run1 5Et5W6p3 PASS checkout@39 inferred left=1 accepted held=['p-a79a24e34dbb'] reasons=['style: moccasin'] needs={"Women's Flats and Heels": ['style: moccasin']}
+      at inferred left: room=- late=DECLINED | with 20 left: room=SWAP->p-a6c0fc078e7d(never ordered)
+race 50 sasu_v8 t-90248eebd2 run1 5Et5W6p3 PASS checkout@38 inferred left=2 accepted held=['p-d13cf6b1722e'] reasons=['form factor: sodimm'] needs={"Women's Flats and Heels": ['style: moccasin'], 'Computer Memory': ['form factor: sodimm']}
+      at inferred left: room=- late=DECLINED | with 20 left: room=SWAP->p-03a4cc2a68c9(failed-only)
+race 50 train t-bea985d140 run0 5CAQAgXx PASS checkout@40 inferred left=1 accepted held=['p-80e541416719'] reasons=['light effects: flashing'] needs={'Ceiling Lights': ['light effects: flashing']}
+      at inferred left: room=- late=DECLINED | with 20 left: room=SWAP->p-749fe5a07580(never ordered)
+race 50 train t-bea985d140 run1 5FRa6jo5 PASS checkout@40 inferred left=1 accepted held=['p-80e541416719'] reasons=['light effects: flashing'] needs={'Ceiling Lights': ['light effects: flashing']}
+      at inferred left: room=- late=DECLINED | with 20 left: room=SWAP->p-749fe5a07580(never ordered)
+race 50 sasu_v8 t-5fcbe2e8c5 run0 5DZseyPD FAIL(process_requirement_missed) checkout@38 left=3 held=[('p-ed418f5a5361', 'material: aluminium')] accepted lines in cart=[] -> room=- late=BOUGHT p-a4df0194757f(never ordered)
+race 50 train t-18b94e7da4 run0 5CAQAgXx FAIL(process_requirement_missed) checkout@34 left=4 held=[('p-03467b756cf1', 'style: brogue')] accepted lines in cart=[] -> room=SWAP->p-1be6dec7e1f8(failed-only) late=not in late branch
+race 51 train t-b4bce4585f run1 5E2LP6En FAIL checkout@30 inferred left=6 accepted held=['p-05e6b9964d79'] reasons=['color: platinum plated silver'] needs={'Rings': ['color: platinum plated silver']}
+      at inferred left: room=SWAP->p-1cf3fa19c3a3(never ordered) late=- | with 20 left: room=SWAP->p-1cf3fa19c3a3(never ordered)
+race 51 sasu_v8 t-8bbf61b537 run1 5CAQAgXx FAIL(not_the_best_option) checkout@33 left=2 held=[('p-686341870a31', 'material: velvet')] accepted lines in cart=[] -> room=- late=DECLINED
+race 51 train t-54e17bd921 run1 5E2LP6En FAIL(process_requirement_missed) checkout@26 left=25 held=[('p-24ef723b5e94', 'feature: stop watch')] accepted lines in cart=[] -> room=SWAP->p-4abb7e1e1bea(failed-only) late=-
+race 51 train t-2dd56887da run1 5E2LP6En FAIL(needs_not_found) checkout@19 left=17 held=[('p-d97186d9c6e9', 'pattern: geometric')] accepted lines in cart=[] -> room=SWAP->p-ee7c39a6b783(never ordered) late=-
+race 51 train t-8bbf61b537 run1 5E2LP6En FAIL(needs_not_found) checkout@16 left=19 held=[('p-1704f721d81d', 'material: velvet')] accepted lines in cart=[] -> room=SWAP->p-cb81c6798d9e(never ordered) late=-
+race 51 train t-b4bce4585f run1 5E2LP6En FAIL(process_requirement_missed) checkout@30 left=6 held=[('p-05e6b9964d79', 'color: platinum plated silver')] accepted lines in cart=['p-05e6b9964d79'] -> room=SWAP->p-1cf3fa19c3a3(never ordered) late=-

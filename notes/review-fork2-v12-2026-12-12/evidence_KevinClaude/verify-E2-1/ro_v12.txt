@@ -1,0 +1,79 @@
+    def ruled_out(self, ident: str, number: int, read: bool=False, loose: bool=False) -> str:
+        if ident not in self.full or not self.buyable(ident) or self.price_of(ident) is None:
+            return 'not read, not priced or not on the shelf'
+        price = self.price_of(ident) or 0.0
+        record = self.full.get(ident) or {}
+        keys = set(record) | set(_fact_block(record) or {})
+        for owner, need in self.needs_now():
+            if owner != number:
+                continue
+            cap = self.price_limit(need)
+            if cap is not None:
+                if price > cap + 1e-09:
+                    return need
+                continue
+            prop, _, value = need.partition(':')
+            wanted, excluded = _need_parts(value)
+            prop, value = (prop.strip(), _bare_value(value).strip())
+            if need in self.ref_values:
+                if self.negated_ref(need) and self.states_value(ident, prop, self.ref_values[need]):
+                    return need
+                continue
+            if wanted and excluded:
+                if self.excluded_held(ident, prop, wanted, excluded):
+                    return need
+                value = _bare_value(wanted).strip()
+            elif re.match(NEAR_NEGATED, value, re.I):
+                barred = re.sub(NEAR_NEGATED, '', value, count=1, flags=re.I).strip()
+                if barred and self.states_value(ident, prop, barred):
+                    return need
+                if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))):
+                    return need
+                continue
+            reach = _reach_bound(value)
+            if reach is not None:
+                state = _reach_state(reach[0], reach[1], self.own_values(ident, prop))
+                if state is False:
+                    return need
+                if state is True:
+                    continue
+            if prop and self.shelf_states(number, prop) and (not any((_names(_spelled(prop), _spelled(k)) for k in keys))) and (not self.held_under_twin(ident, prop, value, number)):
+                return need
+            own = self.own_values(ident, prop)
+            if own and value and (not any((_near_holds(value, v, _ignored(prop)) for v in own))) and self.shelf_says(number, prop, value):
+                return need
+        gap = self.near_need(ident, number, True, read, loose)
+        return gap[0] if gap else ''
+
+    def held_under_twin(self, ident: str, prop: str, value: str, number: int=0) -> bool:
+        want = _bare_value(value).strip()
+        if not want or re.search('\\d', want) or re.match(NEAR_NEGATED, want, re.I):
+            return False
+        twins = self.twin_keys(number, prop) if number else set()
+        if not twins:
+            return False
+        pool = self.short_pairs(ident)
+        return any((_near_holds(want, str(v), _ignored(prop, k)) for k, v in pool.items() if k in twins and str(v).strip()))
+
+    def short_pairs(self, ident: str) -> dict[str, Any]:
+        record = self.full.get(ident) or {}
+        block = _fact_block(record) or {}
+        short = {k: v for k, v in record.items() if isinstance(v, str) and len(v) <= 80 and k not in ('title', 'name', 'description')}
+        return {**short, **{k: v for k, v in block.items() if isinstance(v, (str, int, float)) and (not isinstance(v, bool))}}
+
+    def twin_keys(self, number: int, prop: str) -> set[str]:
+        want = _spelled(prop)
+        read = [self.short_pairs(i) for i in self.named_ids(number) if i in self.full]
+        named = lambda k: bool(want) and _names(want, _spelled(k))
+        together: set[str] = set()
+        apart: set[str] = set()
+        for pairs in read:
+            if any((named(k) for k in pairs)):
+                together |= set(pairs)
+            else:
+                apart |= set(pairs)
+        return {k for k in apart - together if not named(k)}
+
+    def own_values(self, ident: str, prop: str) -> list[str]:
+        return [v for _, v in self.prop_pairs(ident, prop)]
+

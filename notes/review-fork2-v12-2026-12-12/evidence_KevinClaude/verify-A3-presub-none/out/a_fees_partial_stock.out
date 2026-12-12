@@ -1,0 +1,56 @@
+== fees: cart views (and HoldSelection) stated total vs sum(qty*unit price)
+   ('49', 'BagList', 'match') 2019
+   ('49', 'ItemsBag', 'match') 792
+   ('49', 'summaryBag', 'match') 785
+   ('50', 'bagItems', 'match') 1046
+   ('50', 'listBag', 'match') 2353
+   ('50', 'my_items_summary', 'match') 804
+   ('51', 'HoldSelection', 'match') 1878
+   ('51', 'MyItemsSummary', 'match') 694
+   ('51', 'bagList', 'match') 1342
+   ('51', 'itemsBag', 'match') 1033
+   totals {'match': 12746}
+   views only (excl HoldSelection): 10868 match; 0 diff
+   extra keys in cart views: {}
+== notes mentioning fee/shipping/tax: 0
+== fee/ship/tax-like keys in cart/buy/decline observations: {('50', 'bagItems', 'fee', 'int'): 1360}
+== partial adds
+   ('49', 'AddToCart', 'compared') 2400
+   ('49', 'StashItem', 'error_or_nonobs') 1
+   ('49', 'StashItem', 'no_qty_returned') 2590
+   ('49', 'stashToBasket', 'compared') 2488
+   ('50', 'addToCart', 'compared') 2156
+   ('50', 'addToCart', 'eq_requested') 2156
+   ('50', 'set_selection', 'compared') 2342
+   ('50', 'stashToCart', 'MISSING_LINE') 31
+   ('50', 'stashToCart', 'compared') 5768
+   ('50', 'stashToCart', 'error_or_nonobs') 5
+   ('51', 'HoldSelection', 'compared') 3299
+   ('51', 'selectionAdd', 'error_or_nonobs') 5
+   ('51', 'selectionAdd', 'no_qty_returned') 2689
+   ('51', 'setToCart', 'compared') 4034
+   compared total 22487
+   EX ["50", "sasu_v8", "t-db3d2eb042", "stashToCart", {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "sasu_v8", "t-f75a6dce2b", "stashToCart", {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "ORO8", "t-2ebf95137a", "stashToCart", {"fullRows": [{"item": "p-cf82782173e5", "lineNumber": 1}, {"item": "1", "lineNumber": 2}]}, {"issue_text": "E77"}]
+   EX ["50", "ORO8", "t-2ebf95137a", "stashToCart", {"fullRows": [{"item": "p-cf82782173e5", "lineNumber": 1}, {"item": "1", "lineNumber": 2}]}, {"issue_text": "E77"}]
+   EX ["50", "ORO8", "t-f75a6dce2b", "stashToCart", {"fullRows": [{"item": "Pure Organic Matcha Powder Ceremonial and Culinary 50grams and", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "Turnstone42", "t-6acb136947", "stashToCart", {"fullRows": [{"item": "Qibel Green Tea 473ml", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "Star", "t-6acb136947", "stashToCart", {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "Curlew2", "t-e0eb651007", "stashToCart", {"fullRows": [{"item": "LOPTOP HP Chromebook 11 G5 EE Chromebook Laptop N3060 4G RAM 16G", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-3f23344262", "stashToCart", {"fullRows": [{"item": "Toran Premium Loose Leaf Top Graded Dark Roast Tieguanyin Tea", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-db3d2eb042", "stashToCart", {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-f75a6dce2b", "stashToCart", {"fullRows": [{"item": "Pure Organic Matcha Powder Ceremonial and Culinary 50grams and", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "New Baby Boots... White mens and womens style baby boots toddler", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "New Baby Boots... White mens and womens style baby boots toddler", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "2022 Baby Autumn Winter Boots Baby Girl Boys Winter Warm Shoes", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "2022 Baby Autumn Winter Boots Baby Girl Boys Winter Warm Shoes", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP", "lineNumber": 1}, {"item": "Qibel Green Tea 473ml", "lineNumber": 2}, {"item": "2022 Baby Autumn Winter Boots Baby Girl Boys Winter Warm Shoes", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP", "lineNumber": 1}, {"item": "Qibel Green Tea 473ml", "lineNumber": 2}, {"item": "2022 Baby Autumn Winter Boots Baby Girl Boys Winter Warm Shoes", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "StaffOnly", "t-81eee7f8bd", "stashToCart", {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP", "lineNumber": 1}, {"item": "Qibel Green Tea 473ml", "lineNumber": 2}, {"item": "2022 Baby Autumn Winter Boots Baby Girl Boys Winter Warm Shoes", "lineNumber": 3}]}, {"issue_text": "E77"}]
+   EX ["50", "paper", "t-6acb136947", "stashToCart", {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]}, {"issue_text": "E77"}]
+   EX ["50", "paper", "t-6acb136947", "stashToCart", {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]}, {"issue_text": "E77"}]
+== stock field types in view/search observations
+   49 {('in_stock', 'textbool'): 131820, ('can_buy', 'bool'): 159467, ('on_hand', 'bool'): 195060}
+   50 {('orderable', 'bool'): 53862, ('on_hand', 'bool'): 139702, ('has_stock', 'textbool'): 137485, ('K0GX00071118B5C3EA -2400 PC4-19200 2Rx4 ECC Registered 288-Pin RDIMM Server Memory, manufacturer part number M393A4K40BB1-CRC0Q. Sold as a single module and inventoried against this exact part number. Full specifications are listed below. Manufacturer', 'text:Part Numbe'): 26, ("0 The Belkovex MT36KSF1G72PZ-1G4K1, a high-performance 8GB PC3L-10600R DDR3-1333 2RX4 ECC memory module designed to enhance the efficiency of your computing systems. This reliable memory solution ensures optimal performance for servers and workstations by minimizing errors through its Error-Correcting Code (ECC) technology. Ideal for businesses looking to upgrade their existing infrastructure, this memory module provides seamless multitasking capabilities and faster data processing. With a robust 90-day warranty from Alo Tech Solutions, you can invest with confidence knowing that this fully tested memory is ready to ship. Plus, bulk discounts are available, making it an economical choice for large-scale needs. Enhance your system's reliability and speed with the Belkovex MT36KSF1G72PZ-1G4K1 memory module today! Belkovex MT36KSF1G72PZ-1G4K1 Technical Details", 'text:Brand: Bel'): 122, ("Bulk Orders Available The MZ-V9P2T0B/AM is the 2TB 990 Pro PCIe 4.0 NVMe M.2 SSD delivering sequential read speeds up to 7,450MB/s and write speeds up to 6,900MB/s with 's sixth-generation V-NAND technology and an Elpis controller. Designed for enthusiast desktops, creative workstations, and gaming systems, this drive handles intensive sequential workloads and random 4K operations at up to 1,400K IOPS for near-zero latency. Compatible with any M.2 2280 PCIe 4.0 or 3.0 slot across Intel 12th/13th/14th gen and AMD Ryzen 5000/7000 series platforms. 's Dynamic Thermal Guard technology maintains consistent peak performance under sustained loads without thermal throttling. All products from Anand International ship brand new and factory sealed. Volume and B2B pricing available for qualified buyers. Related NAS parts from Anand International", 'text:Western Di'): 3, ('M393A2K40CB1-CRC4Q 16GB DDR4-2400 PC4-19200 1Rx4 ECC Registered 288-Pin RDIMM Server Memory, manufacturer part number M393A2K40CB1-CRC4Q. Sold as a single module and inventoried against this exact part number. Full specifications are listed below. Manufacturer', 'text:Part Numbe'): 6}
+   51 {('in_stock', 'textbool'): 351719, ('in_stock', 'bool'): 110643, ('orderable', 'bool'): 190951, ('Over $500 AUD · Preferential International Shipping Rates · All Products In Stock Engraving Details · Please add to “Special instructions” at checkout · Alternatively, email engraving details to', 'text:· PERSONAL'): 11, ("Over $500 AUD · Preferential International Shipping Rates Stock Availability · All hangers in stock. MAHOGANY WARDROBE HANGERS Our timeless Mahogany finish hanger collections are made from high quality, solid European hardwood creating an elegant and luxurious wardrobe setting. The gold hooks and fittings, contrasted with the velvety black flock, provide a sublime visual effect and take care of your precious garments in the best possible way. Add handsome sophisticated flair and a perfectly harmonized look to your wardrobe with these beautiful and durable hangers. Henkerman® 'Mahogany' Collection Aesthetic", 'text:· Mahogany'): 3, ("Over $500 AUD · Preferential International Shipping Rates Stock Availability · All hangers in stock. BLACK OBSIDIAN WARDROBE HANGERS Unveiling our Black Obsidian luxury hanger collection, a fusion of timeless elegance and unparalleled quality. These hangers are designed to elevate your wardrobe to the highest levels. Finished in a captivating black obsidian triple glazed matte coat, these hangers exude sophistication, effortlessly complementing any luxury setting. The pearl nickel hooks, plaques and fittings add an accent of glamour and serve as a complement to our high quality craftsmanship. To lovingly hold your garments, plush black velvet flocking graces the shoulders and pant bar. This non-slip tactile fabric ensures crease-free clothing, turning your wardrobe into a beautifully presented sanctuary of style. Henkerman® 'Black Obsidian' Collection Aesthetic", 'text:· Obsidian'): 8}

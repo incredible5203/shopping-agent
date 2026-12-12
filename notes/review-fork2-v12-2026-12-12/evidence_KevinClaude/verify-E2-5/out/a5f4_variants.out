@@ -1,0 +1,19 @@
+== budget 868
+  model call: refuse -> end_without_buying
+  agent reply: Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]
+  env calls made by the agent: ['checkout']  ended: ('bought', {'p-03cb314e4549': 1})  finished: True
+  trace kinds: ['proven_order']
+== budget 8.68
+  model call: refuse -> end_without_buying
+  agent reply: {"status":"ended"} [episode finished]
+  env calls made by the agent: ['end_without_buying']  ended: ('declined', {})  finished: True
+  trace kinds: []
+== needs {"formal": ["movement: US"]}
+  pre: ruled_lines(read)= []  cart_sound= False  proven_basket= None  line_proven= {'p-03cb314e4549': False}  in_full= {'p-03cb314e4549': True}
+  model call: refuse -> end_without_buying
+  agent reply: {"status":"ended"} [episode finished]
+  env calls made by the agent: ['end_without_buying']  ended: ('declined', {})  finished: True
+  trace kinds: []
+  agent reply: {"status":"ordered","order":{"lines":[{"item_id":"p-03cb314e4549","quantity":1,"price":55.0}],"total":55.0}} [episode finished]
+  env calls made by the agent: ['checkout']  ended: ('bought', {'p-03cb314e4549': 1})  finished: True
+  trace kinds: []
