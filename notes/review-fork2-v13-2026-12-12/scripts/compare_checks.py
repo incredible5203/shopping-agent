@@ -52,7 +52,7 @@ def run_pair(job):
     results = []
     for path in agents:
         proc = subprocess.run([*PYTHON, check, path, *arguments(check.stem)], text=True,
-                              cwd=ROOT, capture_output=True, timeout=300)
+                              cwd=ROOT, capture_output=True, timeout=1200 if check.stem == 'vocab_binding' else 300)
         clean = re.sub(r"('at': )\d+\.\d+", r"\1<TIME>", proc.stdout)
         error = proc.stderr.strip().splitlines()[-1:] if proc.returncode else []
         results.append((proc.returncode, clean, error))

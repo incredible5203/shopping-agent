@@ -6,6 +6,8 @@ import io
 import json
 from pathlib import Path
 import runpy
+import sys
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 OLD = ROOT / 'notes/review-fork2-v12-2026-12-12/scripts'
@@ -40,6 +42,21 @@ def review(k, tasks):
     print(k, dict(total))
 
 
+def labelled_endings():
+    # Keep the six ordinary cases. Only three of them have a pass criterion.
+    case = ROOT / 'forks/fork_2/checks/no_wrong_decline.py'
+    for version in (12, 13):
+        argv = [str(case), str(ROOT / f'forks/fork_2/agent_v{version}.py')]
+        with patch.object(sys, 'argv', argv):
+            run = runpy.run_path(str(case))['main']
+            run.__globals__['settled_cases'] = lambda *args: []
+            stream = io.StringIO()
+            with contextlib.redirect_stdout(stream):
+                run()
+        lines = stream.getvalue().splitlines()
+        print('ordinary cases on v' + str(version), [line.split()[0] for line in lines[:-1]], lines[-1])
+
+
 def inherited():
     run = runpy.run_path(str(OLD / 'inherited_checks.py'))['run']
     records = []
@@ -58,4 +75,5 @@ if __name__ == '__main__':
         tasks = json.load(source)
     for k in range(64, 68):
         review(k, tasks)
+    labelled_endings()
     inherited()
