@@ -11,6 +11,10 @@ v13 is complete.
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
+| run66-f2v13-subject-replica | 12:24-12:39 | Smoke on the bytes to freeze (`e40decee`, build `61237d726`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 790,036 | $0.3967 | **26/30**; held-back revealed 5/8; no call refused |
+| run67-f2v13-basket4-subject | 12:24-12:32 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0889 | 2/6 complete, **15/24 goals** (basket 6 declined), one request not met |
+
+**Spend after run66-67.** $13.3270 of $13.50, leaving $0.1730.
 
 ## E2: the judge, before the build
 
@@ -83,3 +87,41 @@ eight, case by case:
   30/30, so a loss of one or two qualifying tasks leaves a wide margin. The replica smoke measures it next.
 - **The four checks that encode the veto** (`order_gate`, the `settled_cases` of `no_wrong_decline`, and the veto
   cases of `evidence` and `finish_rule`) are recorded, not gated, from v13 on.
+
+
+## The smoke on the bytes to freeze, and the stop condition
+
+Both parts ran on the exact bytes. The caps refused no call and no episode erred.
+
+| Measure | v13 (run66, run67) | v12 (run64, run65) | v8 (run53, run56) |
+|---|---|---|---|
+| Correct of 30 | 26 | 30 | 26 |
+| Held-back revealed | 5/8 | 7/8 | 3/8 |
+| Basket goals of 24 | 15 | 20 | 16 |
+| Baskets declined | 1 (basket 6) | 0 | 1 (basket 6) |
+
+**A stop condition occurred.** Basket 2 lost the cola goal `t-3254025544` to a wrong item (request not met), a goal v8
+bought right. The plan requires the cause to be traced before freezing.
+
+**The losses against v12, traced from the run events:**
+
+| Task | v13 | Cause | V1's part |
+|---|---|---|---|
+| `t-fc0b16b797` (glasses; declining is right) | bought `p-749e25fece7c`, request not met | In run64 v12 declined after its audit dropped the contradicting listings. In run66 the model carted the "0.1" lens listing and bought; v12's `late_ruled_decline` declines in that state (`late_buy`) | **V1.** The predicted qualifying-world cost |
+| `t-3254025544` (cola; replica and basket 2) | bought `p-49ac068a9d5b`, request not met | The plan's order differed, and "packaging type" sat behind a decoy ("capacity or packaging type"), so the reply was "no real opinion" (the capture path, in v12 too). The listing has no "pack type" key, only "packaging type: cans" and "pack size: 1". The stated need is "pack type: one can or one bottle, not a multipack" | **Partly V1.** v12's key-absent clause would rule the listing out and could swap it for `p-69b1d52e8e6e` ("pack type: single") |
+| `t-4c419a2ae3`, `t-6fd2a792df` | needs not found | The held-back style and pack type were not drawn out this run (v12's run64 drew them out) | **None.** V1 does not touch the interview. Run-to-run variance |
+| Basket 6 (`t-b47de9595e`…) | declined after 121 steps | The audit found no fit for the fourth item and the decline fill failed: v8's basket-6 failure | **None.** No veto path; v12 completed it in run65 |
+
+**Reading.**
+- **Two of the four replica losses are V1's,** at least in part. They are the qualifying-world cases the offline checks
+  predicted (`late_buy`, `reading`, `evidence`):
+  - a decline-correct task;
+  - a listing silent on a stated property.
+- **The other losses are run-to-run variance of the interview and the fill.**
+- **Two different worlds.**
+  - In the races' replay, the same key-absent clause held 82 passing orders (1, 61 and 21) and rescued almost none.
+  - In the qualifying replica, silent listings fail by its empirical labels.
+- **Qualifying.** The threshold has been 0.55. 26/30 is 0.867, inside the line's observed range (24-29) and well
+  above it.
+- **The stop condition is traced.** Its cause is the trade-off the E2 judge accepted: race net 0 against −64. The
+  qualifying world's veto wins are given up.
