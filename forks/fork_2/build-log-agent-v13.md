@@ -125,3 +125,19 @@ bought right. The plan requires the cause to be traced before freezing.
   above it.
 - **The stop condition is traced.** Its cause is the trade-off the E2 judge accepted: race net 0 against −64. The
   qualifying world's veto wins are given up.
+
+## Frozen
+
+The bytes are frozen as `agent_v13.py` ([record](agent_v13.json)):
+- **Label:** "U14 (v13 plan: v12 with E2 V1, the ruled_out veto's checkout actions removed, and housekeeping)".
+- **Build commit:** `6474382587809680ade92416a78ca40768b56611`, as the record gives it. The source bytes are
+  unchanged since `61237d726`, the build run66 and run67 measured.
+- **Size:** 790,036 bytes.
+- **SHA-256:** `e40decee0d44fadcb00ab5f0950e017828760bdecbab67c815e601f4037a2975`.
+- **Gate report:** `dist/gate-v13.json`.
+
+**Not yet reviewed.** The three reviews have not seen v13.
+
+**The submission choice** between v12 and v13 is the user's, by when v13 is complete. The operational checks come
+first. The budget has $0.1730 left.
+

@@ -1,0 +1,675 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.2
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute when no matching glasses are found",
+    "approval": false
+   }
+  ],
+  "at": 5.2
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "prescription glasses",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 240,
+     "pick": "any",
+     "musts": [
+      "frame: rimless"
+     ]
+    }
+   ],
+   "budget": 240,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Only items currently on the shelf in stock",
+    "Total of 3 messages from the agent maximum",
+    "Wrap up within 38 steps or it doesn't count",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [
+    "glasses the shopper likes looking at"
+   ],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.2
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"rimless prescription glasses\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"prescription glasses\"}"
+   }
+  ],
+  "at": 6.1
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"rimless glasses\"}"
+   }
+  ],
+  "at": 8.5
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-78680c2707d1\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-2c237d16fb79\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-f19f3add8927\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-70fe9e550b26\"}"
+   }
+  ],
+  "at": 9.8
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-78680c2707d1",
+   "p-2c237d16fb79",
+   "p-f19f3add8927",
+   "p-70fe9e550b26"
+  ],
+  "at": 9.8
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-9c2484ad0b7c",
+   "p-a5540c997be1",
+   "p-749e25fece7c",
+   "p-115ec17d0fa9"
+  ],
+  "opened": 4,
+  "at": 10.0
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "color",
+    "hint": "first thing clients notice; I want to like what I see"
+   },
+   {
+    "item": 1,
+    "label": "shape",
+    "hint": "fresh face on the front of the house"
+   },
+   {
+    "item": 1,
+    "label": "gender",
+    "hint": "check myself like an actor"
+   },
+   {
+    "item": 1,
+    "label": "power lenses",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "metal",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "lens color",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "recommended gender",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "color",
+    "shape",
+    "gender",
+    "power lenses",
+    "metal",
+    "lens color",
+    "recommended gender",
+    "material"
+   ]
+  },
+  "at": 11.4
+ },
+ {
+  "kind": "ask",
+  "q": "What color or shape would you like for the prescription glasses?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 11.4
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "color",
+   "shape"
+  ],
+  "next": [],
+  "short": true,
+  "at": 12.9
+ },
+ {
+  "kind": "ask",
+  "q": "What gender or power lenses would you like for the prescription glasses?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 12.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "gender",
+   "power lenses"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.2
+ },
+ {
+  "kind": "ask",
+  "q": "What metal, lens color or recommended gender would you like for the prescription glasses?",
+  "a": "I'll leave that open, because honestly any option suits me.",
+  "at": 14.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "metal",
+   "lens color",
+   "recommended gender"
+  ],
+  "next": [],
+  "short": true,
+  "at": 16.0
+ },
+ {
+  "kind": "turn",
+  "text": "The Smart Zoom listing (p-78680c2707d1, $1.46) is rimless, in stock, and within budget, so I'll add it to the bag and check out.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-78680c2707d1\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 18.6
+ },
+ {
+  "kind": "turn",
+  "text": "The Smart Zoom listing is in the bag: rimless, in stock, 146 cents against a 240-cent budget. Checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 20.0
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-78680c2707d1"
+  ],
+  "changed": 0,
+  "at": 20.0
+ },
+ {
+  "kind": "bound_key",
+  "prop": "frame",
+  "value": "rimless",
+  "keys": [
+   "frame type"
+  ],
+  "at": 20.3
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-78680c2707d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 22.9
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 12,
+  "cost": 0.00927,
+  "calls": 12,
+  "at": 22.9
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.25,
+    "in": 3294,
+    "cached": 0,
+    "written": 0,
+    "out": 1135,
+    "thought": 748,
+    "usd": 0.0008969,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.8,
+    "in": 521,
+    "cached": 0,
+    "written": 0,
+    "out": 243,
+    "thought": 203,
+    "usd": 0.0001736,
+    "end": "stop"
+   },
+   {
+    "at": 5.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.84,
+    "in": 4243,
+    "cached": 3608,
+    "written": 375,
+    "out": 114,
+    "thought": 0,
+    "usd": 0.000165955,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.1,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.0,
+    "in": 641,
+    "cached": 0,
+    "written": 0,
+    "out": 144,
+    "thought": 88,
+    "usd": 0.0001361,
+    "end": "stop"
+   },
+   {
+    "at": 7.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.38,
+    "in": 5497,
+    "cached": 3983,
+    "written": 1512,
+    "out": 106,
+    "thought": 48,
+    "usd": 0.00028203,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.5,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.29,
+    "in": 6293,
+    "cached": 5495,
+    "written": 796,
+    "out": 269,
+    "thought": 27,
+    "usd": 0.00028915,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.0,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.36,
+    "in": 1782,
+    "cached": 0,
+    "written": 0,
+    "out": 193,
+    "thought": 0,
+    "usd": 0.005494,
+    "end": "stop"
+   },
+   {
+    "at": 11.4,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.46,
+    "in": 1060,
+    "cached": 0,
+    "written": 0,
+    "out": 208,
+    "thought": 158,
+    "usd": 0.00021,
+    "end": "stop"
+   },
+   {
+    "at": 12.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.36,
+    "in": 1063,
+    "cached": 0,
+    "written": 0,
+    "out": 229,
+    "thought": 176,
+    "usd": 0.0002208,
+    "end": "stop"
+   },
+   {
+    "at": 14.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.75,
+    "in": 1060,
+    "cached": 0,
+    "written": 0,
+    "out": 316,
+    "thought": 232,
+    "usd": 0.000264,
+    "end": "stop"
+   },
+   {
+    "at": 16.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 2.64,
+    "in": 8569,
+    "cached": 6291,
+    "written": 2018,
+    "out": 444,
+    "thought": 283,
+    "usd": 0.00056316,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.6,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.38,
+    "in": 8785,
+    "cached": 8309,
+    "written": 474,
+    "out": 133,
+    "thought": 58,
+    "usd": 0.00020904,
+    "end": "tool_calls"
+   },
+   {
+    "at": 20.3,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.63,
+    "in": 2177,
+    "cached": 0,
+    "written": 0,
+    "out": 288,
+    "thought": 263,
+    "usd": 0.0003617,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.1,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.5,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    9.8,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    9.8,
+    "interview>widen",
+    "contrast_products",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    6,
+    11.4,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    12.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    14.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    18.6,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    20.0,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    11,
+    20.0,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    12,
+    22.9,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.25,
+    0.0009
+   ],
+   "forbid": [
+    1,
+    2.8,
+    0.00017
+   ],
+   "loop": [
+    5,
+    7.53,
+    0.00151
+   ],
+   "shape": [
+    1,
+    1.0,
+    0.00014
+   ],
+   "plan": [
+    1,
+    1.36,
+    0.00549
+   ],
+   "hear": [
+    3,
+    4.57,
+    0.00069
+   ],
+   "check": [
+    1,
+    2.63,
+    0.00036
+   ]
+  },
+  "by_part": {
+   "run_calls": 7,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.49,
+  "waited": 0,
+  "requests": 12,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 22.9
+ }
+]
