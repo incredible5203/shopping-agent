@@ -29,3 +29,15 @@ on emerald/hot1 as `cruz` (version `06b193ab…`), the hotkey that had rejected
 R3 the day before. It removed the layout, string and phrase-list suspects at
 the same time as the similarity, so the cause of the earlier rejections stays
 unresolved.
+
+**Team acceptances, fork_2 (added December 12, 2026).** Two forks of `sasu_v8` were accepted on emerald/hot2 as
+`train`:
+- v0: structural Jaccard 0.890 against the source, prompt Jaccard 0.946, 976 identical normalized functions;
+- v8: 0.798, 0.930 and 951.
+
+Both are in `calibration.json` with containment in both directions, measured by
+[`forks/fork_2/analysis/tools/source_similarity.py`](../../forks/fork_2/analysis/tools/source_similarity.py).
+
+The current candidate v12 measures 0.801, 0.930 and 953, between those two accepted values. It is recorded in its
+[build log](../../forks/fork_2/build-log-agent-v12.md), not here, because it has not been submitted.
+

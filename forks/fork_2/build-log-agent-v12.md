@@ -139,3 +139,71 @@ The budget has $0.6586 left.
 candidate and tell me the next update options that were put off." The reviews, the operational checks and the
 submission decision of section 6 still come first.
 
+## Originality and similarity against `sasu_v8` (AGENTS.md, fork rule 3), December 12
+
+Run on the user's instruction (translated): "Run a similarity check of v12 against sasu v8."
+- **Tool:** [`analysis/tools/source_similarity.py`](analysis/tools/source_similarity.py). Files are parsed as text;
+  nothing is executed.
+- **Output:** [`analysis/source_similarity.out`](analysis/source_similarity.out) and
+  [`.json`](analysis/source_similarity.json).
+- **Comparison:** the source (`winners/research/consistency-2026-12-09/sources/06b18422-…/agent.py`, `5f958d10…`,
+  the same bytes as `control/agent_v8.py`) against v0, v8, v11 and v12.
+
+**The binding checks.**
+
+| Check | Result for v12 |
+|---|---|
+| 1. The source is public first | `sasu_v8`'s `code_available_at` is 2026-12-10 01:31:23 UTC, before any submission of v12 |
+| 2. No unpublished code or prompts | `team_check.py`: at most 0.0124, no identical function, no shared prompt paragraph |
+| 3. Substantive reachable change | See below: 171 functions changed in logic or added, all reachable from `agent_main`; none added or changed that never runs |
+| 4. Static anti-cheating | The build gate: no security fault, identity finding or team identity |
+
+**Substantive reachable change, function by function.** Against the source's 1,043 functions, v12 has 1,142:
+
+| Class | Count |
+|---|---|
+| Unchanged | 968 |
+| Renamed or literals only (do not count) | 3 |
+| Changed logic | 69 |
+| Added | 102 |
+| Removed | 3 |
+
+- **Reachability** is a name-based over-approximation from `agent_main`, module-level code and class bases. 1,105 of
+  v12's functions are reachable.
+- **Every changed or added function is reachable.** An earlier pass reported nine as never reached. Each was traced
+  to a real call, such as `part._state(self)`, `self.read_tools()` or `_resolved(...)`, reached through the class
+  bases the first pass left out. The tool was fixed.
+- **Unreachable functions: 3.**
+  - `Interview.ask_group` and `Interview.groups_for` are unreachable in the source too.
+  - `CartFit.unheld_kinds` is the source's own function, left unused since fork_2's P-C (`d2447ed6f`, December 10).
+    P-C rewrote `missing_items`, its only caller. It is present in v0 to v12, and ORO accepted v0 and v8 with it.
+  - Fork rule 2 says a removal must not leave unreachable code. Deleting these four lines is a housekeeping item for
+    the next build. It is not a reason to rebuild v12.
+
+**Measured and recorded (not binding).**
+
+| Against `sasu_v8` | v0 (accepted) | v8 (accepted) | v11 | **v12** |
+|---|---|---|---|---|
+| Structural Jaccard, whole file | 0.890 | 0.798 | 0.756 | **0.801** |
+| Structural Jaccard, reachable code only | 0.908 | 0.825 | 0.782 | **0.827** |
+| Source contained in the fork | 0.966 | 0.944 | 0.936 | 0.945 |
+| Fork contained in the source | 0.919 | 0.838 | 0.797 | 0.840 |
+| Identical normalized functions | 976 | 951 | 943 | 953 |
+| Prompt word-shingle Jaccard | 0.946 | 0.930 | 0.899 | 0.930 |
+| Long prompt strings shared verbatim | 52 of 55 | 51 of 57 | 51 of 61 | 51 of 57 |
+
+**Notes on the measurements.**
+- **Against all 358 compared agents** (the build gate's `--all-public`), the nearest are the source (0.801),
+  its public ancestor `sasu_v1` (0.779) and `claims-suite160-race46` (0.740). Every other public agent is at 0.18 or
+  below.
+- **Method.** The build gate counts identical functions as pairs (981); this tool counts distinct normalized functions
+  (953). The whole-file Jaccard is the same in both (0.8008).
+
+**Reading.**
+- **The binding checks pass.**
+- **The calibration.** v12 sits between the team's two accepted forks of the same source: v0 at 0.890 and v8 at
+  0.798. Other miners' accepted cross-miner forks measured 0.886-0.962
+  (`notes/fork-similarity-calibration/`).
+- **The limit.** ORO does not publish its detector, so passing these checks does not guarantee acceptance.
+- **Next.** The team acceptances of v0 and v8 were missing from the calibration table and are added now.
+
