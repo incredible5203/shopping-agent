@@ -165,7 +165,7 @@ TELL_STEP = '\\b(?:tell|tells|inform|state|report|show|announce|share|notify|giv
 TOTAL_STEP = '\\b(?:total|sum|amount|cost|bill)\\b'
 SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
 OFFER_STEP = '^\\s*(?:show|list|present|offer|share|send|give|lay out|run through|tell)\\b(?=.*\\b(?:options?|choices?|offers?|shelf|available|in-stock|in stock|selection|range|what there is)\\b)'
-PRODUCT_STEP = '\\b(?:shelf|shelves|products?|listings?|in-stock|in stock|matching|what (?:the store|it) (?:has|sells|offers|carries))\\b'
+PRODUCT_STEP = '\\b(?:shelf|shelves|products?|listings?|in-stock|in stock|matching|what (?:the store|it) (?:has|sells|offers|carries))|(?:the |their |all |available |in-stock |in stock |matching |found |current )+options\\b(?! for (?:delivery|pickup|payment|wrapping|shipping))|options (?:found|available|on offer)\\b'
 BARE_ASK = '(?:which|what)(?:\\s+(?:one|ones|of (?:them|these|those)))?\\s+(?:would|do|should|shall|will|can)\\s+(?:you|i)\\b[^?.;]*\\?\\s*$'
 PICK_NOT = "\\b(?:not|no|don'?t|never|except|without|rather not|anything but|other than|instead of)\\b"
 PICK_STOP = frozenset({'the', 'and', 'for', 'with', 'you', 'any', 'one', 'them', 'will', 'that', 'this', 'from', 'have', 'just', 'here', 'there', 'both', 'choose', 'pick', 'like', 'would', 'your', 'our', 'its', 'are', 'was', 'all', 'some', 'only', 'what', 'which', 'these', 'those', 'they', 'thing', 'things', 'whatever', 'whichever', 'either', 'mind', 'fine', 'happy'})
@@ -1054,6 +1054,12 @@ def _values_meet(want: str, have: str) -> bool:
     wants = _plain_words(re.sub(GROUND_NOT_VALUE, ' ', want, flags=re.I)) - GROUND_FREE
     haves = _plain_words(have) - GROUND_FREE
     return not wants or 'unisex' in haves or any((_value_word(w, x) or _value_word(x, w) for w in wants for x in haves)) != bool(re.match(GROUND_NOT_VALUE, want.strip(), re.I))
+
+def _offer_step(text: str, names: list[str]) -> bool:
+    if not (re.match(SHOW_STEP, text, re.I) or re.match(OFFER_STEP, text, re.I)):
+        return False
+    said = _spelled(text)
+    return bool(re.search(PRODUCT_STEP, text, re.I)) or any((len(w) >= 3 and w in said for name in names for w in _spelled(name)))
 
 def _value_word(w: str, x: str) -> bool:
     return _ground_alike(w, x) or GROUND_SIZES.get(w) == x
@@ -10861,8 +10867,7 @@ class CartGate:
         return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
 
     def show_item(self, due) -> int:
-        tells = [p for p in due if re.match(SHOW_STEP, p['step'], re.I) or re.match(OFFER_STEP, p['step'], re.I)]
-        showing = [p for p in tells if re.search(PRODUCT_STEP, p['step'], re.I) or any((len(w) >= 3 and w in set(_words(p['step']).split()) for item in self.items for w in _words(item.name).split()))]
+        showing = [p for p in due if _offer_step(p['step'], [item.name for item in self.items])]
         if not showing:
             return 0
         words = set(_words(' '.join((p['step'] for p in showing))).split())
