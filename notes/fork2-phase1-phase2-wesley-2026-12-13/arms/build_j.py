@@ -25,10 +25,17 @@ turn the verdict round. With the source's own limits both run on the heavy model
       itself) in place of the listings v17's code has not ruled out. The source's functions for that list
       (cheaper_read, others, showing_order) are still in such an arm.
 
-Input: an arm file with the source's cart check (G+T+Q+I), or for ej123 with class E's; output: the arm with the
-rule, checked function by function (only CartCheck.check_prompt and CartCheck.check_cart may differ).
+  ej2  The same aim inside class E's own check, after ej123 lost one-item passes: the source's full records made
+      the judgment dear again and the guard refused it 95 times in 480 episodes. Here v17's short records stay,
+      and two things change: the cheaper listings shown are every read listing of the item that costs less than
+      the cart line, not only those v17's code has not ruled out (verdict_listings); and a short record carries the
+      store's category label, which is what the judge needs to decide the kind (short_record). Plus the two rules
+      of j123 in check_cart.
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123
+Input: an arm file with the source's cart check (G+T+Q+I), or for ej123 and ej2 with class E's; output: the arm with
+the rule, checked function by function (only the functions named may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2
 """
 import ast
 import hashlib
@@ -36,7 +43,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12', 'j123', 'ej123'), which
+assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -78,8 +85,17 @@ EJ1 = [("        verdict = self.verdict_listings(ids)\n        if verdict:\n    
         "            first = self.cheaper_read(ids)\n"
         "            label = 'first, for each cart line, the read listings of its item cheaper than the line that state nothing against its requirements, cheapest first; then the others' if first else 'newest first'\n"
         "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
+EJ2 = [("                pools.append((sorted((i for i in self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line) if not self.ruled_out(i, number, True)), "
+        "key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))\n",
+        "                top = self.price_of(line) or 0.0\n"
+        "                pools.append((sorted((i for i in self.named_ids(number) if i in self.full and i not in ids and (i not in shown) and self.buyable(i) and (not self.sold_out(i)) "
+        "and (self.price_of(i) is not None) and ((self.price_of(i) or 0.0) < top - 1e-09)), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], "
+        "f'read listings of item {number} that cost less than {line}'))\n"),
+       ("        if self.sold_out(ident):\n            parts.append('sold out')\n        for owner, need in self.needs_now():\n",
+        "        shelf = self.category_key()\n        if shelf and record.get(shelf):\n            parts.append(f'{shelf}: {record.get(shelf)}')\n"
+        "        if self.sold_out(ident):\n            parts.append('sold out')\n        for owner, need in self.needs_now():\n")]
 out = text
-for old, new in (J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
+for old, new in (J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
@@ -102,6 +118,8 @@ def funcs(src):
 a, b = funcs(text), funcs(out)
 changed = sorted(n for n in a if a[n] != b[n])
 want = (['CartCheck.check_cart'] if '2' in which else []) + (['CartCheck.check_prompt'] if '1' in which else [])
+if which == 'ej2':
+    want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record'))
 assert sorted(a) == sorted(b) and changed == sorted(want), changed
 open(sys.argv[2], 'w').write(out)
 print(f'{sys.argv[2]}: {", ".join(changed)} differ; bytes {len(out.encode())}; sha256 {hashlib.sha256(out.encode()).hexdigest()}')
