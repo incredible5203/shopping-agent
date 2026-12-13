@@ -1,0 +1,20 @@
+== 1. train v3 runs with no final order (validator, passed, termination, steps)
+   t-2a1f5b1683 ('5FRa6j', False, 'no_final_order', 50) | sasu_v8: [('5Et5W6', False, 'placed_order', 49), ('5FRa6j', True, 'placed_order', 47)]
+   t-2a1f5b1683 ('5CAQAg', False, 'no_final_order', 50) | sasu_v8: [('5Et5W6', False, 'placed_order', 49), ('5FRa6j', True, 'placed_order', 47)]
+   t-427b025a79 ('5FRa6j', False, 'no_final_order', 46) | sasu_v8: [('5Et5W6', True, 'placed_order', 46), ('5FRa6j', True, 'placed_order', 46)]
+   t-88b1a1a9da ('5FRa6j', False, 'no_final_order', 46) | sasu_v8: [('5Et5W6', False, 'placed_order', 46), ('5FRa6j', False, 'placed_order', 46)]
+== 2. silent_search events by requirement source: {('run64', 'from the request'): 1, ('run65', 'from the request'): 1, ('run66', 'from the request'): 5, ('run67', 'from the request'): 3, ('run68', 'from the request'): 1, ('run68', 'not in the request'): 1, ('run69', 'from the request'): 2}
+== 3. _near_holds(wanted, fact value), v14
+   'waterproof'     vs 'Waterproof: No'   -> True
+   '10'             vs '10 oz'            -> True
+   'leather'        vs 'faux leather'     -> True
+   'silk'           vs 'silky'            -> True
+   '1000 watts'     vs '10000 watts'      -> True
+   '2.5'            vs '256-bit aes'      -> True
+   '2.5'            vs '25°C to 70°C'     -> True
+   '2.5'            vs '3.5"'             -> False
+   'flashing'       vs 'flashing'         -> True
+   'no waterproof'  vs 'no waterproof'    -> True
+== 4. shopper messages, train against sasu_v8
+   race 51: {'sasu_v8: messages naming no property': 3, 'sasu_v8: property questions': 467, 'sasu_v8: runs leaving a message unused': 5, 'train: messages naming no property': 12, 'train: property questions': 441, 'train: runs leaving a message unused': 14}
+   race 52: {'sasu_v8: messages naming no property': 5, 'sasu_v8: property questions': 413, 'sasu_v8: runs leaving a message unused': 2, 'train: messages naming no property': 17, 'train: property questions': 393, 'train: runs leaving a message unused': 10}

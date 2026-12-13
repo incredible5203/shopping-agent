@@ -1,0 +1,30 @@
+### E3-1 properties_per_run (cart-fixed, shared validator 5FRa6j)
+== race52-2026-12-13 (distinct properties named per run)
+   train                one item 4.33 (36 runs)  several items 4.07 (54 runs)
+   sasu_v8              one item 4.78 (36 runs)  several items 4.09 (54 runs)
+### E3-2 question_width (cart-fixed, shared validator 5FRa6j)
+agent                 tasks          questions  single share | single: requirement confused | stacked: requirement confused pacing
+sasu_v8               all              207       20%   |     29%   27%   |     16%    9%   14%
+sasu_v8               one item          83       13%   |     36%    0%   |     14%    0%   11%
+sasu_v8               several items    124       24%   |     27%   37%   |     18%   16%   17%
+train                 all              197       21%   |     17%   31%   |     17%   12%   12%
+train                 one item          80       20%   |     12%    0%   |     17%    0%   12%
+train                 several items    117       22%   |     19%   50%   |     16%   20%   12%
+### E3-4/5 heard_by_shape (cart-fixed, shared validator 5FRa6j)
+== race52-2026-12-13 (share of held-back properties heard; paired difference to sasu_v8)
+   train                one item      heard 65.0% (20 tasks)  -5.0 points over 20 tasks
+   train                several items heard 38.5% (39 tasks)  -9.0 points over 39 tasks
+   sasu_v8              one item      heard 70.0% (20 tasks)  
+   sasu_v8              several items heard 47.4% (39 tasks)
+### E3-3 field_divergence (cart-fixed, --validator 5FRa6j)
+== train on 5FRa6j: 90 runs, 25 passed, 65 failed
+   no run passed   29   declined 13; ordered, missed a held-back property 9; ordered, heard every held-back property 7
+   dialogue        16   missed a held-back property; asked never 11; missed a held-back property; asked in a stack 5
+   ending           4   declined; accepted listing opened 2; declined; accepted listing never shown 2
+   choice          14   no accepted listing in the order 9; order holds an accepted listing 5
+   same order       2   process_requirement_missed 1; needs_not_found 1
+== sasu_v8 on 5FRa6j: 90 runs, 31 passed, 59 failed
+   no run passed   29   ordered, missed a held-back property 10; declined 10; ordered, heard every held-back property 9
+   dialogue        13   missed a held-back property; asked never 8; missed a held-back property; asked in a stack 5
+   ending           4   declined; accepted listing carted 3; declined; accepted listing shown 1
+   choice          13   no accepted listing in the order 11; order holds an accepted listing 2
