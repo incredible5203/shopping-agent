@@ -39,10 +39,17 @@ turn the verdict round. With the source's own limits both run on the heavy model
       $0.02 asked of any heavy call (Runtime.judges). Here the check asks instead for the call's own guess plus the
       room of a light call (judged_check), and the guard's test before the call is unchanged.
 
-Input: an arm file with the source's cart check (G+T+Q+I), or for ej123, ej2 and ej3 with class E's; output: the arm
-with the rule, checked function by function (only the functions named may differ).
+  ej4  ej2 with one of the code's filters kept: a cheaper listing is shown to the judge only when its record
+      states every property the requirements name (unstated_need is None). The triage of ej2 and ej3 showed the
+      other side of taking the code out of the judge's view: on a task that asks for sleeves "not short", the judge
+      named as better a listing that states no sleeve length ("it does not state a short sleeve, so it fits"), and
+      the same judge rejects that listing when it is the cart. What a record does not state, code can tell; what
+      kind of product a listing is, it cannot (the filters by title and by v17's rulings stay out).
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2|ej3
+Input: an arm file with the source's cart check (G+T+Q+I), or for ej123, ej2, ej3 and ej4 with class E's; output: the
+arm with the rule, checked function by function (only the functions named may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2|ej3|ej4
 """
 import ast
 import hashlib
@@ -50,7 +57,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2', 'ej3'), which
+assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2', 'ej3', 'ej4'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -124,8 +131,10 @@ J3 = [("        key = self.check_key(ids)\n        if key in self.checked or not
        "            judges = [HEAVY, LIGHT]\n"
        "            self.trace.append({'kind': 'second_heavy_review', 'cost': round(self.cost, 4)})\n"
        "        got = None\n")]
+EJ4 = [(EJ2[0][0], EJ2[0][1].replace("and ((self.price_of(i) or 0.0) < top - 1e-09)), key=", "and ((self.price_of(i) or 0.0) < top - 1e-09) and (self.unstated_need(i, number) is None)), key=")), EJ2[1]]
+assert EJ4[0][1] != EJ2[0][1]
 out = text
-for old, new in (J3 + EJ2 if which == 'ej3' else J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
+for old, new in (J23 + EJ4 if which == 'ej4' else J3 + EJ2 if which == 'ej3' else J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
@@ -148,7 +157,7 @@ def funcs(src):
 a, b = funcs(text), funcs(out)
 changed = sorted(n for n in a if a[n] != b[n])
 want = (['CartCheck.check_cart'] if '2' in which else []) + (['CartCheck.check_prompt'] if '1' in which else [])
-if which == 'ej2':
+if which in ('ej2', 'ej4'):
     want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record'))
 if which == 'ej3':
     want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record', 'judged_check'))
