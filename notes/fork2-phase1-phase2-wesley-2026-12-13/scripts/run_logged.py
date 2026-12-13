@@ -49,6 +49,17 @@ def init(self, *a, **k):
 
 
 RW.ReplicaWorld.__init__ = init
+if os.environ.get('REPLICA_PACING_COUNT') == 'listed':
+    # The pacing variant counts every "or" and comma of a message, so a one-property question about "a sweatshirt or
+    # hoodie" is paced as if it listed two properties (6 of the 30 goals name their item that way). With this option
+    # the count is the number of properties the question lists (the replica's own listed_properties).
+    _named = RW.named_count
+
+    def named_count(text):
+        props = RW.listed_properties(text)
+        return len(props) if props else _named(text)
+
+    RW.named_count = named_count
 _run = FE.run
 
 

@@ -2,7 +2,8 @@
 # One paid run: an arm on one cell of the condition matrix, with one shopper seed.
 # usage: run_cell.sh OUT_ROOT BUILD ARM CELL SEED LIMIT_USD ["TASK TASK ..."]
 #   ARM  ctl | v17 | a path=sha pair given as NAME:REPO_PATH:SHA256
-#   CELL A B C D (one-item replica cells), Am2 .. Dm4 (the same with a message budget of 2 or 4), or K2 K3 K4 (replica baskets)
+#   CELL A B C D (one-item replica cells); E F (C and D with the pacing shopper counting listed properties only);
+#        Am2 .. Fm4 (the same with a message budget of 2 or 4); K2 K3 K4 (replica baskets)
 # The key is read by the runner from the key file; it is never printed here.
 set -u
 ROOT=/work/_tensor/oro/private/oro
@@ -15,13 +16,15 @@ esac
 TASKS=${7:-}
 BASE=$CELL
 case "$CELL" in
-  [A-D]m[0-9]) BASE=${CELL%m*}; export REPLICA_MESSAGE_BUDGET=${CELL#*m} ;;
+  [A-F]m[0-9]) BASE=${CELL%m*}; export REPLICA_MESSAGE_BUDGET=${CELL#*m} ;;
 esac
 case "$BASE" in
   A) V=subject_shopper ;;
   B) V=race_like,subject_shopper ;;
   C) V=race48_contract,subject_shopper ;;
   D) V=race48_contract,shuffled_order,page_size_8,confused_shopper,subject_shopper ;;
+  E) V=race48_contract,subject_shopper; export REPLICA_PACING_COUNT=listed ;;
+  F) V=race48_contract,shuffled_order,page_size_8,confused_shopper,subject_shopper; export REPLICA_PACING_COUNT=listed ;;
   K2|K3|K4) V=race48_contract,subject_shopper ;;
   *) echo "unknown cell $CELL"; exit 2 ;;
 esac

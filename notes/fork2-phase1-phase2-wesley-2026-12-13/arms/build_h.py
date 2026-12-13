@@ -8,10 +8,15 @@
       "unclear" field; the shortcut that skips the reading of a quiet reply to a one-property question is removed,
       so that every reply is read.
 
+  h3  The last message the budget allows lists up to eight properties instead of three. Nothing is lost by a
+      wide last question, and the shopper answers the first listed property it holds; in races 49-52 the agents
+      that end with a list of eight heard 69-70% of the held-back properties of one-item tasks at a budget of
+      three, against the source's 61%.
+
 Input: an arm file; output: the arm with the chosen rules, checked function by function (only the functions named
 below may differ).
 
-usage: python3 -I -B build_h.py IN_PATH OUT_PATH h1|h2|h12
+usage: python3 -I -B build_h.py IN_PATH OUT_PATH h1|h2|h3|h12|h123
 """
 import ast
 import hashlib
@@ -40,8 +45,9 @@ H2 = [
      "        if not answered and any((_count(x) == 1 for x in _items(heard.get('unclear')))) and (again not in self.unclear_asked):\n"
      "            self.unclear_asked.add(again)\n            self.trace.append({'kind': 'ask_again', 'item': first, 'labels': list(again[1])})\n            return batch\n"),
 ]
+H3 = [("        self.list_last = 3\n", "        self.list_last = 8\n")]
 out = text
-for old, new in (H1 if '1' in which else []) + (H2 if '2' in which else []):
+for old, new in (H1 if '1' in which else []) + (H2 if '2' in which else []) + (H3 if '3' in which else []):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
