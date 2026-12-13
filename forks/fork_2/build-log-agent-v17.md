@@ -52,7 +52,7 @@ judge and was removed (below).
 - **[`vr_fixtures.py`](analysis/v17-build/vr_fixtures.py),** the plan's 13 cases. v16 passes 5: it accepts all seven loose matches,
   and does not split "X or Y".
 
-## The build (`2462a3718`; VR removed in the next commit)
+## The build (`2462a3718`; VR removed in `38e914176`)
 
 The four changes were applied in the plan's order. Each script refuses any input but the previous stage:
 
@@ -156,4 +156,46 @@ stage, labelled `sr` inside.
 - run19's and run46's unproven fills are dropped by DF. This is DF's predicted cost, written in the plan.
 - **The bar,** no proven fill dropped: **passes.**
 
-(The suite on the final bytes follows.)
+## Every offline check against v16, line by line (the final bytes)
+
+**The comparison** ([suite_v16_v17.txt](analysis/v17-build/out/suite_v16_v17.txt), diffs in `out/diff_*.txt`):
+- **44 of 46 give identical output.**
+- **The other two are both decline-path or end-path decisions,** as the plan's judge requires. Each is listed:
+
+| Check | v16 → v17 | What changed |
+|---|---|---|
+| `finish` | 13/13 → 10/13 | Three cases of P-A (December 10, `f869a51bb`), in which `finish` fills an item with a listing that does not state the property: "few listings state it", "no read listing states the property", and "two cart lines for the first item and none for the second". DF returns `finish`'s fill to the source's stated fits, so all three now end declined. The cases test the fork-only fill that DF removes, so they **change role**, as `pick_code` did under D1-out. This is DF's planned reach: the plan named the end path's call of `fill_empty_cart` for the build to verify |
+| `no_wrong_decline` | 1/3 → 1/3; one reported case changes | `t-3254025544` run12 is reported, not judged. v16 declined; **v17 buys `p-49ac068a9d5b`, labelled `request_not_met`.** This is V1c: `cart_sound` no longer applies the key-absent clause, and the listing names no `pack_type` key. The task's validator rule is `pack_type eq single`, so **here the clause was right.** Both endings fail the task |
+
+**What the second case means for V1c.**
+- **By the judge's accounting** it is neutral: a failing ending turned into another failing ending.
+- **It is still evidence against V1c's premise in one world.** A listing that names no key for a property the shelf
+  states can fail a validator rule that requires the key (`eq`).
+- **The race replay, where V1c is judged,** stays at or above v16 in every race (above). The two pieces of evidence
+  are recorded together, and race 53's harvest adds a fifth race.
+
+## The end-path replay (added after the suite; reported, not pre-registered)
+
+**Why it was added.** The suite's `finish` cases show that DF reaches `finish`'s fill (`end_episode → finish`). The
+decline-path judge replays the refusal call only, so this path had no race measure.
+
+**[`finish_replay.py`](analysis/v17-build/finish_replay.py)** rebuilds every run of every harvested agent at its
+last decisive call, as `decline_replay.py` does, and calls `finish()` with no model. It runs at the least steps that
+let `cart_holding` fill, and at 20. The accounting is the same.
+
+**Two modes.**
+- **Cart items.** Items come from the cart's sections, as in `decline_replay.py`.
+- **Task items.** On a task with two or more sections, the items are the task's, so a cart that lacks an item is
+  replayed as short. This is the case `fill_short_cart` acts on.
+
+| Runs whose ending differs, v16 → v17 | 49 | 50 | 51 | 52 |
+|---|---|---|---|---|
+| Cart items | 0 of 2,340 | 1 of 2,520 | 2 of 4,320 | 0 of 4,140 |
+| Task items | 3 | 1 | 7 | 0 |
+| Harms and rescues | unchanged | unchanged | unchanged | unchanged |
+
+- **Every differing run had failed.** In each, v16's fill bought a cart that was not all accepted, and v17
+  declines. Both are neutral.
+- **The list** is in [finish_replay_diffs.txt](analysis/v17-build/out/finish_replay_diffs.txt).
+- **The reading.** In four races, where v16's end-path fill and v17's ending differ, the fill never bought an
+  all-accepted cart. Removing it costs nothing there.

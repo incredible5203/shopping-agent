@@ -1,0 +1,14 @@
+1c1
+< ok  basket: one item has only a listing that does not state the property (few listings state it) | want bought | got bought | {"p-c00001": 1, "p-h00001": 1} 
+---
+> BAD basket: one item has only a listing that does not state the property (few listings state it) | want bought | got declined | {} 
+4c4
+< ok  empty cart: no read listing states the property, and the affordable listing is bought | want bought | got bought | {"p-c00012": 1} 
+---
+> BAD empty cart: no read listing states the property, and the affordable listing is bought | want bought | got declined | {} 
+13,14c13,14
+< ok  basket: two cart lines for the first item and none for the second | want bought | got bought | {"p-c00001": 1, "p-c00002": 0, "p-h00001": 1} 
+< passed 13 of 13
+---
+> BAD basket: two cart lines for the first item and none for the second | want bought | got declined | {} 
+> passed 10 of 13
