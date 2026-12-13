@@ -1,0 +1,15 @@
+BAD basket: one item has only a listing that does not state the property (few listings state it) | want bought | got declined | {} 
+ok  basket: the second item's only listing states another value | want declined | got declined | {} 
+ok  basket: the silent listing is on a shelf where other listings state the property, and those contradict | want declined | got declined | {} 
+BAD empty cart: no read listing states the property, and the affordable listing is bought | want bought | got declined | {} 
+ok  empty cart: one of three read listings states colour, so the silent ones are ruled out | want declined | got declined | {} 
+ok  empty cart: every listing is over budget | want declined | got declined | {} 
+ok  exclusion: the only listing states the excluded value | want declined | got declined | {} 
+ok  exclusion: the listing states another value | want bought | got bought | {"p-c00007": 1} 
+ok  decline call with a cart line per item that no record contradicts | want bought | got bought | {"p-c00001": 1, "p-h00001": 1} 
+ok  decline call with a cart line that states another value | want not bought | got not bought | {"p-c00001": 1, "p-h00002": 1} 
+ok  last checkout refused over budget: a cheaper fitting basket exists | want bought | got bought | {"p-c00001": 0, "p-h00001": 1, "p-c00009": 1} 
+ok  last checkout refused over budget: the only cheaper cardigan is silent where its shelf states colour | want declined | got declined | {} 
+BAD basket: two cart lines for the first item and none for the second | want bought | got declined | {} 
+passed 10 of 13
+exit 0

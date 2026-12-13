@@ -1,0 +1,23 @@
+reported (still lost, as in v4): | Should it be sugar free? | Yes. | dietary: sugar free -> dropped
+reported (still lost, as in v4): | Do you want the large serve pack? | Yes please, that one. | pack type: large serve -> dropped
+reported (still lost, as in v4): | What capacity? | Half a litre is enough. | capacity: 500 ml -> dropped
+reported (still lost, as in v4): | How many pairs? | A pair is enough. | quantity: 2 -> dropped
+reported (still lost, as in v4): | What colour? | Grey. | colour: gray -> dropped
+reported (f1_no_then_buy, as in v4): steps=6 ended=declined asks=1 calls=['cart_set', 'message_customer', 'end_without_buying'] / refuse -> Not run yet. Aura tried to check out the cart instead, because every requested i
+reported (f1_choose, as in v4): gate_due(choose) before: True / order_proven(refuse call) | ended ('bought', {'p-h1': 1}) | messages sent 0 | calls ['cart
+ok  B1 no requirement binds by value alone (jam yes/no, lid, lens color, lining, trim) | 8 requirements
+BAD B1 D1 keeps the correct halal jam | AttributeError: 'Loom' object has no attribute 'pick_swap'
+ok  B1 the recorded "lens color" reading proves no listing on the decline-correct glasses task | strict {'p-471b7a6b143c': False, 'p-2657eca42bec': False} | bindings [] | basket None
+ok  B2 V2 does not overrule the correct "halal: yes" ruling | 2 rulings
+ok  B3 every invented need from a declining answer is dropped | 5 of 5
+ok  B3 number words above twelve and the stated values are kept | 6 of 6
+ok  B4 a re-reading in another item order keeps each item its own limit | adopted item limits: [("men's sneakers", 2800), ('cola', 126), ('sweatshirt or hoodie', 8300), ('maternity bottoms', 965
+ok  B4 control: the correct re-reading is taken, the one losing 2800 is not | 2 readings
+ok  B5 after "wait, not yet" the shopper is asked again before a checkout | final: ended ('bought', {'p-h1': 1}) | asks 2 | calls ['cart_set', 'message_customer', 'open_item', 'cart_show', 'message_customer', 'checko
+ok  B6 a stock-out event on addition: no checkout with the out-of-stock line | event | order_proven -> False | ended None | calls ['cart_set', 'cart_set'] | sold_out(p-c) True | unavailable {'p-c'}
+ok  B6 a `success: false` reply: the basket is rebuilt, no partial order | refuse_msg | order_proven -> True | ended ('bought', {'p-h': 1, 'p-a': 1}) | calls ['cart_set', 'cart_set', 'cart_set', 'checkout', 'checkou
+BAD B6 D1 does not swap to a listing that sold out on addition | 
+ok  B8 a constant true given as "true" is the constant | 
+ok  B8 allOf of number and integer is integer | 
+passed 12 of 14
+exit 0

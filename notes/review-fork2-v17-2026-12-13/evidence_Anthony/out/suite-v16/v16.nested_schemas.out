@@ -1,0 +1,9 @@
+ok  a search query nested in an object behind a $ref, with a defaulted page | {'query': {'text': 'wool socks', 'page': 1}} []
+ok  a required filters object behind a definitions $ref, left out by the caller | {'words': 'kettle', 'filters': {}} []
+ok  anyOf string or list of terms: a string stays a string | {'terms': 'red mug'} []
+ok  anyOf string or list of terms: a list stays a list | {'terms': ['red', 'mug']} []
+ok  allOf of two parts: both required fields kept, a string count coerced | {'listing': 'p-1', 'count': 2} []
+ok  a required single-value enum filled | {'words': 'lamp', 'sort': 'relevance'} []
+ok  the agent's message builder fills an ask tool behind a $ref | {'message': {'body': 'What colour would you like for the mug?'}} []
+passed 7 of 7
+exit 0

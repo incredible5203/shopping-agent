@@ -1,0 +1,7 @@
+ok  one item, 38 steps, a 3.6k-character plan prompt: the heavy plan fits | 
+ok  four items, 128 steps, a 9k-character plan prompt: plan with the light model | [{'kind': 'plan_light', 'cost': 0.003, 'guess': 0.0262, 'loop_room': 0.0192, 'at': 0.0}]
+ok  a brief with a bare key is read whole | {'items': [{'name': 'cola', 'musts': []}], 'fits': [], 'Roles': None, 'roles': {'buy': 'checkout'}, 'rules': ['ask, then: wait']}
+ok  an unreadable brief is asked again from the light model first, and the heavy model is not asked | ['anthropic/claude-haiku-5.5']
+ok  when the light retry fails too, the heavy re-read follows | ['anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5.5']
+passed 5 of 5
+exit 0

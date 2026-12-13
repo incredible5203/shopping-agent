@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 64, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 48, in main
+    telling = bool(re.match(m.SHOW_STEP, text, re.I) or re.match(m.OFFER_STEP, text, re.I))
+                            ^^^^^^^^^^^
+AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SEND_STEP'?
+exit 1
