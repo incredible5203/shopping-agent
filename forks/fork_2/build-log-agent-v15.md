@@ -152,4 +152,39 @@ few episodes have a choose-stage step (section "The message audit"), so the ques
 
 ## Frozen
 
-(Next.)
+The bytes are frozen as `agent_v15.py` ([record](agent_v15.json)):
+- **Label:** "U16 (v15 plan: v14 with G1, the shopper-message budget returned to the source)".
+- **Build commit:** `b1a4116752d6411be2222c83becdc01080765559`, as the record gives it. The source bytes are
+  unchanged since `fb52421b8`, the build the smoke (run72, run73) measured.
+- **Size:** 786,938 bytes.
+- **SHA-256:** `55c7c4ab8246c1f17c9c629f19bdb9969ce939ed4231e76e106c2935ee3f186f`.
+- **Gate report:** `dist/gate-v15.json`, rewritten by the freeze run, which passed again.
+
+**Not yet reviewed.** The three reviews have not seen v15.
+
+**Submission.**
+- **The decision** is the user's.
+- **Where.** Only `emerald`/`hot2`: v15 is a near copy of v13 and v14.
+- **When.** The hot2 window has been open since 08:04:30 UTC on December 13. Race 53's qualifying closes at 19:00
+  UTC.
+- **The race measures.** G1-1 to G1-4 (plan, section 1) are frozen with their scripts before any submission.
+
+## For the reviews of v15
+
+**What to review.**
+- **The diff.** `agent_v15.py` (`55c7c4ab…`) against `agent_v14.py` (`b20147dc…`): 56 lines removed, 5 added.
+  Applied by [`make_g1.py`](analysis/v15-build/make_g1.py).
+- **The evidence.** This log, [analysis/v15-build/](analysis/v15-build/), and
+  [the v14 review assessment](../../notes/review-fork2-v14-2026-12-13/assessment-kevin.md), sections 1 and 4.
+
+**The questions this session most wants checked.**
+1. **G1's scope.** Is everything the choose gate did now gone, with nothing unreachable left? Is anything that was
+   not the gate's removed with it? The remaining `'choose'` references are the source's two: the process reading
+   and the ledger text.
+2. **What the reserve did for order-stage steps.** v14 reserved `choose + max(order, end)`. With no choose step this
+   equals v15's `order` only when no end-stage step needs more messages than the order stage. Does any race or
+   replica task have an end-stage step with messages, which the source also leaves unreserved?
+3. **`t-6fd2a792df`.** Is the attribution right? v14's gate message drew nothing, and its first question did. Is the
+   plan's changed input (three free messages instead of two) a likely cause of the different first question?
+4. **The race measures G1-1 to G1-4.** Are they the right judge for a change whose pass effect is below one race's
+   noise? Are the thresholds fair, given race 52's figures?

@@ -2,7 +2,7 @@
 
 Kevin's session.
 
-**Status: approved; the build has started.**
+**Status: approved; built and frozen** as `agent_v15.py` (`55c7c4ab…`, December 13). Every gate passed; the reviews come next ([build log](build-log-agent-v15.md)).
 - **The draft.** The instruction (translated): "I approve the record corrections. Write the v15 plan draft." The
   draft is `11cf7a167`.
 - **The approval** (translated): "I approve the v15 plan draft. Start the build." The build follows directly; the
