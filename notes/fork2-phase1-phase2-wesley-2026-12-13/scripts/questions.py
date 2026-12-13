@@ -61,3 +61,25 @@ def instances(cache):
                                      reply=' '.join(str(a).split())[:160]))
                 order += len(props)
     return rows
+
+
+MORE_PACING = re.compile(r"single file|single (?:matter|item|question|thing|query|enquiry)|(?:just|only) (?:the )?(?:one|a single|the first|the next)|on its own|one (?:thing|matter|question|query) (?:at|per|now|each)|"
+                         r"don't stack|not stack|stack your|hold (?:back )?the (?:rest|others)|hold the rest|separate your|space (?:out|them)|between questions|each as it comes|first (?:matter|question|thing|one)|"
+                         r"in order|slow down|take it gently|per round|one in front|queue|too many (?:questions|sails|things)|before the second|crowded plate", re.I)
+MORE_CONFUSED = re.compile(r"haven't a clue|what you meant|what you're getting at|give it (?:me )?(?:another go|again)|puzzle out|slipped through|didn't (?:catch|follow)|did not (?:catch|follow)|lost me|"
+                           r"make (?:head|sense)|beyond me|over my head|can't make out|couldn't make out|say (?:it|that) again|run that by me", re.I)
+
+
+def reply_kind(text, revealed, generic_class):
+    """revealed / pacing / confused / no preference / other, with fork_2's classifier first and wider patterns after it
+    (the classifier's patterns miss about half of the pacing wordings of races 49-52)."""
+    if revealed:
+        return 'revealed'
+    kind = generic_class(text)
+    if kind:
+        return kind
+    if MORE_PACING.search(text):
+        return 'pacing'
+    if MORE_CONFUSED.search(text):
+        return 'confused'
+    return 'other'

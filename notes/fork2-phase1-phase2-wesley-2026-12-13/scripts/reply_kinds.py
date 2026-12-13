@@ -20,7 +20,7 @@ import shopper_replies as SR  # noqa: E402
 
 rows = Q.instances(sys.argv[1])
 for r in rows:
-    r['kind'] = 'revealed' if r['revealed'] else (SR.generic_class(r['reply']) or 'other')
+    r['kind'] = Q.reply_kind(r['reply'], r['revealed'], SR.generic_class)
 by_run = collections.defaultdict(list)
 for r in rows:
     by_run[(r['run'], r['prop'])].append(r)

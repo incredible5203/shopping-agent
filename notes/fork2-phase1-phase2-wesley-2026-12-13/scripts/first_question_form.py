@@ -27,7 +27,7 @@ lists = collections.Counter()
 for r in inst:
     if r['n'] in (2, 3):
         lists[r['world']] += 1
-        pace[r['world']] += (not r['revealed']) and SR.generic_class(r['reply']) == 'pacing'
+        pace[r['world']] += Q.reply_kind(r['reply'], r['revealed'], SR.generic_class) == 'pacing'
 kind_of = {w: 'pacing' if pace[w] / max(lists[w], 1) >= 0.15 else 'confusion' for w in lists}
 rows = []
 for race in R.RACES:
