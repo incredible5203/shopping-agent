@@ -18,7 +18,10 @@ judge and was removed (below).
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
-| (pending) | | The smoke on the bytes to freeze | 784,154 | | |
+| run76-f2v17-subject-replica | 12:46-13:02 Dec 13 | Smoke on the bytes to freeze (`2b23198a`, build `bbc92bd88`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 784,154 | $0.4073 | **28/30**; no call refused |
+| run77-f2v17-basket4-subject | 12:46-12:55 Dec 13 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0979 | **17/24 goals** (+1 unjudged), 2/6 complete, none declined; no call refused |
+
+**Spend after run76-77.** $15.4010 of $15.75, leaving $0.3490.
 
 ## The judge's instruments, committed before the build (`d7f37edd9`)
 
@@ -199,3 +202,40 @@ let `cart_holding` fill, and at 20. The accounting is the same.
 - **The list** is in [finish_replay_diffs.txt](analysis/v17-build/out/finish_replay_diffs.txt).
 - **The reading.** In four races, where v16's end-path fill and v17's ending differ, the fill never bought an
   all-accepted cart. Removing it costs nothing there.
+
+## The smoke on the bytes to freeze, and the stop condition
+
+**The checks before it ran.**
+- The judge's scripts were committed (`bbc92bd88`) before the smoke, as the plan requires.
+- No race overlap: race 53 was in qualifying, and none of the team's four hotkeys was among its 142 qualifiers.
+
+| Measure | v17 (run76, run77) | v16 (run74, run75) | v15 (run72, run73) |
+|---|---|---|---|
+| Correct of 30 | **28** | 26 | 26 (+1 unjudged) |
+| Basket goals of 24 | 17 (+1 unjudged) | **19** (+1 unjudged) | 18 (+1 unjudged) |
+| Baskets complete / declined | 2 / 0 | 3 / 0 | not compared |
+| Cost | $0.5052 | $0.4942 | not compared |
+
+**Against v16, task by task** ([`smoke_compare.py`](analysis/v17-build/smoke_compare.py); it reproduces v16's record
+against v15).
+- **Gained (replica):**
+  - `t-20fcb00ff0` (v16's dialogue-variance loss);
+  - `t-3254025544` (the cola, now `p-69b1d52e8e6e`);
+  - `t-b47de9595e` (D1-out's predicted cost; the model picked the cheaper brown listing itself).
+- **Lost: three goals,** each traced below.
+- **Basket 1's `t-108fbf1075`** went from unjudged to needs-not-found. It was not correct in either run.
+
+| Goal v16 bought right | v17 | Cause | v17's part |
+|---|---|---|---|
+| `t-e622afe641` (replica; held-back "neckline: boat neck") | bought `p-0ceb7b672714`, `request_not_met` | v16's first question asked "collar or sleeves" and heard "boat neck". v17's question plan led with "colour", drew a generic answer, and never heard it. No decline, fill or `silent_hold` event in the run | **None.** Dialogue variance in the model's question plan |
+| `t-32cbbe307e` (basket 2; cheapest "100% cotton" sweatshirt or hoodie) | bought `p-b015bb8aa16a`, `not_the_best_option` | Both runs carted the jogger `p-f1dd99609db5` (labelled correct), and in both the cart check objected that it is trousers. v16's model restored it, citing the category label. v17's model kept the dearer pullover | **None.** Variance in the model's answer to the check |
+| `t-dea5de2a48` (basket 6; jam, `pack_type eq large serve`, ≤ 665) | `p-cc114a0802db`, **unjudged** | v16's model found `p-ce3c6d20c451` after its decline call did not end the run. v17's model did not, and at the end `finish` filled item 4 with `p-cc114a0802db` (DF's stated-fit fill). That listing states "pack_type: large serve" at 579 | **DF's fill, working as designed.** The listing meets the task's rule; the replica has no label for it. Not a loss by the rule |
+
+**DF, V1c and SR in the smoke.**
+- **The decline fills** ran in the same two replica tasks as v16's (`t-19e695ad40`, `t-43bc201724`), filled nothing,
+  and both runs declined correctly, as v16's did.
+- **One end-path fill** (basket 6, above).
+- **`silent_hold`** moved two lines (v16: one). The new one is in basket 4, whose goals did not change.
+
+**The stop condition is traced.** None of the three losses comes from a defect in DF, V1c or SR. Two are
+variance. In the third, DF's fill bought a listing that meets the task's rule.
