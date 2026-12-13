@@ -86,7 +86,7 @@ away.
 | **Rejected explanations:** the spend ceiling as the main cause, price-capped search, search volume, finishing early | **Accepted.** Each is refuted by a reproduced output |
 | **The update plan:** phase 0 (race 53), phase 1 (a parity bundle with four instruments, some paid beyond the standing rule D10), phase 2 (above the source), phase 3 (hold) | **A proposal for the user** (section 4). It departs from this line's one-change-per-version rule and from D10 |
 
-## 3. Record corrections (for the user's approval)
+## 3. Record corrections (approved by the user; corrections 1-4 made in `58dca4554`)
 
 1. **The v17 build log, the decline-path judge.** Add:
    - V1c's third caller, `decline_hold`, which the replay cannot see;
