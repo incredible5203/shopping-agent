@@ -88,3 +88,68 @@ Any later change to a script, a definition or a threshold is recorded as a depar
 | G1-2 | at least −2% (pass); the v15 review expects −1.9% to −0.2% in race-52 conditions |
 | G1-3 | at most `sasu_v8` + 2 (pass) |
 | E-1 to E-3 | no improvement expected; v15 carries the endgame defect |
+
+## 5. Addendum for v16 (December 13, 2026, about 12:00 UTC, before any submission)
+
+**The instruction** (translated): "I approve the record corrections. Proceed with 1-3 first. Keep v16 as the
+submission candidate."
+- **The source.** The [v16 review assessment](../../../../notes/review-fork2-v16-2026-12-13/assessment-kevin.md).
+- **The candidate.** v16 (`agent_v16.py`, `18a691d7…`) = v15 + D1-out.
+- **Unchanged.** Sections 1-4 stand for v16: D1-out acts at the finishing call, after the interview, so LS, G1-2 and
+  G1-3 and their predictions carry over.
+
+### 5.1 The judge repairs (pre-declared and committed with this addendum)
+
+**`g1_race_measures.py`, changed after the v16 reviews:**
+- **Role-free finishing calls** (`derive_finish`). Per world, the tool that ends placed runs is a buy and the tool
+  that ends declined runs a refusal. A tool that ends both is split by the string argument whose values never overlap
+  between the two kinds of run. This replaces the role table, which every new race's tool names had broken.
+- **The loud check** now requires at least 98% of the placed or declined runs of each world to end on a call with a
+  role.
+- **Empty-cart writes** are read as an empty cart. There are two forms:
+  - a whole-selection call with an empty list answered with success;
+  - a cart call whose reply holds an empty list beside a cart total of 0.
+- **The shared-validator null** takes each field agent one validator at a time, like the pair.
+- **The no-`sasu_v8` fallback** uses the agents with 150 or more runs and no pre-cart non-interview run as controls.
+  The verdict is the median of (LS − bar) over them, and the script exits 2 when none qualifies.
+- **E-4, swap then return** (a report):
+  - a held cart state;
+  - then states that bring in a listing it did not hold;
+  - then the same state again, the return within 8 steps of the first finishing call.
+
+  It is printed with the field's per-agent maximum.
+
+**The repaired script on races 49-52** (outputs in [dry-run/v16-repairs/](dry-run/v16-repairs/)):
+- **Finishing roles** come out as the race worlds' own tools. Every placed or declined run's last call has a role
+  (778/778, 780/780, 775/775; 837/837, 839/839, 837/837; 1437/1437, 1438/1438, 1440/1440; 1374/1374, 1380/1380,
+  1378/1378).
+- **The all-runs verdicts of section 3 are unchanged:** LS 0/+10/+13 against bars 4/4/5, and the G1-2 and G1-3
+  verdicts.
+- **The shared-validator bars** fall to 3 (race 51) and 4 (race 52), from 5 and 6. Wesley's v16 review measured the
+  same.
+- **E-3 with empty carts read,** race 52: `train` 4, `sasu_v8` 2 (1 before).
+- **E-4 is broad:** `sasu_v8` shows 10, 3 and 9 in races 50-52, and the field's per-agent maxima are 14, 5 and 12. It
+  is a report, not a bar.
+
+### 5.2 The v16 endgame predictions (falsify-only)
+
+The endgame defect needs a cheapest-pick task, a refused first finish and a model revert together. So a low count is
+expected whether or not D1-out works (v8, which had `pick_swap`, showed E-1 0 and E-2 0 in race 51). These bars can
+only falsify.
+
+| Measure | Race 52 (v13) | Expected for v16 (race-52-like worlds) | **Falsifies "`pick_swap` was the fork's endgame excess"** |
+|---|---|---|---|
+| E-1, runs with no final order | 4 against 0 | 0-2. The decline-fill shape (`t-427b025a79`, `t-88b1a1a9da`) is not addressed by v16 | **3 or more** |
+| E-2, first finishing call noted with 0 steps left | 3 against 0 | 0-1 | **2 or more** |
+| E-3, A → B → A before the first finish | 4 against 2 (empty carts read) | about 0-4 | report only |
+| E-4, swap then return | 11 against 9 | report only | report only |
+
+**How E-1 and E-2 runs are classified.** Each is classified by signature:
+- **swap and revert:** a cheaper replacement, then the old line back, before the first finish;
+- **decline fill:** a cart write right before a declined finishing call, then an emptied cart;
+- **other.**
+
+Only the swap-and-revert kind counts against D1-out.
+
+**D1-out's cost** is reported as `not_the_best_option`, `train` against `sasu_v8`, beside races 50-52 (−1, −4, −2).
+The v16 reviews read a difference above +2 as a sign that D1 had a race gain they could not see. It is a report.

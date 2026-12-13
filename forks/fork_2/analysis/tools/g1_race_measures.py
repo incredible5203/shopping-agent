@@ -24,10 +24,13 @@ One agent (default `train`) against a control (default `sasu_v8`), from a race's
     naming a property of the question, or of the task's question vocabulary, states it.
 
   A property is held back when it was stated to two or more runs of the task across the field.
-- E-1 to E-3, the endgame:
+- E-1 to E-4, the endgame:
   - E-1: runs that ended with no final order;
   - E-2: runs whose first finishing call carried a store note with 0 steps left;
-  - E-3: runs whose cart went A → B → A in the 8 steps before the first finishing call.
+  - E-3: runs whose cart went A → B → A in the 8 steps before the first finishing call;
+  - E-4 (after the v16 reviews): swap then return. A held cart state, then states bringing in a listing it did not
+    hold, then the same state again, the return within 8 steps of the first finishing call. It is reported with the
+    field's per-agent maximum.
 
   The step limit of a task is the largest step count any run of it reached.
 - C-1, G1's predicted cost (a report). Passes and `process_requirement_missed` for the agent and the control, over
@@ -43,7 +46,8 @@ One agent (default `train`) against a control (default `sasu_v8`), from a race's
 - **Cart writes:** calls whose arguments name a listing and whose reply reads as a cart, a whole-selection success or
   a line update (`membership.cart_lines` with the `line_count` preference, and the replay engine's readers). No tool
   name is used for either.
-- **Finishing calls:** the replay engine's role table (`ROLE`, `MODE_ROLE`).
+- **Finishing calls:** derived per world from the harvest itself, not from a name table (`derive_finish`, after the v16
+  reviews).
 - **Loud failures.** The script stops (exit 2) when a world has placed orders but no run with a cart write, no
   finishing call or no message. The likeliest cause is a world whose tool names the role table does not know.
 
@@ -80,12 +84,25 @@ WINDOW = 8
 
 
 def cart_of(call):
-    """The cart a call leaves, if it is a cart write: {listing: count}, else None."""
+    """The cart a call leaves, if it is a cart write: {listing: count}, else None.
+
+    Empty-cart writes (added after the v16 reviews) are read as {}:
+    - a whole-selection call with an empty list, answered with success (`FullPicks: []` -> `was_fine: true`);
+    - a cart call whose reply holds an empty list beside a cart total of 0 (`selection: []`, `running_total: 0`).
+    """
     args = call.get('args') or {}
-    if not PID.search(json.dumps(args)):
-        return None
     obs = E.unwrap(call.get('observation'))
     inner = obs.get('observation') if isinstance(obs, dict) and isinstance(obs.get('observation'), dict) else obs
+    empty_arg = any(isinstance(v, list) and not v for v in args.values()) if isinstance(args, dict) else False
+    if isinstance(inner, dict) and (PID.search(json.dumps(args)) or empty_arg):
+        if any(isinstance(v, list) and not v for v in inner.values()) and any(
+                isinstance(v, int) and not isinstance(v, bool) and v == 0 and 'total' in k.lower() for k, v in inner.items()):
+            return {}
+        if empty_arg and len(inner) <= 3 and any(v is True for v in inner.values()) and not any(
+                isinstance(v, list) and v for v in inner.values()):
+            return {}
+    if not PID.search(json.dumps(args)):
+        return None
     if isinstance(inner, dict):
         lines = O.M.cart_lines(inner)
         if lines is not None:
@@ -110,14 +127,6 @@ def has_note(obs):
                 and any(isinstance(v, dict) for v in vals):
             return True
     return False
-
-
-def role_of(call):
-    name = call.get('tool_name')
-    if name in E.MODE_ROLE:
-        key, modes = E.MODE_ROLE[name]
-        return modes.get(str((call.get('args') or {}).get(key)))
-    return E.ROLE.get(name)
 
 
 def load(raw):
@@ -147,9 +156,8 @@ def load(raw):
                             else:
                                 cart = got
                             carts.append((si, ci, frozenset((i, q) for i, q in cart.items() if q > 0)))
-                        role = role_of(call)
-                        if role in ('buy', 'refuse'):
-                            ends.append((si, ci, role, has_note(call.get('observation'))))
+                        modes = {k: v for k, v in (call.get('args') or {}).items() if isinstance(v, str) and len(v) <= 24}
+                        ends.append((si, ci, str(call.get('tool_name')), modes, has_note(call.get('observation'))))
                     if step.get('shopper_message'):
                         text = ' '.join(str(v) for c in step.get('calls') or [] for v in (c.get('args') or {}).values() if isinstance(v, str))
                         msgs.append({'pos': (si, 0), 'text': text, 'reply': str(step['shopper_message'])})
@@ -160,6 +168,53 @@ def load(raw):
     return runs
 
 
+def derive_finish(runs):
+    """Role-free finishing calls (added after the v16 reviews; replaces the role table).
+
+    Per world: the tool that ends placed runs is a buy, the tool that ends declined runs a refusal. A tool that ends
+    both is a mode tool: the string argument whose values never overlap between the two kinds of run splits it, value
+    by value. Each run's `ends` becomes its finishing calls, in order: (step, call, role, note).
+    """
+    by = collections.defaultdict(list)
+    for r in runs:
+        by[r['world']].append(r)
+    roles = {}
+    for w, g in by.items():
+        last = {'buy': [], 'refuse': []}
+        for r in g:
+            kind = 'buy' if r['term'] == 'placed_order' else 'refuse' if r['term'] == 'declined' else None
+            if kind and r['ends']:
+                last[kind].append(r['ends'][-1])
+        tools = {k: collections.Counter(c[2] for c in v) for k, v in last.items()}
+        table = {}
+        for tool in set(tools['buy']) | set(tools['refuse']):
+            if tools['buy'][tool] and tools['refuse'][tool]:
+                keys = set.intersection(*[set(c[3]) for k in last for c in last[k] if c[2] == tool] or [set()])
+                for key in sorted(keys):
+                    vb = {c[3][key] for c in last['buy'] if c[2] == tool}
+                    vr = {c[3][key] for c in last['refuse'] if c[2] == tool}
+                    if vb and vr and not vb & vr:
+                        table[tool] = (key, {**{v: 'buy' for v in vb}, **{v: 'refuse' for v in vr}})
+                        break
+            elif tools['buy'][tool] >= 2:
+                table[tool] = 'buy'
+            elif tools['refuse'][tool] >= 2:
+                table[tool] = 'refuse'
+        roles[w] = table
+    for r in runs:
+        table = roles[r['world']]
+        ends = []
+        for si, ci, tool, modes, note in r['ends']:
+            role = table.get(tool)
+            if isinstance(role, tuple):
+                role = role[1].get(modes.get(role[0]))
+            if role in ('buy', 'refuse'):
+                ends.append((si, ci, role, note))
+        r['all_calls_last'] = r['ends'][-1][:2] if r['ends'] else None
+        r['ends'] = ends
+    return roles
+
+
 def check_worlds(runs):
     by = collections.defaultdict(list)
     for r in runs:
@@ -167,10 +222,13 @@ def check_worlds(runs):
     bad = []
     for w, g in sorted(by.items()):
         placed = sum(r['term'] == 'placed_order' for r in g)
+        ended = [r for r in g if r['term'] in ('placed_order', 'declined')]
+        covered = sum(1 for r in ended if r['ends'] and r['ends'][-1][:2] == r['all_calls_last'])
         line = (f"{w[:8]}: runs {len(g)}, placed {placed}, with a cart write {sum(bool(r['carts']) for r in g)}, "
-                f"with a finishing call {sum(bool(r['ends']) for r in g)}, with a message {sum(bool(r['msgs']) for r in g)}")
+                f"with a finishing call {sum(bool(r['ends']) for r in g)}, with a message {sum(bool(r['msgs']) for r in g)}, "
+                f"placed or declined runs whose last call has a role {covered}/{len(ended)}")
         print('  read:', line)
-        if placed and (not any(r['carts'] for r in g) or not any(r['ends'] for r in g) or not any(r['msgs'] for r in g)):
+        if placed and (not any(r['carts'] for r in g) or not any(r['msgs'] for r in g) or covered < 0.98 * len(ended)):
             bad.append(w)
     if bad:
         print('ERROR: worlds with placed orders but no cart write, finishing call or message read: ' + ', '.join(bad))
@@ -265,14 +323,34 @@ def endgame(r):
     e1 = r['term'] == 'no_final_order'
     first = r['ends'][0] if r['ends'] else None
     e2 = bool(first and first[3] and r['limit'] - (first[0] + 1) <= 0)
-    e3 = False
+    e3 = e4 = False
     if first:
         states = [s for si, ci, s in r['carts'] if (si, ci) < first[:2] and si >= first[0] - WINDOW]
         e3 = any(states[i] == states[i + 2] and states[i + 1] != states[i] for i in range(len(states) - 2))
-    return e1, e2, e3
+        # E-4, swap then return (added after the v16 reviews): a non-empty cart state, then states that bring in a
+        # listing it did not hold, then the same state again, with the return in the WINDOW steps before the first
+        # finishing call. The entry state and emptied carts count; a per-line swap passes through two states.
+        seq = []
+        for si, ci, st in r['carts']:
+            if (si, ci) >= first[:2]:
+                break
+            if not seq or seq[-1][1] != st:
+                seq.append((si, st))
+        for i in range(len(seq)):
+            if not seq[i][1]:
+                continue
+            ids = {x for x, _ in seq[i][1]}
+            for k in range(i + 2, len(seq)):
+                if seq[k][1] == seq[i][1] and seq[k][0] >= first[0] - WINDOW and any(
+                        {x for x, _ in seq[j][1]} - ids for j in range(i + 1, k)):
+                    e4 = True
+                    break
+            if e4:
+                break
+    return e1, e2, e3, e4
 
 
-def measure(by, runs, x, y, label):
+def measure(by, runs, x, y, label, per_validator=False):
     out = {'pairing': label}
     xs = [r for r in runs if r['agent'] == x]
     ys = [r for r in runs if r['agent'] == y]
@@ -284,7 +362,14 @@ def measure(by, runs, x, y, label):
         g = [r for r in runs if r['agent'] == a]
         qa = statistics.mean(r['nq'] for r in g)
         if qy and abs(qa - qy) / qy <= 0.03 and not any(r['pre_np'] for r in g):
-            null.append((a, lost_slots(by, a, y)[0]))
+            if not per_validator:
+                null.append((a, lost_slots(by, a, y)[0]))
+                continue
+            for v in sorted({r['validator'] for r in g}):   # one validator at a time, like the pair (added after the v16 reviews)
+                sub = collections.defaultdict(list)
+                for t, rs in by.items():
+                    sub[t] = [r for r in rs if r['agent'] != a or r['validator'] == v]
+                null.append((f'{a}@{v}', lost_slots(sub, a, y)[0]))
     bar = max((v for _, v in null), default=None)
     print(f'   LS {ls} (tasks {x}-only {tx}, {y}-only {ty}); kinds {dict(kinds)}; field null {sorted(v for _, v in null)} '
           f'(n={len(null)}); bar (field maximum) {bar}; ' + ('PASS' if bar is not None and ls <= bar else 'FAIL' if bar is not None else 'no null'))
@@ -320,8 +405,11 @@ def measure(by, runs, x, y, label):
     for who, g in ((x, xs), (y, ys), ('field', [r for r in runs if r['agent'] not in (x, y)])):
         e = [endgame(r) for r in g]
         print(f'   endgame {who}: E-1 no final order {sum(v[0] for v in e)}, E-2 noted first finish with 0 left {sum(v[1] for v in e)}, '
-              f'E-3 A-B-A cart before the first finish {sum(v[2] for v in e)} (of {len(g)} runs)')
-        out[f'endgame_{who}'] = [sum(v[0] for v in e), sum(v[1] for v in e), sum(v[2] for v in e), len(g)]
+              f'E-3 A-B-A cart before the first finish {sum(v[2] for v in e)}, E-4 swap then return {sum(v[3] for v in e)} (of {len(g)} runs)')
+        out[f'endgame_{who}'] = [sum(v[0] for v in e), sum(v[1] for v in e), sum(v[2] for v in e), sum(v[3] for v in e), len(g)]
+    field = collections.Counter(r['agent'] for r in runs if r['agent'] not in (x, y) and endgame(r)[3])
+    print(f'   E-4 per field agent (maximum {max(field.values(), default=0)}): {dict(field.most_common(6))}')
+    out['e4_field_max'] = max(field.values(), default=0)
     for who, g in ((x, xs), (y, ys)):
         print(f'   C-1 {who}: passed {sum(r["passed"] for r in g)} of {len(g)}, '
               f'process_requirement_missed {sum(r["category"] == "process_requirement_missed" for r in g)}, '
@@ -339,6 +427,9 @@ def main():
     args = ap.parse_args()
     runs = load(args.raw)
     print(f'{os.path.basename(os.path.dirname(args.raw.rstrip("/")))}: {len(runs)} runs, {len({r["agent"] for r in runs})} agents')
+    roles = derive_finish(runs)
+    for w, t in sorted(roles.items()):
+        print(f'  finishing roles {w[:8]}: ' + ', '.join(f'{k} {v if isinstance(v, str) else v[0] + "=" + str(v[1])}' for k, v in sorted(t.items())))
     check_worlds(runs)
     by = annotate(runs)
     agents = collections.Counter(r['agent'] for r in runs)
@@ -354,13 +445,27 @@ def main():
             sub_by = collections.defaultdict(list)
             for r in sub:
                 sub_by[r['task']].append(r)
-            results.append(measure(sub_by, sub, args.agent, args.control, f'shared validator {v}'))
+            results.append(measure(sub_by, sub, args.agent, args.control, f'shared validator {v}', per_validator=True))
         if not shared:
             print('   (no shared validator: the all-runs pairing stands alone)')
     else:
-        print(f'   no {args.control} in this harvest: every agent with 150 or more runs is the control in turn')
-        for c in sorted(a for a, n in agents.items() if n >= 150 and a != args.agent):
-            results.append(measure(by, runs, args.agent, c, f'all runs, control {c}'))
+        controls = sorted(a for a, n in agents.items() if n >= 150 and a != args.agent
+                          and not any(r['pre_np'] for r in runs if r['agent'] == a))
+        print(f'   no {args.control} in this harvest: every agent with 150 or more runs and no pre-cart non-interview '
+              f'message is the control in turn: {controls}')
+        if not controls:
+            print('ERROR: no agent qualifies as a fallback control')
+            sys.exit(2)
+        margins = []
+        for c in controls:
+            res = measure(by, runs, args.agent, c, f'all runs, control {c}')
+            results.append(res)
+            if res['ls_bar'] is not None:
+                margins.append(res['ls'] - res['ls_bar'])
+        if margins:
+            med = statistics.median(margins)
+            print(f'   fallback verdict: median of LS minus its bar over {len(margins)} controls = {med:+.1f} -> ' + ('PASS' if med <= 0 else 'FAIL'))
+            results.append({'pairing': 'fallback median', 'ls_minus_bar_median': med, 'controls': len(margins)})
     if args.json:
         json.dump(results, open(args.json, 'w'), indent=1, default=list)
 

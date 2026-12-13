@@ -1,0 +1,218 @@
+race52-2026-12-13: 4140 runs, 23 agents
+  finishing roles w-0a1d70: TaskWrapUp LookupUsing={'commit': 'buy', 'no_order': 'refuse'}
+  finishing roles w-8e8aeb: order_item buy, pass_request refuse
+  finishing roles w-b8a5cf: order_end lookup_using={'checkout': 'buy', 'pass': 'refuse'}
+  read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 1380, with a message 1362, placed or declined runs whose last call has a role 1374/1374
+  read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1380, with a message 1361, placed or declined runs whose last call has a role 1380/1380
+  read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 1380, with a message 1340, placed or declined runs whose last call has a role 1378/1378
+   no no_such_agent in this harvest: every agent with 150 or more runs and no pre-cart non-interview message is the control in turn: ['Cooooool', 'Curlew2', 'Knight', 'MINATO', 'Nobody loves nobody', 'ORO4', 'ORO7', 'Pinnacle', 'Star', 'Tidewater', 'Vanguard', 'XING', 'emerald', 'engineer', 'lumos', 'sasu_v8', 'sk8', 'sword', 'youth']
+== all runs, control Cooooool: train 180 runs, Cooooool 180 runs
+   LS 12 (tasks train-only 12, Cooooool-only 0); kinds {'unused': 6, 'gate': 10, 'other': 2}; field null [-4, -2, -2, -1, -1, -1, -1, -1, -1, -1, 0, 0, 0, 4, 5] (n=15); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 412 (-4.6%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/177, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +0.8 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Cooooool: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 12 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 128 (of 3780 runs)
+   E-4 per field agent (maximum 11): {'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Cooooool: passed 59 of 180, process_requirement_missed 75, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Curlew2: train 180 runs, Curlew2 180 runs
+   LS 12 (tasks train-only 13, Curlew2-only 1); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, -1, -1, -1, -1, 0, 0, 0, 0, 1, 1, 4] (n=14); bar (field maximum) 4; FAIL
+   G1-2 property questions 393 against 413 (-4.8%; bar -2%) FAIL | per world w-0a1d70 113/118, w-8e8aeb 175/179, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -2.4 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Curlew2: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 3, E-4 swap then return 7 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 40, E-4 swap then return 133 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Curlew2: passed 58 of 180, process_requirement_missed 65, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Knight: train 180 runs, Knight 180 runs
+   LS 12 (tasks train-only 13, Knight-only 1); kinds {'unused': 7, 'other': 3, 'gate': 10}; field null [-4, -2, -2, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 4, 5] (n=15); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 412 (-4.6%; bar -2%) FAIL | per world w-0a1d70 113/118, w-8e8aeb 175/178, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -5.6 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Knight: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 11 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 129 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Knight: passed 64 of 180, process_requirement_missed 69, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control MINATO: train 180 runs, MINATO 180 runs
+   LS 13 (tasks train-only 14, MINATO-only 1); kinds {'unused': 8, 'other': 3, 'gate': 10}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 414 (-5.1%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/117
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +4.0 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame MINATO: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1, E-4 swap then return 4 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 42, E-4 swap then return 136 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 MINATO: passed 59 of 180, process_requirement_missed 68, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Nobody loves nobody: train 180 runs, Nobody loves nobody 180 runs
+   LS 8 (tasks train-only 9, Nobody loves nobody-only 1); kinds {'unused': 3, 'gate': 10}; field null [-8, -6, -6, -5, -5, -5, -5, -5, -5, -5, -5, -4, -4, -4, 1] (n=15); bar (field maximum) 1; FAIL
+   G1-2 property questions 393 against 407 (-3.4%; bar -2%) FAIL | per world w-0a1d70 113/116, w-8e8aeb 175/175, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -0.4 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Nobody loves nobody: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 6 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 134 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Nobody loves nobody: passed 61 of 180, process_requirement_missed 89, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control ORO4: train 180 runs, ORO4 180 runs
+   LS 12 (tasks train-only 15, ORO4-only 3); kinds {'unused': 8, 'other': 5, 'gate': 10}; field null [-4, -2, -2, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 414 (-5.1%; bar -2%) FAIL | per world w-0a1d70 113/117, w-8e8aeb 175/178, w-b8a5cf 105/119
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -6.0 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame ORO4: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 4, E-4 swap then return 7 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 39, E-4 swap then return 133 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 ORO4: passed 64 of 180, process_requirement_missed 75, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control ORO7: train 180 runs, ORO7 180 runs
+   LS 14 (tasks train-only 14, ORO7-only 0); kinds {'unused': 8, 'other': 3, 'gate': 10}; field null [-2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 6] (n=14); bar (field maximum) 6; FAIL
+   G1-2 property questions 393 against 415 (-5.3%; bar -2%) FAIL | per world w-0a1d70 113/120, w-8e8aeb 175/179, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -2.8 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame ORO7: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 5 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 135 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 ORO7: passed 58 of 180, process_requirement_missed 62, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Pinnacle: train 180 runs, Pinnacle 180 runs
+   LS 13 (tasks train-only 13, Pinnacle-only 0); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 414 (-5.1%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/179, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -7.5 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Pinnacle: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1, E-4 swap then return 7 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 42, E-4 swap then return 133 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Pinnacle: passed 63 of 180, process_requirement_missed 61, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Star: train 180 runs, Star 180 runs
+   LS 13 (tasks train-only 13, Star-only 0); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 413 (-4.8%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -7.5 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Star: E-1 no final order 1, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 1, E-4 swap then return 7 (of 180 runs)
+   endgame field: E-1 no final order 3, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 42, E-4 swap then return 133 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Star: passed 64 of 180, process_requirement_missed 65, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Tidewater: train 180 runs, Tidewater 180 runs
+   LS 14 (tasks train-only 14, Tidewater-only 0); kinds {'unused': 8, 'other': 3, 'gate': 10}; field null [-2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 6] (n=14); bar (field maximum) 6; FAIL
+   G1-2 property questions 393 against 415 (-5.3%; bar -2%) FAIL | per world w-0a1d70 113/120, w-8e8aeb 175/179, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +2.0 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Tidewater: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 0, E-4 swap then return 4 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 43, E-4 swap then return 136 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Tidewater: passed 53 of 180, process_requirement_missed 75, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control Vanguard: train 180 runs, Vanguard 180 runs
+   LS -37 (tasks train-only 8, Vanguard-only 45); kinds {'unused': 8, 'other': 2, 'gate': 1}; field null [] (n=0); bar (field maximum) None; no null
+   G1-2 property questions 393 against 250 (+57.2%; bar -2%) PASS | per world w-0a1d70 113/88, w-8e8aeb 175/122, w-b8a5cf 105/40
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +34.1 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame Vanguard: E-1 no final order 2, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1, E-4 swap then return 1 (of 180 runs)
+   endgame field: E-1 no final order 2, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 42, E-4 swap then return 139 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 Vanguard: passed 10 of 180, process_requirement_missed 84, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control XING: train 180 runs, XING 180 runs
+   LS 7 (tasks train-only 15, XING-only 8); kinds {'unused': 10, 'other': 3, 'gate': 10}; field null [-5, -5, -1, 7, 8] (n=5); bar (field maximum) 8; PASS
+   G1-2 property questions 393 against 400 (-1.8%; bar -2%) PASS | per world w-0a1d70 113/120, w-8e8aeb 175/160, w-b8a5cf 105/120
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -5.6 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame XING: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1, E-4 swap then return 6 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 42, E-4 swap then return 134 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 XING: passed 71 of 180, process_requirement_missed 69, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control emerald: train 180 runs, emerald 180 runs
+   LS 13 (tasks train-only 14, emerald-only 1); kinds {'unused': 8, 'other': 3, 'gate': 10}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 414 (-5.1%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/117
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -3.2 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame emerald: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1, E-4 swap then return 6 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 42, E-4 swap then return 134 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 emerald: passed 63 of 180, process_requirement_missed 59, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control engineer: train 180 runs, engineer 180 runs
+   LS 0 (tasks train-only 12, engineer-only 12); kinds {'unused': 6, 'other': 4, 'gate': 9}; field null [-7, 1] (n=2); bar (field maximum) 1; PASS
+   G1-2 property questions 393 against 392 (+0.3%; bar -2%) PASS | per world w-0a1d70 113/103, w-8e8aeb 175/179, w-b8a5cf 105/110
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -5.6 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame engineer: E-1 no final order 1, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 8 (of 180 runs)
+   endgame field: E-1 no final order 3, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 132 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'Curlew2': 7, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 engineer: passed 64 of 180, process_requirement_missed 63, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control lumos: train 180 runs, lumos 180 runs
+   LS 16 (tasks train-only 16, lumos-only 0); kinds {'unused': 10, 'other': 5, 'gate': 10}; field null [2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 8] (n=14); bar (field maximum) 8; FAIL
+   G1-2 property questions 393 against 418 (-6.0%; bar -2%) FAIL | per world w-0a1d70 113/120, w-8e8aeb 175/178, w-b8a5cf 105/120
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +2.0 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame lumos: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 12, E-4 swap then return 11 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 31, E-4 swap then return 129 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 lumos: passed 51 of 180, process_requirement_missed 88, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control sasu_v8: train 180 runs, sasu_v8 180 runs
+   LS 13 (tasks train-only 13, sasu_v8-only 0); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 413 (-4.8%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -2.4 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame sasu_v8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 9 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 131 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'engineer': 8, 'Curlew2': 7, 'Pinnacle': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 sasu_v8: passed 60 of 180, process_requirement_missed 65, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control sk8: train 180 runs, sk8 180 runs
+   LS 13 (tasks train-only 13, sk8-only 0); kinds {'unused': 8, 'other': 1, 'gate': 10}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 414 (-5.1%; bar -2%) FAIL | per world w-0a1d70 113/120, w-8e8aeb 175/177, w-b8a5cf 105/117
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: +1.2 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame sk8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 4 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 136 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 sk8: passed 57 of 180, process_requirement_missed 79, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control sword: train 180 runs, sword 180 runs
+   LS 13 (tasks train-only 13, sword-only 0); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 413 (-4.8%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -0.8 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame sword: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 0, E-4 swap then return 4 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 43, E-4 swap then return 136 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 sword: passed 64 of 180, process_requirement_missed 73, runs with a non-interview message before the first cart write 0 (report)
+== all runs, control youth: train 180 runs, youth 180 runs
+   LS -1 (tasks train-only 13, youth-only 14); kinds {'unused': 7, 'other': 4, 'gate': 9}; field null [-8, -1] (n=2); bar (field maximum) -1; PASS
+   G1-2 property questions 393 against 390 (+0.8%; bar -2%) PASS | per world w-0a1d70 113/102, w-8e8aeb 175/178, w-b8a5cf 105/110
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -9.1 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4, E-4 swap then return 11 (of 180 runs)
+   endgame youth: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 2, E-4 swap then return 7 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 41, E-4 swap then return 133 (of 3780 runs)
+   E-4 per field agent (maximum 12): {'Cooooool': 12, 'lumos': 11, 'Knight': 11, 'sasu_v8': 9, 'engineer': 8, 'Curlew2': 7}
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 youth: passed 65 of 180, process_requirement_missed 74, runs with a non-interview message before the first cart write 0 (report)
+   fallback verdict: median of LS minus its bar over 18 controls = +8.0 -> FAIL
