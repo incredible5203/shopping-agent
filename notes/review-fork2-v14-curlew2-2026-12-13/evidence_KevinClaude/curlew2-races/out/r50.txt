@@ -1,0 +1,290 @@
+==== r50: field 14 agents with feedback, 2520 runs; tasks 90; train = train v1 (fork_2 v0)
+  runs with feedback: Curlew2 180, sasu_v8 180, train 180; verdicts: 180, 180, 180
+  pacing worlds (a pacing reply pool exists): ['w-fd20e8e53ab7'] of ['w-211220fc0605', 'w-9cae654f0769', 'w-fd20e8e53ab7']
+  task item count: {'one': 41, 'several': 49}; tasks passable 54, passable by an order 53; tasks with a held-back property 64
+
+## 1. Passes (share of runs; task-paired)
+  Curlew2  passed 81/180; one-item 67/82; several-item 14/98
+  sasu_v8  passed 68/180; one-item 54/82; several-item 14/98
+  train    passed 61/180; one-item 52/82; several-item 9/98
+  all tasks
+    Curlew2 vs sasu_v8   45.0% vs  37.8%  diff  +7.2 pp [-0.6, +15.0]  tasks +17/-6/=67 p=0.035 (n=90)
+    Curlew2 vs train     45.0% vs  33.9%  diff +11.1 pp [+3.3, +18.9]  tasks +19/-4/=67 p=0.003 (n=90)
+  pass (pacing worlds)
+    Curlew2 vs sasu_v8   41.7% vs  31.7%  diff +10.0 pp [+0.0, +21.7]  tasks +5/-1/=24 p=0.219 (n=30)
+    Curlew2 vs train     41.7% vs  33.3%  diff  +8.3 pp [+0.0, +18.3]  tasks +5/-1/=24 p=0.219 (n=30)
+  pass (non-pacing worlds)
+    Curlew2 vs sasu_v8   46.7% vs  40.8%  diff  +5.8 pp [-4.2, +15.8]  tasks +12/-5/=43 p=0.143 (n=60)
+    Curlew2 vs train     46.7% vs  34.2%  diff +12.5 pp [+1.7, +23.3]  tasks +14/-3/=43 p=0.013 (n=60)
+  one-item tasks
+    Curlew2 vs sasu_v8   81.7% vs  65.9%  diff +15.9 pp [+3.7, +29.3]  tasks +12/-3/=26 p=0.035 (n=41)
+    Curlew2 vs train     81.7% vs  63.4%  diff +18.3 pp [+4.9, +31.7]  tasks +14/-2/=25 p=0.004 (n=41)
+  several-item tasks
+    Curlew2 vs sasu_v8   14.3% vs  14.3%  diff  +0.0 pp [-9.2, +8.2]  tasks +5/-3/=41 p=0.727 (n=49)
+    Curlew2 vs train     14.3% vs   9.2%  diff  +5.1 pp [-3.1, +14.3]  tasks +5/-2/=42 p=0.453 (n=49)
+
+## 2. Failure categories (runs)
+                          passed  wrong item ordered       wrong decline        process miss  not_the_best_optio      did not finish     needs_not_found      changes_missed
+  Curlew2                     81                   3                  26                  66                   4                   0                   0                   0
+  sasu_v8                     68                   6                  28                  65                  13                   0                   0                   0
+  train                       61                   4                  33                  69                  12                   0                   1                   0
+  Curlew2  one                       67                   0                   3                  10                   2                   0                   0                   0
+  sasu_v8  one                       54                   1                   3                  18                   6                   0                   0                   0
+  train    one                       52                   2                   4                  16                   8                   0                   0                   0
+  Curlew2  several                   14                   3                  23                  56                   2                   0                   0                   0
+  sasu_v8  several                   14                   5                  25                  47                   7                   0                   0                   0
+  train    several                    9                   2                  29                  53                   4                   0                   1                   0
+  process misses by ending (all three agents): {('process miss', 'placed_order'): 200}
+  share of runs: wrong item ordered
+    Curlew2 vs sasu_v8    1.7% vs   3.3%  diff  -1.7 pp [-3.9, +0.0]  tasks +0/-3/=87 p=0.250 (n=90)
+    Curlew2 vs train      1.7% vs   2.2%  diff  -0.6 pp [-3.9, +2.2]  tasks +2/-2/=86 p=1.000 (n=90)
+  share of runs: wrong decline
+    Curlew2 vs sasu_v8   14.4% vs  15.6%  diff  -1.1 pp [-7.2, +5.0]  tasks +6/-9/=75 p=0.607 (n=90)
+    Curlew2 vs train     14.4% vs  18.3%  diff  -3.9 pp [-9.4, +1.7]  tasks +5/-11/=74 p=0.210 (n=90)
+  share of runs: process miss
+    Curlew2 vs sasu_v8   36.7% vs  36.1%  diff  +0.6 pp [-8.3, +10.0]  tasks +16/-16/=58 p=1.000 (n=90)
+    Curlew2 vs train     36.7% vs  38.3%  diff  -1.7 pp [-9.4, +6.1]  tasks +11/-16/=63 p=0.442 (n=90)
+  share of runs: not_the_best_option
+    Curlew2 vs sasu_v8    2.2% vs   7.2%  diff  -5.0 pp [-10.0, -1.1]  tasks +1/-7/=82 p=0.070 (n=90)
+    Curlew2 vs train      2.2% vs   6.7%  diff  -4.4 pp [-8.9, -1.1]  tasks +1/-7/=82 p=0.070 (n=90)
+
+## 3. First divergence stage, failed runs on passable tasks
+  Curlew2  runs on passable tasks 108, failed 27: dialogue 25, choice 2, ending 0, same order 0
+      dialogue   asked in a stack 13; asked never 12
+      choice     no accepted listing in the order 2
+  sasu_v8  runs on passable tasks 108, failed 40: dialogue 27, choice 7, ending 2, same order 4
+      dialogue   asked in a stack 14; asked never 12; asked alone 1
+      choice     no accepted listing in the order 5; order holds an accepted listing 2
+      ending     declined; accepted listing shown 1; declined; accepted listing carted 1
+      same order process_requirement_missed 2; not_the_best_option 2
+  train    runs on passable tasks 108, failed 47: dialogue 31, choice 10, ending 3, same order 3
+      dialogue   asked never 17; asked in a stack 12; asked alone 2
+      choice     no accepted listing in the order 9; ordered where the field passed by declining 1
+      ending     declined; accepted listing carted 2; declined; accepted listing shown 1
+      same order not_the_best_option 2; process_requirement_missed 1
+  share of runs on passable tasks failing first at: dialogue
+    Curlew2 vs sasu_v8   23.1% vs  25.0%  diff  -1.9 pp [-13.9, +11.1]  tasks +9/-12/=33 p=0.664 (n=54)
+    Curlew2 vs train     23.1% vs  28.7%  diff  -5.6 pp [-16.7, +5.6]  tasks +6/-12/=36 p=0.238 (n=54)
+  share of runs on passable tasks failing first at: choice
+    Curlew2 vs sasu_v8    1.9% vs   6.5%  diff  -4.6 pp [-9.3, -0.9]  tasks +0/-5/=49 p=0.062 (n=54)
+    Curlew2 vs train      1.9% vs   9.3%  diff  -7.4 pp [-13.9, -1.9]  tasks +0/-6/=48 p=0.031 (n=54)
+  share of runs on passable tasks failing first at: ending
+    Curlew2 vs sasu_v8    0.0% vs   1.9%  diff  -1.9 pp [-4.6, +0.0]  tasks +0/-2/=52 p=0.500 (n=54)
+    Curlew2 vs train      0.0% vs   2.8%  diff  -2.8 pp [-5.6, +0.0]  tasks +0/-3/=51 p=0.250 (n=54)
+  share of runs on passable tasks failing first at: same order
+    Curlew2 vs sasu_v8    0.0% vs   3.7%  diff  -3.7 pp [-9.3, +0.0]  tasks +0/-2/=52 p=0.500 (n=54)
+    Curlew2 vs train      0.0% vs   2.8%  diff  -2.8 pp [-7.4, +0.0]  tasks +0/-2/=52 p=0.500 (n=54)
+
+## 4. Dialogue
+  messages
+    Curlew2 vs sasu_v8  2.98 vs 2.99  diff -0.01 [-0.03, +0.01]  tasks +1/-3/=86 p=0.625 (n=90)
+    Curlew2 vs train    2.98 vs 2.98  diff +0.00 [-0.02, +0.03]  tasks +1/-2/=87 p=1.000 (n=90)
+  questions
+    Curlew2 vs sasu_v8  2.94 vs 2.96  diff -0.02 [-0.04, -0.01]  tasks +0/-4/=86 p=0.125 (n=90)
+    Curlew2 vs train    2.94 vs 2.96  diff -0.02 [-0.06, +0.02]  tasks +2/-4/=84 p=0.688 (n=90)
+  props/question
+    Curlew2 vs sasu_v8  3.55 vs 2.14  diff +1.42 [+1.19, +1.63]  tasks +74/-5/=11 p=0.000 (n=90)
+    Curlew2 vs train    3.55 vs 1.64  diff +1.91 [+1.62, +2.20]  tasks +83/-3/=4 p=0.000 (n=90)
+  stacked share
+    Curlew2 vs sasu_v8   84.1% vs  87.8%  diff  -3.7 pp [-7.4, -0.2]  tasks +9/-19/=62 p=0.087 (n=90)
+    Curlew2 vs train     84.1% vs  46.6%  diff +37.5 pp [+28.5, +46.5]  tasks +52/-8/=30 p=0.000 (n=90)
+  distinct props (one)
+    Curlew2 vs sasu_v8  7.78 vs 5.87  diff +1.91 [+1.18, +2.63]  tasks +29/-9/=3 p=0.002 (n=41)
+    Curlew2 vs train    7.78 vs 6.11  diff +1.67 [+0.90, +2.41]  tasks +28/-9/=4 p=0.003 (n=41)
+  distinct props (several)
+    Curlew2 vs sasu_v8  9.57 vs 5.60  diff +3.97 [+3.11, +4.80]  tasks +39/-6/=4 p=0.000 (n=49)
+    Curlew2 vs train    9.57 vs 3.46  diff +6.11 [+5.03, +7.14]  tasks +47/-2/=0 p=0.000 (n=49)
+  items named (several)
+    Curlew2 vs sasu_v8  2.36 vs 2.46  diff -0.10 [-0.20, -0.01]  tasks +2/-7/=40 p=0.180 (n=49)
+    Curlew2 vs train    2.36 vs 2.60  diff -0.24 [-0.38, -0.12]  tasks +2/-13/=34 p=0.007 (n=49)
+  held named exact
+    Curlew2 vs sasu_v8   78.5% vs  72.1%  diff  +6.4 pp [-0.2, +13.9]  tasks +12/-6/=46 p=0.238 (n=64)
+    Curlew2 vs train     78.5% vs  67.0%  diff +11.5 pp [+2.1, +21.1]  tasks +22/-9/=33 p=0.029 (n=64)
+  held named loose
+    Curlew2 vs sasu_v8   84.2% vs  75.4%  diff  +8.8 pp [+1.6, +16.6]  tasks +14/-6/=44 p=0.115 (n=64)
+    Curlew2 vs train     84.2% vs  70.9%  diff +13.3 pp [+3.9, +22.7]  tasks +20/-6/=38 p=0.009 (n=64)
+  held never asked (run has one)
+    Curlew2 vs sasu_v8   24.2% vs  33.6%  diff  -9.4 pp [-19.5, +0.0]  tasks +6/-11/=47 p=0.332 (n=64)
+    Curlew2 vs train     24.2% vs  35.9%  diff -11.7 pp [-23.4, +0.0]  tasks +7/-15/=42 p=0.134 (n=64)
+  questions naming held
+    Curlew2 vs sasu_v8   52.9% vs  45.3%  diff  +7.6 pp [+2.2, +12.9]  tasks +25/-11/=28 p=0.029 (n=64)
+    Curlew2 vs train     52.9% vs  38.7%  diff +14.2 pp [+8.3, +20.2]  tasks +33/-9/=22 p=0.000 (n=64)
+  held heard share
+    Curlew2 vs sasu_v8   65.2% vs  63.3%  diff  +2.0 pp [-9.4, +13.3]  tasks +20/-15/=29 p=0.500 (n=64)
+    Curlew2 vs train     65.2% vs  57.4%  diff  +7.8 pp [-2.3, +17.6]  tasks +23/-11/=30 p=0.058 (n=64)
+  held all heard
+    Curlew2 vs sasu_v8   53.1% vs  53.1%  diff  +0.0 pp [-12.5, +12.5]  tasks +15/-14/=35 p=1.000 (n=64)
+    Curlew2 vs train     53.1% vs  46.9%  diff  +6.2 pp [-4.7, +17.2]  tasks +17/-11/=36 p=0.345 (n=64)
+  requirements heard (count)
+    Curlew2 vs sasu_v8  0.69 vs 0.67  diff +0.02 [-0.09, +0.13]  tasks +22/-17/=51 p=0.522 (n=90)
+    Curlew2 vs train    0.69 vs 0.61  diff +0.08 [-0.03, +0.19]  tasks +22/-12/=56 p=0.121 (n=90)
+  held named loose (one)
+    Curlew2 vs sasu_v8   94.3% vs  84.4%  diff  +9.9 pp [+2.1, +20.3]  tasks +5/-0/=19 p=0.062 (n=24)
+    Curlew2 vs train     94.3% vs  93.2%  diff  +1.0 pp [-5.2, +7.3]  tasks +2/-1/=21 p=1.000 (n=24)
+  held heard share (one)
+    Curlew2 vs sasu_v8   79.2% vs  72.9%  diff  +6.2 pp [-14.6, +27.1]  tasks +8/-5/=11 p=0.581 (n=24)
+    Curlew2 vs train     79.2% vs  80.2%  diff  -1.0 pp [-18.8, +15.6]  tasks +8/-5/=11 p=0.581 (n=24)
+  held all heard (one)
+    Curlew2 vs sasu_v8   77.1% vs  68.8%  diff  +8.3 pp [-14.6, +31.2]  tasks +7/-5/=12 p=0.774 (n=24)
+    Curlew2 vs train     77.1% vs  75.0%  diff  +2.1 pp [-16.7, +20.8]  tasks +7/-5/=12 p=0.774 (n=24)
+  pass, task has held-back (one)
+    Curlew2 vs sasu_v8   81.2% vs  58.3%  diff +22.9 pp [+2.1, +43.8]  tasks +10/-3/=11 p=0.092 (n=24)
+    Curlew2 vs train     81.2% vs  60.4%  diff +20.8 pp [+0.0, +41.7]  tasks +10/-2/=12 p=0.039 (n=24)
+  pass, no held-back (one)
+    Curlew2 vs sasu_v8   82.4% vs  76.5%  diff  +5.9 pp [+0.0, +14.7]  tasks +2/-0/=15 p=0.500 (n=17)
+    Curlew2 vs train     82.4% vs  67.6%  diff +14.7 pp [+2.9, +29.4]  tasks +4/-0/=13 p=0.125 (n=17)
+  held named loose (several)
+    Curlew2 vs sasu_v8   78.1% vs  70.0%  diff  +8.1 pp [-1.9, +18.8]  tasks +9/-6/=25 p=0.607 (n=40)
+    Curlew2 vs train     78.1% vs  57.5%  diff +20.6 pp [+6.9, +35.0]  tasks +18/-5/=17 p=0.011 (n=40)
+  held heard share (several)
+    Curlew2 vs sasu_v8   56.9% vs  57.5%  diff  -0.6 pp [-14.4, +13.1]  tasks +12/-10/=18 p=0.832 (n=40)
+    Curlew2 vs train     56.9% vs  43.8%  diff +13.1 pp [+1.2, +25.6]  tasks +15/-6/=19 p=0.078 (n=40)
+  held all heard (several)
+    Curlew2 vs sasu_v8   38.8% vs  43.8%  diff  -5.0 pp [-20.0, +10.0]  tasks +8/-9/=23 p=1.000 (n=40)
+    Curlew2 vs train     38.8% vs  30.0%  diff  +8.8 pp [-5.0, +22.5]  tasks +10/-6/=24 p=0.454 (n=40)
+  pass, task has held-back (several)
+    Curlew2 vs sasu_v8   12.5% vs  12.5%  diff  +0.0 pp [-11.2, +10.0]  tasks +5/-3/=32 p=0.727 (n=40)
+    Curlew2 vs train     12.5% vs   6.2%  diff  +6.2 pp [-3.8, +17.5]  tasks +5/-2/=33 p=0.453 (n=40)
+  pass, no held-back (several)
+    Curlew2 vs sasu_v8   22.2% vs  22.2%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=9 p=1.000 (n=9)
+    Curlew2 vs train     22.2% vs  22.2%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=9 p=1.000 (n=9)
+  -- question width and reply class by message position (runs pooled; events)
+    Curlew2  msg1: n=180 width 2.54 req 29% nopref 34% conf 20% pace 16% | msg2: n=180 width 3.02 req 22% nopref 38% conf 31% pace 9% | msg3: n=177 width 4.87 req 18% nopref 43% conf 33% pace 6%
+    sasu_v8  msg1: n=180 width 2.00 req 26% nopref 35% conf 27% pace 12% | msg2: n=180 width 1.92 req 20% nopref 42% conf 28% pace 10% | msg3: n=179 width 2.41 req 21% nopref 41% conf 32% pace 5%
+    train    msg1: n=180 width 1.45 req 28% nopref 36% conf 32% pace 4% | msg2: n=180 width 1.41 req 16% nopref 43% conf 36% pace 6% | msg3: n=177 width 2.05 req 17% nopref 45% conf 31% pace 7%
+  -- reply class by question width (whole field, questions only; events)
+    pacing worlds     one     w1: n=595 req 21% conf 0% pace 2% | w2: n=472 req 10% conf 0% pace 30% | w3: n=162 req 7% conf 0% pace 41% | w4-5: n=3 req 0% conf 0% pace 33% | w6+: n=158 req 0% conf 0% pace 89%
+    pacing worlds     several w1: n=650 req 22% conf 72% pace 2% | w2: n=195 req 18% conf 31% pace 45% | w3: n=103 req 12% conf 17% pace 66% | w4-5: n=9 req 0% conf 11% pace 89% | w6+: n=109 req 0% conf 11% pace 89%
+    non-pacing worlds one     w1: n=173 req 17% conf 0% pace 0% | w2: n=764 req 30% conf 0% pace 0% | w3: n=391 req 16% conf 0% pace 0% | w4-5: n=58 req 24% conf 0% pace 0% | w6+: n=541 req 26% conf 0% pace 0%
+    non-pacing worlds several w1: n=614 req 16% conf 64% pace 0% | w2: n=748 req 27% conf 54% pace 0% | w3: n=601 req 23% conf 56% pace 0% | w4-5: n=54 req 33% conf 59% pace 0% | w6+: n=807 req 33% conf 47% pace 0%
+  held heard share (pacing worlds)
+    Curlew2 vs sasu_v8   61.1% vs  68.1%  diff  -6.9 pp [-27.8, +15.3]  tasks +4/-6/=8 p=0.754 (n=18)
+    Curlew2 vs train     61.1% vs  68.1%  diff  -6.9 pp [-22.2, +6.9]  tasks +3/-5/=10 p=0.727 (n=18)
+  held heard share (non-pacing worlds)
+    Curlew2 vs sasu_v8   66.8% vs  61.4%  diff  +5.4 pp [-8.2, +18.5]  tasks +16/-9/=21 p=0.230 (n=46)
+    Curlew2 vs train     66.8% vs  53.3%  diff +13.6 pp [+1.1, +25.5]  tasks +20/-6/=20 p=0.009 (n=46)
+  -- reply classes (share of messages)
+  reply:requirement
+    Curlew2 vs sasu_v8   23.3% vs  22.4%  diff  +0.9 pp [-3.0, +4.6]  tasks +22/-17/=51 p=0.522 (n=90)
+    Curlew2 vs train     23.3% vs  20.6%  diff  +2.7 pp [-1.0, +6.3]  tasks +22/-13/=55 p=0.175 (n=90)
+  reply:requirement (pacing worlds)
+    Curlew2 vs sasu_v8   16.1% vs  18.3%  diff  -2.2 pp [-8.3, +3.3]  tasks +4/-6/=20 p=0.754 (n=30)
+    Curlew2 vs train     16.1% vs  18.9%  diff  -2.8 pp [-8.3, +2.2]  tasks +3/-6/=21 p=0.508 (n=30)
+  reply:requirement (non-pacing worlds)
+    Curlew2 vs sasu_v8   26.9% vs  24.4%  diff  +2.5 pp [-2.5, +7.5]  tasks +18/-11/=31 p=0.265 (n=60)
+    Curlew2 vs train     26.9% vs  21.5%  diff  +5.4 pp [+0.8, +10.0]  tasks +19/-7/=34 p=0.029 (n=60)
+  reply:no preference
+    Curlew2 vs sasu_v8   38.3% vs  39.4%  diff  -1.1 pp [-4.4, +2.2]  tasks +12/-16/=62 p=0.572 (n=90)
+    Curlew2 vs train     38.3% vs  40.9%  diff  -2.6 pp [-5.7, +0.4]  tasks +9/-16/=65 p=0.230 (n=90)
+  reply:no preference (pacing worlds)
+    Curlew2 vs sasu_v8   33.3% vs  33.9%  diff  -0.6 pp [-7.2, +5.6]  tasks +6/-6/=18 p=1.000 (n=30)
+    Curlew2 vs train     33.3% vs  36.1%  diff  -2.8 pp [-9.4, +2.8]  tasks +6/-7/=17 p=1.000 (n=30)
+  reply:no preference (non-pacing worlds)
+    Curlew2 vs sasu_v8   40.8% vs  42.2%  diff  -1.4 pp [-5.3, +2.5]  tasks +6/-10/=44 p=0.454 (n=60)
+    Curlew2 vs train     40.8% vs  43.3%  diff  -2.5 pp [-6.1, +0.8]  tasks +3/-9/=48 p=0.146 (n=60)
+  reply:confused
+    Curlew2 vs sasu_v8   28.1% vs  29.1%  diff  -0.9 pp [-3.3, +1.7]  tasks +6/-11/=73 p=0.332 (n=90)
+    Curlew2 vs train     28.1% vs  32.9%  diff  -4.7 pp [-8.0, -1.8]  tasks +5/-17/=68 p=0.017 (n=90)
+  reply:confused (pacing worlds)
+    Curlew2 vs sasu_v8   20.0% vs  20.6%  diff  -0.6 pp [-4.4, +3.9]  tasks +1/-3/=26 p=0.625 (n=30)
+    Curlew2 vs train     20.0% vs  28.3%  diff  -8.3 pp [-15.0, -2.2]  tasks +1/-7/=22 p=0.070 (n=30)
+  reply:confused (non-pacing worlds)
+    Curlew2 vs sasu_v8   32.2% vs  33.3%  diff  -1.1 pp [-4.4, +1.9]  tasks +5/-8/=47 p=0.581 (n=60)
+    Curlew2 vs train     32.2% vs  35.1%  diff  -2.9 pp [-6.4, +0.3]  tasks +4/-10/=46 p=0.180 (n=60)
+  reply:pacing
+    Curlew2 vs sasu_v8   10.2% vs   9.1%  diff  +1.1 pp [-0.7, +3.0]  tasks +9/-4/=77 p=0.267 (n=90)
+    Curlew2 vs train     10.2% vs   5.6%  diff  +4.6 pp [+2.2, +7.2]  tasks +17/-3/=70 p=0.003 (n=90)
+  reply:pacing (pacing worlds)
+    Curlew2 vs sasu_v8   30.6% vs  27.2%  diff  +3.3 pp [-2.2, +8.9]  tasks +9/-4/=17 p=0.267 (n=30)
+    Curlew2 vs train     30.6% vs  16.7%  diff +13.9 pp [+7.2, +20.6]  tasks +17/-3/=10 p=0.003 (n=30)
+  -- what the next message does after a no-preference / confused / pacing reply to a question (events)
+    no preference Curlew2  n= 202  a later-listed one alone 1%, overlap plus new properties 26%, other properties, same item 25%, another item 11%, non-question message 1%, no message left 36% | props 2.7 -> 5.0; next reply: requirement 17%, confused 0%, pacing 14%
+    no preference sasu_v8  n= 211  other properties, same item 54%, another item 10%, non-question message 1%, no message left 34% | props 2.0 -> 2.3; next reply: requirement 18%, confused 0%, pacing 9%
+    no preference train    n= 217  other properties, same item 53%, another item 11%, non-question message 1%, no message left 35% | props 1.7 -> 2.3; next reply: requirement 14%, confused 0%, pacing 8%
+    confused      Curlew2  n= 148  first listed alone 5%, overlap plus new properties 3%, another item 51%, non-question message 1%, no message left 39% | props 2.8 -> 4.5; next reply: requirement 21%, confused 77%, pacing 2%
+    confused      sasu_v8  n= 154  first listed alone 1%, overlap plus new properties 1%, other properties, same item 2%, another item 58%, non-question message 1%, no message left 37% | props 2.0 -> 2.3; next reply: requirement 18%, confused 74%, pacing 8%
+    confused      train    n= 176  other properties, same item 5%, another item 64%, non-question message 1%, no message left 31% | props 1.0 -> 1.2; next reply: requirement 16%, confused 79%, pacing 6%
+    pacing        Curlew2  n=  55  first listed alone 82%, no message left 18% | props 2.8 -> 1.0; next reply: requirement 29%, confused 36%, pacing 0%
+    pacing        sasu_v8  n=  49  same property again 2%, first listed alone 80%, no message left 18% | props 2.0 -> 1.0; next reply: requirement 30%, confused 30%, pacing 5%
+    pacing        train    n=  30  first listed alone 57%, no message left 43% | props 2.0 -> 1.0; next reply: requirement 24%, confused 0%, pacing 0%
+  -- stacked questions answered with a requirement: which listed position the reply addressed (all three agents pooled)
+    {'first': 159, 'later': 70, 'not a listed one': 19}; {'2+ held-back listed: reply addressed one': 23, '2+ held-back listed: reply addressed all': 3}
+  -- capture path: a stacked question whose requirement reply addressed the first-listed property and not the second
+    Curlew2  events 62, second is held-back 5, second re-asked later 28, second re-asked alone 0, second then heard 3, held-back second re-asked 5, held-back second then heard 3, messages left after it 49
+    sasu_v8  events 62, second is held-back 6, second re-asked later 2, second re-asked alone 0, second then heard 0, held-back second re-asked 2, held-back second then heard 0, messages left after it 50
+    train    events 29, second is held-back 3, second re-asked later 0, second re-asked alone 0, second then heard 1, held-back second re-asked 0, held-back second then heard 1, messages left after it 21
+
+## 5. Messages that are not questions, and message timing
+  Curlew2  non-question messages 8: {'offer/confirmation': 6, 'relay/advice': 2}; timing {('non-question', 'after carting'): 8, ('question', 'after carting'): 3, ('question', 'before carting'): 526}
+  sasu_v8  non-question messages 6: {'offer/confirmation': 4, 'relay/advice': 1, 'other': 1}; timing {('non-question', 'after carting'): 6, ('question', 'after carting'): 1, ('question', 'before carting'): 532}
+  train    non-question messages 5: {'other': 1, 'relay/advice': 3, 'offer/confirmation': 1}; timing {('non-question', 'after carting'): 5, ('question', 'after carting'): 1, ('question', 'before carting'): 531}
+  non-question messages per run
+    Curlew2 vs sasu_v8  0.04 vs 0.03  diff +0.01 [-0.01, +0.03]  tasks +3/-1/=86 p=0.625 (n=90)
+    Curlew2 vs train    0.04 vs 0.03  diff +0.02 [-0.02, +0.06]  tasks +3/-1/=86 p=0.625 (n=90)
+  runs with a message sent after the first carting
+    Curlew2 vs sasu_v8    6.1% vs   3.9%  diff  +2.2 pp [+0.0, +5.0]  tasks +5/-1/=84 p=0.219 (n=90)
+    Curlew2 vs train      6.1% vs   3.3%  diff  +2.8 pp [-1.1, +7.2]  tasks +5/-1/=84 p=0.219 (n=90)
+
+## 6. Search, listings, steps
+  search:searches
+    Curlew2 vs sasu_v8  12.9 vs 21.4  diff -8.5 [-11.4, -5.9]  tasks +9/-76/=5 p=0.000 (n=90)
+    Curlew2 vs train    12.9 vs 19.5  diff -6.6 [-9.3, -4.2]  tasks +9/-74/=7 p=0.000 (n=90)
+  search:queries
+    Curlew2 vs sasu_v8  8.0 vs 9.8  diff -1.9 [-3.0, -0.9]  tasks +23/-57/=10 p=0.000 (n=90)
+    Curlew2 vs train    8.0 vs 9.4  diff -1.5 [-2.6, -0.4]  tasks +27/-51/=12 p=0.009 (n=90)
+  search:depth
+    Curlew2 vs sasu_v8  2.7 vs 4.7  diff -2.0 [-2.9, -1.3]  tasks +9/-46/=35 p=0.000 (n=90)
+    Curlew2 vs train    2.7 vs 4.5  diff -1.7 [-2.7, -1.0]  tasks +11/-41/=38 p=0.000 (n=90)
+  search:depth>=5
+    Curlew2 vs sasu_v8   12.2% vs  41.7%  diff -29.4 pp [-38.3, -21.1]  tasks +0/-33/=57 p=0.000 (n=90)
+    Curlew2 vs train     12.2% vs  36.1%  diff -23.9 pp [-32.2, -16.1]  tasks +1/-28/=61 p=0.000 (n=90)
+  search:opened
+    Curlew2 vs sasu_v8  7.1 vs 7.7  diff -0.5 [-1.3, +0.3]  tasks +34/-42/=14 p=0.422 (n=90)
+    Curlew2 vs train    7.1 vs 6.7  diff +0.5 [-0.2, +1.2]  tasks +36/-46/=8 p=0.320 (n=90)
+  search:compare calls
+    Curlew2 vs sasu_v8  4.5 vs 6.2  diff -1.7 [-3.1, -0.6]  tasks +17/-35/=38 p=0.018 (n=90)
+    Curlew2 vs train    4.5 vs 6.1  diff -1.6 [-2.8, -0.7]  tasks +15/-38/=37 p=0.002 (n=90)
+  search:seen
+    Curlew2 vs sasu_v8  48.6 vs 92.1  diff -43.5 [-59.4, -30.0]  tasks +12/-74/=4 p=0.000 (n=90)
+    Curlew2 vs train    48.6 vs 83.7  diff -35.1 [-51.6, -21.9]  tasks +12/-73/=5 p=0.000 (n=90)
+  search:steps
+    Curlew2 vs sasu_v8  33.7 vs 45.0  diff -11.3 [-15.3, -7.7]  tasks +16/-71/=3 p=0.000 (n=90)
+    Curlew2 vs train    33.7 vs 41.4  diff -7.7 [-11.1, -4.8]  tasks +16/-71/=3 p=0.000 (n=90)
+
+## 7. Endings
+  Curlew2  endings {'placed_order': 152, 'declined': 28}; declines that passed 2/28
+      carted then declined 3/28 declines (passed 0); failed declines on tasks passed by an order 0: accepted listing {}
+      order-stage refusals: runs 45; kind {'budget': 10, 'stock': 15, 'price': 16, 'relaxed': 2, 'other': 2}; next call {'open': 18, 'cart': 23, 'search': 2, 'order': 1, 'compare': 1}; final {('placed_order', 'passed'): 37, ('placed_order', 'failed'): 8}
+      decline-stage refusals: runs 0; kind {}; next call {}; final {}
+  sasu_v8  endings {'placed_order': 150, 'declined': 30}; declines that passed 2/30
+      carted then declined 25/30 declines (passed 0); failed declines on tasks passed by an order 3: accepted listing {'carted': 2, 'shown': 1}
+      order-stage refusals: runs 46; kind {'price': 18, 'stock': 14, 'relaxed': 2, 'budget': 10, 'other': 2}; next call {'cart': 23, 'open': 12, 'search': 6, 'order': 2, 'compare': 2, 'decline': 1}; final {('placed_order', 'passed'): 27, ('placed_order', 'failed'): 18, ('declined', 'failed'): 1}
+      decline-stage refusals: runs 0; kind {}; next call {}; final {}
+  train    endings {'placed_order': 146, 'declined': 34}; declines that passed 1/34
+      carted then declined 20/34 declines (passed 0); failed declines on tasks passed by an order 4: accepted listing {'carted': 3, 'shown': 1}
+      order-stage refusals: runs 46; kind {'price': 19, 'budget': 9, 'relaxed': 1, 'stock': 15, 'other': 2}; next call {'open': 15, 'cart': 23, 'order': 5, 'search': 2, 'compare': 1}; final {('placed_order', 'passed'): 30, ('placed_order', 'failed'): 15, ('declined', 'failed'): 1}
+      decline-stage refusals: runs 2; kind {'budget': 1, 'relaxed': 1}; next call {'decline': 1, 'cart': 1}; final {('declined', 'failed'): 1, ('placed_order', 'failed'): 1}
+  end:declined
+    Curlew2 vs sasu_v8   15.6% vs  16.7%  diff  -1.1 pp [-7.2, +5.0]  tasks +6/-9/=75 p=0.607 (n=90)
+    Curlew2 vs train     15.6% vs  18.9%  diff  -3.3 pp [-8.9, +2.2]  tasks +6/-11/=73 p=0.332 (n=90)
+  end:wrong decline
+    Curlew2 vs sasu_v8   14.4% vs  15.6%  diff  -1.1 pp [-7.2, +5.0]  tasks +6/-9/=75 p=0.607 (n=90)
+    Curlew2 vs train     14.4% vs  18.3%  diff  -3.9 pp [-9.4, +1.7]  tasks +5/-11/=74 p=0.210 (n=90)
+  end:carted then declined
+    Curlew2 vs sasu_v8    1.7% vs  13.9%  diff -12.2 pp [-18.9, -6.7]  tasks +0/-15/=75 p=0.000 (n=90)
+    Curlew2 vs train      1.7% vs  11.1%  diff  -9.4 pp [-15.6, -4.4]  tasks +1/-13/=76 p=0.002 (n=90)
+  end:failed decline, accepted never shown
+    Curlew2 vs sasu_v8    0.0% vs   0.0%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=53 p=1.000 (n=53)
+    Curlew2 vs train      0.0% vs   0.0%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=53 p=1.000 (n=53)
+  end:failed decline, accepted shown/opened/carted
+    Curlew2 vs sasu_v8    0.0% vs   2.8%  diff  -2.8 pp [-6.6, +0.0]  tasks +0/-3/=50 p=0.250 (n=53)
+    Curlew2 vs train      0.0% vs   3.8%  diff  -3.8 pp [-7.5, -0.9]  tasks +0/-4/=49 p=0.125 (n=53)
+  end:order refused
+    Curlew2 vs sasu_v8   25.0% vs  25.6%  diff  -0.6 pp [-3.3, +1.7]  tasks +1/-1/=88 p=1.000 (n=90)
+    Curlew2 vs train     25.0% vs  25.6%  diff  -0.6 pp [-3.9, +2.2]  tasks +2/-2/=86 p=1.000 (n=90)
+  end:pass after order refusal
+    Curlew2 vs sasu_v8   84.1% vs  61.4%  diff +22.7 pp [+4.5, +40.9]  tasks +8/-2/=12 p=0.109 (n=22)
+    Curlew2 vs train     80.4% vs  67.4%  diff +13.0 pp [-2.2, +30.4]  tasks +6/-1/=16 p=0.125 (n=23)
+  end:decline refused
+    Curlew2 vs sasu_v8    0.0% vs   0.0%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=90 p=1.000 (n=90)
+    Curlew2 vs train      0.0% vs   1.1%  diff  -1.1 pp [-2.8, +0.0]  tasks +0/-2/=88 p=0.500 (n=90)

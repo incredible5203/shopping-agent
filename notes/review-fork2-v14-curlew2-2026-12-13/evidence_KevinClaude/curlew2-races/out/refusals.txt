@@ -1,0 +1,61 @@
+==== r50
+  Curlew2  refused runs 45 (passed 37)
+     price    n= 16 passed  13  final vs cart at refusal {'same order': 14, 'listing swapped': 2}  categories {'correct': 13, 'process_requirement_missed': 3}  calls after per run open 1.1, order 1.0, cart 0.9, compare 0.1
+     stock    n= 15 passed  12  final vs cart at refusal {'listing swapped': 6, 'same order': 9}  categories {'correct': 12, 'not_the_best_option': 2, 'process_requirement_missed': 1}  calls after per run cart 1.5, open 1.0, order 1.0, search 0.2
+     budget   n= 10 passed   8  final vs cart at refusal {'same order': 10}  categories {'correct': 8, 'process_requirement_missed': 2}  calls after per run open 1.0, order 1.0, search 0.4, cart 0.1, compare 0.1
+     relaxed  n=  2 passed   2  final vs cart at refusal {'same order': 2}  categories {'correct': 2}  calls after per run open 1.0, order 1.0
+     other    n=  2 passed   2  final vs cart at refusal {'listing swapped': 2}  categories {'correct': 2}  calls after per run cart 2.0, open 1.0, order 1.0
+  sasu_v8  refused runs 46 (passed 27)
+     price    n= 18 passed   9  final vs cart at refusal {'same order': 14, 'listing swapped': 4}  categories {'correct': 9, 'process_requirement_missed': 8, 'request_not_met': 1}  calls after per run cart 1.1, order 1.0, open 0.9, search 0.2, compare 0.1
+     stock    n= 14 passed  10  final vs cart at refusal {'listing swapped': 8, 'same order': 6}  categories {'correct': 10, 'not_the_best_option': 3, 'process_requirement_missed': 1}  calls after per run cart 1.8, open 1.3, order 1.0
+     budget   n= 10 passed   4  final vs cart at refusal {'same order': 9, 'no order': 1}  categories {'correct': 4, 'process_requirement_missed': 5, 'request_not_met': 1}  calls after per run search 0.9, order 0.9, cart 0.3, open 0.2, compare 0.1, decline 0.1
+     relaxed  n=  2 passed   2  final vs cart at refusal {'same order': 2}  categories {'correct': 2}  calls after per run order 1.0, open 0.5, compare 0.5
+     other    n=  2 passed   2  final vs cart at refusal {'listing swapped': 2}  categories {'correct': 2}  calls after per run cart 2.0, open 1.0, order 1.0
+  train    refused runs 46 (passed 30)
+     price    n= 19 passed  11  final vs cart at refusal {'same order': 16, 'listing swapped': 3}  categories {'correct': 11, 'process_requirement_missed': 6, 'request_not_met': 2}  calls after per run cart 1.2, order 1.0, open 0.9, search 0.3, compare 0.1
+     stock    n= 15 passed  10  final vs cart at refusal {'listing swapped': 5, 'same order': 9, 'no order': 1}  categories {'correct': 10, 'not_the_best_option': 3, 'request_not_met': 1, 'process_requirement_missed': 1}  calls after per run cart 1.7, open 1.1, order 0.9, search 0.7, decline 0.1
+     budget   n=  9 passed   6  final vs cart at refusal {'same order': 6, 'listing swapped': 3}  categories {'correct': 6, 'process_requirement_missed': 3}  calls after per run order 1.0, open 0.6, cart 0.4, compare 0.1, search 0.1
+     relaxed  n=  1 passed   1  final vs cart at refusal {'same order': 1}  categories {'correct': 1}  calls after per run open 1.0, order 1.0
+     other    n=  2 passed   2  final vs cart at refusal {'listing swapped': 2}  categories {'correct': 2}  calls after per run cart 2.0, open 1.0, order 1.0
+  pass after an order refusal, tasks where both had one: Curlew2 vs sasu_v8  84.1% vs  61.4%  diff +22.7 pp [+4.5, +40.9]  tasks +8/-2/=12 p=0.109 (n=22)
+  listing swapped after a refusal, same tasks: Curlew2 vs sasu_v8  22.7% vs  29.5%  diff  -6.8 pp [-18.2, +0.0]  tasks +0/-2/=20 p=0.500 (n=22)
+  pass after an order refusal, tasks where both had one: Curlew2 vs train  80.4% vs  67.4%  diff +13.0 pp [-2.2, +30.4]  tasks +6/-1/=16 p=0.125 (n=23)
+  listing swapped after a refusal, same tasks: Curlew2 vs train  21.7% vs  30.4%  diff  -8.7 pp [-21.7, +2.2]  tasks +1/-3/=19 p=0.625 (n=23)
+==== r51
+  Curlew2  refused runs 14 (passed 10)
+     stock    n=  9 passed   8  final vs cart at refusal {'listing swapped': 9}  categories {'correct': 8, 'process_requirement_missed': 1}  calls after per run cart 1.7, open 1.1, order 1.0, search 0.1
+     budget   n=  1 passed   0  final vs cart at refusal {'same order': 1}  categories {'process_requirement_missed': 1}  calls after per run order 1.0
+     relaxed  n=  2 passed   1  final vs cart at refusal {'listing swapped': 1, 'same order': 1}  categories {'process_requirement_missed': 1, 'correct': 1}  calls after per run order 1.0, cart 0.5
+     other    n=  2 passed   1  final vs cart at refusal {'same order': 2}  categories {'correct': 1, 'not_the_best_option': 1}  calls after per run order 1.0, open 1.0, cart 0.5
+  sasu_v8  refused runs 11 (passed 9)
+     stock    n=  9 passed   7  final vs cart at refusal {'listing swapped': 8, 'no order': 1}  categories {'correct': 7, 'request_not_met': 1, 'process_requirement_missed': 1}  calls after per run cart 1.6, open 1.3, order 0.9, decline 0.1
+     other    n=  2 passed   2  final vs cart at refusal {'same order': 2}  categories {'correct': 2}  calls after per run order 1.0, cart 0.5
+  train    refused runs 7 (passed 4)
+     price    n=  1 passed   0  final vs cart at refusal {'no order': 1}  categories {'request_not_met': 1}  calls after per run decline 1.0
+     stock    n=  4 passed   4  final vs cart at refusal {'listing swapped': 4}  categories {'correct': 4}  calls after per run cart 2.5, open 1.2, order 1.0
+     budget   n=  1 passed   0  final vs cart at refusal {'same order': 1}  categories {'process_requirement_missed': 1}  calls after per run order 1.0
+     other    n=  1 passed   0  final vs cart at refusal {'same order': 1}  categories {'process_requirement_missed': 1}  calls after per run cart 1.0, order 1.0
+  pass after an order refusal, tasks where both had one: Curlew2 vs sasu_v8  83.3% vs  75.0%  diff  +8.3 pp [-33.3, +50.0]  tasks +2/-2/=2 p=1.000 (n=6)
+  listing swapped after a refusal, same tasks: Curlew2 vs sasu_v8  83.3% vs  66.7%  diff +16.7 pp [+0.0, +50.0]  tasks +1/-0/=5 p=1.000 (n=6)
+  pass after an order refusal, tasks where both had one: Curlew2 vs train  80.0% vs  80.0%  diff  +0.0 pp [-30.0, +30.0]  tasks +1/-1/=3 p=1.000 (n=5)
+  listing swapped after a refusal, same tasks: Curlew2 vs train  80.0% vs  80.0%  diff  +0.0 pp [+0.0, +0.0]  tasks +0/-0/=5 p=1.000 (n=5)
+==== r52
+  Curlew2  refused runs 20 (passed 11)
+     stock    n= 10 passed   9  final vs cart at refusal {'listing swapped': 10}  categories {'correct': 9, 'process_requirement_missed': 1}  calls after per run cart 1.5, open 1.4, order 1.0, search 0.7, compare 0.5
+     budget   n=  6 passed   0  final vs cart at refusal {'listing swapped': 4, 'same order': 2}  categories {'process_requirement_missed': 4, 'not_the_best_option': 1, 'request_not_met': 1}  calls after per run open 2.7, cart 1.3, search 1.0, order 1.0, compare 0.2
+     relaxed  n=  2 passed   1  final vs cart at refusal {'same order': 1, 'listing swapped': 1}  categories {'not_the_best_option': 1, 'correct': 1}  calls after per run search 11.0, open 2.0, cart 1.5, order 1.0
+     other    n=  2 passed   1  final vs cart at refusal {'listing swapped': 2}  categories {'not_the_best_option': 1, 'correct': 1}  calls after per run search 4.5, cart 4.0, open 1.0, order 1.0
+  sasu_v8  refused runs 24 (passed 11)
+     stock    n= 10 passed   8  final vs cart at refusal {'listing swapped': 10}  categories {'correct': 8, 'process_requirement_missed': 1, 'request_not_met': 1}  calls after per run search 1.6, cart 1.5, open 1.2, order 1.0, compare 0.8
+     budget   n=  5 passed   0  final vs cart at refusal {'listing swapped': 2, 'same order': 3}  categories {'process_requirement_missed': 3, 'request_not_met': 2}  calls after per run open 1.8, order 1.0, cart 0.8, search 0.4
+     relaxed  n=  5 passed   3  final vs cart at refusal {'same order': 3, 'listing swapped': 2}  categories {'process_requirement_missed': 1, 'not_the_best_option': 1, 'correct': 3}  calls after per run order 1.0, search 1.0, cart 0.8, open 0.6
+     other    n=  4 passed   0  final vs cart at refusal {'listing swapped': 4}  categories {'process_requirement_missed': 2, 'not_the_best_option': 2}  calls after per run search 4.2, cart 2.2, order 1.0, open 0.5
+  train    refused runs 24 (passed 10)
+     stock    n= 10 passed   8  final vs cart at refusal {'listing swapped': 10}  categories {'needs_not_found': 2, 'correct': 8}  calls after per run cart 1.4, search 1.3, open 1.2, order 1.0, compare 0.7
+     budget   n=  5 passed   0  final vs cart at refusal {'listing swapped': 2, 'same order': 3}  categories {'process_requirement_missed': 2, 'request_not_met': 1, 'not_the_best_option': 2}  calls after per run order 1.0, open 0.8, cart 0.4
+     relaxed  n=  4 passed   1  final vs cart at refusal {'same order': 2, 'no order': 2}  categories {'process_requirement_missed': 1, 'did_not_finish': 2, 'correct': 1}  calls after per run open 0.5, order 0.5
+     other    n=  5 passed   1  final vs cart at refusal {'same order': 2, 'listing swapped': 3}  categories {'process_requirement_missed': 3, 'not_the_best_option': 1, 'correct': 1}  calls after per run search 3.6, cart 2.2, open 1.0, order 1.0
+  pass after an order refusal, tasks where both had one: Curlew2 vs sasu_v8  55.0% vs  45.0%  diff +10.0 pp [+0.0, +25.0]  tasks +2/-0/=8 p=0.500 (n=10)
+  listing swapped after a refusal, same tasks: Curlew2 vs sasu_v8  85.0% vs  80.0%  diff  +5.0 pp [-10.0, +20.0]  tasks +2/-1/=7 p=1.000 (n=10)
+  pass after an order refusal, tasks where both had one: Curlew2 vs train  55.0% vs  45.0%  diff +10.0 pp [-10.0, +30.0]  tasks +3/-1/=6 p=0.625 (n=10)
+  listing swapped after a refusal, same tasks: Curlew2 vs train  85.0% vs  70.0%  diff +15.0 pp [+0.0, +35.0]  tasks +2/-0/=8 p=0.500 (n=10)

@@ -1,0 +1,115 @@
+== t-0ccd06e841 one items=1 world=0769 held=[] C 1.0 vs T 0.0  field pass 26/28
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=7 open=1 steps=17
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=3 open=1 steps=12
+   T not_the_best_o placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=24 open=1 steps=36
+   T not_the_best_o placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=23 open=1 steps=36
+== t-12f3979bfb several items=3 world=0605 held=['material'] C 1.0 vs T 0.0  field pass 21/28
+   C PASS           placed_ heard=['material'] q=[3, 3, 8] cls=['conf', 'conf', 'requ'] ord=3L acc=True srch=4 open=3 steps=25
+   C PASS           placed_ heard=['material'] q=[3, 3, 8] cls=['conf', 'conf', 'requ'] ord=3L acc=True srch=4 open=3 steps=25
+   T request_not_me decline heard=[] q=[1, 1, 1] cls=['conf', 'conf', 'conf'] ord=3L acc=True srch=6 open=7 steps=46
+   T process_requir placed_ heard=[] q=[1, 1, 1] cls=['conf', 'conf', 'conf'] ord=3L acc=True srch=4 open=3 steps=20
+== t-2b39ddf3c1 one items=1 world=3ab7 held=[] C 1.0 vs T 0.5  field pass 25/28
+   C PASS           placed_ heard=[] q=[2, 1, 1] cls=['paci', 'no p', 'no p'] ord=1L acc=True srch=2 open=5 steps=19
+   C PASS           placed_ heard=[] q=[2, 1, 1] cls=['paci', 'no p', 'no p'] ord=1L acc=True srch=2 open=6 steps=22
+   T PASS           placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=9 open=8 steps=36
+   T request_not_me decline heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=8 open=7 steps=33
+== t-2ebf95137a one items=1 world=0605 held=['material'] C 0.0 vs T 1.0  field pass 21/28
+   C process_requir placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=21 open=2 steps=37
+   C process_requir placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=30 open=1 steps=45
+   T PASS           placed_ heard=['material'] q=[2, 2, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=True srch=29 open=1 steps=40
+   T PASS           placed_ heard=['material'] q=[2, 2, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=True srch=31 open=2 steps=42
+== t-3e72e323d1 several items=2 world=0769 held=['pattern', 'size'] C 0.5 vs T 0.0  field pass 1/28
+   C PASS           placed_ heard=['pattern', 'size'] q=[3, 3, 8] cls=['requ', 'conf', 'requ'] ord=2L acc=True srch=3 open=3 steps=21
+   C process_requir placed_ heard=['size'] q=[3, 3, 8] cls=['requ', 'conf', 'conf'] ord=2L acc=True srch=2 open=3 steps=19
+   T process_requir placed_ heard=['size'] q=[1, 1, 3] cls=['requ', 'conf', 'conf'] ord=2L acc=False srch=3 open=2 steps=19
+   T process_requir placed_ heard=['size'] q=[1, 1, 3] cls=['requ', 'conf', 'conf'] ord=2L acc=True srch=3 open=3 steps=23
+== t-49b5b0880c one items=1 world=3ab7 held=['material'] C 1.0 vs T 0.5  field pass 25/28
+   C PASS           decline heard=[] q=[2, 3, 1] cls=['no p', 'paci', 'no p'] ord=0L acc=False srch=18 open=9 steps=31
+   C PASS           decline heard=[] q=[2, 3, 1] cls=['no p', 'paci', 'no p'] ord=0L acc=False srch=20 open=11 steps=35
+   T process_requir placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'paci'] ord=1L acc=False srch=6 open=7 steps=26
+   T PASS           decline heard=['material'] q=[2, 1, 1] cls=['paci', 'no p', 'requ'] ord=0L acc=False srch=18 open=12 steps=35
+== t-564814e1c6 one items=1 world=0769 held=['input voltage', 'light type'] C 1.0 vs T 0.5  field pass 15/28
+   C PASS           placed_ heard=['input voltage', 'light type'] q=[2, 3, 8] cls=['requ', 'no p', 'requ'] ord=1L acc=True srch=3 open=1 steps=16
+   C PASS           placed_ heard=['input voltage', 'light type'] q=[2, 3, 8] cls=['requ', 'no p', 'requ'] ord=1L acc=True srch=2 open=1 steps=14
+   T PASS           placed_ heard=['input voltage', 'light type'] q=[2, 2, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=True srch=5 open=1 steps=20
+   T process_requir placed_ heard=['light type'] q=[2, 2, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=False srch=15 open=3 steps=37
+== t-5fcbe2e8c5 one items=1 world=0769 held=['light type', 'material'] C 1.0 vs T 0.0  field pass 15/28
+   C PASS           placed_ heard=['light type', 'material'] q=[2, 3, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=True srch=2 open=1 steps=15
+   C PASS           placed_ heard=['light type', 'material'] q=[2, 3, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=True srch=15 open=1 steps=32
+   T process_requir placed_ heard=['material'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=17 open=2 steps=38
+   T process_requir placed_ heard=['light type'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=6 open=2 steps=27
+== t-617ab2270a one items=1 world=0769 held=['size'] C 1.0 vs T 0.5  field pass 21/28
+   C PASS           placed_ heard=['size'] q=[2, 3, 5] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=7 open=2 steps=19
+   C PASS           placed_ heard=['size'] q=[2, 3, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=True srch=7 open=2 steps=20
+   T PASS           placed_ heard=['size'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=5 open=1 steps=17
+   T process_requir placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=23 open=2 steps=37
+== t-74ecf127bd one items=1 world=0769 held=['material'] C 1.0 vs T 0.0  field pass 10/28
+   C PASS           placed_ heard=['material'] q=[2, 3, 5] cls=['no p', 'no p', 'requ'] ord=1L acc=True srch=16 open=6 steps=32
+   C PASS           placed_ heard=['material'] q=[2, 3, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=True srch=14 open=6 steps=30
+   T request_not_me decline heard=['material'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=23 open=2 steps=39
+   T process_requir placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=15 open=1 steps=28
+== t-7ba534058f one items=1 world=0769 held=['style'] C 1.0 vs T 0.0  field pass 26/28
+   C PASS           placed_ heard=['style'] q=[2, 3, 1] cls=['requ', 'no p', 'requ'] ord=1L acc=True srch=4 open=1 steps=14
+   C PASS           placed_ heard=['style'] q=[2, 3, 2] cls=['requ', 'no p', 'requ'] ord=1L acc=True srch=4 open=7 steps=18
+   T process_requir placed_ heard=[] q=[2, 1] cls=['no p', 'no p'] ord=1L acc=True srch=1 open=1 steps=10
+   T request_not_me decline heard=['style'] q=[2, 2] cls=['requ', 'requ'] ord=0L acc=False srch=22 open=1 steps=32
+== t-8bb08d8468 several items=3 world=0605 held=['capacity', 'closure'] C 0.0 vs T 1.0  field pass 16/28
+   C process_requir placed_ heard=['capacity'] q=[3, 3, 8] cls=['no p', 'no p', 'requ'] ord=3L acc=True srch=4 open=3 steps=23
+   C process_requir placed_ heard=['capacity'] q=[3, 3, 8] cls=['no p', 'no p', 'requ'] ord=3L acc=True srch=4 open=3 steps=23
+   T PASS           placed_ heard=['capacity', 'closure'] q=[1, 1, 1] cls=['no p', 'requ', 'requ'] ord=3L acc=True srch=5 open=3 steps=22
+   T PASS           placed_ heard=['capacity', 'closure'] q=[1, 1, 1] cls=['no p', 'requ', 'requ'] ord=3L acc=True srch=5 open=3 steps=22
+== t-94ee49ff9c several items=2 world=0605 held=['form factor', 'tea format'] C 1.0 vs T 0.0  field pass 11/28
+   C PASS           placed_ heard=['form factor', 'tea format'] q=[3, 8] cls=['requ', 'requ', 'no p'] ord=2L acc=True srch=17 open=5 steps=43
+   C PASS           placed_ heard=['form factor', 'tea format'] q=[3, 8] cls=['requ', 'requ', 'no p'] ord=2L acc=True srch=16 open=4 steps=43
+   T process_requir placed_ heard=['form factor'] q=[1, 1] cls=['requ', 'no p', 'no p'] ord=2L acc=False srch=25 open=3 steps=47
+   T not_the_best_o placed_ heard=['form factor', 'tea format'] q=[1, 1] cls=['requ', 'requ', 'requ'] ord=2L acc=False srch=23 open=3 steps=47
+== t-a1c1bb3d67 one items=1 world=3ab7 held=['color', 'material', 'plate type', 'shape'] C 0.5 vs T 0.0  field pass 10/28
+   C process_requir placed_ heard=[] q=[2, 1, 1] cls=['paci', 'no p', 'no p'] ord=1L acc=False srch=2 open=5 steps=17
+   C PASS           placed_ heard=['color', 'material', 'plate type', 'shape'] q=[2, 3, 1] cls=['no p', 'paci', 'requ'] ord=1L acc=True srch=6 open=11 steps=25
+   T request_not_me placed_ heard=['color', 'material', 'plate type', 'shape'] q=[2, 1, 1] cls=['paci', 'no p', 'requ'] ord=1L acc=False srch=8 open=15 steps=33
+   T request_not_me placed_ heard=['color', 'material', 'plate type', 'shape'] q=[2, 2, 1] cls=['no p', 'paci', 'requ'] ord=1L acc=False srch=7 open=12 steps=30
+== t-aab0ad5754 several items=2 world=3ab7 held=['cas latency', 'pattern'] C 0.0 vs T 0.5  field pass 1/28
+   C process_requir placed_ heard=['pattern'] q=[3, 3, 8] cls=['requ', 'no p', 'paci'] ord=2L acc=True srch=11 open=14 steps=33
+   C process_requir placed_ heard=['pattern'] q=[3, 3, 8] cls=['requ', 'no p', 'paci'] ord=2L acc=True srch=7 open=11 steps=29
+   T PASS           placed_ heard=['cas latency', 'pattern'] q=[1, 1, 3] cls=['requ', 'no p', 'requ'] ord=2L acc=True srch=12 open=13 steps=36
+   T process_requir placed_ heard=['pattern'] q=[1, 1, 3] cls=['requ', 'no p', 'paci'] ord=2L acc=True srch=12 open=10 steps=33
+== t-b966b2c3c3 one items=1 world=0605 held=[] C 1.0 vs T 0.5  field pass 14/28
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=25 open=1 steps=41
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=27 open=4 steps=46
+   T PASS           placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=True srch=31 open=3 steps=47
+   T not_the_best_o placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=30 open=1 steps=43
+== t-bea985d140 one items=1 world=0769 held=['light effects'] C 0.0 vs T 1.0  field pass 16/28
+   C process_requir placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=14 open=2 steps=27
+   C process_requir placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=18 open=3 steps=32
+   T PASS           placed_ heard=['light effects'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=22 open=4 steps=40
+   T PASS           placed_ heard=['light effects'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=23 open=2 steps=40
+== t-bfd8a00879 several items=2 world=0605 held=['material', 'power consumption'] C 0.5 vs T 0.0  field pass 7/28
+   C PASS           placed_ heard=['material', 'power consumption'] q=[3, 8] cls=['conf', 'requ', 'requ'] ord=2L acc=True srch=20 open=6 steps=46
+   C process_requir placed_ heard=['material'] q=[3, 8, 2] cls=['conf', 'requ', 'conf'] ord=2L acc=True srch=23 open=3 steps=44
+   T process_requir placed_ heard=['power consumption'] q=[1, 1, 1] cls=['conf', 'conf', 'requ'] ord=2L acc=True srch=21 open=11 steps=48
+   T process_requir placed_ heard=[] q=[1, 1] cls=['conf', 'conf', 'conf'] ord=2L acc=True srch=24 open=3 steps=47
+== t-c9b721898e one items=1 world=3ab7 held=[] C 1.0 vs T 0.5  field pass 13/28
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'paci'] ord=1L acc=True srch=10 open=6 steps=28
+   C PASS           placed_ heard=[] q=[2, 3, 8] cls=['no p', 'no p', 'paci'] ord=1L acc=True srch=12 open=5 steps=29
+   T not_the_best_o placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=10 open=4 steps=29
+   T PASS           placed_ heard=[] q=[2, 2, 1] cls=['no p', 'paci', 'no p'] ord=1L acc=True srch=16 open=6 steps=34
+== t-db3d2eb042 one items=1 world=0605 held=['dietary needs'] C 1.0 vs T 0.5  field pass 18/28
+   C PASS           placed_ heard=['dietary needs'] q=[2, 8, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=True srch=7 open=2 steps=24
+   C PASS           placed_ heard=['dietary needs'] q=[2, 3] cls=['requ', 'requ'] ord=1L acc=True srch=7 open=2 steps=24
+   T process_requir placed_ heard=[] q=[2, 2, 3] cls=['no p', 'no p', 'no p'] ord=1L acc=False srch=9 open=3 steps=27
+   T PASS           placed_ heard=['dietary needs'] q=[2, 2, 3] cls=['requ', 'no p', 'no p'] ord=1L acc=True srch=4 open=4 steps=19
+== t-e0eb651007 one items=1 world=0605 held=['operating system', 'storage type'] C 1.0 vs T 0.5  field pass 16/28
+   C PASS           placed_ heard=['operating system', 'storage type'] q=[2, 3, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=True srch=4 open=2 steps=24
+   C PASS           placed_ heard=['operating system', 'storage type'] q=[2, 3, 3] cls=['requ', 'requ', 'no p'] ord=1L acc=True srch=5 open=2 steps=29
+   T PASS           placed_ heard=['operating system', 'storage type'] q=[2, 2, 3] cls=['requ', 'no p', 'requ'] ord=1L acc=True srch=32 open=2 steps=47
+   T process_requir placed_ heard=['operating system'] q=[1, 2, 3] cls=['no p', 'requ', 'no p'] ord=1L acc=False srch=4 open=3 steps=24
+== t-f58fcc9969 several items=3 world=0605 held=['closure', 'dietary needs'] C 1.0 vs T 0.0  field pass 12/28
+   C PASS           placed_ heard=['closure', 'dietary needs'] q=[3, 3, 8] cls=['requ', 'conf', 'requ'] ord=3L acc=True srch=5 open=4 steps=27
+   C PASS           placed_ heard=['closure', 'dietary needs'] q=[3, 3, 8] cls=['requ', 'conf', 'requ'] ord=3L acc=True srch=5 open=4 steps=32
+   T process_requir placed_ heard=['closure'] q=[1, 1, 1] cls=['conf', 'conf', 'requ'] ord=3L acc=True srch=7 open=3 steps=25
+   T process_requir placed_ heard=[] q=[1, 1, 1] cls=['conf', 'conf', 'conf'] ord=3L acc=True srch=6 open=3 steps=22
+== t-f60df63ace one items=1 world=3ab7 held=['style'] C 1.0 vs T 0.0  field pass 11/28
+   C PASS           placed_ heard=['style'] q=[2, 3, 1] cls=['requ', 'paci', 'no p'] ord=1L acc=True srch=9 open=9 steps=25
+   C PASS           placed_ heard=['style'] q=[2, 1, 1] cls=['paci', 'requ', 'no p'] ord=1L acc=True srch=13 open=7 steps=27
+   T not_the_best_o placed_ heard=['style'] q=[2, 2, 1] cls=['requ', 'paci', 'no p'] ord=1L acc=True srch=14 open=9 steps=34
+   T not_the_best_o placed_ heard=['style'] q=[2, 2, 1] cls=['requ', 'paci', 'no p'] ord=1L acc=True srch=12 open=8 steps=29
