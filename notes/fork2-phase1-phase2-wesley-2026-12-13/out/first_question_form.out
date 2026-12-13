@@ -1,0 +1,77 @@
+worlds by what their shoppers do with a list: w-0a1d70 pacing, w-0e005e confusion, w-211220 confusion, w-4b2b46 pacing, w-6000c8 confusion, w-796213 confusion, w-823bc0 pacing, w-8e8aeb pacing, w-9cae65 confusion, w-9f10ce pacing, w-b8a5cf pacing, w-fd20e8 pacing
+
+1. one-item tasks with one held-back property: heard by the end, by the size of the first question (all agents)
+   world kind   budget   first lists 1        first lists 2        first lists 3+
+   pacing       2         79% ( 170)       66% ( 844)       53% (  81)
+   pacing       3         61% (  87)       73% ( 559)       36% (  84)
+   confusion    3          6% (  18)       76% ( 578)       86% ( 141)
+   confusion    4         58% (  12)       88% (  52)       92% (  12)
+
+2. the same within tasks: tasks where some runs led with one property and some with several; mean over those tasks of (heard rate, single-led) - (heard rate, list-led)
+   pacing    : tasks  45 (runs single-led 255, list-led 1490); heard +0.2%; passed -4.4%; tasks where single-led heard more 23, less 17
+   confusion : tasks  11 (runs single-led 28, list-led 272); heard -59.1%; passed -31.7%; tasks where single-led heard more 0, less 11
+
+3. how each group leads (share of its runs whose first question lists one property), by world kind
+   train     pacing:   0% of 72   confusion:   0% of 40
+   sasu_v8   pacing:   0% of 96   confusion:   0% of 46
+   leaders   pacing:  19% of 506   confusion:   0% of 209
+   field     pacing:  14% of 1151   confusion:   6% of 518
+
+4. agents that lead with one property in most runs (30 runs or more): heard and passed against the rest, same world kind
+   agents: GLORY, cruz, lumos
+   pacing    : single-leading agents heard  62% (  86), passed  41% (  86); the rest heard  67% (1739), passed  52% (1739)
+   confusion : single-leading agents heard  29% (  31), passed  19% (  31); the rest heard  79% ( 782), passed  55% ( 782)
+
+5. per agent (20 runs or more in a world kind): share of runs whose first question lists one property, by world
+   agent             0e005ec  211220c  6000c8c  796213c  9cae65c  0a1d70p  4b2b46p  823bc0p  8e8aebp  9f10cep  b8a5cfp  fd20e8p   | heard: pacing / confusion
+   sasu_v8               0%       0%       0%       0%       0%       0%       0%       0%       0%       0%       0%       0%    |  70% ( 96) /  80% ( 46)
+   Tidewater             0%       0%        -         -        0%       0%        -        0%       0%       0%       0%       0%    |  64% ( 84) /  64% ( 28)
+   Star                   -        0%       0%       0%       0%     100%     100%        -        0%        -      100%       0%    |  71% ( 72) /  75% ( 40)
+   Curlew2                -        0%       0%       0%       0%       0%       0%        -        0%        -        0%       0%    |  65% ( 72) /  72% ( 40)
+   MINATO                 -        0%       0%       0%       0%       0%       0%        -        0%        -        0%       0%    |  65% ( 72) /  70% ( 40)
+   train                  -        0%       0%       0%       0%       0%       0%        -        0%        -        0%       0%    |  71% ( 72) /  75% ( 40)
+   ORO8                  0%       0%       0%       0%       0%        -        0%       0%        -        0%        -        0%    |  66% ( 50) /  87% ( 46)
+   sk8                    -         -        0%       0%        -        0%       0%        -        0%        -        0%        -     |  69% ( 58) /  89% ( 18)
+   Pinnacle               -         -        0%       0%        -      100%     100%        -        0%        -      100%        -     |  79% ( 58) /  61% ( 18)
+   Cooooool               -         -        0%       0%        -        0%       0%        -        0%        -        0%        -     |  60% ( 58) /  78% ( 18)
+   emerald                -         -        0%       0%        -        0%       0%        -        0%        -        0%        -     |  74% ( 58) /  76% ( 17)
+   WinWinWin             0%       0%        -         -        0%        -         -        0%        -        0%        -        0%    |  66% ( 38) /  82% ( 28)
+   Turnstone42            -        0%       0%       0%       0%        -        0%        -         -         -         -        0%    |  42% ( 26) /  78% ( 40)
+   Heron                 0%        -        0%       0%        -         -        0%       0%        -        0%        -         -     |  61% ( 36) /  79% ( 24)
+   XING                   -         -         -         -         -        0%        -         -       88%        -        0%        -     |  78% ( 46) /   0% (  0)
+   Nobody loves n         -         -         -         -         -        0%        -         -        0%        -        0%        -     |  74% ( 46) /   0% (  0)
+   ORO7                   -         -         -         -         -        0%        -         -        0%        -        0%        -     |  78% ( 46) /   0% (  0)
+   Do-you-believe         -         -         -         -         -        0%        -         -        0%        -        0%        -     |  61% ( 46) /   0% (  0)
+   lumos                  -         -         -         -         -      100%        -         -      100%        -      100%        -     |  72% ( 46) /   0% (  0)
+   youth                  -         -         -         -         -        0%        -         -        0%        -        0%        -     |  74% ( 46) /   0% (  0)
+   child                  -         -         -         -         -        0%        -         -        6%        -        0%        -     |  72% ( 46) /   0% (  0)
+   ghost-v2               -         -         -         -         -        0%        -         -      100%        -        0%        -     |  67% ( 46) /   0% (  0)
+   sword                  -         -         -         -         -        0%        -         -        0%        -        0%        -     |  67% ( 46) /   0% (  0)
+   ORO4                   -         -         -         -         -      100%        -         -        0%        -      100%        -     |  78% ( 46) /   0% (  0)
+   Knight                 -         -         -         -         -        0%        -         -        0%        -        0%        -     |  83% ( 46) /   0% (  0)
+   engineer               -         -         -         -         -        0%        -         -        0%        -        0%        -     |  65% ( 46) /   0% (  0)
+   cruz                  0%      71%        -         -       93%        -         -      100%        -      100%        -      100%    |  19% ( 16) /  32% ( 25)
+   Vanguard               -         -         -         -         -        0%        -         -        0%        -        0%        -     |  31% ( 39) /   0% (  0)
+   StaffOnly              -        0%        -         -        0%        -         -         -         -         -         -        0%    |  21% ( 14) /  86% ( 22)
+   paper                  -        0%        -         -        0%        -         -         -         -         -         -        0%    |  21% ( 14) / 100% ( 22)
+   agent9                 -        0%        -         -        0%        -         -         -         -         -         -        0%    |  36% ( 14) /  91% ( 22)
+   mamoru                 -        0%        -         -        0%        -         -         -         -         -         -        0%    |  36% ( 14) /  82% ( 22)
+   silver                0%        -         -         -         -         -         -        0%        -        0%        -         -     |  67% ( 24) / 100% (  6)
+   MAGIC               100%        -         -         -         -         -         -      100%        -        0%        -         -     |  83% ( 24) / 100% (  6)
+   Lenovo                0%        -         -         -         -         -         -        0%        -        0%        -         -     |  79% ( 24) / 100% (  6)
+   Mel                   0%        -         -         -         -         -         -        0%        -        0%        -         -     |  83% ( 24) /  17% (  6)
+   KISAME                0%        -         -         -         -         -         -        0%        -        0%        -         -     |  79% ( 24) / 100% (  6)
+   GLORY               100%        -         -         -         -         -         -      100%        -      100%        -         -     |  71% ( 24) /  17% (  6)
+   VenusWing             0%        -         -         -         -         -         -        0%        -        0%        -         -     |  71% ( 24) /  83% (  6)
+   brindle_v9             -         -        0%       0%        -         -      100%        -         -         -         -         -     |  75% ( 12) /  83% ( 18)
+   Love You               -         -        0%       0%        -         -        0%        -         -         -         -         -     |  50% ( 12) /  78% ( 18)
+   kittiwake2             -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  72% ( 18)
+   Honi                   -         -        0%       0%        -         -        0%        -         -         -         -         -     |  42% ( 12) /  72% ( 18)
+   Marklatte              -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  83% ( 18)
+   Massachusetts          -         -        0%       0%        -         -        0%        -         -         -         -         -     |  50% ( 12) /  78% ( 18)
+   I am gonna wak         -         -        0%       0%        -         -        0%        -         -         -         -         -     |  75% ( 12) /  78% ( 18)
+   MERCURY                -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  78% ( 18)
+   Janbi                  -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  78% ( 18)
+   Why bad luck           -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  72% ( 18)
+   Lecoo                  -         -        0%       0%        -         -        0%        -         -         -         -         -     |  67% ( 12) /  78% ( 18)
+   Meridian               -         -        0%       0%        -         -        0%        -         -         -         -         -     |  75% ( 12) /  88% ( 17)

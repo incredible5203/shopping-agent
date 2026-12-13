@@ -7,13 +7,16 @@ contract with their replies, the messages and the shopper's replies with how eac
 and declines. For a basket, the parts' tasks and the routing of messages are added.
 
 One-item replica cells take --store-variants (as forks/fork_2/replica_eval.py); baskets take fork_eval.py's
---replica-basket N --replica-variants. Every other argument is the runner's. The key is read by the runner from
+--replica-basket N --replica-variants. Every other argument is the runner's. With REPLICA_MESSAGE_BUDGET=N in the
+environment, a one-item goal states N messages instead of 3 and the world allows N (a variant of this wrapper,
+not of the replica: the goal's budget sentence is rewritten, nothing else). The key is read by the runner from
 --key-file and is never printed or written.
 
 usage: python3 -I -B run_logged.py --out DIR --slots X0 --build COMMIT --path X0=... --artifact X0=... --key-file PATH
            [--store-variants a,b | --replica-basket N --replica-variants a,b] [--tasks ...] [--limit-usd ...] [--workers 1]
 """
 import json
+import os
 import sys
 import threading
 from pathlib import Path
@@ -32,9 +35,17 @@ MADE = {}
 _init = RW.ReplicaWorld.__init__
 
 
+SAID = 'Total of 3 messages from your side, no more.'     # every replica goal states its budget with this sentence
+
+
 def init(self, *a, **k):
     _init(self, *a, **k)
     MADE.setdefault(threading.get_ident(), []).append(self)
+    budget = os.environ.get('REPLICA_MESSAGE_BUDGET')
+    if budget and type(self) is RW.ReplicaWorld:      # a store variant of this wrapper: the same goal with another message budget
+        assert SAID in self.query, 'the goal does not state its budget as expected'
+        self.query = self.query.replace(SAID, f'Total of {int(budget)} messages from your side, no more.')
+        self.message_limit = int(budget)
 
 
 RW.ReplicaWorld.__init__ = init

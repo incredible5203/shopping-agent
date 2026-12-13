@@ -122,14 +122,27 @@ def sign_p(b, c):
 
 
 print(f'runs under {root}: one-item episodes {len(rows)}, baskets {len(goals)}; arms {arms}; errors {sum(r["error"] for r in rows + goals)}, hung {sum(r["hung"] for r in rows + goals)}, soft crashes {sum(r["soft"] for r in rows + goals)}')
-print('\n== 1. one-item cells: passes of 30 per run (each seed), and the pooled rate ==')
-print('   cell  ' + ''.join(f'{a:>22s}' for a in arms))
-for cell in cells + ['ALL']:
+print('\n== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==')
+print('   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)')
+print('   cell  ' + ''.join(f'{a:>34s}' for a in arms))
+for cell in cells + ['ALL', 'B,C,D']:
     out = [f'   {cell:5s}']
     for a in arms:
-        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell) and r['arm'] == a]
-        per = [f"{sum(r['correct'] for r in rs if r['seed'] == s)}/{sum(1 for r in rs if r['seed'] == s)}" for s in sorted({r['seed'] for r in rs})] if cell != 'ALL' else []
-        out.append(f"{' '.join(per):>14s} {mean([r['correct'] for r in rs]):6.1%}" if rs else f"{'-':>21s}")
+        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell or (cell == 'B,C,D' and r['cell'] in 'BCD')) and r['arm'] == a]
+        per = [f"{sum(r['correct'] for r in rs if r['seed'] == s)}/{sum(1 for r in rs if r['seed'] == s)}" for s in sorted({r['seed'] for r in rs})] if len(cell) == 1 else []
+        judged = [r for r in rs if r['category'] != 'unjudged']
+        out.append(f"{' '.join(per):>12s} {mean([r['correct'] for r in rs]):6.1%} [{mean([r['correct'] for r in judged]):5.1%}; {30 * (len(rs) - len(judged)) / len(rs):3.1f}]" if rs else f"{'-':>33s}")
+    print(' '.join(out))
+print('\n   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)')
+for cell in cells:
+    out = [f'   {cell:5s}']
+    for a in arms:
+        ks = collections.defaultdict(dict)
+        for r in rows:
+            if r['cell'] == cell and r['arm'] == a:
+                ks[r['task']][r['seed']] = r['correct']
+        pairs = [v for v in ks.values() if len(v) >= 2]
+        out.append(f"{sum(len(set(v.values())) > 1 for v in pairs):>20d}/{len(pairs):<3d}         ")
     print(' '.join(out))
 
 print('\n== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==')
@@ -137,6 +150,7 @@ for i in range(1, len(arms)):
     a, b = arms[i - 1], arms[i]
     print(f'   {b} against {a}')
     tw = tl = 0
+    tally = []
     for cell in cells:
         ka = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == a}
         kb = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == b}
@@ -144,8 +158,22 @@ for i in range(1, len(arms)):
         win = sum(kb[k] and not ka[k] for k in both)
         loss = sum(ka[k] and not kb[k] for k in both)
         tw, tl = tw + win, tl + loss
-        print(f'      cell {cell}: pairs {len(both):3d}; {b} only {win:2d}, {a} only {loss:2d}; net {win - loss:+3d} ({(win - loss) / max(len(both), 1):+.1%}); p = {sign_p(win, loss):.2f}')
-    print(f'      all cells: {b} only {tw}, {a} only {tl}; net {tw - tl:+d}; p = {sign_p(tw, tl):.3f}')
+        ja = {(r['seed'], r['task']) for r in rows if r['cell'] == cell and r['arm'] == a and r['category'] != 'unjudged'}
+        jb = {(r['seed'], r['task']) for r in rows if r['cell'] == cell and r['arm'] == b and r['category'] != 'unjudged'}
+        jw = sum(kb[k] and not ka[k] for k in both if k in ja and k in jb)
+        jl = sum(ka[k] and not kb[k] for k in both if k in ja and k in jb)
+        z = (win - loss) / math.sqrt(win + loss) if win + loss else 0.0
+        tally.append((cell, win, loss, jw, jl))
+        print(f'      cell {cell}: pairs {len(both):3d}; {b} only {win:2d}, {a} only {loss:2d}; net {win - loss:+3d} ({(win - loss) / max(len(both), 1):+.1%}); z = {z:+.2f}; p = {sign_p(win, loss):.2f}   | both judged: {jw} / {jl}')
+    for label, pick in (('all cells', lambda c: True), ('race-like cells B, C, D', lambda c: c in 'BCD')):
+        w, l = sum(t[1] for t in tally if pick(t[0])), sum(t[2] for t in tally if pick(t[0]))
+        jw, jl = sum(t[3] for t in tally if pick(t[0])), sum(t[4] for t in tally if pick(t[0]))
+        print(f'      {label}: {b} only {w}, {a} only {l}; net {w - l:+d}; z = {((w - l) / math.sqrt(w + l) if w + l else 0.0):+.2f}; p = {sign_p(w, l):.3f}   | both judged: {jw} / {jl}, z = {((jw - jl) / math.sqrt(jw + jl) if jw + jl else 0.0):+.2f}')
+    na = {(r['cell'], r['seed'], r['task']): (r['needs'], r['heard']) for r in rows if r['arm'] == a and r['needs']}
+    nb = {(r['cell'], r['seed'], r['task']): (r['needs'], r['heard']) for r in rows if r['arm'] == b and r['needs']}
+    common = set(na) & set(nb)
+    if common:
+        print(f'      held-back needs heard on the same episodes: {b} {sum(nb[k][1] for k in common)} of {sum(nb[k][0] for k in common)}, {a} {sum(na[k][1] for k in common)} of {sum(na[k][0] for k in common)}; episodes where {b} heard more {sum(nb[k][1] > na[k][1] for k in common)}, fewer {sum(nb[k][1] < na[k][1] for k in common)}')
 if len(arms) > 2:
     a, b = arms[0], arms[-1]
     tw = tl = 0

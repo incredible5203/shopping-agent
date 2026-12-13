@@ -1,8 +1,8 @@
 #!/bin/bash
 # One paid run: an arm on one cell of the condition matrix, with one shopper seed.
-# usage: run_cell.sh OUT_ROOT BUILD ARM CELL SEED LIMIT_USD
+# usage: run_cell.sh OUT_ROOT BUILD ARM CELL SEED LIMIT_USD ["TASK TASK ..."]
 #   ARM  ctl | v17 | a path=sha pair given as NAME:REPO_PATH:SHA256
-#   CELL A B C D (one-item replica cells) or K2 K3 K4 (replica baskets of 2, 3, 4 goals)
+#   CELL A B C D (one-item replica cells), Am2 .. Dm4 (the same with a message budget of 2 or 4), or K2 K3 K4 (replica baskets)
 # The key is read by the runner from the key file; it is never printed here.
 set -u
 ROOT=/work/_tensor/oro/private/oro
@@ -12,7 +12,12 @@ case "$ARM" in
   v17) NAME=v17; P=forks/fork_2/agent_v17.py; SHA=2b23198ad586b55e19b5de27902d1259aa18056c1531c4b015fb98a59c0889a9 ;;
   *)   NAME=${ARM%%:*}; REST=${ARM#*:}; P=${REST%%:*}; SHA=${REST#*:} ;;
 esac
+TASKS=${7:-}
+BASE=$CELL
 case "$CELL" in
+  [A-D]m[0-9]) BASE=${CELL%m*}; export REPLICA_MESSAGE_BUDGET=${CELL#*m} ;;
+esac
+case "$BASE" in
   A) V=subject_shopper ;;
   B) V=race_like,subject_shopper ;;
   C) V=race48_contract,subject_shopper ;;
@@ -26,6 +31,6 @@ export REPLICA_SHOPPER_SEED=$SEED
 COMMON="--out $OUT --slots X0 --build $BUILD --path X0=$P --artifact X0=$SHA --key-file /home/wesley/.oro-openrouter-key --limit-usd $LIMIT --workers 1 --per-episode-calls 120"
 case "$CELL" in
   K*) python3 -I -B notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py $COMMON --replica-basket ${CELL#K} --replica-variants $V > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
-  *)  python3 -I -B notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py $COMMON --store-variants $V > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
+  *)  python3 -I -B notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py $COMMON --store-variants $V ${TASKS:+--tasks $TASKS} > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
 esac
 echo "$CELL-$NAME-s$SEED exit $? $(tail -1 $OUT_ROOT/$CELL-$NAME-s$SEED.log | cut -c1-200)"
