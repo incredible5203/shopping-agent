@@ -239,3 +239,35 @@ against v15).
 
 **The stop condition is traced.** None of the three losses comes from a defect in DF, V1c or SR. Two are
 variance. In the third, DF's fill bought a listing that meets the task's rule.
+
+## Frozen
+
+The bytes are frozen as `agent_v17.py` ([record](agent_v17.json)):
+- **Label:** "U18 (v17 plan: v16 with DF, V1c and SR; the decline and end fills returned to the source's stated fits,
+  V1's completion in the decline-to-purchase conversion, and no refused listing advised)".
+- **Build commit:** `0ebe07849ea37a707921c379a46a4a6fa7869d3d`, as the record gives it. The source bytes are
+  unchanged since `38e914176`. The smoke (run76, run77) measured them at `bbc92bd88`.
+- **Size:** 784,154 bytes.
+- **SHA-256:** `2b23198ad586b55e19b5de27902d1259aa18056c1531c4b015fb98a59c0889a9`.
+- **Gate report:** `dist/gate-v17.json`, rewritten by the freeze run, which passed again.
+
+**Not reviewed.**
+
+**Submission.**
+- **v16 stays the submission candidate.** A change is the user's decision. Only `emerald`/`hot2`.
+- **Before any v17 submission:** a dated race addendum with its predictions for DF, V1c and SR.
+
+## For the reviews of v17
+
+1. **DF's reach.** The build extended DF from the decline fill to `finish`'s fill, as the source has it. The suite's
+   three `finish` cases and the end-path replay are the evidence. Is anything of P-A left that should have gone, or
+   anything removed that the source keeps?
+2. **V1c against the replica's cola.** `t-3254025544`'s validator requires `pack_type`, and V1c now passes a
+   listing that names no such key. The race replay favours V1c (race 51 +4). Is the clause's misfire in races
+   larger than its catches like this one, by kind of rule (`eq` against value)?
+3. **SR's sold-out drop.** When a sold-out-on-add reply leaves the refused listing beside the old line, SR drops it.
+   Is that the right line to keep?
+4. **VR's failure.** Three forms of a stated value were missed (contiguous words, a unit joined to its figure, a
+   text field outside a fixed key list). What rule would a revised VR need, and how should it be judged on races
+   it was not fitted to?
+

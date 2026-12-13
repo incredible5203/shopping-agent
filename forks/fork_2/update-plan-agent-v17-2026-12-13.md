@@ -2,8 +2,8 @@
 
 Kevin's session.
 
-**Status: approved; built without VR.** The approval (translated): "I approve the v17 plan draft. Start the
-build." The reviews come after the freeze.
+**Status: approved; built without VR and frozen as `agent_v17.py`; the reviews come next.** The approval
+(translated): "I approve the v17 plan draft. Start the build." The reviews come after the freeze.
 - **VR failed its pre-registered race judge** (section 1, "The judge": "the race replay's heard half"). With 20
   steps left it moved 10 passing orders in race 51 and 23 in race 52 off accepted listings. VR was included "judged
   so that it cannot add harm" ("The principle" below), so it is removed, and v17 is DF + V1c + SR. The details are
@@ -250,6 +250,7 @@ say what it measures."
 | The race-53 judge repairs and the v16 addendum | Committed (`5531984b3`) |
 | v17's scope: DF, V1c, SR and VR | The user, December 13 (this revision) |
 | VR removed after failing its race judge | The plan's rule, applied in the build (December 13) |
+| Freeze | Done (`agent_v17.py`, `2b23198a…`); the smoke's three losses traced, none to DF, V1c or SR |
 | Approval of this plan | Approved (the user, December 13); the build has started |
 | Reviews of the draft before the build | None; the reviews come after the freeze |
 | D-F2-1 raise to about $15.75 for v17's smoke | Approved with the plan |
