@@ -12358,7 +12358,6 @@ class Ending:
         self.refuse_blocks = 0
         self.pushed = False
         self.late_held = False
-        self.pick_swaps: set[tuple[str, str]] = set()
         self.silent_searched: set[tuple[int, str]] = set()
         self.proven_refused: set[str] = set()
         self.lead_items: dict[str, list[str]] = {}
@@ -12866,29 +12865,6 @@ class Ending:
 
     def others_cost(self, cart: list[str], line: str) -> float:
         return float(sum(((self.price_of(i) or 0.0) * (self.held_units(i) or 0) for i in cart if i != line)))
-
-    @_soft('')
-    def pick_swap(self) -> str:
-        if self.finished or self.left() <= self.tail() + 1:
-            return ''
-        cart = self.cart_ids()
-        owned = self.line_items()
-        for line in cart:
-            number = owned.get(line, 0)
-            if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
-                continue
-            pool = [i for i in self.proven_candidates(number, self.others_cost(cart, line)) if i != line]
-            best = pool[0] if pool else None
-            if best is None or (self.price_of(best) or 0.0) >= (self.price_of(line) or 0.0) - 1e-09 or (line, best) in self.pick_swaps:
-                continue
-            self.pick_swaps.add((line, best))
-            moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
-            self.trace.append({'kind': 'pick_swap', 'line': line, 'best': best, 'moved': moved})
-            if not moved and best in self.proven_refused:
-                return ''
-            said = f'{best} costs {self.price_of(best):g}, less than {line} at {self.price_of(line):g}, and its record states every requirement of item {number} ({self.items[number - 1].name}) under the cheapest-pick rule'
-            return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
-        return ''
 
     def silent_on(self, line: str, need: str) -> bool:
         prop, _, value = need.partition(':')
@@ -13585,7 +13561,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         if near:
             seen = "Aura read these listings' attributes for this check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
-        picked = self.pick_swap() or self.silent_hold()
+        picked = self.silent_hold()
         if picked:
             return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
         verdict = self.check_cart()
