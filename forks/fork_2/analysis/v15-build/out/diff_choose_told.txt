@@ -1,0 +1,18 @@
+1,9c1,7
+< ok  the cart call is held and the reply names the stated requirement | Not run yet. Before going on, Aura did the steps the request asks for:
+< Q: The shelf currently has 192 cola listings across a range of sizes  
+< ok  the reply asks for a choice, not for a second checkout | d":"p-a88fcb99f3cb","name":"Rite n Lite Keto-friendly Drink","price":71,"stock_ok":true}
+< Cart now: lines by Aura's record of the cart calls (listing: units): {} 
+< ok  a search for listings stating the requirement follows the message | ["search_items", null, null, "open_item"] 
+< ok  listings that state "pack type: single" are read | ["p-a88fcb99f3cb"] 
+< ok  the choose procedure is done: no second gate run, no second message | gate model calls 2, messages 1 
+< ok  the checkout reading rules out the single can that states no pack type | [["p-49ac068a9d5b", 1, "pack type: single"]] 
+< passed 6 of 6
+---
+> BAD the cart call is held and the reply names the stated requirement | {"lines":[{"item_id":"p-49ac068a9d5b","quantity":1,"price":18}],"total":18} 
+> ok  the reply asks for a choice, not for a second checkout | {"lines":[{"item_id":"p-49ac068a9d5b","quantity":1,"price":18}],"total":18} 
+> BAD a search for listings stating the requirement follows the message | [] 
+> BAD listings that state "pack type: single" are read | [] 
+> BAD the choose procedure is done: no second gate run, no second message | gate model calls 0, messages 0 
+> BAD the checkout reading rules out the single can that states no pack type | [] 
+> passed 1 of 6

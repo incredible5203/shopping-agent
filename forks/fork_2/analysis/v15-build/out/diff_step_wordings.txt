@@ -1,0 +1,10 @@
+4,7c4,7
+<   File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 49, in main
+<     offer = m._offer_step(text, items[(when, text)])
+<             ^^^^^^^^^^^^^
+< AttributeError: module 'finish_case_agent' has no attribute '_offer_step'
+---
+>   File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 48, in main
+>     telling = bool(re.match(m.SHOW_STEP, text, re.I) or re.match(m.OFFER_STEP, text, re.I))
+>                             ^^^^^^^^^^^
+> AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SEND_STEP'?

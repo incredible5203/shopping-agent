@@ -1,0 +1,10 @@
+4,5c4,5
+< ok  choose: ask before choosing, before the first item is carted | ending bought | calls ["message_customer", "cart_set", "checkout"] 
+< ok  choose: show what the shelf offers and wait for a cue, before the first item is carted | ending bought | calls ["message_customer", "cart_set", "checkout"] 
+---
+> BAD choose: ask before choosing, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+> BAD choose: show what the shelf offers and wait for a cue, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+9c9
+< passed 8 of 8
+---
+> passed 6 of 8

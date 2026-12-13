@@ -1,0 +1,40 @@
+run64 choose-gate messages                     1
+run64 episodes                                 30
+run64 episodes with a choose-gate message      1
+run64 reserve differs (v14 > v15)              2
+run65 choose-gate messages                     1
+run65 episodes                                 6
+run65 episodes with a choose-gate message      1
+run65 reserve differs (v14 > v15)              1
+run66 choose-gate messages                     1
+run66 episodes                                 30
+run66 episodes with a choose-gate message      1
+run66 reserve differs (v14 > v15)              3
+run67 choose-gate messages                     1
+run67 episodes                                 6
+run67 episodes with a choose-gate message      1
+run67 reserve differs (v14 > v15)              1
+run68 choose-gate messages                     1
+run68 episodes                                 30
+run68 episodes with a choose-gate message      1
+run68 reserve differs (v14 > v15)              3
+run69 choose-gate messages                     1
+run69 episodes                                 6
+run69 episodes with a choose-gate message      1
+run69 reserve differs (v14 > v15)              1
+run70 episodes                                 4
+run70 reserve differs (v14 > v15)              1
+run71 episodes                                 1
+
+   run64 | t-6fd2a792df | reserve 1->0 | gate msgs 1 | asks 3 | correct
+   run64 | t-fa3dff6e42 | reserve 1->0 | gate msgs 0 | asks 3 | correct
+   run65 | t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792d | reserve 1->0 | gate msgs 1 | asks 3 | incomplete
+   run66 | t-43bc201724 | reserve 1->0 | gate msgs 0 | asks 2 | correct
+   run66 | t-6fd2a792df | reserve 1->0 | gate msgs 1 | asks 3 | needs_not_found
+   run66 | t-fa3dff6e42 | reserve 1->0 | gate msgs 0 | asks 3 | correct
+   run67 | t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792d | reserve 1->0 | gate msgs 1 | asks 3 | incomplete
+   run68 | t-43bc201724 | reserve 1->0 | gate msgs 0 | asks 2 | correct
+   run68 | t-6fd2a792df | reserve 1->0 | gate msgs 1 | asks 3 | correct
+   run68 | t-fa3dff6e42 | reserve 1->0 | gate msgs 0 | asks 3 | correct
+   run69 | t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792d | reserve 1->0 | gate msgs 1 | asks 3 | incomplete
+   run70 | t-fa3dff6e42 | reserve 1->0 | gate msgs 0 | asks 3 | correct
