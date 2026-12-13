@@ -103,4 +103,28 @@ variance.
 
 ## Frozen
 
-(Next.)
+The bytes are frozen as `agent_v16.py` ([record](agent_v16.json)):
+- **Label:** "U17 (v16 plan: v15 with D1-out, pick_swap's executed checkout-time swap returned to the source)".
+- **Build commit:** `6f586cd8bae52775413ce8bcf337c85dadfa53f3`, as the record gives it. The source bytes are
+  unchanged since `7ff2deb47`, the build the smoke (run74, run75) measured.
+- **Size:** 785,488 bytes.
+- **SHA-256:** `18a691d7875e8d86597a021179e1ff900fa6db2fb910e02e9480e05b82d4f888`.
+- **Gate report:** `dist/gate-v16.json`, rewritten by the freeze run, which passed again.
+
+**Not reviewed.** v15 has two reviews; v16 has none.
+
+**Submission.**
+- **The decision** between v15 and v16 is the user's. Only `emerald`/`hot2`.
+- **Before a v16 submission:** a dated addendum to the race-53 pre-registration, with E-1 to E-3 predictions for
+  D1-out.
+- **The deadline.** Race 53's qualifying closes at 19:00 UTC.
+
+## For the reviews of v16
+
+1. **D1-out's scope.** Is `pick_swap` gone with nothing left behind, and nothing else removed? `silent_hold` and
+   `proven_basket` keep `proven_candidates`, `others_cost` and `swap_line`.
+2. **The trade.** The replica loses cheapest-pick rescues (`t-b47de9595e` in run74; `t-a9bf915ffc` in
+   `no_wrong_decline`). The race defect it removes was attributed to `pick_swap` by signature, at a cost of about
+   0-1 run per race. Is the trade right, or is the narrower change better: keep the swap only when it leaves the
+   steps a refused finish needs?
+3. **The endgame measures E-1 to E-3.** What should v16 be predicted to show on them?

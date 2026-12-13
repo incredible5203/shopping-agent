@@ -2,8 +2,8 @@
 
 Kevin's session.
 
-**Status: building on the user's instruction** (translated): "Keep v15 as a submission candidate, build v16, then
-run the paid check."
+**Status: built and frozen** as `agent_v16.py` (`18a691d7…`, December 13; [build log](build-log-agent-v16.md)), on the
+user's instruction (translated): "Keep v15 as a submission candidate, build v16, then run the paid check."
 - **The scope** is option B of this session's reply on whether to submit a version with the reviews' fixes: v16 = v15
   plus D1-out, nothing else.
 - **v15** (`agent_v15.py`, `55c7c4ab…`) stays the reviewed submission candidate.
