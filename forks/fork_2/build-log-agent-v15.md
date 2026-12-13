@@ -165,8 +165,7 @@ The bytes are frozen as `agent_v15.py` ([record](agent_v15.json)):
 **Submission.**
 - **The decision** is the user's.
 - **Where.** Only `emerald`/`hot2`: v15 is a near copy of v13 and v14.
-- **When.** The hot2 window has been open since 08:04:30 UTC on December 13. Race 53's qualifying closes at 19:00
-  UTC.
+- **When.** The hot2 window opens at 08:04:30 UTC on December 13. Race 53's qualifying closes at 19:00 UTC.
 - **The race measures.** G1-1 to G1-4 (plan, section 1) are frozen with their scripts before any submission.
 
 ## For the reviews of v15
