@@ -22,10 +22,16 @@ replica is on an attribute key of the item's listings, and no own-named label na
       spellings ("shoe closure type" and "shoe closuretype", "view finder" and "viewfinder", "heel height" and
       "heel hight", "output voltage" and "output voltage v").
 
-Input: an arm file; output: the arm with the rule, checked function by function (only lanes_in_order may differ;
-k2 adds _spelt_alike).
+  k3  k1 with the model's spelling as what is said, not as what is kept. k2 kept the model's corrected name as a
+      lane entry of its own, and the misspelt key came back beside it through the lane's guard keys; the lane's
+      bookkeeping goes by key names everywhere. In k3 a pick that spells exactly one key of the item differently
+      (_spelt_alike) stands for that key in the lane, and the question says the model's spelling (PLAN as in k2;
+      lanes_in_order.spelled records it, traced as kind respelt; question, ask_text and told_about use it).
 
-usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2
+Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
+differ; k2 and k3 add _spelt_alike).
+
+usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2|k3
 """
 import ast
 import hashlib
@@ -34,7 +40,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('k1', 'k2'), which
+assert which in ('k1', 'k2', 'k3'), which
 LABEL_OLD = ("\"label\" is the property\\'s plain name: for a listed key, all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never "
              "shortened to \"colour\" or \"finish\"); only the property\\'s name, no example values, no brackets, no second property.")
 LABEL_K1 = ("\"label\" is the listed key\\'s plain name: all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never shortened to "
@@ -74,6 +80,19 @@ ALIKE = '''def _spelt_alike(a: str, b: str) -> bool:
 
 
 '''
+SPELLED_OLD = ("                same = next((k for k in own if plain(k) == plain(label)), None)\n                if same is not None:\n                    return same\n")
+SPELLED_K3 = (SPELLED_OLD + "                alike = [k for k in own if _spelt_alike(label, k)]\n                if len(alike) == 1:\n"
+              "                    if self.__dict__.setdefault('said_as', {}).get(alike[0]) != label:\n"
+              "                        self.said_as[alike[0]] = label\n"
+              "                        self.trace.append({'kind': 'respelt', 'key': alike[0], 'said': label})\n"
+              "                    return alike[0]\n")
+QUESTION_OLD = "        text = f'What {label} would you like for the {self.item_said(number)}'\n"
+QUESTION_K3 = "        text = f\"What {self.__dict__.get('said_as', {}).get(_words(label), label)} would you like for the {self.item_said(number)}\"\n"
+ASK_OLD = ("        if len(labels) >= 2:\n            return f\"What {', '.join(labels[:-1])} or {labels[-1]} would you like for the {self.item_said(number)}?\"\n")
+ASK_K3 = ("        if len(labels) >= 2:\n            said = [self.__dict__.get('said_as', {}).get(_words(x), x) for x in labels]\n"
+          "            return f\"What {', '.join(said[:-1])} or {said[-1]} would you like for the {self.item_said(number)}?\"\n")
+TOLD_OLD = "    def told_about(self, number: int, label: str) -> bool:\n        mine = _spelled(label)\n"
+TOLD_K3 = "    def told_about(self, number: int, label: str) -> bool:\n        mine = _spelled(self.__dict__.get('said_as', {}).get(_words(label), label))\n"
 EDITS = [
     ("An unwritten preference may be on a property that no listed key names.",
      "Every unwritten preference is on a property that the listings of that item state, so choose among the listed keys of the item and name nothing else; only for an item "
@@ -90,13 +109,15 @@ EDITS = [
 ]
 if which == 'k2':
     EDITS += [(TAIL_OLD, TAIL_K2), (ANCHOR, ALIKE + ANCHOR)]
+if which == 'k3':
+    EDITS += [(ANCHOR, ALIKE + ANCHOR), (SPELLED_OLD, SPELLED_K3), (QUESTION_OLD, QUESTION_K3), (ASK_OLD, ASK_K3), (TOLD_OLD, TOLD_K3)]
 out = text
 for old, new in EDITS:
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
 
-if which == 'k2':
+if which in ('k2', 'k3'):
     space = {'re': re}
     exec(ALIKE, space)   # the helper alone: it uses nothing of the arm
     alike = space['_spelt_alike']
@@ -136,11 +157,13 @@ def constants(src):
 a, b = funcs(text), funcs(out)
 changed = sorted(n for n in a if a[n] != b[n])
 added = sorted(set(b) - set(a))
-assert not set(a) - set(b) and changed == ['Interview.lanes_in_order'] and added == ([] if which == 'k1' else ['_spelt_alike']), (changed, added)
+WANT = {'k1': ['Interview.lanes_in_order'], 'k2': ['Interview.lanes_in_order'],
+        'k3': ['Interview.ask_text', 'Interview.lanes_in_order', 'Interview.question', 'Interview.told_about']}
+assert not set(a) - set(b) and changed == WANT[which] and added == ([] if which == 'k1' else ['_spelt_alike']), (changed, added)
 ca, cb = constants(text), constants(out)
 assert sorted(ca) == sorted(cb) and sorted(n for n in ca if ca[n] != cb[n]) == ['PLAN'], sorted(n for n in ca if ca[n] != cb[n])
 plan = next(ast.literal_eval(node.value) for node in ast.parse(out).body if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id == 'PLAN')
 assert 'no listed key names' not in plan and 'three most carried keys' not in plan
 open(sys.argv[2], 'w').write(out)
-print(f'{sys.argv[2]}: PLAN and Interview.lanes_in_order differ' + (', _spelt_alike added' if which == 'k2' else '') + f'; PLAN {len(plan)} chars; bytes {len(out.encode())}; '
+print(f'{sys.argv[2]}: PLAN and ' + ', '.join(WANT[which]) + ' differ' + (', _spelt_alike added' if which != 'k1' else '') + f'; PLAN {len(plan)} chars; bytes {len(out.encode())}; '
       f'sha256 {hashlib.sha256(out.encode()).hexdigest()}')
