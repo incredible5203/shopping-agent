@@ -163,6 +163,9 @@ written):
 6. A returned class can send single rules back in later, one at a time, each with its own contrast. That is
    phase 2 material, not phase 1.
 
+(Added after the results, the six points above unchanged: the calibration of class G that point 5 refers to is
+reported in section 4.5, and the ceiling itself in section 4.3.)
+
 **What the rule cannot see.** Each class is measured with the classes before it present. A build that keeps a
 later class without an earlier one is a configuration no contrast measured; the exit judge of the build (section
 6, WP5) covers it. With two seeds a class effect under about 4 points of pass rate is not detectable, and with
