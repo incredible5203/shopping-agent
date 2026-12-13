@@ -1,0 +1,28 @@
+== 1. the planner call in interview
+   agent_v15.py:7631: count = self.msg_limit - self.msg_used
+   agent_v15.py:7632: self.set_lanes(self.plan_lanes(max(count, self.list_cap()) if self.listing else count))
+== 2. AST against the source
+   unstated_need    identical
+   tail             identical
+   finish_keep      identical
+   keep_messages    identical
+   gate_due         identical
+   gate_prompt      identical
+   pick_swap        absent in the source
+== 3. run72 t-3254025544 (turn texts and checks, clipped)
+   19 turn: Pepsi Cola (320mL), p-69b1d52e8e6e, meets every requirement: pack type single, packaging cans, in stock, and $0.59 against the $1.26 budget. The 18-cent Vexbelvo listing 
+   20 turn: The Pepsi Cola (320mL) is in the bag as the only line. It meets the pack type (single) and packaging (cans) requirements and is in stock at 59 cents, within the 126-cent 
+   24 check: {"ok": true, "problems": [], "about": [], "better": []}
+   25 turn: The checkout didn't go through. The store says the Pepsi line's record doesn't state "one can or one bottle" (its pack type reads "single"). I'll check the 18-cent Vexbel
+   26 turn: The Pepsi line's record only says "pack type: single", which the store doesn't accept as "one can or one bottle". The Vexbelvo Zero Sugar 320ml can (p-49ac068a9d5b) is a 
+   27 turn: The Pepsi line is removed and the Vexbelvo Zero Sugar 320ml can is in the bag at 18 cents, within budget. Checking out now.
+   29 silent_search: "pack type: one can or one bottle"
+   30 turn: The store still says the Vexbelvo can doesn't state "one can or one bottle" under pack type. Its pack type is only "single" or blank, so I need a listing whose pack type 
+   38 turn: The Vexbelvo can's pack type still reads only "single", and I haven't yet found a listing whose pack type states "one can" or "one bottle". The Original Taste pet bottles
+   39 turn: The pet bottle is a multipack, so it fails. The "single can cola" search returned 12 rows and I've seen only 4, so I'll check the next page before deciding.
+   40 turn: Step 28 of 38. The Vexbelvo can (p-49ac068a9d5b) has no pack type key at all, so it still doesn't meet the pack type requirement. Its other listings are multipacks, and t
+   51 turn: The store's review flagged the 18-cent Vexbelvo 1 x 320ml can as a fit, and it is a single can in cans within budget, so I'm checking out with it as the cart stands.
+   53 check: {"ok": true, "problems": [], "about": [], "better": []}
+== 4. messages in the smokes
+   v14: {'property question': 106, 'naming no property': 1}
+   v15: {'property question': 108, 'naming no property': 0}
