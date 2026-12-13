@@ -20,10 +20,15 @@ turn the verdict round. With the source's own limits both run on the heavy model
       the review stands once, then the cart goes through as before. Whether a review came from the heavy model is
       read from what the call cost (at least $0.004); a build would read it from the call itself.
 
-Input: an arm file with the source's cart check (G+T+Q+I); output: the arm with the rule, checked function by
-function (only CartCheck.check_prompt and CartCheck.check_cart may differ).
+  ej123 j123 on an arm that carries class E's cart check (v17's): the same two rules in check_cart, and in
+      check_prompt the judge is shown the source's list of other listings (eight, cheaper first, read by the judge
+      itself) in place of the listings v17's code has not ruled out. The source's functions for that list
+      (cheaper_read, others, showing_order) are still in such an arm.
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123
+Input: an arm file with the source's cart check (G+T+Q+I), or for ej123 with class E's; output: the arm with the
+rule, checked function by function (only CartCheck.check_prompt and CartCheck.check_cart may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123
 """
 import ast
 import hashlib
@@ -31,7 +36,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12', 'j123'), which
+assert which in ('j1', 'j2', 'j12', 'j123', 'ej123'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -68,8 +73,13 @@ J23 = [("        key = self.check_key(ids)\n        if key in self.checked or no
         "            self.review_named = (self.version, set(better[:1]))\n"
         "            self.__dict__.setdefault('review_stands', {})[key] = [0, text]\n"
         "        return text\n")]
+EJ1 = [("        verdict = self.verdict_listings(ids)\n        if verdict:\n            prompt += '\\n\\n' + CHECK_OTHERS + '\\n' + verdict\n",
+        "        if self.brief.get('pick') in ('cheapest', 'most', 'least'):\n"
+        "            first = self.cheaper_read(ids)\n"
+        "            label = 'first, for each cart line, the read listings of its item cheaper than the line that state nothing against its requirements, cheapest first; then the others' if first else 'newest first'\n"
+        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 out = text
-for old, new in (J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
+for old, new in (J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
