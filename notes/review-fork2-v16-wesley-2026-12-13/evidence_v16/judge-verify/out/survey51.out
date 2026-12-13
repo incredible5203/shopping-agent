@@ -1,0 +1,74 @@
+runs per (agent,task): Counter({2: 2160})
+tasks 90 worlds Counter({'w-4b2b46': 1440, 'w-796213': 1440, 'w-6000c8': 1440})
+('w-4b2b46', 'buy') 1227
+   args {}
+   obs  {"applied": true}
+('w-4b2b46', 'buyerMessage') 2873
+   args {"textBody": "What material or color would you like for the clothes hangers?"}
+   obs  {"value": "I'm afraid I'll only look at material of the clothes hangers when it reads wood, as my old dad taught me."}
+('w-4b2b46', 'hunt') 27167
+   args {"freeQ": "box of 100 clothes hangers", "lookupWay": "freetext"}
+   obs  {"result_onward": "jegaga12", "result_tally": 1000, "search_rows": ["id: p-98eb9ce1691c | headline_text: Matte Black Wooden Clothes Hangers | offer_sold_by: Monorian | brand: None | charge_amount: 13000 | in_stock: True | category: Clothes Hangers | overview_text: These are Royal Hangers' premium quality top hangers for adults in matte black. A part of our Royal Heirloom collection. Made of solid 
+('w-4b2b46', 'itemInspect') 8009
+   args {"productCode": "p-4d9372567d6b"}
+   obs  {"value": "id: p-4d9372567d6b | headline_text: 11\" Children's Wooden Suit Hanger w/Clips | offer_sold_by: Qizenmi | brand: None | charge_amount: 7445 | in_stock: True | category: Clothes Hangers | features_map: Clip type=adjustable; Color=beige; Finish=clear natural lacquer; Hook design=swivel; Length=11 inches; Material=wood; Pack quantity=Box of 100, Bundle of 25, Half Box of 50; Pack size=100 
+('w-4b2b46', 'itemsBag') 1033
+   args {}
+   obs  {"cart_total_cost": 7384, "trolley_lines": [{"charge_amount": 5766, "headline_text": "White Wooden Children's Hanger - 12\"", "id": "p-e9f894c76b43", "pieces": 1}, {"charge_amount": 338, "headline_text": "Modor Low-carb\u00ae l Keto Sugar-Free Pizza & Spaghetti Sauce l It\u2019smepizzaghetti l Sugarfree", "id": "p-de2414d3194f", "pieces": 3}, {"charge_amount": 302, "headline_text": "chantal Best S
+('w-4b2b46', 'listingsLineUp') 16925
+   args {"listingsList": ["p-98eb9ce1691c", "p-de2414d3194f"]}
+   obs  {"ids_unknown": [], "search_rows": ["id: p-98eb9ce1691c | headline_text: Matte Black Wooden Clothes Hangers | offer_sold_by: Monorian | brand: None | charge_amount: 13000 | in_stock: True | category: Clothes Hangers | features_map: Color=matte black; Dimensions=17.5 x 7.16 x 9.5 inches; Finish=matte black lacquer; Hanger qty=Full Box (100), Half Box (50), Quarter Box (25); Hook color=black; Hook d
+('w-4b2b46', 'refuseNow') 430
+   args {}
+   obs  {"observation": {"applied": true}, "refusal": ["My other half says I'm daft to fuss over sheet type, and I've come round to her view."]}
+('w-4b2b46', 'selectionAdd') 2694
+   args {"newContents": [{"itemIdRef": "p-e9f894c76b43", "itemNumber": 1}, {"itemIdRef": "p-de2414d3194f", "itemNumber": 3}, {"itemIdRef": "p-6f2627f3c679", "itemNumber": 2}]}
+   obs  {"applied": true}
+('w-6000c8', 'DescribeItem') 2994
+   args {"WhichProduct": "p-031d8d9c0c43"}
+   obs  {"category": "Women's Boots", "dealer": "Risata", "description": "An Amazon Brand European Sizing - please refer to our size chart to get the correct measurements to achieve the perfect fit Designed in Europe - please refer to size chart for specific measurements to achieve the perfect fit", "id": "p-031d8d9c0c43", "list_price": 2525, "manufacturer": "Nomo", "orderable": true, "shop_comments": nul
+('w-6000c8', 'ExploreShelf') 3642
+   args {"TypeOfGoods": "women's boots"}
+   obs  {"follow_token": "losu8", "page_hits": [{"category": "Women's Boots", "dealer": "Katorlu", "description": "", "id": "p-004406eb1915", "list_price": 7531, "manufacturer": "Nomo", "orderable": true, "title": "Nomo Women's Block Heel Leather Ankle Boots Cowboy, Blau Faded Blue, US-0 / Asia Size s"}, {"category": "Women's Boots", "dealer": "Norami", "description": "", "id": "p-007428dfc106", "list_pri
+('w-6000c8', 'HoldSelection') 1878
+   args {"BasketLinesList": [{"ItemNumber": "p-0eebe6f1ad14", "NumberNeeded": 2}, {"ItemNumber": "p-29df4f6179eb", "NumberNeeded": 2}]}
+   obs  {"order_amount_due": 1090, "your_bag": [{"id": "p-0eebe6f1ad14", "list_price": 52, "number": 2, "title": "KLIP TOP CANISTER Kano"}, {"id": "p-29df4f6179eb", "list_price": 493, "number": 2, "title": "Rose-Gold-Plated Sterling Silver Princess-Cut 3-Stone Ring made with Swarovski Zirconia (1 cttw), Size 7"}]}
+('w-6000c8', 'MessageBuyer') 4171
+   args {"BodyText": "What gender or style would you like for the camouflage workwear?"}
+   obs  {"value": "Put style of the workwear & suits down as tactical and treat it as locked in, like wheel nuts on a truck."}
+('w-6000c8', 'MyItemsSummary') 694
+   args {}
+   obs  {"order_amount_due": 434, "your_bag": [{"id": "p-2074e4844562", "list_price": 434, "number": 1, "title": "[Ralen] Ralen 14K Yellow Gold Clear Cushion Cut Cubic Zirconia Twist Shank Ring, Size 11"}]}
+('w-6000c8', 'OrderItem') 996
+   args {}
+   obs  {"fine_result": true}
+('w-6000c8', 'RefuseNow') 673
+   args {}
+   obs  {"fine_result": true}
+('w-6000c8', 'SearchListings') 20955
+   args {"QString": "yes food containers"}
+   obs  {"follow_token": "losu8", "page_hits": [{"category": "Food Containers", "dealer": "Antorlenmo", "description": "Qika designed a container that is perfect for a variety of occasions and events.PP PlasticSilicone Gasket Leak proofStorage Essentials", "id": "p-0134a8ee745b", "list_price": 209, "manufacturer": "Qika", "orderable": true, "title": "Qika Premium 15.5/28.7/42.2/57.04oz Transparent Food Ca
+('w-6000c8', 'TechnicalData') 17855
+   args {"IdKey": "p-29df4f6179eb"}
+   obs  {"attributes_table": {"color": "rose gold plated silver", "cut": "princess-cut", "size": "7 size", "stone cut": "princess", "stone weight": "1 cttw", "style": "3-stone"}, "id": "p-29df4f6179eb", "title": "Rose-Gold-Plated Sterling Silver Princess-Cut 3-Stone Ring made with Swarovski Zirconia (1 cttw), Size 7"}
+('w-796213', 'bagList') 1342
+   args {}
+   obs  {"basket_lines": [{"heading": "Mobel Frameless Eyeglasses Men Women High Quality Korean Anti Radiation Glasses for Men Eyewear for Unisex Computer Glasses With New Packaging", "key": "p-bdb63881c781", "price_cents": 67, "qty_total": 1}], "payable": 67}
+('w-796213', 'buyItem') 1209
+   args {}
+   obs  {"fine_flag": true}
+('w-796213', 'passOrder') 247
+   args {"declineNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}
+   obs  {"fine_flag": true}
+('w-796213', 'queryItems') 28403
+   args {"kind": "computer glasses", "lookupUsing": "category"}
+   obs  {"entries": [{"category": "Computer glasses", "description": "-50 to -600 Anti-Blue Light Myopia Glasses Round Frame Optical Glasses Men And Women Nearsighted Glasses Computer Eyeglasses", "heading": "-50 to -600 Anti-Blue Light Myopia Glasses Round Frame Optical Glasses Men And Women Nearsighted Glasses Computer Eyeglasses", "in_stock": true, "key": "p-004b92e7cc86", "price_cents": 139, "producer
+('w-796213', 'read') 27283
+   args {"idCode": "p-004b92e7cc86"}
+   obs  {"category": "Computer glasses", "description": "-50 to -600 Anti-Blue Light Myopia Glasses Round Frame Optical Glasses Men And Women Nearsighted Glasses Computer Eyeglasses", "facts": {"color_family": "brown", "frame material": "plastic", "frame shape": "round", "frame type": "full rim", "frame_shape": "round", "frame_type": "full rim", "lens color": "black", "metal_frame_material": "plastic", "m
+('w-796213', 'sayBuyer') 4313
+   args {"chatWords": "What frame type or frame shape would you like for the computer glasses?"}
+   obs  {"value": "I'm sticking with frame type matching rimless, firm as lake ice in January."}
+('w-796213', 'setToCart') 1995
+   args {"orderLines": [{"itemCode": "p-bdb63881c781", "volume": 1}]}
+   obs  {"basket_lines": [{"key": "p-bdb63881c781", "qty_total": 1}]}

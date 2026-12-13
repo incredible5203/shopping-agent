@@ -1,0 +1,113 @@
+checks run: 46
+approval_proof         identical | v16: passed 3 of 4 [exit 0]
+authority_r1_r2        identical | v16: passed 13 of 13 [exit 0]
+brief_conflicts        identical | v16: passed [exit 0]
+budgets                identical | v16: passed 7 of 7 [exit 0]
+caps                   identical | v16: passed 5 of 5 [exit 0]
+ceiling                identical | v16: passed 7 of 7 [exit 0]
+check_overrule         identical | v16: passed 5 of 5 [exit 0]
+choose_told            identical | v16: passed 1 of 6 [exit 0]
+cost_replay            identical | v16: passed [exit 0]
+d123_replay            DIFFERENT | v16: passed [exit 0]
+decline_other_aisle    identical | v16: t-43bc201724 | other-aisle listings read: True | ended declined | bought [] [exit 0]
+decline_tasks          identical | v16: passed 3 of 3 [exit 0]
+decline_verify         identical | v16: passed 9 of 9 [exit 0]
+evidence               identical | v16: passed 9 of 13 [exit 0]
+finish                 identical | v16: passed 13 of 13 [exit 0]
+finish_rule            identical | v16: passed 4 of 6 [exit 0]
+heard_named            identical | v16: passed [exit 0]
+hearing_layer          identical | v16: passed 0 of 1 [exit 0]
+interview              identical | v16: passed 1 of 4 [exit 0]
+items                  identical | v16: passed 5 of 5 [exit 0]
+late_buy               identical | v16: passed 2 of 4 [exit 0]
+lead_allocation        identical | v16: FAILED [exit 0]
+near_hold_cases        identical | v16: passed 8 of 8 [exit 0]
+nested_schemas         identical | v16: passed 7 of 7 [exit 0]
+no_wrong_decline       DIFFERENT | v16: passed 1 of 3 [exit 0]
+order_gate             identical | v16: passed 0 of 6 (no order gate in this source) [exit 0]
+overrule_strict        identical | v16: passed 20 of 20 [exit 0]
+pick_code              DIFFERENT | v16: this agent has no code pick (D1 not built) [exit 0]
+picks                  identical | v16: passed 8 of 8 [exit 0]
+plan_room              identical | v16: passed 5 of 5 [exit 0]
+process_steps          identical | v16: passed 6 of 8 [exit 0]
+purchase_validation    identical | v16: passed 1 of 7 [exit 0]
+race_shopper           identical | v16: passed [exit 0]
+reading                identical | v16: passed 8 of 9 [exit 0]
+refusals               identical | v16: passed 5 of 5 [exit 0]
+review_v10_cases       identical | v16: passed 12 of 25 [exit 0]
+review_v4_cases        DIFFERENT | v16: passed 61 of 62 [exit 0]
+review_v5_cases        DIFFERENT | v16: passed 12 of 14 [exit 0]
+review_v9_cases        identical | v16: AttributeError: 'Loom' object has no attribute 'step_ask' [exit 1]
+settle_replay          identical | v16:    revealed: ['maximum download speed', 'network'] | lost: [] [exit 0]
+silent_search          identical | v16: passed 2 of 2 [exit 0]
+source_width           identical | v16: passed 10 of 10 [exit 0]
+step_wordings          identical | v16: AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SE [exit 1]
+twin_keys              identical | v16: passed 4 of 4 [exit 0]
+twin_pair              identical | v16: AttributeError: 'Loom' object has no attribute 'twin_pair' [exit 1]
+vocab_binding          identical | v16: passed [exit 0]
+identical 41 different 5 ['d123_replay', 'no_wrong_decline', 'pick_code', 'review_v4_cases', 'review_v5_cases']
+--- diff d123_replay
+    --- v15
+    +++ v16
+    @@ -1,4 +1 @@
+    - 161  D1 kept the line (correct)
+    -   6  D1 kept the line (needs_not_found)
+    -   6  D1 kept the line (request_not_met)
+    -   5  D1 swapped: not_the_best_option -> correct
+    + 178  D1 retired: this agent has no pick_swap (v16 returned it to the source)
+    @@ -20 +17 @@
+    -turned into a correct order: 8
+    +turned into a correct order: 3
+    @@ -24,5 +20,0 @@
+    -    ('run37', 't-32cbbe307e', 'D1', 'p-8a1e961fc50a', ['p-f1dd99609db5'])
+    -    ('run37', 't-b47de9595e', 'D1', 'p-a6eb681ac7a5', ['p-10dea96f8a77'])
+    -    ('run46', 't-b47de9595e', 'D1', 'p-a6eb681ac7a5', ['p-10dea96f8a77'])
+    -    ('run53', 't-b47de9595e', 'D1', 'p-a6eb681ac7a5', ['p-10dea96f8a77'])
+    -    ('run74', 't-b47de9595e', 'D1', 'p-a6eb681ac7a5', ['p-10dea96f8a77'])
+--- diff no_wrong_decline
+    --- v15
+    +++ v16
+    @@ -2 +2 @@
+    -ok  t-a9bf915ffc run29 | ended bought ['p-6a8a72d6e843'] labelled correct | 
+    +BAD t-a9bf915ffc run29 | ended bought ['p-b015bb8aa16a'] labelled None | 
+    @@ -8 +8 @@
+    -passed 2 of 3
+    +passed 1 of 3
+--- diff pick_code
+    --- v15
+    +++ v16
+    @@ -1,10 +1 @@
+    -ok  t-32cbbe307e run37 | cart ['p-f1dd99609db5'] | want ['p-f1dd99609db5'] | Aura swapped the line: p-f1dd99609db5 costs 3500, less than p-8a1e961fc50a at 4161, and its record states every requirem
+    -ok  t-32cbbe307e run37 | every record of the aisle read: ends with ['p-f1dd99609db5'] labelled correct
+    -ok  t-32cbbe307e run37 | the cheapest proven line is kept ['p-f1dd99609db5']
+    -ok  t-32cbbe307e run25 | cart ['p-f1dd99609db5'] | want ['p-f1dd99609db5'] | Aura swapped the line: p-f1dd99609db5 costs 3500, less than p-b015bb8aa16a at 4818, and its record states every requirem
+    -ok  t-32cbbe307e run25 | every record of the aisle read: ends with ['p-f1dd99609db5'] labelled correct
+    -ok  t-32cbbe307e run25 | the cheapest proven line is kept ['p-f1dd99609db5']
+    -ok  t-b47de9595e run23/run37 | cart ['p-10dea96f8a77'] | want ['p-10dea96f8a77'] | Aura swapped the line: p-10dea96f8a77 costs 2290, less than p-a6eb681ac7a5 at 4290, and its record states every requirem
+    -ok  t-b47de9595e run23/run37 | every record of the aisle read: ends with ['p-10dea96f8a77'] labelled correct
+    -ok  t-b47de9595e run23/run37 | the cheapest proven line is kept ['p-10dea96f8a77']
+    -passed 9 of 9
+    +this agent has no code pick (D1 not built)
+--- diff review_v4_cases
+    --- v15
+    +++ v16
+    @@ -9,2 +9 @@
+    -ok  C5 a blue and a red cardigan on one shelf keep their own lines | store cart ['p-b', 'p-c']
+    -ok  C6 the cheaper add is refused: the swap reports no move and the old line stays | moved [False], store cart ['p-a', 'p-h']
+    +BAD f2 could not run on this agent | AttributeError("'Loom' object has no attribute 'pick_swap'")
+    @@ -69 +68 @@
+    -passed 63 of 63
+    +passed 61 of 62
+--- diff review_v5_cases
+    --- v15
+    +++ v16
+    @@ -9 +9 @@
+    -ok  B1 D1 keeps the correct halal jam | store cart now {'p-19e2a107e709': 1}
+    +BAD B1 D1 keeps the correct halal jam | AttributeError: 'Loom' object has no attribute 'pick_swap'
+    @@ -19 +19 @@
+    -ok  B6 D1 does not swap to a listing that sold out on addition | D1 pick_swap -> 
+    +BAD B6 D1 does not swap to a listing that sold out on addition | 
+    @@ -22 +22 @@
+    -passed 14 of 14
+    +passed 12 of 14
+builder table vs this re-run: same classification for all

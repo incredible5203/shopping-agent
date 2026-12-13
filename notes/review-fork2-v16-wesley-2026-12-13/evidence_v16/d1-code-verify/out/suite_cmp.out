@@ -1,0 +1,46 @@
+approval_proof         identical | v15: passed 3 of 4 | v16: passed 3 of 4
+authority_r1_r2        identical | v15: passed 13 of 13 | v16: passed 13 of 13
+brief_conflicts        identical | v15: passed | v16: passed
+budgets                identical | v15: passed 7 of 7 | v16: passed 7 of 7
+caps                   identical | v15: passed 5 of 5 | v16: passed 5 of 5
+ceiling                identical | v15: passed 7 of 7 | v16: passed 7 of 7
+check_overrule         identical | v15: passed 5 of 5 | v16: passed 5 of 5
+choose_told            identical | v15: passed 1 of 6 | v16: passed 1 of 6
+cost_replay            identical | v15: passed | v16: passed
+d123_replay            DIFFERENT | v15: passed | v16: passed
+decline_other_aisle    identical | v15: t-43bc201724 | other-aisle listings read: True | ended declined | boug | v16: t-43bc201724 | other-aisle listings read: True | ended declined | boug
+decline_tasks          identical | v15: passed 3 of 3 | v16: passed 3 of 3
+decline_verify         identical | v15: passed 9 of 9 | v16: passed 9 of 9
+evidence               identical | v15: passed 9 of 13 | v16: passed 9 of 13
+finish                 identical | v15: passed 13 of 13 | v16: passed 13 of 13
+finish_rule            identical | v15: passed 4 of 6 | v16: passed 4 of 6
+heard_named            identical | v15: passed | v16: passed
+hearing_layer          identical | v15: passed 0 of 1 | v16: passed 0 of 1
+interview              identical | v15: passed 1 of 4 | v16: passed 1 of 4
+items                  identical | v15: passed 5 of 5 | v16: passed 5 of 5
+late_buy               identical | v15: passed 2 of 4 | v16: passed 2 of 4
+lead_allocation        identical | v15: FAILED | v16: FAILED
+near_hold_cases        identical | v15: passed 8 of 8 | v16: passed 8 of 8
+nested_schemas         identical | v15: passed 7 of 7 | v16: passed 7 of 7
+no_wrong_decline       DIFFERENT | v15: passed 2 of 3 | v16: passed 1 of 3
+order_gate             identical | v15: passed 0 of 6 (no order gate in this source) | v16: passed 0 of 6 (no order gate in this source)
+overrule_strict        identical | v15: passed 20 of 20 | v16: passed 20 of 20
+pick_code              DIFFERENT | v15: passed 9 of 9 | v16: this agent has no code pick (D1 not built)
+picks                  identical | v15: passed 8 of 8 | v16: passed 8 of 8
+plan_room              identical | v15: passed 5 of 5 | v16: passed 5 of 5
+process_steps          identical | v15: passed 6 of 8 | v16: passed 6 of 8
+purchase_validation    identical | v15: passed 1 of 7 | v16: passed 1 of 7
+race_shopper           identical | v15: passed | v16: passed
+reading                identical | v15: passed 8 of 9 | v16: passed 8 of 9
+refusals               identical | v15: passed 5 of 5 | v16: passed 5 of 5
+review_v10_cases       identical | v15: passed 12 of 25 | v16: passed 12 of 25
+review_v4_cases        DIFFERENT | v15: passed 63 of 63 | v16: passed 61 of 62
+review_v5_cases        DIFFERENT | v15: passed 14 of 14 | v16: passed 12 of 14
+review_v9_cases        identical | v15: AttributeError: 'Loom' object has no attribute 'step_ask' | v16: AttributeError: 'Loom' object has no attribute 'step_ask'
+settle_replay          identical | v15:    revealed: ['maximum download speed', 'network'] | lost: [] | v16:    revealed: ['maximum download speed', 'network'] | lost: []
+silent_search          identical | v15: passed 2 of 2 | v16: passed 2 of 2
+source_width           identical | v15: passed 10 of 10 | v16: passed 10 of 10
+step_wordings          identical | v15: AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP | v16: AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP
+twin_keys              identical | v15: passed 4 of 4 | v16: passed 4 of 4
+twin_pair              identical | v15: AttributeError: 'Loom' object has no attribute 'twin_pair' | v16: AttributeError: 'Loom' object has no attribute 'twin_pair'
+vocab_binding          identical | v15: passed | v16: passed

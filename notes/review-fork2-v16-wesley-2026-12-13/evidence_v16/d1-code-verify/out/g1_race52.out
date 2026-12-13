@@ -1,0 +1,25 @@
+race52-2026-12-13: 4140 runs, 23 agents
+  read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 1380, with a message 1362
+  read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1380, with a message 1361
+  read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 1380, with a message 1340
+== all runs: train 180 runs, sasu_v8 180 runs
+   LS 13 (tasks train-only 13, sasu_v8-only 0); kinds {'unused': 7, 'gate': 10, 'other': 2}; field null [-3, -1, -1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5] (n=14); bar (field maximum) 5; FAIL
+   G1-2 property questions 393 against 413 (-4.8%; bar -2%) FAIL | per world w-0a1d70 113/119, w-8e8aeb 175/178, w-b8a5cf 105/116
+   G1-3 runs with a non-interview message before the first cart write: 10 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -2.4 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 4, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 4 (of 180 runs)
+   endgame sasu_v8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1 (of 180 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 29 (of 3780 runs)
+   C-1 train: passed 54 of 180, process_requirement_missed 67, runs with a non-interview message before the first cart write 10 (report)
+   C-1 sasu_v8: passed 60 of 180, process_requirement_missed 65, runs with a non-interview message before the first cart write 0 (report)
+== shared validator 5FRa6j: train 90 runs, sasu_v8 90 runs
+   LS 11 (tasks train-only 11, sasu_v8-only 0); kinds {'unused': 4, 'other': 2, 'gate': 5}; field null [-2, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 6] (n=14); bar (field maximum) 6; FAIL
+   G1-2 property questions 196 against 207 (-5.3%; bar -2%) FAIL | per world w-0a1d70 56/60, w-8e8aeb 87/89, w-b8a5cf 53/58
+   G1-3 runs with a non-interview message before the first cart write: 5 against 0 (bar: at most 0 + 2) FAIL
+   G1-4 (spread classifier) held-back heard, task-paired: -4.8 points over 63 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 3, E-2 noted first finish with 0 left 2, E-3 A-B-A cart before the first finish 0 (of 90 runs)
+   endgame sasu_v8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 0 (of 90 runs)
+   endgame field: E-1 no final order 4, E-2 noted first finish with 0 left 1, E-3 A-B-A cart before the first finish 29 (of 3780 runs)
+   C-1 train: passed 25 of 90, process_requirement_missed 33, runs with a non-interview message before the first cart write 5 (report)
+   C-1 sasu_v8: passed 31 of 90, process_requirement_missed 31, runs with a non-interview message before the first cart write 0 (report)
+exit 0

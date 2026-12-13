@@ -1,0 +1,79 @@
+    def buy_holds(self) -> str | None:
+        fit = self.fit_hold()
+        if fit is not None:
+            return fit
+        hunted = self.hunt_cheaper()
+        wider = self.wider_hold()
+        if wider:
+            return wider + '\nCart now: ' + self.cart_text()
+        reread = self.reread_offers()
+        self.read_cart_facts()
+        if self.note_sold:
+            self.find_sold()
+        if self.cart_touched and self.cart_seen_at < self.cart_at and self.roles.get('cart_view') and (self.left() > self.limits.cart_view_keep) and (not self.rushed()):
+            faults = []
+            view_args = _shape({}, self.schemas.get(self.roles['cart_view']), 'args', faults)
+            view = self.act(self.roles['cart_view'], view_args) if not faults else None
+            if view is not None:
+                self.cart_view = view.get('observation')
+                self.cart_seen_at = self.step
+                change = self.observe(self.roles['cart_view'], self.cart_view)
+                if change:
+                    self.queued = []
+                    return 'Not run yet (no step used). Looking at the cart showed a change: ' + change + '\nCart now: ' + self.cart_text() + '\nApply the change, fix the cart if needed, then check out.'
+        swap = self.swap_hint()
+        held = [i for i in self.cart_ids() if i in self.gone] if self.sold_holds < 2 else []
+        if swap or held:
+            self.sold_holds += 0 if swap else 1
+            return 'Not run yet (no step used). ' + (swap or f"{', '.join(held)} in the cart is sold out: replace that line first.") + '\nCart now: ' + self.cart_text()
+        again = self.refused_again()
+        if again:
+            return again
+        chain, hold = self.trail(None, self.limits.last_turn)
+        if hold:
+            return 'Not run yet (no step used). ' + chain + '\nCart now: ' + self.cart_text()
+        fit = self.fit_hold()
+        if fit is not None:
+            return fit
+        faults = self.line_faults(True) if self.line_holds < 2 and self.left() > self.tail() + self.limits.line_hold_keep else []
+        fixed = []
+        if faults and all((' is held at ' in f for f in faults)):
+            fixed = self.fix_counts(self.count_fixes())
+            faults = self.line_faults(True) if fixed else faults
+            if fixed and (not faults):
+                self.line_holds += 1
+                return "Not run yet (no step used). Aura set the cart's quantities itself: " + '; '.join(fixed) + '. If the store refused any of these, fix those lines; then check out.\nCart now: ' + self.cart_text()
+        if faults:
+            self.line_holds += 1
+            self.trace.append({'kind': 'line_hold', 'faults': faults[:6]})
+            return 'Not run yet (no step used). The cart does not match the request yet: ' + '; '.join(faults[:6]) + ". Fix those lines (the cart tool's own way to add or take off units), then check out.\nCart now: " + self.cart_text()
+        lines = self.cart_ids()
+        read = self.fill_facts(lines, self.tail() + (1 if len(lines) >= 2 else self.limits.single_line_keep))
+        self.show_links(lines, self.tail() + 1)
+        read += self.cheaper_rows()
+        ranked = self.rank_unstated()
+        read += ranked[1:-1]
+        near = self.near_hold()
+        if near:
+            seen = "Aura read these listings' attributes for this check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
+            return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
+        picked = self.silent_hold()
+        if picked:
+            return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
+        verdict = self.check_cart()
+        below = self.below_cart(True)
+        if verdict:
+            seen = "Aura read these listings' attributes for the check (one step each):\n" + '\n'.join(read) + '\n' if read else ''
+            seen = (hunted + ' ' + self.below_cart() + '\n' if hunted else '') + seen
+            return 'Not run yet. ' + chain + seen + verdict + self.hunt_at_checkout('check') + ('\n' + below if below else '') + '\nCart now: ' + self.cart_text()
+        if below:
+            return 'Not run yet. ' + chain + below + '\nCart now: ' + self.cart_text()
+        if ranked:
+            return 'Not run yet. ' + chain + '\n'.join(ranked) + '\nCart now: ' + self.cart_text()
+        if reread and self.cost > self.limits.spend_soft:
+            return "Not run yet (no step used). Aura re-read the cart's listings just now:\n" + reread + '\nCheck out again when every line still shows stock and a price inside the budget; otherwise replace that line first.'
+        return None
+
+    def fit_hold(self) -> str | None:
+        misfit = self.fit_faults() if self.fit_holds < 2 and self.left() > self.tail() + self.limits.hold_keep else []
+        if misfit:

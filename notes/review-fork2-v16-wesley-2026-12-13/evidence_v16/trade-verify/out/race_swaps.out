@@ -1,0 +1,47 @@
+== race 50
+  train: runs 180 views ok 241 bad 0 | runs with undone cheaper swap 2 | runs with kept cheaper swap within 8 steps before first finish 22 | passed 61 | no final order 0
+     replacement write orders (all): {'one-write': 74, 'drop-then-add': 29, 'add-then-drop': 4}
+     undone-swap forward write orders: {'one-write': 2}  revert orders: {'one-write': 2}
+  sasu_v8: runs 180 views ok 277 bad 0 | runs with undone cheaper swap 5 | runs with kept cheaper swap within 8 steps before first finish 29 | passed 68 | no final order 0
+     replacement write orders (all): {'drop-then-add': 23, 'one-write': 67, 'add-then-drop': 8}
+     undone-swap forward write orders: {'one-write': 4, 'add-then-drop': 1}  revert orders: {'one-write': 4, 'add-then-drop': 1}
+   UNDONE train t-e59051e62e 5FRa6j w-9cae65 n 39 ff 38 term placed_order cat process_requirement_missed passed False [(35, 35, 'p-3f89637ee475', 'p-40da241b6c59', 'one-write', 36, 'one-write', 727, 428)]
+   UNDONE train t-c87b4f90cf 5FRa6j w-9cae65 n 64 ff 63 term placed_order cat process_requirement_missed passed False [(49, 49, 'p-655ee784bf00', 'p-368043f3877c', 'one-write', 51, 'one-write', 12500, 2454)]
+   UNDONE sasu_v8 t-5fcbe2e8c5 5DZsey w-9cae65 n 38 ff 36 term placed_order cat process_requirement_missed passed False [(25, 25, 'p-7d69970342b5', 'p-1b9d81c562c8', 'one-write', 26, 'one-write', 161, 52)]
+   UNDONE sasu_v8 t-c5d0b163a9 5DZsey w-9cae65 n 39 ff 38 term placed_order cat process_requirement_missed passed False [(31, 31, 'p-0591929eea42', 'p-2ce3ea1aecea', 'one-write', 37, 'one-write', 373, 268)]
+   UNDONE sasu_v8 t-617ab2270a 5Et5W6 w-9cae65 n 38 ff 37 term placed_order cat None passed True [(15, 15, 'p-5b0ed00442e0', 'p-cafabcf0f5c8', 'one-write', 34, 'one-write', 1174, 1107)]
+   UNDONE sasu_v8 t-6c758b487e 5Et5W6 w-fd20e8 n 33 ff 27 term placed_order cat not_the_best_option passed False [(19, 20, 'p-1872f500fa6a', 'p-ef245a03e14e', 'add-then-drop', 29, 'add-then-drop', 1310, 1246)]
+   UNDONE sasu_v8 t-90248eebd2 5Et5W6 w-9cae65 n 38 ff 37 term placed_order cat None passed True [(21, 21, 'p-7342ff488efa', 'p-a79a24e34dbb', 'one-write', 34, 'one-write', 1524, 1016)]
+  undone: train 2/180 vs sasu 5/180, Fisher two-sided p=0.449
+  distinct tasks with an undone swap: train 2, sasu 5
+== race 51
+  train: runs 180 views ok 81 bad 0 | runs with undone cheaper swap 2 | runs with kept cheaper swap within 8 steps before first finish 16 | passed 39 | no final order 0
+     replacement write orders (all): {'one-write': 58, 'drop-then-add': 2}
+     undone-swap forward write orders: {'one-write': 2}  revert orders: {'one-write': 2}
+  sasu_v8: runs 180 views ok 103 bad 0 | runs with undone cheaper swap 2 | runs with kept cheaper swap within 8 steps before first finish 18 | passed 50 | no final order 0
+     replacement write orders (all): {'one-write': 51, 'drop-then-add': 1, 'add-then-drop': 1}
+     undone-swap forward write orders: {'one-write': 2}  revert orders: {'one-write': 2}
+   UNDONE train t-2d3cd187b6 5CAQAg w-4b2b46 n 29 ff 28 term placed_order cat None passed True [(24, 24, 'p-b9136f2e087b', 'p-50127906a5cb', 'one-write', 25, 'one-write', 111, 80)]
+   UNDONE train t-8bbf61b537 5CAQAg w-4b2b46 n 33 ff 32 term placed_order cat process_requirement_missed passed False [(30, 30, 'p-1704f721d81d', 'p-ae694e16db24', 'one-write', 31, 'one-write', 113, 73)]
+   UNDONE sasu_v8 t-c04f7f9e29 5Et5W6 w-4b2b46 n 70 ff 69 term placed_order cat process_requirement_missed passed False [(24, 24, 'p-1d7649287751', 'p-7d0108942462', 'one-write', 67, 'one-write', 1950, 982)]
+   UNDONE sasu_v8 t-8e21f2904c 5CAQAg w-6000c8 n 31 ff 27 term placed_order cat None passed True [(24, 24, 'p-043302f57d57', 'p-680e8d05c509', 'one-write', 28, 'one-write', 214, 80)]
+  undone: train 2/180 vs sasu 2/180, Fisher two-sided p=1.000
+  distinct tasks with an undone swap: train 2, sasu 2
+== race 52
+  train: runs 180 views ok 89 bad 0 | runs with undone cheaper swap 8 | runs with kept cheaper swap within 8 steps before first finish 11 | passed 54 | no final order 4
+     replacement write orders (all): {'one-write': 50, 'add-then-drop': 10, 'drop-then-add': 21}
+     undone-swap forward write orders: {'one-write': 4, 'add-then-drop': 4}  revert orders: {'one-write': 4, 'drop-then-add': 4}
+  sasu_v8: runs 180 views ok 79 bad 0 | runs with undone cheaper swap 1 | runs with kept cheaper swap within 8 steps before first finish 16 | passed 60 | no final order 0
+     replacement write orders (all): {'one-write': 52, 'drop-then-add': 23, 'add-then-drop': 4}
+     undone-swap forward write orders: {'one-write': 1}  revert orders: {'one-write': 1}
+   UNDONE train t-a8d7a4b1c6 5FRa6j w-0a1d70 n 41 ff 36 term placed_order cat request_not_met passed False [(32, 32, 'p-4cceda579dc2', 'p-13db115dff3a', 'one-write', 33, 'one-write', 22100, 5270)]
+   UNDONE train t-d2d6d53579 5FRa6j w-b8a5cf n 50 ff 49 term placed_order cat process_requirement_missed passed False [(44, 45, 'p-20f52b8eec46', 'p-0bc26d081d24', 'add-then-drop', 47, 'drop-then-add', 760, 569)]
+   UNDONE train t-2a1f5b1683 5FRa6j w-b8a5cf n 50 ff 49 term no_final_order cat did_not_finish passed False [(44, 45, 'p-20f52b8eec46', 'p-0bc26d081d24', 'add-then-drop', 47, 'drop-then-add', 760, 569)]
+   UNDONE train t-268da0f9b4 5CAQAg w-0a1d70 n 46 ff 45 term placed_order cat not_the_best_option passed False [(42, 42, 'p-3c10ebe2b9c8', 'p-e6382f3ba425', 'one-write', 44, 'one-write', 5282, 4000)]
+   UNDONE train t-a8d7a4b1c6 5CAQAg w-0a1d70 n 43 ff 40 term placed_order cat not_the_best_option passed False [(33, 33, 'p-13db115dff3a', 'p-0153efb55614', 'one-write', 34, 'one-write', 5270, 2554)]
+   UNDONE train t-d2d6d53579 5CAQAg w-b8a5cf n 48 ff 47 term placed_order cat process_requirement_missed passed False [(43, 44, 'p-20f52b8eec46', 'p-0bc26d081d24', 'add-then-drop', 45, 'drop-then-add', 760, 569)]
+   UNDONE train t-f946f4e6b3 5CAQAg w-8e8aeb n 27 ff 26 term placed_order cat not_the_best_option passed False [(23, 23, 'p-ff680e6f0654', 'p-3f5e299f4fef', 'one-write', 24, 'one-write', 18127, 10000)]
+   UNDONE train t-2a1f5b1683 5CAQAg w-b8a5cf n 50 ff 49 term no_final_order cat did_not_finish passed False [(44, 45, 'p-20f52b8eec46', 'p-0bc26d081d24', 'add-then-drop', 47, 'drop-then-add', 760, 569)]
+   UNDONE sasu_v8 t-8284712c70 5Et5W6 w-0a1d70 n 42 ff 41 term placed_order cat None passed True [(37, 37, 'p-0153efb55614', 'p-16467e614056', 'one-write', 38, 'one-write', 2554, 365)]
+  undone: train 8/180 vs sasu 1/180, Fisher two-sided p=0.037
+  distinct tasks with an undone swap: train 5, sasu 1

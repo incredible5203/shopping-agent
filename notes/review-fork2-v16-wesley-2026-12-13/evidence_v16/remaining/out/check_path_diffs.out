@@ -1,0 +1,59 @@
+============================== check_prompt src line 10987 fork line 11687
+--- source
++++ fork
+@@ -15,6 +15,5 @@
+     prompt += self.code_checks(ids)
+-    if self.brief.get('pick') in ('cheapest', 'most', 'least'):
+-        first = self.cheaper_read(ids)
+-        label = 'first, for each cart line, the read listings of its item cheaper than the line that state nothing against its requirements, cheapest first; then the others' if first else 'newest first'
+-        prompt += f'\n\nOTHER LISTINGS SEEN ({label}):\n' + self.others(ids, 15, first)
++    verdict = self.verdict_listings(ids)
++    if verdict:
++        prompt += '\n\n' + CHECK_OTHERS + '\n' + verdict
+     return (points, prompt)
+============================== verdict_listings src line None fork line 11707
+(fork only)
+def verdict_listings(self, ids: list[str]) -> str:
+    lines: list[str] = []
+    shown: set[str] = set(ids)
+    for line in ids:
+        number = self.item_number(line)
+        if not number:
+            continue
+        pick = self.item_pick(number)
+        pools: list[tuple[list[str], str]] = []
+        if pick == 'cheapest' and self.price_of(line) is not None:
+            pools.append((sorted((i for i in self.cheaper_fits(number, ids, list(shown), self.price_of(line) or 0.0, line) if not self.ruled_out(i, number, True)), key=lambda i: self.price_of(i) or 0.0)[:self.limits.cheaper_read], f'cheaper than {line} and stating nothing against item {number}'))
+        elif pick in ('most', 'least'):
+            pools.append(([i for i in reversed(self.seen_order) if i in self.named_ids(number) and i not in shown and self.buyable(i) and (not self.sold_out(i)) and (not self.ruled_out(i, number, True))][:self.limits.cheaper_read], f'other read listings of item {number} that no record rules out'))
+        if not self.states_needs(line, number):
+            pools.append(([i for i in self.ranked_fits(number, shown) if not self.ruled_out(i, number, True)][:3], f'listings of item {number} that no record rules out, for a line no record proves'))
+        for pool, why in pools:
+            for ident in pool:
+                if ident in shown:
+                    continue
+                shown.add(ident)
+                lines.append(f'{ident} ({why}): ' + self.short_record(ident, number))
+    return '\n'.join(lines)
+============================== cheaper_read src line 10101 fork line None
+(source only)
+============================== others src line 10121 fork line None
+(source only)
+============================== showing_order src line 10133 fork line None
+(source only)
+============================== short_record src line None fork line 11730
+(fork only)
+def short_record(self, ident: str, number: int) -> str:
+    record = self.full.get(ident) or self.rows.get(ident) or {}
+    title = str(record.get(self.title_key() or 'name') or record.get('name') or '')[:90]
+    parts = [title, f'price {self.price_of(ident):g}' if self.price_of(ident) is not None else 'price unknown']
+    if self.sold_out(ident):
+        parts.append('sold out')
+    for owner, need in self.needs_now():
+        if owner != number:
+            continue
+        prop = need.partition(':')[0].strip()
+        own = self.own_values(ident, prop)
+        parts.append(f'{prop}: {('; '.join(own[:2]) if own else 'not stated')}')
+    return ' | '.join(parts)
+============================== cheaper_rows src line 5269 fork line 5775

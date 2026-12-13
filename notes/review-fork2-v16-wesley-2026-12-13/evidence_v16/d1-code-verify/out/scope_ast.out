@@ -1,0 +1,42 @@
+defs v15 1199 v16 1198
+only in v15: ['Ending.pick_swap']
+only in v16: []
+changed function ASTs: ['Ending._state', 'Loom.buy_holds']
+module non-def statements 258 258 identical
+v15 Ending.silent_on line 12893 decorators []
+v16 Ending.silent_on line 12869 decorators []
+v15 Ending.silent_hold line 12905 decorators ["_soft('')"]
+v16 Ending.silent_hold line 12881 decorators ["_soft('')"]
+v15 Ending.others_cost line 12867 decorators []
+v16 Ending.others_cost line 12866 decorators []
+v15 Ending.swap_line line 12839 decorators ['_part']
+v16 Ending.swap_line line 12838 decorators ['_part']
+--- diff Ending._state v16 line 12353
+    --- 
+    +++ 
+    @@ -9 +8,0 @@
+    -    self.pick_swaps: set[tuple[str, str]] = set()
+--- diff Loom.buy_holds v16 line 13505
+    --- 
+    +++ 
+    @@ -60 +60 @@
+    -    picked = self.pick_swap() or self.silent_hold()
+    +    picked = self.silent_hold()
+v15 minus pick_swap == v16 (ignoring _state/buy_holds)?
+  remaining differing defs: ['Ending._state', 'Loom.buy_holds']
+names referenced in v15 but nowhere in v16: ['pick_swap', 'pick_swaps', 'str:pick_swap']
+  proven_candidates: v15 3 v16 2
+  others_cost: v15 2 v16 1
+  swap_line: v15 2 v16 1
+  proven_refused: v15 5 v16 4
+  item_pick: v15 6 v16 5
+  price_of: v15 124 v16 119
+  line_items: v15 5 v16 4
+  tail: v15 88 v16 86
+  silent_hold: v15 1 v16 1
+  pick_swap: v15 1 v16 0
+  pick_swaps: v15 3 v16 0
+agent.py 18a691d7
+agent_v16.py 18a691d7
+agent_v15.py 55c7c4ab
+dist/agent.py 18a691d7

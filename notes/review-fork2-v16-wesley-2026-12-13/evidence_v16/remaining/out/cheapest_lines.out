@@ -1,0 +1,26 @@
+lines with "cheapest": source 73 v15 78 v16 76
+
+== in v16 only (not byte-identical to a source line):
+v16:94: BRIEF = 'You prepare a shopping task for an agent. Read the shopper\'s request and the store\'s tools and return ONE JSON object (compact, no indentation, nothing else) with these keys:\n\n"items": a list with one entry per distinct product the shopper wants bought, each {"name": the kind of product
+v16:100: CHECK = 'You are the last check before a shopping agent checks out. Decide from the records shown whether this cart is exactly right.\nReading rules: a requirement is met when the listing\'s attribute for that property states the value (any key spelling, one element of a list is enough, case, singul
+v16:155: PICKS = ('cheapest', 'most', 'least')
+v16:2863: if own == 'cheapest' or own == 'any' or own == basket:
+v16:2872: return 'the cheapest listing that fits (lowest price)'
+v16:2884: elif pick == 'cheapest':
+v16:11716: if pick == 'cheapest' and self.price_of(line) is not None:
+v16:11944: cheapest = self.item_pick(number) == 'cheapest'
+v16:11948: return (not self.states_needs(ident, number), price) if cheapest else (not self.states_needs(ident, number), -sum((1 for need in mine if self.near_states(ident, need))), price)
+v16:11991: cheapest = self.item_pick(number) == 'cheapest'
+v16:11995: return (price,) if cheapest else (-sum((1 for need in mine if self.near_states(ident, need))), price)
+
+== in source only (not in v16):
+src:72: BRIEF = 'You prepare a shopping task for an agent. Read the shopper\'s request and the store\'s tools and return ONE JSON object (compact, no indentation, nothing else) with these keys:\n\n"items": a list with one entry per distinct product the shopper wants bought, each {"name": the kind of product
+src:78: CHECK = 'You are the last check before a shopping agent checks out. Decide from the records shown whether this cart is exactly right.\nReading rules: a requirement is met when the listing\'s attribute for that property states the value (any key spelling, one element of a list is enough, case, singul
+src:4083: refusal repair (proven plan, then judged plan); under a cheapest rule, opened in-stock listings whose records
+src:4233: return f'{why}, so "nothing fits" is not shown. Aura put in the cart, for each item, the cheapest opened listing whose record states every requirement. Cart now: {self.cart_text()}. Check out with a call on its own.'
+src:11002: if self.brief.get('pick') in ('cheapest', 'most', 'least'):
+src:11004: label = 'first, for each cart line, the read listings of its item cheaper than the line that state nothing against its requirements, cheapest first; then the others' if first else 'newest first'
+
+== in v15 not in v16:
+v15:12878: if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
+v15:12889: said = f'{best} costs {self.price_of(best):g}, less than {line} at {self.price_of(line):g}, and its record states every requirement of item {number} ({self.items[number - 1].name}) under the cheapest-pick rule'

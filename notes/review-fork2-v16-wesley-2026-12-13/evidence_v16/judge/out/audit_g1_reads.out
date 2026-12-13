@@ -1,0 +1,244 @@
+================ race 49: 2340 bodies
+  step index == position+1
+      True 2340
+  step_count == len(interaction)
+      True 2340
+  termination
+      declined 537
+      no_final_order 7
+      placed_order 1796
+  calls per step
+      1 120367
+  message step: oracle role
+      ('w-0e005e', ('ask',)) 2670
+      ('w-823bc0', ('ask',)) 2262
+      ('w-9f10ce', ('ask',)) 1496
+  cart write read: oracle role
+      ('w-0e005e', 'stashToBasket', 'cart') 2488
+      ('w-823bc0', 'AddToCart', 'cart') 2400
+      ('w-9f10ce', 'StashItem', 'cart') 2495
+  cart view vs rebuilt cart
+      ('w-0e005e', 'match') 785
+      ('w-823bc0', 'match') 792
+      ('w-9f10ce', 'MISMATCH') 59
+      ('w-9f10ce', 'match') 1960
+  finishing calls: tool, role, has_note
+      ('w-0e005e', 'orderNow', 'buy', False) 481
+      ('w-0e005e', 'orderNow', 'buy', True) 73
+      ('w-0e005e', 'standDownNow', 'refuse', False) 292
+      ('w-0e005e', 'standDownNow', 'refuse', True) 1
+      ('w-823bc0', 'CheckoutNow', 'buy', False) 639
+      ('w-823bc0', 'CheckoutNow', 'buy', True) 63
+      ('w-823bc0', 'Refuse', 'refuse', False) 132
+      ('w-823bc0', 'Refuse', 'refuse', True) 24
+      ('w-9f10ce', 'BuySelection', 'buy', False) 664
+      ('w-9f10ce', 'BuySelection', 'buy', True) 2
+      ('w-9f10ce', 'PassOrder', 'refuse', False) 111
+  termination x finishing role read
+      ('w-0e005e', 'declined', 'buy read') 5
+      ('w-0e005e', 'declined', 'refuse read') 288
+      ('w-0e005e', 'no_final_order', 'NO finishing call read') 1
+      ('w-0e005e', 'no_final_order', 'buy read') 1
+      ('w-0e005e', 'placed_order', 'buy read') 485
+      ('w-823bc0', 'declined', 'buy read') 1
+      ('w-823bc0', 'declined', 'refuse read') 132
+      ('w-823bc0', 'placed_order', 'buy read') 647
+      ('w-9f10ce', 'declined', 'refuse read') 111
+      ('w-9f10ce', 'no_final_order', 'NO finishing call read') 5
+      ('w-9f10ce', 'placed_order', 'buy read') 664
+  cart-role call NOT read as a write
+      ('w-9f10ce', 'StashItem', 'empty whole-cart list in args') 93
+      ('w-9f10ce', 'StashItem', 'no listing named in args') 3
+  example ('write-missed', 'w-9f10ce', 'empty whole-cart list in args') {"call_id": "22", "tool_name": "StashItem", "args": {"Selection": []}, "observation": {"worked": true}, "done": null, "error_code": null}
+  example ('view-mismatch', 'w-9f10ce') ('b24feb1a-8245-4e34-a7e7-affa940773c4.json.gz', 23, {'p-ffe5f4c9f0f1': 1, 'p-35dff6c1c807': 2, 'p-3aa75cc8731f': 3}, {})
+  example ('write-missed', 'w-9f10ce', 'no listing named in args') {"call_id": "35", "tool_name": "StashItem", "args": {"Selection": [{"ItemNumber": "item 1", "LineNumber": 1}, {"ItemNumber": "item 2", "LineNumber": 1}, {"ItemNumber": "item 3", "LineNumber": 1}, {"ItemNumber": "item 4", "LineNumber": 1}]}, "observation": {"call_failure": "E40"}, "done": null, "error_code": null}
+================ race 50: 2520 bodies
+  step index == position+1
+      True 2520
+  step_count == len(interaction)
+      True 2520
+  termination
+      declined 401
+      no_final_order 7
+      placed_order 2112
+  calls per step
+      1 103903
+  message step: oracle role
+      ('w-211220', ('ask',)) 2476
+      ('w-9cae65', ('ask',)) 2373
+      ('w-fd20e8', ('ask',)) 2491
+  cart write read: oracle role
+      ('w-211220', 'stashToCart', 'cart') 2750
+      ('w-9cae65', 'set_selection', 'cart') 1264
+      ('w-fd20e8', 'addToCart', 'cart') 2156
+  cart view vs rebuilt cart
+      ('w-211220', 'MISMATCH') 32
+      ('w-211220', 'match') 2321
+      ('w-9cae65', 'MISMATCH') 1
+      ('w-9cae65', 'match') 803
+      ('w-fd20e8', 'match') 1046
+  finishing calls: tool, role, has_note
+      ('w-211220', 'finalizeNow', 'buy', False) 710
+      ('w-211220', 'finalizeNow', 'buy', True) 140
+      ('w-211220', 'orderStandDown', 'refuse', False) 127
+      ('w-9cae65', 'finalize_order', 'buy', False) 733
+      ('w-9cae65', 'finalize_order', 'buy', True) 173
+      ('w-9cae65', 'refuse', 'refuse', False) 85
+      ('w-9cae65', 'refuse', 'refuse', True) 17
+      ('w-fd20e8', 'abstainOrder', 'refuse', False) 183
+      ('w-fd20e8', 'finalizeOrder', 'buy', False) 643
+      ('w-fd20e8', 'finalizeOrder', 'buy', True) 357
+  termination x finishing role read
+      ('w-211220', 'declined', 'buy read') 2
+      ('w-211220', 'declined', 'refuse read') 125
+      ('w-211220', 'no_final_order', 'NO finishing call read') 2
+      ('w-211220', 'no_final_order', 'buy read') 1
+      ('w-211220', 'placed_order', 'buy read') 710
+      ('w-9cae65', 'declined', 'buy read') 2
+      ('w-9cae65', 'declined', 'refuse read') 89
+      ('w-9cae65', 'no_final_order', 'refuse read') 1
+      ('w-9cae65', 'placed_order', 'buy read') 748
+      ('w-fd20e8', 'declined', 'buy read') 1
+      ('w-fd20e8', 'declined', 'refuse read') 182
+      ('w-fd20e8', 'no_final_order', 'NO finishing call read') 1
+      ('w-fd20e8', 'no_final_order', 'buy read') 2
+      ('w-fd20e8', 'placed_order', 'buy read') 654
+  cart-role call NOT read as a write
+      ('w-211220', 'stashToCart', 'empty whole-cart list in args') 157
+      ('w-211220', 'stashToCart', 'no listing named in args') 29
+      ('w-211220', 'stashToCart', 'other: issue_text') 2
+      ('w-9cae65', 'set_selection', 'empty whole-cart list in args') 10
+  example ('write-missed', 'w-211220', 'empty whole-cart list in args') {"call_id": "33", "tool_name": "stashToCart", "args": {"fullRows": []}, "observation": {"basket_lines": []}, "done": null, "error_code": null}
+  example ('write-missed', 'w-211220', 'no listing named in args') {"call_id": "20", "tool_name": "stashToCart", "args": {"fullRows": [{"item": "Toran Premium Loose Leaf Top Graded Dark Roast Tieguanyin Tea", "lineNumber": 1}]}, "observation": {"issue_text": "E77"}, "done": null, "error_code": null}
+  example ('view-mismatch', 'w-211220') ('1dece26a-85d0-4624-9d5b-bd113614d24b.json.gz', 19, {'p-1a1da3b92670': 1}, {})
+  example ('write-missed', 'w-211220', 'other: issue_text') {"call_id": "34", "tool_name": "stashToCart", "args": {"fullRows": [{"item": "Green Tea Loose Leaf (Ratatalu, p-717d56218203)", "lineNumber": 1}]}, "observation": {"issue_text": "E77"}, "done": null, "error_code": null}
+  example ('write-missed', 'w-9cae65', 'empty whole-cart list in args') {"call_id": "14", "tool_name": "set_selection", "args": {"entries": []}, "observation": {"selection": []}, "done": null, "error_code": null}
+  example ('view-mismatch', 'w-9cae65') ('53726c9d-9007-4a85-bfca-17e4cacaeab4.json.gz', 19, {'p-80e541416719': 1}, {})
+================ race 51: 4320 bodies
+  step index == position+1
+      True 4320
+  step_count == len(interaction)
+      True 4320
+  termination
+      declined 1215
+      no_final_order 5
+      placed_order 3100
+  calls per step
+      1 179008
+  message step: oracle role
+      ('w-4b2b46', ('ask',)) 2873
+      ('w-6000c8', ('ask',)) 4171
+      ('w-796213', ('ask',)) 4313
+  cart write read: oracle role
+      ('w-4b2b46', 'selectionAdd', 'cart') 2627
+      ('w-6000c8', 'HoldSelection', 'cart') 1854
+      ('w-796213', 'setToCart', 'cart') 1939
+  finishing calls: tool, role, has_note
+      ('w-4b2b46', 'buy', 'buy', False) 1070
+      ('w-4b2b46', 'buy', 'buy', True) 157
+      ('w-4b2b46', 'refuseNow', 'refuse', False) 293
+      ('w-4b2b46', 'refuseNow', 'refuse', True) 137
+      ('w-6000c8', 'OrderItem', 'buy', False) 806
+      ('w-6000c8', 'OrderItem', 'buy', True) 190
+      ('w-6000c8', 'RefuseNow', 'refuse', False) 625
+      ('w-6000c8', 'RefuseNow', 'refuse', True) 48
+      ('w-796213', 'buyItem', 'buy', False) 1192
+      ('w-796213', 'buyItem', 'buy', True) 17
+      ('w-796213', 'passOrder', 'refuse', False) 245
+      ('w-796213', 'passOrder', 'refuse', True) 2
+  termination x finishing role read
+      ('w-4b2b46', 'declined', 'buy read') 4
+      ('w-4b2b46', 'declined', 'refuse read') 337
+      ('w-4b2b46', 'no_final_order', 'buy read') 3
+      ('w-4b2b46', 'placed_order', 'buy read') 1096
+      ('w-6000c8', 'declined', 'buy read') 22
+      ('w-6000c8', 'declined', 'refuse read') 605
+      ('w-6000c8', 'no_final_order', 'buy read') 2
+      ('w-6000c8', 'placed_order', 'buy read') 811
+      ('w-796213', 'declined', 'buy read') 4
+      ('w-796213', 'declined', 'refuse read') 243
+      ('w-796213', 'placed_order', 'buy read') 1193
+  cart view vs rebuilt cart
+      ('w-4b2b46', 'MISMATCH') 2
+      ('w-4b2b46', 'match') 28
+      ('w-4b2b46', 'view unread') 1003
+      ('w-6000c8', 'match') 694
+      ('w-796213', 'MISMATCH') 1
+      ('w-796213', 'match') 1341
+  cart-role call NOT read as a write
+      ('w-4b2b46', 'selectionAdd', 'empty whole-cart list in args') 62
+      ('w-4b2b46', 'selectionAdd', 'no listing named in args') 5
+      ('w-6000c8', 'HoldSelection', 'empty whole-cart list in args') 24
+      ('w-796213', 'setToCart', 'empty whole-cart list in args') 56
+  example ('write-missed', 'w-4b2b46', 'empty whole-cart list in args') {"call_id": "27", "tool_name": "selectionAdd", "args": {"newContents": []}, "observation": {"applied": true}, "done": null, "error_code": null}
+  example ('write-missed', 'w-796213', 'empty whole-cart list in args') {"call_id": "35", "tool_name": "setToCart", "args": {"orderLines": []}, "observation": {"basket_lines": []}, "done": null, "error_code": null}
+  example ('write-missed', 'w-6000c8', 'empty whole-cart list in args') {"call_id": "30", "tool_name": "HoldSelection", "args": {"BasketLinesList": []}, "observation": {"order_amount_due": 0, "your_bag": []}, "done": null, "error_code": null}
+  example ('view-mismatch', 'w-4b2b46') ('654d83c9-9be9-4bd3-af36-89b4adaceb7c.json.gz', 31, {'p-4eb526cfad33': 1}, {})
+  example ('view-mismatch', 'w-796213') ('c7b07c9f-0bb8-4bd4-80bd-1aa53e65956e.json.gz', 36, {'p-00210dbbbd51': 2, 'p-07416b3f6d22': 2, 'p-773199e493ce': 1}, {})
+  example ('write-missed', 'w-4b2b46', 'no listing named in args') {"call_id": "80", "tool_name": "selectionAdd", "args": null, "observation": {"error": "invalid_arguments"}, "done": null, "error_code": "invalid_arguments"}
+================ race 52: 4140 bodies
+  step index == position+1
+      True 4140
+  step_count == len(interaction)
+      True 4140
+  termination
+      declined 684
+      no_final_order 8
+      placed_order 3448
+  calls per step
+      1 205103
+  message step: oracle role
+      ('w-0a1d70', ('ask',)) 2659
+      ('w-8e8aeb', ('ask',)) 4074
+      ('w-b8a5cf', ('ask',)) 2636
+  cart write read: oracle role
+      ('w-0a1d70', 'HoldToBasket', 'cart') 1955
+      ('w-8e8aeb', 'hold_item', 'cart') 2352
+      ('w-b8a5cf', 'stash_to_basket', 'cart') 4358
+  cart view vs rebuilt cart
+      ('w-0a1d70', 'MISMATCH') 1
+      ('w-0a1d70', 'match') 876
+      ('w-b8a5cf', 'match') 1232
+  finishing calls: tool, role, has_note
+      ('w-0a1d70', 'TaskWrapUp', 'buy', False) 1019
+      ('w-0a1d70', 'TaskWrapUp', 'buy', True) 232
+      ('w-0a1d70', 'TaskWrapUp', 'refuse', False) 263
+      ('w-0a1d70', 'TaskWrapUp', 'refuse', True) 120
+      ('w-8e8aeb', 'order_item', 'buy', False) 1203
+      ('w-8e8aeb', 'order_item', 'buy', True) 206
+      ('w-8e8aeb', 'pass_request', 'refuse', False) 173
+      ('w-8e8aeb', 'pass_request', 'refuse', True) 16
+      ('w-b8a5cf', 'order_end', 'buy', False) 1154
+      ('w-b8a5cf', 'order_end', 'buy', True) 182
+      ('w-b8a5cf', 'order_end', 'refuse', False) 210
+      ('w-b8a5cf', 'order_end', 'refuse', True) 5
+  termination x finishing role read
+      ('w-0a1d70', 'declined', 'buy read') 3
+      ('w-0a1d70', 'declined', 'refuse read') 296
+      ('w-0a1d70', 'no_final_order', 'buy read') 5
+      ('w-0a1d70', 'no_final_order', 'refuse read') 1
+      ('w-0a1d70', 'placed_order', 'buy read') 1075
+      ('w-8e8aeb', 'declined', 'buy read') 3
+      ('w-8e8aeb', 'declined', 'refuse read') 172
+      ('w-8e8aeb', 'placed_order', 'buy read') 1205
+      ('w-b8a5cf', 'declined', 'refuse read') 210
+      ('w-b8a5cf', 'no_final_order', 'buy read') 2
+      ('w-b8a5cf', 'placed_order', 'buy read') 1168
+  cart-role call NOT read as a write
+      ('w-0a1d70', 'HoldToBasket', 'empty whole-cart list in args') 62
+      ('w-8e8aeb', 'hold_item', 'empty whole-cart list in args') 37
+      ('w-8e8aeb', 'hold_item', 'error/refusal obs') 1
+      ('w-b8a5cf', 'stash_to_basket', 'no listing named in args') 3
+      ('w-b8a5cf', 'stash_to_basket', 'other: running_total,selection') 258
+  ask call with no shopper reply
+      w-0a1d70 11
+      w-8e8aeb 12
+  example ('write-missed', 'w-b8a5cf', 'other: running_total,selection') {"call_id": "47", "tool_name": "stash_to_basket", "args": {"item_id_code": "p-402b89a7873f", "units": 0}, "observation": {"fuba": ["Our Brendan says I'm being too strict about pattern, and I think he's right, so we'll let it go."], "pito": {"running_total": 0, "selection": []}}, "done": null, "error_code": null}
+  example ('write-missed', 'w-0a1d70', 'empty whole-cart list in args') {"call_id": "51", "tool_name": "HoldToBasket", "args": {"FullPicks": []}, "observation": {"was_fine": true}, "done": null, "error_code": null}
+  example ('ask-noreply', 'w-8e8aeb') {"step_index": 11, "turn": null, "calls": [{"call_id": "11", "tool_name": "ask_shopper", "args": {"message": "What driver size would you like for the over-ear headphones?"}, "observation": {"error": "budget_exceeded"}, "done": null, "error_code": "budget_exceeded"}], "shopper_message": null, "message": null}
+  example ('write-missed', 'w-8e8aeb', 'empty whole-cart list in args') {"call_id": "23", "tool_name": "hold_item", "args": {"stuff": []}, "observation": {"cart_running_total": 0, "contents_lines": []}, "done": null, "error_code": null}
+  example ('view-mismatch', 'w-0a1d70') ('7764a4fb-d194-4996-b87c-95ba0420d522.json.gz', 72, {'p-812a57642709': 1, 'p-8a4a7f812654': 1, 'p-8536eee13cca': 1}, {})
+  example ('ask-noreply', 'w-0a1d70') {"step_index": 12, "turn": null, "calls": [{"call_id": "12", "tool_name": "BuyerSay", "args": {"ReplyMsg": "What pattern, material, size, color, pack size, attachment, battery, connectivity, display, fit type, graphics or length would you like for the business laptops?"}, "observation": {"error": "budget_exceeded"}, "done": null, "error_code": "budget_exceeded"}], "shopper_message": null, "message
+  example ('write-missed', 'w-8e8aeb', 'error/refusal obs') {"call_id": "67", "tool_name": "hold_item", "args": {"stuff": [{"item_id": "p-4b96b6337ba8", "units_total": 2}, {"item_id": "p-2151279d9e5a", "units_total": 1}, {"item_id": "p-15c45fc02506", "units_total": 1}, {"item_id": "p-019ec7aaf330", "units_total": 1}, {"item_id": "p-99c3bc754529", "units_total": 2}, {"item_id": "p-3391", "units_total": 1}]}, "observation": {"fault_text": "NO_SUCH_ID"}, "don
+  example ('write-missed', 'w-b8a5cf', 'no listing named in args') {"call_id": "43", "tool_name": "stash_to_basket", "args": {"item_id_code": "Sneakers", "units": 2}, "observation": {"complaint": "E12"}, "done": null, "error_code": null}
+exit 0

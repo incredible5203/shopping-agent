@@ -1,0 +1,32 @@
+== race 49
+   ('w-9f10ce', 'StashItem', 'empty write') 93 ('{"Selection": []}', '{"worked": true}')
+   ('w-9f10ce', 'StashItem', 'other') 2 ('{"Selection": [{"ItemNumber": "SI6585", "LineNumber": 1}]}', '{"call_failure": "E40"}')
+   ('w-9f10ce', 'StashItem', 'refused/fault') 1 ('null', '{"error": "invalid_arguments"}')
+   view check ('empty-aware', 'match') 3596
+   view check ('frozen', 'match') 3537
+   view check ('frozen', 'mismatch') 59
+== race 50
+   ('w-211220', 'stashToCart', 'empty write') 157 ('{"fullRows": []}', '{"basket_lines": []}')
+   ('w-211220', 'stashToCart', 'other') 26 ('{"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]}', '{"issue_text": "E77"}')
+   ('w-211220', 'stashToCart', 'refused/fault') 5 ('null', '{"error": "invalid_arguments"}')
+   ('w-9cae65', 'set_selection', 'empty write') 10 ('{"entries": []}', '{"selection": []}')
+   view check ('empty-aware', 'match') 4203
+   view check ('frozen', 'match') 4170
+   view check ('frozen', 'mismatch') 33
+== race 51
+   ('w-4b2b46', 'selectionAdd', 'empty write') 62 ('{"newContents": []}', '{"applied": true}')
+   ('w-4b2b46', 'selectionAdd', 'refused/fault') 5 ('null', '{"error": "invalid_arguments"}')
+   ('w-6000c8', 'HoldSelection', 'empty write') 24 ('{"BasketLinesList": []}', '{"order_amount_due": 0, "your_bag": []}')
+   ('w-796213', 'setToCart', 'empty write') 56 ('{"orderLines": []}', '{"basket_lines": []}')
+   view check ('empty-aware', 'match') 2066
+   view check ('frozen', 'match') 2063
+   view check ('frozen', 'mismatch') 3
+== race 52
+   ('w-0a1d70', 'HoldToBasket', 'empty write') 62 ('{"FullPicks": []}', '{"fobudu": {"was_fine": true}, "lozo": ["I will release pattern, since a Monday at the front desk leaves little room for fuss."]}')
+   ('w-8e8aeb', 'hold_item', 'empty write') 37 ('{"stuff": []}', '{"cart_running_total": 0, "contents_lines": []}')
+   ('w-8e8aeb', 'hold_item', 'refused/fault') 1 ('{"stuff": [{"item_id": "p-4b96b6337ba8", "units_total": 2}, {"item_id": "p-2151279d9e5a", "units_total": 1}, {"item_id": "p-15c45fc02506", "units_tota', '{"fault_text": "NO_SUCH_ID"}')
+   ('w-b8a5cf', 'stash_to_basket', 'empty write') 258 ('{"item_id_code": "p-31c9dfd874a7", "units": 0}', '{"fuba": ["I was after checking the page with my cup of tea, and there\'s none left of what you proposed, so we\'ll need another heading."], "pito": {"running_total": 0, "selection": []}}')
+   ('w-b8a5cf', 'stash_to_basket', 'other') 3 ('{"item_id_code": "p-86c6e10c49b", "units": 1}', '{"complaint": "E12"}')
+   view check ('empty-aware', 'match') 2109
+   view check ('frozen', 'match') 2108
+   view check ('frozen', 'mismatch') 1

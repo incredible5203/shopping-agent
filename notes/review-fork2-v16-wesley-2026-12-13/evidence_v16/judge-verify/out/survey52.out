@@ -1,0 +1,74 @@
+runs per (agent,task): Counter({2: 2070})
+tasks 90 worlds Counter({'w-b8a5cf': 1380, 'w-0a1d70': 1380, 'w-8e8aeb': 1380})
+('w-0a1d70', 'BuyerSay') 2670
+   args {"ReplyMsg": "What color or type would you like for the haberdashery?"}
+   obs  {"value": "I have not given it a thought, and I see no reason to start."}
+('w-0a1d70', 'DataFullSpecs') 25854
+   args {"Item": "p-2a2d7285242c"}
+   obs  {"value": "item_id: p-2a2d7285242c | title: 50pcs Retro Wooden Buttons 2 Holes Handwork Sewing Scrapbook Clothing Bosian Style Button DIY Crafts Accessories Decor | details_table: haberdashery tools=button; haberdashery_tools=button; material=wood; pack size=50 pieces; size=15 mm; style=retro; type=button; warranty_type=no warranty"}
+('w-0a1d70', 'HoldToBasket') 2017
+   args {"FullPicks": [{"ChosenListingId": "p-2a2d7285242c", "QtyWanted": 1}]}
+   obs  {"was_fine": true}
+('w-0a1d70', 'ItemDescribe') 3083
+   args {"WhichItemId": "p-04dda1c11fdf"}
+   obs  {"value": "item_id: p-04dda1c11fdf | title: 2022 Official Store Noshimo Mini shoes Cat Style Girls Shoes Soft Sole Non-Slip Princess Shoes [RO1897] | seller_notes: None | brand: Noshimo | seller: Lenkakoqi | price: 1706 | can_buy: True | product_group: Flats & Loafers | copy: Classic and stylish design, elegant appearance, made of professional materials, come out comfortable and stylish.    The cu
+('w-0a1d70', 'ItemsQuery') 33754
+   args {"Bucket": "haberdashery", "ByType": "match", "UpTo": 211}
+   obs  {"found_number": 715, "next_token_key": 2, "records": ["item_id: p-0052984025a4 | title: MEGA Sewing Thread  100% Spun Polyester TKT-120 1000 meters | brand: None | seller: Anluqi | price: 30 | can_buy: True | product_group: Haberdashery | copy: Mega 100% Spun Polyester Sewing Thread 1000 meters Quality GuaranteedSubok na Matibay !!!variety of colors available please check variations", "item_id: p
+('w-0a1d70', 'OptionsLineUp') 1453
+   args {"Codes": ["p-8ab91dd30d23", "p-2a2d7285242c", "p-47326f9ce529", "p-246ec06ab657"]}
+   obs  {"records": ["item_id: p-8ab91dd30d23 | title: 10pcs Snaps Coat Linellae Buttons Suit Zinc Alloy Gold Buckle Hollow Out Metal Button Retro Garment Sewing Accessories | seller_notes: None | brand: None | seller: Motorvex | price: 110 | can_buy: True | product_group: Haberdashery | copy: Material: Zinc AlloyColor: Gold,SilverSize: 15mm,18mm,20mm,23mmFeature: Hollow Out,Multifunctional,Round ShapeApp
+('w-0a1d70', 'SummaryMyItems') 877
+   args {}
+   obs  {"cart_total": 78, "your_trolley": [{"item_id": "p-2a2d7285242c", "price": 78, "qty_total": 1, "title": "50pcs Retro Wooden Buttons 2 Holes Handwork Sewing Scrapbook Clothing Bosian Style Button DIY Crafts Accessories Decor"}]}
+('w-0a1d70', 'TaskWrapUp') 1634
+   args {"Details": "p-2a2d7285242c", "LookupUsing": "commit"}
+   obs  {"was_fine": true}
+('w-0a1d70', 'UsageNow') 62
+   args {}
+   obs  {"hila": {"so_far": 0, "to_go_now": 2}}
+('w-8e8aeb', 'ask_shopper') 4086
+   args {"message": "What color, height or depth would you like for the planters?"}
+   obs  {"value": "In my house the rule about color of the planters has always been aqua, and I'm keeping it so."}
+('w-8e8aeb', 'hold_item') 2390
+   args {"stuff": [{"item_id": "p-3550d3b372e4", "units_total": 3}, {"item_id": "p-e3cc28f98d88", "units_total": 3}]}
+   obs  {"cart_running_total": 20058, "contents_lines": [{"item_amount": 5282, "item_product_id": "p-3550d3b372e4", "line_count": 3, "product_name_text": "Risamo Latitude 5510 - i7-10610U - 16GB RAM - 256GB SSD - Gray"}, {"item_amount": 1404, "item_product_id": "p-e3cc28f98d88", "line_count": 3, "product_name_text": "Amazon Brand \u2013 Ankavo Cone-Shaped Wall Mount Vase, 10.4\"H, Modern Earthenware, Aqua
+('w-8e8aeb', 'match_up_items') 15686
+   args {"listings_list": ["p-0250e271dfd2", "p-21d3fb9ddb4a", "p-0163c13739a7", "p-48936403a290"]}
+   obs  {}
+('w-8e8aeb', 'order_item') 1409
+   args {}
+   obs  {"went_through": true}
+('w-8e8aeb', 'pass_request') 189
+   args {}
+   obs  {"went_through": true}
+('w-8e8aeb', 'query_listings') 20538
+   args {"free_terms": "gray business laptops"}
+   obs  {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-0250e271dfd2 | product_name_text: Computadora Portatil 15.6inch GDDR5 N95 4 Core 4 Threads Laptop FHD Screen PD 3.0 Charger Optional Business Laptop | producer: None | item_amount: 23399 | orderable: True | listing_shop: Dorzenlen | category: Business Laptops | overview_text: Model number: SET5240. Takes part series LI1. Mor
+('w-8e8aeb', 'show_item') 8910
+   args {"product_number": "p-c27013257d5d"}
+   obs  {"value": "item_product_id: p-c27013257d5d | product_name_text: Amazon Brand \u2013 Ankavo Cone-Shaped Wall Mount Vase, 10.4\"H, Modern Earthenware, Grey | producer: Ankavo | fine_print: None | item_amount: 741 | orderable: True | listing_shop: Beldorvo | category: Planters | particulars: color=grey; depth=7.112 cm; height=26.416 cm; mounting=wall mount; width=7.62 cm | overview_text: Hang this co
+('w-8e8aeb', 'sift_inventory') 3738
+   args {"cap": 16500, "item_shelf": "Business Laptops"}
+   obs  {"follow_token": 12, "hit_found": 76, "page_items": ["item_product_id: p-0163c13739a7 | product_name_text: HP EliteBook 850 G1 \u2013 2-Core Intel Core i5 4th Gen | Business Laptop \u2013 Certified | Checked by Technology Zone | producer: None | item_amount: 11851 | orderable: True | listing_shop: Tamimo | category: Business Laptops | overview_text: Model number: SET5210. Takes part series LI4, LI
+('w-b8a5cf', 'item_examine') 30455
+   args {"target_item": "p-43a1452cb6d8"}
+   obs  {"attributes": {"age group": "kids (6-10yrs)", "closure": "slip-on", "color": "black", "condition": "new", "fa_pattern": "plain", "gender": "unisex", "is_unisex": "unisex", "kid_material_filter": "rubber", "kid_occasion": "school uniform", "kid_sneaker_height": "low-top", "kid_years": "kids (6-10yrs)", "material": "rubber", "material_filter": "rubber", "men_shoes_closure": "slip-on & pull-on", "oc
+('w-b8a5cf', 'listings_query') 34006
+   args {"phrase": "school uniform sneakers"}
+   obs  {"count": 10, "result_more": "zufu5", "search_rows": [{"brand": "Qinozen", "description": "", "fee": 2409, "offer_store": "Nomoshibel", "on_hand": true, "product_class": "Sneakers", "ref_ref": "p-13b22774264f", "title": "Qinozen Black School Shoes with Memory Foam for Kids Girls Airam"}, {"brand": null, "description": "****Note***** Handling of delivery and schedule is under control of Shopee Cour
+('w-b8a5cf', 'message') 2636
+   args {"line": "What material or color would you like for the sneakers?"}
+   obs  {"value": "That's one I could go either side of, so I'll leave the choosing to you."}
+('w-b8a5cf', 'order_end') 1551
+   args {"lookup_using": "checkout"}
+   obs  {"accepted": true}
+('w-b8a5cf', 'shelf_narrow') 2254
+   args {"product_group": "sneakers"}
+   obs  {"count": 936, "result_more": "zufu5", "search_rows": [{"brand": "Molen", "description": "", "fee": 712, "offer_store": "Vextormo", "on_hand": true, "product_class": "Sneakers", "ref_ref": "p-0059a71ea2f7", "title": "Molen Womens Weatherproof Classic Sneaker PFS21006"}, {"brand": null, "description": "Upper Material\uff1amesh;Pattern\uff1aColor matching;Suitable season\uff1asummer spring autumn;Fu
+('w-b8a5cf', 'stash_to_basket') 4619
+   args {"item_id_code": "p-43a1452cb6d8", "units": 1}
+   obs  {"running_total": 246, "selection": [{"fee": 246, "item_pieces": 1, "ref_ref": "p-43a1452cb6d8", "title": "New style black rubber leather shoes high quality breathable non-slip genuine childrens black shoes"}]}
+('w-b8a5cf', 'summary_my_items') 1232
+   args {}
+   obs  {"running_total": 246, "selection": [{"fee": 246, "item_pieces": 1, "ref_ref": "p-43a1452cb6d8", "title": "New style black rubber leather shoes high quality breathable non-slip genuine childrens black shoes"}]}

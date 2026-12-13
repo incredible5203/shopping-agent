@@ -1,0 +1,19 @@
+tasks labelling p-a7cb907965b6: ['t-2f74bb051d', 't-56b3551396']
+run66 t-b47de9595e old p-a6eb681ac7a5 not_the_best_option -> new p-10dea96f8a77 correct | pick None
+run67 t-2f74bb051d old p-a7cb907965b6 correct -> new p-4a7c90241773 unlabelled | pick None
+run68 t-b47de9595e old p-a6eb681ac7a5 not_the_best_option -> new p-10dea96f8a77 correct | pick None
+run69 t-32cbbe307e old p-b015bb8aa16a not_the_best_option -> new p-f1dd99609db5 correct | pick None
+run72 t-32cbbe307e old p-b015bb8aa16a not_the_best_option -> new p-f1dd99609db5 correct | pick None
+run72 t-a38af7fbd2 old p-8eab40391457 correct -> new p-150ab7d1f288 correct | pick None
+run73 t-b47de9595e old p-a6eb681ac7a5 not_the_best_option -> new p-10dea96f8a77 correct | pick None
+run74 t-32cbbe307e orders ['p-f1dd99609db5'] verdict correct
+run74 t-56b3551396 orders ['p-a7cb907965b6'] verdict correct
+run74 t-a38af7fbd2 orders ['p-8eab40391457'] verdict correct
+run74 t-b47de9595e orders ['p-a6eb681ac7a5'] verdict not_the_best_option
+run75 t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35 orders ['p-1e19c28c3132', 'p-49ac068a9d5b', 'p-7bce3123b485', 'p-f1dd99609db5'] verdict incomplete
+run75 t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df orders ['p-a7cb907965b6', 'p-b3255c567af0', 'p-66c7273dde6a', 'p-a87949d87c76'] verdict incomplete
+run75 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc orders ['p-e28019b54cf9', 'p-e19dd1c81f71', 'p-150ab7d1f288', 'p-6a8a72d6e843'] verdict correct
+run75 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48 orders ['p-b2966827e541', 'p-10dea96f8a77', 'p-0ac9addd7253', 'p-ce3c6d20c451'] verdict correct
+basket-4 swap (run67/69/73): t-56b3551396 p-a7cb907965b6 ['correct']
+basket-4 swap (run67/69/73): t-56b3551396 p-4a7c90241773 unlabelled
+t-56b3551396 keys ['episodes', 'field_spellings', 'goal_text', 'hidden_needs', 'labels', 'message_limit', 'shopper', 'step_limit', 'task_id']

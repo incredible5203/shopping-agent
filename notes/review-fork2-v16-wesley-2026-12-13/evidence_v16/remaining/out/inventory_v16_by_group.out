@@ -1,0 +1,217 @@
+## choice/checkout checks | D1 pick_swap / D3 silent_hold (checkout actions) 9
+    Ending.fit_proven added L12420 +3-0 
+    Ending.line_items added L12799 +16-0 
+    Ending.line_proven added L12834 +2-0 
+    Ending.others_cost added L12866 +2-0 
+    Ending.proven_candidates added L12816 +17-0 
+    Ending.silent_hold added L12881 +27-0 
+    Ending.silent_on added L12869 +10-0 
+    Ending.swap_line added L12838 +28-0 
+    Loom.buy_holds changed L13505 +3-0 (in v0)
+## choice/checkout checks | P-B value matching (shared) 25
+    CONST FACET_WORDS added L954 +None-None 
+    CONST HELD_NOT added L816 +None-None (in v0)
+    CONST NEED_BARS added L817 +None-None (in v0)
+    CONST REACH added L895 +None-None 
+    CartFit.bound_key added L11334 +30-0 
+    CartFit.bound_pairs added L11365 +4-0 
+    CartFit.excluded_held added L11304 +2-0 (in v0)
+    CartFit.fact_keys added L11326 +7-0 
+    CartFit.need_holds added L11287 +16-0 
+    CartFit.need_stated added L11307 +18-0 (in v0)
+    CartFit.prop_pairs added L11370 +9-0 (in v0)
+    CartFit.states_needs changed L11284 +1-23 (in v0)
+    CartFit.states_value changed L11380 +3-6 (in v0)
+    _bare_value added L888 +3-0 (in v0)
+    _ignored added L892 +2-0 (in v0)
+    _joined_in added L841 +4-0 
+    _near_holds changed L823 +2-2 (in v0)
+    _need_clauses added L870 +14-0 (in v0)
+    _need_parts added L863 +6-0 (in v0)
+    _negated_in added L846 +8-0 (in v0)
+    _overlaps added L708 +8-0 (in v0)
+    _reach_bound added L898 +6-0 
+    _reach_state added L906 +22-0 
+    _word_alike added L855 +7-0 (in v0)
+    _words_held changed L828 +6-3 (in v0)
+## choice/checkout checks | P-C coverage by item 2
+    CartFit.missing_items changed L11258 +3-2 (in v0)
+    CartFit.unheld_kinds removed LNone +0-4 
+## choice/checkout checks | P-L targeted check; E/E' check overrule 12
+    CONST CHECK changed L100 +None-None 
+    CONST CHECK_OTHERS added L156 +None-None (in v0)
+    CartCheck.check_cart changed L11610 +6-1 
+    CartCheck.check_overruled added L11646 +17-0 
+    CartCheck.check_prompt changed L11687 +3-4 (in v0)
+    CartCheck.needs_named added L11664 +7-0 
+    CartCheck.overrule_barred added L11672 +14-0 
+    CartCheck.short_record added L11730 +13-0 (in v0)
+    CartCheck.verdict_listings added L11707 +22-0 (in v0)
+    CartLines.cheaper_read removed LNone +0-12 (in v0)
+    CartLines.others removed LNone +0-11 (in v0)
+    CartLines.showing_order removed LNone +0-6 (in v0)
+## choice/checkout checks | ruled_out evidence (veto remnant) and plan holds 11
+    CartFill.held_under_twin added L12046 +9-0 
+    CartFill.order_holds added L12162 +7-0 (in v0)
+    CartFill.own_values added L12075 +2-0 (in v0)
+    CartFill.plan_holds changed L12156 +4-6 (in v0)
+    CartFill.ruled_out added L11999 +46-0 (in v0)
+    CartFill.shelf_says added L12078 +2-0 (in v0)
+    CartFill.shelf_states added L12081 +4-0 (in v0)
+    CartFill.short_pairs added L12056 +5-0 
+    CartFill.twin_keys added L12062 +12-0 
+    Ending.ruled_lines added L12610 +22-0 (in v0)
+    SearchRank.near_hold changed L6034 +1-1 (in v0)
+## cost/limits | Rule 3 ceiling $0.0377, pre-call check; P-E calls by basket; Rule 4 key refusals 33
+    CONST AFFORD_FLOOR added L24 +None-None (in v0)
+    CONST AFFORD_SHARE added L23 +None-None (in v0)
+    CONST CAP_SHARE added L26 +None-None (in v0)
+    CONST GUESS_MARGIN added L30 +None-None (in v0)
+    CONST HEAVY_CHAR added L31 +None-None (in v0)
+    CONST IN_PRIOR added L32 +None-None 
+    CONST OUT_PRIOR added L33 +None-None 
+    CONST OUT_PRIOR_OTHER added L34 +None-None 
+    CONST RUN_CAPS added L25 +None-None (in v0)
+    CONST SOFT_SHARE added L29 +None-None (in v0)
+    CONST SPEND_CEILING added L28 +None-None (in v0)
+    CONST STEP_ROOM added L35 +None-None (in v0)
+    CONST VALIDATOR_SHARE added L27 +None-None (in v0)
+    Chains.trail_models changed L8745 +1-1 
+    Ending.dear_review changed L12525 +1-1 
+    Loom._state changed L13006 +1-0 (in v0)
+    Loom.run changed L13749 +2-1 (in v0)
+    Loom.scale_calls added L13768 +6-0 (in v0)
+    Loom.turns changed L13831 +1-1 (in v0)
+    Request.start_forbid changed L2584 +2-0 (in v0)
+    Runtime.affordable_tokens added L2191 +6-0 (in v0)
+    Runtime.call_guess added L2116 +5-0 (in v0)
+    Runtime.failed_call changed L2241 +1-0 (in v0)
+    Runtime.fits added L2130 +6-0 (in v0)
+    Runtime.heavy_guess changed L2113 +2-3 
+    Runtime.heavy_plan_fits added L2122 +7-0 (in v0)
+    Runtime.key_spent added L2185 +5-0 (in v0)
+    Runtime.note_rates added L2232 +8-0 
+    Runtime.note_usage changed L2219 +2-1 (in v0)
+    Runtime.start_counts changed L2059 +3-0 (in v0)
+    Runtime.think changed L2147 +12-2 (in v0)
+    _Limits.set_times changed L1664 +5-2 (in v0)
+    _chars added L885 +2-0 (in v0)
+## ending/decline | P-A/D2 decline turned into a purchase 16
+    CartFill.cart_sound added L12086 +17-0 (in v0)
+    CartFill.complete_cart changed L12236 +5-0 
+    Ending._state changed L12353 +3-0 (in v0)
+    Ending.cart_basket added L12925 +24-0 
+    Ending.cart_holding changed L12778 +2-2 (in v0)
+    Ending.finish changed L12731 +20-4 (in v0)
+    Ending.order_proven added L12951 +37-0 
+    Ending.proven_basket added L12908 +16-0 
+    Ending.proven_picks added L12633 +10-0 
+    Ending.rebuild_cart added L12681 +23-0 (in v0)
+    Ending.sound_end added L12644 +20-0 (in v0)
+    Ending.trim_surplus added L12665 +15-0 (in v0)
+    Ending.whole_cart changed L12786 +3-2 (in v0)
+    Loom.call_reply changed L13361 +8-0 (in v0)
+    SearchDepth.decline_hold changed L4625 +1-1 (in v0)
+    SearchDepth.fill_at_decline changed L4729 +2-2 (in v0)
+## ending/decline | R2 late review proof filter 2
+    Ending.code_rules_out added L12424 +8-0 
+    Ending.late_review changed L12403 +5-2 
+## gates/process steps | choose gate, code approval question, R1 refusal memory, reserve 11
+    CONST CONDITIONAL_STEP added L162 +None-None 
+    CONST HOLD_REPLY added L163 +None-None 
+    CartGate._state changed L10407 +2-0 
+    CartGate.basket_sig added L10476 +3-0 
+    CartGate.code_gate added L10572 +25-0 
+    CartGate.code_gate_text added L10598 +13-0 
+    CartGate.gate changed L10482 +15-1 
+    CartGate.refusal_stands added L10479 +2-0 
+    Request.read_process changed L2434 +1-1 
+    _second_person added L1500 +5-0 
+    _step_core added L1507 +6-0 
+## interview/dialogue | lane bookkeeping (reorder_lane, next_ask) 3
+    Interview._state changed L7561 +1-1 
+    Interview.next_ask changed L7921 +4-4 
+    Interview.reorder_lane changed L8003 +3-6 
+## planning | PLAN rule / spread_text / shelf lead (P-G) 14
+    CONST PLAN changed L95 +None-None (in v0)
+    CONST SHELF_DOMINANT added L40 +None-None (in v0)
+    CONST SHELF_FLAG_READ added L38 +None-None (in v0)
+    CONST SHELF_LEAD added L36 +None-None (in v0)
+    CONST SHELF_MAX_VALUES added L39 +None-None (in v0)
+    CONST SHELF_MIN_READ added L37 +None-None (in v0)
+    CONST SHELF_REPEAT added L41 +None-None (in v0)
+    CatalogRows._state changed L2994 +2-0 (in v0)
+    CatalogRows.table_of changed L3163 +3-0 (in v0)
+    Interview.lanes_in_order changed L8103 +3-0 (in v0)
+    Interview.plan_lanes changed L8058 +1-1 (in v0)
+    Interview.set_lanes changed L7914 +1-0 
+    Interview.shelf_order added L8160 +28-0 (in v0)
+    Interview.spread_text added L8089 +4-0 (in v0)
+## planning | R-M1 plan routed to the light model 1
+    Interview.ask_for_plan changed L8094 +1-1 (in v0)
+## reply hearing | D5 grounded hearing 11
+    CONST GROUND_FREE added L952 +None-None 
+    CONST GROUND_NUMBERS added L956 +None-None 
+    CONST GROUND_TENS added L957 +None-None 
+    Interview.grounded_needs added L8297 +15-0 
+    Interview.hear changed L8286 +1-1 
+    _ground_alike added L975 +2-0 
+    _ground_forms added L967 +7-0 
+    _ground_held added L978 +2-0 
+    _ground_parts added L959 +7-0 
+    _need_grounded added L981 +9-0 
+    _plain_words added L991 +2-0 
+## request reading | P-C items by identity 2
+    Request.merge_twins changed L2472 +3-1 (in v0)
+    Request.same_kind added L2489 +3-0 (in v0)
+## request reading | P-F/R-L1 per-item budget and pick; D4 brief checks 21
+    CONST BRIEF changed L94 +None-None (in v0)
+    CONST BRIEF_AMOUNT added L941 +None-None 
+    CONST PICKS added L155 +None-None (in v0)
+    Item.__init__ changed L1516 +2-0 (in v0)
+    Request.ask_brief changed L2493 +1-0 
+    Request.brief_conflicts added L2561 +12-0 
+    Request.brief_entries changed L2877 +3-1 (in v0)
+    Request.budget_fields added L2530 +22-0 
+    Request.checked_brief added L2517 +13-0 
+    Request.item_limits added L2417 +16-0 (in v0)
+    Request.item_pick added L2858 +8-0 (in v0)
+    Request.items_of_brief changed L2456 +3-0 (in v0)
+    Request.money_said added L2553 +2-0 
+    Request.money_sentences added L2556 +4-0 
+    Request.pick_text added L2870 +6-0 (in v0)
+    Request.picks_differ added L2867 +2-0 (in v0)
+    Request.read_budget changed L2404 +1-0 (in v0)
+    Request.reread_brief changed L2574 +2-1 (in v0)
+    _brief_limits added L946 +5-0 
+    _money added L1407 +4-0 (in v0)
+    _same_money added L943 +2-0 
+## search/fill | P-A fill paths 9
+    CartFill.cart_stated_fits changed L11969 +7-6 (in v0)
+    CartFill.fill_empty_cart changed L11962 +2-2 (in v0)
+    CartFill.fill_short_cart changed L11921 +5-4 (in v0)
+    CartFill.first_affordable added L11935 +5-0 (in v0)
+    CartFill.has_candidate added L11951 +2-0 (in v0)
+    CartFill.ranked_fits added L11987 +11-0 (in v0)
+    CartFill.unruled added L11941 +9-0 (in v0)
+    SearchRank.near_gap changed L6022 +1-1 (in v0)
+    SearchRank.near_need changed L5937 +5-3 (in v0)
+## search/fill | end-of-episode code pass 2
+    Loom.code_pass added L13785 +14-0 (in v0)
+    Loom.end_episode changed L13800 +1-0 (in v0)
+## tool-schema handling | D8 nested schemas; JSON repair; category key 15
+    CONST SHELF_KEY_HEADS added L77 +None-None (in v0)
+    CONST SHELF_KEY_TAILS added L78 +None-None (in v0)
+    CatalogRows.better_key changed L3129 +2-2 (in v0)
+    CatalogRows.category_key changed L3107 +3-2 (in v0)
+    Runtime.read_tools changed L2055 +1-1 
+    _braced_obj changed L697 +6-5 (in v0)
+    _branch added L1244 +15-0 
+    _cart_refused changed L277 +1-1 
+    _filled added L1260 +12-0 
+    _merged added L1219 +24-0 
+    _quoted_keys added L717 +24-0 (in v0)
+    _resolved added L1184 +34-0 
+    _shape changed L1273 +7-0 
+    _shape_inside changed L1329 +5-1 
+    _shelf_named added L778 +5-0 (in v0)

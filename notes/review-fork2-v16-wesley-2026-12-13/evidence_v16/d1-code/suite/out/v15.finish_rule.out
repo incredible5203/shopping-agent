@@ -1,0 +1,8 @@
+ok  a less specific line ("single" for "single can or single bottle") is ordered at the forced finish | ('bought', {'p-q00001': 1})
+BAD a contradicted line (a multipack) is not ordered: swapped for the single, or the episode ends | ('bought', {'p-q00002': 1})
+ok  an item whose only listing is contradicted ("red" for "black"): no partial order, the episode ends | ('declined', {})
+ok  a missing item with a fitting listing is filled, and the whole basket is ordered | ('bought', {'p-q00001': 1, 'p-w00001': 1})
+ok  the older holds do not hold the model's "single" line where no listing states "single can" | None
+BAD with the budget spent and steps left, the code-only pass reads an unread listing, and the finish orders it | (True, ('bought', {'p-q00002': 1}))
+passed 4 of 6
+exit 0

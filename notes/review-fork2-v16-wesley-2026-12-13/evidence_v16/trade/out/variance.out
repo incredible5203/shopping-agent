@@ -1,0 +1,52 @@
+run57-f2v10-subject-replica          forks/fork_2/agent.py:2fd1bea7     episodes 30 correct 28
+run58-f2v10-basket4-subject          forks/fork_2/agent.py:2fd1bea7     baskets 6 goals 24 correct 18 unjudged 1
+run59-f2v10-subject-replica          forks/fork_2/agent.py:828e42d8     episodes 30 correct 24
+run60-f2v10-basket4-subject          forks/fork_2/agent.py:828e42d8     baskets 6 goals 24 correct 20 unjudged 0
+run61-f2v10-subject-replica          agent_v10                          episodes 30 correct 27
+run62-f2v11-subject-replica          agent_v11                          episodes 30 correct 28
+run63-f2v11-basket4-subject          agent_v11                          baskets 6 goals 24 correct 19 unjudged 1
+run64-f2v12-subject-replica          agent_v12                          episodes 30 correct 30
+run65-f2v12-basket4-subject          agent_v12                          baskets 6 goals 24 correct 20 unjudged 0
+run66-f2v13-subject-replica          agent_v13                          episodes 30 correct 26
+run67-f2v13-basket4-subject          agent_v13                          baskets 6 goals 24 correct 15 unjudged 0
+run68-f2v14-subject-replica          agent_v14                          episodes 30 correct 28
+run69-f2v14-basket4-subject          agent_v14                          baskets 6 goals 24 correct 16 unjudged 0
+run70-f2v14-subject-replica-rerun    agent_v14                          episodes 4 correct 3
+run71-f2v14-basket4-rerun            agent_v14                          baskets 1 goals 4 correct 4 unjudged 0
+run72-f2v15-subject-replica          agent_v15                          episodes 30 correct 26
+run73-f2v15-basket4-subject          agent_v15                          baskets 6 goals 24 correct 18 unjudged 1
+run74-f2v16-subject-replica          agent_v16                          episodes 30 correct 26
+run75-f2v16-basket4-subject          agent_v16                          baskets 6 goals 24 correct 19 unjudged 1
+
+replica pairs (full 30-task runs):
+  run57 -> run59 common 30 gained 0 lost 4 | lost ['t-0040fbe66b', 't-20fcb00ff0', 't-4c419a2ae3', 't-fa3dff6e42'] | gained []
+  run57 -> run61 common 30 gained 1 lost 2 | lost ['t-e622afe641', 't-fa3dff6e42'] | gained ['t-108fbf1075']
+  run57 -> run62 common 30 gained 2 lost 2 | lost ['t-0040fbe66b', 't-4c419a2ae3'] | gained ['t-108fbf1075', 't-6fd2a792df']
+  run59 -> run61 common 30 gained 4 lost 1 | lost ['t-e622afe641'] | gained ['t-0040fbe66b', 't-108fbf1075', 't-20fcb00ff0', 't-4c419a2ae3']
+  run59 -> run62 common 30 gained 4 lost 0 | lost [] | gained ['t-108fbf1075', 't-20fcb00ff0', 't-6fd2a792df', 't-fa3dff6e42']
+  run59 -> run64 common 30 gained 6 lost 0 | lost [] | gained ['t-0040fbe66b', 't-108fbf1075', 't-20fcb00ff0', 't-4c419a2ae3', 't-6fd2a792df', 't-fa3dff6e42']
+  run61 -> run62 common 30 gained 3 lost 2 | lost ['t-0040fbe66b', 't-4c419a2ae3'] | gained ['t-6fd2a792df', 't-e622afe641', 't-fa3dff6e42']
+  run61 -> run64 common 30 gained 3 lost 0 | lost [] | gained ['t-6fd2a792df', 't-e622afe641', 't-fa3dff6e42']
+  run61 -> run66 common 30 gained 2 lost 3 | lost ['t-3254025544', 't-4c419a2ae3', 't-fc0b16b797'] | gained ['t-e622afe641', 't-fa3dff6e42']
+  run62 -> run64 common 30 gained 2 lost 0 | lost [] | gained ['t-0040fbe66b', 't-4c419a2ae3']
+  run62 -> run66 common 30 gained 1 lost 3 | lost ['t-3254025544', 't-6fd2a792df', 't-fc0b16b797'] | gained ['t-0040fbe66b']
+  run62 -> run68 common 30 gained 2 lost 2 | lost ['t-e622afe641', 't-fc0b16b797'] | gained ['t-0040fbe66b', 't-4c419a2ae3']
+  run64 -> run66 common 30 gained 0 lost 4 | lost ['t-3254025544', 't-4c419a2ae3', 't-6fd2a792df', 't-fc0b16b797'] | gained []
+  run64 -> run68 common 30 gained 0 lost 2 | lost ['t-e622afe641', 't-fc0b16b797'] | gained []
+  run66 -> run68 common 30 gained 3 lost 1 | lost ['t-e622afe641'] | gained ['t-3254025544', 't-4c419a2ae3', 't-6fd2a792df']
+  run66 -> run72 common 30 gained 1 lost 1 | lost ['t-fa3dff6e42'] | gained ['t-4c419a2ae3']
+  run68 -> run72 common 30 gained 1 lost 3 | lost ['t-3254025544', 't-6fd2a792df', 't-fa3dff6e42'] | gained ['t-e622afe641']
+  run68 -> run74 common 30 gained 1 lost 3 | lost ['t-20fcb00ff0', 't-3254025544', 't-b47de9595e'] | gained ['t-e622afe641']
+  run72 -> run74 common 30 gained 2 lost 2 | lost ['t-20fcb00ff0', 't-b47de9595e'] | gained ['t-6fd2a792df', 't-fa3dff6e42']
+replica correct over 9 full runs v10-v16: [28, 24, 27, 28, 30, 26, 28, 26, 26]; mean 27.00 sd 1.73
+flips between consecutive full runs: [4, 5, 5, 2, 4, 4, 4, 4]
+
+basket goals pairs:
+  run58 -> run60 common 24 gained 2 lost 0 | lost [] | gained ['t-32cbbe307e', 't-dea5de2a48']
+  run60 -> run63 common 24 gained 0 lost 1 | lost ['t-dea5de2a48'] | gained []
+  run63 -> run65 common 24 gained 1 lost 0 | lost [] | gained ['t-dea5de2a48']
+  run65 -> run67 common 24 gained 0 lost 5 | lost ['t-3254025544', 't-b47de9595e', 't-b834e3e526', 't-cfa0144fb0', 't-dea5de2a48'] | gained []
+  run67 -> run69 common 24 gained 4 lost 3 | lost ['t-2f74bb051d', 't-32cbbe307e', 't-3553587b35'] | gained ['t-b47de9595e', 't-b834e3e526', 't-cfa0144fb0', 't-dea5de2a48']
+  run69 -> run71 SAME CODE common 4 gained 0 lost 0 | lost [] | gained []
+  run71 -> run73 common 4 gained 0 lost 1 | lost ['t-dea5de2a48'] | gained []
+  run73 -> run75 common 24 gained 1 lost 0 | lost [] | gained ['t-dea5de2a48']

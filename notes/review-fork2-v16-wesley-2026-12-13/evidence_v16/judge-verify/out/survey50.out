@@ -1,0 +1,71 @@
+runs per (agent,task): Counter({2: 1260})
+tasks 90 worlds Counter({'w-fd20e8': 840, 'w-211220': 840, 'w-9cae65': 840})
+('w-211220', 'finalizeNow') 850
+   args {}
+   obs  {"success_flag": true}
+('w-211220', 'itemsSeek') 14975
+   args {"findQ": "knee knee boots", "lookupMethod": "text"}
+   obs  {"next_page_token": 9, "num_hits_number": 27, "page_found_items": [{"catalog_product_id": "p-04b92c431e4b", "category": "Fall/Winter Footwear", "description": "Fabric: Rubber; Lining: Cotton\n1: Shrinkable cylinder hole, more waterproof\n2: Bend freely, take care of baby's health\n3: Wave pattern non-slip sole\n4: Reflective at night, safety warning", "make_name": "Shivo", "on_hand": true, "seller
+('w-211220', 'listBag') 2353
+   args {}
+   obs  {"basket_lines": [{"amount_total": 1, "catalog_product_id": "p-0e4e25614200", "title": "RAIN BOOTS FOR KIDS Weather Protection Shoes Rainy Shoes KIDS Rain Bota (26-40)", "unit_charge": 248}, {"amount_total": 2, "catalog_product_id": "p-005ce3ccfc7e", "title": "Toran Premium Loose Leaf Top Graded Dark Roast Tieguanyin Tea  [\u94c1\u89c2\u97f3]", "unit_charge": 320}, {"amount_total": 3, "catalog_pro
+('w-211220', 'offerRead') 5783
+   args {"whichProduct": "p-0e4e25614200"}
+   obs  {"catalog_product_id": "p-0e4e25614200", "category": "Fall/Winter Footwear", "description": "WELCOME TO OUR SHOPFeatures:   \u00e2 These cute water boots for kids are well-made, available In 4 interesting colors for boys and girls, suitable for children of different sizes.   \u00e2 These lightweight pvc rain boots have flexibility at the ankle, children can easily put on and take off. They are a f
+('w-211220', 'optionsLineUp') 5521
+   args {"chosenProducts": ["p-04b92c431e4b", "p-005ce3ccfc7e", "p-2b1e27e824a9", "p-08fbed9b6839"]}
+   obs  {"items_unresolved": [], "page_found_items": [{"catalog_product_id": "p-04b92c431e4b", "category": "Fall/Winter Footwear", "description": "Fabric: Rubber; Lining: Cotton\n1: Shrinkable cylinder hole, more waterproof\n2: Bend freely, take care of baby's health\n3: Wave pattern non-slip sole\n4: Reflective at night, safety warning", "fine_print": null, "item_properties": {"boot-shaft-height": "knee 
+('w-211220', 'orderStandDown') 127
+   args {"closingNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}
+   obs  {"success_flag": true}
+('w-211220', 'stashToCart') 2938
+   args {"fullRows": [{"item": "p-0e4e25614200", "lineNumber": 1}, {"item": "p-005ce3ccfc7e", "lineNumber": 2}, {"item": "p-7dddf7dc9089", "lineNumber": 3}]}
+   obs  {"basket_lines": [{"amount_total": 1, "catalog_product_id": "p-0e4e25614200"}, {"amount_total": 2, "catalog_product_id": "p-005ce3ccfc7e"}, {"amount_total": 3, "catalog_product_id": "p-7dddf7dc9089"}]}
+('w-211220', 'userSay') 2476
+   args {"bodyBody": "What storage type gr or packaging type would you like for the tea?"}
+   obs  {"value": "Sorry, was that meant for someone with more coffee in them than me?"}
+('w-9cae65', 'examine_offer') 4227
+   args {"chosen_id": "p-0d392b44c443"}
+   obs  {"value": "id: p-0d392b44c443 | seller_notes_text: None | listing_shop: Molenlenko | title: 24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part NE7-49232) | make: None | price: 12969 | has_stock: True | category: Computer Memory | facts: capacity=24 gb; cas-latency=cl38; ecc=on-die ecc; form-factor=dimm; memory-layout=1 x 24 gb; memory-type=DDR5 SDRAM; operating-temperature=0\u00b0C to 85\
+('w-9cae65', 'finalize_order') 906
+   args {}
+   obs  {"accepted": true}
+('w-9cae65', 'hunt_items') 16317
+   args {"find_terms": "computer memory on-die ECC"}
+   obs  {"page_follow": "zahake8", "page_found_items": ["id: p-004d8812d9c6 | listing_shop: Qimian | title: VENGEANCE\u00ae 32GB (2x16GB) DDR5 DRAM Up To 6000MT/s CL38 Memory Kit \u2014 Black (part NE6-14349) | make: None | price: 55899 | has_stock: True | category: Computer Memory | description: CORSAIR VENGEANCE DDR5, optimized for Intel\u00ae motherboards, delivers higher frequencies and greater capaci
+('w-9cae65', 'match_up_items') 8700
+   args {"picked_refs": ["p-0d392b44c443", "p-7534d5b666ae", "p-bbd89e799e66"]}
+   obs  {"not_found": [], "page_found_items": ["id: p-0d392b44c443 | seller_notes_text: None | listing_shop: Molenlenko | title: 24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part NE7-49232) | make: None | price: 12969 | has_stock: True | category: Computer Memory | facts: capacity=24 gb; cas-latency=cl38; ecc=on-die ecc; form-factor=dimm; memory-layout=1 x 24 gb; memory-type=DDR5 SDRAM; operatin
+('w-9cae65', 'message') 2373
+   args {"body_text": "What capacity or memory type would you like for the computer memory?"}
+   obs  {"value": "Neither here nor there for me, love."}
+('w-9cae65', 'my_items_summary') 804
+   args {}
+   obs  {"cart_subtotal": 12969, "selection": [{"id": "p-0d392b44c443", "item_count": 1, "price": 12969, "title": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part NE7-49232)"}]}
+('w-9cae65', 'refuse') 102
+   args {"justification": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."}
+   obs  {"accepted": true}
+('w-9cae65', 'set_selection') 1274
+   args {"entries": [{"chosen_item": "p-0d392b44c443", "item_amount": 1}]}
+   obs  {"selection": [{"id": "p-0d392b44c443", "item_count": 1}]}
+('w-fd20e8', 'abstainOrder') 183
+   args {}
+   obs  {"success_flag": true}
+('w-fd20e8', 'addToCart') 2156
+   args {"itemQty": 1, "listingCode": "p-6ef34e0b1849"}
+   obs  {"count": 1, "id": "p-6ef34e0b1849"}
+('w-fd20e8', 'bagItems') 1046
+   args {}
+   obs  {"basket_lines": [{"count": 1, "fee": 1475, "id": "p-6ef34e0b1849", "title": "Anmotor Women's Madison Ballet Flat, Navy, 5 B US"}], "cart_total": 1475}
+('w-fd20e8', 'finalizeOrder') 1000
+   args {}
+   obs  {"observation": {"success_flag": true}, "refusal": ["I'd ask you to check that price, as it's crept up since I did my sums at the kitchen table.", "Hang on, did that one get dearer? I'm stood in the hallway with the tape measure and the screen's showing higher."]}
+('w-fd20e8', 'hunt') 14132
+   args {"freeKeywords": "bow trimmed toe flats", "pageNumberNum": 1, "productDepartment": "women's flats and heels", "searchHow": "search"}
+   obs  {"next_page_token": 2, "records": [{"brand": "Anmotor", "fee": 2647, "id": "p-09fb93c7295b", "item_desc": "Slip-on ballet flat made with soft full-grain leather and bow trimmed toe Elasticized topline Cushioned footbed If you are between sizes, Anmotor recommends sizing up in this style.", "item_section": "Women's Flats and Heels", "offer_storefront": "Kokota", "orderable": true, "title": "Anmotor
+('w-fd20e8', 'inspectOffer') 13169
+   args {"whichItemId": "p-09fb93c7295b"}
+   obs  {"brand": "Anmotor", "facts": {"Closure": "slip-on", "Color": "gold metallic", "Material": "full-grain leather", "Size": "8.5 b us", "Style": "madison ballet flat", "Toe Style": "bow trimmed toe"}, "fee": 2647, "id": "p-09fb93c7295b", "item_desc": "Slip-on ballet flat made with soft full-grain leather and bow trimmed toe Elasticized topline Cushioned footbed If you are between sizes, Anmotor recom
+('w-fd20e8', 'say') 2491
+   args {"bodyText": "What color or size would you like for the flats?"}
+   obs  {"value": "Never given it a thought, to be honest, so you choose."}

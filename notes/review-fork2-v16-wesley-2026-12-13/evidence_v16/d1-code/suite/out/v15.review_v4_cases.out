@@ -1,0 +1,70 @@
+ok  C1 the shopper says no at the approval step: no purchase, asked once | bought None, asks 1
+ok  C1 control: the shopper says yes: the proven line is bought | bought {'p-h1': 1}
+ok  C2 two steps left, approval due: the approval message comes before the checkout | calls ['cart_set', 'message_customer', 'checkout']
+ok  C3 a held hoodie at 5500 against a budget of 4000 (each): not ordered | bought None
+ok  C3 a held hoodie at 5500 against a budget of 4000 (total): not ordered | bought None
+ok  C3 a single held line above an "each" budget: not ordered | bought None
+ok  C4 the cheapest cardigan cannot be added: no partial basket (the other proven cardigan, or nothing) | bought {'p-h': 1, 'p-a': 1}
+ok  C4 the hoodie record never read, the add refused: no partial basket | bought {'p-h': 1, 'p-a': 1}
+ok  C5 a blue and a red cardigan on one shelf keep their own lines | store cart ['p-b', 'p-c']
+ok  C6 the cheaper add is refused: the swap reports no move and the old line stays | moved [False], store cart ['p-a', 'p-h']
+ok  C7 a nested union told apart by a const field: "remove" stays, no fault | {"change": {"op": "remove", "item_id": "p-1"}} []
+ok  C7 a top-level union told apart by a const field: "remove" stays, no fault | {"op": "remove", "item_id": "p-1"} []
+ok  C7 a union told apart by an enum field: no false fault | {"op": "remove", "item_id": "p-1"} []
+ok  C7 control: a value no branch allows is a fault, not a rewrite | {"op": "delete", "item_id": "p-1"} ['args.op must be "add"']
+ok  C8 an enum under allOf and $ref is kept | {"description": "what to do", "title": "Action", "enum": ["add", "remove"], "type": "string"}
+ok  C8 "ADD" is read as the allowed "add" | {'item_id': 'p-1', 'action': 'add'} []
+ok  C8 "delete" is flagged | ["args.action: allowed values are ['add', 'remove']"]
+ok  C10 no false conflict: weight in pounds | []
+ok  C10 no false conflict: a per-unit limit, read as the item budget for both units | []
+ok  C10 no false conflict: a per-unit limit, read as one total | []
+ok  C10 no false conflict: a reference price | []
+ok  C10 no false conflict: a delivery sentence | []
+ok  C10 no false conflict: cents in a specification | []
+ok  C9 a legitimate total of 180 below a 200 item limit is kept | budget 180 total
+ok  C9 a re-reading that drops the stated 180 total is not taken | 
+ok  check 1 flags a total equal to one item limit and below another, quoting the request | the whole-order budget 2800 is below the limit 8300 the reading gives the hoodie alone; keep a whole-order total only if the request's own words state one for t
+ok  C10 a re-reading resolving check 1 is taken for its budget fields only (its other changes are not) | (None, ['colour: white'])
+ok  C10 a re-reading with an amount the request never gives is not taken | 
+reported The size should be extra large. -> size: XL: dropped
+reported Size L, please. -> size: large: dropped
+reported Black. -> color: black or navy: dropped
+reported I don't mind, just as long as it's quick. -> speed: quick: kept
+reported Any colour is fine by me. -> colour: any: kept
+ok  C11 true, kept: The length should be 12 inches. -> length: 12 inch | kept
+ok  C11 true, kept: A capacity of two litres. -> capacity: 2 liter | kept
+ok  C11 true, kept: A pack size of six, please. -> pack size: 6 | kept
+ok  C11 true, kept: Size 8 in women's. -> size: 8 | kept
+ok  C11 true, kept: Material should be glass. -> material: glass | kept
+ok  C11 true, kept: The power source has to be batteries. -> power source: battery | kept
+ok  C11 true, kept: It has to sleep two people. -> capacity: 2 people | kept
+ok  C11 true, kept: Yes, it must be. -> waterproof: yes | kept
+ok  C11 true, kept: Yes please, cotton is the only thing I wear. -> material: cotton | kept
+ok  C11 true, kept: Cotton only, please. -> material: cotton | kept
+ok  C11 true, kept: In boxes, please. -> packaging: box | kept
+ok  C11 true, kept: Not red, please. -> color: not red | kept
+ok  C11 true, kept: A 12-inch blade. -> blade length: 12 inch | kept
+ok  C11 true, kept: 1.5L would be great. -> capacity: 1.5 l | kept
+ok  C11 true, kept: The same colour as the kettle Ovarno sells. -> color: same as the kettle Ovarno sells | kept
+ok  C11 true, kept: It should be dishwasher safe. -> dishwasher safe | kept
+ok  C11 true, kept: Cotton only, please. -> material: cotton | kept
+ok  C11 true, kept: Navy, nothing else. -> colour: navy | kept
+ok  C11 true, kept: It has to be a large. -> size: large | kept
+ok  C11 true, kept: Singles only, no multipacks. -> pack type: single | kept
+ok  C11 true, kept: I'm firm on material: cotton. -> material: cotton | kept
+ok  C11 true, kept: Anything but black. -> colour: not black | kept
+ok  C11 true, kept: I have thought it through on pack type, and only single will do. -> pack type: single | kept
+ok  C11 true, kept: Nothing under 43 inches. -> screen size: at least 43 inch | kept
+ok  C11 true, kept: At least 43 inches. -> screen size: at least 43 inch | kept
+ok  C11 true, kept: 43 inches or bigger. -> screen size: at least 43 inch | kept
+ok  C11 true, kept: It must be 43 inch or more. -> screen size: at least 43 inch | kept
+ok  C11 true, kept: No less than 30 litres. -> capacity: at least 30 l | kept
+ok  C11 true, kept: 30 L minimum. -> capacity: at least 30 l | kept
+ok  C11 true, kept: Under 2 kg, please. -> weight: at most 2 kg | kept
+ok  C11 true, kept: It has to read 5V. -> input voltage: 5V | kept
+ok  C11 true, kept: Nothing else will do except 100-499 mbps. -> maximum download speed: 100-499 mbps | kept
+ok  C11 invented, dropped: I don't mind, just as long as it's quick. -> speed: quick | dropped
+ok  C11 invented, dropped: No preference on season. -> season: fall/winter | dropped
+ok  C11 invented, dropped: The length should be 2 metres. -> length: 3 m | dropped
+passed 63 of 63
+exit 0

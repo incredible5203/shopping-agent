@@ -1,0 +1,27 @@
+== race 50
+  train: runs 180 E-1 0 E-2 0 E-3 3 | distinct tasks E-1 0 E-2 0 E-3 3
+      t-2b39ddf3c1 5CAQAg n 36 limit 36 term placed_order cat None E (False, False, True) ends [(24, 'buy', True), (35, 'buy', False)]
+      t-7fd0eff3fc 5FRa6j n 37 limit 37 term placed_order cat process_requirement_missed E (False, False, True) ends [(36, 'buy', False)]
+      t-e59051e62e 5FRa6j n 39 limit 39 term placed_order cat process_requirement_missed E (False, False, True) ends [(38, 'buy', False)]
+  sasu_v8: runs 180 E-1 0 E-2 0 E-3 1 | distinct tasks E-1 0 E-2 0 E-3 1
+      t-f43bb61750 5DZsey n 96 limit 96 term declined cat request_not_met E (False, False, True) ends [(95, 'refuse', False)]
+  field: runs 2160 E-1 7 E-2 3 E-3 49 | distinct tasks E-1 5 E-2 2 E-3 29
+== race 51
+  train: runs 180 E-1 0 E-2 0 E-3 1 | distinct tasks E-1 0 E-2 0 E-3 1
+      t-8bbf61b537 5CAQAg n 33 limit 34 term placed_order cat process_requirement_missed E (False, False, True) ends [(32, 'buy', False)]
+  sasu_v8: runs 180 E-1 0 E-2 0 E-3 0 | distinct tasks E-1 0 E-2 0 E-3 0
+  field: runs 3960 E-1 5 E-2 4 E-3 41 | distinct tasks E-1 4 E-2 4 E-3 26
+== race 52
+  train: runs 180 E-1 4 E-2 3 E-3 4 | distinct tasks E-1 3 E-2 2 E-3 4
+      t-2a1f5b1683 5FRa6j n 50 limit 50 term no_final_order cat did_not_finish E (True, True, False) ends [(49, 'buy', True)]
+      t-427b025a79 5FRa6j n 46 limit 46 term no_final_order cat did_not_finish E (True, False, False) ends [(44, 'refuse', True), (45, 'buy', False)]
+      t-88b1a1a9da 5FRa6j n 46 limit 46 term no_final_order cat did_not_finish E (True, True, False) ends [(45, 'refuse', True)]
+      t-268da0f9b4 5CAQAg n 46 limit 46 term placed_order cat not_the_best_option E (False, False, True) ends [(45, 'buy', False)]
+      t-37bc77b5ce 5CAQAg n 47 limit 49 term placed_order cat process_requirement_missed E (False, False, True) ends [(46, 'buy', False)]
+      t-a8d7a4b1c6 5CAQAg n 43 limit 46 term placed_order cat not_the_best_option E (False, False, True) ends [(40, 'buy', True), (42, 'buy', False)]
+      t-f946f4e6b3 5CAQAg n 27 limit 35 term placed_order cat not_the_best_option E (False, False, True) ends [(26, 'buy', False)]
+      t-2a1f5b1683 5CAQAg n 50 limit 50 term no_final_order cat did_not_finish E (True, True, False) ends [(49, 'buy', True)]
+  sasu_v8: runs 180 E-1 0 E-2 0 E-3 2 | distinct tasks E-1 0 E-2 0 E-3 2
+      t-3322d05540 5Et5W6 n 75 limit 134 term declined cat request_not_met E (False, False, True) ends [(74, 'refuse', False)]
+      t-e8a5c1ab8f 5Et5W6 n 49 limit 50 term placed_order cat process_requirement_missed E (False, False, True) ends [(48, 'buy', False)]
+  field: runs 3780 E-1 4 E-2 1 E-3 41 | distinct tasks E-1 2 E-2 1 E-3 26

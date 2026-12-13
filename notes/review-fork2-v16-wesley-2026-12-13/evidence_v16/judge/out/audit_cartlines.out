@@ -1,0 +1,29 @@
+== race 49: 2340 bodies
+   ('w-0e005e', 'summaryBag', 'same', 'read') 755
+   ('w-823bc0', 'ItemsBag', 'same', 'read') 771
+   ('w-9f10ce', 'BagList', 'same', 'read') 1910
+   rows with several count candidates: none
+== race 50: 2520 bodies
+   ('w-211220', 'listBag', 'same', 'read') 2251
+   ('w-211220', 'stashToCart', 'same', 'read') 2750
+   ('w-9cae65', 'my_items_summary', 'same', 'read') 785
+   ('w-9cae65', 'set_selection', 'same', 'read') 1264
+   ('w-fd20e8', 'bagItems', 'same', 'read') 1018
+   rows with several count candidates: none
+== race 51: 4320 bodies
+   ('w-6000c8', 'HoldSelection', 'same', 'read') 1854
+   ('w-6000c8', 'MyItemsSummary', 'same', 'read') 683
+   ('w-796213', 'bagList', 'same', 'read') 1335
+   ('w-796213', 'setToCart', 'same', 'read') 1939
+   rows with several count candidates: {('w-4b2b46', 'itemsBag', ('charge_amount', 'pieces')): 2380}
+== race 52: 4140 bodies
+   ('w-0a1d70', 'SummaryMyItems', 'same', 'read') 872
+   ('w-8e8aeb', 'hold_item', 'changed', 'None->read') 2352
+   ('w-b8a5cf', 'stash_to_basket', 'same', 'read') 4358
+   ('w-b8a5cf', 'summary_my_items', 'same', 'read') 1228
+   rows with several count candidates: {('w-8e8aeb', 'hold_item', ('item_amount', 'line_count')): 4733}
+   rows with line_count and item_amount: {'price unknown': 4733}
+   example ('w-8e8aeb', 'hold_item') eea94be2-f888-4488-94ed-a5eff0ad9769.json.gz step 58
+      obs {"cart_running_total": 213343, "contents_lines": [{"item_amount": 97999, "item_product_id": "p-f7beb8a1bede", "line_count": 2, "product_name_text": "Kokaan Zenbook 14\" WQXGA OLED Touch Intel Core Ultra 9 285H 2.9 GHz 16GB RAM 1TB SSD Intel Arc 140T Windows 11 Home Laptop, Blue - UX3405CA-CS91T-CB"}, {"item_amount": 4455, "item_product_id": "p-4ef1a20a2858", "line_count": 1, "product_name_text": "Handmade Leather & Felt Laptop Sleeve, Personalized Laptop Cover for 13-17\" (part LI2-48403)"}, {"item_amount": 6445, "item_product_id": "p-a20aedaf757b", "line_count": 2, "product_name_text": "1TB 5
+      old None | new [('p-f7beb8a1bede', 2), ('p-4ef1a20a2858', 1), ('p-a20aedaf757b', 2)]
+exit 0

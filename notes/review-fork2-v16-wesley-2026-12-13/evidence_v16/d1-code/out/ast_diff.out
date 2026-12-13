@@ -1,0 +1,30 @@
+sha v15 55c7c4ab v16 18a691d7 agent.py 18a691d7
+defs v15 1199 v16 1198
+only in v15: ['Ending.pick_swap']
+only in v16: []
+decorator lists changed: []
+functions with changed AST: ['Ending._state', 'Loom.buy_holds']
+module-level non-def statements equal: True 258 258
+--- Ending._state (lineno v15 12353, v16 12353)
+    --- 
+    +++ 
+    @@ -8,3 +8,2 @@
+         self.late_held = False
+    -    self.pick_swaps: set[tuple[str, str]] = set()
+         self.silent_searched: set[tuple[int, str]] = set()
+--- Loom.buy_holds (lineno v15 13529, v16 13505)
+    --- 
+    +++ 
+    @@ -59,3 +59,3 @@
+             return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
+    -    picked = self.pick_swap() or self.silent_hold()
+    +    picked = self.silent_hold()
+         if picked:
+v15 minus pick_swap == v16 (AST, other than the two edits)?
+--- 
++++ 
+@@ -12351 +12350,0 @@
+-        self.pick_swaps: set[tuple[str, str]] = set()
+@@ -13555 +13554 @@
+-        picked = self.pick_swap() or self.silent_hold()
++        picked = self.silent_hold()

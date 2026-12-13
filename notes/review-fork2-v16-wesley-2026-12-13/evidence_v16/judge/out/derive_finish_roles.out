@@ -1,0 +1,13 @@
+== race 49: finishing tools by terminal calls [(('w-0e005e', 'orderNow'), ('plain', 'buy')), (('w-0e005e', 'standDownNow'), ('plain', 'refuse')), (('w-823bc0', 'CheckoutNow'), ('plain', 'buy')), (('w-823bc0', 'Refuse'), ('plain', 'refuse')), (('w-9f10ce', 'BuySelection'), ('plain', 'buy')), (('w-9f10ce', 'PassOrder'), ('plain', 'refuse'))]
+   calls where derived role == role table: {None: 117885, 'buy': 1922, 'refuse': 560}; disagreements: none
+   finishing tool names not seen in an earlier race: ['BuySelection', 'CheckoutNow', 'PassOrder', 'Refuse', 'orderNow', 'standDownNow']
+== race 50: finishing tools by terminal calls [(('w-211220', 'finalizeNow'), ('plain', 'buy')), (('w-211220', 'orderStandDown'), ('plain', 'refuse')), (('w-9cae65', 'finalize_order'), ('plain', 'buy')), (('w-9cae65', 'refuse'), ('plain', 'refuse')), (('w-fd20e8', 'abstainOrder'), ('plain', 'refuse')), (('w-fd20e8', 'finalizeOrder'), ('plain', 'buy'))]
+   calls where derived role == role table: {None: 100735, 'buy': 2756, 'refuse': 412}; disagreements: none
+   finishing tool names not seen in an earlier race: ['abstainOrder', 'finalizeNow', 'finalizeOrder', 'finalize_order', 'orderStandDown', 'refuse']
+== race 51: finishing tools by terminal calls [(('w-4b2b46', 'buy'), ('plain', 'buy')), (('w-4b2b46', 'refuseNow'), ('plain', 'refuse')), (('w-6000c8', 'OrderItem'), ('plain', 'buy')), (('w-6000c8', 'RefuseNow'), ('plain', 'refuse')), (('w-796213', 'buyItem'), ('plain', 'buy')), (('w-796213', 'passOrder'), ('plain', 'refuse'))]
+   calls where derived role == role table: {None: 174226, 'buy': 3432, 'refuse': 1350}; disagreements: none
+   finishing tool names not seen in an earlier race: ['OrderItem', 'RefuseNow', 'buy', 'buyItem', 'passOrder', 'refuseNow']
+== race 52: finishing tools by terminal calls [(('w-0a1d70', 'TaskWrapUp'), ('mode', ('LookupUsing', {'commit': 'buy', 'no_order': 'refuse'}))), (('w-8e8aeb', 'order_item'), ('plain', 'buy')), (('w-8e8aeb', 'pass_request'), ('plain', 'refuse')), (('w-b8a5cf', 'order_end'), ('mode', ('lookup_using', {'pass': 'refuse', 'checkout': 'buy'})))]
+   calls where derived role == role table: {None: 200320, 'buy': 3996, 'refuse': 787}; disagreements: none
+   finishing tool names not seen in an earlier race: ['TaskWrapUp', 'order_end', 'order_item', 'pass_request']
+exit 0

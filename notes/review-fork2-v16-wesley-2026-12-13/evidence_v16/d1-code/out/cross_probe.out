@@ -1,0 +1,25 @@
+  SWAP run66 v13 #23 t-b47de9595e step=27 left=11 tail=1 max=38 left-tail=10 left_after=9 moved=True line=p-a6eb681ac7a5 best=p-10dea96f8a77 | final order ['p-10dea96f8a77'] | kept (best ordered) | verdict ['correct'] | steps used 32
+run66 v13: episodes 30, native failures []
+  SWAP run67 v13 #4 t-56b3551396+t-58da11237f+t-6d9462687c+t step=30 left=98 tail=1 max=128 left-tail=97 left_after=96 moved=True line=p-a7cb907965b6 best=p-4a7c90241773 | final order ['p-b3255c567af0', 'p-66c7273dde6a', 'p-a87949d87c76', 'p-a7cb907965b6'] | REVERTED (old line ordered) | verdict ['correct', 'correct', 'correct', 'needs_not_found'] | steps used 40
+run67 v13: episodes 6, native failures []
+  NO-SWAP CALL WITH EFFECT 68 2 t-108fbf1075 {"step": 29, "left": 9, "tail": 1, "max_steps": 38, "calls_before": null, "returned": false, "swap": [], "left_after": 9, "soft_crash": [], "changed_attrs": [], "trace_added": ["bound_key"]}
+  SWAP run68 v14 #23 t-b47de9595e step=23 left=15 tail=1 max=38 left-tail=14 left_after=13 moved=True line=p-a6eb681ac7a5 best=p-10dea96f8a77 | final order ['p-10dea96f8a77'] | kept (best ordered) | verdict ['correct'] | steps used 28
+run68 v14: episodes 30, native failures []
+  SWAP run69 v14 #2 t-2f74bb051d+t-3254025544+t-32cbbe307e+t step=124 left=4 tail=1 max=128 left-tail=3 left_after=2 moved=True line=p-b015bb8aa16a best=p-f1dd99609db5 | final order [] | neither ordered | verdict ['declined'] | steps used 128
+  SWAP run69 v14 #4 t-56b3551396+t-58da11237f+t-6d9462687c+t step=29 left=99 tail=1 max=128 left-tail=98 left_after=97 moved=True line=p-a7cb907965b6 best=p-4a7c90241773 | final order ['p-b3255c567af0', 'p-6ab4be5c1b0b', 'p-137822d008c1', 'p-a7cb907965b6'] | REVERTED (old line ordered) | verdict ['correct', 'correct', 'correct', 'needs_not_found'] | steps used 44
+run69 v14: episodes 6, native failures []
+run70 v14: episodes 4, native failures []
+run71 v14: episodes 1, native failures []
+  SWAP run72 v15 #8 t-32cbbe307e step=29 left=9 tail=1 max=38 left-tail=8 left_after=7 moved=True line=p-b015bb8aa16a best=p-f1dd99609db5 | final order ['p-f1dd99609db5'] | kept (best ordered) | verdict ['correct'] | steps used 34
+  DIVERGE run72 #8 t-32cbbe307e first world-call diff index 29 (v15 calls 34, v16 calls 29) | first trace diff [22, {"kind": "pick_swap", "line": "p-b015bb8aa16a", "best": "p-f1dd99609db5", "moved": true}, null] | v15 swap fired after world call [29] | v16 stopped at model call 15
+  SWAP run72 v15 #21 t-a38af7fbd2 step=21 left=17 tail=1 max=38 left-tail=16 left_after=15 moved=True line=p-8eab40391457 best=p-150ab7d1f288 | final order ['p-150ab7d1f288'] | kept (best ordered) | verdict ['correct'] | steps used 27
+  DIVERGE run72 #21 t-a38af7fbd2 first world-call diff index 21 (v15 calls 27, v16 calls 21) | first trace diff [20, {"kind": "pick_swap", "line": "p-8eab40391457", "best": "p-150ab7d1f288", "moved": true}, null] | v15 swap fired after world call [21] | v16 stopped at model call 14
+run72 v15: episodes 30, native failures [], equal under v16 28, diverging [8, 21]
+  NO-SWAP CALL WITH EFFECT 73 1 t-0040fbe66b+t-108fbf1075+t-20 {"step": 84, "left": 44, "tail": 1, "max_steps": 128, "calls_before": null, "returned": false, "swap": [], "left_after": 44, "soft_crash": [], "changed_attrs": [], "trace_added": ["bound_key"]}
+  SWAP run73 v15 #4 t-56b3551396+t-58da11237f+t-6d9462687c+t step=28 left=100 tail=1 max=128 left-tail=99 left_after=98 moved=True line=p-a7cb907965b6 best=p-4a7c90241773 | final order ['p-b3255c567af0', 'p-66c7273dde6a', 'p-a87949d87c76', 'p-a7cb907965b6'] | REVERTED (old line ordered) | verdict ['correct', 'correct', 'correct', 'needs_not_found'] | steps used 38
+  DIVERGE run73 #4 t-56b3551396+t-58da11237f+t-6d9462687c+t first world-call diff index 28 (v15 calls 38, v16 calls 28) | first trace diff [28, {"kind": "pick_swap", "line": "p-a7cb907965b6", "best": "p-4a7c90241773", "moved": true}, {"kind": "bound_key"}] | v15 swap fired after world call [28] | v16 stopped at model call 12
+  SWAP run73 v15 #6 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t step=113 left=15 tail=1 max=128 left-tail=14 left_after=13 moved=True line=p-a6eb681ac7a5 best=p-10dea96f8a77 | final order ['p-b2966827e541', 'p-0ac9addd7253', 'p-cc114a0802db', 'p-10dea96f8a77'] | kept (best ordered) | verdict ['correct', 'correct', 'correct', 'unjudged'] | steps used 121
+  DIVERGE run73 #6 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t first world-call diff index 113 (v15 calls 121, v16 calls 113) | first trace diff [57, {"kind": "pick_swap", "line": "p-a6eb681ac7a5", "best": "p-10dea96f8a77", "moved": true}, null] | v15 swap fired after world call [113] | v16 stopped at model call 25
+run73 v15: episodes 6, native failures [], equal under v16 4, diverging [4, 6]
+SUMMARY {"pick_swap_calls": 127, "no_swap_calls": 118, "no_swap_with_state_change": 2, "swaps": 9}
+exit 0

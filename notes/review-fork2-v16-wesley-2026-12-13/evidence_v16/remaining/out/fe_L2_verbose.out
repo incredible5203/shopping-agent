@@ -1,0 +1,8 @@
+  F-E agent_v16.py   L= 2 | first executed end: checkout at step 50 (steps before it from L: 1) | left after it: 0 | ended: none | trace ['proven_order', 'decline_bought']
+        model end_without_buying {"reason": "Nothing in the store fits th: 48->50 (left 0) | 'Not run yet. Aura tried to check out the cart instead, because every requested item has a cart line that no record contradicts, and the checkout did not go through\nApply '
+  F-E agent_v16.py#srcend L= 2 | first executed end: end_without_buying at step 49 (steps before it from L: 0) | left after it: 1 | ended: declined | trace []
+        model end_without_buying {"reason": "Nothing in the store fits th: 48->49 (left 1) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+        model end_without_buying {"reason": "Nothing in the store fits th: 49->50 (left 0) | '{"status":"ended"} [episode finished]'
+  F-E agent_v0.py    L= 2 | first executed end: end_without_buying at step 49 (steps before it from L: 0) | left after it: 1 | ended: declined | trace []
+        model end_without_buying {"reason": "Nothing in the store fits th: 48->49 (left 1) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+        model end_without_buying {"reason": "Nothing in the store fits th: 49->50 (left 0) | '{"status":"ended"} [episode finished]'

@@ -1,0 +1,30 @@
+12361d12360
+<         self.pick_swaps: set[tuple[str, str]] = set()
+12870,12892d12868
+<     @_soft('')
+<     def pick_swap(self) -> str:
+<         if self.finished or self.left() <= self.tail() + 1:
+<             return ''
+<         cart = self.cart_ids()
+<         owned = self.line_items()
+<         for line in cart:
+<             number = owned.get(line, 0)
+<             if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
+<                 continue
+<             pool = [i for i in self.proven_candidates(number, self.others_cost(cart, line)) if i != line]
+<             best = pool[0] if pool else None
+<             if best is None or (self.price_of(best) or 0.0) >= (self.price_of(line) or 0.0) - 1e-09 or (line, best) in self.pick_swaps:
+<                 continue
+<             self.pick_swaps.add((line, best))
+<             moved = self.swap_line(line, best, self.items[number - 1].qty, self.tail())
+<             self.trace.append({'kind': 'pick_swap', 'line': line, 'best': best, 'moved': moved})
+<             if not moved and best in self.proven_refused:
+<                 return ''
+<             said = f'{best} costs {self.price_of(best):g}, less than {line} at {self.price_of(line):g}, and its record states every requirement of item {number} ({self.items[number - 1].name}) under the cheapest-pick rule'
+<             return ('Aura swapped the line: ' + said + '. Check out again.') if moved else ('Swap the line: ' + said + '.')
+<         return ''
+< 
+13588c13564
+<         picked = self.pick_swap() or self.silent_hold()
+---
+>         picked = self.silent_hold()

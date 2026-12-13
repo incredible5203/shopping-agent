@@ -1,0 +1,7 @@
+ok  can only afford 900: retry once with fewer tokens | answered True stopped False | max_tokens sent [4000, 720]
+ok  can only afford 100: skip this call, keep the key | answered False stopped False | max_tokens sent [4000]
+ok  402 insufficient credits: the key is spent | answered False stopped True | max_tokens sent [4000]
+ok  403 key limit exceeded: the key is spent | answered False stopped True | max_tokens sent [4000]
+ok  402 in-flight reservation: wait and retry | answered True stopped False | max_tokens sent [4000, 4000]
+passed 5 of 5
+exit 0

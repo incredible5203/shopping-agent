@@ -1,0 +1,9 @@
+ok  per-item limits, and the total read as one item's limit | want ['p-b00001', 'p-s00001'] | got ['p-b00001', 'p-s00001'] | budget None | musts [['fabric: polyester', 'price: at most 405 US cents'], ['pattern: embroidery', 'material: not leather', 'price: at most 715 US cents']] 
+ok  per-item limits, no total | want ['p-b00001', 'p-s00001'] | got ['p-b00001', 'p-s00001'] | budget None | musts [['fabric: polyester', 'price: at most 405 US cents'], ['pattern: embroidery', 'material: not leather', 'price: at most 715 US cents']] 
+ok  per-item limits and a real whole-order limit that rules the pair out | want declined | got declined | budget 800 | musts [['fabric: polyester', 'price: at most 405 US cents'], ['pattern: embroidery', 'material: not leather', 'price: at most 715 US cents']] 
+ok  one whole-order limit only (unchanged behaviour) | want ['p-b00001', 'p-s00001'] | got ['p-b00001', 'p-s00001'] | budget 1000 | musts [['fabric: polyester'], ['pattern: embroidery', 'material: not leather']] 
+ok  one whole-order limit only, too small for any pair | want declined | got declined | budget 700 | musts [['fabric: polyester'], ['pattern: embroidery', 'material: not leather']] 
+ok  an item limit too small for its only fitting listing | want declined | got declined | budget None | musts [['fabric: polyester', 'price: at most 405 US cents'], ['pattern: embroidery', 'material: not leather', 'price: at most 500 US cents']] 
+ok  a single item whose limit sits on the item | want ['p-s00001'] | got ['p-s00001'] | budget 400.0 | musts [['fabric: polyester']] 
+passed 7 of 7
+exit 0

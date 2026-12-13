@@ -1,0 +1,11 @@
+ok  capability: a range "0.1-0.4" falls short of +/- 6.00: ruled out | {"got": {"ruled_out": true, "proven": false}}
+ok  capability: "-6.00 to +6.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": true}}
+ok  capability: "+/- 8.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": true}}
+ok  capability: minus only ("-50~-600") cannot reach +/- 6.00 on both sides: ruled out | {"got": {"ruled_out": true, "proven": false}}
+ok  capability: unsigned values ("150, 250, 400") are not proof of +/- 6.00 | {"got": {"ruled_out": false, "proven": false}}
+ok  capability verb: "80 kg" falls short of "supports up to 100 kg": ruled out | {"got": {"ruled_out": true, "proven": false}}
+ok  capability verb: "120 kg" reaches "supports up to 100 kg": proven | {"got": {"ruled_out": false, "proven": true}}
+ok  plain limit: "25 mm" for "up to 30 mm" is not ruled out (unchanged reading) | {"got": {"ruled_out": false, "proven": true}}
+BAD glasses task, the model carted "0.1-0.4": no listing is bought at the finish (the correct ending is a decline) | {"got": "bought", "cart": {"p-749e25fece7c": 1}}
+passed 8 of 9
+exit 0

@@ -1,0 +1,214 @@
+================ race 50
+  train runs  180 pass 61/180 | checkout-time cheaper swap in 44 runs (0.244, CI (0.187, 0.312)), pass 15/44 | kept 37 (pass 12) | reverted 1 (0.006, CI (0.001, 0.031); pass 0, no order 0, nbo 0) | neither 6 (pass 3) | reverted-swap steps left: {3: 1}
+  sasu  runs  180 pass 68/180 | checkout-time cheaper swap in 49 runs (0.272, CI (0.212, 0.341)), pass 18/49 | kept 46 (pass 17) | reverted 1 (0.006, CI (0.001, 0.031); pass 0, no order 0, nbo 0) | neither 2 (pass 1) | reverted-swap steps left: {8: 1}
+  field runs 2160 pass 797/2160 | checkout-time cheaper swap in 444 runs (0.206, CI (0.189, 0.223)), pass 168/444 | kept 378 (pass 155) | reverted 13 (0.006, CI (0.004, 0.01); pass 3, no order 2, nbo 1) | neither 53 (pass 10) | reverted-swap steps left: {2: 1, 3: 3, 4: 1, 7: 2, 8: 1, 11: 1, 12: 2, 13: 1, 36: 1}
+================ race 51
+  train runs  180 pass 39/180 | checkout-time cheaper swap in 32 runs (0.178, CI (0.129, 0.24)), pass 9/32 | kept 27 (pass 8) | reverted 2 (0.011, CI (0.003, 0.04); pass 1, no order 0, nbo 0) | neither 3 (pass 0) | reverted-swap steps left: {3: 1, 6: 1}
+  sasu  runs  180 pass 50/180 | checkout-time cheaper swap in 31 runs (0.172, CI (0.124, 0.234)), pass 11/31 | kept 28 (pass 8) | reverted 1 (0.006, CI (0.001, 0.031); pass 1, no order 0, nbo 0) | neither 2 (pass 2) | reverted-swap steps left: {10: 1}
+  field runs 3960 pass 1089/3960 | checkout-time cheaper swap in 632 runs (0.160, CI (0.149, 0.171)), pass 181/632 | kept 545 (pass 160) | reverted 42 (0.011, CI (0.008, 0.014); pass 5, no order 3, nbo 15) | neither 45 (pass 16) | reverted-swap steps left: {2: 1, 3: 7, 4: 7, 5: 2, 6: 6, 7: 3, 8: 1, 9: 1, 10: 7, 12: 2, 14: 1, 15: 2, 21: 1, 38: 1, 53: 1, 59: 1}
+  -- tasks with a train checkout-time cheaper swap: 24
+    t-05a167e5be
+       train 5CAQAg failed request_not_met             declined        steps 33/35 first end [33, 'decline', True] | 
+       train 5E2LP6 failed request_not_met             declined        steps 34/35 first end [34, 'decline', True] | 33/35 e3a1(68)->b3a8(31) w1 left2
+       sasu  5CAQAg failed request_not_met             declined        steps 31/35 first end [31, 'decline', True] | 
+       sasu  5Et5W6 failed request_not_met             declined        steps 32/35 first end [32, 'decline', True] | 
+    t-120911cb20
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 33/34 first end [33, 'buy', True] | 27/34 a449(2549)->8506(949) w1 left7 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 33/34 first end [33, 'buy', True] | 
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 33/34 first end [33, 'buy', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 33/34 first end [33, 'buy', True] | 30/34 a449(2549)->8506(949) w1 left4 kept
+    t-1962d55d84
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 31/35 fb29(173)->542a(128) w1 left4 kept; 33/35 bc30(196)->1df8(71) w1 left2 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 1df8(71)->2059(54) w1 left2 kept
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 1df8(71)->2059(54) w1 left2 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 649b(62)->2059(54) w1 left2 kept
+    t-255250c2cf
+       train 5CAQAg passed None                        placed_order    steps 33/35 first end [30, 'buy', False] | 32/35 4d79(646)->6724(505) w1 left3 kept
+       train 5E2LP6 passed None                        placed_order    steps 33/35 first end [28, 'buy', False] | 
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [32, 'buy', False] | 
+       sasu  5Et5W6 passed None                        placed_order    steps 34/35 first end [29, 'buy', False] | 33/35 c4d5(1690)->6724(505) w1 left2 kept
+    t-2d3cd187b6
+       train 5CAQAg passed None                        placed_order    steps 29/31 first end [29, 'buy', True] | 25/31 087b(111)->a5cb(80) w1 left6 REVERTED
+       train 5E2LP6 passed None                        placed_order    steps 23/31 first end [23, 'buy', True] | 
+       sasu  5CAQAg passed None                        placed_order    steps 29/31 first end [29, 'buy', True] | 
+       sasu  5Et5W6 passed None                        placed_order    steps 29/31 first end [29, 'buy', True] | 
+    t-307d3c089f
+       train 5CAQAg failed request_not_met             declined        steps 34/35 first end [33, 'decline', False] | 
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 32/35 first end [32, 'buy', True] | 25/35 d9c3(153)->0516(80) w1 left10 kept
+       sasu  5CAQAg failed not_the_best_option         placed_order    steps 34/35 first end [32, 'decline', False] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 32/35 first end [32, 'buy', True] | 25/35 d9c3(153)->0516(80) w1 left10 kept
+    t-3aafcad07e
+       train 5CAQAg passed None                        placed_order    steps 20/46 first end [20, 'buy', True] | 18/46 e10e(727)->15a7(470) w1 left28 kept
+       train 5E2LP6 passed None                        placed_order    steps 27/46 first end [27, 'buy', True] | 
+       sasu  5CAQAg passed None                        placed_order    steps 20/46 first end [20, 'buy', True] | 
+       sasu  5Et5W6 passed None                        placed_order    steps 25/46 first end [25, 'buy', True] | 22/46 e10e(727)->0365(594) w1 left24 kept
+    t-41307896fc
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 27/35 first end [27, 'buy', True] | 23/35 54c5(250)->8931(177) w1 left12 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 27/35 first end [27, 'buy', True] | 26/35 54c5(250)->8931(177) w1 left9 kept
+       sasu  5CAQAg passed None                        placed_order    steps 33/35 first end [33, 'buy', True] | 
+       sasu  5Et5W6 failed request_not_met             declined        steps 31/35 first end [31, 'decline', True] | 
+    t-4970eac503
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 b05d(7226)->bb5c(3577) w1 left2 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 fb29(173)->542a(128) w1 left2 kept
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 b05d(7226)->bb5c(3577) w1 left2 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 b05d(7226)->bb5c(3577) w1 left2 kept
+    t-52f68bb8ca
+       train 5CAQAg failed request_not_met             placed_order    steps 121/122 first end [121, 'buy', True] | 120/122 4e2f(938)->e569(357) w1 left2 kept
+       train 5E2LP6 failed request_not_met             placed_order    steps 122/122 first end [122, 'buy', True] | 121/122 9aef(2589)->dc8a(284) w1 left1 kept
+       sasu  5CAQAg passed None                        placed_order    steps 47/122 first end [47, 'buy', True] | 
+       sasu  5Et5W6 passed None                        placed_order    steps 47/122 first end [47, 'buy', True] | 
+    t-5bcbd6e37a
+       train 5CAQAg failed request_not_met             declined        steps 34/35 first end [34, 'decline', True] | 33/35 ad33(3499)->7cd4(729) w2 left2; 33/35 ad33(3499)->7cd4(729) w1 left2
+       train 5E2LP6 failed not_the_best_option         placed_order    steps 34/35 first end [34, 'buy', True] | 
+       sasu  5CAQAg failed not_the_best_option         placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 a91a(875)->50d9(541) w1 left2 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 1559(2870)->7cd4(729) w1 left2 kept
+    t-742b36e9e9
+       train 5CAQAg passed None                        placed_order    steps 28/34 first end [21, 'buy', False] | 25/34 addf(849)->b3ec(628) w1 left9 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 16/34 first end [15, 'buy', False] | 
+       sasu  5CAQAg passed None                        placed_order    steps 27/34 first end [22, 'buy', False] | 
+       sasu  5Et5W6 passed None                        placed_order    steps 28/34 first end [21, 'buy', False] | 18/34 e0ec(1631)->22f8(543) w1 left16
+    t-7e6cafea0d
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 74/110 first end [74, 'buy', True] | 73/110 3504(1784)->b11e(1034) w1 left37 kept
+       train 5E2LP6 failed request_not_met             declined        steps 28/110 first end [28, 'decline', True] | 
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 108/110 first end [108, 'buy', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 109/110 first end [109, 'buy', True] | 
+    t-7eff34b8e0
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 47/48 first end [47, 'buy', True] | 44/48 0388(1934)->d482(1439) w1 left4 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 47/48 first end [47, 'buy', True] | 45/48 0388(1934)->40a8(902) w1 left3 kept
+       sasu  5CAQAg failed not_the_best_option         placed_order    steps 48/48 first end [48, 'buy', True] | 46/48 0388(1934)->d482(1439) w1 left2 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 47/48 first end [47, 'buy', True] | 44/48 0388(1934)->d482(1439) w1 left4 kept
+    t-850cf6aab7
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 43/49 first end [43, 'buy', True] | 35/49 efc6(125)->4e7a(93) w1 left14 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 33/49 first end [33, 'buy', True] | 
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 47/49 first end [47, 'buy', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 43/49 first end [43, 'buy', True] | 
+    t-888a31715a
+       train 5CAQAg failed request_not_met             declined        steps 81/91 first end [81, 'decline', True] | 80/91 25ba(1182)->e9d9(36) w1 left11
+       train 5E2LP6 failed request_not_met             declined        steps 54/91 first end [54, 'decline', True] | 
+       sasu  5CAQAg failed request_not_met             declined        steps 89/91 first end [89, 'decline', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 91/91 first end [91, 'buy', True] | 89/91 fe6f(875)->8777(821) w1 left2 kept; 90/91 550e(195)->f3ce(102) w1 left1 kept
+    t-8bbf61b537
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 33/34 first end [33, 'buy', True] | 27/34 3427(3415)->d81d(113) w1 left7 kept; 31/34 d81d(113)->db24(73) w1 left3 REVERTED
+       train 5E2LP6 failed needs_not_found             placed_order    steps 16/34 first end [16, 'buy', True] | 
+       sasu  5CAQAg failed not_the_best_option         placed_order    steps 33/34 first end [33, 'buy', True] | 
+       sasu  5Et5W6 failed not_the_best_option         placed_order    steps 32/34 first end [32, 'buy', True] | 
+    t-8e21f2904c
+       train 5CAQAg passed None                        placed_order    steps 21/35 first end [16, 'buy', False] | 17/35 7d57(214)->e2ff(39) w1 left18 kept
+       train 5E2LP6 passed None                        placed_order    steps 29/35 first end [26, 'buy', False] | 28/35 7d57(214)->95fe(39) w1 left7 kept
+       sasu  5CAQAg passed None                        placed_order    steps 31/35 first end [28, 'buy', False] | 25/35 7d57(214)->c509(80) w1 left10 REVERTED
+       sasu  5Et5W6 passed None                        placed_order    steps 19/35 first end [15, 'buy', False] | 
+    t-b697dc6f32
+       train 5CAQAg passed None                        placed_order    steps 33/35 first end [33, 'buy', True] | 
+       train 5E2LP6 passed None                        placed_order    steps 34/35 first end [34, 'buy', True] | 33/35 07af(891)->2cfd(270) w1 left2 kept
+       sasu  5CAQAg passed None                        placed_order    steps 35/35 first end [35, 'buy', True] | 33/35 07af(891)->2cfd(270) w1 left2 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 33/35 first end [33, 'buy', True] | 
+    t-c1967bbd5c
+       train 5CAQAg passed None                        placed_order    steps 20/41 first end [20, 'buy', True] | 16/41 0add(442)->0037(52) w1 left25 kept
+       train 5E2LP6 passed None                        placed_order    steps 14/41 first end [14, 'buy', True] | 
+       sasu  5CAQAg passed None                        placed_order    steps 35/41 first end [35, 'buy', True] | 32/41 0add(442)->0037(52) w1 left9 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 22/41 first end [22, 'buy', True] | 19/41 0add(442)->8ffc(75) w1 left22 kept
+    t-d5f929c6e7
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 47/50 first end [47, 'buy', True] | 46/50 a23c(123)->c3cf(121) w1 left4 kept
+       train 5E2LP6 failed process_requirement_missed  placed_order    steps 47/50 first end [47, 'buy', True] | 45/50 a23c(123)->c3cf(121) w1 left5 kept
+       sasu  5CAQAg failed process_requirement_missed  placed_order    steps 47/50 first end [47, 'buy', True] | 46/50 a23c(123)->c3cf(121) w1 left4 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 49/50 first end [49, 'buy', True] | 45/50 a23c(123)->c3cf(121) w1 left5; 48/50 c3cf(121)->800f(77) w1 left2 kept
+    t-e0bc813fa3
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 34/35 first end [32, 'buy', False] | 31/35 2cfd(270)->a5cb(73) w1 left4 kept
+       train 5E2LP6 failed not_the_best_option         placed_order    steps 27/35 first end [26, 'buy', False] | 
+       sasu  5CAQAg passed None                        placed_order    steps 35/35 first end [34, 'buy', False] | 27/35 2cfd(270)->dbab(123) w1 left8; 33/35 dbab(123)->087b(111) w1 left2
+       sasu  5Et5W6 passed None                        placed_order    steps 34/35 first end [32, 'buy', False] | 24/35 2cfd(270)->087b(102) w1 left11 kept
+    t-efad6e3f47
+       train 5CAQAg failed request_not_met             declined        steps 32/35 first end [32, 'decline', True] | 
+       train 5E2LP6 passed None                        placed_order    steps 31/35 first end [31, 'buy', True] | 29/35 3783(151)->95fe(39) w1 left6 kept
+       sasu  5CAQAg failed request_not_met             declined        steps 33/35 first end [33, 'decline', True] | 
+       sasu  5Et5W6 failed request_not_met             declined        steps 31/35 first end [31, 'decline', True] | 
+    t-fbf9515863
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 47/49 first end [47, 'buy', True] | 46/49 8027(1039)->a2ef(705) w1 left3 kept
+       train 5E2LP6 failed not_the_best_option         placed_order    steps 48/49 first end [48, 'buy', True] | 46/49 8027(1039)->d238(993) w1 left3 kept
+       sasu  5CAQAg failed not_the_best_option         placed_order    steps 46/49 first end [46, 'buy', True] | 
+       sasu  5Et5W6 failed not_the_best_option         placed_order    steps 48/49 first end [48, 'buy', True] | 46/49 752f(2113)->d238(993) w1 left3 kept
+================ race 52
+  train runs  180 pass 54/180 | checkout-time cheaper swap in 26 runs (0.144, CI (0.101, 0.203)), pass 9/26 | kept 17 (pass 9) | reverted 8 (0.044, CI (0.023, 0.085); pass 0, no order 2, nbo 3) | neither 1 (pass 0) | reverted-swap steps left: {3: 1, 4: 3, 5: 1, 11: 1, 12: 1, 13: 1}
+  sasu  runs  180 pass 60/180 | checkout-time cheaper swap in 29 runs (0.161, CI (0.115, 0.222)), pass 8/29 | kept 24 (pass 4) | reverted 1 (0.006, CI (0.001, 0.031); pass 1, no order 0, nbo 0) | neither 4 (pass 3) | reverted-swap steps left: {7: 1}
+  field runs 3780 pass 1230/3780 | checkout-time cheaper swap in 538 runs (0.142, CI (0.132, 0.154)), pass 227/538 | kept 415 (pass 168) | reverted 37 (0.010, CI (0.007, 0.013); pass 13, no order 4, nbo 7) | neither 86 (pass 46) | reverted-swap steps left: {2: 2, 3: 7, 4: 2, 5: 2, 6: 1, 7: 3, 8: 2, 9: 7, 12: 3, 13: 1, 14: 2, 19: 1, 22: 1, 24: 1, 25: 1, 48: 1, 49: 1}
+  -- tasks with a train checkout-time cheaper swap: 16
+    t-0d772cf314
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 44/46 first end [44, 'buy', True] | 42/46 f7ca(151)->93b7(33) w1 left4 kept
+       train 5FRa6j passed None                        placed_order    steps 44/46 first end [44, 'buy', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 44/46 first end [44, 'buy', True] | 
+       sasu  5FRa6j passed None                        placed_order    steps 44/46 first end [44, 'buy', True] | 
+    t-268da0f9b4
+       train 5CAQAg failed not_the_best_option         placed_order    steps 46/46 first end [46, 'buy', True] | 40/46 9d41(23399)->b9c8(5282) w1 left6 kept; 43/46 b9c8(5282)->a425(4000) w1 left3 REVERTED
+       train 5FRa6j passed None                        placed_order    steps 45/46 first end [45, 'buy', True] | 40/46 4aa9(21999)->911b(5282) w1 left6; 43/46 911b(5282)->a425(4000) w1 left3 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 45/46 first end [45, 'buy', True] | 42/46 9d41(23399)->5b4c(16423) w1 left4; 44/46 5b4c(16423)->a425(4000) w1 left2 kept
+       sasu  5FRa6j failed process_requirement_missed  placed_order    steps 44/46 first end [44, 'buy', True] | 
+    t-2a1f5b1683
+       train 5CAQAg failed did_not_finish              no_final_order  steps 50/50 first end [50, 'buy', False] | 46/50 ec46(760)->1d24(569) w2 left4 REVERTED
+       train 5FRa6j failed did_not_finish              no_final_order  steps 50/50 first end [50, 'buy', False] | 46/50 ec46(760)->1d24(569) w2 left4 REVERTED
+       sasu  5Et5W6 failed not_the_best_option         placed_order    steps 49/50 first end [45, 'buy', False] | 48/50 ec46(760)->1d24(569) w2 left2 kept
+       sasu  5FRa6j passed None                        placed_order    steps 47/50 first end [39, 'buy', False] | 45/50 ec46(760)->3e6b(376) w2 left5 kept
+    t-513218ef23
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 46/46 first end [44, 'buy', False] | 36/46 ff3a(5270)->5892(3479) w1 left10; 45/46 5892(3479)->32ed(365) w1 left1 kept
+       train 5FRa6j failed process_requirement_missed  placed_order    steps 46/46 first end [44, 'buy', False] | 43/46 ff3a(5270)->fa0f(4088) w1 left3; 45/46 fa0f(4088)->4056(365) w1 left1 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 46/46 first end [44, 'buy', False] | 42/46 ff3a(5270)->5892(3479) w1 left4; 45/46 5892(3479)->32ed(365) w1 left1 kept
+       sasu  5FRa6j failed process_requirement_missed  placed_order    steps 46/46 first end [45, 'buy', False] | 43/46 ff3a(5270)->fa0f(4088) w1 left3; 44/46 fa0f(4088)->7e8c(2197) w1 left2
+    t-5de32234d1
+       train 5CAQAg passed None                        placed_order    steps 47/47 first end [47, 'buy', True] | 46/47 fc1f(877)->afaa(764) w2 left1 kept
+       train 5FRa6j passed None                        placed_order    steps 47/47 first end [47, 'buy', True] | 46/47 fc1f(877)->afaa(764) w2 left1 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 47/47 first end [47, 'buy', True] | 46/47 fc1f(877)->afaa(764) w2 left1 kept
+       sasu  5FRa6j failed not_the_best_option         placed_order    steps 46/47 first end [46, 'buy', True] | 
+    t-663100cb6c
+       train 5CAQAg passed None                        placed_order    steps 20/28 first end [14, 'buy', False] | 18/28 6623(71390)->4fcb(24087) w1 left10 kept
+       train 5FRa6j failed needs_not_found             placed_order    steps 21/28 first end [18, 'buy', False] | 16/28 259f(54900)->363e(44999) w1 left12 kept; 19/28 6623(71390)->363e(44999) w1 left9 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 20/28 first end [14, 'buy', False] | 18/28 6623(71390)->4fcb(24087) w1 left10 kept
+       sasu  5FRa6j passed None                        placed_order    steps 24/28 first end [21, 'buy', False] | 
+    t-8284712c70
+       train 5CAQAg passed None                        placed_order    steps 39/45 first end [39, 'buy', True] | 
+       train 5FRa6j passed None                        placed_order    steps 45/45 first end [45, 'buy', True] | 41/45 65d2(6277)->fa0f(4088) w1 left4; 44/45 fa0f(4088)->5614(2554) w1 left1 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 42/45 first end [42, 'buy', True] | 38/45 5614(2554)->4056(365) w1 left7 REVERTED
+       sasu  5FRa6j passed None                        placed_order    steps 39/45 first end [39, 'buy', True] | 
+    t-8c6042ab78
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 46/49 first end [39, 'buy', False] | 41/49 873f(177)->fae4(9) w2 left8 kept
+       train 5FRa6j failed not_the_best_option         placed_order    steps 45/49 first end [45, 'buy', True] | 
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 49/49 first end [46, 'buy', False] | 42/49 ed3e(248)->873f(177) w2 left7; 48/49 873f(177)->fae4(9) w2 left1 kept
+       sasu  5FRa6j failed process_requirement_missed  placed_order    steps 46/49 first end [39, 'buy', False] | 41/49 873f(177)->fae4(9) w2 left8 kept
+    t-a8d7a4b1c6
+       train 5CAQAg failed not_the_best_option         placed_order    steps 43/46 first end [41, 'buy', False] | 33/46 9dc2(22100)->ff3a(5270) w1 left13; 34/46 ff3a(5270)->5614(2554) w1 left12 REVERTED
+       train 5FRa6j failed request_not_met             placed_order    steps 41/46 first end [37, 'buy', False] | 33/46 9dc2(22100)->ff3a(5270) w1 left13 REVERTED
+       sasu  5Et5W6 failed request_not_met             placed_order    steps 42/46 first end [33, 'buy', False] | 39/46 2ecf(66000)->9dc2(22100) w1 left7 kept
+       sasu  5FRa6j failed request_not_met             placed_order    steps 34/46 first end [27, 'buy', False] | 
+    t-ab6cc3239c
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 77/130 first end [77, 'buy', True] | 
+       train 5FRa6j failed process_requirement_missed  placed_order    steps 130/130 first end [130, 'buy', True] | 129/130 2a0e(5990)->1a1c(2162) w2 left1 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 130/130 first end [130, 'buy', True] | 129/130 2a0e(5990)->1a1c(2162) w2 left1 kept
+       sasu  5FRa6j failed process_requirement_missed  placed_order    steps 78/130 first end [78, 'buy', True] | 
+    t-c240ec8abd
+       train 5CAQAg passed None                        placed_order    steps 46/50 first end [27, 'buy', False] | 42/50 fae4(9)->754a(2) w2 left8 kept
+       train 5FRa6j failed not_the_best_option         placed_order    steps 46/50 first end [42, 'buy', False] | 44/50 52b5(159)->fae4(9) w2 left6 kept
+       sasu  5Et5W6 failed not_the_best_option         placed_order    steps 46/50 first end [41, 'buy', False] | 43/50 52b5(159)->fae4(9) w2 left7 kept
+       sasu  5FRa6j failed not_the_best_option         placed_order    steps 43/50 first end [26, 'buy', False] | 
+    t-c58bc295a1
+       train 5CAQAg passed None                        placed_order    steps 45/45 first end [45, 'buy', True] | 43/45 a45d(7310)->3554(5270) w1 left2 kept
+       train 5FRa6j passed None                        placed_order    steps 45/45 first end [45, 'buy', True] | 43/45 a45d(7310)->3554(5270) w1 left2 kept
+       sasu  5Et5W6 passed None                        placed_order    steps 43/45 first end [43, 'buy', True] | 
+       sasu  5FRa6j passed None                        placed_order    steps 44/45 first end [44, 'buy', True] | 
+    t-c5cf522d5b
+       train 5CAQAg passed None                        placed_order    steps 22/37 first end [19, 'buy', False] | 20/37 03e2(187399)->ab73(96960) w1 left17 kept
+       train 5FRa6j failed needs_not_found             placed_order    steps 32/37 first end [17, 'buy', False] | 13/37 b14b(117299)->ab73(96960) w1 left24
+       sasu  5Et5W6 passed None                        placed_order    steps 20/37 first end [17, 'buy', False] | 15/37 b14b(117299)->ab73(96960) w1 left22
+       sasu  5FRa6j passed None                        placed_order    steps 37/37 first end [16, 'buy', False] | 14/37 b14b(117299)->ab73(96960) w1 left23
+    t-d2d6d53579
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 48/50 first end [48, 'buy', True] | 45/50 ec46(760)->1d24(569) w2 left5 REVERTED
+       train 5FRa6j failed process_requirement_missed  placed_order    steps 50/50 first end [50, 'buy', True] | 46/50 ec46(760)->1d24(569) w2 left4 REVERTED
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 45/50 first end [45, 'buy', True] | 
+       sasu  5FRa6j passed None                        placed_order    steps 45/50 first end [45, 'buy', True] | 
+    t-e8a5c1ab8f
+       train 5CAQAg failed process_requirement_missed  placed_order    steps 45/50 first end [45, 'buy', True] | 
+       train 5FRa6j failed process_requirement_missed  placed_order    steps 47/50 first end [47, 'buy', True] | 45/50 3244(877)->afaa(764) w2 left5 kept
+       sasu  5Et5W6 failed process_requirement_missed  placed_order    steps 49/50 first end [49, 'buy', True] | 48/50 a14a(877)->3579(357) w2 left2 kept
+       sasu  5FRa6j failed process_requirement_missed  placed_order    steps 45/50 first end [45, 'buy', True] | 37/50 3244(877)->afaa(764) w2 left13 kept
+    t-f946f4e6b3
+       train 5CAQAg failed not_the_best_option         placed_order    steps 27/35 first end [27, 'buy', True] | 24/35 0654(18127)->4fef(10000) w1 left11 REVERTED
+       train 5FRa6j failed not_the_best_option         placed_order    steps 26/35 first end [26, 'buy', True] | 
+       sasu  5Et5W6 failed not_the_best_option         placed_order    steps 22/35 first end [22, 'buy', True] | 
+       sasu  5FRa6j failed request_not_met             placed_order    steps 23/35 first end [23, 'buy', True] | 21/35 bb18(14705)->f86a(14499) w1 left14 kept

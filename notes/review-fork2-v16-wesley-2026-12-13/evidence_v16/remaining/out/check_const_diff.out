@@ -1,0 +1,12 @@
+==================== CHECK source fork
+--- source
++++ fork
+@@ -6 +6 @@
+-The newest record of a listing wins.\nWhen the pick rule is cheapest, most or least, also look at the other listings shown: if one of them clearly fits every requirement and beats the cart\'s choice on that rule, the cart is wrong.\nReturn ONE JSON object and nothing else: {"ok": true or false, "problems": ["short, concrete problem", ...], "better": [listing ids that should replace a cart line, best first]}.
++The newest record of a listing wins.\nWhen the pick rule is cheapest, most or least, also look at the other listings shown: if one of them clearly fits every requirement and beats the cart\'s choice on that rule, the cart is wrong.\nReturn ONE JSON object and nothing else: {"ok": true or false, "problems": ["short, concrete problem", ...], "about": ["for each problem, in the same order: the one requirement it is about, copied as written under REQUIREMENTS IN FORCE (property: value), or an empty string when it is about the kind of product, stock, price, the budget, quantity, a cheaper or better listing or anything else", ...], "better": [listing ids that should replace a cart line, best first]}.
+==================== CHECK_OTHERS (not in source) fork
+--- source
++++ fork
+@@ -0,0 +1 @@
++OTHER LISTINGS THAT COULD CHANGE THE VERDICT (for each cart line, as marked: under a pick rule, the read listings of its item that could beat it; for a line no record proves, listings of its item that no record rules out; each with its price and its own values for the item's requirements):
+==================== GUIDE source fork

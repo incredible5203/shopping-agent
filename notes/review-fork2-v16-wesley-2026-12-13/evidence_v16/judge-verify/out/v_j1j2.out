@@ -1,0 +1,18 @@
+== race 49: calls where pre/post cart_lines differ
+   rows with >1 count candidate (own scan, non-search lists):
+== race 50: calls where pre/post cart_lines differ
+   rows with >1 count candidate (own scan, non-search lists):
+== race 51: calls where pre/post cart_lines differ
+   rows with >1 count candidate (own scan, non-search lists):
+   ('w-4b2b46', 'itemsBag', ('charge_amount', 'pieces')) 1003
+== race 52: calls where pre/post cart_lines differ
+   ('w-8e8aeb', 'hold_item', 'old None', 'new read') 2352
+   rows with >1 count candidate (own scan, non-search lists):
+   ('w-8e8aeb', 'hold_item', ('item_amount', 'line_count')) 2352
+   chk empty 37
+   chk hold_item obs with contents_lines 2389
+   chk hold_item obs without contents_lines: {"fault_text": "NO_SUCH_ID"} 1
+   chk line_count not total 2352
+   chk new reads == line_count rows 2352
+   chk nonempty 2352
+   chk sum(price*line_count)==total 2389

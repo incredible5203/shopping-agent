@@ -1,0 +1,146 @@
+============================== call_reply src line 12155 fork line 13361
+--- source
++++ fork
+@@ -104,2 +104,4 @@
+                 return held
++    if self.is_refuse(name, args) and self.order_proven('refuse call'):
++        return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
+     late = self.late_review() if self.is_refuse(name, args) and self.left() <= self.limits.late_refuse_steps else ''
+@@ -120,2 +122,5 @@
+     if self.is_refuse(name, args):
++        turned = self.sound_end()
++        if turned:
++            return turned
+         done = self.complete_cart()
+@@ -128,2 +133,5 @@
+             return 'Not run yet. ' + late + '\nCart now: ' + self.cart_text()
++    if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
++        self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
++        return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
+     if ending and self.left() >= self.limits.gate_steps:
+============================== buy_holds src line 12291 fork line 13505
+--- source
++++ fork
+@@ -59,2 +59,5 @@
+         return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
++    picked = self.silent_hold()
++    if picked:
++        return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
+     verdict = self.check_cart()
+============================== refuse_holds src line 12372 fork line 13589
+============================== finish src line 11732 fork line 12731
+--- source
++++ fork
+@@ -5,4 +5,4 @@
+     buy, refuse = (self.roles.get('buy'), self.roles.get('refuse'))
+-    fresh, holding = self.cart_holding()
+-    whole = self.whole_cart(holding)
++    fresh, holding = self.cart_holding(True)
++    whole = self.whole_cart(holding, True)
+     if self.finished or self.left() <= 0:
+@@ -13,2 +13,3 @@
+         if not faults:
++            go = True
+             if self.left() >= self.limits.gate_steps:
+@@ -19,6 +20,11 @@
+                         return "the shopper's reply held the order: " + said
++                    go = not self.refusal_stands()
++            elif self.refusal_stands():
++                go = False
++                self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
+             if self.finished or self.left() <= 0:
+                 return ''
+-            reply = self.act(buy, args)
+-            self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
++            reply = self.act(buy, args) if go else None
++            if go:
++                self.trace.append({'kind': 'forced_buy', 'reply': _clip(reply, 200)})
+             if self.finished or self.left() <= 0:
+@@ -30,2 +36,12 @@
+                 return 'the checkout was refused: ' + self.show(reply.get('observation'))
++            if reply is not None:
++                self.buys += 1
++                self.observe(buy, reply.get('observation'))
++                if self.rebuild_cart() and (not self.finished) and (self.left() > 0):
++                    last = self.act(buy, args)
++                    self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
++                if self.finished or self.left() <= 0:
++                    return ''
++    if self.order_proven('finish'):
++        return ''
+     return self.decline_now(refuse)
+============================== decline_hold src line 4119 fork line 4625
+--- source
++++ fork
+@@ -16,3 +16,3 @@
+         return f'Ending without a purchase says the store has no listing that fits, and that is shown only when the whole category of an item was read. {said}. The unread part may hold the fit: read on with {how}, open what may fit and buy it. An ending that is not shown earns nothing.'
+-    if (low or shut) and self.cart_ids() and (not self.cart_stated()):
++    if (low or shut) and self.cart_ids() and (not self.cart_stated()) and (not self.cart_sound()):
+         return self.judged_cart_hold()
+============================== fill_at_decline src line 4223 fork line 4729
+--- source
++++ fork
+@@ -8,4 +8,4 @@
+         return self.judged_fill()
+-    why = 'A listing that Aura opened states every requirement' if low or shut else f'No category was read to its end ({said})'
++    why = 'Every requested item has an opened listing that no record contradicts' if low or shut else f'No category was read to its end ({said})'
+     self.trace.append({'kind': 'decline_fill_late', 'low': low, 'shut': shut}) if low or shut else None
+-    return f'{why}, so "nothing fits" is not shown. Aura put in the cart, for each item, the cheapest opened listing whose record states every requirement. Cart now: {self.cart_text()}. Check out with a call on its own.'
++    return f'{why}, so "nothing fits" is not shown. The cart holds, for each item, the opened listing with the best evidence: one whose record states every requirement, else one that no record contradicts. Cart now: {self.cart_text()}. Check out with a call on its own.'
+============================== complete_cart src line 11356 fork line 12236
+--- source
++++ fork
+@@ -43,2 +43,7 @@
+         self.show_links(list(lines), len(calls) + self.limits.cart_facts_keep)
++    owned = self.line_items(list(lines))
++    unproven = [i for i in lines if i != self.confirmed and (not any((self.fit_proven(i, n) for n in [index for index, options in entries if i in options and index] + ([owned[i]] if i in owned else []) or [None])))]
++    if unproven:
++        self.trace.append({'kind': 'review_unproven', 'lines': unproven})
++        return ''
+     self.check_cart(list(lines), self.limits.spend_hard)
+============================== cart_holding src line 11763 fork line 12778
+--- source
++++ fork
+@@ -1,5 +1,5 @@
+-def cart_holding(self):
++def cart_holding(self, read: bool=False):
+     fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
+     holding = bool(self.cart_ids()) if fresh else bool(self.cart_lines)
+-    if not holding and self.buys == 0 and (self.left() >= len(self.items) + self.limits.fill_cart_keep) and self.fill_empty_cart():
++    if not holding and self.buys == 0 and (self.left() >= len(self.items) + self.limits.fill_cart_keep) and self.fill_empty_cart(read):
+         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
+============================== whole_cart src line 11771 fork line 12786
+--- source
++++ fork
+@@ -1,5 +1,6 @@
+-def whole_cart(self, holding):
++def whole_cart(self, holding, read: bool=False):
+     whole = True
+     if holding and len(self.items) >= 2:
+-        whole = self.fill_short_cart() or not self.can_refuse()
++        self.trim_surplus()
++        whole = self.fill_short_cart(read) or not self.can_refuse()
+         if whole and len(self.cart_ids()) >= 2:
+============================== check_cart src line 10956 fork line 11610
+--- source
++++ fork
+@@ -24,4 +24,9 @@
+         return ''
++    problems = [str(p) for p in _items(got.get('problems'))][:5]
++    kept = self.check_overruled(ids, problems, got.get('about'), got.get('better'))
++    if problems and (not kept):
++        self.verdicts[key] = True
++        return ''
++    problems = kept
+     self.leads = [i for i in self.leads if i not in ids]
+-    problems = [str(p) for p in _items(got.get('problems'))][:5]
+     better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]
+============================== near_hold src line 5526 fork line 6034
+--- source
++++ fork
+@@ -10,3 +10,3 @@
+             continue
+-        gap = self.near_need(line, number)
++        gap = self.near_need(line, number, False, True)
+         if gap is None:
+============================== set_keeps src line 1374 fork line 1713

@@ -1,0 +1,10 @@
+== v15
+ok  C5 via swap_line: owners {p-a:1, p-b:2}, item 1 pool [p-c], item 2 pool [], swap keeps p-b | owned {'p-a': 1, 'p-b': 2} pool1 ['p-c'] pool2 [] moved True store cart ['p-b', 'p-c']
+ok  C6 via swap_line: refused add -> False, store cart [p-a, p-h], p-c in proven_refused, not a candidate again | moved False store cart ['p-a', 'p-h'] refused ['p-c'] pool ['p-a']
+ok  B6 via swap_line: sold out on addition -> False, p-c barred | moved False store cart ['p-a', 'p-c', 'p-h'] agent cart ['p-a', 'p-h', 'p-c'] refused ['p-c']
+passed 3 of 3 | has pick_swap: True
+== v16
+ok  C5 via swap_line: owners {p-a:1, p-b:2}, item 1 pool [p-c], item 2 pool [], swap keeps p-b | owned {'p-a': 1, 'p-b': 2} pool1 ['p-c'] pool2 [] moved True store cart ['p-b', 'p-c']
+ok  C6 via swap_line: refused add -> False, store cart [p-a, p-h], p-c in proven_refused, not a candidate again | moved False store cart ['p-a', 'p-h'] refused ['p-c'] pool ['p-a']
+ok  B6 via swap_line: sold out on addition -> False, p-c barred | moved False store cart ['p-a', 'p-c', 'p-h'] agent cart ['p-a', 'p-h', 'p-c'] refused ['p-c']
+passed 3 of 3 | has pick_swap: False

@@ -1,0 +1,4 @@
+    model checkout                     steps  45 ->  46 (left  4) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    model checkout                     steps  46 ->  47 (left  3) | '{"status":"ordered","order":{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}} [episode finished]'
+  store calls: ['checkout', 'checkout'] | cart: {'p-a00001': 1} | ended: ('bought', {'p-a00001': 1})
+  trace kinds: ['check', 'llm_fail', 'llm_fail', 'llm_fail', 'llm_fail', 'check']

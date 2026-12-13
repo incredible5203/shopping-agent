@@ -1,0 +1,7 @@
+    model checkout                     steps  45 ->  47 (left  3) | "Not run yet. Aura swapped the line: p-b00001 costs 569, less than p-a00001 at 760, and its record states every requirement of item 1 (hanging planter) under the cheapest-pick rule. Check out again.\nCart now: lines by Aura's record"
+    model cart_set {"item_id": "p-b00001", "quant steps  47 ->  48 (left  2) | '{"lines":[],"total":0}'
+    model cart_set {"item_id": "p-a00001", "quant steps  48 ->  49 (left  1) | '{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}'
+    model cart_show {}                 steps  49 ->  49 (left  1) | 'Not run (no step used): too few steps are left for that; use: checkout, end_without_buying.'
+    model checkout                     steps  49 ->  50 (left  0) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+  store calls: ['cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'] | cart: {'p-a00001': 1, 'p-b00001': 0} | ended: None
+  trace kinds: ['pick_swap', 'llm_fail', 'llm_fail', 'llm_fail', 'llm_fail']

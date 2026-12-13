@@ -1,0 +1,30 @@
+== (0) role table as frozen: exit 0
+   read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 1380, with a message 1362
+     read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1380, with a message 1361
+     read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 1380, with a message 1340
+   train: E-1 4, E-2 3, E-3 4
+   sasu_v8: E-1 0, E-2 0, E-3 1
+   field: E-1 4, E-2 1, E-3 29
+== (a) all race-52 finishing names unknown: exit 2
+   read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 0, with a message 1362
+     read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 0, with a message 1361
+     read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 0, with a message 1340
+   ERROR: worlds with placed orders but no cart write, finishing call or message read: w-0a1d70c91597, w-8e8aeb57598c, w-b8a5cf662217
+== (b) only order_end unknown: exit 2
+   read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 1380, with a message 1362
+     read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1380, with a message 1361
+     read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 0, with a message 1340
+   ERROR: worlds with placed orders but no cart write, finishing call or message read: w-b8a5cf662217
+== (c) only pass_request (w-8e8aeb decline) unknown: exit 0
+   read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 1380, with a message 1362
+     read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1208, with a message 1361
+     read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 1380, with a message 1340
+   train: E-1 4, E-2 3, E-3 4
+   sasu_v8: E-1 0, E-2 0, E-3 0
+   field: E-1 4, E-2 1, E-3 28
+== (d) TaskWrapUp known, its mode values new: exit 2
+   read: w-0a1d70: runs 1380, placed 1075, with a cart write 1223, with a finishing call 0, with a message 1362
+     read: w-8e8aeb: runs 1380, placed 1205, with a cart write 1299, with a finishing call 1380, with a message 1361
+     read: w-b8a5cf: runs 1380, placed 1168, with a cart write 1295, with a finishing call 1380, with a message 1340
+   ERROR: worlds with placed orders but no cart write, finishing call or message read: w-0a1d70c91597
+exit 0

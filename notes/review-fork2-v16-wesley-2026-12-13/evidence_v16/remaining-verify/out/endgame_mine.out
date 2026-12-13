@@ -1,0 +1,49 @@
+== race 52
+  train {'runs': 180, 'E1': 4, 'E2': 3, 'E3': 4, 'swapret': 4, 'single_ret': 5, 'empty_states': 14, 'swapret_noorder': 2}
+  sasu_v8 {'runs': 180, 'E1': 0, 'E2': 0, 'E3': 1, 'swapret': 0, 'single_ret': 2, 'empty_states': 12, 'swapret_noorder': 0}
+  field {'runs': 3780, 'E1': 4, 'E2': 1, 'E3': 29, 'swapret': 1, 'single_ret': 50, 'empty_states': 222, 'swapret_noorder': 0}
+    sasu_v8 t-3322d05540 w-8e8aeb 5Et5W6 declined   E3   first_end (74, 0, 'refuse') limit 134
+    sasu_v8 t-8284712c70 w-0a1d70 5Et5W6 placed_order     SS[(37, 'p-16467e614056', 'p-0153efb55614', 38)] first_end (41, 0, 'buy') limit 45
+    sasu_v8 t-d2e51af3c6 w-8e8aeb 5Et5W6 placed_order     SS[(31, 'p-e9217acf0d1b', 'p-48936403a290', 36)] first_end (37, 0, 'buy') limit 40
+    train t-268da0f9b4 w-0a1d70 5CAQAg placed_order   E3  SS[(42, 'p-e6382f3ba425', 'p-3c10ebe2b9c8', 44)] first_end (45, 0, 'buy') limit 46
+    train t-2a1f5b1683 w-b8a5cf 5CAQAg no_final_order E1 E2  SR[(44, 'p-0bc26d081d24', 'p-20f52b8eec46', 48)]  first_end (49, 0, 'buy') limit 50
+    train t-2a1f5b1683 w-b8a5cf 5FRa6j no_final_order E1 E2  SR[(44, 'p-0bc26d081d24', 'p-20f52b8eec46', 48)]  first_end (49, 0, 'buy') limit 50
+    train t-37bc77b5ce w-b8a5cf 5CAQAg placed_order   E3   first_end (46, 0, 'buy') limit 49
+    train t-427b025a79 w-0a1d70 5FRa6j no_final_order E1     first_end (44, 0, 'refuse') limit 46
+    train t-5d6b51a548 w-8e8aeb 5FRa6j placed_order     SS[(41, 'p-1bbae166350a', 'p-870ef36a7670', 42)] first_end (122, 0, 'buy') limit 124
+    train t-88b1a1a9da w-0a1d70 5FRa6j no_final_order E1 E2    first_end (45, 0, 'refuse') limit 46
+    train t-a8d7a4b1c6 w-0a1d70 5CAQAg placed_order   E3  SS[(33, 'p-0153efb55614', 'p-13db115dff3a', 34)] first_end (40, 0, 'buy') limit 46
+    train t-a8d7a4b1c6 w-0a1d70 5FRa6j placed_order     SS[(32, 'p-13db115dff3a', 'p-4cceda579dc2', 33)] first_end (36, 0, 'buy') limit 46
+    train t-d2d6d53579 w-b8a5cf 5CAQAg placed_order    SR[(43, 'p-0bc26d081d24', 'p-20f52b8eec46', 46)]  first_end (47, 0, 'buy') limit 50
+    train t-d2d6d53579 w-b8a5cf 5FRa6j placed_order    SR[(44, 'p-0bc26d081d24', 'p-20f52b8eec46', 48)]  first_end (49, 0, 'buy') limit 50
+    train t-f946f4e6b3 w-8e8aeb 5CAQAg placed_order   E3  SS[(23, 'p-3f5e299f4fef', 'p-ff680e6f0654', 24)] first_end (26, 0, 'buy') limit 35
+  field swap-return runs by agent/task: {('ghost-v2', 't-d93bdf3100'): 1}
+== race 51
+  train {'runs': 180, 'E1': 0, 'E2': 0, 'E3': 1, 'swapret': 0, 'single_ret': 4, 'empty_states': 0, 'swapret_noorder': 0}
+  sasu_v8 {'runs': 180, 'E1': 0, 'E2': 0, 'E3': 0, 'swapret': 0, 'single_ret': 2, 'empty_states': 4, 'swapret_noorder': 0}
+  field {'runs': 3960, 'E1': 5, 'E2': 4, 'E3': 36, 'swapret': 0, 'single_ret': 61, 'empty_states': 70, 'swapret_noorder': 0}
+    sasu_v8 t-888a31715a w-4b2b46 5Et5W6 placed_order     SS[(86, 'p-9d4c7d5afe6f', 'p-23a8914e8777', 88)] first_end (90, 0, 'buy') limit 91
+    sasu_v8 t-c04f7f9e29 w-4b2b46 5Et5W6 placed_order     SS[(24, 'p-7d0108942462', 'p-1d7649287751', 67), (67, 'p-1d7649287751', 'p-7d0108942462', 68)] first_end (69, 0, 'buy') limit 72
+    train t-2d3cd187b6 w-4b2b46 5CAQAg placed_order     SS[(24, 'p-50127906a5cb', 'p-b9136f2e087b', 25)] first_end (28, 0, 'buy') limit 31
+    train t-52f68bb8ca w-796213 5CAQAg placed_order     SS[(46, 'p-712439299aef', 'p-b0b323d64e2f', 71)] first_end (120, 0, 'buy') limit 122
+    train t-8bbf61b537 w-4b2b46 5CAQAg placed_order   E3  SS[(30, 'p-ae694e16db24', 'p-1704f721d81d', 31)] first_end (32, 0, 'buy') limit 34
+    train t-ece491742c w-796213 5CAQAg placed_order     SS[(35, 'p-4d2006dacfa2', 'p-6e9b4cbc39f7', 84)] first_end (86, 0, 'buy') limit 87
+  field swap-return runs by agent/task: {}
+== race 50
+  train {'runs': 180, 'E1': 0, 'E2': 0, 'E3': 3, 'swapret': 0, 'single_ret': 3, 'empty_states': 2, 'swapret_noorder': 0}
+  sasu_v8 {'runs': 180, 'E1': 0, 'E2': 0, 'E3': 1, 'swapret': 0, 'single_ret': 7, 'empty_states': 6, 'swapret_noorder': 0}
+  field {'runs': 2160, 'E1': 7, 'E2': 3, 'E3': 24, 'swapret': 3, 'single_ret': 43, 'empty_states': 113, 'swapret_noorder': 0}
+    sasu_v8 t-5fcbe2e8c5 w-9cae65 5DZsey placed_order     SS[(25, 'p-1b9d81c562c8', 'p-7d69970342b5', 26)] first_end (36, 0, 'buy') limit 40
+    sasu_v8 t-617ab2270a w-9cae65 5Et5W6 placed_order     SS[(15, 'p-cafabcf0f5c8', 'p-5b0ed00442e0', 34)] first_end (37, 0, 'buy') limit 38
+    sasu_v8 t-7ba534058f w-9cae65 5DZsey placed_order     SS[(32, 'p-7342ff488efa', 'p-a79a24e34dbb', 37)] first_end (38, 0, 'buy') limit 39
+    sasu_v8 t-7ba534058f w-9cae65 5Et5W6 placed_order     SS[(32, 'p-7342ff488efa', 'p-a79a24e34dbb', 37)] first_end (38, 0, 'buy') limit 39
+    sasu_v8 t-90248eebd2 w-9cae65 5Et5W6 placed_order     SS[(21, 'p-a79a24e34dbb', 'p-7342ff488efa', 34)] first_end (37, 0, 'buy') limit 39
+    sasu_v8 t-c5d0b163a9 w-9cae65 5DZsey placed_order     SS[(31, 'p-2ce3ea1aecea', 'p-0591929eea42', 37)] first_end (38, 0, 'buy') limit 40
+    sasu_v8 t-db5514f2ef w-211220 5Et5W6 placed_order     SS[(83, 'p-1fcb8bdc83ca', 'p-0fa826880ca2', 85)] first_end (92, 0, 'buy') limit 94
+    sasu_v8 t-f43bb61750 w-211220 5DZsey declined   E3   first_end (95, 0, 'refuse') limit 96
+    train t-2b39ddf3c1 w-fd20e8 5CAQAg placed_order   E3   first_end (24, 0, 'buy') limit 36
+    train t-7fd0eff3fc w-fd20e8 5FRa6j placed_order   E3   first_end (36, 0, 'buy') limit 37
+    train t-b8ae871e0c w-9cae65 5CAQAg placed_order     SS[(36, 'p-3647ab02f785', 'p-2b5d4c1c0954', 37)] first_end (38, 0, 'buy') limit 40
+    train t-c87b4f90cf w-9cae65 5FRa6j placed_order     SS[(49, 'p-368043f3877c', 'p-655ee784bf00', 51)] first_end (63, 0, 'buy') limit 143
+    train t-e59051e62e w-9cae65 5FRa6j placed_order   E3  SS[(35, 'p-40da241b6c59', 'p-3f89637ee475', 36), (36, 'p-3f89637ee475', 'p-40da241b6c59', 37)] first_end (38, 0, 'buy') limit 39
+  field swap-return runs by agent/task: {('Curlew2', 't-7fd0eff3fc'): 1, ('paper', 't-7fd0eff3fc'): 1, ('Tidewater', 't-7fd0eff3fc'): 1}

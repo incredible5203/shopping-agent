@@ -1,0 +1,9 @@
+ok  the hard ceiling is the rule-3 ceiling; the soft limit sits below it | (0.03774444444444445, 0.026421111111111114)
+ok  a heavy call whose room no longer fits is skipped for the light model | ['anthropic/claude-haiku-5.5']
+ok  a first light call that would cross the ceiling is not sent | []
+ok  a light call whose observed cost fits is sent | ['anthropic/claude-haiku-5.5']
+ok  a heavy call expected at twice its last cost is not sent near the ceiling | []
+ok  run25: a heavy review of a large prompt at $0.0144 spent, after one small heavy call, is not sent | []
+ok  reported cost is counted after the call | 0.0123
+passed 7 of 7
+exit 0

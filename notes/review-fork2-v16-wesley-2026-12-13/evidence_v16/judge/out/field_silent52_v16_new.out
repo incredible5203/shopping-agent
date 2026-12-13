@@ -1,0 +1,26 @@
+race 52 version v16: placed orders 3448
+  placed orders read per world: w-0a1d70 1075/1075, w-8e8aeb 1205/1205, w-b8a5cf 1168/1168
+  at the steps left the run had:
+     ('failed', 'moved -> not all accepted') 1
+     ('failed', 'no heard requirement') 1645
+     ('failed', 'silent') 458
+     ('passed', 'no heard requirement') 625
+     ('passed', 'silent') 719
+  with 20 steps left:
+     ('failed', 'moved -> all accepted') 3
+     ('failed', 'moved -> not all accepted') 5
+     ('failed', 'no heard requirement') 1645
+     ('failed', 'silent') 451
+     ('passed', 'no heard requirement') 625
+     ('passed', 'silent') 719
+   sasu_v8 {}
+   train {('failed', 'moved -> all accepted'): 1, ('failed', 'moved -> not all accepted'): 1}
+    FAIL moved -> not all accepted | ('t-663100cb6c', 'emerald', 0, 7) | ({'p-702ca2a4363e': 1}, {'p-8fb17e4fc0ee': 1})
+    FAIL moved -> not all accepted | ('t-663100cb6c', 'sk8', 0, 10) | ({'p-702ca2a4363e': 1}, {'p-8fb17e4fc0ee': 1})
+    FAIL moved -> all accepted | ('t-663100cb6c', 'sk8', 1, 11) | ({'p-702ca2a4363e': 1}, {'p-7ae30bc3259f': 1})
+    FAIL moved -> not all accepted | ('t-663100cb6c', 'Vanguard', 0, 6) | ({'p-702ca2a4363e': 1}, {'p-0163c13739a7': 1})
+    FAIL moved -> not all accepted | ('t-663100cb6c', 'engineer', 0, 11) | ({'p-702ca2a4363e': 1}, {'p-8fb17e4fc0ee': 1})
+    FAIL moved -> all accepted | ('t-663100cb6c', 'train', 0, 8) | ({'p-702ca2a4363e': 1}, {'p-9c5aa9136623': 1})
+    FAIL moved -> all accepted | ('t-d2d6d53579', 'Star', 1, 5) | ({'p-20f52b8eec46': 1}, {'p-bdea64fc4f47': 1})
+    FAIL moved -> not all accepted | ('t-e2a8c6c5b5', 'train', 1, 35) | ({'p-ee178b40f575': 2, 'p-132a3d742b32': 1, 'p-0b8dea964f31': 2}, {'p-132a3d742b32': 1, 'p-0b8dea964f31': 2, 'p-8677ec63bb58': 2})
+exit 0

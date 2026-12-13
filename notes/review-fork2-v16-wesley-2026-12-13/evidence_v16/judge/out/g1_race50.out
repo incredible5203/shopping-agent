@@ -1,0 +1,16 @@
+race50-2026-12-11: 2520 runs, 14 agents
+  read: w-211220: runs 840, placed 710, with a cart write 801, with a finishing call 838, with a message 836
+  read: w-9cae65: runs 840, placed 748, with a cart write 770, with a finishing call 840, with a message 822
+  read: w-fd20e8: runs 840, placed 654, with a cart write 746, with a finishing call 839, with a message 834
+== all runs: train 180 runs, sasu_v8 180 runs
+   LS 0 (tasks train-only 2, sasu_v8-only 2); kinds {'unused': 3}; field null [0, 0, 0, 1, 2, 3, 4] (n=7); bar (field maximum) 4; PASS
+   G1-2 property questions 531 against 532 (-0.2%; bar -2%) PASS | per world w-211220 173/172, w-9cae65 178/180, w-fd20e8 180/180
+   G1-3 runs with a non-interview message before the first cart write: 0 against 0 (bar: at most 0 + 2) PASS
+   G1-4 (spread classifier) held-back heard, task-paired: -4.6 points over 61 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 3 (of 180 runs)
+   endgame sasu_v8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 1 (of 180 runs)
+   endgame field: E-1 no final order 7, E-2 noted first finish with 0 left 3, E-3 A-B-A cart before the first finish 24 (of 2160 runs)
+   C-1 train: passed 61 of 180, process_requirement_missed 69, runs with a non-interview message before the first cart write 0 (report)
+   C-1 sasu_v8: passed 68 of 180, process_requirement_missed 65, runs with a non-interview message before the first cart write 0 (report)
+   (no shared validator: the all-runs pairing stands alone)
+exit 0

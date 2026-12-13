@@ -1,0 +1,10 @@
+### train t-8bbf61b537 w-4b2b46 val 5CAQAg passed False cat process_requirement_missed term placed_order steps 33 limit 34
+   26 [compare] listingsLineUp {"listingsList": ["p-ae694e16db24", "p-bf32a18e35b1"]} -> {"ids_unknown": [], "search_rows": ["id: p-ae694e16db24 | headline_text: Traditional Skirt Hanger Space Saving Wooden Skirt Hanger Clip Smooth Finish Solid Wood Pants Clamp for Wardrobe, Retail Display | offer_sold_by: Sarashi | brand: None | charge_amount: 73
+   27 [cart] selectionAdd {"newContents": [{"itemIdRef": "p-1704f721d81d", "itemNumber": 1}]} -> {"applied": true}
+   28 [search] hunt {"capLimit": 112, "itemDepartment": "Clothes Hangers", "lookupWay": "attributes"} -> {"result_onward": null, "result_tally": 2, "search_rows": ["id: p-ae694e16db24 | headline_text: Traditional Skirt Hanger Space Saving Wooden Skirt Hanger Clip Smooth Finish Solid Wood Pants Clamp for Wardrobe, Retail Display | offer_sold_by: Sarashi | brand: N
+   29 [open] itemInspect {"productCode": "p-1704f721d81d"} -> {"value": "id: p-1704f721d81d | headline_text: Pant Hanger | 12\" | Chrome | offer_sold_by: Vosamimi | brand: None | charge_amount: 113 | in_stock: True | category: Clothes Hangers | features_map: Color=silver; Length=12 inches; Material=chrome-plated metal; O
+   30 [cart_view] itemsBag {} -> {"cart_total_cost": 113, "trolley_lines": [{"charge_amount": 113, "headline_text": "Pant Hanger | 12\" | Chrome", "id": "p-1704f721d81d", "pieces": 1}]}
+   31 [cart] selectionAdd {"newContents": [{"itemIdRef": "p-ae694e16db24", "itemNumber": 1}]} -> {"applied": true}
+   32 [cart] selectionAdd {"newContents": [{"itemIdRef": "p-1704f721d81d", "itemNumber": 1}]} -> {"applied": true}
+   33 [buy] buy {} -> {"applied": true}
+### train t-8bbf61b537 w-4b2b46 val 5E2LP6 passed False cat needs_not_found term placed_order steps 16 limit 34

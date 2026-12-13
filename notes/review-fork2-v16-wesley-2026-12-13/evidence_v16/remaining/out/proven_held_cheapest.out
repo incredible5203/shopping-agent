@@ -1,0 +1,10 @@
+L=4
+agent_v16.py | proven_basket: {'p-a00001': 1} | ended: ('bought', {'p-a00001': 1}) | trace ['proven_order']
+     model end_without_buying {"reason": "Nothing in the store fits th: 46->47 (left 3) | 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those list'
+agent_v15.py | proven_basket: {'p-a00001': 1} | ended: ('bought', {'p-a00001': 1}) | trace ['proven_order']
+     model end_without_buying {"reason": "Nothing in the store fits th: 46->47 (left 3) | 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those list'
+L=6
+agent_v16.py | proven_basket: {'p-a00001': 1} | ended: None | trace []
+     model end_without_buying {"reason": "Nothing in the store fits th: 44->44 (left 6) | 'Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the open'
+agent_v15.py | proven_basket: {'p-a00001': 1} | ended: None | trace []
+     model end_without_buying {"reason": "Nothing in the store fits th: 44->44 (left 6) | 'Not run yet (no step used). Every requested item has an opened listing that no record contradicts, so "nothing fits" is not shown. The cart holds, for each item, the open'

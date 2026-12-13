@@ -1,0 +1,266 @@
+== run40-f2v4-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel loafers at 406 are not walking shoes: their product type is loafers, not a walking-shoe style, so they fail the style requirement. I'll remove them an | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart holds the four picks that meet every requirement, each within budget: navy walking shoes (469), the Rimidor router (1070, 5V, universal plug), the Qido | []
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76", "p-a7cb907965b6"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 38
+== run41-f2v4-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The cart still holds the Anbel blue loafers (406). Their attributes give the style as loafers, not walking shoes, so they fail the requirement. I'll swap that l | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart holds the four chosen lines: the Shiraqi Navy walking shoe (469), the Rimidor router (1070), the Qidor dining set (2) and the Vexbelvo Zero Sugar cola  | []
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76", "p-a7cb907965b6"], "changed": 0}
+   ev: value_search
+   ev: {"kind": "silent_search", "line": "p-a87949d87c76", "need": "sugar: sugar free", "best": null, "moved": false}
+   turn: The cola's attributes do state sugar free: its "dietary needs" field reads "trans fat free, sugar free, caffeine free". The refusal was wrong, so the cart stand | []
+   ev: reread
+   ev: spend_skip
+   ev: {"kind": "check", "cart": ["p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76", "p-a7cb907965b6"], "got": {"ok": false, "problems": ["Router p-b3255c567af0 has no price attribute stating a figure within the 1500 US cent
+   ev: {"kind": "check_overruled", "dropped": ["Router p-b3255c567af0 has no price attribute stating a figure within the 1500 US cent limit", "Dining set p-66c7273dde6a has no price attribute stating a figure within the 2200 US
+   end 43
+== run42-f2v5-replica/events/X0-t-b47de9595e.json p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The store's swap is correct under the label rule. The flutter blouse sits under the "Women's Sweaters and Cardigans" label, its colour is light brown, and it is | ['put_quantity{"article":"p-a6eb681ac7a5","verb_type":"discard","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-10dea96f8a77"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 30
+== run43-f2v5-longbasket4/events/X0-t-2f74bb051d+t-3254025544+t p-b015bb8aa16a -> p-f1dd99609db5
+   turn: The cart holds the Rata round-toe sneakers (435), the Ice Silk formal maternity pants (214), the Pepsi single can (59) and the Waffle Lounge Jogger (3500). The  | ['order_item{}']
+   ev: {"kind": "reread", "ids": ["p-1e19c28c3132", "p-7bce3123b485", "p-69b1d52e8e6e", "p-f1dd99609db5"], "changed": 0}
+   turn: The cart has the Rata sneakers, the formal maternity pants, the single Pepsi can and the Waffle Lounge Jogger at 3500. Five cheaper sweatshirt or hoodie listing | []
+   turn: Item 1 (Rata round-toe sneakers, 435), item 2 (Pepsi single can, 59) and item 4 (Ice Silk formal maternity pants, 214) are settled. For item 3, the three cheape | []
+   turn: Item 1 (Rata round-toe sneakers, 435), item 2 (Pepsi single can, 59) and item 4 (Ice Silk formal maternity pants, 214) stay as carted. For item 3, all five chea | ['stash_to_cart{"listing_number":"p-f1dd99609db5","number_wanted":0}', 'stash_to_cart{"listing_number":"p-b015bb8aa16a","number_wanted":1}']
+   turn: The cart now holds one line per item: the Rata round-toe sneakers (435), the Ice Silk formal maternity pants (214), the single Pepsi can (59), and the 100% cott | ['order_item{}']
+   ev: {"kind": "reread", "ids": ["p-1e19c28c3132", "p-7bce3123b485", "p-69b1d52e8e6e", "p-b015bb8aa16a"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-1e19c28c3132", "p-7bce3123b485", "p-69b1d52e8e6e", "p-b015bb8aa16a"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 119
+== run43-f2v5-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel blue loafers (p-4a7c90241773) are loafers, not walking shoes, so they fail the style requirement. I'm removing them and carting the Shiraqi navy walki | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart now holds the navy walking shoe (469, not black), the Rimidor router (5v, universal plug), the Qidor dining set with a solid table base (2), and the su | []
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run45-f2v6-longbasket4/events/X0-t-2f74bb051d+t-3254025544+t p-b015bb8aa16a -> p-f1dd99609db5
+   turn: Item 3 has to be a hoodie or sweatshirt, and the Waffle Lounge Jogger is trousers, so I'm removing it. The Off-shoulder Pullover (p-b015bb8aa16a, 100% cotton, i | ['stash_to_cart{"listing_number":"p-f1dd99609db5","number_wanted":0}', 'stash_to_cart{"listing_number":"p-b015bb8aa16a","number_wanted":1}']
+   turn: The cart's item 3 is the wrong pick. The Waffle Lounge Jogger sits under the Sweatshirts and Hoodies label and is 100% cotton and in stock at 3500, which is che | ['stash_to_cart{"listing_number":"p-b015bb8aa16a","number_wanted":0}', 'stash_to_cart{"listing_number":"p-f1dd99609db5","number_wanted":1}', 'order_item{}']
+   turn: Item 3 must be a hoodie or sweatshirt, and the Waffle Lounge Jogger is trousers, so I'm swapping it for the Off-shoulder Pullover (100% cotton, in stock, 4818). | ['stash_to_cart{"listing_number":"p-f1dd99609db5","number_wanted":0}', 'stash_to_cart{"listing_number":"p-b015bb8aa16a","number_wanted":1}', 'order_item{}']
+   turn: I'm checking out now with the last step. The cart holds the Rata sneakers, the Ice Silk maternity pants, the Pepsi single can, and the Off-shoulder Pullover, fo | ['order_item{}']
+   end 128
+== run45-f2v6-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel blue loafers (406) are not walking shoes: their attributes show a loafer product type and casual lifestyle, with no walking style. The navy Shiraqi wa | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart now holds the four lines I picked: the navy Shiraqi walking shoe (469), the Rimidor 5V router (1070), the Qidor solid-base dining set (2), and the Vexb | []
+   ev: {"kind": "reread", "ids": ["p-66c7273dde6a", "p-137822d008c1", "p-b3255c567af0", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-66c7273dde6a", "p-137822d008c1", "p-b3255c567af0", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 43
+== run46-f2v7-replica/events/X0-t-b47de9595e.json p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The store swapped my cart line to p-10dea96f8a77, which its own record lists as a blouse. I'm not counting it as a sweater or cardigan, so I'll remove it and re | ['put_quantity{"article":"p-10dea96f8a77","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a6eb681ac7a5","verb_type":"plus","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a6eb681ac7a5"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-a6eb681ac7a5"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 29
+== run47-f2v7-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The swap to the Anbel blue loafers is wrong. Its attributes show a loafer (slip-on, "Men's Loafers") with no walking-shoes style, so it fails the style requirem | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart now holds the four lines that meet every requirement, and the loafer swap is gone. I'm checking out. | []
+   ev: {"kind": "reread", "ids": ["p-6ab4be5c1b0b", "p-137822d008c1", "p-b3255c567af0", "p-a7cb907965b6"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-6ab4be5c1b0b", "p-137822d008c1", "p-b3255c567af0", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run48-f2v8-replica/events/X0-t-cfa0144fb0.json p-4dd5f663f12f -> p-97eb98e713a9
+   turn: The cart still shows the 353 line p-97eb98e713a9, which I already ruled out because its material is PU leather. I'm removing it and making sure the Noraan line  | ['put_quantity{"article":"p-97eb98e713a9","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-4dd5f663f12f","verb_type":"plus","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   end 38
+== run49-f2v8-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The loafer (p-4a7c90241773) is out. Its title and product type say loafers, and it doesn't state a walking-shoe style, so it doesn't meet the request. I'm swapp | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart holds the four lines I picked: the navy Shiraqi walking shoe (469 cents), the Rimidor router (1070), the Qidor dining set (2) and the Vexbelvo zero-sug | []
+   ev: {"kind": "reread", "ids": ["p-66c7273dde6a", "p-49ac068a9d5b", "p-b3255c567af0", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-66c7273dde6a", "p-49ac068a9d5b", "p-b3255c567af0", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 36
+== run50-f2v9-replica/events/X0-t-a9bf915ffc.json p-4251b5126d82 -> p-6a8a72d6e843
+   turn: The checkout note says the cart now holds p-6a8a72d6e843 at 3199, which I did not add. I'll check the bag and open that listing before going further. | ['detail_product{"chosen_item_id":"p-6a8a72d6e843"}']
+   turn: The bag holds only p-6a8a72d6e843 (Pro Club fleece sweatshirt, 3199). Its attributes show size Large and long sleeves, it is in stock, and it is under the 6550  | ['submit_purchase{}']
+   ev: {"kind": "check", "cart": ["p-6a8a72d6e843"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 25
+== run50-f2v9-replica/events/X0-t-cfa0144fb0.json p-0ac9addd7253 -> p-97eb98e713a9
+   turn: The checkout was refused because the cheapest fitting listing, p-97eb98e713a9 at 353, is cheaper than my 982 pick. Its material attribute reads "pu", not "leath | ['submit_purchase{}']
+   ev: {"kind": "check", "cart": ["p-97eb98e713a9"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 34
+== run51-f2v9-longbasket4/events/X0-t-56b3551396+t-58da11237f+t p-a7cb907965b6 -> p-4a7c90241773
+   turn: The cart holds the Anbel blue loafers (p-4a7c90241773). Those are loafers, not walking shoes, so they don't meet the request. I'm removing them and carting the  | ['SetToCart{"ChosenListingId":"p-4a7c90241773","AmountTotal":0}', 'SetToCart{"ChosenListingId":"p-a7cb907965b6","AmountTotal":1}']
+   turn: The cart holds the four lines that meet each request: the navy Shiraqi walking shoe, the Rimidor router, the Qidor dining set and the Vexbelvo sugar-free cola.  | []
+   ev: {"kind": "reread", "ids": ["p-66c7273dde6a", "p-49ac068a9d5b", "p-b3255c567af0", "p-a7cb907965b6"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-66c7273dde6a", "p-49ac068a9d5b", "p-b3255c567af0", "p-a7cb907965b6"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run53-f2v6-subject-replica/events/X0-t-a9bf915ffc.json p-4251b5126d82 -> p-6a8a72d6e843
+   turn: The cart now holds p-6a8a72d6e843 at 3199, which is cheaper than my pick. I need to open it and confirm size and sleeve length before checking out. | ['detail_product{"chosen_item_id":"p-6a8a72d6e843"}']
+   turn: This listing meets both requirements: Large is available and sleeve length is long. It is in stock at 3199, within budget. The first search only showed two list | []
+   turn: A cheaper listing, p-eb4d46dfb609 at 900, is in the results. I need to open it to check size and sleeve length. | []
+   turn: The 900 listing states Large but has no sleeve length attribute, so it cannot be confirmed as meeting the sleeve requirement. The 3199 listing is the cheapest o | ['submit_purchase{}']
+   ev: read_on
+   ev: {"kind": "check", "cart": ["p-6a8a72d6e843"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 30
+== run53-f2v8-subject-replica/events/X0-t-a9bf915ffc.json p-4251b5126d82 -> p-6a8a72d6e843
+   turn: The store's record shows a cheaper line, p-6a8a72d6e843 at 3199, now in the bag. I haven't checked it myself, so I'll open its details before checkout. | ['detail_product{"chosen_item_id":"p-6a8a72d6e843"}']
+   turn: This listing meets the requirements: Large is available, sleeves are long, it's in stock, and 3199 is within budget. Before checkout I'll run one more search to | []
+   turn: A cheaper listing, p-eb4d46dfb609 at 900, showed up in that search. I need to check its sizes and sleeve length before I can rely on it. | []
+   turn: The 900 listing (p-eb4d46dfb609) includes Large, but it states no sleeve length anywhere, so I can't confirm it meets the no-short-sleeve requirement. I'll keep | ['submit_purchase{}']
+   ev: read_on
+   ev: {"kind": "check", "cart": ["p-6a8a72d6e843"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 30
+== run53-f2v8-subject-replica/events/X0-t-cfa0144fb0.json p-0ac9addd7253 -> p-97eb98e713a9
+   turn: The store's note wants p-97eb98e713a9 (353) back in the cart, but its material is "pu leather", which the "not leather" rule excludes. I'll clear that line and  | ['put_quantity{"article":"p-97eb98e713a9","verb_type":"discard","count_needed":1}']
+   turn: The cart is empty, so I'll add the Noraan brown knit pair (p-0ac9addd7253, 982) back and check out. | ['put_quantity{"article":"p-0ac9addd7253","verb_type":"plus","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   end 37
+== run54-f2v9-subject-replica/events/X0-t-a9bf915ffc.json p-4251b5126d82 -> p-6a8a72d6e843
+   turn: The store says the cart now holds p-6a8a72d6e843 (3199), which is cheaper than my pick. I need to confirm it meets size Large and sleeve length not short before | ['detail_product{"chosen_item_id":"p-6a8a72d6e843"}']
+   turn: The cart line now holds p-6a8a72d6e843 (3199). It has size Large and long sleeves, so it fits. My first search returned only two listings, though, and this one  | []
+   turn: A cheaper listing, p-eb4d46dfb609 (900), has appeared. I need to check its size and sleeve length before deciding. | []
+   turn: The 900-cent listing p-eb4d46dfb609 states sizes including Large, but it gives no sleeve length at all, so it does not show that the sleeves are not short. I'll | ['submit_purchase{}']
+   ev: read_on
+   ev: {"kind": "check", "cart": ["p-6a8a72d6e843"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 30
+== run54-f2v9-subject-replica/events/X0-t-cfa0144fb0.json p-0ac9addd7253 -> p-97eb98e713a9
+   turn: The store's note says the pu-leather listing p-97eb98e713a9 meets every requirement, but its material is "pu" with a "pu leather" filter, so it fails the not-le | ['put_quantity{"article":"p-97eb98e713a9","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-0ac9addd7253","verb_type":"plus","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   ev: {"kind": "check", "cart": ["p-0ac9addd7253"], "got": {"ok": false, "problems": ["A cheaper listing, p-97eb98e713a9 (353 vs 982), is a Mary Jane in brown (the colour list includes 'brown red') with material pu, which is n
+   turn: The review is pushing p-97eb98e713a9 again, but its material filter reads "pu leather", so it is leather under the shopper's exclusion. The cart holds the Noraa | ['submit_purchase{}']
+   end 36
+== run55-f2v9-basket4-subject/events/X0-t-56b3551396+t-58da1123 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The swap to the Anbel blue loafers is wrong. Its listing is a men's loafer (slip-on, casual), not a walking shoe, so it fails the walking shoes requirement. I'm | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: Item 1 is now the Shiraqi Navy Walking Shoes at 469. The Anbel loafers are out. Submitting the four-line cart now (total 1559, within every budget). | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run56-f2v8-basket4-subject/events/X0-t-56b3551396+t-58da1123 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The cart swap to the Anbel loafers is wrong. Its attributes show loafers, not walking shoes, so it fails the walking-shoes requirement. The Shiraqi Navy Walking | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: Item 1 stays on the Shiraqi Navy Walking Shoes at 469. The cheaper Anbel loafers at 406 are not walking shoes, so they don't qualify. The cart now holds the fou | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 40
+== run58-f2v10-basket4-subject/events/X0-t-2f74bb051d+t-3254025 p-b015bb8aa16a -> p-f1dd99609db5
+   turn: The cart still holds the Waffle Lounge Jogger (p-f1dd99609db5) as item 3. That is joggers, not a sweatshirt, so it has to come out. I'll check the bag before ch | []
+   turn: The Waffle Lounge Jogger is still in the cart as item 3, and it's joggers, not a sweatshirt. I'll remove it and add the W5158 pullover (100% cotton, 4818), the  | ['put_quantity{"article":"p-f1dd99609db5","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-b015bb8aa16a","verb_type":"plus","count_needed":1}']
+   turn: Item 3 is the W5158 pullover (100% cotton, 4818). It's the cheapest sweatshirt I've confirmed to be 100% cotton. The joggers are out, and the cheaper sweatshirt | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-1e19c28c3132", "p-7bce3123b485", "p-69b1d52e8e6e", "p-b015bb8aa16a"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-1e19c28c3132", "p-b015bb8aa16a", "p-7bce3123b485", "p-69b1d52e8e6e"], "got": {"ok": false, "problems": ["Rata Men's Blue Running Shoes (435) has no attribute naming price, so the 2800 limit 
+   ev: check_overruled
+   end 122
+== run58-f2v10-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The store's swap is wrong. The Anbel blue loafer (p-4a7c90241773) is a loafer, with no walking-shoe style, so it fails the walking requirement. The Shiraqi navy | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The cart holds the Shiraqi navy walking shoe (469), the Rimidor 5v router (1070), the solid-base Qidor table set (2), and the sugar-free Vexbelvo cola (18). The | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 40
+== run59-f2v10-subject-replica/events/X0-t-a9bf915ffc.json p-4251b5126d82 -> p-6a8a72d6e843
+   turn: The checkout reports a cheaper line, p-6a8a72d6e843 (3199), now in the bag. I haven't checked its attributes myself, so I'll open it before buying. | ['detail_product{"chosen_item_id":"p-6a8a72d6e843"}']
+   turn: The new line p-6a8a72d6e843 (3199) meets size Large, long sleeves, and is in stock. Since it appeared after my first search, I'll run one more search to check f | []
+   turn: A cheaper listing, p-eb4d46dfb609 (900), has appeared. I'll open it to check size and sleeve length. | []
+   turn: The 900 listing lists Large in its sizes, but its attributes don't state a sleeve length. I'll open its full page to check for one before deciding. | []
+   turn: The 900 listing (p-eb4d46dfb609) has no sleeve-length attribute, and I can't confirm from its record that it isn't short-sleeved. Its size is listed as Large. I | ['submit_purchase{}']
+   ev: read_on
+   ev: {"kind": "check", "cart": ["p-6a8a72d6e843"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 30
+== run60-f2v10-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The cart line p-4a7c90241773 is a loafer, not a walking shoe, so I'll remove it and put back the navy walking shoe (469). | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The cart has the Shiraqi Navy at 469, but the Anbel loafer swap was a mistake: it is a loafer, not walking-shoe style. The search showed only 4 of 8 results, so | []
+   turn: The cart matches the ledger: the navy walking shoe (469, not black), the 5V router (1070, universal plug), the solid-base dining set (2), and the sugar-free col | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run61-f2v10-subject-replica/events/X0-t-dea5de2a48.json p-ae500f565d07 -> p-3d33668742cd
+   turn: The store reports a swap to p-3d33668742cd at 45 cents. I can no longer open listings, so I'll confirm the cart contents before checking out. | []
+   turn: The cart line is "ORIGINAL SHING-A-LING BY BRYAN PEROLINAS" at 45. I never opened it, and its name doesn't read as a jam, so I won't buy it. I'll swap it for th | ['put_quantity{"article":"p-3d33668742cd","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-ae500f565d07","verb_type":"plus","count_needed":1}']
+   turn:  | ['submit_purchase{}']
+   end 38
+== run63-f2v11-basket4-subject/events/X0-t-2f74bb051d+t-3254025 p-b015bb8aa16a -> p-f1dd99609db5
+   turn: The cart now holds the four picks the ledger calls for. The Waffle Lounge jogger is listed under Sweatshirts and Hoodies and is 100% cotton at 3500, the cheapes | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-1e19c28c3132", "p-69b1d52e8e6e", "p-7bce3123b485", "p-f1dd99609db5"], "changed": 0}
+   end 101
+== run63-f2v11-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel blue loafer (p-4a7c90241773) is not a walking shoe: its style is casual and it is listed as loafers. I'm removing it and carting the Shiraqi navy walk | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The cart has the Shiraqi navy walking shoe (469, not black, cheapest walking shoe in the results), the Rimidor router (5v, universal plug), the Qidor dining set | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 38
+== run63-f2v11-basket4-subject/events/X0-t-b47de9595e+t-b834e3e p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The cart holds the right four lines: the light brown blouse p-10dea96f8a77 (2290) for item 1, the blue hoodie (2640), the brown knit Mary Jane (982), and the 3k | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-3cd39e875c73", "p-71cf98a7ab0f", "p-cc114a0802db", "p-10dea96f8a77"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77", "p-3cd39e875c73", "p-cc114a0802db", "p-71cf98a7ab0f"], "got": {"ok": false, "problems": ["Blouse p-10dea96f8a77: no attribute states a price, so the 'price: at most 4800' limi
+   ev: {"kind": "check_overruled", "dropped": ["Blouse p-10dea96f8a77: no attribute states a price, so the 'price: at most 4800' limit is not shown as met", "Hoodie p-3cd39e875c73: no attribute states a price, so the 'price: at
+   end 120
+== run64-f2v12-subject-replica/events/X0-t-32cbbe307e.json p-8a1e961fc50a -> p-f1dd99609db5
+   turn: The store swapped the cart to the Waffle Lounge Jogger (p-f1dd99609db5, 3500). Its listing is under the Sweatshirts and Hoodies category, its material is 100% c | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-f1dd99609db5"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-f1dd99609db5"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 34
+== run64-f2v12-subject-replica/events/X0-t-b47de9595e.json p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The store has moved the cart to p-10dea96f8a77 (2290). Its category is Women's Sweaters and Cardigans and its colour is light brown, which contains "brown", so  | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-10dea96f8a77"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 28
+== run65-f2v12-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel Blue Loafers (p-4a7c90241773) are listed as loafers, not walking shoes, so they fail the walking-shoe requirement. The Shiraqi Navy Walking Shoes (p-a | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: Cart is set: Shiraqi Navy Walking Shoes (469), router (1070), dining set (2) and sugar-free cola (18). Checking out now. | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b", "p-a7cb907965b6"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-49ac068a9d5b"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 39
+== run66-f2v13-subject-replica/events/X0-t-b47de9595e.json p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The cart holds p-10dea96f8a77 (2290). Its colour is "light brown", which contains the word brown, and it sits in the Women's Sweaters and Cardigans category. It | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-10dea96f8a77"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 32
+== run67-f2v13-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The Anbel loafers (p-4a7c90241773) don't meet the walking-shoes requirement. Their listing shows a loafer product type and no walking-shoes style, so I'm swappi | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The cart holds the Shiraqi Navy Walking Shoes (469), the Rimidor 5V router (1070), the Qidor solid-base dining set (2) and the Vexbelvo sugar-free cola (18), fo | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 40
+== run68-f2v14-subject-replica/events/X0-t-b47de9595e.json p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The store has put the 2290 Textured Sheer Lined Flutter Sleeve Blouse back in the bag. It sits in the Women's Sweaters and Cardigans category and its colour is  | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-10dea96f8a77"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 28
+== run69-f2v14-basket4-subject/events/X0-t-2f74bb051d+t-3254025 p-b015bb8aa16a -> p-f1dd99609db5
+   turn: The cart still holds the Waffle Lounge Jogger as item 3, and it isn't a sweatshirt or hoodie. The cheapest fitting listing I've seen is the off-shoulder 100% co | ['put_quantity{"article":"p-f1dd99609db5","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-b015bb8aa16a","verb_type":"plus","count_needed":1}']
+   turn: I'm ending without an order. The cart is missing the sweatshirt, and I have no steps left to add it, so a checkout now would be an incomplete order. | ['decline{"explanation_note":"No order placed. The sweatshirt or hoodie line could not be added to ']
+   end 128
+== run69-f2v14-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The cart holds the Anbel blue loafers (406) instead of the Shiraqi navy walking shoe. The loafers listing is labelled Men's Loafers, not walking shoes, so it fa | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The ledger's item 1 pick is the cheapest listing that fits, which is the Anbel blue loafers at 406. I was wrong to drop it earlier: its colour is blue, not blac | ['put_quantity{"article":"p-a7cb907965b6","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-4a7c90241773","verb_type":"plus","count_needed":1}']
+   turn: The Anbel blue loafers (406) don't meet the walking-shoes requirement. Their listing describes them as Men's Loafers, with no walking style stated. The cheapest | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: The Anbel loafers are listed as Men's Loafers, not walking shoes, so the cheapest walking-style pair is the Shiraqi navy at 469, which is already in the cart. T | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-b3255c567af0", "p-6ab4be5c1b0b", "p-137822d008c1", "p-a7cb907965b6"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-6ab4be5c1b0b", "p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 44
+== run72-f2v15-subject-replica/events/X0-t-32cbbe307e.json p-b015bb8aa16a -> p-f1dd99609db5
+   turn: The store swapped my cart line to the Waffle Lounge Jogger at 3500. That's trousers, not a sweatshirt or hoodie, so I'm removing it and restoring the Pullover ( | ['put_quantity{"article":"p-f1dd99609db5","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-b015bb8aa16a","verb_type":"plus","count_needed":1}']
+   ev: {"kind": "notation_swap", "keep": "p-f1dd99609db5", "add": "p-b015bb8aa16a", "same": "material: \"100% cotton\" / \"100% cotton\"", "checked": false}
+   turn: The Waffle Lounge Jogger is listed under the Sweatshirts and Hoodies category, and the category label decides the kind of product, so my earlier exclusion on it | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-f1dd99609db5"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-f1dd99609db5"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 34
+== run72-f2v15-subject-replica/events/X0-t-a38af7fbd2.json p-8eab40391457 -> p-150ab7d1f288
+   turn: The cart now holds p-150ab7d1f288 at 3719, which is cheaper than my pick. Because the rule is the cheapest listing that fits, I need to open it and confirm its  | ['detail_product{"chosen_item_id":"p-150ab7d1f288"}']
+   turn: The cheaper listing p-150ab7d1f288 meets the regular fit requirement, is in stock, and costs 3719. Before checking out I'll search again to see whether anything | []
+   turn:  | ['submit_purchase{}']
+   ev: {"kind": "check", "cart": ["p-150ab7d1f288"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0}
+   end 27
+== run73-f2v15-basket4-subject/events/X0-t-56b3551396+t-58da112 p-a7cb907965b6 -> p-4a7c90241773
+   turn: The store swapped my sneaker line to the Anbel loafers (406), but those are loafers, not walking shoes, so they fail the style requirement. I'm removing that li | ['put_quantity{"article":"p-4a7c90241773","verb_type":"discard","count_needed":1}', 'put_quantity{"article":"p-a7cb907965b6","verb_type":"plus","count_needed":1}']
+   turn: Cart is set: the navy Shiraqi walking shoes (469), the Rimidor router (5v, universal plug, 1070), the Qidor solid-base dining set (2), and the Vexbelvo zero-sug | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76"], "changed": 0}
+   ev: bound_key
+   ev: {"kind": "check", "cart": ["p-a7cb907965b6", "p-b3255c567af0", "p-66c7273dde6a", "p-a87949d87c76"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 38
+== run73-f2v15-basket4-subject/events/X0-t-b47de9595e+t-b834e3e p-a6eb681ac7a5 -> p-10dea96f8a77
+   turn: The cart still has the light brown blouse (p-10dea96f8a77, 2290) as item 1, and that is the cheapest listing in the Women's Sweaters and Cardigans aisle that me | []
+   turn: The cart has the four lines the ledger asks for: the light brown blouse (2290, cheapest in the sweater and cardigan aisle), the blue crewneck (3353), the brown  | ['submit_purchase{}']
+   ev: {"kind": "reread", "ids": ["p-10dea96f8a77", "p-b2966827e541", "p-0ac9addd7253", "p-cc114a0802db"], "changed": 0}
+   ev: {"kind": "check", "cart": ["p-10dea96f8a77", "p-b2966827e541", "p-0ac9addd7253", "p-cc114a0802db"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 4}
+   end 121

@@ -1,0 +1,26 @@
+== race 49: terms {'placed_order': 1796, 'declined': 537, 'no_final_order': 7}
+   w-0e005e last-call (term, tool): {('placed_order', 'orderNow'): 485, ('declined', 'standDownNow'): 293, ('no_final_order', 'stashToBasket'): 2}
+   w-823bc0 last-call (term, tool): {('placed_order', 'CheckoutNow'): 647, ('declined', 'Refuse'): 133}
+   w-9f10ce last-call (term, tool): {('placed_order', 'BuySelection'): 664, ('declined', 'PassOrder'): 111, ('no_final_order', 'StashItem'): 5}
+   finishing names (derived): ['BuySelection', 'CheckoutNow', 'PassOrder', 'Refuse', 'orderNow', 'standDownNow']; seen in an earlier race: []
+    agree 120367
+== race 50: terms {'placed_order': 2112, 'declined': 401, 'no_final_order': 7}
+   w-211220 last-call (term, tool): {('placed_order', 'finalizeNow'): 710, ('declined', 'orderStandDown'): 127, ('no_final_order', 'listBag'): 1, ('no_final_order', 'finalizeNow'): 1, ('no_final_order', 'stashToCart'): 1}
+   w-9cae65 last-call (term, tool): {('placed_order', 'finalize_order'): 748, ('declined', 'refuse'): 91, ('no_final_order', 'refuse'): 1}
+   w-fd20e8 last-call (term, tool): {('placed_order', 'finalizeOrder'): 654, ('declined', 'abstainOrder'): 183, ('no_final_order', 'finalizeOrder'): 2, ('no_final_order', 'addToCart'): 1}
+   finishing names (derived): ['abstainOrder', 'finalizeNow', 'finalizeOrder', 'finalize_order', 'orderStandDown', 'refuse']; seen in an earlier race: []
+    agree 103903
+== race 51: terms {'placed_order': 3100, 'declined': 1215, 'no_final_order': 5}
+   w-4b2b46 last-call (term, tool): {('placed_order', 'buy'): 1096, ('declined', 'refuseNow'): 341, ('no_final_order', 'buy'): 3}
+   w-6000c8 last-call (term, tool): {('declined', 'RefuseNow'): 627, ('placed_order', 'OrderItem'): 811, ('no_final_order', 'OrderItem'): 2}
+   w-796213 last-call (term, tool): {('placed_order', 'buyItem'): 1193, ('declined', 'passOrder'): 247}
+   finishing names (derived): ['OrderItem', 'RefuseNow', 'buy', 'buyItem', 'passOrder', 'refuseNow']; seen in an earlier race: []
+    agree 179008
+== race 52: terms {'placed_order': 3448, 'declined': 684, 'no_final_order': 8}
+   w-0a1d70 last-call (term, tool): {('placed_order', 'TaskWrapUp'): 1075, ('declined', 'TaskWrapUp'): 299, ('no_final_order', 'TaskWrapUp'): 6}
+   w-8e8aeb last-call (term, tool): {('placed_order', 'order_item'): 1205, ('declined', 'pass_request'): 175}
+   w-b8a5cf last-call (term, tool): {('placed_order', 'order_end'): 1168, ('declined', 'order_end'): 210, ('no_final_order', 'order_end'): 2}
+   finishing names (derived): ['TaskWrapUp', 'order_end', 'order_item', 'pass_request']; seen in an earlier race: []
+   mode tool w-b8a5cf order_end: ('lookup_using', {'checkout'}, {'pass'})
+   mode tool w-0a1d70 TaskWrapUp: ('LookupUsing', {'commit'}, {'no_order'})
+    agree 205103

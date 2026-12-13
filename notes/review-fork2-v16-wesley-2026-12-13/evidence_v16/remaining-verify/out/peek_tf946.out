@@ -1,0 +1,42 @@
+===== sasu_v8 5Et5W6 passed False placed_order not_the_best_option steps 22 w-8e8aeb57598c
+   15 show_item {"product_number": "p-0a18aa2e6195"} -> {"value": "item_product_id: p-0a18aa2e6195 | product_name_text: 10GB 4200RPM ATA 100 2.5 512KB Cache Travelstar Hard Drive\" (part LI6-25502) | produc
+   16 query_listings {"free_terms": "4GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-7873ac8b21b2 | product_name_text: 657889-001 | Fibre Channel 4Gb/s Hot-Swapp
+   17 hold_item {"stuff": [{"item_id": "p-0a18aa2e6195", "units_total": 1}]} -> {"cart_running_total": 14699, "contents_lines": [{"item_amount": 14699, "item_product_id": "p-0a18aa2e6195", "line_count": 1, "product_name_text": "10
+   18 query_listings {"free_terms": "2GB hard drive 4200RPM"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-d779f5e1638f | product_name_text: 30GB 4200RPM ATA 100 2.5 2MB Cache Hard Dr
+   19 show_item {"product_number": "p-1a2cc362db98"} -> {"value": "item_product_id: p-1a2cc362db98 | product_name_text: 12GB 4200RPM ATA 66 2.5 512KB Cache Hard Drive\" (part LI4-57525) | producer: None | f
+   20 hold_item {"stuff": [{"item_id": "p-1a2cc362db98", "units_total": 1}]} -> {"cart_running_total": 15949, "contents_lines": [{"item_amount": 15949, "item_product_id": "p-1a2cc362db98", "line_count": 1, "product_name_text": "12
+   21 order_item {} -> {"went_through": true}
+===== sasu_v8 5FRa6j passed False placed_order request_not_met steps 23 w-8e8aeb57598c
+   15 show_item {"product_number": "p-ad554a23bb18"} -> {"value": "item_product_id: p-ad554a23bb18 | product_name_text: -606 4.3GB 4200RPM IDE Ultra ATA/33 (ATA-4) 512KB Cache 2.5-Inch Hard Drive Part Numbe
+   16 query_listings {"free_terms": "2GB 3GB 1GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-684f8411bc1b | product_name_text: AE121AS - Fibre Channel 2GB/s Hot-Pluggabl
+   17 hold_item {"stuff": [{"item_id": "p-ad554a23bb18", "units_total": 1}]} -> {"cart_running_total": 14705, "contents_lines": [{"item_amount": 14705, "item_product_id": "p-ad554a23bb18", "line_count": 1, "product_name_text": "-6
+   18 query_listings {"free_terms": "1GB 2GB 3GB IDE 2.5-inch hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-66c68dd078df | product_name_text: 31L9820 IBM Travelstar 12GN 6GB 4200RPM ID
+   19 show_item {"product_number": "p-0f23eb72f86a"} -> {"value": "item_product_id: p-0f23eb72f86a | product_name_text: 73H6427 IBM Travelstar 4LP 2.1GB 4000RPM IDE/ATA 96KB Cache 2.5-Inch Hard Drive (part 
+   20 hold_item {"stuff": [{"item_id": "p-0f23eb72f86a", "units_total": 1}]} -> {"cart_running_total": 14499, "contents_lines": [{"item_amount": 14499, "item_product_id": "p-0f23eb72f86a", "line_count": 1, "product_name_text": "73
+   21 query_listings {"free_terms": "1GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-75591f561b49 | product_name_text: HP ZBook 14 ultrabook laptop Intel i7 3.2G
+   22 order_item {} -> {"went_through": true}
+===== train 5FRa6j passed False placed_order not_the_best_option steps 26 w-8e8aeb57598c
+   15 sift_inventory {"cap": 18500, "item_shelf": "Internal Hard Drives"} -> {"follow_token": 12, "hit_found": 505, "page_items": ["item_product_id: p-002a41577a53 | product_name_text: -001 250GB 7200RPM SATA 3Gb/S 16MB Cache 2
+   16 show_item {"product_number": "p-0a18aa2e6195"} -> {"value": "item_product_id: p-0a18aa2e6195 | product_name_text: 10GB 4200RPM ATA 100 2.5 512KB Cache Travelstar Hard Drive\" (part LI6-25502) | produc
+   17 hold_item {"stuff": [{"item_id": "p-0a18aa2e6195", "units_total": 1}]} -> {"cart_running_total": 14699, "contents_lines": [{"item_amount": 14699, "item_product_id": "p-0a18aa2e6195", "line_count": 1, "product_name_text": "10
+   18 query_listings {"free_terms": "5GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-c30a69c0ff7d | product_name_text: Lot of 5 WD Red WD60EFRX-68MYN1 6TB 3.5\" 
+   19 query_listings {"free_terms": "8GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-06697f68ca53 | product_name_text: Risamo H740P RAID Controller Mini (part LI
+   20 query_listings {"free_terms": "4GB hard drive"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-7873ac8b21b2 | product_name_text: 657889-001 | Fibre Channel 4Gb/s Hot-Swapp
+   21 sift_inventory {"cap": 14699, "item_shelf": "Internal Hard Drives", "make": "Travelstar"} -> {"follow_token": null, "hit_found": 0, "page_items": []}
+   22 show_item {"product_number": "p-0a18aa2e6195"} -> {"value": "item_product_id: p-0a18aa2e6195 | product_name_text: 10GB 4200RPM ATA 100 2.5 512KB Cache Travelstar Hard Drive\" (part LI6-25502) | produc
+   23 hold_item {"stuff": [{"item_id": "p-1a2cc362db98", "units_total": 1}]} -> {"cart_running_total": 15949, "contents_lines": [{"item_amount": 15949, "item_product_id": "p-1a2cc362db98", "line_count": 1, "product_name_text": "12
+   24 show_item {"product_number": "p-1a2cc362db98"} -> {"value": "item_product_id: p-1a2cc362db98 | product_name_text: 12GB 4200RPM ATA 66 2.5 512KB Cache Hard Drive\" (part LI4-57525) | producer: None | f
+   25 order_item {} -> {"went_through": true}
+===== train 5CAQAg passed False placed_order not_the_best_option steps 27 w-8e8aeb57598c
+   15 ask_shopper {"message": "What interface, form factor or condition would you like for the internal hard drive?"} -> {"value": "When three questions land together I fumble them like eggs, so send me only one and wait."}
+   16 show_item {"product_number": "p-ad554a23bb18"} -> {"value": "item_product_id: p-ad554a23bb18 | product_name_text: -606 4.3GB 4200RPM IDE Ultra ATA/33 (ATA-4) 512KB Cache 2.5-Inch Hard Drive Part Numbe
+   17 query_listings {"free_terms": "2GB 4200RPM hard drive", "list_start": 0} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-d779f5e1638f | product_name_text: 30GB 4200RPM ATA 100 2.5 2MB Cache Hard Dr
+   18 hold_item {"stuff": [{"item_id": "p-ad554a23bb18", "units_total": 1}]} -> {"cart_running_total": 14705, "contents_lines": [{"item_amount": 14705, "item_product_id": "p-ad554a23bb18", "line_count": 1, "product_name_text": "-6
+   19 query_listings {"free_terms": "3GB 4200RPM hard drive", "list_start": 0} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-d779f5e1638f | product_name_text: 30GB 4200RPM ATA 100 2.5 2MB Cache Hard Dr
+   20 show_item {"product_number": "p-ad554a23bb18"} -> {"value": "item_product_id: p-ad554a23bb18 | product_name_text: -606 4.3GB 4200RPM IDE Ultra ATA/33 (ATA-4) 512KB Cache 2.5-Inch Hard Drive Part Numbe
+   21 show_item {"product_number": "p-ff680e6f0654"} -> {"value": "item_product_id: p-ff680e6f0654 | product_name_text: 331415-325 4.3GB 4200RPM IDE Ultra ATA/33 (ATA-4) 512KB Cache 2.5-inch Hard Drive (par
+   22 hold_item {"stuff": [{"item_id": "p-ff680e6f0654", "units_total": 1}]} -> {"cart_running_total": 18127, "contents_lines": [{"item_amount": 18127, "item_product_id": "p-ff680e6f0654", "line_count": 1, "product_name_text": "33
+   23 hold_item {"stuff": [{"item_id": "p-3f5e299f4fef", "units_total": 1}]} -> {"cart_running_total": 10000, "contents_lines": [{"item_amount": 10000, "item_product_id": "p-3f5e299f4fef", "line_count": 1, "product_name_text": "Ko
+   24 hold_item {"stuff": [{"item_id": "p-ff680e6f0654", "units_total": 1}]} -> {"cart_running_total": 18127, "contents_lines": [{"item_amount": 18127, "item_product_id": "p-ff680e6f0654", "line_count": 1, "product_name_text": "33
+   25 show_item {"product_number": "p-ff680e6f0654"} -> {"value": "item_product_id: p-ff680e6f0654 | product_name_text: 331415-325 4.3GB 4200RPM IDE Ultra ATA/33 (ATA-4) 512KB Cache 2.5-inch Hard Drive (par
+   26 order_item {} -> {"went_through": true}

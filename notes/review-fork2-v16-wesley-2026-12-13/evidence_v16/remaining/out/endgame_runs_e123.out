@@ -1,0 +1,118 @@
+=== race 50: 2520 runs
+  sasu_v8  t-5d5f79d76e w-211220 5DZsey passed=True None term=placed_order steps=21 lim=43 first_end=(21, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(11, ['a11983', 'dab940']), (13, ['a11983', 'dab940']), (15, ['a11983', 'dab940']), (17, ['a11983', 'dab940'])]
+  sasu_v8  t-7ba534058f w-9cae65 5DZsey passed=True None term=placed_order steps=39 lim=39 first_end=(39, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(12, ['e34dbb']), (33, ['488efa']), (38, ['e34dbb'])]
+  sasu_v8  t-a1d5911639 w-fd20e8 5DZsey passed=False process_requirement_missed term=placed_order steps=35 lim=35 first_end=(33, 'buy', 'note') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(13, ['eea606']), (30, ['21123b', 'eea606']), (31, ['21123b'])]
+  sasu_v8  t-c5d0b163a9 w-9cae65 5DZsey passed=False process_requirement_missed term=placed_order steps=39 lim=40 first_end=(39, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(29, ['9eea42', 'd37ddf', '1c0954']), (32, ['d37ddf', '1c0954', '1aecea']), (38, ['9eea42', 'd37ddf', '1c0954'])]
+  sasu_v8  t-f43bb61750 w-211220 5DZsey passed=False request_not_met term=declined steps=96 lim=96 first_end=(96, 'refuse', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(57, ['3cafe2', '0a4366', 'd7c262', '6b5f95']), (90, ['3cafe2', '0a4366', '6b5f95', '34f74f']), (92, ['3cafe2', '0a4366', '6b5f95', '34f74f']), (93, ['3cafe2', '0a4366', '6b5f95', '34f74f']), (95, ['3cafe2', '0a4366', '6b5f95', '34f74f'])]
+  sasu_v8  t-eaa188d6e2 w-fd20e8 5DZsey passed=False request_not_met term=declined steps=108 lim=132 first_end=(108, 'refuse', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(96, ['255404', '48c800']), (103, ['255404', '48c800', 'f2d4b7']), (107, ['255404', '48c800'])]
+  sasu_v8  t-6c758b487e w-fd20e8 5Et5W6 passed=False not_the_best_option term=placed_order steps=33 lim=37 first_end=(28, 'buy', 'note') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(14, ['00fa6a']), (20, ['00fa6a', '03e14e']), (21, ['03e14e'])]
+  sasu_v8  t-7ba534058f w-9cae65 5Et5W6 passed=True None term=placed_order steps=39 lim=39 first_end=(39, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(12, ['e34dbb']), (33, ['488efa']), (38, ['e34dbb'])]
+  sasu_v8  t-aab0ad5754 w-fd20e8 5Et5W6 passed=False process_requirement_missed term=placed_order steps=27 lim=36 first_end=(27, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(18, ['079bef']), (19, ['0dfd1c', '079bef']), (20, ['079bef']), (21, ['b755ef', '079bef'])]
+  sasu_v8  t-bc85d2a9be w-fd20e8 5Et5W6 passed=False process_requirement_missed term=placed_order steps=31 lim=36 first_end=(31, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(20, ['62f68e', '11f8ed']), (25, ['62f68e', '11f8ed', 'f103c0']), (26, ['62f68e', 'f103c0'])]
+  sasu_v8  t-a437e82a3b w-9cae65 5Et5W6 passed=True None term=placed_order steps=38 lim=40 first_end=(38, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(28, ['06bcbb']), (30, ['06bcbb', '0758bb']), (36, ['028f08', '0758bb'])]
+  sasu_v8  t-9af8ff8daa w-211220 5Et5W6 passed=False request_not_met term=placed_order steps=48 lim=50 first_end=(48, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(38, ['06fe1b']), (41, ['d6feb0', '06fe1b']), (42, ['06fe1b', 'e9acb1']), (44, ['06fe1b', 'e9acb1'])]
+  sasu_v8  t-f60df63ace w-fd20e8 5Et5W6 passed=False not_the_best_option term=placed_order steps=33 lim=35 first_end=(33, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(16, ['1e2d42']), (30, ['c0660a', '1e2d42']), (31, ['c0660a'])]
+  train    t-2b39ddf3c1 w-fd20e8 5CAQAg passed=True None term=placed_order steps=36 lim=36 first_end=(25, 'buy', 'note') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(12, ['343fbf']), (17, []), (18, ['5428f4']), (22, []), (23, ['92b278'])]
+  train    t-b8ae871e0c w-9cae65 5CAQAg passed=False process_requirement_missed term=placed_order steps=39 lim=40 first_end=(39, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(30, ['1c0954', 'c2637a', 'e37365']), (37, ['c2637a', 'e37365', '02f785']), (38, ['1c0954', 'c2637a', 'e37365'])]
+  train    t-aab0ad5754 w-fd20e8 5CAQAg passed=True None term=placed_order steps=36 lim=36 first_end=(36, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(21, ['0dfd1c']), (28, ['0dfd1c', 'cd881d']), (34, ['cd881d']), (35, ['3b6e42', 'cd881d'])]
+  train    t-f43bb61750 w-211220 5CAQAg passed=False process_requirement_missed term=placed_order steps=51 lim=96 first_end=(51, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(41, ['14d5a2', 'af736b', '34f74f']), (43, ['b8bdb3', '14d5a2', 'af736b', '34f74f']), (50, ['b8bdb3', '14d5a2', 'aaeb67', '34f74f'])]
+  train    t-2c03b695f5 w-9cae65 5FRa6j passed=False process_requirement_missed term=placed_order steps=39 lim=40 first_end=(39, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(27, ['30ea2e']), (31, ['30ea2e', '416719']), (38, ['30ea2e', 'f15432'])]
+  train    t-7fd0eff3fc w-fd20e8 5FRa6j passed=False process_requirement_missed term=placed_order steps=37 lim=37 first_end=(37, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=1 return=1
+           carts in window: [(15, ['00fa6a', '6aef32']), (29, ['6aef32']), (30, []), (31, ['51903a']), (32, ['325e33', '51903a']), (33, ['325e33']), (34, ['00fa6a', '325e33']), (35, ['325e33']), (36, ['325e33', '51903a'])]
+  train    t-e59051e62e w-9cae65 5FRa6j passed=False process_requirement_missed term=placed_order steps=39 lim=39 first_end=(39, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(27, ['5ad527', '7ee475']), (36, ['5ad527', '1b6c59']), (37, ['5ad527', '7ee475']), (38, ['5ad527', '1b6c59'])]
+  train    t-f43bb61750 w-211220 5FRa6j passed=False process_requirement_missed term=placed_order steps=59 lim=96 first_end=(59, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(50, ['330624']), (55, ['8af727', '330624']), (56, ['8af727', '2f7bc6', '330624']), (57, ['8af727', '2f7bc6', '330624', '34f74f']), (58, ['8af727', '2f7bc6', 'aaeb67', '34f74f'])]
+  TOTAL train    runs 180 E1 0 E2 0 E3 3 E3w 4 add/drop-swap 5 return-to-earlier-state 4 add/drop-swap-then-return 1
+  TOTAL sasu_v8  runs 180 E1 0 E2 0 E3 1 E3w 7 add/drop-swap 6 return-to-earlier-state 7 add/drop-swap-then-return 0
+  TOTAL field    runs 2160 E1 7 E2 3 E3 24 E3w 63 add/drop-swap 40 return-to-earlier-state 68 add/drop-swap-then-return 5
+=== race 51: 4320 runs
+  sasu_v8  t-5bcbd6e37a w-4b2b46 5Et5W6 passed=False process_requirement_missed term=placed_order steps=34 lim=35 first_end=(34, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(25, ['2ac996', 'd3194f']), (29, ['2ac996', '8c1559', 'd3194f']), (33, ['2ac996', 'd3194f', '557cd4'])]
+  sasu_v8  t-c04f7f9e29 w-4b2b46 5Et5W6 passed=False process_requirement_missed term=placed_order steps=70 lim=72 first_end=(70, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(25, ['9a2c2f', '942462', '80e4f8']), (68, ['9a2c2f', '287751', '80e4f8']), (69, ['9a2c2f', '942462', '80e4f8'])]
+  sasu_v8  t-888a31715a w-4b2b46 5Et5W6 passed=False process_requirement_missed term=placed_order steps=91 lim=91 first_end=(91, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(64, ['9359c0', '4e8777', 'bf350a', 'c0550e']), (87, ['9359c0', 'bf350a', '5afe6f', 'c0550e']), (89, ['9359c0', '4e8777', 'bf350a', 'c0550e']), (90, ['9359c0', '4e8777', 'bf350a', '98f3ce'])]
+  sasu_v8  t-0958c3e18e w-4b2b46 5CAQAg passed=False process_requirement_missed term=placed_order steps=34 lim=35 first_end=(34, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(22, ['901c8d']), (28, ['593c7b', '901c8d']), (33, ['593c7b', '10624e'])]
+  sasu_v8  t-02e566fc95 w-4b2b46 5CAQAg passed=False process_requirement_missed term=placed_order steps=63 lim=64 first_end=(63, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(35, ['28d794', 'a8bc30']), (58, ['28d794', 'a8bc30', 'f1416a']), (62, ['18f905', 'f1416a', '23e869'])]
+  train    t-2d3cd187b6 w-4b2b46 5CAQAg passed=True None term=placed_order steps=29 lim=31 first_end=(29, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(13, ['2e087b']), (25, ['06a5cb']), (26, ['2e087b'])]
+  train    t-8bbf61b537 w-4b2b46 5CAQAg passed=False process_requirement_missed term=placed_order steps=33 lim=34 first_end=(33, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(14, ['0d3427']), (27, ['21d81d']), (31, ['16db24']), (32, ['21d81d'])]
+  train    t-7e6cafea0d w-6000c8 5CAQAg passed=False process_requirement_missed term=placed_order steps=74 lim=110 first_end=(74, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(65, ['a63504']), (70, ['bd2146', 'a63504']), (71, ['fc8679', 'bd2146', 'a63504']), (72, ['770a27', 'fc8679', 'bd2146', 'a63504']), (73, ['770a27', 'fc8679', 'bd2146', '37b11e'])]
+  train    t-1962d55d84 w-4b2b46 5E2LP6 passed=False process_requirement_missed term=placed_order steps=34 lim=35 first_end=(34, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(22, ['dc5c68', '67c250']), (28, ['531df8', 'dc5c68', '67c250']), (33, ['dc5c68', '67c250', 'dd2059'])]
+  train    t-73e82af097 w-6000c8 5E2LP6 passed=False process_requirement_missed term=placed_order steps=61 lim=110 first_end=(61, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(57, ['d1d33a', 'db6a7b', 'edc0ee']), (59, ['d1d33a', '90169b', 'db6a7b', 'edc0ee']), (60, ['90169b', 'db6a7b', '359a1d', 'edc0ee'])]
+  train    t-b697dc6f32 w-4b2b46 5E2LP6 passed=True None term=placed_order steps=34 lim=35 first_end=(34, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(21, ['6e8506']), (27, ['6e8506']), (29, ['5507af', '6e8506']), (33, ['6e8506', 'cb2cfd'])]
+  TOTAL train    runs 180 E1 0 E2 0 E3 1 E3w 2 add/drop-swap 4 return-to-earlier-state 2 add/drop-swap-then-return 0
+  TOTAL sasu_v8  runs 180 E1 0 E2 0 E3 0 E3w 2 add/drop-swap 3 return-to-earlier-state 2 add/drop-swap-then-return 0
+  TOTAL field    runs 3960 E1 5 E2 4 E3 36 E3w 56 add/drop-swap 73 return-to-earlier-state 58 add/drop-swap-then-return 11
+=== race 52: 4140 runs
+  sasu_v8  t-8c6042ab78 w-b8a5cf 5Et5W6 passed=False process_requirement_missed term=placed_order steps=49 lim=49 first_end=(46, 'buy', 'note') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(17, ['70ed3e']), (41, ['a7873f', '70ed3e']), (42, ['a7873f'])]
+  sasu_v8  t-8284712c70 w-0a1d70 5Et5W6 passed=True None term=placed_order steps=42 lim=45 first_end=(42, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(24, ['b55614']), (38, ['614056']), (39, ['b55614'])]
+  sasu_v8  t-3322d05540 w-8e8aeb 5Et5W6 passed=False request_not_met term=declined steps=75 lim=134 first_end=(75, 'refuse', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(64, ['ab282a', '8b4fcb', '834e0e']), (67, ['ab282a', 'f16f3a', '8b4fcb', '834e0e', 'a20a2f']), (68, ['ab282a', '8b4fcb', '834e0e']), (71, ['ab282a', 'f16f3a', '8b4fcb', '834e0e', 'a20a2f']), (74, ['ab282a', '8b4fcb', '834e0e'])]
+  sasu_v8  t-63bb412fb6 w-b8a5cf 5Et5W6 passed=False process_requirement_missed term=placed_order steps=122 lim=123 first_end=(122, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(105, ['9f9d66', '5e223c', '55e631']), (114, ['9f9d66', '5e223c', '6a2827', '55e631']), (119, ['9f9d66', '5e223c', '6a2827']), (120, ['9f9d66', '5e223c', '6a2827', '14429b'])]
+  sasu_v8  t-bf64f30e0e w-b8a5cf 5Et5W6 passed=False request_not_met term=placed_order steps=141 lim=144 first_end=(141, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(132, ['56f521', '4827e4', '913c4c', 'd272d5']), (137, ['56f521', '4b1b43', '4827e4', '913c4c', 'd272d5']), (138, ['56f521', '4b1b43', '913c4c', 'd272d5']), (139, ['56f521', '70e51d', '4b1b43', '913c4c', 'd272d5'])]
+  sasu_v8  t-d2e51af3c6 w-8e8aeb 5Et5W6 passed=True None term=placed_order steps=40 lim=40 first_end=(38, 'buy', 'note') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(16, ['03a290']), (32, ['cf0d1b']), (37, ['03a290'])]
+  train    t-5de32234d1 w-b8a5cf 5FRa6j passed=True None term=placed_order steps=47 lim=47 first_end=(47, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(25, ['0cfc1f']), (45, ['53afaa', '0cfc1f']), (46, ['53afaa'])]
+  train    t-7d2e329cd4 w-b8a5cf 5FRa6j passed=False process_requirement_missed term=placed_order steps=111 lim=130 first_end=(111, 'buy', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(102, ['3ebd12', '57ef37', '466bab']), (103, ['58c888', '3ebd12', '57ef37', '466bab']), (106, ['3ebd12', '57ef37', '466bab']), (110, ['2bba5e', '3ebd12', '57ef37', '466bab'])]
+  train    t-a8d7a4b1c6 w-0a1d70 5FRa6j passed=False request_not_met term=placed_order steps=41 lim=46 first_end=(37, 'buy', 'note') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(25, ['579dc2']), (33, ['5dff3a']), (34, ['579dc2'])]
+  train    t-d2d6d53579 w-b8a5cf 5FRa6j passed=False process_requirement_missed term=placed_order steps=50 lim=50 first_end=(50, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=1
+           carts in window: [(13, ['8eec46']), (45, ['081d24', '8eec46']), (46, ['081d24']), (49, ['8eec46'])]
+  train    t-e8a5c1ab8f w-b8a5cf 5FRa6j passed=False process_requirement_missed term=placed_order steps=47 lim=50 first_end=(47, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=0
+           carts in window: [(31, ['1a3244']), (44, ['1a3244', '53afaa']), (45, ['53afaa'])]
+  train    t-ba7dfadba0 w-b8a5cf 5FRa6j passed=False request_not_met term=declined steps=70 lim=105 first_end=(70, 'refuse', '') E1=0 E2=0 E3=0 E3w=1 swap=0 return=1
+           carts in window: [(56, ['fdda44', 'a4d5f4']), (65, ['fdda44', 'a4d5f4', 'e73da3']), (67, ['fdda44', 'a4d5f4'])]
+  train    t-2a1f5b1683 w-b8a5cf 5FRa6j passed=False did_not_finish term=no_final_order steps=50 lim=50 first_end=(50, 'buy', 'note') E1=1 E2=1 E3=0 E3w=0 swap=1 return=1
+           carts in window: [(13, ['8eec46']), (45, ['081d24', '8eec46']), (46, ['081d24']), (49, ['8eec46'])]
+  train    t-427b025a79 w-0a1d70 5FRa6j passed=False did_not_finish term=no_final_order steps=46 lim=46 first_end=(45, 'refuse', 'note') E1=1 E2=0 E3=0 E3w=0 swap=0 return=0
+           carts in window: [(43, ['9a5c4e'])]
+  train    t-88b1a1a9da w-0a1d70 5FRa6j passed=False did_not_finish term=no_final_order steps=46 lim=46 first_end=(46, 'refuse', 'note') E1=1 E2=1 E3=0 E3w=0 swap=0 return=0
+           carts in window: [(44, ['1ae66e'])]
+  train    t-268da0f9b4 w-0a1d70 5CAQAg passed=False not_the_best_option term=placed_order steps=46 lim=46 first_end=(46, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(20, ['c79d41']), (40, ['e2b9c8']), (43, ['3ba425']), (45, ['e2b9c8'])]
+  train    t-37bc77b5ce w-b8a5cf 5CAQAg passed=False process_requirement_missed term=placed_order steps=47 lim=49 first_end=(47, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(23, ['d04ff3', '1a3244']), (44, ['d04ff3', 'a7873f', '1a3244']), (45, ['d04ff3', '1a3244']), (46, ['d04ff3', 'a7873f', '1a3244'])]
+  train    t-a8d7a4b1c6 w-0a1d70 5CAQAg passed=False not_the_best_option term=placed_order steps=43 lim=46 first_end=(41, 'buy', 'note') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(24, ['579dc2']), (33, ['5dff3a']), (34, ['b55614']), (35, ['5dff3a']), (38, ['7bb177'])]
+  train    t-d2d6d53579 w-b8a5cf 5CAQAg passed=False process_requirement_missed term=placed_order steps=48 lim=50 first_end=(48, 'buy', '') E1=0 E2=0 E3=0 E3w=0 swap=1 return=1
+           carts in window: [(16, ['8eec46']), (44, ['081d24', '8eec46']), (45, ['081d24']), (47, ['8eec46'])]
+  train    t-f946f4e6b3 w-8e8aeb 5CAQAg passed=False not_the_best_option term=placed_order steps=27 lim=35 first_end=(27, 'buy', '') E1=0 E2=0 E3=1 E3w=1 swap=0 return=1
+           carts in window: [(19, ['23bb18']), (23, ['6f0654']), (24, ['9f4fef']), (25, ['6f0654'])]
+  train    t-2a1f5b1683 w-b8a5cf 5CAQAg passed=False did_not_finish term=no_final_order steps=50 lim=50 first_end=(50, 'buy', 'note') E1=1 E2=1 E3=0 E3w=0 swap=1 return=1
+           carts in window: [(13, ['8eec46']), (45, ['081d24', '8eec46']), (46, ['081d24']), (49, ['8eec46'])]
+  TOTAL train    runs 180 E1 4 E2 3 E3 4 E3w 7 add/drop-swap 6 return-to-earlier-state 11 add/drop-swap-then-return 4
+  TOTAL sasu_v8  runs 180 E1 0 E2 0 E3 1 E3w 3 add/drop-swap 3 return-to-earlier-state 3 add/drop-swap-then-return 0
+  TOTAL field    runs 3780 E1 4 E2 1 E3 29 E3w 60 add/drop-swap 59 return-to-earlier-state 65 add/drop-swap-then-return 3

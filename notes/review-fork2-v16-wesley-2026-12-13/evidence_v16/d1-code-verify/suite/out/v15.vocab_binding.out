@@ -1,0 +1,69 @@
+requirements read (unique readings): {'unproven': 19, 'proven without binding': 63, 'proven only with binding': 5}
+   newly proven: dietary: sugar free 2
+   newly proven: dietary: halal 1
+   newly proven: frame style: rimless 1
+   newly proven: frame: rimless 1
+request_not_met: 0 listing(s) newly proven for every requirement through a binding
+decline correct: 0 listing(s) newly proven for every requirement through a binding
+needs_not_found: 10 listing(s) newly proven for every requirement through a binding
+    t-108fbf1075 p-8a5f3dd600fd ['dietary: halal']
+    t-108fbf1075 p-fd768a4d4d29 ['dietary: halal']
+    t-6fd2a792df p-137822d008c1 ['dietary: sugar free']
+    t-6fd2a792df p-1f717736631e ['dietary: sugar free']
+    t-6fd2a792df p-49ac068a9d5b ['dietary: sugar free']
+    t-6fd2a792df p-a87949d87c76 ['dietary: sugar free']
+not_the_best_option: 1 listing(s) newly proven for every requirement through a binding
+    t-108fbf1075 p-a528611ac181 ['dietary: halal']
+ok  "trim: blue" where "colour" and "trim colour" both hold blue: unbound | not proven
+ok  "color: black" where only "strap color" holds black: unbound | not proven
+ok  "frame: rimless" where "frame type" holds it: bound | proven
+ok  "fastening: slip-on" where only "closure" holds it: unbound (the key's name is no evidence of the property) | not proven
+ok  "dietary: halal" where "dietary needs" holds it: bound | proven
+ok  review B1: "halal: yes" where only "organic" holds yes: unbound | not proven
+ok  review B1: "lid: stainless steel" where "material" holds it: unbound | not proven
+ok  review B1: "lens color: brown" where "color" holds it: unbound | not proven
+ok  review B1: "lining: fleece" where "material" holds it: unbound | not proven
+ok  "fabric: polyester" where the aisle also has a "fabric" key: unbound for a listing without it | not proven
+vocabulary sweep: 226 key names over 20 aisles; 41 distinct bindings, 0 without property evidence
+    color options -> ['color'] 28
+    color_family -> ['color'] 25
+    color family -> ['color'] 25
+    size_class -> ['size', 'sizes'] 9
+    size class -> ['size', 'sizes'] 9
+    color options -> ['color', 'color family', 'color_family'] 8
+    dietary -> ['dietary needs', 'dietary_needs'] 8
+    color options -> ['color family', 'color_family'] 6
+    color_family -> ['color', 'color options'] 6
+    color family -> ['color', 'color options'] 6
+    color options -> ['color', 'color family'] 6
+    color options -> ['color', 'color_family'] 4
+    color_family -> ['colors'] 4
+    color_family -> ['color options'] 4
+    color family -> ['colors'] 4
+    color family -> ['color options'] 4
+    fabric type -> ['fabric'] 4
+    size_class -> ['size'] 4
+    size class -> ['size'] 4
+    color options -> ['color', 'colors'] 4
+    color_family -> ['colour'] 3
+    color family -> ['colour'] 3
+    color_family -> ['color', 'colors'] 3
+    color family -> ['color', 'colors'] 3
+    collar_type -> ['collar'] 3
+    collar type -> ['collar'] 3
+    sleeve_style -> ['sleeve', 'sleeves', 'sleeves_type'] 2
+    sleeve style -> ['sleeve', 'sleeves', 'sleeves_type'] 2
+    dietary -> ['dietary_needs'] 2
+    packaging_type -> ['packaging'] 1
+    packaging type -> ['packaging'] 1
+    color options -> ['colors'] 1
+    sleeve_style -> ['sleeves'] 1
+    sleeve_style -> ['sleeve', 'sleeves'] 1
+    sleeve_style -> ['sleeves', 'sleeves_type'] 1
+    sleeve style -> ['sleeves'] 1
+    sleeve style -> ['sleeve', 'sleeves'] 1
+    sleeve style -> ['sleeves', 'sleeves_type'] 1
+    color options -> ['color_family'] 1
+    size_class -> ['size type'] 1
+passed
+exit 0

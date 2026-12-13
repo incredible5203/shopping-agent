@@ -1,0 +1,44 @@
+race 49: byte-identical
+race 50: byte-identical
+race 51: byte-identical
+race 52: DIFFERS
+4,6c4,6
+<    ending           7   declined; accepted listing never shown 3; declined; accepted listing shown 3; declined; accepted listing opened 1
+<    choice          15   no accepted listing in the order 10; order holds an accepted listing 5
+<    same order       4   process_requirement_missed 2; not_the_best_option 2
+---
+>    ending           7   declined; accepted listing opened 3; declined; accepted listing shown 3; declined; accepted listing never shown 1
+>    choice          17   no accepted listing in the order 12; order holds an accepted listing 5
+>    same order       2   process_requirement_missed 2
+10,12c10,12
+<    ending          11   declined; accepted listing never shown 4; declined; accepted listing carted 4; declined; accepted listing shown 2; declined; accepted listing opened 1
+<    choice          16   no accepted listing in the order 14; order holds an accepted listing 2
+<    same order       3   not_the_best_option 2; process_requirement_missed 1
+---
+>    ending          11   declined; accepted listing carted 5; declined; accepted listing opened 3; declined; accepted listing shown 2; declined; accepted listing never shown 1
+>    choice          18   no accepted listing in the order 16; order holds an accepted listing 2
+>    same order       1   process_requirement_missed 1
+16,18c16,18
+<    ending           9   declined; accepted listing never shown 4; declined; accepted listing opened 2; declined; accepted listing shown 2; declined; accepted listing carted 1
+<    choice          21   no accepted listing in the order 15; order holds an accepted listing 6
+<    same order       7   request_not_met 5; not_the_best_option 2
+---
+>    ending           9   declined; accepted listing opened 4; declined; accepted listing shown 2; declined; accepted listing never shown 2; declined; accepted listing carted 1
+>    choice          27   no accepted listing in the order 18; order holds an accepted listing 9
+>    same order       1   not_the_best_option 1
+22,24c22,24
+<    ending           5   declined; accepted listing carted 3; declined; accepted listing never shown 1; declined; accepted listing shown 1
+<    choice          14   no accepted listing in the order 12; order holds an accepted listing 2
+<    same order       9   not_the_best_option 4; process_requirement_missed 2; needs_not_found 2; request_not_met 1
+---
+>    ending           5   declined; accepted listing carted 3; declined; accepted listing opened 1; declined; accepted listing shown 1
+>    choice          22   no accepted listing in the order 19; order holds an accepted listing 3
+>    same order       1   not_the_best_option 1
+28,30c28,30
+<    ending           7   declined; accepted listing never shown 2; declined; accepted listing shown 2; declined; accepted listing carted 2; declined; accepted listing opened 1
+<    choice          15   no accepted listing in the order 13; order holds an accepted listing 2
+<    same order       4   request_not_met 2; not_the_best_option 2
+---
+>    ending           7   declined; accepted listing carted 3; declined; accepted listing shown 2; declined; accepted listing opened 2
+>    choice          18   no accepted listing in the order 15; order holds an accepted listing 3
+>    same order       1   not_the_best_option 1

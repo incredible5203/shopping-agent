@@ -1,0 +1,70 @@
+local events: run | part | class | left after | left at fire | kept by guard (v15 g3 g2 g1)
+  run40 t-56b3551396 reverted                 after 97 fire 99 | v15+ g3+ g2+ g1+
+  run41 t-56b3551396 reverted                 after 95 fire 97 | v15+ g3+ g2+ g1+
+  run42 t-b47de9595e rescue                   after 12 fire 14 | v15+ g3+ g2+ g1+
+  run43 t-32cbbe307e reverted                 after 23 fire 25 | v15+ g3+ g2+ g1+
+  run43 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run45 t-32cbbe307e reverted                 after 7 fire 9 | v15+ g3+ g2+ g1-
+  run45 t-56b3551396 reverted                 after 92 fire 94 | v15+ g3+ g2+ g1+
+  run46 t-b47de9595e reverted                 after 14 fire 16 | v15+ g3+ g2+ g1+
+  run47 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run48 t-cfa0144fb0 reverted                 after 3 fire 5 | v15+ g3- g2- g1-
+  run49 t-56b3551396 reverted                 after 99 fire 101 | v15+ g3+ g2+ g1+
+  run50 t-a9bf915ffc probable rescue          after 16 fire 18 | v15+ g3+ g2+ g1+
+  run50 t-cfa0144fb0 neutral kept             after 5 fire 7 | v15+ g3+ g2+ g1-
+  run51 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run53 t-a9bf915ffc probable rescue          after 16 fire 18 | v15+ g3+ g2+ g1+
+  run53 t-a9bf915ffc probable rescue          after 16 fire 18 | v15+ g3+ g2+ g1+
+  run53 t-cfa0144fb0 reverted                 after 5 fire 7 | v15+ g3+ g2+ g1-
+  run54 t-a9bf915ffc probable rescue          after 16 fire 18 | v15+ g3+ g2+ g1+
+  run54 t-cfa0144fb0 reverted                 after 5 fire 7 | v15+ g3+ g2+ g1-
+  run55 t-56b3551396 reverted                 after 97 fire 99 | v15+ g3+ g2+ g1+
+  run56 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run58 t-32cbbe307e reverted                 after 15 fire 17 | v15+ g3+ g2+ g1+
+  run58 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run59 t-a9bf915ffc probable rescue          after 16 fire 18 | v15+ g3+ g2+ g1+
+  run60 t-56b3551396 reverted                 after 98 fire 100 | v15+ g3+ g2+ g1+
+  run61 t-dea5de2a48 reverted                 after 4 fire 6 | v15+ g3+ g2- g1-
+  run63 t-32cbbe307e rescue                   after 33 fire 35 | v15+ g3+ g2+ g1+
+  run63 t-56b3551396 reverted                 after 98 fire 100 | v15+ g3+ g2+ g1+
+  run63 t-b47de9595e rescue                   after 14 fire 16 | v15+ g3+ g2+ g1+
+  run64 t-32cbbe307e rescue                   after 6 fire 8 | v15+ g3+ g2+ g1-
+  run64 t-b47de9595e rescue                   after 13 fire 15 | v15+ g3+ g2+ g1+
+  run65 t-56b3551396 reverted                 after 97 fire 99 | v15+ g3+ g2+ g1+
+  run66 t-b47de9595e rescue                   after 9 fire 11 | v15+ g3+ g2+ g1-
+  run67 t-56b3551396 reverted                 after 96 fire 98 | v15+ g3+ g2+ g1+
+  run68 t-b47de9595e rescue                   after 13 fire 15 | v15+ g3+ g2+ g1+
+  run69 t-32cbbe307e harm (basket declined)   after 2 fire 4 | v15+ g3- g2- g1-
+  run69 t-56b3551396 reverted                 after 97 fire 99 | v15+ g3+ g2+ g1+
+  run72 t-32cbbe307e rescue                   after 7 fire 9 | v15+ g3+ g2+ g1-
+  run72 t-a38af7fbd2 neutral kept             after 15 fire 17 | v15+ g3+ g2+ g1+
+  run73 t-56b3551396 reverted                 after 98 fire 100 | v15+ g3+ g2+ g1+
+  run73 t-b47de9595e rescue                   after 13 fire 15 | v15+ g3+ g2+ g1+
+
+local summary (events that fire under each guard):
+  harm (basket declined)   n= 1 v15=1 g3=0 g2=0 g1=0
+  neutral kept             n= 2 v15=2 g3=2 g2=2 g1=1
+  probable rescue          n= 5 v15=5 g3=5 g2=5 g1=5
+  rescue                   n= 9 v15=9 g3=9 g2=9 g1=6
+  reverted                 n=24 v15=24 g3=23 g2=22 g1=19
+
+race 51 train checkout-time cheaper swaps (signature only; code or model unknown):
+  kept & failed              n=21 v15-possible=20 g3=8 g2=7 g1=3
+  kept & passed              n= 8 v15-possible=8 g3=6 g2=6 g1=3
+  reverted                   n= 2 v15-possible=2 g3=1 g2=1 g1=0
+  superseded                 n= 4 v15-possible=4 g3=1 g2=1 g1=0
+
+race 52 train checkout-time cheaper swaps (signature only; code or model unknown):
+   t-268da0f9b4 5FRa6j superseded left after 6 writes 1 fire 7 | v15+ g3+ g2+ g1-
+   t-268da0f9b4 5FRa6j kept & passed left after 3 writes 1 fire 4 | v15+ g3- g2- g1-
+   t-d2d6d53579 5FRa6j reverted left after 4 writes 2 fire 6 | v15+ g3+ g2- g1-
+   t-2a1f5b1683 5FRa6j reverted & no order left after 4 writes 2 fire 6 | v15+ g3+ g2- g1-
+   t-268da0f9b4 5CAQAg kept & failed left after 6 writes 1 fire 7 | v15+ g3+ g2+ g1-
+   t-268da0f9b4 5CAQAg reverted left after 3 writes 1 fire 4 | v15+ g3- g2- g1-
+   t-d2d6d53579 5CAQAg reverted left after 5 writes 2 fire 7 | v15+ g3+ g2+ g1-
+   t-2a1f5b1683 5CAQAg reverted & no order left after 4 writes 2 fire 6 | v15+ g3+ g2- g1-
+  kept & failed              n=10 v15-possible=8 g3=6 g2=6 g1=1
+  kept & passed              n= 9 v15-possible=8 g3=3 g2=3 g1=1
+  reverted                   n= 6 v15-possible=6 g3=5 g2=4 g1=2
+  reverted & no order        n= 2 v15-possible=2 g3=2 g2=0 g1=0
+  superseded                 n= 6 v15-possible=6 g3=4 g2=4 g1=2

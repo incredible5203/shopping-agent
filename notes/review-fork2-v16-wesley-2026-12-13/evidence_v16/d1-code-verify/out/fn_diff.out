@@ -1,0 +1,21 @@
+== buy_holds: source line 12291, v16 line 13505
+   --- 
+   +++ 
+   @@ -59,0 +60,3 @@
+   +    picked = self.silent_hold()
+   +    if picked:
+   +        return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
+== call_reply: source line 12155, v16 line 13361
+   --- 
+   +++ 
+   @@ -104,0 +105,2 @@
+   +    if self.is_refuse(name, args) and self.order_proven('refuse call'):
+   +        return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
+   @@ -120,0 +123,3 @@
+   +        turned = self.sound_end()
+   +        if turned:
+   +            return turned
+   @@ -128,0 +134,3 @@
+   +    if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
+   +        self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
+   +        return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'

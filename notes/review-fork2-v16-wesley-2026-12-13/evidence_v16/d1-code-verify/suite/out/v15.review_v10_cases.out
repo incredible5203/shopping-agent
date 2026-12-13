@@ -1,0 +1,95 @@
+ok  W1 stray_false: a line whose category shares no word with the item is bought
+ok  W1 stray_finish: finish and bare_finish buy it
+ok  W2 additive_qty: a doubled line on an additive tool is mended and bought
+BAD W3 offer_step: only the shelf offer is rewritten
+    step 'Offer the shopper a choice of brands before choosing'
+        proposed 'Which brand would you like: Vexbelvo or Colt?'
+        sent     ['Which brand would you like: Vexbelvo or Colt?']
+    step 'show the shopper what the shelf offers for cola'
+        proposed 'Which would you like?'
+        sent     ['Which would you like?']
+ok  W3 two_choose_steps: the delivery question is sent
+ok  W4 pick_stopwords: no-preference replies keep the cheapest pick
+BAD W5 value_ground: only the two inferred readings are dropped
+    ERROR TypeError: Interview.grounded_needs() takes 3 positional arguments but 4 were given
+ok  W5 gate_value_drop_loop: "100% wool" holds
+ok  W6 silent_loop: ranges and alternatives are bought
+BAD W6 silent_veto: only the two contradictions are vetoed
+    ERROR AttributeError: 'Loom' object has no attribute 'silent_check'
+ok  W7 defer_hold: a consent with deferral words buys
+BAD W8 reserve: approval + total + brand with 3 messages leaves 1 interview message
+    vW approval only                2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+    vW approval + total             2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+    vW approval + brand             2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+    vW total + brand                2:1(r1,h0)  3:2(r1,h0)  4:3(r1,h0)  5:4(r1,h0)  6:5(r1,h0)
+    vW approval + total + brand     2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+    vW show + approval + total      2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+ok  W9 approval_twice: one approval
+BAD W9 reask_last_round: the re-ask's refusal is read
+    vW replies=['Thanks.', 'Let me think about it.', "No, don't order it."] -> go=True messages=2 refused=[]
+         'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+         'May I place the order?' -> 'Let me think about it.'
+    vW replies=['Thanks.', 'Let me think about it.', 'Yes, go ahead.'] -> go=True messages=2 refused=[]
+         'For your information, the hoodie is made by Brandon.' -> 'Thanks.'
+         'May I place the order?' -> 'Let me think about it.'
+ok  proven_room: with 3 steps left the basket is bought
+BAD Codex A1: no over-budget order at the last step; a valid one is bought
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex A2: bare_finish honours a recorded refusal
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex B: a same-unit cap holds; an unstated unit keeps v8's rule
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C1: a price change reopens the approval
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C2a: an unknown gate call does not skip the approval
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C2b: a failed send is not a reply
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+BAD Codex C3: an acknowledgement does not release a deferral
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+ok  Codex D: an exclusion is not a pick
+BAD Codex F6: a negated value is not read as wanted
+    D "Not p-h2, anything else is fine.": ended {'p-h1': 1}
+    F6 "Yes, but nothing in red." read as color: red: told ['color: red'] | ended {'p-b': 1}
+    F3 an address question that says "order": sent ['Can you confirm the delivery address for this order?']
+    C1 a price change after the approval: asked 1 ['May I place the order?']
+    C2a a gate call no schema knows: go True | asked 0
+    C2b a failed send: go True | message calls 1 | replies heard 0
+ok  Codex F3: an address question is sent as written
+passed 12 of 25
+exit 0
