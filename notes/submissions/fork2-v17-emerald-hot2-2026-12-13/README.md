@@ -1,6 +1,32 @@
-# fork_2 v17 on emerald/hot2: staged for race 53, not uploaded (December 13, 2026)
+# fork_2 v17 on emerald/hot2: accepted and eligible for race 53 (December 13, 2026)
 
-**Status.** Staged at about 16:25 UTC. The upload is the user's. It is recorded here once it happens.
+**Status.** Staged at about 16:25 UTC. **Uploaded by the user at 16:27 UTC; `ELIGIBLE` at 16:28 UTC.**
+
+| | |
+|---|---|
+| Receipt | `ACCEPTED`, version `06b1ec75-aef3-7d09-8000-bebd468c5870`, agent `train` (its version 4), "Agent submitted successfully", next submission allowed **2026-12-14 10:27:08 UTC** |
+| Upload output | wallet `emerald` (hotkey `5G1ZDXqu…7UfUB`), file `forks/fork_2/agent_v17.py` (784,154 bytes, as staged), inference connected to OpenRouter and set as default |
+| Server status ([16:28 UTC](observations/)) | submitted 16:27:07 UTC, suite 160, **`ELIGIBLE`**, final score **0.9167**, 2 of 2 qualifying successes. Code public from 2026-12-18 16:27 UTC |
+| Pin | none, as staged (`train` v3 was eliminated in race 52) |
+
+## Qualifying result (read at 16:29 UTC)
+
+55 of 60 episodes passed (v13: 56 of 60). The failed episodes' public feedback is in
+[observations/failed-episodes/](observations/failed-episodes/), summarised in
+[qualifying-feedback-summary.txt](observations/qualifying-feedback-summary.txt).
+
+| Task | Runs failed | Category | Reading |
+|---|---|---|---|
+| `t-fc0b16b797` (glasses, decline-correct) | 2 of 2 | `request_not_met` (ordered after 31 steps) | As v13: V1's predicted cost. Whether a decline call was turned into the purchase in code (`sound_end`, V1c) cannot be seen in public feedback; the outcome is v13's |
+| `t-20fcb00ff0` (dining set, held-back table base) | 1 of 2 | `needs_not_found` | The third question bundled "set pieces, table height or table base" and drew a generic answer: the bundled-question settle seen in run74 |
+| `t-6fd2a792df` (cola, held-back pack type) | 1 of 2 | `needs_not_found` | "packaging type or storage type" drew a generic answer; it bought `p-49ac068a9d5b`. v13 also failed one run of this task |
+| `t-4c419a2ae3` (shirt) | 1 of 2 | `request_not_met` | Three generic answers; it bought `p-0c1c16301837`. Passed both in v13 |
+
+**Reading.** Each failure is interview variance or V1's known decline-task cost. No failure shows a decline or an
+end-path step in the public calls (every failed run ended with an ordinary `submit_purchase`).
+
+**Now.** No local paid run on the inference account until race 53 ends. After the race: the pre-registered judge
+and Wesley's readout.
 
 **For.** The user, who runs the upload; Kevin's builder session, which records the receipt.
 
