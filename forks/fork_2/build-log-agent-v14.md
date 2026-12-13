@@ -171,8 +171,29 @@ adapted from Codex's `trace_cross.py`; [out/build/cross_replay.out](analysis/v14
 model reversing a correct `pick_swap` and declining. This is evidence against reviews kept in force, and a case where
 the model's trust in the review cost a basket.
 
+## Gate 3: F1 on race 52 (pre-registered in the plan)
+
+**The harvest.** Race 52's details were released between 03:23 and 03:43 UTC. The harvest ran 03:43-04:46 UTC: 23
+agents and 4,140 episodes.
+
+**The result passes.** `field_silent.py 52` gives identical output for v13 and v14 (details in
+[the race-52 judgement](analysis/race52-judgement-2026-12-13.md), section 4).
+- **No moves added.** v14 adds no move off accepted listings.
+- **No gains lost.** It keeps both of v13's moves onto accepted listings with 20 steps left.
+- **No holds removed.** Race 52 has no key-name mismatch on a placed order with a heard requirement.
+
+**A departure, recorded.** The replay engine's role table had no race-52 tool names.
+- **The extension.** It adds names only:
+  - two worlds finish through one tool with a mode argument (`MODE_ROLE`);
+  - two new success keys;
+  - `line_count` is preferred when a cart row has several count candidates.
+- **The regression check.** Races 49-51, rerun with the extended engine, give the same v12 (`field_own.py`) and v13
+  (`field_silent.py`) output as before, compared after sorting.
+- **A first attempt was corrected.** It read `item_amount` as a price everywhere, which broke race 49, where it is
+  the count. See [the race-52 judgement](analysis/race52-judgement-2026-12-13.md), section 2.
+- **The gate's result is unaffected.** Gate 3's numbers are the same under both versions of the extension.
+
 ## Still to come
 
-1. **The race-52 check** (plan, gate 3). Race 52's details were not yet released at 02:23 UTC. A poll every 20
-   minutes starts the harvest when they are.
-2. **The freeze** as `agent_v14.py` (`build_fork.py --freeze`), after gate 3. Then the three reviews.
+1. **The freeze** as `agent_v14.py` (`build_fork.py --freeze`).
+2. **The three reviews.**

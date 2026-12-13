@@ -47,18 +47,36 @@ ROLE = {
     'queryItems': 'search', 'read': 'open', 'setToCart': 'cart', 'bagList': 'cart_view', 'buyItem': 'buy', 'passOrder': 'refuse', 'sayBuyer': 'ask',
     'hunt': 'search', 'itemInspect': 'open', 'listingsLineUp': 'compare', 'selectionAdd': 'cart', 'itemsBag': 'cart_view', 'buy': 'buy',
     'refuseNow': 'refuse', 'buyerMessage': 'ask',
+    # race 52 (three worlds), added after race 52's harvest (a recorded departure); two worlds finish through one tool
+    # whose mode argument picks buying or declining (MODE_ROLE)
+    'listings_query': 'search', 'shelf_narrow': 'browse', 'item_examine': 'open', 'stash_to_basket': 'cart',
+    'summary_my_items': 'cart_view', 'order_end': 'finish', 'message': 'ask',
+    'ItemsQuery': 'search', 'DataFullSpecs': 'open', 'ItemDescribe': 'offer', 'OptionsLineUp': 'compare',
+    'HoldToBasket': 'cart', 'SummaryMyItems': 'cart_view', 'TaskWrapUp': 'finish', 'BuyerSay': 'ask',
+    'query_listings': 'search', 'sift_inventory': 'browse', 'show_item': 'open', 'match_up_items': 'compare',
+    'hold_item': 'cart', 'order_item': 'buy', 'pass_request': 'refuse', 'ask_shopper': 'ask',
 }
+MODE_ROLE = {'TaskWrapUp': ('LookupUsing', {'commit': 'buy', 'no_order': 'refuse'}),
+             'order_end': ('lookup_using', {'checkout': 'buy', 'pass': 'refuse'})}
 PID = re.compile(r'^p-[0-9a-f]{12}$')
 COUNT = re.compile(r'qty|quant|count|amount|units|number|volume|how_?many|total|pieces', re.I)
 NOT_COUNT = re.compile(r'price|cost|due|subtotal|charge|fee|cents|total_cost|grand|running', re.I)
-SUCCESS_KEYS = ('success_flag', 'accepted', 'worked', 'was_applied', 'applied', 'fine_flag', 'fine_result')
+# race 52's hold_item rows carry both 'item_amount' (a price there; a count in race 49) and 'line_count': when a row has
+# several count candidates and one of these names, that one is the count
+COUNT_PREFERRED = ('line_count',)
+SUCCESS_KEYS = ('success_flag', 'accepted', 'worked', 'was_applied', 'applied', 'fine_flag', 'fine_result',
+                'was_fine', 'went_through')
 
 
 def calls_of(body):
     out = []
     for s in body.get('interaction') or []:
         for c in s.get('calls') or []:
-            out.append({'step': s['step_index'], 'tool': c.get('tool_name'), 'role': ROLE.get(c.get('tool_name')),
+            role = ROLE.get(c.get('tool_name'))
+            if c.get('tool_name') in MODE_ROLE:
+                key, modes = MODE_ROLE[c.get('tool_name')]
+                role = modes.get(str((c.get('args') or {}).get(key)))
+            out.append({'step': s['step_index'], 'tool': c.get('tool_name'), 'role': role,
                         'args': c.get('args') or {}, 'obs': c.get('observation'), 'msg': s.get('message'),
                         'reply': s.get('shopper_message')})
     return out
@@ -99,7 +117,10 @@ def _lines_list(node):
                 lines = []
                 for r in x:
                     ids = [y for y in r.values() if isinstance(y, str) and PID.match(y)]
-                    qs = [y for k, y in r.items() if isinstance(y, int) and not isinstance(y, bool) and COUNT.search(k) and not NOT_COUNT.search(k)]
+                    qk = [(k, y) for k, y in r.items() if isinstance(y, int) and not isinstance(y, bool) and COUNT.search(k) and not NOT_COUNT.search(k)]
+                    if len(qk) > 1:
+                        qk = [(k, y) for k, y in qk if k in COUNT_PREFERRED] or qk
+                    qs = [y for _, y in qk]
                     if len(ids) != 1 or len(qs) != 1:
                         lines = None
                         break
