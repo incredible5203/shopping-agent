@@ -70,9 +70,13 @@ From Wesley's review, not re-run here:
   questions.
 
 **A race-52 case.** `t-fa91401549`, both validators.
-- The last message was a choose-gate message: "I chose the business laptops in your cart because …".
+- The last message was "I chose the business laptops in your cart because …".
 - The planter question then had no message left.
 - `sasu_v8` re-asked the colour and passed both runs.
+- **Corrected December 13, after the v15 reviews.** This first called the message a choose-gate message. It cannot
+  be: the gate fires only before the first cart line, and the cart was set at step 19, the message sent at step 23.
+  It was most likely a model-sent choose-stage step under v13's reserve, which G1 removes, so the case is most likely
+  within G1's reach.
 
 **The pass cost is not measured.** The reviews put it at 0 to 3 runs per race. That is inside one race's noise, so G1
 is judged on its mechanism (section 1, "The judge").
@@ -123,7 +127,8 @@ episodes. The source passes the same race tasks without the gate.
    runs.
 2. **Every offline check against v14, line by line** (`full_suite.sh`, 46 checks).
    - A changed output must be a budget or choose-gate decision.
-   - `process_steps.py`'s choose cases and the choose cases in `choose_told.py` and `review_v9_cases.py` encode the
+   - `process_steps.py`'s choose cases and the choose cases in `choose_told.py` and `review_v9_cases.py` (corrected
+     December 13: `review_v9_cases.py` errors on both builds and measured nothing) encode the
      gate itself. They change role, as `interview.py` did for P-D, and each is listed with the source's behaviour on
      it (read as code).
 3. **The cross-replay of v14's smoke recordings** (run68-71) on the v15 bytes (`cross_replay_v14.py`, adapted).
@@ -146,8 +151,19 @@ episodes. The source passes the same race tasks without the gate.
     does not stop the freeze by itself.
   - A loss from anything else stops the freeze until it is traced.
 
-**The race measures** (pre-registered for the first race v15 runs, if it is submitted; `train` against `sasu_v8`,
-paired by task on the shared validator, with the frozen tools as repaired in section 2, P2):
+> **Replaced December 13, after the v15 reviews** (approved by the user). The measures below are unfit as a judge:
+> - G1-1 counts unused slots G1 cannot touch;
+> - G1-2 is borderline;
+> - G1-3 depends on the cart reader;
+> - G1-4's band is about one null SD.
+>
+> The race-52 baselines quoted are all-run figures, though the pairing says "shared validator"; on the shared
+> validator they are 5 against 1 and 196 against 207. The judge is now
+> [the race-53 pre-registration](analysis/race53/preregistration-race53.md): LS primary, G1-2 secondary, G1-3 a
+> tripwire, G1-4 and the endgame reported.
+
+**The race measures, as first drafted** (pre-registered for the first race v15 runs, if it is submitted; `train`
+against `sasu_v8`, paired by task on the shared validator, with the frozen tools as repaired in section 2, P2):
 
 | | Measure | Race 52 (v13) | Prediction for v15 |
 |---|---|---|---|

@@ -128,10 +128,11 @@ confounded episodes are replaced by their reruns (run70, run71).
 | Basket goals of 24 | **18** (+1 unjudged) | 16 | 15 |
 | Baskets declined | **0** | 1 (basket 2) | 1 (basket 6) |
 | Choose-gate events | **0** | 7 | |
-| Interview questions (36 episodes) | 108 | 107 | |
+| Property questions (36 episodes; corrected December 13) | 108 | 106 (+1 message naming no property) | |
 
 **G1 acts as built.** The choose gate never runs, and the freed messages become interview questions. On the replica
-few episodes have a choose-stage step (section "The message audit"), so the question count moves by one.
+few episodes have a choose-stage step (section "The message audit"), so the property-question count moves by two
+(+3 by Wesley's classifier). This first said "by one": the 107 counted a choose-gate message as a question.
 
 **Against v14, task by task.**
 - **Gained:** basket 2 (`t-2f74bb051d`…). v14 declined it at the step limit; v15 bought three goals right, as v13
@@ -140,14 +141,14 @@ few episodes have a choose-stage step (section "The message audit"), so the ques
 
 | Goal v14 bought right | v15 | Cause | G1's part |
 |---|---|---|---|
-| `t-3254025544` (replica) | bought `p-49ac068a9d5b`, request not met | This run's request reading has no choose-stage step, so the reserve and the gates are v14's. It heard "packaging type: cans" and bought the single can whose record has no "pack type" key. `silent_hold` searched for "one can or one bottle" and found nothing: the "X or Y" value is not split (Wesley's review, 3.5). v13 lost it the same way, and v14's run took another path | **None.** The episode has no choose-stage step; model variance on a known reading defect |
-| `t-6fd2a792df` (replica, the cola with held-back "pack type: single") | bought `p-49ac068a9d5b`, needs not found | v14 heard "pack type: single" from its **first** question ("pack size or storage type"). Its choose-gate message ("…would you like me to go through the single-pack options?") drew nothing. v15's first question led with a decoy ("packaging type or pack size") and drew "anything works". Its two later questions did not name pack type. That is the capture path | **Indirect at most.** The plan predicted a cost through the missing gate message, and that is not what happened: v14's gate message drew nothing. The first question comes from the plan model. Its input now shows three free messages instead of two, so G1 may have changed the plan's order. The loss itself is the capture path |
+| `t-3254025544` (replica) | bought `p-49ac068a9d5b`, request not met | This run's request reading has no choose-stage step, so the reserve and the gates are v14's. **Corrected December 13 (v15 reviews):** v15 carted the Pepsi listing `p-69b1d52e8e6e` (`pack type: single`, labelled correct). The checkout hold, `unstated_need` (AST-identical to the source), held it because "single" does not literally state "one can or one bottle". The model then swapped to the Vexbelvo can, request not met. This first said the cause was an unsplit "X or Y"; `unstated_need` already splits it | **None.** The episode has no choose-stage step; a source-shared statement hold on a paraphrase |
+| `t-6fd2a792df` (replica, the cola with held-back "pack type: single") | bought `p-49ac068a9d5b`, needs not found | v14 heard "pack type: single" from its **first** question ("pack size or storage type"). Its choose-gate message ("…would you like me to go through the single-pack options?") drew nothing. v15's first question led with a decoy ("packaging type or pack size") and drew "anything works". Its two later questions did not name pack type. That is the capture path | **None** (corrected December 13, after the v15 reviews). The planner gets `max(msg_limit − msg_used, list_cap())` (`agent_v15.py:7631-7632`); the reserve does not enter its input. The different first question is sampling. This first said "indirect at most: its input now shows three free messages instead of two", which is wrong. The loss is the capture path |
 | `t-fa3dff6e42` (replica) | bought `p-1984f9244b19`, **unjudged** (no real episode ordered it) | v15 asked three property questions (v14: two and a gate). The listing meets the request (`closure: slip-on`, 107 against a 550 budget). It is a near twin of `p-0bebc2462d68`, labelled correct in 45 real episodes: same price, same attributes apart from age and decoration | **Not a loss on the evidence.** Most likely correct |
-| `t-dea5de2a48` (basket 6) | bought `p-cc114a0802db`, **unjudged** | The listing states `pack_type: large serve` at 579 against a 665 budget. That meets the task's validated rule. Basket parts are judged by empirical labels only | **Not a loss on the evidence.** Most likely correct |
+| `t-dea5de2a48` (basket 6) | bought `p-cc114a0802db`, **unjudged** | The listing states `pack_type: large serve` at 579 against a 665 budget. It is a same-name, same-price sibling of a listing labelled correct (one label). (Corrected December 13: this first said it "meets the task's validated rule"; the validated rule abstains on it.) Basket parts are judged by empirical labels only | **Not a loss on the evidence.** Most likely correct |
 
 **The stop condition is traced.**
-- **No G1 defect.** No loss is caused by a defect in G1. One (`t-6fd2a792df`) may be indirectly influenced through
-  the plan's input, and it is the capture path, not the predicted gate-message cost.
+- **No G1 defect.** No loss is caused by a defect in G1. G1 has no part in any of them (corrected December 13:
+  `t-6fd2a792df` was first called "possibly indirect, through the plan's input").
 - **Unjudged orders.** With the two unjudged orders counted as likely correct, the smoke reads 27/30 and 19/24.
 
 ## Frozen
@@ -166,7 +167,8 @@ The bytes are frozen as `agent_v15.py` ([record](agent_v15.json)):
 - **The decision** is the user's.
 - **Where.** Only `emerald`/`hot2`: v15 is a near copy of v13 and v14.
 - **When.** The hot2 window opens at 08:04:30 UTC on December 13. Race 53's qualifying closes at 19:00 UTC.
-- **The race measures.** G1-1 to G1-4 (plan, section 1) are frozen with their scripts before any submission.
+- **The race measures.** Restated after the v15 reviews and committed before any submission:
+  [the race-53 pre-registration](analysis/race53/preregistration-race53.md), with LS as the primary measure.
 
 ## For the reviews of v15
 
