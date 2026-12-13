@@ -1,0 +1,1595 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 8.0
+ },
+ {
+  "kind": "item_budgets",
+  "limits": {
+   "router": 1500.0,
+   "cola": 450.0,
+   "dining set": 7550.0,
+   "prescription glasses": 240.0
+  },
+  "total": null,
+  "at": 8.0
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 8.0
+ },
+ {
+  "kind": "calls_scaled",
+  "items": 4,
+  "all_calls": 108,
+  "loop_calls": 78,
+  "at": 8.0
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "router",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 1500,
+     "pick": "cheapest",
+     "musts": [
+      "input voltage: 5V"
+     ]
+    },
+    {
+     "name": "cola",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 450,
+     "pick": "cheapest",
+     "musts": [
+      "dietary needs: halal"
+     ]
+    },
+    {
+     "name": "dining set",
+     "shelf": "dining room sets",
+     "quantity": 1,
+     "budget": 7550,
+     "pick": "any",
+     "musts": [
+      "table feature: bench seating"
+     ]
+    },
+    {
+     "name": "prescription glasses",
+     "shelf": "",
+     "quantity": 1,
+     "budget": 240,
+     "pick": "any",
+     "musts": [
+      "frame: rimless"
+     ]
+    }
+   ],
+   "budget": null,
+   "budget_unit": "US cents",
+   "budget_scope": "each",
+   "in_stock_only": true,
+   "pick": "cheapest",
+   "pick_measure": "price",
+   "messages": 3,
+   "steps": 128,
+   "lookups": [],
+   "rules": [
+    "Send no more than 3 messages to the shopper",
+    "Finish within 128 steps",
+    "Do not suggest substitutes when nothing fits"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 8.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 9.2
+ },
+ {
+  "kind": "early_pages",
+  "item": 1,
+  "pages": 6,
+  "rows": 23,
+  "at": 12.2
+ },
+ {
+  "kind": "early_pages",
+  "item": 2,
+  "pages": 1,
+  "rows": 1,
+  "at": 13.7
+ },
+ {
+  "kind": "early_pages",
+  "item": 3,
+  "pages": 6,
+  "rows": 24,
+  "at": 17.7
+ },
+ {
+  "kind": "early_pages",
+  "item": 4,
+  "pages": 6,
+  "rows": 24,
+  "at": 21.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-173fcf1ca02c",
+   "p-78680c2707d1",
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd"
+  ],
+  "opened": 4,
+  "at": 22.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-ae9cd139b2bc",
+   "p-2c237d16fb79",
+   "p-7aa5c0f82559",
+   "p-2a560c6c65f8"
+  ],
+  "opened": 4,
+  "at": 22.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-9b256345ac07",
+   "p-9c2484ad0b7c",
+   "p-760a60d13365",
+   "p-c5acb6a97758"
+  ],
+  "opened": 4,
+  "at": 23.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-54c8d96d4a4a",
+   "p-a5540c997be1",
+   "p-31d7cf6b1e63",
+   "p-a528611ac181"
+  ],
+  "opened": 4,
+  "at": 23.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-8263fbf90ea9",
+   "p-c9d5f22175c8",
+   "p-3fabd400a9b9",
+   "p-fd768a4d4d29"
+  ],
+  "opened": 4,
+  "at": 24.2
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-397269a096ba",
+   "p-dea487d0939f",
+   "p-686bf74697d1",
+   "p-895d4bb366d9"
+  ],
+  "opened": 4,
+  "at": 24.7
+ },
+ {
+  "kind": "first_moves",
+  "rows": 104,
+  "opened": 24,
+  "at": 24.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-b63793f5d4b5",
+   "p-d878b58dc787",
+   "p-5fdf6423a6b0",
+   "p-0d79f73a2234"
+  ],
+  "opened": 4,
+  "at": 24.9
+ },
+ {
+  "kind": "plan_light",
+  "cost": 0.0017,
+  "guess": 0.0282,
+  "loop_room": 0.0141,
+  "at": 24.9
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "power consumption",
+    "hint": "run off a power bank during load-shedding"
+   },
+   {
+    "item": 1,
+    "label": "plug type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "max upload speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "maximum download speed",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "ports",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "wifi standard",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "network",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "connectivity speed",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "packaging type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "pack type",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "organic",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "flavor",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "pack size",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "color family",
+    "hint": ""
+   },
+   {
+    "item": 2,
+    "label": "storage type",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "seats",
+    "hint": "sister and her husband are coming over for supper, and the kids tag along too"
+   },
+   {
+    "item": 3,
+    "label": "style",
+    "hint": "the dining nook's become a proper little production"
+   },
+   {
+    "item": 3,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "set pieces",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "table base",
+    "hint": ""
+   },
+   {
+    "item": 3,
+    "label": "table height",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "color",
+    "hint": "a fresh face on the front of the house, I want to like what I see"
+   },
+   {
+    "item": 4,
+    "label": "shape",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "power lenses",
+    "hint": ""
+   },
+   {
+    "item": 4,
+    "label": "gender",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "power consumption",
+    "plug type",
+    "max upload speed",
+    "maximum download speed",
+    "ports",
+    "wifi standard",
+    "network",
+    "connectivity speed"
+   ],
+   "2": [
+    "packaging type",
+    "pack type",
+    "organic",
+    "flavor",
+    "pack size",
+    "color family",
+    "storage type",
+    "capacity"
+   ],
+   "3": [
+    "seats",
+    "style",
+    "material",
+    "shape",
+    "set pieces",
+    "table base",
+    "table height",
+    "seating capacity"
+   ],
+   "4": [
+    "color",
+    "shape",
+    "power lenses",
+    "gender",
+    "lens type",
+    "metal",
+    "prescription",
+    "options"
+   ]
+  },
+  "at": 39.6
+ },
+ {
+  "kind": "ask",
+  "q": "What power consumption or plug type would you like for the router?",
+  "a": "Pick whichever you like, I won't be fussed.",
+  "at": 39.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "power consumption",
+   "plug type"
+  ],
+  "next": [],
+  "short": true,
+  "at": 41.6
+ },
+ {
+  "kind": "ask",
+  "q": "What seats or style would you like for the dining set?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 41.6
+ },
+ {
+  "kind": "list_settled",
+  "item": 3,
+  "done": [
+   "seats",
+   "style"
+  ],
+  "next": [],
+  "short": true,
+  "at": 43.1
+ },
+ {
+  "kind": "ask",
+  "q": "What color, shape or power lenses would you like for the prescription glasses?",
+  "a": "That's a blank page for me, so fill it in as you see fit.",
+  "at": 43.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 4,
+  "done": [
+   "color",
+   "shape",
+   "power lenses"
+  ],
+  "next": [],
+  "short": true,
+  "at": 44.8
+ },
+ {
+  "kind": "turn",
+  "text": "Picks so far: router p-b3255c567af0 (5V, 1070, cheapest fitting), halal cola p-8a5f3dd600fd (79, cheapest fitting), bench-seat dining set p-173fcf1ca02c (2012), and rimless glasses p-78680c2707d1 (146). Adding all four to the bag now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-b3255c567af0\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-8a5f3dd600fd\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-173fcf1ca02c\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   },
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-78680c2707d1\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 51.0
+ },
+ {
+  "kind": "turn",
+  "text": "Each cart line meets its requirements and price limit, so I'm checking out now.",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 54.4
+ },
+ {
+  "kind": "hunt",
+  "steps": 24,
+  "new_rows": 0,
+  "cart": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "at": 54.5
+ },
+ {
+  "kind": "env_fail",
+  "status": 422,
+  "body": "{\"error\": \"invalid_request\", \"detail\": \"one action per call\"}",
+  "at": 54.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "changed": 0,
+  "at": 54.5
+ },
+ {
+  "kind": "read_on",
+  "steps": 18,
+  "sets": 5,
+  "new_rows": 26,
+  "at": 54.7
+ },
+ {
+  "kind": "bound_key",
+  "prop": "frame",
+  "value": "rimless",
+  "keys": [
+   "frame type"
+  ],
+  "at": 54.7
+ },
+ {
+  "kind": "spend_skip",
+  "model": "anthropic/claude-sonnet-5.5",
+  "cost": 0.0082,
+  "guess": 0.0309,
+  "at": 54.7
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-b3255c567af0",
+   "p-8a5f3dd600fd",
+   "p-173fcf1ca02c",
+   "p-78680c2707d1"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 4,
+  "at": 60.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 89,
+  "cost": 0.00921,
+  "calls": 9,
+  "at": 60.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 7.99,
+    "in": 3791,
+    "cached": 0,
+    "written": 0,
+    "out": 1782,
+    "thought": 1270,
+    "usd": 0.0012701,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 2.92,
+    "in": 1018,
+    "cached": 0,
+    "written": 0,
+    "out": 262,
+    "thought": 222,
+    "usd": 0.0002328,
+    "end": "stop"
+   },
+   {
+    "at": 8.0,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "first_moves>read_shape",
+    "seconds": 1.16,
+    "in": 734,
+    "cached": 0,
+    "written": 0,
+    "out": 178,
+    "thought": 122,
+    "usd": 0.0001624,
+    "end": "stop"
+   },
+   {
+    "at": 24.9,
+    "call": "plan",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 14.67,
+    "in": 3862,
+    "cached": 0,
+    "written": 0,
+    "out": 3414,
+    "thought": 2745,
+    "usd": 0.0020932,
+    "end": "stop"
+   },
+   {
+    "at": 39.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.94,
+    "in": 1064,
+    "cached": 0,
+    "written": 0,
+    "out": 314,
+    "thought": 260,
+    "usd": 0.0002634,
+    "end": "stop"
+   },
+   {
+    "at": 41.6,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.48,
+    "in": 1071,
+    "cached": 0,
+    "written": 0,
+    "out": 204,
+    "thought": 154,
+    "usd": 0.0002091,
+    "end": "stop"
+   },
+   {
+    "at": 43.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.72,
+    "in": 1073,
+    "cached": 0,
+    "written": 0,
+    "out": 288,
+    "thought": 208,
+    "usd": 0.0002513,
+    "end": "stop"
+   },
+   {
+    "at": 44.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 6.24,
+    "in": 19316,
+    "cached": 0,
+    "written": 18928,
+    "out": 1450,
+    "thought": 915,
+    "usd": 0.0031298,
+    "end": "tool_calls"
+   },
+   {
+    "at": 51.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 3.33,
+    "in": 20155,
+    "cached": 18928,
+    "written": 736,
+    "out": 500,
+    "thought": 445,
+    "usd": 0.00058038,
+    "end": "tool_calls"
+   },
+   {
+    "at": 54.7,
+    "call": "check.judges",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 5.7,
+    "in": 4573,
+    "cached": 0,
+    "written": 0,
+    "out": 1121,
+    "thought": 1096,
+    "usd": 0.0010178,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    8.0,
+    "first_moves",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    9.2,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    9.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    4,
+    9.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    5,
+    10.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    6,
+    10.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    7,
+    11.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    8,
+    11.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    9,
+    12.2,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    10,
+    12.7,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    11,
+    13.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    12,
+    13.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    13,
+    14.2,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    14,
+    14.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    15,
+    15.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    16,
+    15.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    17,
+    16.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    18,
+    16.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    19,
+    17.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    20,
+    17.7,
+    "first_moves",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    21,
+    18.2,
+    "first_moves>more_rows_for_keys",
+    "find_goods",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    22,
+    18.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    23,
+    19.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    24,
+    19.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    25,
+    20.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    26,
+    20.7,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    27,
+    21.2,
+    "first_moves>read_on",
+    "find_goods",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    28,
+    21.7,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    29,
+    22.2,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    30,
+    22.7,
+    "first_moves>widen",
+    "contrast_products",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    31,
+    23.2,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    32,
+    23.7,
+    "first_moves>widen",
+    "contrast_products",
+    0.49,
+    0.49,
+    1
+   ],
+   [
+    33,
+    24.2,
+    "first_moves>widen",
+    "contrast_products",
+    0.5,
+    0.49,
+    1
+   ],
+   [
+    34,
+    24.7,
+    "interview>widen",
+    "contrast_products",
+    0.24,
+    0.24,
+    1
+   ],
+   [
+    35,
+    39.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    36,
+    41.6,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    37,
+    43.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    38,
+    51.0,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    39,
+    51.0,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    40,
+    51.1,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    41,
+    51.1,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    42,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    43,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    44,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    45,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    46,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    47,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    48,
+    54.4,
+    "run_calls>read_through",
+    "find_goods",
+    0.03,
+    0.0,
+    1
+   ],
+   [
+    49,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    50,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    51,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    52,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    53,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    54,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    55,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    56,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    57,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    58,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    59,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    60,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    61,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    62,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    63,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    64,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    65,
+    54.5,
+    "run_calls>read_through",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    66,
+    54.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    2
+   ],
+   [
+    67,
+    54.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    68,
+    54.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    69,
+    54.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    70,
+    54.5,
+    "run_calls",
+    "trolley_contents",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    71,
+    54.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    72,
+    54.5,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    73,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    74,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    75,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    76,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    77,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    78,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    79,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    80,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    81,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    82,
+    54.6,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    83,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    84,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    85,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    86,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    87,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    88,
+    54.7,
+    "run_calls>read_set",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    89,
+    60.4,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    7.99,
+    0.00127
+   ],
+   "forbid": [
+    1,
+    2.92,
+    0.00023
+   ],
+   "shape": [
+    1,
+    1.16,
+    0.00016
+   ],
+   "plan": [
+    1,
+    14.67,
+    0.00209
+   ],
+   "hear": [
+    3,
+    5.14,
+    0.00072
+   ],
+   "loop": [
+    2,
+    9.57,
+    0.00371
+   ],
+   "check": [
+    1,
+    5.7,
+    0.00102
+   ]
+  },
+  "by_part": {
+   "first_moves": 4,
+   "first_moves>more_rows_for_keys": 4,
+   "first_moves>read_on": 19,
+   "first_moves>widen": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls": 6,
+   "run_calls>read_through": 24,
+   "run_calls>reread_offers": 4,
+   "run_calls>read_set": 18
+  },
+  "paused": 15.64,
+  "waited": 0,
+  "requests": 90,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 60.4
+ }
+]

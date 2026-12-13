@@ -17,7 +17,13 @@ Kept by Kevin's session under the [agent_v14 plan](update-plan-agent-v14-2026-12
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
-| (pending) | after race 52 | The smoke on the bytes to freeze: the subject-shopper replica (30) and six four-goal baskets, as run66 and run67 | 790,153 | | |
+| run68-f2v14-subject-replica | 02:22-02:39 Dec 13 | Smoke on the bytes to freeze (`b20147dc`, build `12584a090`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.50 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 790,153 | $0.3955 | **28/30**; 8 calls refused by the cap, in the last 4 tasks |
+| run69-f2v14-basket4-subject | 02:22-02:32 Dec 13 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.17 --workers 1 --per-episode-calls 120`) | same | $0.0844 | 3/6 complete, **16/24 goals**; 14 calls refused by the cap, all in basket 6 |
+
+**Spend after run68-69.** $13.8069 of $14.00, leaving $0.1931.
+- **When the smoke ran.** It ran after race 52 completed (01:22 UTC).
+- **No race overlap.** None of our agents was in race 53's qualifier list (`train` v3 was eliminated in race 52;
+  `cruz` in race 50), so no race used the inference account.
 
 ## The build
 
@@ -106,9 +112,50 @@ adapted from Codex's `trace_cross.py`; [out/build/cross_replay.out](analysis/v14
 | 20 steps left: failing orders moved onto accepted listings | 1 / 1 / 0 | 1 / 1 / 0 |
 | Steps the runs had: fires on passing orders | 0 / 0 / 0 | 0 / 0 / 0 |
 
+## The smoke on the bytes to freeze, and the stop condition
+
+**A departure: the caps were lowered, and they refused calls.**
+- **Why lowered.** The caps were set to $0.50 and $0.17, against v13's $0.60 and $0.22, so that both caps together
+  stay inside the approved $14.00 ($13.3270 + $0.67 = $13.997).
+- **What happened.** The runner refuses a call when the spend so far plus the call's worst-case estimate passes the
+  cap. A Sonnet call's estimate is above $0.12, so calls were refused near the end of each run, although the actual
+  spend stayed well under the caps. v13's smoke had no refusal.
+- **Where.**
+  - 2 calls each in the replica tasks `t-e0ee1dc390`, `t-e622afe641`, `t-fa3dff6e42` and `t-fc0b16b797`;
+  - 14 calls in basket 6.
+- **What it means.** These five episodes are confounded and do not count as evidence either way.
+
+| Measure | v14 (run68, run69) | v13 (run66, run67) | v12 (run64, run65) |
+|---|---|---|---|
+| Correct of 30 | 28 (4 tasks confounded) | 26 | 30 |
+| Basket goals of 24 | 16 (basket 6 confounded) | 15 | 20 |
+| Baskets declined | 1 (basket 2) | 1 (basket 6) | 0 |
+| `silent_search` events, replica / baskets | 2 / 2 | 5 / 3 | |
+
+**Against v13, task by task.**
+- **Gained** (none confounded): `t-3254025544`, `t-4c419a2ae3` and `t-6fd2a792df`. These are the capture-path and
+  interview cases, so dialogue variance, not F1.
+- **Lost: two cases, so the stop condition applies.** Both are traced below.
+
+| Goal(s) v13 bought right | v14 | Cause | F1's part |
+|---|---|---|---|
+| `t-e622afe641` (replica) | bought `p-0ceb7b672714`, request not met | The cap refused both Sonnet `plan_lanes` calls. The Haiku fallback plan asked style, collar, sleeves, pack size, fit, size and type, and never neckline. The hidden need ("neckline: boat neck") was never heard. v13's Sonnet plan asked "pattern or neckline" and heard it | **None.** No `silent_hold` action in the episode; the loss is the cap's |
+| Basket 2: `t-2f74bb051d`, `t-32cbbe307e`, `t-3553587b35` | the whole basket declined at the step limit | The cart review called the Waffle Lounge Jogger (`p-f1dd99609db5`) "not a sweatshirt or hoodie". The model swapped in the 4818 pullover (`p-b015bb8aa16a`); `pick_swap` swapped the cheaper jogger back under the cheapest pick; the model, still trusting the review, declined with no steps left. The replica labels the jogger **correct** for `t-32cbbe307e` and the pullover `not_the_best_option`: the review was wrong, and `pick_swap` was right | **None.** F1's only action here was the cola's `silent_search` (no move), which v13 makes too (v14's searches are a subset of v13's). The path is v13's code; v13's run took another path |
+
+**The stop condition is traced.** Neither loss is caused by F1.
+
+**The `silent_hold` actions match the offline prediction.**
+- **Gone.** v13's searches on correct lines are gone: "fabric: polyester" (`t-9bcd8e8a37`) and "fastening: slip-on"
+  (`t-fa3dff6e42`). These are the two cross-replay divergences.
+- **Kept.** The `t-a9bf915ffc` rescue (swap to `p-6a8a72d6e843`) happened in both the replica and basket 4, and the
+  cola's search remains.
+
+**A watch item, not F1.** Basket 2 adds a path to candidate 1's record. A wrong negative review was followed by the
+model reversing a correct `pick_swap` and declining. This is evidence against reviews kept in force, and a case where
+the model's trust in the review cost a basket.
+
 ## Still to come
 
-1. **The race-52 check** (plan, gate 3), after race 52 is harvested. It runs `field_silent.py` on race 52, v13
-   against v14.
-2. **The paid smoke** on these bytes, after race 52 completes.
-3. **The freeze** as `agent_v14.py` (`build_fork.py --freeze`), then the three reviews.
+1. **The race-52 check** (plan, gate 3). Race 52's details were not yet released at 02:23 UTC. A poll every 20
+   minutes starts the harvest when they are.
+2. **The freeze** as `agent_v14.py` (`build_fork.py --freeze`), after gate 3. Then the three reviews.
