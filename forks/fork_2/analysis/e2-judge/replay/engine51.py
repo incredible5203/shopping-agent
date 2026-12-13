@@ -68,13 +68,97 @@ SUCCESS_KEYS = ('success_flag', 'accepted', 'worked', 'was_applied', 'applied', 
                 'was_fine', 'went_through')
 
 
+DERIVED = {}        # tool name -> role, learned by learn_roles() for names ROLE does not know
+DERIVED_MODE = {}   # tool name -> (argument, {value: role}), likewise
+
+
+def _shape_role(call, reply):
+    """One call's role read from its shape, without its name (None if unclear)."""
+    args = call.get('args') or {}
+    text = json.dumps(args)
+    ids = re.findall(r'p-[0-9a-f]{12}', text)
+    obs = unwrap(call.get('observation'))
+    inner = obs.get('observation') if isinstance(obs, dict) and isinstance(obs.get('observation'), dict) else obs
+    if reply:
+        return 'ask'
+    lines = _lines_list(inner) if isinstance(inner, (dict, list)) else None
+    if ids and (lines is not None or _whole_selection(args) is not None or (isinstance(inner, dict) and _line_update(inner))):
+        return 'cart'
+    if not ids and lines is not None:
+        return 'cart_view'
+    seen = set(re.findall(r'p-[0-9a-f]{12}', json.dumps(inner)))
+    if len(set(ids)) >= 2 and isinstance(next(iter(args.values()), None), list):
+        return 'compare'
+    if len(set(ids)) == 1 and ids[0] in seen and len(seen) <= 3:
+        return 'open'
+    if not ids and any(isinstance(v, str) and v.strip() for v in args.values()) and len(seen) >= 3:
+        return 'search'
+    return None
+
+
+def learn_roles(bodies):
+    """Learn roles for the tool names ROLE does not know, from a race's bodies (added after the v16 reviews).
+
+    Finishing tools: per tool, the last call of placed runs is a buy and of declined runs a refusal; a tool ending both
+    is split by the string argument whose values never overlap. Other tools: the role most of their calls take by
+    shape (`_shape_role`), at 60% or more. Returns {name: role or (argument, {value: role})} for the names learned.
+    """
+    last = {'buy': [], 'refuse': []}
+    shapes = collections.defaultdict(collections.Counter)
+    for b in bodies:
+        if not b:
+            continue
+        steps = b.get('interaction') or []
+        flat = [(c, s.get('shopper_message')) for s in steps for c in (s.get('calls') or [])]
+        kind = 'buy' if b.get('termination_code') == 'placed_order' else 'refuse' if b.get('termination_code') == 'declined' else None
+        if kind and flat:
+            last[kind].append(flat[-1][0])
+        for c, reply in flat:
+            name = c.get('tool_name')
+            if name in ROLE or name in MODE_ROLE:
+                continue
+            shapes[name][_shape_role(c, reply)] += 1
+    learned = {}
+    names = collections.Counter(c.get('tool_name') for k in last for c in last[k])
+    for name in names:
+        if name in ROLE or name in MODE_ROLE:
+            continue
+        b = [c for c in last['buy'] if c.get('tool_name') == name]
+        r = [c for c in last['refuse'] if c.get('tool_name') == name]
+        if b and r:
+            keys = set.intersection(*[{k for k, v in (c.get('args') or {}).items() if isinstance(v, str)} for c in b + r])
+            for key in sorted(keys):
+                vb = {c['args'][key] for c in b}
+                vr = {c['args'][key] for c in r}
+                if not vb & vr:
+                    learned[name] = (key, {**{v: 'buy' for v in vb}, **{v: 'refuse' for v in vr}})
+                    break
+        elif len(b) >= 2:
+            learned[name] = 'buy'
+        elif len(r) >= 2:
+            learned[name] = 'refuse'
+    for name, counts in shapes.items():
+        if name in learned:
+            continue
+        role, n = max(((k, v) for k, v in counts.items() if k), key=lambda kv: kv[1], default=(None, 0))
+        if role and n >= 0.6 * sum(counts.values()):
+            learned[name] = role
+    for name, role in learned.items():
+        if isinstance(role, tuple):
+            DERIVED_MODE[name] = role
+        else:
+            DERIVED[name] = role
+    return learned
+
+
 def calls_of(body):
     out = []
     for s in body.get('interaction') or []:
         for c in s.get('calls') or []:
-            role = ROLE.get(c.get('tool_name'))
-            if c.get('tool_name') in MODE_ROLE:
-                key, modes = MODE_ROLE[c.get('tool_name')]
+            role = ROLE.get(c.get('tool_name')) or DERIVED.get(c.get('tool_name'))
+            mode = MODE_ROLE.get(c.get('tool_name')) or DERIVED_MODE.get(c.get('tool_name'))
+            if mode:
+                key, modes = mode
                 role = modes.get(str((c.get('args') or {}).get(key)))
             out.append({'step': s['step_index'], 'tool': c.get('tool_name'), 'role': role,
                         'args': c.get('args') or {}, 'obs': c.get('observation'), 'msg': s.get('message'),
