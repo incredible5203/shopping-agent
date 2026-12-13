@@ -15,7 +15,10 @@ Kept by Kevin's session under the [agent_v16 plan](update-plan-agent-v16-2026-12
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
-| (running) | from 09:56 Dec 13 | The smoke on the bytes to freeze | 785,488 | | |
+| run74-f2v16-subject-replica | 09:56-10:12 Dec 13 | Smoke on the bytes to freeze (`18a691d7`, build `7ff2deb47`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 785,488 | $0.4010 | **26/30**; no call refused |
+| run75-f2v16-basket4-subject | 09:56-10:05 Dec 13 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0932 | **19/24 goals** (+1 unjudged), 3/6 complete, none declined; no call refused |
+
+**Spend after run74-75.** $14.8958 of $15.25, leaving $0.3542.
 
 ## The build
 
@@ -77,4 +80,27 @@ diffs in `out/diff_*.txt`).
   - basket 6's `t-b47de9595e`: `p-a6eb681ac7a5` → `p-10dea96f8a77`, the same kind.
 - **The smoke may lose them.** That is the plan's predicted cost.
 
-(The smoke follows.)
+## The smoke on the bytes to freeze, and the stop condition
+
+| Measure | v16 (run74, run75) | v15 (run72, run73) | v14 (run68-71) |
+|---|---|---|---|
+| Correct of 30 | 26 | 26 (+1 unjudged) | 29 |
+| Basket goals of 24 | **19** (+1 unjudged) | 18 (+1 unjudged) | 16 |
+| Baskets declined | 0 | 0 | 1 |
+
+**Against v15, task by task.**
+- **Gained:** `t-6fd2a792df` and `t-fa3dff6e42` (replica), and basket 6's jam goal (v15's was unjudged).
+- **Lost: two goals,** each traced below.
+- **Basket 1's `t-108fbf1075`** went from needs-not-found to unjudged. That is not a loss.
+
+| Goal v15 bought right | v16 | Cause | D1-out's part |
+|---|---|---|---|
+| `t-b47de9595e` (replica, cheapest pick, "colour: brown") | bought `p-a6eb681ac7a5`, not the best option | The model picked the dearer brown cardigan, and the cart review passed it (no better listing named). v15's run picked `p-10dea96f8a77` itself, with no swap. In run73's basket 6, `pick_swap` made exactly this swap (`p-a6eb681ac7a5` → `p-10dea96f8a77`) | **The predicted cost.** A cheapest-pick rescue that `pick_swap` would have made. Recorded; it does not stop the freeze |
+| `t-20fcb00ff0` (replica, held-back "table base: trestle", pick any) | bought `p-173fcf1ca02c`, needs not found | v15's third question led with "table base" and heard "trestle". v16's third question listed it second ("shape, table base or table height") and drew a generic reply: the bundled-question settle, shared with the source | **None.** Not a cheapest-pick task; dialogue variance |
+
+**The stop condition is traced.** No loss comes from a defect in D1-out. One is its predicted cost, and one is
+variance.
+
+## Frozen
+
+(Next.)
