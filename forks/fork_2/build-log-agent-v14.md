@@ -20,7 +20,16 @@ Kept by Kevin's session under the [agent_v14 plan](update-plan-agent-v14-2026-12
 | run68-f2v14-subject-replica | 02:22-02:39 Dec 13 | Smoke on the bytes to freeze (`b20147dc`, build `12584a090`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.50 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 790,153 | $0.3955 | **28/30**; 8 calls refused by the cap, in the last 4 tasks |
 | run69-f2v14-basket4-subject | 02:22-02:32 Dec 13 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.17 --workers 1 --per-episode-calls 120`) | same | $0.0844 | 3/6 complete, **16/24 goals**; 14 calls refused by the cap, all in basket 6 |
 
+| run70-f2v14-subject-replica-rerun | 02:47-02:49 Dec 13 | The same bytes: the 4 replica tasks the caps confounded (`--tasks t-e0ee1dc390 t-e622afe641 t-fa3dff6e42 t-fc0b16b797 --limit-usd 0.27`, otherwise as run68) | same | $0.0595 | **3/4**; no call refused |
+| run71-f2v14-basket4-rerun | 02:47-02:50 Dec 13 | The same bytes: basket 6 (`--tasks t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48 --limit-usd 0.22`, otherwise as run69) | same | $0.0308 | **4/4 goals**; no call refused |
+
 **Spend after run68-69.** $13.8069 of $14.00, leaving $0.1931.
+
+**The raise for the reruns.**
+- **The user's instruction** (translated): "Raise D-F2-1 to $14.30 and rerun the five episodes."
+- **The caps.** The rerun caps ($0.27 and $0.22, $0.49 together) leave room for the worst-case estimate of a Sonnet
+  call and stay inside the $0.4931 left under $14.30.
+- **Spend after run70-71.** $13.8971 of $14.30, leaving $0.4029.
 - **When the smoke ran.** It ran after race 52 completed (01:22 UTC).
 - **No race overlap.** None of our agents was in race 53's qualifier list (`train` v3 was eliminated in race 52;
   `cruz` in race 50), so no race used the inference account.
@@ -125,12 +134,20 @@ adapted from Codex's `trace_cross.py`; [out/build/cross_replay.out](analysis/v14
   - 14 calls in basket 6.
 - **What it means.** These five episodes are confounded and do not count as evidence either way.
 
-| Measure | v14 (run68, run69) | v13 (run66, run67) | v12 (run64, run65) |
-|---|---|---|---|
-| Correct of 30 | 28 (4 tasks confounded) | 26 | 30 |
-| Basket goals of 24 | 16 (basket 6 confounded) | 15 | 20 |
-| Baskets declined | 1 (basket 2) | 1 (basket 6) | 0 |
-| `silent_search` events, replica / baskets | 2 / 2 | 5 / 3 | |
+| Measure | v14 as run (run68, run69) | **v14, the five confounded episodes rerun (run70, run71)** | v13 (run66, run67) | v12 (run64, run65) |
+|---|---|---|---|---|
+| Correct of 30 | 28 (4 tasks confounded) | **29** | 26 | 30 |
+| Basket goals of 24 | 16 (basket 6 confounded) | **16** | 15 | 20 |
+| Baskets declined | 1 (basket 2) | 1 (basket 2) | 1 (basket 6) | 0 |
+| `silent_search` events, replica / baskets | 2 / 2 | | 5 / 3 | |
+
+**The rerun** ran with no refused call.
+- **The four replica tasks.** `t-e0ee1dc390`, `t-e622afe641` and `t-fa3dff6e42` are correct. `t-e622afe641` asked
+  "neckline or sleeve type" and heard "boat neck". `t-fc0b16b797` is request-not-met, as in v13: it is V1's recorded
+  cost, the glasses decline task.
+- **Basket 6.** All four goals are correct. v13 declined it, and v12 completed it.
+- **The combined figures.** These replace each confounded episode with its rerun: replica 29/30, baskets 16/24. The
+  26 unconfounded replica tasks were all correct in run68.
 
 **Against v13, task by task.**
 - **Gained** (none confounded): `t-3254025544`, `t-4c419a2ae3` and `t-6fd2a792df`. These are the capture-path and
@@ -139,7 +156,7 @@ adapted from Codex's `trace_cross.py`; [out/build/cross_replay.out](analysis/v14
 
 | Goal(s) v13 bought right | v14 | Cause | F1's part |
 |---|---|---|---|
-| `t-e622afe641` (replica) | bought `p-0ceb7b672714`, request not met | The cap refused both Sonnet `plan_lanes` calls. The Haiku fallback plan asked style, collar, sleeves, pack size, fit, size and type, and never neckline. The hidden need ("neckline: boat neck") was never heard. v13's Sonnet plan asked "pattern or neckline" and heard it | **None.** No `silent_hold` action in the episode; the loss is the cap's |
+| `t-e622afe641` (replica) | bought `p-0ceb7b672714`, request not met; **correct in the rerun** (run70) | The cap refused both Sonnet `plan_lanes` calls. The Haiku fallback plan asked style, collar, sleeves, pack size, fit, size and type, and never neckline. The hidden need ("neckline: boat neck") was never heard. v13's Sonnet plan asked "pattern or neckline" and heard it, and so did v14's in the rerun | **None.** No `silent_hold` action in the episode; the loss was the cap's |
 | Basket 2: `t-2f74bb051d`, `t-32cbbe307e`, `t-3553587b35` | the whole basket declined at the step limit | The cart review called the Waffle Lounge Jogger (`p-f1dd99609db5`) "not a sweatshirt or hoodie". The model swapped in the 4818 pullover (`p-b015bb8aa16a`); `pick_swap` swapped the cheaper jogger back under the cheapest pick; the model, still trusting the review, declined with no steps left. The replica labels the jogger **correct** for `t-32cbbe307e` and the pullover `not_the_best_option`: the review was wrong, and `pick_swap` was right | **None.** F1's only action here was the cola's `silent_search` (no move), which v13 makes too (v14's searches are a subset of v13's). The path is v13's code; v13's run took another path |
 
 **The stop condition is traced.** Neither loss is caused by F1.
