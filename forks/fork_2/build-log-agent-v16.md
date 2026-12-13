@@ -64,6 +64,10 @@ diffs in `out/diff_*.txt`).
 | `no_wrong_decline` | 2/3 → 1/3 | `t-a9bf915ffc` run29: v15's `pick_swap` swapped to the correct 3199 listing; v16 buys the dearer `p-b015bb8aa16a`. This is **D1-out's predicted cost** (a cheapest-pick rescue lost) |
 | `d123_replay` | stopped on v16 | It called `ep.pick_swap()`. **The check is changed** (`checks/d123_replay.py`): a D1 case on an agent without `pick_swap` is counted "D1 retired". Re-run, v15's output is byte-identical to before. v16 differs only in the D1 rows: 170 retired, and the 4 D1 rescues gone, 7 → 3 turned into a correct order. **The D2 and D3 rows are identical** ([v15](analysis/v16-build/out/d123_replay_v15.out), [v16](analysis/v16-build/out/d123_replay_v16.out)) |
 
+- **Note (December 13, after the v16 reviews).** `d123_replay` reads every replica run present, so its counts drift
+  as runs are added. With run74 present, v15's output shows 8 gains (not 7) and v16's 178 retired (not 170). The
+  row-for-row result is unchanged: D2 and D3 are identical.
+
 **The cross-replay of v15's smoke** ([`cross_replay_v16.py`](analysis/v16-build/cross_replay_v16.py),
 [out](analysis/v16-build/out/cross_replay.out)).
 - **Native replay.** v15 reproduces all 36 recorded episodes exactly.

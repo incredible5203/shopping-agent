@@ -97,7 +97,19 @@ The **one-item hearing gap** remains and widened: −5.7 points in race 51, −1
   `sasu_v8`'s 39.
 - **Held-back pairs never asked** over all episodes: 80 against 64.
 
-**Reading E2-2.** The veto's race-52 cost was near zero, against −64 in races 49-51. Its exposure depends on the
+> **Correction (December 13, after the v16 reviews; approved by the user).** The race-52 replay inputs (needs, parsed
+> replies) were built before the replay engine read race 52's tool names. Only the replay step itself ran on the
+> extended engine. Rebuilt from `raw2` with the extended engine
+> ([outputs](../../../notes/review-fork2-v16-2026-12-13/scripts-kevin/)):
+> - **E2-2.** v12's veto nets **−22** at the steps the runs had (29 harms, 7 rescues) and **−19** with 20 steps left
+>   (28 harms, 9 rescues). There are no decline rescues. **The prediction "net ≤ 0" holds clearly.** The figures 0 and
+>   +1 in the table above, and the reading below that the veto's race-52 cost was near zero, are wrong.
+> - **The `silent_hold` counts of section 4** become 1645/458/625/719 (failing with no heard requirement, failing
+>   silent, passing with none, passing silent). With 20 steps left there are 3 moves onto accepted listings.
+> - **Gate 3's conclusion stands:** v13 and v14 are identical on the rebuilt inputs.
+> - Wesley's v16 review found the difference (J8).
+
+**Reading E2-2 (as first written; corrected above).** The veto's race-52 cost was near zero, against −64 in races 49-51. Its exposure depends on the
 worlds: race 52's three worlds show few heard requirements on placed orders (951 passing and 1,707 failing orders
 had none). V1's removal stays justified by races 49-51. Race 52 neither adds evidence for it nor against it.
 
@@ -147,7 +159,9 @@ the order of example lines with equal sort keys can differ between runs.
 
 ## 4. v14 gate 3: F1 on race 52 passes
 
-`field_silent.py 52`, v13 against v14 (the build bytes, `b20147dc`), with the extended engine:
+`field_silent.py 52`, v13 against v14 (the build bytes, `b20147dc`), with the extended engine. (The inputs were rebuilt
+after the v16 reviews; see the correction in section 2. On them, v13 and v14 are again identical, with 3 moves onto
+accepted listings with 20 steps left instead of 2.)
 
 | | v13 | v14 |
 |---|---|---|

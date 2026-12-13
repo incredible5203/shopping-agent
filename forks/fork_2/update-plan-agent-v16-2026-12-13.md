@@ -18,13 +18,20 @@ user's instruction (translated): "Keep v15 as a submission candidate, build v16,
 - `pick_swap` (D1, fork-only since v4) runs on the model's checkout call whenever more than `tail()` + 1 steps are
   left.
 - Under a cheapest pick, it swaps a cart line for the cheapest proven listing, keeping only `tail()` steps.
-- The source has no such action. It leaves the cheapest-pick rule to the ledger and the model.
+- The source has no such action. It leaves the cheapest-pick rule to the ledger and the model. **Corrected December
+  13, after the v16 reviews:** the source does have a disciplined late cheapest swap (`check_swaps`, `late_swap`,
+  `swap_checkout`). It swaps only after the store refused a checkout, with an independent check verdict, and checks
+  out in the same handling, so the model has no window to revert. v16 keeps it, AST-identical. What the source lacks
+  is a code swap on the model's first checkout call.
 
 **The defect** (confirmed in the code; the race attribution is by signature).
 - **The fixture.** When the model reverts the swap, the first executed checkout lands on the last step, and a store
   note refusing it leaves nothing. Wesley's fixture reproduces this in v8, v13, v14 and v15, and not in v0 or v3.
 - **The races.** In race 52, both runs of `t-2a1f5b1683` show the swap-and-revert signature and ended with no order.
-- **Reverts.** The model reverted 15 of 27 recorded swaps.
+- **Reverts.** The model reverted 15 of 27 recorded swaps. (Corrected December 13, Wesley's v16 review: over
+  run40-run73, 41 swaps, 25 ending with the old line. 16 of those are one basket artefact, in which the brief gave
+  the sneakers item the router goal's cheapest rule. In the 5 judged disputes over the kind of item, the labels side
+  with the code.)
 - **The basket case.** In v14's run69, basket 2 swung between the jogger and the pullover until the step limit, the
   cart review and `pick_swap` deciding one line.
 

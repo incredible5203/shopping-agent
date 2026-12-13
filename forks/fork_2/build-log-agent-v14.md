@@ -185,6 +185,10 @@ agents and 4,140 episodes.
 
 **The result passes.** `field_silent.py 52` gives identical output for v13 and v14 (details in
 [the race-52 judgement](analysis/race52-judgement-2026-12-13.md), section 4).
+
+> **Note (December 13, after the v16 reviews).** The race-52 replay inputs had been built before the engine read race
+> 52's tools. Rebuilt with the extended engine, v13 and v14 are still identical, so the gate's result is unchanged.
+> The absolute counts and the race-52 E2-2 figures change (the race-52 judgement, section 2).
 - **No moves added.** v14 adds no move off accepted listings.
 - **No gains lost.** It keeps both of v13's moves onto accepted listings with 20 steps left.
 - **No holds removed.** Race 52 has no key-name mismatch on a placed order with a heard requirement.

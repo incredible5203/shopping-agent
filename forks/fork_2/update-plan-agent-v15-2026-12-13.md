@@ -203,7 +203,7 @@ the capture-path re-ask, is dropped (below). M1 stays an instrument for later in
 | The capture-path re-ask | **Dropped** | Re-asks yield less than fresh properties in races 50-52 (Wesley's Curlew2 comparison); M1 failed on race 52 |
 | Curlew2 grafts (width, re-ask, price re-search, forced nearest basket, leaner search) | **None** | Refuted or rejected on race data in both reviews |
 | V1's completion (`cart_sound`, `proven_picks`) | **Queued** | No measured cost yet; its own replay judge |
-| One arbitration between the cart review and `pick_swap` | **Queued** | Basket 2's trace; candidate 1's record (overriding a negative review was right 36 of 49 times) shapes its judge |
+| One arbitration between the cart review and `pick_swap` | **Superseded by v16** (December 13): `pick_swap` was removed (D1-out), which ends the conflict without an arbitration layer | Basket 2's trace; candidate 1's record (overriding a negative review was right 36 of 49 times) shapes its judge |
 | The value-only fallback rule (GUIDE's own text, for the text and facts tests) | **Queued, low** | No race loss traced |
 | `PLAN` rule 2 and `spread_text` | **Queued** | Persistent but unproven; pooled over races |
 | `silent_hold` on request conditions (arrival, stock) | **Queued, low** | Step cost only |
