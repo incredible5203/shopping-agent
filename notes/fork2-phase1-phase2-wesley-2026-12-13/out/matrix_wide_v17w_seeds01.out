@@ -1,0 +1,81 @@
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 3120, baskets 396; arms ['wide', 'v17w']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                wide                              v17w
+   A      27/30 28/30  91.7% [91.7%; 0.0]  28/30 27/30  91.7% [91.7%; 0.0]
+   B      17/30 20/30  61.7% [80.4%; 7.0]  16/30 16/30  53.3% [69.6%; 7.0]
+   C      26/30 25/30  85.0% [85.0%; 0.0]  25/30 25/30  83.3% [84.7%; 0.5]
+   D      19/30 18/30  61.7% [77.1%; 6.0]  15/30 18/30  55.0% [66.0%; 5.0]
+   ALL                 75.0% [84.1%; 3.2]               70.8% [79.1%; 3.1]
+   B,C,D               69.4% [81.2%; 4.3]               63.9% [74.2%; 4.2]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        1/30                              3/30          
+   B                        5/30                              4/30          
+   C                        1/30                              6/30          
+   D                        7/30                              7/30          
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   v17w against wide
+      cell A: pairs  60; v17w only  3, wide only  3; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 3 / 3
+      cell B: pairs  60; v17w only  7, wide only 12; net  -5 (-8.3%); z = -1.15; p = 0.36   | both judged: 3 / 5
+      cell C: pairs  60; v17w only  2, wide only  3; net  -1 (-1.7%); z = -0.45; p = 1.00   | both judged: 2 / 2
+      cell D: pairs  60; v17w only  7, wide only 11; net  -4 (-6.7%); z = -0.94; p = 0.48   | both judged: 2 / 6
+      all cells: v17w only 19, wide only 29; net -10; z = -1.44; p = 0.193   | both judged: 10 / 16, z = -1.18
+      race-like cells B, C, D: v17w only 16, wide only 26; net -10; z = -1.54; p = 0.164   | both judged: 7 / 13, z = -1.34
+      basket goals (K cells): pairs 90; v17w only 10, wide only 5; net +5; z = +1.29
+      THE RULE: race-like cells B, C, D and basket goals: v17w only 26, wide only 31; net -5; z = -0.66   | every cell and basket goals: 29 / 34; z = -0.63
+      held-back needs heard on the same episodes: v17w 35 of 64, wide 34 of 64; episodes where v17w heard more 9, fewer 9
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     wide                27.5            0.0            1.5            1.0            0.0            0.0            0.0            0.0         0.0             2.0
+   A     v17w                27.5            0.5            1.5            0.0            0.5            0.0            0.0            0.0         0.5             2.0
+   B     wide                18.5            0.0            2.5            1.0            1.0            0.0            0.0            7.0         0.0             2.0
+   B     v17w                16.0            0.0            2.0            2.5            2.5            0.0            0.0            7.0         0.0             2.0
+   C     wide                25.5            0.0            3.0            1.5            0.0            0.0            0.0            0.0         0.0             2.0
+   C     v17w                25.0            0.5            2.5            1.5            0.0            0.0            0.0            0.5         0.5             2.0
+   D     wide                18.5            0.0            1.5            3.0            1.0            0.0            0.0            6.0         0.0             2.0
+   D     v17w                16.5            0.0            2.0            4.5            2.0            0.0            0.0            5.0         0.0             2.0
+   ALL   wide                22.5            0.0            2.1            1.6            0.5            0.0            0.0            3.2         0.0             2.0
+   ALL   v17w                21.2            0.2            2.0            2.1            1.2            0.0            0.0            3.1         0.2             2.0
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     wide                        1.5                   0.0                   0.0                   0.0        0.0
+   A     v17w                        0.0                   1.0                   0.5                   0.0        0.5
+   B     wide                        3.5                   0.5                   5.5                   1.0        2.5
+   B     v17w                        2.5                   0.5                  10.0                   0.0        3.5
+   C     wide                        2.5                   0.0                   1.0                   0.0        1.0
+   C     v17w                        1.5                   0.0                   2.0                   0.5        1.0
+   D     wide                        2.0                   1.5                   6.5                   0.5        2.5
+   D     v17w                        2.0                   1.5                   8.5                   0.5        4.0
+   ALL   wide                        2.4                   0.5                   3.2                   0.4        1.5
+   ALL   v17w                        1.5                   0.8                   5.2                   0.2        2.2
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     wide        13 of  16 ( 81%)      3.00        0.00 / 0.00            18.1       17.6 /  6.7          0.0171 (0.0716)     100%         20 /   0            0          0         7
+   A     v17w        14 of  16 ( 88%)      3.00        0.00 / 0.00            18.4       20.1 /  6.6          0.0147 (0.0510)     100%         20 /   0            0          0         9
+   B     wide         8 of  16 ( 50%)      3.00        1.17 / 0.00            18.1       27.8 / 10.1          0.0212 (0.0739)     100%         26 /   1            0         19        46
+   B     v17w        11 of  16 ( 69%)      3.00        1.18 / 0.00            17.6       27.3 /  9.3          0.0168 (0.0695)     100%         19 /   0            0          0        48
+   C     wide         9 of  16 ( 56%)      3.00        0.00 / 1.47            18.9       20.2 /  7.7          0.0175 (0.0727)     100%         22 /   0            0          0        25
+   C     v17w         7 of  16 ( 44%)      3.00        0.00 / 1.45            18.1       18.9 /  8.6          0.0168 (0.0715)     100%         25 /   0            0          0        20
+   D     wide         4 of  16 ( 25%)      3.00        1.12 / 1.22            18.3       31.4 / 10.9          0.0206 (0.0732)     100%         24 /   3            0          3        48
+   D     v17w         3 of  16 ( 19%)      2.98        1.02 / 1.17            17.4       28.4 / 10.4          0.0193 (0.0740)     100%         26 /   0            0         20        46
+   ALL   wide        34 of  64 ( 53%)      3.00        0.57 / 0.67            18.4       24.3 /  8.8          0.0191 (0.0739)     100%         92 /   4            0         22       126
+   ALL   v17w        35 of  64 ( 55%)      3.00        0.55 / 0.65            17.9       23.7 /  8.7          0.0169 (0.0740)     100%         90 /   0            0         20       123
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    wide         26        9       29 of  52 ( 56%)       5       2 of 16        41.1    0.0318 (0.0673)      100%          0          2
+   K2    v17w         26       17       43 of  52 ( 83%)       0       4 of 16        30.1    0.0224 (0.0378)      100%          0          0
+         goals paired, v17w against wide: pairs 42; v17w only 6, wide only 1; net +5; p = 0.12
+   K3    wide         18        6       34 of  54 ( 63%)       2       0 of 16        60.5    0.0350 (0.0652)      100%          0          2
+   K3    v17w         18        6       39 of  54 ( 72%)       0       2 of 16        51.5    0.0342 (0.0622)      100%          0          0
+         goals paired, v17w against wide: pairs 48; v17w only 4, wide only 4; net +0; p = 1.00
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   wide     episodes   284; longest  152.1; past 170 s: 0; above the ceiling: 47 (largest 0.0739)
+   v17w     episodes   284; longest  156.2; past 170 s: 0; above the ceiling: 24 (largest 0.0740)

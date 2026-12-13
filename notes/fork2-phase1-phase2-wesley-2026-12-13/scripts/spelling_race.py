@@ -4,8 +4,8 @@ For every question on a task with a known held-back property (the cached run rec
 names the shoppers' own reveals use): each listed property is related to each held-back property of the task as
   exact      the same words (plural endings and -our/-or aside);
   wider      all of the held-back property's words and more ("shoes closure type" for "closure type");
-  spelling   another spelling: the same letters once spaces are dropped, or one letter changed, swapped with its
-             neighbour, added or left out;
+  spelling   another spelling: the same letters once spaces are dropped, or two neighbouring letters swapped, or
+             one letter added or left out (the helper _spelt_alike of arms/build_k.py);
   part       some of its words, not all ("type" for "heel type").
 A reply reveals the property when it names its words and is not a stock reply (as scripts/questions.py).
 Part 1: questions that list one property. Part 2: the first listed property of longer questions.
@@ -40,19 +40,20 @@ def plain(text):
 
 
 def spelt_alike(a, b):
+    """the helper of arms/build_k.py (k2, k3), on word tuples"""
     p, q = ''.join(a), ''.join(b)
     if not p or not q:
         return False
     if p == q:
         return True
-    if min(len(p), len(q)) < 5 or abs(len(p) - len(q)) > 1 or p[0] != q[0]:
+    if min(len(p), len(q)) < 5 or abs(len(p) - len(q)) > 1 or p[0] != q[0] or re.search('[0-9]', p + q):
         return False
     if len(p) == len(q):
         diff = [i for i in range(len(p)) if p[i] != q[i]]
-        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1 and p[diff[0]] == q[diff[1]] and p[diff[1]] == q[diff[0]])
+        return len(diff) == 2 and diff[1] == diff[0] + 1 and p[diff[0]] == q[diff[1]] and p[diff[1]] == q[diff[0]]
     s, l = (p, q) if len(p) < len(q) else (q, p)
     i = next((i for i in range(len(s)) if s[i] != l[i]), len(s))
-    return s[i:] == l[i + 1:]
+    return len(s) >= 6 and s[i:] == l[i + 1:]
 
 
 def relation(label, held):
@@ -71,6 +72,7 @@ def relation(label, held):
 
 
 KINDS = ['revealed', 'no preference', 'pacing', 'confused', 'other']
+ORDER = ['exact', 'wider', 'spelling', 'part']
 alone = collections.defaultdict(collections.Counter)
 first = collections.defaultdict(collections.Counter)
 examples = collections.defaultdict(collections.Counter)
@@ -112,10 +114,9 @@ for race in R.RACES:
                 continue
             stock = len(reply_tasks[' '.join(str(a).lower().split())]) >= 5
             aw = Q.words(a)
-            for h in held:
-                rel = relation(props[0], h)
-                if rel is None:
-                    continue
+            related = sorted((ORDER.index(relation(props[0], h)), h) for h in held if relation(props[0], h))
+            if related:                      # the nearest held-back property of the task: exact before wider, spelling, part
+                rel, h = ORDER[related[0][0]], related[0][1]
                 revealed = (not stock) and Q.words(h) <= aw
                 kind = Q.reply_kind(str(a), revealed, SR.generic_class)
                 table = alone if len(props) == 1 else first
@@ -123,7 +124,6 @@ for race in R.RACES:
                 table[rel][kind] += 1
                 if rel != 'exact':
                     examples[rel][(props[0], h, 'revealed' if revealed else 'not')] += 1
-                break
 for title, table in (('1. questions that list one property', alone), ('2. the first listed property of questions that list two or more', first)):
     print(title)
     print('   how the question names the held-back property     questions   ' + ''.join(f'{k:>15s}' for k in KINDS))

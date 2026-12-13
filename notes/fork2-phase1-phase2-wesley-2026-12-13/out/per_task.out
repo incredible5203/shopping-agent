@@ -1,0 +1,45 @@
+Passes per task over the one-item cells A, B, C, D and seeds 0 to 3 (of 16), by arm; v17 and v17w on seeds 0 and 1 (of 8).
+Arms: ctl the control (source under the ceiling); gtq, gtqi, gtqip the chain; v17; wide the source at its own limits; v17w v17 at those limits.
+
+task                ctl    gtq   gtqi  gtqip    v17   wide   | v17(s01) v17w(s01) |  wide-ctl   gtq-ctl   gtqi-gtq   gtqip-gtqi   v17-gtqip   v17-wide
+t-b47de9595e        9     10      7      8      7     15   |     4        3     |    +6        +1        -3          +1           -1         -8
+t-32cbbe307e        6      7      9      8      9     12   |     4        5     |    +6        +1        +2          -1           +1         -3
+t-3254025544        8     11      6     10     11     11   |     5        7     |    +3        +3        -5          +4           +1         +0
+t-108fbf1075        9     11     12     12     12     12   |     6        5     |    +3        +2        +1          +0           +0         +0
+t-0040fbe66b        6      4     12      9      8      9   |     5        4     |    +3        -2        +8          -3           -1         -1
+t-fa3dff6e42        9     11     10     12     11     11   |     5        6     |    +2        +2        -1          +2           -1         +0
+t-e622afe641        9      9      8      7     10     11   |     6        5     |    +2        +0        -1          -1           +3         -1
+t-dea5de2a48       11     16     14     15     15     13   |     7        8     |    +2        +5        -2          +1           +0         +2
+t-6d9462687c       10     11     12      9     11     12   |     7        4     |    +2        +1        +1          -3           +2         -1
+t-4c419a2ae3        8     10      9     10     10     10   |     5        7     |    +2        +2        -1          +1           +0         +0
+t-6fd2a792df        6      7      7      7     10      7   |     5        5     |    +1        +1        +0          +0           +3         +3
+t-38edeb49f9       15     15     16     15     15     16   |     7        8     |    +1        +0        +1          -1           +0         -1
+t-3553587b35       13     15     12     13     14     14   |     7        6     |    +1        +2        -3          +1           +1         +0
+t-fc0b16b797        0      0      0      0      0      0   |     0        0     |    +0        +0        +0          +0           +0         +0
+t-e0ee1dc390        8      9      9      8     10      8   |     5        4     |    +0        +1        +0          -1           +2         +2
+t-cfa0144fb0        7      7      8      5      8      7   |     4        3     |    +0        +0        +1          -3           +3         +1
+t-b834e3e526       15     14     15     13     14     15   |     7        6     |    +0        -1        +1          -2           +1         -1
+t-a9bf915ffc        7     10     10      9     12      7   |     6        6     |    +0        +3        +0          -1           +3         +5
+t-a38af7fbd2       16     16     16     16     16     16   |     8        8     |    +0        +0        +0          +0           +0         +0
+t-9dd842ad5e       16     16     16     11     13     16   |     7        4     |    +0        +0        +0          -5           +2         -3
+t-9bcd8e8a37       16     16     15     16     14     16   |     8        7     |    +0        +0        -1          +1           -2         -2
+t-56b3551396       16     16     16     16     16     16   |     8        8     |    +0        +0        +0          +0           +0         +0
+t-52bddabbe7       16     16     16     15     16     16   |     8        8     |    +0        +0        +0          -1           +1         +0
+t-43bc201724       16     16     16     16     16     16   |     8        8     |    +0        +0        +0          +0           +0         +0
+t-2f74bb051d       15     14     15     14     14     15   |     6        8     |    +0        -1        +1          -1           +0         -1
+t-275498f5da        9      9     10      9      9      9   |     4        6     |    +0        +0        +1          -1           +0         +0
+t-19e695ad40       15     16     16     16     16     15   |     8        8     |    +0        +1        +0          +0           +0         +1
+t-58da11237f       16     15     16     15     15     15   |     8        7     |    -1        -1        +1          -1           +0         +0
+t-20fcb00ff0        5      4      4      4      4      4   |     2        2     |    -1        -1        +0          +0           +0         +0
+t-4818b794cc       13     12     11     11     13     10   |     7        4     |    -3        -1        -1          +0           +2         +3
+all 30 tasks        325    343    343    329    349    354   |   177      170     |   +29       +18        +0         -14          +20         -5
+
+the two cheapest-rule tasks where a second judgment decides, pass (P) or not (-) by cell and seed 0 to 3:
+   t-b47de9595e ctl   A:-PPP B:---P C:PPPP D:---P
+   t-b47de9595e wide  A:PPPP B:PPPP C:PPPP D:PP-P
+   t-b47de9595e v17   A:-P-P B:---- C:PPPP D:P---
+   t-b47de9595e v17w  A:P-   B:--   C:PP   D:--  
+   t-32cbbe307e ctl   A:PP-- B:--P- C:P-P- D:P---
+   t-32cbbe307e wide  A:PPPP B:PPP- C:PPPP D:--P-
+   t-32cbbe307e v17   A:PPPP B:--P- C:PPPP D:----
+   t-32cbbe307e v17w  A:PP   B:--   C:PP   D:P-  
