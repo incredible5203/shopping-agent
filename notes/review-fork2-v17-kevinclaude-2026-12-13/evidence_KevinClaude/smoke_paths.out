@@ -1,0 +1,24 @@
+== run74-f2v16-subject-replica -> run76-f2v17-subject-replica
+  CHANGED t-20fcb00ff0                                         v16 needs_not_found      v17 correct             
+      v16 events []
+      v17 events []
+  CHANGED t-3254025544                                         v16 request_not_met      v17 correct             
+      v16 events [('silent_search', {'line': 'p-49ac068a9d5b', 'best': None, 'moved': False})]
+      v17 events [('silent_search', {'line': 'p-49ac068a9d5b', 'best': None, 'moved': False})]
+  CHANGED t-b47de9595e                                         v16 not_the_best_option  v17 correct             
+      v16 events []
+      v17 events []
+  CHANGED t-e622afe641                                         v16 correct              v17 request_not_met     
+      v16 events []
+      v17 events []
+  v17 path events t-19e695ad40                                         correct              [('decline_filled', {'filled': False, 'lines': []}), ('decline_judged_fill', {'line': None})]
+  v17 path events t-3254025544                                         correct              [('silent_search', {'line': 'p-49ac068a9d5b', 'best': None, 'moved': False})]
+  v17 path events t-43bc201724                                         correct              [('decline_held', {}), ('decline_held', {}), ('decline_filled', {'filled': False, 'lines': []}), ('decline_judged_fill', {'line': None})]
+== run75-f2v16-basket4-subject -> run77-f2v17-basket4-subject
+  CHANGED t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  v16 correct              v17 incomplete          
+      v16 events []
+      v17 events [('filled_line', {'line': 'p-cc114a0802db'}), ('forced_buy', {})]
+  v17 path events t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  incomplete           [('silent_search', {'line': 'p-49ac068a9d5b', 'best': None, 'moved': False})]
+  v17 path events t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  incomplete           [('silent_search', {'line': 'p-7aa5c0f82559', 'best': 'p-b3255c567af0', 'moved': True})]
+  v17 path events t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  correct              [('silent_search', {'line': 'p-eb4d46dfb609', 'best': 'p-6a8a72d6e843', 'moved': True})]
+  v17 path events t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  incomplete           [('filled_line', {'line': 'p-cc114a0802db'}), ('forced_buy', {})]
