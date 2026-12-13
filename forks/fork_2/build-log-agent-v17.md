@@ -146,6 +146,15 @@ stage, labelled `sr` inside.
 
 - **The bar,** v17 at least v16 in every race and at both step counts: **passes.**
 - **Race 51 at its steps:** harms 32 → 33 and rescues 42 → 47.
+- **Correction (after the v17 reviews, approved by the user), by task.** Race 51's change is 5 rescues on 2 tasks
+  (`t-7607b7ee0e` ×4, `t-5f773bdbce` ×1) against 1 harm (`t-5b06cfabdf`), and the harmed task is decline-correct.
+  The output printed only the first 40 rows; the full rows are in the
+  [assessment's check](../../notes/review-fork2-v17-2026-12-13/scripts-kevin/v1c_rows51.out).
+- **Correction: a third caller the replay cannot see.** `cart_sound` is also called by `decline_hold`
+  (`agent_v17.py:4641`). There, a sound cart skips the model's check of the cart (`judged_cart_hold`). Under V1c a
+  cart whose only gap is a key-absent line now skips that check and goes on to the fill and `sound_end`. The replay
+  runs with a silent model, so it credits V1c with purchases, and the one harm, that a live v16 might also have
+  reached through the model's check.
 - **The −23 with 20 steps left in race 51** (24 harms, 1 rescue) is v16's figure, unchanged. The bar compares with
   v16, so it is not v17's to explain. Its cause is not traced here.
 - **Where outcomes moved.** With 20 steps left, a few failing orders that v16 bought are held instead (races 49-52:
@@ -158,6 +167,16 @@ stage, labelled `sr` inside.
 - run16's proven fill is kept;
 - run19's and run46's unproven fills are dropped by DF. This is DF's predicted cost, written in the plan.
 - **The bar,** no proven fill dropped: **passes.**
+
+**Correction: what the replays hold** (after the v17 reviews, approved by the user). The decline-path and end-path
+replays build each episode with:
+- a per-line cart tool;
+- no budget and pick "any";
+- a store that never refuses a checkout.
+
+So every "passes" in this log means it passes in those conditions. A budget check in the fills, a cheapest-pick
+ordering, a whole-cart tool and a refused checkout are not exercised. In particular, the end-path replay cannot
+reach `rebuild_cart`, the one end path that still keeps P-A's rule (`ranked_fits`).
 
 ## Every offline check against v16, line by line (the final bytes)
 
@@ -222,6 +241,9 @@ against v15).
   - `t-20fcb00ff0` (v16's dialogue-variance loss);
   - `t-3254025544` (the cola, now `p-69b1d52e8e6e`);
   - `t-b47de9595e` (D1-out's predicted cost; the model picked the cheaper brown listing itself).
+- **Correction: all three gains are the model's** (after the v17 reviews, approved by the user). None shows a DF,
+  V1c or SR event. The cola's two runs have the same `silent_hold` event, and neither has a decline or end-path
+  event.
 - **Lost: three goals,** each traced below.
 - **Basket 1's `t-108fbf1075`** went from unjudged to needs-not-found. It was not correct in either run.
 

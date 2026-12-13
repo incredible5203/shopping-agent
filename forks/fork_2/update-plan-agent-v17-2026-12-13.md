@@ -87,6 +87,9 @@ run30 correct, run38 incomplete. Whether those fills were proven is checked firs
 - **Two deciders still use it whole:**
   - `cart_sound` (`12086`), which decides whether `sound_end` turns a decline into a purchase of the cart;
   - `proven_picks` (`12633`), which builds the proven basket at the end.
+  - **Correction** (after the v17 reviews, approved by the user): `cart_sound` has a third caller, `decline_hold`.
+    There, a sound cart skips the model's check of the cart before a decline. So V1c reaches three decisions, not
+    two.
 - **The source has neither.** They are fork-only (P-A, D2).
 
 **The defect.**
