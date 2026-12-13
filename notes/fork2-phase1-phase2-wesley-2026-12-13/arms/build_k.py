@@ -1,4 +1,4 @@
-"""Prototype arm for one question-planning rule (phase-2 verification): the planner picks among the keys read, only.
+"""Prototype arms for one question-planning rule (phase-2 verification): the planner picks among the keys read, only.
 
 The planner prompt allows a property "that no listed key names", and its hint rule asks the model to name the
 property a story sentence points at, by a listed key "when one fits". The names the model then writes itself are
@@ -10,18 +10,70 @@ replica is on an attribute key of the item's listings, and no own-named label na
       keys and gives no pick when none fits; the label is a listed key's name.
       Interview.lanes_in_order: a pick that names no key read for the item (the same words, part of them, or all
       of them and more, by the arm's own _names relation either way) is left out of the lane and traced (kind
-      plan_unlisted). When no record of the
-      item has been read, the picks stay as they are, because there is no key to choose from.
+      plan_unlisted). When no record of the item has been read, the picks stay as they are, because there is no
+      key to choose from.
 
-Input: an arm file; output: the arm with the rule, checked function by function (only lanes_in_order may differ).
+  k2  k1, and the model keeps its part in spelling: the label is the key's name with an evident misspelling put
+      right (PLAN), a pick that spells a key read differently counts as that key (the same letters once spaces are
+      dropped; or, for names without digits, two neighbouring letters swapped (five letters or more) or one letter
+      added or left out (six or more); new helper _spelt_alike), and a key that a lane entry already spells is not added to the
+      lane a second time. A changed letter does not count: it would join "frame height" and "frame weight". On the
+      keys shown in the 360 tasks of races 49-52 the helper joins 13 pairs, all of them one property in two
+      spellings ("shoe closure type" and "shoe closuretype", "view finder" and "viewfinder", "heel height" and
+      "heel hight", "output voltage" and "output voltage v").
 
-usage: python3 -I -B build_k.py IN_PATH OUT_PATH
+Input: an arm file; output: the arm with the rule, checked function by function (only lanes_in_order may differ;
+k2 adds _spelt_alike).
+
+usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2
 """
 import ast
 import hashlib
+import re
 import sys
 
 text = open(sys.argv[1]).read()
+which = sys.argv[3]
+assert which in ('k1', 'k2'), which
+LABEL_OLD = ("\"label\" is the property\\'s plain name: for a listed key, all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never "
+             "shortened to \"colour\" or \"finish\"); only the property\\'s name, no example values, no brackets, no second property.")
+LABEL_K1 = ("\"label\" is the listed key\\'s plain name: all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never shortened to "
+            "\"colour\" or \"finish\"); only that name, no example values, no brackets, no second property.")
+LABEL_K2 = ("\"label\" is the listed key\\'s plain name: all of the key\\'s words in plain spelling, with an evident misspelling in the key put right (\"lid colour\" for lidColour, "
+            "\"rim finish\" for rim_finish, \"closure type\" for closuretype; never shortened to \"colour\" or \"finish\"); only that name, no example values, no brackets, no second "
+            "property.")
+LANE_OLD = ("            hinted[number] = {_words(spelled(h)) for h in hinted[number]}\n            lane = []\n            for pick in lanes[number]:\n"
+            "                if all((_words(spelled(pick)) != _words(other) for other in lane)):\n                    lane.append(spelled(pick))\n")
+LANE_NEW = ("            hinted[number] = {_words(spelled(h)) for h in hinted[number]}\n"
+            "            read_keys = set(own) or ({key for _, key, _, _ in table} if len(self.items) == 1 else set())\n"
+            "            lane = []\n            unlisted = []\n            for pick in lanes[number]:\n"
+            "                mine = _spelled(spelled(pick))\n"
+            "                if read_keys and (not any((_names(mine, _spelled(k)) or _names(_spelled(k), mine)ALIKE for k in read_keys))):\n"
+            "                    unlisted.append(pick)\n                    continue\n"
+            "                if all((_words(spelled(pick)) != _words(other) for other in lane)):\n                    lane.append(spelled(pick))\n"
+            "            if unlisted:\n                self.trace.append({'kind': 'plan_unlisted', 'item': number, 'labels': unlisted[:6]})\n")
+TAIL_OLD = ("            for key in keys:\n                if all((_words(key) != _words(other) for other in lanes[number])):\n                    lanes[number].append(key)\n")
+TAIL_K2 = ("            for key in keys:\n                if all((_words(key) != _words(other) and (not _spelt_alike(key, other)) for other in lanes[number])):\n"
+           "                    lanes[number].append(key)\n")
+ANCHOR = "def _names(prop: frozenset[str], key: frozenset[str]) -> bool:\n"
+ALIKE = '''def _spelt_alike(a: str, b: str) -> bool:
+    x, y = (re.sub('[^a-z0-9]+', ' ', re.sub('([a-z0-9])([A-Z])', '\\\\1 \\\\2', str(s)).lower()).split() for s in (a, b))
+    if not x or not y:
+        return False
+    p, q = (''.join(x), ''.join(y))
+    if p == q:
+        return True
+    if min(len(p), len(q)) < 5 or abs(len(p) - len(q)) > 1 or p[0] != q[0] or re.search('[0-9]', p + q):
+        return False
+    if len(p) == len(q):
+        diff = [i for i in range(len(p)) if p[i] != q[i]]
+        return len(diff) == 2 and diff[1] == diff[0] + 1 and (p[diff[0]] == q[diff[1]]) and (p[diff[1]] == q[diff[0]])
+    s, l = (p, q) if len(p) < len(q) else (q, p)
+    i = next((i for i in range(len(s)) if s[i] != l[i]), len(s))
+    return len(s) >= 6 and s[i:] == l[i + 1:]
+
+
+'''
 EDITS = [
     ("An unwritten preference may be on a property that no listed key names.",
      "Every unwritten preference is on a property that the listings of that item state, so choose among the listed keys of the item and name nothing else; only for an item "
@@ -33,26 +85,30 @@ EDITS = [
      "For each such sentence, choose the one listed key of the item it is about that the sentence points at, in the order the story gives them (a hint about who will wear it: the "
      "key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry). A sentence that points at no listed key of its "
      "item gives no pick."),
-    ("\"label\" is the property\\'s plain name: for a listed key, all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never "
-     "shortened to \"colour\" or \"finish\"); only the property\\'s name, no example values, no brackets, no second property.",
-     "\"label\" is the listed key\\'s plain name: all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never shortened to "
-     "\"colour\" or \"finish\"); only that name, no example values, no brackets, no second property."),
-    ("            hinted[number] = {_words(spelled(h)) for h in hinted[number]}\n            lane = []\n            for pick in lanes[number]:\n"
-     "                if all((_words(spelled(pick)) != _words(other) for other in lane)):\n                    lane.append(spelled(pick))\n",
-     "            hinted[number] = {_words(spelled(h)) for h in hinted[number]}\n"
-     "            read_keys = set(own) or ({key for _, key, _, _ in table} if len(self.items) == 1 else set())\n"
-     "            lane = []\n            unlisted = []\n            for pick in lanes[number]:\n"
-     "                mine = _spelled(spelled(pick))\n"
-     "                if read_keys and (not any((_names(mine, _spelled(k)) or _names(_spelled(k), mine) for k in read_keys))):\n"
-     "                    unlisted.append(pick)\n                    continue\n"
-     "                if all((_words(spelled(pick)) != _words(other) for other in lane)):\n                    lane.append(spelled(pick))\n"
-     "            if unlisted:\n                self.trace.append({'kind': 'plan_unlisted', 'item': number, 'labels': unlisted[:6]})\n"),
+    (LABEL_OLD, LABEL_K1 if which == 'k1' else LABEL_K2),
+    (LANE_OLD, LANE_NEW.replace('ALIKE', '' if which == 'k1' else ' or _spelt_alike(pick, k)')),
 ]
+if which == 'k2':
+    EDITS += [(TAIL_OLD, TAIL_K2), (ANCHOR, ALIKE + ANCHOR)]
 out = text
 for old, new in EDITS:
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
+
+if which == 'k2':
+    space = {'re': re}
+    exec(ALIKE, space)   # the helper alone: it uses nothing of the arm
+    alike = space['_spelt_alike']
+    same = [('closure type', 'closuretype'), ('shoes closure type', 'shoes_closuretype'), ('matrial', 'material'), ('lenght', 'length'), ('lidColour', 'lid colour'),
+            ('neck line', 'neckline'), ('wieght', 'weight'), ('pack sizes', 'pack size'), ('heel hight', 'heel height'), ('output voltage', 'output voltage v'),
+            ('view finder', 'viewfinder'), ('include', 'included'), ('stlye', 'style')]
+    other = [('heel type', 'heel height'), ('pack size', 'pack type'), ('width', 'weight'), ('storage', 'voltage'), ('capacity', 'capacitor'), ('form', 'from'), ('size', 'sizes'),
+             ('gender', 'material'), ('weight', 'height'), ('colour', 'cooler'), ('', 'colour'), ('tripod height', 'tripod weight'), ('card type', 'cord type'),
+             ('kurta length', 'kurti length'), ('ddr3 1600 mhz', 'ddr3 l 1600 mhz'), ('stone type', 'stone type 2'), ('option', 'option 1'), ('bedding size', 'bedding size 2'),
+             ('frame height', 'frame weight'), ('power', 'powder')]
+    assert all(alike(a, b) and alike(b, a) for a, b in same), [p for p in same if not (alike(*p) and alike(p[1], p[0]))]
+    assert not any(alike(a, b) or alike(b, a) for a, b in other), [p for p in other if alike(*p) or alike(p[1], p[0])]
 
 
 def funcs(src):
@@ -79,10 +135,12 @@ def constants(src):
 
 a, b = funcs(text), funcs(out)
 changed = sorted(n for n in a if a[n] != b[n])
-assert sorted(a) == sorted(b) and changed == ['Interview.lanes_in_order'], changed
+added = sorted(set(b) - set(a))
+assert not set(a) - set(b) and changed == ['Interview.lanes_in_order'] and added == ([] if which == 'k1' else ['_spelt_alike']), (changed, added)
 ca, cb = constants(text), constants(out)
 assert sorted(ca) == sorted(cb) and sorted(n for n in ca if ca[n] != cb[n]) == ['PLAN'], sorted(n for n in ca if ca[n] != cb[n])
 plan = next(ast.literal_eval(node.value) for node in ast.parse(out).body if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id == 'PLAN')
 assert 'no listed key names' not in plan and 'three most carried keys' not in plan
 open(sys.argv[2], 'w').write(out)
-print(f'{sys.argv[2]}: PLAN and Interview.lanes_in_order differ; PLAN {len(plan)} chars; bytes {len(out.encode())}; sha256 {hashlib.sha256(out.encode()).hexdigest()}')
+print(f'{sys.argv[2]}: PLAN and Interview.lanes_in_order differ' + (', _spelt_alike added' if which == 'k2' else '') + f'; PLAN {len(plan)} chars; bytes {len(out.encode())}; '
+      f'sha256 {hashlib.sha256(out.encode()).hexdigest()}')
