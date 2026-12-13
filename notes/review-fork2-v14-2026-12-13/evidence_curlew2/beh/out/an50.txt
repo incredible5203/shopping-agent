@@ -1,0 +1,117 @@
+race file data/r50.pkl
+tasks 90 Counter({'several': 49, 'one': 41})
+
+=== all tasks
+  runs                               Curlew2: 180 | sasu_v8: 180 | train: 180
+  pass                                Curlew2   0.450   sasu_v8   0.378     train   0.339
+  msgs                                Curlew2   2.983   sasu_v8   2.994     train   2.983
+  questions                           Curlew2   2.939   sasu_v8   2.961     train   2.956
+  single_share                        Curlew2   0.163   sasu_v8   0.124     train   0.528
+  props_per_q                         Curlew2   3.555   sasu_v8   2.138     train   1.644
+  distinct_props                      Curlew2   8.756   sasu_v8   5.722     train   4.672
+  heard                               Curlew2   0.711   sasu_v8   0.706     train   0.656
+  heard_held                          Curlew2   0.711   sasu_v8   0.706     train   0.639
+  any_heard                           Curlew2   0.550   sasu_v8   0.522     train   0.500
+  all_held_share_of_runs_with_held    Curlew2   0.531   sasu_v8   0.531     train   0.469
+  held_coverage                       Curlew2   0.640   sasu_v8   0.635     train   0.575
+  reply_classes                      Curlew2: {'no preference': 0.384, 'confused': 0.281, 'requirement': 0.233, 'pacing': 0.102} | sasu_v8: {'no preference': 0.395, 'confused': 0.289, 'requirement': 0.224, 'pacing': 0.091} | train: {'no preference': 0.41, 'confused': 0.33, 'requirement': 0.205, 'pacing': 0.056}
+  searches                            Curlew2  12.917   sasu_v8  21.417     train  19.483
+  paged                               Curlew2   4.917   sasu_v8  11.800     train  10.144
+  distinct_queries                    Curlew2   7.656   sasu_v8   9.561     train   9.211
+  deepest_median                      Curlew2   3.000   sasu_v8   3.500     train   2.000
+  viewed                              Curlew2  20.100   sasu_v8  22.494     train  21.344
+  view_calls                          Curlew2  13.078   sasu_v8  14.972     train  13.711
+  cart_set                            Curlew2   1.883   sasu_v8   2.744     train   2.544
+  buy_calls                           Curlew2   1.094   sasu_v8   1.089     train   1.067
+  steps_mean                          Curlew2  33.678   sasu_v8  44.978     train  41.378
+  steps_median                        Curlew2  29.500   sasu_v8  36.000     train  35.000
+  steps_max                          Curlew2: 110 | sasu_v8: 157 | train: 157
+  declines                           Curlew2: 28 | sasu_v8: 30 | train: 34
+  declines_passed                    Curlew2: 2 | sasu_v8: 2 | train: 1
+  wrong_declines                     Curlew2: 0 | sasu_v8: 3 | train: 4
+  categories                         Curlew2: {'correct': 81, 'process_requirement_missed': 66, 'request_not_met': 29, 'not_the_best_option': 4} | sasu_v8: {'correct': 68, 'process_requirement_missed': 65, 'request_not_met': 34, 'not_the_best_option': 13} | train: {'process_requirement_missed': 69, 'correct': 61, 'request_not_met': 37, 'not_the_best_option': 12, 'needs_not_found': 1}
+  termination                        Curlew2: {'placed_order': 152, 'declined': 28} | sasu_v8: {'placed_order': 150, 'declined': 30} | train: {'placed_order': 146, 'declined': 34}
+
+=== one tasks
+  runs                               Curlew2: 82 | sasu_v8: 82 | train: 82
+  pass                                Curlew2   0.817   sasu_v8   0.659     train   0.634
+  msgs                                Curlew2   2.988   sasu_v8   3.000     train   2.976
+  questions                           Curlew2   2.963   sasu_v8   2.988     train   2.976
+  single_share                        Curlew2   0.132   sasu_v8   0.143     train   0.102
+  props_per_q                         Curlew2   3.238   sasu_v8   2.100     train   2.152
+  distinct_props                      Curlew2   7.780   sasu_v8   5.866     train   6.122
+  heard                               Curlew2   0.707   sasu_v8   0.671     train   0.720
+  heard_held                          Curlew2   0.707   sasu_v8   0.671     train   0.720
+  any_heard                           Curlew2   0.476   sasu_v8   0.451     train   0.500
+  all_held_share_of_runs_with_held    Curlew2   0.771   sasu_v8   0.688     train   0.750
+  held_coverage                       Curlew2   0.806   sasu_v8   0.764     train   0.819
+  reply_classes                      Curlew2: {'no preference': 0.657, 'requirement': 0.224, 'pacing': 0.118} | sasu_v8: {'no preference': 0.691, 'requirement': 0.191, 'pacing': 0.118} | train: {'no preference': 0.705, 'requirement': 0.205, 'pacing': 0.09}
+  searches                            Curlew2   9.195   sasu_v8  13.610     train  12.402
+  paged                               Curlew2   3.890   sasu_v8   7.793     train   6.573
+  distinct_queries                    Curlew2   5.073   sasu_v8   6.146     train   5.878
+  deepest_median                      Curlew2   2.000   sasu_v8   2.000     train   2.000
+  viewed                              Curlew2   9.805   sasu_v8  11.366     train  10.976
+  view_calls                          Curlew2   8.049   sasu_v8   9.671     train   8.817
+  cart_set                            Curlew2   1.561   sasu_v8   1.963     train   2.024
+  buy_calls                           Curlew2   1.488   sasu_v8   1.500     train   1.500
+  steps_mean                          Curlew2  25.085   sasu_v8  31.329     train  29.354
+  steps_median                        Curlew2  25.500   sasu_v8  34.000     train  32.000
+  steps_max                          Curlew2: 46 | sasu_v8: 47 | train: 47
+  declines                           Curlew2: 5 | sasu_v8: 5 | train: 5
+  declines_passed                    Curlew2: 2 | sasu_v8: 2 | train: 1
+  wrong_declines                     Curlew2: 0 | sasu_v8: 1 | train: 3
+  categories                         Curlew2: {'correct': 67, 'process_requirement_missed': 10, 'request_not_met': 3, 'not_the_best_option': 2} | sasu_v8: {'correct': 54, 'process_requirement_missed': 18, 'not_the_best_option': 6, 'request_not_met': 4} | train: {'correct': 52, 'process_requirement_missed': 16, 'not_the_best_option': 8, 'request_not_met': 6}
+  termination                        Curlew2: {'placed_order': 77, 'declined': 5} | sasu_v8: {'placed_order': 77, 'declined': 5} | train: {'placed_order': 77, 'declined': 5}
+
+=== several tasks
+  runs                               Curlew2: 98 | sasu_v8: 98 | train: 98
+  pass                                Curlew2   0.143   sasu_v8   0.143     train   0.092
+  msgs                                Curlew2   2.980   sasu_v8   2.990     train   2.990
+  questions                           Curlew2   2.918   sasu_v8   2.939     train   2.939
+  single_share                        Curlew2   0.189   sasu_v8   0.108     train   0.889
+  props_per_q                         Curlew2   3.820   sasu_v8   2.170     train   1.218
+  distinct_props                      Curlew2   9.571   sasu_v8   5.602     train   3.459
+  heard                               Curlew2   0.714   sasu_v8   0.735     train   0.602
+  heard_held                          Curlew2   0.714   sasu_v8   0.735     train   0.571
+  any_heard                           Curlew2   0.612   sasu_v8   0.582     train   0.500
+  all_held_share_of_runs_with_held    Curlew2   0.388   sasu_v8   0.438     train   0.300
+  held_coverage                       Curlew2   0.547   sasu_v8   0.562     train   0.438
+  reply_classes                      Curlew2: {'confused': 0.517, 'requirement': 0.24, 'no preference': 0.154, 'pacing': 0.089} | sasu_v8: {'confused': 0.532, 'requirement': 0.253, 'no preference': 0.147, 'pacing': 0.068} | train: {'confused': 0.604, 'requirement': 0.205, 'no preference': 0.164, 'pacing': 0.027}
+  searches                            Curlew2  16.031   sasu_v8  27.949     train  25.408
+  paged                               Curlew2   5.776   sasu_v8  15.153     train  13.133
+  distinct_queries                    Curlew2   9.816   sasu_v8  12.418     train  12.000
+  deepest_median                      Curlew2   3.000   sasu_v8   5.000     train   3.500
+  viewed                              Curlew2  28.714   sasu_v8  31.806     train  30.020
+  view_calls                          Curlew2  17.286   sasu_v8  19.408     train  17.806
+  cart_set                            Curlew2   2.153   sasu_v8   3.398     train   2.980
+  buy_calls                           Curlew2   0.765   sasu_v8   0.745     train   0.704
+  steps_mean                          Curlew2  40.867   sasu_v8  56.398     train  51.439
+  steps_median                        Curlew2  35.000   sasu_v8  38.500     train  39.500
+  steps_max                          Curlew2: 110 | sasu_v8: 157 | train: 157
+  declines                           Curlew2: 23 | sasu_v8: 25 | train: 29
+  declines_passed                    Curlew2: 0 | sasu_v8: 0 | train: 0
+  wrong_declines                     Curlew2: 0 | sasu_v8: 2 | train: 1
+  categories                         Curlew2: {'process_requirement_missed': 56, 'request_not_met': 26, 'correct': 14, 'not_the_best_option': 2} | sasu_v8: {'process_requirement_missed': 47, 'request_not_met': 30, 'correct': 14, 'not_the_best_option': 7} | train: {'process_requirement_missed': 53, 'request_not_met': 31, 'correct': 9, 'not_the_best_option': 4, 'needs_not_found': 1}
+  termination                        Curlew2: {'placed_order': 75, 'declined': 23} | sasu_v8: {'placed_order': 73, 'declined': 25} | train: {'placed_order': 69, 'declined': 29}
+
+=== per task: passes out of runs (Curlew2 / sasu_v8 / train), field pass share, shape
+  Curlew2 vs sasu_v8: tasks Curlew2 passes more 17, fewer 6; run-pass surplus +23 / -10
+      one      tasks more 12, fewer 3; run passes +17 / -4
+      several  tasks more 5, fewer 3; run passes +6 / -6
+  Curlew2 vs train: tasks Curlew2 passes more 19, fewer 4; run-pass surplus +27 / -7
+      one      tasks more 14, fewer 2; run passes +19 / -4
+      several  tasks more 5, fewer 2; run passes +8 / -3
+  tasks passed by Curlew2 (>=1 run) and by neither sasu_v8 nor train: 6
+     t-3e72e323d1 several C=1/2 field pass 4% held=['pattern', 'size']
+     t-5fcbe2e8c5 one     C=2/2 field pass 54% held=['light type', 'material']
+     t-74ecf127bd one     C=2/2 field pass 36% held=['material']
+     t-94ee49ff9c several C=2/2 field pass 39% held=['form factor', 'tea format']
+     t-bfd8a00879 several C=1/2 field pass 25% held=['material', 'power consumption']
+     t-f60df63ace one     C=2/2 field pass 39% held=['style']
+  tasks passed by sasu_v8 or train but by no Curlew2 run: 6
+     t-2c03b695f5 several S=2/2 T=0/2 field pass 18% held=['light effects', 'material']
+     t-2ebf95137a one     S=2/2 T=2/2 field pass 75% held=['material']
+     t-8bb08d8468 several S=2/2 T=2/2 field pass 57% held=['capacity', 'closure']
+     t-a437e82a3b several S=2/2 T=0/2 field pass 39% held=['material']
+     t-aab0ad5754 several S=0/2 T=1/2 field pass 4% held=['cas latency', 'pattern']
+     t-bea985d140 one     S=1/2 T=2/2 field pass 57% held=['light effects']

@@ -1,0 +1,32 @@
+episodes 2520, declines 401, of which passed 25; tasks 90, with a passing order 53, passed by anyone 54
+
+== Curlew2: 180 episodes
+  declines:  26  lost, task nobody passed
+  declines:   2  passed, task passed only by declining
+  declines lost on a task with a passing order:
+  episodes on tasks with a passing order: 106; with a silent drop of an accepted listing: 3  placed_order, passed 3
+
+== sasu_v8: 180 episodes
+  declines:  25  lost, task nobody passed
+  declines:   3  lost, task with a passing order
+  declines:   2  passed, task passed only by declining
+  declines lost on a task with a passing order:
+    t-bfd8a00879 steps  46  accepted 5  seen 4  opened 2  carted 1
+    t-3a2ae11311 steps  37  accepted 1  seen 1  opened 1  carted 0
+    t-81eee7f8bd steps  46  accepted 3  seen 3  opened 3  carted 3
+  episodes on tasks with a passing order: 106; with a silent drop of an accepted listing: 14  placed_order, passed 10, placed_order, process_requirement_missed 3, placed_order, request_not_met 1
+
+== train: 180 episodes
+  declines:  29  lost, task nobody passed
+  declines:   4  lost, task with a passing order
+  declines:   1  passed, task passed only by declining
+  declines lost on a task with a passing order:
+    t-12f3979bfb steps  46  accepted 7  seen 6  opened 5  carted 3
+    t-74ecf127bd steps  39  accepted 1  seen 1  opened 1  carted 1
+    t-2b39ddf3c1 steps  33  accepted 4  seen 4  opened 4  carted 3
+    t-7ba534058f steps  32  accepted 2  seen 2  opened 2  carted 0
+  episodes on tasks with a passing order: 106; with a silent drop of an accepted listing: 14  placed_order, passed 9, declined, request_not_met 2, placed_order, process_requirement_missed 2, placed_order, not_the_best_option 1
+
+real	0m8.486s
+user	0m7.985s
+sys	0m0.432s

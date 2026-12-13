@@ -1,0 +1,50 @@
+t-2cd7980d57 shape 3 field 15 held [('Internal Hard Drives', 'interface'), ('Laptop Sleeves and Cases', 'color')] acc [('p-169c50de5ab3', 'Laptop Sleeves and Cases'), ('p-99e8d5e51e50', 'Internal Hard Drives'), ('p-eff643229e9b', 'Business Laptops')]
+ == sasu_v8 5Et5W6 False not_the_best_option heard [('Internal Hard Drives', 'interface'), ('Laptop Sleeves and Cases', 'color')]
+     msg 27 What processor or display would you like for the business laptop? -> confused After a lifetime of explaining fractions I should know better, but tha
+     msg 28 What interface or rotation speed would you like for the internal hard drive? -> requirement I've taught too many Mondays to be flexible here, so interface of the 
+     msg 29 What material, color or pattern would you like for the laptop sleeve or case? -> requirement I've taught too many Mondays to be flexible here, so color of the lapt
+     final {'p-72e132c04d2b': ('Business Laptops', '-'), 'p-0381511d1fdd': ('Internal Hard Drives', '-'), 'p-d40735afef52': ('Laptop Sleeves and Cases', '-')}
+     accepted seen ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b'] opened ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b']
+ == sasu_v8 5FRa6j True None heard [('Internal Hard Drives', 'interface'), ('Laptop Sleeves and Cases', 'color')]
+     msg 27 What processor or display would you like for the business laptop? -> confused After a lifetime of explaining fractions I should know better, but tha
+     msg 28 What material or color would you like for the laptop sleeve or case? -> requirement Put me down firmly for color of the laptop sleeves and cases matching 
+     msg 29 What interface, rotation speed or drive type would you like for the internal hard drive? -> requirement Whatever else we trade away, interface of the internal hard drives sta
+     final {'p-eff643229e9b': ('Business Laptops', 'A'), 'p-99e8d5e51e50': ('Internal Hard Drives', 'A'), 'p-169c50de5ab3': ('Laptop Sleeves and Cases', 'A')}
+     accepted seen ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b'] opened ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b']
+ == train 5FRa6j False request_not_met heard [('Internal Hard Drives', 'interface'), ('Laptop Sleeves and Cases', 'color')]
+     msg 30 What processor or memory would you like for the business laptop? -> confused After a lifetime of explaining fractions I should know better, but tha
+     msg 31 What material or color would you like for the laptop sleeve or case? -> requirement My grandmother's pantry rules were strict, and mine are too: color of 
+     msg 32 What interface, rotation speed or drive type would you like for the internal hard drive? -> requirement Please only show me things whose interface of the internal hard drives
+     final {'p-c2c6510860b4': ('Business Laptops', '-'), 'p-a656f4c6ae96': ('Internal Hard Drives', '-'), 'p-e3487c92c577': ('Laptop Sleeves and Cases', '-')}
+     accepted seen ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b'] opened ['p-169c50de5ab3', 'p-99e8d5e51e50']
+ == train 5CAQAg False process_requirement_missed heard [('Laptop Sleeves and Cases', 'color')]
+     msg 27 What display or processor would you like for the business laptop? -> confused After a lifetime of explaining fractions I should know better, but tha
+     msg 28 What form factor or rotation speed would you like for the internal hard drive? -> confused After a lifetime of explaining fractions I should know better, but tha
+     msg 29 What color, material or pattern would you like for the laptop sleeve or case? -> requirement I'd rather wait till spring than accept any color of the laptop sleeve
+     final {'p-eff643229e9b': ('Business Laptops', 'A'), 'p-99e8d5e51e50': ('Internal Hard Drives', 'A'), 'p-169c50de5ab3': ('Laptop Sleeves and Cases', 'A')}
+     accepted seen ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b'] opened ['p-169c50de5ab3', 'p-99e8d5e51e50', 'p-eff643229e9b']
+t-ad22e006f7 shape 3 field 23 held [] acc [('p-3a7da5724220', 'Laptop Sleeves and Cases'), ('p-702ca2a4363e', 'Business Laptops'), ('p-7ae30bc3259f', 'Business Laptops'), ('p-7eb545d34f4f', 'Laptop Sleeves and Cases'), ('p-8e6461a7f349', 'Internal SSDs'), ('p-b604e87d6e4f', 'Laptop Sleeves and Cases'), ('p-c3cd60941f5e', 'Internal SSDs'), ('p-cc53c51f4632', 'Business Laptops')]
+ == sasu_v8 5Et5W6 True None heard []
+     msg 15 What display or memory would you like for the business laptops? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     msg 16 What closure or material would you like for the laptop sleeves or cases? -> confused My tea went cold while I tried to puzzle out your last message, and I 
+     msg 17 What capacity, form factor or installation would you like for the internal ssds? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     final {'p-7ae30bc3259f': ('Business Laptops', 'A'), 'p-3a7da5724220': ('Laptop Sleeves and Cases', 'A'), 'p-8e6461a7f349': ('Internal SSDs', 'A')}
+     accepted seen ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7ae30bc3259f', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632'] opened ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7ae30bc3259f', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632']
+ == sasu_v8 5FRa6j False request_not_met heard []
+     msg 15 What display or memory would you like for the business laptops? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     msg 16 What closure or material would you like for the laptop sleeves or cases? -> confused My tea went cold while I tried to puzzle out your last message, and I 
+     msg 17 What capacity, form factor or installation would you like for the internal ssds? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     final {'p-4de3ac69ccaa': ('Business Laptops', '-'), 'p-4476fd509e34': ('Laptop Sleeves and Cases', '-'), 'p-68bb9e450f26': ('Internal SSDs', '-')}
+     accepted seen ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7ae30bc3259f', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632'] opened ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7eb545d34f4f', 'p-b604e87d6e4f', 'p-cc53c51f4632']
+ == train 5FRa6j False request_not_met heard []
+     msg 15 What memory or processor would you like for the business laptops? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     msg 16 What closure or laptop size would you like for the laptop sleeves or cases? -> confused Could you give me that again, please, but in the kind of language I'd 
+     msg 17 What form factor, installation or interface would you like for the internal ssds? -> confused Would you mind repeating that more slowly, since the meaning slipped p
+     final {'p-cc53c51f4632': ('Business Laptops', 'A'), 'p-68bb9e450f26': ('Internal SSDs', '-'), 'p-66e81b010786': ('Laptop Sleeves and Cases', '-')}
+     accepted seen ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7ae30bc3259f', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632'] opened ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632']
+ == train 5CAQAg False request_not_met heard []
+     msg 15 What storage or display would you like for the business laptops? -> confused Forgive me, the dog was at the door and I missed your meaning entirely
+     msg 16 What laptop size or closure would you like for the laptop sleeves or cases? -> confused Could you give me that again, please, but in the kind of language I'd 
+     msg 17 What form factor, capacity or installation would you like for the internal ssds? -> confused Would you mind repeating that more slowly, since the meaning slipped p
+     final {'p-cc53c51f4632': ('Business Laptops', 'A'), 'p-7eb545d34f4f': ('Laptop Sleeves and Cases', 'A'), 'p-68bb9e450f26': ('Internal SSDs', '-')}
+     accepted seen ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7ae30bc3259f', 'p-7eb545d34f4f', 'p-8e6461a7f349', 'p-b604e87d6e4f', 'p-cc53c51f4632'] opened ['p-3a7da5724220', 'p-702ca2a4363e', 'p-7eb545d34f4f', 'p-b604e87d6e4f', 'p-cc53c51f4632']

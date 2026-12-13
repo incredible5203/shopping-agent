@@ -1,0 +1,109 @@
+== t-c5cf522d5b sasu_v8 5Et5W6 PASS
+    1 query_listings {"free_terms": "business laptop magnetite"}
+    10 query_listings {"free_terms": "256 gb magnetite"}
+== t-c5cf522d5b sasu_v8 5FRa6j PASS
+    1 query_listings {"free_terms": "magnetite business laptop"}
+    9 query_listings {"free_terms": "256 gb magnetite"}
+    18 query_listings {"free_terms": "256 gb magnetite"}
+    19 query_listings {"free_terms": "256 gb magnetite", "list_start": 12}
+    20 query_listings {"free_terms": "256 gb magnetite", "list_start": 24}
+    21 query_listings {"free_terms": "magnetite laptop", "list_start": 12}
+    22 query_listings {"free_terms": "magnetite 256 gb ssd"}
+    23 query_listings {"free_terms": "magnetite 256 gb ssd", "list_start": 12}
+    24 query_listings {"free_terms": "magnetite business laptop", "list_start": 12}
+    26 query_listings {"free_terms": "256 gb magnetite", "list_start": 36}
+    27 query_listings {"free_terms": "256 gb magnetite", "list_start": 48}
+    28 query_listings {"free_terms": "256 gb magnetite", "list_start": 60}
+    29 query_listings {"free_terms": "256 gb magnetite", "list_start": 72}
+    30 query_listings {"free_terms": "256 gb magnetite", "list_start": 84}
+    31 query_listings {"free_terms": "256 gb magnetite", "list_start": 96}
+== t-c5cf522d5b train 5FRa6j fail
+    1 query_listings {"free_terms": "magnetite business laptop"}
+    4 query_listings {"free_terms": "magnetite laptop", "list_start": 12}
+    8 query_listings {"free_terms": "magnetite nothing short of 256 gb"}
+    21 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 12}
+    22 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 24}
+    23 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 36}
+    24 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 48}
+    25 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 60}
+    26 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 72}
+    27 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 84}
+    28 query_listings {"free_terms": "magnetite nothing short of 256 gb", "list_start": 96}
+== t-c5cf522d5b train 5CAQAg PASS
+    1 sift_inventory {"item_shelf": "business laptops", "make": "magnetite"}
+    2 query_listings {"free_terms": "magnetite laptop"}
+    10 query_listings {"free_terms": "magnetite nothing short of 256 gb"}
+== t-660606d5c5 sasu_v8 5Et5W6 PASS
+    1 query_listings {"free_terms": "blue planter"}
+    2 query_listings {"free_terms": "blue planter", "list_start": 12}
+    3 query_listings {"free_terms": "blue planter", "list_start": 24}
+    10 query_listings {"free_terms": "7.87 inches blue"}
+    11 query_listings {"free_terms": "7.87 inches"}
+    14 sift_inventory {"cap": 1420, "item_shelf": "Planters"}
+    20 query_listings {"free_terms": "blue 7.87 inches planters"}
+    21 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 12}
+    22 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 24}
+    23 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 36}
+    24 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 48}
+    25 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 60}
+    26 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 72}
+    27 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 84}
+    29 sift_inventory {"cap": 1429, "item_shelf": "Planters"}
+    30 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 12}
+    31 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 24}
+    32 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 36}
+== t-660606d5c5 sasu_v8 5FRa6j PASS
+    1 query_listings {"free_terms": "blue planter", "list_start": 0}
+    2 query_listings {"free_terms": "blue planter", "list_start": 12}
+    3 query_listings {"free_terms": "blue planter", "list_start": 24}
+    10 query_listings {"free_terms": "7.87 inches blue"}
+    11 query_listings {"free_terms": "7.87 inches"}
+    14 sift_inventory {"cap": 1420, "item_shelf": "Planters"}
+    18 query_listings {"free_terms": "blue 7.87 inches planters"}
+    19 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 12}
+    20 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 24}
+    21 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 36}
+    22 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 48}
+    23 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 60}
+    24 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 72}
+    25 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 84}
+    26 query_listings {"free_terms": "blue planters"}
+    27 query_listings {"free_terms": "7.87 inches planters"}
+    29 sift_inventory {"cap": 1429, "item_shelf": "Planters"}
+    30 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 12}
+    31 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 24}
+    32 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 36}
+== t-660606d5c5 train 5FRa6j PASS
+    1 query_listings {"free_terms": "blue planter"}
+    2 query_listings {"free_terms": "blue planter", "list_start": 12}
+    3 query_listings {"free_terms": "blue planter", "list_start": 24}
+    10 query_listings {"free_terms": "7.87 inches blue"}
+    11 query_listings {"free_terms": "7.87 inches"}
+    13 sift_inventory {"cap": 1419, "item_shelf": "Planters"}
+    14 sift_inventory {"cap": 1419, "item_shelf": "Planters", "row_start_from": 12}
+    15 sift_inventory {"cap": 1419, "item_shelf": "Planters", "row_start_from": 24}
+    16 sift_inventory {"cap": 1419, "item_shelf": "Planters", "row_start_from": 36}
+    20 query_listings {"free_terms": "blue 7.87 inches planters"}
+    21 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 12}
+    22 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 24}
+    23 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 36}
+    24 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 48}
+    25 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 60}
+    26 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 72}
+    27 query_listings {"free_terms": "blue 7.87 inches planters", "list_start": 84}
+    29 sift_inventory {"cap": 1429, "item_shelf": "Planters"}
+    30 sift_inventory {"cap": 1429, "item_shelf": "Planters", "row_start_from": 12}
+    31 sift_inventory {"cap": 1429, "item_shelf": "Planters", "row_start_from": 24}
+    32 sift_inventory {"cap": 1429, "item_shelf": "Planters", "row_start_from": 36}
+== t-660606d5c5 train 5CAQAg fail
+    1 query_listings {"free_terms": "blue planter"}
+    2 query_listings {"free_terms": "blue planter", "list_start": 12}
+    3 query_listings {"free_terms": "blue planter", "list_start": 24}
+    13 query_listings {"free_terms": "7.87 inches blue"}
+    14 query_listings {"free_terms": "7.87 inches"}
+    18 sift_inventory {"cap": 1420, "item_shelf": "Planters"}
+    19 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 12}
+    20 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 24}
+    21 sift_inventory {"cap": 1420, "item_shelf": "Planters", "row_start_from": 36}
+    32 query_listings {"free_terms": "blue planter stoneware"}
+    35 sift_inventory {"cap": 1605, "item_shelf": "Planters"}

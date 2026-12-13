@@ -1,0 +1,74 @@
+== race50-2026-12-11: train validators {'5CAQAg': 90, '5FRa6j': 90}; sasu_v8 {'5DZsey': 90, '5Et5W6': 90}; shared []
+pairs: shared 0, other-validator 180; discordant shared 0, other 27
+   passes in shared pairs: train 0, sasu_v8 0
+   passes in other pairs: train 61, sasu_v8 68
+
+-- shared validator pairs
+   stage       train won train lost  net   sign-p
+   total               0          0    +0   1.00
+
+-- all pairs (shared + other-validator)
+   stage       train won train lost  net   sign-p
+   dialogue            7         10    -3   0.63
+   search              0          2    -2   0.50
+   choice              2          2    +0   1.00
+   ending              1          3    -2   0.62
+   total              10         17    -7   0.25
+      dialogue   asked alone                                                won  0  lost  1
+      dialogue   asked in a stack                                           won  4  lost  5
+      dialogue   asked never                                                won  3  lost  4
+      search     saw none of the winner's listings                          won  0  lost  2
+      choice     no shared line                                             won  1  lost  2
+      choice     shares a line                                              won  1  lost  0
+      ending     declined; winner's listing carted                          won  0  lost  1
+      ending     declined; winner's listing opened                          won  1  lost  1
+      ending     ordered where the winner declined                          won  0  lost  1
+
+-- all pairs, world w-2112, shape one
+   stage       train won train lost  net   sign-p
+   dialogue            1          1    +0   1.00
+   total               1          1    +0   1.00
+
+-- all pairs, world w-2112, shape several
+   stage       train won train lost  net   sign-p
+   dialogue            0          2    -2   0.50
+   total               0          2    -2   0.50
+
+-- all pairs, world w-9cae, shape one
+   stage       train won train lost  net   sign-p
+   dialogue            3          3    +0   1.00
+   choice              0          2    -2   0.50
+   ending              1          1    +0   1.00
+   total               4          6    -2   0.75
+
+-- all pairs, world w-9cae, shape several
+   stage       train won train lost  net   sign-p
+   dialogue            0          4    -4   0.12
+   total               0          4    -4   0.12
+
+-- all pairs, world w-fd20, shape one
+   stage       train won train lost  net   sign-p
+   dialogue            3          0    +3   0.25
+   search              0          2    -2   0.50
+   choice              1          0    +1   1.00
+   ending              0          2    -2   0.50
+   total               4          4    +0   1.00
+
+-- all pairs, world w-fd20, shape several
+   stage       train won train lost  net   sign-p
+   choice              1          0    +1   1.00
+   total               1          0    +1   1.00
+
+-- all pairs, shape one (all worlds)
+   stage       train won train lost  net   sign-p
+   dialogue            7          4    +3   0.55
+   search              0          2    -2   0.50
+   choice              1          2    -1   1.00
+   ending              1          3    -2   0.62
+   total               9         11    -2   0.82
+
+-- all pairs, shape several (all worlds)
+   stage       train won train lost  net   sign-p
+   dialogue            0          6    -6   0.03
+   choice              1          0    +1   1.00
+   total               1          6    -5   0.12

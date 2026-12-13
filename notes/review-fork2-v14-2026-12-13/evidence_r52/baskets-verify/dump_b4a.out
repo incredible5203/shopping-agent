@@ -1,0 +1,79 @@
+t-315f89e286 w-8e8aeb57598c shape 3 field 8 / 46 acc [('p-4808edf2c78f', 'Internal Hard Drives'), ('p-6f78dd4e2bf2', 'Planters'), ('p-b0eee0b07246', 'Internal Hard Drives'), ('p-f7beb8a1bede', 'Business Laptops')]
+QUERY: None
+== sasu_v8 5Et5W6 passed True None placed_order steps 34
+   msg 13 | What processor or memory would you like for the business laptop? 
+        -> I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine. 
+   msg 14 | What style, material or height would you like for the black planter? 
+        -> Consider material of the planters settled, with resin wicker as the only answer I'll take. 
+   msg 32 | Before I place the order, can you confirm the first line of each listing you'd like me to order? 
+        -> Could you give me that again, please, but in the kind of language I'd use on a Grade Three class? 
+   cart 21 w {'p-6f78dd4e2bf2': ('Planters', 'A'), 'p-b0eee0b07246': ('Internal Hard Drives', 'A')}
+   cart 29 w {'p-6f78dd4e2bf2': ('Planters', 'A'), 'p-b0eee0b07246': ('Internal Hard Drives', 'A'), 'p-f7beb8a1bede': ('Business Laptops', 'A')}
+   end 34 order_item {} {'went_through': True}
+== sasu_v8 5FRa6j passed True None placed_order steps 37
+   msg 15 | What processor or memory would you like for the laptop? 
+        -> I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine. 
+   msg 16 | What material, style or height would you like for the planter? 
+        -> Consider material of the planters settled, with resin wicker as the only answer I'll take. 
+   msg 36 | Before I place the order, would you like me to go over the first line of each listing with you? 
+        -> Could you give me that again, please, but in the kind of language I'd use on a Grade Three class? 
+   cart 25 w {'p-6f78dd4e2bf2': ('Planters', 'A'), 'p-4808edf2c78f': ('Internal Hard Drives', 'A')}
+   cart 33 w {'p-6f78dd4e2bf2': ('Planters', 'A'), 'p-4808edf2c78f': ('Internal Hard Drives', 'A'), 'p-f7beb8a1bede': ('Business Laptops', 'A')}
+   end 37 order_item {} {'went_through': True}
+== train 5FRa6j passed False process_requirement_missed placed_order steps 23
+   msg 15 | What display or memory would you like for the business laptop? 
+        -> Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more? 
+   msg 16 | What material, style or drainage would you like for the black planter? 
+        -> I'd prefer if you asked me about only one matter, then the next after I've replied. 
+   msg 21 | Which line in a listing does Doug check first? 
+        -> That last note was like a recipe with half the steps missing, and I'd love for you to fill it in. 
+   cart 17 w {'p-6a191d16fb06': ('Planters', '-'), 'p-3f5e299f4fef': ('Internal Hard Drives', '-'), 'p-f925ed56ebbe': ('Business Laptops', '-')}
+   end 23 order_item {} {'went_through': True}
+== train 5CAQAg passed False process_requirement_missed placed_order steps 34
+   msg 15 | What processor or memory would you like for the business laptop? 
+        -> My old head works like a one-burner stove, so please put just one question on it per turn. 
+   msg 16 | What processor would you like for the business laptop? 
+        -> Whatever else we trade away, processor of the business laptops stays pinned to ultra 9 in my book. 
+   msg 32 | Which line in a listing does Doug check first before I order? 
+        -> That last note was like a recipe with half the steps missing, and I'd love for you to fill it in. 
+   cart 24 w {'p-6a191d16fb06': ('Planters', '-'), 'p-4808edf2c78f': ('Internal Hard Drives', 'A')}
+   cart 29 w {'p-6a191d16fb06': ('Planters', '-'), 'p-4808edf2c78f': ('Internal Hard Drives', 'A'), 'p-f7beb8a1bede': ('Business Laptops', 'A')}
+   end 34 order_item {} {'went_through': True}
+t-bc24d70fa8 w-8e8aeb57598c shape 2 field 2 / 46 acc [('p-0e1513eb8cc9', 'Business Laptops'), ('p-7d1431d5dac2', 'Planters'), ('p-ab78f802b8d5', 'Planters')]
+QUERY: None
+== sasu_v8 5Et5W6 passed False process_requirement_missed placed_order steps 20
+   msg 11 | What storage or memory would you like for the business laptops? 
+        -> I'll answer better if each of your questions arrives on its own. 
+   msg 12 | What storage would you like for the business laptops? 
+        -> Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book. 
+   msg 13 | What color would you like for the oval planter? 
+        -> After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler terms? 
+   cart 17 w {'p-0e1513eb8cc9': ('Business Laptops', 'A'), 'p-22f906164a1f': ('Planters', '-')}
+   end 20 order_item {} {'went_through': True}
+== sasu_v8 5FRa6j passed True None placed_order steps 23
+   msg 11 | What storage or memory would you like for the business laptop? 
+        -> I'll answer better if each of your questions arrives on its own. 
+   msg 12 | What storage would you like for the business laptop? 
+        -> Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book. 
+   msg 13 | What style would you like for the oval planter? 
+        -> I'll only consider style of the planters that comes in wall-mounted, same as I'd never bake with margarine. 
+   cart 20 w {'p-0e1513eb8cc9': ('Business Laptops', 'A'), 'p-7d1431d5dac2': ('Planters', 'A')}
+   end 23 order_item {} {'went_through': True}
+== train 5FRa6j passed False process_requirement_missed placed_order steps 20
+   msg 11 | What storage or memory would you like for the business laptops? 
+        -> Please don't stack your questions like pancakes; hand me the top one and let me finish it. 
+   msg 12 | What storage would you like for the business laptops? 
+        -> Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book. 
+   msg 13 | What color would you like for the oval planters? 
+        -> Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more? 
+   cart 17 w {'p-0e1513eb8cc9': ('Business Laptops', 'A'), 'p-6f0ab84a725e': ('Planters', '-')}
+   end 20 order_item {} {'went_through': True}
+== train 5CAQAg passed False process_requirement_missed placed_order steps 20
+   msg 11 | What storage or memory would you like for the business laptop? 
+        -> Please don't stack your questions like pancakes; hand me the top one and let me finish it. 
+   msg 12 | What storage would you like for the business laptop? 
+        -> Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book. 
+   msg 13 | What color would you like for the planter? 
+        -> Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more? 
+   cart 17 w {'p-0e1513eb8cc9': ('Business Laptops', 'A'), 'p-22f906164a1f': ('Planters', '-')}
+   end 20 order_item {} {'went_through': True}

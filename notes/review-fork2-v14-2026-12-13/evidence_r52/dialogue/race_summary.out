@@ -1,0 +1,77 @@
+######## race 50
+budget {'w-9cae': 3, 'w-fd20': 3, 'w-2112': 3} shared validators []
+  w-2112 one     train: runs 60 pass 23 m1 known-first 20% (listed 22%) heard 0.55 never 0.53 nq 2.90 width-1 57% lost-slot runs 6 || sasu_v8: runs 60 pass 25 m1 known-first 22% (listed 30%) heard 0.68 never 0.28 nq 2.88 width-1 2% lost-slot runs 7
+  w-2112 several 
+  w-2112 all     train: runs 60 pass 23 m1 known-first 20% (listed 22%) heard 0.55 never 0.53 nq 2.90 width-1 57% lost-slot runs 6 || sasu_v8: runs 60 pass 25 m1 known-first 22% (listed 30%) heard 0.68 never 0.28 nq 2.88 width-1 2% lost-slot runs 7
+  w-9cae one     train: runs 60 pass 18 m1 known-first 37% (listed 42%) heard 0.63 never 0.38 nq 2.97 width-1 49% lost-slot runs 2 || sasu_v8: runs 60 pass 24 m1 known-first 37% (listed 42%) heard 0.68 never 0.33 nq 3.00 width-1 1% lost-slot runs 0
+  w-9cae several 
+  w-9cae all     train: runs 60 pass 18 m1 known-first 37% (listed 42%) heard 0.63 never 0.38 nq 2.97 width-1 49% lost-slot runs 2 || sasu_v8: runs 60 pass 24 m1 known-first 37% (listed 42%) heard 0.68 never 0.33 nq 3.00 width-1 1% lost-slot runs 0
+  w-fd20 one     train: runs 36 pass 19 m1 known-first 8% (listed 25%) heard 0.47 never 0.14 nq 3.00 width-1 28% lost-slot runs 0 || sasu_v8: runs 36 pass 19 m1 known-first 14% (listed 17%) heard 0.39 never 0.25 nq 3.00 width-1 32% lost-slot runs 0
+  w-fd20 several train: runs 24 pass 1 m1 known-first 33% (listed 33%) heard 0.62 never 0.38 nq 3.00 width-1 89% lost-slot runs 0 || sasu_v8: runs 24 pass 0 m1 known-first 33% (listed 38%) heard 0.79 never 0.46 nq 3.00 width-1 36% lost-slot runs 0
+  w-fd20 all     train: runs 60 pass 20 m1 known-first 18% (listed 28%) heard 0.53 never 0.23 nq 3.00 width-1 52% lost-slot runs 0 || sasu_v8: runs 60 pass 19 m1 known-first 22% (listed 25%) heard 0.55 never 0.33 nq 3.00 width-1 34% lost-slot runs 0
+  ALL    one     train: runs 156 pass 60 m1 known-first 24% (listed 30%) heard 0.56 never 0.38 nq 2.95 width-1 47% lost-slot runs 8 || sasu_v8: runs 156 pass 68 m1 known-first 26% (listed 31%) heard 0.62 never 0.29 nq 2.96 width-1 9% lost-slot runs 7
+  ALL    several train: runs 24 pass 1 m1 known-first 33% (listed 33%) heard 0.62 never 0.38 nq 3.00 width-1 89% lost-slot runs 0 || sasu_v8: runs 24 pass 0 m1 known-first 33% (listed 38%) heard 0.79 never 0.46 nq 3.00 width-1 36% lost-slot runs 0
+  ALL    all     train: runs 180 pass 61 m1 known-first 25% (listed 31%) heard 0.57 never 0.38 nq 2.96 width-1 53% lost-slot runs 8 || sasu_v8: runs 180 pass 68 m1 known-first 27% (listed 32%) heard 0.64 never 0.32 nq 2.96 width-1 12% lost-slot runs 7
+task-paired train - sasu_v8 (per-task mean over runs; both validators, then shared)
+  both   w-2112 m1_known_first -0.5 (2/3 p=1.00)  known_first_q +0.5 (6/4 p=0.75)  heard -4.0 (2/7 p=0.18)  never +7.5 (9/0 p=0.00)  nq +0.5 (2/2 p=1.00)  lost -0.5 (2/2 p=1.00)
+  both   w-9cae m1_known_first +0.0 (3/3 p=1.00)  known_first_q -1.5 (6/7 p=1.00)  heard -1.5 (5/6 p=1.00)  never +1.5 (4/2 p=0.69)  nq -1.0 (0/1 p=1.00)  lost +1.0 (1/0 p=1.00)
+  both   w-fd20 m1_known_first -1.0 (2/3 p=1.00)  known_first_q -1.0 (6/6 p=1.00)  heard -0.5 (3/4 p=1.00)  never -3.0 (2/6 p=0.29)  nq +0.0 (0/0 p=1.00)  lost +0.0 (0/0 p=1.00)
+  both   ALL    m1_known_first -1.5 (7/9 p=0.80)  known_first_q -2.0 (18/17 p=1.00)  heard -6.0 (10/17 p=0.25)  never +6.0 (15/8 p=0.21)  nq -0.5 (2/3 p=1.00)  lost +0.5 (3/2 p=1.00)
+  train dialogue-stage failures: 33  asked/full budget 14; asked/slot lost 1; never asked/full budget 14; never asked/slot lost 4
+      by world: {'w-fd20': 4, 'w-2112': 13, 'w-9cae': 16}
+  sasu_v8 dialogue-stage failures: 27  asked/full budget 13; asked/slot lost 2; never asked/full budget 9; never asked/slot lost 3
+      by world: {'w-fd20': 4, 'w-2112': 10, 'w-9cae': 13}
+######## race 51
+budget {'w-4b2b': 2, 'w-6000': 3, 'w-7962': 3} shared validators ['5CAQAg']
+  w-4b2b one     train: runs 18 pass 5 m1 known-first 28% (listed 39%) heard 0.67 never 0.67 nq 1.83 width-1 12% lost-slot runs 3 || sasu_v8: runs 18 pass 8 m1 known-first 22% (listed 61%) heard 0.67 never 0.78 nq 1.89 width-1 12% lost-slot runs 2
+  w-4b2b several train: runs 42 pass 5 m1 known-first 19% (listed 19%) heard 0.31 never 0.29 nq 1.79 width-1 100% lost-slot runs 9 || sasu_v8: runs 42 pass 7 m1 known-first 21% (listed 31%) heard 0.19 never 0.19 nq 2.00 width-1 26% lost-slot runs 0
+  w-4b2b all     train: runs 60 pass 10 m1 known-first 22% (listed 25%) heard 0.42 never 0.40 nq 1.80 width-1 73% lost-slot runs 12 || sasu_v8: runs 60 pass 15 m1 known-first 22% (listed 40%) heard 0.33 never 0.37 nq 1.97 width-1 22% lost-slot runs 2
+  w-6000 one     train: runs 60 pass 15 m1 known-first 32% (listed 35%) heard 0.62 never 0.63 nq 2.63 width-1 51% lost-slot runs 9 || sasu_v8: runs 60 pass 17 m1 known-first 27% (listed 33%) heard 0.73 never 0.50 nq 2.83 width-1 3% lost-slot runs 5
+  w-6000 several 
+  w-6000 all     train: runs 60 pass 15 m1 known-first 32% (listed 35%) heard 0.62 never 0.63 nq 2.63 width-1 51% lost-slot runs 9 || sasu_v8: runs 60 pass 17 m1 known-first 27% (listed 33%) heard 0.73 never 0.50 nq 2.83 width-1 3% lost-slot runs 5
+  w-7962 one     train: runs 26 pass 11 m1 known-first 19% (listed 19%) heard 0.50 never 0.31 nq 2.88 width-1 0% lost-slot runs 3 || sasu_v8: runs 26 pass 14 m1 known-first 27% (listed 27%) heard 0.62 never 0.27 nq 3.00 width-1 0% lost-slot runs 0
+  w-7962 several train: runs 34 pass 3 m1 known-first 3% (listed 3%) heard 0.32 never 0.82 nq 2.97 width-1 92% lost-slot runs 1 || sasu_v8: runs 34 pass 4 m1 known-first 9% (listed 9%) heard 0.41 never 0.50 nq 2.97 width-1 0% lost-slot runs 1
+  w-7962 all     train: runs 60 pass 14 m1 known-first 10% (listed 10%) heard 0.40 never 0.60 nq 2.93 width-1 53% lost-slot runs 4 || sasu_v8: runs 60 pass 18 m1 known-first 17% (listed 17%) heard 0.50 never 0.40 nq 2.98 width-1 0% lost-slot runs 1
+  ALL    one     train: runs 104 pass 31 m1 known-first 28% (listed 32%) heard 0.60 never 0.56 nq 2.56 width-1 32% lost-slot runs 15 || sasu_v8: runs 104 pass 39 m1 known-first 26% (listed 37%) heard 0.69 never 0.49 nq 2.71 width-1 3% lost-slot runs 7
+  ALL    several train: runs 76 pass 8 m1 known-first 12% (listed 12%) heard 0.32 never 0.53 nq 2.32 width-1 95% lost-slot runs 10 || sasu_v8: runs 76 pass 11 m1 known-first 16% (listed 21%) heard 0.29 never 0.33 nq 2.43 width-1 12% lost-slot runs 1
+  ALL    all     train: runs 180 pass 39 m1 known-first 21% (listed 23%) heard 0.48 never 0.54 nq 2.46 width-1 57% lost-slot runs 25 || sasu_v8: runs 180 pass 50 m1 known-first 22% (listed 30%) heard 0.52 never 0.42 nq 2.59 width-1 7% lost-slot runs 8
+task-paired train - sasu_v8 (per-task mean over runs; both validators, then shared)
+  both   w-4b2b m1_known_first +0.0 (5/4 p=1.00)  known_first_q -1.5 (8/6 p=0.79)  heard +2.5 (6/3 p=0.51)  never +1.0 (5/4 p=1.00)  nq -5.0 (0/6 p=0.03)  lost +5.0 (6/0 p=0.03)
+  both   w-6000 m1_known_first +1.5 (4/1 p=0.38)  known_first_q +2.0 (6/3 p=0.51)  heard -3.5 (4/8 p=0.39)  never +4.0 (7/2 p=0.18)  nq -6.0 (1/4 p=0.38)  lost +2.0 (3/0 p=0.25)
+  both   w-7962 m1_known_first -2.0 (1/3 p=0.62)  known_first_q -3.5 (2/6 p=0.29)  heard -3.0 (3/9 p=0.15)  never +6.0 (8/0 p=0.01)  nq -1.5 (0/2 p=0.50)  lost +1.5 (2/0 p=0.50)
+  both   ALL    m1_known_first -0.5 (10/8 p=0.81)  known_first_q -3.0 (16/15 p=1.00)  heard -4.0 (13/20 p=0.30)  never +11.0 (20/6 p=0.01)  nq -12.5 (1/12 p=0.00)  lost +8.5 (11/0 p=0.00)
+  shared w-4b2b m1_known_first -3.0 (2/5 p=0.45)  known_first_q -5.0 (5/7 p=0.77)  heard -2.0 (3/5 p=0.73)  never +2.0 (3/1 p=0.62)  nq -5.0 (0/5 p=0.06)  lost +5.0 (5/0 p=0.06)
+  shared w-6000 m1_known_first +1.0 (1/0 p=1.00)  known_first_q +3.0 (5/3 p=0.73)  heard -2.0 (2/4 p=0.69)  never +1.0 (2/1 p=1.00)  nq -1.0 (1/2 p=1.00)  lost +0.0 (1/1 p=1.00)
+  shared w-7962 m1_known_first -2.0 (0/2 p=0.50)  known_first_q -3.0 (2/5 p=0.45)  heard -3.0 (3/6 p=0.51)  never +6.0 (6/0 p=0.03)  nq -1.0 (0/1 p=1.00)  lost +1.0 (1/0 p=1.00)
+  shared ALL    m1_known_first -4.0 (3/7 p=0.34)  known_first_q -5.0 (12/15 p=0.70)  heard -7.0 (8/15 p=0.21)  never +9.0 (11/2 p=0.02)  nq -7.0 (1/8 p=0.04)  lost +6.0 (7/1 p=0.07)
+  train dialogue-stage failures: 32  asked/full budget 5; asked/slot lost 2; never asked/full budget 21; never asked/slot lost 4
+      by world: {'w-7962': 12, 'w-4b2b': 11, 'w-6000': 9}
+  sasu_v8 dialogue-stage failures: 26  asked/full budget 8; never asked/full budget 17; never asked/slot lost 1
+      by world: {'w-7962': 10, 'w-4b2b': 9, 'w-6000': 7}
+######## race 52
+budget {'w-8e8a': 3, 'w-b8a5': 2, 'w-0a1d': 2} shared validators ['5FRa6j']
+  w-0a1d one     train: runs 32 pass 18 m1 known-first 31% (listed 41%) heard 0.41 never 0.19 nq 1.94 width-1 15% lost-slot runs 2 || sasu_v8: runs 32 pass 19 m1 known-first 34% (listed 50%) heard 0.44 never 0.03 nq 2.00 width-1 9% lost-slot runs 0
+  w-0a1d several train: runs 28 pass 4 m1 known-first 32% (listed 32%) heard 0.29 never 0.36 nq 1.82 width-1 14% lost-slot runs 5 || sasu_v8: runs 28 pass 3 m1 known-first 25% (listed 39%) heard 0.32 never 0.21 nq 1.96 width-1 20% lost-slot runs 1
+  w-0a1d all     train: runs 60 pass 22 m1 known-first 32% (listed 37%) heard 0.35 never 0.27 nq 1.88 width-1 14% lost-slot runs 7 || sasu_v8: runs 60 pass 22 m1 known-first 30% (listed 45%) heard 0.38 never 0.12 nq 1.98 width-1 14% lost-slot runs 1
+  w-8e8a one     train: runs 22 pass 13 m1 known-first 18% (listed 41%) heard 0.59 never 0.09 nq 3.00 width-1 27% lost-slot runs 0 || sasu_v8: runs 22 pass 17 m1 known-first 23% (listed 32%) heard 0.68 never 0.09 nq 3.00 width-1 29% lost-slot runs 0
+  w-8e8a several train: runs 38 pass 2 m1 known-first 32% (listed 42%) heard 0.45 never 0.45 nq 2.87 width-1 29% lost-slot runs 5 || sasu_v8: runs 38 pass 7 m1 known-first 32% (listed 39%) heard 0.61 never 0.34 nq 2.95 width-1 30% lost-slot runs 2
+  w-8e8a all     train: runs 60 pass 15 m1 known-first 27% (listed 42%) heard 0.50 never 0.32 nq 2.92 width-1 29% lost-slot runs 5 || sasu_v8: runs 60 pass 24 m1 known-first 28% (listed 37%) heard 0.63 never 0.25 nq 2.97 width-1 30% lost-slot runs 2
+  w-b8a5 one     train: runs 18 pass 8 m1 known-first 44% (listed 56%) heard 0.44 never 0.44 nq 1.72 width-1 13% lost-slot runs 5 || sasu_v8: runs 18 pass 7 m1 known-first 33% (listed 56%) heard 0.39 never 0.28 nq 2.00 width-1 14% lost-slot runs 0
+  w-b8a5 several train: runs 42 pass 9 m1 known-first 21% (listed 31%) heard 0.26 never 0.31 nq 1.79 width-1 19% lost-slot runs 9 || sasu_v8: runs 42 pass 7 m1 known-first 12% (listed 17%) heard 0.21 never 0.40 nq 1.90 width-1 20% lost-slot runs 4
+  w-b8a5 all     train: runs 60 pass 17 m1 known-first 28% (listed 38%) heard 0.32 never 0.35 nq 1.77 width-1 17% lost-slot runs 14 || sasu_v8: runs 60 pass 14 m1 known-first 18% (listed 28%) heard 0.27 never 0.37 nq 1.93 width-1 18% lost-slot runs 4
+  ALL    one     train: runs 72 pass 39 m1 known-first 31% (listed 44%) heard 0.47 never 0.22 nq 2.21 width-1 19% lost-slot runs 7 || sasu_v8: runs 72 pass 43 m1 known-first 31% (listed 46%) heard 0.50 never 0.11 nq 2.31 width-1 18% lost-slot runs 0
+  ALL    several train: runs 108 pass 15 m1 known-first 28% (listed 35%) heard 0.33 never 0.37 nq 2.18 width-1 23% lost-slot runs 19 || sasu_v8: runs 108 pass 17 m1 known-first 22% (listed 31%) heard 0.38 never 0.33 nq 2.29 width-1 25% lost-slot runs 7
+  ALL    all     train: runs 180 pass 54 m1 known-first 29% (listed 39%) heard 0.39 never 0.31 nq 2.19 width-1 21% lost-slot runs 26 || sasu_v8: runs 180 pass 60 m1 known-first 26% (listed 37%) heard 0.43 never 0.24 nq 2.29 width-1 22% lost-slot runs 7
+task-paired train - sasu_v8 (per-task mean over runs; both validators, then shared)
+  both   w-0a1d m1_known_first +0.5 (2/1 p=1.00)  known_first_q +1.5 (6/3 p=0.51)  heard -1.0 (1/3 p=0.62)  never +4.5 (7/1 p=0.07)  nq -3.0 (0/6 p=0.03)  lost +3.0 (6/0 p=0.03)
+  both   w-8e8a m1_known_first -0.5 (3/4 p=1.00)  known_first_q -5.5 (4/9 p=0.27)  heard -4.0 (2/7 p=0.18)  never +2.0 (6/3 p=0.51)  nq -1.5 (0/2 p=0.50)  lost +1.5 (2/0 p=0.50)
+  both   w-b8a5 m1_known_first +3.0 (5/1 p=0.22)  known_first_q +2.0 (3/4 p=1.00)  heard +1.5 (6/4 p=0.75)  never -0.5 (5/5 p=1.00)  nq -5.0 (0/6 p=0.03)  lost +5.0 (6/0 p=0.03)
+  both   ALL    m1_known_first +3.0 (10/6 p=0.45)  known_first_q -2.0 (13/16 p=0.71)  heard -3.5 (9/14 p=0.40)  never +6.0 (18/9 p=0.12)  nq -9.5 (0/14 p=0.00)  lost +9.5 (14/0 p=0.00)
+  shared w-0a1d m1_known_first +0.0 (1/1 p=1.00)  known_first_q +1.0 (4/3 p=1.00)  heard -2.0 (0/2 p=0.50)  never +5.0 (6/1 p=0.12)  nq -4.0 (0/4 p=0.12)  lost +4.0 (4/0 p=0.12)
+  shared w-8e8a m1_known_first -2.0 (1/3 p=0.62)  known_first_q -8.0 (2/8 p=0.11)  heard -4.0 (3/6 p=0.51)  never +3.0 (6/3 p=0.51)  nq -2.0 (0/2 p=0.50)  lost +2.0 (2/0 p=0.50)
+  shared w-b8a5 m1_known_first +3.0 (3/0 p=0.25)  known_first_q +2.0 (3/2 p=1.00)  heard +0.0 (3/3 p=1.00)  never +2.0 (4/2 p=0.69)  nq -4.0 (0/4 p=0.12)  lost +4.0 (4/0 p=0.12)
+  shared ALL    m1_known_first +1.0 (5/4 p=1.00)  known_first_q -5.0 (9/13 p=0.52)  heard -6.0 (6/11 p=0.33)  never +10.0 (16/6 p=0.05)  nq -10.0 (0/10 p=0.00)  lost +10.0 (10/0 p=0.00)
+  train dialogue-stage failures: 37  asked/full budget 10; asked/slot lost 5; never asked/full budget 19; never asked/slot lost 3
+      by world: {'w-0a1d': 6, 'w-8e8a': 14, 'w-b8a5': 17}
+  sasu_v8 dialogue-stage failures: 33  asked/full budget 15; never asked/full budget 18
+      by world: {'w-0a1d': 7, 'w-8e8a': 6, 'w-b8a5': 20}

@@ -1,0 +1,8 @@
+alternatives: "red or blue" vs finish red | color: red or blue | v13: in_full=True block=['finish', 'material'] silent_on=True | v14: in_full=True block=['finish', 'material'] silent_on=True
+alternatives: "red or blue" vs finish "red"; plain "red" control | color: red | v13: in_full=True block=['finish', 'material'] silent_on=True | v14: in_full=True block=['finish', 'material'] silent_on=False
+bound: at least 50 inches vs display 55 inches | screen size: at least 50 inches | v13: in_full=True block=['display', 'panel'] silent_on=True | v14: in_full=True block=['display', 'panel'] silent_on=True
+bound: under 30 inches vs dimensions 25 inches tall | height: under 30 inches | v13: in_full=True block=['dimensions', 'material'] silent_on=True | v14: in_full=True block=['dimensions', 'material'] silent_on=True
+list-valued fact | color: red | v13: in_full=True block=['fit', 'material'] silent_on=True | v14: in_full=True block=['fit', 'material'] silent_on=True
+nested fact inside the block | color: red | v13: in_full=True block=['fit', 'material'] silent_on=True | v14: in_full=True block=['fit', 'material'] silent_on=True
+second, smaller dict block holds the value | color: red | v13: in_full=True block=['fit', 'material', 'origin'] silent_on=True | v14: in_full=True block=['fit', 'material', 'origin'] silent_on=True
+second, larger dict block (seller) chosen over facts | color: red | v13: in_full=True block=['city', 'name', 'rating'] silent_on=True | v14: in_full=True block=['city', 'name', 'rating'] silent_on=True

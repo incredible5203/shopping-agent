@@ -1,0 +1,27 @@
+### r52
+lost-slot runs: runs 19; train passes 4 vs sasu_v8 mean 5.5 (runs better 3, worse 4); held missed 13 vs sasu_v8 mean 7.5
+  of which pre-cart NP message: runs 10; train passes 2 vs sasu_v8 mean 2.0 (runs better 1, worse 1); held missed 7 vs sasu_v8 mean 4.0
+  of which fewer messages, no NP: runs 7; train passes 2 vs sasu_v8 mean 1.5 (runs better 2, worse 1); held missed 4 vs sasu_v8 mean 3.5
+all runs with a pre-cart NP message: runs 10; train passes 2 vs sasu_v8 mean 2.0 (runs better 1, worse 1); held missed 7 vs sasu_v8 mean 4.0
+held heard per run, task-paired, summed: all runs -4.0 over 90 tasks (9/14, p=0.405); full-budget runs only +1.0 over 80 tasks (10/9, p=1.000)
+pacing on held-first question, next message (train): {'next = NP message': 5, 'next = re-ask first label': 20, 'no next message': 2}
+pacing on held-first question, next message (sasu_v8): {'next = re-ask first label': 20, 'no next message': 6}
+pacing on held-first question, next message (Curlew2): {'next = re-ask first label': 30, 'no next message': 3}
+### r51
+lost-slot runs: runs 18; train passes 3 vs sasu_v8 mean 5.5 (runs better 2, worse 5); held missed 16 vs sasu_v8 mean 9.5
+  of which pre-cart NP message: runs 9; train passes 1 vs sasu_v8 mean 2.5 (runs better 1, worse 3); held missed 6 vs sasu_v8 mean 3.5
+  of which fewer messages, no NP: runs 8; train passes 1 vs sasu_v8 mean 2.5 (runs better 0, worse 2); held missed 9 vs sasu_v8 mean 5.5
+all runs with a pre-cart NP message: runs 10; train passes 1 vs sasu_v8 mean 2.5 (runs better 1, worse 3); held missed 6 vs sasu_v8 mean 3.5
+held heard per run, task-paired, summed: all runs -5.0 over 90 tasks (12/20, p=0.215); full-budget runs only -2.5 over 80 tasks (11/15, p=0.557)
+pacing on held-first question, next message (train): {'no next message': 2}
+pacing on held-first question, next message (sasu_v8): {'no next message': 3, 'next = re-ask first label': 7}
+pacing on held-first question, next message (Curlew2): {'next = re-ask first label': 7, 'next = NP message': 1, 'no next message': 3}
+### r50all
+lost-slot runs: runs 3; train passes 0 vs sasu_v8 mean 2.0 (runs better 0, worse 2); held missed 2 vs sasu_v8 mean 1.5
+  of which pre-cart NP message: runs 0; train passes 0 vs sasu_v8 mean 0.0 (runs better 0, worse 0); held missed 0 vs sasu_v8 mean 0.0
+  of which fewer messages, no NP: runs 3; train passes 0 vs sasu_v8 mean 2.0 (runs better 0, worse 2); held missed 2 vs sasu_v8 mean 1.5
+all runs with a pre-cart NP message: runs 0; train passes 0 vs sasu_v8 mean 0.0 (runs better 0, worse 0); held missed 0 vs sasu_v8 mean 0.0
+held heard per run, task-paired, summed: all runs -5.0 over 90 tasks (10/16, p=0.327); full-budget runs only -3.5 over 85 tasks (9/14, p=0.405)
+pacing on held-first question, next message (train): {}
+pacing on held-first question, next message (sasu_v8): {}
+pacing on held-first question, next message (Curlew2): {'next = re-ask first label': 3}

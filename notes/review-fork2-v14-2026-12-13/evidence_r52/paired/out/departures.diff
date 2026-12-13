@@ -1,0 +1,79 @@
+diff -u frozen/field_divergence.py adapted/field_divergence.py
+--- frozen/field_divergence.py	2026-12-13 05:51:17.888814409 +0100
++++ adapted/field_divergence.py	2026-12-13 05:55:00.534614036 +0100
+@@ -39,6 +39,7 @@
+ 
+ PID = re.compile(r'p-[0-9a-f]{12}')
+ OPEN = re.compile(r'inspect|read|detail|view|open|look|item|product', re.I)
++OPEN_ROLE = {'w-0a1d70c91597': {'DataFullSpecs', 'OptionsLineUp'}}  # DEPARTURE D3: race-52 detail tools the regex misses
+ 
+ 
+ def load(raw):
+@@ -58,13 +59,13 @@
+                         name, obs, args = str(call.get('tool_name')), call.get('observation'), call.get('args') or {}
+                         seen |= set(PID.findall(json.dumps(obs)))
+                         arg_ids = set(PID.findall(json.dumps(args)))
+-                        lines = O.M.cart_lines(obs) if isinstance(obs, dict) else None
++                        lines = O.M.cart_lines(obs, body.get('family')) if isinstance(obs, dict) else None
+                         if lines is not None:
+                             cart = {i: q for i, q in lines}
+                             carted |= {i for i, q in lines if q > 0}
+                             continue
+                         rows = O.whole_selection(args)
+-                        if rows is not None and isinstance(obs, dict) and any(v is True for v in obs.values()):
++                        if rows is not None and isinstance(obs, dict) and (any(v is True for v in obs.values()) or any(isinstance(v, dict) and any(x is True for x in v.values()) for v in obs.values())):  # DEPARTURE D2
+                             cart = {i: q for i, q in rows}
+                             carted |= {i for i, q in rows if q > 0}
+                             continue
+@@ -74,7 +75,7 @@
+                             if update[1] > 0:
+                                 carted.add(update[0])
+                             continue
+-                        if len(arg_ids) <= 3 and OPEN.search(name):
++                        if len(arg_ids) <= 3 and (OPEN.search(name) or name in OPEN_ROLE.get(body.get('family'), ())):
+                             opened |= arg_ids
+                     if step.get('shopper_message'):
+                         text = ' '.join(str(v) for c in step.get('calls') or [] for v in (c.get('args') or {}).values() if isinstance(v, str))
+diff -u frozen/membership.py adapted/membership.py
+--- frozen/membership.py	2026-12-13 05:51:17.888814409 +0100
++++ adapted/membership.py	2026-12-13 05:54:55.185570647 +0100
+@@ -230,7 +230,12 @@
+         return json.load(fh)
+ 
+ 
+-def cart_lines(obs):
++# DEPARTURE D1 (race-52 review copy): per-world role map; in w-8e8aeb57598c the listing price is called item_amount
++# and the line count line_count, so item_amount must not be read as a quantity.
++ROLE_PRICE_KEYS = {"w-8e8aeb57598c": {"item_amount"}}
++
++
++def cart_lines(obs, world=None):
+     """Cart lines [(id, qty)] if the observation lists a cart, else None."""
+     best = None
+     values = []
+@@ -249,6 +254,7 @@
+         for v in value:
+             _, pid = id_of(v)
+             qty_keys = [k for k, x in v.items() if isinstance(x, int) and not isinstance(x, bool)
++                        and k not in ROLE_PRICE_KEYS.get(world, ())
+                         and not key_tokens(k) & {"price", "cost", "subtotal", "due"}
+                         and (key_tokens(k) & set(QTY_WORDS) or "count" in k.casefold())]
+             if not pid or len(qty_keys) != 1:
+diff -u frozen/race_order_probe.py adapted/race_order_probe.py
+--- frozen/race_order_probe.py	2026-12-13 05:51:17.888814409 +0100
++++ adapted/race_order_probe.py	2026-12-13 05:55:00.550614165 +0100
+@@ -108,12 +108,12 @@
+                 for step in body.get('interaction') or []:
+                     for call in step.get('calls') or []:
+                         obs, args = call.get('observation'), call.get('args') or {}
+-                        lines = M.cart_lines(obs) if isinstance(obs, dict) else None
++                        lines = M.cart_lines(obs, body.get('family')) if isinstance(obs, dict) else None
+                         if lines is not None:
+                             cart, total = {i: q for i, q in lines}, cart_total(obs)
+                             continue
+                         rows = whole_selection(args)
+-                        if rows is not None and isinstance(obs, dict) and any(v is True for v in obs.values()):
++                        if rows is not None and isinstance(obs, dict) and (any(v is True for v in obs.values()) or any(isinstance(v, dict) and any(x is True for x in v.values()) for v in obs.values())):  # DEPARTURE D2
+                             cart, total = {i: q for i, q in rows}, None
+                             continue
+                         update = line_update(obs)

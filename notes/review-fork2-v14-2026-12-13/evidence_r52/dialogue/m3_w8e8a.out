@@ -1,0 +1,45 @@
+== t-070d75c874 one held=['storage']
+   sasu_ 5Et5W6 . m3known=Y [condition,display](laptop)->no p  [processor,memory](laptop)->no p  [*storage,graphics,weight](laptop)->requ/storage
+   sasu_ 5FRa6j P m3known=Y [condition,display](laptop)->no p  [processor,memory](laptop)->no p  [*storage,graphics,weight](laptop)->requ/storage
+   train 5CAQAg P m3known=- [condition,memory](laptop)->no p  [*storage,display](laptop)->requ/storage  [processor,weight,dimensions](laptop)->no p
+   train 5FRa6j P m3known=- [condition,*storage](laptop)->requ/storage  [memory,display](laptop)->no p  [graphics,processor,battery](laptop)->no p
+== t-1e23c87f39 several held=['capacity']
+   sasu_ 5Et5W6 . m3known=Y [operating system,display](laptop)->conf  [*capacity,form factor](driv)->paci  [*capacity](driv)->conf
+   sasu_ 5FRa6j . m3known=Y [*capacity,form factor](driv)->paci  [*capacity](driv)->conf  [*capacity](ssd)->requ/capacity
+   train 5CAQAg . m3known=- [*capacity,rotation speed](driv)->paci  [*capacity](driv)->conf  [memory](laptop)->conf
+   train 5FRa6j . m3known=- [*capacity,form factor](driv)->paci  [*capacity](driv)->conf  [memory](laptop)->conf
+== t-2cd7980d57 several held=['color', 'interface']
+   sasu_ 5Et5W6 . m3known=- [processor,display](laptop)->conf  [*interface,rotation speed](drive)->requ/interface  [material,*color,pattern](sleeve)->requ/color
+   sasu_ 5FRa6j P m3known=Y [processor,display](laptop)->conf  [material,*color](sleeve)->requ/color  [*interface,rotation speed,drive type](drive)->requ/interface
+   train 5CAQAg . m3known=Y [display,processor](laptop)->conf  [form factor,rotation speed](drive)->conf  [*color,material,pattern](sleeve)->requ/color
+   train 5FRa6j . m3known=Y [processor,memory](laptop)->conf  [material,*color](sleeve)->requ/color  [*interface,rotation speed,drive type](drive)->requ/interface
+== t-5d6b51a548 several held=['capacity', 'form factor']
+   sasu_ 5Et5W6 . m3known=Y [*form factor,drive type](drive)->requ/form factor  [display,memory](laptop)->conf  [*capacity,*form factor,interface](ssd)->paci
+   sasu_ 5FRa6j . m3known=- [*form factor,*capacity](drive)->paci  [*form factor](drive)->requ/form factor  [display](laptop)->conf
+   train 5CAQAg . m3known=- [*form factor,drive type](drive)->requ/form factor  [interface,*form factor](ssd)->paci  [interface](ssd)->conf
+   train 5FRa6j . m3known=- [memory,storage](laptop)->conf  [drive type,*form factor,condition](drive)->requ/form factor
+== t-660606d5c5 one held=['height']
+   sasu_ 5Et5W6 P m3known=- [*height,diameter](planter)->paci  [*height](planter)->requ/height  [diameter](planter)->no p
+   sasu_ 5FRa6j P m3known=Y [pattern,material](planter)->no p  [*height,style](planter)->paci  [*height](planter)->requ/height
+   train 5CAQAg . m3known=- [material,*height](planter)->requ/height  [diameter,drainage hole](planter)->no p  [care,style,pattern](planter)->no p
+   train 5FRa6j P m3known=- [material,*height](planter)->requ/height  [diameter,style](planter)->paci  [diameter](planter)->no p
+== t-663100cb6c one held=['memory']
+   sasu_ 5Et5W6 P m3known=Y [processor,*memory](laptop)->paci  [processor](laptop)->no p  [*memory](laptop)->requ/memory
+   sasu_ 5FRa6j P m3known=- [processor,ram](laptop)->paci  [processor](laptop)->no p  [ram](laptop)->requ/memory
+   train 5CAQAg P m3known=Y [processor,*memory](laptop)->paci  [processor](laptop)->no p  [*memory](laptop)->requ/memory
+   train 5FRa6j . m3known=Y [processor,*memory](laptop)->paci  [processor](laptop)->no p  [*memory](laptop)->requ/memory
+== t-9a097c8485 one held=['storage']
+   sasu_ 5Et5W6 P m3known=Y [availability,processor](laptop)->no p  [memory,display](laptop)->no p  [*storage,color,weight](laptop)->requ/storage
+   sasu_ 5FRa6j . m3known=- [availability,processor](laptop)->no p  [memory,display](laptop)->paci  [memory](laptop)->no p
+   train 5CAQAg . m3known=- [availability,keyboard](laptop)->no p  [memory,display](laptop)->no p  [processor,*storage,color](laptop)->paci
+   train 5FRa6j . m3known=- [condition,memory](laptop)->no p  [display,*storage](laptop)->requ/storage  [processor,color,operating system](laptop)->no p
+== t-bc24d70fa8 several held=['storage', 'style']
+   sasu_ 5Et5W6 . m3known=- [*storage,memory](laptop)->paci  [*storage](laptop)->requ/storage  [color](planter)->conf
+   sasu_ 5FRa6j P m3known=Y [*storage,memory](laptop)->paci  [*storage](laptop)->requ/storage  [*style](planter)->requ/style
+   train 5CAQAg . m3known=- [*storage,memory](laptop)->paci  [*storage](laptop)->requ/storage  [color](planter)->conf
+   train 5FRa6j . m3known=- [*storage,memory](laptop)->paci  [*storage](laptop)->requ/storage  [color](planter)->conf
+== t-fa91401549 several held=['color', 'processor']
+   sasu_ 5Et5W6 P m3known=Y [*processor,memory](laptop)->requ/processor  [*color,height](planter)->paci  [*color](planter)->requ/color
+   sasu_ 5FRa6j P m3known=Y [*processor,memory](laptop)->requ/processor  [*color,height](planter)->paci  [*color](planter)->requ/color
+   train 5CAQAg . m3known=- [*processor,display](laptop)->requ/processor  [*color,depth,height](planter)->paci  [<I chose the business laptops i>](-)->conf
+   train 5FRa6j . m3known=- [*processor,display](laptop)->requ/processor  [*color,depth,height](planter)->paci  [<Would you like me to walk you >](-)->conf

@@ -1,0 +1,209 @@
+legend: = same as v14, . as source/absent, ~ different departure; columns v0 v1 v2 v3 v4 v5 v6 v7 v8 v9 v10 v11 v12 v13
+CONST AFFORD_FLOOR                            ==============
+CONST AFFORD_SHARE                            ==============
+CONST BRIEF                                   ==============
+CONST BRIEF_AMOUNT                            ....==========
+CONST CAP_SHARE                               ==============
+CONST CHECK                                   ..============
+CONST CHECK_OTHERS                            ==============
+CONST CONDITIONAL_STEP                        .=============
+CONST FACET_WORDS                             .....=========
+CONST GROUND_FREE                             ....==========
+CONST GROUND_NUMBERS                          .....~========
+CONST GROUND_TENS                             ......========
+CONST GUESS_MARGIN                            ==============
+CONST HEAVY_CHAR                              ==============
+CONST HELD_NOT                                ==============
+CONST HOLD_REPLY                              .~~~~~~~==~===
+CONST IN_PRIOR                                ...===========
+CONST NEED_BARS                               ==============
+CONST OUT_PRIOR                               ...===========
+CONST OUT_PRIOR_OTHER                         ...===========
+CONST PICKS                                   ==============
+CONST PLAN                                    =========~~~==
+CONST REACH                                   .=============
+CONST RUN_CAPS                                ==============
+CONST SHELF_DOMINANT                          ==============
+CONST SHELF_FLAG_READ                         ==============
+CONST SHELF_KEY_HEADS                         ==============
+CONST SHELF_KEY_TAILS                         ==============
+CONST SHELF_LEAD                              ==============
+CONST SHELF_MAX_VALUES                        ==============
+CONST SHELF_MIN_READ                          ==============
+CONST SHELF_REPEAT                            ==============
+CONST SHOW_STEP                               .=============
+CONST SOFT_SHARE                              ==============
+CONST SPEND_CEILING                           ==============
+CONST STEP_ROOM                               ==============
+CONST VALIDATOR_SHARE                         ==============
+CartCheck.check_cart                          ..~===========
+CartCheck.check_overruled                     ..~~~=========
+CartCheck.check_prompt                        ==============
+CartCheck.needs_named                         ...===========
+CartCheck.overrule_barred                     ...===========
+CartCheck.short_record                        ==============
+CartCheck.verdict_listings                    ==============
+CartFill.cart_sound                           ==============
+CartFill.cart_stated_fits                     ==============
+CartFill.complete_cart                        .......=======
+CartFill.fill_empty_cart                      ==============
+CartFill.fill_short_cart                      ==============
+CartFill.first_affordable                     ==============
+CartFill.has_candidate                        ==============
+CartFill.held_under_twin                      .=============
+CartFill.order_holds                          ==============
+CartFill.own_values                           ==============
+CartFill.plan_holds                           ==============
+CartFill.ranked_fits                          ==============
+CartFill.ruled_out                            ~=============
+CartFill.shelf_says                           ==============
+CartFill.shelf_states                         ==============
+CartFill.short_pairs                          .=============
+CartFill.twin_keys                            .=============
+CartFill.unruled                              ==============
+CartFit.bound_key                             .....~========
+CartFit.bound_pairs                           .....=========
+CartFit.excluded_held                         ~~~===========
+CartFit.fact_keys                             .....=========
+CartFit.missing_items                         ==============
+CartFit.need_holds                            ..~===========
+CartFit.need_stated                           ~~~~~=========
+CartFit.prop_pairs                            ==============
+CartFit.states_needs                          ~~============
+CartFit.states_value                          ==============
+CartFit.unheld_kinds                          .............=
+CartGate._state                               .....~~===~~==
+CartGate.basket_sig                           .......=======
+CartGate.cart_empty                           .=============
+CartGate.code_gate                            .~~~~~~===~~==
+CartGate.code_gate_text                       .========~~~==
+CartGate.gate                                 .~~~~~~~=~~~==
+CartGate.gate_due                             .==========~==
+CartGate.gate_prompt                          .=============
+CartGate.refusal_stands                       .......=======
+CartGate.shelf_offer_text                     .=========..==
+CartLines.cheaper_read                        ==============
+CartLines.others                              ==============
+CartLines.set_cart                            .=========~~==
+CartLines.showing_order                       ==============
+CatalogRows._state                            ==============
+CatalogRows.better_key                        ==============
+CatalogRows.category_key                      ==============
+CatalogRows.table_of                          ==============
+Chains.trail_models                           ...===========
+Ending._state                                 ~~~~~~~~~~~~~=
+Ending.cart_basket                            .....~========
+Ending.cart_holding                           ==============
+Ending.code_rules_out                         .~~~~~~~======
+Ending.dear_review                            ...===========
+Ending.finish                                 ~~~~~~~~~~~~~=
+Ending.fit_proven                             .......~======
+Ending.late_review                            .~~~~~~=======
+Ending.line_items                             .....======~==
+Ending.line_proven                            ....==========
+Ending.order_proven                           ....~~===~~~==
+Ending.others_cost                            ....==========
+Ending.pick_swap                              ....~~========
+Ending.proven_basket                          ....~====~~~==
+Ending.proven_candidates                      ....~====~====
+Ending.proven_picks                           .=============
+Ending.rebuild_cart                           ==============
+Ending.ruled_lines                            ~~~~~=========
+Ending.silent_hold                            ....~=========
+Ending.silent_on                              ....~~~~~~~~~~
+Ending.sound_end                              ~=============
+Ending.swap_line                              ....~~========
+Ending.trim_surplus                           ==============
+Ending.whole_cart                             ==============
+Interview._state                              ...~~~~~~~~~~=
+Interview.ask_for_plan                        ==============
+Interview.grounded_needs                      ....~====~~~==
+Interview.hear                                ...~======~~==
+Interview.lanes_in_order                      ==============
+Interview.next_ask                            ..~~~~~~~~~~==
+Interview.plan_lanes                          ==============
+Interview.reorder_lane                        ...~~~~~~~~~~=
+Interview.set_lanes                           ...===========
+Interview.shelf_order                         ==============
+Interview.spread_text                         ==============
+Item.__init__                                 ==============
+Loom._state                                   ==============
+Loom.buy_holds                                ~~~~~~~~~~~~~=
+Loom.call_reply                               ~~~~~~~~~~~~~=
+Loom.code_pass                                ==============
+Loom.end_episode                              ==============
+Loom.run                                      ==============
+Loom.scale_calls                              ==============
+Loom.turns                                    ==============
+Request.ask_brief                             ....==========
+Request.brief_conflicts                       ....~=========
+Request.brief_entries                         ==============
+Request.budget_fields                         .....~========
+Request.checked_brief                         ....~=========
+Request.item_limits                           ==============
+Request.item_pick                             ==============
+Request.items_of_brief                        ==============
+Request.keep_messages                         .=========~~==
+Request.merge_twins                           ==============
+Request.money_said                            .....=========
+Request.money_sentences                       .....=========
+Request.pick_text                             ==============
+Request.picks_differ                          ==============
+Request.read_budget                           ==============
+Request.read_process                          .=============
+Request.reread_brief                          ==============
+Request.same_kind                             ==============
+Request.start_forbid                          ~~~===========
+Runtime.affordable_tokens                     ==============
+Runtime.call_guess                            ~~~===========
+Runtime.failed_call                           ==============
+Runtime.fits                                  ~~~===========
+Runtime.heavy_guess                           ...===========
+Runtime.heavy_plan_fits                       ~~~===========
+Runtime.key_spent                             ==============
+Runtime.note_rates                            ...===========
+Runtime.note_usage                            ~~~===========
+Runtime.read_tools                            ....==========
+Runtime.start_counts                          ~~~===========
+Runtime.think                                 ~~~===========
+SearchDepth.decline_hold                      ==============
+SearchDepth.fill_at_decline                   ==============
+SearchDepth.run_cart                          .=========~~==
+SearchRank.near_gap                           ==============
+SearchRank.near_hold                          ==============
+SearchRank.near_need                          ==============
+_Limits.set_times                             ==============
+_bare_value                                   ==============
+_braced_obj                                   ==============
+_branch                                       ....~=========
+_brief_limits                                 ....==========
+_cart_refused                                 ......========
+_chars                                        ==============
+_filled                                       ....==========
+_ground_alike                                 .....=========
+_ground_forms                                 .....======~==
+_ground_held                                  .....=========
+_ground_parts                                 .....~========
+_ignored                                      ==============
+_joined_in                                    ...===========
+_merged                                       .....~========
+_money                                        ==============
+_near_holds                                   ~~~===========
+_need_clauses                                 ==============
+_need_grounded                                .....~===~~~==
+_need_parts                                   ==============
+_negated_in                                   ==============
+_overlaps                                     ==============
+_plain_words                                  ....==========
+_quoted_keys                                  ==============
+_reach_bound                                  .=============
+_reach_state                                  .=============
+_resolved                                     ....~=========
+_same_money                                   .....=========
+_second_person                                .=============
+_shape                                        ....~~========
+_shape_inside                                 ....==========
+_shelf_named                                  ==============
+_step_core                                    .=============
+_word_alike                                   ==============
+_words_held                                   ~~~===========

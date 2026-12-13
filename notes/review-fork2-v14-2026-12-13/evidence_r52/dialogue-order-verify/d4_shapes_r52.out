@@ -1,0 +1,15 @@
+shape by passing orders [(('w-0a1d', 'one item'), 24), (('w-0a1d', 'several items'), 6), (('w-8e8a', 'one item'), 21), (('w-8e8a', 'several items'), 9), (('w-b8a5', 'one item'), 19), (('w-b8a5', 'several items'), 11)]
+shape by placed orders (frozen rule) [(('w-0a1d', 'one item'), 16), (('w-0a1d', 'several items'), 14), (('w-8e8a', 'one item'), 11), (('w-8e8a', 'several items'), 19), (('w-b8a5', 'one item'), 9), (('w-b8a5', 'several items'), 21)]
+--- frozen heard_by_shape, original classes, w-8e8a orders patched
+== race52-2026-12-13 (share of held-back properties heard; paired difference to sasu_v8)
+   train                one item      heard 62.5% (20 tasks)  -10.0 points over 20 tasks
+   train                several items heard 36.5% (39 tasks)  -3.2 points over 39 tasks
+   sasu_v8              one item      heard 72.5% (20 tasks)  
+   sasu_v8              several items heard 39.7% (39 tasks)  
+   Curlew2              one item      heard 65.0% (20 tasks)  -7.5 points over 20 tasks
+   Curlew2              several items heard 41.7% (39 tasks)  +1.9 points over 39 tasks
+--- verifier classes, placed-order shapes
+   train    one item      -7.3 points over 24 tasks
+   train    several items -3.3 points over 38 tasks
+   Curlew2  one item      -8.3 points over 24 tasks
+   Curlew2  several items +2.0 points over 38 tasks

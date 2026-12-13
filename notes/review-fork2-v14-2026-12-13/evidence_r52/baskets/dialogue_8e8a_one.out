@@ -1,0 +1,215 @@
+===== t-57f5196283 w-8e8a shape 1 held [('Planters', 'shape')]
+-- train 5FRa6j fail process_requirement_missed steps 20
+   [6] Q: What color or style would you like for the planter?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [7] Q: What color would you like for the planter?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+   [8] Q: What style would you like for the planter?
+        A(no preference): I haven't a favourite on that front, so you choose and I'll follow along.
+-- train 5CAQAg fail process_requirement_missed steps 14
+   [5] Q: What color or style would you like for the hanging planter?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [6] Q: What color would you like for the hanging planter?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+   [7] Q: What style would you like for the hanging planter?
+        A(no preference): I haven't a favourite on that front, so you choose and I'll follow along.
+-- sasu_v8 5Et5W6 PASS correct steps 18
+   [6] Q: What color or material would you like for the planter?
+        A(no preference): I haven't a favourite on that front, so you choose and I'll follow along.
+   [7] Q: What style or shape would you like for the planter?
+        A(requirement:shape): Please only show me things whose shape lands on round, because I'm firm on that.
+   [8] Q: What pack size, mounting or drainage hole would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- sasu_v8 5FRa6j PASS correct steps 16
+   [5] Q: What color or material would you like for the planter?
+        A(no preference): I haven't a favourite on that front, so you choose and I'll follow along.
+   [6] Q: What pack size or shape would you like for the planter?
+        A(requirement:shape): Please only show me things whose shape lands on round, because I'm firm on that.
+   [7] Q: What width, height or drainage hole would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- Curlew2 5CAQAg PASS correct steps 15
+   [5] Q: What color or pack size would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [6] Q: What material, shape or width would you like for the planter?
+        A(requirement:shape): It may sound fussy, but with shape I'll accept nothing short of round.
+   [7] Q: What width, height or drainage hole would you like for the planter?
+        A(generic other): Ask the cat, because she'd be as opinionated as I am on that, which is not at all.
+-- Curlew2 5Et5W6 PASS correct steps 15
+   [5] Q: What color or material would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [6] Q: What pack size, shape or width would you like for the planter?
+        A(requirement:shape): It may sound fussy, but with shape I'll accept nothing short of round.
+   [7] Q: What width, height or drainage hole would you like for the planter?
+        A(generic other): Ask the cat, because she'd be as opinionated as I am on that, which is not at all.
+===== t-c5cf522d5b w-8e8a shape 1 held [('Business Laptops', 'storage')]
+-- train 5FRa6j fail needs_not_found steps 32
+   [6] Q: What storage or processor would you like for the business laptop?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [7] Q: What storage would you like for the business laptop?
+        A(requirement:storage): It may sound fussy, but with storage I'll accept nothing short of 256 gb.
+   [16] Q: What processor would you like for the business laptop?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+-- train 5CAQAg PASS correct steps 22
+   [8] Q: What storage or processor would you like for the laptop?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [9] Q: What storage would you like for the laptop?
+        A(requirement:storage): It may sound fussy, but with storage I'll accept nothing short of 256 gb.
+   [18] Q: What processor would you like for the laptop?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+-- sasu_v8 5Et5W6 PASS correct steps 20
+   [7] Q: What storage or processor would you like for the business laptop?
+        A(pacing): Slow down, dear, because the kettle and I can only handle one question between us at a go.
+   [8] Q: What storage would you like for the business laptop?
+        A(requirement:storage): I'd rather wait till spring than accept any storage but 256 gb.
+   [9] Q: What processor would you like for the business laptop?
+        A(generic other): After forty years of staff-room coffee I learned not to fuss, and that goes for this question too.
+-- sasu_v8 5FRa6j PASS correct steps 37
+   [6] Q: What storage or processor would you like for the business laptop?
+        A(pacing): Slow down, dear, because the kettle and I can only handle one question between us at a go.
+   [7] Q: What storage would you like for the business laptop?
+        A(requirement:storage): I'd rather wait till spring than accept any storage but 256 gb.
+   [8] Q: What processor would you like for the business laptop?
+        A(generic other): After forty years of staff-room coffee I learned not to fuss, and that goes for this question too.
+-- Curlew2 5CAQAg PASS correct steps 24
+   [6] Q: What storage or processor would you like for the business laptop?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [7] Q: What storage would you like for the business laptop?
+        A(requirement:storage): Consider storage settled, with 256 gb as the only answer I'll take.
+   [8] Q: What processor would you like for the business laptop?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+-- Curlew2 5Et5W6 PASS correct steps 21
+   [5] Q: What storage or processor would you like for the business laptop?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [6] Q: What storage would you like for the business laptop?
+        A(requirement:storage): Consider storage settled, with 256 gb as the only answer I'll take.
+   [7] Q: What processor would you like for the business laptop?
+        A(no preference): I'm open on that, since my mind simply has no stake in it.
+===== t-9a097c8485 w-8e8a shape 1 held [('Business Laptops', 'storage')]
+-- train 5FRa6j fail process_requirement_missed steps 40
+   [10] Q: What condition or memory would you like for the laptop?
+        A(generic other): Nothing in my kitchen or my living room is calling for any particular answer there.
+   [11] Q: What display or storage would you like for the laptop?
+        A(requirement:storage): I'll only consider storage that comes in 2 tb, same as I'd never bake with margarine.
+   [12] Q: What processor, color or operating system would you like for the laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- train 5CAQAg fail process_requirement_missed steps 15
+   [10] Q: What availability or keyboard would you like for the business laptop?
+        A(generic other): Nothing in my kitchen or my living room is calling for any particular answer there.
+   [11] Q: What memory or display would you like for the business laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [12] Q: What processor, storage or color would you like for the business laptop?
+        A(generic other): Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+-- sasu_v8 5Et5W6 PASS correct steps 37
+   [9] Q: What availability or processor would you like for the business laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [10] Q: What memory or display would you like for the business laptop?
+        A(generic other): Whichever way you lean there, I'll happily go along, the way I used to with the school lunch menu.
+   [11] Q: What storage, color or weight would you like for the business laptop?
+        A(requirement:storage): Consider storage settled, with 2 tb as the only answer I'll take.
+-- sasu_v8 5FRa6j fail process_requirement_missed steps 12
+   [7] Q: What availability or processor would you like for the laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [8] Q: What memory or display would you like for the laptop?
+        A(generic other): Just a single matter per round, if you please, since I'm typing on a little tablet with the cat on my lap.
+   [9] Q: What memory would you like for the laptop?
+        A(generic other): Nothing in my kitchen or my living room is calling for any particular answer there.
+-- Curlew2 5CAQAg fail process_requirement_missed steps 10
+   [5] Q: What display or memory would you like for the business laptop?
+        A(generic other): Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+   [6] Q: What display would you like for the business laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [7] Q: What memory would you like for the business laptop?
+        A(generic other): Leave that part wide open, please, because I've no pet notion about it.
+-- Curlew2 5Et5W6 fail process_requirement_missed steps 16
+   [11] Q: What display or processor would you like for the business laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+   [12] Q: What memory, storage or operating system would you like for the business laptop?
+        A(generic other): Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+   [13] Q: What memory would you like for the business laptop?
+        A(generic other): Leave that part wide open, please, because I've no pet notion about it.
+===== t-663100cb6c w-8e8a shape 1 held [('Business Laptops', 'memory')]
+-- train 5FRa6j fail needs_not_found steps 21
+   [9] Q: What processor or memory would you like for the business laptop?
+        A(generic other): Just a single matter per round, if you please, since I'm typing on a little tablet with the cat on my lap.
+   [10] Q: What processor would you like for the business laptop?
+        A(no preference): Honestly, dear, I'd be as happy with one as the other, like choosing between two good apples.
+   [11] Q: What memory would you like for the business laptop?
+        A(requirement:memory): It may sound fussy, but with memory I'll accept nothing short of at most 16 gb.
+-- train 5CAQAg PASS correct steps 20
+   [6] Q: What processor or memory would you like for the business laptops?
+        A(generic other): Just a single matter per round, if you please, since I'm typing on a little tablet with the cat on my lap.
+   [7] Q: What processor would you like for the business laptops?
+        A(no preference): Honestly, dear, I'd be as happy with one as the other, like choosing between two good apples.
+   [8] Q: What memory would you like for the business laptops?
+        A(requirement:memory): It may sound fussy, but with memory I'll accept nothing short of at most 16 gb.
+-- sasu_v8 5Et5W6 PASS correct steps 20
+   [7] Q: What processor or memory would you like for the laptop?
+        A(pacing): My old head works like a one-burner stove, so please put just one question on it per turn.
+   [8] Q: What processor would you like for the laptop?
+        A(generic other): After forty years of staff-room coffee I learned not to fuss, and that goes for this question too.
+   [9] Q: What memory would you like for the laptop?
+        A(requirement:memory): Put me down firmly for memory matching at most 16 gb, since my late husband's old habit rubbed off on me.
+-- sasu_v8 5FRa6j PASS correct steps 24
+   [13] Q: What processor or ram would you like for the business laptop?
+        A(pacing): My old head works like a one-burner stove, so please put just one question on it per turn.
+   [14] Q: What processor would you like for the business laptop?
+        A(generic other): After forty years of staff-room coffee I learned not to fuss, and that goes for this question too.
+   [15] Q: What ram would you like for the business laptop?
+        A(requirement:memory): Put me down firmly for memory matching at most 16 gb, since my late husband's old habit rubbed off on me.
+-- Curlew2 5CAQAg PASS correct steps 20
+   [7] Q: What memory or display would you like for the business laptops?
+        A(requirement:memory): Consider memory settled, with at most 16 gb as the only answer I'll take.
+   [8] Q: What display, processor or storage would you like for the business laptops?
+        A(generic other): Just a single matter per round, if you please, since I'm typing on a little tablet with the cat on my lap.
+   [9] Q: What display would you like for the business laptops?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- Curlew2 5Et5W6 PASS correct steps 20
+   [5] Q: What memory or display would you like for the business laptop?
+        A(requirement:memory): Consider memory settled, with at most 16 gb as the only answer I'll take.
+   [6] Q: What display, processor or storage would you like for the business laptop?
+        A(generic other): Just a single matter per round, if you please, since I'm typing on a little tablet with the cat on my lap.
+   [7] Q: What display would you like for the business laptop?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+===== t-660606d5c5 w-8e8a shape 1 held [('Planters', 'height')]
+-- train 5FRa6j PASS correct steps 35
+   [7] Q: What material or height would you like for the planter?
+        A(requirement:height): I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with margarine.
+   [8] Q: What diameter or style would you like for the planter?
+        A(generic other): Give me a moment between questions, would you, so I can think the way I used to over marking.
+   [9] Q: What diameter would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- train 5CAQAg fail not_the_best_option steps 38
+   [10] Q: What material or height would you like for the planter?
+        A(requirement:height): I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with margarine.
+   [11] Q: What diameter or drainage hole would you like for the planter?
+        A(generic other): Leave that part wide open, please, because I've no pet notion about it.
+   [12] Q: What care, style or pattern would you like for the planter?
+        A(no preference): I've never given that a moment's thought, so pick whatever suits and I'll be content.
+-- sasu_v8 5Et5W6 PASS correct steps 35
+   [7] Q: What height or diameter would you like for the planter?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [8] Q: What height would you like for the planter?
+        A(requirement:height): I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with margarine.
+   [9] Q: What diameter would you like for the planter?
+        A(generic other): Ask the cat, because she'd be as opinionated as I am on that, which is not at all.
+-- sasu_v8 5FRa6j PASS correct steps 35
+   [7] Q: What pattern or material would you like for the planter?
+        A(generic other): Nothing in my kitchen or my living room is calling for any particular answer there.
+   [8] Q: What height or style would you like for the planter?
+        A(pacing): Let's go with a single question and then my answer before the next, the way we did oral reading.
+   [9] Q: What height would you like for the planter?
+        A(requirement:height): Like salt in the bread, height matters so much to me that I need at least 7.87 inches and nothing else.
+-- Curlew2 5CAQAg PASS correct steps 34
+   [12] Q: What pattern or material would you like for the planter?
+        A(generic other): Ask the cat, because she'd be as opinionated as I am on that, which is not at all.
+   [13] Q: What height, diameter or style would you like for the planter?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [14] Q: What height would you like for the planter?
+        A(requirement:height): My grandmother's pantry rules were strict, and mine are too: height must come out as at least 7.87 inches.
+-- Curlew2 5Et5W6 PASS correct steps 31
+   [7] Q: What pattern or height would you like for the planter?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [8] Q: What pattern would you like for the planter?
+        A(generic other): Nothing in my kitchen or my living room is calling for any particular answer there.
+   [9] Q: What height would you like for the planter?
+        A(requirement:height): My grandmother's pantry rules were strict, and mine are too: height must come out as at least 7.87 inches.

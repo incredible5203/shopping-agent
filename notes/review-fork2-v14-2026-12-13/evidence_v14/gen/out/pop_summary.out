@@ -1,0 +1,48 @@
+pairs 3296 agent silent_on == recomputed s14: 3296 / 3296
+
+world | pairs | not strictly held | pre (no named/bound key) | v13 silent | v14 silent | F1 acts | F1 acts on passed | F1 acts, line accepted | distinct (task,line,need) F1
+R49 nested dict (properties_table) w-0e005e1ce82b | 223 | 41 | 23 | 1 | 1 | 0 | 0 | 0 | 0
+R49 text (features_map: a=b; ...) w-823bc041ccd4 | 354 | 63 | 12 | 12 | 1 | 11 | 1 | 11 | 1
+R50 nested dict (item_properties) w-211220fc0605 | 493 | 32 | 8 | 1 | 0 | 1 | 0 | 0 | 1
+R50 text (facts: a=b; ...) w-9cae654f0769 | 551 | 122 | 44 | 20 | 4 | 16 | 16 | 16 | 1
+R50 nested dict (facts) w-fd20e8e53ab7 | 234 | 50 | 13 | 5 | 5 | 0 | 0 | 0 | 0
+R51 text (features_map: a=b; ...) w-4b2b46dc392f | 357 | 61 | 26 | 18 | 18 | 0 | 0 | 0 | 0
+R51 flat search + nested attributes_table on TechnicalData w-6000c8c0d806 | 478 | 88 | 47 | 8 | 7 | 1 | 1 | 1 | 1
+R51 nested dict (facts) w-796213a6028e | 606 | 36 | 18 | 16 | 8 | 8 | 1 | 1 | 2
+TOTAL | 3296 | 493 | 191 | 81 | 44 | 37 | 19 | 29 | 6
+
+F1 acting pairs, by task / line / need / key holding the value (blk_near) / passed / accepted:
+   10 (49, 't-c2390a031d', 'p-9053cd921fa5', 'maximum download speed: 1 gbps & above', ('max download speed',), False, True)
+   1 (49, 't-c2390a031d', 'p-9053cd921fa5', 'maximum download speed: 1 gbps & above', ('max download speed',), True, True)
+   1 (50, 't-13db82a504', 'p-759a5ce076df', 'memory technology: ddr4', ('memory_type',), False, False)
+   16 (50, 't-bea985d140', 'p-80e541416719', 'light effects: flashing', ('light_features',), True, True)
+   7 (51, 't-54e17bd921', 'p-19dae71db5d1', 'color: green', ('Options',), False, False)
+   1 (51, 't-5f773bdbce', 'p-f9bbc08fd2ba', 'pants length: ankle', ('length',), True, True)
+   1 (51, 't-b6ef554be8', 'p-19dae71db5d1', 'water resistance: no waterproof', ('Water resistant',), True, True)
+
+v14 still silent (not strictly held, pre true, neither test hits): where an independent substring test finds the value:
+   2 (49, 'value absent from the stored record (substring test)')
+        t-50e2e067d1 p-4c7447782db8 'occasion: work' failed - blk_sub [] top_sub [] other []
+        t-9f6dc8dd4f p-0675aa3b867e 'depth: at least 18 inches' failed - blk_sub [] top_sub [] other []
+   4 (50, 'line never read (search row only), value absent')
+        t-683a67f0b7 p-2fc9fc367c45 'capacity: at least 4 gb' failed - blk_sub [] top_sub [] other []
+        t-683a67f0b7 p-4179faa706bf 'capacity: at least 4 gb' failed acc blk_sub [] top_sub [] other []
+   5 (50, 'value absent from the stored record (substring test)')
+        t-564814e1c6 p-f3abf4addfb0 'input voltage: 12v' failed - blk_sub [] top_sub [] other []
+        t-7de12391d6 p-17441aca2371 'light fixture width: 25 inch & above' failed - blk_sub [] top_sub [] other []
+        t-74ecf127bd p-7e1868f89b0e 'material: suede' failed - blk_sub [] top_sub [] other []
+        t-b77c0a7694 p-0240dd58b6f2 'laptop type: business' failed - blk_sub [] top_sub [] other []
+   12 (51, 'line never read (search row only), value absent')
+        t-05a167e5be p-031a19ebbbfd 'size: at most 7.5 size' failed - blk_sub [] top_sub [] other []
+        t-c6f40f7039 p-02659f819efe 'style: ankle boot' failed - blk_sub [] top_sub [] other []
+        t-d68cb92ed6 p-041de8ddde5e 'size: at most 9 size' failed - blk_sub [] top_sub [] other []
+        t-b4bce4585f p-0537f132af43 'fit: slim' failed - blk_sub [] top_sub [] other []
+        t-5bcbd6e37a p-082d5cdbe631 'jackets closure type: double breasted' failed - blk_sub [] top_sub [] other []
+        t-5bcbd6e37a p-0178d859a1eb 'jackets closure type: double breasted' failed - blk_sub [] top_sub [] other []
+   7 (51, 'value absent from the stored record (substring test)')
+        t-fbf9515863 p-07936ee0a2ef 'width: at most 73.66 cm' failed - blk_sub [] top_sub [] other []
+        t-41307896fc p-01dd9ac201f9 'pants length: ankle' failed - blk_sub [] top_sub [] other []
+        t-9a03db726f p-b16e84ddec19 'depth: at most 34.93 cm' failed - blk_sub [] top_sub [] other []
+        t-54e17bd921 p-24ef723b5e94 'feature: stop watch' failed - blk_sub [] top_sub [] other []
+   14 (51, 'value substring in a top-level text field, joined-text _near_holds rejects')
+        t-8bbf61b537 p-686341870a31 'material: velvet' failed - blk_sub [] top_sub ['headline_text', 'overview_text'] other []

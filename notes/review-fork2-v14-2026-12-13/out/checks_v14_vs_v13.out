@@ -1,0 +1,61 @@
+fork_2 checks on the v14 working source (b20147dc) against agent_v13.py (e40decee), python3 -I CHECK AGENT [DATA], outputs compared line by line (timestamps removed); run folders run01-run71
+
+approval_proof       v14: passed 3 of 4              v13: passed 3 of 4             
+authority_r1_r2      v14: passed 13 of 13            v13: passed 13 of 13           
+brief_conflicts      v14: passed                     v13: passed                    
+budgets              v14: passed 7 of 7              v13: passed 7 of 7             
+caps                 v14: passed 5 of 5              v13: passed 5 of 5             
+ceiling              v14: passed 7 of 7              v13: passed 7 of 7             
+check_overrule       v14: passed 5 of 5              v13: passed 5 of 5             
+choose_told          v14: passed 6 of 6              v13: passed 6 of 6             
+cost_replay          v14: passed                     v13: passed                    
+d123_replay          v14: passed                     v13: passed                    
+decline_tasks        v14: passed 3 of 3              v13: passed 3 of 3             
+decline_verify       v14: passed 6 of 6              v13: passed 6 of 6             
+evidence             v14: passed 9 of 13             v13: passed 9 of 13            
+finish_rule          v14: passed 4 of 6              v13: passed 4 of 6             
+heard_named          v14: passed                     v13: passed                    
+hearing_layer        v14: passed 0 of 1              v13: passed 0 of 1             
+interview            v14: passed 1 of 4              v13: passed 1 of 4             
+items                v14: passed 5 of 5              v13: passed 5 of 5             
+late_buy             v14: passed 2 of 4              v13: passed 2 of 4             
+near_hold_cases      v14: passed 8 of 8              v13: passed 8 of 8             
+nested_schemas       v14: passed 7 of 7              v13: passed 7 of 7             
+no_wrong_decline     v14: passed 2 of 3              v13: passed 2 of 3             
+order_gate           v14: passed 0 of 6 (no order ga v13: passed 0 of 6 (no order ga
+overrule_strict      v14: passed 20 of 20            v13: passed 20 of 20           
+pick_code            v14: passed 9 of 9              v13: passed 9 of 9             
+picks                v14: passed 8 of 8              v13: passed 8 of 8             
+plan_room            v14: passed 5 of 5              v13: passed 5 of 5             
+process_steps        v14: passed 8 of 8              v13: passed 8 of 8             
+purchase_validation  v14: passed 1 of 7              v13: passed 1 of 7             
+reading              v14: passed 8 of 9              v13: passed 8 of 9             
+refusals             v14: passed 5 of 5              v13: passed 5 of 5             
+review_v10_cases     v14: passed 12 of 25            v13: passed 12 of 25           
+review_v4_cases      v14: passed 63 of 63            v13: passed 63 of 63           
+review_v5_cases      v14: passed 14 of 14            v13: passed 14 of 14           
+review_v9_cases      v14: AttributeError: 'Loom' obj v13: AttributeError: 'Loom' obj
+silent_search        v14: passed 2 of 2              v13: passed 2 of 2             
+source_width         v14: passed 10 of 10            v13: passed 10 of 10           
+step_wordings        v14: AttributeError: module 'fi v13: AttributeError: module 'fi
+twin_keys            v14: passed 4 of 4              v13: passed 4 of 4             
+twin_pair            v14: AttributeError: 'Loom' obj v13: AttributeError: 'Loom' obj
+vocab_binding        v14: passed                     v13: passed                    
+
+checks 41 | identical outputs: 40
+different: ['d123_replay']
+
+
+d123_replay, the only changed output (v13 -> v14):
+12c12
+<  537  D3 would not fire on the ordered line (correct)
+---
+>  551  D3 would not fire on the ordered line (correct)
+16,17c16,17
+<    4  D3 would not fire on the ordered line (unjudged)
+<   20  D3 would search on the ordered line (correct)
+---
+>    5  D3 would not fire on the ordered line (unjudged)
+>    6  D3 would search on the ordered line (correct)
+20d19
+<    1  D3 would search on the ordered line (unjudged)

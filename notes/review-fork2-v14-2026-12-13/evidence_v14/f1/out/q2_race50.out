@@ -1,0 +1,12 @@
+race 50: 90 tasks, 3330 (record, heard need) pairs; v14 True & v13 not True: 0; flips v13 True -> v14 False: 10
+flips by family: {'w-211220fc0605': 8, 'w-9cae654f0769': 2}
+flips by standing: {'never ordered': 8, 'failing-only': 1, 'accepted': 1}
+  t-8bb08d8468 [w-211220fc0605] need 'closure: elastic band' <- [('shoes_closuretype', 'elastic band')] | never ordered x1
+  t-8bb08d8468 [w-211220fc0605] need 'closure: elastic band' <- [('shoes-closuretype', 'elastic band')] | never ordered x1
+  t-44dd20a1da [w-211220fc0605] need 'closure: hook and loop' <- [('shoes-closuretype', 'hook and loop')] | never ordered x1
+  t-bea985d140 [w-9cae654f0769] need 'light effects: flashing' <- [('light_features', 'flashing')] | accepted x1
+  t-74ecf127bd [w-9cae654f0769] need 'material: suede' <- [('color', 'petal blush suede')] | never ordered x1
+  t-13db82a504 [w-211220fc0605] need 'memory technology: ddr4' <- [('memory_type', 'ddr4')] | never ordered x2
+  t-13db82a504 [w-211220fc0605] need 'memory technology: ddr4' <- [('memory_type', 'DDR4')] | failing-only x1
+  t-6063c4eb39 [w-211220fc0605] need 'memory technology: ddr4' <- [('memory_type', 'ddr4')] | never ordered x1
+  t-e0eb651007 [w-211220fc0605] need 'storage type: ssd' <- [('options', '12gb ddr5 1tb ssd / only laptop')] | never ordered x1

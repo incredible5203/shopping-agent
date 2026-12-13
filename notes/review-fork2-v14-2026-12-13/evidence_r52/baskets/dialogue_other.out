@@ -1,0 +1,40 @@
+===== t-0d772cf314 w-0a1d shape 2 held [('Haberdashery', 'material')]
+-- train 5FRa6j PASS correct steps 44
+   [17] Q: What material or color would you like for the haberdashery items?
+        A(generic other): Slow down and ask only one thing now, the way one adds salt gradually.
+   [18] Q: What material would you like for the haberdashery items?
+        A(requirement:material): I will not trade away resin as the material of the haberdashery, no matter how tidy the alternative looks.
+-- train 5CAQAg fail process_requirement_missed steps 44
+   [17] Q: What material, closure or toe shape would you like for the flats or loafers?
+        A(generic other): Slow down and ask only one thing now, the way one adds salt gradually.
+-- sasu_v8 5Et5W6 fail process_requirement_missed steps 44
+   [17] Q: What material or shoe type would you like for the flats or loafers?
+        A(generic other): Please separate your questions, because the phone keeps interrupting me.
+   [18] Q: What material would you like for the flats or loafers?
+        A(confused): I am confused by your note and would like another try.
+-- sasu_v8 5FRa6j PASS correct steps 44
+   [17] Q: What material or size would you like for the haberdashery items?
+        A(requirement:material): As for material of the haberdashery, I am holding to resin, just as I hold to my early start.
+   [18] Q: What shoe type, material or decoration would you like for the flats or loafers?
+        A(pacing): Give me the first question alone, and the next after I have answered.
+===== t-e8751c64eb w-b8a5 shape 2 held [('Sneakers', 'pattern')]
+-- train 5FRa6j fail process_requirement_missed steps 46
+   [21] Q: What size or material would you like for the sneakers?
+        A(generic other): Take it gently, dear, and give me only the first question now, so I can think it through over my tea.
+   [22] Q: What size would you like for the sneakers?
+        A(confused): That went by like a boat in the fog, so could you bring it round again, please?
+-- train 5CAQAg PASS correct steps 46
+   [21] Q: What fa pattern or size would you like for the sneakers?
+        A(requirement:pattern): On pattern of the sneakers, I'll stay with plain, and that's the anchor I'm dropping, love.
+   [22] Q: What style, height or diameter would you like for the planters?
+        A(confused): That went by like a boat in the fog, so could you bring it round again, please?
+-- sasu_v8 5Et5W6 PASS correct steps 47
+   [21] Q: What fa pattern or size would you like for the sneakers?
+        A(generic other): Bless you, but could you hold back the others until I've told you about this?
+   [22] Q: What fa pattern would you like for the sneakers?
+        A(requirement:pattern): I'll want pattern of the sneakers coming in as plain, and that's the harbour I'm heading for.
+-- sasu_v8 5FRa6j PASS correct steps 46
+   [21] Q: What fa pattern or size would you like for the sneakers?
+        A(generic other): Bless you, but could you hold back the others until I've told you about this?
+   [22] Q: What fa pattern would you like for the sneakers?
+        A(requirement:pattern): I'll want pattern of the sneakers coming in as plain, and that's the harbour I'm heading for.

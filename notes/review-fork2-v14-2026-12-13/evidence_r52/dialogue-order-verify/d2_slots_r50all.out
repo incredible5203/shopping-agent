@@ -1,0 +1,15 @@
+message budget (max msgs any agent) by world: Counter({('w-fd20', 3): 30, ('w-2112', 3): 30, ('w-9cae', 3): 30})
+train {'runs_full': 177, 'msgs': 537, 'nq': 531, 'post': 6}
+sasu_v8 {'runs_full': 179, 'msgs': 539, 'nq': 532, 'post': 7}
+task-paired mean nq diff summed over tasks: -0.5  tasks A higher 2 lower 3 equal 85  sign p=1.0000
+5FRa6j paired nq diff summed: +0 over 0 tasks: A higher 0 lower 0  sign p=1.0000
+train runs with fewer property questions than every sasu_v8 run of the task: 3; reverse: 3
+  w-2112 t-13db82a504 5FRa6j . msgs=2/3 nq=2 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=3 nq=3 | sasu_v8: 5DZsey.msgs=3nq=3 5Et5W6.msgs=3nq=3
+  w-9cae t-7ba534058f 5CAQAg . msgs=2/3 nq=2 kind=fewer msgs   fc=process_requirement_missed | twin 5FRa6j . msgs=2 nq=2 | sasu_v8: 5DZseyPmsgs=3nq=3 5Et5W6Pmsgs=3nq=3
+  w-9cae t-7ba534058f 5FRa6j . msgs=2/3 nq=2 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=2 nq=2 | sasu_v8: 5DZseyPmsgs=3nq=3 5Et5W6Pmsgs=3nq=3
+Counter({'fewer msgs': 3})
+passes on these runs 0 ref mean passes 2.0
+reverse rows:
+  w-2112 t-44dd20a1da 5DZsey . msgs=3 nq=2 NP=['post']
+  w-2112 t-44dd20a1da 5Et5W6 . msgs=2 nq=2 NP=[]
+  w-2112 t-64952cc28f 5Et5W6 P msgs=3 nq=2 NP=['post']

@@ -1,0 +1,38 @@
+== data/r50.pkl
+  1. stated requirement answers stack position (stack size: position counts)
+     size 2: pos1 317, pos2 135  (n=452)
+     size 3: pos1 123, pos2 43, pos3 21  (n=187)
+     size 4+: pos1 228, pos2 73, pos3 34, pos4 23, pos5 8, pos6 6  (n=375)
+  2. stacked questions naming a held-back property: reply classes by its position
+     one      held first  n=  383 requirement 75%, pacing 23%, no preference 2%
+     one      held later  n=  301 requirement 45%, no preference 30%, pacing 25%
+     several  held first  n=  552 requirement 69%, confused 20%, pacing 11%, no preference 1%
+     several  held later  n=  570 requirement 39%, confused 38%, no preference 12%, pacing 11%
+  3. per agent: questions, first property held back, any held back, 2+ held back; held-back properties named / heard per run with held
+     Curlew2  q=  529 first held 18.7%  any held 35.0%  2+ held 2.1% | held named 76.0% heard 64.0%
+     sasu_v8  q=  533 first held 19.9%  any held 30.2%  2+ held 1.5% | held named 68.0% heard 63.5%
+     train    q=  532 first held 19.5%  any held 24.8%  2+ held 1.5% | held named 63.5% heard 57.5%
+     field    q= 7207 first held 17.9%  any held 29.9%  2+ held 1.8% | held named 65.1% heard 58.1%
+  4. carry-over: share of a stacked question's unstated properties named again in the next question, by reply class
+     Curlew2  no preference 58/321=18%  confused 51/225=23%  requirement 39/143=27%  pacing 45/126=36%
+     sasu_v8  no preference 0/254=0%  confused 36/177=20%  requirement 0/86=0%  pacing 39/78=50%
+     train    no preference 0/208=0%  requirement 0/39=0%  pacing 17/34=50%
+== data/r51.pkl
+  1. stated requirement answers stack position (stack size: position counts)
+     size 2: pos1 497, pos2 214  (n=711)
+     size 3: pos1 354, pos2 87, pos3 74  (n=515)
+     size 4+: pos1 226, pos2 57, pos3 44, pos4 29, pos5 19, pos6 10  (n=402)
+  2. stacked questions naming a held-back property: reply classes by its position
+     one      held first  n=  528 requirement 82%, pacing 11%, generic other 4%, no preference 3%
+     one      held later  n=  497 requirement 48%, no preference 42%, pacing 8%, generic other 2%
+     several  held first  n= 1040 requirement 63%, pacing 16%, confused 15%, generic other 7%
+     several  held later  n=  978 confused 59%, requirement 30%, pacing 4%, generic other 4%, no preference 2%
+  3. per agent: questions, first property held back, any held back, 2+ held back; held-back properties named / heard per run with held
+     Curlew2  q=  475 first held 21.1%  any held 35.6%  2+ held 2.3% | held named 70.3% heard 62.6%
+     sasu_v8  q=  467 first held 17.6%  any held 29.1%  2+ held 0.2% | held named 59.9% heard 57.1%
+     train    q=  442 first held 17.2%  any held 21.7%  2+ held 0.9% | held named 49.5% heard 51.6%
+     field    q=11279 first held 17.8%  any held 30.8%  2+ held 1.3% | held named 63.9% heard 57.5%
+  4. carry-over: share of a stacked question's unstated properties named again in the next question, by reply class
+     Curlew2  confused 63/345=18%  no preference 45/186=24%  requirement 45/139=32%  pacing 25/72=35%  generic other 7/24=29%
+     sasu_v8  confused 30/242=12%  no preference 0/148=0%  requirement 3/76=4%  pacing 19/38=50%  generic other 7/20=35%
+     train    no preference 2/147=1%  requirement 0/31=0%  pacing 2/4=50%

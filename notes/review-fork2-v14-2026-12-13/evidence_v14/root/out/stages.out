@@ -1,0 +1,33 @@
+unclassified: []
+stage                    f chg f add f rem c chg c add +lines -lines in v0&v8 =since v0 after v8
+request reading              7    13     0     1     2    114      3       14        14        0
+planning                     6     2     0     1     6     43      2       14        14        0
+interview/dialogue           3     0     0     0     0      8     11        0         0        0
+reply hearing                1     7     0     0     3     45      1        0         0        0
+search/fill                  6     5     0     0     0     62     16       11        11        0
+choice/checkout checks      10    40     4     1     5    507     81       33        25        1
+ending/decline               9     9     0     0     0    226     13       11         7        0
+gates/process steps          8     8     0     0     3    119      7        0         0        0
+cost/limits                 12     8     0     0    13     78     12       26        19        0
+tool-schema handling         7     6     0     0     2    139     12        7         7        0
+TOTAL                       69    98     4     3    34   1341    158      116        97        1
+
+By departure group (items, changed lines, items present in both v0 and v8):
+  choice/checkout checks   | P-L targeted check; E/E' check overrule                                |  12 items |  116 lines |   7 in v0&v8
+  ending/decline           | P-A/D2 decline turned into a purchase                                  |  16 items |  224 lines |  11 in v0&v8
+  search/fill              | P-A fill paths                                                         |   9 items |   63 lines |   9 in v0&v8
+  choice/checkout checks   | ruled_out evidence (veto remnant) and plan holds                       |  11 items |  121 lines |   8 in v0&v8
+  choice/checkout checks   | P-B value matching (shared)                                            |  25 items |  212 lines |  16 in v0&v8
+  choice/checkout checks   | P-C coverage by item                                                   |   2 items |    9 lines |   1 in v0&v8
+  gates/process steps      | choose gate, code approval question, R1 refusal memory, reserve        |  19 items |  126 lines |   0 in v0&v8
+  planning                 | PLAN rule / spread_text / shelf lead (P-G)                             |  14 items |   43 lines |  13 in v0&v8
+  tool-schema handling     | D8 nested schemas; JSON repair; category key                           |  15 items |  151 lines |   7 in v0&v8
+  cost/limits              | Rule 3 ceiling $0.0377, pre-call check; P-E calls by basket; Rule 4 key refusals |  33 items |   90 lines |  26 in v0&v8
+  ending/decline           | R2 late review proof filter                                            |   2 items |   15 lines |   0 in v0&v8
+  choice/checkout checks   | D1 pick_swap / D3 silent_hold (checkout actions)                       |  10 items |  130 lines |   1 in v0&v8
+  interview/dialogue       | lane bookkeeping (reorder_lane, next_ask)                              |   3 items |   19 lines |   0 in v0&v8
+  planning                 | R-M1 plan routed to the light model                                    |   1 items |    2 lines |   1 in v0&v8
+  reply hearing            | D5 grounded hearing                                                    |  11 items |   46 lines |   0 in v0&v8
+  request reading          | P-F/R-L1 per-item budget and pick; D4 brief checks                     |  21 items |  110 lines |  12 in v0&v8
+  search/fill              | end-of-episode code pass                                               |   2 items |   15 lines |   2 in v0&v8
+  request reading          | P-C items by identity                                                  |   2 items |    7 lines |   2 in v0&v8

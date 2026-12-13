@@ -1,0 +1,16 @@
+Written 2026-12-13 before reading any race-52 mechanism output (only the race-selection scores and the
+feedback counts were seen: Curlew2 58/180, sasu_v8 60/180, train feedback 0/180).
+Predictions from races 50-51 for Curlew2 v2 against sasu_v8 in race 52 (harvest raw2):
+P1 width: distinct properties per run, Curlew2 minus sasu_v8, > +2 in both shapes (r50 +1.9/+4.0, r51 +2.0/+3.9).
+P2 several-item held-back heard: Curlew2 >= sasu_v8 (r51 +0.10 per run; r50 -0.02).
+P3 one-item pass: Curlew2 >= sasu_v8 (r50 +15.8 pts, r51 +3.2 pts).
+P4 several-item pass: |difference| <= 3 pts (r50 0.0, r51 -0.8).
+Use: a replication check of the race-behaviour claims; race 52 is not used to choose parameters.
+
+Outcome (race 52, raw2; out/props_52.txt, out/heard_52.txt, out/shape_pass_52.txt):
+P1 one-item +0.97 (FAIL), several-item +2.04 (pass, marginal)
+P2 several-item held-back heard +8.7 points over 23 tasks (pass)
+P3 one-item pass 46/110 vs 50/110, declines 17 vs 8 (FAIL)
+P4 several-item pass 12/70 vs 10/70, +2.8 points (pass)
+Measurement caveat found afterwards: race 52 has a new shopper dialect; 2,896 replies read 'generic other' by
+shopper_replies.py, at least 471 of them pacing by a phrase patch (out/r52_pacing_patch.txt). Pacing is undercounted.

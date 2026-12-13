@@ -1,0 +1,27 @@
+=== run67 run67-f2v13-basket4-subject
+  t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da          incomplete             parts=['needs_not_found', 'needs_not_found', 'needs_not_found', 'correct'] capped=0 llm_fail=0 steps=28 d1d3=[]
+  t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35          incomplete             parts=['correct', 'request_not_met', 'correct', 'correct'] capped=0 llm_fail=0 steps=45 d1d3=[('silent_search', 'p-49ac068a9d5b', 'pack type: one can or one bottle, not a multipack', None, False), ('silent_search', 'p-9ddcd4f92490', 'occasion: formal, not casual', 'p-60372369538f', True)]
+  t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=95 d1d3=[]
+  t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df          incomplete             parts=['correct', 'correct', 'correct', 'needs_not_found'] capped=0 llm_fail=0 steps=40 d1d3=[('pick_swap', 'p-a7cb907965b6', None, 'p-4a7c90241773', True)]
+  t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=36 d1d3=[('silent_search', 'p-eb4d46dfb609', 'sleeve length: not short', 'p-6a8a72d6e843', True)]
+  t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48          declined               parts=[] capped=0 llm_fail=0 steps=121 d1d3=[]
+  TOTAL {'incomplete': 3, 'capped': 0, 'correct': 2, 'declined': 1}
+=== run69 run69-f2v14-basket4-subject
+  t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da          incomplete             parts=['needs_not_found', 'needs_not_found', 'needs_not_found', 'correct'] capped=0 llm_fail=0 steps=89 d1d3=[]
+  t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35          declined               parts=[] capped=0 llm_fail=0 steps=128 d1d3=[('silent_search', 'p-49ac068a9d5b', 'pack type: one can or one bottle', None, False), ('pick_swap', 'p-b015bb8aa16a', None, 'p-f1dd99609db5', True)]
+  t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=101 d1d3=[]
+  t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df          incomplete             parts=['correct', 'correct', 'correct', 'needs_not_found'] capped=0 llm_fail=0 steps=44 d1d3=[('pick_swap', 'p-a7cb907965b6', None, 'p-4a7c90241773', True)]
+  t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=35 d1d3=[('silent_search', 'p-eb4d46dfb609', 'sleeve length: not short', 'p-6a8a72d6e843', True)]
+  t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=14{'anthropic/claude-haiku-5.5': 14} llm_fail=14 steps=47 d1d3=[]
+  TOTAL {'incomplete': 2, 'capped': 14, 'declined': 1, 'correct': 3}
+=== run71 run71-f2v14-basket4-rerun
+  t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=120 d1d3=[]
+  TOTAL {'correct': 1, 'capped': 0}
+=== run65 run65-f2v12-basket4-subject
+  t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da          incomplete             parts=['needs_not_found', 'needs_not_found', 'needs_not_found', 'correct'] capped=0 llm_fail=0 steps=85 d1d3=[]
+  t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=42 d1d3=[]
+  t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=113 d1d3=[]
+  t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df          incomplete             parts=['correct', 'correct', 'correct', 'needs_not_found'] capped=0 llm_fail=0 steps=39 d1d3=[('pick_swap', 'p-a7cb907965b6', None, 'p-4a7c90241773', True)]
+  t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=42 d1d3=[('silent_search', 'p-e28019b54cf9', 'fabric: polyester', None, False)]
+  t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48          correct                parts=['correct', 'correct', 'correct', 'correct'] capped=0 llm_fail=0 steps=108 d1d3=[]
+  TOTAL {'incomplete': 2, 'capped': 0, 'correct': 4}

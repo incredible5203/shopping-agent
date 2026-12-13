@@ -1,0 +1,13 @@
+race 50: orders 2112 replayed 2112
+  own    v13: orders with a fire passed 0 (0 tasks) failed 0 (0 tasks); moved passed 0 failed 0
+  own    v14: orders with a fire passed 0 (0 tasks) failed 0 (0 tasks); moved passed 0 failed 0
+  own+5  v13: orders with a fire passed 2 (1 tasks) failed 1 (1 tasks); moved passed 2 failed 0
+  own+5  v14: orders with a fire passed 0 (0 tasks) failed 1 (1 tasks); moved passed 0 failed 0
+  20     v13: orders with a fire passed 16 (1 tasks) failed 10 (6 tasks); moved passed 16 failed 5
+  20     v14: orders with a fire passed 0 (0 tasks) failed 9 (5 tasks); moved passed 0 failed 4
+  v14 fire events not in v13 (20 steps): [] 0
+  removed fire ('failed', 't-13db82a504') orders 1 moved 1 left [1] targets [(('p-460a53c73e13',), 1)]
+  removed fire ('passed', 't-bea985d140') orders 16 moved 16 left [1, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 9, 9] targets [(('p-749fe5a07580',), 12), (('p-08add767d48f',), 3), (('p-0033e9ce7919',), 1)]
+  silent_on v13 True -> v14 False (need, matched fact keys, v13 need_holds):
+     16 ('light effects: flashing', ('light_features',), False)
+     1 ('memory technology: ddr4', ('memory_type',), False)

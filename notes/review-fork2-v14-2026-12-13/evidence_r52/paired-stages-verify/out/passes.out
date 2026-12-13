@@ -1,0 +1,12 @@
+verdict/body mismatch 0
+train 54 {('5CAQAg', 'w-0a1d'): 11, ('5CAQAg', 'w-8e8a'): 8, ('5CAQAg', 'w-b8a5'): 10, ('5FRa6j', 'w-0a1d'): 11, ('5FRa6j', 'w-8e8a'): 7, ('5FRa6j', 'w-b8a5'): 7}
+sasu_v8 60 {('5Et5W6', 'w-0a1d'): 11, ('5Et5W6', 'w-8e8a'): 12, ('5Et5W6', 'w-b8a5'): 6, ('5FRa6j', 'w-0a1d'): 11, ('5FRa6j', 'w-8e8a'): 12, ('5FRa6j', 'w-b8a5'): 8}
+Curlew2 58 {('5CAQAg', 'w-0a1d'): 8, ('5CAQAg', 'w-8e8a'): 11, ('5CAQAg', 'w-b8a5'): 6, ('5Et5W6', 'w-0a1d'): 10, ('5Et5W6', 'w-8e8a'): 12, ('5Et5W6', 'w-b8a5'): 11}
+shared 5FRa6j train-sasu: disc 20 won 7 lost 13 net -6 p 0.263  by world {('w-0a1d', 'lost'): 2, ('w-0a1d', 'won'): 2, ('w-8e8a', 'lost'): 7, ('w-8e8a', 'won'): 2, ('w-b8a5', 'lost'): 4, ('w-b8a5', 'won'): 3}
+cross train5CAQ-sasu5Et5: disc 16 won 8 lost 8 net +0 p 1.000  by world {('w-0a1d', 'lost'): 2, ('w-0a1d', 'won'): 2, ('w-8e8a', 'lost'): 6, ('w-8e8a', 'won'): 2, ('w-b8a5', 'won'): 4}
+alt cross train5FRa-sasu5Et5: disc 16 won 6 lost 10 net -4 p 0.454  by world {('w-0a1d', 'lost'): 1, ('w-0a1d', 'won'): 1, ('w-8e8a', 'lost'): 7, ('w-8e8a', 'won'): 2, ('w-b8a5', 'lost'): 2, ('w-b8a5', 'won'): 3}
+alt cross train5CAQ-sasu5FRa: disc 16 won 7 lost 9 net -2 p 0.804  by world {('w-0a1d', 'lost'): 1, ('w-0a1d', 'won'): 1, ('w-8e8a', 'lost'): 6, ('w-8e8a', 'won'): 2, ('w-b8a5', 'lost'): 2, ('w-b8a5', 'won'): 4}
+self sasu 5Et5 vs 5FRa: disc 16 won 7 lost 9 net -2 p 0.804  by world {('w-0a1d', 'lost'): 2, ('w-0a1d', 'won'): 2, ('w-8e8a', 'lost'): 3, ('w-8e8a', 'won'): 3, ('w-b8a5', 'lost'): 4, ('w-b8a5', 'won'): 2}
+self train 5FRa vs 5CAQ: disc 12 won 4 lost 8 net -4 p 0.388  by world {('w-0a1d', 'lost'): 3, ('w-0a1d', 'won'): 3, ('w-8e8a', 'lost'): 2, ('w-8e8a', 'won'): 1, ('w-b8a5', 'lost'): 3}
+shared 5CAQAg train-Curlew2: disc 14 won 9 lost 5 net +4 p 0.424  by world {('w-0a1d', 'lost'): 1, ('w-0a1d', 'won'): 4, ('w-8e8a', 'lost'): 3, ('w-b8a5', 'lost'): 1, ('w-b8a5', 'won'): 5}
+field same-validator agent pairs: n 199 median disc 17 quartiles 14 20

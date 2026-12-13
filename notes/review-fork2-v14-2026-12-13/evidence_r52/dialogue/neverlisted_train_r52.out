@@ -1,0 +1,14 @@
+w-8e8a t-2cd7980d57 5CAQAg . point=interface spread=3/4of7 | train asked for drive: form factor[4/5of7], rotation speed[2/5of7] | sasu_v8 5Et5W6 lane: processor, display, interface, rotation speed, material, color, pattern  -> point not more-valued
+w-8e8a t-57f5196283 5FRa6j . point=shape spread=3/3of7 | train asked for planter: color[3/3of7], style[6/6of7] | sasu_v8 5Et5W6 lane: color, material, style, shape, pack size, mounting, drainage hole  -> point not more-valued
+w-8e8a t-57f5196283 5CAQAg . point=shape spread=2/3of5 | train asked for planter: color[1/1of5], style[4/5of5] | sasu_v8 5Et5W6 lane: color, material, style, shape, pack size, mounting, drainage hole  -> point not more-valued
+w-b8a5 t-80576fa7f3 5FRa6j P point=neckline spread=1/1of6 | train asked for jacket: gender[4/5of6], size[4/4of6], color[2/2of6], material[2/4of6], jackets closure type[2/4of6] | sasu_v8 5FRa6j lane: gender, fit  -> point more-valued than most labels asked
+w-b8a5 t-80576fa7f3 5CAQAg P point=neckline spread=1/2of5 | train asked for jacket: gender[3/4of5], size[2/3of5], wash color[2/3of5], jackets closure type[3/5of5], material[2/4of5] | sasu_v8 5FRa6j lane: gender, fit  -> point not more-valued
+w-b8a5 t-ab4b7d1c62 5FRa6j . point=style spread=2/4of6 | train asked for jacket: pattern[3/4of6], sleeve length[3/6of6], fit[3/4of6] | sasu_v8 5Et5W6 lane: color, style, material, fit, gender  -> point not more-valued
+w-8e8a t-bc24d70fa8 5FRa6j . point=style spread=2/3of7 | train asked for planter: color[5/6of7] | sasu_v8 5FRa6j lane: storage, memory, style  -> point not more-valued
+w-8e8a t-bc24d70fa8 5CAQAg . point=style spread=2/3of7 | train asked for planter: color[5/6of7] | sasu_v8 5FRa6j lane: storage, memory, style  -> point not more-valued
+w-0a1d t-d210e0ac25 5FRa6j . point=material spread=? | train asked for zipper: pack size[?], color[?] | sasu_v8 5Et5W6 lane: type, material, pack size, length, color  -> point not in key table
+w-0a1d t-d210e0ac25 5CAQAg . point=material spread=? | train asked for zipper: pack size[?], color[?] | sasu_v8 5Et5W6 lane: type, material, pack size, length, color  -> point not in key table
+w-b8a5 t-d2d6d53579 5FRa6j . point=shape spread=3/4of5 | train asked for planter: color[3/3of5], style[3/3of5] | sasu_v8 5FRa6j lane: color, material, height, diameter, shape  -> point not more-valued
+w-b8a5 t-e8751c64eb 5FRa6j . point=pattern spread=2/2of3 | train asked for sneaker: size[2/3of3], material[2/3of3] | sasu_v8 5Et5W6 lane: fa pattern, size  -> point more-valued than most labels asked
+w-8e8a t-f1e0d7810b 5FRa6j . point=display spread=7/8of9 | train asked for laptop: color[2/2of9], storage[7/8of9] | sasu_v8 5FRa6j lane: display, storage, size  -> point not more-valued
+{'point not more-valued': 9, 'point more-valued than most labels asked': 2, 'point not in key table': 2}

@@ -1,0 +1,40 @@
+task                                                         run64            run66            run68            run70           
+t-0040fbe66b                                                 correct          correct          correct          -                
+t-108fbf1075                                                 correct          correct          correct          -                
+t-19e695ad40                                                 correct          correct          correct          -                
+t-20fcb00ff0                                                 correct          correct          correct          -                
+t-275498f5da                                                 correct          correct          correct          -                
+t-2f74bb051d                                                 correct          correct          correct          -                
+t-3254025544                                                 correct          request_not_met  correct          -                  <-- differs
+t-32cbbe307e                                                 correct          correct          correct          -                
+t-3553587b35                                                 correct          correct          correct          -                
+t-38edeb49f9                                                 correct          correct          correct          -                
+t-43bc201724                                                 correct          correct          correct          -                
+t-4818b794cc                                                 correct          correct          correct          -                
+t-4c419a2ae3                                                 correct          needs_not_found  correct          -                  <-- differs
+t-52bddabbe7                                                 correct          correct          correct          -                
+t-56b3551396                                                 correct          correct          correct          -                
+t-58da11237f                                                 correct          correct          correct          -                
+t-6d9462687c                                                 correct          correct          correct          -                
+t-6fd2a792df                                                 correct          needs_not_found  correct          -                  <-- differs
+t-9bcd8e8a37                                                 correct          correct          correct          -                
+t-9dd842ad5e                                                 correct          correct          correct          -                
+t-a38af7fbd2                                                 correct          correct          correct          -                
+t-a9bf915ffc                                                 correct          correct          correct          -                
+t-b47de9595e                                                 correct          correct          correct          -                
+t-b834e3e526                                                 correct          correct          correct          -                
+t-cfa0144fb0                                                 correct          correct          correct          -                
+t-dea5de2a48                                                 correct          correct          correct          -                
+t-e0ee1dc390                                                 correct          correct          correct cap2     correct          
+t-e622afe641                                                 correct          correct          request_not_met cap2 correct            <-- differs
+t-fa3dff6e42                                                 correct          correct          correct cap2     correct          
+t-fc0b16b797                                                 correct          request_not_met  request_not_met cap2 request_not_met  
+
+task                                                         run65            run67            run69            run71           
+t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da          inco:1/4         inco:1/4         inco:1/4         -                
+t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35          corr:4/4         inco:3/4         decl:0/4         -                  <-- differs
+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7          corr:4/4         corr:4/4         corr:4/4         -                
+t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df          inco:3/4         inco:3/4         inco:3/4         -                
+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc          corr:4/4         corr:4/4         corr:4/4         -                
+t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48          corr:4/4         decl:0/4         corr:4/4 cap14   corr:4/4           <-- differs
+

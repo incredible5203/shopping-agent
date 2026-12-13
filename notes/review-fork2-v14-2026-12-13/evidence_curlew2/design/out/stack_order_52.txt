@@ -1,0 +1,20 @@
+== /tmp/claude-1001/s/316611170844/scratchpad/cw/design/data/r52.pkl
+  1. stated requirement answers stack position (stack size: position counts)
+     size 2: pos1 415, pos2 171  (n=586)
+     size 3: pos1 89, pos2 43, pos3 17  (n=149)
+     size 4+: pos1 8, pos2 10, pos3 9, pos4 1  (n=28)
+  2. stacked questions naming a held-back property: reply classes by its position
+     one      held first  n=  686 requirement 53%, generic other 26%, pacing 17%, no preference 3%, confused 0%
+     one      held later  n=  509 generic other 35%, requirement 33%, pacing 26%, no preference 6%, confused 0%
+     several  held first  n=  334 requirement 45%, pacing 28%, generic other 26%, confused 1%
+     several  held later  n=  205 requirement 38%, pacing 29%, generic other 27%, no preference 3%, confused 2%
+  3. per agent: questions, first property held back, any held back, 2+ held back; held-back properties named / heard per run with held
+     Curlew2  q=  413 first held 23.2%  any held 35.4%  2+ held 0.7% | held named 70.3% heard 53.8%
+     sasu_v8  q=  413 first held 22.0%  any held 32.2%  2+ held 0.7% | held named 68.4% heard 57.6%
+Traceback (most recent call last):
+  File "/tmp/claude-1001/s/316611170844/scratchpad/cw/beh/stack_order.py", line 81, in <module>
+    main()
+  File "/tmp/claude-1001/s/316611170844/scratchpad/cw/beh/stack_order.py", line 74, in main
+    print(f'     {a:8s} q={c["questions"]:5d} first held {c["first held"] / c["questions"]:.1%}  any held {c["any held"] / c["questions"]:.1%}  2+ held {c["two+ held"] / c["questions"]:.1%} | held named {c["held named"] / max(1, c["held total"]):.1%} heard {c["held heard"] / max(1, c["held total"]):.1%}')
+                                                          ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero

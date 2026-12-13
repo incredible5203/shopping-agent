@@ -1,0 +1,56 @@
+records with a key table read before the first message, per category (median, max, share >= 30):
+  Curlew2  w-0a1d n=118 median   5.0 max  12 >=30: 0
+  Curlew2  w-8e8a n=153 median   4.0 max  18 >=30: 0
+  Curlew2  w-b8a5 n=156 median   4.0 max   6 >=30: 0
+  sasu_v8  w-0a1d n=120 median   6.0 max  13 >=30: 0
+  sasu_v8  w-8e8a n=148 median   7.0 max  17 >=30: 0
+  sasu_v8  w-b8a5 n=156 median   4.0 max   6 >=30: 0
+  train    w-0a1d n=121 median   6.0 max  13 >=30: 0
+  train    w-8e8a n=148 median   7.0 max  18 >=30: 0
+  train    w-b8a5 n=156 median   4.0 max   6 >=30: 0
+  w-0a1d lead (rank 0) train    n= 73 in-table  93% many-valued  59% handful  16% single  12% mean distinct/carried 0.77 held 21
+  w-0a1d lead (rank 0) sasu_v8  n= 74 in-table  88% many-valued  58% handful  23% single   8% mean distinct/carried 0.78 held 20
+  w-0a1d lead (rank 0) Curlew2  n= 70 in-table  99% many-valued  52% handful  25% single  17% mean distinct/carried 0.72 held 19
+  w-0a1d rank 1-2      train    n=116 in-table  98% many-valued  53% handful  28% single  11% mean distinct/carried 0.70 held 4
+  w-0a1d rank 1-2      sasu_v8  n=116 in-table 100% many-valued  59% handful  22% single  13% mean distinct/carried 0.68 held 12
+  w-0a1d rank 1-2      Curlew2  n=131 in-table  98% many-valued  61% handful  19% single  13% mean distinct/carried 0.73 held 14
+  w-0a1d all           train    n=231 in-table  97% many-valued  51% handful  26% single  14% mean distinct/carried 0.70 held 25
+  w-0a1d all           sasu_v8  n=240 in-table  96% many-valued  58% handful  21% single  13% mean distinct/carried 0.72 held 35
+  w-0a1d all           Curlew2  n=351 in-table  99% many-valued  44% handful  17% single  30% mean distinct/carried 0.74 held 36
+  w-8e8a lead (rank 0) train    n=112 in-table  98% many-valued  60% handful  27% single   6% mean distinct/carried 0.73 held 21
+  w-8e8a lead (rank 0) sasu_v8  n=111 in-table  97% many-valued  71% handful  15% single   7% mean distinct/carried 0.78 held 26
+  w-8e8a lead (rank 0) Curlew2  n=102 in-table  98% many-valued  55% handful   7% single  17% mean distinct/carried 0.88 held 27
+  w-8e8a rank 1-2      train    n=134 in-table 100% many-valued  60% handful  22% single   7% mean distinct/carried 0.74 held 22
+  w-8e8a rank 1-2      sasu_v8  n=129 in-table 100% many-valued  65% handful  23% single   7% mean distinct/carried 0.76 held 18
+  w-8e8a rank 1-2      Curlew2  n=159 in-table  97% many-valued  46% handful   4% single  18% mean distinct/carried 0.87 held 18
+  w-8e8a all           train    n=294 in-table  99% many-valued  58% handful  21% single  11% mean distinct/carried 0.76 held 45
+  w-8e8a all           sasu_v8  n=288 in-table  99% many-valued  65% handful  17% single  12% mean distinct/carried 0.78 held 49
+  w-8e8a all           Curlew2  n=344 in-table  95% many-valued  46% handful   5% single  25% mean distinct/carried 0.86 held 49
+  w-b8a5 lead (rank 0) train    n= 79 in-table  92% many-valued  45% handful  14% single  12% mean distinct/carried 0.79 held 17
+  w-b8a5 lead (rank 0) sasu_v8  n= 82 in-table  93% many-valued  42% handful   9% single  24% mean distinct/carried 0.80 held 14
+  w-b8a5 lead (rank 0) Curlew2  n= 75 in-table 100% many-valued  52% handful  12% single  15% mean distinct/carried 0.83 held 17
+  w-b8a5 rank 1-2      train    n=124 in-table  95% many-valued  40% handful  14% single  14% mean distinct/carried 0.79 held 9
+  w-b8a5 rank 1-2      sasu_v8  n=121 in-table  96% many-valued  36% handful  18% single  24% mean distinct/carried 0.71 held 11
+  w-b8a5 rank 1-2      Curlew2  n=145 in-table 100% many-valued  41% handful  12% single  23% mean distinct/carried 0.77 held 10
+  w-b8a5 all           train    n=221 in-table  95% many-valued  41% handful  15% single  14% mean distinct/carried 0.78 held 27
+  w-b8a5 all           sasu_v8  n=229 in-table  95% many-valued  39% handful  14% single  25% mean distinct/carried 0.74 held 28
+  w-b8a5 all           Curlew2  n=322 in-table  99% many-valued  35% handful  11% single  29% mean distinct/carried 0.79 held 33
+  ALL    lead (rank 0) train    n=264 in-table  95% many-valued  55% handful  20% single  10% mean distinct/carried 0.76 held 59
+  ALL    lead (rank 0) sasu_v8  n=267 in-table  93% many-valued  59% handful  15% single  12% mean distinct/carried 0.79 held 60
+  ALL    lead (rank 0) Curlew2  n=247 in-table  99% many-valued  53% handful  14% single  16% mean distinct/carried 0.82 held 63
+  ALL    rank 1-2      train    n=374 in-table  98% many-valued  51% handful  21% single  11% mean distinct/carried 0.74 held 35
+  ALL    rank 1-2      sasu_v8  n=366 in-table  99% many-valued  54% handful  21% single  14% mean distinct/carried 0.72 held 41
+  ALL    rank 1-2      Curlew2  n=435 in-table  99% many-valued  49% handful  11% single  18% mean distinct/carried 0.79 held 42
+  ALL    all           train    n=746 in-table  97% many-valued  51% handful  21% single  13% mean distinct/carried 0.75 held 97
+  ALL    all           sasu_v8  n=757 in-table  97% many-valued  55% handful  17% single  16% mean distinct/carried 0.75 held 112
+  ALL    all           Curlew2  n=1017 in-table  98% many-valued  41% handful  11% single  28% mean distinct/carried 0.80 held 118
+
+paired by (task, item): lead label many-valued? train vs sasu_v8
+  validator 5FRa6j w-0a1d train lead more-valued 3, less-valued 12, same 8; sign p=0.035
+  validator 5FRa6j w-8e8a train lead more-valued 14, less-valued 18, same 20; sign p=0.597
+  validator 5FRa6j w-b8a5 train lead more-valued 5, less-valued 4, same 24; sign p=1.000
+  validator 5FRa6j ALL    train lead more-valued 22, less-valued 34, same 52; sign p=0.141
+  validator both   w-0a1d train lead more-valued 8, less-valued 17, same 7; sign p=0.108
+  validator both   w-8e8a train lead more-valued 16, less-valued 22, same 16; sign p=0.418
+  validator both   w-b8a5 train lead more-valued 6, less-valued 8, same 23; sign p=0.791
+  validator both   ALL    train lead more-valued 30, less-valued 47, same 46; sign p=0.068

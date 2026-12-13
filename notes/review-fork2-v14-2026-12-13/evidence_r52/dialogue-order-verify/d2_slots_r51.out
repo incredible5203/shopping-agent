@@ -1,0 +1,28 @@
+message budget (max msgs any agent) by world: Counter({('w-4b2b', 2): 30, ('w-7962', 3): 30, ('w-6000', 3): 30})
+train {'runs_full': 166, 'msgs': 453, 'nq': 441, 'pre': 10, 'post': 2}
+sasu_v8 {'runs_full': 175, 'msgs': 470, 'nq': 467, 'post': 3}
+task-paired mean nq diff summed over tasks: -13.0  tasks A higher 1 lower 12 equal 77  sign p=0.0034
+5FRa6j paired nq diff summed: +0 over 0 tasks: A higher 0 lower 0  sign p=1.0000
+train runs with fewer property questions than every sasu_v8 run of the task: 18; reverse: 1
+  w-4b2b t-02e566fc95 5CAQAg . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5E2LP6 . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-4b2b t-02e566fc95 5E2LP6 . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5CAQAg . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-6000 t-05a167e5be 5CAQAg . msgs=0/3 nq=0 kind=fewer msgs   fc=request_not_met | twin 5E2LP6 . msgs=0 nq=0 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAg.msgs=3nq=3
+  w-6000 t-05a167e5be 5E2LP6 . msgs=0/3 nq=0 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=0 nq=0 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAg.msgs=3nq=3
+  w-4b2b t-36bbeb0166 5CAQAg . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5E2LP6 P msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAgPmsgs=2nq=2
+  w-4b2b t-36bbeb0166 5E2LP6 P msgs=2/2 nq=1 kind=NP post      fc=None | twin 5CAQAg . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAgPmsgs=2nq=2
+  w-7962 t-3d691c0a0b 5E2LP6 . msgs=2/3 nq=2 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=3 nq=3 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAgPmsgs=3nq=3
+  w-6000 t-85fd43f9d5 5E2LP6 . msgs=0/3 nq=0 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=3 nq=3 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAg.msgs=3nq=3
+  w-4b2b t-89629fa213 5CAQAg . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5E2LP6 . msgs=1 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-4b2b t-89629fa213 5E2LP6 . msgs=1/2 nq=1 kind=fewer msgs   fc=process_requirement_missed | twin 5CAQAg . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-7962 t-98a06fa964 5CAQAg P msgs=3/3 nq=2 kind=NP pre       fc=None | twin 5E2LP6 . msgs=3 nq=2 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAgPmsgs=3nq=3
+  w-7962 t-98a06fa964 5E2LP6 . msgs=3/3 nq=2 kind=NP pre       fc=process_requirement_missed | twin 5CAQAg P msgs=3 nq=2 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAgPmsgs=3nq=3
+  w-4b2b t-ab6b4f744f 5E2LP6 P msgs=1/2 nq=1 kind=fewer msgs   fc=None | twin 5CAQAg P msgs=2 nq=2 | sasu_v8: 5Et5W6Pmsgs=2nq=2 5CAQAgPmsgs=2nq=2
+  w-4b2b t-bf5645d595 5CAQAg . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5E2LP6 . msgs=1 nq=1 | sasu_v8: 5Et5W6Pmsgs=2nq=2 5CAQAgPmsgs=2nq=2
+  w-4b2b t-bf5645d595 5E2LP6 . msgs=1/2 nq=1 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=2 nq=1 | sasu_v8: 5Et5W6Pmsgs=2nq=2 5CAQAgPmsgs=2nq=2
+  w-4b2b t-c04f7f9e29 5CAQAg . msgs=2/2 nq=1 kind=NP pre       fc=process_requirement_missed | twin 5E2LP6 . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-4b2b t-c04f7f9e29 5E2LP6 . msgs=2/2 nq=1 kind=NP pre       fc=request_not_met | twin 5CAQAg . msgs=2 nq=1 | sasu_v8: 5Et5W6.msgs=2nq=2 5CAQAg.msgs=2nq=2
+  w-6000 t-c6f40f7039 5E2LP6 . msgs=0/3 nq=0 kind=fewer msgs   fc=request_not_met | twin 5CAQAg . msgs=3 nq=3 | sasu_v8: 5Et5W6.msgs=3nq=3 5CAQAg.msgs=3nq=3
+Counter({'NP pre': 9, 'fewer msgs': 8, 'NP post': 1})
+passes on these runs 3 ref mean passes 5.5
+reverse rows:
+  w-6000 t-b4bce4585f 5CAQAg . msgs=0 nq=0 NP=[]

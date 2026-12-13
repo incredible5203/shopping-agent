@@ -1,0 +1,37 @@
+sasu_v8 runs 2 [(0.3222, '5Et5W6'), (0.3444, '5FRa6j')]
+  verdict counts Counter({'failed': 120, 'passed': 60})
+train runs 2 [(0.2778, '5FRa6j'), (0.3222, '5CAQAg')]
+  verdict counts Counter({'failed': 126, 'passed': 54})
+tasks 90
+verdict vocab {'passed', 'failed'}
+tasks with differing verdict lists 26
+   ('t-0511b92106', ['passed', 'passed'], ['failed', 'passed'])
+   ('t-070d75c874', ['passed', 'passed'], ['failed', 'passed'])
+   ('t-0d772cf314', ['passed', 'failed'], ['failed', 'passed'])
+   ('t-2a1f5b1683', ['failed', 'failed'], ['failed', 'passed'])
+   ('t-2cd7980d57', ['failed', 'failed'], ['failed', 'passed'])
+   ('t-2de680e686', ['passed', 'passed'], ['passed', 'failed'])
+   ('t-315f89e286', ['failed', 'failed'], ['passed', 'passed'])
+   ('t-427b025a79', ['failed', 'passed'], ['passed', 'passed'])
+   ('t-57f5196283', ['failed', 'failed'], ['passed', 'passed'])
+   ('t-5de32234d1', ['passed', 'passed'], ['passed', 'failed'])
+   ('t-660606d5c5', ['passed', 'failed'], ['passed', 'passed'])
+   ('t-663100cb6c', ['failed', 'passed'], ['passed', 'passed'])
+   ('t-80576fa7f3', ['passed', 'passed'], ['failed', 'passed'])
+   ('t-82e79274bb', ['passed', 'passed'], ['failed', 'failed'])
+   ('t-9a097c8485', ['failed', 'failed'], ['passed', 'failed'])
+   ('t-9d6f509fd9', ['failed', 'passed'], ['failed', 'failed'])
+   ('t-ab4b7d1c62', ['failed', 'passed'], ['passed', 'passed'])
+   ('t-ad22e006f7', ['failed', 'failed'], ['passed', 'failed'])
+   ('t-bc24d70fa8', ['failed', 'failed'], ['failed', 'passed'])
+   ('t-c240ec8abd', ['failed', 'passed'], ['failed', 'failed'])
+   ('t-c5cf522d5b', ['failed', 'passed'], ['passed', 'passed'])
+   ('t-d2d6d53579', ['failed', 'failed'], ['failed', 'passed'])
+   ('t-d2e51af3c6', ['passed', 'passed'], ['passed', 'failed'])
+   ('t-e8751c64eb', ['failed', 'passed'], ['passed', 'passed'])
+   ('t-e90bdcef52', ['passed', 'passed'], ['failed', 'failed'])
+   ('t-fa91401549', ['failed', 'failed'], ['passed', 'passed'])
+sum train-sasu passes -6 tasks train better 10 sasu better 15
+paired sign-flip p (two-sided) 0.435
+sasu_v8 tasks whose two runs disagree 16
+train tasks whose two runs disagree 12

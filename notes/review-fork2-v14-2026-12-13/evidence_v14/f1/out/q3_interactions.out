@@ -1,0 +1,5 @@
+1. purity: 690 grid (record, need) episodes; state after silent_on differs between v13 and v14: 0 []
+2. need_holds / proven_candidates / states_needs / pick_swap differ between v13 and v14: 0 []
+3. check_cart (model review) on the checkout path; case: A "specs: Waterproof: No", B proven (pick any)
+   v13: check_cart calls [{'checkout_call': 2, 'cart': ['p-bbbbbbbbbbb2']}]; replies ['Not run yet. p-aaaaaaaaaaa1 states nothing for "water resistance: waterproof". Aura searched for "waterproof" ', '{"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":60}],"total":60}} [epis']; ended ('bought', {'p-aaaaaaaaaaa1': 0, 'p-bbbbbbbbbbb2': 1})
+   v14: check_cart calls [{'checkout_call': 1, 'cart': ['p-aaaaaaaaaaa1']}]; replies ['{"status":"ordered","order":{"lines":[{"item_id":"p-aaaaaaaaaaa1","quantity":1,"price":50}],"total":50}} [epis']; ended ('bought', {'p-aaaaaaaaaaa1': 1})

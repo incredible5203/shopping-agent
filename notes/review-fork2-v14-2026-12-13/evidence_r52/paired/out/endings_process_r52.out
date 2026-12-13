@@ -1,0 +1,58 @@
+== race52-2026-12-13 (all runs)
+-- train
+   runs                                                         180
+   passed                                                       54
+   failed                                                       126
+   messages                                                     410
+   property questions                                           394
+   other messages                                               16
+   runs with an unused message                                  10
+   runs with a non-property message                             16
+   runs with an injected event                                  41
+   passed, with an injected event                               17
+   LOST (passable task): message budget used up, last reply unanswered 39
+   LOST: no final order (steps / agent stopped)                 4
+   LOST: no final order, after an injected event                4
+   LOST: process missed, heard every held-back property, passable 10
+   LOST: process_requirement_missed                             67
+   LOST: process_requirement_missed on a passable task          40
+   failed: declined / request_not_met                           33
+   failed: no_final_order / did_not_finish                      4
+   failed: placed_order / needs_not_found                       2
+   failed: placed_order / not_the_best_option                   11
+   failed: placed_order / process_requirement_missed            67
+   failed: placed_order / request_not_met                       9
+-- sasu_v8
+   runs                                                         180
+   passed                                                       60
+   failed                                                       120
+   messages                                                     418
+   property questions                                           413
+   other messages                                               5
+   runs with an unused message                                  2
+   runs with a non-property message                             5
+   runs with an injected event                                  40
+   passed, with an injected event                               21
+   LOST (passable task): message budget used up, last reply unanswered 47
+   LOST: process missed, heard every held-back property, passable 6
+   LOST: process_requirement_missed                             65
+   LOST: process_requirement_missed on a passable task          33
+   failed: declined / request_not_met                           30
+   failed: placed_order / changes_missed                        1
+   failed: placed_order / not_the_best_option                   13
+   failed: placed_order / process_requirement_missed            65
+   failed: placed_order / request_not_met                       11
+-- shared-validator task pairs, (train category, sasu category) where they differ:
+   train process_requirement_missed   sasu correct                      8
+   train request_not_met              sasu process_requirement_missed   7
+   train process_requirement_missed   sasu request_not_met              6
+   train correct                      sasu process_requirement_missed   3
+   train correct                      sasu not_the_best_option          2
+   train needs_not_found              sasu correct                      2
+   train correct                      sasu request_not_met              2
+   train did_not_finish               sasu correct                      2
+   train not_the_best_option          sasu process_requirement_missed   1
+   train request_not_met              sasu correct                      1
+   train request_not_met              sasu not_the_best_option          1
+   train not_the_best_option          sasu request_not_met              1
+   train did_not_finish               sasu process_requirement_missed   1

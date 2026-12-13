@@ -1,0 +1,42 @@
+== t-95dc5e3446 w-b8a5 field pass 0 / 46
+  Curlew2  5CAQAg . fc=process_requirement_missed held=['color'] heard=[] | display|storage|ram->confused ; compatibility|interface|form factor|read speed|write speed|material|dimensions|drive type->confused
+  Curlew2  5Et5W6 . fc=process_requirement_missed held=['color'] heard=[] | display|storage|ram->confused ; compatibility|form factor|interface|read speed|write speed|drive type|dimensions|power consumption->confused
+  sasu_v8  5Et5W6 . fc=request_not_met            held=['color'] heard=['color'] | storage|ram->confused ; color|dimensions|laptop size->req
+  sasu_v8  5FRa6j . fc=process_requirement_missed held=['color'] heard=[] | processor|ram->confused ; interface|form factor|flash type->confused
+  train    5FRa6j . fc=process_requirement_missed held=['color'] heard=[] | processor|ram|storage->confused ; NP<->confused [Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you']
+  train    5CAQAg . fc=process_requirement_missed held=['color'] heard=[] | processor|ram|storage->confused ; NP<->confused [Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you']
+== t-a6e92f6d66 w-0a1d field pass 6 / 46
+  Curlew2  5CAQAg . fc=not_the_best_option        held=['storage'] heard=['storage'] | storage|display->req ; display|processor|memory->nopref
+  Curlew2  5Et5W6 . fc=request_not_met            held=['storage'] heard=['storage'] | storage|display->req ; display|processor|memory->nopref
+  sasu_v8  5Et5W6 . fc=not_the_best_option        held=['storage'] heard=['storage'] | storage|display->req ; memory|processor|operating system->nopref
+  sasu_v8  5FRa6j . fc=not_the_best_option        held=['storage'] heard=['storage'] | storage|processor->req ; memory|display|operating system->pacing
+  train    5FRa6j . fc=not_the_best_option        held=['storage'] heard=['storage'] | storage|processor|memory->req ; NP<->nopref [All the same to me, honestly.]
+  train    5CAQAg . fc=process_requirement_missed held=['storage'] heard=['storage'] | storage|processor->req ; memory|display|operating system->pacing
+== t-ab4b7d1c62 w-b8a5 field pass 23 / 46
+  Curlew2  5CAQAg . fc=process_requirement_missed held=['style'] heard=[] | pattern|style->pacing ; pattern->nopref
+  Curlew2  5Et5W6 . fc=process_requirement_missed held=['style'] heard=[] | pattern|style->pacing ; pattern->nopref
+  sasu_v8  5Et5W6 P fc=None                       held=['style'] heard=['style'] | color|style->req ; material|fit|gender->nopref
+  sasu_v8  5FRa6j P fc=None                       held=['style'] heard=['style'] | color|style->req ; material|fit|gender->nopref
+  train    5FRa6j . fc=process_requirement_missed held=['style'] heard=[] | pattern|sleeve length|fit->pacing ; NP<->nopref [Whichever you like, pet, I'd be content, as I'm not one to quarrel over the small things.]
+  train    5CAQAg P fc=None                       held=['style'] heard=[] | pattern|style|fit->pacing ; NP<->np-reply [I'm sorry to be firm, but style would have to land on the sort that goes along with whatev]
+== t-ab6cc3239c w-b8a5 field pass 8 / 46
+  Curlew2  5CAQAg . fc=request_not_met            held=['color'] heard=['color'] | color|compatible laptop screen size range|storage->pacing ; color->req
+  Curlew2  5Et5W6 . fc=request_not_met            held=['color'] heard=['color'] | color|size|compatible laptop screen size range->pacing ; color->req
+  sasu_v8  5Et5W6 . fc=process_requirement_missed held=['color'] heard=[] | colour|processor->confused ; color|laptop size|pattern->pacing
+  sasu_v8  5FRa6j . fc=process_requirement_missed held=['color'] heard=[] | look beside tote with knitting|storage->confused ; color|pattern|laptop size->pacing
+  train    5FRa6j . fc=process_requirement_missed held=['color'] heard=[] | color|laptop size|dimensions->pacing ; NP<->pacing [Take it gently, dear, and give me only the first question now, so I can think it through o]
+  train    5CAQAg . fc=process_requirement_missed held=['color'] heard=[] | color|laptop size|dimensions->pacing ; NP<->confused [Sorry now, my glasses are in the other room and so is my understanding, could you tell me ]
+== t-c240ec8abd w-b8a5 field pass 12 / 46
+  Curlew2  5CAQAg . fc=not_the_best_option        held=[] heard=[] | sneaker height|material->nopref ; pattern|sole type|size|closure|gender|occasion|color|material->pacing
+  Curlew2  5Et5W6 P fc=None                       held=[] heard=[] | sneaker height|pattern->nopref ; material|shoe shape|sole type|size|gender|closure|occasion|pattern->pacing
+  sasu_v8  5Et5W6 . fc=not_the_best_option        held=[] heard=[] | sneaker height|gender->nopref ; sneaker type|size|material->nopref
+  sasu_v8  5FRa6j . fc=not_the_best_option        held=[] heard=[] | sneaker height|sneaker type->nopref ; material|size|gender->nopref
+  train    5FRa6j . fc=not_the_best_option        held=[] heard=[] | sneaker height|material|fa pattern->nopref ; NP<->nopref [Any of them would do me grand, dear, since I'm only here to enjoy the sail.]
+  train    5CAQAg P fc=None                       held=[] heard=[] | sneaker height|gender|material->nopref ; NP<->nopref [Any of them would do me grand, dear, since I'm only here to enjoy the sail.]
+== t-c5b66ddbe2 w-b8a5 field pass 0 / 46
+  Curlew2  5CAQAg . fc=process_requirement_missed held=['gender'] heard=[] | style|fit|size class->confused ; material|size|sneaker height|color|gender|closure|shoes decoration|condition->pacing
+  Curlew2  5Et5W6 . fc=process_requirement_missed held=['gender'] heard=[] | style|material|fit->pacing ; style->confused
+  sasu_v8  5Et5W6 . fc=process_requirement_missed held=['gender'] heard=[] | pattern|clothing material->pacing ; pattern->confused
+  sasu_v8  5FRa6j . fc=process_requirement_missed held=['gender'] heard=[] | pattern|size class->confused ; material|gender|closure->pacing
+  train    5FRa6j . fc=process_requirement_missed held=['gender'] heard=[] | clothing material|style->pacing ; clothing material->confused
+  train    5CAQAg . fc=process_requirement_missed held=['gender'] heard=[] | clothing material|style|material->confused ; NP<->pacing [I'd be grateful if you'd ask me in turn, like boats going through a lock, rather than all ]

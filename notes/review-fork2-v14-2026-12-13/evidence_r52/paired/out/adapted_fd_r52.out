@@ -1,0 +1,11 @@
+== train: 180 runs, 54 passed, 126 failed
+   no run passed   58   declined 27; ordered, missed a held-back property 18; ordered, heard every held-back property 13
+   dialogue        34   missed a held-back property; asked never 21; missed a held-back property; asked in a stack 13
+   ending           6   declined; accepted listing never shown 3; declined; accepted listing opened 2; declined; accepted listing carted 1
+   choice          28   no accepted listing in the order 20; order holds an accepted listing 8
+== sasu_v8: 180 runs, 60 passed, 120 failed
+   no run passed   58   ordered, missed a held-back property 21; declined 19; ordered, heard every held-back property 18
+   dialogue        30   missed a held-back property; asked never 17; missed a held-back property; asked in a stack 12; missed a held-back property; asked alone 1
+   ending           7   declined; accepted listing carted 6; declined; accepted listing opened 1
+   choice          24   no accepted listing in the order 21; order holds an accepted listing 3
+   same order       1   changes_missed 1

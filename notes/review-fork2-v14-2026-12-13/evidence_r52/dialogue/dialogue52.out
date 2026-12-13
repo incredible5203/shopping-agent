@@ -1,0 +1,277 @@
+reply classes (share of messages) by agent and world
+  w-0a1d train    n= 115 confused   4% generic other  37% no preference  28% pacing  13% requirement  18%
+  w-0a1d sasu_v8  n= 119 confused   5% generic other  40% no preference  22% pacing  13% requirement  19%
+  w-0a1d Curlew2  n= 118 confused   4% generic other  41% no preference  19% pacing  19% requirement  17%
+  w-8e8a train    n= 179 confused  23% generic other  41% no preference  15% pacing   6% requirement  16%
+  w-8e8a sasu_v8  n= 180 confused  20% generic other  39% no preference  10% pacing   9% requirement  21%
+  w-8e8a Curlew2  n= 180 confused  26% generic other  33% no preference  13% pacing   9% requirement  18%
+  w-b8a5 train    n= 116 confused  16% generic other  34% no preference  26% pacing  12% requirement  12%
+  w-b8a5 sasu_v8  n= 119 confused  15% generic other  39% no preference  23% pacing  13% requirement   9%
+  w-b8a5 Curlew2  n= 120 confused  16% generic other  29% no preference  19% pacing  22% requirement  14%
+  ALL    train    n= 410 confused  16% generic other  38% no preference  22% pacing  10% requirement  15%
+  ALL    sasu_v8  n= 418 confused  14% generic other  40% no preference  17% pacing  12% requirement  17%
+  ALL    Curlew2  n= 418 confused  17% generic other  34% no preference  17% pacing  16% requirement  17%
+
+Per-run means (all runs of the agent; held = field held-back, known = leave-one-out)
+  w-0a1d one     train    runs= 32 pass= 18 nmsg=1.97 nq=1.94 props_per_q=2.28 kfirst=0.31 klisted=0.44 heard_known=0.34 held=0.50 never_asked=0.12 asked_not_heard=0.03 req=0.34
+  w-0a1d one     sasu_v8  runs= 32 pass= 19 nmsg=2.00 nq=2.00 props_per_q=2.31 kfirst=0.34 klisted=0.56 heard_known=0.38 held=0.50 never_asked=0.00 asked_not_heard=0.12 req=0.38
+  w-0a1d one     Curlew2  runs= 32 pass= 14 nmsg=2.00 nq=2.00 props_per_q=3.33 kfirst=0.34 klisted=0.59 heard_known=0.28 held=0.50 never_asked=0.00 asked_not_heard=0.22 req=0.28
+  w-0a1d several train    runs= 28 pass=  4 nmsg=1.86 nq=1.82 props_per_q=2.34 kfirst=0.50 klisted=0.54 heard_known=0.29 held=0.79 never_asked=0.36 asked_not_heard=0.14 req=0.36
+  w-0a1d several sasu_v8  runs= 28 pass=  3 nmsg=1.96 nq=1.96 props_per_q=2.12 kfirst=0.43 klisted=0.75 heard_known=0.32 held=0.79 never_asked=0.21 asked_not_heard=0.25 req=0.39
+  w-0a1d several Curlew2  runs= 28 pass=  4 nmsg=1.93 nq=1.93 props_per_q=3.30 kfirst=0.43 klisted=0.75 heard_known=0.32 held=0.79 never_asked=0.25 asked_not_heard=0.21 req=0.39
+  w-0a1d all     train    runs= 60 pass= 22 nmsg=1.92 nq=1.88 props_per_q=2.31 kfirst=0.40 klisted=0.48 heard_known=0.32 held=0.63 never_asked=0.23 asked_not_heard=0.08 req=0.35
+  w-0a1d all     sasu_v8  runs= 60 pass= 22 nmsg=1.98 nq=1.98 props_per_q=2.23 kfirst=0.38 klisted=0.65 heard_known=0.35 held=0.63 never_asked=0.10 asked_not_heard=0.18 req=0.38
+  w-0a1d all     Curlew2  runs= 60 pass= 18 nmsg=1.97 nq=1.97 props_per_q=3.32 kfirst=0.38 klisted=0.67 heard_known=0.30 held=0.63 never_asked=0.12 asked_not_heard=0.22 req=0.33
+  w-8e8a one     train    runs= 22 pass= 13 nmsg=3.00 nq=3.00 props_per_q=1.88 kfirst=0.50 klisted=0.82 heard_known=0.50 held=0.73 never_asked=0.09 asked_not_heard=0.14 req=0.50
+  w-8e8a one     sasu_v8  runs= 22 pass= 17 nmsg=3.00 nq=3.00 props_per_q=1.86 kfirst=0.73 klisted=0.91 heard_known=0.68 held=0.73 never_asked=0.09 asked_not_heard=0.00 req=0.68
+  w-8e8a one     Curlew2  runs= 22 pass= 18 nmsg=3.00 nq=3.00 props_per_q=2.38 kfirst=0.64 klisted=0.91 heard_known=0.64 held=0.73 never_asked=0.05 asked_not_heard=0.05 req=0.68
+  w-8e8a several train    runs= 38 pass=  2 nmsg=2.97 nq=2.87 props_per_q=1.90 kfirst=0.61 klisted=0.97 heard_known=0.45 held=1.21 never_asked=0.45 asked_not_heard=0.32 req=0.45
+  w-8e8a several sasu_v8  runs= 38 pass=  7 nmsg=3.00 nq=2.95 props_per_q=1.84 kfirst=0.76 klisted=1.08 heard_known=0.61 held=1.21 never_asked=0.34 asked_not_heard=0.26 req=0.61
+  w-8e8a several Curlew2  runs= 38 pass=  5 nmsg=3.00 nq=2.97 props_per_q=2.26 kfirst=0.79 klisted=1.11 heard_known=0.47 held=1.21 never_asked=0.37 asked_not_heard=0.37 req=0.47
+  w-8e8a all     train    runs= 60 pass= 15 nmsg=2.98 nq=2.92 props_per_q=1.89 kfirst=0.57 klisted=0.92 heard_known=0.47 held=1.03 never_asked=0.32 asked_not_heard=0.25 req=0.47
+  w-8e8a all     sasu_v8  runs= 60 pass= 24 nmsg=3.00 nq=2.97 props_per_q=1.85 kfirst=0.75 klisted=1.02 heard_known=0.63 held=1.03 never_asked=0.25 asked_not_heard=0.17 req=0.63
+  w-8e8a all     Curlew2  runs= 60 pass= 23 nmsg=3.00 nq=2.98 props_per_q=2.31 kfirst=0.73 klisted=1.03 heard_known=0.53 held=1.03 never_asked=0.25 asked_not_heard=0.25 req=0.55
+  w-b8a5 one     train    runs= 18 pass=  8 nmsg=1.89 nq=1.72 props_per_q=2.44 kfirst=0.28 klisted=0.33 heard_known=0.17 held=0.44 never_asked=0.17 asked_not_heard=0.17 req=0.17
+  w-b8a5 one     sasu_v8  runs= 18 pass=  7 nmsg=2.00 nq=2.00 props_per_q=2.22 kfirst=0.22 klisted=0.44 heard_known=0.11 held=0.44 never_asked=0.11 asked_not_heard=0.22 req=0.11
+  w-b8a5 one     Curlew2  runs= 18 pass=  9 nmsg=2.00 nq=2.00 props_per_q=2.75 kfirst=0.06 klisted=0.44 heard_known=0.17 held=0.44 never_asked=0.00 asked_not_heard=0.28 req=0.22
+  w-b8a5 several train    runs= 42 pass=  9 nmsg=1.95 nq=1.79 props_per_q=2.30 kfirst=0.31 klisted=0.45 heard_known=0.26 held=0.67 never_asked=0.31 asked_not_heard=0.12 req=0.26
+  w-b8a5 several sasu_v8  runs= 42 pass=  7 nmsg=1.98 nq=1.90 props_per_q=2.17 kfirst=0.19 klisted=0.31 heard_known=0.21 held=0.67 never_asked=0.40 asked_not_heard=0.10 req=0.21
+  w-b8a5 several Curlew2  runs= 42 pass=  8 nmsg=2.00 nq=1.90 props_per_q=3.25 kfirst=0.55 klisted=0.62 heard_known=0.31 held=0.67 never_asked=0.31 asked_not_heard=0.05 req=0.31
+  w-b8a5 all     train    runs= 60 pass= 17 nmsg=1.93 nq=1.77 props_per_q=2.34 kfirst=0.30 klisted=0.42 heard_known=0.23 held=0.60 never_asked=0.27 asked_not_heard=0.13 req=0.23
+  w-b8a5 all     sasu_v8  runs= 60 pass= 14 nmsg=1.98 nq=1.93 props_per_q=2.18 kfirst=0.20 klisted=0.35 heard_known=0.18 held=0.60 never_asked=0.32 asked_not_heard=0.13 req=0.18
+  w-b8a5 all     Curlew2  runs= 60 pass= 17 nmsg=2.00 nq=1.93 props_per_q=3.10 kfirst=0.40 klisted=0.57 heard_known=0.27 held=0.60 never_asked=0.22 asked_not_heard=0.12 req=0.28
+  ALL    one     train    runs= 72 pass= 39 nmsg=2.26 nq=2.21 props_per_q=2.20 kfirst=0.36 klisted=0.53 heard_known=0.35 held=0.56 never_asked=0.12 asked_not_heard=0.10 req=0.35
+  ALL    one     sasu_v8  runs= 72 pass= 43 nmsg=2.31 nq=2.31 props_per_q=2.15 kfirst=0.43 klisted=0.64 heard_known=0.40 held=0.56 never_asked=0.06 asked_not_heard=0.11 req=0.40
+  ALL    one     Curlew2  runs= 72 pass= 41 nmsg=2.31 nq=2.31 props_per_q=2.89 kfirst=0.36 klisted=0.65 heard_known=0.36 held=0.56 never_asked=0.01 asked_not_heard=0.18 req=0.39
+  ALL    several train    runs=108 pass= 15 nmsg=2.29 nq=2.18 props_per_q=2.17 kfirst=0.46 klisted=0.66 heard_known=0.33 held=0.89 never_asked=0.37 asked_not_heard=0.19 req=0.35
+  ALL    several sasu_v8  runs=108 pass= 17 nmsg=2.33 nq=2.29 props_per_q=2.04 kfirst=0.45 klisted=0.69 heard_known=0.38 held=0.89 never_asked=0.33 asked_not_heard=0.19 req=0.40
+  ALL    several Curlew2  runs=108 pass= 17 nmsg=2.33 nq=2.29 props_per_q=2.92 kfirst=0.60 klisted=0.82 heard_known=0.37 held=0.89 never_asked=0.31 asked_not_heard=0.20 req=0.39
+  ALL    all     train    runs=180 pass= 54 nmsg=2.28 nq=2.19 props_per_q=2.18 kfirst=0.42 klisted=0.61 heard_known=0.34 held=0.76 never_asked=0.27 asked_not_heard=0.16 req=0.35
+  ALL    all     sasu_v8  runs=180 pass= 60 nmsg=2.32 nq=2.29 props_per_q=2.09 kfirst=0.44 klisted=0.67 heard_known=0.39 held=0.76 never_asked=0.22 asked_not_heard=0.16 req=0.40
+  ALL    all     Curlew2  runs=180 pass= 58 nmsg=2.32 nq=2.29 props_per_q=2.91 kfirst=0.51 klisted=0.76 heard_known=0.37 held=0.76 never_asked=0.19 asked_not_heard=0.19 req=0.39
+
+Position of first known point (LOO) by message index: share of property questions [pos0, pos1, pos2+, none]
+  w-0a1d train    m1 n= 60 [ 28%   3%   2%  67%]  m2 n= 53 [ 13%   2%   2%  83%]
+  w-0a1d sasu_v8  m1 n= 60 [ 27%  15%   0%  58%]  m2 n= 59 [ 12%   7%   5%  76%]
+  w-0a1d Curlew2  m1 n= 59 [ 25%  12%   7%  56%]  m2 n= 59 [ 14%   5%   5%  76%]
+  w-8e8a train    m1 n= 60 [ 27%  15%   0%  58%]  m2 n= 60 [ 23%  15%   0%  62%]  m3 n= 55 [  7%   5%   0%  87%]
+  w-8e8a sasu_v8  m1 n= 60 [ 28%   8%   0%  63%]  m2 n= 60 [ 27%  17%   0%  57%]  m3 n= 58 [ 21%   2%   0%  78%]
+  w-8e8a Curlew2  m1 n= 60 [ 35%   8%   3%  53%]  m2 n= 60 [ 27%  12%   5%  57%]  m3 n= 59 [ 12%   2%   0%  86%]
+  w-b8a5 train    m1 n= 60 [ 22%   8%   0%  70%]  m2 n= 46 [ 11%   4%   0%  85%]
+  w-b8a5 sasu_v8  m1 n= 60 [ 12%   7%   0%  82%]  m2 n= 56 [  9%   5%   4%  82%]
+  w-b8a5 Curlew2  m1 n= 60 [ 23%   7%   0%  70%]  m2 n= 56 [ 18%   2%   9%  71%]
+  ALL    train    m1 n=180 [ 26%   9%   1%  65%]  m2 n=159 [ 16%   8%   1%  75%]  m3 n= 55 [  7%   5%   0%  87%]
+  ALL    sasu_v8  m1 n=180 [ 22%  10%   0%  68%]  m2 n=175 [ 16%  10%   3%  71%]  m3 n= 58 [ 21%   2%   0%  78%]
+  ALL    Curlew2  m1 n=179 [ 28%   9%   3%  60%]  m2 n=175 [ 19%   6%   6%  68%]  m3 n= 59 [ 12%   2%   0%  86%]
+
+Requirement reply rate given first known point position (field reference, all agents) and per agent
+  w-0a1d train    pos0: 16/24= 67%  pos1: 2/3= 67%  pos2: 1/2= 50%  posnone: 2/84=  2%
+  w-0a1d sasu_v8  pos0: 14/23= 61%  pos1: 7/13= 54%  pos2: 0/3=  0%  posnone: 2/80=  2%
+  w-0a1d Curlew2  pos0: 13/23= 57%  pos1: 3/10= 30%  pos2: 2/7= 29%  posnone: 2/78=  3%
+  w-0a1d FIELD    pos0: 327/524= 62%  pos1: 81/197= 41%  pos2: 13/70= 19%  posnone: 28/1856=  2%
+  w-8e8a train    pos0: 18/34= 53%  pos1: 10/21= 48%  pos2: 0/0=  0%  posnone: 0/120=  0%
+  w-8e8a sasu_v8  pos0: 29/45= 64%  pos1: 8/16= 50%  pos2: 0/0=  0%  posnone: 1/117=  1%
+  w-8e8a Curlew2  pos0: 26/44= 59%  pos1: 6/13= 46%  pos2: 0/5=  0%  posnone: 1/117=  1%
+  w-8e8a FIELD    pos0: 552/909= 61%  pos1: 120/311= 39%  pos2: 14/63= 22%  posnone: 17/2743=  1%
+  w-b8a5 train    pos0: 9/18= 50%  pos1: 3/7= 43%  pos2: 0/0=  0%  posnone: 2/81=  2%
+  w-b8a5 sasu_v8  pos0: 6/12= 50%  pos1: 2/7= 29%  pos2: 1/2= 50%  posnone: 2/95=  2%
+  w-b8a5 Curlew2  pos0: 14/24= 58%  pos1: 1/5= 20%  pos2: 0/5=  0%  posnone: 2/82=  2%
+  w-b8a5 FIELD    pos0: 255/449= 57%  pos1: 38/114= 33%  pos2: 2/47=  4%  posnone: 32/1970=  2%
+  ALL    train    pos0: 43/76= 57%  pos1: 15/31= 48%  pos2: 1/2= 50%  posnone: 4/285=  1%
+  ALL    sasu_v8  pos0: 49/80= 61%  pos1: 17/36= 47%  pos2: 1/5= 20%  posnone: 5/292=  2%
+  ALL    Curlew2  pos0: 53/91= 58%  pos1: 10/28= 36%  pos2: 2/17= 12%  posnone: 5/277=  2%
+  ALL    FIELD    pos0: 1134/1882= 60%  pos1: 239/622= 38%  pos2: 29/180= 16%  posnone: 77/6569=  1%
+
+Task-paired differences train - X (per-task mean of runs). Sign test on tasks with a difference.
+  vs sasu_v8  shared validator w-0a1d one     kfirst       mean diff -0.125 sum -2.0 over 16 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-0a1d one     heard_known  mean diff -0.062 sum -1.0 over 16 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-0a1d one     never_asked  mean diff +0.125 sum +2.0 over 16 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs sasu_v8  shared validator w-0a1d one     nq           mean diff -0.062 sum -1.0 over 16 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-0a1d several kfirst       mean diff +0.143 sum +2.0 over 14 tasks; train>ref 3 <ref 1 sign p=0.625
+  vs sasu_v8  shared validator w-0a1d several heard_known  mean diff -0.071 sum -1.0 over 14 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-0a1d several never_asked  mean diff +0.143 sum +2.0 over 14 tasks; train>ref 3 <ref 1 sign p=0.625
+  vs sasu_v8  shared validator w-0a1d several nq           mean diff -0.214 sum -3.0 over 14 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs sasu_v8  shared validator w-0a1d all     kfirst       mean diff +0.000 sum +0.0 over 30 tasks; train>ref 3 <ref 3 sign p=1.000
+  vs sasu_v8  shared validator w-0a1d all     heard_known  mean diff -0.067 sum -2.0 over 30 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-0a1d all     never_asked  mean diff +0.133 sum +4.0 over 30 tasks; train>ref 5 <ref 1 sign p=0.219
+  vs sasu_v8  shared validator w-0a1d all     nq           mean diff -0.133 sum -4.0 over 30 tasks; train>ref 0 <ref 4 sign p=0.125
+  vs sasu_v8  shared validator w-8e8a one     kfirst       mean diff -0.182 sum -2.0 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-8e8a one     heard_known  mean diff -0.091 sum -1.0 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-8e8a one     never_asked  mean diff -0.091 sum -1.0 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-8e8a one     nq           mean diff +0.000 sum +0.0 over 11 tasks; train>ref 0 <ref 0 sign p=1.000
+  vs sasu_v8  shared validator w-8e8a several kfirst       mean diff -0.316 sum -6.0 over 19 tasks; train>ref 1 <ref 6 sign p=0.125
+  vs sasu_v8  shared validator w-8e8a several heard_known  mean diff -0.211 sum -4.0 over 19 tasks; train>ref 2 <ref 5 sign p=0.453
+  vs sasu_v8  shared validator w-8e8a several never_asked  mean diff +0.211 sum +4.0 over 19 tasks; train>ref 5 <ref 1 sign p=0.219
+  vs sasu_v8  shared validator w-8e8a several nq           mean diff -0.105 sum -2.0 over 19 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-8e8a all     kfirst       mean diff -0.267 sum -8.0 over 30 tasks; train>ref 2 <ref 8 sign p=0.109
+  vs sasu_v8  shared validator w-8e8a all     heard_known  mean diff -0.167 sum -5.0 over 30 tasks; train>ref 3 <ref 7 sign p=0.344
+  vs sasu_v8  shared validator w-8e8a all     never_asked  mean diff +0.100 sum +3.0 over 30 tasks; train>ref 6 <ref 3 sign p=0.508
+  vs sasu_v8  shared validator w-8e8a all     nq           mean diff -0.067 sum -2.0 over 30 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-b8a5 one     kfirst       mean diff +0.000 sum +0.0 over 9 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 one     heard_known  mean diff +0.111 sum +1.0 over 9 tasks; train>ref 2 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 one     never_asked  mean diff +0.111 sum +1.0 over 9 tasks; train>ref 1 <ref 0 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 one     nq           mean diff -0.222 sum -2.0 over 9 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-b8a5 several kfirst       mean diff +0.143 sum +3.0 over 21 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs sasu_v8  shared validator w-b8a5 several heard_known  mean diff +0.000 sum +0.0 over 21 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 several never_asked  mean diff -0.048 sum -1.0 over 21 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 several nq           mean diff -0.095 sum -2.0 over 21 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  shared validator w-b8a5 all     kfirst       mean diff +0.100 sum +3.0 over 30 tasks; train>ref 3 <ref 1 sign p=0.625
+  vs sasu_v8  shared validator w-b8a5 all     heard_known  mean diff +0.033 sum +1.0 over 30 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 all     never_asked  mean diff +0.000 sum +0.0 over 30 tasks; train>ref 2 <ref 2 sign p=1.000
+  vs sasu_v8  shared validator w-b8a5 all     nq           mean diff -0.133 sum -4.0 over 30 tasks; train>ref 0 <ref 4 sign p=0.125
+  vs sasu_v8  shared validator ALL    one     kfirst       mean diff -0.111 sum -4.0 over 36 tasks; train>ref 2 <ref 5 sign p=0.453
+  vs sasu_v8  shared validator ALL    one     heard_known  mean diff -0.028 sum -1.0 over 36 tasks; train>ref 3 <ref 4 sign p=1.000
+  vs sasu_v8  shared validator ALL    one     never_asked  mean diff +0.056 sum +2.0 over 36 tasks; train>ref 4 <ref 2 sign p=0.688
+  vs sasu_v8  shared validator ALL    one     nq           mean diff -0.083 sum -3.0 over 36 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs sasu_v8  shared validator ALL    several kfirst       mean diff -0.019 sum -1.0 over 54 tasks; train>ref 6 <ref 7 sign p=1.000
+  vs sasu_v8  shared validator ALL    several heard_known  mean diff -0.093 sum -5.0 over 54 tasks; train>ref 3 <ref 7 sign p=0.344
+  vs sasu_v8  shared validator ALL    several never_asked  mean diff +0.093 sum +5.0 over 54 tasks; train>ref 9 <ref 4 sign p=0.267
+  vs sasu_v8  shared validator ALL    several nq           mean diff -0.130 sum -7.0 over 54 tasks; train>ref 0 <ref 7 sign p=0.016
+  vs sasu_v8  shared validator ALL    all     kfirst       mean diff -0.056 sum -5.0 over 90 tasks; train>ref 8 <ref 12 sign p=0.503
+  vs sasu_v8  shared validator ALL    all     heard_known  mean diff -0.067 sum -6.0 over 90 tasks; train>ref 6 <ref 11 sign p=0.332
+  vs sasu_v8  shared validator ALL    all     never_asked  mean diff +0.078 sum +7.0 over 90 tasks; train>ref 13 <ref 6 sign p=0.167
+  vs sasu_v8  shared validator ALL    all     nq           mean diff -0.111 sum -10.0 over 90 tasks; train>ref 0 <ref 10 sign p=0.002
+  vs sasu_v8  both validators  w-0a1d one     kfirst       mean diff -0.031 sum -0.5 over 16 tasks; train>ref 2 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-0a1d one     heard_known  mean diff -0.031 sum -0.5 over 16 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs sasu_v8  both validators  w-0a1d one     never_asked  mean diff +0.125 sum +2.0 over 16 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs sasu_v8  both validators  w-0a1d one     nq           mean diff -0.062 sum -1.0 over 16 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  both validators  w-0a1d several kfirst       mean diff +0.071 sum +1.0 over 14 tasks; train>ref 3 <ref 1 sign p=0.625
+  vs sasu_v8  both validators  w-0a1d several heard_known  mean diff -0.036 sum -0.5 over 14 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-0a1d several never_asked  mean diff +0.143 sum +2.0 over 14 tasks; train>ref 4 <ref 1 sign p=0.375
+  vs sasu_v8  both validators  w-0a1d several nq           mean diff -0.143 sum -2.0 over 14 tasks; train>ref 0 <ref 4 sign p=0.125
+  vs sasu_v8  both validators  w-0a1d all     kfirst       mean diff +0.017 sum +0.5 over 30 tasks; train>ref 5 <ref 3 sign p=0.727
+  vs sasu_v8  both validators  w-0a1d all     heard_known  mean diff -0.033 sum -1.0 over 30 tasks; train>ref 1 <ref 3 sign p=0.625
+  vs sasu_v8  both validators  w-0a1d all     never_asked  mean diff +0.133 sum +4.0 over 30 tasks; train>ref 6 <ref 1 sign p=0.125
+  vs sasu_v8  both validators  w-0a1d all     nq           mean diff -0.100 sum -3.0 over 30 tasks; train>ref 0 <ref 6 sign p=0.031
+  vs sasu_v8  both validators  w-8e8a one     kfirst       mean diff -0.227 sum -2.5 over 11 tasks; train>ref 2 <ref 4 sign p=0.688
+  vs sasu_v8  both validators  w-8e8a one     heard_known  mean diff -0.182 sum -2.0 over 11 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  both validators  w-8e8a one     never_asked  mean diff +0.000 sum +0.0 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-8e8a one     nq           mean diff +0.000 sum +0.0 over 11 tasks; train>ref 0 <ref 0 sign p=1.000
+  vs sasu_v8  both validators  w-8e8a several kfirst       mean diff -0.158 sum -3.0 over 19 tasks; train>ref 2 <ref 5 sign p=0.453
+  vs sasu_v8  both validators  w-8e8a several heard_known  mean diff -0.158 sum -3.0 over 19 tasks; train>ref 2 <ref 6 sign p=0.289
+  vs sasu_v8  both validators  w-8e8a several never_asked  mean diff +0.105 sum +2.0 over 19 tasks; train>ref 5 <ref 1 sign p=0.219
+  vs sasu_v8  both validators  w-8e8a several nq           mean diff -0.079 sum -1.5 over 19 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  both validators  w-8e8a all     kfirst       mean diff -0.183 sum -5.5 over 30 tasks; train>ref 4 <ref 9 sign p=0.267
+  vs sasu_v8  both validators  w-8e8a all     heard_known  mean diff -0.167 sum -5.0 over 30 tasks; train>ref 2 <ref 8 sign p=0.109
+  vs sasu_v8  both validators  w-8e8a all     never_asked  mean diff +0.067 sum +2.0 over 30 tasks; train>ref 6 <ref 3 sign p=0.508
+  vs sasu_v8  both validators  w-8e8a all     nq           mean diff -0.050 sum -1.5 over 30 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs sasu_v8  both validators  w-b8a5 one     kfirst       mean diff +0.056 sum +0.5 over 9 tasks; train>ref 1 <ref 0 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 one     heard_known  mean diff +0.056 sum +0.5 over 9 tasks; train>ref 2 <ref 1 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 one     never_asked  mean diff +0.056 sum +0.5 over 9 tasks; train>ref 1 <ref 0 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 one     nq           mean diff -0.278 sum -2.5 over 9 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs sasu_v8  both validators  w-b8a5 several kfirst       mean diff +0.119 sum +2.5 over 21 tasks; train>ref 2 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 several heard_known  mean diff +0.048 sum +1.0 over 21 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 several never_asked  mean diff -0.095 sum -2.0 over 21 tasks; train>ref 2 <ref 4 sign p=0.688
+  vs sasu_v8  both validators  w-b8a5 several nq           mean diff -0.119 sum -2.5 over 21 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs sasu_v8  both validators  w-b8a5 all     kfirst       mean diff +0.100 sum +3.0 over 30 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 all     heard_known  mean diff +0.050 sum +1.5 over 30 tasks; train>ref 5 <ref 3 sign p=0.727
+  vs sasu_v8  both validators  w-b8a5 all     never_asked  mean diff -0.050 sum -1.5 over 30 tasks; train>ref 3 <ref 4 sign p=1.000
+  vs sasu_v8  both validators  w-b8a5 all     nq           mean diff -0.167 sum -5.0 over 30 tasks; train>ref 0 <ref 6 sign p=0.031
+  vs sasu_v8  both validators  ALL    one     kfirst       mean diff -0.069 sum -2.5 over 36 tasks; train>ref 5 <ref 6 sign p=1.000
+  vs sasu_v8  both validators  ALL    one     heard_known  mean diff -0.056 sum -2.0 over 36 tasks; train>ref 2 <ref 4 sign p=0.688
+  vs sasu_v8  both validators  ALL    one     never_asked  mean diff +0.069 sum +2.5 over 36 tasks; train>ref 4 <ref 2 sign p=0.688
+  vs sasu_v8  both validators  ALL    one     nq           mean diff -0.097 sum -3.5 over 36 tasks; train>ref 0 <ref 5 sign p=0.062
+  vs sasu_v8  both validators  ALL    several kfirst       mean diff +0.009 sum +0.5 over 54 tasks; train>ref 7 <ref 8 sign p=1.000
+  vs sasu_v8  both validators  ALL    several heard_known  mean diff -0.046 sum -2.5 over 54 tasks; train>ref 6 <ref 10 sign p=0.454
+  vs sasu_v8  both validators  ALL    several never_asked  mean diff +0.037 sum +2.0 over 54 tasks; train>ref 11 <ref 6 sign p=0.332
+  vs sasu_v8  both validators  ALL    several nq           mean diff -0.111 sum -6.0 over 54 tasks; train>ref 0 <ref 9 sign p=0.004
+  vs sasu_v8  both validators  ALL    all     kfirst       mean diff -0.022 sum -2.0 over 90 tasks; train>ref 12 <ref 14 sign p=0.845
+  vs sasu_v8  both validators  ALL    all     heard_known  mean diff -0.050 sum -4.5 over 90 tasks; train>ref 8 <ref 14 sign p=0.286
+  vs sasu_v8  both validators  ALL    all     never_asked  mean diff +0.050 sum +4.5 over 90 tasks; train>ref 15 <ref 8 sign p=0.210
+  vs sasu_v8  both validators  ALL    all     nq           mean diff -0.106 sum -9.5 over 90 tasks; train>ref 0 <ref 14 sign p=0.000
+  vs Curlew2  shared validator w-0a1d one     kfirst       mean diff +0.188 sum +3.0 over 16 tasks; train>ref 3 <ref 0 sign p=0.250
+  vs Curlew2  shared validator w-0a1d one     heard_known  mean diff +0.125 sum +2.0 over 16 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  shared validator w-0a1d one     never_asked  mean diff +0.125 sum +2.0 over 16 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  shared validator w-0a1d one     nq           mean diff -0.062 sum -1.0 over 16 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-0a1d several kfirst       mean diff +0.000 sum +0.0 over 14 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-0a1d several heard_known  mean diff -0.071 sum -1.0 over 14 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-0a1d several never_asked  mean diff +0.143 sum +2.0 over 14 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  shared validator w-0a1d several nq           mean diff +0.000 sum +0.0 over 14 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-0a1d all     kfirst       mean diff +0.100 sum +3.0 over 30 tasks; train>ref 6 <ref 2 sign p=0.289
+  vs Curlew2  shared validator w-0a1d all     heard_known  mean diff +0.033 sum +1.0 over 30 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-0a1d all     never_asked  mean diff +0.133 sum +4.0 over 30 tasks; train>ref 4 <ref 0 sign p=0.125
+  vs Curlew2  shared validator w-0a1d all     nq           mean diff -0.033 sum -1.0 over 30 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-8e8a one     kfirst       mean diff -0.182 sum -2.0 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-8e8a one     heard_known  mean diff -0.182 sum -2.0 over 11 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs Curlew2  shared validator w-8e8a one     never_asked  mean diff +0.000 sum +0.0 over 11 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-8e8a one     nq           mean diff +0.000 sum +0.0 over 11 tasks; train>ref 0 <ref 0 sign p=1.000
+  vs Curlew2  shared validator w-8e8a several kfirst       mean diff -0.211 sum -4.0 over 19 tasks; train>ref 3 <ref 4 sign p=1.000
+  vs Curlew2  shared validator w-8e8a several heard_known  mean diff +0.000 sum +0.0 over 19 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-8e8a several never_asked  mean diff +0.105 sum +2.0 over 19 tasks; train>ref 4 <ref 2 sign p=0.688
+  vs Curlew2  shared validator w-8e8a several nq           mean diff -0.053 sum -1.0 over 19 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-8e8a all     kfirst       mean diff -0.200 sum -6.0 over 30 tasks; train>ref 4 <ref 6 sign p=0.754
+  vs Curlew2  shared validator w-8e8a all     heard_known  mean diff -0.067 sum -2.0 over 30 tasks; train>ref 1 <ref 3 sign p=0.625
+  vs Curlew2  shared validator w-8e8a all     never_asked  mean diff +0.067 sum +2.0 over 30 tasks; train>ref 5 <ref 3 sign p=0.727
+  vs Curlew2  shared validator w-8e8a all     nq           mean diff -0.033 sum -1.0 over 30 tasks; train>ref 0 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 one     kfirst       mean diff +0.333 sum +3.0 over 9 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  shared validator w-b8a5 one     heard_known  mean diff +0.000 sum +0.0 over 9 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 one     never_asked  mean diff +0.111 sum +1.0 over 9 tasks; train>ref 1 <ref 0 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 one     nq           mean diff -0.333 sum -3.0 over 9 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  shared validator w-b8a5 several kfirst       mean diff -0.238 sum -5.0 over 21 tasks; train>ref 2 <ref 6 sign p=0.289
+  vs Curlew2  shared validator w-b8a5 several heard_known  mean diff +0.000 sum +0.0 over 21 tasks; train>ref 2 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 several never_asked  mean diff +0.000 sum +0.0 over 21 tasks; train>ref 2 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 several nq           mean diff -0.143 sum -3.0 over 21 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  shared validator w-b8a5 all     kfirst       mean diff -0.067 sum -2.0 over 30 tasks; train>ref 4 <ref 6 sign p=0.754
+  vs Curlew2  shared validator w-b8a5 all     heard_known  mean diff +0.000 sum +0.0 over 30 tasks; train>ref 3 <ref 3 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 all     never_asked  mean diff +0.033 sum +1.0 over 30 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs Curlew2  shared validator w-b8a5 all     nq           mean diff -0.200 sum -6.0 over 30 tasks; train>ref 0 <ref 6 sign p=0.031
+  vs Curlew2  shared validator ALL    one     kfirst       mean diff +0.111 sum +4.0 over 36 tasks; train>ref 6 <ref 2 sign p=0.289
+  vs Curlew2  shared validator ALL    one     heard_known  mean diff +0.000 sum +0.0 over 36 tasks; train>ref 3 <ref 3 sign p=1.000
+  vs Curlew2  shared validator ALL    one     never_asked  mean diff +0.083 sum +3.0 over 36 tasks; train>ref 4 <ref 1 sign p=0.375
+  vs Curlew2  shared validator ALL    one     nq           mean diff -0.111 sum -4.0 over 36 tasks; train>ref 0 <ref 4 sign p=0.125
+  vs Curlew2  shared validator ALL    several kfirst       mean diff -0.167 sum -9.0 over 54 tasks; train>ref 8 <ref 12 sign p=0.503
+  vs Curlew2  shared validator ALL    several heard_known  mean diff -0.019 sum -1.0 over 54 tasks; train>ref 4 <ref 5 sign p=1.000
+  vs Curlew2  shared validator ALL    several never_asked  mean diff +0.074 sum +4.0 over 54 tasks; train>ref 8 <ref 4 sign p=0.388
+  vs Curlew2  shared validator ALL    several nq           mean diff -0.074 sum -4.0 over 54 tasks; train>ref 1 <ref 5 sign p=0.219
+  vs Curlew2  shared validator ALL    all     kfirst       mean diff -0.056 sum -5.0 over 90 tasks; train>ref 14 <ref 14 sign p=1.000
+  vs Curlew2  shared validator ALL    all     heard_known  mean diff -0.011 sum -1.0 over 90 tasks; train>ref 7 <ref 8 sign p=1.000
+  vs Curlew2  shared validator ALL    all     never_asked  mean diff +0.078 sum +7.0 over 90 tasks; train>ref 12 <ref 5 sign p=0.143
+  vs Curlew2  shared validator ALL    all     nq           mean diff -0.089 sum -8.0 over 90 tasks; train>ref 1 <ref 9 sign p=0.021
+  vs Curlew2  both validators  w-0a1d one     kfirst       mean diff -0.031 sum -0.5 over 16 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  both validators  w-0a1d one     heard_known  mean diff +0.062 sum +1.0 over 16 tasks; train>ref 2 <ref 1 sign p=1.000
+  vs Curlew2  both validators  w-0a1d one     never_asked  mean diff +0.125 sum +2.0 over 16 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  both validators  w-0a1d one     nq           mean diff -0.062 sum -1.0 over 16 tasks; train>ref 0 <ref 2 sign p=0.500
+  vs Curlew2  both validators  w-0a1d several kfirst       mean diff +0.071 sum +1.0 over 14 tasks; train>ref 4 <ref 2 sign p=0.688
+  vs Curlew2  both validators  w-0a1d several heard_known  mean diff -0.036 sum -0.5 over 14 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  both validators  w-0a1d several never_asked  mean diff +0.107 sum +1.5 over 14 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  both validators  w-0a1d several nq           mean diff -0.107 sum -1.5 over 14 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  both validators  w-0a1d all     kfirst       mean diff +0.017 sum +0.5 over 30 tasks; train>ref 5 <ref 3 sign p=0.727
+  vs Curlew2  both validators  w-0a1d all     heard_known  mean diff +0.017 sum +0.5 over 30 tasks; train>ref 3 <ref 3 sign p=1.000
+  vs Curlew2  both validators  w-0a1d all     never_asked  mean diff +0.117 sum +3.5 over 30 tasks; train>ref 4 <ref 0 sign p=0.125
+  vs Curlew2  both validators  w-0a1d all     nq           mean diff -0.083 sum -2.5 over 30 tasks; train>ref 0 <ref 5 sign p=0.062
+  vs Curlew2  both validators  w-8e8a one     kfirst       mean diff -0.136 sum -1.5 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  both validators  w-8e8a one     heard_known  mean diff -0.136 sum -1.5 over 11 tasks; train>ref 1 <ref 2 sign p=1.000
+  vs Curlew2  both validators  w-8e8a one     never_asked  mean diff +0.045 sum +0.5 over 11 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  both validators  w-8e8a one     nq           mean diff +0.000 sum +0.0 over 11 tasks; train>ref 0 <ref 0 sign p=1.000
+  vs Curlew2  both validators  w-8e8a several kfirst       mean diff -0.184 sum -3.5 over 19 tasks; train>ref 4 <ref 7 sign p=0.549
+  vs Curlew2  both validators  w-8e8a several heard_known  mean diff -0.026 sum -0.5 over 19 tasks; train>ref 5 <ref 4 sign p=1.000
+  vs Curlew2  both validators  w-8e8a several never_asked  mean diff +0.079 sum +1.5 over 19 tasks; train>ref 6 <ref 3 sign p=0.508
+  vs Curlew2  both validators  w-8e8a several nq           mean diff -0.105 sum -2.0 over 19 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  both validators  w-8e8a all     kfirst       mean diff -0.167 sum -5.0 over 30 tasks; train>ref 5 <ref 9 sign p=0.424
+  vs Curlew2  both validators  w-8e8a all     heard_known  mean diff -0.067 sum -2.0 over 30 tasks; train>ref 6 <ref 6 sign p=1.000
+  vs Curlew2  both validators  w-8e8a all     never_asked  mean diff +0.067 sum +2.0 over 30 tasks; train>ref 7 <ref 4 sign p=0.549
+  vs Curlew2  both validators  w-8e8a all     nq           mean diff -0.067 sum -2.0 over 30 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  both validators  w-b8a5 one     kfirst       mean diff +0.222 sum +2.0 over 9 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  both validators  w-b8a5 one     heard_known  mean diff +0.000 sum +0.0 over 9 tasks; train>ref 1 <ref 1 sign p=1.000
+  vs Curlew2  both validators  w-b8a5 one     never_asked  mean diff +0.167 sum +1.5 over 9 tasks; train>ref 2 <ref 0 sign p=0.500
+  vs Curlew2  both validators  w-b8a5 one     nq           mean diff -0.278 sum -2.5 over 9 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  both validators  w-b8a5 several kfirst       mean diff -0.238 sum -5.0 over 21 tasks; train>ref 2 <ref 6 sign p=0.289
+  vs Curlew2  both validators  w-b8a5 several heard_known  mean diff -0.048 sum -1.0 over 21 tasks; train>ref 2 <ref 3 sign p=1.000
+  vs Curlew2  both validators  w-b8a5 several never_asked  mean diff +0.000 sum +0.0 over 21 tasks; train>ref 3 <ref 2 sign p=1.000
+  vs Curlew2  both validators  w-b8a5 several nq           mean diff -0.119 sum -2.5 over 21 tasks; train>ref 0 <ref 3 sign p=0.250
+  vs Curlew2  both validators  w-b8a5 all     kfirst       mean diff -0.100 sum -3.0 over 30 tasks; train>ref 4 <ref 6 sign p=0.754
+  vs Curlew2  both validators  w-b8a5 all     heard_known  mean diff -0.033 sum -1.0 over 30 tasks; train>ref 3 <ref 4 sign p=1.000
+  vs Curlew2  both validators  w-b8a5 all     never_asked  mean diff +0.050 sum +1.5 over 30 tasks; train>ref 5 <ref 2 sign p=0.453
+  vs Curlew2  both validators  w-b8a5 all     nq           mean diff -0.167 sum -5.0 over 30 tasks; train>ref 0 <ref 6 sign p=0.031
+  vs Curlew2  both validators  ALL    one     kfirst       mean diff +0.000 sum +0.0 over 36 tasks; train>ref 4 <ref 3 sign p=1.000
+  vs Curlew2  both validators  ALL    one     heard_known  mean diff -0.014 sum -0.5 over 36 tasks; train>ref 4 <ref 4 sign p=1.000
+  vs Curlew2  both validators  ALL    one     never_asked  mean diff +0.111 sum +4.0 over 36 tasks; train>ref 5 <ref 1 sign p=0.219
+  vs Curlew2  both validators  ALL    one     nq           mean diff -0.097 sum -3.5 over 36 tasks; train>ref 0 <ref 5 sign p=0.062
+  vs Curlew2  both validators  ALL    several kfirst       mean diff -0.139 sum -7.5 over 54 tasks; train>ref 10 <ref 15 sign p=0.424
+  vs Curlew2  both validators  ALL    several heard_known  mean diff -0.037 sum -2.0 over 54 tasks; train>ref 8 <ref 9 sign p=1.000
+  vs Curlew2  both validators  ALL    several never_asked  mean diff +0.056 sum +3.0 over 54 tasks; train>ref 11 <ref 5 sign p=0.210
+  vs Curlew2  both validators  ALL    several nq           mean diff -0.111 sum -6.0 over 54 tasks; train>ref 0 <ref 9 sign p=0.004
+  vs Curlew2  both validators  ALL    all     kfirst       mean diff -0.083 sum -7.5 over 90 tasks; train>ref 14 <ref 18 sign p=0.597
+  vs Curlew2  both validators  ALL    all     heard_known  mean diff -0.028 sum -2.5 over 90 tasks; train>ref 12 <ref 13 sign p=1.000
+  vs Curlew2  both validators  ALL    all     never_asked  mean diff +0.078 sum +7.0 over 90 tasks; train>ref 16 <ref 6 sign p=0.052
+  vs Curlew2  both validators  ALL    all     nq           mean diff -0.106 sum -9.5 over 90 tasks; train>ref 0 <ref 14 sign p=0.000

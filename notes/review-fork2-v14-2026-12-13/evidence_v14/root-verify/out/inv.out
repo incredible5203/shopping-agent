@@ -1,0 +1,27 @@
+v0 func changed/added/removed 49 49 3 | const changed/added/removed 2 23 0 | classbody changed/added/removed 0 0 0 | lines +653/-119
+v8 func changed/added/removed 74 105 3 | const changed/added/removed 3 35 0 | classbody changed/added/removed 0 0 0 | lines +1496/-164
+v13 func changed/added/removed 71 98 4 | const changed/added/removed 3 34 0 | classbody changed/added/removed 0 0 0 | lines +1376/-169
+v14 func changed/added/removed 71 98 4 | const changed/added/removed 3 34 0 | classbody changed/added/removed 0 0 0 | lines +1378/-169
+  v14 const changed: ['BRIEF', 'PLAN', 'CHECK']
+  v14 func removed: ['CartLines.cheaper_read', 'CartLines.others', 'CartLines.showing_order', 'CartFit.unheld_kinds']
+  v14 classbody changed: [] added []
+departure items:  {'v0': 126, 'v8': 220, 'v13': 210, 'v14': 210}
+v14 items not in v8 departures: [('func', 'CartFit.unheld_kinds')]
+v8 departure items not in v14 (reverted since v8): [('const', 'RULED_HOLDS'), ('func', 'Ending.ruled_hold'), ('func', 'Ending.ruled_note'), ('func', 'Ending.settled_back'), ('func', 'Ending.swap_ruled'), ('func', 'Interview.ask_next'), ('func', 'Interview.coverage_short'), ('func', 'Interview.lead_first'), ('func', 'Interview.list_now'), ('func', 'Interview.settle'), ('func', 'Interview.uncovered')]
+v14 in v0: 118  v14 in v8: 209  v14 in v13: 210
+v13 vs v14 differing items: [('func', 'Ending.silent_on')]
+  const HEAR in src True in v14 True equal True
+  const GATE in src True in v14 True equal True
+  const AUDIT in src True in v14 True equal True
+  const NOTE in src True in v14 True equal True
+  const TRAIL in src True in v14 True equal True
+  const CHECK_POINTS in src True in v14 True equal True
+  const SENSE in src True in v14 True equal True
+  const BRIEF in src True in v14 True equal False
+  const PLAN in src True in v14 True equal False
+  const CHECK in src True in v14 True equal False
+  const CHECK in src True in v14 True equal False
+v14 changed funcs whose difference is docstring-only: ['SearchDepth.judged_repair_plan', 'SearchDepth.refused_again']
+v14 departures also departures in v8: 209 ; identical code in v8 and v14: 201 ; code changed after v8: 8
+  changed after v8: ['Ending._state', 'Ending.finish', 'Ending.silent_on', 'Interview._state', 'Interview.next_ask', 'Interview.reorder_lane', 'Loom.buy_holds', 'Loom.call_reply']
+v14 departures also in v0: 118 ; identical code in v0 and v14: 99

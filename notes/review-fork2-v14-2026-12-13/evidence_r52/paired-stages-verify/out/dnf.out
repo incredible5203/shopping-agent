@@ -1,0 +1,10 @@
+termination codes [(('Curlew2', 'declined'), 46), (('Curlew2', 'placed_order'), 134), (('sasu_v8', 'declined'), 30), (('sasu_v8', 'placed_order'), 150), (('train', 'declined'), 33), (('train', 'no_final_order'), 4), (('train', 'placed_order'), 143)]
+no_final_order across field: total 8 agents with any 4 {'train': 4, 'Vanguard': 2, 'Star': 1, 'engineer': 1}
+train 5FRa6j t-2a1f5b1683 w-b8a5 term=no_final_order end=agent_stopped cat=did_not_finish steps=50 field-max-steps=50 runs-at-this-step=2 last_refusal_step=50 tool=order_end refusal=["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]
+train 5FRa6j t-427b025a79 w-0a1d term=no_final_order end=agent_stopped cat=did_not_finish steps=46 field-max-steps=46 runs-at-this-step=6 last_refusal_step=45 tool=TaskWrapUp refusal=['Leave color off the list of conditions now.']
+train 5FRa6j t-88b1a1a9da w-0a1d term=no_final_order end=agent_stopped cat=did_not_finish steps=46 field-max-steps=46 runs-at-this-step=18 last_refusal_step=46 tool=TaskWrapUp refusal=['I will release pattern, since a Monday at the front desk leaves little room for fuss.', 'Our pay cycle was adjusted, so I may spend 171 ce
+train 5CAQAg t-2a1f5b1683 w-b8a5 term=no_final_order end=agent_stopped cat=did_not_finish steps=50 field-max-steps=50 runs-at-this-step=2 last_refusal_step=50 tool=order_end refusal=["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]
+train runs with end-time refusal 30 steps after first end refusal: min 0 count of 0 3 no_final_order among them 4
+sasu_v8 runs with end-time refusal 29 steps after first end refusal: min 1 count of 0 0 no_final_order among them 0
+all termination codes in field Counter({'placed_order': 3448, 'declined': 684, 'no_final_order': 8})
+steps/task train - sasu mean -3.25; tasks more 24 fewer 52 p 0.0018

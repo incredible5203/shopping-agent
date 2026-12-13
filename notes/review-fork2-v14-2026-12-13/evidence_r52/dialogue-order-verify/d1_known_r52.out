@@ -1,0 +1,16 @@
+==== scope all
+  train    q1: known-first 50/180 = 28% (heard as requirement 26) | q2: known-first 29/158 = 18% (heard as requirement 21) | q3: known-first 4/55 = 7% (heard as requirement 4) | all q: 83/393, first label known -> requirement on it 51/83 classes {'req': 51, 'pacing': 27, 'confused': 5} | run first label held 50, heard 43
+  sasu_v8  q1: known-first 44/180 = 24% (heard as requirement 27) | q2: known-first 29/175 = 17% (heard as requirement 17) | q3: known-first 12/58 = 21% (heard as requirement 10) | all q: 85/413, first label known -> requirement on it 54/85 classes {'req': 54, 'pacing': 26, 'confused': 5} | run first label held 44, heard 41
+  task-paired m1 known-first: train higher 10, lower 6, sign p=0.454
+==== scope w-8e8a
+  train    q1: known-first 16/60 = 27% (heard as requirement 7) | q2: known-first 14/60 = 23% (heard as requirement 9) | q3: known-first 4/55 = 7% (heard as requirement 4) | all q: 34/175, first label known -> requirement on it 20/34 classes {'req': 20, 'pacing': 11, 'confused': 3} | run first label held 16, heard 14
+  sasu_v8  q1: known-first 17/60 = 28% (heard as requirement 8) | q2: known-first 16/60 = 27% (heard as requirement 11) | q3: known-first 12/58 = 21% (heard as requirement 10) | all q: 45/178, first label known -> requirement on it 29/45 classes {'req': 29, 'pacing': 14, 'confused': 2} | run first label held 17, heard 17
+  task-paired m1 known-first: train higher 3, lower 4, sign p=1.000
+==== scope w-0a1d
+  train    q1: known-first 19/60 = 32% (heard as requirement 11) | q2: known-first 9/53 = 17% (heard as requirement 7) | q3: known-first 0/0 = 0% (heard as requirement 0) | all q: 28/113, first label known -> requirement on it 18/28 classes {'pacing': 8, 'req': 18, 'confused': 2} | run first label held 19, heard 16
+  sasu_v8  q1: known-first 18/60 = 30% (heard as requirement 13) | q2: known-first 7/59 = 12% (heard as requirement 3) | q3: known-first 0/0 = 0% (heard as requirement 0) | all q: 25/119, first label known -> requirement on it 16/25 classes {'req': 16, 'pacing': 7, 'confused': 2} | run first label held 18, heard 16
+  task-paired m1 known-first: train higher 2, lower 1, sign p=1.000
+==== scope w-b8a5
+  train    q1: known-first 15/60 = 25% (heard as requirement 8) | q2: known-first 6/45 = 13% (heard as requirement 5) | q3: known-first 0/0 = 0% (heard as requirement 0) | all q: 21/105, first label known -> requirement on it 13/21 classes {'req': 13, 'pacing': 8} | run first label held 15, heard 13
+  sasu_v8  q1: known-first 9/60 = 15% (heard as requirement 6) | q2: known-first 6/56 = 11% (heard as requirement 3) | q3: known-first 0/0 = 0% (heard as requirement 0) | all q: 15/116, first label known -> requirement on it 9/15 classes {'pacing': 5, 'req': 9, 'confused': 1} | run first label held 9, heard 8
+  task-paired m1 known-first: train higher 5, lower 1, sign p=0.219

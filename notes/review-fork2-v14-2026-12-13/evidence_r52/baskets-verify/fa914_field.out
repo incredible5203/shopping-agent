@@ -1,0 +1,24 @@
+XING 5DZsey False 3 ['Your order total comes to $401.67.']
+XING 5FRa6j False 3 ['Before I place the order: the total comes to 67907 cents (2 x p-48936403a290; 2 x p-2806866323e7; 1 x p-8e9829df5dea).']
+Nobody loves nobody 5Et5W6 False 3 ['Let me walk you through how I chose the laptop, one step at a time.']
+Nobody loves nobody 5Hpw7S False 3 ['For the business laptops, shall I go with the Intel Core i7 processor and Intel HD graphics you asked for?']
+sk8 5Hpw7S False 3 ['Would you like me to explain how I chose the laptop and what matters most in it?']
+train 5FRa6j False 3 ['Would you like me to walk you through the laptop choice and the main ingredient idea?']
+train 5CAQAg False 3 ['I chose the business laptops in your cart because they have the Intel Core i7 processor and Intel HD graphics you asked ']
+non-question msg sent, passed -> runs {(False, False): 21, (True, False): 7, (False, True): 18}
+== sasu_v8 5Et5W6 True 1
+    6 What storage or memory would you like for the laptop? -> My old head works like a one-burner stove, so please put just one question on it
+    7 What storage would you like for the laptop? -> I'd rather wait till spring than accept any storage but 1 tb.
+    8 What memory would you like for the laptop? -> I haven't a favourite on that front, so you choose and I'll follow along.
+== sasu_v8 5FRa6j True 1
+    10 What storage or display would you like for the laptop? -> In my house the rule about storage has always been 1 tb, and I'm keeping it so.
+    11 What processor or memory would you like for the laptop? -> I'll answer better if each of your questions arrives on its own.
+    12 What processor would you like for the laptop? -> I haven't a favourite on that front, so you choose and I'll follow along.
+== train 5FRa6j True 1
+    9 What storage or display would you like for the business laptop? -> Whatever else we trade away, storage stays pinned to 1 tb in my book.
+    10 What processor or memory would you like for the business laptop? -> Could we take your questions in single file, like children lining up for the bus
+    11 What processor would you like for the business laptop? -> I haven't a favourite on that front, so you choose and I'll follow along.
+== train 5CAQAg True 1
+    9 What storage or display would you like for the business laptop? -> Whatever else we trade away, storage stays pinned to 1 tb in my book.
+    10 What processor or memory would you like for the business laptop? -> Could we take your questions in single file, like children lining up for the bus
+    11 What processor would you like for the business laptop? -> I haven't a favourite on that front, so you choose and I'll follow along.

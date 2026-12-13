@@ -1,0 +1,46 @@
+== keep_messages fork v13 2441-2447
+    def keep_messages(self):
+        if self.roles.get('ask'):
+            most = {stage: max([p['messages'] for p in self.process if p['when'] == stage and p['messages']] or [0]) for stage in ('choose', 'order', 'end')}
+            self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+            again = any((p['when'] == 'order' and p['messages'] and p.get('reply', True) for p in self.process))
+            room = self.msg_limit - self.reserve - self.limits.held_questions
+            self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
+== keep_messages source 2024-2030
+    def keep_messages(self):
+        if self.roles.get('ask'):
+            talk = [p['messages'] for p in self.process if p['when'] == 'order' and p['messages']]
+            self.reserve = min(max(talk), self.msg_limit) if talk else 0
+            again = any((p['when'] == 'order' and p['messages'] and p.get('reply', True) for p in self.process))
+            room = self.msg_limit - self.reserve - self.limits.held_questions
+            self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
+== msgs_free fork 2107-2108 / source 1762-1763
+    def msgs_free(self) -> int:
+        return self.msg_limit - self.msg_used - max(0, self.reserve - self.gate_msgs) - self.held
+    def msgs_free(self) -> int:
+        return self.msg_limit - self.msg_used - max(0, self.reserve - self.gate_msgs) - self.held
+== interview loop uses msgs_free (fork 7641)
+        while self.msgs_free() > 0 and (not self.finished) and (self.left() > self.limits.question_keep) and (self.clock() < self.limits.question_by):
+== main loop cannot message (fork 13440-13441)
+        if name == self.roles.get('ask') and self.message_args('x' * 200) is not None:
+            return "Not run (no step used): Aura's interviewer handles every message to the shopper."
+== gate steps are stage-only (fork 10493-10494)
+        steps = [p for p in self.process if p['when'] == stage]
+        if not steps or self.finished or (not self.gate_due(stage)):
+== fork gate('choose') call sites
+4503:            go, _ = self.gate('choose')
+10775:            go, _ = self.gate('choose')
+13571:            go, said = self.gate('choose')
+== source gate('choose') call sites (expect none)
+0
+== reserve formula by version
+v0: self.reserve = min(max(talk), self.msg_limit) if talk else 0
+v1: self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+v8: self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+v12: self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+v13: self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+v14: self.reserve = min(most['choose'] + max(most['order'], most['end']), self.msg_limit)
+== pick_swap requires pick cheapest (fork 12923-12925)
+            if not number or self.item_pick(number) != 'cheapest' or self.price_of(line) is None:
+                continue
+            pool = [i for i in self.proven_candidates(number, self.others_cost(cart, line)) if i != line]

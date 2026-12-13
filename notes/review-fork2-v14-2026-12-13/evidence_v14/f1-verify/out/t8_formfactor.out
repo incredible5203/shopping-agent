@@ -1,0 +1,22 @@
+runs 28 heard needs {'form factor: 2.5': 14, 'input type: pcie': 5} parsed items {'internal hdd/sdd': 19}
+orders [((False, 'declined'), 18), ((False, '[["p-1abf1707ed7d", 1], ["p-60ba26df3f9a", 1], ["p-f3c70e15724f", 1]]'), 1), ((False, '[["p-2b93a78de467", 1], ["p-50e62b48c800", 1], ["p-b606ecae7f42", 1]]'), 1), ((False, '[["p-14fac574462f", 1], ["p-2b93a78de467", 1], ["p-50e62b48c800", 1]]'), 1), ((False, '[["p-5a4fae9affbc", 1], ["p-71d2ac2c520c", 1], ["p-b34d30dfd0d2", 1]]'), 1), ((False, '[["p-50e62b48c800", 1], ["p-71d2ac2c520c", 1], ["p-fe99ed13721a", 1]]'), 1)]
+query sample: None
+p-a4cc878fb0c7 | section Solid State Drives | title MU-PC2T0R/WW 1 TB Portable Solid State Drive - External - PCI Express NVMe - Indigo Blue [
+    hit facts {'Encryption': '256-bit aes', 'Encryption standard': '256-bit AES'} | keys ['Capacity', 'Drive interface', 'Encryption', 'Encryption standard', 'Interface', 'Maximum read transfer rate', 'Maximum write transfer rate', 'Options', 'Read speed', 'Warranty', 'Weight']
+    silent_on v13 True v14 False | strict held False
+p-54031308fc60 | section Solid State Drives | title Portable SSD External Solid State Drive USB-C Slim Backup Storage [LI26759]
+    hit facts {'Storage temperature': '25°C to 70°C (13°F to 158°F)'} | keys ['Capacity', 'Color', 'Dimensions', 'Interface', 'Material', 'Operating temperature', 'Options', 'Product type', 'Storage drive material', 'Storage temperature', 'Usb type', 'Weight']
+    silent_on v13 True v14 False | strict held False
+p-4663e5ccbe1e | section Traditional & Gaming Laptops | title Lenovo Laptop X260 Thinkpad work Study I5 6200U Quad-core Inel HD520 Graphics 4G 8g 16g DD
+    hit facts {'Display size': '12.5'} | keys ['Condition', 'Display size', 'Graphic card series', 'Graphics', 'Graphics memory', 'Graphics memory new', 'Hard disk gb', 'Input voltage', 'Laptop type', 'Model', 'Operating system', 'Options', 'Plug type', 'Ports']
+    silent_on v13 True v14 False | strict held False
+p-66970e780b09 | section Traditional & Gaming Laptops | title DNL LAPTOP I ASSORTED BRAND AND MODEL I INTEL CORE i3 1ST GEN TO i3 8TH GEN I 8 GB Ram - 1
+    hit facts {'hard_disk_gb': '256gb ssd', 'options': 'i3 1st gen / 8gb+256ssd'} | keys ['ac_adapter', 'condition', 'display size', 'graphic_card_series', 'graphics', 'graphics_memory', 'graphics_memory_new', 'hard_disk_gb', 'input_voltage', 'laptop_type', 'model', 'operating system', 'optical_disk_drive', 'options']
+    silent_on v13 True v14 False | strict held False
+_near_words("2.5") = ['2', '5'] ['2.5']
+  _near_holds("2.5", '256-bit aes') = True; joined words = '256bitaes'
+  _near_holds("2.5", '25°C to 70°C (13°F to 158°F)') = True; joined words = '25cto70c13fto158f'
+  _near_holds("2.5", '12.5') = True; joined words = '125'
+  _near_holds("2.5", '256gb ssd') = True; joined words = '256gbssd'
+  _near_holds("2.5", '2.5 inch') = True; joined words = '25inch'
+  _near_holds("2.5", '3.5"') = False; joined words = '35'

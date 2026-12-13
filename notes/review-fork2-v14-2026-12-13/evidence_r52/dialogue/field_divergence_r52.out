@@ -1,0 +1,31 @@
+== train: 180 runs, 54 passed, 126 failed
+   no run passed   58   declined 27; ordered, missed a held-back property 18; ordered, heard every held-back property 13
+   dialogue        34   missed a held-back property; asked never 21; missed a held-back property; asked in a stack 13
+   ending           6   declined; accepted listing never shown 3; declined; accepted listing opened 2; declined; accepted listing carted 1
+   choice          17   no accepted listing in the order 13; order holds an accepted listing 4
+   same order      11   request_not_met 5; not_the_best_option 3; needs_not_found 2; process_requirement_missed 1
+== sasu_v8: 180 runs, 60 passed, 120 failed
+   no run passed   58   ordered, missed a held-back property 21; declined 19; ordered, heard every held-back property 18
+   dialogue        30   missed a held-back property; asked never 17; missed a held-back property; asked in a stack 12; missed a held-back property; asked alone 1
+   ending           7   declined; accepted listing carted 4; declined; accepted listing never shown 2; declined; accepted listing shown 1
+   choice          16   no accepted listing in the order 15; order holds an accepted listing 1
+   same order       9   request_not_met 4; not_the_best_option 4; changes_missed 1
+== Curlew2: 180 runs, 58 passed, 122 failed
+   no run passed   58   declined 29; ordered, missed a held-back property 17; ordered, heard every held-back property 12
+   dialogue        34   missed a held-back property; asked in a stack 17; missed a held-back property; asked never 17
+   ending          11   declined; accepted listing never shown 4; declined; accepted listing carted 4; declined; accepted listing shown 2; declined; accepted listing opened 1
+   choice          16   no accepted listing in the order 14; order holds an accepted listing 2
+   same order       3   not_the_best_option 2; process_requirement_missed 1
+== train on 5FRa6j: 90 runs, 25 passed, 65 failed
+   no run passed   29   declined 13; ordered, missed a held-back property 9; ordered, heard every held-back property 7
+   dialogue        16   missed a held-back property; asked never 11; missed a held-back property; asked in a stack 5
+   ending           4   declined; accepted listing opened 2; declined; accepted listing never shown 2
+   choice           9   no accepted listing in the order 6; order holds an accepted listing 3
+   same order       7   request_not_met 3; needs_not_found 2; process_requirement_missed 1; not_the_best_option 1
+== sasu_v8 on 5FRa6j: 90 runs, 31 passed, 59 failed
+   no run passed   29   ordered, missed a held-back property 10; declined 10; ordered, heard every held-back property 9
+   dialogue        13   missed a held-back property; asked never 8; missed a held-back property; asked in a stack 5
+   ending           4   declined; accepted listing carted 2; declined; accepted listing shown 1; declined; accepted listing never shown 1
+   choice           9   no accepted listing in the order 8; order holds an accepted listing 1
+   same order       4   request_not_met 3; not_the_best_option 1
+== Curlew2 on 5FRa6j: 0 runs, 0 passed, 0 failed

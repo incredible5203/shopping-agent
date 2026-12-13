@@ -1,0 +1,63 @@
+== field (race-selection.json) ==
+agents listed 23 | top raw 0.3945 | median listed 0.3389
+Curlew2  race_score 0.3223 rank 1 qualifying 0.85
+sasu_v8  race_score 0.3333 rank 7 qualifying 0.8167
+train    race_score 0.3 rank 100 qualifying 0.9334
+
+== passed runs per world ==
+agent      w-0a1d70c91597   w-8e8aeb57598c   w-b8a5cf662217      total
+Curlew2            18/60            23/60            17/60    58/180
+sasu_v8            22/60            24/60            14/60    60/180
+train              22/60            15/60            17/60    54/180
+
+== passed runs per validator ==
+Curlew2 {'5CAQAg': '25/90', '5Et5W6': '33/90'}
+sasu_v8 {'5Et5W6': '29/90', '5FRa6j': '31/90'}
+train {'5CAQAg': '29/90', '5FRa6j': '25/90'}
+
+== task-paired on shared validators (same validator, same task) ==
+train vs sasu_v8 validators ['5FRa6j'] w-0a1d70c91597   n= 30 train=11 sasu_v8=11 only_train=2 only_sasu_v8=2
+train vs sasu_v8 validators ['5FRa6j'] w-8e8aeb57598c   n= 30 train= 7 sasu_v8=12 only_train=2 only_sasu_v8=7
+train vs sasu_v8 validators ['5FRa6j'] w-b8a5cf662217   n= 30 train= 7 sasu_v8= 8 only_train=3 only_sasu_v8=4
+train vs sasu_v8 validators ['5FRa6j'] ALL              n= 90 train=25 sasu_v8=31 only_train=7 only_sasu_v8=13
+train vs Curlew2 validators ['5CAQAg'] w-0a1d70c91597   n= 30 train=11 Curlew2= 8 only_train=4 only_Curlew2=1
+train vs Curlew2 validators ['5CAQAg'] w-8e8aeb57598c   n= 30 train= 8 Curlew2=11 only_train=0 only_Curlew2=3
+train vs Curlew2 validators ['5CAQAg'] w-b8a5cf662217   n= 30 train=10 Curlew2= 6 only_train=5 only_Curlew2=1
+train vs Curlew2 validators ['5CAQAg'] ALL              n= 90 train=29 Curlew2=25 only_train=9 only_Curlew2=5
+sasu_v8 vs Curlew2 validators ['5Et5W6'] w-0a1d70c91597   n= 30 sasu_v8=11 Curlew2=10 only_sasu_v8=3 only_Curlew2=2
+sasu_v8 vs Curlew2 validators ['5Et5W6'] w-8e8aeb57598c   n= 30 sasu_v8=12 Curlew2=12 only_sasu_v8=2 only_Curlew2=2
+sasu_v8 vs Curlew2 validators ['5Et5W6'] w-b8a5cf662217   n= 30 sasu_v8= 6 Curlew2=11 only_sasu_v8=1 only_Curlew2=6
+sasu_v8 vs Curlew2 validators ['5Et5W6'] ALL              n= 90 sasu_v8=29 Curlew2=33 only_sasu_v8=6 only_Curlew2=10
+
+== feedback bodies harvested ==
+Curlew2 180 / 180
+sasu_v8 180 / 180
+train 180 / 180
+
+== failure category per world (failed runs with a harvested body) ==
+-- w-0a1d70c91597
+   Curlew2  {'request_not_met': 21, 'process_requirement_missed': 17, 'not_the_best_option': 4}
+   sasu_v8  {'request_not_met': 18, 'process_requirement_missed': 14, 'not_the_best_option': 6}
+   train    {'process_requirement_missed': 16, 'request_not_met': 14, 'not_the_best_option': 6, 'did_not_finish': 2}
+-- w-8e8aeb57598c
+   Curlew2  {'process_requirement_missed': 23, 'request_not_met': 12, 'not_the_best_option': 2}
+   sasu_v8  {'process_requirement_missed': 21, 'request_not_met': 11, 'not_the_best_option': 3, 'changes_missed': 1}
+   train    {'process_requirement_missed': 25, 'request_not_met': 15, 'not_the_best_option': 3, 'needs_not_found': 2}
+-- w-b8a5cf662217
+   Curlew2  {'process_requirement_missed': 25, 'request_not_met': 15, 'not_the_best_option': 3}
+   sasu_v8  {'process_requirement_missed': 30, 'request_not_met': 12, 'not_the_best_option': 4}
+   train    {'process_requirement_missed': 26, 'request_not_met': 13, 'not_the_best_option': 2, 'did_not_finish': 2}
+
+== termination code per world (all runs with a harvested body) ==
+-- w-0a1d70c91597
+   Curlew2  {('declined', 'fail'): 20, ('placed_order', 'fail'): 22, ('placed_order', 'pass'): 18}
+   sasu_v8  {('declined', 'fail'): 16, ('placed_order', 'fail'): 22, ('placed_order', 'pass'): 22}
+   train    {('declined', 'fail'): 13, ('no_final_order', 'fail'): 2, ('placed_order', 'fail'): 23, ('placed_order', 'pass'): 22}
+-- w-8e8aeb57598c
+   Curlew2  {('declined', 'fail'): 12, ('placed_order', 'fail'): 25, ('placed_order', 'pass'): 23}
+   sasu_v8  {('declined', 'fail'): 5, ('placed_order', 'fail'): 31, ('placed_order', 'pass'): 24}
+   train    {('declined', 'fail'): 9, ('placed_order', 'fail'): 36, ('placed_order', 'pass'): 15}
+-- w-b8a5cf662217
+   Curlew2  {('declined', 'fail'): 14, ('placed_order', 'fail'): 29, ('placed_order', 'pass'): 17}
+   sasu_v8  {('declined', 'fail'): 9, ('placed_order', 'fail'): 37, ('placed_order', 'pass'): 14}
+   train    {('declined', 'fail'): 11, ('no_final_order', 'fail'): 2, ('placed_order', 'fail'): 30, ('placed_order', 'pass'): 17}

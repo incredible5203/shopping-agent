@@ -1,0 +1,82 @@
+== train both
+   ALL failed 126 dialogue 35 | after dialogue (choice/cart) 25; dialogue:never 21; dialogue:stack 14; no run passed 58; not placed 8
+   w-0a1d failed 38 dialogue 6 | after dialogue (choice/cart) 11; dialogue:never 4; dialogue:stack 2; no run passed 18; not placed 3
+   w-8e8a failed 45 dialogue 14 | after dialogue (choice/cart) 11; dialogue:never 8; dialogue:stack 6; no run passed 20
+   w-b8a5 failed 43 dialogue 15 | after dialogue (choice/cart) 3; dialogue:never 9; dialogue:stack 6; no run passed 20; not placed 5
+== train 5FRa6j
+   ALL failed 65 dialogue 17 | after dialogue (choice/cart) 14; dialogue:never 12; dialogue:stack 5; no run passed 29; not placed 5
+   w-0a1d failed 19 dialogue 3 | after dialogue (choice/cart) 5; dialogue:never 2; dialogue:stack 1; no run passed 9; not placed 2
+   w-8e8a failed 23 dialogue 6 | after dialogue (choice/cart) 7; dialogue:never 4; dialogue:stack 2; no run passed 10
+   w-b8a5 failed 23 dialogue 8 | after dialogue (choice/cart) 2; dialogue:never 6; dialogue:stack 2; no run passed 10; not placed 3
+== sasu_v8 both
+   ALL failed 120 dialogue 31 | after dialogue (choice/cart) 24; dialogue:alone 1; dialogue:never 15; dialogue:stack 15; no run passed 58; not placed 7
+   w-0a1d failed 38 dialogue 7 | after dialogue (choice/cart) 8; dialogue:alone 1; dialogue:never 2; dialogue:stack 4; no run passed 18; not placed 5
+   w-8e8a failed 36 dialogue 6 | after dialogue (choice/cart) 8; dialogue:never 3; dialogue:stack 3; no run passed 20; not placed 2
+   w-b8a5 failed 46 dialogue 18 | after dialogue (choice/cart) 8; dialogue:never 10; dialogue:stack 8; no run passed 20
+== sasu_v8 5FRa6j
+   ALL failed 59 dialogue 13 | after dialogue (choice/cart) 13; dialogue:never 6; dialogue:stack 7; no run passed 29; not placed 4
+   w-0a1d failed 19 dialogue 2 | after dialogue (choice/cart) 5; dialogue:never 1; dialogue:stack 1; no run passed 9; not placed 3
+   w-8e8a failed 18 dialogue 3 | after dialogue (choice/cart) 4; dialogue:never 1; dialogue:stack 2; no run passed 10; not placed 1
+   w-b8a5 failed 22 dialogue 8 | after dialogue (choice/cart) 4; dialogue:never 4; dialogue:stack 4; no run passed 10
+== Curlew2 both
+   ALL failed 122 dialogue 35 | after dialogue (choice/cart) 16; dialogue:never 15; dialogue:stack 20; no run passed 58; not placed 13
+   w-0a1d failed 42 dialogue 9 | after dialogue (choice/cart) 9; dialogue:never 2; dialogue:stack 7; no run passed 18; not placed 6
+   w-8e8a failed 37 dialogue 12 | after dialogue (choice/cart) 2; dialogue:never 5; dialogue:stack 7; no run passed 20; not placed 3
+   w-b8a5 failed 43 dialogue 14 | after dialogue (choice/cart) 5; dialogue:never 8; dialogue:stack 6; no run passed 20; not placed 4
+== Curlew2 5FRa6j
+== w-8e8a tasks where train passed fewer runs than sasu_v8
+  t-2cd7980d57 train 0/2 sasu 1/2 held=['color', 'interface'] | train stages: 5FRa6j:after dialogue (choice/cart), 5CAQAg:dialogue:never
+      train    5FRa6j . processor|memory@business lapto->confused ; material|color@laptop sleeve ->req:color ; interface|rotation speed|drive type@internal hard ->req:interface
+      train    5CAQAg . display|processor@business lapto->confused ; form factor|rotation speed@internal hard ->confused ; color|material|pattern@laptop sleeve ->req:color
+      sasu_v8  5Et5W6 . processor|display@business lapto->confused ; interface|rotation speed@internal hard ->req:interface ; material|color|pattern@laptop sleeve ->req:color
+      sasu_v8  5FRa6j P processor|display@business lapto->confused ; material|color@laptop sleeve ->req:color ; interface|rotation speed|drive type@internal hard ->req:interface
+  t-315f89e286 train 0/2 sasu 2/2 held=['material', 'processor'] | train stages: 5FRa6j:dialogue:never, 5CAQAg:dialogue:never
+      train    5FRa6j . display|memory@business lapto->confused ; material|style|drainage@black planter->pacing ; NP->confused
+      train    5CAQAg . processor|memory@business lapto->pacing ; processor@business lapto->req:processor ; NP->confused
+      sasu_v8  5Et5W6 P processor|memory@business lapto->req:processor ; style|material|height@black planter->req:material ; NP->confused
+      sasu_v8  5FRa6j P processor|memory@laptop->req:processor ; material|style|height@planter->req:material ; NP->confused
+  t-57f5196283 train 0/2 sasu 2/2 held=['shape'] | train stages: 5FRa6j:dialogue:never, 5CAQAg:dialogue:never
+      train    5FRa6j . color|style@planter->pacing ; color@planter->nopref ; style@planter->nopref
+      train    5CAQAg . color|style@hanging plante->pacing ; color@hanging plante->nopref ; style@hanging plante->nopref
+      sasu_v8  5Et5W6 P color|material@planter->nopref ; style|shape@planter->req:shape ; pack size|mounting|drainage hole@planter->nopref
+      sasu_v8  5FRa6j P color|material@planter->nopref ; pack size|shape@planter->req:shape ; width|height|drainage hole@planter->nopref
+  t-660606d5c5 train 1/2 sasu 2/2 held=['height'] | train stages: 5FRa6j:PASS, 5CAQAg:after dialogue (choice/cart)
+      train    5FRa6j P material|height@planter->req:height ; diameter|style@planter->pacing ; diameter@planter->nopref
+      train    5CAQAg . material|height@planter->req:height ; diameter|drainage hole@planter->nopref ; care|style|pattern@planter->nopref
+      sasu_v8  5Et5W6 P height|diameter@planter->pacing ; height@planter->req:height ; diameter@planter->nopref
+      sasu_v8  5FRa6j P pattern|material@planter->nopref ; height|style@planter->pacing ; height@planter->req:height
+  t-663100cb6c train 1/2 sasu 2/2 held=['memory'] | train stages: 5FRa6j:after dialogue (choice/cart), 5CAQAg:PASS
+      train    5FRa6j . processor|memory@business lapto->pacing ; processor@business lapto->nopref ; memory@business lapto->req:memory
+      train    5CAQAg P processor|memory@business lapto->pacing ; processor@business lapto->nopref ; memory@business lapto->req:memory
+      sasu_v8  5Et5W6 P processor|memory@laptop->pacing ; processor@laptop->nopref ; memory@laptop->req:memory
+      sasu_v8  5FRa6j P processor|ram@business lapto->pacing ; processor@business lapto->nopref ; ram@business lapto->req:~memory
+  t-9a097c8485 train 0/2 sasu 1/2 held=['storage'] | train stages: 5FRa6j:after dialogue (choice/cart), 5CAQAg:dialogue:stack
+      train    5FRa6j . condition|memory@laptop->nopref ; display|storage@laptop->req:storage ; processor|color|operating system@laptop->nopref
+      train    5CAQAg . availability|keyboard@business lapto->nopref ; memory|display@business lapto->nopref ; processor|storage|color@business lapto->pacing
+      sasu_v8  5Et5W6 P availability|processor@business lapto->nopref ; memory|display@business lapto->nopref ; storage|color|weight@business lapto->req:storage
+      sasu_v8  5FRa6j . availability|processor@laptop->nopref ; memory|display@laptop->pacing ; memory@laptop->nopref
+  t-ad22e006f7 train 0/2 sasu 1/2 held=[] | train stages: 5FRa6j:after dialogue (choice/cart), 5CAQAg:after dialogue (choice/cart)
+      train    5FRa6j . memory|processor@business lapto->confused ; closure|laptop size@laptop sleeves->confused ; form factor|installation|interface@internal ssds->confused
+      train    5CAQAg . storage|display@business lapto->confused ; laptop size|closure@laptop sleeves->confused ; form factor|capacity|installation@internal ssds->confused
+      sasu_v8  5Et5W6 P display|memory@business lapto->confused ; closure|material@laptop sleeves->confused ; capacity|form factor|installation@internal ssds->confused
+      sasu_v8  5FRa6j . display|memory@business lapto->confused ; closure|material@laptop sleeves->confused ; capacity|form factor|installation@internal ssds->confused
+  t-bc24d70fa8 train 0/2 sasu 1/2 held=['storage', 'style'] | train stages: 5FRa6j:dialogue:never, 5CAQAg:dialogue:never
+      train    5FRa6j . storage|memory@business lapto->pacing ; storage@business lapto->req:storage ; color@oval planters->confused
+      train    5CAQAg . storage|memory@business lapto->pacing ; storage@business lapto->req:storage ; color@planter->confused
+      sasu_v8  5Et5W6 . storage|memory@business lapto->pacing ; storage@business lapto->req:storage ; color@oval planter->confused
+      sasu_v8  5FRa6j P storage|memory@business lapto->pacing ; storage@business lapto->req:storage ; style@oval planter->req:style
+  t-c5cf522d5b train 1/2 sasu 2/2 held=['storage'] | train stages: 5FRa6j:after dialogue (choice/cart), 5CAQAg:PASS
+      train    5FRa6j . storage|processor@business lapto->pacing ; storage@business lapto->req:storage ; processor@business lapto->nopref
+      train    5CAQAg P storage|processor@laptop->pacing ; storage@laptop->req:storage ; processor@laptop->nopref
+      sasu_v8  5Et5W6 P storage|processor@business lapto->pacing ; storage@business lapto->req:storage ; processor@business lapto->nopref
+      sasu_v8  5FRa6j P storage|processor@business lapto->pacing ; storage@business lapto->req:storage ; processor@business lapto->nopref
+  t-fa91401549 train 0/2 sasu 2/2 held=['color', 'processor'] | train stages: 5FRa6j:dialogue:stack, 5CAQAg:dialogue:stack
+      train    5FRa6j . processor|display@business lapto->req:processor ; color|depth|height@planters->pacing ; NP->confused
+      train    5CAQAg . processor|display@business lapto->req:processor ; color|depth|height@planters->pacing ; NP->confused
+      sasu_v8  5Et5W6 P processor|memory@business lapto->req:processor ; color|height@planters->pacing ; color@planters->req:color
+      sasu_v8  5FRa6j P processor|memory@business lapto->req:processor ; color|height@planters->pacing ; color@planters->req:color
+== task-paired dialogue-stage failures (train minus sasu_v8), per world, sign test
+   w-8e8a: +8; tasks train more 5, fewer 0, sign p=0.062
+   w-0a1d: -1; tasks train more 0, fewer 1, sign p=1.000
+   w-b8a5: -3; tasks train more 3, fewer 5, sign p=0.727
+   all: +4; tasks train more 8, fewer 6, sign p=0.791

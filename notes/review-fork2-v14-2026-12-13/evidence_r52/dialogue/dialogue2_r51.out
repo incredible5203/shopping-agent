@@ -1,0 +1,134 @@
+A. refined reply classes, share of messages
+  w-4b2b train    n= 116 confused  61% no preference   3% pacing   6% requirement  29%
+  w-4b2b sasu_v8  n= 120 confused  35% no preference   8% pacing  36% requirement  22%
+  w-4b2b Curlew2  n= 120 confused  28% no preference   2% pacing  42% requirement  28%
+  w-6000 train    n= 158 confused  47% no preference  27% requirement  27%
+  w-6000 sasu_v8  n= 170 confused  48% no preference  25% requirement  27%
+  w-6000 Curlew2  n= 180 confused  47% no preference  22% requirement  31%
+  w-7962 train    n= 179 confused  49% no preference  38% requirement  13%
+  w-7962 sasu_v8  n= 180 confused  47% no preference  36% requirement  18%
+  w-7962 Curlew2  n= 180 confused  44% no preference  38% requirement  18%
+  ALL    train    n= 453 confused  51% no preference  25% pacing   2% requirement  22%
+  ALL    sasu_v8  n= 470 confused  44% no preference  25% pacing   9% requirement  22%
+  ALL    Curlew2  n= 480 confused  41% no preference  23% pacing  11% requirement  25%
+
+B. [property-level] by message index: known (LOO) listed at pos0 / pos1+ / none, and requirement replies naming a known point
+  w-4b2b train    m1 n=  60 pos0  22% (req 10/13) pos1+   3% (req 2/2) none  75% | m2 n=  48 pos0  21% (req 7/10) pos1+   4% (req 1/2) none  75%
+  w-4b2b sasu_v8  m1 n=  60 pos0  22% (req 3/13) pos1+  18% (req 7/11) none  60% | m2 n=  58 pos0  22% (req 8/13) pos1+   5% (req 0/3) none  72%
+  w-4b2b Curlew2  m1 n=  60 pos0  32% (req 5/19) pos1+  13% (req 1/8) none  55% | m2 n=  58 pos0  28% (req 10/16) pos1+   3% (req 1/2) none  69%
+  w-4b2b FIELD    m1 n=1440 pos0  26% (req 127/380) pos1+  11% (req 54/162) none  62% | m2 n=1381 pos0  24% (req 223/331) pos1+   3% (req 6/48) none  73%
+  w-6000 train    m1 n=  54 pos0  35% (req 17/19) pos1+   4% (req 2/2) none  61% | m2 n=  53 pos0  19% (req 8/10) pos1+   0% (req 0/0) none  81% | m3 n=  51 pos0  10% (req 5/5) pos1+   6% (req 1/3) none  84%
+  w-6000 sasu_v8  m1 n=  58 pos0  28% (req 13/16) pos1+   7% (req 3/4) none  66% | m2 n=  57 pos0  12% (req 5/7) pos1+  21% (req 9/12) none  67% | m3 n=  55 pos0  13% (req 7/7) pos1+  13% (req 1/7) none  75%
+  w-6000 Curlew2  m1 n=  60 pos0  32% (req 17/19) pos1+  13% (req 2/8) none  55% | m2 n=  60 pos0  23% (req 9/14) pos1+  15% (req 4/9) none  62% | m3 n=  58 pos0  19% (req 9/11) pos1+  16% (req 2/9) none  66%
+  w-6000 FIELD    m1 n=1401 pos0  30% (req 378/424) pos1+  12% (req 73/170) none  58% | m2 n=1394 pos0  17% (req 161/236) pos1+  17% (req 135/237) none  66% | m3 n=1362 pos0  13% (req 151/174) pos1+  14% (req 30/195) none  73%
+  w-7962 train    m1 n=  60 pos0  10% (req 6/6) pos1+   0% (req 0/0) none  90% | m2 n=  60 pos0   7% (req 4/4) pos1+   7% (req 2/4) none  87% | m3 n=  56 pos0  11% (req 4/6) pos1+   9% (req 4/5) none  80%
+  w-7962 sasu_v8  m1 n=  60 pos0  17% (req 10/10) pos1+   0% (req 0/0) none  83% | m2 n=  60 pos0   2% (req 1/1) pos1+  10% (req 3/6) none  88% | m3 n=  59 pos0  20% (req 8/12) pos1+  17% (req 3/10) none  63%
+  w-7962 Curlew2  m1 n=  60 pos0  10% (req 6/6) pos1+  18% (req 6/11) none  72% | m2 n=  60 pos0   7% (req 4/4) pos1+   8% (req 1/5) none  85% | m3 n=  59 pos0  15% (req 8/9) pos1+  24% (req 4/14) none  61%
+  w-7962 FIELD    m1 n=1440 pos0  13% (req 182/185) pos1+   9% (req 72/133) none  78% | m2 n=1440 pos0   5% (req 64/73) pos1+  13% (req 71/188) none  82% | m3 n=1421 pos0  12% (req 138/165) pos1+  19% (req 88/265) none  70%
+  ALL    train    m1 n= 174 pos0  22% (req 33/38) pos1+   2% (req 4/4) none  76% | m2 n= 161 pos0  15% (req 19/24) pos1+   4% (req 3/6) none  81% | m3 n= 107 pos0  10% (req 9/11) pos1+   7% (req 5/8) none  82%
+  ALL    sasu_v8  m1 n= 178 pos0  22% (req 26/39) pos1+   8% (req 10/15) none  70% | m2 n= 175 pos0  12% (req 14/21) pos1+  12% (req 12/21) none  76% | m3 n= 114 pos0  17% (req 15/19) pos1+  15% (req 4/17) none  68%
+  ALL    Curlew2  m1 n= 180 pos0  24% (req 28/44) pos1+  15% (req 9/27) none  61% | m2 n= 178 pos0  19% (req 23/34) pos1+   9% (req 6/16) none  72% | m3 n= 117 pos0  17% (req 17/20) pos1+  20% (req 6/23) none  63%
+  ALL    FIELD    m1 n=4281 pos0  23% (req 687/989) pos1+  11% (req 199/465) none  66% | m2 n=4215 pos0  15% (req 448/640) pos1+  11% (req 212/473) none  74% | m3 n=2783 pos0  12% (req 289/339) pos1+  17% (req 118/460) none  71%
+
+B. [item-level] by message index: known (LOO) listed at pos0 / pos1+ / none, and requirement replies naming a known point
+  w-4b2b train    m1 n=  60 pos0  22% (req 10/13) pos1+   3% (req 2/2) none  75% | m2 n=  48 pos0  19% (req 6/9) pos1+   4% (req 1/2) none  77%
+  w-4b2b sasu_v8  m1 n=  60 pos0  18% (req 3/11) pos1+  13% (req 7/8) none  68% | m2 n=  58 pos0  19% (req 8/11) pos1+   5% (req 0/3) none  76%
+  w-4b2b Curlew2  m1 n=  60 pos0  28% (req 5/17) pos1+   8% (req 1/5) none  63% | m2 n=  58 pos0  24% (req 10/14) pos1+   3% (req 1/2) none  72%
+  w-4b2b FIELD    m1 n=1440 pos0  22% (req 116/318) pos1+   8% (req 53/109) none  70% | m2 n=1381 pos0  21% (req 218/284) pos1+   3% (req 5/40) none  77%
+  w-6000 train    m1 n=  54 pos0  31% (req 17/17) pos1+   4% (req 2/2) none  65% | m2 n=  53 pos0  15% (req 8/8) pos1+   0% (req 0/0) none  85% | m3 n=  51 pos0   6% (req 3/3) pos1+  10% (req 3/5) none  84%
+  w-6000 sasu_v8  m1 n=  58 pos0  22% (req 13/13) pos1+   7% (req 3/4) none  71% | m2 n=  57 pos0   9% (req 5/5) pos1+  18% (req 9/10) none  74% | m3 n=  55 pos0  13% (req 7/7) pos1+   7% (req 1/4) none  80%
+  w-6000 Curlew2  m1 n=  60 pos0  28% (req 17/17) pos1+  12% (req 2/7) none  60% | m2 n=  60 pos0  13% (req 8/8) pos1+  13% (req 5/8) none  73% | m3 n=  58 pos0  16% (req 9/9) pos1+  12% (req 2/7) none  72%
+  w-6000 FIELD    m1 n=1401 pos0  26% (req 370/371) pos1+  10% (req 74/135) none  64% | m2 n=1394 pos0  11% (req 150/151) pos1+  15% (req 137/203) none  75% | m3 n=1362 pos0  11% (req 145/147) pos1+  10% (req 32/132) none  80%
+  w-7962 train    m1 n=  60 pos0   8% (req 5/5) pos1+   0% (req 0/0) none  92% | m2 n=  60 pos0   7% (req 4/4) pos1+   7% (req 2/4) none  87% | m3 n=  56 pos0   7% (req 4/4) pos1+   9% (req 4/5) none  84%
+  w-7962 sasu_v8  m1 n=  60 pos0  17% (req 10/10) pos1+   0% (req 0/0) none  83% | m2 n=  60 pos0   2% (req 1/1) pos1+  10% (req 3/6) none  88% | m3 n=  59 pos0  17% (req 8/10) pos1+  12% (req 3/7) none  71%
+  w-7962 Curlew2  m1 n=  60 pos0  10% (req 6/6) pos1+  15% (req 6/9) none  75% | m2 n=  60 pos0   7% (req 4/4) pos1+   7% (req 1/4) none  87% | m3 n=  59 pos0  14% (req 8/8) pos1+  20% (req 4/12) none  66%
+  w-7962 FIELD    m1 n=1440 pos0  12% (req 175/175) pos1+   8% (req 70/114) none  80% | m2 n=1440 pos0   4% (req 63/64) pos1+  12% (req 69/168) none  84% | m3 n=1421 pos0  10% (req 137/140) pos1+  14% (req 85/202) none  76%
+  ALL    train    m1 n= 174 pos0  20% (req 32/35) pos1+   2% (req 4/4) none  78% | m2 n= 161 pos0  13% (req 18/21) pos1+   4% (req 3/6) none  83% | m3 n= 107 pos0   7% (req 7/7) pos1+   9% (req 7/10) none  84%
+  ALL    sasu_v8  m1 n= 178 pos0  19% (req 26/34) pos1+   7% (req 10/12) none  74% | m2 n= 175 pos0  10% (req 14/17) pos1+  11% (req 12/19) none  79% | m3 n= 114 pos0  15% (req 15/17) pos1+  10% (req 4/11) none  75%
+  ALL    Curlew2  m1 n= 180 pos0  22% (req 28/40) pos1+  12% (req 9/21) none  66% | m2 n= 178 pos0  15% (req 22/26) pos1+   8% (req 7/14) none  78% | m3 n= 117 pos0  15% (req 17/17) pos1+  16% (req 6/19) none  69%
+  ALL    FIELD    m1 n=4281 pos0  20% (req 661/864) pos1+   8% (req 197/358) none  71% | m2 n=4215 pos0  12% (req 431/499) pos1+  10% (req 211/411) none  78% | m3 n=2783 pos0  10% (req 282/287) pos1+  12% (req 117/334) none  78%
+
+C. per-run means (refined held-back, property level unless _i)
+  w-4b2b one     train    runs= 18 pass=  5 held=1.44 kfirst=0.67 heard=0.67 heard_i=0.67 never=0.67 asked_unheard=0.22 nq=1.83 width=4.28 pacing=0.39 nopref=0.22 confused=0.17 req=1.11
+  w-4b2b one     sasu_v8  runs= 18 pass=  8 held=1.44 kfirst=0.33 heard=0.67 heard_i=0.67 never=0.78 asked_unheard=0.11 nq=1.89 width=4.33 pacing=0.28 nopref=0.50 confused=0.22 req=1.00
+  w-4b2b one     Curlew2  runs= 18 pass=  6 held=1.44 kfirst=0.56 heard=0.61 heard_i=0.61 never=0.67 asked_unheard=0.33 nq=1.94 width=6.17 pacing=0.50 nopref=0.17 confused=0.00 req=1.33
+  w-4b2b several train    runs= 42 pass=  5 held=0.57 kfirst=0.26 heard=0.31 heard_i=0.31 never=0.29 asked_unheard=0.00 nq=1.79 width=1.79 pacing=0.00 nopref=0.00 confused=1.62 req=0.33
+  w-4b2b several sasu_v8  runs= 42 pass=  7 held=0.57 kfirst=0.48 heard=0.19 heard_i=0.19 never=0.19 asked_unheard=0.19 nq=2.00 width=3.95 pacing=0.90 nopref=0.00 confused=0.90 req=0.19
+  w-4b2b several Curlew2  runs= 42 pass=  7 held=0.57 kfirst=0.60 heard=0.21 heard_i=0.21 never=0.12 asked_unheard=0.24 nq=1.98 width=5.83 pacing=1.00 nopref=0.00 confused=0.79 req=0.21
+  w-4b2b all     train    runs= 60 pass= 10 held=0.83 kfirst=0.38 heard=0.42 heard_i=0.42 never=0.40 asked_unheard=0.07 nq=1.80 width=2.53 pacing=0.12 nopref=0.07 confused=1.18 req=0.57
+  w-4b2b all     sasu_v8  runs= 60 pass= 15 held=0.83 kfirst=0.43 heard=0.33 heard_i=0.33 never=0.37 asked_unheard=0.17 nq=1.97 width=4.07 pacing=0.72 nopref=0.15 confused=0.70 req=0.43
+  w-4b2b all     Curlew2  runs= 60 pass= 13 held=0.83 kfirst=0.58 heard=0.33 heard_i=0.33 never=0.28 asked_unheard=0.27 nq=1.97 width=5.93 pacing=0.85 nopref=0.05 confused=0.55 req=0.55
+  w-6000 one     train    runs= 60 pass= 15 held=1.20 kfirst=0.57 heard=0.62 heard_i=0.65 never=0.63 asked_unheard=0.05 nq=2.63 width=4.58 pacing=0.00 nopref=0.70 confused=1.23 req=0.70
+  w-6000 one     sasu_v8  runs= 60 pass= 17 held=1.20 kfirst=0.50 heard=0.73 heard_i=0.77 never=0.50 asked_unheard=0.08 nq=2.83 width=6.40 pacing=0.00 nopref=0.72 confused=1.35 req=0.77
+  w-6000 one     Curlew2  runs= 60 pass= 20 held=1.20 kfirst=0.73 heard=0.85 heard_i=0.88 never=0.37 asked_unheard=0.15 nq=2.97 width=11.85 pacing=0.00 nopref=0.67 confused=1.42 req=0.92
+  w-6000 all     train    runs= 60 pass= 15 held=1.20 kfirst=0.57 heard=0.62 heard_i=0.65 never=0.63 asked_unheard=0.05 nq=2.63 width=4.58 pacing=0.00 nopref=0.70 confused=1.23 req=0.70
+  w-6000 all     sasu_v8  runs= 60 pass= 17 held=1.20 kfirst=0.50 heard=0.73 heard_i=0.77 never=0.50 asked_unheard=0.08 nq=2.83 width=6.40 pacing=0.00 nopref=0.72 confused=1.35 req=0.77
+  w-6000 all     Curlew2  runs= 60 pass= 20 held=1.20 kfirst=0.73 heard=0.85 heard_i=0.88 never=0.37 asked_unheard=0.15 nq=2.97 width=11.85 pacing=0.00 nopref=0.67 confused=1.42 req=0.92
+  w-7962 one     train    runs= 26 pass= 11 held=0.85 kfirst=0.23 heard=0.50 heard_i=0.50 never=0.31 asked_unheard=0.12 nq=2.88 width=6.81 pacing=0.00 nopref=2.46 confused=0.00 req=0.50
+  w-7962 one     sasu_v8  runs= 26 pass= 14 held=0.85 kfirst=0.42 heard=0.62 heard_i=0.62 never=0.27 asked_unheard=0.04 nq=3.00 width=7.00 pacing=0.00 nopref=2.31 confused=0.00 req=0.69
+  w-7962 one     Curlew2  runs= 26 pass= 15 held=0.85 kfirst=0.35 heard=0.54 heard_i=0.54 never=0.19 asked_unheard=0.15 nq=2.96 width=11.96 pacing=0.00 nopref=2.46 confused=0.00 req=0.54
+  w-7962 several train    runs= 34 pass=  3 held=1.12 kfirst=0.29 heard=0.32 heard_i=0.29 never=0.82 asked_unheard=0.03 nq=2.97 width=3.44 pacing=0.00 nopref=0.12 confused=2.56 req=0.32
+  w-7962 several sasu_v8  runs= 34 pass=  4 held=1.12 kfirst=0.35 heard=0.41 heard_i=0.41 never=0.50 asked_unheard=0.29 nq=2.97 width=6.94 pacing=0.00 nopref=0.12 confused=2.47 req=0.41
+  w-7962 several Curlew2  runs= 34 pass=  3 held=1.12 kfirst=0.29 heard=0.56 heard_i=0.53 never=0.38 asked_unheard=0.29 nq=3.00 width=13.44 pacing=0.00 nopref=0.12 confused=2.32 req=0.56
+  w-7962 all     train    runs= 60 pass= 14 held=1.00 kfirst=0.27 heard=0.40 heard_i=0.38 never=0.60 asked_unheard=0.07 nq=2.93 width=4.90 pacing=0.00 nopref=1.13 confused=1.45 req=0.40
+  w-7962 all     sasu_v8  runs= 60 pass= 18 held=1.00 kfirst=0.38 heard=0.50 heard_i=0.50 never=0.40 asked_unheard=0.18 nq=2.98 width=6.97 pacing=0.00 nopref=1.07 confused=1.40 req=0.53
+  w-7962 all     Curlew2  runs= 60 pass= 18 held=1.00 kfirst=0.32 heard=0.55 heard_i=0.53 never=0.30 asked_unheard=0.23 nq=2.98 width=12.80 pacing=0.00 nopref=1.13 confused=1.32 req=0.55
+  ALL    one     train    runs=104 pass= 31 held=1.15 kfirst=0.50 heard=0.60 heard_i=0.62 never=0.56 asked_unheard=0.10 nq=2.56 width=5.09 pacing=0.07 nopref=1.06 confused=0.74 req=0.72
+  ALL    one     sasu_v8  runs=104 pass= 39 held=1.15 kfirst=0.45 heard=0.69 heard_i=0.71 never=0.49 asked_unheard=0.08 nq=2.71 width=6.19 pacing=0.05 nopref=1.08 confused=0.82 req=0.79
+  ALL    one     Curlew2  runs=104 pass= 41 held=1.15 kfirst=0.61 heard=0.73 heard_i=0.75 never=0.38 asked_unheard=0.18 nq=2.79 width=10.89 pacing=0.09 nopref=1.03 confused=0.82 req=0.89
+  ALL    several train    runs= 76 pass=  8 held=0.82 kfirst=0.28 heard=0.32 heard_i=0.30 never=0.53 asked_unheard=0.01 nq=2.32 width=2.53 pacing=0.00 nopref=0.05 confused=2.04 req=0.33
+  ALL    several sasu_v8  runs= 76 pass= 11 held=0.82 kfirst=0.42 heard=0.29 heard_i=0.29 never=0.33 asked_unheard=0.24 nq=2.43 width=5.29 pacing=0.50 nopref=0.05 confused=1.61 req=0.29
+  ALL    several Curlew2  runs= 76 pass= 10 held=0.82 kfirst=0.46 heard=0.37 heard_i=0.36 never=0.24 asked_unheard=0.26 nq=2.43 width=9.24 pacing=0.55 nopref=0.05 confused=1.47 req=0.37
+  ALL    all     train    runs=180 pass= 39 held=1.01 kfirst=0.41 heard=0.48 heard_i=0.48 never=0.54 asked_unheard=0.06 nq=2.46 width=4.01 pacing=0.04 nopref=0.63 confused=1.29 req=0.56
+  ALL    all     sasu_v8  runs=180 pass= 50 held=1.01 kfirst=0.44 heard=0.52 heard_i=0.53 never=0.42 asked_unheard=0.14 nq=2.59 width=5.81 pacing=0.24 nopref=0.64 confused=1.15 req=0.58
+  ALL    all     Curlew2  runs=180 pass= 51 held=1.01 kfirst=0.54 heard=0.58 heard_i=0.58 never=0.32 asked_unheard=0.22 nq=2.64 width=10.19 pacing=0.28 nopref=0.62 confused=1.09 req=0.67
+
+D. task-paired train - ref: per-task mean difference, sum, and sign test
+  vs sasu_v8  shared w-4b2b one     tasks= 9 kfirst +1.0 (3/2 p=1.00)  heard -2.0 (1/3 p=0.62)  heard_i -2.0 (1/3 p=0.62)  never -1.0 (0/1 p=1.00)  asked_unheard +2.0 (3/1 p=0.62)  pacing +1.0 (2/1 p=1.00)  nopref -2.0 (2/4 p=0.69)  req +0.0 (3/3 p=1.00)
+  vs sasu_v8  shared w-4b2b several tasks=21 kfirst -6.0 (2/5 p=0.45)  heard +0.0 (2/2 p=1.00)  heard_i +0.0 (2/2 p=1.00)  never +3.0 (3/0 p=0.25)  asked_unheard -3.0 (0/3 p=0.25)  pacing -19.0 (0/19 p=0.00)  nopref +0.0 (0/0 p=1.00)  req +1.0 (3/2 p=1.00)
+  vs sasu_v8  shared w-4b2b all     tasks=30 kfirst -5.0 (5/7 p=0.77)  heard -2.0 (3/5 p=0.73)  heard_i -2.0 (3/5 p=0.73)  never +2.0 (3/1 p=0.62)  asked_unheard -1.0 (3/4 p=1.00)  pacing -18.0 (2/20 p=0.00)  nopref -2.0 (2/4 p=0.69)  req +1.0 (6/5 p=1.00)
+  vs sasu_v8  shared w-6000 one     tasks=30 kfirst +3.0 (5/3 p=0.73)  heard -2.0 (2/4 p=0.69)  heard_i -2.0 (2/4 p=0.69)  never +1.0 (2/1 p=1.00)  asked_unheard +0.0 (1/1 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req -1.0 (2/3 p=1.00)
+  vs sasu_v8  shared w-6000 several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs sasu_v8  shared w-6000 all     tasks=30 kfirst +3.0 (5/3 p=0.73)  heard -2.0 (2/4 p=0.69)  heard_i -2.0 (2/4 p=0.69)  never +1.0 (2/1 p=1.00)  asked_unheard +0.0 (1/1 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req -1.0 (2/3 p=1.00)
+  vs sasu_v8  shared w-7962 one     tasks=13 kfirst -3.0 (0/3 p=0.25)  heard -2.0 (1/3 p=0.62)  heard_i -2.0 (1/3 p=0.62)  never +1.0 (1/0 p=1.00)  asked_unheard +1.0 (2/1 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +3.0 (4/1 p=0.38)  req -3.0 (1/4 p=0.38)
+  vs sasu_v8  shared w-7962 several tasks=17 kfirst +0.0 (2/2 p=1.00)  heard -1.0 (2/3 p=1.00)  heard_i -1.0 (2/3 p=1.00)  never +5.0 (5/0 p=0.06)  asked_unheard -4.0 (0/4 p=0.12)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req -1.0 (2/3 p=1.00)
+  vs sasu_v8  shared w-7962 all     tasks=30 kfirst -3.0 (2/5 p=0.45)  heard -3.0 (3/6 p=0.51)  heard_i -3.0 (3/6 p=0.51)  never +6.0 (6/0 p=0.03)  asked_unheard -3.0 (2/5 p=0.45)  pacing +0.0 (0/0 p=1.00)  nopref +3.0 (4/1 p=0.38)  req -4.0 (3/7 p=0.34)
+  vs sasu_v8  shared ALL    one     tasks=52 kfirst +1.0 (8/8 p=1.00)  heard -6.0 (4/10 p=0.18)  heard_i -6.0 (4/10 p=0.18)  never +1.0 (3/2 p=1.00)  asked_unheard +3.0 (6/3 p=0.51)  pacing +1.0 (2/1 p=1.00)  nopref +1.0 (6/5 p=1.00)  req -4.0 (6/10 p=0.45)
+  vs sasu_v8  shared ALL    several tasks=38 kfirst -6.0 (4/7 p=0.55)  heard -1.0 (4/5 p=1.00)  heard_i -1.0 (4/5 p=1.00)  never +8.0 (8/0 p=0.01)  asked_unheard -7.0 (0/7 p=0.02)  pacing -19.0 (0/19 p=0.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (5/5 p=1.00)
+  vs sasu_v8  shared ALL    all     tasks=90 kfirst -5.0 (12/15 p=0.70)  heard -7.0 (8/15 p=0.21)  heard_i -7.0 (8/15 p=0.21)  never +9.0 (11/2 p=0.02)  asked_unheard -4.0 (6/10 p=0.45)  pacing -18.0 (2/20 p=0.00)  nopref +1.0 (6/5 p=1.00)  req -4.0 (11/15 p=0.56)
+  vs sasu_v8  both   w-4b2b one     tasks= 9 kfirst +3.0 (5/1 p=0.22)  heard +0.0 (1/2 p=1.00)  heard_i +0.0 (1/2 p=1.00)  never -1.0 (0/2 p=0.50)  asked_unheard +1.0 (2/0 p=0.50)  pacing +1.0 (2/1 p=1.00)  nopref -2.5 (2/4 p=0.69)  req +1.0 (3/2 p=1.00)
+  vs sasu_v8  both   w-4b2b several tasks=21 kfirst -4.5 (3/5 p=0.73)  heard +2.5 (5/1 p=0.22)  heard_i +2.5 (5/1 p=0.22)  never +2.0 (5/2 p=0.45)  asked_unheard -4.0 (0/5 p=0.06)  pacing -19.0 (0/20 p=0.00)  nopref +0.0 (0/0 p=1.00)  req +3.0 (6/1 p=0.12)
+  vs sasu_v8  both   w-4b2b all     tasks=30 kfirst -1.5 (8/6 p=0.79)  heard +2.5 (6/3 p=0.51)  heard_i +2.5 (6/3 p=0.51)  never +1.0 (5/4 p=1.00)  asked_unheard -3.0 (2/5 p=0.45)  pacing -18.0 (2/21 p=0.00)  nopref -2.5 (2/4 p=0.69)  req +4.0 (9/3 p=0.15)
+  vs sasu_v8  both   w-6000 one     tasks=30 kfirst +2.0 (6/3 p=0.51)  heard -3.5 (4/8 p=0.39)  heard_i -3.5 (4/8 p=0.39)  never +4.0 (7/2 p=0.18)  asked_unheard -1.0 (1/2 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref -0.5 (0/1 p=1.00)  req -2.0 (6/7 p=1.00)
+  vs sasu_v8  both   w-6000 several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs sasu_v8  both   w-6000 all     tasks=30 kfirst +2.0 (6/3 p=0.51)  heard -3.5 (4/8 p=0.39)  heard_i -3.5 (4/8 p=0.39)  never +4.0 (7/2 p=0.18)  asked_unheard -1.0 (1/2 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref -0.5 (0/1 p=1.00)  req -2.0 (6/7 p=1.00)
+  vs sasu_v8  both   w-7962 one     tasks=13 kfirst -2.5 (0/4 p=0.12)  heard -1.5 (1/4 p=0.38)  heard_i -1.5 (1/4 p=0.38)  never +0.5 (1/0 p=1.00)  asked_unheard +1.0 (3/1 p=0.62)  pacing +0.0 (0/0 p=1.00)  nopref +2.0 (4/1 p=0.38)  req -2.5 (1/5 p=0.22)
+  vs sasu_v8  both   w-7962 several tasks=17 kfirst -1.0 (2/2 p=1.00)  heard -1.5 (2/5 p=0.45)  heard_i -2.0 (2/5 p=0.45)  never +5.5 (7/0 p=0.02)  asked_unheard -4.5 (1/6 p=0.12)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req -1.5 (2/5 p=0.45)
+  vs sasu_v8  both   w-7962 all     tasks=30 kfirst -3.5 (2/6 p=0.29)  heard -3.0 (3/9 p=0.15)  heard_i -3.5 (3/9 p=0.15)  never +6.0 (8/0 p=0.01)  asked_unheard -3.5 (4/7 p=0.55)  pacing +0.0 (0/0 p=1.00)  nopref +2.0 (4/1 p=0.38)  req -4.0 (3/10 p=0.09)
+  vs sasu_v8  both   ALL    one     tasks=52 kfirst +2.5 (11/8 p=0.65)  heard -5.0 (6/14 p=0.12)  heard_i -5.0 (6/14 p=0.12)  never +3.5 (8/4 p=0.39)  asked_unheard +1.0 (6/3 p=0.51)  pacing +1.0 (2/1 p=1.00)  nopref -1.0 (6/6 p=1.00)  req -3.5 (10/14 p=0.54)
+  vs sasu_v8  both   ALL    several tasks=38 kfirst -5.5 (5/7 p=0.77)  heard +1.0 (7/6 p=1.00)  heard_i +0.5 (7/6 p=1.00)  never +7.5 (12/2 p=0.01)  asked_unheard -8.5 (1/11 p=0.01)  pacing -19.0 (0/20 p=0.00)  nopref +0.0 (0/0 p=1.00)  req +1.5 (8/6 p=0.79)
+  vs sasu_v8  both   ALL    all     tasks=90 kfirst -3.0 (16/15 p=1.00)  heard -4.0 (13/20 p=0.30)  heard_i -4.5 (13/20 p=0.30)  never +11.0 (20/6 p=0.01)  asked_unheard -7.5 (7/14 p=0.19)  pacing -18.0 (2/21 p=0.00)  nopref -1.0 (6/6 p=1.00)  req -2.0 (18/20 p=0.87)
+  vs Curlew2  shared w-4b2b one     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-4b2b several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-4b2b all     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-6000 one     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-6000 several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-6000 all     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-7962 one     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-7962 several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared w-7962 all     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared ALL    one     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared ALL    several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  shared ALL    all     tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  both   w-4b2b one     tasks= 9 kfirst +1.0 (5/3 p=0.73)  heard +0.5 (2/2 p=1.00)  heard_i +0.5 (2/2 p=1.00)  never +0.0 (2/2 p=1.00)  asked_unheard -1.0 (2/3 p=1.00)  pacing -1.0 (3/4 p=1.00)  nopref +0.5 (2/1 p=1.00)  req -2.0 (2/5 p=0.45)
+  vs Curlew2  both   w-4b2b several tasks=21 kfirst -7.0 (2/7 p=0.18)  heard +2.0 (4/1 p=0.38)  heard_i +2.0 (4/1 p=0.38)  never +3.5 (6/0 p=0.03)  asked_unheard -5.0 (0/6 p=0.03)  pacing -21.0 (0/21 p=0.00)  nopref +0.0 (0/0 p=1.00)  req +2.5 (5/1 p=0.22)
+  vs Curlew2  both   w-4b2b all     tasks=30 kfirst -6.0 (7/10 p=0.63)  heard +2.5 (6/3 p=0.51)  heard_i +2.5 (6/3 p=0.51)  never +3.5 (8/2 p=0.11)  asked_unheard -6.0 (2/9 p=0.07)  pacing -22.0 (3/25 p=0.00)  nopref +0.5 (2/1 p=1.00)  req +0.5 (7/6 p=1.00)
+  vs Curlew2  both   w-6000 one     tasks=30 kfirst -5.0 (5/10 p=0.30)  heard -7.0 (3/9 p=0.15)  heard_i -7.0 (3/9 p=0.15)  never +8.0 (10/1 p=0.01)  asked_unheard -3.0 (2/6 p=0.29)  pacing +0.0 (0/0 p=1.00)  nopref +1.0 (1/0 p=1.00)  req -6.5 (4/9 p=0.27)
+  vs Curlew2  both   w-6000 several tasks= 0 kfirst +0.0 (0/0 p=1.00)  heard +0.0 (0/0 p=1.00)  heard_i +0.0 (0/0 p=1.00)  never +0.0 (0/0 p=1.00)  asked_unheard +0.0 (0/0 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req +0.0 (0/0 p=1.00)
+  vs Curlew2  both   w-6000 all     tasks=30 kfirst -5.0 (5/10 p=0.30)  heard -7.0 (3/9 p=0.15)  heard_i -7.0 (3/9 p=0.15)  never +8.0 (10/1 p=0.01)  asked_unheard -3.0 (2/6 p=0.29)  pacing +0.0 (0/0 p=1.00)  nopref +1.0 (1/0 p=1.00)  req -6.5 (4/9 p=0.27)
+  vs Curlew2  both   w-7962 one     tasks=13 kfirst -1.5 (2/3 p=1.00)  heard -0.5 (1/2 p=1.00)  heard_i -0.5 (1/2 p=1.00)  never +1.5 (2/0 p=0.50)  asked_unheard -0.5 (1/2 p=1.00)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (1/1 p=1.00)  req -0.5 (1/2 p=1.00)
+  vs Curlew2  both   w-7962 several tasks=17 kfirst +0.0 (3/4 p=1.00)  heard -4.0 (1/6 p=0.12)  heard_i -4.0 (1/6 p=0.12)  never +7.5 (8/0 p=0.01)  asked_unheard -4.5 (0/6 p=0.03)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (0/0 p=1.00)  req -4.0 (1/6 p=0.12)
+  vs Curlew2  both   w-7962 all     tasks=30 kfirst -1.5 (5/7 p=0.77)  heard -4.5 (2/8 p=0.11)  heard_i -4.5 (2/8 p=0.11)  never +9.0 (10/0 p=0.00)  asked_unheard -5.0 (1/8 p=0.04)  pacing +0.0 (0/0 p=1.00)  nopref +0.0 (1/1 p=1.00)  req -4.5 (2/8 p=0.11)
+  vs Curlew2  both   ALL    one     tasks=52 kfirst -5.5 (12/16 p=0.57)  heard -7.0 (6/13 p=0.17)  heard_i -7.0 (6/13 p=0.17)  never +9.5 (14/3 p=0.01)  asked_unheard -4.5 (5/11 p=0.21)  pacing -1.0 (3/4 p=1.00)  nopref +1.5 (4/2 p=0.69)  req -9.0 (7/16 p=0.09)
+  vs Curlew2  both   ALL    several tasks=38 kfirst -7.0 (5/11 p=0.21)  heard -2.0 (5/7 p=0.77)  heard_i -2.0 (5/7 p=0.77)  never +11.0 (14/0 p=0.00)  asked_unheard -9.5 (0/12 p=0.00)  pacing -21.0 (0/21 p=0.00)  nopref +0.0 (0/0 p=1.00)  req -1.5 (6/7 p=1.00)
+  vs Curlew2  both   ALL    all     tasks=90 kfirst -12.5 (17/27 p=0.17)  heard -9.0 (11/20 p=0.15)  heard_i -9.0 (11/20 p=0.15)  never +20.5 (28/3 p=0.00)  asked_unheard -14.0 (5/23 p=0.00)  pacing -22.0 (3/25 p=0.00)  nopref +1.5 (4/2 p=0.69)  req -10.5 (13/23 p=0.13)

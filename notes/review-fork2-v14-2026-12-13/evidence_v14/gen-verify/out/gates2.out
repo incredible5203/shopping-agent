@@ -1,0 +1,43 @@
+episode b35faa95 sasu_v8 item 1 needs [(1, 'light effects: flashing')]
+  line facts block {'input voltage': '220v', 'light bulb colour': 'yellow', 'light type': 'track lights', 'light_features': 'flashing', 'light_fixture_width': '4 to 5 inch, 4 inch', 'material': 'aluminum', 'options': '20w cold 6500k / 3pcs black body-set', 'pack size': '4 pieces', 'plug type': 'cn', 'power_consumption': '30w'}
+  silent_on False need_holds strict False loose False
+  prop_pairs [] states_needs False line_proven False
+  shelf_states(prop) True | ruled_out 'light effects: flashing'
+  line price 80.0 | proven pool (price, id, accepted): [(445.0, 'p-749fe5a07580', False), (445.0, 'p-d9a5b4ea7781', False), (1885.0, 'p-0033e9ce7919', False)]
+     pool p-749fe5a07580 pairs [('light_effects', '3-way, programmable, safety coated, vintage filament, light therapy, dimmable, flashing, energy saving, shatter resistant, colour-changing')]
+     pool p-d9a5b4ea7781 pairs [('light_effects', '3-way, programmable, safety coated, vintage filament, dimmable, light therapy, flashing, energy saving, shatter resistant, colour-changing')]
+     pool p-0033e9ce7919 pairs [('light_effects', '3-way, vintage filament, light therapy, flashing, energy saving, colour-changing')]
+  ranked_fits top 5 ['p-749fe5a07580', 'p-d9a5b4ea7781', 'p-0033e9ce7919'] | line position None
+  check_overruled keeps: ['p-80e541416719 does not state light effects']
+  accepted set for task: ['p-80e541416719']
+episode c94e8c22 Love You item 1 needs [(1, 'strap material: leather'), (1, 'water resistance: no waterproof')]
+  line facts block {'Case material': 'brass', 'Case shape': 'round', 'Dial glass': 'sapphire glass', 'Feature': 'stop watch', 'Is unisex': 'simple', 'Movement': 'quartz', 'Movement country origin': 'Mainland China', 'Movement type': 'quartz', 'Options': 'green', 'Strap': 'leather', 'Warranty type': 'no warranty', 'Watch dial size': '21', 'Watch strap material': 'leather', 'Water resistant': 'no waterproof'}
+  silent_on False need_holds strict False loose False
+  prop_pairs [] states_needs False line_proven False
+  shelf_states(prop) True | ruled_out 'water resistance: no waterproof'
+  line price 131.0 | proven pool (price, id, accepted): [(127.0, 'p-4709edf9d505', False), (131.0, 'p-acf6cf28c583', False), (131.0, 'p-e4214ce8f0e0', False), (131.0, 'p-eff73fee9016', True), (131.0, 'p-f3f1b065736b', False), (237.0, 'p-c7f333eae4a7', False), (237.0, 'p-de4b82266b99', False), (237.0, 'p-ef0975b34d73', False)]
+     pool p-4709edf9d505 pairs [('Water resistance', 'no waterproof')]
+     pool p-acf6cf28c583 pairs [('Water resistance', 'no more than 30m')]
+     pool p-e4214ce8f0e0 pairs [('water resistance', 'no more than 30m')]
+     pool p-eff73fee9016 pairs [('water resistance', 'no waterproof')]
+  ranked_fits top 5 ['p-0a870b4df83e', 'p-4709edf9d505', 'p-acf6cf28c583', 'p-eff73fee9016', 'p-f3f1b065736b'] | line position None
+  check_overruled keeps: ['p-19dae71db5d1 does not state water resistance']
+  accepted set for task: ['p-19dae71db5d1', 'p-eff73fee9016']
+episode 1f6abc32 MERCURY item 1 needs [(1, 'pants length: ankle'), (2, 'style: short-shaft boots')]
+  line facts block {'condition': 'new', 'country of origin': 'korea', 'country_origin_hb': 'korea', 'fa_general_styles': 'casual', 'fa_pattern': 'plain', 'fa_season': 'spring', 'fit': 'regular', 'length': 'ankle', 'material': 'chiffon', 'options': 'brown / waist:31', 'pants_fit_type': 'regular', 'pattern': 'plain', 'place_of_origin': 'korea', 'season': 'spring', 'size': '28', 'style': 'casual'}
+  silent_on False need_holds strict False loose False
+  prop_pairs [] states_needs False line_proven False
+  shelf_states(prop) True | ruled_out 'pants length: ankle'
+  line price 291.0 | proven pool (price, id, accepted): []
+  ranked_fits top 5 [] | line position None
+  check_overruled keeps: ['p-f9bbc08fd2ba does not state pants length']
+  accepted set for task: ['p-9580a51abfa8', 'p-f9bbc08fd2ba']
+episode 33c33567 GLORY item 1 needs [(1, 'maximum download speed: 1 gbps & above'), (2, 'pattern: textured')]
+  line facts block {'connectivity_speed': '750mbps', 'max download speed': '1 gbps & above', 'max upload speed': '500 mbps & above', 'maximum_upload_speed': '500 mbps & above', 'model': 'deco x20 ax1800', 'network type': 'dual band', 'network_connectivity_type': 'dual band', 'wifi standard': 'wifi 6'}
+  silent_on False need_holds strict False loose False
+  prop_pairs [] states_needs False line_proven False
+  shelf_states(prop) True | ruled_out 'maximum download speed: 1 gbps & above'
+  line price 18.0 | proven pool (price, id, accepted): []
+  ranked_fits top 5 ['p-de9de1224135', 'p-78b730ddac66'] | line position None
+  check_overruled keeps: ['p-9053cd921fa5 does not state maximum download speed']
+  accepted set for task: ['p-73dd60e4c5ac', 'p-78b730ddac66', 'p-9053cd921fa5']

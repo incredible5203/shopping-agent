@@ -1,0 +1,52 @@
+== 1. cheapest pick, B cheaper and proven
+water resistance: waterproof | pick cheapest, B 40 < A 50
+   v13: silent_on={'water resistance: waterproof': True} searches=['{"query": "waterproof jackets"}', '{"query": "nylon waterproof jackets"}', '{"query": "regular waterproof jackets"}'] events=[('pick_swap', 'p-bbbbbbbbbbb2', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'water resistance: waterproof': False} searches=['{"query": "waterproof jackets"}', '{"query": "nylon waterproof jackets"}', '{"query": "regular waterproof jackets"}'] events=[('pick_swap', 'p-bbbbbbbbbbb2', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+water resistance: waterproof | pick cheapest, B 60 > A 50
+   v13: silent_on={'water resistance: waterproof': True} searches=['{"query": "waterproof jackets"}', '{"query": "nylon waterproof jackets"}', '{"query": "regular waterproof jackets"}', '{"query": "waterproof rain jacket"}'] events=[('silent_search', 'water resistance: waterproof', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'water resistance: waterproof': False} searches=['{"query": "waterproof jackets"}', '{"query": "nylon waterproof jackets"}', '{"query": "regular waterproof jackets"}'] events=[] -> bought ['p-aaaaaaaaaaa1']
+size: 10 | pick cheapest, B 40 < A 50
+   v13: silent_on={'size: 10': True} searches=['{"query": "10 socks"}', '{"query": "cotton 10 socks"}', '{"query": "regular 10 socks"}'] events=[('pick_swap', 'p-bbbbbbbbbbb2', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'size: 10': False} searches=['{"query": "10 socks"}', '{"query": "cotton 10 socks"}', '{"query": "regular 10 socks"}'] events=[('pick_swap', 'p-bbbbbbbbbbb2', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+size: 10 | pick cheapest, B 60 > A 50
+   v13: silent_on={'size: 10': True} searches=['{"query": "10 socks"}', '{"query": "cotton 10 socks"}', '{"query": "regular 10 socks"}'] events=[('silent_search', 'size: 10', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'size: 10': False} searches=['{"query": "10 socks"}', '{"query": "cotton 10 socks"}', '{"query": "regular 10 socks"}'] events=[] -> bought ['p-aaaaaaaaaaa1']
+
+== 2. no proven alternative
+water resistance: waterproof | A "specs: Waterproof: No", B states nothing
+   v13: silent_on={'water resistance: waterproof': True} searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'water resistance: waterproof', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on={'water resistance: waterproof': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+
+== 3. short heard values from races 49-51
+condition: new | A {'options': 'new arrival 2024', 'material': 'tpu'}
+   v13: silent_on={'condition: new': True} searches=['{"query": "new phone case"}'] events=[('silent_search', 'condition: new', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'condition: new': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+sheet type: set | A {'pack size': 'set of 2 pillowcases', 'material': 'cotton'}
+   v13: silent_on={'sheet type: set': True} searches=['{"query": "set bed sheets"}'] events=[('silent_search', 'sheet type: set', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'sheet type: set': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+packaging type: box | A {'shipping': 'ships in a plain box', 'material': 'wood'}
+   v13: silent_on={'packaging type: box': True} searches=['{"query": "box hangers"}'] events=[('silent_search', 'packaging type: box', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'packaging type: box': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+form factor: 2.5 | A {'thickness': '2.5 mm', 'interface': 'sata'}
+   v13: silent_on={'form factor: 2.5': True} searches=['{"query": "2.5 ssd"}'] events=[('silent_search', 'form factor: 2.5', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'form factor: 2.5': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+material: pvc | A {'buttons': 'pvc snap', 'lining': 'polyester'}
+   v13: silent_on={'material: pvc': True} searches=['{"query": "pvc raincoat"}'] events=[('silent_search', 'material: pvc', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'material: pvc': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+connectivity: usb | A {'cable': 'usb charging cable included', 'mount': 'clip'}
+   v13: silent_on={'connectivity: usb': True} searches=['{"query": "usb webcam"}'] events=[('silent_search', 'connectivity: usb', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'connectivity: usb': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+input voltage: 12v | A {'adapter output': '12v 1a', 'ports': '4 ports'}
+   v13: silent_on={'input voltage: 12v': True} searches=['{"query": "12v router"}'] events=[('silent_search', 'input voltage: 12v', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'input voltage: 12v': False} searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+
+== 4. two heard needs; the first is "not silent" under F1 only
+B pre-read
+   v13: silent_on={'water resistance: waterproof': True, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'water resistance: waterproof', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'water resistance: waterproof': False, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'color: red', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+B unread
+   v13: silent_on={'water resistance: waterproof': True, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'water resistance: waterproof', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on={'water resistance: waterproof': False, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'color: red', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+B (waterproof, colour unstated) and C (red, waterproofing unstated), unread
+   v13: silent_on={'water resistance: waterproof': True, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'water resistance: waterproof', None, False), ('silent_search', 'color: red', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on={'water resistance: waterproof': False, 'color: red': True} searches=['{"query": "waterproof red"}'] events=[('silent_search', 'color: red', None, False)] -> bought ['p-aaaaaaaaaaa1']

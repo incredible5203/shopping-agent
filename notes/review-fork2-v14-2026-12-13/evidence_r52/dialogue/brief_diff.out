@@ -1,0 +1,7 @@
+--- V8 BRIEF
++++ V14 BRIEF
+@@ -7 +7,3 @@
++the most the shopper will pay for this item when the request gives this item its own price limit (a number in the request\'s own unit, for all of its units together), else null, "pick":
++"cheapest" when the request asks for this item at its lowest price, "most" or "least" when it asks for the extreme of some measure for this item, else "any", "musts":
+@@ -37 +39,2 @@
++When the request gives several items each their own limit, those limits go on the items and this stays null unless the request also states a limit for the whole order.\n"budget_unit":

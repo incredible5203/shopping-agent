@@ -1,0 +1,39 @@
+== race50 (train v0)   (won/lost (net) for train against sasu_v8)
+   all pairs:        dialogue 7/10 (-3)  search 0/2 (-2)  choice 2/2 (+0)  ending 1/3 (-2)  | total 10/17
+      w-2112 one     dialogue 1/1 (+0)  | total 1/1
+      w-2112 several dialogue 0/2 (-2)  | total 0/2
+      w-9cae one     dialogue 3/3 (+0)  choice 0/2 (-2)  ending 1/1 (+0)  | total 4/6
+      w-9cae several dialogue 0/4 (-4)  | total 0/4
+      w-fd20 one     dialogue 3/0 (+3)  search 0/2 (-2)  choice 1/0 (+1)  ending 0/2 (-2)  | total 4/4
+      w-fd20 several choice 1/0 (+1)  | total 1/0
+== race51 (train v8)   (won/lost (net) for train against sasu_v8)
+   shared validator: dialogue 1/6 (-5)  search 1/0 (+1)  choice 1/1 (+0)  ending 0/1 (-1)  | total 3/8
+   all pairs:        dialogue 3/7 (-4)  search 1/3 (-2)  choice 1/5 (-4)  ending 2/3 (-1)  | total 7/18
+      w-4b2b one     dialogue 0/1 (-1)  choice 0/1 (-1)  ending 0/1 (-1)  | total 0/3
+      w-4b2b several dialogue 1/2 (-1)  search 0/1 (-1)  | total 1/3
+      w-6000 one     choice 1/1 (+0)  ending 1/1 (+0)  | total 2/2
+      w-6000 several dialogue 0/2 (-2)  ending 1/1 (+0)  | total 1/3
+      w-7962 one     dialogue 1/2 (-1)  search 0/1 (-1)  choice 0/1 (-1)  | total 1/4
+      w-7962 several dialogue 1/0 (+1)  search 1/1 (+0)  choice 0/2 (-2)  | total 2/3
+== race52 (train v13)   (won/lost (net) for train against sasu_v8)
+   shared validator: dialogue 2/7 (-5)  search 1/2 (-1)  choice 3/3 (+0)  ending 1/1 (+0)  | total 7/13
+   all pairs:        dialogue 5/11 (-6)  search 2/2 (+0)  choice 6/7 (-1)  ending 2/1 (+1)  | total 15/21
+      w-0a1d one     dialogue 1/1 (+0)  search 1/0 (+1)  choice 0/2 (-2)  ending 1/1 (+0)  | total 3/4
+      w-0a1d several ending 1/0 (+1)  | total 1/0
+      w-8e8a one     dialogue 0/3 (-3)  search 0/1 (-1)  choice 2/2 (+0)  | total 2/6
+      w-8e8a several dialogue 0/5 (-5)  choice 2/2 (+0)  | total 2/7
+      w-b8a5 one     dialogue 1/1 (+0)  search 1/1 (+0)  choice 2/1 (+1)  | total 4/3
+      w-b8a5 several dialogue 3/1 (+2)  | total 3/1
+
+== pooled over races 50-52, all pairs
+   dialogue   won  15 lost  28 net -13 sign-p 0.066
+   search     won   3 lost   7 net  -4 sign-p 0.344
+   choice     won   9 lost  14 net  -5 sign-p 0.405
+   ending     won   5 lost   7 net  -2 sign-p 0.774
+   total      won  32 lost  56 net -24 sign-p 0.014
+   non-dialogue won  17 lost  28 net -11 sign-p 0.135
+
+== race 52 dialogue-stage pairs by world (all pairs)
+   w-0a1d won 1 lost 1 sign-p 1.000  budget [2]
+   w-8e8a won 0 lost 8 sign-p 0.008  budget [3]
+   w-b8a5 won 4 lost 2 sign-p 0.688  budget [2]

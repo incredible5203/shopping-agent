@@ -1,0 +1,230 @@
+color red; A has only "trim: red piping" | B pre-read, cheaper | A meets: unknown (body colour unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "red cardigan"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+color red; A has only "trim: red piping" | B pre-read, dearer | A meets: unknown (body colour unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "red cardigan"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+color red; A has only "trim: red piping" | B unread, cheaper | A meets: unknown (body colour unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "red cardigan"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+color red; A has only "trim: red piping" | B unread, dearer | A meets: unknown (body colour unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "red cardigan"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "specs: Waterproof: No" | B pre-read, cheaper | A meets: no (states not waterproof)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "specs: Waterproof: No" | B pre-read, dearer | A meets: no (states not waterproof)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "specs: Waterproof: No" | B unread, cheaper | A meets: no (states not waterproof)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "specs: Waterproof: No" | B unread, dearer | A meets: no (states not waterproof)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "notes: waterproof: false; breathable: true" | B pre-read, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "notes: waterproof: false; breathable: true" | B pre-read, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "notes: waterproof: false; breathable: true" | B unread, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "notes: waterproof: false; breathable: true" | B unread, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "coating: waterproofing: none" | B pre-read, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "coating: waterproofing: none" | B pre-read, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "coating: waterproofing: none" | B unread, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+waterproof; A has "coating: waterproofing: none" | B unread, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+control: waterproof; A has key "waterproof: no" | B pre-read, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: waterproof; A has key "waterproof: no" | B pre-read, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: waterproof; A has key "waterproof: no" | B unread, cheaper | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: waterproof; A has key "waterproof: no" | B unread, dearer | A meets: no
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "waterproof rain jacket"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: partial word; need "grip: non-slip", A has "closure: slip-on" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: partial word; need "grip: non-slip", A has "closure: slip-on" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: partial word; need "grip: non-slip", A has "closure: slip-on" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+control: partial word; need "grip: non-slip", A has "closure: slip-on" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "non-slip sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+size 10; A has "pack count: 10" | B pre-read, cheaper | A meets: unknown (size unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 socks"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "pack count: 10" | B pre-read, dearer | A meets: unknown (size unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 socks"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "pack count: 10" | B unread, cheaper | A meets: unknown (size unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 socks"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "pack count: 10" | B unread, dearer | A meets: unknown (size unstated)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 socks"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "weight: 10 oz" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "weight: 10 oz" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "weight: 10 oz" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size 10; A has "weight: 10 oz" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "10 sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+dishwasher safe yes; A has "microwave safe: yes" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "yes mug"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+dishwasher safe yes; A has "microwave safe: yes" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "yes mug"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+dishwasher safe yes; A has "microwave safe: yes" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "yes mug"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+dishwasher safe yes; A has "microwave safe: yes" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "yes mug"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+hood no; A has "pockets: no" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=[] events=[('silent_search', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+hood no; A has "pockets: no" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=[] events=[('silent_search', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+hood no; A has "pockets: no" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=[] events=[('silent_search', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+hood no; A has "pockets: no" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=[] events=[('silent_search', None, False)] -> bought ['p-aaaaaaaaaaa1']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+leather; A has "upper: faux leather" | B pre-read, cheaper | A meets: no (faux)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "leather boots"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+leather; A has "upper: faux leather" | B pre-read, dearer | A meets: no (faux)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "leather boots"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+leather; A has "upper: faux leather" | B unread, cheaper | A meets: no (faux)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "leather boots"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+leather; A has "upper: faux leather" | B unread, dearer | A meets: no (faux)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "leather boots"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+silk; A has "feel: silky polyester" | B pre-read, cheaper | A meets: no (polyester)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "silk scarf"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+silk; A has "feel: silky polyester" | B pre-read, dearer | A meets: no (polyester)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "silk scarf"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+silk; A has "feel: silky polyester" | B unread, cheaper | A meets: no (polyester)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "silk scarf"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+silk; A has "feel: silky polyester" | B unread, dearer | A meets: no (polyester)
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "silk scarf"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+1000 watts; A has "surge rating: 10000 watts" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "1000 watts generator"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+1000 watts; A has "surge rating: 10000 watts" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "1000 watts generator"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+1000 watts; A has "surge rating: 10000 watts" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "1000 watts generator"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+1000 watts; A has "surge rating: 10000 watts" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "1000 watts generator"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size xl; A has "model: XL-200" | B pre-read, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "xl hoodie"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size xl; A has "model: XL-200" | B pre-read, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "xl hoodie"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size xl; A has "model: XL-200" | B unread, cheaper | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "xl hoodie"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+size xl; A has "model: XL-200" | B unread, dearer | A meets: unknown
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "xl hoodie"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+intended: light effects flashing; A has "light_features: flashing" | B pre-read, cheaper | A meets: yes
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "flashing sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+intended: light effects flashing; A has "light_features: flashing" | B pre-read, dearer | A meets: yes
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "flashing sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+intended: light effects flashing; A has "light_features: flashing" | B unread, cheaper | A meets: yes
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "flashing sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+intended: light effects flashing; A has "light_features: flashing" | B unread, dearer | A meets: yes
+   v13: silent_on(A)=True need_holds(A,strict)=False searches=['{"query": "flashing sneakers"}'] events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+   v14: silent_on(A)=False need_holds(A,strict)=False searches=[] events=[] -> bought ['p-aaaaaaaaaaa1']
+
+cases where v13 and v14 buy differently: 48 of 60
+   color red; A has only "trim: red piping" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   color red; A has only "trim: red piping" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   color red; A has only "trim: red piping" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   color red; A has only "trim: red piping" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "specs: Waterproof: No" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "specs: Waterproof: No" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "specs: Waterproof: No" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "specs: Waterproof: No" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "notes: waterproof: false; breathable: true" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "notes: waterproof: false; breathable: true" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "notes: waterproof: false; breathable: true" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "notes: waterproof: false; breathable: true" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "coating: waterproofing: none" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "coating: waterproofing: none" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "coating: waterproofing: none" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   waterproof; A has "coating: waterproofing: none" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "pack count: 10" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "pack count: 10" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "pack count: 10" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "pack count: 10" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "weight: 10 oz" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "weight: 10 oz" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "weight: 10 oz" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size 10; A has "weight: 10 oz" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   dishwasher safe yes; A has "microwave safe: yes" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   dishwasher safe yes; A has "microwave safe: yes" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   dishwasher safe yes; A has "microwave safe: yes" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   dishwasher safe yes; A has "microwave safe: yes" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   leather; A has "upper: faux leather" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   leather; A has "upper: faux leather" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   leather; A has "upper: faux leather" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   leather; A has "upper: faux leather" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   silk; A has "feel: silky polyester" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   silk; A has "feel: silky polyester" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   silk; A has "feel: silky polyester" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   silk; A has "feel: silky polyester" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   1000 watts; A has "surge rating: 10000 watts" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   1000 watts; A has "surge rating: 10000 watts" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   1000 watts; A has "surge rating: 10000 watts" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   1000 watts; A has "surge rating: 10000 watts" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size xl; A has "model: XL-200" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size xl; A has "model: XL-200" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size xl; A has "model: XL-200" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   size xl; A has "model: XL-200" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   intended: light effects flashing; A has "light_features: flashing" | pre-read cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   intended: light effects flashing; A has "light_features: flashing" | pre-read dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   intended: light effects flashing; A has "light_features: flashing" | unread cheaper | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']
+   intended: light effects flashing; A has "light_features: flashing" | unread dearer | v13 ['p-bbbbbbbbbbb2'] | v14 ['p-aaaaaaaaaaa1']

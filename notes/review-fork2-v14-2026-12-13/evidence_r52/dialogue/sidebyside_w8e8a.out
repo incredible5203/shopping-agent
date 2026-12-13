@@ -1,0 +1,150 @@
+== t-070d75c874 shape=one held=['storage'] field pass 39/46
+   train 5CAQAg P 1L  [condition,memory](business laptop)->gene  [*storage,display](business laptop)->requ/storage  [processor,weight,dimensions](business laptop)->no p
+   train 5FRa6j P 1L  [condition,*storage](business laptop)->requ/storage  [memory,display](business laptop)->gene  [graphics,processor,battery](business laptop)->no p
+   sasu_ 5Et5W6 . 1L  [condition,display](laptop)->gene  [processor,memory](laptop)->no p  [*storage,graphics,weight](laptop)->requ/storage
+   sasu_ 5FRa6j P 1L  [condition,display](laptop)->gene  [processor,memory](laptop)->no p  [*storage,graphics,weight](laptop)->requ/storage
+== t-17d6e6f979 shape=several held=['color'] field pass 0/46
+   train 5CAQAg . 4L  [*color,bluetooth](car stereo receivers)->conf  [material,*color](car floor mats or sunshades)->requ/color  [position,type,make](rotors)->gene
+   train 5FRa6j . 4L  [mount,bluetooth](car stereo receivers)->conf  [material,*color](car floor mats or sunshades)->requ/color  [position,make,warranty period](rotors)->gene
+   sasu_ 5Et5W6 . 4L  [bluetooth,screen size](car stereo receivers)->gene  [material,*color](car floor mats or sunshades)->requ/color  [position,make,condition](rotors)->gene
+   sasu_ 5FRa6j . 3L  [screen size,bluetooth](car stereo receivers)->gene  [material,*color](car floor mats or sunshades)->requ/color  [position,make,condition](rotors)->gene
+== t-1e23c87f39 shape=several held=['capacity'] field pass 0/46
+   train 5CAQAg . 3L  [*capacity,rotation speed](internal hard drives)->paci  [*capacity](internal hard drives)->conf  [memory](business laptops)->gene
+   train 5FRa6j . 3L  [*capacity,form factor](internal hard drives)->paci  [*capacity](internal hard drives)->conf  [memory](business laptops)->gene
+   sasu_ 5Et5W6 . 3L  [operating system,display](business laptops)->conf  [*capacity,form factor](internal hard drives)->gene  [*capacity](internal hard drives)->conf
+   sasu_ 5FRa6j . 3L  [*capacity,form factor](internal hard drives)->paci  [*capacity](internal hard drives)->conf  [*capacity](internal ssds)->requ/capacity
+== t-2cd7980d57 shape=several held=['color', 'interface'] field pass 15/46
+   train 5CAQAg . 3L  [display,processor](business laptop)->conf  [form factor,rotation speed](internal hard drive)->conf  [*color,material,pattern](laptop sleeve or case)->requ/color
+   train 5FRa6j . 3L  [processor,memory](business laptop)->conf  [material,*color](laptop sleeve or case)->requ/color  [*interface,rotation speed,drive type](internal hard drive)->requ/interface
+   sasu_ 5Et5W6 . 3L  [processor,display](business laptop)->conf  [*interface,rotation speed](internal hard drive)->requ/interface  [material,*color,pattern](laptop sleeve or case)->requ/color
+   sasu_ 5FRa6j P 3L  [processor,display](business laptop)->conf  [material,*color](laptop sleeve or case)->requ/color  [*interface,rotation speed,drive type](internal hard drive)->requ/interface
+== t-315f89e286 shape=several held=['material', 'processor'] field pass 8/46
+   train 5CAQAg . 3L  [*processor,memory](business laptop)->paci  [*processor](business laptop)->requ/processor  [<Which line in a listing does Doug check first befo>](-)->gene
+   train 5FRa6j . 3L  [display,memory](business laptop)->conf  [*material,style,drainage](black planter)->paci  [<Which line in a listing does Doug check first?>](-)->gene
+   sasu_ 5Et5W6 P 3L  [*processor,memory](business laptop)->requ/processor  [style,*material,height](black planter)->requ/material  [<Before I place the order, can you confirm the firs>](-)->conf
+   sasu_ 5FRa6j P 3L  [*processor,memory](laptop)->requ/processor  [*material,style,height](planter)->requ/material  [<Before I place the order, would you like me to go >](-)->conf
+== t-3322d05540 shape=several held=[] field pass 3/46
+   train 5CAQAg . 5L  [make,position](sway bars & parts)->gene  [make](sway bars & parts)->conf  [pattern](car floor mats or sunshades)->gene
+   train 5FRa6j . 5L  [pattern,material](car floor mats or sunshades)->conf  [part type,position](control arms & parts)->conf  [year,condition,position](rotors)->gene
+   sasu_ 5Et5W6 . 3L  [pattern,material](car floor mats or sunshades)->conf  [part type,position](control arms & parts)->conf  [year,condition,options](rotors)->gene
+   sasu_ 5FRa6j . 3L  [pattern,material](car floor mats or sunshades)->conf  [part type,position](control arms & parts)->conf  [options,year,position](rotors)->gene
+== t-43093a5192 shape=several held=['color', 'storage'] field pass 4/46
+   train 5CAQAg . 2L  [*color,style](planter)->requ/color  [memory,*storage](business laptop)->gene  [memory](business laptop)->conf
+   train 5FRa6j . 2L  [*color,style](planters)->requ/color  [memory,*storage](business laptops)->gene  [memory](business laptops)->conf
+   sasu_ 5Et5W6 . 2L  [*color,style](planter)->requ/color  [memory,*storage](business laptops)->gene  [memory](business laptops)->conf
+   sasu_ 5FRa6j . 2L  [*color,style](planter)->requ/color  [memory,*storage](business laptop)->gene  [memory](business laptop)->conf
+== t-4a6ebb8e1b shape=several held=['color', 'fit type'] field pass 0/46
+   train 5CAQAg . 3L  [material,*color](car floor mats or sunshades)->gene  [material](car floor mats or sunshades)->gene  [position](control arms & parts)->conf
+   train 5FRa6j . 3L  [*color,material](car floor mats or sunshades)->gene  [*color](car floor mats or sunshades)->requ/color  [part type](control arms & parts)->conf
+   sasu_ 5Et5W6 . 3L  [material,*color](car floor mats or sunshades)->gene  [material](car floor mats or sunshades)->conf  [position](control arms & parts)->gene
+   sasu_ 5FRa6j . 3L  [material,*color](car floor mats or sunshades)->gene  [material](car floor mats or sunshades)->conf  [position](control arms & parts)->gene
+== t-57f5196283 shape=one held=['shape'] field pass 39/46
+   train 5CAQAg . 1L  [color,style](hanging planter)->gene  [color](hanging planter)->no p  [style](hanging planter)->no p
+   train 5FRa6j . 1L  [color,style](planter)->gene  [color](planter)->no p  [style](planter)->no p
+   sasu_ 5Et5W6 P 1L  [color,material](planter)->no p  [style,*shape](planter)->requ/shape  [pack size,mounting,drainage hole](planter)->no p
+   sasu_ 5FRa6j P 1L  [color,material](planter)->no p  [pack size,*shape](planter)->requ/shape  [width,height,drainage hole](planter)->no p
+== t-5d117ee3fa shape=several held=['storage'] field pass 0/46
+   train 5CAQAg . 2L  [color,material](planters)->gene  [color](planters)->conf  [memory](business laptops)->conf
+   train 5FRa6j . 2L  [color,material](planters)->gene  [color](planters)->conf  [memory](business laptop)->conf
+   sasu_ 5Et5W6 . 2L  [color,material](planters)->gene  [display,memory](business laptops)->paci  [display](business laptops)->conf
+   sasu_ 5FRa6j . 2L  [color,material](planters)->gene  [color](planters)->conf  [memory](business laptops)->conf
+== t-5d6b51a548 shape=several held=['capacity', 'form factor'] field pass 0/46
+   train 5CAQAg . 5L  [*form factor,drive type](internal hard drive)->requ/form factor  [interface,*form factor](internal ssd)->gene  [interface](internal ssd)->gene
+   train 5FRa6j . 5L  [memory,storage](business laptops)->gene  [drive type,*form factor,condition](internal hard drive)->requ/form factor
+   sasu_ 5Et5W6 . 5L  [*form factor,drive type](internal hard drive)->requ/form factor  [display,memory](business laptop)->gene  [*capacity,*form factor,interface](internal ssd)->paci
+   sasu_ 5FRa6j . 5L  [*form factor,*capacity](internal hard drive)->gene  [*form factor](internal hard drive)->requ/form factor  [display](business laptops)->conf
+== t-660606d5c5 shape=one held=['height'] field pass 40/46
+   train 5CAQAg . 1L  [material,*height](planter)->requ/height  [diameter,drainage hole](planter)->gene  [care,style,pattern](planter)->no p
+   train 5FRa6j P 1L  [material,*height](planter)->requ/height  [diameter,style](planter)->gene  [diameter](planter)->no p
+   sasu_ 5Et5W6 P 1L  [*height,diameter](planter)->paci  [*height](planter)->requ/height  [diameter](planter)->gene
+   sasu_ 5FRa6j P 1L  [pattern,material](planter)->gene  [*height,style](planter)->paci  [*height](planter)->requ/height
+== t-663100cb6c shape=one held=['memory'] field pass 31/46
+   train 5CAQAg P 1L  [processor,*memory](business laptops)->gene  [processor](business laptops)->no p  [*memory](business laptops)->requ/memory
+   train 5FRa6j . 1L  [processor,*memory](business laptop)->gene  [processor](business laptop)->no p  [*memory](business laptop)->requ/memory
+   sasu_ 5Et5W6 P 1L  [processor,*memory](laptop)->paci  [processor](laptop)->gene  [*memory](laptop)->requ/memory
+   sasu_ 5FRa6j P 1L  [processor,ram](business laptop)->paci  [processor](business laptop)->gene  [ram](business laptop)->requ/memory
+== t-740ccf734a shape=several held=[] field pass 0/46
+   train 5CAQAg . 3L  [pack size,deflectors type](visors, deflectors & shields)->conf  [fit type,pattern](car floor mats or sunshades)->gene  [position,part type,color](sway bars & parts)->gene
+   train 5FRa6j . 6L  [pack size,deflectors type](visors, deflectors & shields)->conf  [fit type,pattern](car floor mats or sunshades)->gene  [position,part type,color](sway bars & parts)->gene
+   sasu_ 5Et5W6 . 6L  [deflectors type,pack size](visors, deflectors & shields)->gene  [material,fit type](car floor mats or sunshades)->gene  [make,side,condition](control arms & parts)->gene
+   sasu_ 5FRa6j . 6L  [deflectors type,pack size](visors, deflectors & shields)->gene  [material,fit type](car floor mats or sunshades)->gene  [origin,condition](control arms & parts)->gene
+== t-82e79274bb shape=several held=[] field pass 31/46
+   train 5CAQAg P 2L  [color,material](planters)->gene  [color](planters)->gene  [memory](business laptops)->conf
+   train 5FRa6j P 2L  [color,material](planters)->gene  [color](planters)->gene  [memory](business laptops)->conf
+   sasu_ 5Et5W6 . 2L  [color,height](planters)->conf  [memory,display](business laptops)->gene  [material,width,depth](planters)->gene
+   sasu_ 5FRa6j . 2L  [color,material](planters)->paci  [color](planters)->gene  [memory](business laptops)->gene
+== t-834fdb4ba7 shape=several held=['interface', 'material'] field pass 0/46
+   train 5CAQAg . 2L  [carry options,*material](laptop sleeves or cases)->requ/material  [memory,graphics](business laptops)->conf  [form factor,*interface,installation](internal ssds)->paci
+   train 5FRa6j . 0L  [carry options,*material](laptop sleeves or cases)->requ/material  [memory,graphics](business laptops)->conf  [form factor,*interface,installation](internal ssds)->paci
+   sasu_ 5Et5W6 . 3L  [memory,graphics](business laptops)->conf  [form factor,installation](internal ssds)->gene  [form factor](internal ssds)->conf
+   sasu_ 5FRa6j . 3L  [memory,graphics](business laptops)->conf  [form factor,*interface](internal ssds)->gene  [form factor](internal ssds)->conf
+== t-909f09eadd shape=several held=['processor'] field pass 0/46
+   train 5CAQAg . 2L  [storage,memory](business laptops)->conf  [closure type,material](laptop sleeves or cases)->conf  [capacity,interface,form factor](internal hard drives)->gene
+   train 5FRa6j . 2L  [storage,memory](business laptops)->conf  [closure type,material](laptop sleeves or cases)->conf  [capacity,interface,form factor](internal hard drives)->gene
+   sasu_ 5Et5W6 . 3L  [storage,memory](business laptops)->conf  [material,closure type](laptop sleeves or cases)->gene  [capacity,form factor,interface](internal hard drives)->gene
+   sasu_ 5FRa6j . 3L  [storage,memory](business laptops)->conf  [material,screen size](laptop sleeves or cases)->gene  [capacity,form factor,interface](internal hard drives)->gene
+== t-9a097c8485 shape=one held=['storage'] field pass 10/46
+   train 5CAQAg . 1L  [availability,keyboard](business laptop)->gene  [memory,display](business laptop)->no p  [processor,*storage,color](business laptop)->gene
+   train 5FRa6j . 0L  [condition,memory](laptop)->gene  [display,*storage](laptop)->requ/storage  [processor,color,operating system](laptop)->no p
+   sasu_ 5Et5W6 P 0L  [availability,processor](business laptop)->no p  [memory,display](business laptop)->gene  [*storage,color,weight](business laptop)->requ/storage
+   sasu_ 5FRa6j . 1L  [availability,processor](laptop)->no p  [memory,display](laptop)->gene  [memory](laptop)->gene
+== t-a9d4458ac5 shape=several held=['processor'] field pass 13/46
+   train 5CAQAg . 2L  [style,material](planter)->gene  [storage,*processor](business laptop)->gene  [storage](business laptop)->conf
+   train 5FRa6j . 2L  [style,material](planter)->gene  [operating system,display](laptop)->gene  [operating system](laptop)->conf
+   sasu_ 5Et5W6 . 2L  [size,style](planter)->conf  [display,storage](business laptop)->paci  [display](business laptop)->gene
+   sasu_ 5FRa6j . 2L  [style,material](planter)->conf  [storage,*processor](business laptop)->paci  [storage](business laptop)->gene
+== t-ad22e006f7 shape=several held=[] field pass 23/46
+   train 5CAQAg . 3L  [storage,display](business laptops)->conf  [laptop size,closure](laptop sleeves or cases)->conf  [form factor,capacity,installation](internal ssds)->gene
+   train 5FRa6j . 3L  [memory,processor](business laptops)->conf  [closure,laptop size](laptop sleeves or cases)->conf  [form factor,installation,interface](internal ssds)->gene
+   sasu_ 5Et5W6 P 3L  [display,memory](business laptops)->conf  [closure,material](laptop sleeves or cases)->gene  [capacity,form factor,installation](internal ssds)->conf
+   sasu_ 5FRa6j . 3L  [display,memory](business laptops)->conf  [closure,material](laptop sleeves or cases)->gene  [capacity,form factor,installation](internal ssds)->conf
+== t-b09edfb4aa shape=one held=['storage'] field pass 44/46
+   train 5CAQAg P 1L  [*storage,display](business laptop)->no p  [processor,memory](business laptop)->gene  [processor](business laptop)->no p
+   train 5FRa6j P 1L  [*storage,display](business laptop)->no p  [processor,memory](business laptop)->gene  [processor](business laptop)->no p
+   sasu_ 5Et5W6 P 1L  [*storage,memory](laptop)->paci  [*storage](laptop)->requ/storage  [memory](laptop)->no p
+   sasu_ 5FRa6j P 1L  [*storage,display](laptop)->requ/storage  [processor,memory](laptop)->gene  [processor](laptop)->no p
+== t-bc24d70fa8 shape=several held=['storage', 'style'] field pass 2/46
+   train 5CAQAg . 2L  [*storage,memory](business laptop)->gene  [*storage](business laptop)->requ/storage  [color](planter)->conf
+   train 5FRa6j . 2L  [*storage,memory](business laptops)->gene  [*storage](business laptops)->requ/storage  [color](oval planters)->conf
+   sasu_ 5Et5W6 . 2L  [*storage,memory](business laptops)->gene  [*storage](business laptops)->requ/storage  [color](oval planter)->conf
+   sasu_ 5FRa6j P 2L  [*storage,memory](business laptop)->gene  [*storage](business laptop)->requ/storage  [*style](oval planter)->requ/style
+== t-c5cf522d5b shape=one held=['storage'] field pass 39/46
+   train 5CAQAg P 1L  [*storage,processor](laptop)->paci  [*storage](laptop)->requ/storage  [processor](laptop)->no p
+   train 5FRa6j . 1L  [*storage,processor](business laptop)->paci  [*storage](business laptop)->requ/storage  [processor](business laptop)->no p
+   sasu_ 5Et5W6 P 1L  [*storage,processor](business laptop)->paci  [*storage](business laptop)->requ/storage  [processor](business laptop)->gene
+   sasu_ 5FRa6j P 1L  [*storage,processor](business laptop)->paci  [*storage](business laptop)->requ/storage  [processor](business laptop)->gene
+== t-c92e4781a2 shape=one held=['style'] field pass 39/46
+   train 5CAQAg P 1L  [color,material](planter)->gene  [*style,support material](planter)->requ/style  [mounting](planter)->gene
+   train 5FRa6j P 1L  [color,material](planter)->gene  [*style,support material](planter)->requ/style  [mounting](planter)->gene
+   sasu_ 5Et5W6 P 1L  [color,*style](planter)->requ/style  [material,height](planter)->gene  [material](planter)->no p
+   sasu_ 5FRa6j P 1L  [color,material](oval planter)->gene  [*style,mounting](oval planter)->requ/style  [support material](oval planter)->no p
+== t-d2e51af3c6 shape=one held=[] field pass 28/46
+   train 5CAQAg P 1L  [color,material](planter)->gene  [height,width](planter)->no p  [depth,shape,pack size](planter)->gene
+   train 5FRa6j P 1L  [color,material](planter)->gene  [height,width](planter)->no p  [depth,care,mounting](planter)->gene
+   sasu_ 5Et5W6 P 1L  [color,material](planter)->gene  [height,width](planter)->gene  [depth,diameter,shape](planter)->gene
+   sasu_ 5FRa6j . 1L  [color,material](planter)->gene  [height,width](planter)->gene  [depth,style,shape](planter)->gene
+== t-e797012cb9 shape=several held=[] field pass 0/46
+   train 5CAQAg . 3L  [position,part type](sway bars & parts)->conf  [bluetooth,screen size](car stereo receivers)->conf  [position,make,type](rotors)->paci
+   train 5FRa6j . 0L  [position,part type](sway bars & parts)->conf  [bluetooth,screen size](car stereo receivers)->conf  [position,make,type](rotors)->paci
+   sasu_ 5Et5W6 . 5L  [part type,color](sway bars & parts)->paci  [part type](sway bars & parts)->gene  [bluetooth](car stereo receivers)->conf
+   sasu_ 5FRa6j . 6L  [make,position](sway bars & parts)->paci  [make](sway bars & parts)->gene  [bluetooth](car stereo receivers)->conf
+== t-efb4ad53c5 shape=one held=[] field pass 44/46
+   train 5CAQAg P 1L  [size,color](planter)->no p  [material,pack size](planter)->no p  [shape,height,drainage](planter)->no p
+   train 5FRa6j P 1L  [pack size,material](planters)->no p  [shape,color](planters)->gene  [shape](planters)->no p
+   sasu_ 5Et5W6 P 1L  [color,style](planters)->gene  [color](planters)->no p  [style](planters)->no p
+   sasu_ 5FRa6j P 1L  [material,color](planter)->gene  [pack size,shape](planter)->no p  [height,mounting,drainage](planter)->no p
+== t-f1e0d7810b shape=several held=['display', 'form factor'] field pass 0/46
+   train 5CAQAg . 2L  [color,*display](business laptops)->gene  [color](business laptops)->gene  [interface](internal ssds)->gene
+   train 5FRa6j . 0L  [color,storage](business laptop)->gene  [color](business laptop)->gene  [type](screen protector for a laptop and monitor)->gene
+   sasu_ 5Et5W6 . 3L  [color,*display](business laptop)->gene  [color](business laptop)->conf  [coverage](screen protector)->gene
+   sasu_ 5FRa6j . 2L  [*display,storage](business laptops)->gene  [*display](business laptops)->requ/display  [size](screen protector)->gene
+== t-f946f4e6b3 shape=one held=[] field pass 6/46
+   train 5CAQAg . 1L  [storage capacity,cache](internal hard drive)->no p  [options,drive type](internal hard drive)->gene  [interface,form factor,condition](internal hard drive)->gene
+   train 5FRa6j . 1L  [capacity,interface](internal hard drive)->no p  [form factor,cache](internal hard drive)->gene  [options,drive type,transfer speed](internal hard drive)->gene
+   sasu_ 5Et5W6 . 1L  [capacity,form factor](internal hard drive)->no p  [interface,condition](internal hard drive)->gene  [cache,drive type,transfer speed](internal hard drive)->gene
+   sasu_ 5FRa6j . 1L  [capacity,form factor](internal hard drive)->no p  [interface,cache](internal hard drive)->gene  [condition,drive type,installation](internal hard drive)->gene
+== t-fa91401549 shape=several held=['color', 'processor'] field pass 18/46
+   train 5CAQAg . 3L  [*processor,display](business laptops)->requ/processor  [*color,depth,height](planters)->gene  [<I chose the business laptops in your cart because >](-)->gene
+   train 5FRa6j . 3L  [*processor,display](business laptops)->requ/processor  [*color,depth,height](planters)->gene  [<Would you like me to walk you through the laptop c>](-)->gene
+   sasu_ 5Et5W6 P 3L  [*processor,memory](business laptops)->requ/processor  [*color,height](planters)->paci  [*color](planters)->requ/color
+   sasu_ 5FRa6j P 3L  [*processor,memory](business laptops)->requ/processor  [*color,height](planters)->paci  [*color](planters)->requ/color

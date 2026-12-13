@@ -1,0 +1,12 @@
+race 49: orders 1796 replayed 1796
+  own    v13: orders with a fire passed 0 (0 tasks) failed 0 (0 tasks); moved passed 0 failed 0
+  own    v14: orders with a fire passed 0 (0 tasks) failed 0 (0 tasks); moved passed 0 failed 0
+  own+5  v13: orders with a fire passed 0 (0 tasks) failed 4 (1 tasks); moved passed 0 failed 0
+  own+5  v14: orders with a fire passed 0 (0 tasks) failed 0 (0 tasks); moved passed 0 failed 0
+  20     v13: orders with a fire passed 1 (1 tasks) failed 12 (3 tasks); moved passed 0 failed 2
+  20     v14: orders with a fire passed 0 (0 tasks) failed 2 (2 tasks); moved passed 0 failed 2
+  v14 fire events not in v13 (20 steps): [] 0
+  removed fire ('failed', 't-c2390a031d') orders 10 moved 0 left [5, 5, 5, 5, 5, 5, 8, 8, 9, 10] targets [((), 10)]
+  removed fire ('passed', 't-c2390a031d') orders 1 moved 0 left [2] targets [((), 1)]
+  silent_on v13 True -> v14 False (need, matched fact keys, v13 need_holds):
+     11 ('maximum download speed: 1 gbps & above', ('max download speed',), False)

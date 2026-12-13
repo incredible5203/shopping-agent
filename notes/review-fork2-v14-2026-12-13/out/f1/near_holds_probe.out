@@ -1,0 +1,15 @@
+v14 source sha256 b20147dc
+_near_holds('waterproof', 'Waterproof: No') = True
+_near_holds('waterproof', 'false') = False
+_near_holds('yes', 'yes') = True
+_near_holds('10', '10') = True
+_near_holds('10', '10 oz') = True
+_near_holds('leather', 'faux leather') = True
+_near_holds('silk', 'silky') = True
+_near_holds('1000 watts', '10000 watts') = True
+_near_holds('2.5', '256-bit aes') = True
+_near_holds('2.5', '25°C to 70°C') = True
+_near_holds('2.5', '12.5') = True
+_near_holds('2.5', '256gb ssd') = True
+_near_holds('2.5', '2.5 inch') = True
+_near_holds('2.5', '3.5"') = False

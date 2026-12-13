@@ -1,0 +1,13 @@
+PART 1: two needs on one line
+   v13: silent_on material=n/a events=[('silent_search', 'material: leather', 'p-b00000000002', True)] searches=['{"query": "leather brown"}'] -> bought ['p-b00000000002']
+        replies=['Not run yet. p-a00000000001 states nothing for "material: leather". Aura searched for "leather" and swapped in p-b00000000002, whose record states every require', '{"status":"ordered","order":{"lines":[{"item_id":"p-b00000000002","quantity":1,"price":60}],"total":60}} [episode finished]']
+   v14: silent_on material=n/a events=[('silent_search', 'color: brown', 'p-b00000000002', True)] searches=['{"query": "brown leather"}'] -> bought ['p-b00000000002']
+        replies=['Not run yet. p-a00000000001 states nothing for "color: brown". Aura searched for "brown" and swapped in p-b00000000002, whose record states every requirement of', '{"status":"ordered","order":{"lines":[{"item_id":"p-b00000000002","quantity":1,"price":60}],"total":60}} [episode finished]']
+PART 2: B unread, reachable by "leather" but not by "brown" (B colour stated as "chestnut")
+   v13: events=[('silent_search', 'material: leather', 'p-b00000000002', True)] searches=['{"query": "leather chestnut"}'] -> bought ['p-b00000000002']
+        replies=['Not run yet. p-a00000000001 states nothing for "material: leather". Aura searched for "leather" and swapped in p-b00000000002, whose record states every require', '{"status":"ordered","order":{"lines":[{"item_id":"p-b00000000002","quantity":1,"price":60}],"total":60}} [episode finished]']
+   v14: events=[('silent_search', 'color: chestnut', 'p-b00000000002', True)] searches=['{"query": "chestnut leather"}'] -> bought ['p-b00000000002']
+        replies=['Not run yet. p-a00000000001 states nothing for "color: chestnut". Aura searched for "chestnut" and swapped in p-b00000000002, whose record states every requirem', '{"status":"ordered","order":{"lines":[{"item_id":"p-b00000000002","quantity":1,"price":60}],"total":60}} [episode finished]']
+PART 3: which cart the model review sees, and when
+   v13: review calls=[{'checkout_call': 2, 'cart': ['p-b00000000002'], 'prompt_has_Waterproof_No': False}] ended=('bought', {'p-a00000000001': 0, 'p-b00000000002': 1}) replies=['Not run yet. p-a00000000001 states nothing for "water resistance: waterproof". Aura searched for "waterproof" and swappe', '{"status":"ordered","order":{"lines":[{"item_id":"p-b00000000002","quantity":1,"price":60}],"total":60}} [episode finish']
+   v14: review calls=[{'checkout_call': 1, 'cart': ['p-a00000000001'], 'prompt_has_Waterproof_No': True}] ended=('bought', {'p-a00000000001': 1}) replies=['{"status":"ordered","order":{"lines":[{"item_id":"p-a00000000001","quantity":1,"price":50}],"total":50}} [episode finish']

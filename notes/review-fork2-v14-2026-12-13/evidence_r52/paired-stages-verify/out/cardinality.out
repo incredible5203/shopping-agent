@@ -1,0 +1,30 @@
+held-back (run, property) rows 288 cardinality tertile cuts 25 51
+  high(>51)    train: never asked 17/44 (39%), heard 17/44 | sasu_v8: never asked 12/44 (27%), heard 20/44
+  low(<=25)    train: never asked 12/46 (26%), heard 27/46 | sasu_v8: never asked 6/46 (13%), heard 31/46
+  mid(<=51)    train: never asked 19/46 (41%), heard 20/46 | sasu_v8: never asked 21/46 (46%), heard 19/46
+  no key       train: never asked 1/8 (12%), heard 6/8 | sasu_v8: never asked 0/8 (0%), heard 7/8
+by world x bin (never asked train vs sasu)
+  w-0a1d high(>51)    train 8/18  sasu 4/18
+  w-0a1d low(<=25)    train 0/6  sasu 0/6
+  w-0a1d mid(<=51)    train 6/16  sasu 2/16
+  w-8e8a high(>51)    train 7/20  sasu 7/20
+  w-8e8a low(<=25)    train 5/18  sasu 1/18
+  w-8e8a mid(<=51)    train 6/16  sasu 7/16
+  w-8e8a no key       train 1/8  sasu 0/8
+  w-b8a5 high(>51)    train 2/6  sasu 1/6
+  w-b8a5 low(<=25)    train 7/22  sasu 5/22
+  w-b8a5 mid(<=51)    train 7/14  sasu 12/14
+first-listed property distinct-value count, median (n)
+   ('sasu_v8', 'w-0a1d') 38 113 mean 48.2
+   ('sasu_v8', 'w-8e8a') 41 157 mean 47.3
+   ('sasu_v8', 'w-b8a5') 16.0 114 mean 30.6
+   ('train', 'w-0a1d') 45.0 108 mean 47.6
+   ('train', 'w-8e8a') 36.0 158 mean 42.6
+   ('train', 'w-b8a5') 16 103 mean 26.1
+all listed property distinct-value count, median (n)
+   ('sasu_v8', 'w-0a1d') 30.0 254 mean 44.8
+   ('sasu_v8', 'w-8e8a') 36 291 mean 41.9
+   ('sasu_v8', 'w-b8a5') 16.0 248 mean 26.2
+   ('train', 'w-0a1d') 30 245 mean 42.7
+   ('train', 'w-8e8a') 36.0 290 mean 40.9
+   ('train', 'w-b8a5') 16.0 236 mean 26.9

@@ -1,0 +1,16 @@
+v14 departures 208  stage_map keys 208
+in v14 but not in map: []
+in map but not v14 departures: []
+request reading            items  23 v0  14 v8  23
+planning                   items  15 v0  14 v8  15
+interview/dialogue         items   3 v0   0 v8   3
+reply hearing              items  11 v0   0 v8  11
+search/fill                items  11 v0  11 v8  11
+choice/checkout checks     items  60 v0  33 v8  59
+ending/decline             items  18 v0  11 v8  18
+gates/process steps        items  19 v0   0 v8  19
+cost/limits                items  33 v0  26 v8  33
+tool-schema handling       items  15 v0   7 v8  15
+TOTAL 208 116 207
+gate items: ['CartGate._state', 'CartGate.basket_sig', 'CartGate.cart_empty', 'CartGate.code_gate', 'CartGate.code_gate_text', 'CartGate.gate', 'CartGate.gate_due', 'CartGate.gate_prompt', 'CartGate.refusal_stands', 'CartGate.shelf_offer_text', 'CartLines.set_cart', 'SearchDepth.run_cart', 'Request.keep_messages', 'Request.read_process', 'CONDITIONAL_STEP', 'HOLD_REPLY', 'SHOW_STEP', '_step_core', '_second_person']
+gate items present in source? ['CartGate._state', 'CartGate.gate', 'CartGate.gate_due', 'CartGate.gate_prompt', 'CartLines.set_cart', 'SearchDepth.run_cart', 'Request.keep_messages', 'Request.read_process']

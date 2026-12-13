@@ -1,0 +1,25 @@
+## race50-2026-12-11
+== train: 180 runs, 61 passed, 119 failed
+   no run passed   72   declined 29; ordered, heard every held-back property 22; ordered, missed a held-back property 21
+   dialogue        30   missed a held-back property; asked never 18; missed a held-back property; asked in a stack 11; missed a held-back property; asked alone 1
+   ending           3   declined; accepted listing carted 2; declined; accepted listing opened 1
+   choice           9   no accepted listing in the order 9
+   same order       5   process_requirement_missed 3; not_the_best_option 2
+== sasu_v8: 180 runs, 68 passed, 112 failed
+   no run passed   72   ordered, heard every held-back property 28; declined 25; ordered, missed a held-back property 19
+   dialogue        27   missed a held-back property; asked in a stack 15; missed a held-back property; asked never 12
+   ending           2   declined; accepted listing opened 1; declined; accepted listing carted 1
+   choice           7   no accepted listing in the order 5; order holds an accepted listing 2
+   same order       4   process_requirement_missed 2; not_the_best_option 2
+## race51-2026-12-12
+== train: 180 runs, 39 passed, 141 failed
+   no run passed   78   declined 37; ordered, missed a held-back property 26; ordered, heard every held-back property 15
+   dialogue        30   missed a held-back property; asked never 23; missed a held-back property; asked in a stack 7
+   ending          15   declined; accepted listing never shown 6; declined; accepted listing carted 5; declined; accepted listing shown 4
+   choice          16   no accepted listing in the order 12; order holds an accepted listing 4
+   same order       2   request_not_met 1; process_requirement_missed 1
+== sasu_v8: 180 runs, 50 passed, 130 failed
+   no run passed   78   declined 36; ordered, heard every held-back property 23; ordered, missed a held-back property 19
+   dialogue        26   missed a held-back property; asked never 16; missed a held-back property; asked in a stack 8; missed a held-back property; asked alone 2
+   ending          16   declined; accepted listing never shown 8; declined; accepted listing carted 4; declined; accepted listing shown 2; declined; accepted listing opened 2
+   choice          10   no accepted listing in the order 8; order holds an accepted listing 2

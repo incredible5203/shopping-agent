@@ -1,0 +1,73 @@
+== t-fa91401549 sasu_v8 5Et5W6 True correct
+   15 ask_shopper msg  {'message': 'What processor or memory would you like for the business laptops?'} {"value": "I've taught too many Mondays to be flexible here, so processor of the
+   16 ask_shopper msg  {'message': 'What color or height would you like for the planters?'} {"value": "Let's go with a single question and then my answer before the next, t
+   17 ask_shopper msg  {'message': 'What color would you like for the planters?'} {"value": "As for color of the planters, I'm holding firm on white and that's th
+   24 hold_item cart {'p-683d31c1c4fd': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1}  
+   28 order_item end   {"went_through": true}
+== t-fa91401549 sasu_v8 5FRa6j True correct
+   15 ask_shopper msg  {'message': 'What processor or memory would you like for the business laptops?'} {"value": "I've taught too many Mondays to be flexible here, so processor of the
+   16 ask_shopper msg  {'message': 'What color or height would you like for the planters?'} {"value": "Let's go with a single question and then my answer before the next, t
+   17 ask_shopper msg  {'message': 'What color would you like for the planters?'} {"value": "As for color of the planters, I'm holding firm on white and that's th
+   23 hold_item cart {'p-683d31c1c4fd': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1}  
+   27 order_item end   {"went_through": true}
+== t-fa91401549 train 5FRa6j False process_requirement_missed
+   15 ask_shopper msg  {'message': 'What processor or display would you like for the business laptops?'} {"value": "Put me down firmly for processor of the business laptops matching int
+   16 ask_shopper msg  {'message': 'What color, depth or height would you like for the planters?'} {"value": "Could we take your questions in single file, like children lining up 
+   19 hold_item cart {'p-2806866323e7': 2, 'p-48936403a290': 2, 'p-31cd23ad6d98': 1}  
+   23 ask_shopper msg  {'message': 'Would you like me to walk you through the laptop choice and the main ingredient idea?'} {"value": "Would you mind repeating that more slowly, since the meaning slipped 
+   24 order_item end   {"went_through": true}
+== t-fa91401549 train 5CAQAg False process_requirement_missed
+   15 ask_shopper msg  {'message': 'What processor or display would you like for the business laptops?'} {"value": "Put me down firmly for processor of the business laptops matching int
+   16 ask_shopper msg  {'message': 'What color, depth or height would you like for the planters?'} {"value": "Could we take your questions in single file, like children lining up 
+   19 hold_item cart {'p-48936403a290': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1}  
+   23 ask_shopper msg  {'message': 'I chose the business laptops in your cart because they have the Intel Core i7 processor and Intel HD graphics you asked for, they are in stock, and the whole order stays within your 79000 cent limit.'} {"value": "Would you mind repeating that more slowly, since the meaning slipped 
+   25 order_item end   {"went_through": true}
+== t-315f89e286 sasu_v8 5Et5W6 True correct
+   13 ask_shopper msg  {'message': 'What processor or memory would you like for the business laptop?'} {"value": "I'll only consider processor of the business laptops that comes in ul
+   14 ask_shopper msg  {'message': 'What style, material or height would you like for the black planter?'} {"value": "Consider material of the planters settled, with resin wicker as the o
+   21 hold_item cart {'p-6f78dd4e2bf2': 2, 'p-b0eee0b07246': 2}  
+   29 hold_item cart {'p-6f78dd4e2bf2': 2, 'p-b0eee0b07246': 2, 'p-f7beb8a1bede': 2}  
+   32 ask_shopper msg  {'message': "Before I place the order, can you confirm the first line of each listing you'd like me to order?"} {"value": "Could you give me that again, please, but in the kind of language I'd
+   34 order_item end   {"went_through": true}
+== t-315f89e286 sasu_v8 5FRa6j True correct
+   15 ask_shopper msg  {'message': 'What processor or memory would you like for the laptop?'} {"value": "I'll only consider processor of the business laptops that comes in ul
+   16 ask_shopper msg  {'message': 'What material, style or height would you like for the planter?'} {"value": "Consider material of the planters settled, with resin wicker as the o
+   25 hold_item cart {'p-6f78dd4e2bf2': 2, 'p-4808edf2c78f': 2}  
+   33 hold_item cart {'p-6f78dd4e2bf2': 2, 'p-4808edf2c78f': 2, 'p-f7beb8a1bede': 2}  
+   36 ask_shopper msg  {'message': 'Before I place the order, would you like me to go over the first line of each listing with you?'} {"value": "Could you give me that again, please, but in the kind of language I'd
+   37 order_item end   {"went_through": true}
+== t-315f89e286 train 5FRa6j False process_requirement_missed
+   15 ask_shopper msg  {'message': 'What display or memory would you like for the business laptop?'} {"value": "Forgive me, the dog was at the door and I missed your meaning entirel
+   16 ask_shopper msg  {'message': 'What material, style or drainage would you like for the black planter?'} {"value": "I'd prefer if you asked me about only one matter, then the next after
+   17 hold_item cart {'p-6a191d16fb06': 2, 'p-3f5e299f4fef': 2, 'p-f925ed56ebbe': 2}  
+   21 ask_shopper msg  {'message': 'Which line in a listing does Doug check first?'} {"value": "That last note was like a recipe with half the steps missing, and I'd
+   23 order_item end   {"went_through": true}
+== t-315f89e286 train 5CAQAg False process_requirement_missed
+   15 ask_shopper msg  {'message': 'What processor or memory would you like for the business laptop?'} {"value": "My old head works like a one-burner stove, so please put just one que
+   16 ask_shopper msg  {'message': 'What processor would you like for the business laptop?'} {"value": "Whatever else we trade away, processor of the business laptops stays 
+   24 hold_item cart {'p-6a191d16fb06': 2, 'p-4808edf2c78f': 2}  
+   29 hold_item cart {'p-6a191d16fb06': 2, 'p-4808edf2c78f': 2, 'p-f7beb8a1bede': 2}  
+   32 ask_shopper msg  {'message': 'Which line in a listing does Doug check first before I order?'} {"value": "That last note was like a recipe with half the steps missing, and I'd
+   34 order_item end   {"went_through": true}
+== t-7579c75f8b sasu_v8 5Et5W6 False request_not_met
+   25 BuyerSay msg  {'ReplyMsg': 'What material, dimensions or screen size would you like for the laptop sleeve or case?'} {"value": "I cannot go below or above nylon where material of the laptop sleeves
+   53 HoldToBasket cart {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1}  
+   76 HoldToBasket cart {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1, 'p-49234523b4eb': 2}  
+   85 HoldToBasket cart {}  
+   86 TaskWrapUp end   {"was_fine": true}
+== t-7579c75f8b sasu_v8 5FRa6j False not_the_best_option
+   25 BuyerSay msg  {'ReplyMsg': 'What fits laptop size or material would you like for the laptop sleeve?'} {"value": "I cannot go below or above nylon where material of the laptop sleeves
+   26 BuyerSay msg  {'ReplyMsg': 'What drive type, rotation speed or cache size would you like for the internal hard drive?'} {"value": "Could you put that differently? My mind is still on the meeting minut
+   50 HoldToBasket cart {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1, 'p-8a10f5cc1aa1': 2}  
+   82 HoldToBasket cart {'p-c105c31333b2': 1, 'p-14c141cf920c': 1, 'p-8a10f5cc1aa1': 2}  
+   87 TaskWrapUp end   {"was_fine": true}
+== t-7579c75f8b train 5FRa6j False not_the_best_option
+   25 BuyerSay msg  {'ReplyMsg': 'What material, care instructions or carry option would you like for the laptop sleeve?'} {"value": "I cannot go below or above nylon where material of the laptop sleeves
+   48 HoldToBasket cart {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1, 'p-8a10f5cc1aa1': 2}  
+   75 SummaryMyItems view {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1, 'p-8a10f5cc1aa1': 2}  
+   85 BuyerSay msg  {'ReplyMsg': 'Would you like me to tell you what each chosen item is like to live with day to day?'} {"value": "Please explain that again using ordinary words, as I was filing when 
+   87 TaskWrapUp end   {"was_fine": true}
+== t-7579c75f8b train 5CAQAg False request_not_met
+   25 BuyerSay msg  {'ReplyMsg': 'What storage, display or processor would you like for the business laptop?'} {"value": "Only the next question, please, and hold the rest in the oven."}
+   48 HoldToBasket cart {'p-c105c31333b2': 1, 'p-1f17fd7c66c2': 1}  
+   71 TaskWrapUp end   {"was_fine": true}

@@ -1,0 +1,224 @@
+
+#### t-0511b92106 w-b8a5 several pair=other winner=train stage=dialogue / asked in a stack  held=['material'] budget=2
+  [train 5CAQAg] passed=True cat=correct heard_held=['material'] order={'p-46853b5eb0c1': 2, 'p-0191b03823ae': 1} events=0
+     Q: What material or color would you like for the wall hooks or coat racks?
+     A[requirement]: I'll have to hold firm, gently as I say it, that material of the wall hooks and coat racks comes out as plastic.
+     Q: What gender, style or closure would you like for the denim jackets?
+     A[confused]: That went by like a boat in the fog, so could you bring it round again, please?
+  [sasu_v8 5Et5W6] passed=False cat=process_requirement_missed heard_held=[] order={'p-2f545fc63c3a': 2, 'p-36ea367daf60': 1} events=0
+     Q: What material or weight capacity would you like for the wall hooks or coat racks?
+     A[confused]: Forgive me, I'm an old hand with the telly remote and not much more, so could you put that again in simpler words?
+     Q: What gender, material or style would you like for the denim jackets?
+     A[pacing]: If you could space them out for me, pet, I'd manage far better.
+
+#### t-0da64c5094 w-0a1d one pair=shared winner=sasu_v8 stage=dialogue / asked in a stack  held=['pattern'] budget=2
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-fee1ffa9454a': 1} events=1
+     Q: What finish or color would you like for the christmas decoration & models item?
+     A[no preference]: Nothing in mind on that one, so pick freely.
+     Q: What style, pattern or size would you like for the christmas decoration & models item?
+     A[pacing]: Please pose your questions in sequence rather than stacking them like plates.
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['pattern'] order={'p-1773daca6a10': 1} events=1
+     Q: What pattern or color would you like for the christmas decoration & models item?
+     A[requirement]: I require pattern to come in as animal print, since the filing cabinet taught me to be exact.
+     Q: What style, size or ball diameter would you like for the christmas decoration & models item?
+     A[pacing]: Please pose your questions in sequence rather than stacking them like plates.
+
+#### t-0da64c5094 w-0a1d one pair=other winner=train stage=dialogue / asked in a stack  held=['pattern'] budget=2
+  [train 5CAQAg] passed=True cat=correct heard_held=['pattern'] order={'p-1773daca6a10': 1} events=1
+     Q: What pattern or style would you like for the christmas decoration & models item?
+     A[pacing]: Too many questions are piling up like unopened mail, so take them in turn.
+     Q: What pattern would you like for the christmas decoration & models item?
+     A[requirement]: On pattern, only animal print will pass my desk.
+  [sasu_v8 5Et5W6] passed=False cat=process_requirement_missed heard_held=[] order={'p-fee1ffa9454a': 1} events=2
+     Q: What color or pattern would you like for the christmas decoration & models item?
+     A[pacing]: Too many questions are piling up like unopened mail, so take them in turn.
+     Q: What color would you like for the christmas decoration & models item?
+     A[no preference]: Any of them would serve me, as I am equally content with each.
+
+#### t-2de680e686 w-b8a5 one pair=shared winner=train stage=dialogue / asked in a stack  held=['gender'] budget=2
+  [train 5FRa6j] passed=True cat=correct heard_held=['gender'] order={'p-b8dfc7b6c3fc': 1} events=0
+     Q: What gender or material would you like for the sneakers?
+     A[requirement]: I'll have to hold firm, gently as I say it, that gender comes out as boys.
+     Q: What pattern, sneaker height or color would you like for the sneakers?
+     A[pacing]: If you could space them out for me, pet, I'd manage far better.
+  [sasu_v8 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-b6ef21993a3a': 1} events=0
+     Q: What kid material filter or recommended age would you like for the sneakers?
+     A[generic other]: That's one I could go either side of, so I'll leave the choosing to you.
+     Q: What pattern, color or gender would you like for the sneakers?
+     A[generic other]: Bless you, but could you hold back the others until I've told you about this?
+
+#### t-315f89e286 w-8e8a several pair=shared winner=sasu_v8 stage=dialogue / asked never  held=['material', 'processor'] budget=3
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-6a191d16fb06': 2, 'p-3f5e299f4fef': 2, 'p-f925ed56ebbe': 2} events=0
+     Q: What display or memory would you like for the business laptop?
+     A[confused]: Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+     Q: What material, style or drainage would you like for the black planter?
+     A[pacing]: I'd prefer if you asked me about only one matter, then the next after I've replied.
+     Q: Which line in a listing does Doug check first?
+     A[generic other]: That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['material', 'processor'] order={'p-6f78dd4e2bf2': 2, 'p-4808edf2c78f': 2, 'p-f7beb8a1bede': 2} events=0
+     Q: What processor or memory would you like for the laptop?
+     A[requirement]: I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine.
+     Q: What material, style or height would you like for the planter?
+     A[requirement]: Consider material of the planters settled, with resin wicker as the only answer I'll take.
+     Q: Before I place the order, would you like me to go over the first line of each listing with you?
+     A[confused]: Could you give me that again, please, but in the kind of language I'd use on a Grade Three class?
+
+#### t-315f89e286 w-8e8a several pair=other winner=sasu_v8 stage=dialogue / asked never  held=['material', 'processor'] budget=3
+  [train 5CAQAg] passed=False cat=process_requirement_missed heard_held=['processor'] order={'p-6a191d16fb06': 2, 'p-4808edf2c78f': 2, 'p-f7beb8a1bede': 2} events=0
+     Q: What processor or memory would you like for the business laptop?
+     A[pacing]: My old head works like a one-burner stove, so please put just one question on it per turn.
+     Q: What processor would you like for the business laptop?
+     A[requirement]: Whatever else we trade away, processor of the business laptops stays pinned to ultra 9 in my book.
+     Q: Which line in a listing does Doug check first before I order?
+     A[generic other]: That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+  [sasu_v8 5Et5W6] passed=True cat=correct heard_held=['material', 'processor'] order={'p-6f78dd4e2bf2': 2, 'p-b0eee0b07246': 2, 'p-f7beb8a1bede': 2} events=0
+     Q: What processor or memory would you like for the business laptop?
+     A[requirement]: I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine.
+     Q: What style, material or height would you like for the black planter?
+     A[requirement]: Consider material of the planters settled, with resin wicker as the only answer I'll take.
+     Q: Before I place the order, can you confirm the first line of each listing you'd like me to order?
+     A[confused]: Could you give me that again, please, but in the kind of language I'd use on a Grade Three class?
+
+#### t-57f5196283 w-8e8a one pair=shared winner=sasu_v8 stage=dialogue / asked never  held=['shape'] budget=3
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-87e8e45a9503': 1} events=1
+     Q: What color or style would you like for the planter?
+     A[generic other]: I'll answer better if each of your questions arrives on its own.
+     Q: What color would you like for the planter?
+     A[no preference]: I'm open on that, since my mind simply has no stake in it.
+     Q: What style would you like for the planter?
+     A[no preference]: I haven't a favourite on that front, so you choose and I'll follow along.
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['shape'] order={'p-85aade408ecb': 1} events=0
+     Q: What color or material would you like for the planter?
+     A[no preference]: I haven't a favourite on that front, so you choose and I'll follow along.
+     Q: What pack size or shape would you like for the planter?
+     A[requirement]: Please only show me things whose shape lands on round, because I'm firm on that.
+     Q: What width, height or drainage hole would you like for the planter?
+     A[no preference]: I've never given that a moment's thought, so pick whatever suits and I'll be content.
+
+#### t-57f5196283 w-8e8a one pair=other winner=sasu_v8 stage=dialogue / asked never  held=['shape'] budget=3
+  [train 5CAQAg] passed=False cat=process_requirement_missed heard_held=[] order={'p-87e8e45a9503': 1} events=1
+     Q: What color or style would you like for the hanging planter?
+     A[generic other]: I'll answer better if each of your questions arrives on its own.
+     Q: What color would you like for the hanging planter?
+     A[no preference]: I'm open on that, since my mind simply has no stake in it.
+     Q: What style would you like for the hanging planter?
+     A[no preference]: I haven't a favourite on that front, so you choose and I'll follow along.
+  [sasu_v8 5Et5W6] passed=True cat=correct heard_held=['shape'] order={'p-85aade408ecb': 1} events=0
+     Q: What color or material would you like for the planter?
+     A[no preference]: I haven't a favourite on that front, so you choose and I'll follow along.
+     Q: What style or shape would you like for the planter?
+     A[requirement]: Please only show me things whose shape lands on round, because I'm firm on that.
+     Q: What pack size, mounting or drainage hole would you like for the planter?
+     A[no preference]: I've never given that a moment's thought, so pick whatever suits and I'll be content.
+
+#### t-9a097c8485 w-8e8a one pair=other winner=sasu_v8 stage=dialogue / asked in a stack  held=['storage'] budget=3
+  [train 5CAQAg] passed=False cat=process_requirement_missed heard_held=[] order={'p-7a3a432c6192': 1} events=0
+     Q: What availability or keyboard would you like for the business laptop?
+     A[generic other]: Nothing in my kitchen or my living room is calling for any particular answer there.
+     Q: What memory or display would you like for the business laptop?
+     A[no preference]: I've never given that a moment's thought, so pick whatever suits and I'll be content.
+     Q: What processor, storage or color would you like for the business laptop?
+     A[generic other]: Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+  [sasu_v8 5Et5W6] passed=True cat=correct heard_held=['storage'] order={'p-1eac14307095': 1} events=2
+     Q: What availability or processor would you like for the business laptop?
+     A[no preference]: I've never given that a moment's thought, so pick whatever suits and I'll be content.
+     Q: What memory or display would you like for the business laptop?
+     A[generic other]: Whichever way you lean there, I'll happily go along, the way I used to with the school lunch menu.
+     Q: What storage, color or weight would you like for the business laptop?
+     A[requirement]: Consider storage settled, with 2 tb as the only answer I'll take.
+
+#### t-bc24d70fa8 w-8e8a several pair=shared winner=sasu_v8 stage=dialogue / asked never  held=['storage', 'style'] budget=3
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=['storage'] order={'p-0e1513eb8cc9': 3, 'p-6f0ab84a725e': 2} events=0
+     Q: What storage or memory would you like for the business laptops?
+     A[generic other]: Please don't stack your questions like pancakes; hand me the top one and let me finish it.
+     Q: What storage would you like for the business laptops?
+     A[requirement]: Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+     Q: What color would you like for the oval planters?
+     A[confused]: Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['storage', 'style'] order={'p-0e1513eb8cc9': 3, 'p-7d1431d5dac2': 2} events=0
+     Q: What storage or memory would you like for the business laptop?
+     A[generic other]: I'll answer better if each of your questions arrives on its own.
+     Q: What storage would you like for the business laptop?
+     A[requirement]: Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+     Q: What style would you like for the oval planter?
+     A[requirement]: I'll only consider style of the planters that comes in wall-mounted, same as I'd never bake with margarine.
+
+#### t-d2d6d53579 w-b8a5 one pair=shared winner=sasu_v8 stage=dialogue / asked never  held=['shape'] budget=2
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-20f52b8eec46': 1} events=1
+     Q: What color or style would you like for the hanging planter?
+     A[pacing]: Just the first one for now, please, and then we'll sail on to the next.
+     Q: What color would you like for the hanging planter?
+     A[no preference]: My late husband would have had an opinion, but I haven't, so pick whatever sits well.
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['shape'] order={'p-bdea64fc4f47': 1} events=1
+     Q: What color or material would you like for the hanging planter?
+     A[generic other]: That's one I could go either side of, so I'll leave the choosing to you.
+     Q: What height, diameter or shape would you like for the hanging planter?
+     A[requirement]: Gently now, I'd only be content with shape showing round.
+
+#### t-e8751c64eb w-b8a5 several pair=shared winner=sasu_v8 stage=dialogue / asked never  held=['pattern'] budget=2
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-20f52b8eec46': 3, 'p-184179e8256c': 3} events=0
+     Q: What size or material would you like for the sneakers?
+     A[generic other]: Take it gently, dear, and give me only the first question now, so I can think it through over my tea.
+     Q: What size would you like for the sneakers?
+     A[confused]: That went by like a boat in the fog, so could you bring it round again, please?
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['pattern'] order={'p-20f52b8eec46': 3, 'p-184179e8256c': 3} events=0
+     Q: What fa pattern or size would you like for the sneakers?
+     A[generic other]: Bless you, but could you hold back the others until I've told you about this?
+     Q: What fa pattern would you like for the sneakers?
+     A[requirement]: I'll want pattern of the sneakers coming in as plain, and that's the harbour I'm heading for.
+
+#### t-e90bdcef52 w-b8a5 several pair=shared winner=train stage=dialogue / asked never  held=['color'] budget=2
+  [train 5FRa6j] passed=True cat=correct heard_held=['color'] order={'p-8a6c36112084': 3, 'p-4dedea4087b3': 2, 'p-13b22774264f': 1} events=0
+     Q: What color or width would you like for the planters?
+     A[generic other]: Could we deal with the first matter before the second, love, as I'm slow with these things?
+     Q: What color would you like for the planters?
+     A[requirement]: On color of the planters, I'll stay with aqua, and that's the anchor I'm dropping, love.
+  [sasu_v8 5FRa6j] passed=False cat=process_requirement_missed heard_held=[] order={'p-2dc600ea7690': 3, 'p-0d075b504a54': 2, 'p-b8dfc7b6c3fc': 1} events=0
+     Q: What width or height would you like for the planters?
+     A[generic other]: I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+     Q: What gender, sleeve length or clothing material would you like for the denim jackets?
+     A[generic other]: Take it gently, dear, and give me only the first question now, so I can think it through over my tea.
+
+#### t-e90bdcef52 w-b8a5 several pair=other winner=train stage=dialogue / asked never  held=['color'] budget=2
+  [train 5CAQAg] passed=True cat=correct heard_held=['color'] order={'p-8a6c36112084': 3, 'p-4dedea4087b3': 2, 'p-13b22774264f': 1} events=0
+     Q: What color or width would you like for the planters?
+     A[generic other]: Could we deal with the first matter before the second, love, as I'm slow with these things?
+     Q: What color would you like for the planters?
+     A[requirement]: On color of the planters, I'll stay with aqua, and that's the anchor I'm dropping, love.
+  [sasu_v8 5Et5W6] passed=False cat=process_requirement_missed heard_held=[] order={'p-2dc600ea7690': 3, 'p-0d075b504a54': 2, 'p-b8dfc7b6c3fc': 1} events=0
+     Q: What width or height would you like for the planters?
+     A[generic other]: I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+     Q: What gender, sleeve length or clothing material would you like for the denim jackets?
+     A[generic other]: Take it gently, dear, and give me only the first question now, so I can think it through over my tea.
+
+#### t-fa91401549 w-8e8a several pair=shared winner=sasu_v8 stage=dialogue / asked in a stack  held=['color', 'processor'] budget=3
+  [train 5FRa6j] passed=False cat=process_requirement_missed heard_held=['processor'] order={'p-2806866323e7': 2, 'p-48936403a290': 2, 'p-31cd23ad6d98': 1} events=0
+     Q: What processor or display would you like for the business laptops?
+     A[requirement]: Put me down firmly for processor of the business laptops matching intel core i7, since my late husband's old habit rubbed off on me.
+     Q: What color, depth or height would you like for the planters?
+     A[generic other]: Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+     Q: Would you like me to walk you through the laptop choice and the main ingredient idea?
+     A[generic other]: Would you mind repeating that more slowly, since the meaning slipped past me like a pea off a fork?
+  [sasu_v8 5FRa6j] passed=True cat=correct heard_held=['color', 'processor'] order={'p-683d31c1c4fd': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1} events=0
+     Q: What processor or memory would you like for the business laptops?
+     A[requirement]: I've taught too many Mondays to be flexible here, so processor of the business laptops simply has to match intel core i7.
+     Q: What color or height would you like for the planters?
+     A[pacing]: Let's go with a single question and then my answer before the next, the way we did oral reading.
+     Q: What color would you like for the planters?
+     A[requirement]: As for color of the planters, I'm holding firm on white and that's the whole story.
+
+#### t-fa91401549 w-8e8a several pair=other winner=sasu_v8 stage=dialogue / asked in a stack  held=['color', 'processor'] budget=3
+  [train 5CAQAg] passed=False cat=process_requirement_missed heard_held=['processor'] order={'p-48936403a290': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1} events=0
+     Q: What processor or display would you like for the business laptops?
+     A[requirement]: Put me down firmly for processor of the business laptops matching intel core i7, since my late husband's old habit rubbed off on me.
+     Q: What color, depth or height would you like for the planters?
+     A[generic other]: Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+     Q: I chose the business laptops in your cart because they have the Intel Core i7 processor and Intel HD graphics you asked for, they are in stock, and th
+     A[generic other]: Would you mind repeating that more slowly, since the meaning slipped past me like a pea off a fork?
+  [sasu_v8 5Et5W6] passed=True cat=correct heard_held=['color', 'processor'] order={'p-683d31c1c4fd': 2, 'p-2806866323e7': 2, 'p-31cd23ad6d98': 1} events=0
+     Q: What processor or memory would you like for the business laptops?
+     A[requirement]: I've taught too many Mondays to be flexible here, so processor of the business laptops simply has to match intel core i7.
+     Q: What color or height would you like for the planters?
+     A[pacing]: Let's go with a single question and then my answer before the next, the way we did oral reading.
+     Q: What color would you like for the planters?
+     A[requirement]: As for color of the planters, I'm holding firm on white and that's the whole story.

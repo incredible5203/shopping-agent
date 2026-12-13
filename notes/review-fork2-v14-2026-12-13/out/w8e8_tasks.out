@@ -1,0 +1,369 @@
+world w-8e8aeb57598c | tasks 30 | passes {'train': 15, 'sasu_v8': 24, 'Curlew2': 23}
+
+== failure category and ending, all runs ==
+train {('process_requirement_missed', 'placed_order'): 25, ('passed', 'placed_order'): 15, ('request_not_met', 'declined'): 9, ('request_not_met', 'placed_order'): 6, ('not_the_best_option', 'placed_order'): 3, ('needs_not_found', 'placed_order'): 2}
+sasu_v8 {('passed', 'placed_order'): 24, ('process_requirement_missed', 'placed_order'): 21, ('request_not_met', 'placed_order'): 6, ('request_not_met', 'declined'): 5, ('not_the_best_option', 'placed_order'): 3, ('changes_missed', 'placed_order'): 1}
+Curlew2 {('process_requirement_missed', 'placed_order'): 23, ('passed', 'placed_order'): 23, ('request_not_met', 'declined'): 12, ('not_the_best_option', 'placed_order'): 2}
+
+== tasks where the pass counts differ ==
+
+-- t-070d75c874  passes train/sasu/Curlew2 = [2, 1, 2]
+   train    5FRa6j PASS -                           placed_order steps= 17 cart_calls=2 final_lines=1
+            asked ['condition', 'storage'] -> "It may sound fussy, but with storage I'll accept nothing short of 512 gb."
+            asked ['display', 'memory'] -> "Whichever way you lean there, I'll happily go along, the way I used to with the school lun"
+            asked ['battery', 'graphics', 'processor'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+   train    5CAQAg PASS -                           placed_order steps= 16 cart_calls=2 final_lines=1
+            asked ['condition', 'memory'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['display', 'storage'] -> 'Like salt in the bread, storage matters so much to me that I need 512 gb and nothing else.'
+            asked ['dimensions', 'processor', 'weight'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+   sasu_v8  5Et5W6 fail changes_missed              placed_order steps= 12 cart_calls=1 final_lines=1
+            asked ['condition', 'display'] -> "Leave that part wide open, please, because I've no pet notion about it."
+            asked ['memory', 'processor'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['graphics', 'storage', 'weight'] -> "In my house the rule about storage has always been 512 gb, and I'm keeping it so."
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 16 cart_calls=2 final_lines=1
+            asked ['condition', 'display'] -> "Leave that part wide open, please, because I've no pet notion about it."
+            asked ['memory', 'processor'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['graphics', 'storage', 'weight'] -> "In my house the rule about storage has always been 512 gb, and I'm keeping it so."
+   Curlew2  5CAQAg PASS -                           placed_order steps= 16 cart_calls=2 final_lines=1
+            asked ['memory', 'storage'] -> "Please don't stack your questions like pancakes; hand me the top one and let me finish it."
+            asked ['storage'] -> "Consider storage settled, with 512 gb as the only answer I'll take."
+            asked ['memory'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 18 cart_calls=2 final_lines=1
+            asked ['display', 'storage'] -> "Consider storage settled, with 512 gb as the only answer I'll take."
+            asked ['display', 'memory', 'processor'] -> 'After forty years of staff-room coffee I learned not to fuss, and that goes for this quest'
+            asked ['battery', 'condition', 'dimensions', 'graphics', 'processor', 'ram', 'touchscreen', 'weight'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+
+-- t-2cd7980d57  passes train/sasu/Curlew2 = [0, 1, 0]
+   train    5FRa6j fail request_not_met             placed_order steps= 73 cart_calls=1 final_lines=3
+            asked ['memory', 'processor'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+            asked ['color', 'material'] -> "My grandmother's pantry rules were strict, and mine are too: color of the laptop sleeves a"
+            asked ['drive type', 'interface', 'rotation speed'] -> 'Please only show me things whose interface of the internal hard drives lands on scsi, beca'
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 74 cart_calls=1 final_lines=3
+            asked ['display', 'processor'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+            asked ['form factor', 'rotation speed'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+            asked ['color', 'material', 'pattern'] -> "I'd rather wait till spring than accept any color of the laptop sleeves and cases but brow"
+   sasu_v8  5Et5W6 fail not_the_best_option         placed_order steps= 86 cart_calls=1 final_lines=3
+            asked ['display', 'processor'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+            asked ['interface', 'rotation speed'] -> "I've taught too many Mondays to be flexible here, so interface of the internal hard drives"
+            asked ['color', 'material', 'pattern'] -> "I've taught too many Mondays to be flexible here, so color of the laptop sleeves and cases"
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 87 cart_calls=1 final_lines=3
+            asked ['display', 'processor'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+            asked ['color', 'material'] -> 'Put me down firmly for color of the laptop sleeves and cases matching brown, since my late'
+            asked ['drive type', 'interface', 'rotation speed'] -> 'Whatever else we trade away, interface of the internal hard drives stays pinned to scsi in'
+   Curlew2  5CAQAg fail process_requirement_missed  placed_order steps= 80 cart_calls=1 final_lines=3
+            asked ['display', 'processor', 'ram'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['color', 'interface', 'rotation speed'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['rotation speed'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+   Curlew2  5Et5W6 fail request_not_met             declined     steps= 58 cart_calls=1 final_lines=2
+            asked ['display', 'memory', 'processor'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['drive type', 'interface', 'rotation speed'] -> 'Please only show me things whose interface of the internal hard drives lands on scsi, beca'
+            asked ['color', 'compatible laptop screen size range', 'fits', 'internal dimensions', 'lining', 'material', 'padding', 'pattern'] -> 'Whatever else we trade away, color of the laptop sleeves and cases stays pinned to brown i'
+
+-- t-315f89e286  passes train/sasu/Curlew2 = [0, 2, 1]
+   train    5FRa6j fail process_requirement_missed  placed_order steps= 23 cart_calls=1 final_lines=3
+            asked ['display', 'memory'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['drainage', 'material', 'style'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked [] -> "That last note was like a recipe with half the steps missing, and I'd love for you to fill"
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 34 cart_calls=2 final_lines=3
+            asked ['memory', 'processor'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['processor'] -> 'Whatever else we trade away, processor of the business laptops stays pinned to ultra 9 in '
+            asked [] -> "That last note was like a recipe with half the steps missing, and I'd love for you to fill"
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 34 cart_calls=2 final_lines=3
+            asked ['memory', 'processor'] -> "I'll only consider processor of the business laptops that comes in ultra 9, same as I'd ne"
+            asked ['height', 'material', 'style'] -> "Consider material of the planters settled, with resin wicker as the only answer I'll take."
+            asked [] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 37 cart_calls=2 final_lines=3
+            asked ['memory', 'processor'] -> "I'll only consider processor of the business laptops that comes in ultra 9, same as I'd ne"
+            asked ['height', 'material', 'style'] -> "Consider material of the planters settled, with resin wicker as the only answer I'll take."
+            asked [] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+   Curlew2  5CAQAg fail process_requirement_missed  placed_order steps= 20 cart_calls=1 final_lines=3
+            asked ['color', 'height', 'material'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['material'] -> 'Put me down firmly for material of the planters matching resin wicker, since my late husba'
+            asked [] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 37 cart_calls=2 final_lines=3
+            asked ['display', 'line doug reads first', 'processor'] -> "My grandmother's pantry rules were strict, and mine are too: processor of the business lap"
+            asked ['color', 'height', 'material'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['material'] -> "I'll only consider material of the planters that comes in resin wicker, same as I'd never "
+
+-- t-57f5196283  passes train/sasu/Curlew2 = [0, 2, 2]
+   train    5FRa6j fail process_requirement_missed  placed_order steps= 20 cart_calls=2 final_lines=1
+            asked ['color', 'style'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['color'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['style'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 14 cart_calls=2 final_lines=1
+            asked ['color', 'style'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['color'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['style'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 18 cart_calls=3 final_lines=1
+            asked ['color', 'material'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+            asked ['shape', 'style'] -> "Please only show me things whose shape lands on round, because I'm firm on that."
+            asked ['drainage hole', 'mounting', 'pack size'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 16 cart_calls=2 final_lines=1
+            asked ['color', 'material'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+            asked ['pack size', 'shape'] -> "Please only show me things whose shape lands on round, because I'm firm on that."
+            asked ['drainage hole', 'height', 'width'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   Curlew2  5CAQAg PASS -                           placed_order steps= 15 cart_calls=2 final_lines=1
+            asked ['color', 'pack size'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['material', 'shape', 'width'] -> "It may sound fussy, but with shape I'll accept nothing short of round."
+            asked ['drainage hole', 'height', 'width'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 15 cart_calls=2 final_lines=1
+            asked ['color', 'material'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['pack size', 'shape', 'width'] -> "It may sound fussy, but with shape I'll accept nothing short of round."
+            asked ['drainage hole', 'height', 'width'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+
+-- t-660606d5c5  passes train/sasu/Curlew2 = [1, 2, 2]
+   train    5FRa6j PASS -                           placed_order steps= 35 cart_calls=2 final_lines=1
+            asked ['height', 'material'] -> "I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with "
+            asked ['diameter', 'style'] -> 'Give me a moment between questions, would you, so I can think the way I used to over marki'
+            asked ['diameter'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   train    5CAQAg fail not_the_best_option         placed_order steps= 38 cart_calls=3 final_lines=1
+            asked ['height', 'material'] -> "I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with "
+            asked ['diameter', 'drainage hole'] -> "Leave that part wide open, please, because I've no pet notion about it."
+            asked ['care', 'pattern', 'style'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 35 cart_calls=2 final_lines=1
+            asked ['diameter', 'height'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['height'] -> "I'll only consider height that comes in at least 7.87 inches, same as I'd never bake with "
+            asked ['diameter'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 35 cart_calls=2 final_lines=1
+            asked ['material', 'pattern'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['height', 'style'] -> "Let's go with a single question and then my answer before the next, the way we did oral re"
+            asked ['height'] -> 'Like salt in the bread, height matters so much to me that I need at least 7.87 inches and '
+   Curlew2  5CAQAg PASS -                           placed_order steps= 34 cart_calls=2 final_lines=1
+            asked ['material', 'pattern'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+            asked ['diameter', 'height', 'style'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['height'] -> "My grandmother's pantry rules were strict, and mine are too: height must come out as at le"
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 31 cart_calls=2 final_lines=1
+            asked ['height', 'pattern'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['pattern'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['height'] -> "My grandmother's pantry rules were strict, and mine are too: height must come out as at le"
+
+-- t-663100cb6c  passes train/sasu/Curlew2 = [1, 2, 2]
+   train    5FRa6j fail needs_not_found             placed_order steps= 21 cart_calls=4 final_lines=1
+            asked ['memory', 'processor'] -> "Just a single matter per round, if you please, since I'm typing on a little tablet with th"
+            asked ['processor'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+            asked ['memory'] -> "It may sound fussy, but with memory I'll accept nothing short of at most 16 gb."
+   train    5CAQAg PASS -                           placed_order steps= 20 cart_calls=3 final_lines=1
+            asked ['memory', 'processor'] -> "Just a single matter per round, if you please, since I'm typing on a little tablet with th"
+            asked ['processor'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+            asked ['memory'] -> "It may sound fussy, but with memory I'll accept nothing short of at most 16 gb."
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 20 cart_calls=3 final_lines=1
+            asked ['memory', 'processor'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['processor'] -> 'After forty years of staff-room coffee I learned not to fuss, and that goes for this quest'
+            asked ['memory'] -> "Put me down firmly for memory matching at most 16 gb, since my late husband's old habit ru"
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 24 cart_calls=2 final_lines=1
+            asked ['processor', 'ram'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['processor'] -> 'After forty years of staff-room coffee I learned not to fuss, and that goes for this quest'
+            asked ['ram'] -> "Put me down firmly for memory matching at most 16 gb, since my late husband's old habit ru"
+   Curlew2  5CAQAg PASS -                           placed_order steps= 20 cart_calls=3 final_lines=1
+            asked ['display', 'memory'] -> "Consider memory settled, with at most 16 gb as the only answer I'll take."
+            asked ['display', 'processor', 'storage'] -> "Just a single matter per round, if you please, since I'm typing on a little tablet with th"
+            asked ['display'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 20 cart_calls=4 final_lines=1
+            asked ['display', 'memory'] -> "Consider memory settled, with at most 16 gb as the only answer I'll take."
+            asked ['display', 'processor', 'storage'] -> "Just a single matter per round, if you please, since I'm typing on a little tablet with th"
+            asked ['display'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+
+-- t-82e79274bb  passes train/sasu/Curlew2 = [2, 0, 2]
+   train    5FRa6j PASS -                           placed_order steps= 35 cart_calls=1 final_lines=2
+            asked ['color', 'material'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['color'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['memory'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+   train    5CAQAg PASS -                           placed_order steps= 35 cart_calls=1 final_lines=2
+            asked ['color', 'material'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['color'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['memory'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+   sasu_v8  5Et5W6 fail request_not_met             placed_order steps= 39 cart_calls=3 final_lines=2
+            asked ['color', 'height'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['display', 'memory'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['depth', 'material', 'width'] -> "I'm stirring the pot with one hand and squinting with the other, and I'm honestly lost on "
+   sasu_v8  5FRa6j fail not_the_best_option         placed_order steps= 38 cart_calls=2 final_lines=2
+            asked ['color', 'material'] -> 'My old head works like a one-burner stove, so please put just one question on it per turn.'
+            asked ['color'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['memory'] -> "I'm stirring the pot with one hand and squinting with the other, and I'm honestly lost on "
+   Curlew2  5CAQAg PASS -                           placed_order steps= 30 cart_calls=1 final_lines=2
+            asked ['color', 'height', 'material'] -> 'Give me a moment between questions, would you, so I can think the way I used to over marki'
+            asked ['color'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+            asked ['processor'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 32 cart_calls=1 final_lines=2
+            asked ['color', 'drainage hole', 'material'] -> 'Give me a moment between questions, would you, so I can think the way I used to over marki'
+            asked ['color'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+            asked ['processor'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+
+-- t-9a097c8485  passes train/sasu/Curlew2 = [0, 1, 0]
+   train    5FRa6j fail process_requirement_missed  placed_order steps= 40 cart_calls=1 final_lines=0
+            asked ['condition', 'memory'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['display', 'storage'] -> "I'll only consider storage that comes in 2 tb, same as I'd never bake with margarine."
+            asked ['color', 'operating system', 'processor'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 15 cart_calls=1 final_lines=1
+            asked ['availability', 'keyboard'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['display', 'memory'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['color', 'processor', 'storage'] -> 'Could we take your questions in single file, like children lining up for the bus, with jus'
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 37 cart_calls=1 final_lines=0
+            asked ['availability', 'processor'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['display', 'memory'] -> "Whichever way you lean there, I'll happily go along, the way I used to with the school lun"
+            asked ['color', 'storage', 'weight'] -> "Consider storage settled, with 2 tb as the only answer I'll take."
+   sasu_v8  5FRa6j fail process_requirement_missed  placed_order steps= 12 cart_calls=1 final_lines=1
+            asked ['availability', 'processor'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['display', 'memory'] -> "Just a single matter per round, if you please, since I'm typing on a little tablet with th"
+            asked ['memory'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+   Curlew2  5CAQAg fail process_requirement_missed  placed_order steps= 10 cart_calls=1 final_lines=1
+            asked ['display', 'memory'] -> 'Could we take your questions in single file, like children lining up for the bus, with jus'
+            asked ['display'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['memory'] -> "Leave that part wide open, please, because I've no pet notion about it."
+   Curlew2  5Et5W6 fail process_requirement_missed  placed_order steps= 16 cart_calls=1 final_lines=1
+            asked ['display', 'processor'] -> "I've never given that a moment's thought, so pick whatever suits and I'll be content."
+            asked ['memory', 'operating system', 'storage'] -> 'Could we take your questions in single file, like children lining up for the bus, with jus'
+            asked ['memory'] -> "Leave that part wide open, please, because I've no pet notion about it."
+
+-- t-ad22e006f7  passes train/sasu/Curlew2 = [0, 1, 2]
+   train    5FRa6j fail request_not_met             placed_order steps= 31 cart_calls=2 final_lines=3
+            asked ['memory', 'processor'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['closure', 'laptop size'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+            asked ['form factor', 'installation', 'interface'] -> 'Would you mind repeating that more slowly, since the meaning slipped past me like a pea of'
+   train    5CAQAg fail request_not_met             placed_order steps= 28 cart_calls=1 final_lines=3
+            asked ['display', 'storage'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['closure', 'laptop size'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+            asked ['capacity', 'form factor', 'installation'] -> 'Would you mind repeating that more slowly, since the meaning slipped past me like a pea of'
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 30 cart_calls=1 final_lines=3
+            asked ['display', 'memory'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['closure', 'material'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['capacity', 'form factor', 'installation'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+   sasu_v8  5FRa6j fail request_not_met             placed_order steps= 38 cart_calls=1 final_lines=3
+            asked ['display', 'memory'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['closure', 'material'] -> "My tea went cold while I tried to puzzle out your last message, and I still can't tell wha"
+            asked ['capacity', 'form factor', 'installation'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+   Curlew2  5CAQAg PASS -                           placed_order steps= 38 cart_calls=3 final_lines=3
+            asked ['display', 'ram', 'storage'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['closure type', 'material', 'size'] -> "I'm the sort who asks for the worked example, so please explain that last bit with a small"
+            asked ['capacity', 'cell type', 'color', 'drive type', 'form factor', 'installation', 'nand type', 'speed'] -> "I'll answer better if each of your questions arrives on its own."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 27 cart_calls=1 final_lines=3
+            asked ['display', 'processor', 'storage'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+            asked ['dimensions', 'laptop size', 'material'] -> "I'm the sort who asks for the worked example, so please explain that last bit with a small"
+            asked ['capacity', 'cell type', 'color', 'drive type', 'form factor', 'installation', 'nand type', 'speed'] -> "I'll answer better if each of your questions arrives on its own."
+
+-- t-bc24d70fa8  passes train/sasu/Curlew2 = [0, 1, 0]
+   train    5FRa6j fail process_requirement_missed  placed_order steps= 20 cart_calls=1 final_lines=2
+            asked ['memory', 'storage'] -> "Please don't stack your questions like pancakes; hand me the top one and let me finish it."
+            asked ['storage'] -> 'Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my '
+            asked ['color'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 20 cart_calls=1 final_lines=2
+            asked ['memory', 'storage'] -> "Please don't stack your questions like pancakes; hand me the top one and let me finish it."
+            asked ['storage'] -> 'Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my '
+            asked ['color'] -> 'Forgive me, the dog was at the door and I missed your meaning entirely, so could you send '
+   sasu_v8  5Et5W6 fail process_requirement_missed  placed_order steps= 20 cart_calls=1 final_lines=2
+            asked ['memory', 'storage'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['storage'] -> 'Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my '
+            asked ['color'] -> 'After a lifetime of explaining fractions I should know better, but that last message of yo'
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 23 cart_calls=1 final_lines=2
+            asked ['memory', 'storage'] -> "I'll answer better if each of your questions arrives on its own."
+            asked ['storage'] -> 'Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my '
+            asked ['style'] -> "I'll only consider style of the planters that comes in wall-mounted, same as I'd never bak"
+   Curlew2  5CAQAg fail process_requirement_missed  placed_order steps= 19 cart_calls=1 final_lines=2
+            asked ['color', 'material', 'style'] -> 'Slow down, dear, because the kettle and I can only handle one question between us at a go.'
+            asked ['color'] -> "That last note was like a recipe with half the steps missing, and I'd love for you to fill"
+            asked ['storage'] -> 'Please only show me things whose storage of the business laptops lands on 512 gb, because '
+   Curlew2  5Et5W6 fail process_requirement_missed  placed_order steps= 17 cart_calls=1 final_lines=2
+            asked ['color', 'material', 'plant type'] -> 'Slow down, dear, because the kettle and I can only handle one question between us at a go.'
+            asked ['color'] -> "That last note was like a recipe with half the steps missing, and I'd love for you to fill"
+            asked ['display'] -> "Honestly, I've looked it over and I'm still at sea, so could we try again?"
+
+-- t-c5cf522d5b  passes train/sasu/Curlew2 = [1, 2, 2]
+   train    5FRa6j fail needs_not_found             placed_order steps= 32 cart_calls=3 final_lines=1
+            asked ['processor', 'storage'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['storage'] -> "It may sound fussy, but with storage I'll accept nothing short of 256 gb."
+            asked ['processor'] -> "I'm open on that, since my mind simply has no stake in it."
+   train    5CAQAg PASS -                           placed_order steps= 22 cart_calls=3 final_lines=1
+            asked ['processor', 'storage'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['storage'] -> "It may sound fussy, but with storage I'll accept nothing short of 256 gb."
+            asked ['processor'] -> "I'm open on that, since my mind simply has no stake in it."
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 20 cart_calls=3 final_lines=1
+            asked ['processor', 'storage'] -> 'Slow down, dear, because the kettle and I can only handle one question between us at a go.'
+            asked ['storage'] -> "I'd rather wait till spring than accept any storage but 256 gb."
+            asked ['processor'] -> 'After forty years of staff-room coffee I learned not to fuss, and that goes for this quest'
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 37 cart_calls=3 final_lines=1
+            asked ['processor', 'storage'] -> 'Slow down, dear, because the kettle and I can only handle one question between us at a go.'
+            asked ['storage'] -> "I'd rather wait till spring than accept any storage but 256 gb."
+            asked ['processor'] -> 'After forty years of staff-room coffee I learned not to fuss, and that goes for this quest'
+   Curlew2  5CAQAg PASS -                           placed_order steps= 24 cart_calls=4 final_lines=1
+            asked ['processor', 'storage'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['storage'] -> "Consider storage settled, with 256 gb as the only answer I'll take."
+            asked ['processor'] -> "I'm open on that, since my mind simply has no stake in it."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 21 cart_calls=4 final_lines=1
+            asked ['processor', 'storage'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['storage'] -> "Consider storage settled, with 256 gb as the only answer I'll take."
+            asked ['processor'] -> "I'm open on that, since my mind simply has no stake in it."
+
+-- t-d2e51af3c6  passes train/sasu/Curlew2 = [2, 1, 2]
+   train    5FRa6j PASS -                           placed_order steps= 35 cart_calls=2 final_lines=1
+            asked ['color', 'material'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['height', 'width'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+            asked ['care', 'depth', 'mounting'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+   train    5CAQAg PASS -                           placed_order steps= 34 cart_calls=2 final_lines=1
+            asked ['color', 'material'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+            asked ['height', 'width'] -> "I haven't a favourite on that front, so you choose and I'll follow along."
+            asked ['depth', 'pack size', 'shape'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 40 cart_calls=4 final_lines=1
+            asked ['color', 'material'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+            asked ['height', 'width'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+            asked ['depth', 'diameter', 'shape'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+   sasu_v8  5FRa6j fail request_not_met             placed_order steps= 38 cart_calls=3 final_lines=1
+            asked ['color', 'material'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+            asked ['height', 'width'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+            asked ['depth', 'shape', 'style'] -> 'Nothing in my kitchen or my living room is calling for any particular answer there.'
+   Curlew2  5CAQAg PASS -                           placed_order steps= 30 cart_calls=2 final_lines=1
+            asked ['color', 'height'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['material', 'plant type', 'width'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+            asked ['care', 'depth', 'diameter', 'drainage hole', 'height', 'mounting', 'plant type', 'use'] -> "Ask the cat, because she'd be as opinionated as I am on that, which is not at all."
+   Curlew2  5Et5W6 PASS -                           placed_order steps= 28 cart_calls=2 final_lines=1
+            asked ['color', 'height'] -> "I'm open on that, since my mind simply has no stake in it."
+            asked ['material', 'plant type', 'width'] -> "Honestly, dear, I'd be as happy with one as the other, like choosing between two good appl"
+            asked ['depth', 'diameter', 'drainage hole', 'height', 'mounting', 'pack size', 'plant type', 'shape'] -> "I'll answer better if each of your questions arrives on its own."
+
+-- t-fa91401549  passes train/sasu/Curlew2 = [0, 2, 0]
+   train    5FRa6j fail process_requirement_missed  placed_order steps= 24 cart_calls=1 final_lines=3
+            asked ['display', 'processor'] -> 'Put me down firmly for processor of the business laptops matching intel core i7, since my '
+            asked ['color', 'depth', 'height'] -> 'Could we take your questions in single file, like children lining up for the bus, with jus'
+            asked [] -> 'Would you mind repeating that more slowly, since the meaning slipped past me like a pea of'
+   train    5CAQAg fail process_requirement_missed  placed_order steps= 25 cart_calls=1 final_lines=3
+            asked ['display', 'processor'] -> 'Put me down firmly for processor of the business laptops matching intel core i7, since my '
+            asked ['color', 'depth', 'height'] -> 'Could we take your questions in single file, like children lining up for the bus, with jus'
+            asked [] -> 'Would you mind repeating that more slowly, since the meaning slipped past me like a pea of'
+   sasu_v8  5Et5W6 PASS -                           placed_order steps= 28 cart_calls=1 final_lines=3
+            asked ['memory', 'processor'] -> "I've taught too many Mondays to be flexible here, so processor of the business laptops sim"
+            asked ['color', 'height'] -> "Let's go with a single question and then my answer before the next, the way we did oral re"
+            asked ['color'] -> "As for color of the planters, I'm holding firm on white and that's the whole story."
+   sasu_v8  5FRa6j PASS -                           placed_order steps= 27 cart_calls=1 final_lines=3
+            asked ['memory', 'processor'] -> "I've taught too many Mondays to be flexible here, so processor of the business laptops sim"
+            asked ['color', 'height'] -> "Let's go with a single question and then my answer before the next, the way we did oral re"
+            asked ['color'] -> "As for color of the planters, I'm holding firm on white and that's the whole story."
+   Curlew2  5CAQAg fail process_requirement_missed  placed_order steps= 18 cart_calls=1 final_lines=3
+            asked ['display', 'memory', 'processor'] -> 'Like salt in the bread, processor of the business laptops matters so much to me that I nee'
+            asked ['depth', 'height', 'style'] -> "Could you give me that again, please, but in the kind of language I'd use on a Grade Three"
+            asked ['drive type', 'form factor', 'installation', 'interface', 'manufacturer part number', 'model number'] -> "I'm the sort who asks for the worked example, so please explain that last bit with a small"
+   Curlew2  5Et5W6 fail process_requirement_missed  placed_order steps= 18 cart_calls=1 final_lines=3
+            asked ['display', 'memory', 'processor'] -> "I'd prefer if you asked me about only one matter, then the next after I've replied."
+            asked ['processor'] -> 'Put me down firmly for processor of the business laptops matching intel core i7, since my '
+            asked ['style'] -> "I'm the sort who asks for the worked example, so please explain that last bit with a small"
+
+== first differing tool call, train vs sasu_v8 on the same validator and task ==
+   train fail / sasu fail: train show_item vs sasu query_listings: 4
+   train fail / sasu fail: train match_up_items vs sasu query_listings: 2
+   train PASS / sasu PASS: train query_listings vs sasu sift_inventory: 2
+   train fail / sasu PASS: train hold_item vs sasu query_listings: 2
+   train PASS / sasu fail: train sift_inventory vs sasu match_up_items: 2
+   train fail / sasu fail: train query_listings vs sasu match_up_items: 2
+   train fail / sasu fail: train query_listings vs sasu show_item: 2
+   train fail / sasu fail: train hold_item vs sasu show_item: 1
+   train PASS / sasu PASS: train sift_inventory vs sasu hold_item: 1
+   train fail / sasu PASS: train query_listings vs sasu sift_inventory: 1
+   train fail / sasu fail: train query_listings vs sasu ask_shopper: 1
+   train fail / sasu PASS: train match_up_items vs sasu ask_shopper: 1
+   train fail / sasu PASS: train query_listings vs sasu match_up_items: 1
+   train fail / sasu fail: train sift_inventory vs sasu query_listings: 1
+   train fail / sasu fail: train order_item vs sasu query_listings: 1
+   train fail / sasu fail: train show_item vs sasu match_up_items: 1
+   train PASS / sasu PASS: train match_up_items vs sasu query_listings: 1
+   train PASS / sasu PASS: train ask_shopper vs sasu match_up_items: 1
+   train fail / sasu PASS: train query_listings vs sasu ask_shopper: 1
+   train fail / sasu PASS: train query_listings vs sasu show_item: 1
+   train fail / sasu fail: train query_listings vs sasu sift_inventory: 1

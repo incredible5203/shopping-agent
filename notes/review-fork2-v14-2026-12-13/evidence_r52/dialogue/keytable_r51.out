@@ -1,0 +1,42 @@
+records with a key table read before the first message, per category (median, max, share >= 30):
+  Curlew2  w-4b2b n=156 median   7.0 max  15 >=30: 0
+  Curlew2  w-7962 n=135 median   4.0 max   7 >=30: 0
+  sasu_v8  w-4b2b n=160 median   8.0 max  14 >=30: 0
+  sasu_v8  w-7962 n=136 median   4.0 max   9 >=30: 0
+  train    w-4b2b n=156 median   7.0 max  34 >=30: 1
+  train    w-7962 n=137 median   4.0 max   8 >=30: 0
+  w-4b2b lead (rank 0) train    n= 91 in-table  99% many-valued  34% handful  58% single   4% mean distinct/carried 0.49 held 17
+  w-4b2b lead (rank 0) sasu_v8  n= 80 in-table  90% many-valued  28% handful  58% single  12% mean distinct/carried 0.50 held 16
+  w-4b2b lead (rank 0) Curlew2  n= 72 in-table 100% many-valued  31% handful  54% single  12% mean distinct/carried 0.53 held 21
+  w-4b2b rank 1-2      train    n= 30 in-table  97% many-valued  38% handful  38% single  10% mean distinct/carried 0.63 held 7
+  w-4b2b rank 1-2      sasu_v8  n=114 in-table  98% many-valued  50% handful  37% single   8% mean distinct/carried 0.60 held 13
+  w-4b2b rank 1-2      Curlew2  n=138 in-table  99% many-valued  45% handful  42% single  12% mean distinct/carried 0.59 held 10
+  w-4b2b all           train    n=142 in-table  99% many-valued  33% handful  54% single   8% mean distinct/carried 0.53 held 26
+  w-4b2b all           sasu_v8  n=218 in-table  95% many-valued  39% handful  45% single  11% mean distinct/carried 0.57 held 30
+  w-4b2b all           Curlew2  n=312 in-table  98% many-valued  35% handful  39% single  19% mean distinct/carried 0.62 held 33
+  w-7962 lead (rank 0) train    n=108 in-table 100% many-valued  36% handful  34% single  13% mean distinct/carried 0.66 held 11
+  w-7962 lead (rank 0) sasu_v8  n=107 in-table  95% many-valued  34% handful  28% single  18% mean distinct/carried 0.65 held 15
+  w-7962 lead (rank 0) Curlew2  n=109 in-table 100% many-valued  34% handful  36% single  20% mean distinct/carried 0.65 held 13
+  w-7962 rank 1-2      train    n= 50 in-table  96% many-valued  54% handful  29% single   4% mean distinct/carried 0.70 held 4
+  w-7962 rank 1-2      sasu_v8  n=157 in-table  99% many-valued  33% handful  33% single  21% mean distinct/carried 0.60 held 15
+  w-7962 rank 1-2      Curlew2  n=217 in-table 100% many-valued  41% handful  31% single  13% mean distinct/carried 0.67 held 17
+  w-7962 all           train    n=232 in-table  99% many-valued  40% handful  29% single  14% mean distinct/carried 0.69 held 19
+  w-7962 all           sasu_v8  n=346 in-table  98% many-valued  32% handful  29% single  21% mean distinct/carried 0.64 held 33
+  w-7962 all           Curlew2  n=609 in-table 100% many-valued  28% handful  23% single  29% mean distinct/carried 0.73 held 41
+  ALL    lead (rank 0) train    n=199 in-table  99% many-valued  35% handful  45% single   9% mean distinct/carried 0.58 held 28
+  ALL    lead (rank 0) sasu_v8  n=187 in-table  93% many-valued  32% handful  41% single  16% mean distinct/carried 0.59 held 31
+  ALL    lead (rank 0) Curlew2  n=181 in-table 100% many-valued  33% handful  43% single  17% mean distinct/carried 0.60 held 34
+  ALL    rank 1-2      train    n= 80 in-table  96% many-valued  48% handful  32% single   6% mean distinct/carried 0.67 held 11
+  ALL    rank 1-2      sasu_v8  n=271 in-table  99% many-valued  40% handful  35% single  16% mean distinct/carried 0.60 held 28
+  ALL    rank 1-2      Curlew2  n=355 in-table  99% many-valued  43% handful  35% single  13% mean distinct/carried 0.64 held 27
+  ALL    all           train    n=374 in-table  99% many-valued  37% handful  38% single  12% mean distinct/carried 0.63 held 45
+  ALL    all           sasu_v8  n=564 in-table  97% many-valued  35% handful  35% single  17% mean distinct/carried 0.61 held 63
+  ALL    all           Curlew2  n=921 in-table  99% many-valued  30% handful  28% single  26% mean distinct/carried 0.69 held 74
+
+paired by (task, item): lead label many-valued? train vs sasu_v8
+  validator 5FRa6j w-4b2b train lead more-valued 0, less-valued 0, same 0; sign p=1.000
+  validator 5FRa6j w-7962 train lead more-valued 0, less-valued 0, same 0; sign p=1.000
+  validator 5FRa6j ALL    train lead more-valued 0, less-valued 0, same 0; sign p=1.000
+  validator both   w-4b2b train lead more-valued 12, less-valued 21, same 7; sign p=0.163
+  validator both   w-7962 train lead more-valued 19, less-valued 14, same 21; sign p=0.487
+  validator both   ALL    train lead more-valued 31, less-valued 35, same 28; sign p=0.712

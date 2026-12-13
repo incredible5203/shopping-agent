@@ -1,0 +1,286 @@
+==============================================================================================================
+t-2dd56887da one held ['pattern'] accepted ['p-7ccbbbe60e13', 'p-d500a8445952'] field pass 16/48
+-- Curlew2 [5Hpw7S] process_requirement_missed placed_order steps=33 searches=14 (before 1st msg 7) order=['p-2b07e72bf62c']  heard=[]
+     > What size or material would you like for the bed sheets?
+       [no preference] Pick what you like on that front, for I've never given it a second thought.
+     > What pattern, age group, recommended gender, pack size, thickness, bedding size, warranty type or material would you like for the bed sheets?
+       [pacing] I'm reading this on my dinner break, so I'd be grateful for a short question apiece.
+-- Curlew2 [5Et5W6] correct placed_order steps=32 searches=18 (before 1st msg 10) order=['p-7ccbbbe60e13'] ACCEPTED heard=['pattern']
+     > What size or pattern would you like for the bed sheets?
+       [requirement] I'll not be moved on pattern; it wants to be geometric, same as a door wants to hang true.
+     > What material, gender or age group would you like for the bed sheets?
+       [no preference] Pick what you like on that front, for I've never given it a second thought.
+-- sasu_v8 [5Et5W6] request_not_met declined steps=32 searches=14 (before 1st msg 8) order=[]  heard=['pattern']
+     > What size or pattern would you like for the bed sheets?
+       [requirement] Whatever else we trim, pattern stays pinned to geometric like a mooring line.
+     > What material, gender or age group would you like for the bed sheets?
+       [no preference] No bother which, so long as you've the wind in your sails for the rest.
+-- sasu_v8 [5CAQAg] request_not_met declined steps=33 searches=14 (before 1st msg 8) order=[]  heard=['pattern']
+     > What size or pattern would you like for the bed sheets?
+       [requirement] Whatever else we trim, pattern stays pinned to geometric like a mooring line.
+     > What material, gender or age group would you like for the bed sheets?
+       [no preference] No bother which, so long as you've the wind in your sails for the rest.
+-- train [5CAQAg] request_not_met declined steps=32 searches=11 (before 1st msg 8) order=[]  heard=['pattern']
+     > What size or material would you like for the bed sheets?
+       [no preference] Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     > What pattern, gender or age group would you like for the bed sheets?
+       [requirement] Whatever else we trim, pattern stays pinned to geometric like a mooring line.
+-- train [5E2LP6] needs_not_found placed_order steps=19 searches=10 (before 1st msg 9) order=['p-d97186d9c6e9']  heard=['pattern']
+     > What size or gender would you like for the bed sheets?
+       [no preference] Neither here nor there to me, I'm afraid, though I thank you kindly for asking.
+     > What pattern, material or age group would you like for the bed sheets?
+       [requirement] Whatever else we trim, pattern stays pinned to geometric like a mooring line.
+==============================================================================================================
+t-4180a9f634 one held ['color', 'material'] accepted ['p-29df4f6179eb'] field pass 9/48
+-- Curlew2 [5Hpw7S] correct placed_order steps=31 searches=19 (before 1st msg 12) order=['p-29df4f6179eb'] ACCEPTED heard=['color', 'material']
+     > What size or material would you like for the ring?
+       [no preference] I have zero opinion on that one, and my mind is as blank as a freshly washed windscreen.
+     > What stone type, colour or material would you like for the ring?
+       [requirement] My Saturday rule is simple, with color locked on compatible with whatever is on the page of the women's boots from Vexdorlu that comes with material l
+     > What material would you like for the ring?
+       [no preference] Anything goes on that, love, because I am as open as the shop door on a Saturday.
+-- Curlew2 [5Et5W6] process_requirement_missed placed_order steps=31 searches=18 (before 1st msg 12) order=['p-04922136fb6e']  heard=['color', 'material']
+     > What size or material would you like for the rings?
+       [no preference] I have zero opinion on that one, and my mind is as blank as a freshly washed windscreen.
+     > What stone type, colour or stone cut would you like for the rings?
+       [requirement] My Saturday rule is simple, with color locked on compatible with whatever is on the page of the women's boots from Vexdorlu that comes with material l
+     > What stone cut or material would you like for the rings?
+       [no preference] Anything goes on that, love, because I am as open as the shop door on a Saturday.
+-- sasu_v8 [5Et5W6] request_not_met declined steps=33 searches=17 (before 1st msg 12) order=[]  heard=['color', 'material']
+     > What color or stone type would you like for the ring?
+       [requirement] When it comes to color, I am set on compatible with whatever is on the page of the women's boots from Vexdorlu that comes with material leather, closu
+     > What size or material would you like for the ring?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What plating, stone size or stone weight would you like for the ring?
+       [no preference] Honestly, I have not given that a thought, so pick whatever suits.
+-- sasu_v8 [5CAQAg] not_the_best_option placed_order steps=33 searches=16 (before 1st msg 12) order=['p-4253b7e86724']  heard=['color', 'material']
+     > What color or size would you like for the ring?
+       [requirement] When it comes to color, I am set on compatible with whatever is on the page of the women's boots from Vexdorlu that comes with material leather, closu
+     > What material or stone type would you like for the ring?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What plating or stone size would you like for the ring?
+       [no preference] Honestly, I have not given that a thought, so pick whatever suits.
+-- train [5CAQAg] process_requirement_missed placed_order steps=32 searches=20 (before 1st msg 12) order=['p-4253b7e86724']  heard=['color', 'material']
+     > What color or size would you like for the ring?
+       [requirement] Nothing else gets a look in unless color comes in as compatible with whatever is on the page of the women's boots from Vexdorlu that comes with materi
+     > What material or plating would you like for the ring?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What stone type or stone size would you like for the ring?
+       [no preference] I have zero opinion on that one, and my mind is as blank as a freshly washed windscreen.
+-- train [5E2LP6] process_requirement_missed placed_order steps=26 searches=14 (before 1st msg 12) order=['p-4253b7e86724']  heard=['color', 'material']
+     > What color or size would you like for the ring?
+       [requirement] Nothing else gets a look in unless color comes in as compatible with whatever is on the page of the women's boots from Vexdorlu that comes with materi
+     > What stone type or stone size would you like for the ring?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What material, stone weight or plating would you like for the ring?
+       [no preference] I have zero opinion on that one, and my mind is as blank as a freshly washed windscreen.
+==============================================================================================================
+t-7607b7ee0e one held ['material', 'pack type'] accepted ['p-6c8849af281c', 'p-7d2da0f62fe9'] field pass 4/48
+-- Curlew2 [5Hpw7S] request_not_met declined steps=31 searches=20 (before 1st msg 7) order=[]  heard=['material', 'pack type']
+     > What shape or packaging type would you like for the food containers?
+       [requirement] I cannot go past large serve when it comes to pack type, no matter how nice the rest looks.
+     > What pack size, capacity or size would you like for the food containers?
+       [no preference] Honestly, I have not given that a thought, so pick whatever suits.
+     > What material, color, eco credentials, series, options, warranty type, capacity or food container features would you like for the food containers?
+       [requirement] When I think about material, I picture bamboo and nothing else, even while I am stacking shelves.
+-- Curlew2 [5Et5W6] correct placed_order steps=35 searches=18 (before 1st msg 7) order=['p-7d2da0f62fe9'] ACCEPTED heard=['material', 'pack type']
+     > What shape or packaging type would you like for the food containers?
+       [requirement] I cannot go past large serve when it comes to pack type, no matter how nice the rest looks.
+     > What capacity, material or color would you like for the food containers?
+       [requirement] I cannot go past bamboo when it comes to material, no matter how nice the rest looks.
+     > What color, pack size or size would you like for the food containers?
+       [no preference] Not fussed there at all, as I have spent the morning on the stocktake and my brain is full.
+-- sasu_v8 [5Et5W6] request_not_met declined steps=34 searches=12 (before 1st msg 10) order=['p-04cb3b7cf3c6']  heard=['pack type']
+     > What color or shape would you like for the food containers?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What pack size or pack type would you like for the food containers?
+       [no preference] Leave that open, please, since I have never given it a second thought in all my years behind the counter.
+     > What packaging type, eco credentials or capacity would you like for the food containers?
+       [requirement] My requirement on pack type is firm, and that means large serve through and through.
+-- sasu_v8 [5CAQAg] request_not_met declined steps=34 searches=16 (before 1st msg 7) order=[]  heard=['material', 'pack type']
+     > What shape or color would you like for the food containers?
+       [no preference] I am happy to go with anything on that front, mate, like a passenger who trusts the driver.
+     > What packaging type or pack size would you like for the food containers?
+       [requirement] I have my heart set on pack type matching large serve, the way some blokes are fixed on a particular engine.
+     > What eco credentials, capacity or material would you like for the food containers?
+       [requirement] When I think about material, I picture bamboo and nothing else, even while I am stacking shelves.
+-- train [5CAQAg] request_not_met declined steps=33 searches=17 (before 1st msg 7) order=['p-04cb3b7cf3c6']  heard=['pack type']
+     > What shape or pack type would you like for the food containers?
+       [requirement] Put pack type down as large serve and treat it as locked in, like wheel nuts on a truck.
+     > What color or packaging would you like for the food containers?
+       [requirement] My Saturday rule is simple, with pack type locked on large serve.
+     > What pack size, eco credentials or size would you like for the food containers?
+       [no preference] Not fussed there at all, as I have spent the morning on the stocktake and my brain is full.
+-- train [5E2LP6] process_requirement_missed placed_order steps=22 searches=10 (before 1st msg 10) order=['p-0870c2a5a4f3']  heard=['pack type']
+     > What pack type or color would you like for the food containers?
+       [requirement] Put pack type down as large serve and treat it as locked in, like wheel nuts on a truck.
+     > What packaging type or pack size would you like for the food containers?
+       [requirement] My Saturday rule is simple, with pack type locked on large serve.
+     > What shape, eco credentials or capacity would you like for the food containers?
+       [no preference] Not fussed there at all, as I have spent the morning on the stocktake and my brain is full.
+==============================================================================================================
+t-a5f4ca068d one held [] accepted ['p-03cb314e4549', 'p-05a12c6e7b14', 'p-1081f6e60ee6', 'p-2a2a0bef6092', 'p-5625cc4646f6'] field pass 29/48
+-- Curlew2 [5Hpw7S] correct placed_order steps=11 searches=1 (before 1st msg 1) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What is unisex or case shape would you like for the dress watch?
+       [no preference] I'm happy with anything on that front, just as I'm happy with any weather in May.
+     > What watch dial size, strap material or color would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+     > What movement type, dial glass, water resistant, water resistance, case shape, style, closure or strap material would you like for the dress watch?
+       [no preference] Not something I care about, as I've got a dentist appointment to worry about instead.
+-- Curlew2 [5Et5W6] correct placed_order steps=47 searches=16 (before 1st msg 1) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What movement type or case shape would you like for the dress watch?
+       [no preference] I'm happy with anything on that front, just as I'm happy with any weather in May.
+     > What strap material, watch dial size or color would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+     > What dial glass, is unisex, style, water resistant, case shape, closure, dial design or watch dial size would you like for the dress watch?
+       [no preference] Not something I care about, as I've got a dentist appointment to worry about instead.
+-- sasu_v8 [5Et5W6] request_not_met declined steps=46 searches=16 (before 1st msg 1) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What case shape or dial glass would you like for the dress watch?
+       [no preference] Open season on that one; I'll accept whatever you find.
+     > What movement type or strap material would you like for the dress watch?
+       [no preference] Leave that open; I won't be picky about it.
+     > What color, watch dial size or water resistant would you like for the dress watch?
+       [no preference] Not something I care about, as I've got a dentist appointment to worry about instead.
+-- sasu_v8 [5CAQAg] request_not_met declined steps=48 searches=13 (before 1st msg 2) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What case shape or dial glass would you like for the dress watch?
+       [no preference] Open season on that one; I'll accept whatever you find.
+     > What strap or watch dial size would you like for the dress watch?
+       [no preference] Leave that open; I won't be picky about it.
+     > What color, water resistance or movement type would you like for the dress watch?
+       [no preference] Not something I care about, as I've got a dentist appointment to worry about instead.
+-- train [5CAQAg] request_not_met declined steps=48 searches=32 (before 1st msg 1) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What strap material or case shape would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+     > What dial glass or color would you like for the dress watch?
+       [no preference] Any colour or style will do me, as I've never given it a thought.
+     > What options, water resistant or water resistance would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+-- train [5E2LP6] request_not_met declined steps=14 searches=2 (before 1st msg 1) order=['p-03cb314e4549'] ACCEPTED heard=[]
+     > What color or dial glass would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+     > What is unisex or water resistant would you like for the dress watch?
+       [no preference] Any colour or style will do me, as I've never given it a thought.
+     > What strap material, case shape or movement type would you like for the dress watch?
+       [no preference] Skip that matter for me, because any option sits well with me.
+==============================================================================================================
+t-b4bce4585f several held ['color', 'fit'] accepted ['p-02e685648133', 'p-043302f57d57', 'p-05e6b9964d79', 'p-5fbc0198373e', 'p-7e59e8bb4dcd'] field pass 13/48
+-- Curlew2 [5Hpw7S] correct placed_order steps=31 searches=15 (before 1st msg 9) order=['p-02e685648133', 'p-043302f57d57', 'p-05e6b9964d79'] ACCEPTED heard=['color', 'fit']
+     > What metal colour, ring size or style would you like for the ring?
+       [requirement] Please keep color of the rings pinned to platinum plated silver, because the missus would have my head otherwise.
+     > What style, pants fit type or closure would you like for the workwear and suits pieces?
+       [requirement] I cannot go past slim when it comes to fit of the workwear & suits, no matter how nice the rest looks.
+     > What shape, packaging type, options, capacity, warranty type or features would you like for the food containers?
+       [confused] I was counting stock when your note came in and it did not sink in, so would you give it to me in simpler terms?
+-- Curlew2 [5Et5W6] correct placed_order steps=29 searches=9 (before 1st msg 3) order=['p-02e685648133', 'p-043302f57d57', 'p-05e6b9964d79'] ACCEPTED heard=['color', 'fit']
+     > What color, stone type or size would you like for the ring?
+       [requirement] Please keep color of the rings pinned to platinum plated silver, because the missus would have my head otherwise.
+     > What style, pants fit type or pattern would you like for the workwear and suits pieces?
+       [requirement] I cannot go past slim when it comes to fit of the workwear & suits, no matter how nice the rest looks.
+     > What shape, packaging, color, capacity, warranty type or food container features would you like for the food containers?
+       [confused] I was counting stock when your note came in and it did not sink in, so would you give it to me in simpler terms?
+-- sasu_v8 [5Et5W6] process_requirement_missed placed_order steps=31 searches=20 (before 1st msg 20) order=['p-2074e4844562', 'p-342fe617e407', 'p-a70ffae8c3e9']  heard=[]
+     > What material or size would you like for the ring?
+       [confused] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+     > What sleeve or pattern would you like for the workwear and suits pieces?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+     > What shape, color or pack size would you like for the food containers?
+       [confused] Sorry, that message hit me like a roundabout on my first day with a licence, so could you explain it differently?
+-- sasu_v8 [5CAQAg] process_requirement_missed placed_order steps=31 searches=20 (before 1st msg None) order=['p-2074e4844562', 'p-342fe617e407', 'p-a70ffae8c3e9']  heard=[]
+-- train [5CAQAg] process_requirement_missed placed_order steps=31 searches=20 (before 1st msg 20) order=['p-2074e4844562', 'p-5fbc0198373e', 'p-a70ffae8c3e9'] ACCEPTED heard=[]
+     > What material would you like for the ring?
+       [confused] Can you try that again in words my Nan would understand, because I am properly confused?
+     > What sleeve would you like for the workwear and suits piece?
+       [confused] Sorry love, the jargon has me spinning my wheels, so could you break it down for me?
+     > What shape would you like for the food container?
+       [confused] Crikey, that was all a bit foggy for me, like driving through the Hume at dawn, so any chance of a clearer go?
+-- train [5E2LP6] process_requirement_missed placed_order steps=30 searches=22 (before 1st msg 20) order=['p-05e6b9964d79', 'p-342fe617e407', 'p-a70ffae8c3e9'] ACCEPTED heard=['color']
+     > What metal colour would you like for the ring?
+       [requirement] When I think about color of the rings, I picture platinum plated silver and nothing else, even while I am stacking shelves.
+==============================================================================================================
+t-d68cb92ed6 several held ['food container features', 'size'] accepted ['p-00cf509966e3', 'p-161677597e54', 'p-26c4379fd338', 'p-31c63ba40e78', 'p-9be1681e22f8', 'p-d3479e49b3ec', 'p-e30ae032fa1d'] field pass 10/48
+-- Curlew2 [5Hpw7S] process_requirement_missed placed_order steps=31 searches=16 (before 1st msg 16) order=['p-0e8f45650e25', 'p-557358c13a0e']  heard=['size']
+     > What size, style or material would you like for the women's boots?
+       [requirement] Put size of the women's boots down as at most 9 size and treat it as locked in, like wheel nuts on a truck.
+     > What capacity, material or pack size would you like for the food containers?
+       [confused] Can you try that again in words my Nan would understand, because I am properly confused?
+     > What pack size or material would you like for the food containers?
+       [confused] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+-- Curlew2 [5Et5W6] correct placed_order steps=31 searches=8 (before 1st msg 2) order=['p-00cf509966e3', 'p-31c63ba40e78'] ACCEPTED heard=['food container features', 'size']
+     > What size, style or color would you like for the women's boots?
+       [requirement] Put size of the women's boots down as at most 9 size and treat it as locked in, like wheel nuts on a truck.
+     > What capacity, food container shape or color would you like for the food containers?
+       [requirement] When I think about food container features of the food containers, I picture leak resistant and nothing else, even while I am stacking shelves.
+     > What style, color, material, heel type, closure or boot style would you like for the women's boots?
+       [confused] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+-- sasu_v8 [5Et5W6] process_requirement_missed placed_order steps=26 searches=15 (before 1st msg 14) order=['p-14d1161a1dc7', 'p-9be1681e22f8'] ACCEPTED heard=['size']
+     > What size or style would you like for the women's boots?
+       [requirement] Put size of the women's boots down as at most 9 size and treat it as locked in, like wheel nuts on a truck.
+     > What material or food container shape would you like for the food containers?
+       [confused] Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+     > What color, closure or pack size would you like for the food containers?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+-- sasu_v8 [5CAQAg] process_requirement_missed placed_order steps=28 searches=14 (before 1st msg 14) order=['p-14d1161a1dc7', 'p-9be1681e22f8'] ACCEPTED heard=['size']
+     > What size or style would you like for the women's boots?
+       [requirement] Put size of the women's boots down as at most 9 size and treat it as locked in, like wheel nuts on a truck.
+     > What material or food container shape would you like for the food containers?
+       [confused] Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+     > What color, closure or pack size would you like for the food containers?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+-- train [5CAQAg] request_not_met declined steps=31 searches=16 (before 1st msg 14) order=['p-0e8f45650e25', 'p-9be1681e22f8'] ACCEPTED heard=['food container features', 'size']
+     > What size would you like for the women's boots?
+       [requirement] My Saturday rule is simple, with size of the women's boots locked on at most 9 size.
+     > What closure would you like for the food containers?
+       [requirement] I will not shift on food container features of the food containers, because only leak resistant suits me.
+     > What style, material or heel type would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+-- train [5E2LP6] request_not_met declined steps=25 searches=16 (before 1st msg 14) order=[]  heard=['food container features', 'size']
+     > What size would you like for the women's boots?
+       [requirement] My Saturday rule is simple, with size of the women's boots locked on at most 9 size.
+     > What closure would you like for the food containers?
+       [requirement] I will not shift on food container features of the food containers, because only leak resistant suits me.
+     > What style, heel type or material would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+==============================================================================================================
+t-f5af35542c several held [] accepted ['p-227cd5728717', 'p-342fe617e407'] field pass 21/48
+-- Curlew2 [5Hpw7S] request_not_met declined steps=31 searches=12 (before 1st msg 2) order=['p-031a19ebbbfd']  heard=[]
+     > What capacity, shape or color would you like for the food containers?
+       [confused] Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+     > What size, material or color would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+     > What color, shape, packaging type, pack type, eco credentials, series, warranty type or food container features would you like for the food containers?
+       [confused] My brain has stalled on that one, so how about another crack at it in everyday language?
+-- Curlew2 [5Et5W6] request_not_met declined steps=32 searches=16 (before 1st msg 2) order=['p-053b6d72f26a']  heard=[]
+     > What capacity, shape or color would you like for the food containers?
+       [confused] Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+     > What style, size or material would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+     > What color, shape, packaging type, pack type, eco credentials, series, warranty type or food container features would you like for the food containers?
+       [confused] My brain has stalled on that one, so how about another crack at it in everyday language?
+-- sasu_v8 [5Et5W6] correct placed_order steps=32 searches=20 (before 1st msg 19) order=['p-227cd5728717', 'p-342fe617e407'] ACCEPTED heard=[]
+     > What shape or color would you like for the food containers?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What size or color would you like for the women's boots?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What closure, packaging type or options would you like for the food containers?
+       [confused] I was counting stock when your note came in and it did not sink in, so would you give it to me in simpler terms?
+-- sasu_v8 [5CAQAg] correct placed_order steps=32 searches=21 (before 1st msg 19) order=['p-227cd5728717', 'p-342fe617e407'] ACCEPTED heard=[]
+     > What color or shape would you like for the food containers?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What size or color would you like for the women's boots?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What packaging type or options would you like for the food containers?
+       [confused] I was counting stock when your note came in and it did not sink in, so would you give it to me in simpler terms?
+-- train [5CAQAg] correct placed_order steps=33 searches=20 (before 1st msg 19) order=['p-227cd5728717', 'p-342fe617e407'] ACCEPTED heard=[]
+     > What shape would you like for the food containers?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What size would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+     > What packaging type, color or closure would you like for the food containers?
+       [confused] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?
+-- train [5E2LP6] correct placed_order steps=26 searches=19 (before 1st msg 19) order=['p-227cd5728717', 'p-342fe617e407'] ACCEPTED heard=[]
+     > What color would you like for the food containers?
+       [confused] Apologies, I have no idea what you were getting at, so please explain it like I am new to the shop.
+     > What color would you like for the women's boots?
+       [confused] Hang on, I am running on instant coffee here and could not make sense of that last bit, could you try again?
+     > What shape, packaging type or options would you like for the food containers?
+       [confused] I am afraid your last message did not land, and the shop phone was ringing as well, so could you repeat it?

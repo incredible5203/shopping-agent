@@ -1,0 +1,15 @@
+race 51: orders 3100 replayed 3100
+  own    v13: orders with a fire passed 0 (0 tasks) failed 6 (1 tasks); moved passed 0 failed 1
+  own    v14: orders with a fire passed 0 (0 tasks) failed 1 (1 tasks); moved passed 0 failed 1
+  own+5  v13: orders with a fire passed 1 (1 tasks) failed 8 (2 tasks); moved passed 1 failed 3
+  own+5  v14: orders with a fire passed 0 (0 tasks) failed 3 (2 tasks); moved passed 0 failed 3
+  20     v13: orders with a fire passed 2 (2 tasks) failed 39 (13 tasks); moved passed 1 failed 32
+  20     v14: orders with a fire passed 0 (0 tasks) failed 32 (13 tasks); moved passed 0 failed 32
+  v14 fire events not in v13 (20 steps): [] 0
+  removed fire ('failed', 't-54e17bd921') orders 7 moved 0 left [5, 6, 17, 18, 19, 23, 23] targets [((), 7)]
+  removed fire ('passed', 't-5f773bdbce') orders 1 moved 0 left [2] targets [((), 1)]
+  removed fire ('passed', 't-b6ef554be8') orders 1 moved 1 left [12] targets [(('p-4709edf9d505',), 1)]
+  silent_on v13 True -> v14 False (need, matched fact keys, v13 need_holds):
+     7 ('color: green', ('Options',), False)
+     1 ('water resistance: no waterproof', ('Water resistant',), False)
+     1 ('pants length: ankle', ('length',), False)

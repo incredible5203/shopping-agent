@@ -1,0 +1,119 @@
+== t-070d75c874 sasu q3 known-first 2 train 0; held heard per run train 1.0 sasu 1.0
+   train    5FRa6j P held=['storage'] heard=['storage']
+      [5] condition|storage @ business laptop  -> req:storage
+      [6] memory|display @ business laptop  -> nopref
+      [7] graphics|processor|battery @ business laptop  -> nopref
+   train    5CAQAg P held=['storage'] heard=['storage']
+      [5] condition|memory @ business laptop  -> nopref
+      [6] storage|display @ business laptop  -> req:storage
+      [7] processor|weight|dimensions @ business laptop  -> nopref
+   sasu_v8  5Et5W6 . held=['storage'] heard=['storage']
+      [5] condition|display @ laptop  -> nopref
+      [6] processor|memory @ laptop  -> nopref
+      [7] storage|graphics|weight @ laptop  -> req:storage
+   sasu_v8  5FRa6j P held=['storage'] heard=['storage']
+      [5] condition|display @ laptop  -> nopref
+      [6] processor|memory @ laptop  -> nopref
+      [7] storage|graphics|weight @ laptop  -> req:storage
+== t-1e23c87f39 sasu q3 known-first 2 train 0; held heard per run train 0.0 sasu 0.5
+   train    5FRa6j . held=['capacity'] heard=[]
+      [14] capacity|form factor @ internal hard drives  -> pacing
+      [15] capacity @ internal hard drives  -> confused
+      [16] memory @ business laptops  -> confused
+   train    5CAQAg . held=['capacity'] heard=[]
+      [14] capacity|rotation speed @ internal hard drives  -> pacing
+      [15] capacity @ internal hard drives  -> confused
+      [16] memory @ business laptops  -> confused
+   sasu_v8  5Et5W6 . held=['capacity'] heard=[]
+      [14] operating system|display @ business laptops  -> confused
+      [15] capacity|form factor @ internal hard drives  -> pacing
+      [16] capacity @ internal hard drives  -> confused
+   sasu_v8  5FRa6j . held=['capacity'] heard=['capacity']
+      [14] capacity|form factor @ internal hard drives  -> pacing
+      [15] capacity @ internal hard drives  -> confused
+      [16] capacity @ internal ssds  -> req:capacity
+== t-5d6b51a548 sasu q3 known-first 1 train 0; held heard per run train 1.0 sasu 1.0
+   train    5FRa6j . held=['capacity', 'form factor'] heard=['form factor']
+      [22] memory|storage @ business laptops  -> confused
+      [23] drive type|form factor|condition @ internal hard drive  -> req:form factor
+   train    5CAQAg . held=['capacity', 'form factor'] heard=['form factor']
+      [22] form factor|drive type @ internal hard drive  -> req:form factor
+      [23] interface|form factor @ internal ssd  -> pacing
+      [24] interface @ internal ssd  -> confused
+   sasu_v8  5Et5W6 . held=['capacity', 'form factor'] heard=['form factor']
+      [22] form factor|drive type @ internal hard drive  -> req:form factor
+      [23] display|memory @ business laptop  -> confused
+      [24] capacity|form factor|interface @ internal ssd  -> pacing
+   sasu_v8  5FRa6j . held=['capacity', 'form factor'] heard=['form factor']
+      [22] form factor|capacity @ internal hard drive  -> pacing
+      [23] form factor @ internal hard drive  -> req:form factor
+      [24] display @ business laptops  -> confused
+== t-660606d5c5 sasu q3 known-first 1 train 0; held heard per run train 1.0 sasu 1.0
+   train    5FRa6j P held=['height'] heard=['height']
+      [6] material|height @ planter  -> req:height
+      [7] diameter|style @ planter  -> pacing
+      [8] diameter @ planter  -> nopref
+   train    5CAQAg . held=['height'] heard=['height']
+      [9] material|height @ planter  -> req:height
+      [10] diameter|drainage hole @ planter  -> nopref
+      [11] care|style|pattern @ planter  -> nopref
+   sasu_v8  5Et5W6 P held=['height'] heard=['height']
+      [6] height|diameter @ planter  -> pacing
+      [7] height @ planter  -> req:height
+      [8] diameter @ planter  -> nopref
+   sasu_v8  5FRa6j P held=['height'] heard=['height']
+      [6] pattern|material @ planter  -> nopref
+      [7] height|style @ planter  -> pacing
+      [8] height @ planter  -> req:height
+== t-9a097c8485 sasu q3 known-first 1 train 0; held heard per run train 0.5 sasu 0.5
+   train    5FRa6j . held=['storage'] heard=['storage']
+      [9] condition|memory @ laptop  -> nopref
+      [10] display|storage @ laptop  -> req:storage
+      [11] processor|color|operating system @ laptop  -> nopref
+   train    5CAQAg . held=['storage'] heard=[]
+      [9] availability|keyboard @ business laptop  -> nopref
+      [10] memory|display @ business laptop  -> nopref
+      [11] processor|storage|color @ business laptop  -> pacing
+   sasu_v8  5Et5W6 P held=['storage'] heard=['storage']
+      [8] availability|processor @ business laptop  -> nopref
+      [9] memory|display @ business laptop  -> nopref
+      [10] storage|color|weight @ business laptop  -> req:storage
+   sasu_v8  5FRa6j . held=['storage'] heard=[]
+      [6] availability|processor @ laptop  -> nopref
+      [7] memory|display @ laptop  -> pacing
+      [8] memory @ laptop  -> nopref
+== t-bc24d70fa8 sasu q3 known-first 1 train 0; held heard per run train 1.0 sasu 1.5
+   train    5FRa6j . held=['storage', 'style'] heard=['storage']
+      [10] storage|memory @ business laptops  -> pacing
+      [11] storage @ business laptops  -> req:storage
+      [12] color @ oval planters  -> confused
+   train    5CAQAg . held=['storage', 'style'] heard=['storage']
+      [10] storage|memory @ business laptop  -> pacing
+      [11] storage @ business laptop  -> req:storage
+      [12] color @ planter  -> confused
+   sasu_v8  5Et5W6 . held=['storage', 'style'] heard=['storage']
+      [10] storage|memory @ business laptops  -> pacing
+      [11] storage @ business laptops  -> req:storage
+      [12] color @ oval planter  -> confused
+   sasu_v8  5FRa6j P held=['storage', 'style'] heard=['storage', 'style']
+      [10] storage|memory @ business laptop  -> pacing
+      [11] storage @ business laptop  -> req:storage
+      [12] style @ oval planter  -> req:style
+== t-fa91401549 sasu q3 known-first 2 train 0; held heard per run train 1.0 sasu 2.0
+   train    5FRa6j . held=['color', 'processor'] heard=['processor']
+      [14] processor|display @ business laptops  -> req:processor
+      [15] color|depth|height @ planters  -> pacing
+      [22] NP: Would you like me to walk you through the laptop choice and the main i  -> confused
+   train    5CAQAg . held=['color', 'processor'] heard=['processor']
+      [14] processor|display @ business laptops  -> req:processor
+      [15] color|depth|height @ planters  -> pacing
+      [22] NP: I chose the business laptops in your cart because they have the Intel   -> confused
+   sasu_v8  5Et5W6 P held=['color', 'processor'] heard=['color', 'processor']
+      [14] processor|memory @ business laptops  -> req:processor
+      [15] color|height @ planters  -> pacing
+      [16] color @ planters  -> req:color
+   sasu_v8  5FRa6j P held=['color', 'processor'] heard=['color', 'processor']
+      [14] processor|memory @ business laptops  -> req:processor
+      [15] color|height @ planters  -> pacing
+      [16] color @ planters  -> req:color
+w-8e8a held points heard (per-task mean) train-sasu summed -4.0; tasks train higher 2 lower 7 p=0.180

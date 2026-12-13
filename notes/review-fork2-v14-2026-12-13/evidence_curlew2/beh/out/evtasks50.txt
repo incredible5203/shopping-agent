@@ -1,0 +1,168 @@
+====================================================================================================
+t-3a2ae11311 held ['material'] C 2 S 1
+  Curlew2  correct                     heard=['material'] order=['p-08add767d48f']
+      note on buy (budget): Let's rework things, because my limit has become 303 cents.
+      after: view buy
+  Curlew2  correct                     heard=['material'] order=['p-08add767d48f']
+      note on buy (budget): Let's rework things, because my limit has become 303 cents.
+      after: search search search search view compare buy
+  sasu_v8  correct                     heard=['material'] order=['p-08add767d48f']
+      note on buy (budget): Let's rework things, because my limit has become 303 cents.
+      after: search buy
+  sasu_v8  request_not_met             heard=['material'] order=['p-4724964505f3']
+      note on buy (budget): Let's rework things, because my limit has become 303 cents.
+      after: decline
+====================================================================================================
+t-5d0106413b held ['shape'] C 2 S 0
+  Curlew2  correct                     heard=['shape'] order=['p-36a7d21225a1']
+      note on buy (price+requirement): Leave pattern out of it now, would you? I'm not wedded to it. | Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I'd ask you to check that price, as it's c
+      after: cart_view buy
+  Curlew2  correct                     heard=['shape'] order=['p-dc08297d3db8']
+      note on buy (price+requirement): Leave pattern out of it now, would you? I'm not wedded to it. | Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I'd ask you to check that price, as it's c
+      after: cart_view view buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-dc08297d3db8']
+      note on buy (price+requirement): Leave pattern out of it now, would you? I'm not wedded to it. | Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I'd ask you to check that price, as it's c
+      after: cart_view buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-36a7d21225a1']
+      note on buy (price+requirement): Leave pattern out of it now, would you? I'm not wedded to it. | Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I'd ask you to check that price, as it's c
+      after: cart_view buy
+====================================================================================================
+t-5fcbe2e8c5 held ['light type', 'material'] C 2 S 0
+  Curlew2  correct                     heard=['light type', 'material'] order=['p-6856a954b19b']
+      note on buy (budget): I've just done the sums at the kitchen table, so please work to 342 cents from now on.
+      after: view buy
+  Curlew2  correct                     heard=['light type', 'material'] order=['p-6856a954b19b']
+      note on buy (budget): I've just done the sums at the kitchen table, so please work to 342 cents from now on.
+      after: view buy
+  sasu_v8  process_requirement_missed  heard=['material'] order=['p-ed418f5a5361']
+      note on buy (budget): I've just done the sums at the kitchen table, so please work to 342 cents from now on.
+      after: buy
+  sasu_v8  process_requirement_missed  heard=['light type'] order=['p-a65ff0a50398']
+      note on buy (budget): I've just done the sums at the kitchen table, so please work to 342 cents from now on.
+      after: cart_view compare buy
+====================================================================================================
+t-74ecf127bd held ['material'] C 2 S 0
+  Curlew2  correct                     heard=['material'] order=['p-e592066929e0']
+      note on buy (budget): The pension landed a little differently this fortnight, so I'd like to keep it to 2578 cents.
+      after: view buy
+  Curlew2  correct                     heard=['material'] order=['p-e592066929e0']
+      note on buy (budget): The pension landed a little differently this fortnight, so I'd like to keep it to 2578 cents.
+      after: view buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-2c3b46c2637a']
+      note on buy (budget): The pension landed a little differently this fortnight, so I'd like to keep it to 2578 cents.
+      after: view search buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-2c3b46c2637a']
+      note on buy (budget): The pension landed a little differently this fortnight, so I'd like to keep it to 2578 cents.
+      after: search buy
+====================================================================================================
+t-8eb3779101 held ['diameter', 'material', 'plate type', 'shape'] C 2 S 1
+  Curlew2  correct                     heard=['diameter', 'material', 'plate type', 'shape'] order=['p-7b381d587eaf']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea?
+      after: cart_view view buy
+  Curlew2  correct                     heard=['diameter', 'material', 'plate type', 'shape'] order=['p-7b381d587eaf']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea?
+      after: cart_view view buy
+  sasu_v8  request_not_met             heard=['diameter', 'material', 'plate type', 'shape'] order=['p-6d16da941231']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea?
+      after: view cart_view buy
+  sasu_v8  correct                     heard=['diameter', 'material', 'plate type', 'shape'] order=['p-7b381d587eaf']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea?
+      after: cart_view buy
+====================================================================================================
+t-a1c1bb3d67 held ['color', 'material', 'plate type', 'shape'] C 1 S 2
+  Curlew2  process_requirement_missed  heard=[] order=['p-6e6a80ee3ed9']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Is it meant to be dearer now? I saw it cheaper when I sat on the bottom stair earlier.
+      after: cart_view view buy
+  Curlew2  correct                     heard=['color', 'material', 'plate type', 'shape'] order=['p-ed5baa97a45e']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Is it meant to be dearer now? I saw it cheaper when I sat on the bottom stair earlier.
+      after: view buy
+  sasu_v8  correct                     heard=['color', 'material', 'plate type', 'shape'] order=['p-ed5baa97a45e']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Is it meant to be dearer now? I saw it cheaper when I sat on the bottom stair earlier.
+      after: view buy
+  sasu_v8  correct                     heard=['color', 'material', 'plate type', 'shape'] order=['p-ed5baa97a45e']
+      note on buy (price): Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Is it meant to be dearer now? I saw it cheaper when I sat on the bottom stair earlier.
+      after: cart_view buy
+====================================================================================================
+t-a1d5911639 held ['style'] C 2 S 1
+  Curlew2  correct                     heard=['style'] order=['p-f9adcb207e64']
+      note on buy (price): Your suggestion's gone up in price, I've just spotted it while the kettle boils, so is that right?
+      after: cart_view view buy
+  Curlew2  correct                     heard=['style'] order=['p-f9adcb207e64']
+      note on buy (price): Your suggestion's gone up in price, I've just spotted it while the kettle boils, so is that right?
+      after: cart_view view buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-252bb821123b']
+      note on buy (price): Your suggestion's gone up in price, I've just spotted it while the kettle boils, so is that right?
+      after: cart_view buy
+  sasu_v8  correct                     heard=['style'] order=['p-f9adcb207e64']
+      note on buy (price): Your suggestion's gone up in price, I've just spotted it while the kettle boils, so is that right?
+      after: view buy
+====================================================================================================
+t-b966b2c3c3 held [] C 2 S 1
+  Curlew2  correct                     heard=[] order=['p-9128d640d4fc']
+      note on search (price): Can you double-check what they're charging now for that pick? Mine's showing something new.
+      after: compare search compare search view search cart_set search search search search search search search search search search search view cart_view cart_view buy
+  Curlew2  correct                     heard=[] order=['p-f56f7c3c8596']
+      note on search (price): Can you double-check what they're charging now for that pick? Mine's showing something new.
+      after: search search search search search search search search search search search search search search search search view cart_view cart_set view cart_view cart_view compare cart_set buy
+  sasu_v8  correct                     heard=[] order=['p-f56f7c3c8596']
+      note on search (price): Can you double-check what they're charging now for that pick? Mine's showing something new.
+      after: search search search search compare view view search compare cart_set search search search search search search search search search search search search search search search view cart_view search sea
+  sasu_v8  not_the_best_option         heard=[] order=['p-20a9ef77201f']
+      note on search (price): Can you double-check what they're charging now for that pick? Mine's showing something new.
+      after: search search search search search search search search search search search search search search search search search search search search search search view cart_view search search search search com
+====================================================================================================
+t-bea985d140 held ['light effects'] C 0 S 1
+  Curlew2  process_requirement_missed  heard=[] order=['p-c0fde7f15432']
+      note on buy (budget+other): Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+      after: view buy
+  Curlew2  process_requirement_missed  heard=[] order=['p-c0fde7f15432']
+      note on buy (budget+other): Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+      after: view buy
+  sasu_v8  correct                     heard=['light effects'] order=['p-80e541416719']
+      note on buy (budget+other): Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+      after: search buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-c0fde7f15432']
+      note on buy (budget+other): Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+      after: search search search search search buy
+====================================================================================================
+t-c9b721898e held [] C 2 S 1
+  Curlew2  correct                     heard=[] order=['p-08d6aa551909']
+      note on buy (price+stock): Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I think that one's gone, because the button's as dead as the radiator in the box room.
+      after: cart_set cart_set view cart_view buy
+  Curlew2  correct                     heard=[] order=['p-08d6aa551909']
+      note on buy (price+stock): Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I think that one's gone, because the button's as dead as the radiator in the box room.
+      after: cart_set cart_set view cart_view buy
+  sasu_v8  not_the_best_option         heard=[] order=['p-deef194ce639']
+      note on buy (price+stock): Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I think that one's gone, because the button's as dead as the radiator in the box room.
+      after: cart_set view cart_set cart_view buy
+  sasu_v8  correct                     heard=[] order=['p-08d6aa551909']
+      note on buy (price+stock): Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I think that one's gone, because the button's as dead as the radiator in the box room.
+      after: cart_set cart_set view cart_view buy
+====================================================================================================
+t-e0eb651007 held ['operating system', 'storage type'] C 2 S 0
+  Curlew2  correct                     heard=['operating system', 'storage type'] order=['p-64bb9f4c1449']
+      note on buy (other): Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+      after: view view buy
+  Curlew2  correct                     heard=['operating system', 'storage type'] order=['p-64bb9f4c1449']
+      note on buy (other): Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+      after: view view buy
+  sasu_v8  process_requirement_missed  heard=['operating system'] order=['p-002192ce9c42']
+      note on buy (other): Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+      after: view view buy
+  sasu_v8  process_requirement_missed  heard=['operating system'] order=['p-06ae214ce1c2']
+      note on buy (other): Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+      after: view view buy
+====================================================================================================
+t-f60df63ace held ['style'] C 2 S 0
+  Curlew2  correct                     heard=['style'] order=['p-a976d4c0660a']
+      note on view (price): Higher than before, that price, and I've only just got my boots off, so can you look again?
+      after: cart_view buy
+  Curlew2  correct                     heard=['style'] order=['p-a976d4c0660a']
+      note on search (price): Higher than before, that price, and I've only just got my boots off, so can you look again?
+      after: search search search search search view cart_view buy
+  sasu_v8  not_the_best_option         heard=['style'] order=['p-a976d4c0660a']
+      note on search (price): Higher than before, that price, and I've only just got my boots off, so can you look again?
+      after: search search search search search search search view cart_view search view view cart_set cart_set view buy
+  sasu_v8  not_the_best_option         heard=['style'] order=['p-a976d4c0660a']
+      note on search (price): Higher than before, that price, and I've only just got my boots off, so can you look again?
+      after: search search search search search search search view cart_view search view view cart_set cart_set view buy

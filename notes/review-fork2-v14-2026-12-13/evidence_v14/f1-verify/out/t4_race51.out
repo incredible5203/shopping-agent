@@ -1,0 +1,23 @@
+race 51: {'pairs': 6078, 'keyed (prop/bound pairs)': 3312, 'unkeyed reachable': 2766, 'unkeyed reachable: silent in both': 2574, 'unkeyed reachable: v13 text test hits': 172, 'unkeyed reachable: only F1 facts test hits': 20}
+F1-only flips (all pairs, no category filter): 20 ; reachable (not strict-held): 20
+  FLIP t-05a167e5be p-04fc14d888bc 'shape: round' [('options', 'round 690ml')] never 
+  FLIP t-0958c3e18e p-e994a5d91a66 'jackets closure type: button-up' [('closure', 'button-up')] never 
+  FLIP t-0958c3e18e p-0178d859a1eb 'jackets closure type: button-up' [('closure', 'button-up')] failing-only 
+  FLIP t-0958c3e18e p-745a10536f47 'jackets closure type: button-up' [('closure', 'zipper, button-up')] never 
+  FLIP t-41307896fc p-0134a8ee745b 'packaging type: box' [('packaging', 'box')] never 
+  FLIP t-54e17bd921 p-19dae71db5d1 'color: green' [('Options', 'green')] failing-only 
+  FLIP t-5f773bdbce p-f9bbc08fd2ba 'pants length: ankle' [('length', 'ankle')] accepted 
+  FLIP t-655890cacb p-1182d4c202f1 'fabric feature: waterproof' [('Features', 'Waterproof, Hypoallergenic, Breathable, Machine washable'), ('Water resistance', 'waterproof')] never 
+  FLIP t-8f9c11120d p-2f11718575c9 'sheet type: set' [('options', 'colorful set')] never 
+  FLIP t-8f9c11120d p-0ef7e3ce2d46 'sheet type: set' [('options', 'black-(d set)')] failing-only 
+  FLIP t-8f9c11120d p-73cf6fcf6013 'sheet type: set' [('options', 'black-(a set)')] never 
+  FLIP t-8f9c11120d p-995dbfc87cdd 'sheet type: set' [('options', 'black-(e set)')] never 
+  FLIP t-8f9c11120d p-f30dc1e05526 'sheet type: set' [('options', 'gray set')] never 
+  FLIP t-b697dc6f32 p-3566d99a9223 'color: white' [('options', 'white+skin tone / int: one size')] never 
+  FLIP t-b697dc6f32 p-2f5d2381e241 'color: white' [('options', 'white flower')] never 
+  FLIP t-b6ef554be8 p-19dae71db5d1 'water resistance: no waterproof' [('Water resistant', 'no waterproof')] accepted 
+  FLIP t-b6ef554be8 p-d2073db56290 'water resistance: no waterproof' [('water_resistant', 'no waterproof')] never 
+  FLIP t-bb44e9978a p-0134a8ee745b 'packaging type: box' [('packaging', 'box')] never 
+  FLIP t-cfc1663db5 p-059d9000ebf2 'jackets closure type: pullover' [('closure', 'pullover')] never 
+  FLIP t-d68cb92ed6 p-073f0be9ca01 'food container features: leak resistant' [('features', 'leak resistant, airtight, stackable')] never 
+top-level string keys that carry the v13 text hits on reachable unkeyed pairs: [('description', 61), ('title', 50), ('heading', 42), ('headline_text', 30), ('overview_text', 29), ('shop_remarks', 5), ('good_to_know_text', 3), ('shop_comments', 2)]

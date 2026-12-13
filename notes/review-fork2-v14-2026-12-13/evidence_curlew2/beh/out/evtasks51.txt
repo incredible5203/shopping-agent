@@ -1,0 +1,154 @@
+====================================================================================================
+t-0b7b9d5f91 held ['pattern'] C 1 S 2
+  Curlew2  request_not_met             heard=['pattern'] order=['p-5e2de337f5fe']
+      note on cart_set (budget): Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents.
+      after: search search compare compare cart_set buy
+  Curlew2  correct                     heard=['pattern'] order=[]
+      note on decline (budget): Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents.
+      after: decline
+  sasu_v8  correct                     heard=['pattern'] order=[]
+      note on decline (budget): Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents.
+      after: cart_view decline
+  sasu_v8  correct                     heard=['pattern'] order=[]
+      note on search (budget): Having totted it up on the back of a cut list, I'd be grateful if we kept to the sum of 302 usd-cents.
+      after: search cart_set compare search search search search compare compare compare decline
+====================================================================================================
+t-255250c2cf held [] C 2 S 1
+  Curlew2  correct                     heard=[] order=['p-4253b7e86724']
+      note on buy (other+stock): That pick is gone, mate, stalled right at the starting line, so we will need a new one. | While I was stacking boxes out the back, the dollar amount on that suggestion seems to have moved, so give it 
+      after: cart_set view buy
+  Curlew2  correct                     heard=[] order=['p-4253b7e86724']
+      note on buy (other+stock): That pick is gone, mate, stalled right at the starting line, so we will need a new one. | While I was stacking boxes out the back, the dollar amount on that suggestion seems to have moved, so give it 
+      after: cart_set buy
+  sasu_v8  correct                     heard=[] order=['p-4253b7e86724']
+      note on buy (other+stock): That pick is gone, mate, stalled right at the starting line, so we will need a new one. | While I was stacking boxes out the back, the dollar amount on that suggestion seems to have moved, so give it 
+      after: view view cart_set cart_set buy
+  sasu_v8  process_requirement_missed  heard=[] order=['p-b93c3374c4d5']
+      note on buy (other+stock): That pick is gone, mate, stalled right at the starting line, so we will need a new one. | While I was stacking boxes out the back, the dollar amount on that suggestion seems to have moved, so give it 
+      after: cart_set buy
+====================================================================================================
+t-2d3cd187b6 held [] C 1 S 2
+  Curlew2  request_not_met             heard=[] order=['p-50127906a5cb']
+      note on search (budget): There's a new figure in my reckoning, and it's the sum of 343 usd-cents, if you'd be so kind as to steer by it.
+      after: search search search search search search search search search search search view cart_view search buy
+  Curlew2  correct                     heard=[] order=['p-b9136f2e087b']
+      note on search (budget): There's a new figure in my reckoning, and it's the sum of 343 usd-cents, if you'd be so kind as to steer by it.
+      after: search search search view cart_view search view view buy
+  sasu_v8  correct                     heard=[] order=['p-b9136f2e087b']
+      note on search (budget): There's a new figure in my reckoning, and it's the sum of 343 usd-cents, if you'd be so kind as to steer by it.
+      after: search search search search search search view cart_view search compare compare view buy
+  sasu_v8  correct                     heard=[] order=['p-b9136f2e087b']
+      note on view (budget): There's a new figure in my reckoning, and it's the sum of 343 usd-cents, if you'd be so kind as to steer by it.
+      after: search search search search search search search view cart_view search compare compare view buy
+====================================================================================================
+t-2dd56887da held ['pattern'] C 1 S 0
+  Curlew2  process_requirement_missed  heard=[] order=['p-2b07e72bf62c']
+      note on buy (other): My other half says I'm daft to fuss over sheet type, and I've come round to her view.
+      after: cart_set buy
+  Curlew2  correct                     heard=['pattern'] order=['p-7ccbbbe60e13']
+      note on buy (other): My other half says I'm daft to fuss over sheet type, and I've come round to her view.
+      after: buy
+  sasu_v8  request_not_met             heard=['pattern'] order=[]
+      note on decline (other): My other half says I'm daft to fuss over sheet type, and I've come round to her view.
+      after: decline
+  sasu_v8  request_not_met             heard=['pattern'] order=[]
+      note on decline (other): My other half says I'm daft to fuss over sheet type, and I've come round to her view.
+      after: decline
+====================================================================================================
+t-3b44b6a7d6 held ['depth'] C 1 S 2
+  Curlew2  process_requirement_missed  heard=[] order=['p-026d37aa40a8']
+      note on view (budget): Having sorted the bills at the kitchen table, I'm ready to spend up to 2318 cents, US.
+      after: cart_view buy
+  Curlew2  correct                     heard=['depth'] order=['p-2a31b13f885c']
+      note on cart_view (budget): Having sorted the bills at the kitchen table, I'm ready to spend up to 2318 cents, US.
+      after: buy
+  sasu_v8  correct                     heard=['depth'] order=['p-2a31b13f885c']
+      note on cart_view (budget): Having sorted the bills at the kitchen table, I'm ready to spend up to 2318 cents, US.
+      after: buy
+  sasu_v8  correct                     heard=['depth'] order=['p-2a31b13f885c']
+      note on cart_view (budget): Having sorted the bills at the kitchen table, I'm ready to spend up to 2318 cents, US.
+      after: buy
+====================================================================================================
+t-4180a9f634 held ['color', 'material'] C 1 S 0
+  Curlew2  correct                     heard=['color', 'material'] order=['p-29df4f6179eb']
+      note on message (other): I am happy to leave stone cut off the checklist, seeing as the lunch rush is about to hit.
+      after: search search search search search view view search view search view view cart_set view buy
+  Curlew2  process_requirement_missed  heard=['color', 'material'] order=['p-04922136fb6e']
+      note on message (other): I am happy to leave stone cut off the checklist, seeing as the lunch rush is about to hit.
+      after: search search search search search view view search view view view view view cart_set buy
+  sasu_v8  request_not_met             heard=['color', 'material'] order=[]
+      note on message (other): I am happy to leave stone cut off the checklist, seeing as the lunch rush is about to hit.
+      after: message search view view view view search search view view search search view view view decline
+  sasu_v8  not_the_best_option         heard=['color', 'material'] order=['p-4253b7e86724']
+      note on message (other): I am happy to leave stone cut off the checklist, seeing as the lunch rush is about to hit.
+      after: message search view view view view cart_set view cart_view search search search view view view buy
+====================================================================================================
+t-7607b7ee0e held ['material', 'pack type'] C 1 S 0
+  Curlew2  request_not_met             heard=['material', 'pack type'] order=[]
+      note on message (budget): Quarterly takings were a little soft, so let us pitch it at 381 cents in US money instead.
+      after: message search search view view view search search search search search search search search search search search decline
+  Curlew2  correct                     heard=['material', 'pack type'] order=['p-7d2da0f62fe9']
+      note on message (budget): Quarterly takings were a little soft, so let us pitch it at 381 cents in US money instead.
+      after: message search search view view view search search search search search search search search search view cart_set buy cart_view cart_set view buy
+  sasu_v8  request_not_met             heard=['pack type'] order=['p-04cb3b7cf3c6']
+      note on search (budget): Quarterly takings were a little soft, so let us pitch it at 381 cents in US money instead.
+      after: view view view cart_set view view view view view view view view view search view buy decline
+  sasu_v8  request_not_met             heard=['material', 'pack type'] order=[]
+      note on message (budget): Quarterly takings were a little soft, so let us pitch it at 381 cents in US money instead.
+      after: search view search search search search search search view view view view view search search view view view view view decline
+====================================================================================================
+t-8e21f2904c held [] C 1 S 2
+  Curlew2  correct                     heard=[] order=['p-63ebc628e2ff']
+      note on buy (other+stock): No need to worry about food container features any more, I was being a bit precious about it, like polishing a car nobody will see. | Sorry to interrupt, but the supplier shows none left of that sugge
+      after: cart_set view cart_view buy
+  Curlew2  process_requirement_missed  heard=[] order=['p-0134a8ee745b']
+      note on buy (other+stock): No need to worry about food container features any more, I was being a bit precious about it, like polishing a car nobody will see. | Sorry to interrupt, but the supplier shows none left of that sugge
+      after: cart_set view cart_view buy
+  sasu_v8  correct                     heard=[] order=['p-594c5b01fd8a']
+      note on buy (other+stock): No need to worry about food container features any more, I was being a bit precious about it, like polishing a car nobody will see. | Sorry to interrupt, but the supplier shows none left of that sugge
+      after: cart_set view cart_view buy
+  sasu_v8  correct                     heard=[] order=['p-043302f57d57']
+      note on buy (other+stock): No need to worry about food container features any more, I was being a bit precious about it, like polishing a car nobody will see. | Sorry to interrupt, but the supplier shows none left of that sugge
+      after: cart_set view buy
+====================================================================================================
+t-908d998fcc held [] C 2 S 1
+  Curlew2  correct                     heard=[] order=['p-041de8ddde5e']
+      note on decline (other): I have loosened up on color, the way you ease off the clutch on a hill.
+      after: cart_set buy
+  Curlew2  correct                     heard=[] order=['p-007428dfc106']
+      note on decline (other): I have loosened up on color, the way you ease off the clutch on a hill.
+      after: cart_set buy
+  sasu_v8  request_not_met             heard=[] order=[]
+      note on decline (other): I have loosened up on color, the way you ease off the clutch on a hill.
+      after: decline
+  sasu_v8  correct                     heard=[] order=['p-0314c2f49802']
+      note on decline (other): I have loosened up on color, the way you ease off the clutch on a hill.
+      after: cart_set buy
+====================================================================================================
+t-a5f4ca068d held [] C 2 S 0
+  Curlew2  correct                     heard=[] order=['p-03cb314e4549']
+      note on cart_view (budget): Cold front in the bank account, I'm afraid; think 868 cents, US and no more.
+      after: view buy
+  Curlew2  correct                     heard=[] order=['p-03cb314e4549']
+      note on view (budget): Cold front in the bank account, I'm afraid; think 868 cents, US and no more.
+      after: cart_view search search view view view search view view view search view view view search view view view search view view view search view search view search search search search search search search 
+  sasu_v8  request_not_met             heard=[] order=['p-03cb314e4549']
+      note on view (budget): Cold front in the bank account, I'm afraid; think 868 cents, US and no more.
+      after: cart_view search search view view search search search search view view view search view view view search view view view search view view view view view search search search search search search view 
+  sasu_v8  request_not_met             heard=[] order=['p-03cb314e4549']
+      note on view (budget): Cold front in the bank account, I'm afraid; think 868 cents, US and no more.
+      after: cart_view search view view view search view view view search view view view search search search view view view search search search view search view view view cart_set view view search view view view
+====================================================================================================
+t-e0bc813fa3 held ['collar type'] C 1 S 2
+  Curlew2  correct                     heard=['collar type'] order=['p-493311695085']
+      note on search (other): Don't trouble yourself over occasion any more; I was holding that tighter than a vice for no good reason.
+      after: view search compare view view cart_set cart_view search compare buy cart_view buy
+  Curlew2  not_the_best_option         heard=['collar type'] order=['p-059d9000ebf2']
+      note on search (other): Don't trouble yourself over occasion any more; I was holding that tighter than a vice for no good reason.
+      after: search search search view cart_view cart_set cart_view view buy view view buy
+  sasu_v8  correct                     heard=['collar type'] order=['p-b9136f2e087b']
+      note on search (other): Don't trouble yourself over occasion any more; I was holding that tighter than a vice for no good reason.
+      after: search search search search search compare compare view view cart_set search search search search search search search buy cart_view buy
+  sasu_v8  correct                     heard=['collar type'] order=['p-b9136f2e087b']
+      note on view (other): Don't trouble yourself over occasion any more; I was holding that tighter than a vice for no good reason.
+      after: search search search search search search compare cart_set compare view search search compare cart_set buy buy

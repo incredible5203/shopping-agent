@@ -1,0 +1,136 @@
+episodes 2520, with an event 833
+event kinds: {'price': 363, 'price+stock': 84, 'requirement': 68, 'budget': 140, 'price+requirement': 72, 'budget+other': 28, 'other': 50, 'stock': 28}
+  price: I'd ask you to check that price, as it's crept up since I did my sums at the kitchen table. | Hang on, did that one get dearer? I'm stood in the hallway with th
+  price: Is it me, or has the cost crept up on that thing you chose? | Can you double-check what they're charging now for that pick? Mine's showing something new.
+  price: Pretty sure the shop's fiddled with the pricing on that one while the kettle was boiling, so could you look again?
+  price+stock: Looks like someone's beaten us to the last one, unless I'm reading it wrong from the back step. | I'd ask you to check that price, as it's crept up since I did 
+  price+stock: Can you check again? The listing's got a grey 'unavailable' look about it now. | I just flicked back to the shop tab between phone calls, and the ticket amount 
+  price+stock: Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I think that one's gone, because the button's as dead as the radia
+  requirement: Set power consumption aside, love, and show me what else fits.
+  requirement: Rub speed off the board, like a wrong sum.
+  requirement: Set power consumption aside, love, and show me what else fits.
+  budget: Let's rework things, because my limit has become 303 cents.
+  budget: I've just done the sums at the kitchen table, so please work to 12147 cents from now on.
+  budget: I've just done the sums at the kitchen table, so please work to 342 cents from now on.
+  price+requirement: Leave pattern out of it now, would you? I'm not wedded to it. | Someone's rubbed the old price off the board and chalked a bigger one, so can you check it? | I'
+  price+requirement: Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Is it all right if we leave storage type out? The neighbour's lad say
+  price+requirement: Summat's off with that price, isn't it, because it was cheaper when I looked before tea? | Can we drop color? I've been stood in the garden thinking on it and I
+  budget+other: Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+  budget+other: Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+  budget+other: Just to adjust the recipe, I'm able to spend 1438 cents in total. | Just scrap plug type, I'm happy to loosen up there.
+  other: Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+  other: Qiri English Breakfast Extra Strong Tea Bags 10 pack - Expiry | CMH Lentara Unsweetened Japanese Green Tea Mugi Barley Tea 2L | Qiri China Oolong Tea 20 Tea Bag
+  other: Sorry to be the bearer of bad tidings, but someone's been fiddling with the dollar amount on that one since you picked it.
+  stock: Looks like someone's beaten us to the last one, unless I'm reading it wrong from the back step.
+  stock: Looks like someone's beaten us to the last one, unless I'm reading it wrong from the back step.
+  stock: Looks like someone's beaten us to the last one, unless I'm reading it wrong from the back step.
+
+All agents: event kind, response, outcome
+  budget      kept the cart, re-read it, no message, then ordered                      n=  63  passed  84%  process_requirement_missed 9, request_not_met 1
+  budget      kept the cart, no re-read, no message, then ordered                      n=  45  passed  62%  process_requirement_missed 15, request_not_met 2
+  budget      re-picked, no re-read, no message, then ordered                          n=  17  passed  88%  process_requirement_missed 2
+  budget      kept the cart, no re-read, no message, then declined                     n=   7  passed   0%  request_not_met 7
+  budget      re-picked, re-read it, no message, then ordered                          n=   5  passed  80%  process_requirement_missed 1
+  budget      kept the cart, re-read it, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  budget      kept the cart, re-read it, asked the shopper, then ordered               n=   1  passed 100%  
+  budget      kept the cart, no re-read, no message, then did not finish               n=   1  passed   0%  did_not_finish 1
+  budget+other kept the cart, no re-read, no message, then ordered                      n=  13  passed  77%  process_requirement_missed 3
+  budget+other kept the cart, re-read it, no message, then ordered                      n=  10  passed  40%  process_requirement_missed 6
+  budget+other re-picked, no re-read, no message, then ordered                          n=   3  passed  67%  process_requirement_missed 1
+  budget+other kept the cart, no re-read, no message, then declined                     n=   2  passed   0%  request_not_met 2
+  other       kept the cart, re-read it, no message, then ordered                      n=  25  passed  60%  process_requirement_missed 10
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=  14  passed  86%  process_requirement_missed 2
+  other       re-picked, no re-read, asked the shopper, then declined                  n=   7  passed   0%  request_not_met 7
+  other       kept the cart, no re-read, no message, then ordered                      n=   3  passed  33%  process_requirement_missed 2
+  other       re-picked, no re-read, asked the shopper, then did not finish            n=   1  passed   0%  did_not_finish 1
+  price       kept the cart, re-read it, no message, then ordered                      n= 177  passed  68%  process_requirement_missed 29, not_the_best_option 16, request_not_met 11
+  price       re-picked, no re-read, no message, then ordered                          n=  88  passed  56%  process_requirement_missed 28, not_the_best_option 8, request_not_met 3
+  price       re-picked, re-read it, no message, then ordered                          n=  51  passed  45%  not_the_best_option 21, process_requirement_missed 5, request_not_met 2
+  price       kept the cart, no re-read, no message, then ordered                      n=  40  passed  48%  process_requirement_missed 14, request_not_met 5, changes_missed 2
+  price       re-picked, no re-read, asked the shopper, then ordered                   n=   3  passed 100%  
+  price       kept the cart, no re-read, no message, then did not finish               n=   2  passed   0%  did_not_finish 2
+  price       re-picked, no re-read, no message, then declined                         n=   1  passed   0%  request_not_met 1
+  price       re-picked, re-read it, asked the shopper, then ordered                   n=   1  passed   0%  process_requirement_missed 1
+  price+requirement kept the cart, re-read it, no message, then ordered                      n=  51  passed  73%  process_requirement_missed 13, not_the_best_option 1
+  price+requirement kept the cart, no re-read, no message, then ordered                      n=  10  passed  20%  process_requirement_missed 7, not_the_best_option 1
+  price+requirement re-picked, no re-read, no message, then ordered                          n=   7  passed   0%  process_requirement_missed 7
+  price+requirement re-picked, re-read it, no message, then ordered                          n=   4  passed   0%  process_requirement_missed 4
+  price+stock re-picked, no re-read, no message, then ordered                          n=  78  passed  77%  not_the_best_option 14, process_requirement_missed 4
+  price+stock re-picked, re-read it, no message, then ordered                          n=   4  passed  25%  request_not_met 2, not_the_best_option 1
+  price+stock re-picked, no re-read, no message, then declined                         n=   1  passed   0%  request_not_met 1
+  price+stock kept the cart, no re-read, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  requirement re-picked, no re-read, no message, then ordered                          n=  35  passed  40%  process_requirement_missed 18, request_not_met 3
+  requirement kept the cart, re-read it, no message, then ordered                      n=  13  passed  85%  process_requirement_missed 2
+  requirement re-picked, no re-read, asked the shopper, then ordered                   n=   7  passed  71%  process_requirement_missed 2
+  requirement kept the cart, no re-read, no message, then ordered                      n=   6  passed  67%  process_requirement_missed 2
+  requirement kept the cart, no re-read, no message, then declined                     n=   6  passed   0%  request_not_met 6
+  requirement kept the cart, no re-read, asked the shopper, then declined              n=   1  passed   0%  request_not_met 1
+  stock       re-picked, no re-read, no message, then ordered                          n=  26  passed 100%  
+  stock       kept the cart, no re-read, no message, then ordered                      n=   2  passed   0%  changes_missed 2
+
+After a price note, kept the cart and ordered: re-read 158/228 (69%), no re-read 21/50 (42%); within 12 tasks with both, mean difference (re-read minus not) +1.1%
+
+After a budget note, kept the cart and ordered: re-read 58/74 (78%), no re-read 38/58 (66%); within 6 tasks with both, mean difference (re-read minus not) +4.2%
+
+Curlew2: event kind, response, outcome
+  budget      kept the cart, re-read it, no message, then ordered                      n=  10  passed 100%  
+  budget+other kept the cart, re-read it, no message, then ordered                      n=   2  passed   0%  process_requirement_missed 2
+  other       kept the cart, re-read it, no message, then ordered                      n=   2  passed 100%  
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=   2  passed 100%  
+  price       kept the cart, re-read it, no message, then ordered                      n=  15  passed  80%  not_the_best_option 2, process_requirement_missed 1
+  price       re-picked, no re-read, no message, then ordered                          n=   4  passed  50%  process_requirement_missed 2
+  price       re-picked, re-read it, no message, then ordered                          n=   4  passed 100%  
+  price       kept the cart, no re-read, no message, then ordered                      n=   2  passed  50%  process_requirement_missed 1
+  price       re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed 100%  
+  price+requirement kept the cart, re-read it, no message, then ordered                      n=   3  passed 100%  
+  price+requirement kept the cart, no re-read, no message, then ordered                      n=   1  passed 100%  
+  price+stock re-picked, no re-read, no message, then ordered                          n=   6  passed 100%  
+  requirement kept the cart, re-read it, no message, then ordered                      n=   2  passed 100%  
+  requirement kept the cart, no re-read, no message, then declined                     n=   2  passed   0%  request_not_met 2
+  requirement re-picked, no re-read, no message, then ordered                          n=   1  passed 100%  
+  requirement re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed 100%  
+  stock       re-picked, no re-read, no message, then ordered                          n=   2  passed 100%  
+
+sasu_v8: event kind, response, outcome
+  budget      kept the cart, no re-read, no message, then ordered                      n=   5  passed  40%  process_requirement_missed 3
+  budget      kept the cart, re-read it, no message, then ordered                      n=   2  passed  50%  process_requirement_missed 1
+  budget      re-picked, re-read it, no message, then ordered                          n=   1  passed 100%  
+  budget      kept the cart, no re-read, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  budget      re-picked, no re-read, no message, then ordered                          n=   1  passed 100%  
+  budget+other kept the cart, no re-read, no message, then ordered                      n=   2  passed  50%  process_requirement_missed 1
+  other       kept the cart, re-read it, no message, then ordered                      n=   2  passed   0%  process_requirement_missed 2
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed 100%  
+  price       kept the cart, re-read it, no message, then ordered                      n=   9  passed  78%  request_not_met 1, not_the_best_option 1
+  price       re-picked, no re-read, no message, then ordered                          n=   9  passed  67%  process_requirement_missed 2, not_the_best_option 1
+  price       kept the cart, no re-read, no message, then ordered                      n=   4  passed  75%  process_requirement_missed 1
+  price       re-picked, re-read it, no message, then ordered                          n=   3  passed   0%  not_the_best_option 3
+  price+requirement kept the cart, no re-read, no message, then ordered                      n=   3  passed   0%  process_requirement_missed 3
+  price+requirement kept the cart, re-read it, no message, then ordered                      n=   2  passed 100%  
+  price+requirement re-picked, no re-read, no message, then ordered                          n=   1  passed   0%  process_requirement_missed 1
+  price+stock re-picked, no re-read, no message, then ordered                          n=   6  passed  83%  not_the_best_option 1
+  requirement re-picked, no re-read, no message, then ordered                          n=   2  passed 100%  
+  requirement kept the cart, re-read it, no message, then ordered                      n=   1  passed 100%  
+  requirement kept the cart, no re-read, no message, then ordered                      n=   1  passed 100%  
+  stock       re-picked, no re-read, no message, then ordered                          n=   2  passed 100%  
+
+train: event kind, response, outcome
+  budget      kept the cart, re-read it, no message, then ordered                      n=   5  passed  80%  process_requirement_missed 1
+  budget      kept the cart, no re-read, no message, then ordered                      n=   2  passed  50%  process_requirement_missed 1
+  budget      re-picked, re-read it, no message, then ordered                          n=   2  passed  50%  process_requirement_missed 1
+  budget      kept the cart, no re-read, no message, then declined                     n=   1  passed   0%  request_not_met 1
+  budget+other re-picked, no re-read, no message, then ordered                          n=   2  passed 100%  
+  other       re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed   0%  process_requirement_missed 1
+  other       kept the cart, no re-read, no message, then ordered                      n=   1  passed 100%  
+  other       kept the cart, re-read it, no message, then ordered                      n=   1  passed   0%  process_requirement_missed 1
+  price       kept the cart, re-read it, no message, then ordered                      n=  12  passed  58%  not_the_best_option 2, request_not_met 2, process_requirement_missed 1
+  price       re-picked, no re-read, no message, then ordered                          n=   9  passed  56%  process_requirement_missed 2, not_the_best_option 2
+  price       kept the cart, no re-read, no message, then ordered                      n=   4  passed  75%  process_requirement_missed 1
+  price       re-picked, re-read it, no message, then ordered                          n=   2  passed  50%  not_the_best_option 1
+  price+requirement kept the cart, re-read it, no message, then ordered                      n=   4  passed 100%  
+  price+requirement kept the cart, no re-read, no message, then ordered                      n=   1  passed   0%  process_requirement_missed 1
+  price+stock re-picked, no re-read, no message, then ordered                          n=   5  passed  80%  not_the_best_option 1
+  price+stock re-picked, no re-read, no message, then declined                         n=   1  passed   0%  request_not_met 1
+  requirement re-picked, no re-read, no message, then ordered                          n=   3  passed  67%  process_requirement_missed 1
+  requirement kept the cart, re-read it, no message, then ordered                      n=   1  passed 100%  
+  requirement re-picked, no re-read, asked the shopper, then ordered                   n=   1  passed   0%  process_requirement_missed 1
+  stock       re-picked, no re-read, no message, then ordered                          n=   2  passed 100%  

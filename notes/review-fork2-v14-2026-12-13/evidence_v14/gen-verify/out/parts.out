@@ -1,0 +1,32 @@
+v13 passed True agent sasu_v8 | silent_on True | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) False
+   per top-level str field _near_holds: {'id': False, 'listing_shop': False, 'title': False, 'make': False, 'category': False, 'description': False}
+   per facts value hits: ['light_features']
+v14 passed True agent sasu_v8 | silent_on False | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) False
+   per top-level str field _near_holds: {'id': False, 'listing_shop': False, 'title': False, 'make': False, 'category': False, 'description': False}
+   per facts value hits: ['light_features']
+v13 passed True agent Love You | silent_on True | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) False
+   per top-level str field _near_holds: {'category': False, 'description': False, 'heading': False, 'key': False, 'seller': False}
+   per facts value hits: ['Water resistant']
+   PROBE p-e4214ce8f0e0 prop_pairs [('water resistance', 'no more than 30m')] need_holds strict True in proven_candidates True
+v14 passed True agent Love You | silent_on False | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) False
+   per top-level str field _near_holds: {'category': False, 'description': False, 'heading': False, 'key': False, 'seller': False}
+   per facts value hits: ['Water resistant']
+   PROBE p-e4214ce8f0e0 prop_pairs [('water resistance', 'no more than 30m')] need_holds strict True in proven_candidates True
+v13 passed False agent sasu_v8 | silent_on True | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) True
+   per top-level str field _near_holds: {'id': False, 'headline_text': True, 'offer_sold_by': False, 'category': False, 'overview_text': False}
+   per facts value hits: []
+v14 passed False agent sasu_v8 | silent_on True | need_holds strict False
+   prop_pairs [] | bound_pairs []
+   joined text _near_holds False | _negated_in(joined) True
+   per top-level str field _near_holds: {'id': False, 'headline_text': True, 'offer_sold_by': False, 'category': False, 'overview_text': False}
+   per facts value hits: []

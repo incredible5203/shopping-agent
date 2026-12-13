@@ -1,0 +1,5 @@
+BRIEF identical: False lengths fork 8000 source 7467
+process clause byte-identical in source: True
+insert |  => "budget": the most the shopper will pay for this item when the request gives this item its own price limit (a number in the request\'s own unit, for all of its units together), else null, "pick": "cheapest" when the request asks for this item at its lowest price, "most" or "least" when it asks for t
+replace | in total => for the whole order
+replace | null.\n"budget_unit": => null. When the request gives several items each their own limit, those limits go on the items and this stays null unless the request also states a limit for the whole order.\n"budget_unit":

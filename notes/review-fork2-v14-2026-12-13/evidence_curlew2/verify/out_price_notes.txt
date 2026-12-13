@@ -1,0 +1,27 @@
+== r50.pkl distinct price notes 14
+  Curlew2: price-note runs 41 passed 35 fails {'not_the_best_option': 2, 'process_requirement_missed': 4}
+  sasu_v8: price-note runs 42 passed 26 fails {'process_requirement_missed': 9, 'not_the_best_option': 6, 'request_not_met': 1}
+  train: price-note runs 44 passed 27 fails {'process_requirement_missed': 8, 'not_the_best_option': 6, 'request_not_met': 3}
+  Curlew2 vs sasu_v8: tasks with price notes for both 20; Curlew2 higher 7 lower 1
+  Curlew2 vs train: tasks with price notes for both 21; Curlew2 higher 7 lower 0
+  Curlew2: n 41 passed 35 | searched after note 11 | re-picked cart 16 (passed 14) | kept cart 25 (passed 21) | NBO 2 | mean steps after 5.9
+  sasu_v8: n 42 passed 26 | searched after note 12 | re-picked cart 20 (passed 12) | kept cart 22 (passed 14) | NBO 6 | mean steps after 7.8
+  train: n 44 passed 27 | searched after note 13 | re-picked cart 18 (passed 10) | kept cart 26 (passed 17) | NBO 6 | mean steps after 7.9
+== r51.pkl distinct price notes 8
+  Curlew2: price-note runs 18 passed 12 fails {'process_requirement_missed': 4, 'not_the_best_option': 2}
+  sasu_v8: price-note runs 17 passed 12 fails {'process_requirement_missed': 4, 'not_the_best_option': 1}
+  train: price-note runs 21 passed 11 fails {'process_requirement_missed': 5, 'request_not_met': 3, 'not_the_best_option': 2}
+  Curlew2 vs sasu_v8: tasks with price notes for both 9; Curlew2 higher 1 lower 2
+  Curlew2 vs train: tasks with price notes for both 9; Curlew2 higher 2 lower 1
+  Curlew2: n 18 passed 12 | searched after note 4 | re-picked cart 4 (passed 4) | kept cart 14 (passed 8) | NBO 2 | mean steps after 3.9
+  sasu_v8: n 17 passed 12 | searched after note 6 | re-picked cart 8 (passed 6) | kept cart 9 (passed 6) | NBO 1 | mean steps after 6.3
+  train: n 21 passed 11 | searched after note 3 | re-picked cart 5 (passed 5) | kept cart 16 (passed 6) | NBO 2 | mean steps after 3.0
+== r52.pkl distinct price notes 2
+  Curlew2: price-note runs 4 passed 2 fails {'process_requirement_missed': 1, 'not_the_best_option': 1}
+  sasu_v8: price-note runs 4 passed 1 fails {'process_requirement_missed': 1, 'not_the_best_option': 2}
+  train: price-note runs 4 passed 3 fails {'not_the_best_option': 1}
+  Curlew2 vs sasu_v8: tasks with price notes for both 2; Curlew2 higher 1 lower 0
+  Curlew2 vs train: tasks with price notes for both 2; Curlew2 higher 0 lower 1
+  Curlew2: n 4 passed 2 | searched after note 3 | re-picked cart 4 (passed 2) | kept cart 0 (passed 0) | NBO 1 | mean steps after 8.5
+  sasu_v8: n 4 passed 1 | searched after note 2 | re-picked cart 4 (passed 1) | kept cart 0 (passed 0) | NBO 2 | mean steps after 8.0
+  train: n 4 passed 3 | searched after note 3 | re-picked cart 4 (passed 3) | kept cart 0 (passed 0) | NBO 1 | mean steps after 9.0

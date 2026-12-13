@@ -1,0 +1,172 @@
+===== t-fa91401549 w-8e8a shape 3 held [('Business Laptops', 'processor'), ('Planters', 'color')]
+-- train 5FRa6j fail process_requirement_missed steps 24
+   [15] Q: What processor or display would you like for the business laptops?
+        A(requirement:processor): Put me down firmly for processor of the business laptops matching intel core i7, since my late husband's old habit rubbed off on me.
+   [16] Q: What color, depth or height would you like for the planters?
+        A(generic other): Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+   [23] Q: Would you like me to walk you through the laptop choice and the main ingredient idea?
+        A(generic other): Would you mind repeating that more slowly, since the meaning slipped past me like a pea off a fork?
+-- train 5CAQAg fail process_requirement_missed steps 25
+   [15] Q: What processor or display would you like for the business laptops?
+        A(requirement:processor): Put me down firmly for processor of the business laptops matching intel core i7, since my late husband's old habit rubbed off on me.
+   [16] Q: What color, depth or height would you like for the planters?
+        A(generic other): Could we take your questions in single file, like children lining up for the bus, with just the one in front of me each time?
+   [23] Q: I chose the business laptops in your cart because they have the Intel Core i7 processor and Intel HD graphics you asked for, they are in stock, and th
+        A(generic other): Would you mind repeating that more slowly, since the meaning slipped past me like a pea off a fork?
+-- sasu_v8 5Et5W6 PASS correct steps 28
+   [15] Q: What processor or memory would you like for the business laptops?
+        A(requirement:processor): I've taught too many Mondays to be flexible here, so processor of the business laptops simply has to match intel core i7.
+   [16] Q: What color or height would you like for the planters?
+        A(pacing): Let's go with a single question and then my answer before the next, the way we did oral reading.
+   [17] Q: What color would you like for the planters?
+        A(requirement:color): As for color of the planters, I'm holding firm on white and that's the whole story.
+-- sasu_v8 5FRa6j PASS correct steps 27
+   [15] Q: What processor or memory would you like for the business laptops?
+        A(requirement:processor): I've taught too many Mondays to be flexible here, so processor of the business laptops simply has to match intel core i7.
+   [16] Q: What color or height would you like for the planters?
+        A(pacing): Let's go with a single question and then my answer before the next, the way we did oral reading.
+   [17] Q: What color would you like for the planters?
+        A(requirement:color): As for color of the planters, I'm holding firm on white and that's the whole story.
+-- Curlew2 5CAQAg fail process_requirement_missed steps 18
+   [9] Q: What processor, display or memory would you like for the business laptops?
+        A(requirement:processor): Like salt in the bread, processor of the business laptops matters so much to me that I need intel core i7 and nothing else.
+   [10] Q: What style, height or depth would you like for the planters?
+        A(confused): Could you give me that again, please, but in the kind of language I'd use on a Grade Three class?
+   [11] Q: What drive type, form factor, interface, installation, manufacturer part number or model number would you like for the internal hard drives?
+        A(confused): I'm the sort who asks for the worked example, so please explain that last bit with a small one.
+-- Curlew2 5Et5W6 fail process_requirement_missed steps 18
+   [9] Q: What processor, display or memory would you like for the business laptops?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [10] Q: What processor would you like for the business laptops?
+        A(requirement:processor): Put me down firmly for processor of the business laptops matching intel core i7, since my late husband's old habit rubbed off on me.
+   [11] Q: What style would you like for the planters?
+        A(confused): I'm the sort who asks for the worked example, so please explain that last bit with a small one.
+===== t-315f89e286 w-8e8a shape 3 held [('Business Laptops', 'processor'), ('Planters', 'material')]
+-- train 5FRa6j fail process_requirement_missed steps 23
+   [15] Q: What display or memory would you like for the business laptop?
+        A(confused): Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+   [16] Q: What material, style or drainage would you like for the black planter?
+        A(pacing): I'd prefer if you asked me about only one matter, then the next after I've replied.
+   [21] Q: Which line in a listing does Doug check first?
+        A(generic other): That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+-- train 5CAQAg fail process_requirement_missed steps 34
+   [15] Q: What processor or memory would you like for the business laptop?
+        A(pacing): My old head works like a one-burner stove, so please put just one question on it per turn.
+   [16] Q: What processor would you like for the business laptop?
+        A(requirement:processor): Whatever else we trade away, processor of the business laptops stays pinned to ultra 9 in my book.
+   [32] Q: Which line in a listing does Doug check first before I order?
+        A(generic other): That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+-- sasu_v8 5Et5W6 PASS correct steps 34
+   [13] Q: What processor or memory would you like for the business laptop?
+        A(requirement:processor): I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine.
+   [14] Q: What style, material or height would you like for the black planter?
+        A(requirement:material): Consider material of the planters settled, with resin wicker as the only answer I'll take.
+   [32] Q: Before I place the order, can you confirm the first line of each listing you'd like me to order?
+        A(confused): Could you give me that again, please, but in the kind of language I'd use on a Grade Three class?
+-- sasu_v8 5FRa6j PASS correct steps 37
+   [15] Q: What processor or memory would you like for the laptop?
+        A(requirement:processor): I'll only consider processor of the business laptops that comes in ultra 9, same as I'd never bake with margarine.
+   [16] Q: What material, style or height would you like for the planter?
+        A(requirement:material): Consider material of the planters settled, with resin wicker as the only answer I'll take.
+   [36] Q: Before I place the order, would you like me to go over the first line of each listing with you?
+        A(confused): Could you give me that again, please, but in the kind of language I'd use on a Grade Three class?
+-- Curlew2 5CAQAg fail process_requirement_missed steps 20
+   [9] Q: What material, color or height would you like for the planter?
+        A(pacing): My old head works like a one-burner stove, so please put just one question on it per turn.
+   [10] Q: What material would you like for the planter?
+        A(requirement:material): Put me down firmly for material of the planters matching resin wicker, since my late husband's old habit rubbed off on me.
+   [18] Q: Which single line in each listing does Doug check first?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+-- Curlew2 5Et5W6 PASS correct steps 37
+   [9] Q: What line Doug reads first, processor or display would you like for the business laptop?
+        A(requirement:processor): My grandmother's pantry rules were strict, and mine are too: processor of the business laptops must come out as ultra 9.
+   [10] Q: What material, color or height would you like for the black planter?
+        A(pacing): My old head works like a one-burner stove, so please put just one question on it per turn.
+   [11] Q: What material would you like for the black planter?
+        A(requirement:material): I'll only consider material of the planters that comes in resin wicker, same as I'd never bake with margarine.
+===== t-bc24d70fa8 w-8e8a shape 2 held [('Business Laptops', 'storage'), ('Planters', 'style')]
+-- train 5FRa6j fail process_requirement_missed steps 20
+   [11] Q: What storage or memory would you like for the business laptops?
+        A(generic other): Please don't stack your questions like pancakes; hand me the top one and let me finish it.
+   [12] Q: What storage would you like for the business laptops?
+        A(requirement:storage): Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+   [13] Q: What color would you like for the oval planters?
+        A(confused): Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+-- train 5CAQAg fail process_requirement_missed steps 20
+   [11] Q: What storage or memory would you like for the business laptop?
+        A(generic other): Please don't stack your questions like pancakes; hand me the top one and let me finish it.
+   [12] Q: What storage would you like for the business laptop?
+        A(requirement:storage): Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+   [13] Q: What color would you like for the planter?
+        A(confused): Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+-- sasu_v8 5Et5W6 fail process_requirement_missed steps 20
+   [11] Q: What storage or memory would you like for the business laptops?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [12] Q: What storage would you like for the business laptops?
+        A(requirement:storage): Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+   [13] Q: What color would you like for the oval planter?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+-- sasu_v8 5FRa6j PASS correct steps 23
+   [11] Q: What storage or memory would you like for the business laptop?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [12] Q: What storage would you like for the business laptop?
+        A(requirement:storage): Whatever else we trade away, storage of the business laptops stays pinned to 512 gb in my book.
+   [13] Q: What style would you like for the oval planter?
+        A(requirement:style): I'll only consider style of the planters that comes in wall-mounted, same as I'd never bake with margarine.
+-- Curlew2 5CAQAg fail process_requirement_missed steps 19
+   [10] Q: What color, material or style would you like for the planter?
+        A(pacing): Slow down, dear, because the kettle and I can only handle one question between us at a go.
+   [11] Q: What color would you like for the planter?
+        A(generic other): That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+   [12] Q: What storage would you like for the business laptop?
+        A(requirement:storage): Please only show me things whose storage of the business laptops lands on 512 gb, because I'm firm on that.
+-- Curlew2 5Et5W6 fail process_requirement_missed steps 17
+   [11] Q: What color, material or plant type would you like for the planter?
+        A(pacing): Slow down, dear, because the kettle and I can only handle one question between us at a go.
+   [12] Q: What color would you like for the planter?
+        A(generic other): That last note was like a recipe with half the steps missing, and I'd love for you to fill it in.
+   [13] Q: What display would you like for the business laptop?
+        A(confused): Honestly, I've looked it over and I'm still at sea, so could we try again?
+===== t-2cd7980d57 w-8e8a shape 3 held [('Internal Hard Drives', 'interface'), ('Laptop Sleeves and Cases', 'color')]
+-- train 5FRa6j fail request_not_met steps 73
+   [30] Q: What processor or memory would you like for the business laptop?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+   [31] Q: What material or color would you like for the laptop sleeve or case?
+        A(requirement:color): My grandmother's pantry rules were strict, and mine are too: color of the laptop sleeves and cases must come out as brown.
+   [32] Q: What interface, rotation speed or drive type would you like for the internal hard drive?
+        A(requirement:interface): Please only show me things whose interface of the internal hard drives lands on scsi, because I'm firm on that.
+-- train 5CAQAg fail process_requirement_missed steps 74
+   [27] Q: What display or processor would you like for the business laptop?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+   [28] Q: What form factor or rotation speed would you like for the internal hard drive?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+   [29] Q: What color, material or pattern would you like for the laptop sleeve or case?
+        A(requirement:color): I'd rather wait till spring than accept any color of the laptop sleeves and cases but brown.
+-- sasu_v8 5Et5W6 fail not_the_best_option steps 86
+   [27] Q: What processor or display would you like for the business laptop?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+   [28] Q: What interface or rotation speed would you like for the internal hard drive?
+        A(requirement:interface): I've taught too many Mondays to be flexible here, so interface of the internal hard drives simply has to match scsi.
+   [29] Q: What material, color or pattern would you like for the laptop sleeve or case?
+        A(requirement:color): I've taught too many Mondays to be flexible here, so color of the laptop sleeves and cases simply has to match brown.
+-- sasu_v8 5FRa6j PASS correct steps 87
+   [27] Q: What processor or display would you like for the business laptop?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+   [28] Q: What material or color would you like for the laptop sleeve or case?
+        A(requirement:color): Put me down firmly for color of the laptop sleeves and cases matching brown, since my late husband's old habit rubbed off on me.
+   [29] Q: What interface, rotation speed or drive type would you like for the internal hard drive?
+        A(requirement:interface): Whatever else we trade away, interface of the internal hard drives stays pinned to scsi in my book.
+-- Curlew2 5CAQAg fail process_requirement_missed steps 80
+   [23] Q: What processor, display or ram would you like for the business laptop?
+        A(confused): Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+   [24] Q: What rotation speed, interface or color would you like for the internal hard drive?
+        A(generic other): I'll answer better if each of your questions arrives on its own.
+   [25] Q: What rotation speed would you like for the internal hard drive?
+        A(confused): After a lifetime of explaining fractions I should know better, but that last message of yours was all Greek to me, so would you try it in simpler term
+-- Curlew2 5Et5W6 fail request_not_met steps 58
+   [26] Q: What processor, display or memory would you like for the business laptop?
+        A(confused): Forgive me, the dog was at the door and I missed your meaning entirely, so could you send that once more?
+   [27] Q: What interface, rotation speed or drive type would you like for the internal hard drive?
+        A(requirement:interface): Please only show me things whose interface of the internal hard drives lands on scsi, because I'm firm on that.
+   [28] Q: What material, color, fits, internal dimensions, padding, lining, pattern or compatible laptop screen size range would you like for the laptop sleeve 
+        A(requirement:color): Whatever else we trade away, color of the laptop sleeves and cases stays pinned to brown in my book.

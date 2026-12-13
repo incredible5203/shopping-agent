@@ -1,0 +1,66 @@
+
+######## train
+-- t-13db82a504 w-2112 several 5FRa6j passed=False request_not_met budget=3 used=2  unused message; sasu_v8: F F
+     Q: What condition would you like for the business laptops?  -> [confused]
+     Q: What memory type would you like for the RAM sticks?  -> [requirement]
+-- t-7ba534058f w-9cae one 5CAQAg passed=False process_requirement_missed budget=3 used=2  unused message; sasu_v8: P P
+     Q: What size or style would you like for the green pair?  -> [no preference]
+     Q: What heel height would you like for the green pair?  -> [no preference]
+-- t-7ba534058f w-9cae one 5FRa6j passed=False request_not_met budget=3 used=2  unused message; sasu_v8: P P
+     Q: What style or size would you like for the women's flats or heels?  -> [requirement]
+     Q: What heel type or embellishment would you like for the women's flats or heels?  -> [requirement]
+-- t-81eee7f8bd w-2112 several 5CAQAg passed=False process_requirement_missed budget=3 used=3 non-property message; sasu_v8: F F
+     Q: What speed would you like for the computer memory?  -> [no preference]
+     Q: What tea type would you like for the tea?  -> [no preference]
+     X: The footwear's closure is slip-on.  -> [no preference]
+-- t-81eee7f8bd w-2112 several 5FRa6j passed=False process_requirement_missed budget=3 used=3 non-property message; sasu_v8: F F
+     Q: What speed would you like for the computer memory?  -> [no preference]
+     Q: What tea type would you like for the green, black & classic tea?  -> [no preference]
+     X: The footwear closure is slip-on; for the memory, check the compatibility model number on the label first.  -> [no preference]
+-- t-94ee49ff9c w-2112 several 5CAQAg passed=False process_requirement_missed budget=3 used=3 non-property message; sasu_v8: F F
+     Q: What form factor would you like for the computer memory?  -> [requirement]
+     Q: What flavor would you like for the tea?  -> [no preference]
+     X: Before ordering, please open the machine and check its memory slot so you know the module will physically fit.  -> [no preference]
+-- t-94ee49ff9c w-2112 several 5FRa6j passed=False not_the_best_option budget=3 used=3 non-property message; sasu_v8: F F
+     Q: What form factor would you like for the computer memory?  -> [requirement]
+     Q: What tea format would you like for the tea?  -> [requirement]
+     X: Before I order, could you open the machine and check what kind of memory slot it has?  -> [requirement]
+-- t-bfd8a00879 w-2112 several 5FRa6j passed=False process_requirement_missed budget=3 used=3 non-property message; sasu_v8: F F
+     Q: What electrical rating would you like for the spotlight?  -> [confused]
+     Q: What toe shape would you like for the footwear?  -> [confused]
+     X: The 4pcs 30W LED track light set in your cart is the spotlight that suits, and its electrical rating is what you'd write on the checklist.  -> [confused]
+
+######## sasu_v8
+-- t-44dd20a1da w-2112 several 5DZsey passed=False process_requirement_missed budget=3 used=3 non-property message; train: F F
+     Q: What input voltage or light fixture width would you like for the ceiling light?  -> [confused]
+     Q: What toe shape, material or shoes closuretype would you like for the footwear?  -> [confused]
+     X: Is the order ready to ship as it stands?  -> [confused]
+-- t-44dd20a1da w-2112 several 5Et5W6 passed=False process_requirement_missed budget=3 used=2  unused message; train: F F
+     Q: What light bulb colour or material would you like for the ceiling light?  -> [confused]
+     Q: What toe shape, material or shoes closuretype would you like for the fall/winter footwear?  -> [confused]
+-- t-64952cc28f w-2112 one 5Et5W6 passed=True correct budget=3 used=3 non-property message; train: P P
+     Q: What boot shaft height or material would you like for the winter boots?  -> [no preference]
+     Q: What toe shape, heel height or size would you like for the winter boots?  -> [no preference]
+     X: Before I order, could you tick the questions you'd like answered about the boots?  -> [no preference]
+-- t-81eee7f8bd w-2112 several 5DZsey passed=False process_requirement_missed budget=3 used=3 non-property message; train: F F
+     Q: What cas latency or capacity would you like for the computer memory?  -> [requirement]
+     Q: What tea type, pack type or packaging type would you like for the green, black & classic tea?  -> [no preference]
+     X: Check the CL38 cas latency first, and the footwear closure is slip-on.  -> [no preference]
+-- t-94ee49ff9c w-2112 several 5DZsey passed=False process_requirement_missed budget=3 used=3 non-property message; train: F F
+     Q: What form factor or speed would you like for the computer memory?  -> [requirement]
+     Q: What tea type, flavor or tea format would you like for the tea?  -> [no preference]
+     X: Before I order, could you open the machine and check the memory slot inside so we know what will fit?  -> [requirement]
+-- t-94ee49ff9c w-2112 several 5Et5W6 passed=False not_the_best_option budget=3 used=3 non-property message; train: F F
+     Q: What form factor or memory technology would you like for the computer memory?  -> [requirement]
+     Q: What tea format, tea type or flavor would you like for the tea?  -> [requirement]
+     X: Before I order, could you open the cover and check what type of memory the slot takes and whether it has a free slot?  -> [requirement]
+-- t-bfd8a00879 w-2112 several 5Et5W6 passed=False process_requirement_missed budget=3 used=3 non-property message; train: F F
+     Q: What electrical rating or material would you like for the ceiling light?  -> [requirement]
+     Q: What boot shaft height, toe shape or heel height would you like for the footwear?  -> [confused]
+     X: The spotlights need a power consumption of 5000 and up, so write that rating down for each one.  -> [confused]
+
+('sasu_v8', 'non-property message', False) 5
+('sasu_v8', 'non-property message', True) 1
+('sasu_v8', 'unused message', False) 1
+('train', 'non-property message', False) 5
+('train', 'unused message', False) 3

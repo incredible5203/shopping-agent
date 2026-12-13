@@ -1,0 +1,15 @@
+--- several: train failed runs on tasks sasu_v8 passed (either validator), and sasu failed runs on tasks train passed
+--- one: train failed runs on tasks sasu_v8 passed (either validator), and sasu failed runs on tasks train passed
+t-0d772cf314 w-0a1d 5CAQAg process_requirement_missed  | other dialogue: item never asked | unheard [('Haberdashery', 'material')] | {('Haberdashery', 'material'): 'item never asked'}
+t-2cd7980d57 w-8e8a 5CAQAg process_requirement_missed  | held property not listed | unheard [('Internal Hard Drives', 'interface')] | {('Internal Hard Drives', 'interface'): 'item asked, property not listed'}
+t-2cd7980d57 w-8e8a 5FRa6j request_not_met             | choice (all held pairs heard) | unheard [] | {}
+t-315f89e286 w-8e8a 5CAQAg process_requirement_missed  | other dialogue: item never asked | unheard [('Planters', 'material')] | {('Planters', 'material'): 'item never asked'}
+t-315f89e286 w-8e8a 5FRa6j process_requirement_missed  | held property not listed | unheard [('Business Laptops', 'processor'), ('Planters', 'material')] | {('Business Laptops', 'processor'): 'item asked, property not listed', ('Planters', 'material'): 'listed first of 3, reply pacing'}
+t-ad22e006f7 w-8e8a 5CAQAg request_not_met             | choice (all held pairs heard) | unheard [] | {}
+t-ad22e006f7 w-8e8a 5FRa6j request_not_met             | choice (all held pairs heard) | unheard [] | {}
+t-bc24d70fa8 w-8e8a 5CAQAg process_requirement_missed  | one-property pick of another property | unheard [('Planters', 'style')] | {('Planters', 'style'): 'item asked, property not listed'}
+t-bc24d70fa8 w-8e8a 5FRa6j process_requirement_missed  | one-property pick of another property | unheard [('Planters', 'style')] | {('Planters', 'style'): 'item asked, property not listed'}
+t-fa91401549 w-8e8a 5CAQAg process_requirement_missed  | reserve (fork-only): process-type message instead of re-asking a paced question | unheard [('Planters', 'color')] | {('Planters', 'color'): 'listed first of 3, reply generic other'}
+t-fa91401549 w-8e8a 5FRa6j process_requirement_missed  | reserve (fork-only): process-type message instead of re-asking a paced question | unheard [('Planters', 'color')] | {('Planters', 'color'): 'listed first of 3, reply generic other'}
+t-e8751c64eb w-b8a5 5FRa6j process_requirement_missed  | one-property pick of another property | unheard [('Sneakers', 'pattern')] | {('Sneakers', 'pattern'): 'item asked, property not listed'}
+{'other dialogue: item never asked': 2, 'held property not listed': 2, 'choice (all held pairs heard)': 3, 'one-property pick of another property': 3, 'reserve (fork-only): process-type message instead of re-asking a paced question': 2}

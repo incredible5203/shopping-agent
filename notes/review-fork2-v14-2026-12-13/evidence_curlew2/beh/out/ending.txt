@@ -1,0 +1,20 @@
+== data/r50.pkl
+  task classes Counter({('one', 'passed by ordering'): 37, ('several', 'no run passed'): 33, ('several', 'passed by ordering'): 16, ('one', 'no run passed'): 3, ('one', 'passed only by declining'): 1})
+  one     Curlew2  passed by ordering: decl 0 (pass 0), ord 74 (pass 65) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 3 (pass 0), ord 3 (pass 0)
+  one     sasu_v8  passed by ordering: decl 1 (pass 0), ord 73 (pass 52) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 2 (pass 0), ord 4 (pass 0)
+  one     train    passed by ordering: decl 3 (pass 0), ord 71 (pass 51) | passed only by declining: decl 1 (pass 1), ord 1 (pass 0) | no run passed: decl 1 (pass 0), ord 5 (pass 0)
+  several Curlew2  passed by ordering: decl 0 (pass 0), ord 32 (pass 14) | passed only by declining: decl 0 (pass 0), ord 0 (pass 0) | no run passed: decl 23 (pass 0), ord 43 (pass 0)
+  several sasu_v8  passed by ordering: decl 2 (pass 0), ord 30 (pass 14) | passed only by declining: decl 0 (pass 0), ord 0 (pass 0) | no run passed: decl 23 (pass 0), ord 43 (pass 0)
+  several train    passed by ordering: decl 1 (pass 0), ord 31 (pass 9) | passed only by declining: decl 0 (pass 0), ord 0 (pass 0) | no run passed: decl 28 (pass 0), ord 38 (pass 0)
+  Curlew2 runs on passable tasks where sasu_v8 declined at least once: ('ordered', 'correct') 3, ('ordered', 'process_requirement_missed') 3
+  Curlew2 runs on passable tasks where train declined at least once: ('ordered', 'correct') 8
+== data/r51.pkl
+  task classes Counter({('several', 'no run passed'): 38, ('one', 'passed by ordering'): 29, ('several', 'passed by ordering'): 20, ('several', 'passed only by declining'): 1, ('one', 'passed only by declining'): 1, ('one', 'no run passed'): 1})
+  one     Curlew2  passed by ordering: decl 6 (pass 0), ord 52 (pass 31) | passed only by declining: decl 1 (pass 1), ord 1 (pass 0) | no run passed: decl 2 (pass 0), ord 0 (pass 0)
+  one     sasu_v8  passed by ordering: decl 16 (pass 0), ord 42 (pass 28) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 2 (pass 0), ord 0 (pass 0)
+  one     train    passed by ordering: decl 13 (pass 0), ord 45 (pass 23) | passed only by declining: decl 1 (pass 1), ord 1 (pass 0) | no run passed: decl 2 (pass 0), ord 0 (pass 0)
+  several Curlew2  passed by ordering: decl 6 (pass 0), ord 34 (pass 17) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 30 (pass 0), ord 46 (pass 0)
+  several sasu_v8  passed by ordering: decl 4 (pass 0), ord 36 (pass 18) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 34 (pass 0), ord 42 (pass 0)
+  several train    passed by ordering: decl 7 (pass 0), ord 33 (pass 13) | passed only by declining: decl 2 (pass 2), ord 0 (pass 0) | no run passed: decl 35 (pass 0), ord 41 (pass 0)
+  Curlew2 runs on passable tasks where sasu_v8 declined at least once: ('ordered', 'correct') 10, ('ordered', 'process_requirement_missed') 8, ('declined', 'request_not_met') 7, ('ordered', 'not_the_best_option') 1
+  Curlew2 runs on passable tasks where train declined at least once: ('ordered', 'correct') 16, ('ordered', 'process_requirement_missed') 8, ('declined', 'request_not_met') 7, ('ordered', 'not_the_best_option') 1

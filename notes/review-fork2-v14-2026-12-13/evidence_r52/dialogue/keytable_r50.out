@@ -1,0 +1,28 @@
+records with a key table read before the first message, per category (median, max, share >= 30):
+  Curlew2  w-9cae n=125 median   7.0 max  20 >=30: 0
+  sasu_v8  w-9cae n=125 median   8.0 max  16 >=30: 0
+  train    w-9cae n=125 median   7.0 max  16 >=30: 0
+  w-9cae lead (rank 0) train    n=103 in-table  98% many-valued  65% handful  29% single   2% mean distinct/carried 0.70 held 31
+  w-9cae lead (rank 0) sasu_v8  n=101 in-table  98% many-valued  49% handful  45% single   0% mean distinct/carried 0.66 held 29
+  w-9cae lead (rank 0) Curlew2  n=104 in-table 100% many-valued  47% handful  39% single   6% mean distinct/carried 0.67 held 29
+  w-9cae rank 1-2      train    n= 68 in-table 100% many-valued  46% handful  43% single   6% mean distinct/carried 0.68 held 6
+  w-9cae rank 1-2      sasu_v8  n=150 in-table 100% many-valued  65% handful  22% single   5% mean distinct/carried 0.73 held 19
+  w-9cae rank 1-2      Curlew2  n=204 in-table 100% many-valued  53% handful  39% single   3% mean distinct/carried 0.67 held 31
+  w-9cae all           train    n=262 in-table  99% many-valued  52% handful  29% single   9% mean distinct/carried 0.73 held 44
+  w-9cae all           sasu_v8  n=354 in-table  99% many-valued  53% handful  27% single   9% mean distinct/carried 0.72 held 55
+  w-9cae all           Curlew2  n=619 in-table  99% many-valued  39% handful  28% single  21% mean distinct/carried 0.72 held 73
+  ALL    lead (rank 0) train    n=103 in-table  98% many-valued  65% handful  29% single   2% mean distinct/carried 0.70 held 31
+  ALL    lead (rank 0) sasu_v8  n=101 in-table  98% many-valued  49% handful  45% single   0% mean distinct/carried 0.66 held 29
+  ALL    lead (rank 0) Curlew2  n=104 in-table 100% many-valued  47% handful  39% single   6% mean distinct/carried 0.67 held 29
+  ALL    rank 1-2      train    n= 68 in-table 100% many-valued  46% handful  43% single   6% mean distinct/carried 0.68 held 6
+  ALL    rank 1-2      sasu_v8  n=150 in-table 100% many-valued  65% handful  22% single   5% mean distinct/carried 0.73 held 19
+  ALL    rank 1-2      Curlew2  n=204 in-table 100% many-valued  53% handful  39% single   3% mean distinct/carried 0.67 held 31
+  ALL    all           train    n=262 in-table  99% many-valued  52% handful  29% single   9% mean distinct/carried 0.73 held 44
+  ALL    all           sasu_v8  n=354 in-table  99% many-valued  53% handful  27% single   9% mean distinct/carried 0.72 held 55
+  ALL    all           Curlew2  n=619 in-table  99% many-valued  39% handful  28% single  21% mean distinct/carried 0.72 held 73
+
+paired by (task, item): lead label many-valued? train vs sasu_v8
+  validator 5FRa6j w-9cae train lead more-valued 0, less-valued 0, same 0; sign p=1.000
+  validator 5FRa6j ALL    train lead more-valued 0, less-valued 0, same 0; sign p=1.000
+  validator both   w-9cae train lead more-valued 21, less-valued 16, same 13; sign p=0.511
+  validator both   ALL    train lead more-valued 21, less-valued 16, same 13; sign p=0.511

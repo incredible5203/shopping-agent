@@ -1,0 +1,68 @@
+shared t-0da64c5094 w-0a1d win=sasu_ dialogue  how={'pattern': 'asked'} strict={'pattern': 'differs'} held=['pattern'] W=['pattern'] L=[] Lcat=process_requirement_missed task-tot train 1/2 sasu 1/2
+shared t-268da0f9b4 w-0a1d win=train search    how=None strict=None held=['storage'] W=['storage'] L=['storage'] Lcat=process_requirement_missed task-tot train 1/2 sasu 1/2
+shared t-2a1f5b1683 w-b8a5 win=sasu_ search    how=None strict=None held=[] W=[] L=[] Lcat=did_not_finish task-tot train 0/2 sasu 1/2
+shared t-2cd7980d57 w-8e8a win=sasu_ choice    how=None strict=None held=['color', 'interface'] W=['color', 'interface'] L=['color', 'interface'] Lcat=request_not_met task-tot train 0/2 sasu 1/2
+shared t-2de680e686 w-b8a5 win=train dialogue  how={'gender': 'asked'} strict={'gender': 'unknown'} held=['gender'] W=['gender'] L=[] Lcat=process_requirement_missed task-tot train 2/2 sasu 1/2
+shared t-315f89e286 w-8e8a win=sasu_ dialogue  how={'material': 'asked', 'processor': 'never'} strict={'material': 'unknown', 'processor': 'unknown'} held=['material', 'processor'] W=['material', 'processor'] L=[] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+shared t-427b025a79 w-0a1d win=sasu_ ending    how=no_final_order strict=None held=[] W=[] L=[] Lcat=did_not_finish task-tot train 1/2 sasu 2/2
+shared t-57f5196283 w-8e8a win=sasu_ dialogue  how={'shape': 'never'} strict={'shape': 'differs'} held=['shape'] W=['shape'] L=[] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+shared t-5de32234d1 w-b8a5 win=train choice    how=None strict=None held=['gender'] W=['gender'] L=['gender'] Lcat=not_the_best_option task-tot train 2/2 sasu 1/2
+shared t-663100cb6c w-8e8a win=sasu_ search    how=None strict=None held=['memory'] W=['memory'] L=['memory'] Lcat=needs_not_found task-tot train 1/2 sasu 2/2
+shared t-7a9a72983e w-0a1d win=train ending    how=declined strict=None held=['toe shape'] W=['toe shape'] L=['toe shape'] Lcat=request_not_met task-tot train 1/2 sasu 1/2
+shared t-82e79274bb w-8e8a win=train choice    how=None strict=None held=[] W=[] L=[] Lcat=not_the_best_option task-tot train 2/2 sasu 0/2
+shared t-ab4b7d1c62 w-b8a5 win=sasu_ dialogue  how={'style': 'never'} strict={'style': 'unknown'} held=['style'] W=['style'] L=[] Lcat=process_requirement_missed task-tot train 1/2 sasu 2/2
+shared t-bc24d70fa8 w-8e8a win=sasu_ dialogue  how={'style': 'never'} strict={'style': 'unknown'} held=['storage', 'style'] W=['storage', 'style'] L=['storage'] Lcat=process_requirement_missed task-tot train 0/2 sasu 1/2
+shared t-c5cf522d5b w-8e8a win=sasu_ choice    how=None strict=None held=['storage'] W=['storage'] L=['storage'] Lcat=needs_not_found task-tot train 1/2 sasu 2/2
+shared t-d2d6d53579 w-b8a5 win=sasu_ dialogue  how={'shape': 'never'} strict={'shape': 'unknown'} held=['shape'] W=['shape'] L=[] Lcat=process_requirement_missed task-tot train 0/2 sasu 1/2
+shared t-d2e51af3c6 w-8e8a win=train choice    how=None strict=None held=[] W=[] L=[] Lcat=request_not_met task-tot train 2/2 sasu 1/2
+shared t-e8751c64eb w-b8a5 win=sasu_ dialogue  how={'pattern': 'never'} strict={'pattern': 'same'} held=['pattern'] W=['pattern'] L=[] Lcat=process_requirement_missed task-tot train 1/2 sasu 2/2
+shared t-e90bdcef52 w-b8a5 win=train dialogue  how={'color': 'never'} strict={'color': 'differs'} held=['color'] W=['color'] L=[] Lcat=process_requirement_missed task-tot train 2/2 sasu 0/2
+shared t-fa91401549 w-8e8a win=sasu_ dialogue  how={'color': 'asked'} strict={'color': 'unknown'} held=['color', 'processor'] W=['color', 'processor'] L=['processor'] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+cross  t-0511b92106 w-b8a5 win=train dialogue  how={'material': 'asked'} strict={'material': 'differs'} held=['material'] W=['material'] L=[] Lcat=process_requirement_missed task-tot train 2/2 sasu 1/2
+cross  t-070d75c874 w-8e8a win=train choice    how=None strict=None held=['storage'] W=['storage'] L=['storage'] Lcat=changes_missed task-tot train 2/2 sasu 1/2
+cross  t-0da64c5094 w-0a1d win=train dialogue  how={'pattern': 'asked'} strict={'pattern': 'differs'} held=['pattern'] W=['pattern'] L=[] Lcat=process_requirement_missed task-tot train 1/2 sasu 1/2
+cross  t-268da0f9b4 w-0a1d win=sasu_ choice    how=None strict=None held=['storage'] W=['storage'] L=['storage'] Lcat=not_the_best_option task-tot train 1/2 sasu 1/2
+cross  t-315f89e286 w-8e8a win=sasu_ dialogue  how={'material': 'never'} strict={'material': 'unknown'} held=['material', 'processor'] W=['material', 'processor'] L=['processor'] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+cross  t-57f5196283 w-8e8a win=sasu_ dialogue  how={'shape': 'never'} strict={'shape': 'differs'} held=['shape'] W=['shape'] L=[] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+cross  t-660606d5c5 w-8e8a win=sasu_ choice    how=None strict=None held=['height'] W=['height'] L=['height'] Lcat=not_the_best_option task-tot train 1/2 sasu 2/2
+cross  t-7a9a72983e w-0a1d win=sasu_ choice    how=None strict=None held=['toe shape'] W=['toe shape'] L=['toe shape'] Lcat=process_requirement_missed task-tot train 1/2 sasu 1/2
+cross  t-80576fa7f3 w-b8a5 win=train dialogue  how={'gender': 'asked'} strict={'gender': 'differs'} held=['gender'] W=['gender'] L=[] Lcat=process_requirement_missed task-tot train 2/2 sasu 1/2
+cross  t-82e79274bb w-8e8a win=train choice    how=None strict=None held=[] W=[] L=[] Lcat=request_not_met task-tot train 2/2 sasu 0/2
+cross  t-9a097c8485 w-8e8a win=sasu_ dialogue  how={'storage': 'asked'} strict={'storage': 'unknown'} held=['storage'] W=['storage'] L=[] Lcat=process_requirement_missed task-tot train 0/2 sasu 1/2
+cross  t-9d6f509fd9 w-0a1d win=train ending    how=declined strict=None held=[] W=[] L=[] Lcat=request_not_met task-tot train 1/2 sasu 0/2
+cross  t-ad22e006f7 w-8e8a win=sasu_ choice    how=None strict=None held=[] W=[] L=[] Lcat=request_not_met task-tot train 0/2 sasu 1/2
+cross  t-c240ec8abd w-b8a5 win=train search    how=None strict=None held=[] W=[] L=[] Lcat=not_the_best_option task-tot train 1/2 sasu 0/2
+cross  t-e90bdcef52 w-b8a5 win=train dialogue  how={'color': 'never'} strict={'color': 'differs'} held=['color'] W=['color'] L=[] Lcat=process_requirement_missed task-tot train 2/2 sasu 0/2
+cross  t-fa91401549 w-8e8a win=sasu_ dialogue  how={'color': 'asked'} strict={'color': 'unknown'} held=['color', 'processor'] W=['color', 'processor'] L=['processor'] Lcat=process_requirement_missed task-tot train 0/2 sasu 2/2
+-- shared 5FRa6j
+   dialogue   won  2 lost  8 net -6 p 0.109
+   search     won  1 lost  2 net -1 p 1.000
+   choice     won  3 lost  2 net +1 p 1.000
+   ending     won  1 lost  1 net +0 p 1.000
+   total      won  7 lost 13 net -6 p 0.263
+-- all (shared + cross 5CAQAg/5Et5W6)
+   dialogue   won  6 lost 12 net -6 p 0.238
+   search     won  2 lost  2 net +0 p 1.000
+   choice     won  5 lost  6 net -1 p 1.000
+   ending     won  2 lost  1 net +1 p 1.000
+   total      won 15 lost 21 net -6 p 0.405
+-- all, w-0a1d
+   dialogue   won  1 lost  1 net +0 p 1.000
+   search     won  1 lost  0 net +1 p 1.000
+   choice     won  0 lost  2 net -2 p 0.500
+   ending     won  2 lost  1 net +1 p 1.000
+   total      won  4 lost  4 net +0 p 1.000
+-- all, w-8e8a
+   dialogue   won  0 lost  8 net -8 p 0.008
+   search     won  0 lost  1 net -1 p 1.000
+   choice     won  4 lost  4 net +0 p 1.000
+   total      won  4 lost 13 net -9 p 0.049
+-- all, w-b8a5
+   dialogue   won  5 lost  3 net +2 p 0.727
+   search     won  1 lost  1 net +0 p 1.000
+   choice     won  1 lost  0 net +1 p 1.000
+   total      won  7 lost  4 net +3 p 0.549
+-- dialogue pairs by strict check (any lacking prop with L value differing from W)
+   {(False, 'differs'): 3, (True, 'unknown'): 1, (False, 'unknown'): 8, (False, 'same'): 1, (True, 'differs'): 5}
+w-8e8a dialogue rows 8 distinct tasks 5 train won 0
+   task-level (both validators) train/sasu passes: [('t-315f89e286', 0, 2), ('t-57f5196283', 0, 2), ('t-9a097c8485', 0, 1), ('t-bc24d70fa8', 0, 1), ('t-fa91401549', 0, 2)]

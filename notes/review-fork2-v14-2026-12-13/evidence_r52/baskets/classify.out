@@ -1,0 +1,100 @@
+######## several-item tasks
+=== w-8e8a
+   train    runs 18 pass 2  a dialogue: held-back pair not heard 11; b choice: accepted listing reached, other line chosen 4; c search depth: accepted listing never shown 1
+   sasu_v8  runs 18 pass 7  a dialogue: held-back pair not heard 5; b choice: accepted listing reached, other line chosen 2; d churn: accepted line left the cart 2; e not placed 2
+   Curlew2  runs 18 pass 5  a dialogue: held-back pair not heard 10; e not placed 3
+=== w-0a1d
+   train    runs 12 pass 4  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 1; c search depth: accepted listing never shown 3; e not placed 1
+   sasu_v8  runs 12 pass 3  a dialogue: held-back pair not heard 4; c search depth: accepted listing never shown 1; d churn: accepted line left the cart 2; e not placed 2
+   Curlew2  runs 12 pass 4  a dialogue: held-back pair not heard 4; c search depth: accepted listing never shown 1; e not placed 3
+=== w-b8a5
+   train    runs 22 pass 9  a dialogue: held-back pair not heard 11; c search depth: accepted listing never shown 1; e not placed 1
+   sasu_v8  runs 22 pass 7  a dialogue: held-back pair not heard 13; c search depth: accepted listing never shown 2
+   Curlew2  runs 22 pass 8  a dialogue: held-back pair not heard 10; b choice: accepted listing reached, other line chosen 1; c search depth: accepted listing never shown 1; e not placed 2
+=== all
+   train    runs 52 pass 15  a dialogue: held-back pair not heard 25; b choice: accepted listing reached, other line chosen 5; c search depth: accepted listing never shown 5; e not placed 2
+   sasu_v8  runs 52 pass 17  a dialogue: held-back pair not heard 22; b choice: accepted listing reached, other line chosen 2; c search depth: accepted listing never shown 3; d churn: accepted line left the cart 4; e not placed 4
+   Curlew2  runs 52 pass 17  a dialogue: held-back pair not heard 24; b choice: accepted listing reached, other line chosen 1; c search depth: accepted listing never shown 2; e not placed 8
+--- several: train failed runs on tasks sasu_v8 passed (either validator), and sasu failed runs on tasks train passed
+   train    t-315f89e286 w-8e8a 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Business Laptops', 'Internal Hard Drives', 'Planters'] | not heard [('Business Laptops', 'processor'), ('Planters', 'material')]
+   train    t-2cd7980d57 w-8e8a 5FRa6j request_not_met              b choice: accepted listing reached, other line chosen | wrong ['Business Laptops', 'Internal Hard Drives', 'Laptop Sleeves and Cases'] | not heard []
+   train    t-bc24d70fa8 w-8e8a 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'style')]
+   train    t-ad22e006f7 w-8e8a 5FRa6j request_not_met              b choice: accepted listing reached, other line chosen | wrong ['Internal SSDs', 'Laptop Sleeves and Cases'] | not heard []
+   train    t-e8751c64eb w-b8a5 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong [] | not heard [('Sneakers', 'pattern')]
+   train    t-fa91401549 w-8e8a 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'color')]
+   train    t-0d772cf314 w-0a1d 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Haberdashery'] | not heard [('Haberdashery', 'material')]
+   train    t-315f89e286 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'material')]
+   train    t-2cd7980d57 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong [] | not heard [('Internal Hard Drives', 'interface')]
+   train    t-bc24d70fa8 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'style')]
+   train    t-ad22e006f7 w-8e8a 5CAQAg request_not_met              b choice: accepted listing reached, other line chosen | wrong ['Internal SSDs'] | not heard []
+   train    t-fa91401549 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'color')]
+   train total {'a dialogue: held-back pair not heard': 9, 'b choice: accepted listing reached, other line chosen': 3}
+   sasu_v8  t-0511b92106 w-b8a5 5Et5W6 process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Wall Hooks and Coat Racks'] | not heard [('Wall Hooks and Coat Racks', 'material')]
+   sasu_v8  t-0d772cf314 w-0a1d 5Et5W6 process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Haberdashery'] | not heard [('Haberdashery', 'material')]
+   sasu_v8  t-82e79274bb w-8e8a 5Et5W6 request_not_met              d churn: accepted line left the cart | wrong ['Planters'] | not heard []
+   sasu_v8  t-e90bdcef52 w-b8a5 5Et5W6 process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'color')]
+   sasu_v8  t-9d6f509fd9 w-0a1d 5Et5W6 request_not_met              e not placed | wrong ['Internal SSDs', 'Laptop Sleeves and Cases'] | not heard []
+   sasu_v8  t-82e79274bb w-8e8a 5FRa6j not_the_best_option          d churn: accepted line left the cart | wrong ['Planters'] | not heard []
+   sasu_v8  t-e90bdcef52 w-b8a5 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'color')]
+   sasu_v8  t-9d6f509fd9 w-0a1d 5FRa6j request_not_met              e not placed | wrong ['Internal SSDs', 'Laptop Sleeves and Cases'] | not heard []
+   sasu_v8 total {'a dialogue: held-back pair not heard': 4, 'd churn: accepted line left the cart': 2, 'e not placed': 2}
+######## one-item tasks
+=== w-8e8a
+   train    runs 22 pass 13  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 1; c search depth: accepted listing never shown 2; d churn: accepted line left the cart 3
+   sasu_v8  runs 22 pass 17  a dialogue: held-back pair not heard 1; c search depth: accepted listing never shown 2; d churn: accepted line left the cart 1; f other: all lines accepted, all usual pairs heard 1
+   Curlew2  runs 22 pass 18  a dialogue: held-back pair not heard 2; c search depth: accepted listing never shown 2
+=== w-0a1d
+   train    runs 30 pass 18  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 2; c search depth: accepted listing never shown 4; d churn: accepted line left the cart 1; e not placed 2
+   sasu_v8  runs 30 pass 19  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 1; c search depth: accepted listing never shown 6; e not placed 1
+   Curlew2  runs 30 pass 14  a dialogue: held-back pair not heard 5; c search depth: accepted listing never shown 4; d churn: accepted line left the cart 4; e not placed 3
+=== w-b8a5
+   train    runs 18 pass 8  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 2; c search depth: accepted listing never shown 2; d churn: accepted line left the cart 1; e not placed 2
+   sasu_v8  runs 18 pass 7  a dialogue: held-back pair not heard 4; b choice: accepted listing reached, other line chosen 4; c search depth: accepted listing never shown 3
+   Curlew2  runs 18 pass 9  a dialogue: held-back pair not heard 3; b choice: accepted listing reached, other line chosen 2; c search depth: accepted listing never shown 2; d churn: accepted line left the cart 1; f other: all lines accepted, all usual pairs heard 1
+=== all
+   train    runs 70 pass 39  a dialogue: held-back pair not heard 9; b choice: accepted listing reached, other line chosen 5; c search depth: accepted listing never shown 8; d churn: accepted line left the cart 5; e not placed 4
+   sasu_v8  runs 70 pass 43  a dialogue: held-back pair not heard 8; b choice: accepted listing reached, other line chosen 5; c search depth: accepted listing never shown 11; d churn: accepted line left the cart 1; e not placed 1; f other: all lines accepted, all usual pairs heard 1
+   Curlew2  runs 70 pass 41  a dialogue: held-back pair not heard 10; b choice: accepted listing reached, other line chosen 2; c search depth: accepted listing never shown 8; d churn: accepted line left the cart 5; e not placed 3; f other: all lines accepted, all usual pairs heard 1
+--- one: train failed runs on tasks sasu_v8 passed (either validator), and sasu failed runs on tasks train passed
+   train    t-0da64c5094 w-0a1d 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Christmas Decoration & Models'] | not heard [('Christmas Decoration & Models', 'pattern')]
+   train    t-663100cb6c w-8e8a 5FRa6j needs_not_found              d churn: accepted line left the cart | wrong ['Business Laptops'] | not heard []
+   train    t-57f5196283 w-8e8a 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'shape')]
+   train    t-9a097c8485 w-8e8a 5FRa6j process_requirement_missed   b choice: accepted listing reached, other line chosen | wrong ['Business Laptops'] | not heard []
+   train    t-ab4b7d1c62 w-b8a5 5FRa6j process_requirement_missed   d churn: accepted line left the cart | wrong ['Denim Jackets'] | not heard []
+   train    t-d2d6d53579 w-b8a5 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'shape')]
+   train    t-c5cf522d5b w-8e8a 5FRa6j needs_not_found              d churn: accepted line left the cart | wrong ['Business Laptops'] | not heard []
+   train    t-2a1f5b1683 w-b8a5 5FRa6j did_not_finish               e not placed | wrong ['Planters'] | not heard []
+   train    t-427b025a79 w-0a1d 5FRa6j did_not_finish               e not placed | wrong ['Christmas Decoration & Models'] | not heard []
+   train    t-268da0f9b4 w-0a1d 5CAQAg not_the_best_option          d churn: accepted line left the cart | wrong ['Business Laptops'] | not heard []
+   train    t-660606d5c5 w-8e8a 5CAQAg not_the_best_option          d churn: accepted line left the cart | wrong ['Planters'] | not heard []
+   train    t-9a097c8485 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Business Laptops'] | not heard [('Business Laptops', 'storage')]
+   train    t-57f5196283 w-8e8a 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'shape')]
+   train    t-7a9a72983e w-0a1d 5CAQAg process_requirement_missed   b choice: accepted listing reached, other line chosen | wrong ['Flats & Loafers'] | not heard []
+   train    t-d2d6d53579 w-b8a5 5CAQAg process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Planters'] | not heard [('Planters', 'shape')]
+   train    t-2a1f5b1683 w-b8a5 5CAQAg did_not_finish               e not placed | wrong ['Planters'] | not heard []
+   train total {'a dialogue: held-back pair not heard': 6, 'd churn: accepted line left the cart': 5, 'b choice: accepted listing reached, other line chosen': 2, 'e not placed': 3}
+   sasu_v8  t-070d75c874 w-8e8a 5Et5W6 changes_missed               f other: all lines accepted, all usual pairs heard | wrong [] | not heard []
+   sasu_v8  t-0da64c5094 w-0a1d 5Et5W6 process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Christmas Decoration & Models'] | not heard [('Christmas Decoration & Models', 'pattern')]
+   sasu_v8  t-80576fa7f3 w-b8a5 5Et5W6 process_requirement_missed   b choice: accepted listing reached, other line chosen | wrong ['Denim Jackets'] | not heard []
+   sasu_v8  t-c240ec8abd w-b8a5 5Et5W6 not_the_best_option          c search depth: accepted listing never shown | wrong ['Sneakers'] | not heard []
+   sasu_v8  t-2de680e686 w-b8a5 5FRa6j process_requirement_missed   a dialogue: held-back pair not heard | wrong ['Sneakers'] | not heard [('Sneakers', 'gender')]
+   sasu_v8  t-268da0f9b4 w-0a1d 5FRa6j process_requirement_missed   c search depth: accepted listing never shown | wrong ['Business Laptops'] | not heard []
+   sasu_v8  t-5de32234d1 w-b8a5 5FRa6j not_the_best_option          b choice: accepted listing reached, other line chosen | wrong ['Denim Jackets'] | not heard []
+   sasu_v8  t-7a9a72983e w-0a1d 5FRa6j request_not_met              e not placed | wrong ['Flats & Loafers'] | not heard []
+   sasu_v8  t-c240ec8abd w-b8a5 5FRa6j not_the_best_option          c search depth: accepted listing never shown | wrong ['Sneakers'] | not heard []
+   sasu_v8  t-d2e51af3c6 w-8e8a 5FRa6j request_not_met              d churn: accepted line left the cart | wrong ['Planters'] | not heard []
+   sasu_v8 total {'f other: all lines accepted, all usual pairs heard': 1, 'a dialogue: held-back pair not heard': 2, 'b choice: accepted listing reached, other line chosen': 2, 'c search depth: accepted listing never shown': 3, 'e not placed': 1, 'd churn: accepted line left the cart': 1}
+######## failed runs, all agents, tasks with a pass: failure category x hearing x lines
+   613 ('process_requirement_missed', 'usual pair missed', 'some line not accepted')
+   294 ('request_not_met', 'no usual pair missed', 'some line not accepted')
+   183 ('not_the_best_option', 'no usual pair missed', 'some line not accepted')
+   176 ('process_requirement_missed', 'no usual pair missed', 'some line not accepted')
+   81 ('request_not_met', 'usual pair missed', 'some line not accepted')
+   76 ('process_requirement_missed', 'usual pair missed', 'all lines accepted')
+   13 ('needs_not_found', 'no usual pair missed', 'some line not accepted')
+   8 ('did_not_finish', 'no usual pair missed', 'some line not accepted')
+   5 ('process_requirement_missed', 'no usual pair missed', 'all lines accepted')
+   5 ('not_the_best_option', 'usual pair missed', 'some line not accepted')
+   4 ('changes_missed', 'no usual pair missed', 'some line not accepted')
+   2 ('changes_missed', 'no usual pair missed', 'all lines accepted')
+   2 ('request_not_met', 'no usual pair missed', 'all lines accepted')

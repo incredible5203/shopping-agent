@@ -1,0 +1,50 @@
+=== PART 1 (nested facts block)
+waterproof vs specs "Waterproof: No" | need 'water resistance: waterproof'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "waterproof jacket"}'] events=[('silent_search', 'water resistance: waterproof', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+size 10 vs int pack count 10 | need 'size: 10'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "10 socks"}'] events=[('silent_search', 'size: 10', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+dishwasher safe yes vs microwave safe yes | need 'dishwasher safe: yes'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "yes mug"}'] events=[('silent_search', 'dishwasher safe: yes', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+leather vs upper faux leather | need 'material: leather'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "leather boots"}'] events=[('silent_search', 'material: leather', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+1000 watts vs surge 10000 watts | need 'wattage: 1000 watts'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "1000 watts generator"}'] events=[('silent_search', 'wattage: 1000 watts', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+condition new vs options new arrival | need 'condition: new'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "new lamp"}'] events=[('silent_search', 'condition: new', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+intended: light effects flashing vs light_features | need 'light effects: flashing'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "flashing sneakers"}'] events=[('silent_search', 'light effects: flashing', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=False strict_holds A=False B=True | searches=[] events=[] -> bought ['p-a00000000001']
+control: negation before value "not waterproof" | need 'water resistance: waterproof'
+   v13: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "waterproof jacket"}'] events=[('silent_search', 'water resistance: waterproof', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+   v14: silent_on(A)=True strict_holds A=False B=True | searches=['{"query": "waterproof jacket"}'] events=[('silent_search', 'water resistance: waterproof', 'p-b00000000002', True)] -> bought ['p-b00000000002']
+=== PART 2 (flat record, facts at top level)
+waterproof vs specs "Waterproof: No" | need 'water resistance: waterproof'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+size 10 vs int pack count 10 | need 'size: 10'
+   v13: silent_on(A)=True strict_holds A=False B=False | searches=['{"query": "10 socks"}'] events=[('silent_search', 'size: 10', None, False)] -> bought ['p-a00000000001']
+   v14: silent_on(A)=True strict_holds A=False B=False | searches=['{"query": "10 socks"}'] events=[('silent_search', 'size: 10', None, False)] -> bought ['p-a00000000001']
+dishwasher safe yes vs microwave safe yes | need 'dishwasher safe: yes'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+leather vs upper faux leather | need 'material: leather'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+1000 watts vs surge 10000 watts | need 'wattage: 1000 watts'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+condition new vs options new arrival | need 'condition: new'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+intended: light effects flashing vs light_features | need 'light effects: flashing'
+   v13: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+   v14: silent_on(A)=False strict_holds A=False B=False | searches=[] events=[] -> bought ['p-a00000000001']
+control: negation before value "not waterproof" | need 'water resistance: waterproof'
+   v13: silent_on(A)=True strict_holds A=False B=False | searches=['{"query": "waterproof jacket"}'] events=[('silent_search', 'water resistance: waterproof', None, False)] -> bought ['p-a00000000001']
+   v14: silent_on(A)=True strict_holds A=False B=False | searches=['{"query": "waterproof jacket"}'] events=[('silent_search', 'water resistance: waterproof', None, False)] -> bought ['p-a00000000001']

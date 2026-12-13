@@ -1,0 +1,13 @@
+distinct pairs 4665 unstable 0
+consistency: v14 silent implies v13 silent: True
+not strict 3091 v13 silent 548 v14 silent 531 F1 flips 17
+F1 flips whose hitting keys share no word (5-char stem) with the property: 4
+    49 t-8f2553dda1 p-7164d90dd307 'light bulb colour: white' ('options',)  
+    50 t-74ecf127bd p-079b031a025e 'material: suede' ('color',)  
+    50 t-e0eb651007 p-1d20aa890cca 'storage type: ssd' ('options',)  
+    51 t-54e17bd921 p-19dae71db5d1 'color: green' ('Options',) in_cart 
+F1 flips by hitting key kind: Counter({'other': 14, 'options': 3})
+F1 flips in a cart: [(49, 't-c2390a031d', 'p-9053cd921fa5', 'maximum download speed: 1 gbps & above', ('max download speed',), True), (50, 't-bea985d140', 'p-80e541416719', 'light effects: flashing', ('light_features',), True), (50, 't-13db82a504', 'p-759a5ce076df', 'memory technology: ddr4', ('memory_type',), False), (51, 't-54e17bd921', 'p-19dae71db5d1', 'color: green', ('Options',), False), (51, 't-b6ef554be8', 'p-19dae71db5d1', 'water resistance: no waterproof', ('Water resistant',), True), (51, 't-5f773bdbce', 'p-f9bbc08fd2ba', 'pants length: ankle', ('length',), True)]
+v14 still silent among read listings: 531
+  of which bound-style values: 100
+  of which some single top-level str field _near_holds the value (joined-text negation clash): 2 Counter({('t-c87b4f90cf', 'form factor: sodimm'): 1, ('t-8bbf61b537', 'material: velvet'): 1})

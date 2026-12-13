@@ -1,0 +1,11 @@
+'kids or twin' vs 'twin' -> _near_holds False
+'twin' vs 'twin' -> _near_holds True
+'one can or one bottle' vs 'one bottle' -> _near_holds False
+'formal, not casual' vs 'formal' -> _near_holds False
+'light blue' vs 'blue' -> _near_holds False
+'flashing' vs 'flashing, dimmable' -> _near_holds True
+silent_on(size: kids or twin) on a record with bed_size=twin: False
+silent_on(size: twin) on the same record: False
+key bedding_fit=twin: prop_pairs [] bound_pairs []
+  silent_on(size: kids or twin): True | silent_on(size: twin): False
+  need_holds strict (size: kids or twin): False

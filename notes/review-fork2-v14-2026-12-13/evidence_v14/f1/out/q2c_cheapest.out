@@ -1,0 +1,26 @@
+== water resistance: waterproof | pick cheapest | A 50, B 40
+   v13: searches=3 events=[('pick_swap', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. Aura swapped the line: p-bbbbbbbbbbb2 costs 40, less than p-aaaaaaaaaaa1 at 50, and its record states every requirement of item 1 (rain j
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":40}],"total":40}} [episode finished]
+   v14: searches=3 events=[('pick_swap', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. Aura swapped the line: p-bbbbbbbbbbb2 costs 40, less than p-aaaaaaaaaaa1 at 50, and its record states every requirement of item 1 (rain j
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":40}],"total":40}} [episode finished]
+== water resistance: waterproof | pick cheapest | A 50, B 60
+   v13: searches=4 events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. p-aaaaaaaaaaa1 states nothing for "water resistance: waterproof". Aura searched for "waterproof" and swapped in p-bbbbbbbbbbb2, whose rec
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":60}],"total":60}} [episode finished]
+   v14: searches=3 events=[] -> bought ['p-aaaaaaaaaaa1']
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-aaaaaaaaaaa1","quantity":1,"price":50}],"total":50}} [episode finished]
+== size: 10 | pick cheapest | A 50, B 40
+   v13: searches=3 events=[('pick_swap', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. Aura swapped the line: p-bbbbbbbbbbb2 costs 40, less than p-aaaaaaaaaaa1 at 50, and its record states every requirement of item 1 (socks)
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":40}],"total":40}} [episode finished]
+   v14: searches=3 events=[('pick_swap', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. Aura swapped the line: p-bbbbbbbbbbb2 costs 40, less than p-aaaaaaaaaaa1 at 50, and its record states every requirement of item 1 (socks)
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":40}],"total":40}} [episode finished]
+== size: 10 | pick cheapest | A 50, B 60
+   v13: searches=3 events=[('silent_search', 'p-bbbbbbbbbbb2', True)] -> bought ['p-bbbbbbbbbbb2']
+      reply: Not run yet. p-aaaaaaaaaaa1 states nothing for "size: 10". Aura searched for "10" and swapped in p-bbbbbbbbbbb2, whose record states every requirement
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-bbbbbbbbbbb2","quantity":1,"price":60}],"total":60}} [episode finished]
+   v14: searches=3 events=[] -> bought ['p-aaaaaaaaaaa1']
+      reply: {"status":"ordered","order":{"lines":[{"item_id":"p-aaaaaaaaaaa1","quantity":1,"price":50}],"total":50}} [episode finished]
