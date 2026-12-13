@@ -51,7 +51,32 @@ membership within a task (the v13 plan's own rule) is the candidate. Phrase list
 
 ## 2. E3 and E2 for `train` v3 against `sasu_v8` (pre-registration section 3)
 
-Tools unchanged since their freeze (`6ce9488d1`; `heard_by_shape.py` at `a064083c8`). Paired by task, all runs.
+> **Correction (December 13, after the v14 reviews; approved by the user).** The pre-registration pairs "by task, on
+> the shared validator if there is one". `train` and `sasu_v8` share validator `5FRa6j`, and this record first paired
+> all runs. The frozen loader (`field_divergence.load`) also reads race 52's `hold_item` carts (`contents_lines`) as
+> empty: 489 of 1,344 passing placed orders. That moves `w-8e8aeb`'s several-item tasks into the one-item shape.
+> The E3 rows are restated here on the pre-registered pairing. The frozen tools are run unedited, with their loader
+> filtered to the shared validator. Two variants are given: the frozen loader, and the loader plus a `contents_lines`
+> reader (a recorded departure). Source:
+> [the assessment](../../../notes/review-fork2-v14-2026-12-13/assessment-kevin.md) and its `e3_shared_validator.py`.
+> The cart-fixed figures reproduce Wesley's review exactly.
+>
+> | | Prediction | Frozen loader | With the `contents_lines` reader | First recorded (all runs) |
+> |---|---|---|---|---|
+> | E3-1 | ±0.5 | −0.34 (3.57 against 3.91), pass | **−0.02** (4.07 against 4.09), pass | +0.07, pass |
+> | E3-2 | ≤ 20% | 19%, pass | **22%** (`sasu_v8` 24%), fail | 17%, pass |
+> | E3-3 | ≤ +3 | +3 (11 against 8), pass | +3, pass | +4, fail |
+> | E3-4 | ±8 | −10.3, fail | **−5.0**, pass | −11.0, fail |
+> | E3-5 | ±8 | −4.0, pass | **−9.0**, fail | +2.0, pass |
+>
+> **What changes in the reading.**
+> - Which shape carries `train`'s hearing gap depends on how the carts are read. With the carts read, the
+>   several-item gap is outside the band and the one-item gap inside it.
+> - Under every variant `train` hears fewer held-back properties than the source.
+> - "The one-item hearing gap … widened to −11.0" holds only for the first, all-runs, empty-cart reading.
+
+Tools unchanged since their freeze (`6ce9488d1`; `heard_by_shape.py` at `a064083c8`). Paired by task, all runs (see
+the correction above).
 
 | | Measure | Prediction | Race 52 | Result |
 |---|---|---|---|---|

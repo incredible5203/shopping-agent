@@ -65,7 +65,13 @@ The E2 field replay (races 49-51) cannot judge `pick_swap`.
 - **The request's requirements are unknown too.** `pick_swap`'s "proven" pool needs them, so a replay would swap
   on an incomplete proof.
 
-`silent_hold` acts only on heard requirements, so the race replay can judge it.
+~~`silent_hold` acts only on heard requirements, so the race replay can judge it.~~
+
+> **Correction (December 13, after the v14 reviews; approved by the user).** `silent_hold` iterates over
+> `needs_now()`: the request's requirements (`musts`) and the heard ones (`told`). In the paid smokes run64-71, 13 of
+> 14 `silent_search` events were on request requirements. The race replay installs only heard requirements, so it
+> judges the dialogue half of `silent_hold`. The request half rests on the replica's labels: `d123_replay`,
+> `swap_counterfactual.py` and the cross-replay.
 
 ### The recorded runs: the replica's empirical labels (`swap_counterfactual.py`, `out/swap_counterfactual.out`)
 

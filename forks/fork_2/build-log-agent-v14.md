@@ -77,11 +77,14 @@ on any source but v13 and needs its target exactly once.
 
 | `d123_replay`, D3 | v13 | v14 |
 |---|---|---|
-| Searches on ordered lines labelled correct | 19 | **6** |
+| Searches on ordered lines labelled correct (note below) | 19 | **6** |
 | Searches on ordered lines labelled wrong (needs not found, request not met) | 4 + 6 | 4 + 6 |
 | Searches on unjudged lines | 1 | 0 |
 | D1 and D2 rows; correct orders turned into something else | unchanged; 0 | unchanged; 0 |
 
+- **The counts depend on the replica runs present** (noted December 13, after the v14 reviews). `d123_replay`
+  replays every `eval/run*-replica` folder. With run68 (v14's smoke) added, v13's correct-line searches read 20 and
+  its not-fire rows 537, as Wesley's review reports. The row changes are the same.
 - **Unchanged results that look like failures.** These are the same on v13 and v14:
   - `review_v9_cases`, `step_wordings` and `twin_pair` stop with an `AttributeError`. They are fixtures of functions
     removed before v13.
@@ -127,12 +130,16 @@ adapted from Codex's `trace_cross.py`; [out/build/cross_replay.out](analysis/v14
 - **Why lowered.** The caps were set to $0.50 and $0.17, against v13's $0.60 and $0.22, so that both caps together
   stay inside the approved $14.00 ($13.3270 + $0.67 = $13.997).
 - **What happened.** The runner refuses a call when the spend so far plus the call's worst-case estimate passes the
-  cap. A Sonnet call's estimate is above $0.12, so calls were refused near the end of each run, although the actual
-  spend stayed well under the caps. v13's smoke had no refusal.
+  cap, so calls were refused near the end of each run, although the actual spend stayed well under the caps. v13's
+  smoke had no refusal.
+  - **run68:** the 8 refused calls were Sonnet calls, whose estimate is above $0.12.
+  - **run69:** the 14 were Haiku loop calls, refused as the spend neared the lower $0.17 cap.
+  - **Corrected December 13** after the v14 reviews: this first named only the Sonnet case.
 - **Where.**
   - 2 calls each in the replica tasks `t-e0ee1dc390`, `t-e622afe641`, `t-fa3dff6e42` and `t-fc0b16b797`;
   - 14 calls in basket 6.
-- **What it means.** These five episodes are confounded and do not count as evidence either way.
+- **What it means.** These five episodes are confounded and do not count as evidence either way. Three of them
+  ended correct despite the refusals: `t-e0ee1dc390`, `t-fa3dff6e42` and basket 6.
 
 | Measure | v14 as run (run68, run69) | **v14, the five confounded episodes rerun (run70, run71)** | v13 (run66, run67) | v12 (run64, run65) |
 |---|---|---|---|---|
@@ -222,7 +229,8 @@ The bytes are frozen as `agent_v14.py` ([record](agent_v14.json)):
 
 **The questions this session most wants checked.**
 1. **F1's scope.** Is it right that F1 can only make `silent_hold` fire less? The new `silent_on` returns False
-   wherever v13's does. Is any rescue lost that the replays cannot see?
+   wherever v13's does. Is any rescue lost that the replays cannot see? (Answered by the reviews: per
+   (line, requirement) pair only; see the plan's correction of December 13.)
    - The replays have blind spots: the race replay's store returns empty search pages, and the replica replay
      loads every listing an episode named as fully read.
    - Is a per-value match too loose for any requirement form? For example, a negated value ("not short"), a range,

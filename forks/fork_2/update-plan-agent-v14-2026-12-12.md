@@ -31,7 +31,9 @@ and free, and it ran while race 52 was open.
 ### What `silent_hold` does
 
 `silent_hold` is D3, a fork-only checkout action since v4; the source has none of it.
-- **When it acts.** A cart line is silent on a heard requirement.
+- **When it acts.** A cart line is silent on a requirement, stated in the request or heard. (Corrected December 13,
+  after the v14 reviews: this first said "a heard requirement". 13 of 14 smoke events were on request requirements.
+  The race replay sees only heard ones.)
 - **What it does.** It searches for the value once. Then it either swaps the line for the cheapest listing that
   proves every requirement of the item, or holds the checkout with a note.
 
@@ -69,8 +71,13 @@ worlds.
   as a clash, so one joined text failed on "slip-on" when the title said "non-slip" (prototype A). A separate test
   per value also stops a match being assembled from words of different facts.
 - **Scope.** `silent_on` is called only from `silent_hold`.
-- **It can only fire less.** The new `silent_on` returns False wherever v13's does. Every behaviour change is
-  therefore a v13 hold or swap that no longer happens. The change is source-ward.
+- **It can only fire less, per (line, requirement) pair.** The new `silent_on` returns False wherever v13's does.
+  The change is source-ward.
+  - **Corrected December 13,** after the v14 reviews. This first said "every behaviour change is therefore a v13
+    hold or swap that no longer happens".
+  - **Why that is too strong for an episode.** `silent_hold` acts on the first silent pair. When F1 clears an earlier
+    pair, v14 acts on a later pair in the same call, which v13 reaches one checkout later at the earliest. Where
+    `silent_hold` returns nothing, the model's cart review runs in the same call.
 
 ### The evidence (prototype B, `b20147dc…`)
 
