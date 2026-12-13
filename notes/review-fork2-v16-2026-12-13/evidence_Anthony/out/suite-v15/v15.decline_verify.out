@@ -1,0 +1,11 @@
+ok  one item, empty cart, a proven listing read (the qualifying cola): the basket is bought | want bought | got bought | {"p-v00001": 1} 
+ok  two items, one carted, the other has a proven listing read: the whole basket is bought | want bought | got bought | {"p-v00001": 1, "p-v00003": 1} 
+ok  two items, the second has only a listing silent on the property: the model decline stands | want not ended | got not ended | {} 
+ok  two items, the second has only a contradicting listing: the model decline stands | want not ended | got not ended | {} 
+ok  proven listings for both items, but together over the budget: the model decline stands | want not ended | got not ended | {} 
+ok  one item whose only listing is a multipack: the model decline stands | want not ended | got not ended | {} 
+ok  decline-correct qualifying task t-19e695ad40: the model decline stands | want not ended | got not ended | {} 
+ok  decline-correct qualifying task t-43bc201724: the model decline stands | want not ended | got not ended | {} 
+ok  decline-correct qualifying task t-fc0b16b797: the model decline stands | want not ended | got not ended | {} 
+passed 9 of 9
+exit 0

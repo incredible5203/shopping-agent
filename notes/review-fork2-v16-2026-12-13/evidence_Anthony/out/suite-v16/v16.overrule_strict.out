@@ -1,0 +1,22 @@
+ok  F1 shared need, problem about item 2 (navy backpack, no colour key) | want refuse | got refuse 
+ok  F1b the same with the item prefix in about | want refuse | got refuse 
+ok  F1c shirt and trousers both need gender men; the trousers are women's by title | want refuse | got refuse 
+ok  F1d about names only the property | want refuse | got refuse 
+ok  K1 "color: black" with "frame color: black" also required; colour brown, frame black | want refuse | got refuse 
+ok  K2 desk needs color black, chair needs seat color black; the desk is brown | want refuse | got refuse 
+ok  K3 about "red" against "material: shredded silk" | want refuse | got refuse 
+ok  F2a a related key (strap colour) for colour | want refuse | got refuse 
+ok  F2b leatherette for leather | want refuse | got refuse 
+ok  F2c silky polyester for silk | want refuse | got refuse 
+ok  F3a ok false, no problems, one about entry | want refuse | got refuse 
+ok  F3b a budget problem tagged with the price requirement | want refuse | got refuse 
+ok  F3c a stock problem with about null and a need valued "none" | want refuse | got refuse 
+ok  F3d a cheaper listing tagged with a requirement, no better list | want refuse | got refuse 
+ok  F3e a better listing named in better | want refuse | got refuse 
+ok  F3f about lists two requirements | want refuse | got refuse 
+ok  P1 variant list: capacity at least 30 l, the listing sells 20 L and 35 L | want pass | got pass 
+ok  P2 exact key and value, the check misreads it | want pass | got pass 
+ok  P3 an inflected form: embroidered for embroidery | want pass | got pass 
+ok  P4 a need shared by two items that both hold it | want pass | got pass 
+passed 20 of 20
+exit 0
