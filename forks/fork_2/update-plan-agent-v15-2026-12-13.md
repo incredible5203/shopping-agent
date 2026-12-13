@@ -1,10 +1,12 @@
-# fork_2 update plan: agent v15 (draft, December 13, 2026)
+# fork_2 update plan: agent v15 (approved, December 13, 2026)
 
 Kevin's session.
 
-**Status: draft.**
-- **The instruction** (translated): "I approve the record corrections. Write the v15 plan draft."
-- **Still open:** the user's approval, and whether the reviews examine the draft first.
+**Status: approved; the build has started.**
+- **The draft.** The instruction (translated): "I approve the record corrections. Write the v15 plan draft." The
+  draft is `11cf7a167`.
+- **The approval** (translated): "I approve the v15 plan draft. Start the build." The build follows directly; the
+  reviews come after the freeze.
 
 **Where it comes from.**
 - [The assessment of the v14 reviews](../../notes/review-fork2-v14-2026-12-13/assessment-kevin.md), section 4.
@@ -215,7 +217,7 @@ becomes public at 14:04 UTC on 2026-12-17.
 |---|---|
 | The record corrections | Approved and made (`8ba780d04`) |
 | G1 as v15's one change | Proposed |
-| Approval of this plan | Pending |
-| Reviews of the draft before the build | The user's choice |
-| D-F2-1 raise to $14.75 for the smoke | With the plan's approval |
+| Approval of this plan | Approved (the user, December 13); the build has started |
+| Reviews of the draft before the build | None; the reviews come after the freeze |
+| D-F2-1 raise to $14.75 for the smoke | Approved with the plan |
 | v14's submission | Not decided; the assessment recommends against spending effort on it |
