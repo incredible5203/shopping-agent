@@ -9,11 +9,11 @@ bash "$HERE/run_checks.sh" "$NAME" "$AG" "$OUT"
 cd "$HERE/../.."
 P=/work/_tensor/oro/harvest/practice-world-2026-12-11/extracted
 CAT=../../notes/qualifying-replica/data/catalogue.jsonl.gz
-timeout 1200 python3 -I checks/brief_conflicts.py "$AG" $(ls -d eval/run2[5-9]* eval/run3* eval/run4*) > "$OUT/$NAME.brief_conflicts.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.brief_conflicts.out"
-timeout 1200 python3 -I checks/cost_replay.py "$AG" eval/run37-f2v3-replica eval/run38-f2v3-longbasket4 eval/run50-f2v9-replica eval/run51-f2v9-longbasket4 > "$OUT/$NAME.cost_replay.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.cost_replay.out"
-timeout 2400 python3 -I checks/lead_allocation.py "$AG" $P eval/probe03-planner-v1-13/results.jsonl eval/probe04-planner-v2abc-13/results.jsonl --seeds 40 > "$OUT/$NAME.lead_allocation.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.lead_allocation.out"
-timeout 2400 python3 -I checks/race_shopper.py "$AG" eval/probe03-planner-v1-13/results.jsonl $P --seeds 40 > "$OUT/$NAME.race_shopper.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.race_shopper.out"
+timeout 1200 python3 -I -B checks/brief_conflicts.py "$AG" $(ls -d eval/run2[5-9]* eval/run3* eval/run4*) > "$OUT/$NAME.brief_conflicts.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.brief_conflicts.out"
+timeout 1200 python3 -I -B checks/cost_replay.py "$AG" eval/run37-f2v3-replica eval/run38-f2v3-longbasket4 eval/run50-f2v9-replica eval/run51-f2v9-longbasket4 > "$OUT/$NAME.cost_replay.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.cost_replay.out"
+timeout 2400 python3 -I -B checks/lead_allocation.py "$AG" $P eval/probe03-planner-v1-13/results.jsonl eval/probe04-planner-v2abc-13/results.jsonl --seeds 40 > "$OUT/$NAME.lead_allocation.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.lead_allocation.out"
+timeout 2400 python3 -I -B checks/race_shopper.py "$AG" eval/probe03-planner-v1-13/results.jsonl $P --seeds 40 > "$OUT/$NAME.race_shopper.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.race_shopper.out"
 cd ../..
-timeout 1200 python3 -I notes/fork2-v8-qualifying-defects-2026-12-11/scripts/settle_replay.py "$AG" > "$OUT/$NAME.settle_replay.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.settle_replay.out"
-timeout 1200 python3 -I notes/review-fork2-v4-2026-12-11/scripts/decline_other_aisle.py "$AG" notes/qualifying-replica/data/catalogue.jsonl.gz > "$OUT/$NAME.decline_other_aisle.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.decline_other_aisle.out"
+timeout 1200 python3 -I -B notes/fork2-v8-qualifying-defects-2026-12-11/scripts/settle_replay.py "$AG" > "$OUT/$NAME.settle_replay.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.settle_replay.out"
+timeout 1200 python3 -I -B notes/review-fork2-v4-2026-12-11/scripts/decline_other_aisle.py "$AG" notes/qualifying-replica/data/catalogue.jsonl.gz > "$OUT/$NAME.decline_other_aisle.out" 2>&1; echo "exit $?" >> "$OUT/$NAME.decline_other_aisle.out"
 echo "$NAME done $(date -u +%H:%M)"

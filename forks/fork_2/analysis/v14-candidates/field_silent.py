@@ -137,16 +137,32 @@ def work(e):
     return b['passed'], lab, lab20, (t, e['agent'], e['run'], left, info20), e['agent']
 
 
+
+def work_family(e):
+    return e['body']['family'], work(e)
+
+
+def report_read(placed, read):
+    """Orders read per world; a world whose placed orders yield none stops the script (exit 2)."""
+    print('  placed orders read per world: ' + ', '.join(f"{w[:8]} {read[w]}/{n}" for w, n in sorted(placed.items())))
+    empty = [w for w, n in placed.items() if n and not read[w]]
+    if empty:
+        print('ERROR: no placed order of these worlds was read (unknown tool roles or cart shapes): ' + ', '.join(empty))
+        sys.exit(2)
+
 if __name__ == '__main__':
     todo = [e for e in EPS if e['body'] and e['body']['termination_code'] == 'placed_order']
     c = collections.Counter()
     c20 = collections.Counter()
     per_agent = collections.defaultdict(collections.Counter)
     ex = []
+    placed = collections.Counter(e['body']['family'] for e in todo)
+    read = collections.Counter()
     with Pool(14, initializer=init) as pool:
-        for r in pool.imap_unordered(work, todo, chunksize=4):
+        for fam, r in pool.imap_unordered(work_family, todo, chunksize=4):
             if r is None:
                 continue
+            read[fam] += 1
             passed, lab, lab20, info, agent = r
             p = 'passed' if passed else 'failed'
             c[(p, lab)] += 1
@@ -155,6 +171,7 @@ if __name__ == '__main__':
                 per_agent[agent][(p, lab20)] += 1
                 ex.append((passed, lab20, info))
     print(f'race {RACE} version {VER}: placed orders {len(todo)}')
+    report_read(placed, read)
     print('  at the steps left the run had:')
     for k2, v in sorted(c.items()):
         print('    ', k2, v)

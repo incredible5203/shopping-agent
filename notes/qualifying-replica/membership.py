@@ -230,6 +230,9 @@ def load_gz(path):
         return json.load(fh)
 
 
+COUNT_PREFERRED = ("line_count",)
+
+
 def cart_lines(obs):
     """Cart lines [(id, qty)] if the observation lists a cart, else None."""
     best = None
@@ -251,6 +254,8 @@ def cart_lines(obs):
             qty_keys = [k for k, x in v.items() if isinstance(x, int) and not isinstance(x, bool)
                         and not key_tokens(k) & {"price", "cost", "subtotal", "due"}
                         and (key_tokens(k) & set(QTY_WORDS) or "count" in k.casefold())]
+            if len(qty_keys) > 1:   # race 52's hold_item rows: "item_amount" (a price there) beside "line_count"
+                qty_keys = [k for k in qty_keys if k in COUNT_PREFERRED] or qty_keys
             if not pid or len(qty_keys) != 1:
                 lines = None
                 break
