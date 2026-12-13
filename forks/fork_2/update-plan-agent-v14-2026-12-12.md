@@ -2,7 +2,8 @@
 
 Kevin's session.
 
-**Status: approved; the build has started.**
+**Status: approved; built and frozen** as `agent_v14.py` (`b20147dc…`, December 13). Every gate passed, including
+the race-52 check. The three reviews come next ([build log](build-log-agent-v14.md)).
 - **The draft.** The user's instruction (translated): "Put the silent_on fix into the v14 plan draft and commit."
   The draft is `af3917430`.
 - **The approval** (translated): "I approve the v14 plan draft. Start the build."

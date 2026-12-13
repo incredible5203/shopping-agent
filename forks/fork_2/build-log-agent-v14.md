@@ -193,7 +193,48 @@ agents and 4,140 episodes.
   the count. See [the race-52 judgement](analysis/race52-judgement-2026-12-13.md), section 2.
 - **The gate's result is unaffected.** Gate 3's numbers are the same under both versions of the extension.
 
-## Still to come
+## Frozen
 
-1. **The freeze** as `agent_v14.py` (`build_fork.py --freeze`).
-2. **The three reviews.**
+The bytes are frozen as `agent_v14.py` ([record](agent_v14.json)):
+- **Label:** "U15 (v14 plan: v13 with F1, silent_on reads the facts block value by value)".
+- **Build commit:** `b1b0d90211720da012b361734a06c5da8dbd3a07`, as the record gives it. The source bytes are
+  unchanged since `12584a090`, the build that the smoke (run68-71) measured.
+- **Size:** 790,153 bytes.
+- **SHA-256:** `b20147dc48a6cab276de201d58d1d5517a5aaf4833c4ea1ded07a233bda79994`.
+- **Gate report:** `dist/gate-v14.json`, rewritten by the freeze run, which passed again.
+
+**Not yet reviewed.** The three reviews have not seen v14.
+
+**Submission.**
+- **The decision** is the user's, after the reviews.
+- **Where.** Only `emerald`/`hot2`: v14 is a near copy of v13 (`train` v3, eliminated in race 52), whose code
+  becomes public on 2026-12-17 at 14:04 UTC.
+- **When.** The next hot2 submission is allowed from 2026-12-13 08:04:30 UTC.
+- **First.** The operational checks: the account balance, and no paid run during a race of ours.
+
+## For the reviews of v14
+
+**What to review.**
+- **The diff.** `agent_v14.py` (`b20147dc…`) against `agent_v13.py` (`e40decee…`): one function, `silent_on`, 3
+  lines added and 1 removed. Applied by [`make_f1.py`](analysis/v14-candidates/make_f1.py).
+- **The evidence.** [analysis/v14-candidates/](analysis/v14-candidates/README.md), this log, and
+  [the race-52 judgement](analysis/race52-judgement-2026-12-13.md).
+
+**The questions this session most wants checked.**
+1. **F1's scope.** Is it right that F1 can only make `silent_hold` fire less? The new `silent_on` returns False
+   wherever v13's does. Is any rescue lost that the replays cannot see?
+   - The replays have blind spots: the race replay's store returns empty search pages, and the replica replay
+     loads every listing an episode named as fully read.
+   - Is a per-value match too loose for any requirement form? For example, a negated value ("not short"), a range,
+     or a value that is also a common word in an unrelated fact.
+2. **The smoke.**
+   - The caps refused calls in five episodes. The rerun replaced them. Are the combined figures (29/30, 16/24) a fair
+     reading?
+   - Basket 2 is traced to a wrong cart review followed by the model reverting a correct `pick_swap` and declining
+     at the step limit. Do you agree that F1 is not involved?
+3. **The replay engine's race-52 extension** (`MODE_ROLE`, success keys, `line_count`). Is the regression check on
+   races 49-51 enough? Does any race-52 tool shape still escape it?
+4. **Race 52.** v13's one-item hearing gap widened (E3-4: −11.0 points), and `w-8e8aeb` (pacing replies; statement
+   messages spending the last question) holds the whole gap to `sasu_v8`. v14 does not address it. Is submitting
+   v14, which changes nothing there, worth a submission slot, or should the next version wait for a dialogue
+   change?
