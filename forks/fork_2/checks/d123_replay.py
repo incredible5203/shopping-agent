@@ -109,7 +109,9 @@ def main():
         if ep is None:
             moves['not replayed (no single-item reading or no record)'] += 1
             continue
-        if ordered and len(set(ordered)) == 1 and ep.items[0].pick == 'cheapest' and ordered[0] in ep.full:
+        if ordered and len(set(ordered)) == 1 and ep.items[0].pick == 'cheapest' and ordered[0] in ep.full and not hasattr(ep, 'pick_swap'):
+            moves['D1 retired: this agent has no pick_swap (v16 returned it to the source)'] += 1
+        elif ordered and len(set(ordered)) == 1 and ep.items[0].pick == 'cheapest' and ordered[0] in ep.full:
             ep.set_cart({ordered[0]: ep.items[0].qty}, 0)
             for _ in range(4):
                 if not ep.pick_swap():

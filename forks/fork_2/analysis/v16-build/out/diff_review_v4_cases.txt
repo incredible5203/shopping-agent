@@ -1,0 +1,9 @@
+9,10c9
+< ok  C5 a blue and a red cardigan on one shelf keep their own lines | store cart ['p-b', 'p-c']
+< ok  C6 the cheaper add is refused: the swap reports no move and the old line stays | moved [False], store cart ['p-a', 'p-h']
+---
+> BAD f2 could not run on this agent | AttributeError("'Loom' object has no attribute 'pick_swap'")
+69c68
+< passed 63 of 63
+---
+> passed 61 of 62
