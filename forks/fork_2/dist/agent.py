@@ -820,33 +820,6 @@ def _near_words(text: str, camel: bool=True) -> list[str]:
     text = (_words(str(text)) if camel else str(text).lower()).replace('&', ' and ')
     return [_singular(w) for w in re.sub('[^a-z0-9.]+', ' ', text).split() if w.strip('.') and w not in NEAR_SMALL]
 
-_TEXT_KEYS = {'title', 'name', 'description', 'about_text', 'details', 'summary', 'heading', 'product_name_text'}
-_NEGATORS = {'no', 'not', 'non', 'without', 'faux', 'never', 'zero'}
-_BARE_FIGURE = re.compile('^[\\d\\s.,/%+x-]+$')
-
-
-def _value_stated(want: str, text: Any, whole: bool) -> bool:
-    norm = lambda t: ' '.join(re.sub('[_\\-]+', ' ', str(t).lower()).split())
-    alts = [a.strip(' .') for a in re.split('\\s+or\\s+', norm(_bare_value(want))) if a.strip(' .')]
-    for alt in alts:
-        if alt in ('yes', 'no', 'true', 'false', 'none', 'n/a', 'na') or _BARE_FIGURE.match(alt):
-            continue
-        for seg in re.split('[;|\\n]', str(text)):
-            pair = re.match('^\\s*[^:=]{1,40}[:=]\\s*(.+)$', seg)
-            seg = pair.group(1) if pair else seg
-            if whole:
-                if any((norm(part).strip(' .') == alt for part in [seg] + re.split('[,/]', seg))):
-                    return True
-                continue
-            low = norm(seg)
-            for hit in re.finditer('(?<![a-z0-9])' + re.escape(alt) + '(?![a-z0-9])', low):
-                before = low[:hit.start()].split()[-1:]
-                if before and before[0] in _NEGATORS:
-                    continue
-                return True
-    return False
-
-
 def _near_holds(want: str, have: str, ignore: frozenset[str]=frozenset(), strict: bool=False) -> bool:
     forms = (_near_words(have), _near_words(have, False))
     h = set(forms[0]) | set(forms[1])
@@ -12881,9 +12854,10 @@ class Ending:
         if not value or self.prop_pairs(line, prop.strip()) or self.bound_pairs(line, prop.strip(), value):
             return False
         record = self.full.get(line) or self.rows.get(line) or {}
-        fields = [(str(v), k.lower() not in _TEXT_KEYS) for k, v in record.items() if isinstance(v, str)]
-        fields += [(str(x), True) for v in (_fact_block(record) or {}).values() for x in (v if isinstance(v, list) else [v])]
-        return not any((_value_stated(value, text, whole) for text, whole in fields))
+        text = ' '.join((str(v) for k, v in record.items() if isinstance(v, str)))
+        if _near_holds(value, text):
+            return False
+        return not any((_near_holds(value, str(v)) for v in (_fact_block(record) or {}).values()))
 
     @_soft('')
     def silent_hold(self) -> str:

@@ -2,8 +2,14 @@
 
 Kevin's session.
 
-**Status: approved; the build has started.** The approval (translated): "I approve the v17 plan draft. Start the
-build." The reviews come after the freeze. The history of the draft:
+**Status: approved; built without VR.** The approval (translated): "I approve the v17 plan draft. Start the
+build." The reviews come after the freeze.
+- **VR failed its pre-registered race judge** (section 1, "The judge": "the race replay's heard half"). With 20
+  steps left it moved 10 passing orders in race 51 and 23 in race 52 off accepted listings. VR was included "judged
+  so that it cannot add harm" ("The principle" below), so it is removed, and v17 is DF + V1c + SR. The details are
+  in the [build log](build-log-agent-v17.md).
+
+The history of the draft:
 - **The first draft.** The instruction (translated): "Keep v16 as the submission candidate, and write a v17 update
   plan draft that includes the problems the next updates must deal with." That draft (`7fa2705cf`) proposed DF alone.
 - **The user's question** (translated): "Shouldn't v17 update the other eight queue items too, not only the decline
@@ -243,6 +249,7 @@ say what it measures."
 | The record corrections after the v16 reviews | Approved and made (`ca0f5f6e0`) |
 | The race-53 judge repairs and the v16 addendum | Committed (`5531984b3`) |
 | v17's scope: DF, V1c, SR and VR | The user, December 13 (this revision) |
+| VR removed after failing its race judge | The plan's rule, applied in the build (December 13) |
 | Approval of this plan | Approved (the user, December 13); the build has started |
 | Reviews of the draft before the build | None; the reviews come after the freeze |
 | D-F2-1 raise to about $15.75 for v17's smoke | Approved with the plan |

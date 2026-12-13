@@ -1,0 +1,159 @@
+# fork_2 `agent_v17.py`: build log
+
+Kept by Kevin's session under the [agent_v17 plan](update-plan-agent-v17-2026-12-13.md).
+
+**The approval** (translated): "I approve the v17 plan draft. Start the build."
+- **Reviews.** They come after the freeze.
+- **The submission candidate.** v16 remains it.
+
+**The starting point.** `agent.py` starts from v16's bytes (`18a691d7…`).
+
+**The result.** v17 = v16 + DF + V1c + SR: 784,154 bytes,
+`2b23198ad586b55e19b5de27902d1259aa18056c1531c4b015fb98a59c0889a9`. VR was built, failed its pre-registered race
+judge and was removed (below).
+
+**Spend.**
+- **The ledger.** D-F2-1 is at $14.8958 of $15.25.
+- **The raise.** The plan's approval raises it to $15.75 for the smoke, which uses v13's caps.
+
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+| (pending) | | The smoke on the bytes to freeze | 784,154 | | |
+
+## The judge's instruments, committed before the build (`d7f37edd9`)
+
+**`engine51.learn_roles`.**
+- **What it learns.** Roles for tool names the name table does not know, read from a race's own bodies:
+  - finishing tools by the last call of placed and declined runs, with mode tools split by argument value;
+  - other tools by their call shape.
+- **Checked on races 49-52.** With the table hidden, it reproduces every known role: 24/24, 23/23, 24/24 and 23/23
+  ([out](analysis/v17-build/out/validate_roles.out)).
+
+**[`decline_replay.py`](analysis/v17-build/decline_replay.py)** is the decline-path judge for DF and V1c.
+- **The method.** Each run's first refusal call goes through `call_reply`, at its rebuilt state, with its heard
+  requirements and its cart.
+- **Outcomes:** bought, filled, declined, held. Harms and rescues are counted as in E2.
+- **The v16 baselines,** as net (rescues minus harms), at the steps the runs had / with 20 steps left:
+
+| Race | 49 | 50 | 51 | 52 |
+|---|---|---|---|---|
+| v16 | +8 / 0 | 0 / +1 | +10 / −23 | +10 / 0 |
+
+**Its replica part.**
+- **The rebuild** is `d123_replay`'s.
+- **The record.** 3 recorded decline fills in single-task replica runs, all on `t-e622afe641` and all on
+  `p-5a1a59c0c2d9` (labelled correct): run16 proven, run19 and run46 unproven.
+- **The likely reason** the two are unproven: their briefs carry a request condition, an arrival date, as a
+  requirement that no listing states.
+
+**The fixtures.**
+- **[`sr_fixtures.py`](analysis/v17-build/sr_fixtures.py)**, Wesley's v16 `swap_fixtures.py`, unchanged. On v16, `silent_hold` names the
+  refused listing, and a sold-out-on-add reply leaves two lines.
+- **[`vr_fixtures.py`](analysis/v17-build/vr_fixtures.py),** the plan's 13 cases. v16 passes 5: it accepts all seven loose matches,
+  and does not split "X or Y".
+
+## The build (`2462a3718`; VR removed in the next commit)
+
+The four changes were applied in the plan's order. Each script refuses any input but the previous stage:
+
+| Step | Script | Result | What it does |
+|---|---|---|---|
+| DF | [`make_df.py`](analysis/v17-build/make_df.py) | 783,775 bytes, `b059e58b` | `fill_short_cart`, `fill_empty_cart`, `cart_stated_fits` and `cart_holding` take the source's text (`stated_fit` only); `fill_at_decline`'s message the source's; the `read` chain through `whole_cart` and `finish` removed; `first_affordable` and `unruled`, left without callers, removed. Both the decline fill and `finish`'s fill change, as the source has them |
+| V1c | [`make_v1c.py`](analysis/v17-build/make_v1c.py) | `0d3bea09` | `ruled_out(…, absent=True)` keeps both key-absent clauses for its existing callers; `cart_sound` and `proven_picks` pass `absent=False` |
+| SR | [`make_sr.py`](analysis/v17-build/make_sr.py) | `2b23198a` | After a failed swap, a listing in `proven_refused` is not advised. If a sold-out-on-add reply left it in the cart beside the old line, it is dropped in the same handling (the plan's build-time decision; the fixture showed two lines) |
+| VR (removed) | [`make_vr.py`](analysis/v17-build/make_vr.py) | 785,492 bytes, `9e4cfb69` | `_value_stated` replaces `_near_holds` in `silent_on`'s value-only test, by GUIDE's rule. **Failed its race judge; v17 is the SR stage's bytes** |
+
+**The decisions the plan left to the build:**
+- **DF's reach.** The fills that DF returns to the source are also `finish`'s fills (`cart_holding`, `whole_cart`).
+  The source's `finish` uses the same, so DF changes both.
+- **The end path's message,** "every requested item has a cart line that no record contradicts" (`sound_end`). It
+  belongs to `cart_sound`, V1c's decider, not to the fill. It stays.
+- **SR's sold-out case.** The fixture left two lines in the cart, so the drop was added.
+
+## VR fails its race judge and is removed
+
+**The bar** (the plan's race replay, its heard half): passing orders moved off accepted listings stay at 0 with 20
+steps left, and moves onto accepted listings do not fall below v16's.
+
+**The replay.** `field_silent.py` runs on the rebuilt inputs of races 49-52. Race 53 is not yet released.
+
+| Orders, with 20 steps left | 49 | 50 | 51 | 52 |
+|---|---|---|---|---|
+| Passing orders moved off accepted listings: v16 | 0 | 0 | 0 | 0 |
+| The same: the VR build | 0 | 0 | **10** | **23** |
+| Failing orders moved onto accepted listings: v16 → the VR build | 1 → 1 | 1 → 1 | 0 → 0 | 3 → 5 |
+
+**Why.** VR's value test misses values that records state in three common forms. Each makes a correct line
+"silent", and `silent_hold` then moves a passing order off it.
+
+| Task | Orders | The need | What the record says | What VR missed |
+|---|---|---|---|---|
+| `t-b4bce4585f` (race 51) | 10 | "color: platinum plated silver" | title "Platinum-Plated Sterling Silver …" | The words are not contiguous |
+| `t-c5cf522d5b` (race 52) | 22 | "storage: 256 gb" | title "… 256GB SSD …" | The unit is joined to the figure |
+| `t-bc24d70fa8` (race 52) | 1 | "style: wall-mounted" | `overview_text` "Indoor wall-mounted planter …" | `overview_text` is not in VR's fixed list of text keys, so it was read as a whole value |
+
+The third shows a further fault: a fixed list of key names is itself a name table, and it depends on the world.
+
+**The decision.** The plan included VR "judged so that it cannot add harm". It added harm, so it is removed:
+- v17 is DF + V1c + SR, the SR stage's bytes (`2b23198a…`);
+- VR is not refitted on these races. A revised value rule goes to a later version and is judged on races it was not
+  fitted to.
+
+**The SR stage passes the same bar.** Its replay equals v16's in all four races. Race 51's output differs only in
+the order of two lines. The outputs are `out/silent_hold_replay{49..52}_{v16,vrbuild,v17}.out`; `_v17` is the SR
+stage, labelled `sr` inside.
+
+## The offline gates (on the final bytes, `2b23198a…`)
+
+**The build gate** (`dist/gate-v17.json`) passes:
+- no security fault, identity finding or team identity;
+- 784,154 bytes;
+- structural Jaccard **0.823** against `sasu_v8` (v16: 0.820).
+
+**Team originality** passes: at most 0.0124, no identical function, no shared prompt paragraph.
+
+**The originality check** ([out](analysis/v17-build/out/source_similarity.out)):
+- 152 substantive reachable changes (v16: 158);
+- none added or changed that never runs;
+- 2 unreachable functions, the source's 2.
+
+**The SR and VR fixtures** ([SR](analysis/v17-build/out/sr_fixtures_v17.out),
+[VR](analysis/v17-build/out/vr_fixtures_v17.out)):
+- **SR.** In all six `silent_hold` cases, no refused listing is named. The sold-out case now ends with the old line
+  alone.
+- **VR.** 5 of 13, as v16. The VR build passed 13 of 13
+  ([out](analysis/v17-build/out/vr_fixtures_vrbuild.out)), but the fixtures did not contain the three forms the race
+  replay found.
+
+**The cross-replay of v16's smoke** ([`cross_replay_v17.py`](analysis/v17-build/cross_replay_v17.py),
+[out](analysis/v17-build/out/cross_replay.out)).
+- **The result.** v16 replays its 36 episodes exactly, and **all 36 are equal under v17**.
+- **What it means.** No decision in those recordings changes: no decline fill, no `sound_end` conversion, no
+  `silent_hold` verdict.
+
+## The decline-path judge (DF and V1c), on the final bytes
+
+**The race part** ([`decline_replay.py`](analysis/v17-build/decline_replay.py), outputs
+`out/decline_replay{49..52}_v17.out`). Net is rescues minus harms:
+
+| Race | 49 | 50 | 51 | 52 |
+|---|---|---|---|---|
+| v16, at the steps the runs had / with 20 steps left | +8 / 0 | 0 / +1 | +10 / −23 | +10 / 0 |
+| v17 | +8 / 0 | 0 / +1 | **+14** / −23 | +10 / 0 |
+
+- **The bar,** v17 at least v16 in every race and at both step counts: **passes.**
+- **Race 51 at its steps:** harms 32 → 33 and rescues 42 → 47.
+- **The −23 with 20 steps left in race 51** (24 harms, 1 rescue) is v16's figure, unchanged. The bar compares with
+  v16, so it is not v17's to explain. Its cause is not traced here.
+- **Where outcomes moved.** With 20 steps left, a few failing orders that v16 bought are held instead (races 49-52:
+  15 → 13, 9 → 6, 5 → 3 and 9 → 8 bought). They were failing orders, so neither count changes.
+- **The VR build gave the same output.** `silent_on` is called only from `silent_hold`, so VR does not reach the
+  decline path.
+
+**The replica part** ([out](analysis/v17-build/out/decline_replica_v17.out)). Of the three recorded fills, all on
+`p-5a1a59c0c2d9` (labelled correct):
+- run16's proven fill is kept;
+- run19's and run46's unproven fills are dropped by DF. This is DF's predicted cost, written in the plan.
+- **The bar,** no proven fill dropped: **passes.**
+
+(The suite on the final bytes follows.)

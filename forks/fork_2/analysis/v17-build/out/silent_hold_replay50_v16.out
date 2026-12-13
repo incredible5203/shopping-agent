@@ -1,0 +1,22 @@
+race 50 version v16: placed orders 2112
+  placed orders read per world: w-211220 710/710, w-9cae65 748/748, w-fd20e8 654/654
+  at the steps left the run had:
+     ('failed', 'no heard requirement') 661
+     ('failed', 'silent') 550
+     ('passed', 'no heard requirement') 416
+     ('passed', 'silent') 485
+  with 20 steps left:
+     ('failed', 'hold, search shown') 1
+     ('failed', 'moved -> all accepted') 1
+     ('failed', 'moved -> not all accepted') 3
+     ('failed', 'no heard requirement') 661
+     ('failed', 'silent') 545
+     ('passed', 'no heard requirement') 416
+     ('passed', 'silent') 485
+   sasu_v8 {}
+   train {}
+    FAIL hold, search shown | ('t-564814e1c6', 'paper', 1, 1) | ({'p-f3abf4addfb0': 1}, None)
+    FAIL moved -> not all accepted | ('t-683a67f0b7', 'StaffOnly', 0, 1) | ({'p-4179faa706bf': 1}, {'p-a0a3f794329f': 1})
+    FAIL moved -> all accepted | ('t-683a67f0b7', 'StaffOnly', 1, 1) | ({'p-4179faa706bf': 1}, {'p-8c8082cc5da8': 1})
+    FAIL moved -> not all accepted | ('t-683a67f0b7', 'paper', 0, 1) | ({'p-4179faa706bf': 1}, {'p-0bf9c352621a': 1})
+    FAIL moved -> not all accepted | ('t-74ecf127bd', 'agent9', 1, 3) | ({'p-7e1868f89b0e': 1}, {'p-bf576f589b5b': 1})
