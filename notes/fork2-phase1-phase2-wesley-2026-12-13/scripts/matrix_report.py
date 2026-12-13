@@ -1,0 +1,214 @@
+"""Report on the condition matrix: arms compared cell by cell on the replica, paired on tasks and shopper seeds.
+
+Reads run folders named CELL-ARM-sSEED under the root given (made by run_cell.sh): episodes.jsonl (verdicts, cost),
+worlds/ (the store's record of every call) and events/ (the agent's trace). For one-item cells it places every
+failed episode at the stage where the accepted listing was lost (never shown; shown, not opened; opened, not
+carted; carted, not ordered), using the replica's own labels: a task's accepted listings are those whose
+single-unit order real episodes passed. Hearing is the share of a task's held-back needs the shopper revealed.
+
+Parts: 1 passes per cell and arm; 2 paired differences between consecutive arms; 3 failure classes and stages;
+4 hearing, messages, steps, cost, model use, guard events, soft crashes; 5 baskets by goal.
+
+usage: python3 -I -B matrix_report.py RUN_ROOT [ARM ...]      (arms in the order to compare; default: all found)
+"""
+import collections
+import glob
+import json
+import math
+import os
+import re
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, '/work/_tensor/oro/private/oro/tests')
+import r20_replica_world as RW  # noqa: E402
+
+root = sys.argv[1].rstrip('/')
+STORE = RW.Store.get()
+PID = re.compile(r'p-[0-9a-f]{12}')
+STAGES = ['never shown', 'shown, not opened', 'opened, not carted', 'carted, not ordered']
+
+
+def accepted_of(task):
+    labels = (STORE.tasks[task].get('labels') or {}).get('orders') or {}
+    out = set()
+    for key, entry in labels.items():
+        lines = json.loads(key)
+        if entry.get('category') == 'correct' and len(lines) == 1:
+            out.add(lines[0][0])
+    return out
+
+
+def heard_needs(task, replies):
+    needs = STORE.tasks[task].get('hidden_needs') or []
+    got = 0
+    for need in needs:
+        texts = {need.get('reveal', '')} | set((need.get('reveals') or {}).keys())
+        value = str(need.get('value') or '').lower()
+        if any(r in texts or (value and value in str(r).lower()) for r in replies):
+            got += 1
+    return len(needs), got
+
+
+rows, goals = [], []
+for run in sorted(glob.glob(root + '/*-s[0-9]*')):
+    if not os.path.isdir(run):
+        continue
+    cell, arm, seed = os.path.basename(run).rsplit('-', 2)
+    for line in open(run + '/episodes.jsonl') if os.path.exists(run + '/episodes.jsonl') else []:
+        ep = json.loads(line)
+        task = ep['task']
+        wpath = f"{run}/worlds/{ep['slot']}-{task}.json"
+        epath = f"{run}/events/{ep['slot']}-{task}.json"
+        world = json.load(open(wpath)) if os.path.exists(wpath) else {}
+        trace = [e for e in (json.load(open(epath)) if os.path.exists(epath) else []) if isinstance(e, dict)]
+        kinds = collections.Counter(e.get('kind') for e in trace)
+        calls = (next((e for e in trace if e.get('kind') == 'calls'), {}) or {}).get('model') or []
+        heavy = collections.Counter(c.get('call') for c in calls if 'sonnet' in (c.get('model') or ''))
+        light = collections.Counter(c.get('call') for c in calls if 'sonnet' not in (c.get('model') or ''))
+        log = collections.Counter(e.get('kind') for e in world.get('shopper_log') or [])
+        base = dict(cell=cell, arm=arm, seed=seed, task=task, cost=ep.get('cost_usd') or 0.0, error=bool(ep.get('error')), hung=bool(ep.get('hung')),
+                    steps=len(world.get('calls') or ep.get('world_calls') or []), msgs=len(world.get('messages') or []),
+                    confused=log['confused'], pacing=log['pacing'], soft=kinds['soft_crash'], plan_light=kinds['plan_light'], spend_skip=kinds['spend_skip'],
+                    heavy_plan=heavy['plan'], light_plan=light['plan'], heavy_judge=heavy['check.judges'], light_judge=light['check.judges'],
+                    fallback=len(world.get('fallbacks') or []) + len(world.get('unrecorded_details') or []), kinds=kinds)
+        if '+' in task:
+            detail = (ep['verdict'].get('details') or [{}])[0]
+            parts = detail.get('parts') or []
+            base.update(correct=bool(ep['verdict'].get('correct')), category=ep['verdict'].get('category'), n_goals=len(task.split('+')),
+                        goals_ok=sum(p.get('category') == 'correct' for p in parts), declined=bool(detail.get('declined')), parts=parts)
+            needs = heard = 0
+            for part in world.get('parts') or []:
+                n, h = heard_needs(part['task'], part.get('replies') or [])
+                needs, heard = needs + n, heard + h
+            base.update(needs=needs, heard=heard)
+            goals.append(base)
+            continue
+        acc = accepted_of(task)
+        shown, opened, carted = set(), set(), set()
+        for call, obs in zip(world.get('canonical_calls') or [], world.get('canonical_observations') or []):
+            name, args = call.get('name'), call.get('args') or {}
+            if name == 'find_goods':
+                shown |= set(PID.findall(json.dumps(obs)))
+            elif name in ('detail_product', 'contrast_products'):
+                opened |= set(PID.findall(json.dumps(args)))
+            elif name == 'put_quantity':
+                carted |= set(PID.findall(json.dumps(args)))
+        ordered = {l['id'] for o in (world.get('orders') or ep.get('orders') or [])[-1:] for l in o.get('lines') or []}
+        category = ep['verdict'].get('category')
+        correct = bool(ep['verdict'].get('correct'))
+        declined = bool(world.get('declines') or ep.get('declines')) and not ordered
+        stage = ''
+        if not correct and acc:
+            stage = 'carted, not ordered' if acc & carted else 'opened, not carted' if acc & opened else 'shown, not opened' if acc & shown else 'never shown'
+        needs, heard = heard_needs(task, world.get('replies') or [])
+        ending = 'correct' if correct else 'declined' if declined else category
+        base.update(correct=correct, category=category, ending=ending, stage=stage, declined=declined, needs=needs, heard=heard,
+                    decline_correct=((STORE.tasks[task].get('labels') or {}).get('decline') or {}).get('category') == 'correct',
+                    cheapest=bool(((STORE.tasks[task].get('labels') or {}).get('rules') or {}).get('cheapest')),
+                    shown=len(shown), opened=len(opened))
+        rows.append(base)
+
+arms = sys.argv[2:] or sorted({r['arm'] for r in rows + goals})
+cells = sorted({r['cell'] for r in rows})
+mean = lambda xs: sum(xs) / len(xs) if xs else float('nan')
+
+
+def sign_p(b, c):
+    n, k = b + c, min(b, c)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+print(f'runs under {root}: one-item episodes {len(rows)}, baskets {len(goals)}; arms {arms}; errors {sum(r["error"] for r in rows + goals)}, hung {sum(r["hung"] for r in rows + goals)}, soft crashes {sum(r["soft"] for r in rows + goals)}')
+print('\n== 1. one-item cells: passes of 30 per run (each seed), and the pooled rate ==')
+print('   cell  ' + ''.join(f'{a:>22s}' for a in arms))
+for cell in cells + ['ALL']:
+    out = [f'   {cell:5s}']
+    for a in arms:
+        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell) and r['arm'] == a]
+        per = [f"{sum(r['correct'] for r in rs if r['seed'] == s)}/{sum(1 for r in rs if r['seed'] == s)}" for s in sorted({r['seed'] for r in rs})] if cell != 'ALL' else []
+        out.append(f"{' '.join(per):>14s} {mean([r['correct'] for r in rs]):6.1%}" if rs else f"{'-':>21s}")
+    print(' '.join(out))
+
+print('\n== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==')
+for i in range(1, len(arms)):
+    a, b = arms[i - 1], arms[i]
+    print(f'   {b} against {a}')
+    tw = tl = 0
+    for cell in cells:
+        ka = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == a}
+        kb = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == b}
+        both = sorted(set(ka) & set(kb))
+        win = sum(kb[k] and not ka[k] for k in both)
+        loss = sum(ka[k] and not kb[k] for k in both)
+        tw, tl = tw + win, tl + loss
+        print(f'      cell {cell}: pairs {len(both):3d}; {b} only {win:2d}, {a} only {loss:2d}; net {win - loss:+3d} ({(win - loss) / max(len(both), 1):+.1%}); p = {sign_p(win, loss):.2f}')
+    print(f'      all cells: {b} only {tw}, {a} only {tl}; net {tw - tl:+d}; p = {sign_p(tw, tl):.3f}')
+if len(arms) > 2:
+    a, b = arms[0], arms[-1]
+    tw = tl = 0
+    for cell in cells:
+        ka = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == a}
+        kb = {(r['seed'], r['task']): r['correct'] for r in rows if r['cell'] == cell and r['arm'] == b}
+        both = sorted(set(ka) & set(kb))
+        tw += sum(kb[k] and not ka[k] for k in both)
+        tl += sum(ka[k] and not kb[k] for k in both)
+    print(f'   {b} against {a}, all cells: {b} only {tw}, {a} only {tl}; net {tw - tl:+d}; p = {sign_p(tw, tl):.3f}')
+
+print('\n== 3. how episodes ended, per 30 episodes (pooled seeds) ==')
+ends = ['correct', 'declined', 'request_not_met', 'needs_not_found', 'not_the_best_option', 'process_requirement_missed', 'did_not_finish', 'unjudged']
+print('   cell  arm      ' + ''.join(f'{e[:14]:>15s}' for e in ends) + '    wrong declines   declines on decline-correct tasks')
+for cell in cells + ['ALL']:
+    for a in arms:
+        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell) and r['arm'] == a]
+        if not rs:
+            continue
+        k = 30 / len(rs)
+        c = collections.Counter(r['ending'] for r in rs)
+        other = sum(v for e, v in c.items() if e not in ends)
+        print(f"   {cell:5s} {a:8s} " + ''.join(f'{c[e] * k:15.1f}' for e in ends) + f"    {sum(r['declined'] and not r['decline_correct'] for r in rs) * k:8.1f}        {sum(r['declined'] and r['decline_correct'] for r in rs) * k:8.1f}" + (f'   other {other * k:.1f}' if other else ''))
+print('\n   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes')
+print('   cell  arm      ' + ''.join(f'{s:>22s}' for s in STAGES) + '     of the failures: cheapest-rule tasks')
+for cell in cells + ['ALL']:
+    for a in arms:
+        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell) and r['arm'] == a]
+        if not rs:
+            continue
+        k = 30 / len(rs)
+        c = collections.Counter(r['stage'] for r in rs if r['stage'])
+        print(f"   {cell:5s} {a:8s} " + ''.join(f'{c[s] * k:22.1f}' for s in STAGES) + f"     {sum(1 for r in rs if r['stage'] and r['cheapest']) * k:6.1f}")
+
+print('\n== 4. hearing, messages, steps, cost, models ==')
+print('   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks')
+for cell in cells + ['ALL']:
+    for a in arms:
+        rs = [r for r in rows if (cell == 'ALL' or r['cell'] == cell) and r['arm'] == a]
+        if not rs:
+            continue
+        n = len(rs)
+        print(f"   {cell:5s} {a:8s}   {sum(r['heard'] for r in rs):3d} of {sum(r['needs'] for r in rs):3d} ({sum(r['heard'] for r in rs) / max(sum(r['needs'] for r in rs), 1):4.0%})      {mean([r['msgs'] for r in rs]):4.2f}        {mean([r['confused'] for r in rs]):4.2f} / {mean([r['pacing'] for r in rs]):4.2f}           {mean([r['steps'] for r in rs]):5.1f}      {mean([r['shown'] for r in rs]):5.1f} / {mean([r['opened'] for r in rs]):4.1f}          {mean([r['cost'] for r in rs]):.4f} ({max(r['cost'] for r in rs):.4f})"
+              f"     {sum(r['heavy_plan'] > 0 for r in rs) / n:4.0%}        {sum(r['heavy_judge'] for r in rs):3d} / {sum(r['light_judge'] for r in rs):3d}          {sum(r['plan_light'] for r in rs):3d}        {sum(r['spend_skip'] for r in rs):3d}       {sum(r['fallback'] > 0 for r in rs):3d}")
+
+if goals:
+    print('\n== 5. baskets: goals correct of goals, baskets complete, hearing ==')
+    print('   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip')
+    for cell in sorted({g['cell'] for g in goals}):
+        for a in arms:
+            gs = [g for g in goals if g['cell'] == cell and g['arm'] == a]
+            if not gs:
+                continue
+            print(f"   {cell:5s} {a:8s}   {len(gs):4d}      {sum(g['correct'] for g in gs):3d}      {sum(g['goals_ok'] for g in gs):3d} of {sum(g['n_goals'] for g in gs):3d} ({sum(g['goals_ok'] for g in gs) / max(sum(g['n_goals'] for g in gs), 1):4.0%})     {sum(g['declined'] for g in gs):3d}      {sum(g['heard'] for g in gs):2d} of {sum(g['needs'] for g in gs):2d}       {mean([g['steps'] for g in gs]):5.1f}    {mean([g['cost'] for g in gs]):.4f} ({max(g['cost'] for g in gs):.4f})"
+                  f"      {sum(g['heavy_plan'] > 0 for g in gs) / len(gs):4.0%}        {sum(g['plan_light'] for g in gs):3d}        {sum(g['spend_skip'] for g in gs):3d}")
+        for i in range(1, len(arms)):
+            a, b = arms[i - 1], arms[i]
+            ka = {(g['seed'], g['task'], p['task']): p.get('category') == 'correct' for g in goals if g['cell'] == cell and g['arm'] == a for p in g['parts']}
+            kb = {(g['seed'], g['task'], p['task']): p.get('category') == 'correct' for g in goals if g['cell'] == cell and g['arm'] == b for p in g['parts']}
+            both = set(ka) & set(kb)
+            win, loss = sum(kb[k] and not ka[k] for k in both), sum(ka[k] and not kb[k] for k in both)
+            if both:
+                print(f'         goals paired, {b} against {a}: pairs {len(both)}; {b} only {win}, {a} only {loss}; net {win - loss:+d}; p = {sign_p(win, loss):.2f}')
+soft = collections.Counter((r['arm'], e) for r in rows + goals for e in [1] if r['soft'])
+if soft:
+    print('\nsoft crashes by arm (episodes with one or more):', dict(collections.Counter(r['arm'] for r in rows + goals if r['soft'])))
