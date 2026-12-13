@@ -1,0 +1,56 @@
+kinds registered with the heavy model first: ['audit.dear', 'brief.dear', 'brief.shelf', 'check.judges', 'hear', 'link_pick', 'plan', 'rehear', 'unmix', 'weigh']
+kinds registered light only or light first : ['audit', 'brief', 'brief.again', 'brief.check', 'brief.ends', 'brief.late', 'check', 'dropped', 'fitwords', 'forbid', 'gate', 'loop', 'note', 'rows', 'sense', 'shape', 'swap', 'trail']
+
+== single-task episodes: calls by kind (all versions v12-v17) ==
+   kind            registered           calls  on heavy  on light   heavy share   mean cost heavy / light   spend share
+   plan            claude>claude         192      188        4        98%        0.0059 / 0.0009            46%
+   check.judges    claude>claude          60       59        1        98%        0.0075 / 0.0006            18%
+   loop            claude>gpt-6-        1112        0     1112         0%        nan / 0.0004            16%
+   brief           claude                184        0      184         0%        nan / 0.0009             7%
+   hear            claude>claude         541        0      541         0%        nan / 0.0002             5%
+   check           claude                129        0      129         0%        nan / 0.0004             2%
+   rows            claude                 49        0       49         0%        nan / 0.0007             1%
+   audit           claude                 19        0       19         0%        nan / 0.0016             1%
+   forbid          claude                184        0      184         0%        nan / 0.0002             1%
+   shape           claude>claude         171        0      171         0%        nan / 0.0002             1%
+   audit.dear      claude                  1        1        0       100%        0.0143 / nan             1%
+   weigh           claude                  3        3        0       100%        0.0032 / nan             0%
+   gate            claude>claude          13        0       13         0%        nan / 0.0006             0%
+   note            claude>gpt-6-           3        0        3         0%        nan / 0.0002             0%
+
+== four-goal baskets: calls by kind (all versions v12-v17) ==
+   kind            registered           calls  on heavy  on light   heavy share   mean cost heavy / light   spend share
+   loop            claude>gpt-6-         247        0      247         0%        nan / 0.0012            53%
+   plan            claude>claude          37        0       37         0%        nan / 0.0020            13%
+   brief           claude                 37        0       37         0%        nan / 0.0014             9%
+   check           claude                 33        0       33         0%        nan / 0.0012             7%
+   hear            claude>claude         108        0      108         0%        nan / 0.0003             5%
+   rows            claude                 35        0       35         0%        nan / 0.0008             5%
+   audit           claude                  9        0        9         0%        nan / 0.0030             5%
+   forbid          claude                 37        0       37         0%        nan / 0.0002             1%
+   check.judges    claude>claude           6        0        6         0%        nan / 0.0014             1%
+   shape           claude>claude          37        0       37         0%        nan / 0.0002             1%
+   gate            claude>claude           8        0        8         0%        nan / 0.0006             1%
+
+== heavy-first kinds: share of calls that ran on the heavy model, by the spend already made in the episode ==
+   spend before the call     single: calls  heavy share     basket: calls  heavy share
+   0.0000 - 0.0050                205          93%                 145           0%
+   0.0050 - 0.0100                441           7%                   5           0%
+   0.0100 - 0.0177                151          21%                   1           0%
+   0.0177 - 0.0264                  0         nan%                   0         nan%
+   0.0264 - 1.0000                  0         nan%                   0         nan%
+
+== the plan call ==
+   singles: episodes with a plan call 192; on heavy 188, on light 4
+      heavy plan calls: input tokens mean 1674 (max 2053), output tokens mean 260 (max 828), real cost mean 0.0059 (max 0.0118); spend before the call mean 0.0021
+      light plan calls: input tokens mean 1778 (max 1968), output tokens mean 1483, real cost mean 0.0009
+   baskets: episodes with a plan call 37; on heavy 0, on light 37
+      light plan calls: input tokens mean 4010 (max 4362), output tokens mean 3196, real cost mean 0.0020
+      the guard's figures when it chose light: heavy-call guess median 0.0283 (min 0.0275, max 0.0293); loop room median 0.0169; spend before median 0.0017
+      episode totals after a light plan: mean 0.0156, max 0.0311; steps mean 71 of limit mean 128
+
+   heavy model, fitted price per million tokens (no cache term): input $2.00, output $10.00; calls 243
+
+== what the guard would say for the plan of a single-task episode at other step limits (guess = (chars*1e-6 + 0.012)*1.25; room = 0.00015 per step left; ceiling 0.0377) ==
+   at 3.5 chars per token: steps left at which the heavy plan stops fitting: median 89, lowest tenth 76, lowest 60
+   at 4.5 chars per token: steps left at which the heavy plan stops fitting: median 76, lowest tenth 59, lowest 43

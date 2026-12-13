@@ -1,0 +1,172 @@
+source: 1067 functions, 12675 lines; v17: 1157 functions, 13902 lines
+equal 1002 (10134 lines); changed 61 (source 1230 lines -> v17 1314 lines); only in the source 4 (33 lines); only in v17 94 (1040 lines)
+module constants: equal 183, changed 3, only in the source 0, only in v17 33
+
+changed constants: BRIEF, CHECK, PLAN
+constants only in the source: 
+constants only in v17: AFFORD_FLOOR, AFFORD_SHARE, BRIEF_AMOUNT, CAP_SHARE, CHECK_OTHERS, CONDITIONAL_STEP, FACET_WORDS, GROUND_FREE, GROUND_NUMBERS, GROUND_TENS, GUESS_MARGIN, HEAVY_CHAR, HELD_NOT, HOLD_REPLY, IN_PRIOR, NEED_BARS, OUT_PRIOR, OUT_PRIOR_OTHER, PICKS, REACH, RUN_CAPS, SHELF_DOMINANT, SHELF_FLAG_READ, SHELF_KEY_HEADS, SHELF_KEY_TAILS, SHELF_LEAD, SHELF_MAX_VALUES, SHELF_MIN_READ, SHELF_REPEAT, SOFT_SHARE, SPEND_CEILING, STEP_ROOM, VALIDATOR_SHARE
+
+== functions only in v17 (largest first) ==
+     46 lines  CartFill.ruled_out  (line 11981)
+     36 lines  Ending.order_proven  (line 12937)
+     34 lines  _resolved  (line 1184)
+     30 lines  CartFit.bound_key  (line 11334)
+     30 lines  Ending.silent_hold  (line 12863)
+     28 lines  Interview.shelf_order  (line 8160)
+     27 lines  Ending.swap_line  (line 12820)
+     25 lines  CartGate.code_gate  (line 10572)
+     24 lines  _quoted_keys  (line 717)
+     24 lines  _merged  (line 1219)
+     24 lines  Ending.cart_basket  (line 12911)
+     23 lines  Ending.rebuild_cart  (line 12663)
+     22 lines  _reach_state  (line 906)
+     22 lines  Request.budget_fields  (line 2530)
+     22 lines  CartCheck.verdict_listings  (line 11707)
+     22 lines  Ending.ruled_lines  (line 12592)
+     20 lines  Ending.sound_end  (line 12626)
+     18 lines  CartFit.need_stated  (line 11307)
+     17 lines  CartCheck.check_overruled  (line 11646)
+     17 lines  CartFill.cart_sound  (line 12068)
+     17 lines  Ending.proven_candidates  (line 12798)
+     16 lines  Request.item_limits  (line 2417)
+     16 lines  CartFit.need_holds  (line 11287)
+     16 lines  Ending.line_items  (line 12781)
+     16 lines  Ending.proven_basket  (line 12894)
+     15 lines  _branch  (line 1244)
+     15 lines  Interview.grounded_needs  (line 8297)
+     15 lines  Ending.trim_surplus  (line 12647)
+     14 lines  _need_clauses  (line 870)
+     14 lines  CartCheck.overrule_barred  (line 11672)
+     14 lines  Loom.code_pass  (line 13771)
+     13 lines  CartGate.code_gate_text  (line 10598)
+     13 lines  CartCheck.short_record  (line 11730)
+     12 lines  _filled  (line 1260)
+     12 lines  Request.checked_brief  (line 2517)
+     12 lines  Request.brief_conflicts  (line 2561)
+     12 lines  CartFill.twin_keys  (line 12044)
+     11 lines  CartFill.ranked_fits  (line 11969)
+     10 lines  Ending.proven_picks  (line 12615)
+     10 lines  Ending.silent_on  (line 12851)
+      9 lines  _need_grounded  (line 981)
+      9 lines  CartFit.prop_pairs  (line 11370)
+      9 lines  CartFill.held_under_twin  (line 12028)
+      8 lines  _overlaps  (line 708)
+      8 lines  _negated_in  (line 846)
+      8 lines  Runtime.note_rates  (line 2232)
+      8 lines  Request.item_pick  (line 2858)
+      8 lines  Ending.code_rules_out  (line 12406)
+      7 lines  _word_alike  (line 855)
+      7 lines  _ground_parts  (line 959)
+      7 lines  _ground_forms  (line 967)
+      7 lines  Runtime.heavy_plan_fits  (line 2122)
+      7 lines  CartFit.fact_keys  (line 11326)
+      7 lines  CartCheck.needs_named  (line 11664)
+      7 lines  CartFill.order_holds  (line 12144)
+      6 lines  _need_parts  (line 863)
+      6 lines  _reach_bound  (line 898)
+      6 lines  _step_core  (line 1507)
+      6 lines  Runtime.fits  (line 2130)
+      6 lines  Runtime.affordable_tokens  (line 2191)
+      6 lines  Request.pick_text  (line 2870)
+      6 lines  Loom.scale_calls  (line 13754)
+      5 lines  _shelf_named  (line 778)
+      5 lines  _brief_limits  (line 946)
+      5 lines  _second_person  (line 1500)
+      5 lines  Runtime.call_guess  (line 2116)
+      5 lines  Runtime.key_spent  (line 2185)
+      5 lines  CartFill.short_pairs  (line 12038)
+      4 lines  _joined_in  (line 841)
+      4 lines  _money  (line 1407)
+      4 lines  Request.money_sentences  (line 2556)
+      4 lines  Interview.spread_text  (line 8089)
+      4 lines  CartFit.bound_pairs  (line 11365)
+      4 lines  CartFill.shelf_states  (line 12063)
+      3 lines  _bare_value  (line 888)
+      3 lines  Request.same_kind  (line 2489)
+      3 lines  CartFill.ranked_fits.standing  (line 11975)
+      3 lines  Ending.fit_proven  (line 12402)
+      2 lines  _chars  (line 885)
+      2 lines  _ignored  (line 892)
+      2 lines  _same_money  (line 943)
+      2 lines  _ground_alike  (line 975)
+      2 lines  _ground_held  (line 978)
+      2 lines  _plain_words  (line 991)
+      2 lines  Request.money_said  (line 2553)
+      2 lines  Request.picks_differ  (line 2867)
+      2 lines  CartGate.basket_sig  (line 10476)
+      2 lines  CartGate.refusal_stands  (line 10479)
+      2 lines  CartFit.excluded_held  (line 11304)
+      2 lines  CartFill.has_candidate  (line 11934)
+      2 lines  CartFill.own_values  (line 12057)
+      2 lines  CartFill.shelf_says  (line 12060)
+      2 lines  Ending.line_proven  (line 12816)
+      2 lines  Ending.others_cost  (line 12848)
+
+== functions only in the source ==
+     12 lines  CartLines.cheaper_read
+     11 lines  CartLines.others
+      6 lines  CartLines.showing_order
+      4 lines  CartFit.unheld_kinds
+
+== functions changed (source lines -> v17 lines; largest change in size first) ==
+     24 ->    2  (+1 -23)  CartFit.states_needs
+     30 ->   46  (+18 -2)  Ending.finish
+     74 ->   89  (+15 -1)  CartGate.gate
+     27 ->   37  (+12 -2)  Runtime.think
+    135 ->  143  (+8 -0)  Loom.call_reply
+     28 ->   35  (+7 -0)  _shape
+     38 ->   33  (+0 -5)  SearchDepth.refused_again
+     30 ->   35  (+6 -1)  CartCheck.check_cart
+     50 ->   55  (+5 -0)  CartFill.complete_cart
+     18 ->   22  (+5 -1)  _shape_inside
+      9 ->   12  (+6 -3)  _words_held
+     28 ->   31  (+5 -2)  _Limits.set_times
+     18 ->   21  (+3 -0)  Runtime.start_counts
+     12 ->   15  (+3 -0)  Request.items_of_brief
+     32 ->   35  (+3 -0)  CatalogRows.table_of
+     34 ->   31  (+0 -3)  SearchDepth.judged_repair_plan
+     14 ->   11  (+3 -6)  Interview.reorder_lane
+     53 ->   56  (+3 -0)  Interview.lanes_in_order
+      8 ->    5  (+3 -6)  CartFit.states_value
+     11 ->   14  (+3 -0)  Ending._state
+     13 ->   16  (+5 -2)  Ending.late_review
+     72 ->   75  (+3 -0)  Loom.buy_holds
+      8 ->   10  (+2 -0)  Item.__init__
+     14 ->   16  (+3 -1)  Request.merge_twins
+      6 ->    8  (+2 -0)  Request.start_forbid
+     19 ->   21  (+3 -1)  Request.brief_entries
+     15 ->   17  (+2 -0)  CatalogRows._state
+     33 ->   35  (+5 -3)  SearchRank.near_need
+     10 ->   12  (+2 -0)  CartGate._state
+      7 ->    5  (+4 -6)  CartFill.plan_holds
+      9 ->   10  (+6 -5)  _braced_obj
+      3 ->    2  (+2 -3)  Runtime.heavy_guess
+     11 ->   12  (+2 -1)  Runtime.note_usage
+      9 ->   10  (+1 -0)  Runtime.failed_call
+     11 ->   12  (+1 -0)  Request.read_budget
+     11 ->   12  (+1 -0)  Request.ask_brief
+      8 ->    9  (+2 -1)  Request.reread_brief
+     20 ->   21  (+3 -2)  CatalogRows.category_key
+      5 ->    6  (+1 -0)  Interview.set_lanes
+      6 ->    7  (+3 -2)  CartFit.missing_items
+     20 ->   19  (+3 -4)  CartCheck.check_prompt
+     11 ->   12  (+1 -0)  Ending.whole_cart
+      5 ->    6  (+1 -0)  Loom._state
+     17 ->   18  (+2 -1)  Loom.run
+      8 ->    9  (+1 -0)  Loom.end_episode
+      6 ->    6  (+1 -1)  _cart_refused
+      4 ->    4  (+2 -2)  _near_holds
+      3 ->    3  (+1 -1)  Runtime.read_tools
+      5 ->    5  (+1 -1)  Request.read_process
+      7 ->    7  (+2 -2)  CatalogRows.better_key
+     19 ->   19  (+1 -1)  SearchDepth.decline_hold
+      3 ->    3  (+1 -1)  SearchRank.near_gap
+     27 ->   27  (+1 -1)  SearchRank.near_hold
+     17 ->   17  (+1 -1)  Interview._state
+      7 ->    7  (+4 -4)  Interview.next_ask
+     30 ->   30  (+1 -1)  Interview.plan_lanes
+      8 ->    8  (+1 -1)  Interview.ask_for_plan
+     10 ->   10  (+1 -1)  Interview.hear
+      6 ->    6  (+1 -1)  Chains.trail_models
+      8 ->    8  (+1 -1)  Ending.dear_review
+     46 ->   46  (+1 -1)  Loom.turns

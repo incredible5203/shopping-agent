@@ -1,0 +1,18 @@
+== recorded runs (v12-v17 smokes): the plan prompt by number of items ==
+   items  episodes  prompt chars mean (min-max)   spend before the plan   steps used before   step limit mean   plan on heavy
+       1       184      5213 (4451-5929)        0.0021                  4.9                 38          184/184
+       4        37     10755 (10037-11433)        0.0017                  0.0                128          0/37
+
+   single-task runs 64-76: correct orders by number of lines {1: 154}; tasks with a correct order 27, all of one line in 27
+
+   the arithmetic reproduces the recorded model choice in 221 of 221 episodes
+   model used below: prompt chars = 5154 + 1830 per further item; spend before the plan 0.0018; steps used before the plan 5 + 2 per further item
+
+== the same arithmetic on the race tasks (ESTIMATE: prompt size taken from the recorded runs, scaled 0.8x / 1.0x / 1.3x) ==
+   items   tasks   plan on the light model at 0.8x / 1.0x / 1.3x      passes on the tasks moved at 1.0x: sasu_v8 / train (3 races, 2 runs a task)
+   1         108          0 /   0 /   0                                   0 / 0
+   2          54          0 /   0 /   0                                   0 / 0
+   3          64         16 /  28 /  32                                   5 / 4
+   4          27         25 /  27 /  27                                   7 / 5
+   5+         17         17 /  17 /  17                                   0 / 1
+   all       270         58 /  72 /  76   = 21% / 27% / 28% of the race tasks

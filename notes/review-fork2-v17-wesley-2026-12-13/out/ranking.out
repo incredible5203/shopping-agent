@@ -1,0 +1,77 @@
+race 49: scored 169; anchor 0.206 (mean of the top 50 raw scores 0.2173); formula mismatches 0; seed deltas {-0.02: 275}; raw max 0.25, median 0.1834
+   versions by history: first race 124, second race 27, three or more 18; in the top 10: first-race 0, second-race 5, third-race+ 5
+   rank 1: sasu_v8 v1 raw 0.25 weighted 0.2209 mean delta +0.0149 window [(49, 0.044, ''), (48, 0.0206, ''), (47, -0.02, 'seed')]
+   best first-race version: Knot rank 12 raw 0.2389 (delta +0.0329) weighted 0.2037
+race 50: scored 168; anchor 0.3774 (mean of the top 50 raw scores 0.3898); formula mismatches 0; seed deltas {-0.02: 271}; raw max 0.45, median 0.3500
+   versions by history: first race 124, second race 23, three or more 21; in the top 10: first-race 1, second-race 2, third-race+ 7
+   rank 1: sasu_v8 v1 raw 0.3778 weighted 0.3991 mean delta +0.0217 window [(50, 0.0004, ''), (49, 0.044, ''), (48, 0.0206, '')]
+   best first-race version: Curlew2 rank 5 raw 0.45 (delta +0.0726) weighted 0.3883
+race 51: scored 169; anchor 0.2686 (mean of the top 50 raw scores 0.2807); formula mismatches 0; seed deltas {-0.02: 273}; raw max 0.3167, median 0.2444
+   versions by history: first race 117, second race 39, three or more 13; in the top 10: first-race 1, second-race 5, third-race+ 4
+   rank 1: sasu_v8 v1 raw 0.2778 weighted 0.2864 mean delta +0.0178 window [(51, 0.0092, ''), (50, 0.0004, ''), (49, 0.044, '')]
+   best first-race version: kittiwake2 rank 9 raw 0.3167 (delta +0.0481) weighted 0.2713
+race 52: scored 164; anchor 0.3243 (mean of the top 50 raw scores 0.3355); formula mismatches 0; seed deltas {-0.02: 261}; raw max 0.3945, median 0.3000
+   versions by history: first race 111, second race 39, three or more 14; in the top 10: first-race 0, second-race 5, third-race+ 5
+   rank 1: Curlew2 v2 raw 0.3223 weighted 0.3527 mean delta +0.0284 window [(52, -0.002, ''), (51, 0.0148, ''), (50, 0.0726, '')]
+   best first-race version: ghost-v2 rank 14 raw 0.3611 (delta +0.0368) weighted 0.3232
+
+== the winner of each race and its window (deltas in runs of 180) ==
+   race 49: sasu_v8 v1; mean delta +0.0149 (+2.7 runs a race); window r49 +7.9, r48 +3.7, r47 seed; races run 2 of 3
+   race 50: sasu_v8 v1; mean delta +0.0217 (+3.9 runs a race); window r50 +0.1, r49 +7.9, r48 +3.7; races run 3 of 3
+   race 51: sasu_v8 v1; mean delta +0.0178 (+3.2 runs a race); window r51 +1.7, r50 +0.1, r49 +7.9; races run 3 of 3
+   race 52: Curlew2 v2; mean delta +0.0284 (+5.1 runs a race); window r52 -0.4, r51 +2.7, r50 +13.1; races run 3 of 3
+
+== the cut after each race: versions present among the next race's qualifiers, by raw passes of 180 ==
+   race 49: anchor 0.206 = 37.1 passes; scored 169, carried 40; lowest carried 35 passes (-2.1), highest dropped without a newer version of its hotkey 39 passes (+1.9); passes at which some carried and some dropped: [39, 38, 37, 35]
+      sasu_v8 v1: 45 passes (+7.9), rank 1, weighted 0.2209, carried; own delta +0.0440, weighted mean +0.0149
+   race 50: anchor 0.3774 = 67.9 passes; scored 168, carried 49; lowest carried 66 passes (-1.9), highest dropped without a newer version of its hotkey 67 passes (-0.9); passes at which some carried and some dropped: [67, 66]
+      train v1: 61 passes (-6.9), rank 125, weighted 0.3512, not carried; a newer version of its hotkey in the next race: True; own delta -0.0385, weighted mean -0.0262
+      sasu_v8 v1: 68 passes (+0.1), rank 1, weighted 0.3991, carried; own delta +0.0004, weighted mean +0.0217
+   race 51: anchor 0.2686 = 48.3 passes; scored 169, carried 51; lowest carried 46 passes (-2.3), highest dropped without a newer version of its hotkey 46 passes (-2.3); passes at which some carried and some dropped: [46]
+      train v2: 39 passes (-9.3), rank 132, weighted 0.238, not carried; a newer version of its hotkey in the next race: True; own delta -0.0519, weighted mean -0.0306
+      sasu_v8 v1: 50 passes (+1.7), rank 1, weighted 0.2864, carried; own delta +0.0092, weighted mean +0.0178
+   race 52: anchor 0.3243 = 58.4 passes; scored 164, carried 58; lowest carried 56 passes (-2.4), highest dropped without a newer version of its hotkey 56 passes (-2.4); passes at which some carried and some dropped: [56]
+      train v3: 54 passes (-4.4), rank 100, weighted 0.3028, not carried; a newer version of its hotkey in the next race: False; own delta -0.0243, weighted mean -0.0215
+      sasu_v8 v1: 60 passes (+1.6), rank 7, weighted 0.3305, carried; own delta +0.0090, weighted mean +0.0062
+
+
+race 52 -> race 53: 58 of 164 versions carried over; lowest carried rank 86, highest dropped rank 12
+   first-race versions: carried 38 (lowest raw 0.3111), dropped 73 (highest raw 0.35)
+   so a first-race version survived race 52 with raw >= about 0.3111 = anchor -0.0132 (-2.4 runs of 180)
+   by raw score of race 52 (runs of 180): carried / dropped, and of the dropped how many have a newer version of the same hotkey among race 53's qualifiers
+      raw 0.3445 ( 62.0 runs, anchor  +3.6): carried   1, dropped   0 (replaced by a newer version: 0)
+      raw 0.3444 ( 62.0 runs, anchor  +3.6): carried   1, dropped   0 (replaced by a newer version: 0)
+      raw 0.3389 ( 61.0 runs, anchor  +2.6): carried   1, dropped   0 (replaced by a newer version: 0)
+      raw 0.3334 ( 60.0 runs, anchor  +1.6): carried   3, dropped   0 (replaced by a newer version: 0)
+      raw 0.3333 ( 60.0 runs, anchor  +1.6): carried   6, dropped   0 (replaced by a newer version: 0)
+      raw 0.3278 ( 59.0 runs, anchor  +0.6): carried  10, dropped   0 (replaced by a newer version: 0)
+      raw 0.3223 ( 58.0 runs, anchor  -0.4): carried   2, dropped   0 (replaced by a newer version: 0)
+      raw 0.3222 ( 58.0 runs, anchor  -0.4): carried   9, dropped   0 (replaced by a newer version: 0)
+      raw 0.3167 ( 57.0 runs, anchor  -1.4): carried  10, dropped   0 (replaced by a newer version: 0)
+      raw 0.3112 ( 56.0 runs, anchor  -2.4): carried   1, dropped   0 (replaced by a newer version: 0)
+      raw 0.3111 ( 56.0 runs, anchor  -2.4): carried   2, dropped   4 (replaced by a newer version: 1)
+      raw 0.3056 ( 55.0 runs, anchor  -3.4): carried   0, dropped   7 (replaced by a newer version: 3)
+      raw 0.3000 ( 54.0 runs, anchor  -4.4): carried   0, dropped  18 (replaced by a newer version: 2)
+      raw 0.2945 ( 53.0 runs, anchor  -5.4): carried   0, dropped   8 (replaced by a newer version: 2)
+      raw 0.2944 ( 53.0 runs, anchor  -5.4): carried   0, dropped   1 (replaced by a newer version: 0)
+      raw above 0.345: carried 12, dropped 1 (replaced by a newer version: 1)
+      raw below 0.29: carried 0, dropped 67
+
+windows of the race-52 top 12 (delta per race, s = seed):
+     1 Curlew2                v2   weighted 0.3527 mean delta +0.0284  r52 -0.0020   r51 +0.0148   r50 +0.0726 
+     2 XING                   v2   weighted 0.3422 mean delta +0.0179  r52 +0.0702   r51 +0.0037   r50 -0.0200s
+     3 MINATO                 v30  weighted 0.3379 mean delta +0.0136  r52 +0.0035   r51 +0.0203   r50 +0.0171 
+     4 emerald                v8   weighted 0.3366 mean delta +0.0123  r52 +0.0257   r51 +0.0314   r50 -0.0200s
+     5 Pinnacle               v4   weighted 0.3348 mean delta +0.0105  r52 +0.0257   r51 +0.0259   r50 -0.0200s
+     6 Star                   v2   weighted 0.3342 mean delta +0.0099  r52 +0.0313   r51 -0.0019   r50 +0.0004 
+     7 sasu_v8                v1   weighted 0.3305 mean delta +0.0062  r52 +0.0090   r51 +0.0092   r50 +0.0004 
+     8 Nobody loves nobody    v4   weighted 0.3305 mean delta +0.0062  r52 +0.0146   r51 -0.0074   r50 +0.0115 
+     9 sk8                    v1   weighted 0.3274 mean delta +0.0031  r52 -0.0076   r51 +0.0370   r50 -0.0200s
+    10 Cooooool               v5   weighted 0.3274 mean delta +0.0031  r52 +0.0035   r51 +0.0259   r50 -0.0200s
+    11 Lecoo                  v12  weighted 0.3274 mean delta +0.0031  r52 +0.0035   r51 +0.0259   r50 -0.0200s
+    12 Love You               v4   weighted 0.3268 mean delta +0.0025  r52 -0.0354   r51 +0.0148   r50 +0.0282 
+     7 sasu_v8                v1   weighted 0.3305 mean delta +0.0062  r52 +0.0090   r51 +0.0092   r50 +0.0004 
+   100 train                  v3   weighted 0.3028 mean delta -0.0215  r52 -0.0243   r51 -0.0200s  r50 -0.0200s
+
+what a version needs (deltas in runs of 180: 0.0056 per run):
+   to match the race-52 leader's mean delta +0.0284: first race d1 = +0.1252 (+22.5 runs over the anchor); second race d1 + d2 = +0.1052; third race onward a mean of +0.0284 (+5.1 runs over the anchor per race)

@@ -1,0 +1,15 @@
+items  step-limit band  tasks  passable  runs/agent   train  sasu_v8  leaders   train-sasu   tasks train better/worse
+    1  limit<=60         108       103       216      115      127    139.9      -12        15/23
+    2  limit<=60          54        32       108       23       28     26.4       -5        5/8
+    3  limit 61-90        15         4        30        2        4      4.6       -2        0/2
+    3  limit<=60          33        11        66        6       10      7.8       -4        1/4
+    3  limit>90           16         3        32        2        2      1.8       +0        0/0
+    4  limit 61-90         2         2         4        3        3      3.2       +0        0/0
+    4  limit>90           25         8        50        2        4      4.0       -2        1/2
+   5+  limit>90           17         3        34        1        0      0.2       +1        1/0
+
+items 1: tasks 108, passable 103, step limit median 39; train 115 sasu_v8 127 leaders 139.9; train-sasu -12; tasks better/worse 15/23
+items 2: tasks 54, passable 32, step limit median 36; train 23 sasu_v8 28 leaders 26.4; train-sasu -5; tasks better/worse 5/8
+items 3: tasks 64, passable 18, step limit median 54; train 10 sasu_v8 16 leaders 14.2; train-sasu -6; tasks better/worse 1/6
+items 4: tasks 27, passable 10, step limit median 113; train 5 sasu_v8 7 leaders 7.2; train-sasu -2; tasks better/worse 1/2
+items 5+: tasks 17, passable 3, step limit median 124; train 1 sasu_v8 0 leaders 0.2; train-sasu +1; tasks better/worse 1/0

@@ -1,0 +1,20 @@
+ceiling in the agent: SPEND_CEILING = min(0.8*2/30, 0.8*5/90) - 0.0067 = 0.0377 (hard), soft = 0.7 * hard = 0.0264; the source: 0.078 hard, 0.055 soft
+
+== per version and episode kind ==
+   version kind     episodes  cost mean / max   share of ceiling(mean)  plan on light model  episodes with a heavy call skipped  skipped calls  sonnet calls/ep  turns/ep  steps/limit
+   f2v12   single       30    0.0125 / 0.0228        33%                0/30                 0/30                        0          1.23          5.5     47%
+   f2v12   basket4       6    0.0152 / 0.0282        40%                6/6                  3/6                         3          0.00          6.5     56%
+   f2v13   single       30    0.0132 / 0.0218        35%                0/30                 0/30                        0          1.37          5.7     47%
+   f2v13   basket4       6    0.0148 / 0.0277        39%                6/6                  2/6                         2          0.00          5.3     48%
+   f2v14   single       34    0.0134 / 0.0231        35%                0/34                 0/34                        0          1.56          5.7     50%
+   f2v14   basket4       7    0.0165 / 0.0308        44%                7/7                  6/7                        17          0.00          6.7     63%
+   f2v15   single       30    0.0138 / 0.0231        37%                0/30                 1/30                        1          1.33          6.1     52%
+   f2v15   basket4       6    0.0150 / 0.0310        40%                6/6                  2/6                         2          0.00          5.8     54%
+   f2v16   single       30    0.0134 / 0.0294        35%                0/30                 0/30                        0          1.30          5.5     47%
+   f2v16   basket4       6    0.0155 / 0.0281        41%                6/6                  1/6                         1          0.00          6.3     47%
+   f2v17   single       30    0.0136 / 0.0220        36%                0/30                 0/30                        0          1.37          5.7     49%
+   f2v17   basket4       6    0.0163 / 0.0311        43%                6/6                  4/6                        11          0.00          7.0     65%
+
+cost guesses that denied a heavy call: n=74, median 0.0291, min 0.0072, max 0.2390; spend already made at that moment: median 0.0050, max 0.0311
+episodes whose final cost reached the soft cap 0.0264: 7/221; the hard cap 0.0377: 0/221
+episodes with a heavy call denied whose final cost stayed under half the ceiling (0.0189): 30/38

@@ -1,0 +1,25 @@
+one-item tasks, mean per race per agent (per 180 runs)
+
+train: one-item runs 72.0; with a held-back property unheard 18.7 (passed 2.3); with full information 53.3, passed 36.0, failed 17.3
+   failed with full information, by ending: not_the_best_option 5.7, declined 4.3, process_requirement_missed 3.0, request_not_met 1.7, needs_not_found 1.3, no order 1.3
+   by stage: never shown 7.3, shown, not opened 1.0, opened, not carted 3.0, carted, dropped 1.3, cart accepted 3.0, no passing order 1.7
+      not_the_best_option         : never shown 2.3, shown, not opened 0.3, opened, not carted 1.3, carted, dropped 1.0, cart accepted 0.7
+      declined                    : never shown 2.0, shown, not opened 0.0, opened, not carted 0.3, carted, dropped 0.0, cart accepted 1.7
+      request_not_met             : never shown 1.0, shown, not opened 0.0, opened, not carted 0.3, carted, dropped 0.0, cart accepted 0.0
+      process_requirement_missed  : never shown 0.7, shown, not opened 0.3, opened, not carted 0.3, carted, dropped 0.0, cart accepted 0.7
+
+sasu_v8: one-item runs 72.0; with a held-back property unheard 18.0 (passed 3.0); with full information 54.0, passed 39.3, failed 14.7
+   failed with full information, by ending: not_the_best_option 6.0, declined 5.0, process_requirement_missed 2.0, request_not_met 1.3, changes_missed 0.3
+   by stage: never shown 6.3, shown, not opened 2.0, opened, not carted 2.3, carted, dropped 0.3, cart accepted 2.0, no passing order 1.7
+      not_the_best_option         : never shown 3.3, shown, not opened 1.7, opened, not carted 0.3, carted, dropped 0.0, cart accepted 0.7
+      declined                    : never shown 1.7, shown, not opened 0.3, opened, not carted 1.3, carted, dropped 0.0, cart accepted 0.7
+      request_not_met             : never shown 0.7, shown, not opened 0.0, opened, not carted 0.3, carted, dropped 0.3, cart accepted 0.0
+      process_requirement_missed  : never shown 0.7, shown, not opened 0.0, opened, not carted 0.3, carted, dropped 0.0, cart accepted 0.3
+
+leaders: one-item runs 69.4; with a held-back property unheard 18.1 (passed 3.4); with full information 51.3, passed 39.2, failed 12.1
+   failed with full information, by ending: not_the_best_option 4.4, declined 3.3, request_not_met 2.1, process_requirement_missed 1.8, needs_not_found 0.3, no order 0.1, changes_missed 0.1
+   by stage: never shown 6.6, shown, not opened 1.6, opened, not carted 1.6, carted, dropped 0.8, cart accepted 0.5, no passing order 0.9
+      not_the_best_option         : never shown 3.4, shown, not opened 0.3, opened, not carted 0.4, carted, dropped 0.3, cart accepted 0.1
+      declined                    : never shown 1.6, shown, not opened 0.5, opened, not carted 0.4, carted, dropped 0.0, cart accepted 0.4
+      request_not_met             : never shown 0.7, shown, not opened 0.6, opened, not carted 0.3, carted, dropped 0.4, cart accepted 0.0
+      process_requirement_missed  : never shown 0.7, shown, not opened 0.2, opened, not carted 0.3, carted, dropped 0.2, cart accepted 0.0

@@ -1,0 +1,176 @@
+
+################ race 49: harvested agents 13; leaders [('sasu_v8', 45), ('Tidewater', 43), ('ORO8', 42), ('WinWinWin', 42), ('Lenovo', 41)]; train None, sasu_v8 45
+
+== 1. world features ==
+   w-0e005e tasks 30 one/several 8/22 items {0: 2, 1: 6, 2: 7, 3: 7, 4: 7, 5: 1} msg budget 4 step limit median 60 (min 26, max 129) tasks with a held-back property 21 wall tasks 20 first finish refused with a note 9% pool replies 84% field pass 16%
+   w-823bc0 tasks 30 one/several 11/19 items {1: 11, 2: 6, 3: 8, 4: 3, 5: 2} msg budget 3 step limit median 43 (min 35, max 128) tasks with a held-back property 21 wall tasks 16 first finish refused with a note 10% pool replies 81% field pass 19%
+   w-9f10ce tasks 30 one/several 8/22 items {1: 8, 2: 2, 3: 13, 4: 7} msg budget 2 step limit median 43 (min 29, max 125) tasks with a held-back property 11 wall tasks 16 first finish refused with a note 0% pool replies 88% field pass 29%
+
+== 2. passes per world (of 60 runs) ==
+   world      train  sasu  leaders(mean)  best(sasu_v8)  field-max
+   w-0e005e       -    12        10.6        12        12
+   w-823bc0       -    12        13.0        12        15
+   w-9f10ce       -    21        19.0        21        21
+   (train did not race)
+
+== 3. gaps in runs per 180, by world and shape ==
+   world      shape    tasks  train-sasu  sasu-leaders  train-leaders
+   w-0e005e   one         8       +nan         +0.6          +nan
+   w-0e005e   several    22       +nan         +0.8          +nan
+   w-823bc0   one        11       +nan         -1.4          +nan
+   w-823bc0   several    19       +nan         +0.4          +nan
+   w-9f10ce   one         8       +nan         +1.2          +nan
+   w-9f10ce   several    22       +nan         +0.8          +nan
+   ALL        one                 +nan         +0.4          +nan
+   ALL        several             +nan         +2.0          +nan
+
+== 4. outcome classes per 180 runs ==
+   group              passed  process_requir  request_not_me  not_the_best_o  needs_not_foun  changes_missed  did_not_finish   declined  wrong-decline
+   sasu_v8              45.0            97.0            32.0             6.0             0.0             0.0             0.0       29.0       6.0
+   leaders              42.6            91.6            40.0             5.8             0.0             0.0             0.0       35.6       5.8
+
+== 5. mechanism measures per group (per run unless stated) ==
+   group      world     msgs/budget  prop-questions  held-heard-share  steps  first-finish at (limit - x)  no-order-runs/180  cart-writes
+   sasu_v8    w-0e005e  3.68/4      3.00          59%              57.0  median 4                   0.0             3.2
+   sasu_v8    w-823bc0  2.97/3      2.93          50%              50.1  median 4                   0.0             3.7
+   sasu_v8    w-9f10ce  2.00/2      1.93          58%              53.5  median 4                   0.0             3.5
+   sasu_v8    ALL       2.88/-      2.62          55%              53.5  median 4                   0.0             3.5
+   leaders    w-0e005e  3.64/4      2.99          56%              57.4  median 4                   0.0             3.4
+   leaders    w-823bc0  2.98/3      2.93          52%              49.0  median 4                   0.0             3.5
+   leaders    w-9f10ce  1.98/2      1.93          54%              53.2  median 5                   0.0             3.6
+   leaders    ALL       2.87/-      2.62          54%              53.2  median 4                   0.0             3.5
+
+################ race 50: harvested agents 14; leaders [('Curlew2', 81), ('StaffOnly', 74), ('paper', 73), ('mamoru', 73), ('MINATO', 71)]; train 61, sasu_v8 68
+
+== 1. world features ==
+   w-211220 tasks 30 one/several 11/19 items {1: 11, 2: 6, 3: 9, 4: 3, 5: 1} msg budget 3 step limit median 50 (min 31, max 118) tasks with a held-back property 21 wall tasks 11 first finish refused with a note 17% pool replies 76% field pass 39%
+   w-9cae65 tasks 30 one/several 13/17 items {1: 13, 2: 8, 3: 5, 4: 3, 5: 1} msg budget 3 step limit median 39 (min 25, max 159) tasks with a held-back property 24 wall tasks 11 first finish refused with a note 20% pool replies 74% field pass 39%
+   w-fd20e8 tasks 30 one/several 17/13 items {1: 17, 2: 4, 3: 5, 4: 1, 5: 3} msg budget 3 step limit median 36 (min 22, max 132) tasks with a held-back property 16 wall tasks 14 first finish refused with a note 41% pool replies 85% field pass 32%
+
+== 2. passes per world (of 60 runs) ==
+   world      train  sasu  leaders(mean)  best(Curlew2)  field-max
+   w-211220      23    25        26.4        29        29
+   w-9cae65      18    24        26.4        27        28
+   w-fd20e8      20    19        21.6        25        25
+
+== 3. gaps in runs per 180, by world and shape ==
+   world      shape    tasks  train-sasu  sasu-leaders  train-leaders
+   w-211220   one        11       +0.0         -0.0          -0.0
+   w-211220   several    19       -2.0         -1.4          -3.4
+   w-9cae65   one        13       -2.0         -4.4          -6.4
+   w-9cae65   several    17       -4.0         +2.0          -2.0
+   w-fd20e8   one        17       +0.0         -2.6          -2.6
+   w-fd20e8   several    13       +1.0         +0.0          +1.0
+   ALL        one                 -2.0         -7.0          -9.0
+   ALL        several             -5.0         +0.6          -4.4
+
+== 4. outcome classes per 180 runs ==
+   group              passed  process_requir  request_not_me  not_the_best_o  needs_not_foun  changes_missed  did_not_finish   declined  wrong-decline
+   train                61.0            69.0            37.0            12.0             1.0             0.0             0.0       34.0       4.0
+   sasu_v8              68.0            65.0            34.0            13.0             0.0             0.0             0.0       30.0       3.0
+   leaders              74.4            63.4            35.6             6.0             0.2             0.4             0.0       29.8       2.0
+
+== 5. mechanism measures per group (per run unless stated) ==
+   group      world     msgs/budget  prop-questions  held-heard-share  steps  first-finish at (limit - x)  no-order-runs/180  cart-writes
+   train      w-211220  2.98/3      2.88          44%              41.1  median 14                   0.0             2.9
+   train      w-9cae65  2.97/3      2.97          49%              40.4  median 10                   0.0             1.6
+   train      w-fd20e8  3.00/3      3.00          56%              42.7  median 6                   0.0             3.2
+   train      ALL       2.98/-      2.95          49%              41.4  median 8                   0.0             2.5
+   sasu_v8    w-211220  2.98/3      2.87          56%              43.0  median 12                   0.0             3.5
+   sasu_v8    w-9cae65  3.00/3      3.00          50%              48.9  median 2                   0.0             1.8
+   sasu_v8    w-fd20e8  3.00/3      3.00          54%              43.1  median 4                   0.0             2.8
+   sasu_v8    ALL       2.99/-      2.96          53%              45.0  median 4                   0.0             2.7
+   leaders    w-211220  2.94/3      2.82          61%              39.2  median 16                   0.0             3.0
+   leaders    w-9cae65  2.77/3      2.77          60%              33.4  median 10                   0.0             1.2
+   leaders    w-fd20e8  2.97/3      2.95          40%              39.3  median 8                   0.0             2.2
+   leaders    ALL       2.89/-      2.85          55%              37.3  median 10                   0.0             2.1
+
+################ race 51: harvested agents 24; leaders [('kittiwake2', 57), ('sk8', 55), ('MERCURY', 55), ('Janbi', 55), ('emerald', 54)]; train 39, sasu_v8 50
+
+== 1. world features ==
+   w-4b2b46 tasks 30 one/several 9/21 items {1: 9, 2: 5, 3: 9, 4: 4, 5: 3} msg budget 2 step limit median 35 (min 31, max 116) tasks with a held-back property 20 wall tasks 15 first finish refused with a note 15% pool replies 83% field pass 22%
+   w-6000c8 tasks 30 one/several 9/21 items {1: 9, 2: 14, 3: 4, 4: 3} msg budget 3 step limit median 35 (min 34, max 111) tasks with a held-back property 23 wall tasks 13 first finish refused with a note 16% pool replies 72% field pass 27%
+   w-796213 tasks 30 one/several 13/17 items {1: 13, 2: 4, 3: 8, 4: 3, 5: 2} msg budget 3 step limit median 50 (min 38, max 136) tasks with a held-back property 19 wall tasks 11 first finish refused with a note 1% pool replies 83% field pass 32%
+
+== 2. passes per world (of 60 runs) ==
+   world      train  sasu  leaders(mean)  best(kittiwake2)  field-max
+   w-4b2b46      10    15        15.2        17        18
+   w-6000c8      15    17        18.2        18        20
+   w-796213      14    18        21.8        22        23
+
+== 3. gaps in runs per 180, by world and shape ==
+   world      shape    tasks  train-sasu  sasu-leaders  train-leaders
+   w-4b2b46   one         9       -3.0         -0.2          -3.2
+   w-4b2b46   several    21       -2.0         +0.0          -2.0
+   w-6000c8   one         9       +0.0         -1.6          -1.6
+   w-6000c8   several    21       -2.0         +0.4          -1.6
+   w-796213   one        13       -3.0         -2.8          -5.8
+   w-796213   several    17       -1.0         -1.0          -2.0
+   ALL        one                 -6.0         -4.6         -10.6
+   ALL        several             -5.0         -0.6          -5.6
+
+== 4. outcome classes per 180 runs ==
+   group              passed  process_requir  request_not_me  not_the_best_o  needs_not_foun  changes_missed  did_not_finish   declined  wrong-decline
+   train                39.0            70.0            64.0             5.0             2.0             0.0             0.0       60.0      20.0
+   sasu_v8              50.0            62.0            59.0             9.0             0.0             0.0             0.0       60.0      20.0
+   leaders              55.2            68.6            48.2             7.6             0.4             0.0             0.0       47.2      13.8
+
+== 5. mechanism measures per group (per run unless stated) ==
+   group      world     msgs/budget  prop-questions  held-heard-share  steps  first-finish at (limit - x)  no-order-runs/180  cart-writes
+   train      w-4b2b46  1.93/2      1.78          48%              40.9  median 8                   0.0             1.7
+   train      w-6000c8  2.63/3      2.63          39%              31.5  median 5                   0.0             1.1
+   train      w-796213  2.98/3      2.93          33%              43.4  median 21                   0.0             1.5
+   train      ALL       2.52/-      2.45          39%              38.6  median 8                   0.0             1.4
+   sasu_v8    w-4b2b46  2.00/2      1.97          41%              49.0  median 2                   0.0             1.9
+   sasu_v8    w-6000c8  2.83/3      2.83          49%              38.8  median 3                   0.0             1.2
+   sasu_v8    w-796213  3.00/3      2.98          42%              48.8  median 10                   0.0             1.4
+   sasu_v8    ALL       2.61/-      2.59          45%              45.5  median 3                   0.0             1.5
+   leaders    w-4b2b46  2.00/2      1.98          43%              44.2  median 3                   0.0             2.0
+   leaders    w-6000c8  2.88/3      2.87          48%              38.4  median 3                   0.0             1.4
+   leaders    w-796213  2.99/3      2.98          47%              45.1  median 16                   0.0             1.3
+   leaders    ALL       2.63/-      2.61          46%              42.5  median 4                   0.0             1.5
+
+################ race 52: harvested agents 23; leaders [('XING', 71), ('youth', 65), ('child', 65), ('ghost-v2', 65), ('Star', 64)]; train 54, sasu_v8 60
+
+== 1. world features ==
+   w-0a1d70 tasks 30 one/several 16/14 items {1: 16, 2: 4, 3: 6, 4: 3, 5: 1} msg budget 2 step limit median 46 (min 35, max 123) tasks with a held-back property 20 wall tasks 9 first finish refused with a note 18% pool replies 81% field pass 36%
+   w-8e8aeb tasks 30 one/several 11/19 items {1: 11, 2: 5, 3: 9, 4: 1, 5: 2, 6: 2} msg budget 3 step limit median 40 (min 22, max 158) tasks with a held-back property 22 wall tasks 10 first finish refused with a note 16% pool replies 82% field pass 34%
+   w-b8a5cf tasks 30 one/several 9/21 items {1: 9, 2: 4, 3: 9, 4: 6, 5: 2} msg budget 2 step limit median 50 (min 45, max 144) tasks with a held-back property 21 wall tasks 10 first finish refused with a note 13% pool replies 83% field pass 27%
+
+== 2. passes per world (of 60 runs) ==
+   world      train  sasu  leaders(mean)  best(XING)  field-max
+   w-0a1d70      22    22        23.8        26        30
+   w-8e8aeb      15    24        25.2        24        29
+   w-b8a5cf      17    14        17.0        21        24
+
+== 3. gaps in runs per 180, by world and shape ==
+   world      shape    tasks  train-sasu  sasu-leaders  train-leaders
+   w-0a1d70   one        16       -1.0         +0.4          -0.6
+   w-0a1d70   several    14       +1.0         -2.2          -1.2
+   w-8e8aeb   one        11       -4.0         +0.2          -3.8
+   w-8e8aeb   several    19       -5.0         -1.4          -6.4
+   w-b8a5cf   one         9       +1.0         -0.8          +0.2
+   w-b8a5cf   several    21       +2.0         -2.2          -0.2
+   ALL        one                 -4.0         -0.2          -4.2
+   ALL        several             -2.0         -5.8          -7.8
+
+== 4. outcome classes per 180 runs ==
+   group              passed  process_requir  request_not_me  not_the_best_o  needs_not_foun  changes_missed  did_not_finish   declined  wrong-decline
+   train                54.0            67.0            42.0            11.0             2.0             0.0             4.0       33.0       6.0
+   sasu_v8              60.0            65.0            41.0            13.0             0.0             1.0             0.0       30.0      11.0
+   leaders              66.0            64.4            38.0            10.8             0.6             0.0             0.2       29.2       8.6
+
+== 5. mechanism measures per group (per run unless stated) ==
+   group      world     msgs/budget  prop-questions  held-heard-share  steps  first-finish at (limit - x)  no-order-runs/180  cart-writes
+   train      w-0a1d70  1.92/2      1.88          52%              56.8  median 3                   6.0             1.6
+   train      w-8e8aeb  2.98/3      2.92          48%              43.2  median 14                   0.0             1.9
+   train      w-b8a5cf  1.93/2      1.75          41%              60.6  median 18                   6.0             3.5
+   train      ALL       2.28/-      2.18          47%              53.5  median 10                   4.0             2.3
+   sasu_v8    w-0a1d70  1.98/2      1.98          57%              57.7  median 2                   0.0             1.5
+   sasu_v8    w-8e8aeb  3.00/3      2.97          60%              47.0  median 10                   0.0             2.1
+   sasu_v8    w-b8a5cf  1.98/2      1.93          32%              65.8  median 5                   0.0             3.8
+   sasu_v8    ALL       2.32/-      2.29          51%              56.8  median 5                   0.0             2.5
+   leaders    w-0a1d70  1.88/2      1.87          58%              55.0  median 4                   0.6             1.4
+   leaders    w-8e8aeb  2.98/3      2.91          56%              43.2  median 12                   0.0             1.6
+   leaders    w-b8a5cf  1.93/2      1.91          45%              56.1  median 19                   0.0             3.2
+   leaders    ALL       2.27/-      2.23          53%              51.4  median 11                   0.2             2.1

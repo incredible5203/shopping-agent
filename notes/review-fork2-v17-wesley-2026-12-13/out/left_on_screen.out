@@ -1,0 +1,51 @@
+
+== accepted listing shown, not opened; run ended not_the_best_option (one-item tasks, races 50-52) ==
+   group     runs  per agent-race   steps left at first finish: median (share with 5 or more)   accepted row shown before the first cart write   listings shown / opened (median)   step limit median
+   train        2      0.67              7.0 (100%)                                      0/2                                    67 /  10                        40
+   sasu_v8      6      2.00              1.5 ( 17%)                                      3/6                                   128 /  11                        48
+   leaders     11      0.58              2.0 ( 36%)                                      5/11                                    96 /  12                        35
+   field       19      0.53              4.0 ( 26%)                                      9/19                                   104 /  13                        35
+
+== accepted listing shown, not opened; run ended declined (one-item tasks, races 50-52) ==
+   group     runs  per agent-race   steps left at first finish: median (share with 5 or more)   accepted row shown before the first cart write   listings shown / opened (median)   step limit median
+   train        1      0.33              2.0 (  0%)                                      1/1                                    92 /  10                        35
+   sasu_v8      1      0.33              4.0 (  0%)                                      0/1                                   124 /  26                        35
+   leaders     16      0.84              3.0 (  6%)                                      4/16                                    79 /  16                        35
+   field       32      0.89              3.0 ( 19%)                                      9/32                                    90 /  14                        35
+
+== accepted listing opened, not carted; run ended declined (one-item tasks, races 50-52) ==
+   group     runs  per agent-race   steps left at first finish: median (share with 5 or more)   accepted row shown before the first cart write   listings shown / opened (median)   step limit median
+   train        2      0.67              4.5 ( 50%)                                      0/2                                    92 /  12                        44
+   sasu_v8      4      1.33              2.0 (  0%)                                      1/4                                    53 /  16                        36
+   leaders      9      0.47              5.0 ( 56%)                                      0/9                                    46 /  19                        46
+   field       21      0.58              3.0 (  0%)                                      6/21                                    75 /  18                        40
+
+== accepted listing opened, not carted; run ended not_the_best_option (one-item tasks, races 50-52) ==
+   group     runs  per agent-race   steps left at first finish: median (share with 5 or more)   accepted row shown before the first cart write   listings shown / opened (median)   step limit median
+   train        4      1.33              0.5 ( 25%)                                      2/4                                   122 /  15                        42
+   sasu_v8      1      0.33              3.0 (  0%)                                      0/1                                    58 /  10                        49
+   leaders      7      0.37              1.0 (  0%)                                      7/7                                   131 /  14                        34
+   field       12      0.33              4.0 ( 50%)                                      9/12                                    90 /  15                        40
+
+cases of sasu_v8 and train (race, agent, task, stage, ending, steps left at first finish, limit, shown, opened):
+   50 sasu_v8  t-3a2ae11311 opened, not carted  declined             left    1 of  37; shown  41, opened 24; accepted shown at step 0, first cart write at step 14
+   50 train    t-7ba534058f opened, not carted  declined             left    7 of  39; shown  91, opened 10; accepted shown at step 0, first cart write at step None
+   51 sasu_v8  t-908d998fcc opened, not carted  declined             left    2 of  35; shown  65, opened 12; accepted shown at step 1, first cart write at step None
+   51 sasu_v8  t-ce5a839272 opened, not carted  declined             left    3 of  34; shown 137, opened 14; accepted shown at step 26, first cart write at step 21
+   51 train    t-3d691c0a0b opened, not carted  declined             left    2 of  50; shown  93, opened 13; accepted shown at step 16, first cart write at step None
+   52 sasu_v8  t-7a9a72983e opened, not carted  declined             left    2 of  46; shown  39, opened 17; accepted shown at step 5, first cart write at step None
+   50 train    t-0ccd06e841 opened, not carted  not_the_best_option  left    0 of  36; shown 158, opened 18; accepted shown at step 3, first cart write at step 34
+   50 train    t-0ccd06e841 opened, not carted  not_the_best_option  left    0 of  36; shown 150, opened 13; accepted shown at step 3, first cart write at step 34
+   50 train    t-b966b2c3c3 opened, not carted  not_the_best_option  left    7 of  50; shown  95, opened 16; accepted shown at step 23, first cart write at step 8
+   51 sasu_v8  t-fbf9515863 opened, not carted  not_the_best_option  left    3 of  49; shown  58, opened 10; accepted shown at step 30, first cart write at step 18
+   51 train    t-fbf9515863 opened, not carted  not_the_best_option  left    1 of  49; shown  49, opened 14; accepted shown at step 33, first cart write at step 16
+   51 sasu_v8  t-2dd56887da shown, not opened   declined             left    4 of  35; shown 124, opened 26; accepted shown at step 28, first cart write at step None
+   51 train    t-7607b7ee0e shown, not opened   declined             left    2 of  35; shown  92, opened 10; accepted shown at step 22, first cart write at step 28
+   50 sasu_v8  t-b966b2c3c3 shown, not opened   not_the_best_option  left    4 of  50; shown 158, opened 17; accepted shown at step 41, first cart write at step 13
+   51 sasu_v8  t-8bbf61b537 shown, not opened   not_the_best_option  left    2 of  34; shown 162, opened  8; accepted shown at step 3, first cart write at step 24
+   51 sasu_v8  t-b6ef554be8 shown, not opened   not_the_best_option  left   14 of  49; shown  35, opened 12; accepted shown at step 8, first cart write at step 21
+   51 sasu_v8  t-fbf9515863 shown, not opened   not_the_best_option  left    1 of  49; shown  64, opened 10; accepted shown at step 31, first cart write at step 13
+   51 sasu_v8  t-8bbf61b537 shown, not opened   not_the_best_option  left    1 of  34; shown 165, opened  8; accepted shown at step 3, first cart write at step 22
+   51 train    t-e0bc813fa3 shown, not opened   not_the_best_option  left    9 of  35; shown  98, opened  9; accepted shown at step 21, first cart write at step 16
+   52 sasu_v8  t-5de32234d1 shown, not opened   not_the_best_option  left    1 of  47; shown  99, opened 12; accepted shown at step 40, first cart write at step 21
+   52 train    t-a8d7a4b1c6 shown, not opened   not_the_best_option  left    5 of  46; shown  36, opened 12; accepted shown at step 26, first cart write at step 23

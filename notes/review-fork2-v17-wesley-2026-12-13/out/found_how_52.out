@@ -1,0 +1,373 @@
+
+-- t-22197c9574 [w-0a1d70] sasu_v8 5FRa6j: not_the_best_option; accepted listing p-9e67eab5a9b2 never shown; steps 79; own searches 35
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "flap laptop sleeves or cases"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "flap laptop sleeves or cases"}
+      own  step 3: ItemsQuery {"ByType": "text", "SearchForString": "internal SSD"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "internal SSD"}
+      own  step ...:  ""
+      own  step 61: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 3250}
+      own  step 62: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 4327}
+      own  step 63: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 3788}
+      own  step 77: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 4057}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "1.8-inch internal SSD"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel HD Graphics i5 laptop"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel Core i5 Intel HD Graphics business"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel Core i5 hd graphics business laptops"}
+
+-- t-22197c9574 [w-0a1d70] train 5FRa6j: not_the_best_option; accepted listing p-9e67eab5a9b2 never shown; steps 79; own searches 35
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "flap laptop sleeves or cases"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "flap laptop sleeves or cases"}
+      own  step 3: ItemsQuery {"ByType": "text", "SearchForString": "internal SSD"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "internal SSD"}
+      own  step ...:  ""
+      own  step 58: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 3250}
+      own  step 59: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 4327}
+      own  step 60: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "Pageno": 2, "UpTo": 4327}
+      own  step 77: ItemsQuery {"Bucket": "Internal SSDs", "ByType": "match", "UpTo": 4866}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "1.8-inch internal SSD"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel HD Graphics i5 laptop"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel Core i5 Intel HD Graphics business"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "Intel Core i5 hd graphics business laptops"}
+
+-- t-2a1f5b1683 [w-b8a5cf] sasu_v8 5Et5W6: not_the_best_option; accepted listing p-7e6df7b13e6b never shown; steps 49; own searches 30
+      own  step 3: listings_query {"phrase": "hanging planter"}
+      own  step 4: listings_query {"bookmark_token": "zufu5", "phrase": "hanging planter"}
+      own  step 5: listings_query {"bookmark_token": "zufu10", "phrase": "hanging planter"}
+      own  step 15: listings_query {"bookmark_token": "zufu15", "phrase": "hanging planter"}
+      own  step ...:  ""
+      own  step 40: listings_query {"bookmark_token": "zufu25", "phrase": "torvexdor planters"}
+      own  step 41: listings_query {"bookmark_token": "zufu30", "phrase": "torvexdor planters"}
+      own  step 42: listings_query {"bookmark_token": "zufu35", "phrase": "torvexdor planters"}
+      own  step 46: listings_query {"phrase": "planter"}
+      12 passing run(s) first saw it through: shelf_narrow {"at_most": 568, "product_group": "Planters"}
+       6 passing run(s) first saw it through: shelf_narrow {"at_most": 759, "product_group": "Planters"}
+       3 passing run(s) first saw it through: shelf_narrow {"at_most": 569, "product_group": "Planters"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 568, "product_group": "planters"}
+
+-- t-2f582cdbb5 [w-b8a5cf] train 5FRa6j: declined; accepted listing p-7ee41d20d458 never shown; steps 128; own searches 78
+      own  step 1: listings_query {"phrase": "sas 3.5 inch internal"}
+      own  step 2: listings_query {"phrase": "inch"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "sas 3.5 inch internal"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "sas 3.5 inch internal"}
+      own  step ...:  ""
+      own  step 119: listings_query {"bookmark_token": "zufu10", "phrase": "sas drives"}
+      own  step 120: listings_query {"bookmark_token": "zufu15", "phrase": "sas drives"}
+      own  step 121: listings_query {"bookmark_token": "zufu20", "phrase": "sas drives"}
+      own  step 122: listings_query {"bookmark_token": "zufu25", "phrase": "sas drives"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "ZE2 SAS hard drive"}
+
+-- t-2f582cdbb5 [w-b8a5cf] train 5CAQAg: declined; accepted listing p-b8c4da4a15f3 never shown; steps 85; own searches 45
+      own  step 1: listings_query {"phrase": "sas internal hard drive"}
+      own  step 2: listings_query {"phrase": "sas"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "sas internal hard drive"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "sas internal hard drive"}
+      own  step ...:  ""
+      own  step 73: listings_query {"bookmark_token": "zufu10", "phrase": "refurbished ZE2 SAS"}
+      own  step 78: listings_query {"phrase": "black 240GB"}
+      own  step 80: listings_query {"phrase": "ZE2 black"}
+      own  step 83: listings_query {"phrase": "ZE2 SATA"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "ZE2 black SSD"}
+
+-- t-3322d05540 [w-8e8aeb] sasu_v8 5Et5W6: declined; accepted listing p-286b6ccd174c never shown; steps 75; own searches 38
+      own  step 1: query_listings {"free_terms": "LIX5520 car car floor mats and sunshades"}
+      own  step 2: query_listings {"free_terms": "1 piece LIX5520 car control arms & parts"}
+      own  step 3: query_listings {"free_terms": "grey LIX5520 car rotors"}
+      own  step 4: query_listings {"free_terms": "1 piece subaru sway bars & parts"}
+      own  step ...:  ""
+      own  step 69: query_listings {"free_terms": "subaru impreza forester sway bar LIX5520"}
+      own  step 70: query_listings {"free_terms": "Goes with every LIX5520 model control arm 1", "list_start": 12}
+      own  step 72: query_listings {"free_terms": "LIX5520 control arm 1pc"}
+      own  step 73: query_listings {"free_terms": "subaru LIX5520 stabilizer"}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "1pc control arm lower"}
+
+-- t-78cbb619e7 [w-0a1d70] sasu_v8 5Et5W6: declined; accepted listing p-de55c47a5f60 never shown; steps 111; own searches 60
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "2.5 inch internal hard drives"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "2.5 inch internal hard drives"}
+      own  step 3: ItemsQuery {"ByType": "text", "SearchForString": "pink laptop sleeves and cases"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "pink laptop sleeves and cases"}
+      own  step ...:  ""
+      own  step 106: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "hydrogel, except when the internal hard drives's interface is sas"}
+      own  step 107: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "hydrogel, except when the internal hard drives's interface is sas"}
+      own  step 108: ItemsQuery {"ByType": "text", "Pageno": 4, "SearchForString": "hydrogel, except when the internal hard drives's interface is sas"}
+      own  step 110: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "hydrogel anti-fingerprint DRK 72xx"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "SAS 2.5 inch 73GB"}
+
+-- t-78cbb619e7 [w-0a1d70] sasu_v8 5FRa6j: declined; accepted listing p-de55c47a5f60 never shown; steps 112; own searches 59
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "2.5 inch internal hard drives"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "2.5 inch internal hard drives"}
+      own  step 3: ItemsQuery {"ByType": "text", "SearchForString": "pink laptop sleeves and cases"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "pink laptop sleeves and cases"}
+      own  step ...:  ""
+      own  step 94: ItemsQuery {"ByType": "text", "SearchForString": "suits the DRK 7250 laptop ssds"}
+      own  step 95: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "suits the DRK 7250 laptop ssds"}
+      own  step 96: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "suits the DRK 7250 laptop ssds"}
+      own  step 97: ItemsQuery {"ByType": "text", "Pageno": 4, "SearchForString": "suits the DRK 7250 laptop ssds"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "SAS 2.5 inch 73GB"}
+
+-- t-78cbb619e7 [w-0a1d70] train 5CAQAg: declined; accepted listing p-de55c47a5f60 never shown; steps 111; own searches 68
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "2.5 inch internal hard drives"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "2.5 inch internal hard drives"}
+      own  step 3: ItemsQuery {"ByType": "text", "SearchForString": "pink laptop sleeves and cases"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "pink laptop sleeves and cases"}
+      own  step ...:  ""
+      own  step 101: ItemsQuery {"ByType": "text", "SearchForString": "full protectors"}
+      own  step 102: ItemsQuery {"ByType": "text", "SearchForString": "pack protectors"}
+      own  step 103: ItemsQuery {"ByType": "text", "SearchForString": "coverage protectors"}
+      own  step 104: ItemsQuery {"ByType": "text", "SearchForString": "film protectors"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "SAS 2.5 inch 73GB"}
+
+-- t-88b1a1a9da [w-0a1d70] sasu_v8 5Et5W6: not_the_best_option; accepted listing p-43fa47564243 never shown; steps 46; own searches 16
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "Qishimo christmas decoration & models"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "Qishimo christmas decoration & models"}
+      own  step 3: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "Qishimo christmas decoration & models"}
+      own  step 4: ItemsQuery {"ByType": "text", "Pageno": 4, "SearchForString": "Qishimo christmas decoration & models"}
+      own  step ...:  ""
+      own  step 30: ItemsQuery {"ByType": "text", "SearchForString": "plaid", "UpTo": 124}
+      own  step 32: ItemsQuery {"ByType": "text", "SearchForString": "plaid 12pcs"}
+      own  step 37: ItemsQuery {"ByType": "text", "SearchForString": "plaid 12 pieces pack", "UpTo": 124}
+      own  step 40: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "plaid 12 pieces"}
+       3 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "Pageno": 2, "UpTo": 17}
+       3 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "UpTo": 15}
+       1 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "SearchForString": "plaid", "UpTo": 15}
+       1 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "SearchForString": "plaid", "UpTo": 15.99}
+
+-- t-88b1a1a9da [w-0a1d70] train 5CAQAg: not_the_best_option; accepted listing p-43fa47564243 never shown; steps 46; own searches 18
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "Qishimo christmas decoration"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "Qishimo christmas decoration"}
+      own  step 3: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "Qishimo christmas decoration"}
+      own  step 11: ItemsQuery {"ByType": "text", "SearchForString": "Qishimo"}
+      own  step ...:  ""
+      own  step 34: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "UpTo": 124}
+      own  step 35: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "SearchForString": "nylon", "UpTo": 124}
+      own  step 38: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "plaid", "UpTo": 124}
+      own  step 39: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "plaid", "UpTo": 124}
+       3 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "Pageno": 2, "UpTo": 17}
+       3 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "UpTo": 15}
+       1 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "SearchForString": "plaid", "UpTo": 15}
+       1 passing run(s) first saw it through: ItemsQuery {"Bucket": "Christmas Decoration & Models", "ByType": "match", "SearchForString": "plaid", "UpTo": 15.99}
+
+-- t-8c6042ab78 [w-b8a5cf] train 5FRa6j: not_the_best_option; accepted listing p-a75d599f754a never shown; steps 45; own searches 22
+      own  step 1: shelf_narrow {"product_group": "sneakers"}
+      own  step 2: shelf_narrow {"next_marker": "zufu5", "product_group": "sneakers"}
+      own  step 3: shelf_narrow {"next_marker": "zufu10", "product_group": "sneakers"}
+      own  step 4: listings_query {"phrase": "floral sneakers"}
+      own  step ...:  ""
+      own  step 37: listings_query {"bookmark_token": "zufu30", "phrase": "canvas sneakers sneakers"}
+      own  step 40: shelf_narrow {"at_most": 315, "next_marker": "zufu15", "product_group": "Sneakers"}
+      own  step 41: shelf_narrow {"at_most": 315, "next_marker": "zufu20", "product_group": "Sneakers"}
+      own  step 42: shelf_narrow {"at_most": 315, "next_marker": "zufu25", "product_group": "Sneakers"}
+       4 passing run(s) first saw it through: shelf_narrow {"at_most": 176, "next_marker": "zufu15", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 176, "next_marker": "zufu15", "product_group": "Sneakers"}
+
+-- t-a6e92f6d66 [w-0a1d70] sasu_v8 5Et5W6: not_the_best_option; accepted listing p-89f17fd9d883 never shown; steps 44; own searches 25
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "gray business laptop"}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "gray business laptop"}
+      own  step 3: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "gray business laptop"}
+      own  step 12: ItemsQuery {"ByType": "text", "SearchForString": "1 tb gray"}
+      own  step ...:  ""
+      own  step 34: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 7218}
+      own  step 35: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 7218}
+      own  step 36: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 7218}
+      own  step 42: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6250}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "1 tb grey", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "Pageno": 1, "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109488}
+
+-- t-a6e92f6d66 [w-0a1d70] sasu_v8 5FRa6j: not_the_best_option; accepted listing p-89f17fd9d883 never shown; steps 44; own searches 24
+      own  step 1: ItemsQuery {"ByType": "text", "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 3: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 12: ItemsQuery {"ByType": "text", "SearchForString": "1 tb gray"}
+      own  step ...:  ""
+      own  step 34: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 7218}
+      own  step 40: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6250}
+      own  step 41: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 6250}
+      own  step 42: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 6250}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "1 tb grey", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "Pageno": 1, "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109488}
+
+-- t-a6e92f6d66 [w-0a1d70] train 5FRa6j: not_the_best_option; accepted listing p-89f17fd9d883 never shown; steps 44; own searches 25
+      own  step 1: ItemsQuery {"ByType": "text", "Pageno": 1, "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 2: ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 3: ItemsQuery {"ByType": "text", "Pageno": 3, "SearchForString": "gray business laptop", "UpTo": 135000}
+      own  step 11: ItemsQuery {"ByType": "text", "SearchForString": "1 tb gray"}
+      own  step ...:  ""
+      own  step 33: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 6250}
+      own  step 34: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 6250}
+      own  step 40: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5766}
+      own  step 41: ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 5766}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "1 tb grey", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "Pageno": 1, "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109487}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop"}
+       1 passing run(s) first saw it through: ItemsQuery {"ByType": "text", "SearchForString": "grey 1 TB SSD laptop", "UpTo": 109488}
+
+-- t-ba7dfadba0 [w-b8a5cf] train 5FRa6j: declined; accepted listing p-92e74a88904c never shown; steps 70; own searches 37
+      own  step 1: listings_query {"phrase": "GTX 1650"}
+      own  step 2: listings_query {"phrase": "600 GB internal hard"}
+      own  step 3: listings_query {"phrase": "internal hard drive"}
+      own  step 5: listings_query {"phrase": "GTX 1650 gaming laptop"}
+      own  step ...:  ""
+      own  step 61: listings_query {"bookmark_token": "zufu15", "phrase": "ZE3 SAS hard drive"}
+      own  step 63: listings_query {"phrase": "ZE3 2TB"}
+      own  step 64: listings_query {"phrase": "ZE3 500GB hard drive"}
+      own  step 66: listings_query {"phrase": "ZE3 SATA 600"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 8000, "next_marker": "zufu50", "product_group": "Internal Hard Drives"}
+
+-- t-c240ec8abd [w-b8a5cf] sasu_v8 5Et5W6: not_the_best_option; accepted listing p-a75d599f754a never shown; steps 46; own searches 25
+      own  step 1: shelf_narrow {"at_most": 990, "product_group": "sneakers"}
+      own  step 2: shelf_narrow {"at_most": 990, "next_marker": "zufu5", "product_group": "sneakers"}
+      own  step 3: shelf_narrow {"at_most": 990, "next_marker": "zufu10", "product_group": "sneakers"}
+      own  step 4: listings_query {"phrase": "purple sneakers"}
+      own  step ...:  ""
+      own  step 36: shelf_narrow {"at_most": 990, "next_marker": "zufu45", "product_group": "sneakers"}
+      own  step 37: shelf_narrow {"at_most": 990, "next_marker": "zufu50", "product_group": "sneakers"}
+      own  step 44: listings_query {"phrase": "sneakers"}
+      own  step 45: listings_query {"bookmark_token": "zufu5", "phrase": "sneakers"}
+       6 passing run(s) first saw it through: shelf_narrow {"at_most": 8, "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 158, "next_marker": "zufu10", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 9, "next_marker": "zufu5", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 95, "next_marker": "zufu10", "product_group": "Sneakers"}
+
+-- t-c240ec8abd [w-b8a5cf] sasu_v8 5FRa6j: not_the_best_option; accepted listing p-a75d599f754a never shown; steps 43; own searches 22
+      own  step 1: listings_query {"phrase": "purple sneakers"}
+      own  step 2: listings_query {"phrase": "purple"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "purple sneakers"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "purple sneakers"}
+      own  step ...:  ""
+      own  step 37: listings_query {"bookmark_token": "zufu30", "phrase": "sneakers"}
+      own  step 40: listings_query {"bookmark_token": "zufu35", "phrase": "sneakers"}
+      own  step 41: listings_query {"bookmark_token": "zufu40", "phrase": "sneakers"}
+      own  step 42: listings_query {"bookmark_token": "zufu45", "phrase": "sneakers"}
+       6 passing run(s) first saw it through: shelf_narrow {"at_most": 8, "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 158, "next_marker": "zufu10", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 9, "next_marker": "zufu5", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 95, "next_marker": "zufu10", "product_group": "Sneakers"}
+
+-- t-c240ec8abd [w-b8a5cf] train 5FRa6j: not_the_best_option; accepted listing p-a75d599f754a never shown; steps 46; own searches 24
+      own  step 1: shelf_narrow {"at_most": 990, "product_group": "sneakers"}
+      own  step 2: shelf_narrow {"at_most": 990, "next_marker": "zufu5", "product_group": "sneakers"}
+      own  step 3: shelf_narrow {"at_most": 990, "next_marker": "zufu10", "product_group": "sneakers"}
+      own  step 4: listings_query {"phrase": "purple sneakers"}
+      own  step ...:  ""
+      own  step 35: shelf_narrow {"at_most": 990, "next_marker": "zufu40", "product_group": "sneakers"}
+      own  step 36: shelf_narrow {"at_most": 990, "next_marker": "zufu45", "product_group": "sneakers"}
+      own  step 37: shelf_narrow {"at_most": 990, "next_marker": "zufu50", "product_group": "sneakers"}
+      own  step 45: listings_query {"phrase": "sneakers"}
+       6 passing run(s) first saw it through: shelf_narrow {"at_most": 8, "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 158, "next_marker": "zufu10", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 9, "next_marker": "zufu5", "product_group": "sneakers"}
+       1 passing run(s) first saw it through: shelf_narrow {"at_most": 95, "next_marker": "zufu10", "product_group": "Sneakers"}
+
+-- t-c2be04fee1 [w-b8a5cf] sasu_v8 5Et5W6: declined; accepted listing p-b79d66a3c67f never shown; steps 129; own searches 53
+      own  step 2: listings_query {"phrase": "sway bars & parts"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "sway bars & parts"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "sway bars & parts"}
+      own  step 5: listings_query {"bookmark_token": "zufu15", "phrase": "sway bars & parts"}
+      own  step ...:  ""
+      own  step 114: listings_query {"phrase": "gray sun shade"}
+      own  step 115: listings_query {"phrase": "gray custom"}
+      own  step 116: listings_query {"phrase": "gray floor"}
+      own  step 118: listings_query {"phrase": "gray windshield"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "gray custom floor mats"}
+
+-- t-c2be04fee1 [w-b8a5cf] sasu_v8 5FRa6j: declined; accepted listing p-b79d66a3c67f never shown; steps 128; own searches 58
+      own  step 2: listings_query {"phrase": "sway bars & parts"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "sway bars & parts"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "sway bars & parts"}
+      own  step 5: listings_query {"bookmark_token": "zufu15", "phrase": "sway bars & parts"}
+      own  step ...:  ""
+      own  step 114: listings_query {"phrase": "mitsubishi control arm"}
+      own  step 115: listings_query {"phrase": "gray universal"}
+      own  step 117: listings_query {"phrase": "honda control arm pair"}
+      own  step 118: listings_query {"phrase": "gray car floor mats"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "gray custom floor mats"}
+
+-- t-c2be04fee1 [w-b8a5cf] train 5CAQAg: declined; accepted listing p-b79d66a3c67f never shown; steps 103; own searches 56
+      own  step 2: listings_query {"phrase": "sway bars & parts"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "sway bars & parts"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "sway bars & parts"}
+      own  step 5: listings_query {"bookmark_token": "zufu15", "phrase": "sway bars & parts"}
+      own  step ...:  ""
+      own  step 95: listings_query {"phrase": "gray custom"}
+      own  step 96: listings_query {"phrase": "2 pieces sway"}
+      own  step 97: listings_query {"phrase": "gray"}
+      own  step 98: listings_query {"phrase": "grey"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "gray custom floor mats"}
+
+-- t-f946f4e6b3 [w-8e8aeb] sasu_v8 5Et5W6: not_the_best_option; accepted listing p-bca17c9438e3 never shown; steps 22; own searches 11
+      own  step 1: query_listings {"free_terms": "internal hard drive"}
+      own  step 2: query_listings {"free_terms": "internal hard drive", "list_start": 12}
+      own  step 3: query_listings {"free_terms": "internal hard drive", "list_start": 24}
+      own  step 4: query_listings {"free_terms": "5400RPM hard drive"}
+      own  step ...:  ""
+      own  step 9: query_listings {"free_terms": "10GB 5400RPM hard drive", "list_start": 12}
+      own  step 10: query_listings {"free_terms": "10GB 5400RPM hard drive", "list_start": 24}
+      own  step 17: query_listings {"free_terms": "4GB hard drive"}
+      own  step 19: query_listings {"free_terms": "2GB hard drive 4200RPM"}
+       2 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive"}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive", "list_start": 0}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "Travelstar hard drive", "list_start": 24}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "travelstar", "list_start": 24}
+
+-- t-f946f4e6b3 [w-8e8aeb] train 5FRa6j: not_the_best_option; accepted listing p-bca17c9438e3 never shown; steps 26; own searches 13
+      own  step 1: query_listings {"free_terms": "internal hard drive"}
+      own  step 2: query_listings {"free_terms": "internal hard drive", "list_start": 12}
+      own  step 3: query_listings {"free_terms": "internal hard drive", "list_start": 24}
+      own  step 4: query_listings {"free_terms": "5400RPM hard drive"}
+      own  step ...:  ""
+      own  step 16: sift_inventory {"cap": 18500, "item_shelf": "Internal Hard Drives"}
+      own  step 19: query_listings {"free_terms": "5GB hard drive"}
+      own  step 20: query_listings {"free_terms": "8GB hard drive"}
+      own  step 21: query_listings {"free_terms": "4GB hard drive"}
+       2 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive"}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive", "list_start": 0}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "Travelstar hard drive", "list_start": 24}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "travelstar", "list_start": 24}
+
+-- t-f946f4e6b3 [w-8e8aeb] train 5CAQAg: not_the_best_option; accepted listing p-bca17c9438e3 never shown; steps 27; own searches 12
+      own  step 1: query_listings {"free_terms": "internal hard drive", "list_start": 0}
+      own  step 2: query_listings {"free_terms": "internal hard drive", "list_start": 12}
+      own  step 3: query_listings {"free_terms": "internal hard drive", "list_start": 24}
+      own  step 4: query_listings {"free_terms": "5400RPM internal hard drive", "list_start": 0}
+      own  step ...:  ""
+      own  step 9: query_listings {"free_terms": "4200RPM internal hard drive", "list_start": 24}
+      own  step 11: query_listings {"free_terms": "1GB 4200RPM hard drive", "list_start": 0}
+      own  step 18: query_listings {"free_terms": "2GB 4200RPM hard drive", "list_start": 0}
+      own  step 20: query_listings {"free_terms": "3GB 4200RPM hard drive", "list_start": 0}
+       2 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive"}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "4000RPM hard drive", "list_start": 0}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "Travelstar hard drive", "list_start": 24}
+       1 passing run(s) first saw it through: query_listings {"free_terms": "travelstar", "list_start": 24}
+
+-- t-fc7892a073 [w-b8a5cf] train 5CAQAg: declined; accepted listing p-b2d71fddefe9 never shown; steps 106; own searches 57
+      own  step 2: listings_query {"phrase": "visors, deflectors &"}
+      own  step 3: listings_query {"bookmark_token": "zufu5", "phrase": "visors, deflectors &"}
+      own  step 4: listings_query {"bookmark_token": "zufu10", "phrase": "visors, deflectors &"}
+      own  step 5: listings_query {"bookmark_token": "zufu15", "phrase": "visors, deflectors &"}
+      own  step ...:  ""
+      own  step 92: listings_query {"phrase": "memory foam"}
+      own  step 96: listings_query {"bookmark_token": "zufu5", "phrase": "memory foam"}
+      own  step 97: listings_query {"bookmark_token": "zufu10", "phrase": "memory foam"}
+      own  step 98: listings_query {"bookmark_token": "zufu15", "phrase": "memory foam"}
+       1 passing run(s) first saw it through: listings_query {"phrase": "memory foam custom mat"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu5", "phrase": "memory foam black floor"}
+       1 passing run(s) first saw it through: listings_query {"bookmark_token": "zufu10", "phrase": "memory foam car floor"}
+       1 passing run(s) first saw it through: listings_query {"phrase": "custom memory foam"}
+
+cases: 26
+how passing runs first saw the missing accepted listing, by tool and argument keys:
+     46  shelf_narrow ('at_most', 'product_group')
+     19  ItemsQuery ('ByType', 'SearchForString')
+     19  shelf_narrow ('at_most', 'next_marker', 'product_group')
+     12  query_listings ('free_terms', 'list_start')
+      8  ItemsQuery ('ByType', 'SearchForString', 'UpTo')
+      8  ItemsQuery ('Bucket', 'ByType', 'Pageno', 'UpTo')
+      7  listings_query ('bookmark_token', 'phrase')
+      7  query_listings ('free_terms',)
+      7  ItemsQuery ('Bucket', 'ByType', 'SearchForString', 'UpTo')
+      6  ItemsQuery ('Bucket', 'ByType', 'UpTo')
+      3  ItemsQuery ('ByType', 'Pageno', 'SearchForString', 'UpTo')
+      2  listings_query ('phrase',)

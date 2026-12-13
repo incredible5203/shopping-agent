@@ -1,0 +1,33 @@
+keys read as a price cap, per world (tool, key: calls):
+   race 51 w-4b2b46: hunt.capLimit: 7264
+   race 52 w-0a1d70: ItemsQuery.UpTo: 9742
+   race 52 w-8e8aeb: sift_inventory.cap: 3311
+   race 52 w-b8a5cf: shelf_narrow.at_most: 967
+
+== one-item tasks: share of runs with a price-capped search; capped searches per run; first one at step (median) ==
+   race world      train                     sasu_v8                   leaders                   field
+   50   w-211220     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   50   w-9cae65     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   50   w-fd20e8     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   51   w-4b2b46    72%  4.6    @8             89%  6.3    @8             83%  5.0    @7             84%  4.5    @8          
+   51   w-6000c8     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   51   w-796213     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   52   w-0a1d70    75%  9.4    @4             78%  9.4    @4             82%  7.5    @7             78%  6.3    @7          
+   52   w-8e8aeb    32%  1.0   @13             27%  1.2   @13             25%  0.9    @7             30%  1.0    @8          
+   52   w-b8a5cf    39%  1.4    @1             67%  1.8    @6             40%  1.0    @4             35%  0.9    @6          
+   pooled          24%  2.0                     27%  2.2                     33%  2.2                     28%  1.7                  
+   pass rate with / without a capped search: train 45% / 56%; sasu_v8 49% / 62%; leaders 54% / 65%; field 50% / 58%
+
+== several-item tasks: share of runs with a price-capped search; capped searches per run; first one at step (median) ==
+   race world      train                     sasu_v8                   leaders                   field
+   50   w-211220     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   50   w-9cae65     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   50   w-fd20e8     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   51   w-4b2b46    71%  5.6   @27             76%  7.7   @27             69%  5.6   @26             62%  4.7   @26          
+   51   w-6000c8     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   51   w-796213     0%  0.0     -              0%  0.0     -              0%  0.0     -              0%  0.0     -          
+   52   w-0a1d70    79% 11.7   @44             79% 14.0   @39             59%  8.2   @41             62%  5.6   @39          
+   52   w-8e8aeb    39%  3.6   @52             39%  5.4   @58             37%  3.7   @39             32%  2.8   @36          
+   52   w-b8a5cf    17%  0.4   @33             12%  0.2   @32             20%  0.5   @31             24%  0.6   @34          
+   pooled          23%  2.2                     23%  2.9                     26%  2.4                     22%  1.7                  
+   pass rate with / without a capped search: train 9% / 13%; sasu_v8 8% / 18%; leaders 14% / 16%; field 12% / 15%
