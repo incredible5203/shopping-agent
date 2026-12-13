@@ -13,11 +13,17 @@ turn the verdict round. With the source's own limits both run on the heavy model
       as no requirement has changed since. The judge named that listing after reading its record; the second
       reading is the call that does not fit.
   j12 Both.
+  j123 j1, j2 for reviews by the heavy model only, and j3: a cart that the heavy review found not right, naming a
+      better listing, is refused once more when it comes back unchanged. In the first triage the loop (the light
+      model) often took the named listing and passed, and sometimes sent the rejected cart again with its own
+      reading of the records ("its type says blouse"); the source lets the same cart through the second time. Here
+      the review stands once, then the cart goes through as before. Whether a review came from the heavy model is
+      read from what the call cost (at least $0.004); a build would read it from the call itself.
 
 Input: an arm file with the source's cart check (G+T+Q+I); output: the arm with the rule, checked function by
 function (only CartCheck.check_prompt and CartCheck.check_cart may differ).
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123
 """
 import ast
 import hashlib
@@ -25,7 +31,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12'), which
+assert which in ('j1', 'j2', 'j12', 'j123'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -40,8 +46,30 @@ J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not
        "        better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]\n"
        "        self.review_named = (self.version, set(better[:1]))\n"
        "        text = 'A careful review says this cart is not right yet: '")]
+J23 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
+        "        key = self.check_key(ids)\n"
+        "        named = self.__dict__.get('review_named') or (None, set())\n"
+        "        if len(ids) == 1 and ids[0] in named[1] and (named[0] == self.version) and (key not in self.checked):\n"
+        "            self.checked.add(key)\n            self.verdicts[key] = True\n"
+        "            self.trace.append({'kind': 'named_cart_kept', 'cart': ids})\n            return ''\n"
+        "        stands = self.__dict__.setdefault('review_stands', {})\n"
+        "        if key in stands and stands[key][0] < 1:\n"
+        "            stands[key][0] += 1\n"
+        "            self.trace.append({'kind': 'review_stands', 'cart': ids})\n"
+        "            return 'This cart was reviewed and has not changed. ' + stands[key][1]\n"
+        "        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n"),
+       ("        got = self.judged_check(limit, lead, prompt)\n",
+        "        spent_before = self.cost\n        got = self.judged_check(limit, lead, prompt)\n        by_heavy = self.cost - spent_before >= 0.004\n"),
+       ("        if better:\n            text += '. Listings that look better: ' + ', '.join(better)\n"
+        "        return text + '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'\n",
+        "        if better:\n            text += '. Listings that look better: ' + ', '.join(better)\n"
+        "        text += '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'\n"
+        "        if by_heavy and better:\n"
+        "            self.review_named = (self.version, set(better[:1]))\n"
+        "            self.__dict__.setdefault('review_stands', {})[key] = [0, text]\n"
+        "        return text\n")]
 out = text
-for old, new in (J1 if '1' in which else []) + (J2 if '2' in which else []):
+for old, new in (J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')

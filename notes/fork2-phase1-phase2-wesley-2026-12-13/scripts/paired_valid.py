@@ -54,7 +54,7 @@ def own_named(label, keys):
 
 rows = {}
 for run in sorted(glob.glob(root + '/*-s[0-9]*')):
-    if not os.path.isdir(run) or not os.path.exists(run + '/calls.jsonl'):
+    if not os.path.isdir(run) or not os.path.exists(run + '/calls.jsonl') or not os.path.exists(run + '/episodes.jsonl'):
         continue
     cell, arm, seed = os.path.basename(run).rsplit('-', 2)
     if arm not in [ref] + arms or cell not in ('A', 'B', 'C', 'D'):
