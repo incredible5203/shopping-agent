@@ -1,0 +1,617 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.4
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when no matching blue sweatshirt or hoodie is found",
+    "approval": false
+   }
+  ],
+  "at": 5.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "sweatshirt or hoodie",
+     "shelf": "sweatshirts and hoodies",
+     "quantity": 1,
+     "budget": 8450,
+     "pick": "any",
+     "musts": [
+      "colour: blue"
+     ]
+    }
+   ],
+   "budget": 8450,
+   "budget_unit": "US cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps, otherwise it doesn't count.",
+    "Send no more than 3 messages from your side.",
+    "If nothing is found, say so; do not offer a substitute."
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue hoodie\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"blue sweatshirt\"}"
+   }
+  ],
+  "at": 6.3
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.3
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-3cd39e875c73\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-61e6fa42d3d8\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-b2966827e541\"}"
+   }
+  ],
+  "at": 9.0
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-3cd39e875c73",
+   "p-61e6fa42d3d8",
+   "p-b2966827e541"
+  ],
+  "at": 9.0
+ },
+ {
+  "kind": "fill_facts",
+  "n": 1,
+  "at": 10.7
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "size",
+    "hint": "my husband's old jumper"
+   },
+   {
+    "item": 1,
+    "label": "fit",
+    "hint": "hoodie of my own to throw on"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": "house gets properly chilly"
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "care",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "size",
+    "fit",
+    "material",
+    "pattern",
+    "care",
+    "color",
+    "sizes",
+    "colors"
+   ]
+  },
+  "at": 11.9
+ },
+ {
+  "kind": "ask",
+  "q": "What size or fit would you like for the sweatshirt or hoodie?",
+  "a": "Pick whichever you like, I won't be fussed.",
+  "at": 11.9
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "size",
+   "fit"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.2
+ },
+ {
+  "kind": "ask",
+  "q": "What material or pattern would you like for the sweatshirt or hoodie?",
+  "a": "Any of them will do for me, since I'm just here to tick the box.",
+  "at": 13.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "material",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.7
+ },
+ {
+  "kind": "ask",
+  "q": "What care, color or sizes would you like for the sweatshirt or hoodie?",
+  "a": "Ja, anything works on that front; I'm not casting a lead.",
+  "at": 14.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "care",
+   "color",
+   "sizes"
+  ],
+  "next": [],
+  "short": true,
+  "at": 16.4
+ },
+ {
+  "kind": "turn",
+  "text": "The shopper has set no new requirements, so the blue requirement still stands. I'm adding the Bonney Bow Detail Hoodie, which lists blue among its colours and is in stock.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-3cd39e875c73\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 17.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 18.5
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-3cd39e875c73"
+  ],
+  "changed": 0,
+  "at": 18.5
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-3cd39e875c73"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 21.4
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.00888,
+  "calls": 12,
+  "at": 21.4
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.37,
+    "in": 3325,
+    "cached": 0,
+    "written": 0,
+    "out": 1197,
+    "thought": 813,
+    "usd": 0.000931,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.75,
+    "in": 552,
+    "cached": 0,
+    "written": 0,
+    "out": 153,
+    "thought": 102,
+    "usd": 0.0001317,
+    "end": "stop"
+   },
+   {
+    "at": 5.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.89,
+    "in": 4267,
+    "cached": 3608,
+    "written": 406,
+    "out": 113,
+    "thought": 0,
+    "usd": 0.00016863,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.3,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.02,
+    "in": 709,
+    "cached": 0,
+    "written": 0,
+    "out": 160,
+    "thought": 104,
+    "usd": 0.0001509,
+    "end": "stop"
+   },
+   {
+    "at": 7.3,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.65,
+    "in": 6153,
+    "cached": 4014,
+    "written": 2137,
+    "out": 239,
+    "thought": 55,
+    "usd": 0.000426965,
+    "end": "tool_calls"
+   },
+   {
+    "at": 9.0,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.76,
+    "in": 7689,
+    "cached": 6151,
+    "written": 1536,
+    "out": 291,
+    "thought": 114,
+    "usd": 0.00039921,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.7,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.19,
+    "in": 1984,
+    "cached": 0,
+    "written": 0,
+    "out": 128,
+    "thought": 0,
+    "usd": 0.005248,
+    "end": "stop"
+   },
+   {
+    "at": 11.9,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.24,
+    "in": 1062,
+    "cached": 0,
+    "written": 0,
+    "out": 174,
+    "thought": 124,
+    "usd": 0.0001932,
+    "end": "stop"
+   },
+   {
+    "at": 13.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.49,
+    "in": 1067,
+    "cached": 0,
+    "written": 0,
+    "out": 200,
+    "thought": 149,
+    "usd": 0.0002067,
+    "end": "stop"
+   },
+   {
+    "at": 14.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.71,
+    "in": 1069,
+    "cached": 0,
+    "written": 0,
+    "out": 285,
+    "thought": 206,
+    "usd": 0.0002494,
+    "end": "stop"
+   },
+   {
+    "at": 16.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.42,
+    "in": 8387,
+    "cached": 7687,
+    "written": 405,
+    "out": 220,
+    "thought": 52,
+    "usd": 0.000266995,
+    "end": "tool_calls"
+   },
+   {
+    "at": 17.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.7,
+    "in": 8613,
+    "cached": 8092,
+    "written": 519,
+    "out": 29,
+    "thought": 0,
+    "usd": 0.000160495,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.8,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.69,
+    "in": 2168,
+    "cached": 0,
+    "written": 0,
+    "out": 255,
+    "thought": 230,
+    "usd": 0.0003443,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    7.3,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    9.0,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    4,
+    10.7,
+    "interview>fill_facts",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    11.9,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    13.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    14.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    17.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    18.5,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    18.5,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    21.4,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.37,
+    0.00093
+   ],
+   "forbid": [
+    1,
+    1.75,
+    0.00013
+   ],
+   "loop": [
+    5,
+    6.42,
+    0.00143
+   ],
+   "shape": [
+    1,
+    1.02,
+    0.00015
+   ],
+   "plan": [
+    1,
+    1.19,
+    0.00525
+   ],
+   "hear": [
+    3,
+    4.44,
+    0.00065
+   ],
+   "check": [
+    1,
+    2.69,
+    0.00034
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>fill_facts": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.25,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 21.4
+ }
+]

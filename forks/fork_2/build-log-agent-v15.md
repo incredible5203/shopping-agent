@@ -14,7 +14,10 @@ Kept by Kevin's session under the [agent_v15 plan](update-plan-agent-v15-2026-12
 
 | Run | When (UTC) | What | Bytes | Cost | Result |
 |---|---|---|---|---|---|
-| (pending) | | The smoke on the bytes to freeze | 786,938 | | |
+| run72-f2v15-subject-replica | 07:25-07:42 Dec 13 | Smoke on the bytes to freeze (`55c7c4ab`, build `fb52421b8`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 786,938 | $0.4143 | **26/30** (1 unjudged); no call refused |
+| run73-f2v15-basket4-subject | 07:25-07:34 Dec 13 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0902 | **18/24 goals** (1 unjudged), 2/6 complete, none declined; no call refused |
+
+**Spend after run72-73.** $14.4016 of $14.75, leaving $0.3484.
 
 ## The build
 
@@ -114,6 +117,39 @@ checks on both builds; [suite_v14_v15.txt](analysis/v15-build/out/suite_v14_v15.
 - **Unchanged results that look like failures** are v14's (and v13's): `review_v9_cases`, `twin_pair`, `evidence` 9/13,
   `late_buy` 2/4, `lead_allocation`'s old arms.
 
-## The smoke on the bytes to freeze
+## The smoke on the bytes to freeze, and the stop condition
 
-(Pending.)
+Both parts ran on the exact bytes with v13's caps. No call was refused and no episode erred. Against v14, the
+confounded episodes are replaced by their reruns (run70, run71).
+
+| Measure | v15 (run72, run73) | v14 (run68-71) | v13 (run66, run67) |
+|---|---|---|---|
+| Correct of 30 | 26 (+1 unjudged) | 29 | 26 |
+| Basket goals of 24 | **18** (+1 unjudged) | 16 | 15 |
+| Baskets declined | **0** | 1 (basket 2) | 1 (basket 6) |
+| Choose-gate events | **0** | 7 | |
+| Interview questions (36 episodes) | 108 | 107 | |
+
+**G1 acts as built.** The choose gate never runs, and the freed messages become interview questions. On the replica
+few episodes have a choose-stage step (section "The message audit"), so the question count moves by one.
+
+**Against v14, task by task.**
+- **Gained:** basket 2 (`t-2f74bb051d`…). v14 declined it at the step limit; v15 bought three goals right, as v13
+  did. The cola goal is request-not-met, as in v13.
+- **Lost: four goals, so the stop condition applies.** All are traced below.
+
+| Goal v14 bought right | v15 | Cause | G1's part |
+|---|---|---|---|
+| `t-3254025544` (replica) | bought `p-49ac068a9d5b`, request not met | This run's request reading has no choose-stage step, so the reserve and the gates are v14's. It heard "packaging type: cans" and bought the single can whose record has no "pack type" key. `silent_hold` searched for "one can or one bottle" and found nothing: the "X or Y" value is not split (Wesley's review, 3.5). v13 lost it the same way, and v14's run took another path | **None.** The episode has no choose-stage step; model variance on a known reading defect |
+| `t-6fd2a792df` (replica, the cola with held-back "pack type: single") | bought `p-49ac068a9d5b`, needs not found | v14 heard "pack type: single" from its **first** question ("pack size or storage type"). Its choose-gate message ("…would you like me to go through the single-pack options?") drew nothing. v15's first question led with a decoy ("packaging type or pack size") and drew "anything works". Its two later questions did not name pack type. That is the capture path | **Indirect at most.** The plan predicted a cost through the missing gate message, and that is not what happened: v14's gate message drew nothing. The first question comes from the plan model. Its input now shows three free messages instead of two, so G1 may have changed the plan's order. The loss itself is the capture path |
+| `t-fa3dff6e42` (replica) | bought `p-1984f9244b19`, **unjudged** (no real episode ordered it) | v15 asked three property questions (v14: two and a gate). The listing meets the request (`closure: slip-on`, 107 against a 550 budget). It is a near twin of `p-0bebc2462d68`, labelled correct in 45 real episodes: same price, same attributes apart from age and decoration | **Not a loss on the evidence.** Most likely correct |
+| `t-dea5de2a48` (basket 6) | bought `p-cc114a0802db`, **unjudged** | The listing states `pack_type: large serve` at 579 against a 665 budget. That meets the task's validated rule. Basket parts are judged by empirical labels only | **Not a loss on the evidence.** Most likely correct |
+
+**The stop condition is traced.**
+- **No G1 defect.** No loss is caused by a defect in G1. One (`t-6fd2a792df`) may be indirectly influenced through
+  the plan's input, and it is the capture path, not the predicted gate-message cost.
+- **Unjudged orders.** With the two unjudged orders counted as likely correct, the smoke reads 27/30 and 19/24.
+
+## Frozen
+
+(Next.)
