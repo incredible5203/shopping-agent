@@ -32,10 +32,17 @@ turn the verdict round. With the source's own limits both run on the heavy model
       store's category label, which is what the judge needs to decide the kind (short_record). Plus the two rules
       of j123 in check_cart.
 
-Input: an arm file with the source's cart check (G+T+Q+I), or for ej123 and ej2 with class E's; output: the arm with
-the rule, checked function by function (only the functions named may differ).
+  ej3  ej2 without j2, and with the second review allowed on the heavy model when its own guess fits. In ej2 a
+      cart kept without a second review failed three times on one task: the review had named, as better, a listing
+      whose record does not state a required property, which the same judge rejects when that listing is the cart.
+      v17's check is small enough for a second heavy judgment under the ceiling; what stops it is a fixed room of
+      $0.02 asked of any heavy call (Runtime.judges). Here the check asks instead for the call's own guess plus the
+      room of a light call (judged_check), and the guard's test before the call is unchanged.
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2
+Input: an arm file with the source's cart check (G+T+Q+I), or for ej123, ej2 and ej3 with class E's; output: the arm
+with the rule, checked function by function (only the functions named may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2|ej3
 """
 import ast
 import hashlib
@@ -43,7 +50,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2'), which
+assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2', 'ej3'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -94,8 +101,31 @@ EJ2 = [("                pools.append((sorted((i for i in self.cheaper_fits(numb
        ("        if self.sold_out(ident):\n            parts.append('sold out')\n        for owner, need in self.needs_now():\n",
         "        shelf = self.category_key()\n        if shelf and record.get(shelf):\n            parts.append(f'{shelf}: {record.get(shelf)}')\n"
         "        if self.sold_out(ident):\n            parts.append('sold out')\n        for owner, need in self.needs_now():\n")]
+J3 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
+       "        key = self.check_key(ids)\n"
+       "        stands = self.__dict__.setdefault('review_stands', {})\n"
+       "        if key in stands and stands[key][0] < 1:\n"
+       "            stands[key][0] += 1\n"
+       "            self.trace.append({'kind': 'review_stands', 'cart': ids})\n"
+       "            return 'This cart was reviewed and has not changed. ' + stands[key][1]\n"
+       "        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n"),
+      ("        got = self.judged_check(limit, lead, prompt)\n",
+       "        spent_before = self.cost\n        got = self.judged_check(limit, lead, prompt)\n        by_heavy = self.cost - spent_before >= 0.004\n"),
+      ("        if better:\n            text += '. Listings that look better: ' + ', '.join(better)\n"
+       "        return text + '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'\n",
+       "        if better:\n            text += '. Listings that look better: ' + ', '.join(better)\n"
+       "        text += '. Fix the cart (or show the review is wrong by re-reading the records), then check out.'\n"
+       "        if by_heavy and better:\n"
+       "            self.__dict__.setdefault('review_stands', {})[key] = [0, text]\n"
+       "        return text\n"),
+      ("        judges = self.judges(limit)\n        got = None\n",
+       "        judges = self.judges(limit)\n"
+       "        if judges == [LIGHT] and self.cost <= limit and (self.cost + self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}], 'check.judges') + self.limits.light_room <= self.limits.spend_hard):\n"
+       "            judges = [HEAVY, LIGHT]\n"
+       "            self.trace.append({'kind': 'second_heavy_review', 'cost': round(self.cost, 4)})\n"
+       "        got = None\n")]
 out = text
-for old, new in (J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
+for old, new in (J3 + EJ2 if which == 'ej3' else J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
@@ -120,6 +150,8 @@ changed = sorted(n for n in a if a[n] != b[n])
 want = (['CartCheck.check_cart'] if '2' in which else []) + (['CartCheck.check_prompt'] if '1' in which else [])
 if which == 'ej2':
     want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record'))
+if which == 'ej3':
+    want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record', 'judged_check'))
 assert sorted(a) == sorted(b) and changed == sorted(want), changed
 open(sys.argv[2], 'w').write(out)
 print(f'{sys.argv[2]}: {", ".join(changed)} differ; bytes {len(out.encode())}; sha256 {hashlib.sha256(out.encode()).hexdigest()}')
