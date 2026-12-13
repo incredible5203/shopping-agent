@@ -1,0 +1,13 @@
+ 10407 CartGate._state (differs)
+         10408: self.gate_msgs = 0
+ 10482 CartGate.gate (differs)
+         10489: if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
+         10526: if not call and unproven and (not said) and (not nudged) and self.roles.get('ask') and (self.msg_used < self.msg_limit) and (self.left() >= self.limits.gate_steps):
+         10529: self.done_log.append(f'(Aura: no line made since the cart last changed at step {self.cart_at} shows ' + '; '.join((str(e.get('step') or '') for e in unproven))[:200] + f' done, and {self.msg_limit - s
+         10538: if self.left() < self.limits.gate_steps or (name == self.roles.get('ask') and self.msg_used >= self.msg_limit):
+         10557: self.gate_msgs += 1
+ 10572 CartGate.code_gate (fork-only)
+         10576: if not due or not self.roles.get('ask') or self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps:
+         10584: self.gate_msgs += 1
+ 13855 Loom.turns (differs)
+         13893: if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0) and any((c['function']['name'] in committing for c in calls)) and (self.left() > self.limits.ask_keep) and (self.clock() <= self.

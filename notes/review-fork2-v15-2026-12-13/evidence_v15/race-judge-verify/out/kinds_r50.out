@@ -1,0 +1,16 @@
+race 50 budgets {'w-fd20e8e53ab7': 3, 'w-9cae654f0769': 3, 'w-211220fc0605': 3}
+totals {('train', 'nq'): 531, ('train', 'gate_runs'): 0, ('train', 'unused'): 3, ('train', 'post_runs'): 6, ('sasu_v8', 'nq'): 532, ('sasu_v8', 'gate_runs'): 0, ('sasu_v8', 'unused'): 1, ('sasu_v8', 'post_runs'): 7}
+train runs with fewer template questions than every sasu run: 3 tasks 2 ; reverse runs 3 tasks 2
+   B* unused, sasu full questions 3
+   D post-cart process message 6
+   ('B* unused, sasu full questions', 'fewer_q_than_every_sasu') 3
+   ('D post-cart process message', 'fewer_q_than_every_sasu') 0
+B* unused, sasu full questions           t-13db82a504 w-2112 5FRa6j n=2/3 nq=2 gate=0 post=0 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[False, False]
+B* unused, sasu full questions           t-7ba534058f w-9cae 5CAQAg n=2/3 nq=2 gate=0 post=0 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[True, True]
+B* unused, sasu full questions           t-7ba534058f w-9cae 5FRa6j n=2/3 nq=2 gate=0 post=0 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[True, True]
+D post-cart process message              t-81eee7f8bd w-2112 5CAQAg n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 3] n=[3, 3] post=[1, 0] pass=[False, False]
+D post-cart process message              t-81eee7f8bd w-2112 5FRa6j n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 3] n=[3, 3] post=[1, 0] pass=[False, False]
+D post-cart process message              t-94ee49ff9c w-2112 5CAQAg n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[False, False]
+D post-cart process message              t-94ee49ff9c w-2112 5FRa6j n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[False, False]
+D post-cart process message              t-bfd8a00879 w-2112 5CAQAg n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[False, False]
+D post-cart process message              t-bfd8a00879 w-2112 5FRa6j n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[False, False]

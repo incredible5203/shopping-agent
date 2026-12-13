@@ -1,0 +1,44 @@
+v14 items 208 v15 items 200
+  CONST SHOW_STEP                          v14=added v15=None stage=gates/process steps
+  CartGate.cart_empty                      v14=added v15=None stage=gates/process steps
+  CartGate.gate_due                        v14=changed v15=None stage=gates/process steps
+  CartGate.gate_prompt                     v14=changed v15=None stage=gates/process steps
+  CartGate.shelf_offer_text                v14=added v15=None stage=gates/process steps
+  CartLines.set_cart                       v14=changed v15=None stage=gates/process steps
+  Request.keep_messages                    v14=changed v15=None stage=gates/process steps
+  SearchDepth.run_cart                     v14=changed v15=None stage=gates/process steps
+
+v15 items not in stage map: []
+
+stage                     chg  add  rem  tot  in v0  in v8
+choice/checkout checks     11   45    4   60     33     59
+ending/decline              9    9    0   18     11     18
+search/fill                 6    5    0   11     11     11
+gates/process steps         3    8    0   11      0     11
+planning                    7    8    0   15     14     15
+tool-schema handling        7    8    0   15      7     15
+cost/limits                12   21    0   33     26     33
+interview/dialogue          3    0    0    3      0      3
+reply hearing               1   10    0   11      0     11
+request reading             8   15    0   23     14     23
+TOTAL                      67  129    4  200    116    199
+
+by group:
+  choice/checkout checks   | D1 pick_swap / D3 silent_hold (checkout actions)                            | 10
+  choice/checkout checks   | P-B value matching (shared)                                                 | 25
+  choice/checkout checks   | P-C coverage by item                                                        | 2
+  choice/checkout checks   | P-L targeted check; E/E' check overrule                                     | 12
+  choice/checkout checks   | ruled_out evidence (veto remnant) and plan holds                            | 11
+  cost/limits              | Rule 3 ceiling $0.0377, pre-call check; P-E calls by basket; Rule 4 key refusals | 33
+  ending/decline           | P-A/D2 decline turned into a purchase                                       | 16
+  ending/decline           | R2 late review proof filter                                                 | 2
+  gates/process steps      | choose gate, code approval question, R1 refusal memory, reserve             | 11
+  interview/dialogue       | lane bookkeeping (reorder_lane, next_ask)                                   | 3
+  planning                 | PLAN rule / spread_text / shelf lead (P-G)                                  | 14
+  planning                 | R-M1 plan routed to the light model                                         | 1
+  reply hearing            | D5 grounded hearing                                                         | 11
+  request reading          | P-C items by identity                                                       | 2
+  request reading          | P-F/R-L1 per-item budget and pick; D4 brief checks                          | 21
+  search/fill              | P-A fill paths                                                              | 9
+  search/fill              | end-of-episode code pass                                                    | 2
+  tool-schema handling     | D8 nested schemas; JSON repair; category key                                | 15

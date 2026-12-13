@@ -1,0 +1,13 @@
+agent_v8.py BRIEF process field identical to source: True
+agent_v13.py BRIEF process field identical to source: True
+agent_v14.py BRIEF process field identical to source: True
+agent_v15.py BRIEF process field identical to source: True
+control/agent_v8.py ["_register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})"]
+control/agent_v8.py ["when = {'choose': 'before choosing', 'order': 'at the order (Aura does it when you check out)', 'end': 'at an ending without a purchase (Aura does it then)'}[entry['when']]"]
+agent_v13.py ["_register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})"]
+agent_v13.py ["when = {'choose': 'before choosing', 'order': 'at the order (Aura does it when you check out)', 'end': 'at an ending without a purchase (Aura does it then)'}[entry['when']]"]
+agent_v15.py ["_register('brief', (LIGHT,), 4000, {LIGHT: {'reasoning': {'effort': BRIEF_EFFORT}}})"]
+agent_v15.py ["when = {'choose': 'before choosing', 'order': 'at the order (Aura does it when you check out)', 'end': 'at an ending without a purchase (Aura does it then)'}[entry['when']]"]
+control/agent_v8.py:129:BRIEF_EFFORT = 'low'
+agent_v13.py:151:BRIEF_EFFORT = 'low'
+agent_v15.py:151:BRIEF_EFFORT = 'low'

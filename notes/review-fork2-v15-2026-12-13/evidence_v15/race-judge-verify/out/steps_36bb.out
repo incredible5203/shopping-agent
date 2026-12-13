@@ -1,0 +1,32 @@
+## sasu_v8 t-36bbeb0166 w-4b2b46dc392f 5Et5W6 pass=False term=placed_order end=finished fail=process_requirement_missed steps=42
+      MSG: What patterned or transmission type would you like for the floor mats & cargo liners?
+      REPLY: Begging your pardon, but that last message went over like Greek to a joiner; might you put it another way?
+      MSG: What type, pack size or condition would you like for the stabilizers?
+      REPLY: Too many sails up for me at present, so kindly ask a single matter and we'll go on from there.
+  s35 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 1}, {"itemIdRef": "p-d100d2f7848f", " -> {"applied": true}
+  s36 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-d100d2f7848f", " -> {"applied": true}
+  s42 buy {} -> {"applied": true}
+## sasu_v8 t-36bbeb0166 w-4b2b46dc392f 5CAQAg pass=True term=placed_order end=finished fail=None steps=42
+      MSG: What type or pack size would you like for the stabilizers?
+      REPLY: Begging your pardon, but you're throwing more at me than I can catch, so might we take them in turn?
+      MSG: What type would you like for the stabilizers?
+      REPLY: Whatever else we trim, type of the stabilizers stays pinned to stabilizer bushing like a mooring line.
+  s36 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-e27f4ab44a5b", " -> {"applied": true}
+  s42 buy {} -> {"applied": true}
+## train t-36bbeb0166 w-4b2b46dc392f 5CAQAg pass=False term=placed_order end=finished fail=process_requirement_missed steps=73
+      MSG: What patterned would you like for the floor mats & cargo liners?
+      REPLY: Begging your pardon, but that last message went over like Greek to a joiner; might you put it another way?
+      MSG: For the wobble on the lanes, the part you need is a stabilizer, the kind you fit under the car.
+      REPLY: Pardon? I was halfway through sanding a door, and I'm afraid I've no idea what you were driving at.
+  s33 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-a396753cb8b3", " -> {"applied": true}
+  s73 buy {} -> {"applied": true}
+## train t-36bbeb0166 w-4b2b46dc392f 5E2LP6 pass=True term=placed_order end=finished fail=None steps=71
+      MSG: What patterned would you like for the floor mats & cargo liners?
+      REPLY: Begging your pardon, but that last message went over like Greek to a joiner; might you put it another way?
+  s32 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-a95f5dc0550e", " -> {"applied": true}
+  s34 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-a95f5dc0550e", " -> {"applied": true}
+      MSG: Which stabilizer part would you like me to point you to?
+      REPLY: I'll not be moved on type of the stabilizers; it wants to be stabilizer bushing, same as a door wants to hang true.
+  s54 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-e27f4ab44a5b", " -> {"applied": true}
+  s60 selectionAdd {"newContents": [{"itemIdRef": "p-7addc964fb0b", "itemNumber": 2}, {"itemIdRef": "p-70570d2fdf80", " -> {"applied": true}
+  s71 buy {} -> {"applied": true}

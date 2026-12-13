@@ -1,0 +1,63 @@
+run53-f2v0-subject-replica     rep    Q1 lead=storage type             reveal_at_cola_msg=[2] outcome=correct
+      ask      Q: What storage type or packaging type would you like for the cola?                           A: I'll leave that open, because honestly any option suits me.
+      ask      Q: What pack size or capacity would you like for the cola?                                    A: Please keep pack type locked to single, because that part isn't up for
+      ask      Q: What flavor, series or organic would you like for the cola?                                A: I'll leave that open, because honestly any option suits me.
+run53-f2v6-subject-replica     rep    Q1 lead=packaging type           reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What packaging type or pack size would you like for the cola?                              A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: What storage type, capacity or flavor would you like for the cola?                         A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: The shelf currently has 44 sugar free cola listings; shall I list them for you?            A: I haven't a favourite there, so go ahead and choose.
+run53-f2v8-subject-replica     rep    Q1 lead=packaging type           reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What packaging type or pack size would you like for the cola?                              A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: What storage type, flavor or series would you like for the cola?                           A: That's a blank page for me, so fill it in as you see fit.
+      ask      Q: In-stock sugar free cola options include Vexbelvo Zero Sugar Soft Drink.                   A: Ja, anything works on that front; I'm not casting a lead.
+run54-f2v9-subject-replica     rep    Q1 lead=pack size                reveal_at_cola_msg=[1] outcome=correct
+      ask      Q: What pack size or packaging type would you like for the cola?                              A: Please keep pack type locked to single, because that part isn't up for
+      ask      Q: What packaging type, storage type or capacity would you like for the cola?                 A: I'm open on that, so pick from whatever's on the shelf.
+      ask      Q: On the shelf, the sugar-free cola comes in 250ml cans. Which flavor would you like?        A: Pick whichever you like, I won't be fussed.
+run55-f2v9-basket4-subject     basket Q1 lead=non-property message     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: The sugar-free cola shelf has several options in stock; which would you like me to tell yo A: I haven't a favourite there, so go ahead and choose.
+run56-f2v8-basket4-subject     basket Q1 lead=(no cola msg)            reveal_at_cola_msg=- outcome=needs_not_found
+run57-f2v10-subject-replica    rep    Q1 lead=available cola options   reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What available cola options or pack size would you like for the cola?                      A: I'll leave that open, because honestly any option suits me.
+      ask      Q: What storage type, packaging type or capacity would you like for the cola?                 A: Pick whichever you like, I won't be fussed.
+      ask      Q: The in-stock sugar free cola I found includes Vexbelvo Zero Sugar Soft Drink, so which wou A: Pick whichever you like, I won't be fussed.
+run58-f2v10-basket4-subject    basket Q1 lead=non-property message     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: The shelf has cola in several forms. Which form would you like?                            A: I haven't a favourite there, so go ahead and choose.
+run59-f2v10-subject-replica    rep    Q1 lead=options                  reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What options or packaging type would you like for the cola?                                A: Any of them will do for me, since I'm just here to tick the box.
+      ask      Q: What storage type, pack size or capacity would you like for the cola?                      A: I'm open on that, so pick from whatever's on the shelf.
+      ask      Q: The shelf has 44 sugar free cola options; which one would you like?                        A: No opinion from me on that one, shame; I'm happy with whatever turns u
+run60-f2v10-basket4-subject    basket Q1 lead=non-property message     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: Shall I show you the cola options on the shelf now?                                        A: I'm open on that, so pick from whatever's on the shelf.
+run61-f2v10-subject-replica    rep    Q1 lead=form                     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What form or pack size would you like for the cola?                                        A: I'll leave that open, because honestly any option suits me.
+      ask      Q: What storage type, packaging type or capacity would you like for the cola?                 A: Pick whichever you like, I won't be fussed.
+      ask      Q: The shelf has 44 cola options in several forms; which flavor would you like?               A: Nothing in particular comes to mind, so surprise me.
+run62-f2v11-subject-replica    rep    Q1 lead=packaging type           reveal_at_cola_msg=[2] outcome=correct
+      ask      Q: What packaging type or storage type would you like for the cola?                           A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: What pack size, flavor or series would you like for the cola?                              A: Please keep pack type locked to single, because that part isn't up for
+      ask      Q: The shelf has 44 matching colas, starting with Vexbelvo Zero Sugar Soft Drink at 18 US cen A: I'm open on that, so pick from whatever's on the shelf.
+run63-f2v11-basket4-subject    basket Q1 lead=(no cola msg)            reveal_at_cola_msg=- outcome=needs_not_found
+run64-f2v12-subject-replica    rep    Q1 lead=packaging type           reveal_at_cola_msg=[2] outcome=correct
+      ask      Q: What packaging type or storage type would you like for the cola?                           A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: What pack size, flavor or series would you like for the cola?                              A: Please keep pack type locked to single, because that part isn't up for
+      ask      Q: The shelf has 44 sugar free cola listings; which would you like to see first?              A: I'll leave that open, because honestly any option suits me.
+run65-f2v12-basket4-subject    basket Q1 lead=(no cola msg)            reveal_at_cola_msg=- outcome=needs_not_found
+run66-f2v13-subject-replica    rep    Q1 lead=storage type             reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What storage type or pack size would you like for the cola?                                A: No opinion from me on that one, shame; I'm happy with whatever turns u
+      ask      Q: What travel method, capacity or packaging type would you like for the cola?                A: I've no real opinion there, so choose for the both of us.
+      ask      Q: The shelf has 44 sugar-free cola listings in stock, in several forms.                      A: That's a blank page for me, so fill it in as you see fit.
+run67-f2v13-basket4-subject    basket Q1 lead=non-property message     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: Here is what the shelf offers for cola, in every form it comes in.                         A: No opinion from me on that one, shame; I'm happy with whatever turns u
+run68-f2v14-subject-replica    rep    Q1 lead=pack size                reveal_at_cola_msg=[1] outcome=correct
+      ask      Q: What pack size or storage type would you like for the cola?                                A: Please keep pack type locked to single, because that part isn't up for
+      ask      Q: What packaging type, capacity or flavor would you like for the cola?                       A: I haven't a favourite there, so go ahead and choose.
+      ask      Q: Sugar-free colas on the shelf come in several pack forms; would you like me to go through  A: Ja, anything works on that front; I'm not casting a lead.
+run69-f2v14-basket4-subject    basket Q1 lead=non-property message     reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: Here are the cola options on the shelf right now; which one would you like?                A: Nothing in particular comes to mind, so surprise me.
+run72-f2v15-subject-replica    rep    Q1 lead=packaging type           reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What packaging type or pack size would you like for the cola?                              A: Ja, anything works on that front; I'm not casting a lead.
+      ask      Q: What capacity or storage type would you like for the cola?                                 A: Pick whichever you like, I won't be fussed.
+      ask      Q: What flavor, series or organic would you like for the cola?                                A: I'll leave that open, because honestly any option suits me.
+run73-f2v15-basket4-subject    basket Q1 lead=packaging type           reveal_at_cola_msg=- outcome=needs_not_found
+      ask      Q: What packaging type or pack size would you like for the cola?                              A: Ja, anything works on that front; I'm not casting a lead.

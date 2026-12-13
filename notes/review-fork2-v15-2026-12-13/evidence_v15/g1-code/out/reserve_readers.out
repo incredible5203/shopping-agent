@@ -1,0 +1,51 @@
+== agent_v15.py
+1573:        self.held_questions = 1
+1574:        self.held_min_questions = 2
+2107:        return self.msg_limit - self.msg_used - max(0, self.reserve - self.gate_msgs) - self.held
+2351:        self.reserve = 0
+2352:        self.held = 0
+2443:            self.reserve = min(max(talk), self.msg_limit) if talk else 0
+2445:            room = self.msg_limit - self.reserve - self.limits.held_questions
+2446:            self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
+4382:        keep = self.tail() + self.msgs_free() + self.limits.hunt_keep // 2
+6961:        stop_at = self.step + self.left() - self.tail() - self.msgs_free() - self.limits.open_later * len(self.items) - self.limits.hunt_keep // 2
+7022:        if self.rows and self.roles.get('ask') and (self.msgs_free() > 0):
+7580:        if self.asked or not self.roles.get('ask') or self.msgs_free() <= 0:
+7627:        if self.msgs_free() <= 0:
+7636:        while self.msgs_free() > 0 and (not self.finished) and (self.left() > self.limits.question_keep) and (self.clock() < self.limits.question_by):
+7677:            if not self.held:
+7684:            if self.msg_limit - self.msg_used <= self.reserve:
+7691:        held = bool(self.held) and self.approval_due()
+7701:        self.held = 0
+7874:        if self.msgs_free() <= 1:
+10408:        self.gate_msgs = 0
+10470:        self.gate_msgs += 1
+10557:                self.gate_msgs += 1
+10584:        self.gate_msgs += 1
+12108:        if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0):
+13893:            if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0) and any((c['function']['name'] in committing for c in calls)) and (self.left() > self.limits.ask_keep) and (self.clock() <= self.li
+== control/agent_v8.py
+1237:        self.held_questions = 1
+1238:        self.held_min_questions = 2
+1763:        return self.msg_limit - self.msg_used - max(0, self.reserve - self.gate_msgs) - self.held
+1953:        self.reserve = 0
+1954:        self.held = 0
+2027:            self.reserve = min(max(talk), self.msg_limit) if talk else 0
+2029:            room = self.msg_limit - self.reserve - self.limits.held_questions
+2030:            self.held = self.limits.held_questions if again and room >= self.limits.held_min_questions else 0
+3868:        keep = self.tail() + self.msgs_free() + self.limits.hunt_keep // 2
+6453:        stop_at = self.step + self.left() - self.tail() - self.msgs_free() - self.limits.open_later * len(self.items) - self.limits.hunt_keep // 2
+6514:        if self.rows and self.roles.get('ask') and (self.msgs_free() > 0):
+7072:        if self.asked or not self.roles.get('ask') or self.msgs_free() <= 0:
+7119:        if self.msgs_free() <= 0:
+7128:        while self.msgs_free() > 0 and (not self.finished) and (self.left() > self.limits.question_keep) and (self.clock() < self.limits.question_by):
+7169:            if not self.held:
+7176:            if self.msg_limit - self.msg_used <= self.reserve:
+7183:        held = bool(self.held) and self.approval_due()
+7193:        self.held = 0
+7366:        if self.msgs_free() <= 1:
+9849:        self.gate_msgs = 0
+9909:        self.gate_msgs += 1
+9977:                self.gate_msgs += 1
+11234:        if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0):
+12628:            if not self.asked and self.roles.get('ask') and (self.msgs_free() > 0) and any((c['function']['name'] in committing for c in calls)) and (self.left() > self.limits.ask_keep) and (self.clock() <= self.li

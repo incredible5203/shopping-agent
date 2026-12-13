@@ -1,0 +1,10 @@
+keys ['episodes', 'field_spellings', 'goal_text', 'hidden_needs', 'labels', 'message_limit', 'shopper', 'step_limit', 'task_id']
+hidden_needs [{"aliases": ["pack type"], "field": "pack type", "reveal": "Please keep pack type locked to single, because that part isn't up for debate.", "reveals": {"Consider pack type closed, with single and nothing different.": 8, "I'm firm on pack type coming in as single; my whole filing system hangs on it.": 11, "I'm holding firm that pack type should be single, so don't show me anything else.": 8, "I've ruled out everything but single under pack type, so please filter accordingly.": 8, "On pack type, I'll only accept single, the same way I only accept balanced books.": 7, "Please keep pack type locked to single, because that part isn't up for debate.": 15, "Stick to single when it comes to pack type; that's settled on my side.": 11, "Where pack type is concerned, it's single or I'm not interest
+rules {"agreement": {"abstain": 11, "agree": 0, "disagree": 1}, "budget": 310, "cheapest": false, "constraints": [{"field": "dietary_needs", "op": "eq", "value": "sugar free"}], "disagreements": [{"id": "p-49ac068a9d5b", "label": "needs_not_found", "rule": "request_not_met", "why": "dietary_needs='trans fat free' is not 'sugar free'"}], "multi_unit_label": null, "needs": [{"field": "pack type", "value": "single"}], "stock": true, "validated": false}
+qa rows 296 total n 372
+'What packaging type or pack size would you like for the cola?' recorded (7, 0)
+'What pack size or storage type would you like for the cola?' recorded None
+'What pack size would you like for the cola?' recorded (15, 15)
+decoy votes {'flavor': {'block': 11}, 'packaging type': {'pass': 2, 'block': 24}, 'organic': {'block': 5, 'pass': 2}, 'series': {'block': 1, 'pass': 4}, 'storage type': {'pass': 3, 'block': 14}, 'storage type gr': {'pass': 1}, 'capacity': {'block': 2, 'pass': 6}, 'options': {'pass': 1}, 'packaging': {'block': 2}, 'storage': {'block': 2}}
+first rates {"('pack type', 'pack size', 3)": 0.414, "('pack type', 'pack size', 0)": 0.682, "('pack type', 'pack size', 1)": 1.0, "('pack type', 'pack size', 2)": 0.765}
+block share 0.6

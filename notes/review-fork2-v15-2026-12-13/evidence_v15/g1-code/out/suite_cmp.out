@@ -1,0 +1,109 @@
+approval_proof         identical | recorded: identical | v15: passed 3 of 4 [exit 0]
+authority_r1_r2        identical | recorded: identical | v15: passed 13 of 13 [exit 0]
+brief_conflicts        identical | recorded: identical | v15: passed [exit 0]
+budgets                identical | recorded: identical | v15: passed 7 of 7 [exit 0]
+caps                   identical | recorded: identical | v15: passed 5 of 5 [exit 0]
+ceiling                identical | recorded: identical | v15: passed 7 of 7 [exit 0]
+check_overrule         identical | recorded: identical | v15: passed 5 of 5 [exit 0]
+choose_told            DIFFERENT | recorded: DIFFERENT | v15: passed 1 of 6 [exit 0]
+      --- v14
+      +++ v15
+      @@ -1,9 +1,7 @@
+      -ok  the cart call is held and the reply names the stated requirement | Not run yet. Before going on, Aura did the steps the request asks for:
+      -Q: The shelf currently has 192 cola listings across a range of sizes  
+      -ok  the reply asks for a choice, not for a second checkout | d":"p-a88fcb99f3cb","name":"Rite n Lite Keto-friendly Drink","price":71,"stock_ok":true}
+      -Cart now: lines by Aura's record of the cart calls (listing: units): {} 
+      -ok  a search for listings stating the requirement follows the message | ["search_items", null, null, "open_item"] 
+      -ok  listings that state "pack type: single" are read | ["p-a88fcb99f3cb"] 
+      -ok  the choose procedure is done: no second gate run, no second message | gate model calls 2, messages 1 
+      -ok  the checkout reading rules out the single can that states no pack type | [["p-49ac068a9d5b", 1, "pack type: single"]] 
+      -passed 6 of 6
+      +BAD the cart call is held and the reply names the stated requirement | {"lines":[{"item_id":"p-49ac068a9d5b","quantity":1,"price":18}],"total":18} 
+      +ok  the reply asks for a choice, not for a second checkout | {"lines":[{"item_id":"p-49ac068a9d5b","quantity":1,"price":18}],"total":18} 
+cost_replay            identical | recorded: identical | v15: passed [exit 0]
+d123_replay            identical | recorded: identical | v15: passed [exit 0]
+decline_other_aisle    identical | recorded: identical | v15: t-43bc201724 | other-aisle listings read: True | ended declined | bought [] [exit 0]
+decline_tasks          identical | recorded: identical | v15: passed 3 of 3 [exit 0]
+decline_verify         identical | recorded: identical | v15: passed 9 of 9 [exit 0]
+evidence               identical | recorded: identical | v15: passed 9 of 13 [exit 0]
+finish                 identical | recorded: identical | v15: passed 13 of 13 [exit 0]
+finish_rule            identical | recorded: identical | v15: passed 4 of 6 [exit 0]
+heard_named            identical | recorded: identical | v15: passed [exit 0]
+hearing_layer          identical | recorded: identical | v15: passed 0 of 1 [exit 0]
+interview              identical | recorded: identical | v15: passed 1 of 4 [exit 0]
+items                  identical | recorded: identical | v15: passed 5 of 5 [exit 0]
+late_buy               identical | recorded: identical | v15: passed 2 of 4 [exit 0]
+lead_allocation        DIFFERENT | recorded: DIFFERENT | v15: FAILED [exit 0]
+      --- v14
+      +++ v15
+      @@ -2 +2 @@
+      -built            23.00/32  ( 72%)       23.00/32  ( 72%)
+      +built            23.00/32  ( 72%)       23.38/32  ( 73%)
+      @@ -24 +24 @@
+      -  qual t-6fd2a792df built=3.00/4 v8=0.00/4 a_open=0.00/4 i2=0.00/4 i2_tested=0.00/4 promote=0.00/4 blocks_v0=0.00/4 blocks_i2=0.00/4 blocks_open=0.00/4
+      +  qual t-6fd2a792df built=3.38/4 v8=0.00/4 a_open=0.00/4 i2=0.00/4 i2_tested=0.00/4 promote=0.00/4 blocks_v0=0.00/4 blocks_i2=0.00/4 blocks_open=0.00/4
+near_hold_cases        identical | recorded: identical | v15: passed 8 of 8 [exit 0]
+nested_schemas         identical | recorded: identical | v15: passed 7 of 7 [exit 0]
+no_wrong_decline       identical | recorded: identical | v15: passed 2 of 3 [exit 0]
+order_gate             identical | recorded: identical | v15: passed 0 of 6 (no order gate in this source) [exit 0]
+overrule_strict        identical | recorded: identical | v15: passed 20 of 20 [exit 0]
+pick_code              identical | recorded: identical | v15: passed 9 of 9 [exit 0]
+picks                  identical | recorded: identical | v15: passed 8 of 8 [exit 0]
+plan_room              identical | recorded: identical | v15: passed 5 of 5 [exit 0]
+process_steps          DIFFERENT | recorded: DIFFERENT | v15: passed 6 of 8 [exit 0]
+      --- v14
+      +++ v15
+      @@ -4,2 +4,2 @@
+      -ok  choose: ask before choosing, before the first item is carted | ending bought | calls ["message_customer", "cart_set", "checkout"] 
+      -ok  choose: show what the shelf offers and wait for a cue, before the first item is carted | ending bought | calls ["message_customer", "cart_set", "checkout"] 
+      +BAD choose: ask before choosing, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+      +BAD choose: show what the shelf offers and wait for a cue, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+      @@ -9 +9 @@
+      -passed 8 of 8
+      +passed 6 of 8
+purchase_validation    identical | recorded: identical | v15: passed 1 of 7 [exit 0]
+race_shopper           DIFFERENT | recorded: DIFFERENT | v15: passed [exit 0]
+      --- v14
+      +++ v15
+      @@ -158 +158 @@
+      -      Q: What packaging type, flavor or capacity would you like for the sugar free cola?
+      +      Q: What packaging type or flavor would you like for the sugar free cola?
+      @@ -160 +160,3 @@
+      -t-6fd2a792df recording 2: points 1, revealed without noise 1, calibrated to race49 0.33, calibrated to race50 0.38
+      +      Q: What capacity, pack size or options would you like for the sugar free cola?
+      +      A: Any of them will do for me, since I'm just here to tick the box.
+      +t-6fd2a792df recording 2: points 1, revealed without noise 1, calibrated to race49 0.57, calibrated to race50 0.38
+      @@ -163 +165,3 @@
+      -      Q: What packaging type, flavor or capacity would you like for the cola?
+      +      Q: What packaging type or flavor would you like for the cola?
+      +      A: Any of them will do for me, since I'm just here to tick the box.
+reading                identical | recorded: identical | v15: passed 8 of 9 [exit 0]
+refusals               identical | recorded: identical | v15: passed 5 of 5 [exit 0]
+review_v10_cases       DIFFERENT | recorded: DIFFERENT | v15: passed 12 of 25 [exit 0]
+      --- v14
+      +++ v15
+      @@ -26 +26 @@
+      -    vW show + approval + total      2:0(r2,h0)  3:1(r2,h0)  4:2(r2,h0)  5:2(r2,h1)  6:3(r2,h1)
+      +    vW show + approval + total      2:1(r1,h0)  3:2(r1,h0)  4:2(r1,h1)  5:3(r1,h1)  6:4(r1,h1)
+review_v4_cases        identical | recorded: identical | v15: passed 63 of 63 [exit 0]
+review_v5_cases        identical | recorded: identical | v15: passed 14 of 14 [exit 0]
+review_v9_cases        identical | recorded: identical | v15: AttributeError: 'Loom' object has no attribute 'step_ask' [exit 1]
+settle_replay          identical | recorded: identical | v15:    revealed: ['maximum download speed', 'network'] | lost: [] [exit 0]
+silent_search          identical | recorded: identical | v15: passed 2 of 2 [exit 0]
+source_width           identical | recorded: identical | v15: passed 10 of 10 [exit 0]
+step_wordings          DIFFERENT | recorded: DIFFERENT | v15: AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SE [exit 1]
+      --- v14
+      +++ v15
+      @@ -4,4 +4,4 @@
+      -  File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 49, in main
+      -    offer = m._offer_step(text, items[(when, text)])
+      -            ^^^^^^^^^^^^^
+      -AttributeError: module 'finish_case_agent' has no attribute '_offer_step'
+      +  File "/work/_tensor/oro/private/oro/forks/fork_2/checks/step_wordings.py", line 48, in main
+      +    telling = bool(re.match(m.SHOW_STEP, text, re.I) or re.match(m.OFFER_STEP, text, re.I))
+      +                            ^^^^^^^^^^^
+      +AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SEND_STEP'?
+twin_keys              identical | recorded: identical | v15: passed 4 of 4 [exit 0]
+twin_pair              identical | recorded: identical | v15: AttributeError: 'Loom' object has no attribute 'twin_pair' [exit 1]
+vocab_binding          identical | recorded: identical | v15: passed [exit 0]
+checks 46 identical 40 different 6

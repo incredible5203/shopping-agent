@@ -1,0 +1,22 @@
+race 52, cart writes located by tool name (hold_item, HoldToBasket, stash_to_basket):
+   ('sasu_v8', 'w-0a1d', 'post-cart non-interview') 0
+   ('sasu_v8', 'w-0a1d', 'pre-cart non-interview') 0
+   ('sasu_v8', 'w-0a1d', 'runs with no cart write found') 4
+   ('sasu_v8', 'w-8e8a', 'post-cart non-interview') 2
+   ('sasu_v8', 'w-8e8a', 'pre-cart non-interview') 0
+   ('sasu_v8', 'w-8e8a', 'runs with no cart write found') 0
+   ('sasu_v8', 'w-b8a5', 'post-cart non-interview') 3
+   ('sasu_v8', 'w-b8a5', 'pre-cart non-interview') 0
+   ('sasu_v8', 'w-b8a5', 'runs with no cart write found') 0
+   ('train', 'w-0a1d', 'post-cart non-interview') 1
+   ('train', 'w-0a1d', 'pre-cart non-interview') 1
+   ('train', 'w-0a1d', 'runs with no cart write found') 6
+   ('train', 'w-8e8a', 'post-cart non-interview') 4
+   ('train', 'w-8e8a', 'pre-cart non-interview') 0
+   ('train', 'w-8e8a', 'runs with no cart write found') 3
+   ('train', 'w-b8a5', 'post-cart non-interview') 2
+   ('train', 'w-b8a5', 'pre-cart non-interview') 9
+   ('train', 'w-b8a5', 'runs with no cart write found') 3
+If the first cart write is read from cart contents with a reader blind to hold_item (w-8e8a), every w-8e8a message counts as pre-cart:
+   train: G1-3 would read 14 instead of 10
+   sasu_v8: G1-3 would read 2 instead of 0

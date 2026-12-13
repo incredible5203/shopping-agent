@@ -1,0 +1,57 @@
+== agent_v14.py
+162:SHOW_STEP = '^\\s*(?:show|list|present|offer|share|lay out|run through|tell (?:the shopper|them|him|her|me) (?:what|which))\\b'
+2112:        return 2 if talk and self.msg_used < self.msg_limit and self.gate_due('order') else 1
+4502:        if cart and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps + keep:
+4503:            go, _ = self.gate('choose')
+7729:        searched = self.late_value_search(had, number)
+7733:    def late_value_search(self, had: list[int], asked: int=0) -> str:
+10428:    def gate_due(self, stage: str) -> bool:
+10433:    def cart_empty(self) -> bool:
+10494:        if not steps or self.finished or (not self.gate_due(stage)):
+10534:                searched = self.late_value_search(had) if told and stage in ('choose', 'order') else ''
+10582:            return self.code_gate(stage, steps, said)
+10585:    def code_gate(self, stage, steps, said):
+10591:        text = self.code_gate_text(stage, due)
+10613:    def code_gate_text(self, stage, due):
+10625:            shown = self.shelf_offer_text(due)
+10634:    def shelf_offer_text(self, due) -> str:
+10635:        showing = [p for p in due if re.match(SHOW_STEP, p['step'], re.I)]
+10774:        if cart and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps + keep:
+10775:            go, _ = self.gate('choose')
+12366:            go, said = self.gate('order')
+12791:                    go, said = self.gate('order')
+13036:            go, said = self.gate('order')
+13063:                    self.gate('end')
+13393:        go, said = self.gate('order') if not faults else (False, '')
+13567:            go, said = self.gate('order' if self.is_buy(name, args) else 'end')
+13572:        elif name == self.roles.get('cart') and self.cart_empty() and self.gate_due('choose') and self.left() >= self.limits.gate_steps:
+13573:            go, said = self.gate('choose')
+== agent_v15.py
+2111:        return 2 if talk and self.msg_used < self.msg_limit and self.gate_due('order') else 1
+7724:        searched = self.late_value_search(had, number)
+7728:    def late_value_search(self, had: list[int], asked: int=0) -> str:
+10423:    def gate_due(self, stage: str) -> bool:
+10484:        if not steps or self.finished or (not self.gate_due(stage)):
+10522:                searched = self.late_value_search(had) if told and stage == 'order' else ''
+10569:            return self.code_gate(stage, steps, said)
+10572:    def code_gate(self, stage, steps, said):
+10578:        text = self.code_gate_text(stage, due)
+10598:    def code_gate_text(self, stage, due):
+12321:            go, said = self.gate('order')
+12746:                    go, said = self.gate('order')
+12991:            go, said = self.gate('order')
+13018:                    self.gate('end')
+13348:        go, said = self.gate('order') if not faults else (False, '')
+13522:            go, said = self.gate('order' if self.is_buy(name, args) else 'end')
+== control/agent_v8.py
+1767:        return 2 if talk and self.msg_used < self.msg_limit and self.gate_due('order') else 1
+7216:        searched = self.late_value_search(had, number)
+7220:    def late_value_search(self, had: list[int], asked: int=0) -> str:
+9862:    def gate_due(self, stage: str) -> bool:
+9917:        if not steps or self.finished or (not self.gate_due(stage)):
+9944:                searched = self.late_value_search(had) if told and stage == 'order' else ''
+11436:            go, said = self.gate('order')
+11745:                    go, said = self.gate('order')
+11789:                    self.gate('end')
+12118:        go, said = self.gate('order') if not faults else (False, '')
+12284:            go, said = self.gate('order' if self.is_buy(name, args) else 'end')

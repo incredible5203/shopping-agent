@@ -1,0 +1,26 @@
+    def unstated_need(self, ident: str, number: int) -> str | None:
+        block = _fact_block(self.full.get(ident) or {}) or {}
+        pointed = {need for _, need in self.refs}
+        for owner, need in self.needs_now():
+            if owner != number or need in pointed or need in self.ref_values or (self.price_limit(need) is not None):
+                continue
+            prop, _, value = need.partition(':')
+            held = [str(v) for k, v in block.items() if _names(_spelled(prop), _spelled(k))]
+            if not held or not prop.strip() or (not value.strip()):
+                continue
+            if re.search(LIMIT_WORDS, value, re.I):
+                if re.search('\\b\\d', value) and (not any((re.search('\\b\\d', v) for v in held))):
+                    return need
+                continue
+            ways = [w for w in re.split('\\s+or\\s+', value.strip(), flags=re.I) if w.strip()]
+            if not ways or any((re.search(OPEN_NOT, w, re.I) for w in ways)):
+                continue
+            if all((self.states_value(ident, prop, w) is False for w in ways)):
+                return need
+        return None
+
+    def near_need(self, ident: str, number: int) -> tuple[str, str] | None:
+        record = self.full.get(ident) or {}
+        block = _fact_block(record) or {}
+        if not block:
+            return None

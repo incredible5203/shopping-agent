@@ -1,0 +1,13 @@
+Runtime.msgs_free                        ['gate_msgs', 'held', 'msg_limit', 'msg_used', 'reserve'] src_eq=True v14_eq=True line=2106
+Request._state                           ['held', 'msg_limit', 'msg_used', 'reserve'] src_eq=True v14_eq=True line=2341
+Request.keep_messages                    ['held', 'held_questions', 'msg_limit', 'reserve'] src_eq=True v14_eq=False line=2440
+SearchStore.single_stated                ['msgs_free'] src_eq=True v14_eq=True line=4374
+SearchOpening.first_moves                ['msgs_free'] src_eq=True v14_eq=True line=6953
+SearchOpening.widen_opening              ['msgs_free'] src_eq=True v14_eq=True line=7021
+Interview.ready_to_ask                   ['msgs_free'] src_eq=True v14_eq=True line=7579
+Interview.interview                      ['msg_limit', 'msg_used', 'msgs_free'] src_eq=True v14_eq=True line=7625
+Interview.late_question                  ['held', 'msg_limit', 'msg_used', 'reserve'] src_eq=True v14_eq=True line=7673
+Interview.ask_late                       ['held'] src_eq=True v14_eq=True line=7699
+Interview.list_now                       ['msgs_free'] src_eq=True v14_eq=True line=7872
+CartFill.early_line                      ['msgs_free'] src_eq=True v14_eq=True line=12104
+Loom.turns                               ['msgs_free'] src_eq=False v14_eq=True line=13855

@@ -1,0 +1,48 @@
+## train t-95dc5e3446 w-b8a5cf662217 5FRa6j pass=False term=placed_order end=finished fail=process_requirement_missed steps=36
+  s21 message {"line": "What processor, ram or storage would you like for the gaming laptop?"} -> {"value": "I was in the middle of feeding the birds when it came through, and now I can't make it ou
+      MSG: What processor, ram or storage would you like for the gaming laptop?
+      REPLY: I was in the middle of feeding the birds when it came through, and now I can't make it out, so could you give it to me again?
+  s25 message {"line": "Could you tell me, in plain words, what you would like fitted inside the laptop?"} -> {"value": "Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you
+      MSG: Could you tell me, in plain words, what you would like fitted inside the laptop?
+      REPLY: Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you'd tell a neighbour.
+  s26 stash_to_basket {"item_id_code": "p-00fa47057fe1", "units": 1} -> {"running_total": 42701, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s28 stash_to_basket {"item_id_code": "p-091ce8932726", "units": 1} -> {"running_total": 47983, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s32 stash_to_basket {"item_id_code": "p-0a095d6af424", "units": 2} -> {"running_total": 62581, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s35 summary_my_items {} -> {"running_total": 62581, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s36 order_end {"lookup_using": "checkout"} -> {"accepted": true}
+## train t-95dc5e3446 w-b8a5cf662217 5CAQAg pass=False term=placed_order end=finished fail=process_requirement_missed steps=94
+  s21 message {"line": "What processor, ram or storage would you like for the gaming laptop?"} -> {"value": "I was in the middle of feeding the birds when it came through, and now I can't make it ou
+      MSG: What processor, ram or storage would you like for the gaming laptop?
+      REPLY: I was in the middle of feeding the birds when it came through, and now I can't make it out, so could you give it to me again?
+  s23 message {"line": "Sorry, I couldn't make out your last reply. What would you like fitted inside the laptop,  -> {"value": "Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you
+      MSG: Sorry, I couldn't make out your last reply. What would you like fitted inside the laptop, so the games run well?
+      REPLY: Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you'd tell a neighbour.
+  s24 stash_to_basket {"item_id_code": "p-00fa47057fe1", "units": 1} -> {"running_total": 42701, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s26 stash_to_basket {"item_id_code": "p-091ce8932726", "units": 1} -> {"running_total": 47983, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s27 stash_to_basket {"item_id_code": "p-0a095d6af424", "units": 2} -> {"running_total": 62581, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s28 summary_my_items {} -> {"running_total": 62581, "selection": [{"fee": 42701, "item_pieces": 1, "ref_ref": "p-00fa47057fe1",
+  s94 order_end {"lookup_using": "checkout"} -> {"accepted": true}
+## sasu_v8 t-95dc5e3446 w-b8a5cf662217 5Et5W6 pass=False term=placed_order end=finished fail=request_not_met steps=32
+  s21 message {"line": "What storage or ram would you like for the gaming laptop?"} -> {"value": "I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after as
+      MSG: What storage or ram would you like for the gaming laptop?
+      REPLY: I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+  s22 message {"line": "What color, dimensions or laptop size would you like for the laptop sleeves or cases?"} -> {"value": "Just so you know, I'm sticking with blue when it comes to color of the laptop sleeves and
+      MSG: What color, dimensions or laptop size would you like for the laptop sleeves or cases?
+      REPLY: Just so you know, I'm sticking with blue when it comes to color of the laptop sleeves and cases, love, no matter the weather.
+  s25 stash_to_basket {"item_id_code": "p-091ce8932726", "units": 1} -> {"running_total": 5282, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", "
+  s26 stash_to_basket {"item_id_code": "p-60796338b988", "units": 2} -> {"running_total": 12280, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s27 stash_to_basket {"item_id_code": "p-00fa47057fe1", "units": 1} -> {"running_total": 54981, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s31 summary_my_items {} -> {"running_total": 54981, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s32 order_end {"lookup_using": "checkout"} -> {"accepted": true}
+## sasu_v8 t-95dc5e3446 w-b8a5cf662217 5FRa6j pass=False term=placed_order end=finished fail=process_requirement_missed steps=32
+  s21 message {"line": "What processor or ram would you like for the gaming laptop?"} -> {"value": "I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after as
+      MSG: What processor or ram would you like for the gaming laptop?
+      REPLY: I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+  s22 message {"line": "What interface, form factor or flash type would you like for the internal ssd?"} -> {"value": "I'm all at sea with that last bit, love, and I'd be grateful if you'd explain it once mor
+      MSG: What interface, form factor or flash type would you like for the internal ssd?
+      REPLY: I'm all at sea with that last bit, love, and I'd be grateful if you'd explain it once more.
+  s25 stash_to_basket {"item_id_code": "p-091ce8932726", "units": 1} -> {"running_total": 5282, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", "
+  s26 stash_to_basket {"item_id_code": "p-00fa47057fe1", "units": 1} -> {"running_total": 47983, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s27 stash_to_basket {"item_id_code": "p-0a095d6af424", "units": 2} -> {"running_total": 62581, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s31 summary_my_items {} -> {"running_total": 62581, "selection": [{"fee": 5282, "item_pieces": 1, "ref_ref": "p-091ce8932726", 
+  s32 order_end {"lookup_using": "checkout"} -> {"accepted": true}

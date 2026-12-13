@@ -1,0 +1,46 @@
+===== Loom.call_reply src@12155 v15@13385
+--- src
++++ v15
+@@ -104,0 +105,2 @@
++    if self.is_refuse(name, args) and self.order_proven('refuse call'):
++        return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
+@@ -120,0 +123,3 @@
++        turned = self.sound_end()
++        if turned:
++            return turned
+@@ -128,0 +134,3 @@
++    if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
++        self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
++        return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'
+===== CartGate.gate src@9915 v15@10482
+--- src
++++ v15
+@@ -1 +0,0 @@
+-@_part
+@@ -5,0 +5,6 @@
++    if stage == 'order' and self.gate_no and (self.gate_no[0] == self.cart_mark() + f'#{self.version}') and (self.gate_no[2] == self.step):
++        return (False, self.gate_no[1])
++    stood = self.refusal_stands() if stage == 'order' else ''
++    if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
++        self.trace.append({'kind': 'refusal_stands', 'reply': stood[:160]})
++        return (False, f'At the approval step the shopper held this basket ("{stood[:200]}"), and no message is left to ask again. Change the cart, or end without a purchase.')
+@@ -12,0 +18 @@
++    answered = False
+@@ -17,0 +24 @@
++        answered = True
+@@ -29,0 +37,3 @@
++            last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
++            if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
++                self.refused_baskets[self.basket_sig()] = last[:300]
+@@ -43,0 +54,2 @@
++                if stage == 'order' and said:
++                    self.refused_baskets.pop(self.basket_sig(), None)
+@@ -74,0 +87,2 @@
++    if not answered:
++        return self.code_gate(stage, steps, said)
+===== Loom.turns src@12590 v15@13855
+--- src
++++ v15
+@@ -3 +3 @@
+-    while not self.finished and (not self.broke) and (self.left() > 0) and (self.loop_calls < loop_cap) and (self.cost < spend_cap) and (self.clock() < self.limits.last_turn or (not self.cart_ids() and self.model_room() > self.limits.empty_room)):
++    while not self.finished and (not self.broke) and (self.left() > 0) and (self.loop_calls < loop_cap) and (self.cost < spend_cap) and (self.loop_calls < self.limits.loop_calls or self.cost < self.limits.spend_soft) and (self.clock() < self.limits.last_turn 

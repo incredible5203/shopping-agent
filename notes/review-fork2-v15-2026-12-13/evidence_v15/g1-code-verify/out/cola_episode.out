@@ -1,0 +1,33 @@
+== run66-f2v13-subject-replica
+process [{'step': 'Tell the shopper what cola options the shelf offers, in all forms', 'when': 'choose', 'messages': 1}] messages 3 ask_first []
+plan {"ask": [{"item": 1, "label": "storage type", "hint": "be stored"}, {"item": 1, "label": "pack size", "hint": "be shared on the night"}, {"item": 1, "label": "travel method", "hint": "how it'll travel"}, {"item": 1, "label": "capacity", "hint": ""}, {"item": 1, "label": "packaging type", "hint": ""}
+ask {"q": "What storage type or pack size would you like for the cola?", "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.", "at": 14.8}
+ask {"q": "What travel method, capacity or packaging type would you like for the cola?", "a": "I've no real opinion there, so choose for the both of us.", "at": 16.9}
+gate {"stage": "choose", "call": {"tool": "find_goods", "args": {"free_search_for": "sugar free cola"}}, "steps": [{"step": "Tell the shopper what cola options the shelf offers, in all forms", "done": false, "lines": []}], "hold": "", "told": [], "at": 23.7}
+gate {"stage": "choose", "call": {"tool": "contact_customer", "args": {"note_text": "The shelf has 44 sugar-free cola listings in stock, in several forms."}}, "steps": [{"step": "Tell the shopper what cola options the shelf offers, in all forms", "done": false, "lines": []}], "hold": "", "told": [], "at"
+ask {"q": "The shelf has 44 sugar-free cola listings in stock, in several forms.", "a": "That's a blank page for me, so fill it in as you see fit.", "at": 28.9}
+gate {"stage": "choose", "call": null, "steps": [{"step": "Tell the shopper what cola options the shelf offers, in all forms", "done": false, "lines": []}], "hold": "", "told": [], "at": 32.6}
+check {"cart": ["p-137822d008c1"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0, "at": 36.9}
+end {"finished": true, "steps": 13, "cost": 0.0155, "calls": 13, "at": 36.9}
+verdict needs_not_found [{'lines': [{'id': 'p-137822d008c1', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 13, 'charged': 18}]
+== run68-f2v14-subject-replica
+process [{'step': 'Tell the shopper what the shelf offers, in each form it comes', 'when': 'choose', 'messages': 1}] messages 3 ask_first ['Which cola to take, after the shelf options are shown']
+plan {"ask": [{"item": 1, "label": "pack size", "hint": "in whatever forms it comes"}, {"item": 1, "label": "storage type", "hint": "how it'll travel, be stored"}, {"item": 1, "label": "packaging type", "hint": "how it'll travel, be stored or be shared"}, {"item": 1, "label": "capacity", "hint": ""}, {"i
+ask {"q": "What pack size or storage type would you like for the cola?", "a": "Please keep pack type locked to single, because that part isn't up for debate.", "at": 10.6}
+ask {"q": "What packaging type, capacity or flavor would you like for the cola?", "a": "I haven't a favourite there, so go ahead and choose.", "at": 12.2}
+gate {"stage": "choose", "call": {"tool": "find_goods", "args": {"free_search_for": "cola sugar free"}}, "steps": [{"step": "Tell the shopper what the shelf offers, in each form it comes", "done": false, "lines": []}], "hold": "", "told": [], "at": 20.9}
+gate {"stage": "choose", "call": {"tool": "contact_customer", "args": {"note_text": "Sugar-free colas on the shelf come in several pack forms; would you like me to go through the single-pack options?"}}, "steps": [{"step": "Tell the shopper what the shelf offers, in each form it comes", "done": false, "l
+ask {"q": "Sugar-free colas on the shelf come in several pack forms; would you like me to go through the single-pack options?", "a": "Ja, anything works on that front; I'm not casting a lead.", "at": 27.8}
+gate {"stage": "choose", "call": null, "steps": [{"step": "Tell the shopper what the shelf offers, in each form it comes", "done": false, "lines": []}], "hold": "", "told": [], "at": 31.4}
+check {"cart": ["p-69148223608b"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0, "at": 59.4}
+end {"finished": true, "steps": 33, "cost": 0.02018, "calls": 18, "at": 59.4}
+verdict correct [{'lines': [{'id': 'p-69148223608b', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 33, 'charged': 71}]
+== run72-f2v15-subject-replica
+process [{'step': 'Tell the shopper what the shelf offers, in all forms', 'when': 'choose', 'messages': 1}] messages 3 ask_first ['what the shelf offers, in whatever forms it comes']
+plan {"ask": [{"item": 1, "label": "packaging type", "hint": "what the shelf offers, in whatever forms it comes"}, {"item": 1, "label": "pack size", "hint": "how it'll travel, be stored or be shared"}, {"item": 1, "label": "capacity", "hint": ""}, {"item": 1, "label": "storage type", "hint": "how it'll t
+ask {"q": "What packaging type or pack size would you like for the cola?", "a": "Ja, anything works on that front; I'm not casting a lead.", "at": 10.1}
+ask {"q": "What capacity or storage type would you like for the cola?", "a": "Pick whichever you like, I won't be fussed.", "at": 11.4}
+ask {"q": "What flavor, series or organic would you like for the cola?", "a": "I'll leave that open, because honestly any option suits me.", "at": 12.7}
+check {"cart": ["p-49ac068a9d5b"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0, "at": 23.2}
+end {"finished": true, "steps": 9, "cost": 0.00894, "calls": 11, "at": 23.2}
+verdict needs_not_found [{'lines': [{'id': 'p-49ac068a9d5b', 'how_many': 1, 'variant': None}], 'via': 'submit_purchase', 'step': 9, 'charged': 18}]

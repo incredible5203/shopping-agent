@@ -1,0 +1,18 @@
+=== race 52 budgets {'w-8e8aeb57598c': 3, 'w-0a1d70c91597': 2, 'w-b8a5cf662217': 2}
+  tools w-0a1d70c91597 ['BuyerSay', 'DataFullSpecs', 'HoldToBasket', 'ItemDescribe', 'ItemsQuery', 'OptionsLineUp', 'SummaryMyItems', 'TaskWrapUp', 'UsageNow']
+  tools w-8e8aeb57598c ['ask_shopper', 'hold_item', 'match_up_items', 'order_item', 'pass_request', 'query_listings', 'show_item', 'sift_inventory']
+  tools w-b8a5cf662217 ['item_examine', 'listings_query', 'message', 'order_end', 'shelf_narrow', 'stash_to_basket', 'summary_my_items']
+  train: runs 180 passes 54 by val {'5FRa6j': 25, '5CAQAg': 29} vals {'5FRa6j': 90, '5CAQAg': 90}; unused-msg runs 10 by val {'5FRa6j': 5, '5CAQAg': 5} by world {'w-0a1d': 5, 'w-b8a5': 4, 'w-8e8a': 1}; zero-msg 0
+  sasu_v8: runs 180 passes 60 by val {'5Et5W6': 29, '5FRa6j': 31} vals {'5Et5W6': 90, '5FRa6j': 90}; unused-msg runs 2 by val {'5Et5W6': 1, '5FRa6j': 1} by world {'w-0a1d': 1, 'w-b8a5': 1}; zero-msg 0
+=== race 51 budgets {'w-796213a6028e': 3, 'w-4b2b46dc392f': 2, 'w-6000c8c0d806': 3}
+  tools w-4b2b46dc392f ['buy', 'buyerMessage', 'hunt', 'itemInspect', 'itemsBag', 'listingsLineUp', 'refuseNow', 'selectionAdd']
+  tools w-6000c8c0d806 ['DescribeItem', 'ExploreShelf', 'HoldSelection', 'MessageBuyer', 'MyItemsSummary', 'OrderItem', 'RefuseNow', 'SearchListings', 'TechnicalData']
+  tools w-796213a6028e ['bagList', 'buyItem', 'passOrder', 'queryItems', 'read', 'sayBuyer', 'setToCart']
+  train: runs 180 passes 39 by val {'5CAQAg': 22, '5E2LP6': 17} vals {'5CAQAg': 90, '5E2LP6': 90}; unused-msg runs 14 by val {'5CAQAg': 4, '5E2LP6': 10} by world {'w-6000': 9, 'w-4b2b': 4, 'w-7962': 1}; zero-msg 6
+  sasu_v8: runs 180 passes 50 by val {'5Et5W6': 23, '5CAQAg': 27} vals {'5Et5W6': 90, '5CAQAg': 90}; unused-msg runs 5 by val {'5Et5W6': 2, '5CAQAg': 3} by world {'w-6000': 5}; zero-msg 2
+=== race 50 budgets {'w-fd20e8e53ab7': 3, 'w-9cae654f0769': 3, 'w-211220fc0605': 3}
+  tools w-211220fc0605 ['finalizeNow', 'itemsSeek', 'listBag', 'offerRead', 'optionsLineUp', 'orderStandDown', 'stashToCart', 'userSay']
+  tools w-9cae654f0769 ['examine_offer', 'finalize_order', 'hunt_items', 'match_up_items', 'message', 'my_items_summary', 'refuse', 'set_selection']
+  tools w-fd20e8e53ab7 ['abstainOrder', 'addToCart', 'bagItems', 'finalizeOrder', 'hunt', 'inspectOffer', 'say']
+  train: runs 180 passes 61 by val {'5CAQAg': 32, '5FRa6j': 29} vals {'5CAQAg': 90, '5FRa6j': 90}; unused-msg runs 3 by val {'5CAQAg': 1, '5FRa6j': 2} by world {'w-9cae': 2, 'w-2112': 1}; zero-msg 0
+  sasu_v8: runs 180 passes 68 by val {'5DZsey': 33, '5Et5W6': 35} vals {'5DZsey': 90, '5Et5W6': 90}; unused-msg runs 1 by val {'5Et5W6': 1} by world {'w-2112': 1}; zero-msg 0

@@ -1,0 +1,91 @@
+##### Request.keep_messages: EQUAL to source
+##### SearchDepth.run_cart: EQUAL to source
+##### CartGate.gate_due: EQUAL to source
+##### CartGate.gate: 16 differing lines
+--- source:CartGate.gate@9915
++++ v15:CartGate.gate@10482
+@@ -1 +0,0 @@
+-@_part
+@@ -5,0 +5,6 @@
++        if stage == 'order' and self.gate_no and self.gate_no[0] == self.cart_mark() + f'#{self.version}' and self.gate_no[2] == self.step:
++            return (False, self.gate_no[1])
++        stood = self.refusal_stands() if stage == 'order' else ''
++        if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
++            self.trace.append({'kind': 'refusal_stands', 'reply': stood[:160]})
++            return (False, f'At the approval step the shopper held this basket ("{stood[:200]}"), and no message is left to ask again. Change the cart, or end without a purchase.')
+@@ -12,0 +18 @@
++        answered = False
+@@ -17,0 +24 @@
++            answered = True
+@@ -29,0 +37,3 @@
++                last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
++                if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
++                    self.refused_baskets[self.basket_sig()] = last[:300]
+@@ -43,0 +54,2 @@
++                    if stage == 'order' and said:
++                        self.refused_baskets.pop(self.basket_sig(), None)
+@@ -74,0 +87,2 @@
++        if not answered:
++            return self.code_gate(stage, steps, said)
+##### CartGate.code_gate: 25 differing lines
+--- source:CartGate.code_gate@0
++++ v15:CartGate.code_gate@10572
+@@ -0,0 +1,25 @@
++def code_gate(self, stage, steps, said):
++        done = 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else ''
++        events = bool(self.notes) or self.refused_at >= 0
++        due = [p for p in steps if p['messages'] > 0 and (events or not p.get('conditional')) and (not (stage == 'order' and p in self.total_steps(steps) and self.total_told))]
++        if not due or not self.roles.get('ask') or self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps:
++            return (True, done)
++        text = self.code_gate_text(stage, due)
++        if not text or self.forbids_message(text):
++            return (True, done)
++        batch = self.send([(1, '', text)], 1)
++        if not batch:
++            return (True, done)
++        self.gate_msgs += 1
++        reply = batch[0][2]
++        said.append(f'Q: {text}\nA: {reply}')
++        self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
++        if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
++            if stage == 'order':
++                self.refused_baskets[self.basket_sig()] = str(reply or '')[:300]
++            self.version += 1
++            return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
++        self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
++        if stage == 'order':
++            self.refused_baskets.pop(self.basket_sig(), None)
++        return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))
+##### CartGate.code_gate_text: 13 differing lines
+--- source:CartGate.code_gate_text@0
++++ v15:CartGate.code_gate_text@10598
+@@ -0,0 +1,13 @@
++def code_gate_text(self, stage, due):
++        core = '; '.join((_step_core(p['step']) for p in due)).strip(' ;')[:240]
++        if stage == 'order':
++            total = self.cart_total()
++            unit = ' '.join(str(self.brief.get('budget_unit') or '').split())
++            amount = '' if total is None else (str(int(total)) if float(total).is_integer() else f'{total:.2f}')
++            lines = len([i for i in self.cart_ids() if (self.held_units(i) or 0) > 0])
++            basket = f" The basket holds {lines} line{'s' if lines != 1 else ''}" + (f', total {amount} {unit}'.rstrip() if amount else '') + '.'
++            if any((re.search(APPROVAL_ASK, p['step'], re.I) for p in due)):
++                return f'Before I place the order:{basket} Shall I go ahead?'
++            return f'Before I place the order, as you asked: {core}.{basket} Is that all right?'
++        missing = [item.name for number, item in enumerate(self.items, 1) if not self.has_candidate(number)] or [item.name for item in self.items]
++        return f"Before I end without a purchase: I could not find {', '.join(missing)} that meets everything you asked for."
+##### CartGate.gate_prompt: EQUAL to source
+##### CartLines.set_cart: EQUAL to source
+##### Loom.call_reply: 8 differing lines
+--- source:Loom.call_reply@12155
++++ v15:Loom.call_reply@13385
+@@ -104,0 +105,2 @@
++        if self.is_refuse(name, args) and self.order_proven('refuse call'):
++            return 'Not run: every requested item has a listing whose record states every requirement in force, so ending without a purchase cannot be right; Aura checked out with those listings. [episode finished]'
+@@ -120,0 +123,3 @@
++            turned = self.sound_end()
++            if turned:
++                return turned
+@@ -128,0 +134,3 @@
++        if self.is_buy(name, args) and self.left() < self.limits.gate_steps and self.refusal_stands():
++            self.trace.append({'kind': 'refusal_stands', 'reply': self.refusal_stands()[:160]})
++            return f'Not run (no step used): at the approval step the shopper held this basket ("{self.refusal_stands()[:200]}"), and no step is left to ask again. Change the cart, or end without a purchase.'

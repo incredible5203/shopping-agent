@@ -1,0 +1,126 @@
+==================== t-95dc5e3446
+-- sasu_v8 5Et5W6 fail fc=request_not_met term=placed_order steps=32 first_write=(24, 0) writes=3
+   m1 s20 pre  > What storage or ram would you like for the gaming laptop?
+            < I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+   m2 s21 pre  > What color, dimensions or laptop size would you like for the laptop sleeves or cases?
+            < Just so you know, I'm sticking with blue when it comes to color of the laptop sleeves and cases, love, no matter the weather.
+-- sasu_v8 5FRa6j fail fc=process_requirement_missed term=placed_order steps=32 first_write=(24, 0) writes=3
+   m1 s20 pre  > What processor or ram would you like for the gaming laptop?
+            < I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+   m2 s21 pre  > What interface, form factor or flash type would you like for the internal ssd?
+            < I'm all at sea with that last bit, love, and I'd be grateful if you'd explain it once more.
+-- train 5FRa6j fail fc=process_requirement_missed term=placed_order steps=36 first_write=(25, 0) writes=3
+   m1 s20 pre  > What processor, ram or storage would you like for the gaming laptop?
+            < I was in the middle of feeding the birds when it came through, and now I can't make it out, so could you give it to me again?
+   m2 s24 pre  > Could you tell me, in plain words, what you would like fitted inside the laptop?
+            < Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you'd tell a neighbour.
+-- train 5CAQAg fail fc=process_requirement_missed term=placed_order steps=94 first_write=(23, 0) writes=3
+   m1 s20 pre  > What processor, ram or storage would you like for the gaming laptop?
+            < I was in the middle of feeding the birds when it came through, and now I can't make it out, so could you give it to me again?
+   m2 s22 pre  > Sorry, I couldn't make out your last reply. What would you like fitted inside the laptop, so the games run well?
+            < Pardon me, I'm not following that at all, and I'd be happy if you'd say it in the way you'd tell a neighbour.
+==================== t-a6e92f6d66
+-- sasu_v8 5Et5W6 fail fc=not_the_best_option term=placed_order steps=44 first_write=(17, 0) writes=2
+   m1 s9 pre  > What storage or display would you like for the business laptop?
+            < As for storage, I am holding to 1 tb, just as I hold to my early start.
+   m2 s10 pre  > What memory, processor or operating system would you like for the business laptop?
+            < Any of them would serve me, as I am equally content with each.
+-- sasu_v8 5FRa6j fail fc=not_the_best_option term=placed_order steps=44 first_write=(17, 0) writes=2
+   m1 s9 pre  > What storage or processor would you like for the business laptop?
+            < As for storage, I am holding to 1 tb, just as I hold to my early start.
+   m2 s10 pre  > What memory, display or operating system would you like for the business laptop?
+            < Please pose your questions in sequence rather than stacking them like plates.
+-- train 5FRa6j fail fc=not_the_best_option term=placed_order steps=44 first_write=(18, 0) writes=1
+   m1 s9 pre  > What storage, processor or memory would you like for the business laptop?
+            < I will accept only 1 tb regarding storage, the way I accept only exact change for the coffee fund.
+   m2 s17 pre  > The shelf size is 1 TB of storage, so I will only consider laptops with that.
+            < All the same to me, honestly.
+-- train 5CAQAg fail fc=process_requirement_missed term=placed_order steps=44 first_write=(24, 0) writes=1
+   m1 s10 pre  > What storage or processor would you like for the business laptop?
+            < I will accept only 1 tb regarding storage, the way I accept only exact change for the coffee fund.
+   m2 s11 pre  > What memory, display or operating system would you like for the business laptop?
+            < Slow down and ask only one thing now, the way one adds salt gradually.
+==================== t-ab4b7d1c62
+-- sasu_v8 5Et5W6 PASS fc=None term=placed_order steps=45 first_write=(21, 0) writes=1
+   m1 s11 pre  > What color or style would you like for the denim jacket?
+            < On style, I'll stay with the sort that goes along with whatever the listing for Koqimo's denim jackets, the one with material denim, neckline hooded and closure single breasted gives, either straight out or by way of a listing it names, and that's the anchor I'm dropping, love.
+   m2 s12 pre  > What material, fit or gender would you like for the denim jacket?
+            < Whichever you like, pet, I'd be content, as I'm not one to quarrel over the small things.
+-- sasu_v8 5FRa6j PASS fc=None term=placed_order steps=45 first_write=(21, 0) writes=1
+   m1 s11 pre  > What color or style would you like for the denim jacket?
+            < On style, I'll stay with the sort that goes along with whatever the listing for Koqimo's denim jackets, the one with material denim, neckline hooded and closure single breasted gives, either straight out or by way of a listing it names, and that's the anchor I'm dropping, love.
+   m2 s12 pre  > What material, fit or gender would you like for the denim jacket?
+            < Whichever you like, pet, I'd be content, as I'm not one to quarrel over the small things.
+-- train 5FRa6j fail fc=process_requirement_missed term=placed_order steps=43 first_write=(16, 0) writes=3
+   m1 s11 pre  > What pattern, sleeve length or fit would you like for the denim jacket?
+            < If you could space them out for me, pet, I'd manage far better.
+   m2 s15 pre  > What picture do you have in mind for your jacket?
+            < Whichever you like, pet, I'd be content, as I'm not one to quarrel over the small things.
+-- train 5CAQAg PASS fc=None term=placed_order steps=43 first_write=(15, 0) writes=1
+   m1 s11 pre  > What pattern, style or fit would you like for the denim jacket?
+            < If you could space them out for me, pet, I'd manage far better.
+   m2 s12 pre  > What does the picture in your mind look like?
+            < I'm sorry to be firm, but style would have to land on the sort that goes along with whatever the listing for Koqimo's denim jackets, the one with material denim, neckline hooded and closure single breasted gives, either straight out or by way of a listing it names or I'd lose sleep.
+==================== t-c240ec8abd
+-- sasu_v8 5Et5W6 fail fc=not_the_best_option term=placed_order steps=46 first_write=(15, 0) writes=3
+   m1 s13 pre  > What sneaker height or gender would you like for the sneakers?
+            < My late husband would have had an opinion, but I haven't, so pick whatever sits well.
+   m2 s14 pre  > What sneaker type, size or material would you like for the sneakers?
+            < My late husband would have had an opinion, but I haven't, so pick whatever sits well.
+-- sasu_v8 5FRa6j fail fc=not_the_best_option term=placed_order steps=43 first_write=(12, 0) writes=3
+   m1 s10 pre  > What sneaker height or sneaker type would you like for the sneakers?
+            < My late husband would have had an opinion, but I haven't, so pick whatever sits well.
+   m2 s11 pre  > What material, size or gender would you like for the sneakers?
+            < My late husband would have had an opinion, but I haven't, so pick whatever sits well.
+-- train 5FRa6j fail fc=not_the_best_option term=placed_order steps=46 first_write=(16, 0) writes=3
+   m1 s13 pre  > What sneaker height, material or fa pattern would you like for the sneakers?
+            < There's no wind blowing for any option there, love, so whatever you fancy is welcome.
+   m2 s15 pre  > How would you like the shoe to sit against your leg and meet the hem of what you wear?
+            < Any of them would do me grand, dear, since I'm only here to enjoy the sail.
+-- train 5CAQAg PASS fc=None term=placed_order steps=46 first_write=(12, 0) writes=6
+   m1 s10 pre  > What sneaker height, gender or material would you like for the sneakers?
+            < There's no wind blowing for any option there, love, so whatever you fancy is welcome.
+   m2 s11 pre  > How would you like the shoe to sit against your leg and meet the hem of your outfit?
+            < Any of them would do me grand, dear, since I'm only here to enjoy the sail.
+==================== t-ab6cc3239c
+-- sasu_v8 5Et5W6 fail fc=process_requirement_missed term=placed_order steps=130 first_write=(37, 0) writes=6
+   m1 s26 pre  > What colour or processor would you like for the gaming laptops?
+            < Sorry now, my glasses are in the other room and so is my understanding, could you tell me again more gently?
+   m2 s27 pre  > What color, laptop size or pattern would you like for the laptop sleeves or cases?
+            < I'd be grateful if you'd ask me in turn, like boats going through a lock, rather than all together.
+-- sasu_v8 5FRa6j fail fc=process_requirement_missed term=placed_order steps=78 first_write=(62, 0) writes=4
+   m1 s26 pre  > What look beside tote with knitting or storage would you like for the gaming laptops?
+            < Sorry now, my glasses are in the other room and so is my understanding, could you tell me again more gently?
+   m2 s27 pre  > What color, pattern or laptop size would you like for the laptop sleeves or cases?
+            < I'd be grateful if you'd ask me in turn, like boats going through a lock, rather than all together.
+-- train 5FRa6j fail fc=process_requirement_missed term=placed_order steps=130 first_write=(39, 0) writes=6
+   m1 s26 pre  > What color, laptop size or dimensions would you like for the laptop sleeves or cases?
+            < The questions are coming at me like waves on a rough day, so would you let me take each as it comes?
+   m2 s38 pre  > How would you like the whole shopping to look once it's all put together?
+            < Take it gently, dear, and give me only the first question now, so I can think it through over my tea.
+-- train 5CAQAg fail fc=process_requirement_missed term=placed_order steps=77 first_write=(40, 0) writes=8
+   m1 s26 pre  > What color, laptop size or dimensions would you like for the laptop sleeves or cases?
+            < The questions are coming at me like waves on a rough day, so would you let me take each as it comes?
+   m2 s39 pre  > How would you like the look to sit alongside the other items?
+            < Sorry now, my glasses are in the other room and so is my understanding, could you tell me again more gently?
+==================== t-c5b66ddbe2
+-- sasu_v8 5Et5W6 fail fc=process_requirement_missed term=placed_order steps=49 first_write=(19, 0) writes=4
+   m1 s17 pre  > What pattern or clothing material would you like for the denim jacket?
+            < The questions are coming at me like waves on a rough day, so would you let me take each as it comes?
+   m2 s18 pre  > What pattern would you like for the denim jacket?
+            < I'm sorry to be slow, dear, but I'd be glad if you'd tell me again what you were after asking.
+-- sasu_v8 5FRa6j fail fc=process_requirement_missed term=placed_order steps=49 first_write=(19, 0) writes=4
+   m1 s17 pre  > What pattern or size class would you like for the denim jacket?
+            < That went by like a boat in the fog, so could you bring it round again, please?
+   m2 s18 pre  > What material, gender or closure would you like for the sneakers?
+            < I'm writing with one finger by the window, love, so please send the matters in order and I'll answer each.
+-- train 5FRa6j fail fc=process_requirement_missed term=placed_order steps=25 first_write=(19, 0) writes=2
+   m1 s17 pre  > What clothing material or style would you like for the denim jacket?
+            < The questions are coming at me like waves on a rough day, so would you let me take each as it comes?
+   m2 s18 pre  > What clothing material would you like for the denim jacket?
+            < I'm afraid that one sailed straight over me, dear, so would you mind giving it to me again?
+-- train 5CAQAg fail fc=process_requirement_missed term=placed_order steps=25 first_write=(19, 0) writes=2
+   m1 s17 pre  > What clothing material, style or material would you like for the denim jackets?
+            < That went by like a boat in the fog, so could you bring it round again, please?
+   m2 s18 pre  > Could you tell me which clothing material or style you would like for the denim jackets?
+            < I'd be grateful if you'd ask me in turn, like boats going through a lock, rather than all together.

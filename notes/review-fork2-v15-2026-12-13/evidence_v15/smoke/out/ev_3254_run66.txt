@@ -1,0 +1,20 @@
+{"kind": "brief_conflicts", "found": [], "at": 5.3}
+{"kind": "forbidden", "steps": [{"step": "Offering a substitute product when nothing matching the request is found", "approval": false}], "at": 5.3}
+BRIEF messages 3 steps 38 ask_first [] process []
+   items [{"name": "cola", "shelf": "", "quantity": 1, "budget": 126, "pick": "any", "musts": ["pack type: one can or one bottle, not a multipack"]}]
+{"kind": "turn", "text": "", "calls": [{"name": "find_goods", "arguments": "{\"free_search_for\":\"cola\"}"}], "at": 6.4}
+{"kind": "turn", "text": "", "calls": [{"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-461880415d96\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-3b21626173d3\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-137822d008c1\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-49ac068a9d5b\"}"}], "at": 7.7}
+{"kind": "plan", "ask": [{"item": 1, "label": "flavor", "hint": ""}, {"item": 1, "label": "series", "hint": ""}, {"item": 1, "label": "capacity", "hint": ""}, {"item": 1, "label": "packaging type", "hint": ""}, {"item": 1, "label": "dietary needs", "hint": ""}, {"item": 1, "label": "organic", "hint": ""}, {"item": 1, "label": "storage type", "hint": ""}], "lanes": {"1": ["flavor", "series", "capacity", "packaging type", "dietary needs", "organic", "storage type", "pack size"]}, "at": 9.0}
+{"kind": "ask", "q": "What flavor or series would you like for the cola?", "a": "I'll leave that open, because honestly any option suits me.", "at": 9.0}
+{"kind": "list_settled", "item": 1, "done": ["flavor", "series"], "next": [], "short": true, "at": 10.0}
+{"kind": "ask", "q": "What capacity or packaging type would you like for the cola?", "a": "I've no real opinion there, so choose for the both of us.", "at": 10.0}
+{"kind": "list_settled", "item": 1, "done": ["capacity", "packaging type"], "next": [], "short": true, "at": 11.4}
+{"kind": "ask", "q": "What dietary needs, organic or storage type would you like for the cola?", "a": "I've no real opinion there, so choose for the both of us.", "at": 11.4}
+{"kind": "list_settled", "item": 1, "done": ["dietary needs", "organic", "storage type"], "next": [], "short": true, "at": 13.4}
+{"kind": "turn", "text": "The Vexbelvo Zero Sugar 1 x 320ml can (p-49ac068a9d5b) is in stock at 18 cents. Its packaging type is cans, with pack size 1, so it's a single can rather than a multipack, and it's within budget. I'll add it to the bag.", "calls": [{"name": "put_quantity", "arguments": "{\"article\":\"p-49ac068a9d5b\",\"verb_type\":\"plus\",\"count_needed\":1}"}], "at": 16.3}
+{"kind": "turn", "text": "", "calls": [{"name": "submit_purchase", "arguments": "{}"}], "at": 16.9}
+{"kind": "reread", "ids": ["p-49ac068a9d5b"], "changed": 0, "at": 16.9}
+{"kind": "silent_search", "line": "p-49ac068a9d5b", "need": "pack type: one can or one bottle, not a multipack", "best": null, "moved": false, "at": 17.2}
+{"kind": "check", "cart": ["p-49ac068a9d5b"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0, "at": 19.8}
+{"kind": "end", "finished": true, "steps": 9, "cost": 0.00797, "calls": 10, "at": 19.8}
+calls 11

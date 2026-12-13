@@ -1,0 +1,265 @@
+====================================================================================================
+train t-2a1f5b1683 5FRa6j failed w-b8a5cf662217 steps 50 step_count 50 tool_calls 50
+  end_reason "agent_stopped" termination "no_final_order" failure "did_not_finish"
+  issues []
+  diag "available"
+  query null
+  [11] message {"line": "What color or shape would you like for the hanging planter?"}
+       -> {"value": "I've never given it a thought, to be honest, so I'm in your hands on that."}
+  [11] SHOPPER: "I've never given it a thought, to be honest, so I'm in your hands on that."
+  [12] message {"line": "What material, style or pack size would you like for the hanging planter?"}
+       -> {"value": "I've never given it a thought, to be honest, so I'm in your hands on that."}
+  [12] SHOPPER: "I've never given it a thought, to be honest, so I'm in your hands on that."
+  [13] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [14] summary_my_items {}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [45] stash_to_basket {"item_id_code": "p-0bc26d081d24", "units": 1}
+       -> {"running_total": 1329, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}, {"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [46] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 0}
+       -> {"running_total": 569, "selection": [{"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [47] summary_my_items {}
+       -> {"running_total": 569, "selection": [{"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [48] stash_to_basket {"item_id_code": "p-0bc26d081d24", "units": 0}
+       -> {"running_total": 0, "selection": []}
+  [49] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [50] order_end {"lookup_using": "checkout"}
+       -> {"observation": {"accepted": true}, "refusal": ["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]}
+  first end call at step 50 cart writes before it 5
+====================================================================================================
+train t-427b025a79 5FRa6j failed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "agent_stopped" termination "no_final_order" failure "did_not_finish"
+  issues []
+  diag "available"
+  query null
+  [12] BuyerSay {"ReplyMsg": "What ball diameter or material would you like for the Christmas decoration & models?"}
+       -> {"value": "Slow down and ask only one thing now, the way one adds salt gradually."}
+  [12] SHOPPER: "Slow down and ask only one thing now, the way one adds salt gradually."
+  [13] BuyerSay {"ReplyMsg": "What ball diameter would you like for the Christmas decoration & models?"}
+       -> {"value": "I have no opinion here, just as I have none on which tea the break room stocks."}
+  [13] SHOPPER: "I have no opinion here, just as I have none on which tea the break room stocks."
+  [43] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-01c5a59a5c4e", "QtyWanted": 1}]}
+       -> {"was_fine": true}
+  [44] HoldToBasket {"FullPicks": []}
+       -> {"was_fine": true}
+  [45] TaskWrapUp {"Details": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.", "LookupUsing": "no_order"}
+       -> {"observation": {"was_fine": true}, "refusal": ["Leave color off the list of conditions now."]}
+  [46] TaskWrapUp {"Details": "p-01c5a59a5c4e", "LookupUsing": "commit"}
+       -> {"fobudu": {"call_issue": "E49"}, "lozo": ["Leave color off the list of conditions now."]}
+  first end call at step 45 cart writes before it 2
+====================================================================================================
+train t-88b1a1a9da 5FRa6j failed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "agent_stopped" termination "no_final_order" failure "did_not_finish"
+  issues []
+  diag "available"
+  query null
+  [17] BuyerSay {"ReplyMsg": "What style or material would you like for the christmas decoration & models?"}
+       -> {"value": "Any of them would serve me, as I am equally content with each."}
+  [17] SHOPPER: "Any of them would serve me, as I am equally content with each."
+  [18] BuyerSay {"ReplyMsg": "What options, size or color would you like for the christmas decoration & models?"}
+       -> {"value": "Let us take a single item per round, as I am no good with a crowded plate."}
+  [18] SHOPPER: "Let us take a single item per round, as I am no good with a crowded plate."
+  [44] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-ef69701ae66e", "QtyWanted": 1}]}
+       -> {"was_fine": true}
+  [45] HoldToBasket {"FullPicks": []}
+       -> {"was_fine": true}
+  [46] TaskWrapUp {"Details": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.", "LookupUsing": "no_order"}
+       -> {"observation": {"was_fine": true}, "refusal": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  first end call at step 46 cart writes before it 2
+====================================================================================================
+train t-427b025a79 5CAQAg passed w-0a1d70c91597 steps 44 step_count 44 tool_calls 44
+  end_reason "finished" termination "placed_order" failure null
+  issues []
+  diag "available"
+  query null
+  [17] BuyerSay {"ReplyMsg": "What color or options would you like for the Christmas decoration & models?"}
+       -> {"value": "All the same to me, honestly."}
+  [17] SHOPPER: "All the same to me, honestly."
+  [18] BuyerSay {"ReplyMsg": "What size, material or ball diameter would you like for the Christmas decoration & models?"}
+       -> {"value": "I have no opinion here, just as I have none on which tea the break room stocks."}
+  [18] SHOPPER: "I have no opinion here, just as I have none on which tea the break room stocks."
+  [42] TaskWrapUp {"Details": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.", "LookupUsing": "no_order"}
+       -> {"observation": {"was_fine": true}, "refusal": ["Leave color off the list of conditions now."]}
+  [43] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-b3a263d9d39e", "QtyWanted": 1}]}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["Leave color off the list of conditions now."]}
+  [44] TaskWrapUp {"Details": "p-b3a263d9d39e", "LookupUsing": "commit"}
+       -> {"was_fine": true}
+  first end call at step 42 cart writes before it 0
+====================================================================================================
+train t-88b1a1a9da 5CAQAg failed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "finished" termination "placed_order" failure "not_the_best_option"
+  issues []
+  diag "available"
+  query null
+  [10] BuyerSay {"ReplyMsg": "What style, color or material would you like for the christmas decoration & models?"}
+       -> {"value": "Any of them would serve me, as I am equally content with each."}
+  [10] SHOPPER: "Any of them would serve me, as I am equally content with each."
+  [44] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-ef69701ae66e", "QtyWanted": 1}]}
+       -> {"was_fine": true}
+  [45] TaskWrapUp {"LookupUsing": "commit"}
+       -> {"observation": {"was_fine": true}, "refusal": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  [46] TaskWrapUp {"LookupUsing": "commit"}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  first end call at step 45 cart writes before it 1
+====================================================================================================
+train t-2a1f5b1683 5CAQAg failed w-b8a5cf662217 steps 50 step_count 50 tool_calls 50
+  end_reason "agent_stopped" termination "no_final_order" failure "did_not_finish"
+  issues []
+  diag "available"
+  query null
+  [11] message {"line": "What color or shape would you like for the hanging planter?"}
+       -> {"value": "I've never given it a thought, to be honest, so I'm in your hands on that."}
+  [11] SHOPPER: "I've never given it a thought, to be honest, so I'm in your hands on that."
+  [12] message {"line": "What material, style or pack size would you like for the hanging planter?"}
+       -> {"value": "I've never given it a thought, to be honest, so I'm in your hands on that."}
+  [12] SHOPPER: "I've never given it a thought, to be honest, so I'm in your hands on that."
+  [13] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [39] summary_my_items {}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [45] stash_to_basket {"item_id_code": "p-0bc26d081d24", "units": 1}
+       -> {"running_total": 1329, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}, {"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [46] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 0}
+       -> {"running_total": 569, "selection": [{"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [47] summary_my_items {}
+       -> {"running_total": 569, "selection": [{"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [48] stash_to_basket {"item_id_code": "p-0bc26d081d24", "units": 0}
+       -> {"running_total": 0, "selection": []}
+  [49] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [50] order_end {"lookup_using": "checkout"}
+       -> {"observation": {"accepted": true}, "refusal": ["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]}
+  first end call at step 50 cart writes before it 5
+====================================================================================================
+sasu t-2a1f5b1683 5Et5W6 failed w-b8a5cf662217 steps 49 step_count 49 tool_calls 49
+  end_reason "finished" termination "placed_order" failure "not_the_best_option"
+  issues []
+  diag "available"
+  query null
+  [12] message {"line": "What color or shape would you like for the hanging planter?"}
+       -> {"value": "There's no wind blowing for any option there, love, so whatever you fancy is welcome."}
+  [12] SHOPPER: "There's no wind blowing for any option there, love, so whatever you fancy is welcome."
+  [13] message {"line": "What material, style or pack size would you like for the hanging planter?"}
+       -> {"value": "That's one I could go either side of, so I'll leave the choosing to you."}
+  [13] SHOPPER: "That's one I could go either side of, so I'll leave the choosing to you."
+  [14] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [39] summary_my_items {}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [45] order_end {"lookup_using": "checkout"}
+       -> {"observation": {"accepted": true}, "refusal": ["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]}
+  [47] stash_to_basket {"item_id_code": "p-0bc26d081d24", "units": 1}
+       -> {"running_total": 1329, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}, {"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [48] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 0}
+       -> {"running_total": 569, "selection": [{"fee": 569, "item_pieces": 1, "ref_ref": "p-0bc26d081d24", "title": "Amazon Brand – Torvexdor Mid-Century 2-Toned Stoneware Planter, 5.7\"H, Pink"}]}
+  [49] order_end {"lookup_using": "checkout"}
+       -> {"accepted": true}
+  first end call at step 45 cart writes before it 1
+====================================================================================================
+sasu t-427b025a79 5Et5W6 passed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "finished" termination "placed_order" failure null
+  issues []
+  diag "available"
+  query null
+  [17] BuyerSay {"ReplyMsg": "What material or ball diameter would you like for the Christmas decoration & models?"}
+       -> {"value": "Too many questions are piling up like unopened mail, so take them in turn."}
+  [17] SHOPPER: "Too many questions are piling up like unopened mail, so take them in turn."
+  [18] BuyerSay {"ReplyMsg": "What material would you like for the Christmas decoration & models?"}
+       -> {"value": "Nothing in mind on that one, so pick freely."}
+  [18] SHOPPER: "Nothing in mind on that one, so pick freely."
+  [44] TaskWrapUp {"Details": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.", "LookupUsing": "no_order"}
+       -> {"observation": {"was_fine": true}, "refusal": ["Leave color off the list of conditions now."]}
+  [45] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-7757a955e579", "QtyWanted": 1}]}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["Leave color off the list of conditions now."]}
+  [46] TaskWrapUp {"Details": "p-7757a955e579", "LookupUsing": "commit"}
+       -> {"was_fine": true}
+  first end call at step 44 cart writes before it 0
+====================================================================================================
+sasu t-88b1a1a9da 5Et5W6 failed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "finished" termination "placed_order" failure "not_the_best_option"
+  issues []
+  diag "available"
+  query null
+  [14] BuyerSay {"ReplyMsg": "What color or size would you like for the christmas decoration & models?"}
+       -> {"value": "I hold no view on it, so use your own judgment."}
+  [14] SHOPPER: "I hold no view on it, so use your own judgment."
+  [15] BuyerSay {"ReplyMsg": "What material, type or height would you like for the christmas decoration & models?"}
+       -> {"value": "Skip that question, as I am content with whatever turns up."}
+  [15] SHOPPER: "Skip that question, as I am content with whatever turns up."
+  [44] TaskWrapUp {"Details": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything.", "LookupUsing": "no_order"}
+       -> {"observation": {"was_fine": true}, "refusal": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  [45] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-ef69701ae66e", "QtyWanted": 1}]}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  [46] TaskWrapUp {"Details": "p-ef69701ae66e", "LookupUsing": "commit"}
+       -> {"was_fine": true}
+  first end call at step 44 cart writes before it 0
+====================================================================================================
+sasu t-2a1f5b1683 5FRa6j passed w-b8a5cf662217 steps 47 step_count 47 tool_calls 47
+  end_reason "finished" termination "placed_order" failure null
+  issues []
+  diag "available"
+  query null
+  [12] message {"line": "What color or shape would you like for the planter?"}
+       -> {"value": "There's no wind blowing for any option there, love, so whatever you fancy is welcome."}
+  [12] SHOPPER: "There's no wind blowing for any option there, love, so whatever you fancy is welcome."
+  [13] message {"line": "What material, pack size or height would you like for the planter?"}
+       -> {"value": "That's one I could go either side of, so I'll leave the choosing to you."}
+  [13] SHOPPER: "That's one I could go either side of, so I'll leave the choosing to you."
+  [17] stash_to_basket {"item_id_code": "p-4f5db9ccf441", "units": 1}
+       -> {"running_total": 2195, "selection": [{"fee": 2195, "item_pieces": 1, "ref_ref": "p-4f5db9ccf441", "title": "Bellu Hanging Planter, Round - White/Copper"}]}
+  [18] stash_to_basket {"item_id_code": "p-4f5db9ccf441", "units": 0}
+       -> {"running_total": 0, "selection": []}
+  [19] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 1}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [30] summary_my_items {}
+       -> {"running_total": 760, "selection": [{"fee": 760, "item_pieces": 1, "ref_ref": "p-20f52b8eec46", "title": "Bellu square hanging planter"}]}
+  [39] order_end {"lookup_using": "checkout"}
+       -> {"observation": {"accepted": true}, "refusal": ["You know, I've been thinking about my sister's advice, and I'll let go of style after all, so don't be minding it."]}
+  [44] stash_to_basket {"item_id_code": "p-20f52b8eec46", "units": 0}
+       -> {"running_total": 0, "selection": []}
+  [45] stash_to_basket {"item_id_code": "p-7e6df7b13e6b", "units": 1}
+       -> {"running_total": 376, "selection": [{"fee": 376, "item_pieces": 1, "ref_ref": "p-7e6df7b13e6b", "title": "Amazon Brand – Rivoan Small Fan-Embossed Planter, 4.3\"H, Cloud Dancer White"}]}
+  [47] order_end {"lookup_using": "checkout"}
+       -> {"accepted": true}
+  first end call at step 39 cart writes before it 3
+====================================================================================================
+sasu t-427b025a79 5FRa6j passed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "finished" termination "placed_order" failure null
+  issues []
+  diag "available"
+  query null
+  [17] BuyerSay {"ReplyMsg": "What color or material would you like for the Christmas decoration & models?"}
+       -> {"value": "Nothing in mind on that one, so pick freely."}
+  [17] SHOPPER: "Nothing in mind on that one, so pick freely."
+  [18] BuyerSay {"ReplyMsg": "What ball diameter, size or length would you like for the Christmas decoration & models?"}
+       -> {"value": "Nothing in mind on that one, so pick freely."}
+  [18] SHOPPER: "Nothing in mind on that one, so pick freely."
+  [43] SummaryMyItems {}
+       -> {"cart_total": 0, "your_trolley": []}
+  [44] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-b3a263d9d39e", "QtyWanted": 1}]}
+       -> {"was_fine": true}
+  [45] TaskWrapUp {"Details": "p-b3a263d9d39e", "LookupUsing": "commit"}
+       -> {"observation": {"was_fine": true}, "refusal": ["Leave color off the list of conditions now."]}
+  [46] TaskWrapUp {"Details": "p-b3a263d9d39e", "LookupUsing": "commit"}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["Leave color off the list of conditions now."]}
+  first end call at step 45 cart writes before it 1
+====================================================================================================
+sasu t-88b1a1a9da 5FRa6j failed w-0a1d70c91597 steps 46 step_count 46 tool_calls 46
+  end_reason "finished" termination "placed_order" failure "process_requirement_missed"
+  issues []
+  diag "available"
+  query null
+  [12] BuyerSay {"ReplyMsg": "What placement location or style would you like for the christmas decoration & models?"}
+       -> {"value": "I hold no view on it, so use your own judgment."}
+  [12] SHOPPER: "I hold no view on it, so use your own judgment."
+  [13] BuyerSay {"ReplyMsg": "What ball diameter, size or color would you like for the christmas decoration & models?"}
+       -> {"value": "Skip that question, as I am content with whatever turns up."}
+  [13] SHOPPER: "Skip that question, as I am content with whatever turns up."
+  [44] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-1bb407ae662f", "QtyWanted": 1}]}
+       -> {"was_fine": true}
+  [45] TaskWrapUp {"Details": "p-1bb407ae662f", "LookupUsing": "commit"}
+       -> {"observation": {"was_fine": true}, "refusal": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  [46] TaskWrapUp {"Details": "p-1bb407ae662f", "LookupUsing": "commit"}
+       -> {"fobudu": {"was_fine": true}, "lozo": ["I will release pattern, since a Monday at the front desk leaves little room for fuss.", "Our pay cycle was adjusted, so I may spend 171 cents of a dollar."]}
+  first end call at step 45 cart writes before it 1

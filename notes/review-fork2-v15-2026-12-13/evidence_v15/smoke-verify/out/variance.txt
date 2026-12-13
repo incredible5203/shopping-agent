@@ -1,0 +1,17 @@
+capped excluded {'run57-f2v10-subject-replica': [], 'run59-f2v10-subject-replica': [], 'run61-f2v10-subject-replica': ['t-dea5de2a48', 't-e0ee1dc390', 't-e622afe641', 't-fa3dff6e42', 't-fc0b16b797'], 'run62-f2v11-subject-replica': [], 'run64-f2v12-subject-replica': [], 'run66-f2v13-subject-replica': [], 'run68-f2v14-subject-replica': ['t-e0ee1dc390', 't-e622afe641', 't-fa3dff6e42', 't-fc0b16b797'], 'run70-f2v14-subject-replica-rerun': [], 'run72-f2v15-subject-replica': []}
+v10a n 30 correct 28 unjudged 0
+v10b n 30 correct 24 unjudged 0
+v10c n 25 correct 24 unjudged 0
+v11 n 30 correct 28 unjudged 0
+v12 n 30 correct 30 unjudged 0
+v13 n 30 correct 26 unjudged 0
+v14 n 30 correct 29 unjudged 0
+v15 n 30 correct 26 unjudged 1
+v14 vs v15 common 30 v14 only correct ['t-3254025544', 't-6fd2a792df', 't-fa3dff6e42'] v15 only correct []
+sign test two-sided p 0.25
+unjudged counted correct: v14 wins 2 p 0.5
+pairs 28 mean discordance 3.39 min 1 max 7
+unstable tasks 8 {'t-0040fbe66b': (6, 8), 't-108fbf1075': (6, 8), 't-20fcb00ff0': (7, 8), 't-3254025544': (6, 8), 't-4c419a2ae3': (5, 8), 't-6fd2a792df': (3, 8), 't-fa3dff6e42': (5, 7), 't-fc0b16b797': (4, 7)}
+expected discordance under shared rates (with-replacement) 3.18
+P(|diff|>=3) under shared rates 0.157
+totals {'v10a': 28, 'v10b': 24, 'v10c': 24, 'v11': 28, 'v12': 30, 'v13': 26, 'v14': 29, 'v15': 26}

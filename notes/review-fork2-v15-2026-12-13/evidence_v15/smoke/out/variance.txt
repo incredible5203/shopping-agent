@@ -1,0 +1,110 @@
+==== unjudged counted as NOT correct (judge convention)
+  v0    correct 25 of 30 judged-or-not episodes
+  v6    correct 27 of 30 judged-or-not episodes
+  v8    correct 26 of 30 judged-or-not episodes
+  v9    correct 25 of 30 judged-or-not episodes
+  v10a  correct 28 of 30 judged-or-not episodes
+  v10b  correct 24 of 30 judged-or-not episodes
+  v10c  correct 24 of 25 judged-or-not episodes
+  v11   correct 28 of 30 judged-or-not episodes
+  v12   correct 30 of 30 judged-or-not episodes
+  v13   correct 26 of 30 judged-or-not episodes
+  v14   correct 29 of 30 judged-or-not episodes
+  v15   correct 26 of 30 judged-or-not episodes
+  per-task correct share over v10-v15 runs (k/n):
+     t-0040fbe66b 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-108fbf1075 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-20fcb00ff0 7/8  flip prob between two runs 2p(1-p) = 0.22
+     t-3254025544 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-4c419a2ae3 5/8  flip prob between two runs 2p(1-p) = 0.47
+     t-6fd2a792df 3/8  flip prob between two runs 2p(1-p) = 0.47
+     t-fa3dff6e42 5/7  flip prob between two runs 2p(1-p) = 0.41
+     t-fc0b16b797 4/7  flip prob between two runs 2p(1-p) = 0.49
+  expected discordant tasks between two independent runs: 3.18; SD of a run total: 1.26
+  observed pairwise discordance (tasks present in both):
+     v10a  vs v10b  n=30  v10a-only 4  v10b-only 0  discordant 4  sign-test p=0.125
+     v10a  vs v10c  n=25  v10a-only 0  v10c-only 1  discordant 1  sign-test p=1.000
+     v10a  vs v11   n=30  v10a-only 2  v11-only 2  discordant 4  sign-test p=1.000
+     v10a  vs v12   n=30  v10a-only 0  v12-only 2  discordant 2  sign-test p=0.500
+     v10a  vs v13   n=30  v10a-only 3  v13-only 1  discordant 4  sign-test p=0.625
+     v10a  vs v14   n=30  v10a-only 1  v14-only 2  discordant 3  sign-test p=1.000
+     v10a  vs v15   n=30  v10a-only 3  v15-only 1  discordant 4  sign-test p=0.625
+     v10b  vs v10c  n=25  v10b-only 0  v10c-only 4  discordant 4  sign-test p=0.125
+     v10b  vs v11   n=30  v10b-only 0  v11-only 4  discordant 4  sign-test p=0.125
+     v10b  vs v12   n=30  v10b-only 0  v12-only 6  discordant 6  sign-test p=0.031
+     v10b  vs v13   n=30  v10b-only 2  v13-only 4  discordant 6  sign-test p=0.688
+     v10b  vs v14   n=30  v10b-only 1  v14-only 6  discordant 7  sign-test p=0.125
+     v10b  vs v15   n=30  v10b-only 2  v15-only 4  discordant 6  sign-test p=0.688
+     v10c  vs v11   n=25  v10c-only 2  v11-only 1  discordant 3  sign-test p=1.000
+     v10c  vs v12   n=25  v10c-only 0  v12-only 1  discordant 1  sign-test p=1.000
+     v10c  vs v13   n=25  v10c-only 2  v13-only 0  discordant 2  sign-test p=0.500
+     v10c  vs v14   n=25  v10c-only 0  v14-only 1  discordant 1  sign-test p=1.000
+     v10c  vs v15   n=25  v10c-only 1  v15-only 0  discordant 1  sign-test p=1.000
+     v11   vs v12   n=30  v11-only 0  v12-only 2  discordant 2  sign-test p=0.500
+     v11   vs v13   n=30  v11-only 3  v13-only 1  discordant 4  sign-test p=0.625
+     v11   vs v14   n=30  v11-only 1  v14-only 2  discordant 3  sign-test p=1.000
+     v11   vs v15   n=30  v11-only 4  v15-only 2  discordant 6  sign-test p=0.688
+     v12   vs v13   n=30  v12-only 4  v13-only 0  discordant 4  sign-test p=0.125
+     v12   vs v14   n=30  v12-only 1  v14-only 0  discordant 1  sign-test p=1.000
+     v12   vs v15   n=30  v12-only 4  v15-only 0  discordant 4  sign-test p=0.125
+     v13   vs v14   n=30  v13-only 0  v14-only 3  discordant 3  sign-test p=0.250
+     v13   vs v15   n=30  v13-only 1  v15-only 1  discordant 2  sign-test p=1.000
+     v14   vs v15   n=30  v14-only 3  v15-only 0  discordant 3  sign-test p=0.250
+  pairwise discordance: mean 3.39, min 1, max 7 over 28 pairs
+  simulated P(|run A total - run B total| >= 3) under shared per-task rates: 0.156
+  simulated P(|diff| >= 2): 0.397
+==== unjudged counted as CORRECT
+  v0    correct 25 of 30 judged-or-not episodes
+  v6    correct 27 of 30 judged-or-not episodes
+  v8    correct 26 of 30 judged-or-not episodes
+  v9    correct 26 of 30 judged-or-not episodes
+  v10a  correct 28 of 30 judged-or-not episodes
+  v10b  correct 24 of 30 judged-or-not episodes
+  v10c  correct 24 of 25 judged-or-not episodes
+  v11   correct 28 of 30 judged-or-not episodes
+  v12   correct 30 of 30 judged-or-not episodes
+  v13   correct 26 of 30 judged-or-not episodes
+  v14   correct 29 of 30 judged-or-not episodes
+  v15   correct 27 of 30 judged-or-not episodes
+  per-task correct share over v10-v15 runs (k/n):
+     t-0040fbe66b 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-108fbf1075 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-20fcb00ff0 7/8  flip prob between two runs 2p(1-p) = 0.22
+     t-3254025544 6/8  flip prob between two runs 2p(1-p) = 0.38
+     t-4c419a2ae3 5/8  flip prob between two runs 2p(1-p) = 0.47
+     t-6fd2a792df 3/8  flip prob between two runs 2p(1-p) = 0.47
+     t-fa3dff6e42 6/7  flip prob between two runs 2p(1-p) = 0.24
+     t-fc0b16b797 4/7  flip prob between two runs 2p(1-p) = 0.49
+  expected discordant tasks between two independent runs: 3.02; SD of a run total: 1.23
+  observed pairwise discordance (tasks present in both):
+     v10a  vs v10b  n=30  v10a-only 4  v10b-only 0  discordant 4  sign-test p=0.125
+     v10a  vs v10c  n=25  v10a-only 0  v10c-only 1  discordant 1  sign-test p=1.000
+     v10a  vs v11   n=30  v10a-only 2  v11-only 2  discordant 4  sign-test p=1.000
+     v10a  vs v12   n=30  v10a-only 0  v12-only 2  discordant 2  sign-test p=0.500
+     v10a  vs v13   n=30  v10a-only 3  v13-only 1  discordant 4  sign-test p=0.625
+     v10a  vs v14   n=30  v10a-only 1  v14-only 2  discordant 3  sign-test p=1.000
+     v10a  vs v15   n=30  v10a-only 2  v15-only 1  discordant 3  sign-test p=1.000
+     v10b  vs v10c  n=25  v10b-only 0  v10c-only 4  discordant 4  sign-test p=0.125
+     v10b  vs v11   n=30  v10b-only 0  v11-only 4  discordant 4  sign-test p=0.125
+     v10b  vs v12   n=30  v10b-only 0  v12-only 6  discordant 6  sign-test p=0.031
+     v10b  vs v13   n=30  v10b-only 2  v13-only 4  discordant 6  sign-test p=0.688
+     v10b  vs v14   n=30  v10b-only 1  v14-only 6  discordant 7  sign-test p=0.125
+     v10b  vs v15   n=30  v10b-only 2  v15-only 5  discordant 7  sign-test p=0.453
+     v10c  vs v11   n=25  v10c-only 2  v11-only 1  discordant 3  sign-test p=1.000
+     v10c  vs v12   n=25  v10c-only 0  v12-only 1  discordant 1  sign-test p=1.000
+     v10c  vs v13   n=25  v10c-only 2  v13-only 0  discordant 2  sign-test p=0.500
+     v10c  vs v14   n=25  v10c-only 0  v14-only 1  discordant 1  sign-test p=1.000
+     v10c  vs v15   n=25  v10c-only 1  v15-only 0  discordant 1  sign-test p=1.000
+     v11   vs v12   n=30  v11-only 0  v12-only 2  discordant 2  sign-test p=0.500
+     v11   vs v13   n=30  v11-only 3  v13-only 1  discordant 4  sign-test p=0.625
+     v11   vs v14   n=30  v11-only 1  v14-only 2  discordant 3  sign-test p=1.000
+     v11   vs v15   n=30  v11-only 3  v15-only 2  discordant 5  sign-test p=1.000
+     v12   vs v13   n=30  v12-only 4  v13-only 0  discordant 4  sign-test p=0.125
+     v12   vs v14   n=30  v12-only 1  v14-only 0  discordant 1  sign-test p=1.000
+     v12   vs v15   n=30  v12-only 3  v15-only 0  discordant 3  sign-test p=0.250
+     v13   vs v14   n=30  v13-only 0  v14-only 3  discordant 3  sign-test p=0.250
+     v13   vs v15   n=30  v13-only 0  v15-only 1  discordant 1  sign-test p=1.000
+     v14   vs v15   n=30  v14-only 2  v15-only 0  discordant 2  sign-test p=0.500
+  pairwise discordance: mean 3.25, min 1, max 7 over 28 pairs
+  simulated P(|run A total - run B total| >= 3) under shared per-task rates: 0.145
+  simulated P(|diff| >= 2): 0.385

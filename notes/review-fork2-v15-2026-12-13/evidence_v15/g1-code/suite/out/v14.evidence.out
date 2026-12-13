@@ -1,0 +1,15 @@
+ok  one shelf and one brand in view: the shelf field is the shelf | aisle_name
+BAD ...and the checkout holds the silent can, with no read listing to replace it | 
+ok  a listing stating the excluded value is ruled out; one stating another value is not | {'p-v00001': 'pack type: one can or one bottle, not a multipack', 'p-v00002': 'pack type: one can or one bottle, not a multipack', 'p-v00005': ''}
+BAD no proven replacement: the checkout is held, naming the single-pack listing and no multipack | (['p-v00004'], '')
+ok  "formal, not casual": casual is ruled out, formal is proven | ('occasion: formal, not casual', True)
+ok  "100% cotton, nothing blended": the blend is ruled out, pure cotton is proven | ('material: 100% cotton, nothing blended', True)
+ok  an excluded list in parentheses, no listing saying slip-on, lines the model read: the buckle is ruled out, hook and loop is not | ('fastening: slip-on only (no laces, buckles or straps)', '')
+ok  "casual, formal" for "formal, not casual" (the judge accepts it) is not ruled out | 
+ok  "single" for "one can or one bottle", which no listing states: not ruled out for a line the model read; still ruled out for code picks | ('', 'pack type: one can or one bottle')
+ok  ...and the single-pack line the model carted passes the checkout gate | 
+BAD ...and the silent can is held for the model to choose, not swapped for an unproven listing | (['p-v00004'], '')
+ok  "l" for "large" where another listing states large: still ruled out | ('size: large', '')
+BAD a replaced line carted again is held twice, then the replacement goes through | (['', '', ''], ['p-k00001'])
+passed 9 of 13
+exit 0

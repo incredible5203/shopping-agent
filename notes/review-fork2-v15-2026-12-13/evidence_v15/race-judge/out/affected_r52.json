@@ -1,0 +1,1699 @@
+[
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-0d772cf314",
+  "val": "5CAQAg",
+  "cls": "BC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "material"
+  ],
+  "missing": [
+   "material"
+  ],
+  "msgs": [
+   "Q/pre:'What material, closure or toe shape would you like for the flats or lo'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "material"
+    ],
+    "msgs": [
+     "Q/pre:'What material or shoe type would you like for the flats or loafers?'->pool",
+     "Q/pre:'What material would you like for the flats or loafers?'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What material or size would you like for the haberdashery items?'->req[material]",
+     "Q/pre:'What shoe type, material or decoration would you like for the flats or'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.6304347826086957,
+  "field_pass_heard_all": 0.9354838709677419
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-2e1adeee8a",
+  "val": "5FRa6j",
+  "cls": "BC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "shoes decoration"
+  ],
+  "missing": [
+   "shoes decoration"
+  ],
+  "msgs": [
+   "Q/pre:'What pack size, ball diameter or material would you like for the chris'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "shoes decoration"
+    ],
+    "msgs": [
+     "Q/pre:'What colour or size would you like for the christmas decoration & mode'->pool",
+     "Q/pre:'What gender, shoe type or material would you like for the flats & loaf'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "shoes decoration"
+    ],
+    "msgs": [
+     "Q/pre:'What colour or size would you like for the christmas decoration & mode'->pool",
+     "Q/pre:'What gender, material or shoe type would you like for the flats & loaf'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.06521739130434782,
+  "field_pass_heard_all": 1.0
+ },
+ {
+  "race": "r52",
+  "world": "w-8e8aeb57598c",
+  "task": "t-315f89e286",
+  "val": "5FRa6j",
+  "cls": "D",
+  "k": 2,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 3,
+  "budget": 3,
+  "nq": 2,
+  "held": [
+   "material",
+   "processor"
+  ],
+  "missing": [
+   "material",
+   "processor"
+  ],
+  "msgs": [
+   "Q/pre:'What display or memory would you like for the business laptop?'->pool",
+   "Q/pre:'What material, style or drainage would you like for the black planter?'->pool",
+   "N/post:'Which line in a listing does Doug check first?'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 3,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the laptop?'->req[processor]",
+     "Q/pre:'What material, style or height would you like for the planter?'->req[material]",
+     "N/post:'Before I place the order, would you like me to go over the first line '->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 3,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptop?'->req[processor]",
+     "Q/pre:'What style, material or height would you like for the black planter?'->req[material]",
+     "N/post:'Before I place the order, can you confirm the first line of each listi'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 3,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.17391304347826086,
+  "field_pass_heard_all": 0.8
+ },
+ {
+  "race": "r52",
+  "world": "w-8e8aeb57598c",
+  "task": "t-315f89e286",
+  "val": "5CAQAg",
+  "cls": "D",
+  "k": 2,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 3,
+  "budget": 3,
+  "nq": 2,
+  "held": [
+   "material",
+   "processor"
+  ],
+  "missing": [
+   "material"
+  ],
+  "msgs": [
+   "Q/pre:'What processor or memory would you like for the business laptop?'->pool",
+   "Q/pre:'What processor would you like for the business laptop?'->req[processor]",
+   "N/post:'Which line in a listing does Doug check first before I order?'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 3,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptop?'->req[processor]",
+     "Q/pre:'What style, material or height would you like for the black planter?'->req[material]",
+     "N/post:'Before I place the order, can you confirm the first line of each listi'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 3,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the laptop?'->req[processor]",
+     "Q/pre:'What material, style or height would you like for the planter?'->req[material]",
+     "N/post:'Before I place the order, would you like me to go over the first line '->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 3,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.17391304347826086,
+  "field_pass_heard_all": 0.8
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-57fcf55648",
+  "val": "5FRa6j",
+  "cls": "BC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "capacity"
+  ],
+  "missing": [
+   "capacity"
+  ],
+  "msgs": [
+   "Q/pre:'What internal dimensions, material or durability would you like for th'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "capacity"
+    ],
+    "msgs": [
+     "Q/pre:'What material or compatible device would you like for the laptop sleev'->pool",
+     "Q/pre:'What form factor, capacity or rotation speed would you like for the in'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "capacity"
+    ],
+    "msgs": [
+     "Q/pre:'What material or size would you like for the laptop sleeves or cases?'->pool",
+     "Q/pre:'What material would you like for the laptop sleeves or cases?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-8e8aeb57598c",
+  "task": "t-5d6b51a548",
+  "val": "5FRa6j",
+  "cls": "BC",
+  "k": 2,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 3,
+  "nq": 2,
+  "held": [
+   "capacity",
+   "form factor"
+  ],
+  "missing": [
+   "capacity"
+  ],
+  "msgs": [
+   "Q/pre:'What memory or storage would you like for the business laptops?'->pool",
+   "Q/pre:'What drive type, form factor or condition would you like for the inter'->req[form factor]"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 3,
+    "nq": 3,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "capacity"
+    ],
+    "msgs": [
+     "Q/pre:'What form factor or capacity would you like for the internal hard driv'->pool",
+     "Q/pre:'What form factor would you like for the internal hard drive?'->req[form factor]",
+     "Q/pre:'What display would you like for the business laptops?'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 3,
+    "nq": 3,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "capacity"
+    ],
+    "msgs": [
+     "Q/pre:'What form factor or drive type would you like for the internal hard dr'->req[form factor]",
+     "Q/pre:'What display or memory would you like for the business laptop?'->pool",
+     "Q/pre:'What capacity, form factor or interface would you like for the interna'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 3,
+    "nq": 3,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": null
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-5de32234d1",
+  "val": "5FRa6j",
+  "cls": "BC",
+  "k": 1,
+  "passed": true,
+  "fc": null,
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "gender"
+  ],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What gender, size or wash color would you like for the denim jacket?'->req[gender]"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What gender or fit would you like for the denim jacket?'->req[gender]",
+     "Q/pre:'What style, material or size class would you like for the denim jacket'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What gender or size would you like for the denim jacket?'->req[gender]",
+     "Q/pre:'What fit, style or material would you like for the denim jacket?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": true,
+    "n": 1,
+    "nq": 1,
+    "cls": "B"
+   }
+  ],
+  "field_pass_rate": 0.9130434782608695,
+  "field_pass_heard_all": 0.9767441860465116
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-5de32234d1",
+  "val": "5CAQAg",
+  "cls": "BC",
+  "k": 1,
+  "passed": true,
+  "fc": null,
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "gender"
+  ],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What gender, size or fit would you like for the denim jacket?'->req[gender]"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What gender or size would you like for the denim jacket?'->req[gender]",
+     "Q/pre:'What fit, style or material would you like for the denim jacket?'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What gender or fit would you like for the denim jacket?'->req[gender]",
+     "Q/pre:'What style, material or size class would you like for the denim jacket'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 1,
+    "nq": 1,
+    "cls": "B"
+   }
+  ],
+  "field_pass_rate": 0.9130434782608695,
+  "field_pass_heard_all": 0.9767441860465116
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-63bb412fb6",
+  "val": "5FRa6j",
+  "cls": "B",
+  "k": 1,
+  "passed": false,
+  "fc": "request_not_met",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What screen size, power output or fm radio would you like for the car '->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What screen size, power output or fm radio would you like for the car '->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What screen size, power output or fm radio would you like for the car '->pool",
+     "N/post:'Here is the full order for Declan, all in stock: 1 car stereo receiver'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "cls": "B"
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-63bb412fb6",
+  "val": "5CAQAg",
+  "cls": "B",
+  "k": 1,
+  "passed": false,
+  "fc": "request_not_met",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What screen size, fm radio or power output would you like for the car '->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What screen size, power output or fm radio would you like for the car '->pool",
+     "N/post:'Here is the full order for Declan, all in stock: 1 car stereo receiver'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What screen size, power output or fm radio would you like for the car '->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "cls": "B"
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-7579c75f8b",
+  "val": "5FRa6j",
+  "cls": "D",
+  "k": 1,
+  "passed": false,
+  "fc": "not_the_best_option",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "material"
+  ],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What material, care instructions or carry option would you like for th'->req[material]",
+   "N/post:'Would you like me to tell you what each chosen item is like to live wi'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What fits laptop size or material would you like for the laptop sleeve'->req[material]",
+     "Q/pre:'What drive type, rotation speed or cache size would you like for the i'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What material, dimensions or screen size would you like for the laptop'->req[material]"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "cls": "B"
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-7579c75f8b",
+  "val": "5CAQAg",
+  "cls": "B",
+  "k": 1,
+  "passed": false,
+  "fc": "request_not_met",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "material"
+  ],
+  "missing": [
+   "material"
+  ],
+  "msgs": [
+   "Q/pre:'What storage, display or processor would you like for the business lap'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 1,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What material, dimensions or screen size would you like for the laptop'->req[material]"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What fits laptop size or material would you like for the laptop sleeve'->req[material]",
+     "Q/pre:'What drive type, rotation speed or cache size would you like for the i'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-813a707cb8",
+  "val": "5FRa6j",
+  "cls": "D",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What height, color or shape would you like for the wall-mounted plante'->pool",
+   "N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool",
+     "N/post:'Each wall-mounted planter would cover 7.75 inches of wall, top to bott'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool",
+     "N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-813a707cb8",
+  "val": "5CAQAg",
+  "cls": "D",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What height, color or shape would you like for the wall-mounted plante'->pool",
+   "N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool",
+     "N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool",
+     "N/post:'Each wall-mounted planter would cover 7.75 inches of wall, top to bott'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-88b1a1a9da",
+  "val": "5CAQAg",
+  "cls": "BC",
+  "k": 1,
+  "passed": false,
+  "fc": "not_the_best_option",
+  "n": 1,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What style, color or material would you like for the christmas decorat'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What color or size would you like for the christmas decoration & model'->pool",
+     "Q/pre:'What material, type or height would you like for the christmas decorat'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What placement location or style would you like for the christmas deco'->pool",
+     "Q/pre:'What ball diameter, size or color would you like for the christmas dec'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.1956521739130435,
+  "field_pass_heard_all": 0.1956521739130435
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-95dc5e3446",
+  "val": "5FRa6j",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "color"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What processor, ram or storage would you like for the gaming laptop?'->pool",
+   "N/pre:'Could you tell me, in plain words, what you would like fitted inside t'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What processor or ram would you like for the gaming laptop?'->pool",
+     "Q/pre:'What interface, form factor or flash type would you like for the inter'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What storage or ram would you like for the gaming laptop?'->pool",
+     "Q/pre:'What color, dimensions or laptop size would you like for the laptop sl'->req[color]"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-95dc5e3446",
+  "val": "5CAQAg",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "color"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What processor, ram or storage would you like for the gaming laptop?'->pool",
+   "N/pre:\"Sorry, I couldn't make out your last reply. What would you like fitted\"->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What storage or ram would you like for the gaming laptop?'->pool",
+     "Q/pre:'What color, dimensions or laptop size would you like for the laptop sl'->req[color]"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What processor or ram would you like for the gaming laptop?'->pool",
+     "Q/pre:'What interface, form factor or flash type would you like for the inter'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-0a1d70c91597",
+  "task": "t-a6e92f6d66",
+  "val": "5FRa6j",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "not_the_best_option",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "storage"
+  ],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What storage, processor or memory would you like for the business lapt'->req[storage]",
+   "N/pre:'The shelf size is 1 TB of storage, so I will only consider laptops wit'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What storage or processor would you like for the business laptop?'->req[storage]",
+     "Q/pre:'What memory, display or operating system would you like for the busine'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What storage or display would you like for the business laptop?'->req[storage]",
+     "Q/pre:'What memory, processor or operating system would you like for the busi'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.13043478260869565,
+  "field_pass_heard_all": 0.14285714285714285
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-ab4b7d1c62",
+  "val": "5FRa6j",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "style"
+  ],
+  "missing": [
+   "style"
+  ],
+  "msgs": [
+   "Q/pre:'What pattern, sleeve length or fit would you like for the denim jacket'->pool",
+   "N/pre:'What picture do you have in mind for your jacket?'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What color or style would you like for the denim jacket?'->req[style]",
+     "Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What color or style would you like for the denim jacket?'->req[style]",
+     "Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": true,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.5,
+  "field_pass_heard_all": 0.9565217391304348
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-ab4b7d1c62",
+  "val": "5CAQAg",
+  "cls": "AC",
+  "k": 1,
+  "passed": true,
+  "fc": null,
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "style"
+  ],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What pattern, style or fit would you like for the denim jacket?'->pool",
+   "N/pre:'What does the picture in your mind look like?'->req[style]"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What color or style would you like for the denim jacket?'->req[style]",
+     "Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What color or style would you like for the denim jacket?'->req[style]",
+     "Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.5,
+  "field_pass_heard_all": 0.9565217391304348
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-ab6cc3239c",
+  "val": "5FRa6j",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "color"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What color, laptop size or dimensions would you like for the laptop sl'->pool",
+   "N/pre:\"How would you like the whole shopping to look once it's all put togeth\"->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What look beside tote with knitting or storage would you like for the '->pool",
+     "Q/pre:'What color, pattern or laptop size would you like for the laptop sleev'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What colour or processor would you like for the gaming laptops?'->pool",
+     "Q/pre:'What color, laptop size or pattern would you like for the laptop sleev'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.17391304347826086,
+  "field_pass_heard_all": 0.32
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-ab6cc3239c",
+  "val": "5CAQAg",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "color"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What color, laptop size or dimensions would you like for the laptop sl'->pool",
+   "N/pre:'How would you like the look to sit alongside the other items?'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What colour or processor would you like for the gaming laptops?'->pool",
+     "Q/pre:'What color, laptop size or pattern would you like for the laptop sleev'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "color"
+    ],
+    "msgs": [
+     "Q/pre:'What look beside tote with knitting or storage would you like for the '->pool",
+     "Q/pre:'What color, pattern or laptop size would you like for the laptop sleev'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.17391304347826086,
+  "field_pass_heard_all": 0.32
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-c240ec8abd",
+  "val": "5FRa6j",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "not_the_best_option",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What sneaker height, material or fa pattern would you like for the sne'->pool",
+   "N/pre:'How would you like the shoe to sit against your leg and meet the hem o'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What sneaker height or sneaker type would you like for the sneakers?'->pool",
+     "Q/pre:'What material, size or gender would you like for the sneakers?'->pool"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What sneaker height or gender would you like for the sneakers?'->pool",
+     "Q/pre:'What sneaker type, size or material would you like for the sneakers?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": true,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.2608695652173913,
+  "field_pass_heard_all": 0.2608695652173913
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-c240ec8abd",
+  "val": "5CAQAg",
+  "cls": "AC",
+  "k": 1,
+  "passed": true,
+  "fc": null,
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [],
+  "missing": [],
+  "msgs": [
+   "Q/pre:'What sneaker height, gender or material would you like for the sneaker'->pool",
+   "N/pre:'How would you like the shoe to sit against your leg and meet the hem o'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What sneaker height or gender would you like for the sneakers?'->pool",
+     "Q/pre:'What sneaker type, size or material would you like for the sneakers?'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What sneaker height or sneaker type would you like for the sneakers?'->pool",
+     "Q/pre:'What material, size or gender would you like for the sneakers?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 1,
+    "cls": "A"
+   }
+  ],
+  "field_pass_rate": 0.2608695652173913,
+  "field_pass_heard_all": 0.2608695652173913
+ },
+ {
+  "race": "r52",
+  "world": "w-b8a5cf662217",
+  "task": "t-c5b66ddbe2",
+  "val": "5CAQAg",
+  "cls": "AC",
+  "k": 1,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 2,
+  "budget": 2,
+  "nq": 1,
+  "held": [
+   "gender"
+  ],
+  "missing": [
+   "gender"
+  ],
+  "msgs": [
+   "Q/pre:'What clothing material, style or material would you like for the denim'->pool",
+   "N/pre:'Could you tell me which clothing material or style you would like for '->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "gender"
+    ],
+    "msgs": [
+     "Q/pre:'What pattern or clothing material would you like for the denim jacket?'->pool",
+     "Q/pre:'What pattern would you like for the denim jacket?'->pool"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "slot": [],
+    "tail": [],
+    "missing": [
+     "gender"
+    ],
+    "msgs": [
+     "Q/pre:'What pattern or size class would you like for the denim jacket?'->pool",
+     "Q/pre:'What material, gender or closure would you like for the sneakers?'->pool"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 2,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.0,
+  "field_pass_heard_all": 0.0
+ },
+ {
+  "race": "r52",
+  "world": "w-8e8aeb57598c",
+  "task": "t-fa91401549",
+  "val": "5FRa6j",
+  "cls": "CD",
+  "k": 2,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 3,
+  "budget": 3,
+  "nq": 2,
+  "held": [
+   "color",
+   "processor"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What processor or display would you like for the business laptops?'->req[processor]",
+   "Q/pre:'What color, depth or height would you like for the planters?'->pool",
+   "N/post:'Would you like me to walk you through the laptop choice and the main i'->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 3,
+    "nq": 3,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]",
+     "Q/pre:'What color or height would you like for the planters?'->pool",
+     "Q/pre:'What color would you like for the planters?'->req[color]"
+    ]
+   },
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 3,
+    "nq": 3,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]",
+     "Q/pre:'What color or height would you like for the planters?'->pool",
+     "Q/pre:'What color would you like for the planters?'->req[color]"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5CAQAg",
+    "passed": false,
+    "n": 3,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.391304347826087,
+  "field_pass_heard_all": 1.0
+ },
+ {
+  "race": "r52",
+  "world": "w-8e8aeb57598c",
+  "task": "t-fa91401549",
+  "val": "5CAQAg",
+  "cls": "CD",
+  "k": 2,
+  "passed": false,
+  "fc": "process_requirement_missed",
+  "n": 3,
+  "budget": 3,
+  "nq": 2,
+  "held": [
+   "color",
+   "processor"
+  ],
+  "missing": [
+   "color"
+  ],
+  "msgs": [
+   "Q/pre:'What processor or display would you like for the business laptops?'->req[processor]",
+   "Q/pre:'What color, depth or height would you like for the planters?'->pool",
+   "N/post:'I chose the business laptops in your cart because they have the Intel '->pool"
+  ],
+  "sasu": [
+   {
+    "val": "5Et5W6",
+    "passed": true,
+    "n": 3,
+    "nq": 3,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]",
+     "Q/pre:'What color or height would you like for the planters?'->pool",
+     "Q/pre:'What color would you like for the planters?'->req[color]"
+    ]
+   },
+   {
+    "val": "5FRa6j",
+    "passed": true,
+    "n": 3,
+    "nq": 3,
+    "slot": [
+     "color"
+    ],
+    "tail": [
+     "color"
+    ],
+    "missing": [],
+    "msgs": [
+     "Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]",
+     "Q/pre:'What color or height would you like for the planters?'->pool",
+     "Q/pre:'What color would you like for the planters?'->req[color]"
+    ]
+   }
+  ],
+  "twin": [
+   {
+    "val": "5FRa6j",
+    "passed": false,
+    "n": 3,
+    "nq": 2,
+    "cls": ""
+   }
+  ],
+  "field_pass_rate": 0.391304347826087,
+  "field_pass_heard_all": 1.0
+ }
+]

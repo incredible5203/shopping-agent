@@ -1,0 +1,10 @@
+ok  order: tell the total before checking out | ending bought | calls ["message_customer", "checkout"] 
+ok  order: confirm and wait for a yes before checking out | ending bought | calls ["message_customer", "checkout"] 
+ok  order: the reply asks to hold, so no checkout | ending not ended | calls ["message_customer"] 
+BAD choose: ask before choosing, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+BAD choose: show what the shelf offers and wait for a cue, before the first item is carted | ending bought | calls ["cart_set", "checkout"] 
+ok  end: say what was missing before ending without a purchase | ending declined | calls ["message_customer", "end_without_buying"] 
+ok  order: a conditional step with no event sends no message | ending bought | calls ["checkout"] 
+ok  order: a conditional step after a price change sends its message | ending bought | calls ["message_customer", "checkout"] 
+passed 6 of 8
+exit 0

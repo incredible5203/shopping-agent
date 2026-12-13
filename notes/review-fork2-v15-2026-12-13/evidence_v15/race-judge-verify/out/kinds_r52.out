@@ -1,0 +1,38 @@
+race 52 budgets {'w-8e8aeb57598c': 3, 'w-0a1d70c91597': 2, 'w-b8a5cf662217': 2}
+totals {('train', 'nq'): 393, ('train', 'gate_runs'): 10, ('train', 'unused'): 10, ('train', 'post_runs'): 7, ('sasu_v8', 'nq'): 413, ('sasu_v8', 'gate_runs'): 0, ('sasu_v8', 'unused'): 2, ('sasu_v8', 'post_runs'): 5}
+train runs with fewer template questions than every sasu run: 19 tasks 13 ; reverse runs 0 tasks 0
+   A gate 10
+   B* unused, sasu full questions 7
+   D post-cart process message 7
+   S unused, source also leaves/reserves 3
+   ('A gate', 'fewer_q_than_every_sasu') 10
+   ('B* unused, sasu full questions', 'fewer_q_than_every_sasu') 7
+   ('D post-cart process message', 'fewer_q_than_every_sasu') 2
+   ('S unused, source also leaves/reserves', 'fewer_q_than_every_sasu') 0
+B* unused, sasu full questions           t-0d772cf314 w-0a1d 5CAQAg n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, True]
+B* unused, sasu full questions           t-2e1adeee8a w-0a1d 5FRa6j n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+D post-cart process message              t-315f89e286 w-8e8a 5FRa6j n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[True, True]
+D post-cart process message              t-315f89e286 w-8e8a 5CAQAg n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[2, 2] n=[3, 3] post=[1, 1] pass=[True, True]
+B* unused, sasu full questions           t-57fcf55648 w-0a1d 5FRa6j n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+B* unused, sasu full questions           t-5d6b51a548 w-8e8a 5FRa6j n=2/3 nq=2 gate=0 post=0 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[False, False]
+B* unused, sasu full questions           t-5de32234d1 w-b8a5 5FRa6j n=1/2 nq=1 gate=0 post=0 pass=True | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[True, False]
+B* unused, sasu full questions           t-5de32234d1 w-b8a5 5CAQAg n=1/2 nq=1 gate=0 post=0 pass=True | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[True, False]
+S unused, source also leaves/reserves    t-63bb412fb6 w-b8a5 5FRa6j n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[1, 1] n=[2, 1] post=[1, 0] pass=[False, False]
+S unused, source also leaves/reserves    t-63bb412fb6 w-b8a5 5CAQAg n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[1, 1] n=[2, 1] post=[1, 0] pass=[False, False]
+D post-cart process message              t-7579c75f8b w-0a1d 5FRa6j n=2/2 nq=1 gate=0 post=1 pass=False | sasu nq=[1, 2] n=[1, 2] post=[0, 0] pass=[False, False]
+S unused, source also leaves/reserves    t-7579c75f8b w-0a1d 5CAQAg n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[1, 2] n=[1, 2] post=[0, 0] pass=[False, False]
+D post-cart process message              t-813a707cb8 w-b8a5 5FRa6j n=2/2 nq=1 gate=0 post=1 pass=False | sasu nq=[1, 1] n=[2, 2] post=[1, 1] pass=[False, False]
+D post-cart process message              t-813a707cb8 w-b8a5 5CAQAg n=2/2 nq=1 gate=0 post=1 pass=False | sasu nq=[1, 1] n=[2, 2] post=[1, 1] pass=[False, False]
+B* unused, sasu full questions           t-88b1a1a9da w-0a1d 5CAQAg n=1/2 nq=1 gate=0 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-95dc5e3446 w-b8a5 5FRa6j n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-95dc5e3446 w-b8a5 5CAQAg n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-a6e92f6d66 w-0a1d 5FRa6j n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-ab4b7d1c62 w-b8a5 5FRa6j n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[True, True]
+A gate                                   t-ab4b7d1c62 w-b8a5 5CAQAg n=2/2 nq=1 gate=1 post=0 pass=True | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[True, True]
+A gate                                   t-ab6cc3239c w-b8a5 5FRa6j n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-ab6cc3239c w-b8a5 5CAQAg n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-c240ec8abd w-b8a5 5FRa6j n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-c240ec8abd w-b8a5 5CAQAg n=2/2 nq=1 gate=1 post=0 pass=True | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+A gate                                   t-c5b66ddbe2 w-b8a5 5CAQAg n=2/2 nq=1 gate=1 post=0 pass=False | sasu nq=[2, 2] n=[2, 2] post=[0, 0] pass=[False, False]
+D post-cart process message              t-fa91401549 w-8e8a 5FRa6j n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[True, True]
+D post-cart process message              t-fa91401549 w-8e8a 5CAQAg n=3/3 nq=2 gate=0 post=1 pass=False | sasu nq=[3, 3] n=[3, 3] post=[0, 0] pass=[True, True]

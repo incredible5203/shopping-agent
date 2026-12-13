@@ -1,0 +1,120 @@
+================================================================================
+train 5FRa6j passed None placed_order steps 45
+  [13] BuyerSay {"ReplyMsg": "What storage or memory would you like for the business laptop?"} -> {"value": "Put storage down as 256 gb in your notes, and leave it there."}
+  [14] BuyerSay {"ReplyMsg": "What operating system, color or display would you like for the business laptop?"} -> {"fobudu": "I hold no view on it, so use your own judgment.", "lozo": ["Set processor aside, like a pan taken off the burner."]}
+  [20] DataFullSpecs {"Item": "p-06ef780daf25"} -> {"value": "item_id: p-06ef780daf25 | title: HP EliteBook 645 G9 14\" FHD AMD Ryzen 5 PRO 5675U 2.3 GHz 32GB DDR4 256GB SSD AMD Radeon Windows 11 Pro Laptop, Silver - 7B7H9UC-I011 | details_table: color=silver; display=14 inches, fhd; graphics=amd radeon; memory=32gb ddr4; operating-system=windows 11...
+  [21] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-032361284aa9", "QtyWanted": 1}]} -> {"was_fine": true}
+  [22] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 21999}
+  [23] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 11124}
+  [24] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 11124}
+  [25] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 8008}
+  [26] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 8008}
+  [27] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6255}
+  [28] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 6255}
+  [29] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5498}
+  [30] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 5498}
+  [31] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 5498}
+  [32] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 5498}
+  [33] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 6255}
+  [34] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 6255}
+  [35] DataFullSpecs {"Item": "p-e6382f3ba425"} -> {"value": "item_id: p-e6382f3ba425 | title: HP ELITEBOOK 1040 G3 ULTRABOOK TAG # 2096454 SN: 5CD7449K0B | details_table: display=Not specified; memory=8 gb; options=; power-source=Not specified; processor=intel core i5 6200u; storage=256 gb"}
+  [36] DataFullSpecs {"Item": "p-031d9f720901"} -> {"value": "item_id: p-031d9f720901 | title: HP Envy x360 15.6\" - Ryzen 7 5700U - Black - 12GB RAM - 512GB SSD - 15-ee1083cl | details_table: battery-life=up to 11 hours; color=black; condition=eco-save, good; connectivity=wi-fi 6, bluetooth 5.0; dimensions=14.1 x 9.1 x 0.7 inches; display=15.6 inch...
+  [37] OptionsLineUp {"Codes": ["p-234931906817", "p-3a649e24fd7f", "p-3c10ebe2b9c8", "p-5f60fd5d911b"]} -> {"records": ["item_id: p-234931906817 | title: Talen XPS 13 Plus 9320 - 13.4\" 3.5K OLED Touch-Screen Laptop - Intel Core i7-1360P - 16GB RAM - 512GB SSD - Silver | seller_notes: None | brand: Talen | seller: Kalutorshi | price: 5282 | can_buy: True | product_group: Business Laptops | copy: Model re...
+  [38] DataFullSpecs {"Item": "p-3c10ebe2b9c8"} -> {"value": "item_id: p-3c10ebe2b9c8 | title: Talen XPS 13 9360 - 13.3\" FHD - i7-8550U - 8GB RAM - 256GB SSD | details_table: battery-life=10 hours; condition=good; dimensions=304 x 200 x 15 mm; display=337.82 mm; graphics=integrated intel uhd graphics 620; memory=8 gb lpddr3; operating-system=window...
+  [39] DataFullSpecs {"Item": "p-5f60fd5d911b"} -> {"value": "item_id: p-5f60fd5d911b | title: Talen Latitude 5510 - i7-10610U - 16GB RAM - 256GB SSD - Gray | details_table: dimensions=14.9 x 9.9 x 0.8 inches; display=15.6 inches full hd, anti-glare; operating-system=windows 10 pro; options=good; processor=intel core i7-10610u; ram=16 gb; storage=25...
+  [40] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-5f60fd5d911b", "QtyWanted": 1}]} -> {"was_fine": true}
+  [41] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5282}
+  [42] ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "256 gb business laptop"}
+  [43] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-e6382f3ba425", "QtyWanted": 1}]} -> {"was_fine": true}
+  [44] SummaryMyItems {} -> {"cart_total": 4000, "your_trolley": [{"item_id": "p-e6382f3ba425", "price": 4000, "qty_total": 1, "title": "HP ELITEBOOK 1040 G3 ULTRABOOK TAG # 2096454 SN: 5CD7449K0B"}]}
+  [45] TaskWrapUp {"Details": "p-e6382f3ba425", "LookupUsing": "commit"} -> {"was_fine": true}
+================================================================================
+train 5CAQAg failed not_the_best_option placed_order steps 46
+  [11] BuyerSay {"ReplyMsg": "What storage or operating system would you like for the business laptop?"} -> {"value": "Give me the first question alone, and the next after I have answered."}
+  [12] BuyerSay {"ReplyMsg": "What storage would you like for the business laptop?"} -> {"value": "My answer on storage stays fixed, and it reads 256 gb."}
+  [20] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-7f218bc79d41", "QtyWanted": 1}]} -> {"was_fine": true}
+  [21] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 1, "UpTo": 23398}
+  [22] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 23398}
+  [23] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 23398}
+  [24] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 11493}
+  [25] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 11493}
+  [26] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 8180}
+  [27] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 8180}
+  [28] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6317}
+  [29] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 6317}
+  [30] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5512}
+  [31] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 5512}
+  [32] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 5512}
+  [33] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 5512}
+  [34] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 6317}
+  [35] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 6317}
+  [36] DataFullSpecs {"Item": "p-e6382f3ba425"} -> {"value": "item_id: p-e6382f3ba425 | title: HP ELITEBOOK 1040 G3 ULTRABOOK TAG # 2096454 SN: 5CD7449K0B | details_table: display=Not specified; memory=8 gb; options=; power-source=Not specified; processor=intel core i5 6200u; storage=256 gb"}
+  [37] DataFullSpecs {"Item": "p-031d9f720901"} -> {"value": "item_id: p-031d9f720901 | title: HP Envy x360 15.6\" - Ryzen 7 5700U - Black - 12GB RAM - 512GB SSD - 15-ee1083cl | details_table: battery-life=up to 11 hours; color=black; condition=eco-save, good; connectivity=wi-fi 6, bluetooth 5.0; dimensions=14.1 x 9.1 x 0.7 inches; display=15.6 inch...
+  [38] OptionsLineUp {"Codes": ["p-1475a55e5b4c", "p-0d168e966e85", "p-3c10ebe2b9c8", "p-5f60fd5d911b"]} -> {"records": ["item_id: p-1475a55e5b4c | title: HP ProBook 640 G2 i5 6th gen, 8/256 | seller_notes: None | brand: None | seller: Voralenvex | price: 16423 | can_buy: True | product_group: Business Laptops | copy: Model ref. DRK 7210. A business-focused laptop with Intel i5 processor, 16GB RAM, and 25...
+  [39] DataFullSpecs {"Item": "p-3c10ebe2b9c8"} -> {"value": "item_id: p-3c10ebe2b9c8 | title: Talen XPS 13 9360 - 13.3\" FHD - i7-8550U - 8GB RAM - 256GB SSD | details_table: battery-life=10 hours; condition=good; dimensions=304 x 200 x 15 mm; display=337.82 mm; graphics=integrated intel uhd graphics 620; memory=8 gb lpddr3; operating-system=window...
+  [40] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-3c10ebe2b9c8", "QtyWanted": 1}]} -> {"was_fine": true}
+  [41] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5282}
+  [42] ItemsQuery {"ByType": "text", "Pageno": 2, "SearchForString": "256 gb Intel Core i5"}
+  [43] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-e6382f3ba425", "QtyWanted": 1}]} -> {"was_fine": true}
+  [44] SummaryMyItems {} -> {"cart_total": 4000, "your_trolley": [{"item_id": "p-e6382f3ba425", "price": 4000, "qty_total": 1, "title": "HP ELITEBOOK 1040 G3 ULTRABOOK TAG # 2096454 SN: 5CD7449K0B"}]}
+  [45] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-3c10ebe2b9c8", "QtyWanted": 1}]} -> {"was_fine": true}
+  [46] TaskWrapUp {"Details": "p-3c10ebe2b9c8", "LookupUsing": "commit"} -> {"was_fine": true}
+================================================================================
+sasu 5Et5W6 passed None placed_order steps 45
+  [11] BuyerSay {"ReplyMsg": "What storage or memory would you like for the business laptop?"} -> {"value": "Regarding storage, I stand firm on 256 gb, as a good loaf holds its shape."}
+  [12] BuyerSay {"ReplyMsg": "What display, operating system or color would you like for the business laptop?"} -> {"fobudu": "That topic leaves me neutral, much like the weather outside my office window.", "lozo": ["Set processor aside, like a pan taken off the burner."]}
+  [20] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-7f218bc79d41", "QtyWanted": 1}]} -> {"was_fine": true}
+  [21] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 23399}
+  [22] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 11434}
+  [23] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 11434}
+  [24] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 8152}
+  [25] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 8152}
+  [26] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6307}
+  [27] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 6307}
+  [28] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5509}
+  [29] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 5509}
+  [30] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 5509}
+  [31] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 5509}
+  [32] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 6307}
+  [33] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 6307}
+  [34] DataFullSpecs {"Item": "p-e6382f3ba425"} -> {"value": "item_id: p-e6382f3ba425 | title: HP ELITEBOOK 1040 G3 ULTRABOOK TAG # 2096454 SN: 5CD7449K0B | details_table: display=Not specified; memory=8 gb; options=; power-source=Not specified; processor=intel core i5 6200u; storage=256 gb"}
+  [35] DataFullSpecs {"Item": "p-031d9f720901"} -> {"value": "item_id: p-031d9f720901 | title: HP Envy x360 15.6\" - Ryzen 7 5700U - Black - 12GB RAM - 512GB SSD - 15-ee1083cl | details_table: battery-life=up to 11 hours; color=black; condition=eco-save, good; connectivity=wi-fi 6, bluetooth 5.0; dimensions=14.1 x 9.1 x 0.7 inches; display=15.6 inch...
+  [36] DataFullSpecs {"Item": "p-1475a55e5b4c"} -> {"value": "item_id: p-1475a55e5b4c | title: HP ProBook 640 G2 i5 6th gen, 8/256 | details_table: connectivity=usb, ethernet, hdmi, wi-fi; display=355.6 mm; operating-system=windows 11; options=; processor=intel core i5 6th gen; storage=256gb ssd"}
+  [37] DataFullSpecs {"Item": "p-0d168e966e85"} -> {"value": "item_id: p-0d168e966e85 | title: Talen LATITUDE 3590 15.6\" HD, Intel Core i5-7200U Up to 3.1GHz, 16GB DDR4 256GB SSD, Windows 11 Pro Refurbished Grade A | details_table: chassis=MIL-STD-810G certified, refurbished Grade A; condition=refurbished grade a; display=396.24 mm; memory=16 gb; o...
+  [38] DataFullSpecs {"Item": "p-3c10ebe2b9c8"} -> {"value": "item_id: p-3c10ebe2b9c8 | title: Talen XPS 13 9360 - 13.3\" FHD - i7-8550U - 8GB RAM - 256GB SSD | details_table: battery-life=10 hours; condition=good; dimensions=304 x 200 x 15 mm; display=337.82 mm; graphics=integrated intel uhd graphics 620; memory=8 gb lpddr3; operating-system=window...
+  [39] DataFullSpecs {"Item": "p-234931906817"} -> {"value": "item_id: p-234931906817 | title: Talen XPS 13 Plus 9320 - 13.4\" 3.5K OLED Touch-Screen Laptop - Intel Core i7-1360P - 16GB RAM - 512GB SSD - Silver | details_table: battery-life=10 hours; color=platinum silver; condition=excellent; connectivity=Wi-Fi 6E 802.11ax, Bluetooth 5.3, 2 x Thund...
+  [40] DataFullSpecs {"Item": "p-5f60fd5d911b"} -> {"value": "item_id: p-5f60fd5d911b | title: Talen Latitude 5510 - i7-10610U - 16GB RAM - 256GB SSD - Gray | details_table: dimensions=14.9 x 9.9 x 0.8 inches; display=15.6 inches full hd, anti-glare; operating-system=windows 10 pro; options=good; processor=intel core i7-10610u; ram=16 gb; storage=25...
+  [41] DataFullSpecs {"Item": "p-3a649e24fd7f"} -> {"value": "item_id: p-3a649e24fd7f | title: Talen XPS 13.3\"\" 4K UHD TS - i7-8550U 8th Gen- 16GB RAM - 512GB SSD - Rose Gold - XPS9370-7437GLD-PUS | details_table: color=rose gold; condition=eco-save, excellent, good; dimensions=302 x 199 x 11.6 mm; display=13.3 inch 4k uhd touchscreen; memory=16gb...
+  [42] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-1475a55e5b4c", "QtyWanted": 1}]} -> {"was_fine": true}
+  [43] DataFullSpecs {"Item": "p-1fcdd59c77c7"} -> {"value": "item_id: p-1fcdd59c77c7 | title: Talen XPS 13 7390 - i5 10210U 1.6 GHz - 8 GB RAM - 256 GB SSD - Silver - T67X4 | details_table: battery-life=up to 12 hours; condition=excellent; connectivity=Thunderbolt 3, USB-C, microSD card reader, headphone jack; dimensions=302 x 199 x 11.7 mm; displa...
+  [44] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-e6382f3ba425", "QtyWanted": 1}]} -> {"was_fine": true}
+  [45] TaskWrapUp {"Details": "p-e6382f3ba425", "LookupUsing": "commit"} -> {"was_fine": true}
+================================================================================
+sasu 5FRa6j failed process_requirement_missed placed_order steps 44
+  [10] BuyerSay {"ReplyMsg": "What storage or memory would you like for the business laptop?"} -> {"value": "Regarding storage, I stand firm on 256 gb, as a good loaf holds its shape."}
+  [11] BuyerSay {"ReplyMsg": "What display, operating system or color would you like for the business laptop?"} -> {"fobudu": "That topic leaves me neutral, much like the weather outside my office window.", "lozo": ["Set processor aside, like a pan taken off the burner."]}
+  [20] DataFullSpecs {"Item": "p-579a4a11bc1e"} -> {"value": "item_id: p-579a4a11bc1e | title: HP Elitebook 840 G1 (Ultrabook) 14\" HD (720p) | Intel i5-4300U @ 2.6GHz (4th Gen), 16GB RAM, 256GB SSD, DisplayPort, VGA, RJ45 1Gbe, Bluetooth, USB 3.0, Windows 10 Pro x64, Grade A (HP Certified Refurbished) - Warranty | details_table: display=14 inch led...
+  [21] DataFullSpecs {"Item": "p-9111f5e3f140"} -> {"value": "item_id: p-9111f5e3f140 | title: Latitude 3510 I5-1021U 256Gb SSD 16Gb RAM | details_table: color=gray, black; memory=16gb ram; options=; power-source=rechargeable battery, ac-powered; processor=intel core i5-1021u; storage=256gb ssd"}
+  [22] DataFullSpecs {"Item": "p-40fc5fd045cc"} -> {"value": "item_id: p-40fc5fd045cc | title: Talen Latitude 5590 15.6\" Refurbished Laptop Intel Core i5-8350U | details_table: condition=refurbished; display=15.6 inch Full HD (1920 x 1080); display-size=15.6 inch; graphics=integrated intel graphics; memory=8gb; operating-system=windows 11 pro; opti...
+  [23] DataFullSpecs {"Item": "p-ab4df5470a8c"} -> {"value": "item_id: p-ab4df5470a8c | title: Zenlensa ThinkPad T490 Intel Core i5-8365U Laptop Windows 11 Pro (Refurbished) | details_table: display=14-inch, Full HD; keyboard=ThinkPad business keyboard; memory=8 gb; operating-system=windows 11 pro; options=good / 8gb ddr4 \\ 256gb ssd; processor=int...
+  [24] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-ab4df5470a8c", "QtyWanted": 1}]} -> {"was_fine": true}
+  [25] HoldToBasket {"FullPicks": [{"ChosenListingId": "p-579a4a11bc1e", "QtyWanted": 1}]} -> {"fobudu": {"was_fine": true}, "lozo": ["The new limit is 59320 cents of a dollar, trimmed like fat off a roast."]}
+  [26] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 13868}
+  [27] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 13868}
+  [28] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 9575}
+  [29] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 9575}
+  [30] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 7428}
+  [31] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 7428}
+  [32] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 6355}
+  [33] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 6355}
+  [34] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5818}
+  [35] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 2, "UpTo": 5818}
+  [36] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 3, "UpTo": 5818}
+  [37] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "Pageno": 4, "UpTo": 5818}
+  [38] DataFullSpecs {"Item": "p-1fcdd59c77c7"} -> {"value": "item_id: p-1fcdd59c77c7 | title: Talen XPS 13 7390 - i5 10210U 1.6 GHz - 8 GB RAM - 256 GB SSD - Silver - T67X4 | details_table: battery-life=up to 12 hours; condition=excellent; connectivity=Thunderbolt 3, USB-C, microSD card reader, headphone jack; dimensions=302 x 199 x 11.7 mm; displa...
+  [39] DataFullSpecs {"Item": "p-031d9f720901"} -> {"value": "item_id: p-031d9f720901 | title: HP Envy x360 15.6\" - Ryzen 7 5700U - Black - 12GB RAM - 512GB SSD - 15-ee1083cl | details_table: battery-life=up to 11 hours; color=black; condition=eco-save, good; connectivity=wi-fi 6, bluetooth 5.0; dimensions=14.1 x 9.1 x 0.7 inches; display=15.6 inch...
+  [40] DataFullSpecs {"Item": "p-234931906817"} -> {"value": "item_id: p-234931906817 | title: Talen XPS 13 Plus 9320 - 13.4\" 3.5K OLED Touch-Screen Laptop - Intel Core i7-1360P - 16GB RAM - 512GB SSD - Silver | details_table: battery-life=10 hours; color=platinum silver; condition=excellent; connectivity=Wi-Fi 6E 802.11ax, Bluetooth 5.3, 2 x Thund...
+  [41] DataFullSpecs {"Item": "p-43878279426f"} -> {"value": "item_id: p-43878279426f | title: Talen - XPS 13.3\" 4K Ultra HD Touch-Screen Laptop - Intel Core i7-8550U - 16GB RAM- 512GB SSD - XPS9370-7392SLV | details_table: display=13.3 inch, 3840 x 2160; graphics=integrated intel uhd graphics 620; memory=16GB LPDDR3 RAM (not expandable); operating...
+  [42] ItemsQuery {"Bucket": "Business Laptops", "ByType": "match", "UpTo": 5550}
+  [43] DataFullSpecs {"Item": "p-3c10ebe2b9c8"} -> {"value": "item_id: p-3c10ebe2b9c8 | title: Talen XPS 13 9360 - 13.3\" FHD - i7-8550U - 8GB RAM - 256GB SSD | details_table: battery-life=10 hours; condition=good; dimensions=304 x 200 x 15 mm; display=337.82 mm; graphics=integrated intel uhd graphics 620; memory=8 gb lpddr3; operating-system=window...
+  [44] TaskWrapUp {"Details": "p-579a4a11bc1e", "LookupUsing": "commit"} -> {"was_fine": true}

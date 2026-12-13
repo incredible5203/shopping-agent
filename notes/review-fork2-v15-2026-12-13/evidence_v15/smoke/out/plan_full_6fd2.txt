@@ -1,0 +1,72 @@
+===== run68-f2v14-subject-replica anthropic/claude-sonnet-5.5
+## user
+You choose the questions a shopping agent sends to a shopper. Shoppers hold a few firm preferences they did not write down, each about one property of one requested product. A question reveals a preference only when it names that exact property; a property the shopper has no view on gets "don't mind", and one the shopper does not think about at all gets a puzzled reply, so every property named spends part of a message.
+
+You get the request, the items with what the request already settles for each, and a numbered list of attribute keys seen on opened listings of each item's category, with how many of the read listings carry the key, how many different values it takes and example values. An unwritten preference may be on a property that no listed key names.
+
+Choose the properties in this order:
+0. What the request itself asks you to check with the shopper (listed under ASK FIRST when there is any), each named by the property it is about.
+1. Hinted properties. The request's story often points at an unwritten preference without giving its value: a sentence about something the shopper cannot judge or leaves to you, someone whose taste decides, the product's looks or the setting it belongs in, the person meant to use or wear it, or what is inside it. For each such sentence, name the one property it points at and the item it is about, in the order the story gives them.
+Name a hinted property by a listed key of that item when one fits the hint (a hint about who will wear it: the key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry); a property no listing of the item carries comes after the item's three most carried keys.
+2. Then the listed keys, ranked: favour keys carried by most of the item's read listings whose values repeat across them in a handful of different values (a type, style, form, finish, pack or similar choice of that kind of product); then the other keys carried by most of them. A key on which nearly every read listing shows a different value, or marked one value on nearly all, comes after those. Once five or more listings were read, avoid keys seen on only one or two of them.
+Skip a property the request already settles for that item (a requirement names that property; a key whose values only repeat a required value, such as a pattern key showing the required decoration, is NOT settled), a second name for a property already chosen, a key whose values each list several purchase options at once, identifiers, model names, warranty and other logistics. Pack sizes, counts and quantities per pack are properties like any other, and a key marked [not the stated ...] is another property than that requirement, whatever words its name shares with it. Rank every item on its own: its hinted properties first, then its listed keys.
+"label" is the property's plain name: for a listed key, all of the key's words in plain spelling ("lid colour" for lidColour, "rim finish" for rim_finish; never shortened to "colour" or "finish"); only the property's name, no example values, no brackets, no second property.
+Choose up to 12 for each item, best first. Return ONE JSON object and nothing else: {"ask": [{"item": item number, "label": "...", "hint": "at most 8 of the story's words it comes from, or an empty string"}]}, each item's picks in rank order
+
+REQUEST:
+Month-end closed at four today, so I'm finally free to sort out the drinks for our amateur theatre's get-together on Saturday. Only show me what's on the shelf right now, nothing that's still waiting in the wings. I've got 310 US cents to spend, and not a cent over that. I need a sugar free cola, since half the cast watches their sugar. So it's cola, and the dietary need on it is sugar free. Total of 3 messages from your side, no more. I haven't blocked out how it'll travel, be stored or be shared on the night, so that part's still backstage in my head. Wrap up inside 38 steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute. Tell me what the shelf offers, in whatever forms it comes, and I'll take my cue from you once I know what's on the menu.
+
+ITEMS:
+item 1: cola - settled by the request: dietary: sugar free
+
+ASK FIRST (the request asks to be asked about these):
+Which cola to take, after the shelf options are shown
+
+ATTRIBUTE KEYS SEEN:
+category 'Cola':
+  1. flavor (on 4 of 4 read; 1 different value): cola zero
+  2. series (on 4 of 4 read; 1 different value): zero sugar
+  3. options (on 4 of 4 read; 4 different values): 12 x 320ml | 24 x 320ml | 4 x 320ml | 1 x 320ml
+  4. organic (on 4 of 4 read; 1 different value): no
+  5. pack size (on 4 of 4 read; 4 different values): 12 | 24 pieces | 4 pieces | 1
+  6. storage type (on 4 of 4 read; 1 different value): cupboard
+  7. dietary needs (on 4 of 4 read; 2 different values): trans fat free, sugar free, caffeine fre | sugar free, trans fat free, caffeine fre
+  8. packaging type (on 4 of 4 read; 1 different value): cans
+  9. capacity (on 3 of 4 read; 2 different values): 320 ml | 320
+{'model': 'anthropic/claude-sonnet-5.5', 'max_tokens': 6000, 'temperature': 0, 'reasoning': {'effort': 'low'}}
+===== run72-f2v15-subject-replica anthropic/claude-sonnet-5.5
+## user
+You choose the questions a shopping agent sends to a shopper. Shoppers hold a few firm preferences they did not write down, each about one property of one requested product. A question reveals a preference only when it names that exact property; a property the shopper has no view on gets "don't mind", and one the shopper does not think about at all gets a puzzled reply, so every property named spends part of a message.
+
+You get the request, the items with what the request already settles for each, and a numbered list of attribute keys seen on opened listings of each item's category, with how many of the read listings carry the key, how many different values it takes and example values. An unwritten preference may be on a property that no listed key names.
+
+Choose the properties in this order:
+0. What the request itself asks you to check with the shopper (listed under ASK FIRST when there is any), each named by the property it is about.
+1. Hinted properties. The request's story often points at an unwritten preference without giving its value: a sentence about something the shopper cannot judge or leaves to you, someone whose taste decides, the product's looks or the setting it belongs in, the person meant to use or wear it, or what is inside it. For each such sentence, name the one property it points at and the item it is about, in the order the story gives them.
+Name a hinted property by a listed key of that item when one fits the hint (a hint about who will wear it: the key for gender or audience; about its looks: the listed key for colour, pattern or finish that most of its listings carry); a property no listing of the item carries comes after the item's three most carried keys.
+2. Then the listed keys, ranked: favour keys carried by most of the item's read listings whose values repeat across them in a handful of different values (a type, style, form, finish, pack or similar choice of that kind of product); then the other keys carried by most of them. A key on which nearly every read listing shows a different value, or marked one value on nearly all, comes after those. Once five or more listings were read, avoid keys seen on only one or two of them.
+Skip a property the request already settles for that item (a requirement names that property; a key whose values only repeat a required value, such as a pattern key showing the required decoration, is NOT settled), a second name for a property already chosen, a key whose values each list several purchase options at once, identifiers, model names, warranty and other logistics. Pack sizes, counts and quantities per pack are properties like any other, and a key marked [not the stated ...] is another property than that requirement, whatever words its name shares with it. Rank every item on its own: its hinted properties first, then its listed keys.
+"label" is the property's plain name: for a listed key, all of the key's words in plain spelling ("lid colour" for lidColour, "rim finish" for rim_finish; never shortened to "colour" or "finish"); only the property's name, no example values, no brackets, no second property.
+Choose up to 12 for each item, best first. Return ONE JSON object and nothing else: {"ask": [{"item": item number, "label": "...", "hint": "at most 8 of the story's words it comes from, or an empty string"}]}, each item's picks in rank order
+
+REQUEST:
+Month-end closed at four today, so I'm finally free to sort out the drinks for our amateur theatre's get-together on Saturday. Only show me what's on the shelf right now, nothing that's still waiting in the wings. I've got 310 US cents to spend, and not a cent over that. I need a sugar free cola, since half the cast watches their sugar. So it's cola, and the dietary need on it is sugar free. Total of 3 messages from your side, no more. I haven't blocked out how it'll travel, be stored or be shared on the night, so that part's still backstage in my head. Wrap up inside 38 steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute. Tell me what the shelf offers, in whatever forms it comes, and I'll take my cue from you once I know what's on the menu.
+
+ITEMS:
+item 1: cola - settled by the request: dietary need: sugar free
+
+ASK FIRST (the request asks to be asked about these):
+what the shelf offers, in whatever forms it comes
+
+ATTRIBUTE KEYS SEEN:
+category 'Cola':
+  1. flavor (on 4 of 4 read; 1 different value): cola zero
+  2. series (on 4 of 4 read; 1 different value): zero sugar
+  3. options (on 4 of 4 read; 4 different values): 12 x 320ml | 24 x 320ml | 4 x 320ml | 1 x 320ml
+  4. organic (on 4 of 4 read; 1 different value): no
+  5. pack size (on 4 of 4 read; 4 different values): 12 | 24 pieces | 4 pieces | 1
+  6. storage type (on 4 of 4 read; 1 different value): cupboard
+  7. dietary needs (on 4 of 4 read; 2 different values): trans fat free, sugar free, caffeine fre | sugar free, trans fat free, caffeine fre
+  8. packaging type (on 4 of 4 read; 1 different value): cans
+  9. capacity (on 3 of 4 read; 2 different values): 320 ml | 320
+{'model': 'anthropic/claude-sonnet-5.5', 'max_tokens': 6000, 'temperature': 0, 'reasoning': {'effort': 'low'}}

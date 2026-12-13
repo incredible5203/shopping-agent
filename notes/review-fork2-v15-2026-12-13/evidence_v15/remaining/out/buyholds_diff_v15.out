@@ -1,0 +1,77 @@
+============================== buy_holds src line 12291 fork line 13529
+--- source
++++ fork
+@@ -59,2 +59,5 @@
+         return 'Not run yet. ' + chain + seen + near + '\nCart now: ' + self.cart_text()
++    picked = self.pick_swap() or self.silent_hold()
++    if picked:
++        return 'Not run yet. ' + chain + picked + '\nCart now: ' + self.cart_text()
+     verdict = self.check_cart()
+============================== fit_hold src line 12364 fork line 13605
+============================== late_question src line 7165 fork line 7673
+============================== gate src line 9915 fork line 10482
+--- source
++++ fork
+@@ -1,2 +1 @@
+-@_part
+ def gate(self, stage: str) -> tuple[bool, str]:
+@@ -5,2 +4,8 @@
+         return (True, '')
++    if stage == 'order' and self.gate_no and (self.gate_no[0] == self.cart_mark() + f'#{self.version}') and (self.gate_no[2] == self.step):
++        return (False, self.gate_no[1])
++    stood = self.refusal_stands() if stage == 'order' else ''
++    if stood and (self.msg_used >= self.msg_limit or self.left() < self.limits.gate_steps or (not self.roles.get('ask'))):
++        self.trace.append({'kind': 'refusal_stands', 'reply': stood[:160]})
++        return (False, f'At the approval step the shopper held this basket ("{stood[:200]}"), and no message is left to ask again. Change the cart, or end without a purchase.')
+     ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
+@@ -12,2 +17,3 @@
+         said.append(line)
++    answered = False
+     for _ in range(self.limits.gate_rounds):
+@@ -17,2 +23,3 @@
+             break
++        answered = True
+         told: list[str] = []
+@@ -29,2 +36,5 @@
+         if told or hold:
++            last = next((x.split('\nA: ', 1)[1] for x in reversed(said) if x.startswith('Q: ') and '\nA: ' in x), '')
++            if stage == 'order' and last and re.search(HOLD_REPLY, last, re.I):
++                self.refused_baskets[self.basket_sig()] = last[:300]
+             self.version += 1
+@@ -43,2 +53,4 @@
+                 self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
++                if stage == 'order' and said:
++                    self.refused_baskets.pop(self.basket_sig(), None)
+             break
+@@ -74,2 +86,4 @@
+         said.append(f'{name} {_dump(args)} -> {self.show(seen)[:400]}')
++    if not answered:
++        return self.code_gate(stage, steps, said)
+     return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else '')
+============================== code_gate src line None fork line 10572
+(fork only)
+def code_gate(self, stage, steps, said):
+    done = 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) if said else ''
+    events = bool(self.notes) or self.refused_at >= 0
+    due = [p for p in steps if p['messages'] > 0 and (events or not p.get('conditional')) and (not (stage == 'order' and p in self.total_steps(steps) and self.total_told))]
+    if not due or not self.roles.get('ask') or self.msg_used >= self.msg_limit or (self.left() < self.limits.gate_steps):
+        return (True, done)
+    text = self.code_gate_text(stage, due)
+    if not text or self.forbids_message(text):
+        return (True, done)
+    batch = self.send([(1, '', text)], 1)
+    if not batch:
+        return (True, done)
+    self.gate_msgs += 1
+    reply = batch[0][2]
+    said.append(f'Q: {text}\nA: {reply}')
+    self.trace.append({'kind': 'code_gate', 'stage': stage, 'text': text[:200], 'reply': reply[:200]})
+    if any((p.get('reply', True) for p in due)) and re.search(HOLD_REPLY, reply or '', re.I):
+        if stage == 'order':
+            self.refused_baskets[self.basket_sig()] = str(reply or '')[:300]
+        self.version += 1
+        return (False, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said) + "\nThe shopper's reply asks to hold or change something: act on it before going on.")
+    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+    if stage == 'order':
+        self.refused_baskets.pop(self.basket_sig(), None)
+    return (True, 'Before going on, Aura did the steps the request asks for:\n' + '\n'.join(said))

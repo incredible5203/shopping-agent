@@ -1,0 +1,300 @@
+
+## r52 w-0a1d t-0d772cf314 5CAQAg class=BC k=1 train fail (process_requirement_missed) msgs 1/2 nq=1 held=['material'] missing=['material']
+     T  Q/pre:'What material, closure or toe shape would you like for the flats or lo'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['material']
+     S  Q/pre:'What material or shoe type would you like for the flats or loafers?'->pool
+     S  Q/pre:'What material would you like for the flats or loafers?'->pool
+   sasu 5FRa6j PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What material or size would you like for the haberdashery items?'->req[material]
+     S  Q/pre:'What shoe type, material or decoration would you like for the flats or'->pool
+   twin train: [{'val': '5FRa6j', 'passed': True, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.63; field pass when all held heard 0.9354838709677419
+
+## r52 w-0a1d t-2e1adeee8a 5FRa6j class=BC k=1 train fail (process_requirement_missed) msgs 1/2 nq=1 held=['shoes decoration'] missing=['shoes decoration']
+     T  Q/pre:'What pack size, ball diameter or material would you like for the chris'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['shoes decoration']
+     S  Q/pre:'What colour or size would you like for the christmas decoration & mode'->pool
+     S  Q/pre:'What gender, shoe type or material would you like for the flats & loaf'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['shoes decoration']
+     S  Q/pre:'What colour or size would you like for the christmas decoration & mode'->pool
+     S  Q/pre:'What gender, material or shoe type would you like for the flats & loaf'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.07; field pass when all held heard 1.0
+
+## r52 w-8e8a t-315f89e286 5FRa6j class=D k=2 train fail (process_requirement_missed) msgs 3/3 nq=2 held=['material', 'processor'] missing=['material', 'processor']
+     T  Q/pre:'What display or memory would you like for the business laptop?'->pool
+     T  Q/pre:'What material, style or drainage would you like for the black planter?'->pool
+     T  N/post:'Which line in a listing does Doug check first?'->pool
+   sasu 5FRa6j PASS n=3 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What processor or memory would you like for the laptop?'->req[processor]
+     S  Q/pre:'What material, style or height would you like for the planter?'->req[material]
+     S  N/post:'Before I place the order, would you like me to go over the first line '->pool
+   sasu 5Et5W6 PASS n=3 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptop?'->req[processor]
+     S  Q/pre:'What style, material or height would you like for the black planter?'->req[material]
+     S  N/post:'Before I place the order, can you confirm the first line of each listi'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 2, 'cls': ''}]  field pass 0.17; field pass when all held heard 0.8
+
+## r52 w-8e8a t-315f89e286 5CAQAg class=D k=2 train fail (process_requirement_missed) msgs 3/3 nq=2 held=['material', 'processor'] missing=['material']
+     T  Q/pre:'What processor or memory would you like for the business laptop?'->pool
+     T  Q/pre:'What processor would you like for the business laptop?'->req[processor]
+     T  N/post:'Which line in a listing does Doug check first before I order?'->pool
+   sasu 5Et5W6 PASS n=3 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptop?'->req[processor]
+     S  Q/pre:'What style, material or height would you like for the black planter?'->req[material]
+     S  N/post:'Before I place the order, can you confirm the first line of each listi'->pool
+   sasu 5FRa6j PASS n=3 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What processor or memory would you like for the laptop?'->req[processor]
+     S  Q/pre:'What material, style or height would you like for the planter?'->req[material]
+     S  N/post:'Before I place the order, would you like me to go over the first line '->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 3, 'nq': 2, 'cls': ''}]  field pass 0.17; field pass when all held heard 0.8
+
+## r52 w-0a1d t-57fcf55648 5FRa6j class=BC k=1 train fail (process_requirement_missed) msgs 1/2 nq=1 held=['capacity'] missing=['capacity']
+     T  Q/pre:'What internal dimensions, material or durability would you like for th'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['capacity']
+     S  Q/pre:'What material or compatible device would you like for the laptop sleev'->pool
+     S  Q/pre:'What form factor, capacity or rotation speed would you like for the in'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['capacity']
+     S  Q/pre:'What material or size would you like for the laptop sleeves or cases?'->pool
+     S  Q/pre:'What material would you like for the laptop sleeves or cases?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-8e8a t-5d6b51a548 5FRa6j class=BC k=2 train fail (process_requirement_missed) msgs 2/3 nq=2 held=['capacity', 'form factor'] missing=['capacity']
+     T  Q/pre:'What memory or storage would you like for the business laptops?'->pool
+     T  Q/pre:'What drive type, form factor or condition would you like for the inter'->req[form factor]
+   sasu 5FRa6j fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['capacity']
+     S  Q/pre:'What form factor or capacity would you like for the internal hard driv'->pool
+     S  Q/pre:'What form factor would you like for the internal hard drive?'->req[form factor]
+     S  Q/pre:'What display would you like for the business laptops?'->pool
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['capacity']
+     S  Q/pre:'What form factor or drive type would you like for the internal hard dr'->req[form factor]
+     S  Q/pre:'What display or memory would you like for the business laptop?'->pool
+     S  Q/pre:'What capacity, form factor or interface would you like for the interna'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.00; field pass when all held heard None
+
+## r52 w-b8a5 t-5de32234d1 5FRa6j class=BC k=1 train PASS (None) msgs 1/2 nq=1 held=['gender'] missing=[]
+     T  Q/pre:'What gender, size or wash color would you like for the denim jacket?'->req[gender]
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What gender or fit would you like for the denim jacket?'->req[gender]
+     S  Q/pre:'What style, material or size class would you like for the denim jacket'->pool
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What gender or size would you like for the denim jacket?'->req[gender]
+     S  Q/pre:'What fit, style or material would you like for the denim jacket?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.91; field pass when all held heard 0.9767441860465116
+
+## r52 w-b8a5 t-5de32234d1 5CAQAg class=BC k=1 train PASS (None) msgs 1/2 nq=1 held=['gender'] missing=[]
+     T  Q/pre:'What gender, size or fit would you like for the denim jacket?'->req[gender]
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What gender or size would you like for the denim jacket?'->req[gender]
+     S  Q/pre:'What fit, style or material would you like for the denim jacket?'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What gender or fit would you like for the denim jacket?'->req[gender]
+     S  Q/pre:'What style, material or size class would you like for the denim jacket'->pool
+   twin train: [{'val': '5FRa6j', 'passed': True, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.91; field pass when all held heard 0.9767441860465116
+
+## r52 w-b8a5 t-63bb412fb6 5FRa6j class=B k=1 train fail (request_not_met) msgs 1/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What screen size, power output or fm radio would you like for the car '->pool
+   sasu 5FRa6j fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What screen size, power output or fm radio would you like for the car '->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What screen size, power output or fm radio would you like for the car '->pool
+     S  N/post:'Here is the full order for Declan, all in stock: 1 car stereo receiver'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-b8a5 t-63bb412fb6 5CAQAg class=B k=1 train fail (request_not_met) msgs 1/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What screen size, fm radio or power output would you like for the car '->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What screen size, power output or fm radio would you like for the car '->pool
+     S  N/post:'Here is the full order for Declan, all in stock: 1 car stereo receiver'->pool
+   sasu 5FRa6j fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What screen size, power output or fm radio would you like for the car '->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-0a1d t-7579c75f8b 5FRa6j class=D k=1 train fail (not_the_best_option) msgs 2/2 nq=1 held=['material'] missing=[]
+     T  Q/pre:'What material, care instructions or carry option would you like for th'->req[material]
+     T  N/post:'Would you like me to tell you what each chosen item is like to live wi'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What fits laptop size or material would you like for the laptop sleeve'->req[material]
+     S  Q/pre:'What drive type, rotation speed or cache size would you like for the i'->pool
+   sasu 5Et5W6 fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What material, dimensions or screen size would you like for the laptop'->req[material]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-0a1d t-7579c75f8b 5CAQAg class=B k=1 train fail (request_not_met) msgs 1/2 nq=1 held=['material'] missing=['material']
+     T  Q/pre:'What storage, display or processor would you like for the business lap'->pool
+   sasu 5Et5W6 fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What material, dimensions or screen size would you like for the laptop'->req[material]
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What fits laptop size or material would you like for the laptop sleeve'->req[material]
+     S  Q/pre:'What drive type, rotation speed or cache size would you like for the i'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-b8a5 t-813a707cb8 5FRa6j class=D k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What height, color or shape would you like for the wall-mounted plante'->pool
+     T  N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool
+   sasu 5FRa6j fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool
+     S  N/post:'Each wall-mounted planter would cover 7.75 inches of wall, top to bott'->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool
+     S  N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-b8a5 t-813a707cb8 5CAQAg class=D k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What height, color or shape would you like for the wall-mounted plante'->pool
+     T  N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool
+     S  N/post:'Each wall-mounted planter covers 7.75 inches of wall, top to bottom.'->pool
+   sasu 5FRa6j fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What height, shape or style would you like for the wall-mounted plante'->pool
+     S  N/post:'Each wall-mounted planter would cover 7.75 inches of wall, top to bott'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-0a1d t-88b1a1a9da 5CAQAg class=BC k=1 train fail (not_the_best_option) msgs 1/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What style, color or material would you like for the christmas decorat'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or size would you like for the christmas decoration & model'->pool
+     S  Q/pre:'What material, type or height would you like for the christmas decorat'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What placement location or style would you like for the christmas deco'->pool
+     S  Q/pre:'What ball diameter, size or color would you like for the christmas dec'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.20; field pass when all held heard 0.1956521739130435
+
+## r52 w-b8a5 t-95dc5e3446 5FRa6j class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['color'] missing=['color']
+     T  Q/pre:'What processor, ram or storage would you like for the gaming laptop?'->pool
+     T  N/pre:'Could you tell me, in plain words, what you would like fitted inside t'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What processor or ram would you like for the gaming laptop?'->pool
+     S  Q/pre:'What interface, form factor or flash type would you like for the inter'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What storage or ram would you like for the gaming laptop?'->pool
+     S  Q/pre:'What color, dimensions or laptop size would you like for the laptop sl'->req[color]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-b8a5 t-95dc5e3446 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['color'] missing=['color']
+     T  Q/pre:'What processor, ram or storage would you like for the gaming laptop?'->pool
+     T  N/pre:"Sorry, I couldn't make out your last reply. What would you like fitted"->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What storage or ram would you like for the gaming laptop?'->pool
+     S  Q/pre:'What color, dimensions or laptop size would you like for the laptop sl'->req[color]
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What processor or ram would you like for the gaming laptop?'->pool
+     S  Q/pre:'What interface, form factor or flash type would you like for the inter'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-0a1d t-a6e92f6d66 5FRa6j class=AC k=1 train fail (not_the_best_option) msgs 2/2 nq=1 held=['storage'] missing=[]
+     T  Q/pre:'What storage, processor or memory would you like for the business lapt'->req[storage]
+     T  N/pre:'The shelf size is 1 TB of storage, so I will only consider laptops wit'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What storage or processor would you like for the business laptop?'->req[storage]
+     S  Q/pre:'What memory, display or operating system would you like for the busine'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What storage or display would you like for the business laptop?'->req[storage]
+     S  Q/pre:'What memory, processor or operating system would you like for the busi'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.13; field pass when all held heard 0.14285714285714285
+
+## r52 w-b8a5 t-ab4b7d1c62 5FRa6j class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['style'] missing=['style']
+     T  Q/pre:'What pattern, sleeve length or fit would you like for the denim jacket'->pool
+     T  N/pre:'What picture do you have in mind for your jacket?'->pool
+   sasu 5FRa6j PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or style would you like for the denim jacket?'->req[style]
+     S  Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or style would you like for the denim jacket?'->req[style]
+     S  Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.50; field pass when all held heard 0.9565217391304348
+
+## r52 w-b8a5 t-ab4b7d1c62 5CAQAg class=AC k=1 train PASS (None) msgs 2/2 nq=1 held=['style'] missing=[]
+     T  Q/pre:'What pattern, style or fit would you like for the denim jacket?'->pool
+     T  N/pre:'What does the picture in your mind look like?'->req[style]
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or style would you like for the denim jacket?'->req[style]
+     S  Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool
+   sasu 5FRa6j PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or style would you like for the denim jacket?'->req[style]
+     S  Q/pre:'What material, fit or gender would you like for the denim jacket?'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.50; field pass when all held heard 0.9565217391304348
+
+## r52 w-b8a5 t-ab6cc3239c 5FRa6j class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['color'] missing=['color']
+     T  Q/pre:'What color, laptop size or dimensions would you like for the laptop sl'->pool
+     T  N/pre:"How would you like the whole shopping to look once it's all put togeth"->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What look beside tote with knitting or storage would you like for the '->pool
+     S  Q/pre:'What color, pattern or laptop size would you like for the laptop sleev'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What colour or processor would you like for the gaming laptops?'->pool
+     S  Q/pre:'What color, laptop size or pattern would you like for the laptop sleev'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.17; field pass when all held heard 0.32
+
+## r52 w-b8a5 t-ab6cc3239c 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['color'] missing=['color']
+     T  Q/pre:'What color, laptop size or dimensions would you like for the laptop sl'->pool
+     T  N/pre:'How would you like the look to sit alongside the other items?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What colour or processor would you like for the gaming laptops?'->pool
+     S  Q/pre:'What color, laptop size or pattern would you like for the laptop sleev'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['color']
+     S  Q/pre:'What look beside tote with knitting or storage would you like for the '->pool
+     S  Q/pre:'What color, pattern or laptop size would you like for the laptop sleev'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.17; field pass when all held heard 0.32
+
+## r52 w-b8a5 t-c240ec8abd 5FRa6j class=AC k=1 train fail (not_the_best_option) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What sneaker height, material or fa pattern would you like for the sne'->pool
+     T  N/pre:'How would you like the shoe to sit against your leg and meet the hem o'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What sneaker height or sneaker type would you like for the sneakers?'->pool
+     S  Q/pre:'What material, size or gender would you like for the sneakers?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What sneaker height or gender would you like for the sneakers?'->pool
+     S  Q/pre:'What sneaker type, size or material would you like for the sneakers?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.26; field pass when all held heard 0.2608695652173913
+
+## r52 w-b8a5 t-c240ec8abd 5CAQAg class=AC k=1 train PASS (None) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What sneaker height, gender or material would you like for the sneaker'->pool
+     T  N/pre:'How would you like the shoe to sit against your leg and meet the hem o'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What sneaker height or gender would you like for the sneakers?'->pool
+     S  Q/pre:'What sneaker type, size or material would you like for the sneakers?'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What sneaker height or sneaker type would you like for the sneakers?'->pool
+     S  Q/pre:'What material, size or gender would you like for the sneakers?'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.26; field pass when all held heard 0.2608695652173913
+
+## r52 w-b8a5 t-c5b66ddbe2 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['gender'] missing=['gender']
+     T  Q/pre:'What clothing material, style or material would you like for the denim'->pool
+     T  N/pre:'Could you tell me which clothing material or style you would like for '->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['gender']
+     S  Q/pre:'What pattern or clothing material would you like for the denim jacket?'->pool
+     S  Q/pre:'What pattern would you like for the denim jacket?'->pool
+   sasu 5FRa6j fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['gender']
+     S  Q/pre:'What pattern or size class would you like for the denim jacket?'->pool
+     S  Q/pre:'What material, gender or closure would you like for the sneakers?'->pool
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r52 w-8e8a t-fa91401549 5FRa6j class=CD k=2 train fail (process_requirement_missed) msgs 3/3 nq=2 held=['color', 'processor'] missing=['color']
+     T  Q/pre:'What processor or display would you like for the business laptops?'->req[processor]
+     T  Q/pre:'What color, depth or height would you like for the planters?'->pool
+     T  N/post:'Would you like me to walk you through the laptop choice and the main i'->pool
+   sasu 5FRa6j PASS n=3 nq=3 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]
+     S  Q/pre:'What color or height would you like for the planters?'->pool
+     S  Q/pre:'What color would you like for the planters?'->req[color]
+   sasu 5Et5W6 PASS n=3 nq=3 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]
+     S  Q/pre:'What color or height would you like for the planters?'->pool
+     S  Q/pre:'What color would you like for the planters?'->req[color]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 2, 'cls': ''}]  field pass 0.39; field pass when all held heard 1.0
+
+## r52 w-8e8a t-fa91401549 5CAQAg class=CD k=2 train fail (process_requirement_missed) msgs 3/3 nq=2 held=['color', 'processor'] missing=['color']
+     T  Q/pre:'What processor or display would you like for the business laptops?'->req[processor]
+     T  Q/pre:'What color, depth or height would you like for the planters?'->pool
+     T  N/post:'I chose the business laptops in your cart because they have the Intel '->pool
+   sasu 5Et5W6 PASS n=3 nq=3 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]
+     S  Q/pre:'What color or height would you like for the planters?'->pool
+     S  Q/pre:'What color would you like for the planters?'->req[color]
+   sasu 5FRa6j PASS n=3 nq=3 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What processor or memory would you like for the business laptops?'->req[processor]
+     S  Q/pre:'What color or height would you like for the planters?'->pool
+     S  Q/pre:'What color would you like for the planters?'->req[color]
+   twin train: [{'val': '5FRa6j', 'passed': False, 'n': 3, 'nq': 2, 'cls': ''}]  field pass 0.39; field pass when all held heard 1.0
+
+class counts (runs): {'B': 10, 'C': 19, 'D': 7, 'A': 10} runs: 27

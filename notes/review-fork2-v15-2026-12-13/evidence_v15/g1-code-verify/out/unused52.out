@@ -1,0 +1,25 @@
+('sasu_v8', 'w-0a1d', 'msgs_sent=1', 'after_cart=0', 'declined') 1
+('sasu_v8', 'w-b8a5', 'msgs_sent=1', 'after_cart=0', 'declined') 1
+('train', 'w-0a1d', 'msgs_sent=1', 'after_cart=0', 'declined') 1
+('train', 'w-0a1d', 'msgs_sent=1', 'after_cart=0', 'placed_order') 4
+('train', 'w-8e8a', 'msgs_sent=2', 'after_cart=0', 'placed_order') 1
+('train', 'w-b8a5', 'msgs_sent=1', 'after_cart=0', 'declined') 2
+('train', 'w-b8a5', 'msgs_sent=1', 'after_cart=0', 'placed_order') 2
+runs leaving a message unused: Counter({'train': 10, 'sasu_v8': 2})
+over limit (unused<0): Counter()
+t-2e1adeee8a w-0a1d 5FRa6j 1 placed_order False 43 ['{"ReplyMsg": "What pack size, ball diameter or material would you like for the christmas d']
+t-5de32234d1 w-b8a5 5FRa6j 1 placed_order True 47 ['{"line": "What gender, size or wash color would you like for the denim jacket?"}']
+t-57fcf55648 w-0a1d 5FRa6j 1 placed_order False 95 ['{"ReplyMsg": "What internal dimensions, material or durability would you like for the lapt']
+t-5d6b51a548 w-8e8a 5FRa6j 2 placed_order False 123 ['{"message": "What memory or storage would you like for the business laptops?"}', '{"message": "What drive type, form factor or condition would you like for the internal har']
+t-63bb412fb6 w-b8a5 5FRa6j 1 declined False 95 ['{"line": "What screen size, power output or fm radio would you like for the car stereo rec']
+t-5de32234d1 w-b8a5 5CAQAg 1 placed_order True 47 ['{"line": "What gender, size or fit would you like for the denim jacket?"}']
+t-0d772cf314 w-0a1d 5CAQAg 1 placed_order False 44 ['{"ReplyMsg": "What material, closure or toe shape would you like for the flats or loafers?']
+t-63bb412fb6 w-b8a5 5CAQAg 1 declined False 92 ['{"line": "What screen size, fm radio or power output would you like for the car stereo rec']
+t-7579c75f8b w-0a1d 5CAQAg 1 declined False 71 ['{"ReplyMsg": "What storage, display or processor would you like for the business laptop?"}']
+t-88b1a1a9da w-0a1d 5CAQAg 1 placed_order False 46 ['{"ReplyMsg": "What style, color or material would you like for the christmas decoration & ']
+=== sasu_v8 on the same tasks/validators as the train runs that left a message unused
+t-5de32234d1 w-b8a5 5FRa6j sent 2 before_cart 2 after_cart 0 placed_order False ['{"line": "What gender or fit would you like for the denim jacket?"}', '{"line": "What style, material or size class would you like for the denim jacket']
+t-2e1adeee8a w-0a1d 5FRa6j sent 2 before_cart 2 after_cart 0 placed_order False ['{"ReplyMsg": "What colour or size would you like for the christmas decoration & ', '{"ReplyMsg": "What gender, shoe type or material would you like for the flats & ']
+t-5d6b51a548 w-8e8a 5FRa6j sent 3 before_cart 3 after_cart 0 placed_order False ['{"message": "What form factor or capacity would you like for the internal hard d', '{"message": "What form factor would you like for the internal hard drive?"}', '{"message": "What display would you like for the business laptops?"}']
+t-57fcf55648 w-0a1d 5FRa6j sent 2 before_cart 2 after_cart 0 placed_order False ['{"ReplyMsg": "What material or compatible device would you like for the laptop s', '{"ReplyMsg": "What form factor, capacity or rotation speed would you like for th']
+t-63bb412fb6 w-b8a5 5FRa6j sent 1 before_cart 1 after_cart 0 declined False ['{"line": "What screen size, power output or fm radio would you like for the car ']

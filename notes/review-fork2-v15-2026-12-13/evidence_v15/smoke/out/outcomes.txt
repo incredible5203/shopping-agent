@@ -1,0 +1,73 @@
+REPLICA (correct=1)
+task           v13                v14                v15               
+t-0040fbe66b   correct            correct            correct           
+t-108fbf1075   correct            correct            correct           
+t-19e695ad40   correct            correct            correct           
+t-20fcb00ff0   correct            correct            correct           
+t-275498f5da   correct            correct            correct           
+t-2f74bb051d   correct            correct            correct           
+t-3254025544   request_not_met    correct            request_not_met     <-- changed v14->v15
+t-32cbbe307e   correct            correct            correct           
+t-3553587b35   correct            correct            correct           
+t-38edeb49f9   correct            correct            correct           
+t-43bc201724   correct            correct            correct           
+t-4818b794cc   correct            correct            correct           
+t-4c419a2ae3   needs_not_found    correct            correct           
+t-52bddabbe7   correct            correct            correct           
+t-56b3551396   correct            correct            correct           
+t-58da11237f   correct            correct            correct           
+t-6d9462687c   correct            correct            correct           
+t-6fd2a792df   needs_not_found    correct            needs_not_found     <-- changed v14->v15
+t-9bcd8e8a37   correct            correct            correct           
+t-9dd842ad5e   correct            correct            correct           
+t-a38af7fbd2   correct            correct            correct           
+t-a9bf915ffc   correct            correct            correct           
+t-b47de9595e   correct            correct            correct           
+t-b834e3e526   correct            correct            correct           
+t-cfa0144fb0   correct            correct            correct           
+t-dea5de2a48   correct            correct            correct           
+t-e0ee1dc390   correct            correct            correct           
+t-e622afe641   correct            correct            correct           
+t-fa3dff6e42   correct            correct            unjudged            <-- changed v14->v15
+t-fc0b16b797   request_not_met    request_not_met    request_not_met   
+totals {'v13': 26, 'v14': 29, 'v15': 26}
+
+BASKETS (goal categories)
+t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da
+   t-0040fbe66b   needs_not_found    needs_not_found    needs_not_found   
+   t-108fbf1075   needs_not_found    needs_not_found    needs_not_found   
+   t-20fcb00ff0   needs_not_found    needs_not_found    needs_not_found   
+   t-275498f5da   correct            correct            correct           
+   episode: ['incomplete', 'incomplete', 'incomplete']
+t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35
+   t-2f74bb051d   correct            declined           correct             <-- changed v14->v15
+   t-3254025544   request_not_met    declined           request_not_met   
+   t-32cbbe307e   correct            declined           correct             <-- changed v14->v15
+   t-3553587b35   correct            declined           correct             <-- changed v14->v15
+   episode: ['incomplete', 'declined', 'incomplete']
+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7
+   t-38edeb49f9   correct            correct            correct           
+   t-4818b794cc   correct            correct            correct           
+   t-4c419a2ae3   correct            correct            correct           
+   t-52bddabbe7   correct            correct            correct           
+   episode: ['correct', 'correct', 'correct']
+t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df
+   t-56b3551396   correct            correct            correct           
+   t-58da11237f   correct            correct            correct           
+   t-6d9462687c   correct            correct            correct           
+   t-6fd2a792df   needs_not_found    needs_not_found    needs_not_found   
+   episode: ['incomplete', 'incomplete', 'incomplete']
+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc
+   t-9bcd8e8a37   correct            correct            correct           
+   t-9dd842ad5e   correct            correct            correct           
+   t-a38af7fbd2   correct            correct            correct           
+   t-a9bf915ffc   correct            correct            correct           
+   episode: ['correct', 'correct', 'correct']
+t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48
+   t-b47de9595e   declined           correct            correct           
+   t-b834e3e526   declined           correct            correct           
+   t-cfa0144fb0   declined           correct            correct           
+   t-dea5de2a48   declined           correct            unjudged            <-- changed v14->v15
+   episode: ['declined', 'correct', 'incomplete']
+goal totals {'v13': 15, 'v14': 16, 'v15': 18}
+excluded (capped): {'run61-f2v10-subject-replica': ['X0:t-dea5de2a48', 'X0:t-e0ee1dc390', 'X0:t-e622afe641', 'X0:t-fa3dff6e42', 'X0:t-fc0b16b797'], 'run68-f2v14-subject-replica': ['X0:t-e0ee1dc390', 'X0:t-e622afe641', 'X0:t-fa3dff6e42', 'X0:t-fc0b16b797'], 'run69-f2v14-basket4-subject': ['X0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48']}

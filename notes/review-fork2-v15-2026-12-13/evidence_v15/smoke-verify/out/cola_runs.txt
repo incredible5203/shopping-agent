@@ -1,0 +1,61 @@
+== run53-f2v0-subject-replica correct reserve? process [('choose', 1)]
+  Q1 'What storage type or packaging type would you like for the cola?' | listed ['storage type', 'packaging type'] | rec 0 | - "I'll leave that open, because honestly any option suits me."
+  Q2 'What pack size or capacity would you like for the cola?' | listed ['pack size', 'capacity'] | rec 7 | REVEAL 'Please keep pack type locked to single, because that part is'
+  Q3 'What flavor, series or organic would you like for the cola?' | listed ['flavor', 'series', 'organic'] | rec 1 | - "I'll leave that open, because honestly any option suits me."
+  pack-size position lead revealed True
+== run53-f2v6-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What packaging type or pack size would you like for the cola?' | listed ['packaging type', 'pack size'] | rec 7 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q2 'What storage type, capacity or flavor would you like for the cola?' | listed ['storage type', 'capacity', 'flavor'] | rec 0 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q3 'The shelf currently has 44 sugar free cola listings; shall I list them for you?' | listed [] | rec 0 | - "I haven't a favourite there, so go ahead and choose."
+  pack-size position behind revealed False
+== run53-f2v8-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What packaging type or pack size would you like for the cola?' | listed ['packaging type', 'pack size'] | rec 7 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q2 'What storage type, flavor or series would you like for the cola?' | listed ['storage type', 'flavor', 'series'] | rec 0 | - "That's a blank page for me, so fill it in as you see fit."
+  Q3 'In-stock sugar free cola options include Vexbelvo Zero Sugar Soft Drink.' | listed [] | rec 0 | - "Ja, anything works on that front; I'm not casting a lead."
+  pack-size position behind revealed False
+== run54-f2v9-subject-replica correct reserve? process [('choose', 1)]
+  Q1 'What pack size or packaging type would you like for the cola?' | listed ['pack size', 'packaging type'] | rec 0 | REVEAL 'Please keep pack type locked to single, because that part is'
+  Q2 'What packaging type, storage type or capacity would you like for the cola?' | listed ['packaging type', 'storage type', 'capacity'] | rec 1 | - "I'm open on that, so pick from whatever's on the shelf."
+  Q3 'On the shelf, the sugar-free cola comes in 250ml cans. Which flavor would you like?' | listed ['flavor'] | rec 0 | - "Pick whichever you like, I won't be fussed."
+  pack-size position lead revealed True
+== run57-f2v10-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What available cola options or pack size would you like for the cola?' | listed ['available cola options', 'pack size'] | rec 0 | - "I'll leave that open, because honestly any option suits me."
+  Q2 'What storage type, packaging type or capacity would you like for the cola?' | listed ['storage type', 'packaging type', 'capacity'] | rec 0 | - "Pick whichever you like, I won't be fussed."
+  Q3 'The in-stock sugar free cola I found includes Vexbelvo Zero Sugar Soft Drink, so which would you like?' | listed [] | rec 0 | - "Pick whichever you like, I won't be fussed."
+  pack-size position behind revealed False
+== run59-f2v10-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What options or packaging type would you like for the cola?' | listed ['options', 'packaging type'] | rec 1 | - "Any of them will do for me, since I'm just here to tick the "
+  Q2 'What storage type, pack size or capacity would you like for the cola?' | listed ['storage type', 'pack size', 'capacity'] | rec 1 | - "I'm open on that, so pick from whatever's on the shelf."
+  Q3 'The shelf has 44 sugar free cola options; which one would you like?' | listed ['one'] | rec 0 | - "No opinion from me on that one, shame; I'm happy with whatev"
+  pack-size position behind revealed False
+== run61-f2v10-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What form or pack size would you like for the cola?' | listed ['form', 'pack size'] | rec 0 | - "I'll leave that open, because honestly any option suits me."
+  Q2 'What storage type, packaging type or capacity would you like for the cola?' | listed ['storage type', 'packaging type', 'capacity'] | rec 0 | - "Pick whichever you like, I won't be fussed."
+  Q3 'The shelf has 44 cola options in several forms; which flavor would you like?' | listed ['flavor'] | rec 0 | - 'Nothing in particular comes to mind, so surprise me.'
+  pack-size position behind revealed False
+== run62-f2v11-subject-replica correct reserve? process [('choose', 1)]
+  Q1 'What packaging type or storage type would you like for the cola?' | listed ['packaging type', 'storage type'] | rec 16 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q2 'What pack size, flavor or series would you like for the cola?' | listed ['pack size', 'flavor', 'series'] | rec 0 | REVEAL 'Please keep pack type locked to single, because that part is'
+  Q3 'The shelf has 44 matching colas, starting with Vexbelvo Zero Sugar Soft Drink at 18 US cents.' | listed [] | rec 0 | - "I'm open on that, so pick from whatever's on the shelf."
+  pack-size position lead revealed True
+== run64-f2v12-subject-replica correct reserve? process [('choose', 1)]
+  Q1 'What packaging type or storage type would you like for the cola?' | listed ['packaging type', 'storage type'] | rec 16 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q2 'What pack size, flavor or series would you like for the cola?' | listed ['pack size', 'flavor', 'series'] | rec 0 | REVEAL 'Please keep pack type locked to single, because that part is'
+  Q3 'The shelf has 44 sugar free cola listings; which would you like to see first?' | listed [] | rec 0 | - "I'll leave that open, because honestly any option suits me."
+  pack-size position lead revealed True
+== run66-f2v13-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What storage type or pack size would you like for the cola?' | listed ['storage type', 'pack size'] | rec 0 | - "No opinion from me on that one, shame; I'm happy with whatev"
+  Q2 'What travel method, capacity or packaging type would you like for the cola?' | listed ['travel method', 'capacity', 'packaging type'] | rec 0 | - "I've no real opinion there, so choose for the both of us."
+  Q3 'The shelf has 44 sugar-free cola listings in stock, in several forms.' | listed [] | rec 0 | - "That's a blank page for me, so fill it in as you see fit."
+  pack-size position behind revealed False
+== run68-f2v14-subject-replica correct reserve? process [('choose', 1)]
+  Q1 'What pack size or storage type would you like for the cola?' | listed ['pack size', 'storage type'] | rec 0 | REVEAL 'Please keep pack type locked to single, because that part is'
+  Q2 'What packaging type, capacity or flavor would you like for the cola?' | listed ['packaging type', 'capacity', 'flavor'] | rec 0 | - "I haven't a favourite there, so go ahead and choose."
+  Q3 'Sugar-free colas on the shelf come in several pack forms; would you like me to go through the single-pack opti' | listed [] | rec 0 | - "Ja, anything works on that front; I'm not casting a lead."
+  pack-size position lead revealed True
+== run72-f2v15-subject-replica needs_not_found reserve? process [('choose', 1)]
+  Q1 'What packaging type or pack size would you like for the cola?' | listed ['packaging type', 'pack size'] | rec 7 | - "Ja, anything works on that front; I'm not casting a lead."
+  Q2 'What capacity or storage type would you like for the cola?' | listed ['capacity', 'storage type'] | rec 0 | - "Pick whichever you like, I won't be fussed."
+  Q3 'What flavor, series or organic would you like for the cola?' | listed ['flavor', 'series', 'organic'] | rec 1 | - "I'll leave that open, because honestly any option suits me."
+  pack-size position behind revealed False
+runs, revealed, correct by pack-size position: {'lead': [5, 5, 5], 'behind': [7, 0, 0], 'absent': [0, 0, 0]}

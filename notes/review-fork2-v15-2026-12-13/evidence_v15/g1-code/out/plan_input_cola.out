@@ -1,0 +1,53 @@
+== run68-f2v14-subject-replica calls 19 plan calls 1 plan at call [6]
+   COUNT-like numbers in plan head: []
+   ATTRIBUTE KEYS SEEN:
+      category 'Cola':
+        1. flavor (on 4 of 4 read; 1 different value): cola zero
+        2. series (on 4 of 4 read; 1 different value): zero sugar
+        3. options (on 4 of 4 read; 4 different values): 12 x 320ml | 24 x 320ml | 4 x 320ml | 1 x 320ml
+        4. organic (on 4 of 4 read; 1 different value): no
+        5. pack size (on 4 of 4 read; 4 different values): 12 | 24 pieces | 4 pieces | 1
+        6. storage type (on 4 of 4 read; 1 different value): cupboard
+        7. dietary needs (on 4 of 4 read; 2 different values): trans fat free, sugar free, caffeine fre | sugar free, trans fat free, caffeine fre
+        8. packaging type (on 4 of 4 read; 1 different value): cans
+        9. capacity (on 3 of 4 read; 2 different values): 320 ml | 320
+   response: {'id': 'gen-1797129107-FLDv6H3eWrIB2c4cPXiJ', 'object': 'chat.completion', 'created': 1797129107, 'model': 'anthropic/claude-sonnet-5.5', 'provider': 'Claude Platform on AWS', 'system_fingerprint': None, 'service_tier': 'default', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'stop', 'native_finish_reason': 'end_turn', 'message': {'role': 'assistant', 'content': '{"ask":[{"item":1,"label":"pack size","hint":"in whatever forms it comes"},{"item":1,"label":"storage type","hint":"how it\'ll travel, be stored"},{"item":1,"label":"packaging type","hint":"how it\'ll travel, be stored o
+run70-f2v14-subject-replica-rerun no episode
+== run72-f2v15-subject-replica calls 12 plan calls 1 plan at call [6]
+   COUNT-like numbers in plan head: []
+   ATTRIBUTE KEYS SEEN:
+      category 'Cola':
+        1. flavor (on 4 of 4 read; 1 different value): cola zero
+        2. series (on 4 of 4 read; 1 different value): zero sugar
+        3. options (on 4 of 4 read; 4 different values): 12 x 320ml | 24 x 320ml | 4 x 320ml | 1 x 320ml
+        4. organic (on 4 of 4 read; 1 different value): no
+        5. pack size (on 4 of 4 read; 4 different values): 12 | 24 pieces | 4 pieces | 1
+        6. storage type (on 4 of 4 read; 1 different value): cupboard
+        7. dietary needs (on 4 of 4 read; 2 different values): trans fat free, sugar free, caffeine fre | sugar free, trans fat free, caffeine fre
+        8. packaging type (on 4 of 4 read; 1 different value): cans
+        9. capacity (on 3 of 4 read; 2 different values): 320 ml | 320
+   response: {'id': 'gen-1797147355-zjcaRPBITwZ7YJv7IAF0', 'object': 'chat.completion', 'created': 1797147355, 'model': 'anthropic/claude-sonnet-5.5', 'provider': 'Claude Platform on AWS', 'system_fingerprint': None, 'service_tier': 'default', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'stop', 'native_finish_reason': 'end_turn', 'message': {'role': 'assistant', 'content': '{"ask": [{"item": 1, "label": "packaging type", "hint": "what the shelf offers, in whatever forms it comes"}, {"item": 1, "label": "pack size", "hint": "how it\'ll travel, be stored or be shared"}, {"item": 1, "label": "
+== run66-f2v13-subject-replica calls 14 plan calls 1 plan at call [6]
+   COUNT-like numbers in plan head: []
+   ATTRIBUTE KEYS SEEN:
+      category 'Cola':
+        1. flavor (on 4 of 4 read; 1 different value): cola zero
+        2. series (on 4 of 4 read; 1 different value): zero sugar
+        3. options (on 4 of 4 read; 4 different values): 12 x 320ml | 24 x 320ml | 4 x 320ml | 1 x 320ml
+        4. organic (on 4 of 4 read; 1 different value): no
+        5. pack size (on 4 of 4 read; 4 different values): 12 | 24 pieces | 4 pieces | 1
+        6. storage type (on 4 of 4 read; 1 different value): cupboard
+        7. dietary needs (on 4 of 4 read; 2 different values): trans fat free, sugar free, caffeine fre | sugar free, trans fat free, caffeine fre
+        8. packaging type (on 4 of 4 read; 1 different value): cans
+        9. capacity (on 3 of 4 read; 2 different values): 320 ml | 320
+   response: {'id': 'gen-1797078788-XnBjlyde6vS4KhSgyKJJ', 'object': 'chat.completion', 'created': 1797078788, 'model': 'anthropic/claude-sonnet-5.5', 'provider': 'Claude Platform on AWS', 'system_fingerprint': None, 'service_tier': 'default', 'choices': [{'index': 0, 'logprobs': None, 'finish_reason': 'stop', 'native_finish_reason': 'end_turn', 'message': {'role': 'assistant', 'content': 'The request has no ASK FIRST list, but it contains hints: how it will travel, be stored, and be shared on the night. Those point at properties.\n\nHints in story order:\n- "how it\'ll travel": no listed key fits well, so
+
+=== plan prompt run68 (v14) vs run72 (v15): identical = False
+--- run68
++++ run72
+@@ -18 +18 @@
+-item 1: cola - settled by the request: dietary: sugar free
++item 1: cola - settled by the request: dietary need: sugar free
+@@ -21 +21 @@
+-Which cola to take, after the shelf options are shown
++what the shelf offers, in whatever forms it comes

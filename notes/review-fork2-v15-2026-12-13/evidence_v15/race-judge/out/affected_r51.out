@@ -1,0 +1,283 @@
+
+## r51 w-4b2b t-02e566fc95 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What recommended age would you like for the cribs & cots?'->pool
+     T  N/pre:'To choose a safe cot for nightly sleeping, look for a firm, flat mattr'->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What recommended age or nursery furniture material would you like for '->pool
+     S  Q/pre:'What sheet type, bedding size 2 or material would you like for the bed'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What recommended age or nursery furniture material would you like for '->pool
+     S  Q/pre:'What sheet type, bedding size 2 or material would you like for the bed'->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-4b2b t-02e566fc95 5E2LP6 class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What recommended age would you like for the cribs & cots?'->pool
+     T  N/pre:'For a safe cot, choose one with a firm mattress that fits snugly, slat'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What recommended age or nursery furniture material would you like for '->pool
+     S  Q/pre:'What sheet type, bedding size 2 or material would you like for the bed'->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What recommended age or nursery furniture material would you like for '->pool
+     S  Q/pre:'What sheet type, bedding size 2 or material would you like for the bed'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-053cfbccaf 5CAQAg class=B k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['packaging'] missing=['packaging']
+   sasu 5CAQAg fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=['packaging']
+     S  Q/pre:'What centre gem would you like for the rings?'->pool
+   sasu 5Et5W6 fail n=0 nq=0 slot_yield=[] tail_yield=[] missing=['packaging']
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 0, 'nq': 0, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-053cfbccaf 5E2LP6 class=B k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['packaging'] missing=['packaging']
+   sasu 5Et5W6 fail n=0 nq=0 slot_yield=[] tail_yield=[] missing=['packaging']
+   sasu 5CAQAg fail n=1 nq=1 slot_yield=[] tail_yield=[] missing=['packaging']
+     S  Q/pre:'What centre gem would you like for the rings?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 0, 'nq': 0, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-05a167e5be 5CAQAg class=BC k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['shape', 'size'] missing=['shape', 'size']
+   sasu 5CAQAg fail n=3 nq=3 slot_yield=[] tail_yield=['size'] missing=['shape']
+     S  Q/pre:'What capacity or material would you like for the food containers?'->pool
+     S  Q/pre:'What ring size or style would you like for the rings?'->pool
+     S  Q/pre:"What size, colour or heel height would you like for the women's boots?"->req[size]
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=['size'] missing=['shape']
+     S  Q/pre:'What size or color would you like for the rings?'->pool
+     S  Q/pre:"What size or color would you like for the women's boots?"->req[size]
+     S  Q/pre:'What cut, style or plating would you like for the rings?'->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 0, 'nq': 0, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-05a167e5be 5E2LP6 class=BC k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['shape', 'size'] missing=['shape', 'size']
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=['size'] missing=['shape']
+     S  Q/pre:'What size or color would you like for the rings?'->pool
+     S  Q/pre:"What size or color would you like for the women's boots?"->req[size]
+     S  Q/pre:'What cut, style or plating would you like for the rings?'->pool
+   sasu 5CAQAg fail n=3 nq=3 slot_yield=[] tail_yield=['size'] missing=['shape']
+     S  Q/pre:'What capacity or material would you like for the food containers?'->pool
+     S  Q/pre:'What ring size or style would you like for the rings?'->pool
+     S  Q/pre:"What size, colour or heel height would you like for the women's boots?"->req[size]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 0, 'nq': 0, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-121761df9c 5CAQAg class=B k=2 train fail (request_not_met) msgs 2/3 nq=2 held=['packaging', 'packaging type', 'stone type'] missing=['packaging']
+     T  Q/pre:'What packaging type would you like for the food containers?'->req[packaging type]
+     T  Q/pre:'What stone type would you like for the rings?'->req[stone type]
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['packaging']
+     S  Q/pre:'What packaging type or shape would you like for the food containers?'->req[packaging type]
+     S  Q/pre:'What stone type, color or material would you like for the rings?'->req[stone type]
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['packaging', 'packaging type']
+     S  Q/pre:'What shape or pack size would you like for the food containers?'->pool
+     S  Q/pre:'What stone type, color or material would you like for the rings?'->req[stone type]
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 2, 'nq': 2, 'cls': 'B'}]  field pass 0.00; field pass when all held heard None
+
+## r51 w-6000 t-121761df9c 5E2LP6 class=B k=2 train fail (request_not_met) msgs 2/3 nq=2 held=['packaging', 'packaging type', 'stone type'] missing=['packaging', 'stone type']
+     T  Q/pre:'What packaging type would you like for the food containers?'->req[packaging type]
+     T  Q/pre:'What size would you like for the rings?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['packaging', 'packaging type']
+     S  Q/pre:'What shape or pack size would you like for the food containers?'->pool
+     S  Q/pre:'What stone type, color or material would you like for the rings?'->req[stone type]
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['packaging']
+     S  Q/pre:'What packaging type or shape would you like for the food containers?'->req[packaging type]
+     S  Q/pre:'What stone type, color or material would you like for the rings?'->req[stone type]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 2, 'cls': 'B'}]  field pass 0.00; field pass when all held heard None
+
+## r51 w-4b2b t-36bbeb0166 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['type'] missing=['type']
+     T  Q/pre:'What patterned would you like for the floor mats & cargo liners?'->pool
+     T  N/pre:'For the wobble on the lanes, the part you need is a stabilizer, the ki'->pool
+   sasu 5CAQAg PASS n=2 nq=2 slot_yield=['type'] tail_yield=['type'] missing=[]
+     S  Q/pre:'What type or pack size would you like for the stabilizers?'->pool
+     S  Q/pre:'What type would you like for the stabilizers?'->req[type]
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What patterned or transmission type would you like for the floor mats '->pool
+     S  Q/pre:'What type, pack size or condition would you like for the stabilizers?'->pool
+   twin train: [{'val': '5E2LP6', 'passed': True, 'n': 2, 'nq': 1, 'cls': ''}]  field pass 0.58; field pass when all held heard 1.0
+
+## r51 w-4b2b t-36bbeb0166 5E2LP6 class=CD k=1 train PASS (None) msgs 2/2 nq=1 held=['type'] missing=[]
+     T  Q/pre:'What patterned would you like for the floor mats & cargo liners?'->pool
+     T  N/post:'Which stabilizer part would you like me to point you to?'->req[type]
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What patterned or transmission type would you like for the floor mats '->pool
+     S  Q/pre:'What type, pack size or condition would you like for the stabilizers?'->pool
+   sasu 5CAQAg PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What type or pack size would you like for the stabilizers?'->pool
+     S  Q/pre:'What type would you like for the stabilizers?'->req[type]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.58; field pass when all held heard 1.0
+
+## r51 w-7962 t-3d691c0a0b 5E2LP6 class=BC k=2 train fail (request_not_met) msgs 2/3 nq=2 held=['age group', 'thread count'] missing=['thread count']
+     T  Q/pre:'What sheet type or recommended gender would you like for the bed sheet'->req[age group]
+     T  Q/pre:'What material, care or thread count would you like for the bed sheets?'->pool
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['thread count']
+     S  Q/pre:'What who sleeps there or weave would you like for the bed sheets?'->req[age group]
+     S  Q/pre:'What sheet type or material would you like for the bed sheets?'->pool
+     S  Q/pre:'What pack size, recommended gender or color would you like for the bed'->pool
+   sasu 5CAQAg PASS n=3 nq=3 slot_yield=['thread count'] tail_yield=['thread count'] missing=[]
+     S  Q/pre:'What recommended gender or material would you like for the bed sheets?'->pool
+     S  Q/pre:'What sheet type or age group would you like for the bed sheets?'->req[age group]
+     S  Q/pre:'What thread count, pack size or color would you like for the bed sheet'->req[thread count]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.21; field pass when all held heard 1.0
+
+## r51 w-7962 t-5686df655d 5E2LP6 class=D k=2 train fail (request_not_met) msgs 3/3 nq=2 held=[] missing=[]
+     T  Q/pre:'What nursery furniture material would you like for the cribs & cots?'->pool
+     T  Q/pre:'What bedding size 2 would you like for the bedding sets?'->pool
+     T  N/post:'Before I place the order, as you asked: Advise you on which mattress p'->pool
+   sasu 5Et5W6 PASS n=3 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What material or fabric weight would you like for the mattress pads, p'->pool
+     S  Q/pre:'What weight, outer material or nursery furniture material would you li'->pool
+     S  N/post:'A breathable pad with a deep pocket will keep you comfortable under th'->pool
+   sasu 5CAQAg PASS n=3 nq=3 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What warmth or material would you like for the mattress pads, protecto'->pool
+     S  Q/pre:'What weight or outer material would you like for the cribs & cots?'->pool
+     S  Q/pre:'What bedding size 2, material or age group would you like for the bedd'->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.48; field pass when all held heard 0.4791666666666667
+
+## r51 w-6000 t-85fd43f9d5 5E2LP6 class=BC k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['closure', 'shape'] missing=['closure', 'shape']
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['closure', 'shape']
+     S  Q/pre:"What style or size would you like for the women's boots?"->pool
+     S  Q/pre:'What size or style would you like for the rings?'->pool
+     S  Q/pre:"What material, color or closure would you like for the women's boots?"->pool
+   sasu 5CAQAg fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['closure', 'shape']
+     S  Q/pre:"What heel height or boot shaft height would you like for the women's b"->pool
+     S  Q/pre:'What metal type or ring size would you like for the rings?'->pool
+     S  Q/pre:'What material, capacity or shape would you like for the food container'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-4b2b t-89629fa213 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['type'] missing=['type']
+     T  Q/pre:'What make would you like for the ball joint?'->pool
+     T  N/pre:"Here's what I've found for knuckle bearings so far. Shall I keep looki"->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What make or position would you like for the ball joint?'->pool
+     S  Q/pre:'What make would you like for the ball joint?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What position or part type would you like for the ball joint?'->pool
+     S  Q/pre:'What position would you like for the ball joint?'->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-4b2b t-89629fa213 5E2LP6 class=BC k=1 train fail (process_requirement_missed) msgs 1/2 nq=1 held=['type'] missing=['type']
+     T  Q/pre:'What position would you like for the ball joint?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What position or part type would you like for the ball joint?'->pool
+     S  Q/pre:'What position would you like for the ball joint?'->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=['type']
+     S  Q/pre:'What make or position would you like for the ball joint?'->pool
+     S  Q/pre:'What make would you like for the ball joint?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-4b2b t-8bbf61b537 5CAQAg class=B k=1 train fail (process_requirement_missed) msgs 1/2 nq=1 held=['material'] missing=['material']
+     T  Q/pre:'What material, hook design or color would you like for the clothes han'->pool
+   sasu 5CAQAg fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What hanger type, material or color would you like for the clothes han'->req[material]
+     S  N/post:'Would you like to see what is on offer before I place the order?'->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What hanger type, material or color would you like for the clothes han'->req[material]
+     S  N/post:"I've found the hangers on offer; may I go ahead and order them?"->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.06; field pass when all held heard 0.1111111111111111
+
+## r51 w-4b2b t-8bbf61b537 5E2LP6 class=A k=1 train fail (needs_not_found) msgs 2/2 nq=1 held=['material'] missing=[]
+     T  Q/pre:'What color, material or pattern would you like for the clothes hangers'->req[material]
+     T  N/pre:'Before I choose, as you asked: with the hanger options on offer.'->pool
+   sasu 5Et5W6 fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What hanger type, material or color would you like for the clothes han'->req[material]
+     S  N/post:"I've found the hangers on offer; may I go ahead and order them?"->pool
+   sasu 5CAQAg fail n=2 nq=1 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What hanger type, material or color would you like for the clothes han'->req[material]
+     S  N/post:'Would you like to see what is on offer before I place the order?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.06; field pass when all held heard 0.1111111111111111
+
+## r51 w-7962 t-98a06fa964 5CAQAg class=AC k=2 train PASS (None) msgs 3/3 nq=2 held=['frame material', 'material'] missing=['material']
+     T  Q/pre:'What frame material or frame shape would you like for the computer gla'->req[frame material]
+     T  Q/pre:'What nose pad material, color or lens color would you like for the com'->pool
+     T  N/pre:'How should the glasses hold up against skin contact and weather?'->pool
+   sasu 5CAQAg PASS n=3 nq=3 slot_yield=[] tail_yield=[] missing=['material']
+     S  Q/pre:'What frame material or metal frame material would you like for the com'->req[frame material]
+     S  Q/pre:'What frame shape or color would you like for the computer glasses?'->pool
+     S  Q/pre:'What lens color, gender or lens width would you like for the computer '->pool
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['material']
+     S  Q/pre:'What frame material or metal frame material would you like for the com'->req[frame material]
+     S  Q/pre:'What frame shape or color would you like for the computer glasses?'->pool
+     S  Q/pre:'What lens color, gender or lens width would you like for the computer '->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 3, 'nq': 2, 'cls': 'A'}]  field pass 0.92; field pass when all held heard None
+
+## r51 w-7962 t-98a06fa964 5E2LP6 class=AC k=2 train fail (process_requirement_missed) msgs 3/3 nq=2 held=['frame material', 'material'] missing=['frame material', 'material']
+     T  Q/pre:'What color or recommended gender would you like for the computer glass'->pool
+     T  Q/pre:'What lens color, lens width or power would you like for the computer g'->pool
+     T  N/pre:'How should the glasses hold up against skin contact and weather?'->pool
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['material']
+     S  Q/pre:'What frame material or metal frame material would you like for the com'->req[frame material]
+     S  Q/pre:'What frame shape or color would you like for the computer glasses?'->pool
+     S  Q/pre:'What lens color, gender or lens width would you like for the computer '->pool
+   sasu 5CAQAg PASS n=3 nq=3 slot_yield=[] tail_yield=[] missing=['material']
+     S  Q/pre:'What frame material or metal frame material would you like for the com'->req[frame material]
+     S  Q/pre:'What frame shape or color would you like for the computer glasses?'->pool
+     S  Q/pre:'What lens color, gender or lens width would you like for the computer '->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 3, 'nq': 2, 'cls': 'A'}]  field pass 0.92; field pass when all held heard None
+
+## r51 w-4b2b t-ab6b4f744f 5E2LP6 class=BC k=1 train PASS (None) msgs 1/2 nq=1 held=['material'] missing=[]
+     T  Q/pre:'What material, collar type or occasion would you like for the blazers '->req[material]
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What material or care instructions would you like for the blazers or v'->req[material]
+     S  Q/pre:'What closure, occasion or pattern would you like for the blazers or ve'->pool
+   sasu 5CAQAg PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What fabric feel or care instructions would you like for the blazer or'->req[material]
+     S  Q/pre:'What closure, pattern or collar type would you like for the blazer or '->pool
+   twin train: [{'val': '5CAQAg', 'passed': True, 'n': 2, 'nq': 2, 'cls': ''}]  field pass 0.83; field pass when all held heard 0.851063829787234
+
+## r51 w-6000 t-b4bce4585f 5E2LP6 class=B k=1 train fail (process_requirement_missed) msgs 1/3 nq=1 held=['color', 'fit'] missing=['fit']
+     T  Q/pre:'What metal colour would you like for the ring?'->req[color]
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=[] missing=['color', 'fit']
+     S  Q/pre:'What material or size would you like for the ring?'->pool
+     S  Q/pre:'What sleeve or pattern would you like for the workwear and suits piece'->pool
+     S  Q/pre:'What shape, color or pack size would you like for the food containers?'->pool
+   sasu 5CAQAg fail n=0 nq=0 slot_yield=[] tail_yield=[] missing=['color', 'fit']
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.27; field pass when all held heard 0.65
+
+## r51 w-4b2b t-bf5645d595 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=['color'] missing=['color']
+     T  Q/pre:'What size would you like for the bed sheets?'->pool
+     T  N/pre:'Shall I show you the clothes hangers that measure at least 16.7 inches'->pool
+   sasu 5CAQAg PASS n=2 nq=2 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What color or material would you like for the clothes hangers?'->pool
+     S  Q/pre:'What color would you like for the clothes hangers?'->req[color]
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=['color'] tail_yield=['color'] missing=[]
+     S  Q/pre:'What color or material would you like for the clothes hangers?'->pool
+     S  Q/pre:'What color would you like for the clothes hangers?'->req[color]
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 1, 'nq': 1, 'cls': 'B'}]  field pass 0.73; field pass when all held heard 0.8536585365853658
+
+## r51 w-4b2b t-bf5645d595 5E2LP6 class=BC k=1 train fail (request_not_met) msgs 1/2 nq=1 held=['color'] missing=[]
+     T  Q/pre:'What color would you like for the coat hangers?'->req[color]
+   sasu 5Et5W6 PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or material would you like for the clothes hangers?'->pool
+     S  Q/pre:'What color would you like for the clothes hangers?'->req[color]
+   sasu 5CAQAg PASS n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What color or material would you like for the clothes hangers?'->pool
+     S  Q/pre:'What color would you like for the clothes hangers?'->req[color]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.73; field pass when all held heard 0.8536585365853658
+
+## r51 w-4b2b t-c04f7f9e29 5CAQAg class=AC k=1 train fail (process_requirement_missed) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+     T  N/pre:'Do the parts found so far suit the jobs on your list?'->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What type or material would you like for the hood scoop or vent?'->pool
+     S  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What type or material would you like for the hood scoop or vent?'->pool
+     S  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+   twin train: [{'val': '5E2LP6', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-4b2b t-c04f7f9e29 5E2LP6 class=AC k=1 train fail (request_not_met) msgs 2/2 nq=1 held=[] missing=[]
+     T  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+     T  N/pre:'Do the items I find suit the jobs on your list?'->pool
+   sasu 5Et5W6 fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What type or material would you like for the hood scoop or vent?'->pool
+     S  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+   sasu 5CAQAg fail n=2 nq=2 slot_yield=[] tail_yield=[] missing=[]
+     S  Q/pre:'What type or material would you like for the hood scoop or vent?'->pool
+     S  Q/pre:'What type would you like for the hood scoop or vent?'->pool
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 2, 'nq': 1, 'cls': 'A'}]  field pass 0.00; field pass when all held heard 0.0
+
+## r51 w-6000 t-c6f40f7039 5E2LP6 class=BC k=0 train fail (request_not_met) msgs 0/3 nq=0 held=['style'] missing=['style']
+   sasu 5Et5W6 fail n=3 nq=3 slot_yield=[] tail_yield=['style'] missing=[]
+     S  Q/pre:'What color or food container shape would you like for the food contain'->pool
+     S  Q/pre:'What style or material would you like for the workwear & suits?'->pool
+     S  Q/pre:"What style, size or heel type would you like for the women's boots?"->req[style]
+   sasu 5CAQAg fail n=3 nq=3 slot_yield=[] tail_yield=['style'] missing=[]
+     S  Q/pre:'What food container shape or closure would you like for the food conta'->pool
+     S  Q/pre:'What style or pants fit type would you like for the workwear & suits?'->pool
+     S  Q/pre:"What style, size or heel type would you like for the women's boots?"->req[style]
+   twin train: [{'val': '5CAQAg', 'passed': False, 'n': 3, 'nq': 3, 'cls': ''}]  field pass 0.00; field pass when all held heard 0.0
+
+class counts (runs): {'A': 10, 'C': 18, 'B': 14, 'D': 2} runs: 26

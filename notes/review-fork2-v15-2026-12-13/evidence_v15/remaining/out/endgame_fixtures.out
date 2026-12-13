@@ -1,0 +1,140 @@
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v15.py
+  F-A agent_v15.py | has pick_swap: True | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  47 (left  3) | "Not run yet. Aura swapped the line: p-b00001 costs 569, less than p-a00001 at 760, and its record states every requirement of item 1 (hanging planter) under the cheapest-pick rule. Check out again.\nCart now: lines by Aura's record"
+    model cart_set {"item_id": "p-b00001", "quantity": 0} steps  47 ->  48 (left  2) | '{"lines":[],"total":0}'
+    model cart_set {"item_id": "p-a00001", "quantity": 1} steps  48 ->  49 (left  1) | '{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}'
+    model cart_show {}                 steps  49 ->  49 (left  1) | 'Not run (no step used): too few steps are left for that; use: checkout, end_without_buying.'
+    model checkout                     steps  49 ->  50 (left  0) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    store calls after step 44: ['cart_set', 'open_item', 'cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'] | ended: None
+    first executed checkout at step 50 | steps left after it: 0
+    trace kinds: ['pick_swap']
+  F-B agent_v15.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v15.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | '{"was_fine":true} [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: ('bought', {'p-x00001': 1}) | cart: {'p-x00001': 1}
+    trace kinds: []
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v14.py
+  F-A agent_v14.py | has pick_swap: True | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  47 (left  3) | "Not run yet. Aura swapped the line: p-b00001 costs 569, less than p-a00001 at 760, and its record states every requirement of item 1 (hanging planter) under the cheapest-pick rule. Check out again.\nCart now: lines by Aura's record"
+    model cart_set {"item_id": "p-b00001", "quantity": 0} steps  47 ->  48 (left  2) | '{"lines":[],"total":0}'
+    model cart_set {"item_id": "p-a00001", "quantity": 1} steps  48 ->  49 (left  1) | '{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}'
+    model cart_show {}                 steps  49 ->  49 (left  1) | 'Not run (no step used): too few steps are left for that; use: checkout, end_without_buying.'
+    model checkout                     steps  49 ->  50 (left  0) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    store calls after step 44: ['cart_set', 'open_item', 'cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'] | ended: None
+    first executed checkout at step 50 | steps left after it: 0
+    trace kinds: ['pick_swap']
+  F-B agent_v14.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v14.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | '{"was_fine":true} [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: ('bought', {'p-x00001': 1}) | cart: {'p-x00001': 1}
+    trace kinds: []
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v13.py
+  F-A agent_v13.py | has pick_swap: True | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  47 (left  3) | "Not run yet. Aura swapped the line: p-b00001 costs 569, less than p-a00001 at 760, and its record states every requirement of item 1 (hanging planter) under the cheapest-pick rule. Check out again.\nCart now: lines by Aura's record"
+    model cart_set {"item_id": "p-b00001", "quantity": 0} steps  47 ->  48 (left  2) | '{"lines":[],"total":0}'
+    model cart_set {"item_id": "p-a00001", "quantity": 1} steps  48 ->  49 (left  1) | '{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}'
+    model cart_show {}                 steps  49 ->  49 (left  1) | 'Not run (no step used): too few steps are left for that; use: checkout, end_without_buying.'
+    model checkout                     steps  49 ->  50 (left  0) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    store calls after step 44: ['cart_set', 'open_item', 'cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'] | ended: None
+    first executed checkout at step 50 | steps left after it: 0
+    trace kinds: ['pick_swap']
+  F-B agent_v13.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v13.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | '{"was_fine":true} [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: ('bought', {'p-x00001': 1}) | cart: {'p-x00001': 1}
+    trace kinds: []
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v8.py
+  F-A agent_v8.py | has pick_swap: True | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  47 (left  3) | "Not run yet. Aura swapped the line: p-b00001 costs 569, less than p-a00001 at 760, and its record states every requirement of item 1 (hanging planter) under the cheapest-pick rule. Check out again.\nCart now: lines by Aura's record"
+    model cart_set {"item_id": "p-b00001", "quantity": 0} steps  47 ->  48 (left  2) | '{"lines":[],"total":0}'
+    model cart_set {"item_id": "p-a00001", "quantity": 1} steps  48 ->  49 (left  1) | '{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}'
+    model cart_show {}                 steps  49 ->  49 (left  1) | 'Not run (no step used): too few steps are left for that; use: checkout, end_without_buying.'
+    model checkout                     steps  49 ->  50 (left  0) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    store calls after step 44: ['cart_set', 'open_item', 'cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'] | ended: None
+    first executed checkout at step 50 | steps left after it: 0
+    trace kinds: ['pick_swap']
+  F-B agent_v8.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v8.py | has sound_end: True | has order_proven: True
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | 'Not run: with 1 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-x00001: color: blue). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ')] | ended: ('declined', {}) | cart: {'p-x00001': 1}
+    trace kinds: ['forced_refuse']
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v3.py
+  F-A agent_v3.py | has pick_swap: False | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  46 (left  4) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    (no code swap happened: the scripted model has nothing to revert)
+    model checkout                     steps  46 ->  47 (left  3) | '{"status":"ordered","order":{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}} [episode finished]'
+    store calls after step 44: ['cart_set', 'open_item', 'checkout', 'checkout'] | ended: ('bought', {'p-a00001': 1})
+    first executed checkout at step 46 | steps left after it: 4
+    trace kinds: []
+  F-B agent_v3.py | has sound_end: True | has order_proven: False
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v3.py | has sound_end: True | has order_proven: False
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | 'Not run: with 1 step(s) left there is no room to replace it, and the cart holds a line its own record contradicts (p-x00001: color: blue). Such an order cannot be right, so Aura ended without a purchase. [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ')] | ended: ('declined', {}) | cart: {'p-x00001': 1}
+    trace kinds: ['forced_refuse']
+==============================================================================================================
+/work/_tensor/oro/private/oro/forks/fork_2/agent_v0.py
+  F-A agent_v0.py | has pick_swap: False | item pick: cheapest | tail 1
+    model checkout                     steps  44 ->  46 (left  4) | '{"status":"not placed","note":"I\'ll let go of style after all, so don\'t mind it."}'
+    (no code swap happened: the scripted model has nothing to revert)
+    model checkout                     steps  46 ->  47 (left  3) | '{"status":"ordered","order":{"lines":[{"item_id":"p-a00001","quantity":1,"price":760}],"total":760}} [episode finished]'
+    store calls after step 44: ['cart_set', 'open_item', 'checkout', 'checkout'] | ended: ('bought', {'p-a00001': 1})
+    first executed checkout at step 46 | steps left after it: 4
+    trace kinds: []
+  F-B agent_v0.py | has sound_end: True | has order_proven: False
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model hold {"FullPicks": []}       steps  43 ->  44 (left  2) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  44 ->  45 (left  1) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  45 ->  46 (left  0) | '{"call_issue":"E49"}'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'hold', '{"FullPicks": []}'), (45, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (46, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: None | cart: {}
+    trace kinds: []
+  F-C agent_v0.py | has sound_end: True | has order_proven: False
+    model hold {"FullPicks": [{"ChosenListingId": "p-x00001 steps  42 ->  43 (left  3) | '{"was_fine":true}'
+    model wrap {"LookupUsing": "no_order", "Details": "Noth steps  43 ->  44 (left  2) | '{"observation":{"was_fine":true},"refusal":["Leave color off the list of conditions now."]}'
+    model wrap {"LookupUsing": "commit", "Details": "p-x000 steps  44 ->  45 (left  1) | '{"was_fine":true} [episode finished]'
+    store calls after step 42: [(43, 'hold', '{"FullPicks": [{"ChosenListingId": "p-x00001", "QtyWanted": 1}]}'), (44, 'wrap', '{"LookupUsing": "no_order", "Details": "Sorry, nothing in the store meets all of your requ'), (45, 'wrap', '{"LookupUsing": "commit", "Details": "p-x00001"}')] | ended: ('bought', {'p-x00001': 1}) | cart: {'p-x00001': 1}
+    trace kinds: []

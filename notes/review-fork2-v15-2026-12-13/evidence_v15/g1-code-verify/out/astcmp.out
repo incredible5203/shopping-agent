@@ -1,0 +1,12 @@
+only v14: ['CartGate.cart_empty', 'CartGate.shelf_offer_text', 'const:SHOW_STEP']
+only v15: []
+changed v14->v15: ['Request.keep_messages', 'SearchDepth.run_cart', 'CartGate.gate_due', 'CartGate.gate', 'CartGate.code_gate', 'CartGate.code_gate_text', 'CartGate.gate_prompt', 'CartLines.set_cart', 'Loom.call_reply']
+Request.keep_messages v15==src: True v15==src(nodeco): True v14==src: False in src: True
+SearchDepth.run_cart v15==src: True v15==src(nodeco): True v14==src: False in src: True
+CartGate.gate_due v15==src: True v15==src(nodeco): True v14==src: False in src: True
+CartGate.gate v15==src: False v15==src(nodeco): False v14==src: False in src: True
+CartGate.code_gate v15==src: False v15==src(nodeco): False v14==src: False in src: False
+CartGate.code_gate_text v15==src: False v15==src(nodeco): False v14==src: False in src: False
+CartGate.gate_prompt v15==src: True v15==src(nodeco): True v14==src: False in src: True
+CartLines.set_cart v15==src: True v15==src(nodeco): True v14==src: False in src: True
+Loom.call_reply v15==src: False v15==src(nodeco): False v14==src: False in src: True

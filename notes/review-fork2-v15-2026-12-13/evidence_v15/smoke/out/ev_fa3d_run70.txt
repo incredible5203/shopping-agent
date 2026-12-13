@@ -1,0 +1,25 @@
+{"kind": "brief_conflicts", "found": [], "at": 6.5}
+{"kind": "forbidden", "steps": [{"step": "Offering a substitute product when nothing matching is found", "approval": false}], "at": 6.5}
+BRIEF messages 3 steps 38 ask_first ['what you need'] process [{'step': 'Ask the shopper what you need before choosing', 'when': 'choose', 'messages': 1}]
+   items [{"name": "footwear", "shelf": "Fall/winter footwear", "quantity": 1, "budget": 550, "pick": "any", "musts": ["fastening: slip-on"]}]
+{"kind": "turn", "text": "", "calls": [{"name": "find_goods", "arguments": "{\"free_search_for\":\"slip-on fall winter footwear\"}"}], "at": 7.6}
+{"kind": "shape", "tool": "find_goods", "shape": {"rows": "listings_set", "count": "count_count", "next": "further", "next_arg": "token_token", "price": "price", "stock": "stock_ok"}, "at": 8.5}
+{"kind": "turn", "text": "", "calls": [{"name": "find_goods", "arguments": "{\"free_search_for\":\"slip-on shoes\"}"}], "at": 10.2}
+{"kind": "turn", "text": "", "calls": [{"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-9b6cebd143b9\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-1dfda59b0111\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-0bebc2462d68\"}"}, {"name": "detail_product", "arguments": "{\"chosen_item_id\":\"p-5a83a9bb9b0d\"}"}], "at": 12.4}
+{"kind": "joined", "ids": ["p-9b6cebd143b9", "p-1dfda59b0111", "p-0bebc2462d68", "p-5a83a9bb9b0d"], "at": 12.4}
+{"kind": "widen", "ids": ["p-8e82ed2d8726", "p-ce40713c4854", "p-26eab8688be7"], "opened": 3, "at": 12.7}
+{"kind": "plan", "ask": [{"item": 1, "label": "size", "hint": "what you need"}, {"item": 1, "label": "occasion", "hint": "these will be for one of them"}, {"item": 1, "label": "boot shaft height", "hint": "The cupboard has room for whatever shape"}, {"item": 1, "label": "boot type", "hint": ""}, {"item": 1, "label": "material", "hint": ""}, {"item": 1, "label": "pattern", "hint": ""}, {"item": 1, "label": "shoes decoration", "hint": ""}, {"item": 1, "label": "age", "hint": ""}, {"item": 1, "label": "gender", "hint": ""}], "lanes": {"1": ["size", "occasion", "boot shaft height", "boot type", "m
+{"kind": "ask", "q": "What size or occasion would you like for the footwear?", "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.", "at": 14.3}
+{"kind": "list_settled", "item": 1, "done": ["size", "occasion"], "next": [], "short": true, "at": 15.8}
+{"kind": "ask", "q": "What boot shaft height, boot type or material would you like for the footwear?", "a": "Ja, anything works on that front; I'm not casting a lead.", "at": 15.8}
+{"kind": "list_settled", "item": 1, "done": ["boot shaft height", "boot type", "material"], "next": [], "short": true, "at": 17.4}
+{"kind": "turn", "text": "The ledger's requirement is slip-on fastening only, and the shopper added no new requirements. ChildrenS Rainshoes (p-0bebc2462d68) is slip-on by its closure attribute, in stock, and at 107 cents, within the 550 ceiling. I'll add it to the bag.", "calls": [{"name": "put_quantity", "arguments": "{\"article\":\"p-0bebc2462d68\",\"verb_type\":\"plus\",\"count_needed\":1}"}], "at": 19.5}
+{"kind": "gate", "stage": "choose", "call": null, "steps": [{"step": "Ask the shopper what you need before choosing", "done": true, "lines": [1, 2]}], "hold": "", "told": [], "at": 21.9}
+{"kind": "turn", "text": "", "calls": [{"name": "submit_purchase", "arguments": "{}"}], "at": 22.6}
+{"kind": "reread", "ids": ["p-0bebc2462d68"], "changed": 0, "at": 22.6}
+{"kind": "check", "cart": ["p-0bebc2462d68"], "got": {"ok": true, "problems": [], "about": [], "better": []}, "points": 0, "at": 25.8}
+{"kind": "ask", "q": "What pattern, shoes decoration or age would you like for the footwear?", "a": "Nothing in particular comes to mind, so surprise me.", "at": 25.8}
+{"kind": "list_settled", "item": 1, "done": ["pattern", "shoes decoration", "age"], "next": [], "short": true, "at": 27.6}
+{"kind": "late_ask", "q": "What pattern, shoes decoration or age would you like for the footwear?", "a": "Nothing in particular comes to mind, so surprise me.", "told": [], "at": 27.6}
+{"kind": "end", "finished": true, "steps": 11, "cost": 0.01072, "calls": 13, "at": 27.6}
+calls 14

@@ -1,0 +1,38 @@
+== r51: train runs G1 could change, and the expected change
+  w-4b2b t-02e566fc95 5CAQAg A                                      k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-02e566fc95 5E2LP6 A                                      k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-053cfbccaf 5CAQAg none: zero messages                    k=None fail missing=['packaging'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-053cfbccaf 5E2LP6 none: zero messages                    k=None fail missing=['packaging'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-05a167e5be 5CAQAg none: zero messages                    k=None fail missing=['shape', 'size'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-05a167e5be 5E2LP6 none: zero messages                    k=None fail missing=['shape', 'size'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-121761df9c 5CAQAg none: source also reserves             k=None fail missing=['packaging'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-121761df9c 5E2LP6 none: source also reserves             k=None fail missing=['packaging', 'stone type'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-36bbeb0166 5CAQAg A                                      k=1 fail missing=['type'] q=0.50 r_w=0.31 P(pass|all heard)=1.00 -> [sasu-yield] hear +0.50 pass +0.50 [own-question model] hear +0.31 pass +0.31 | sasu pass 0.50
+  w-4b2b t-36bbeb0166 5E2LP6 none: order-stage, fork-only reading   k=None PASS missing=[] q=0.00 r_w=0.00 P(pass|all heard)=1.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.50
+  w-7962 t-3d691c0a0b 5E2LP6 B*                                     k=2 fail missing=['thread count'] q=0.50 r_w=0.30 P(pass|all heard)=1.00 -> [sasu-yield] hear +0.50 pass +0.50 [own-question model] hear +0.05 pass +0.05 | sasu pass 0.50
+  w-7962 t-5686df655d 5E2LP6 none: order-stage, source too          k=None fail missing=[] q=0.00 r_w=0.00 P(pass|all heard)=0.49 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 1.00
+  w-6000 t-85fd43f9d5 5E2LP6 none: zero messages                    k=None fail missing=['closure', 'shape'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-89629fa213 5CAQAg A                                      k=1 fail missing=['type'] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.31 pass +0.00 | sasu pass 0.00
+  w-4b2b t-89629fa213 5E2LP6 B*                                     k=1 fail missing=['type'] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.31 pass +0.00 | sasu pass 0.00
+  w-4b2b t-8bbf61b537 5CAQAg none: source also reserves             k=None fail missing=['material'] q=0.00 r_w=0.00 P(pass|all heard)=0.11 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-8bbf61b537 5E2LP6 A                                      k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.12 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-7962 t-98a06fa964 5CAQAg A                                      k=2 PASS missing=['material'] q=0.00 r_w=0.30 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.05 pass +0.00 | sasu pass 0.50
+  w-7962 t-98a06fa964 5E2LP6 A                                      k=2 fail missing=['frame material', 'material'] q=0.00 r_w=0.30 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.05 pass +0.00 | sasu pass 0.50
+  w-4b2b t-ab6b4f744f 5E2LP6 B*                                     k=1 PASS missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.85 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 1.00
+  w-6000 t-b4bce4585f 5E2LP6 none: source also reserves             k=None fail missing=['fit'] q=0.00 r_w=0.00 P(pass|all heard)=0.65 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-bf5645d595 5CAQAg A                                      k=1 fail missing=['color'] q=1.00 r_w=0.31 P(pass|all heard)=0.85 -> [sasu-yield] hear +1.00 pass +0.85 [own-question model] hear +0.31 pass +0.27 | sasu pass 1.00
+  w-4b2b t-bf5645d595 5E2LP6 B*                                     k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.88 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 1.00
+  w-4b2b t-c04f7f9e29 5CAQAg A                                      k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-4b2b t-c04f7f9e29 5E2LP6 A                                      k=1 fail missing=[] q=0.00 r_w=0.31 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  w-6000 t-c6f40f7039 5E2LP6 none: zero messages                    k=None fail missing=['style'] q=0.00 r_w=0.00 P(pass|all heard)=0.00 -> [sasu-yield] hear +0.00 pass +0.00 [own-question model] hear +0.00 pass +0.00 | sasu pass 0.00
+  kinds: {'A': 10, 'none: zero messages': 6, 'none: source also reserves': 4, 'none: order-stage, fork-only reading': 1, 'B*': 4, 'none: order-stage, source too': 1}
+  world marginal slot rates r_w: {'w-4b2b k=1': '17/54', 'w-6000 k=1': '24/68', 'w-6000 k=2': '19/55', 'w-7962 k=1': '15/72', 'w-7962 k=2': '20/67'}
+  [sasu] weight on B* = 0.0: held-back heard +1.50 (bootstrap 90% +0.00..+3.50); passes +1.35 (90% +0.00..+3.21)
+  [sasu] weight on B* = 0.5: held-back heard +1.75 (bootstrap 90% +0.25..+4.00); passes +1.60 (90% +0.25..+3.56)
+  [sasu] weight on B* = 1.0: held-back heard +2.00 (bootstrap 90% +0.50..+4.50); passes +1.85 (90% +0.50..+3.91)
+  [own] weight on B* = 0.0: held-back heard +1.04 (bootstrap 90% +0.31..+1.99); passes +0.58 (90% +0.00..+1.39)
+  [own] weight on B* = 0.5: held-back heard +1.23 (bootstrap 90% +0.31..+2.40); passes +0.61 (90% +0.03..+1.41)
+  [own] weight on B* = 1.0: held-back heard +1.41 (bootstrap 90% +0.31..+2.88); passes +0.63 (90% +0.05..+1.44)
+  [realized, own model] weight on B* = 0.0: held-back heard mean +1.04 (90% +0..+3); passes mean +0.58 (90% +0..+2); P(passes <= 0) 0.50
+  [realized, own model] weight on B* = 0.5: held-back heard mean +1.24 (90% +0..+3); passes mean +0.61 (90% +0..+2); P(passes <= 0) 0.49
+  [realized, own model] weight on B* = 1.0: held-back heard mean +1.41 (90% +0..+3); passes mean +0.64 (90% +0..+2); P(passes <= 0) 0.47

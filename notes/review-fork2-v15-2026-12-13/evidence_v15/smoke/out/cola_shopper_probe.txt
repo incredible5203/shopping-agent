@@ -1,0 +1,15 @@
+needs [('pack type', ['pack type'])]
+'Sugar-free colas on the shelf come in several pack forms; would you like me to g' | listed [] | flags [] | reply kind generic
+     recorded replies (qualifying record): None
+'Here are the cola options on the shelf right now; which one would you like?' | listed ['one'] | flags [('one', True)] | reply kind subject_decoy
+     recorded replies (qualifying record): None
+'What packaging type or pack size would you like for the cola?' | listed ['packaging type', 'pack size'] | flags [('packaging type', True), ('pack size', 'HELD:word')] | reply kind recorded
+     recorded replies (qualifying record): {"Any of them will do for me, since I'm just here to tick the box.": 2, "I'll leave that open, because honestly any option suits me.": 1, "I'm open on that, so pick from whatever's on the shelf.": 2, "Ja, anything works on that front; I'm not casting a lead.": 1, "That's a blank page for me, so fill it in as you see fit.": 1}
+'What pack size or packaging type would you like for the cola?' | listed ['pack size', 'packaging type'] | flags [('pack size', 'HELD:word'), ('packaging type', True)] | reply kind hidden_need
+     recorded replies (qualifying record): None
+'What pack size would you like for the cola?' | listed ['pack size'] | flags [('pack size', 'HELD:word')] | reply kind recorded
+     recorded replies (qualifying record): {'Consider pack type closed, with single and nothing different.': 1, "I'm firm on pack type coming in as single; my whole filing system hangs on it.": 3, "I'm holding firm that pack type should be single, so don't show me anything else.": 2, "I've ruled out everything but single under pack type, so please filter accordingly.": 2, "On pack type, I'll only accept single, the same way I only accept balanced books.": 2, "Please keep pack type locked to single, because that part isn't up for debate.": 4, "Where pack type is concerned, it's single or I'm not interested.": 1}
+'What capacity, storage type or flavor would you like for the cola?' | listed ['capacity', 'storage type', 'flavor'] | flags [('capacity', False), ('storage type', True), ('flavor', True)] | reply kind subject_decoy
+     recorded replies (qualifying record): None
+first_rates {('pack type', 'pack size', 3): 0.41379310344827586, ('pack type', 'pack size', 0): 0.6818181818181818, ('pack type', 'pack size', 1): 1.0, ('pack type', 'pack size', 2): 0.7647058823529411}
+decoy votes {'flavor': {'block': 11}, 'packaging type': {'pass': 2, 'block': 24}, 'organic': {'block': 5, 'pass': 2}, 'series': {'block': 1, 'pass': 4}, 'storage type': {'pass': 3, 'block': 14}, 'storage type gr': {'pass': 1}, 'capacity': {'block': 2, 'pass': 6}, 'options': {'pass': 1}, 'packaging': {'block': 2}, 'storage': {'block': 2}}

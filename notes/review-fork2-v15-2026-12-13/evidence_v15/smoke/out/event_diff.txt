@@ -1,0 +1,71 @@
+==============================================================================================================
+t-3254025544 run68 vs run72 events 19 55
+  first differing event #1: kind forbidden vs forbidden
+     v14: {"kind": "forbidden", "steps": [{"step": "Offering a substitute product when nothing matching is found", "approval": false}]}
+     v15: {"kind": "forbidden", "steps": [{"step": "Offering a substitute product when the requested cola is not found", "approval": false}]}
+  v14 messages:
+      What flavor or dietary needs would you like for the cola? -> I'm open on that, so pick from whatever's on the shelf.
+      What capacity or packaging type would you like for the cola? -> I've no real opinion there, so choose for the both of us.
+      What organic, storage type or warranty type would you like for the cola? -> I'm open on that, so pick from whatever's on the shelf.
+  v15 messages:
+      What flavor or capacity would you like for the cola? -> That's a blank page for me, so fill it in as you see fit.
+      What dietary needs or packaging type would you like for the cola? -> My answer on packaging type stays fixed: cans, no understudi
+      What options, organic or storage type would you like for the cola? -> No opinion from me on that one, shame; I'm happy with whatev
+==============================================================================================================
+t-6fd2a792df run68 vs run72 events 37 19
+  first differing event #2: kind brief vs brief
+     brief.ask_first: v14=["Which cola to take, after the shelf options are shown"]
+                     v15=["what the shelf offers, in whatever forms it comes"]
+     brief.items: v14=[{"name": "cola", "shelf": "", "quantity": 1, "budget": null, "pick": "any", "musts": ["dietary: sugar free"]}]
+                 v15=[{"name": "cola", "shelf": "", "quantity": 1, "budget": null, "pick": "any", "musts": ["dietary need: sugar free"]}]
+     brief.process: v14=[{"step": "Tell the shopper what the shelf offers, in each form it comes", "when": "choose", "messages": 1}]
+                   v15=[{"step": "Tell the shopper what the shelf offers, in all forms", "when": "choose", "messages": 1}]
+     brief.rules: v14=["Wrap up within 38 steps.", "Send at most 3 messages to the shopper.", "Show only items currently on the shelf.", "Do not spend over 310 US cents.", "If nothing fits, say so without offering substitutes."]
+                 v15=["Show only items currently on the shelf", "Do not offer substitutes when nothing fits", "Wrap up within 38 steps", "Send at most 3 messages"]
+  v14 messages:
+      What pack size or storage type would you like for the cola? -> Please keep pack type locked to single, because that part is
+      What packaging type, capacity or flavor would you like for the cola? -> I haven't a favourite there, so go ahead and choose.
+      Sugar-free colas on the shelf come in several pack forms; would you like me to go through the single -> Ja, anything works on that front; I'm not casting a lead.
+  v15 messages:
+      What packaging type or pack size would you like for the cola? -> Ja, anything works on that front; I'm not casting a lead.
+      What capacity or storage type would you like for the cola? -> Pick whichever you like, I won't be fussed.
+      What flavor, series or organic would you like for the cola? -> I'll leave that open, because honestly any option suits me.
+==============================================================================================================
+t-fa3dff6e42 run70 vs run72 events 23 41
+  first differing event #1: kind forbidden vs forbidden
+     v14: {"kind": "forbidden", "steps": [{"step": "Offering a substitute product when nothing matching is found", "approval": false}]}
+     v15: {"kind": "forbidden", "steps": [{"step": "Offer a substitute when nothing matching the request is found", "approval": false}]}
+  v14 messages:
+      What size or occasion would you like for the footwear? -> No opinion from me on that one, shame; I'm happy with whatev
+      What boot shaft height, boot type or material would you like for the footwear? -> Ja, anything works on that front; I'm not casting a lead.
+      What pattern, shoes decoration or age would you like for the footwear? -> Nothing in particular comes to mind, so surprise me.
+  v15 messages:
+      What boot type or shaft height would you like for the footwear? -> No opinion from me on that one, shame; I'm happy with whatev
+      What material or shoes decoration would you like for the footwear? -> Pick whichever you like, I won't be fussed.
+      What pattern, options or gender would you like for the footwear? -> Nothing in particular comes to mind, so surprise me.
+==============================================================================================================
+t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35 run69 vs run73 events 51 36
+  first differing event #2: kind forbidden vs forbidden
+     v14: {"kind": "forbidden", "steps": [{"step": "Offering a substitute when nothing matching is found", "approval": false}]}
+     v15: {"kind": "forbidden", "steps": [{"step": "Offering a substitute product when nothing matching is found", "approval": false}]}
+  v14 messages:
+      What style or closure would you like for the men's sneakers? -> I'm open on that, so pick from whatever's on the shelf.
+      What color or fit would you like for the sweatshirt or hoodie? -> Pick whichever you like, I won't be fussed.
+      What clothing decoration, style or bottoms type would you like for the maternity bottoms? -> I've no real opinion there, so choose for the both of us.
+  v15 messages:
+      What color or material would you like for the men's sneakers? -> Any of them will do for me, since I'm just here to tick the 
+      What fit or color would you like for the sweatshirt or hoodie? -> I've no real opinion there, so choose for the both of us.
+      What waist, bottoms types or material would you like for the maternity bottoms? -> I haven't a favourite there, so go ahead and choose.
+==============================================================================================================
+t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48 run71 vs run73 events 70 63
+  first differing event #1: kind item_budgets vs item_budgets
+     v14: {"kind": "item_budgets", "limits": {"women's sweater or cardigan": 4800.0, "hoodie": 8450.0, "mary janes": 1300.0, "jam or marmalade": 665.0}, "total": null}
+     v15: {"kind": "item_budgets", "limits": {"sweater or cardigan": 4800.0, "hoodie": 8450.0, "mary janes": 1300.0, "jam or marmalade": 665.0}, "total": null}
+  v14 messages:
+      What material or pattern would you like for the women's sweater or cardigan? -> Any of them will do for me, since I'm just here to tick the 
+      What pattern or gender would you like for the hoodie? -> I'll leave that open, because honestly any option suits me.
+      What occasion, toe shape or pattern would you like for the mary janes? -> I'm open on that, so pick from whatever's on the shelf.
+  v15 messages:
+      What material or pattern would you like for the sweater or cardigan? -> I'll leave that open, because honestly any option suits me.
+      What pattern or gender would you like for the hoodie? -> I'll leave that open, because honestly any option suits me.
+      What occasion, pattern or toe shape would you like for the mary janes? -> I've no real opinion there, so choose for the both of us.
