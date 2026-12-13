@@ -1,8 +1,9 @@
-# fork_2 update plan: agent v17 (draft, revised, December 13, 2026)
+# fork_2 update plan: agent v17 (approved, December 13, 2026)
 
 Kevin's session.
 
-**Status: draft, revised.**
+**Status: approved; the build has started.** The approval (translated): "I approve the v17 plan draft. Start the
+build." The reviews come after the freeze. The history of the draft:
 - **The first draft.** The instruction (translated): "Keep v16 as the submission candidate, and write a v17 update
   plan draft that includes the problems the next updates must deal with." That draft (`7fa2705cf`) proposed DF alone.
 - **The user's question** (translated): "Shouldn't v17 update the other eight queue items too, not only the decline
@@ -12,7 +13,7 @@ Kevin's session.
   - two wait for data (the `PLAN` rule 2 group for race 53; the basket brief for a trace);
   - three are not agent changes (records and a direction).
 - **This revision** (translated): "Revise the v17 plan draft to include the `silent_on` value rule."
-- **Still open:** approval, and whether the reviews examine the draft first.
+- **The approval** came with the build instruction above. The draft was `301b1c743`.
 
 **Where it comes from.**
 - [The assessment of the three v16 reviews](../../notes/review-fork2-v16-2026-12-13/assessment-kevin.md).
@@ -242,6 +243,6 @@ say what it measures."
 | The record corrections after the v16 reviews | Approved and made (`ca0f5f6e0`) |
 | The race-53 judge repairs and the v16 addendum | Committed (`5531984b3`) |
 | v17's scope: DF, V1c, SR and VR | The user, December 13 (this revision) |
-| Approval of this plan | Pending |
-| Reviews of the draft before the build | The user's choice |
-| D-F2-1 raise to about $15.75 for v17's smoke | With the plan's approval |
+| Approval of this plan | Approved (the user, December 13); the build has started |
+| Reviews of the draft before the build | None; the reviews come after the freeze |
+| D-F2-1 raise to about $15.75 for v17's smoke | Approved with the plan |
