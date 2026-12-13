@@ -9,7 +9,9 @@ single-unit order real episodes passed. Hearing is the share of a task's held-ba
 Parts: 1 passes per cell and arm; 2 paired differences between consecutive arms; 3 failure classes and stages;
 4 hearing, messages, steps, cost, model use, guard events, soft crashes; 5 baskets by goal.
 
-usage: python3 -I -B matrix_report.py RUN_ROOT [ARM ...]      (arms in the order to compare; default: all found)
+Only finished runs are read (those with a summary.json). --seeds 01 keeps the runs of those shopper seeds.
+
+usage: python3 -I -B matrix_report.py RUN_ROOT [--seeds DIGITS] [ARM ...]      (arms in the order to compare; default: all found)
 """
 import collections
 import glob
@@ -24,6 +26,11 @@ sys.path.insert(0, '/work/_tensor/oro/private/oro/tests')
 import r20_replica_world as RW  # noqa: E402
 
 root = sys.argv[1].rstrip('/')
+SEEDS = None
+if '--seeds' in sys.argv:
+    at = sys.argv.index('--seeds')
+    SEEDS = set(sys.argv[at + 1])
+    del sys.argv[at:at + 2]
 STORE = RW.Store.get()
 PID = re.compile(r'p-[0-9a-f]{12}')
 STAGES = ['never shown', 'shown, not opened', 'opened, not carted', 'carted, not ordered']
@@ -55,6 +62,10 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
     if not os.path.isdir(run):
         continue
     cell, arm, seed = os.path.basename(run).rsplit('-', 2)
+    if SEEDS is not None and seed[1:] not in SEEDS:
+        continue
+    if not os.path.exists(run + '/summary.json'):      # a run still in flight is left out
+        continue
     for line in open(run + '/episodes.jsonl') if os.path.exists(run + '/episodes.jsonl') else []:
         ep = json.loads(line)
         task = ep['task']
@@ -67,7 +78,7 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
         heavy = collections.Counter(c.get('call') for c in calls if 'sonnet' in (c.get('model') or ''))
         light = collections.Counter(c.get('call') for c in calls if 'sonnet' not in (c.get('model') or ''))
         log = collections.Counter(e.get('kind') for e in world.get('shopper_log') or [])
-        base = dict(cell=cell, arm=arm, seed=seed, task=task, cost=ep.get('cost_usd') or 0.0, error=bool(ep.get('error')), hung=bool(ep.get('hung')),
+        base = dict(cell=cell, arm=arm, seed=seed, task=task, cost=ep.get('cost_usd') or 0.0, error=bool(ep.get('error')), hung=bool(ep.get('hung')), wall=ep.get('wall_seconds') or 0.0,
                     steps=len(world.get('calls') or ep.get('world_calls') or []), msgs=len(world.get('messages') or []),
                     confused=log['confused'], pacing=log['pacing'], soft=kinds['soft_crash'], plan_light=kinds['plan_light'], spend_skip=kinds['spend_skip'],
                     heavy_plan=heavy['plan'], light_plan=light['plan'], heavy_judge=heavy['check.judges'], light_judge=light['check.judges'],
@@ -78,8 +89,8 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
             base.update(correct=bool(ep['verdict'].get('correct')), category=ep['verdict'].get('category'), n_goals=len(task.split('+')),
                         goals_ok=sum(p.get('category') == 'correct' for p in parts), declined=bool(detail.get('declined')), parts=parts)
             needs = heard = 0
-            for part in world.get('parts') or []:
-                n, h = heard_needs(part['task'], part.get('replies') or [])
+            for part in world.get('parts') or []:      # the basket's own replies: its parts' worlds do not receive the messages
+                n, h = heard_needs(part['task'], world.get('replies') or [])
                 needs, heard = needs + n, heard + h
             base.update(needs=needs, heard=heard)
             goals.append(base)
@@ -169,6 +180,20 @@ for i in range(1, len(arms)):
         w, l = sum(t[1] for t in tally if pick(t[0])), sum(t[2] for t in tally if pick(t[0]))
         jw, jl = sum(t[3] for t in tally if pick(t[0])), sum(t[4] for t in tally if pick(t[0]))
         print(f'      {label}: {b} only {w}, {a} only {l}; net {w - l:+d}; z = {((w - l) / math.sqrt(w + l) if w + l else 0.0):+.2f}; p = {sign_p(w, l):.3f}   | both judged: {jw} / {jl}, z = {((jw - jl) / math.sqrt(jw + jl) if jw + jl else 0.0):+.2f}')
+    gw = gl = gp = 0
+    for cell in sorted({g['cell'] for g in goals}):
+        ka = {(g['seed'], g['task'], p['task']): p.get('category') == 'correct' for g in goals if g['cell'] == cell and g['arm'] == a for p in g['parts']}
+        kb = {(g['seed'], g['task'], p['task']): p.get('category') == 'correct' for g in goals if g['cell'] == cell and g['arm'] == b for p in g['parts']}
+        both = set(ka) & set(kb)
+        gp += len(both)
+        gw += sum(kb[k] and not ka[k] for k in both)
+        gl += sum(ka[k] and not kb[k] for k in both)
+    if gp:
+        print(f'      basket goals (K cells): pairs {gp}; {b} only {gw}, {a} only {gl}; net {gw - gl:+d}; z = {((gw - gl) / math.sqrt(gw + gl) if gw + gl else 0.0):+.2f}')
+    rw, rl = sum(t[1] for t in tally if t[0] in 'BCD') + gw, sum(t[2] for t in tally if t[0] in 'BCD') + gl
+    aw, al = sum(t[1] for t in tally) + gw, sum(t[2] for t in tally) + gl
+    print(f'      THE RULE: race-like cells B, C, D and basket goals: {b} only {rw}, {a} only {rl}; net {rw - rl:+d}; z = {((rw - rl) / math.sqrt(rw + rl) if rw + rl else 0.0):+.2f}'
+          f'   | every cell and basket goals: {aw} / {al}; z = {((aw - al) / math.sqrt(aw + al) if aw + al else 0.0):+.2f}')
     na = {(r['cell'], r['seed'], r['task']): (r['needs'], r['heard']) for r in rows if r['arm'] == a and r['needs']}
     nb = {(r['cell'], r['seed'], r['task']): (r['needs'], r['heard']) for r in rows if r['arm'] == b and r['needs']}
     common = set(na) & set(nb)
@@ -237,6 +262,11 @@ if goals:
             win, loss = sum(kb[k] and not ka[k] for k in both), sum(ka[k] and not kb[k] for k in both)
             if both:
                 print(f'         goals paired, {b} against {a}: pairs {len(both)}; {b} only {win}, {a} only {loss}; net {win - loss:+d}; p = {sign_p(win, loss):.2f}')
+print('\nepisodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377')
+for a in arms:
+    rs = [r for r in rows + goals if r['arm'] == a]
+    if rs:
+        print(f"   {a:8s} episodes {len(rs):5d}; longest {max(r['wall'] for r in rs):6.1f}; past 170 s: {sum(r['wall'] > 170 for r in rs)}; above the ceiling: {sum(r['cost'] > 0.0377 for r in rs)} (largest {max(r['cost'] for r in rs):.4f})")
 soft = collections.Counter((r['arm'], e) for r in rows + goals for e in [1] if r['soft'])
 if soft:
     print('\nsoft crashes by arm (episodes with one or more):', dict(collections.Counter(r['arm'] for r in rows + goals if r['soft'])))

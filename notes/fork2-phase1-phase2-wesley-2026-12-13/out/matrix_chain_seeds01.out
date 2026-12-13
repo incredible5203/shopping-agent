@@ -1,0 +1,172 @@
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 1680, baskets 308; arms ['ctl', 'gtq', 'gtqi', 'gtqip', 'v17']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                 ctl                               gtq                              gtqi                             gtqip                               v17
+   A      24/30 26/30  83.3% [86.2%; 1.0]  28/30 27/30  91.7% [91.7%; 0.0]  25/30 26/30  85.0% [85.0%; 0.0]  24/30 27/30  85.0% [86.4%; 0.5]  25/30 27/30  86.7% [86.7%; 0.0]
+   B      18/30 15/30  55.0% [67.3%; 5.5]  15/30 16/30  51.7% [64.6%; 6.0]  22/30 18/30  66.7% [75.5%; 3.5]  14/30 19/30  55.0% [67.3%; 5.5]  16/30 16/30  53.3% [72.7%; 8.0]
+   C      25/30 23/30  80.0% [80.0%; 0.0]  23/30 24/30  78.3% [78.3%; 0.0]  24/30 24/30  80.0% [80.0%; 0.0]  24/30 25/30  81.7% [81.7%; 0.0]  25/30 26/30  85.0% [85.0%; 0.0]
+   D      16/30 17/30  55.0% [63.5%; 4.0]  16/30 18/30  56.7% [69.4%; 5.5]  19/30 16/30  58.3% [68.6%; 4.5]  15/30 20/30  58.3% [71.4%; 5.5]  22/30 20/30  70.0% [77.8%; 3.0]
+   ALL                 68.3% [74.9%; 2.6]               69.6% [77.0%; 2.9]               72.5% [77.7%; 2.0]               70.0% [77.4%; 2.9]               73.8% [81.2%; 2.8]
+   B,C,D               63.3% [70.8%; 3.2]               62.2% [71.3%; 3.8]               68.3% [75.0%; 2.7]               65.0% [74.1%; 3.7]               69.4% [79.1%; 3.7]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        4/30                              3/30                              3/30                              7/30                              4/30          
+   B                        5/30                              7/30                             10/30                              7/30                              8/30          
+   C                        4/30                              3/30                              2/30                              3/30                              3/30          
+   D                        9/30                              6/30                              5/30                              7/30                              8/30          
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   gtq against ctl
+      cell A: pairs  60; gtq only  7, ctl only  2; net  +5 (+8.3%); z = +1.67; p = 0.18   | both judged: 5 / 2
+      cell B: pairs  60; gtq only  5, ctl only  7; net  -2 (-3.3%); z = -0.58; p = 0.77   | both judged: 1 / 2
+      cell C: pairs  60; gtq only  3, ctl only  4; net  -1 (-1.7%); z = -0.38; p = 1.00   | both judged: 3 / 4
+      cell D: pairs  60; gtq only  8, ctl only  7; net  +1 (+1.7%); z = +0.26; p = 1.00   | both judged: 5 / 3
+      all cells: gtq only 23, ctl only 20; net +3; z = +0.46; p = 0.761   | both judged: 14 / 11, z = +0.60
+      race-like cells B, C, D: gtq only 16, ctl only 18; net -2; z = -0.34; p = 0.864   | both judged: 9 / 9, z = +0.00
+      basket goals (K cells): pairs 88; gtq only 6, ctl only 3; net +3; z = +1.00
+      THE RULE: race-like cells B, C, D and basket goals: gtq only 22, ctl only 21; net +1; z = +0.15   | every cell and basket goals: 29 / 23; z = +0.83
+      held-back needs heard on the same episodes: gtq 29 of 64, ctl 33 of 64; episodes where gtq heard more 4, fewer 8
+   gtqi against gtq
+      cell A: pairs  60; gtqi only  1, gtq only  5; net  -4 (-6.7%); z = -1.63; p = 0.22   | both judged: 1 / 5
+      cell B: pairs  60; gtqi only 10, gtq only  1; net  +9 (+15.0%); z = +2.71; p = 0.01   | both judged: 5 / 0
+      cell C: pairs  60; gtqi only  3, gtq only  2; net  +1 (+1.7%); z = +0.45; p = 1.00   | both judged: 3 / 2
+      cell D: pairs  60; gtqi only  8, gtq only  7; net  +1 (+1.7%); z = +0.26; p = 1.00   | both judged: 4 / 5
+      all cells: gtqi only 22, gtq only 15; net +7; z = +1.15; p = 0.324   | both judged: 13 / 12, z = +0.20
+      race-like cells B, C, D: gtqi only 21, gtq only 10; net +11; z = +1.98; p = 0.071   | both judged: 12 / 7, z = +1.15
+      basket goals (K cells): pairs 96; gtqi only 7, gtq only 1; net +6; z = +2.12
+      THE RULE: race-like cells B, C, D and basket goals: gtqi only 28, gtq only 11; net +17; z = +2.72   | every cell and basket goals: 29 / 16; z = +1.94
+      held-back needs heard on the same episodes: gtqi 28 of 64, gtq 29 of 64; episodes where gtqi heard more 7, fewer 8
+   gtqip against gtqi
+      cell A: pairs  60; gtqip only  4, gtqi only  4; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 4 / 3
+      cell B: pairs  60; gtqip only  4, gtqi only 11; net  -7 (-11.7%); z = -1.81; p = 0.12   | both judged: 2 / 5
+      cell C: pairs  60; gtqip only  3, gtqi only  2; net  +1 (+1.7%); z = +0.45; p = 1.00   | both judged: 3 / 2
+      cell D: pairs  60; gtqip only  8, gtqi only  8; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 5 / 3
+      all cells: gtqip only 19, gtqi only 25; net -6; z = -0.90; p = 0.451   | both judged: 14 / 13, z = +0.19
+      race-like cells B, C, D: gtqip only 15, gtqi only 21; net -6; z = -1.00; p = 0.405   | both judged: 10 / 10, z = +0.00
+      basket goals (K cells): pairs 96; gtqip only 5, gtqi only 6; net -1; z = -0.30
+      THE RULE: race-like cells B, C, D and basket goals: gtqip only 20, gtqi only 27; net -7; z = -1.02   | every cell and basket goals: 24 / 31; z = -0.94
+      held-back needs heard on the same episodes: gtqip 30 of 64, gtqi 28 of 64; episodes where gtqip heard more 8, fewer 6
+   v17 against gtqip
+      cell A: pairs  60; v17 only  5, gtqip only  4; net  +1 (+1.7%); z = +0.33; p = 1.00   | both judged: 4 / 4
+      cell B: pairs  60; v17 only  7, gtqip only  8; net  -1 (-1.7%); z = -0.26; p = 1.00   | both judged: 5 / 1
+      cell C: pairs  60; v17 only  5, gtqip only  3; net  +2 (+3.3%); z = +0.71; p = 0.73   | both judged: 5 / 3
+      cell D: pairs  60; v17 only 10, gtqip only  3; net  +7 (+11.7%); z = +1.94; p = 0.09   | both judged: 5 / 3
+      all cells: v17 only 27, gtqip only 18; net +9; z = +1.34; p = 0.233   | both judged: 19 / 11, z = +1.46
+      race-like cells B, C, D: v17 only 22, gtqip only 14; net +8; z = +1.33; p = 0.243   | both judged: 15 / 7, z = +1.71
+      basket goals (K cells): pairs 97; v17 only 5, gtqip only 5; net +0; z = +0.00
+      THE RULE: race-like cells B, C, D and basket goals: v17 only 27, gtqip only 19; net +8; z = +1.18   | every cell and basket goals: 32 / 23; z = +1.21
+      held-back needs heard on the same episodes: v17 34 of 64, gtqip 30 of 64; episodes where v17 heard more 9, fewer 5
+   v17 against ctl, all cells: v17 only 29, ctl only 16; net +13; p = 0.072
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     ctl                 25.0            1.0            2.5            0.0            0.5            0.0            0.0            1.0         1.0             2.0
+   A     gtq                 27.5            0.0            1.5            0.0            1.0            0.0            0.0            0.0         0.0             2.0
+   A     gtqi                25.5            0.0            2.5            1.5            0.5            0.0            0.0            0.0         0.0             2.0
+   A     gtqip               25.5            0.5            2.5            0.5            0.5            0.0            0.0            0.5         0.5             2.0
+   A     v17                 26.0            0.0            3.0            0.5            0.5            0.0            0.0            0.0         0.0             2.0
+   B     ctl                 16.5            0.0            1.5            3.5            3.0            0.0            0.0            5.5         0.0             1.5
+   B     gtq                 15.5            0.0            1.0            4.0            3.5            0.0            0.0            6.0         0.0             2.0
+   B     gtqi                20.0            0.0            1.0            3.0            2.5            0.0            0.0            3.5         0.0             2.0
+   B     gtqip               16.5            0.0            2.0            3.0            3.0            0.0            0.0            5.5         0.0             2.0
+   B     v17                 16.0            0.0            1.0            1.5            3.5            0.0            0.0            8.0         0.0             2.0
+   C     ctl                 24.0            1.0            3.0            1.5            0.5            0.0            0.0            0.0         1.0             2.0
+   C     gtq                 23.5            0.5            2.5            3.0            0.5            0.0            0.0            0.0         0.5             2.0
+   C     gtqi                24.0            0.5            2.5            2.5            0.5            0.0            0.0            0.0         0.5             2.0
+   C     gtqip               24.5            0.5            3.5            1.5            0.0            0.0            0.0            0.0         0.5             2.0
+   C     v17                 25.5            0.0            2.0            2.5            0.0            0.0            0.0            0.0         0.0             2.0
+   D     ctl                 16.5            0.5            4.0            3.5            1.5            0.0            0.0            4.0         0.5             2.0
+   D     gtq                 17.0            0.0            2.0            4.0            1.5            0.0            0.0            5.5         0.0             2.0
+   D     gtqi                17.5            0.0            2.0            5.0            1.0            0.0            0.0            4.5         0.0             2.0
+   D     gtqip               17.5            0.5            1.5            4.0            1.0            0.0            0.0            5.5         0.5             2.0
+   D     v17                 21.0            0.5            1.5            2.5            1.5            0.0            0.0            3.0         0.5             2.0
+   ALL   ctl                 20.5            0.6            2.8            2.1            1.4            0.0            0.0            2.6         0.6             1.9
+   ALL   gtq                 20.9            0.1            1.8            2.8            1.6            0.0            0.0            2.9         0.1             2.0
+   ALL   gtqi                21.8            0.1            2.0            3.0            1.1            0.0            0.0            2.0         0.1             2.0
+   ALL   gtqip               21.0            0.4            2.4            2.2            1.1            0.0            0.0            2.9         0.4             2.0
+   ALL   v17                 22.1            0.1            1.9            1.8            1.4            0.0            0.0            2.8         0.1             2.0
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     ctl                         1.0                   0.0                   1.5                   1.5        0.5
+   A     gtq                         0.5                   0.0                   0.0                   1.0        1.0
+   A     gtqi                        1.5                   0.0                   1.0                   1.0        0.5
+   A     gtqip                       1.5                   0.5                   1.0                   0.5        0.5
+   A     v17                         1.5                   0.5                   1.0                   0.0        0.5
+   B     ctl                         3.0                   0.0                   6.5                   2.5        4.5
+   B     gtq                         4.0                   0.5                   9.0                   0.0        5.0
+   B     gtqi                        3.0                   0.5                   5.5                   0.0        3.0
+   B     gtqip                       3.0                   1.5                   7.0                   1.0        4.0
+   B     v17                         3.5                   0.0                   8.5                   1.0        4.5
+   C     ctl                         1.0                   0.5                   3.0                   0.5        1.5
+   C     gtq                         2.0                   0.0                   2.5                   1.0        1.5
+   C     gtqi                        2.0                   0.0                   2.0                   1.0        1.0
+   C     gtqip                       2.0                   0.0                   2.0                   0.5        1.0
+   C     v17                         2.0                   0.0                   1.5                   0.0        0.5
+   D     ctl                         2.5                   2.0                   7.0                   1.0        3.5
+   D     gtq                         3.5                   0.5                   7.5                   0.5        3.0
+   D     gtqi                        4.0                   0.5                   5.5                   1.5        2.5
+   D     gtqip                       3.0                   0.0                   7.5                   1.0        2.5
+   D     v17                         2.0                   0.5                   4.0                   1.5        2.5
+   ALL   ctl                         1.9                   0.6                   4.5                   1.4        2.5
+   ALL   gtq                         2.5                   0.2                   4.8                   0.6        2.6
+   ALL   gtqi                        2.6                   0.2                   3.5                   0.9        1.8
+   ALL   gtqip                       2.4                   0.5                   4.4                   0.8        2.0
+   ALL   v17                         2.2                   0.2                   3.8                   0.6        2.0
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     ctl         15 of  16 ( 94%)      3.00        0.00 / 0.00            19.1       21.5 /  6.9          0.0145 (0.0349)     100%         18 /   2            0          2         8
+   A     gtq         15 of  16 ( 94%)      3.00        0.00 / 0.00            19.1       20.3 /  7.2          0.0140 (0.0334)     100%         17 /   4            0          4         7
+   A     gtqi        11 of  16 ( 69%)      3.00        0.00 / 0.00            18.4       18.7 /  6.8          0.0142 (0.0283)     100%         16 /   6            0          6         8
+   A     gtqip       11 of  16 ( 69%)      3.00        0.00 / 0.00            19.1       20.8 /  6.9          0.0154 (0.0351)     100%         17 /   6            0          6        12
+   A     v17         12 of  16 ( 75%)      3.00        0.00 / 0.00            17.9       18.5 /  6.8          0.0137 (0.0337)     100%         21 /   0            0          0         7
+   B     ctl          9 of  16 ( 56%)      3.00        1.13 / 0.00            18.6       28.2 / 10.1          0.0143 (0.0337)     100%         12 /   5            0         31        45
+   B     gtq          5 of  16 ( 31%)      3.00        1.23 / 0.00            19.0       29.3 / 10.3          0.0147 (0.0324)     100%         13 /   6            0          6        51
+   B     gtqi         7 of  16 ( 44%)      3.00        1.13 / 0.00            18.5       29.6 /  9.4          0.0152 (0.0349)     100%         13 /   6            0         31        51
+   B     gtqip        8 of  16 ( 50%)      3.00        1.10 / 0.00            17.0       24.4 /  9.1          0.0143 (0.0351)     100%         11 /   6            0         30        47
+   B     v17         10 of  16 ( 62%)      3.00        1.07 / 0.00            18.1       27.6 /  9.9          0.0142 (0.0323)     100%         20 /   0            0          0        46
+   C     ctl          7 of  16 ( 44%)      3.00        0.00 / 1.47            18.4       19.2 /  8.0          0.0130 (0.0258)     100%         13 /   8            0          8        19
+   C     gtq          5 of  16 ( 31%)      3.00        0.00 / 1.47            18.4       17.7 /  7.7          0.0136 (0.0281)     100%         14 /   6            0          6        23
+   C     gtqi         7 of  16 ( 44%)      3.00        0.00 / 1.47            19.4       20.4 /  7.7          0.0147 (0.0304)     100%         17 /   8            0          8        24
+   C     gtqip        8 of  16 ( 50%)      3.00        0.00 / 1.47            18.4       18.6 /  8.2          0.0134 (0.0314)     100%         13 /   7            0          7        21
+   C     v17          6 of  16 ( 38%)      3.00        0.00 / 1.45            18.1       18.9 /  7.6          0.0131 (0.0295)     100%         18 /   0            0          0        23
+   D     ctl          2 of  16 ( 12%)      3.00        1.07 / 1.27            18.2       30.4 / 10.7          0.0146 (0.0334)     100%         14 /   8            0          8        50
+   D     gtq          4 of  16 ( 25%)      3.00        0.85 / 1.25            18.2       32.5 / 10.6          0.0132 (0.0347)     100%          7 /  15            0         15        51
+   D     gtqi         3 of  16 ( 19%)      3.00        1.05 / 1.18            17.7       29.1 / 10.7          0.0141 (0.0326)     100%          7 /  16            0         16        50
+   D     gtqip        3 of  16 ( 19%)      3.00        0.97 / 1.22            17.4       30.6 / 10.5          0.0140 (0.0345)     100%          9 /  15            0         17        50
+   D     v17          6 of  16 ( 38%)      3.00        1.00 / 1.18            17.8       30.9 / 11.4          0.0147 (0.0297)     100%         16 /   0            0          1        49
+   ALL   ctl         33 of  64 ( 52%)      3.00        0.55 / 0.68            18.6       24.8 /  8.9          0.0141 (0.0349)     100%         57 /  23            0         49       122
+   ALL   gtq         29 of  64 ( 45%)      3.00        0.52 / 0.68            18.7       24.9 /  8.9          0.0139 (0.0347)     100%         51 /  31            0         31       132
+   ALL   gtqi        28 of  64 ( 44%)      3.00        0.55 / 0.66            18.5       24.4 /  8.6          0.0146 (0.0349)     100%         53 /  36            0         61       133
+   ALL   gtqip       30 of  64 ( 47%)      3.00        0.52 / 0.67            18.0       23.6 /  8.7          0.0143 (0.0351)     100%         50 /  34            0         60       130
+   ALL   v17         34 of  64 ( 53%)      3.00        0.52 / 0.66            18.0       24.0 /  8.9          0.0139 (0.0337)     100%         75 /   0            0          1       125
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    ctl          26       10       32 of  52 ( 62%)       3       3 of 16        41.4    0.0163 (0.0274)      100%          0         10
+   K2    gtq          26       12       35 of  52 ( 67%)       1       1 of 16        34.3    0.0187 (0.0291)      100%          0          9
+   K2    gtqi         26       15       38 of  52 ( 73%)       2       2 of 16        33.1    0.0191 (0.0284)      100%          0          6
+   K2    gtqip        26       11       35 of  52 ( 67%)       2       4 of 16        37.8    0.0172 (0.0324)      100%          0         24
+   K2    v17          26       15       40 of  52 ( 77%)       1       3 of 16        32.3    0.0194 (0.0345)      100%          0          5
+         goals paired, gtq against ctl: pairs 46; gtq only 2, ctl only 3; net -1; p = 1.00
+         goals paired, gtqi against gtq: pairs 48; gtqi only 5, gtq only 0; net +5; p = 0.06
+         goals paired, gtqip against gtqi: pairs 48; gtqip only 2, gtqi only 5; net -3; p = 0.45
+         goals paired, v17 against gtqip: pairs 46; v17 only 4, gtqip only 1; net +3; p = 0.38
+   K3    ctl          18        4       28 of  54 ( 52%)       3       4 of 16        62.8    0.0167 (0.0309)       11%         16         22
+   K3    gtq          18        7       35 of  54 ( 65%)       2       2 of 16        57.7    0.0179 (0.0312)        6%         17          6
+   K3    gtqi         18        9       39 of  54 ( 72%)       1       2 of 16        55.1    0.0166 (0.0306)        0%         18          8
+   K3    gtqip        18       10       41 of  54 ( 76%)       1       3 of 16        50.9    0.0149 (0.0290)        0%         18         15
+   K3    v17          18        8       40 of  54 ( 74%)       0       2 of 16        52.6    0.0170 (0.0312)        0%         18          6
+         goals paired, gtq against ctl: pairs 42; gtq only 4, ctl only 0; net +4; p = 0.12
+         goals paired, gtqi against gtq: pairs 48; gtqi only 2, gtq only 1; net +1; p = 1.00
+         goals paired, gtqip against gtqi: pairs 48; gtqip only 3, gtqi only 1; net +2; p = 0.62
+         goals paired, v17 against gtqip: pairs 51; v17 only 1, gtqip only 4; net -3; p = 0.38
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   ctl      episodes   284; longest  156.5; past 170 s: 0; above the ceiling: 0 (largest 0.0349)
+   gtq      episodes   284; longest  165.6; past 170 s: 0; above the ceiling: 0 (largest 0.0347)
+   gtqi     episodes   284; longest  166.7; past 170 s: 0; above the ceiling: 0 (largest 0.0349)
+   gtqip    episodes   284; longest  159.1; past 170 s: 0; above the ceiling: 0 (largest 0.0351)
+   v17      episodes   284; longest  150.7; past 170 s: 0; above the ceiling: 0 (largest 0.0345)
