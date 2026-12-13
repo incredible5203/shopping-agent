@@ -16,7 +16,13 @@ aside); every name and self-attribute its v17 functions use resolves in the arm;
 kept from the source with more arguments than the source's version takes. With all six classes the arm must equal
 v17 function for function and constant for constant.
 
-usage: python3 -I -B build_arm.py CLASSES OUT_PATH      e.g.  build_arm.py GTQ arms/arm_gtq.py
+A class can also be taken in part: after the classes, name single changed functions of other classes to add
+(--add), and the changed prompts that go with them (--prompts). The same checks run, so a part that needs state or
+helpers of the rest of its class fails loudly instead of building.
+
+usage: python3 -I -B build_arm.py CLASSES OUT_PATH [--add NAME,NAME,...] [--prompts NAME,...]
+       e.g.  build_arm.py GTQ arms/arm_gtq.py
+             build_arm.py GTQ arms/arm_gtq_ia.py --add Interview._state,Interview.set_lanes,Interview.next_ask,Interview.reorder_lane
 """
 import ast
 import hashlib
@@ -85,6 +91,12 @@ def uses(node):
 
 classes_in = sys.argv[1].upper()
 assert set(classes_in) <= set(CHANGED) and 'G' in classes_in, 'classes are letters of GTQIPE and must hold G'
+extra_take, extra_prompts = [], []
+for flag, into in (('--add', extra_take), ('--prompts', extra_prompts)):
+    if flag in sys.argv:
+        into += [x for x in sys.argv[sys.argv.index(flag) + 1].split(',') if x]
+assert all(any(n in group for c, group in CHANGED.items() if c not in classes_in) for n in extra_take), 'an added function must be a changed function of a class not taken whole'
+assert all(any(k in group for c, group in PROMPTS.items() if c not in classes_in) for k in extra_prompts), 'an added prompt must be a changed prompt of a class not taken whole'
 src_text, fork_text = open(SOURCE).read(), open(FORK).read()
 src_lines, fork_lines = src_text.split('\n'), fork_text.split('\n')
 stree, sf, sc, scl = parse(src_text)
@@ -95,10 +107,10 @@ assert sorted(n for n in sf if n in ff and ast.dump(sf[n]) != ast.dump(ff[n]) an
 fork_only = [n for n in ff if n not in sf]
 fork_only_consts = [k for k in fc if k not in sc]
 
-take = [n for c in classes_in for n in CHANGED[c]]
+take = [n for c in classes_in for n in CHANGED[c]] + extra_take
 new = list(GUARD_NEW)
 consts = []
-prompts = [k for c in classes_in for k in PROMPTS.get(c, [])]
+prompts = [k for c in classes_in for k in PROMPTS.get(c, [])] + extra_prompts
 methods_by_short = {}
 for n in fork_only:
     methods_by_short.setdefault(n.split('.')[-1], []).append(n)

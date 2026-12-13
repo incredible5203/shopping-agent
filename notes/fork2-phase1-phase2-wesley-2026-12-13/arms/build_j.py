@@ -1,0 +1,69 @@
+"""Prototype arms for the cart judgment under the team's ceiling (phase 1 plan, section 5, contrast 1).
+
+Under the ceiling of $0.0377 the source's cart judgment runs on the heavy model once at most: the guard's guess for
+it is about $0.026 (the prompt carries up to 15 other listings at up to 900 characters each, and the output is
+taken at its bound), and a second heavy call needs $0.02 of room that is never left after the first. The second
+judgment, after the run has swapped to the listing the first one named, then goes to the light model, which can
+turn the verdict round. With the source's own limits both run on the heavy model and the order passes.
+
+  j1  The judgment is shown 8 other listings instead of 15, in the source's own order (the cheaper read listings of
+      the cart's item first, then the others, cheapest first under a cheapest rule), each record as the source
+      renders it. The judge still reads the listings itself; the call is smaller, so it is admitted more often.
+  j2  A cart of one line that is the first listing the last review named as better is not reviewed again, as long
+      as no requirement has changed since. The judge named that listing after reading its record; the second
+      reading is the call that does not fit.
+  j12 Both.
+
+Input: an arm file with the source's cart check (G+T+Q+I); output: the arm with the rule, checked function by
+function (only CartCheck.check_prompt and CartCheck.check_cart may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12
+"""
+import ast
+import hashlib
+import sys
+
+text = open(sys.argv[1]).read()
+which = sys.argv[3]
+assert which in ('j1', 'j2', 'j12'), which
+J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
+       "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
+J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
+       "        key = self.check_key(ids)\n"
+       "        named = self.__dict__.get('review_named') or (None, set())\n"
+       "        if len(ids) == 1 and ids[0] in named[1] and (named[0] == self.version) and (key not in self.checked):\n"
+       "            self.checked.add(key)\n            self.verdicts[key] = True\n"
+       "            self.trace.append({'kind': 'named_cart_kept', 'cart': ids})\n            return ''\n"
+       "        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n"),
+      ("        better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]\n"
+       "        text = 'A careful review says this cart is not right yet: '",
+       "        better = [str(b) for b in _items(got.get('better')) if str(b) in self.rows and (not self.sold_out(str(b)))][:4]\n"
+       "        self.review_named = (self.version, set(better[:1]))\n"
+       "        text = 'A careful review says this cart is not right yet: '")]
+out = text
+for old, new in (J1 if '1' in which else []) + (J2 if '2' in which else []):
+    assert out.count(old) == 1, (out.count(old), old[:70])
+    out = out.replace(old, new)
+compile(out, 'arm', 'exec')
+
+
+def funcs(src):
+    got = {}
+
+    def walk(node, prefix):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                got[prefix + child.name] = ast.dump(child)
+                walk(child, prefix + child.name + '.')
+            elif isinstance(child, ast.ClassDef):
+                walk(child, prefix + child.name + '.')
+    walk(ast.parse(src), '')
+    return got
+
+
+a, b = funcs(text), funcs(out)
+changed = sorted(n for n in a if a[n] != b[n])
+want = (['CartCheck.check_cart'] if '2' in which else []) + (['CartCheck.check_prompt'] if '1' in which else [])
+assert sorted(a) == sorted(b) and changed == sorted(want), changed
+open(sys.argv[2], 'w').write(out)
+print(f'{sys.argv[2]}: {", ".join(changed)} differ; bytes {len(out.encode())}; sha256 {hashlib.sha256(out.encode()).hexdigest()}')
