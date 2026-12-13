@@ -1,0 +1,8 @@
+run04-v8-vs-f2-basket2-race48      t-fa3dff6e42+t-fc0b16b797                    filled ['p-52125033e305'] -> walk_away => declined
+run05-v8-vs-f2-basket3-race48      t-a9bf915ffc+t-b47de9595e+t-cfa0144fb0       filled ['p-cd6168feaa07'] -> walk_away | find_goods,find_goods | walk_away => declined
+run16-f2pl-replica                 t-e622afe641                                 filled ['p-5a1a59c0c2d9'] -> trolley_contents | put_quantity({"article":"p-5a1a59c0c2d9","verb_type":"discard",) | decline => request_not_met
+run19-f2pn-replica                 t-e622afe641                                 filled ['p-5a1a59c0c2d9'] -> submit_purchase => correct
+run20-f2pn-longbasket4             t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea filled ['p-3cd39e875c73', 'p-10dea96f8a77', 'p-ce3c6d20c451', 'p-97eb98e713a9'] -> stash_to_cart({"listing_number":"p-97eb98e713a9","number_wanted"),pass_request | pass_request => declined
+run30-f2A-longbasket4              t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea filled ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-34d9874e4889', 'p-97eb98e713a9'] -> pass_request => correct
+run38-f2v3-longbasket4             t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea filled ['p-3cd39e875c73', 'p-10dea96f8a77', 'p-cc114a0802db', 'p-97eb98e713a9'] ->  => incomplete
+run46-f2v7-replica                 t-e622afe641                                 filled ['p-5a1a59c0c2d9'] -> put_quantity({"article":"p-5a1a59c0c2d9","verb_type":"discard",) | decline => request_not_met
