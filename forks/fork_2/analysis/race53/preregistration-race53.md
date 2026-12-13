@@ -153,3 +153,80 @@ Only the swap-and-revert kind counts against D1-out.
 
 **D1-out's cost** is reported as `not_the_best_option`, `train` against `sasu_v8`, beside races 50-52 (−1, −4, −2).
 The v16 reviews read a difference above +2 as a sign that D1 had a race gain they could not see. It is a report.
+
+## 6. Addendum for v17 (December 13, 2026, about 16:20 UTC, before any v17 submission)
+
+**The sources.**
+- The [v17 build log](../../build-log-agent-v17.md).
+- The three v17 reviews, each of which proposed bars:
+  - [Anthony](../../../../notes/review-fork2-v17-2026-12-13/review_Anthony.md), section 8;
+  - [Kevin-Claude](../../../../notes/review-fork2-v17-kevinclaude-2026-12-13/v17-review_KevinClaude.md), section 7;
+  - [Wesley's Claude](../../../../notes/review-fork2-v17-wesley-2026-12-13/review_KevinClaude.md), section 2.3.
+
+This addendum adopts their bars as written. Where two of them differ, it says which is used.
+
+**The candidate.** v17 (`agent_v17.py`, `2b23198a…`) = v16 + DF + V1c + SR.
+
+**Unchanged.**
+- **Sections 1-4 and 5.1 stand for v17.** v17 acts after the interview, at the decline, at the end and at a failed
+  `silent_hold` swap. So LS, G1-2 and G1-3 and their predictions carry over.
+- **Section 5.2's endgame bars stand.** 6.1 lowers the expectation for the decline-fill kind.
+
+**Not a decision.** Which version races is the user's.
+
+### 6.1 The endgame (falsify-only)
+
+| Measure | Race 52 (v13) | Expected for v17 | **Falsifies** |
+|---|---|---|---|
+| E-1, runs with no final order | 4 against 0 | 0-2 | **3 or more:** "D1-out and DF removed the fork's endgame excess" |
+| E-1 runs of the decline-fill kind (`fill_sig_nofinal`, below) | 2 against 0 | 0 | **2 or more:** "DF removed the fork's decline-fill endgame". Without DF, the field's maximum was 0, 0 and 1 in races 50-52 |
+| E-2, first finishing call noted with 0 steps left | 3 against 0 | 0-1 | **2 or more** |
+| E-3, A → B → A before the first finish | 4 against 2 | 0-3 | report only |
+| E-4, swap then return | 11 against 9 | report only | report only |
+
+- **The ranges** are Kevin-Claude's (E-1 0-2, E-2 0-1, E-3 0-3). The decline-fill bar is Anthony's.
+- **The caveat** (Kevin-Claude). The model may still empty a source-style fill, as other agents do without DF. One
+  such run is within the expectation. Two falsify.
+- **E-1 and E-2 runs are classified by signature,** as in section 5.2: swap and revert, decline fill, or other.
+
+### 6.2 V1c
+
+| Measure | Races 50 / 51 / 52, `train` / `sasu_v8` | **Reading for v17** |
+|---|---|---|
+| Purchases on decline-correct tasks (`dc_bought`); a decline-correct task is one some field run passed by declining | 1 / 0, 1 / 0, none | **3 or more above `sasu_v8` falsifies V1c's premise in race worlds** (Anthony) |
+| Declines, failed (`decl_fail`) | 33 / 28, 57 / 56, 33 / 30 | report. V1c predicts no more than `sasu_v8` + 3 |
+| Declines on passable tasks, and those with the accepted listing already opened or carted (Wesley's `reach.py`) | 4 (4), 20 (6), 6 (0) for `train` | report. This bounds what any decline-path rule can gain |
+
+**What V1c's measures also cover.**
+- **They count V1c's reach through `decline_hold` together with `sound_end`'s** (Anthony, section 3.3). The decline
+  replay could not see that path. The race bar does not separate them.
+- **Kevin-Claude's proposed report is not computed:** purchases of carts in which a line names no key for a property
+  the shelf states. No instrument reads that from race records. This is recorded as a gap, not measured.
+
+### 6.3 SR and DF's cost
+
+- **SR has no race measure.** It rests on the offline fixtures. Its known limit is whole-cart worlds
+  (Kevin-Claude's `sr_whole_cart.py`).
+- **`not_the_best_option`** (`train` against `sasu_v8`) is reported, as in section 5.2. Races 50-52: −1, −4, −2.
+
+### 6.4 Wesley's readout
+
+The readout registered at 15:13 UTC in
+[race53-readout-preregistration.md](../../../../notes/review-fork2-v17-wesley-2026-12-13/race53-readout-preregistration.md)
+(R1-R8, `train` against `sasu_v8`, with readings and the path each leads to) is part of this addendum by reference,
+unchanged. It answers a different question from these bars: whether the line came closer to its source.
+
+### 6.5 The instruments (frozen by this commit)
+
+| Instrument | State | Use |
+|---|---|---|
+| `analysis/tools/g1_race_measures.py` | unchanged since `5531984b3` | LS, G1-2, G1-3, E-1 to E-4 |
+| Anthony's [`decline_baselines.py`](../../../../notes/review-fork2-v17-2026-12-13/evidence_Anthony/scripts/decline_baselines.py) | as committed in `0bcc4dd2a`. Re-run here on races 50-52, it reproduces his output exactly ([out](dry-run/v17/decline_baselines.out)) | `fill_sig_nofinal`, `dc_bought`, `decl_fail` |
+| Wesley's [`scripts/`](../../../../notes/review-fork2-v17-wesley-2026-12-13/scripts/) | as committed in `4692cb819` | R1-R8 and `reach.py` |
+| The signature reading of E-1 and E-2 runs | by hand, from each run's body, with section 5.2's definitions | the kind of each run |
+
+**How to run.** When the race-53 harvest exists:
+- `decline_baselines.py` takes its raw directory;
+- `g1_race_measures.py` takes it as in sections 2 and 5.1;
+- Wesley's scripts take it as his document says.
+
