@@ -1,6 +1,6 @@
 # Race 53 readout for fork_2 v17: definitions and readings, registered before the race
 
-**Registered.** December 13, 2026, about 15:20 UTC, by Wesley's Claude session, before race 53's qualifying closes
+**Registered.** December 13, 2026, 15:13 UTC (the commit time), by Wesley's Claude session, before race 53's qualifying closes
 (19:00 UTC) and before any race-53 result exists. The user expects v17 (`2b23198a…`) to be the submission.
 
 **What this is.** The readout that answers whether the line has come closer to its source, which the endgame bars
