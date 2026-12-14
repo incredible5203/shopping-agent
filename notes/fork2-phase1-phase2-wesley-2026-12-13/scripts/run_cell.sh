@@ -3,7 +3,7 @@
 # usage: run_cell.sh OUT_ROOT BUILD ARM CELL SEED LIMIT_USD ["TASK TASK ..."]
 #   ARM  ctl | v17 | a path=sha pair given as NAME:REPO_PATH:SHA256
 #   CELL A B C D (one-item replica cells); E F (C and D with the pacing shopper counting listed properties only);
-#        Am2 .. Fm4 (the same with a message budget of 2 or 4); K2 K3 K4 (replica baskets)
+#        Am2 .. Fm4 (the same with a message budget of 2 or 4); K2 .. K6 (replica baskets of that many goals)
 # The key is read by the runner from the key file; it is never printed here.
 set -u
 ROOT=/work/_tensor/oro/private/oro
@@ -25,13 +25,15 @@ case "$BASE" in
   D) V=race48_contract,shuffled_order,page_size_8,confused_shopper,subject_shopper ;;
   E) V=race48_contract,subject_shopper; export REPLICA_PACING_COUNT=listed ;;
   F) V=race48_contract,shuffled_order,page_size_8,confused_shopper,subject_shopper; export REPLICA_PACING_COUNT=listed ;;
-  K2|K3|K4) V=race48_contract,subject_shopper ;;
+  K[2-6]) V=race48_contract,subject_shopper ;;
   *) echo "unknown cell $CELL"; exit 2 ;;
 esac
 OUT=$OUT_ROOT/$CELL-$NAME-s$SEED
+CALLS=120                       # the runner's bound on an episode's model calls; the agent's own grows by 16 an item
+case "$CELL" in K5|K6) CALLS=160 ;; esac
 cd $ROOT
 export REPLICA_SHOPPER_SEED=$SEED
-COMMON="--out $OUT --slots X0 --build $BUILD --path X0=$P --artifact X0=$SHA --key-file /home/wesley/.oro-openrouter-key --limit-usd $LIMIT --workers 1 --per-episode-calls 120"
+COMMON="--out $OUT --slots X0 --build $BUILD --path X0=$P --artifact X0=$SHA --key-file /home/wesley/.oro-openrouter-key --limit-usd $LIMIT --workers 1 --per-episode-calls $CALLS"
 case "$CELL" in
   K*) python3 -I -B notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py $COMMON --replica-basket ${CELL#K} --replica-variants $V > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
   *)  python3 -I -B notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/run_logged.py $COMMON --store-variants $V ${TASKS:+--tasks $TASKS} > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
