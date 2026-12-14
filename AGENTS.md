@@ -1573,6 +1573,10 @@ and decision D33.
 1. **Run cost at most 80% of the cap (D33).** A run's key total, the agent's
    calls and the validator's calls together, stays at or below 80% of the
    cap: $1.60 for 30 qualifying tasks, and 80% of $5 over the race's tasks.
+   - **Forks (the user, December 14, 2026):** a fork's run total stays at or
+     below the cap itself, not 80% of it. The user allowed "a ceiling up to
+     what the validator's actual evaluation permits" (translated). The
+     projection before a submission is still recorded.
    - **X agents:** the sealed practice-world run measures the key total
      (`key_usage_delta_usd`). A line is proposed for submission only when it
      meets this as well as D30.
@@ -1598,6 +1602,18 @@ and decision D33.
      - With the conservative share of $0.0067 per task, the ceiling is
        **$0.0377**.
      - When a sealed run calibrates the share, the ceiling moves with it.
+   - **Forks (the user, December 14, 2026):** the ceiling is
+     `(1.0 × cap − share × n) / n`, **$0.0489** with the share of $0.0067.
+     - The other clauses of this rule stand: every episode gets the same
+       ceiling, nothing is borrowed between episodes, and each call is
+       checked before it is made.
+     - An episode may hold its heavy-model calls to a lower line, such as
+       fork_2's $0.0377. That is an allocation inside the episode.
+     - With no 80% margin left, the worst case of a run equals the cap. The
+       guard's check before each call is the only bound, and the last call
+       may carry an episode over the ceiling by no more than that call's own
+       estimate.
+     - The X agents keep 0.8 until the user extends this.
    - **Any task mix.** The ceiling keeps rule 1 for every task mix, including
      the worst case in which every task spends its full ceiling.
      - A guard that gives some tasks more than others is not allowed, whether
