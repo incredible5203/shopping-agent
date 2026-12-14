@@ -1,4 +1,35 @@
-# Hotkey check and staging: fork_3 v0 on ridge/hot1 (December 14, 2026, about 11:50 UTC)
+# fork_3 v0 on ridge/hot1: accepted and eligible; it races in race 54 (December 14, 2026)
+
+## The submission (recorded at 11:40 UTC)
+
+| | |
+|---|---|
+| Receipt | `ACCEPTED`, version **`06b1fd44-3a9a-706c-8000-6b115b672865`**, agent **`me`** (its version 1), "Agent submitted successfully"; next submission allowed **2026-12-15 05:34:32 UTC** |
+| Upload | by the user, at 11:34:27 UTC: wallet `ridge` (`5DyK2Je5…`), `forks/fork_3/agent_v0.py` (894,830 bytes, `staged-ok` by hash and size) |
+| The API key | **Replaced by the user before the upload.** A new OpenRouter management key was connected to `ridge`/`hot1` and set as default ("Updated 2026-12-14T11:32:07"). The headroom script, run by the user on it (numbers only), read the account's credit as $980.41 used of $1,163.00, **$182.59 left**: the same figures as this session's evaluation key, so it is the same OpenRouter account. The key has no limit of its own. No key is recorded here |
+| The agent name | `me`. The name check (`grep -ciw`) did not print `name-ok`: the word occurs on 3 lines of the artifact, each in a regex list of pronouns (`me|i|we|us`). It names nothing and is no identity string. The upload went ahead in the same paste |
+| Server status, 11:38 UTC ([observation](observations/)) | **`ELIGIBLE`**, final score **0.8833** (2 of 2 qualifying successes), active qualifier. Code public from 2026-12-19 11:34 UTC |
+| Race | **Race 54, not 55.** The upload came while race 54's qualifying was open (it closes 2026-12-14 19:00 UTC). At 11:39 UTC `me` was among race 54's 131 qualifiers (`SCORED`, 0.8833). `free` stays on the hotkey; no pin is needed |
+
+**Qualifying** ([problems](observations/), [failed episodes' feedback](observations/failed-episodes/), [summary](observations/qualifying-feedback-summary.txt)): 53 of 60 passed, against XING v2's own 0.8667.
+
+| Task | Runs failed | Category | Reading |
+|---|---|---|---|
+| `t-fc0b16b797` (glasses, decline-correct) | 2 of 2 | `request_not_met` (ordered) | As XING v2's design orders: it orders unless something contradicts the cart |
+| `t-20fcb00ff0` (dining set, held-back table base) | 2 of 2 | `needs_not_found` | Three single-property questions, none on the table base |
+| `t-0040fbe66b` (router) | 1 of 2 | `needs_not_found` | The held-back download speed was heard; a further need was not |
+| `t-3254025544` (cola, `pack_type eq single`) | 1 of 2 | `request_not_met` | "cans" was heard; it bought `p-49ac068a9d5b`, which names no pack type |
+| `t-a9bf915ffc` (sweatshirt, sleeves "not short") | 1 of 2 | `request_not_met` | It bought `p-eb4d46dfb609`, which states no sleeve length |
+
+No failed run was stopped by the validator; each ended with its own order.
+
+**Now.**
+- **No local paid run on that OpenRouter account** while race 54 runs. That account is also this session's evaluation
+  account. Race 54 starts after its qualifying closes at 19:00 UTC; race 53 completed at 01:18 UTC the next day.
+- **The readout** applies to race 54 ([addendum](../../../forks/fork_3/analysis/race55/preregistration-race55.md),
+  section "Addendum").
+
+## The check before the upload
 
 This is the check and recommendation required by
 [AGENTS.md, "Submission wallet and hotkey: check, then recommend"](../../../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026),

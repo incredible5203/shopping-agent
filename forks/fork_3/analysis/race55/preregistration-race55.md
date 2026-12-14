@@ -70,3 +70,14 @@ After race 55's bodies and index are public:
 **The instruments are frozen as committed in `58ff7c3a7`:** `harvest_agent_race.py`, `build_runs.py`,
 `by_world.py`, `by_items.py`, `cutoff.py` and `race_record.py`, each unchanged since. The readings above do not
 change after the upload.
+
+## Addendum (December 14, 2026, 11:40 UTC): the race is 54
+
+The user uploaded v0 at 11:34:27 UTC, while race 54's qualifying was open.
+- **Status.** It qualified (`ELIGIBLE`, 0.8833) and is among race 54's qualifiers as agent `me`, version
+  `06b1fd44-3a9a-706c-8000-6b115b672865`.
+- **What applies to race 54.** Everything above, unchanged, with "race 55" read as "race 54" and "race 56" as
+  "race 55".
+- **If v0 is carried into race 55,** the same readout is run again there.
+- **Nothing has been read of race 54.** Its qualifying is still open, and no result of it exists.
+
