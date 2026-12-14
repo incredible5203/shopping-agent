@@ -9,10 +9,17 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-14, about 10:00 UTC).** v0 is frozen as [`agent_v0.py`](agent_v0.py)
-([record](agent_v0.json), [build log](build-log-agent-v0.md)). Judges 3 and 4 (paid) were run on it the same day, at
-$3.58: no harm on one-item tasks or short baskets, the predicted cost on long ones. The race readout and the
-hotkey come next.
+**Status (2026-12-14, about 18:30 UTC).**
+- **v0** is frozen as [`agent_v0.py`](agent_v0.py) ([record](agent_v0.json), [build log](build-log-agent-v0.md)) and
+  races in race 54 as `me` on `ridge`/`hot1`.
+  - Wesley's [v0 review](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md) found that its plan call
+    to the light model returns no plan on long requests
+    ([assessment](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/assessment-kevin.md)).
+- **v1** (the review's L1-L3; `f161da7f…`, built in `09308008b`) is built and judged, not frozen
+  ([build log](build-log-agent-v1.md)).
+  - Its plans came back, but on the dearest long basket the heavy plan left too little for the loop: two empty-cart
+    declines, and 28 goals of 49 on four and five goals, against v0's 33.
+  - The next arm, v0 with L2 and L3, is the user's decision.
 
 ## Selection
 
