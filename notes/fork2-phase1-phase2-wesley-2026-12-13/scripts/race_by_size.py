@@ -14,7 +14,8 @@ Parts:
   1. the step limit: the largest step count any run reached on a task, by size;
   2. by size and group: runs, passes, how the runs ended, median step count of each ending;
   3. declines on tasks of three items or more: how much of the step limit the run had used, and the cart it had
-     (the last cart read: empty or never read, short of the task's size, whole);
+     (the last cart read: empty or never read, short of the task's size, whole); the same count of early declines
+     for every agent; and the runs the validator ended (end_reason other than finished);
   4. the tasks of three items or more on which `train` declined with under 70% of the limit used: what `sasu_v8`,
      XING and all agents did on the same tasks, and the same for the other tasks of that size;
   5. with --fit ITEMS:GUESS,...: at each ceiling, the tasks whose first heavy call (the plan) fits under fork_2's
@@ -145,6 +146,12 @@ for name, pick in groups[:3]:
     e, o = carts([x for x in sh if x[0] < EARLY]), carts([x for x in sh if x[0] >= EARLY])
     print(f"   {name:9s} {len(rs):5d} {len(d):8d} | {sum(x[0] >= .95 for x in sh):11d} {sum(EARLY <= x[0] < .95 for x in sh):7d} {sum(x[0] < EARLY for x in sh):9d} |"
           f"                          {e[0]:15d} {e[1]:6d} {e[2]:6d} |                {o[0]:15d} {o[1]:6d} {o[2]:6d}")
+
+early_by = collections.Counter(r['agent'] for r in runs if size[r['task']] >= 3 and r['term'] == 'declined' and r['steps'] < EARLY * limit[r['task']])
+stopped_by = collections.Counter((r['agent'], str(r['end'])) for r in runs if r['end'] != 'finished')
+per_agent = sum(1 for r in runs if r['agent'] == agents[0] and size[r['task']] >= 3)
+print(f'   every agent, declines with under {EARLY:.0%} of the limit used on these tasks (of {per_agent} runs each): ' + ', '.join(f'{a} {early_by[a]}' for a in sorted(agents, key=lambda a: early_by[a])))
+print('   runs the validator ended (all tasks): ' + (', '.join(f'{a} {why} {n}' for (a, why), n in sorted(stopped_by.items())) or 'none'))
 
 code = lambda r: ('P' if r['passed'] else 'D' if r['term'] == 'declined' else 'O' if r['term'] == 'placed_order' else 'X') + str(r['steps'])
 print(f'\n4. tasks of three items or more on which train declined with under {EARLY:.0%} of the step limit used')

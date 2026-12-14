@@ -65,8 +65,9 @@ build itself, the cells the matrix still lacks, and the judge on the build.
    nothing over 612 pairs (60 goals to 53) and costs 19% more, because the plan of a three- or four-item task goes
    to the heavy model and takes the whole difference. Raising the line for the light model only leaves 97% of the
    matrix's episodes untouched and, on long baskets, meets 49 goals of 78 against 27 where money had ended the
-   reference's loop. Race 53 shows that end on tasks of three items and more: 27 of v17's 50 declines there came
-   with under 70% of the step limit used, 2 of its source's 35.
+   reference's loop. Race 53 shows that end on tasks of three items and more: 27 of v17's 52 declines there came
+   with under 70% of the step limit used, 2 of its source's 37 (counts corrected on December 14 from the
+   builder's assessment: the cart reader had not read one world's cart writes).
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.

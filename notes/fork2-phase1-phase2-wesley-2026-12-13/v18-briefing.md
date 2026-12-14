@@ -2,7 +2,9 @@
 
 **Written.** December 14, 2026, 04:30 to 05:45 UTC, by Wesley's Claude session, on the user's instruction to brief
 Kevin for the v18 build. **Revised 06:10 to 07:15 UTC** after the user's three decisions (section 8): section 2.3
-is new, and sections 1, 5, 6, 7 and 9 follow it.
+is new, and sections 1, 5, 6, 7 and 9 follow it. **Corrected at 13:10 UTC** from
+[the builder's assessment](assessment-kevin.md): the race-53 counts of section 2.3 and section 5, where the cart
+reader had not read one world's cart writes (one task is of three items, not one; no conclusion changes).
 
 **For.** Kevin and Kevin's builder session, which owns fork_2's builds.
 
@@ -266,23 +268,23 @@ declines the whole task (`short_cart_refused`, `forced_refuse` in the trace).
   [`scripts/race_by_size.py`](scripts/race_by_size.py)). The bodies carry no cost, so this is read from step
   counts and carts:
 
-| Race 53: the 57 tasks of three items and more (114 runs an agent) | v17 | `sasu_v8` | XING v2 |
+| Race 53: the 58 tasks of three items and more (116 runs an agent) | v17 | `sasu_v8` | XING v2 |
 |---|---|---|---|
 | Passed | 7 | 12 | 18 |
-| Declined | 50 | 35 | 23 |
+| Declined | 52 | 37 | 25 |
 | Declined with under 70% of the task's step limit used | **27** | 2 | 10 |
-| of those, with a whole cart | 0 | 0 | 0 |
+| of those, with a whole cart (v17: 20 with a short cart, 7 with an empty one or none read) | 0 | 0 | 0 |
 
   - **The limits that differ are the money.** `_Limits.set_times` of the source and of v17 differ in five lines:
     the two spend limits ($0.055 and $0.078 in the source), `light_room`, and the two counts of calls v17 adds
     for each further item. Every time limit is the same, and the source has fewer loop calls (42 for any task).
-  - **What it cost.** v17 declined early on 18 of the 57 tasks. On those 18 it passed 0 runs of 36, its source 5,
-    XING v2 5, all twenty agents 61 of 720; no agent passed 12 of them. On the other 39 tasks v17 and its source
-    are level, 7 runs of 78 each.
+  - **What it cost.** v17 declined early on 18 of the 58 tasks. On those 18 it passed 0 runs of 36, its source 5,
+    XING v2 5, all twenty agents 61 of 720; no agent passed 12 of them. On the other 40 tasks v17 and its source
+    are level, 7 runs of 80 each.
   - **It is an inference.** A task's step limit is taken as the largest step count any of the 40 runs reached on
     it. That v17's early stops are the guard's is concluded from the limits and from the replica's traces; no race
     body says so. The other study reads race 53 the same way (its section 6.3).
-- **Race 53 by size**: one item 24% of the tasks, two 12%, three 39%, four 21%, five 3%. v17 against its source:
+- **Race 53 by size**: one item 23% of the tasks, two 12%, three 40%, four 21%, five 3%. v17 against its source:
   11 and 14 runs passed on one item, 7 and 8 on two, 6 and 7 on three, 1 and 5 on four, none on five. By the plan
   rule above and the replica's prompt sizes, v17 planned 43 of the 90 tasks with the heavy model; the one constant
   would have made it 86.
@@ -331,7 +333,7 @@ The total hides two things that part 5 of the report sets apart.
 
 - **The gain in a race.** The replica's loops are short, seven loop calls an episode on these baskets, and the
   guard ends them in 12% of the reference's episodes. Race 53 suggests more, by inference. A race is the
-  measurement: of v17's 50 declines on tasks of three items and more, 27 came with under 70% of the step limit
+  measurement: of v17's 52 declines on tasks of three items and more, 27 came with under 70% of the step limit
   used.
 - **Time is the next limit.** With money left, long episodes run to the agent's wind-down at 175 seconds: 11 of
   140 passed it (reference 1), the longest took 193 seconds of the 300 the agent allows a task. In a race the
@@ -434,8 +436,8 @@ user and not committed when this briefing was written.
 
 - **v17 declines more than its source and earlier in the run.** The other study's reading (INFERRED there): under
   the ceiling of $0.0377 the guard refuses the loop's next call on long tasks, the loop waits and leaves. Section
-  2.3 adds to it: the early declines are on tasks of three items and more (27 of v17's 50 declines there came with
-  under 70% of the step limit used, 2 of its source's 35), always with the cart short or empty, and the two
+  2.3 adds to it: the early declines are on tasks of three items and more (27 of v17's 52 declines there came with
+  under 70% of the step limit used, 2 of its source's 37), always with the cart short or empty, and the two
   agents' limits differ in money only.
 - **The six cells cannot show this.** Their tasks are short: v17's median one-item episode takes 13 steps and
   costs $0.0127, and the guard refused a light-model call in 2 of its 568 episodes. Baskets of five and six goals
@@ -444,7 +446,7 @@ user and not committed when this briefing was written.
   v17 declined early its source passed 5 runs of 36 and v17 none. That is the most the change can be worth on
   race 53's tasks, and $0.0489 is not the source's $0.078.
 - **The rest stays open.** v17 is also 3 runs behind its source on one-item tasks and 1 on two-item tasks, and
-  like its source it passes nothing in one of the three worlds. Tasks of three items and more are 63% of race 53;
+  like its source it passes nothing in one of the three worlds. Tasks of three items and more are 64% of race 53;
   the twenty agents together passed 11% of their runs on three items and 6% on four.
 
 ## 6. Not in v18, with the reason
