@@ -1,38 +1,38 @@
-runs read: e2:k1 480, e2:k3 480, e2:ctl 479, e3:k1 203, e3:k3 205
+runs read: e2:k1 480, e2:k3 480, e2:ctl 479, e4:k1 480, e4:k3 480
 
 1. passes by kind of task
-   all tasks: e2:k1 342 of 480, e2:k3 326 of 480, e2:ctl 324 of 479, e3:k1 139 of 203, e3:k3 143 of 205
-   tasks with a held-back need: e2:k1 62 of 112, e2:k3 59 of 112, e2:ctl 51 of 112, e3:k1 34 of 69, e3:k3 35 of 72
-   tasks without one: e2:k1 280 of 368, e2:k3 267 of 368, e2:ctl 273 of 367, e3:k1 105 of 134, e3:k3 108 of 133
+   all tasks: e2:k1 342 of 480, e2:k3 326 of 480, e2:ctl 324 of 479, e4:k1 328 of 480, e4:k3 345 of 480
+   tasks with a held-back need: e2:k1 62 of 112, e2:k3 59 of 112, e2:ctl 51 of 112, e4:k1 54 of 112, e4:k3 66 of 112
+   tasks without one: e2:k1 280 of 368, e2:k3 267 of 368, e2:ctl 273 of 367, e4:k1 274 of 368, e4:k3 279 of 368
 
 2. tasks without a held-back need: what each run did (means per episode unless said)
    run            episodes   a value taken from an answer   keys respelt   labels left out   searches   opened   steps   cost     heavy judgments   refused heavy calls   unjudged orders
    e2:k1             368            0                        0              0           8.11      4.29   18.31   0.0141         55                142                 37
    e2:k3             368            0                        0              0           8.23      4.31   18.52   0.0145         66                 77                 45
    e2:ctl            367            0                        0              0           8.08      4.25   18.24   0.0140         78                 91                 42
-   e3:k1             134            0                        0              0           9.70      4.98   20.46   0.0152         20                 27                 11
-   e3:k3             133            0                        0              0           9.66      4.59   19.90   0.0147         21                 17                  9
+   e4:k1             368            0                        0              0           8.30      4.35   18.56   0.0147         60                101                 42
+   e4:k3             368            0                        0              0           8.29      4.25   18.40   0.0144         57                 99                 42
 
 3. the difference between the two arms, against chance
   in e2: k3 against k1
-   all tasks                                    pairs  480; passed  326 against  342; differ in  86 ( 18%); net  -16; chance gives a standard deviation of 9.0, so this is -1.78 of them
-   tasks with a held-back need                  pairs  112; passed   59 against   62; differ in  29 ( 26%); net   -3; chance gives a standard deviation of 5.2, so this is -0.58 of them
-   tasks without one                            pairs  368; passed  267 against  280; differ in  57 ( 15%); net  -13; chance gives a standard deviation of 7.4, so this is -1.77 of them
-  in e3: k3 against k1
-   all tasks                                    pairs  181; passed  122 against  122; differ in  34 ( 19%); net   +0; chance gives a standard deviation of 5.5, so this is +0.00 of them
-   tasks with a held-back need                  pairs   65; passed   31 against   32; differ in  13 ( 20%); net   -1; chance gives a standard deviation of 3.6, so this is -0.28 of them
-   tasks without one                            pairs  116; passed   91 against   90; differ in  21 ( 18%); net   +1; chance gives a standard deviation of 4.2, so this is +0.24 of them
+   all tasks                                    pairs  480; passed  326 against  342; differ in  86 ( 18%); net  -16; chance gives a standard deviation of 9.0, so this is -1.77 of them
+   tasks with a held-back need                  pairs  112; passed   59 against   62; differ in  29 ( 26%); net   -3; chance gives a standard deviation of 5.4, so this is -0.56 of them
+   tasks without one                            pairs  368; passed  267 against  280; differ in  57 ( 15%); net  -13; chance gives a standard deviation of 7.3, so this is -1.79 of them
+  in e4: k3 against k1
+   all tasks                                    pairs  480; passed  345 against  328; differ in  87 ( 18%); net  +17; chance gives a standard deviation of 9.0, so this is +1.88 of them
+   tasks with a held-back need                  pairs  112; passed   66 against   54; differ in  38 ( 34%); net  +12; chance gives a standard deviation of 5.4, so this is +2.24 of them
+   tasks without one                            pairs  368; passed  279 against  274; differ in  49 ( 13%); net   +5; chance gives a standard deviation of 7.3, so this is +0.69 of them
 
 4. the same arm run twice (same cells, seeds and tasks)
   k1: second run against first run
-   all tasks                                    pairs  203; passed  139 against  144; differ in  37 ( 18%); net   -5; chance gives a standard deviation of 5.8, so this is -0.87 of them
-   tasks with a held-back need                  pairs   69; passed   34 against   38; differ in  16 ( 23%); net   -4; chance gives a standard deviation of 3.7, so this is -1.08 of them
-   tasks without one                            pairs  134; passed  105 against  106; differ in  21 ( 16%); net   -1; chance gives a standard deviation of 4.4, so this is -0.23 of them
+   all tasks                                    pairs  480; passed  328 against  342; differ in  90 ( 19%); net  -14; chance gives a standard deviation of 9.0, so this is -1.55 of them
+   tasks with a held-back need                  pairs  112; passed   54 against   62; differ in  32 ( 29%); net   -8; chance gives a standard deviation of 5.4, so this is -1.49 of them
+   tasks without one                            pairs  368; passed  274 against  280; differ in  58 ( 16%); net   -6; chance gives a standard deviation of 7.3, so this is -0.83 of them
   k3: second run against first run
-   all tasks                                    pairs  205; passed  143 against  149; differ in  34 ( 17%); net   -6; chance gives a standard deviation of 5.7, so this is -1.06 of them
-   tasks with a held-back need                  pairs   72; passed   35 against   43; differ in  18 ( 25%); net   -8; chance gives a standard deviation of 3.8, so this is -2.12 of them
-   tasks without one                            pairs  133; passed  108 against  106; differ in  16 ( 12%); net   +2; chance gives a standard deviation of 4.2, so this is +0.47 of them
+   all tasks                                    pairs  480; passed  345 against  326; differ in  75 ( 16%); net  +19; chance gives a standard deviation of 9.0, so this is +2.10 of them
+   tasks with a held-back need                  pairs  112; passed   66 against   59; differ in  31 ( 28%); net   +7; chance gives a standard deviation of 5.4, so this is +1.30 of them
+   tasks without one                            pairs  368; passed  279 against  267; differ in  44 ( 12%); net  +12; chance gives a standard deviation of 7.3, so this is +1.65 of them
   both runs together: k3 against k1
-   all tasks                                    pairs  661; passed 448 against 464; net  -16; chance gives a standard deviation of 10.5, so this is -1.52 of them
-   tasks with a held-back need                  pairs  177; passed 90 against 94; net   -4; chance gives a standard deviation of 6.3, so this is -0.64 of them
-   tasks without one                            pairs  484; passed 358 against 370; net  -12; chance gives a standard deviation of 8.4, so this is -1.42 of them
+   all tasks                                    pairs  960; passed 671 against 670; net   +1; chance gives a standard deviation of 12.8, so this is +0.08 of them
+   tasks with a held-back need                  pairs  224; passed 125 against 116; net   +9; chance gives a standard deviation of 7.6, so this is +1.19 of them
+   tasks without one                            pairs  736; passed 546 against 554; net   -8; chance gives a standard deviation of 10.3, so this is -0.78 of them

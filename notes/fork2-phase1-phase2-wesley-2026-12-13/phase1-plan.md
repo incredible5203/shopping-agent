@@ -221,7 +221,8 @@ $4.16 on the misspelt-key test. Before every wave of the second session the key'
 ([`scripts/key_headroom.py`](scripts/key_headroom.py)); $62.98 was left on the key when it ended. A further wave
 on December 14 (a second run of two arms of the phase 2 study, $9.14) was cut off half way by a third bound: the
 account's credit, which every key of the account draws on, was used up ($290 of $290). The key's headroom had been
-read and the account's had not; the script now reads both.
+read and the account's had not; the script now reads both. That run was done again whole on a new key ($13.94).
+Recorded spend of the whole work: $206.66.
 
 ### 4.2 The chain, four seeds
 
@@ -674,5 +675,8 @@ The guard's estimates are no longer a package: lowering them bought nothing and 
   against 31). A basket here is two or three qualifying goals joined, with 30 steps an item; a race task of two
   items had a median of 36 steps. `train` was 6 to 11 runs under `sasu_v8` in races 50 to 52 with earlier versions,
   so the size of the fork's edge on baskets here should not be read as its size in a race.
-- **Small effects.** The matrix resolves about three points of one-item passes at four seeds. The cart judgment
-  moves two tasks of thirty; its case rests on those tasks, not on the matrix total.
+- **Small effects.** Chance alone gives a standard deviation of 9 passes for the difference of two arms over the
+  480 one-item episodes, and it has been seen at work: two arms of [the phase 2 study](phase2-verification.md)
+  (its section 6.5) differed by −16 in one run and by +17 in a second run of the same cells, seeds and tasks. A
+  difference under about 18 passes (3.7 points) in a single run is not a finding. The cart judgment moves two tasks
+  of thirty; its case rests on those tasks, not on the matrix total.
