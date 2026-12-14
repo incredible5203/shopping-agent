@@ -7,6 +7,10 @@ model has been seen; from v3: the model's observed input cost per character plus
 model and call kind, or a prior from fork_2's paid runs, with the margin), so the last call cannot carry the episode over the ceiling; actual reported cost is counted
 after each call. Each case scripts the proxy's answers and checks what the agent sent. Offline: no network.
 
+From v18 (the user's decision of December 14, 2026: a ceiling up to what the validator's own cap permits) an agent that
+defines HEAVY_CEILING has two lines: light-model calls are held to the formula with the whole cap, $0.0489, and every
+heavy-model call keeps the formula with 0.8 of it, $0.0377. The cases read which form the agent has.
+
 Usage: python3 -I checks/ceiling.py AGENT_PATH
 """
 import importlib.util
@@ -63,10 +67,17 @@ def main():
         script['answers'], script['sent'] = [], []
         return ep
 
-    ceiling = min(0.8 * 2.0 / 30 - 0.0067, 0.8 * 5.0 / 90 - 0.0067)
+    heavy_line = min(0.8 * 2.0 / 30 - 0.0067, 0.8 * 5.0 / 90 - 0.0067)
+    split = hasattr(m, 'HEAVY_CEILING')
+    ceiling = min(2.0 / 30 - 0.0067, 5.0 / 90 - 0.0067) if split else heavy_line
     ep = episode()
-    results.append(('the hard ceiling is the rule-3 ceiling; the soft limit sits below it', abs(ep.limits.spend_hard - ceiling) < 1e-9 and ep.limits.spend_soft < ep.limits.spend_hard,
-                    (ep.limits.spend_hard, ep.limits.spend_soft)))
+    if split:
+        results.append(('the hard ceiling is the rule-3 ceiling with the whole cap for light calls, 0.8 of it for heavy calls; the soft limit sits below it',
+                        abs(ep.limits.spend_hard - ceiling) < 1e-9 and abs(ep.limits.heavy_hard - heavy_line) < 1e-9 and ep.limits.spend_soft < ep.limits.spend_hard,
+                        (ep.limits.spend_hard, ep.limits.heavy_hard, ep.limits.spend_soft)))
+    else:
+        results.append(('the hard ceiling is the rule-3 ceiling; the soft limit sits below it', abs(ep.limits.spend_hard - ceiling) < 1e-9 and ep.limits.spend_soft < ep.limits.spend_hard,
+                        (ep.limits.spend_hard, ep.limits.spend_soft)))
 
     prompt = [{'role': 'user', 'content': 'x' * 4000}]
     ep = episode(cost=0.030)
@@ -81,7 +92,7 @@ def main():
     got = ep.think('brief', prompt, [m.LIGHT], 800)
     results.append(('a light call whose observed cost fits is sent', got is not None and script['sent'] == [m.LIGHT], script['sent']))
 
-    ep = episode(cost=ceiling - 0.010, paid={m.HEAVY: [0.02, 4000]})
+    ep = episode(cost=heavy_line - 0.010, paid={m.HEAVY: [0.02, 4000]})
     got = ep.think('brief', [{'role': 'user', 'content': 'x' * 8000}], [m.HEAVY], 800)
     results.append(('a heavy call expected at twice its last cost is not sent near the ceiling', got is None and script['sent'] == [], script['sent']))
 

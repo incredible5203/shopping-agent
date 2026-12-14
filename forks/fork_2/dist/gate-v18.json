@@ -1,0 +1,163 @@
+{
+ "source_bytes": 788651,
+ "artifact": "forks/fork_2/dist/agent.py",
+ "artifact_bytes": 788651,
+ "artifact_sha256": "9ea1bde8769a937686a5c316140eea3629138006986c6cf15c098f341716b8d7",
+ "limit_bytes": 900000,
+ "size_ok": true,
+ "agent_main": true,
+ "security_faults": [],
+ "identity_findings": [],
+ "explanatory_text": [],
+ "team_identity": [],
+ "identity_inherited_from_source": [
+  "identifier 'code_tally' matches 'tally'",
+  "identifier 'param' matches 'param'",
+  "identifier 'series_tally' matches 'tally'",
+  "identifier 'single' matches 'single'",
+  "identifier 'tally' matches 'tally'",
+  "identifier 'tally_order' matches 'tally'",
+  "identifier 'tally_text' matches 'tally'",
+  "string 's1' matches 's1'"
+ ],
+ "identity_collisions_accepted": [
+  "identifier 'free' matches 'free' (line 10905)",
+  "identifier 'free' matches 'free' (line 10906)",
+  "identifier 'free' matches 'free' (line 10921)",
+  "identifier 'free' matches 'free' (line 10925)",
+  "identifier 'free' matches 'free' (line 10926)",
+  "identifier 'free' matches 'free' (line 10928)",
+  "identifier 'free' matches 'free' (line 10930)",
+  "identifier 'free' matches 'free' (line 1542)",
+  "identifier 'free' matches 'free' (line 1905)",
+  "identifier 'free' matches 'free' (line 1915)",
+  "identifier 'free' matches 'free' (line 2556)",
+  "identifier 'free' matches 'free' (line 2559)",
+  "identifier 'free' matches 'free' (line 2562)",
+  "identifier 'free' matches 'free' (line 7792)",
+  "identifier 'free' matches 'free' (line 7795)",
+  "identifier 'free' matches 'free' (line 7799)",
+  "identifier 'free' matches 'free' (line 7800)",
+  "identifier 'free' matches 'free' (line 8020)",
+  "identifier 'free' matches 'free' (line 8021)",
+  "identifier 'free' matches 'free' (line 8022)",
+  "identifier 'free' matches 'free' (line 8023)",
+  "identifier 'free' matches 'free' (line 8323)",
+  "string 'free' matches 'free' (line 7849)",
+  "string 'free' matches 'free' (line 7875)",
+  "string 'free' matches 'free' (line 7877)",
+  "string 'free' matches 'free' (line 8023)",
+  "string 'free' matches 'free' (line 8319)",
+  "string 'single' matches 'single' (line 10009)",
+  "string 'single' matches 'single' (line 10052)",
+  "string 'single' matches 'single' (line 10053)",
+  "string 'single' matches 'single' (line 2934)",
+  "string 'single' matches 'single' (line 4141)",
+  "string 'single' matches 'single' (line 4216)",
+  "string 'single' matches 'single' (line 4235)",
+  "string 'single' matches 'single' (line 4240)",
+  "string 'single' matches 'single' (line 4324)",
+  "string 'single' matches 'single' (line 4396)",
+  "string 'single' matches 'single' (line 4659)",
+  "string 'single' matches 'single' (line 4731)",
+  "string 'single' matches 'single' (line 4788)",
+  "string 'single' matches 'single' (line 4816)",
+  "string 'single' matches 'single' (line 5023)",
+  "string 'single' matches 'single' (line 5069)",
+  "string 'single' matches 'single' (line 5183)",
+  "string 'single' matches 'single' (line 5190)",
+  "string 'single' matches 'single' (line 6579)",
+  "string 'single' matches 'single' (line 6845)",
+  "string 'single' matches 'single' (line 6987)",
+  "string 'single' matches 'single' (line 7003)",
+  "string 'single' matches 'single' (line 7487)",
+  "string 'single' matches 'single' (line 7520)",
+  "string 'single' matches 'single' (line 7560)",
+  "string 'single' matches 'single' (line 7901)",
+  "string 'single' matches 'single' (line 7906)",
+  "string 'single' matches 'single' (line 9979)",
+  "string 'single' matches 'single' (line 9989)"
+ ],
+ "compared": 369,
+ "similarity": [
+  {
+   "against": "source.sasu_v8",
+   "structural_jaccard": 0.811428,
+   "prompt_jaccard": 0.892027,
+   "identical_functions": 985
+  },
+  {
+   "against": "public.sasu_v1",
+   "structural_jaccard": 0.788671,
+   "prompt_jaccard": 0.899926,
+   "identical_functions": 962
+  },
+  {
+   "against": "public.claims-suite160-race46",
+   "structural_jaccard": 0.749131,
+   "prompt_jaccard": 0.880368,
+   "identical_functions": 963
+  },
+  {
+   "against": "public.06b0720a-285b-7064-8000-38beaec95a54",
+   "structural_jaccard": 0.176113,
+   "prompt_jaccard": 0.548422,
+   "identical_functions": 180
+  },
+  {
+   "against": "public.06aef3d7-bf0f-779c-8000-ee9b2a46ce76",
+   "structural_jaccard": 0.120673,
+   "prompt_jaccard": 0.383871,
+   "identical_functions": 98
+  },
+  {
+   "against": "public.06af0c4d-6ea3-7367-8000-bf906703c8c6",
+   "structural_jaccard": 0.120524,
+   "prompt_jaccard": 0.48644,
+   "identical_functions": 99
+  },
+  {
+   "against": "public.06af0b2a-a8c5-796c-8000-26222a9ba040",
+   "structural_jaccard": 0.11926,
+   "prompt_jaccard": 0.375176,
+   "identical_functions": 98
+  },
+  {
+   "against": "public.06af046a-6299-723a-8000-9aba8e8ea995",
+   "structural_jaccard": 0.116001,
+   "prompt_jaccard": 0.34986,
+   "identical_functions": 97
+  },
+  {
+   "against": "public.06af2c6c-81bc-7bab-8000-8a91f5954856",
+   "structural_jaccard": 0.114678,
+   "prompt_jaccard": 0.342387,
+   "identical_functions": 97
+  },
+  {
+   "against": "public.06af75a4-bcc1-7def-8000-895adfeef506",
+   "structural_jaccard": 0.111807,
+   "prompt_jaccard": 0.329041,
+   "identical_functions": 97
+  },
+  {
+   "against": "public.06af6030-67a0-754e-8000-beacfd741adb",
+   "structural_jaccard": 0.10996,
+   "prompt_jaccard": 0.459856,
+   "identical_functions": 98
+  },
+  {
+   "against": "public.06aff2ee-7280-7a6c-8000-e8d91381ed7d",
+   "structural_jaccard": 0.106246,
+   "prompt_jaccard": 0.416544,
+   "identical_functions": 97
+  }
+ ],
+ "similarity_ceiling_scope": "unpublished artifacts only (the team's and the other forks'); source and public values are measured, not binding",
+ "similarity_worst_unpublished": {
+  "structural_jaccard": 0.077316,
+  "prompt_jaccard": 0.360532
+ },
+ "similarity_ok": true,
+ "ok": true
+}
