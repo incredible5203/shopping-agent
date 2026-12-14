@@ -87,7 +87,7 @@ for spec in args:
             before, plan = parsed(text)
             picks = [norm(re.split(r'\s+(?:and|or)\s+|[/,;(]', str(p.get('label') or ''))[0]) for p in plan.get('ask') or [] if isinstance(p, dict)]
             spelt = {norm(k): norm(v) for k, v in (plan.get('spelt') or {}).items()} if isinstance(plan.get('spelt'), dict) else {}
-            keys = [norm(m) for m in re.findall(r'^\s+\d+\. (.+?) \(on \d+\)', prompt[prompt.find('ATTRIBUTE KEYS SEEN'):], re.M)]
+            keys = [norm(m) for m in re.findall(r'^\s+\d+\. (.+?) \(on \d+', prompt[prompt.find('ATTRIBUTE KEYS SEEN'):], re.M)]
             c['episodes'] += 1
             c['plan replies with words before the JSON'] += len(before) > 20
             c['entries in spelt'] += len(spelt)
@@ -117,6 +117,7 @@ for spec in args:
                 c['plan: spelt field puts the key right'] += fixed
                 c['plan: proper name in a pick or in spelt'] += kind == 'proper name' or fixed
                 c[('words', len(before) > 20, kind)] += 1
+                by_field[field]['words ' + kind if len(before) > 20 else 'plain ' + kind] += 1
                 c['question: proper name'] += right
                 c['question: misspelt key'] += raw
                 c['question: neither'] += not (raw or right)
@@ -150,6 +151,9 @@ for spec in args:
         print(f"      plan {k:12s} -> question by the proper name {c[('q', k, 'proper')]:3d}, by the misspelt key only {c[('q', k, 'misspelt')]:3d}, neither {c[('q', k, 'neither')]:3d}")
     print('   by property: ' + '; '.join(f"{f}: plan proper {v['plan proper']}, as listed {v['plan as listed']}" + (f", spelt {v['spelt']}" if c['entries in spelt'] else '') + f", question proper {v['q proper']}, heard {v['heard']} of {v['needs']}"
                                          for f, v in sorted(by_field.items())))
+    if c['plan replies with words before the JSON']:
+        print('   by property, picks by the proper name / as listed: ' + '; '.join(
+            f"{f}: with words {v['words proper name']} / {v['words as listed']}, without {v['plain proper name']} / {v['plain as listed']}" for f, v in sorted(by_field.items())))
     if show:
         for l in lines:
             print('      ' + l)

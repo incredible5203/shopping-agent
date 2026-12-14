@@ -46,6 +46,10 @@ replica is on an attribute key of the item's listings, and no own-named label na
       with an evident misspelling, with its name put right, whether picked or not. The code takes an entry only
       when it is another spelling of a key read (_spelt_alike), and then says that key by the name given wherever
       the key is asked; a message never says one name twice (two keys read that are one name).
+      Measured in the phase 2 study, section 6.6: 81 names put right and 91 needs heard of 112 where keys are
+      misspelt (k3: 48 and 66), no words before the JSON in 480 clean episodes, one key respelt there (a
+      run-together key of the catalogue), and on the keys of 360 race tasks no key respelt that carries a
+      held-back property's own name. This is the form to build.
 
 Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
 differ; k2, k3, k5 and k6 add _spelt_alike).

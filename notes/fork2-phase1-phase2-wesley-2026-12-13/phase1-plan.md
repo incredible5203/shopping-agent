@@ -41,8 +41,9 @@ build itself, the cells the matrix still lacks, and the judge on the build.
    returning and G+T+Q+I as the build. That rested on an error in how my report paired basket goals; section 4.2
    describes it. With the pairs corrected, E passes the rule.
 6. **The API key's total limit of $100 was reached during the first session's last runs.** The user raised it to
-   $250, and everything left open was then run. Recorded spend: $96.69 in the first session and $86.89 in the
-   second; section 4.1 says which runs are whole.
+   $250, and everything left open was then run. Recorded spend: $96.69 in the first session, $86.89 in the
+   second, and $46.92 on December 14 (a second run of two arms of the phase 2 study, and the repair of the plan
+   prompt's wording with the final form of the planner rule); section 4.1 says which runs are whole.
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.
@@ -222,7 +223,19 @@ $4.16 on the misspelt-key test. Before every wave of the second session the key'
 on December 14 (a second run of two arms of the phase 2 study, $9.14) was cut off half way by a third bound: the
 account's credit, which every key of the account draws on, was used up ($290 of $290). The key's headroom had been
 read and the account's had not; the script now reads both. That run was done again whole on a new key ($13.94).
-Recorded spend of the whole work: $206.66.
+
+On December 14, until 03:40 UTC, for section 6.6 of the phase 2 study (the wording fault of the plan prompt
+repaired, and the final form of the planner and spelling rules), in `e5/` to `e7/`, `t5/` to `t7/` and `s1/`:
+
+| Set | Arms | Cells | Seeds | Episodes | State |
+|---|---|---|---|---|---|
+| The repaired wording of the plan prompt | `k5a`; a second wording, `k5b`, at one seed | A, B, C, D | 0 to 3 | 600, and 98 on the misspelt-key condition | complete |
+| The final form of the planner and spelling rules | `k6` | A, B, C, D | 0 to 3 | 480, and 98 on the misspelt-key condition | complete |
+| The same on v17 | `v17k6`; v17 itself on the misspelt-key condition | A, B, C, D | 0 | 120, and 196 on the misspelt-key condition | complete |
+| The spelling field on the keys of race catalogues | the plan prompt of `k6` | | | 360 single plan calls | complete |
+
+These cost $23.84; every model call was answered and no episode was above the ceiling. Recorded spend of the
+whole work: $230.50.
 
 ### 4.2 The chain, four seeds
 
@@ -597,8 +610,10 @@ pairing error described in 4.2 and is withdrawn.
   second review of the named listing alone, are the two things to try.
 
 **Recommendation.** The phase 1 build is the rule's build with the cart judgment in its fourth design, and with the
-planner rule of [the phase 2 study](phase2-verification.md) (its sections 6.3 and 6.4: the planner picks among the
-keys it has read, and puts a misspelt key's name right), which was verified on both bases. v17 stays the raced
+planner rule of [the phase 2 study](phase2-verification.md) in its final form (its sections 6.3, 6.4 and 6.6: the
+planner picks among the keys it has read, lists a misspelt key with its name put right in a field of its own, and
+replies with nothing but the JSON), which was verified on both bases. v17 as raced has the wording fault that this
+form removes: its plan model writes its working before the JSON in 17% of its replies. v17 stays the raced
 version until the race-53 readout is read. If that readout puts v17 at or above `sasu_v8`, nothing here changes:
 the build above is v17 with seven functions returned and two changes added, each with its own measurement.
 
@@ -613,7 +628,7 @@ exists and what is still to do.
 | | Package | Exists | To do | Judge |
 |---|---|---|---|---|
 | **WP0** | Race-53 readout | registered before the race | run it on the race-53 harvest (review, section 8.1) | its own readings |
-| **WP1** | The build | the rule's build and the cart judgment as arms (`arm_gtqie_pmin.py`, `arm_gtqie_pmin_j4.py`); the planner rule as arms on the control and on v17 (`control_k3.py`, `v17_k3.py`) | the builder's version of the three together, with the three points of section 5 and the one fault of the phase 2 study's section 6.4, and with the submission checks an evaluation arm does not carry | WP5 |
+| **WP1** | The build | the rule's build and the cart judgment as arms (`arm_gtqie_pmin.py`, `arm_gtqie_pmin_j4.py`); the planner rule in its final form as arms on the control and on v17 (`control_k6.py`, `v17_k6.py`) | the builder's version of the three together, with the three points of section 5, and with the submission checks an evaluation arm does not carry | WP5 |
 | **WP2** | The loose reading of alternatives, and P's value matching where facts are respelt | traces and figures (4.6.1, 4.6.3) | a root cause for each before any change | the three tasks of 4.6.1; cell B |
 | **WP3** | Cells the matrix lacks | message budget and pacing count as options of the runner wrapper; a misspelt-key condition (`scripts/run_typos.py`) | move them into the replica as variants; add the others below | replay of real episodes through each variant |
 | **WP4** | Suite fixtures in the other value of each condition | Kevin-Claude's whole-cart fixture | refused checkout; sold-out-on-add; a budget; text records | the suite |

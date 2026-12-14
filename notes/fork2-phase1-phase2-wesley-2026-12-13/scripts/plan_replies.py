@@ -5,7 +5,8 @@ reply is a call whose prompt begins with the planner's first words. Per arm: how
 the JSON object and how many characters; output tokens and cost of the call; picks per plan and picks with a hint;
 on tasks with a held-back need, how often a pick that came with a hint, among the first three, is the held-back
 property (the hint rule's precision), and how often the property is among the first two and first three picks.
-Also per arm: cart judgments on the heavy model, heavy calls the guard refused, needs heard, passes.
+Also per arm: cart judgments on the heavy model, heavy calls the guard refused, needs heard, passes, the labels the
+code left out of the question order (trace plan_unlisted), and the replies in which the model used reasoning tokens.
 
 usage: python3 -I -B plan_replies.py ROOT:ARM [ROOT:ARM ...] [--seeds DIGITS]
 """
@@ -30,7 +31,7 @@ STORE = RW.Store.get()
 names = lambda label, need: RW.SubjectShopper._names(label, need) != 'none'
 HEAD = 'You choose the questions a shopping agent sends'
 print('arm              plans   words before the JSON   median chars   output tokens   plan cost   picks   with a hint | need tasks: hinted pick in first three is the need   need in first two / three picks | '
-      'heavy judgments   refused heavy calls   needs heard   passed   own-named led questions')
+      'heavy judgments   refused heavy calls   needs heard   passed   labels the code left out   replies that used reasoning tokens')
 for spec in args:
     root, arm = spec.rsplit(':', 1)
     c = collections.Counter()
@@ -55,6 +56,7 @@ for spec in args:
             if len(before) > 20:
                 pre_chars.append(len(before))
             c['out'] += usage.get('completion_tokens') or 0
+            c['reasoned'] += ((usage.get('completion_tokens_details') or {}).get('reasoning_tokens') or 0) > 0
             c['usd_milli'] += round(1e6 * (r.get('cost') or 0))
         for line in open(run + '/episodes.jsonl'):
             ep = json.loads(line)
@@ -90,4 +92,4 @@ for spec in args:
     n = c['plans']
     print(f"{spec.split('/')[-1]:15s} {n:5d}   {c['pre']:5d} ({c['pre'] / n:4.0%})          {(pre_chars[len(pre_chars) // 2] if pre_chars else 0):6d}         {c['out'] / n:6.0f}        {c['usd_milli'] / n / 1e6:.4f}    {c['picks'] / max(c['episodes'], 1):4.2f}     {c['hinted'] / max(c['episodes'], 1):4.2f}     | "
           f"{c['hint_top3_need']:3d} of {c['hint_top3']:3d} ({c['hint_top3_need'] / max(c['hint_top3'], 1):4.0%})                          {c['need_top2']:3d} / {c['need_top3']:3d} of {c['needs']:3d}            | "
-          f"{c['heavy']:5d}             {c['refused']:5d}              {c['heard']:3d} of {c['needs']:3d}    {c['passed']:3d} of {c['episodes']:3d}        {c['own']:3d} labels left out")
+          f"{c['heavy']:5d}             {c['refused']:5d}              {c['heard']:3d} of {c['needs']:3d}    {c['passed']:3d} of {c['episodes']:3d}        {c['own']:3d}                        {c['reasoned']:3d}")
