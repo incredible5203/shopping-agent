@@ -1,0 +1,32 @@
+base      notes/fork2-phase1-phase2-wesley-2026-12-13/arms/v17_j5k6.py
+candidate notes/fork2-phase1-phase2-wesley-2026-12-13/arms/v17_j5k6_cap10.py
+checks run on both: 38; the same output: 35; different: 3; left out (they write files or need run records): brief_conflicts, cost_replay, held_back_reveals, hidden_needs, lead_allocation, race_shopper, review_v10_cases, review_v9_cases, subject_shopper, value_match
+the same: approval_proof [passed 3 of 4]; authority_r1_r2 [passed 13 of 13]; budgets [passed 7 of 7]; d123_replay [passed]; evidence [passed 9 of 13]; finish [passed 10 of 13]; finish_rule [passed 4 of 6]; heard_named [passed]; hearing_layer [passed 0 of 1]; interview [passed 1 of 4]; items [passed 5 of 5]; nested_schemas [passed 7 of 7]; no_wrong_decline [passed 1 of 3]; order_gate [passed 0 of 6 (no order gate in this source)]; overrule_strict [passed 20 of 20]; pick_code [this agent has no code pick (D1 not built)]; picks [passed 8 of 8]; process_steps [passed 6 of 8]; purchase_validation [passed 1 of 7]; refusals [passed 5 of 5]; review_v4_cases [passed 61 of 62]; review_v5_cases [passed 12 of 14]; silent_search [passed 2 of 2]; source_width [passed 10 of 10]; step_wordings [AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SE]; twin_keys [passed 4 of 4]; twin_pair [AttributeError: 'Loom' object has no attribute 'twin_pair']; vocab_binding [passed]; check_overrule [passed 5 of 5]; choose_told [passed 1 of 6]; decline_tasks [passed 3 of 3]; decline_verify [passed 9 of 9]; late_buy [passed 2 of 4]; near_hold_cases [passed 8 of 8]; reading [passed 8 of 9]
+
+=== caps
+   base:      passed 5 of 5
+   candidate: passed 5 of 5
+      -ok  past the base loop cap at spend 0.0211: loop runs True (want True)
+      -ok  past the base loop cap at spend 0.0317: loop runs False (want False)
+      +ok  past the base loop cap at spend 0.0274: loop runs True (want True)
+      +ok  past the base loop cap at spend 0.041: loop runs False (want False)
+
+=== ceiling
+   base:      passed 7 of 7
+   candidate: passed 4 of 7
+      -ok  the hard ceiling is the rule-3 ceiling; the soft limit sits below it | (0.03774444444444445, 0.026421111111111114)
+      +BAD the hard ceiling is the rule-3 ceiling; the soft limit sits below it | (0.048855555555555555, 0.03419888888888888)
+      -ok  a first light call that would cross the ceiling is not sent | []
+      +BAD a first light call that would cross the ceiling is not sent | ['anthropic/claude-haiku-5.5']
+      -ok  run25: a heavy review of a large prompt at $0.0144 spent, after one small heavy call, is not sent | []
+      +BAD run25: a heavy review of a large prompt at $0.0144 spent, after one small heavy call, is not sent | ['anthropic/claude-sonnet-5.5']
+      -passed 7 of 7
+      +passed 4 of 7
+
+=== plan_room
+   base:      passed 5 of 5
+   candidate: passed 4 of 5
+      -ok  four items, 128 steps, a 9k-character plan prompt: plan with the light model | [{'kind': 'plan_light', 'cost': 0.003, 'guess': 0.0262, 'loop_room': 0.0192, 'at': 0.0}]
+      +BAD four items, 128 steps, a 9k-character plan prompt: plan with the light model | []
+      -passed 5 of 5
+      +passed 4 of 5
