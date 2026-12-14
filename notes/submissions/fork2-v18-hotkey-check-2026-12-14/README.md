@@ -1,4 +1,4 @@
-# Hotkey check and staging: fork_2 v18 on emerald/hot2 for race 54 (December 14, 2026, about 14:25 UTC)
+# Hotkey check and staging: fork_2 v18 on emerald/hot2 for race 54 (December 14, 2026, 14:12 UTC, commit `581b850d0`)
 
 This is the check and recommendation required by
 [AGENTS.md, "Submission wallet and hotkey: check, then recommend"](../../../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026),

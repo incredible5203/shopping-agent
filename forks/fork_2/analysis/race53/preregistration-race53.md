@@ -231,7 +231,7 @@ unchanged. It answers a different question from these bars: whether the line cam
 - Wesley's scripts take it as his document says.
 
 
-## 7. Addendum for v18 (December 14, 2026, about 14:20 UTC, before any v18 submission)
+## 7. Addendum for v18 (December 14, 2026, 14:12 UTC, commit `581b850d0`, before any v18 submission)
 
 **The instruction** (translated): "Submit v18 to race 54. Proceed with the pre-registration and the hotkey check."
 
