@@ -293,6 +293,14 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
 - It is not an identity under fork rule 6, and the rule it illustrates is general (letters swapped, missing or
   run together). An invented key would illustrate it as well without pointing at a world. Changing it changes a
   measured prompt, so it is for a build that measures the prompt again, not for v18.
+- **Root cause, analysed on the user's instruction after this review** ([f6-root-cause.md](f6-root-cause.md),
+  December 14, 19:02 UTC). The example is mine (arms `k2` and `k6`), taken from the case that prompted the rule,
+  and it is the only example in the agent's prompts that is a catalogue key. It is a key of the store's
+  catalogue in practice, qualifying and races alike, so it names no race. What it does: the `spelt` field
+  returns it. Of 303 entries in 3,668 recorded plan replies, 262 are on that key and 12 copy an example with no
+  such key listed; the key is put right in 87% of its listings and like keys in 17%.
+- **Two readings of the phase 2 study counted the example as evidence** and are corrected there. The constructed
+  condition, which names no key of the prompt, stands, and with it the case made for change C.
 
 ## 5. For race 54
 

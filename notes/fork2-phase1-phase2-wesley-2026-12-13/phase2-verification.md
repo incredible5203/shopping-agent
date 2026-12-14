@@ -859,6 +859,14 @@ by weight) was asked as listed, whatever the model could have said about it.
      key is respelt. Passes 84 against 88, with 8 and 12 episodes passed by one side only, which one seed cannot
      tell from chance.
 
+**Corrected on December 14, 19:02 UTC**
+([the root cause of the v18 review's F6](../review-fork2-v18-wesley-2026-12-14/f6-root-cause.md)).
+"shoes closuretype" is the key the prompt itself gives as its example ("closuretype" as "closure type"), so
+points 2 and 3 above read the example back and are no evidence for the rule: the 24 respellings on clean cells,
+and 38 of the 44 on the keys of race tasks. Over 3,668 recorded plan replies the field put that key right in 262
+of 301 listings and other keys run together in the same way in 10 of 58. What stands is point 1, the constructed
+condition, none of whose keys is in the prompt, and that properly spelt keys are left alone.
+
 **Verdict on the wording fault: repaired, and the form to build is `k6`.** It carries H4's sentences and check,
 the reply instruction, the field for spellings and the fix of section 6.4's fault. It is verified for: no words
 before the JSON (0 of 480, 0 of 360 on race keys, 0 of 120 on v17); no question about a property the model named
