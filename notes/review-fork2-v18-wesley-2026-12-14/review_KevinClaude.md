@@ -276,6 +276,15 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
   at or above the estimate. Nothing measured comes near that. The bound that remains is the guard's check before
   each call; in the 1,408 recorded episodes at the $0.0489 line (v18 and the briefing's two arms) none passed it,
   and the dearest cost $0.0461.
+- **Root cause, analysed on the user's instruction after this review** ([f5-root-cause.md](f5-root-cause.md),
+  December 14, 18:35 UTC). No fault of the code: the run's limit is made a constant for one episode from things
+  an episode cannot see (the run's tasks, the validator's spend, one attempt a task, a complete count), and the
+  20% that change D spent was the only allowance for an error in them. The validator's share has never been
+  measured, and the validator runs an episode again after an environment fault, so "the worst case equals the
+  cap" is not exact either.
+- **Nothing measured puts v18 near the cap** (41% projected; its source spends half as much again and was never
+  stopped in ten race runs). What is missing is a reading of what a live run costs; the analysis says how to
+  take it at no cost.
 
 ### F6. The plan prompt's example of a run-together key is a key race worlds carry (a note)
 

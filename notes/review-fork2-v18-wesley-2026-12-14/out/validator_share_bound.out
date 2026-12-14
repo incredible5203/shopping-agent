@@ -1,0 +1,9 @@
+tasks 30; reader chains 1; the reader's prompt without the message: 1099 to 1141 characters (median 1108)
+   30 tasks:
+      typesafe/jev-1.13              decision: no public price
+      google/gemma-4-31b-it          completion, at most 24 tokens out: $0.000098 a call
+      openai/gpt-oss-120b            completion, at most 600 tokens out: $0.000256 a call
+      meta-llama/llama-4-maverick    completion, at most 24 tokens out: $0.000178 a call
+one message: the three completion models once each $0.00053; with 2 retries each $0.00159
+a task of 3 messages: every message through the whole chain with every retry $0.0048; one fallback call a message about $0.0005; the decisions model comes on top (one call a message as a rule)
+the guard's formula assumes $0.0067 a task: that leaves $0.00064 a message for the decisions model when the whole chain runs, and $0.00223 when it answers alone
