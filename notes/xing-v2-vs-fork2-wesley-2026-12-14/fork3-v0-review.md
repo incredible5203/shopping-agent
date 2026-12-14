@@ -263,6 +263,27 @@ for there.
 **Not run without the user's word.** The key's account is read first; it must not be the account the two race
 lines draw on while race 54 runs.
 
+**Approved by the user on December 14, about 15:37 UTC** (translated: "I approve running the replay test").
+
+**Addendum, written before any call (15:45 UTC).** After the registration the provider's documentation was read
+for the two models ([Claude 5.5 guide](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/claude-5-5),
+[reasoning tokens](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)). It says:
+- thinking and the answer share the token limit, and a limit used up by thinking returns an empty answer with the
+  finish reason "length", which is what section 3 measured;
+- with no reasoning field the light model thinks at "medium" and the heavy model at "high";
+- thinking can be turned off for the light model, and cannot be for the heavy model: such a request is refused.
+
+So three things are fixed before the run, beside the registered reading:
+1. **A fifth variant, L-off**: the light model with reasoning off, limit 3,500 tokens, all 20 prompts (about $0.03).
+   L-none stays as registered, but it is read as what it is: the light model thinking at "medium" within 3,500
+   tokens. L-off is the plan without thinking that L-none was meant to be.
+2. **H-off is expected to be refused.** If its first call is refused for the setting, the other ten are not sent.
+   If it is not refused, all eleven run as registered.
+3. **The cost** stays within what was approved: about $0.4, at most $1.
+
+Headroom read at 15:38 UTC: the key's account has $17.84 of credit left, of $395.00; the account the race lines
+draw on showed $1,163.00 of credit, so it is another account. No paid run was in flight.
+
 ## 8. Readings registered for race 54, before its bodies exist
 
 fork_3 v0 and XING v2 both run in race 54 (its qualifying closes at 19:00 UTC today, and no body of it exists

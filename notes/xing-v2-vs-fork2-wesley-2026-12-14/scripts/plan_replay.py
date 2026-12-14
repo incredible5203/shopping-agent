@@ -10,8 +10,13 @@ never printed or written.
 Variants (fixed before any call):
   L-low   the light model, reasoning effort "low", limit 8,000 tokens: every prompt
   L-none  the light model, no reasoning field, limit 3,500 tokens:     every prompt
+  L-off   the light model, reasoning off, limit 3,500 tokens:          every prompt (added before the run: the
+          provider's documentation says a missing field means thinking at "medium" for this model, so L-none
+          does not test a plan without thinking; this one does)
   H-low   the heavy model, reasoning effort "low", limit 3,500 tokens: prompts of four goals and more
-  H-off   the heavy model, reasoning off, limit 3,500 tokens:          prompts of four goals and more
+  H-off   the heavy model, reasoning off, limit 3,500 tokens:          prompts of four goals and more. The
+          documentation says the provider refuses this for the heavy model; when the first call is refused so,
+          the rest of the variant is not sent
 
 Read for each variant: prompts that returned a plan with at least one pick for every item; seconds and cost
 (median, largest); against the logged plan of the same prompt, the share of picks in common, of hinted picks in
@@ -44,7 +49,7 @@ consts = {n.targets[0].id: n.value.value for n in tree.body
           if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
 HEAVY, LIGHT = consts['HEAVY'], consts['LIGHT']
 HEAD = ' '.join(consts['KM_PLAN'].split())[:40]
-VARIANTS = (('L-low', LIGHT, {'effort': 'low', 'exclude': True}, 8000, 3), ('L-none', LIGHT, None, 3500, 3),
+VARIANTS = (('L-low', LIGHT, {'effort': 'low', 'exclude': True}, 8000, 3), ('L-none', LIGHT, None, 3500, 3), ('L-off', LIGHT, {'enabled': False}, 3500, 3),
             ('H-low', HEAVY, {'effort': 'low', 'exclude': True}, 3500, 4), ('H-off', HEAVY, {'enabled': False}, 3500, 4))
 WORST = {LIGHT: 0.006, HEAVY: 0.05}            # the most one call of a variant can cost, for the spend limit
 
@@ -119,8 +124,10 @@ if not run:
 key = open(key_file).read().strip()
 os.makedirs(out_dir, exist_ok=True)
 log = os.path.join(out_dir, 'replay.jsonl')
-spent, rows = 0.0, []
+spent, rows, refused = 0.0, [], set()
 for (name, model, reasoning, tokens, _), p in jobs:
+    if name in refused:
+        continue
     if spent + WORST[model] > limit:
         print(f'stopped at the limit: ${spent:.4f} spent')
         break
@@ -150,6 +157,9 @@ for (name, model, reasoning, tokens, _), p in jobs:
     with open(log, 'a') as handle:
         handle.write(line + '\n')
     rows.append((row, p))
+    if status == 400 and reasoning == {'enabled': False} and not any(r['variant'] == name and r['status'] == 200 for r, _ in rows):
+        refused.add(name)                      # the provider refuses the setting itself: the other prompts would be refused alike
+        print(f'{name}: refused by the provider ({str(row["error"])[:160]}); the rest of this variant is not sent')
 print(f'calls made {len(rows)}; spent ${spent:.4f}; log {log}')
 print('\nvariant  prompts  a plan for every item  seconds median / largest  cost median / largest  thinking tokens median  picks in common  hinted picks in common  same first pick of an item  works')
 for name, model, reasoning, tokens, least in VARIANTS:
