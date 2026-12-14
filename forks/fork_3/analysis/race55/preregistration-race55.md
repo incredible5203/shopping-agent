@@ -10,6 +10,13 @@ checks."
 **The candidate.** `forks/fork_3/agent_v0.py`: 894,830 bytes, SHA-256 `45b23a83…`. It is XING v2 with F0, F1 and F3
 ([build log](../../build-log-agent-v0.md)). Its race-55 version id is recorded from the receipt.
 
+**Correction (December 14, 2026, about 17:40 UTC; approved by the user).** Two notes below say "where the light model
+plans": "What follows from the build" and R7's expectation. They mean that the plan call goes to the light model. That
+call returned a plan in only 2 of 13 cases in judge 4: 11 stopped at the light model's token limit, 10 of them with
+nothing ([Wesley's v0 review](../../../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md), section 3;
+[assessment](../../../../notes/xing-v2-vs-fork2-wesley-2026-12-14/assessment-kevin.md)). The registered measures,
+readings and ranges are unchanged.
+
 **What is predicted, and what is not.**
 - **No level is predicted.** The matrix did not predict fork_2's races.
 - **What follows from the build.** v0 is XING v2 except for the guard. Its measured costs are:

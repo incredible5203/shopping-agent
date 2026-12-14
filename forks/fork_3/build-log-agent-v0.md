@@ -235,10 +235,17 @@ pairs v0 with M0's runs of XING v2 on the same cells and seed. The verdicts and 
 | K4 (6 baskets) | 18 / 24, 1 | **16**, 1 | light in 6 of 6 (rule 2a) | $0.041-0.071 / $0.022-0.047 | 52-96 / 52-91 | 133 / 143 |
 | K5 (5 baskets) | 19 / 25, 2 | **17**, 0 | light in 5 of 5 | $0.045-0.072 / $0.040-0.049 | 62-106 / 72-129 | 225 / 248 |
 
-- **Rule 2a did what it says:**
-  - the light model planned every basket of four and five goals;
-  - the heavy model planned at three goals in seven of nine;
-  - the two light plans at three goals were the run's first basket and one other.
+- **Rule 2a sent the plan call where it says:**
+  - to the light model on every basket of four and five goals;
+  - to the heavy model at three goals in seven of nine;
+  - to the light model in the other two: the run's first basket and one other.
+- **Correction (December 14, 2026, about 17:40 UTC; approved by the user).** The light model's plan call returned a
+  plan in only 2 of these 13 cases. 11 stopped at its 8,000-token limit at effort "high", 10 of them with nothing.
+  - It was first recorded here as "the light model planned every basket of four and five goals".
+  - So the losses below come from baskets that ran without a question plan, not from a light model's plan.
+  - The source is Wesley's v0 review ([fork3-v0-review.md](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md),
+    section 3), confirmed in the [assessment](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/assessment-kevin.md),
+    section 2.
 - **The loop never ended by waiting.**
   - In the longest K5 episodes, 222 of 247.5 seconds and 209 of 246.4 were spent inside model calls, about 15 seconds
     each for the light model at its high reasoning effort.
@@ -262,6 +269,7 @@ pairs v0 with M0's runs of XING v2 on the same cells and seed. The verdicts and 
   95 of 120). On baskets of two and three goals it is level too. It costs 4% to 21% less a cell.
 - **Where the guard acts, it costs what the plan said:**
   - the one K3 basket whose heavy judgment no level admits;
-  - two goals in each of K4 and K5, where the light model plans.
+  - two goals in each of K4 and K5, where the plan call went to the light model and returned no plan in 10 of 11
+    baskets (corrected December 14; see judge 4).
 - **Both are small samples at one seed.** The race is the measurement (judge 5, to be registered before the race).
 
