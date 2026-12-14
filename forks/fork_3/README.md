@@ -1,0 +1,60 @@
+# fork_3: fork of XING v2
+
+| | |
+|---|---|
+| Forked miner | `XING` version 2, agent version `06b1adc2-b034-7c57-8000-8e1f4caa8b0e` (agent `648f4069-f1e7-4ae9-8924-a8c045892028`, miner hotkey `5EsaB2mhnUeY8LYUrKVH8SDAJXZevZXdXDhRuCn9B8nE5fXC`) |
+| Source bytes | 954,481 bytes, SHA-256 `85dc68342e607b389f90685a5d3fa10a155f230eadfd0094b2455f639269ca4e`. No comments; 213 docstrings of one truncated line each |
+| Release observation | <ul><li>Submitted 2026-12-10 17:06:51 UTC.</li><li>Raced 49, 71 and 42 passes of 180 in races 51-53, and won race 53.</li><li>`released_at` and `code_available_at` are 2026-12-14 01:18:06 UTC, the moment race 53 completed.</li><li>Downloaded 2026-12-14 03:29:21 UTC through the public artifact API, by Wesley's session.</li></ul> |
+| Unmodified original | [`winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py`](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py), kept byte-for-byte and unexecuted, with its [metadata](../../winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/metadata.json). Its public ancestors A v1 to v4, Ken v9 and v10, and Lecoo v9 are kept beside it |
+| Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
+| Former paths | none |
+
+**Status (2026-12-14, about 09:50 UTC).**
+- **v0 is built and its offline judges pass** ([build log](build-log-agent-v0.md)).
+- **It is not frozen.** The build gate's 0.98 prompt-similarity ceiling against the public source fails (0.987), and
+  that needs the user's decision (build log, "What is open").
+
+## Selection
+
+- **The selector.** Wesley's Claude session, on the user's instruction of December 14: find what XING v2 does
+  better than our miner, and how to fork it. The analysis is
+  [the study of XING v2](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/analysis.md).
+- **The user's decision** (December 14, about 06:20 UTC, translated): "XING v2 becomes the third fork." The other
+  decisions of that time are in [the fork plan](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-plan.md),
+  section 1:
+  - the cost ceiling "as recommended";
+  - whether fork_2 v18 races is the user's decision;
+  - the hotkey is decided after the build (ridge/hot1 is foreseen).
+- **Why XING v2** (study, sections 3-4).
+  - In race 53 it took 42 passes against our source's 34 and fork_2 v17's 25.
+  - It is the same family as our line (Ken v8's `Cairn`, with nine stacked internal versions).
+  - Its lead over the source is in the worlds with a budget of two messages.
+  - Over three races it declines 97 times, against the source's 138 and our line's 159.
+
+## Strengths and weaknesses, and what v0 does with each (fork rule 2)
+
+| | From the study | v0 |
+|---|---|---|
+| Strength | Its race level: 0.7, 12.6 and 8.6 runs over the anchor in races 51-53 | **Kept.** v0 changes nothing of its search, interview, cart judgment or ending but what F1 and F3 name |
+| Strength | Fewer declines; five code paths that order in place of a decline | Kept |
+| Strength | The cart judge sees 15 other listings, cheapest first, unscreened | Kept |
+| Weakness | **Cost.** The validator stopped 25 of its 180 episodes in race 53 for a spent run key. It has five money limits ($0.05 to $0.082) and checks no call's cost before the call | **F1:** one ceiling for an episode, $0.0489, checked before every model call, with a rule for what the question plan may take |
+| Weakness | Key refusals: the buyer engine folds every 402 into a spent key; the interviewer reads "can only afford" as a spent key | **F1, rule 6:** read as the validator reads them |
+| Weakness | `stated_switch` turns the interview off on one wording of the request ("The X of the Y is Z.") | **F3:** removed |
+| Weakness | The hinted property asked alone at a budget of three | Not in v0. F2 is tested first (plan, section 8.2) |
+| Weakness | Large baskets end with a median of 33.5 steps unused, and pass no more often than the source's | Not addressed in v0 |
+| Weakness | No schema unions; one pick rule and one budget for the whole order | Not in v0 (F4, each needs its own evidence) |
+| Housekeeping | 954,481 bytes, above the team's 900,000; 26 units no code reaches; 213 docstrings | **F0:** removed |
+
+**What v0 must not contain** (plan, section 4). It contains none of the following, and nothing of fork_2's code
+or prompts (team check, build log):
+- fork_2's record reading and proofs by code (classes P and E);
+- the planner rule H4 and the spelling rule S1;
+- the rule for a refused cart write;
+- fork_2's shorter check prompt.
+
+## Versions
+
+| Version | Completed | Build | Bytes | SHA-256 | Gates and judges | Paid evaluations | Submissions | Status |
+|---|---|---|---|---|---|---|---|---|
+| (v0, building) | — | the working source of [build log v0](build-log-agent-v0.md) | 894,830 | `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5` | <ul><li>Size, security, identity and explanatory text: pass</li><li>Team code: none beyond public inheritance</li><li>32 substantive reachable changes, none unreached</li><li>Judge 2: pass</li><li>35 of 35 fixtures</li><li>**The gate's 0.98 prompt ceiling against the public source: fails (0.987)**</li></ul> | none (judges 3 and 4 are paid; Wesley's session, on approval) | none | not frozen |

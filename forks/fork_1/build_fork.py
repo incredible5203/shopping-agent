@@ -36,6 +36,11 @@ LINES = {
                "control_slot": "sasu_v8",
                "ancestor": "winners/research/consistency-2026-12-09/sources/06b0b206-c76e-7149-8000-8b5db213d16e/agent.py",
                "ancestor_slot": "sasu_v1"},
+    "fork_3": {"describe": "fork_3 (fork of XING v2)",
+               "control": "winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py",
+               "control_slot": "xing_v2",
+               "ancestor": "winners/research/xing-lineage-2026-12-14/sources/06b18535-f9a0-7a43-8000-965290ec5bd9/agent.py",
+               "ancestor_slot": "a_v4"},
 }
 LINE = "fork_1"
 FORK = ROOT / "forks" / LINE
