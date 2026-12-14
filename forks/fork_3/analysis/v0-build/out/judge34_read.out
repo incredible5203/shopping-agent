@@ -1,0 +1,98 @@
+root /work/_tensor/oro/local-runs/kevin-2026-12-14/j34; ceiling $0.0489
+A: 30 tasks; passed xing2 26 / f3v0 26; f3v0 only 0, xing2 only 0 (z +0.00); mean cost $0.0197 / $0.0189
+B: 30 tasks; passed xing2 22 / f3v0 24; f3v0 only 4, xing2 only 2 (z +0.82); mean cost $0.0209 / $0.0188
+     t-108fbf1075: xing2 not_the_best_option -> f3v0 needs_not_found
+     t-19e695ad40: xing2 unjudged -> f3v0 correct
+     t-20fcb00ff0: xing2 unjudged -> f3v0 needs_not_found
+     t-3553587b35: xing2 correct -> f3v0 unjudged
+     t-4c419a2ae3: xing2 needs_not_found -> f3v0 correct
+     t-6d9462687c: xing2 correct -> f3v0 unjudged
+     t-6fd2a792df: xing2 needs_not_found -> f3v0 correct
+     t-e622afe641: xing2 needs_not_found -> f3v0 correct
+C: 30 tasks; passed xing2 26 / f3v0 25; f3v0 only 1, xing2 only 2 (z -0.58); mean cost $0.0216 / $0.0189
+     t-3254025544: xing2 correct -> f3v0 request_not_met
+     t-6fd2a792df: xing2 needs_not_found -> f3v0 correct
+     t-a9bf915ffc: xing2 correct -> f3v0 request_not_met
+D: 30 tasks; passed xing2 21 / f3v0 22; f3v0 only 2, xing2 only 1 (z +0.58); mean cost $0.0227 / $0.0200
+     t-0040fbe66b: xing2 needs_not_found -> f3v0 correct
+     t-6d9462687c: xing2 correct -> f3v0 request_not_met
+     t-6fd2a792df: xing2 needs_not_found -> f3v0 correct
+K2: 13 baskets; goals correct xing2 19 / f3v0 20 of 26; complete 7 / 7; baskets f3v0 better 2, worse 1; declined 0 / 0; mean cost $0.0357 / $0.0331
+     t-0040fbe66b+t-108fbf1075: xing2 incomplete 0/2 -> f3v0 incomplete 1/2
+     t-38edeb49f9+t-4818b794cc: xing2 incomplete 1/2 -> f3v0 correct 2/2
+     t-cfa0144fb0+t-dea5de2a48: xing2 correct 2/2 -> f3v0 incomplete 1/2
+K3: 9 baskets; goals correct xing2 22 / f3v0 21 of 27; complete 5 / 5; baskets f3v0 better 1, worse 2; declined 0 / 0; mean cost $0.0483 / $0.0384
+     t-0040fbe66b+t-108fbf1075+t-20fcb00ff0: xing2 incomplete 1/3 -> f3v0 incomplete 0/3
+     t-4818b794cc+t-4c419a2ae3+t-52bddabbe7: xing2 incomplete 2/3 -> f3v0 correct 3/3
+     t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0: xing2 correct 3/3 -> f3v0 incomplete 2/3
+K4: 6 baskets; goals correct xing2 18 / f3v0 16 of 24; complete 1 / 1; baskets f3v0 better 0, worse 2; declined 0 / 0; mean cost $0.0610 / $0.0360
+     t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da: xing2 incomplete 2/4 -> f3v0 incomplete 1/4
+     t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7: xing2 incomplete 3/4 -> f3v0 incomplete 2/4
+K5: 5 baskets; goals correct xing2 19 / f3v0 17 of 25; complete 2 / 0; baskets f3v0 better 1, worse 3; declined 0 / 0; mean cost $0.0634 / $0.0450
+     t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d: xing2 incomplete 3/5 -> f3v0 incomplete 2/5
+     t-3254025544+t-32cbbe307e+t-3553587b35+t-38edeb49f9+t-4818b794cc: xing2 incomplete 3/5 -> f3v0 incomplete 4/5
+     t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c: xing2 correct 5/5 -> f3v0 incomplete 4/5
+     t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390: xing2 correct 5/5 -> f3v0 incomplete 4/5
+one-item cells together: f3v0 only 7, xing2 only 5 (z +0.58); baskets better 4, worse 8
+f3v0 episodes above the ceiling: 1 [(0.048964, 'K5', 't-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d')]; dearest [(0.048964, 'K5', 't-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d'), (0.047366, 'K4', 't-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc'), (0.0469, 'K5', 't-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c')]
+
+the long baskets (judge 4): which model planned, steps used, seconds, spend
+   K3 xing2 plan heavy goals 1/3          steps  71 seconds 61.8 spend $0.0549 
+   K3 xing2 plan heavy goals 2/3          steps  45 seconds 49.8 spend $0.0322 
+   K3 xing2 plan heavy goals 3/3 complete steps  69 seconds 75.1 spend $0.0535 
+   K3 xing2 plan heavy goals 2/3          steps  71 seconds 108.9 spend $0.0434 
+   K3 xing2 plan heavy goals 3/3 complete steps  70 seconds 83.1 spend $0.0526 
+   K3 xing2 plan heavy goals 2/3          steps  41 seconds 54.9 spend $0.0336 
+   K3 xing2 plan heavy goals 3/3 complete steps  94 seconds 167.0 spend $0.0710 
+   K3 xing2 plan heavy goals 3/3 complete steps  77 seconds 129.6 spend $0.0570 
+   K3 xing2 plan heavy goals 3/3 complete steps  46 seconds 68.8 spend $0.0364 
+   K3 f3v0  plan light goals 0/3          steps  67 seconds 82.0 spend $0.0409 
+   K3 f3v0  plan heavy goals 2/3          steps  45 seconds 52.2 spend $0.0320 
+   K3 f3v0  plan light goals 3/3 complete steps  86 seconds 197.5 spend $0.0424 
+   K3 f3v0  plan heavy goals 3/3 complete steps  76 seconds 96.9 spend $0.0423 
+   K3 f3v0  plan heavy goals 3/3 complete steps  37 seconds 53.0 spend $0.0309 
+   K3 f3v0  plan heavy goals 2/3          steps  38 seconds 54.2 spend $0.0343 
+   K3 f3v0  plan heavy goals 2/3          steps  70 seconds 104.2 spend $0.0459 
+   K3 f3v0  plan heavy goals 3/3 complete steps  85 seconds 105.5 spend $0.0372 
+   K3 f3v0  plan heavy goals 3/3 complete steps  59 seconds 80.6 spend $0.0401 
+   K4 xing2 plan heavy goals 2/4          steps  87 seconds 68.8 spend $0.0691 
+   K4 xing2 plan heavy goals 3/4          steps  52 seconds 72.6 spend $0.0407 
+   K4 xing2 plan heavy goals 3/4          steps  87 seconds 102.4 spend $0.0590 
+   K4 xing2 plan heavy goals 3/4          steps  91 seconds 92.3 spend $0.0658 
+   K4 xing2 plan heavy goals 3/4          steps  96 seconds 132.8 spend $0.0708 
+   K4 xing2 plan heavy goals 4/4 complete steps  60 seconds 102.9 spend $0.0607 
+   K4 f3v0  plan light goals 1/4          steps  85 seconds 97.4 spend $0.0445 
+   K4 f3v0  plan light goals 3/4          steps  52 seconds 97.0 spend $0.0227 
+   K4 f3v0  plan light goals 2/4          steps  79 seconds 106.0 spend $0.0390 
+   K4 f3v0  plan light goals 3/4          steps  56 seconds 92.3 spend $0.0217 
+   K4 f3v0  plan light goals 3/4          steps  91 seconds 124.5 spend $0.0474 
+   K4 f3v0  plan light goals 4/4 complete steps  70 seconds 143.3 spend $0.0407 
+   K5 xing2 plan heavy goals 3/5          steps 106 seconds 73.9 spend $0.0687 
+   K5 xing2 plan heavy goals 3/5          steps 106 seconds 203.5 spend $0.0643 
+   K5 xing2 plan heavy goals 5/5 complete steps  62 seconds 72.9 spend $0.0452 
+   K5 xing2 plan heavy goals 3/5          steps 101 seconds 128.8 spend $0.0663 
+   K5 xing2 plan heavy goals 5/5 complete steps 100 seconds 225.4 spend $0.0724 
+   K5 f3v0  plan light goals 2/5          steps 110 seconds 112.1 spend $0.0490 
+   K5 f3v0  plan light goals 4/5          steps  72 seconds 247.5 spend $0.0441 
+   K5 f3v0  plan light goals 4/5          steps 100 seconds 132.2 spend $0.0469 
+   K5 f3v0  plan light goals 3/5          steps 122 seconds 246.4 spend $0.0446 
+   K5 f3v0  plan light goals 4/5          steps 129 seconds 230.0 spend $0.0403 
+
+the episodes the plan names, one by one (M0 xing2 -> f3v0)
+   A   t-19e695ad40                                  correct $0.0545 -> correct $0.0236
+   A   t-43bc201724                                  correct $0.0397 -> correct $0.0365
+   B   t-43bc201724                                  correct $0.0633 -> correct $0.0243
+   C   t-19e695ad40                                  correct $0.0531 -> correct $0.0289
+   C   t-43bc201724                                  correct $0.0360 -> correct $0.0421
+   D   t-19e695ad40                                  correct $0.0582 -> correct $0.0211
+   D   t-43bc201724                                  correct $0.0484 -> correct $0.0229
+   A   t-a9bf915ffc                                  request_not_met $0.0501 -> request_not_met $0.0276
+   B   t-a9bf915ffc                                  correct $0.0319 -> correct $0.0302
+   B   t-b47de9595e                                  correct $0.0345 -> correct $0.0246
+   C   t-a9bf915ffc                                  correct $0.0468 -> request_not_met $0.0265
+   D   t-32cbbe307e                                  correct $0.0466 -> correct $0.0279
+   D   t-a9bf915ffc                                  request_not_met $0.0514 -> request_not_met $0.0321
+   C   t-6fd2a792df                                  needs_not_found $0.0227 -> correct $0.0135
+   D   t-6fd2a792df                                  needs_not_found $0.0215 -> correct $0.0138
+   K2  t-cfa0144fb0+t-dea5de2a48                     correct $0.0391 -> incomplete $0.0263
+   K3  t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0        correct $0.0710 -> incomplete $0.0459

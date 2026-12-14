@@ -10,8 +10,9 @@
 | Former paths | none |
 
 **Status (2026-12-14, about 10:00 UTC).** v0 is frozen as [`agent_v0.py`](agent_v0.py)
-([record](agent_v0.json), [build log](build-log-agent-v0.md)). Judges 3 and 4 (paid, Wesley's session, on approval)
-come next.
+([record](agent_v0.json), [build log](build-log-agent-v0.md)). Judges 3 and 4 (paid) were run on it the same day, at
+$3.58: no harm on one-item tasks or short baskets, the predicted cost on long ones. The race readout and the
+hotkey come next.
 
 ## Selection
 
@@ -56,4 +57,4 @@ or prompts (team check, build log):
 
 | Version | Completed | Build | Bytes | SHA-256 | Gates and judges | Paid evaluations | Submissions | Status |
 |---|---|---|---|---|---|---|---|---|
-| [v0](agent_v0.py) ([record](agent_v0.json)) | 2026-12-14 | `950028c8d` (source bytes from `599b9c70a`) | 894,830 | `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5` | <ul><li>[Gate](dist/gate-v0.json): pass against 386 files (size, security, identity, no explanatory text); the 0.98 ceiling on unpublished files only, worst 0.080 / 0.381</li><li>Measured against the source: structural Jaccard 0.937, prompt Jaccard 0.987</li><li>Team code: none beyond public inheritance</li><li>32 substantive reachable changes, none unreached</li><li>Judge 2 on M0's logs: pass</li><li>35 of 35 fixtures</li></ul> | none (judges 3 and 4 are paid; Wesley's session, on approval) | none | not submitted |
+| [v0](agent_v0.py) ([record](agent_v0.json)) | 2026-12-14 | `950028c8d` (source bytes from `599b9c70a`) | 894,830 | `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5` | <ul><li>[Gate](dist/gate-v0.json): pass against 386 files (size, security, identity, no explanatory text); the 0.98 ceiling on unpublished files only, worst 0.080 / 0.381</li><li>Measured against the source: structural Jaccard 0.937, prompt Jaccard 0.987</li><li>Team code: none beyond public inheritance</li><li>32 substantive reachable changes, none unreached</li><li>Judge 2 on M0's logs: pass</li><li>35 of 35 fixtures</li></ul> | <ul><li>Judges 3 and 4 (December 14, $3.58, [build log](build-log-agent-v0.md)): one-item 97 of 120 against XING v2's 95; baskets of two and three goals level; four and five goals 33 of 49 against 37; one episode $0.0001 above the ceiling</li></ul> | none | not submitted |
