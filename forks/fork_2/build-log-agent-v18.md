@@ -139,3 +139,23 @@ The outputs are [matrix_v18.out](analysis/v18-build/out/matrix_v18.out), the dir
     defect of B, C or D.
 
 **The stop condition is traced:** the one loss is variance.
+
+## Frozen
+
+The bytes are frozen as `agent_v18.py` ([record](agent_v18.json)):
+- **Label:** "U19 (v18: v17 with the v18 briefing's B, C and D: the cart judge told each cheaper listing's category
+  and a heavy review kept; the planner choosing among keys read, with spelt names and a JSON-only reply; the ceiling
+  raised to $0.0489 for the light model only)".
+- **Build commit:** `e36d7b4ea`, as the record gives it. The source bytes are unchanged since `890e06a09`, the build
+  the smoke and the exit judge measured.
+- **Size:** 788,651 bytes.
+- **SHA-256:** `9ea1bde8769a937686a5c316140eea3629138006986c6cf15c098f341716b8d7`.
+- **Gate report:** `dist/gate-v18.json`, rewritten by the freeze run, which passed again.
+
+**Not reviewed.** Whether v18 races is the user's decision. Only `emerald`/`hot2` carries the line; its next
+submission has been allowed since 2026-12-14 10:27 UTC.
+
+**Open.**
+- **AGENTS.md's run-cost rules 1 and 3** still state 80% and $0.0377. Their wording for the user's decision of
+  December 14 is proposed in the assessment (its section 5) and awaits the user.
+
