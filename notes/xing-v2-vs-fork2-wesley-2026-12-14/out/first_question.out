@@ -1,0 +1,29 @@
+== 1. by budget, kind of shopper and task shape: first question of 1 / 2 / 3+ properties -> runs, held-back properties heard, runs passed ==
+   agent      budget kind      shape    |  led with 1                     |  led with 2                     |  led with 3+
+   XING       2      pacing    one      |    1 runs, heard 100% of   1, passed 100% |   91 runs, heard  62% of  69, passed  52% |    0 runs, heard   -  of   0, passed   - 
+   XING       2      pacing    several  |    3 runs, heard   0% of   1, passed   0% |  137 runs, heard  43% of  86, passed  22% |   68 runs, heard  21% of  33, passed  13%
+   XING       3      confusion one      |   45 runs, heard  53% of  43, passed  53% |   17 runs, heard  45% of  11, passed  29% |    0 runs, heard   -  of   0, passed   - 
+   XING       3      confusion several  |   84 runs, heard  34% of  85, passed  19% |    0 runs, heard   -  of   0, passed   -  |   34 runs, heard  60% of  45, passed  18%
+   XING       3      pacing    one      |   16 runs, heard  79% of  14, passed  81% |    6 runs, heard 100% of   2, passed  83% |    0 runs, heard   -  of   0, passed   - 
+   XING       3      pacing    several  |   27 runs, heard  41% of  34, passed   7% |    0 runs, heard   -  of   0, passed   -  |   11 runs, heard  50% of  12, passed  36%
+   sasu_v8    2      pacing    one      |    0 runs, heard   -  of   0, passed   -  |   90 runs, heard  54% of  68, passed  44% |    2 runs, heard 100% of   2, passed   0%
+   sasu_v8    2      pacing    several  |    0 runs, heard   -  of   0, passed   -  |  202 runs, heard  29% of 118, passed  12% |    6 runs, heard  50% of   2, passed   0%
+   sasu_v8    3      confusion one      |    0 runs, heard   -  of   0, passed   -  |   62 runs, heard  61% of  54, passed  48% |    0 runs, heard   -  of   0, passed   - 
+   sasu_v8    3      confusion several  |    3 runs, heard  50% of   4, passed  33% |  113 runs, heard  45% of 123, passed  21% |    0 runs, heard   -  of   0, passed   - 
+   sasu_v8    3      pacing    one      |    0 runs, heard   -  of   0, passed   -  |   22 runs, heard  88% of  16, passed  77% |    0 runs, heard   -  of   0, passed   - 
+   sasu_v8    3      pacing    several  |    0 runs, heard   -  of   0, passed   -  |   38 runs, heard  50% of  46, passed  18% |    0 runs, heard   -  of   0, passed   - 
+   train      2      pacing    one      |    0 runs, heard   -  of   0, passed   -  |   77 runs, heard  54% of  59, passed  36% |   15 runs, heard  82% of  11, passed  53%
+   train      2      pacing    several  |   42 runs, heard  46% of  26, passed  12% |  150 runs, heard  36% of  84, passed  12% |   16 runs, heard  10% of  10, passed   6%
+   train      3      confusion one      |    0 runs, heard   -  of   0, passed   -  |   62 runs, heard  56% of  54, passed  40% |    0 runs, heard   -  of   0, passed   - 
+   train      3      confusion several  |   70 runs, heard  33% of  93, passed  14% |   42 runs, heard  54% of  28, passed  19% |    0 runs, heard   -  of   0, passed   - 
+   train      3      pacing    one      |    0 runs, heard   -  of   0, passed   -  |   22 runs, heard  81% of  16, passed  59% |    0 runs, heard   -  of   0, passed   - 
+   train      3      pacing    several  |    0 runs, heard   -  of   0, passed   -  |   38 runs, heard  37% of  46, passed   5% |    0 runs, heard   -  of   0, passed   - 
+
+== 2. the same tasks, the agent single-led against sasu_v8: tasks holding back a property where the agent led with one property in every run ==
+   agent      budget kind      shape    tasks   agent: heard / passed          sasu_v8: heard / passed
+   XING       3      confusion one       15     55% of  40 /  47% of  30        65% of  40 /  40% of  30
+   XING       3      confusion several   27     35% of  78 /  17% of  54        36% of  78 /  15% of  54
+   XING       3      pacing    one        7     79% of  14 /  79% of  14        86% of  14 /  86% of  14
+   XING       3      pacing    several   11     41% of  34 /   0% of  22        44% of  34 /  18% of  22
+   train      2      pacing    several   12     46% of  26 /  21% of  24        31% of  26 /  29% of  24
+   train      3      confusion several   26     33% of  93 /  10% of  50        42% of  96 /  13% of  52

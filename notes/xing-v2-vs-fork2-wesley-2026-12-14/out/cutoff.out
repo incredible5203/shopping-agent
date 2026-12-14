@@ -1,0 +1,50 @@
+== 1. episodes that did not end by themselves, by end reason (agents with any) ==
+   race 50 Turnstone42    {'finished': 178, 'agent_stopped': 2}  by validator: {('5FRa6j', 'agent_stopped'): 1, ('5E2LP6', 'agent_stopped'): 1}
+   race 50 cruz           {'finished': 175, 'agent_stopped': 5}  by validator: {('5E2LP6', 'agent_stopped'): 3, ('5Et5W6', 'agent_stopped'): 2}
+   race 51 Star           {'finished': 179, 'agent_stopped': 1}  by validator: {('5E2LP6', 'agent_stopped'): 1}
+   race 51 Heron          {'finished': 179, 'agent_stopped': 1}  by validator: {('5Et5W6', 'agent_stopped'): 1}
+   race 51 I am gonna wake up {'finished': 179, 'agent_stopped': 1}  by validator: {('5Et5W6', 'agent_stopped'): 1}
+   race 51 Meridian       {'finished': 179, 'agent_stopped': 1}  by validator: {('5E2LP6', 'agent_stopped'): 1}
+   race 51 Pinnacle       {'finished': 179, 'agent_stopped': 1}  by validator: {('5DZsey', 'agent_stopped'): 1}
+   race 52 Star           {'finished': 179, 'agent_stopped': 1}  by validator: {('5CAQAg', 'agent_stopped'): 1}
+   race 52 Vanguard       {'finished': 178, 'agent_stopped': 2}  by validator: {('5DZsey', 'agent_stopped'): 1, ('5Et5W6', 'agent_stopped'): 1}
+   race 52 engineer       {'finished': 179, 'agent_stopped': 1}  by validator: {('5Et5W6', 'agent_stopped'): 1}
+   race 52 train          {'finished': 176, 'agent_stopped': 4}  by validator: {('5FRa6j', 'agent_stopped'): 3, ('5CAQAg', 'agent_stopped'): 1}
+   race 53 XING           {'finished': 155, 'budget_exhausted': 25}  by validator: {('5E2LP6', 'budget_exhausted'): 16, ('5DZsey', 'budget_exhausted'): 9}
+   race 53 StaffOnly      {'finished': 179, 'timeout': 1}  by validator: {('5Et5W6', 'timeout'): 1}
+   race 53 MINATO         {'finished': 179, 'agent_stopped': 1}  by validator: {('5Hpw7S', 'agent_stopped'): 1}
+   race 53 ghost-v2       {'finished': 176, 'agent_stopped': 2, 'timeout': 2}  by validator: {('5Hpw7S', 'agent_stopped'): 1, ('5Hpw7S', 'timeout'): 2, ('5Et5W6', 'agent_stopped'): 1}
+   race 53 child          {'finished': 178, 'timeout': 2}  by validator: {('5CAQAg', 'timeout'): 2}
+   race 53 Cooooool       {'finished': 178, 'agent_stopped': 2}  by validator: {('5Et5W6', 'agent_stopped'): 2}
+
+== 2. race 53, XING: runs 180, passed 42, stopped without an ending 25 ==
+   XING's pass rate on its finished runs: one item 38.5%, several items 23.3%; on all 155 finished runs 27.1%
+   world     task          items  steps/limit  validator  others passed  own run under the other validator
+   w-0ce5e4  t-a439309e99    4    101/123     5E2LP6      0 of 38      failed
+   w-0ce5e4  t-ab643e9fb7    3     66/103     5E2LP6      0 of 38      failed
+   w-0ce5e4  t-d1ac78ad11    3     35/107     5E2LP6      0 of 38      also stopped
+   w-0ce5e4  t-d1ac78ad11    3     61/107     5DZsey      0 of 38      also stopped
+   w-0ce5e4  t-e281f0870d    4     73/140     5E2LP6      0 of 38      failed
+   w-0ce5e4  t-e58ec9a056    2     27/44      5E2LP6     11 of 38      also stopped
+   w-0ce5e4  t-e58ec9a056    2     39/44      5DZsey     11 of 38      also stopped
+   w-0ce5e4  t-fa23cf5f54    4     39/139     5E2LP6      0 of 38      also stopped
+   w-0ce5e4  t-fa23cf5f54    4     43/139     5DZsey      0 of 38      also stopped
+   w-3c4469  t-92fea3375a    4     72/101     5E2LP6      0 of 38      failed
+   w-3c4469  t-ad64390e5f    3     79/87      5E2LP6      0 of 38      also stopped
+   w-3c4469  t-ad64390e5f    3     80/87      5DZsey      0 of 38      also stopped
+   w-3c4469  t-be93a59705    4     87/101     5E2LP6      0 of 38      also stopped
+   w-3c4469  t-be93a59705    4     96/101     5DZsey      0 of 38      also stopped
+   w-3c4469  t-e881e46ea3    1     34/40      5E2LP6      0 of 38      failed
+   w-3c4469  t-f804ef3ae3    3     46/93      5E2LP6      0 of 38      also stopped
+   w-3c4469  t-f804ef3ae3    3     54/93      5DZsey      0 of 38      also stopped
+   w-ee5000  t-9b3b47021e    3     66/117     5E2LP6      0 of 38      failed
+   w-ee5000  t-c85c3c9b22    4    109/123     5E2LP6      0 of 38      failed
+   w-ee5000  t-cec5a08f10    3     53/93      5E2LP6      0 of 38      also stopped
+   w-ee5000  t-cec5a08f10    3     53/93      5DZsey      0 of 38      also stopped
+   w-ee5000  t-ec96568c96    1     28/46      5E2LP6      0 of 38      also stopped
+   w-ee5000  t-ec96568c96    1     41/46      5DZsey      0 of 38      also stopped
+   w-ee5000  t-fedc616152    3     31/93      5E2LP6      7 of 38      also stopped
+   w-ee5000  t-fedc616152    3     36/93      5DZsey      7 of 38      also stopped
+   stopped runs by shape: {'several': 22, 'one': 3}; by world: {'w-3c4469': 8, 'w-ee5000': 8, 'w-0ce5e4': 9}; by validator: {'5E2LP6': 16, '5DZsey': 9}
+   step limit of the stopped runs' tasks (median) 93; of all tasks 76.0
+   passes lost, three estimates: other agents' pass rate on the same tasks 0.9; XING's own pass rate by shape 6.3; stopped runs whose twin run finished 7, of which passed 0

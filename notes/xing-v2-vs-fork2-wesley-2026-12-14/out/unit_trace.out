@@ -1,0 +1,833 @@
+units 824
+  changed after A4             units  115  lines   4025
+  new                          units  141  lines   1980
+  same since A2                units   57  lines   1320
+  same since A3                units   33  lines    346
+  same since A4                units   70  lines   1607
+  same since Ken8              units  408  lines   5741
+first appearance of the name: {'A4': 92, 'new': 141, 'A2': 45, 'A3': 35, 'Ken8': 509, 'A1': 1, 'Ken10': 1}
+
+    77-80        4  same since A4              born A4       _v14_fit_must
+    83-91        9  changed after A4           born A4       _v14_models
+    94-99        6  same since A4              born A4       _v14_unit_only
+   102-125      24  changed after A4           born A4       _v14_asked_label
+   128-151      24  changed after A4           born A4       _v14_merge_told
+   154-167      14  changed after A4           born A4       _v14_rule_pairs
+   170-183      14  changed after A4           born A4       _v14_chain_reached
+   356-358       3  new                        born -        _v20_roots
+   361-363       3  new                        born -        _v20_prop
+   366-385      20  new                        born -        _v20_label_key
+   388-389       2  new                        born -        _v20_word
+   392-394       3  new                        born -        _v20_tokens
+   397-400       4  new                        born -        _v20_content
+   403-422      20  new                        born -        _v20_value_seen
+   425-433       9  new                        born -        _v20_clauses
+   436-448      13  new                        born -        _v20_after_tie
+   451-486      36  new                        born -        _v20_tie_fold
+   489-490       2  new                        born -        _v20_state
+   493-495       3  new                        born -        _v20_carted
+   498-511      14  new                        born -        _v20_key
+   514-529      16  new                        born -        _v20_reuse
+   532-545      14  new                        born -        _v20_keep
+   555-566      12  new                        born -        _v21_list_cart
+   569-612      44  new                        born -        _v21_fix_counts
+   615-630      16  new                        born -        _v21_qty_guard
+   633-639       7  new                        born -        _v21_drop_words
+   642-670      29  new                        born -        _v21_drop_queries
+   673-702      30  new                        born -        _v21_drop_search
+   705-708       4  new                        born -        _v21_type
+   744-751       8  new                        born -        _v21_scarce_size
+   754-764      11  new                        born -        _v21_link_cap
+   772-779       8  new                        born -        _v21_money_total
+   782-796      15  new                        born -        _v21_total_net
+   799-830      32  new                        born -        _v21_fit_proven
+   836-843       8  new                        born -        _v21_limit_cmp
+   846-854       9  new                        born -        _v21_order
+   857-862       6  new                        born -        _v21_product
+   865-912      48  new                        born -        _v21_end_plan
+   915-958      44  new                        born -        _v21_replan
+   961-968       8  new                        born -        _v21_after_refused_end
+   971-982      12  new                        born -        _v21_refused_note
+   985-989       5  same since A4              born A4       _v15_line_item
+   992-993       2  same since A4              born A4       _v15_plain
+   996-1031     36  changed after A4           born A4       _v15_ask_first_order
+  1034-1043     10  same since A4              born A4       _v15_kind_rows
+  1046-1049      4  changed after A4           born A4       _v15_rows_judged
+  1052-1073     22  same since A4              born A4       _v15_one_sweep
+  1076-1082      7  same since A4              born A4       _v15_unread_note
+  1084-1090      7  changed after A4           born A4       _v16_plain
+  1093-1096      4  same since A4              born A4       _v16_exact
+  1099-1109     11  changed after A4           born A4       _v16_number
+  1112-1130     19  changed after A4           born A4       _v16_limit_state
+  1133-1149     17  changed after A4           born A4       _v16_fit
+  1152-1169     18  changed after A4           born A4       _v16_measure_at
+  1172-1174      3  same since A4              born A4       _v16_measure
+  1177-1190     14  changed after A4           born A4       _v16_by_objective
+  1193-1195      3  same since A4              born A4       _v16_measured
+  1198-1254     57  changed after A4           born A4       _v16_rescue_plan
+  1257-1291     35  same since A4              born A4       _v16_rescue
+  1293-1299      7  changed after A4           born A4       _v16_clue_type
+  1302-1311     10  changed after A4           born A4       _v16_ask_cap
+  1314-1319      6  same since A4              born A4       _v16_budget_broken
+  1322-1339     18  changed after A4           born A4       _v16_line_price
+  1342-1379     38  changed after A4           born A4       _v16_budget_reason
+  1382-1386      5  new                        born -        _v17_every
+  1389-1398     10  new                        born -        _v17_reply_notes
+  1401-1418     18  new                        born -        _v17_reply_words
+  1421-1430     10  new                        born -        _v17_missing_items
+  1433-1439      7  new                        born -        _v17_cart_room
+  1442-1451     10  new                        born -        _v17_records
+  1454-1473     20  new                        born -        _v17_last_cart
+  1476-1478      3  new                        born -        _v17_mark
+  1481-1486      6  new                        born -        _v17_proven
+  1489-1507     19  new                        born -        _v17_list_mode
+  1510-1543     34  new                        born -        _v17_probe_plans
+  1546-1552      7  new                        born -        _v17_chance
+  1555-1565     11  new                        born -        _v17_shelf_order
+  1568-1570      3  new                        born -        _v17_reserve
+  1573-1579      7  new                        born -        _v17_deadline
+  1582-1583      2  new                        born -        _v17_norm
+  1586-1594      9  new                        born -        _v17_dept_listed
+  1597-1607     11  new                        born -        _v17_walk_said
+  1610-1642     33  new                        born -        _v17_walk
+  1645-1774    130  new                        born -        _v17_walk_line
+  1777-1780      4  new                        born -        _v17_item_number
+  1783-1791      9  new                        born -        _v17_item_room
+  1794-1798      5  new                        born -        _v17_item_spent
+  1801-1804      4  new                        born -        _v17_first_page
+  1807-1808      2  new                        born -        _v17_whole
+  1811-1834     24  new                        born -        _v17_known_set
+  1837-1865     29  new                        born -        _v17_set_jump
+  1868-1872      5  new                        born -        _v18_out_value
+  1875-1886     12  new                        born -        _v18_mark_cart
+  1889-1901     13  new                        born -        _v18_page_out
+  1904-1921     18  new                        born -        _v18_fresh
+  1924-1930      7  new                        born -        _v18_refusal_read
+  1933-1935      3  new                        born -        _v18_explained
+  1938-1945      8  new                        born -        _v18_out_lines
+  1948-1953      6  new                        born -        _v18_keep_stale
+  1956-1973     18  new                        born -        _v18_wrap_out
+  1976-1981      6  new                        born -        _v18_out_text
+  1984-1988      5  new                        born -        _v18_hold_out
+  1991-2004     14  new                        born -        _v18_broken
+  2007-2067     61  new                        born -        _v18_complete
+  2070-2080     11  new                        born -        _v18_missing_said
+  2083-2101     19  new                        born -        _v18_audit_kept
+  2104-2128     25  new                        born -        _v18_swap_order
+  2131-2162     32  new                        born -        _v18_cart_nudge
+  2165-2169      5  new                        born -        _v18_plain
+  2172-2175      4  new                        born -        _v18_plain_all
+  2178-2193     16  new                        born -        _v18_skip_pages
+  2196-2204      9  new                        born -        _v18_small_rest
+  2207-2219     13  new                        born -        _v18_groups
+  2222-2250     29  new                        born -        _v18_hint_void
+  2253-2260      8  new                        born -        _v18_pick_void
+  2263-2268      6  new                        born -        _v18_alone
+  2271-2276      6  new                        born -        _v18_widen_keep
+  2279-2285      7  new                        born -        _v18_trail_room
+  2288-2297     10  new                        born -        _v18_id_key
+  2300-2305      6  new                        born -        _v18_id_values
+  2307-2324     18  changed after A4           born A4       _v16_profile
+  2327-2332      6  changed after A4           born A4       _v16_stamp_profile
+  2334-2339      6  changed after A4           born A4       _v16_open_each
+  2342-2370     29  changed after A4           born A4       _v16_more_rows
+  2373-2386     14  changed after A4           born A4       _v16_fault_kind
+  2389-2399     11  changed after A4           born A4       _v16_hard
+  2402-2413     12  changed after A4           born A4       _v16_missing_lines
+  2416-2444     29  changed after A4           born A4       _v16_line_faults
+  2447-2449      3  changed after A4           born A4       _v16_keep
+  2452-2464     13  changed after A4           born A4       _v16_last_hold
+  2467-2479     13  changed after A4           born A4       _v16_note_refusal
+  2482-2485      4  changed after A4           born A4       _v16_fix_due
+  2488-2495      8  changed after A4           born A4       _v16_full_query
+  2498-2507     10  changed after A4           born A4       _v16_full_probe
+  2510-2516      7  changed after A4           born A4       _v16_probe_query
+  2519-2521      3  changed after A4           born A4       _v16_probe_pages
+  2524-2526      3  changed after A4           born A4       _v16_no_vote
+  2529-2535      7  changed after A4           born A4       _v16_open_done
+  2538-2540      3  changed after A4           born A4       _v16_refault
+  2542-2546      5  new                        born -        _v16_alts_on
+  2549-2555      7  new                        born -        _v16_plan_seat
+  2558-2564      7  new                        born -        _v16_alt_note
+  2567-2570      4  new                        born -        _v16_alt_label
+  2573-2577      5  new                        born -        _v16_twin
+  2580-2589     10  new                        born -        _v16_waiting
+  2592-2594      3  new                        born -        _v16_fits
+  2597-2602      6  new                        born -        _v16_room
+  2605-2695     91  new                        born -        _v16_fetch_alts
+  2698-2710     13  new                        born -        _v16_alt_wait
+  2713-2733     21  new                        born -        _v16_alt_after
+  2736-2743      8  new                        born -        _v16_alt_close
+  2746-2768     23  new                        born -        _v16_alt_partner
+  2771-2776      6  changed after A4           born A4       _v15_effort_due
+  2779-2795     17  same since A4              born A4       _v15_page_arg
+  2798-2821     24  same since A4              born A4       _v15_page_seen
+  2824-2850     27  same since A4              born A4       _v15_pointer_prop
+  2853-2878     26  same since A4              born A4       _v15_fix_needs
+  2881-2900     20  same since A4              born A4       _v15_raised
+  2911-2927     17  changed after A4           born A4       _v14_stale
+  2935-2936      2  same since A4              born A4       _v14_norm
+  2939-2956     18  same since A4              born A4       _v14_held
+  2959-2960      2  same since A4              born A4       _v14_names_prop
+  2963-2968      6  changed after A4           born A4       _v14_attr_named
+  2971-2973      3  same since A4              born A4       _v14_outside
+  2976-2998     23  changed after A4           born A4       _v14_loose
+  3001-3177    177  changed after A4           born A4       _v14_pair_side
+  3180-3205     26  changed after A4           born A4       _v14_partner_pick
+  3208-3211      4  same since A4              born A4       _v14_mark_partner
+  3214-3238     25  changed after A4           born A4       _v14_range
+  3241-3301     61  changed after A4           born A4       _v14_range_seen
+  3304-3328     25  changed after A4           born A4       _v14_learn_cap
+  3331-3349     19  changed after A4           born A4       _v14_dear
+  3352-3390     39  changed after A4           born A4       _v14_open_unread
+  3393-3419     27  changed after A4           born A4       _v14_cheap_view
+  3422-3424      3  same since A4              born A4       _v14_pair_rescue
+  3427-3440     14  changed after A4           born A4       _v14_fit_readable
+  3443-3468     26  changed after A4           born A4       _v14_pairs_known
+  3471-3485     15  changed after A4           born A4       _v14_effort
+  3488-3502     15  same since A4              born A4       _v14_page_vote
+  3505-3520     16  changed after A4           born A4       _v14_sorted
+  3689-3690      2  same since A2              born A2       _tells_total
+  3693-3694      2  same since A2              born A2       _pure_tell
+  3706-3713      8  same since A3              born A3       _id_words
+  3716-3720      5  same since A3              born A3       _id_key
+  3723-3726      4  same since A3              born A3       _km_id_key
+  3729-3732      4  same since A3              born A3       _low_key
+  3750-3762     13  same since Ken8            born Ken8     _no_decimals
+  3765-3767      3  same since Ken8            born Ken8     _codes
+  3769-3774      6  same since Ken8            born Ken8     _code_hit
+  3776-3794     19  changed after A4           born Ken8     _fit_marks
+  3796-3800      5  same since Ken8            born Ken8     _series_marks
+  3816-3822      7  same since Ken8            born Ken8     _failed
+  3824-3835     12  same since Ken8            born Ken8     _plain
+  3837-3839      3  same since Ken8            born Ken8     _block_value
+  3841-3848      8  same since Ken8            born Ken8     _pair
+  3850-3876     27  same since Ken8            born Ken8     _split_fields
+  3878-3913     36  same since Ken8            born Ken8     _attr_block
+  3915-3939     25  same since Ken8            born Ken8     _record_text
+  3941-3953     13  same since Ken8            born Ken8     _table_text
+  3955-3982     28  same since Ken8            born Ken8     _records_text
+  3984-3990      7  same since Ken8            born Ken8     _block_text
+  3992-4022     31  same since Ken8            born Ken8     _pairs_block
+  4024-4033     10  same since Ken8            born Ken8     _column_rows
+  4035-4038      4  same since Ken8            born Ken8     _id_texts
+  4040-4046      7  same since Ken8            born Ken8     _keyed_rows
+  4048-4049      2  same since Ken8            born Ken8     _holds_id
+  4051-4060     10  same since Ken8            born Ken8     _flat_block
+  4062-4066      5  same since Ken8            born Ken8     _restore_field
+  4068-4093     26  same since Ken8            born Ken8     _restore
+  4097-4109     13  same since Ken8            born Ken8     _join_twins
+  4111-4112      2  same since Ken8            born Ken8     _glued
+  4114-4116      3  same since Ken8            born Ken8     _text_words
+  4118-4120      3  same since Ken8            born Ken8     _value_tokens
+  4122-4131     10  same since Ken8            born Ken8     _value_forms
+  4133-4148     16  same since A4              born A2       _note_ranks
+  4150-4152      3  same since A2              born A2       _figure
+  4154-4156      3  same since A2              born A2       _figure_shape
+  4158-4161      4  same since A2              born A2       _dollars_at
+  4163-4165      3  same since A2              born A2       _cents_of
+  4167-4187     21  same since A2              born A2       _dollar_check
+  4189-4192      4  same since A3              born A3       _cents_budget
+  4194-4196      3  same since A3              born A3       _cents_at
+  4198-4214     17  same since A3              born A1       _note_budget
+  4223-4229      7  same since A3              born A3       _partner_words
+  4231-4238      8  same since A3              born A3       _partner_asked
+  4240-4247      8  same since A3              born A3       _page_text
+  4249-4259     11  same since A3              born A3       _own_value
+  4261-4263      3  same since A3              born A3       _pair_sentences
+  4265-4266      2  same since A3              born A3       _partner_only
+  4268-4271      4  same since A3              born A3       _partner_fits
+  4273-4294     22  same since Ken8            born Ken8     _fold_twins
+  4296-4300      5  same since Ken8            born Ken8     _dump
+  4302-4311     10  same since Ken8            born Ken8     _clip
+  4313-4341     29  same since A2              born Ken8     _json_obj
+  4343-4345      3  same since Ken8            born Ken8     _words
+  4347-4348      2  same since Ken8            born Ken8     _snake
+  4350-4359     10  same since Ken8            born Ken8     _unwrapped
+  4361-4362      2  same since Ken8            born Ken8     _squeezed
+  4364-4365      2  same since Ken8            born Ken8     _stem
+  4367-4373      7  same since Ken8            born Ken8     _roots
+  4375-4376      2  same since Ken8            born Ken8     _spelled
+  4378-4381      4  same since Ken8            born Ken8     _names
+  4383-4385      3  same since Ken8            born Ken8     _same_prop
+  4387-4391      5  same since Ken8            born Ken8     _kinds
+  4393-4408     16  same since Ken8            born Ken8     _fits_kind
+  4410-4475     66  same since Ken8            born Ken8     _shape
+  4477-4482      6  same since Ken8            born Ken8     _items
+  4484-4493     10  same since Ken8            born Ken8     _count
+  4495-4498      4  same since Ken8            born Ken8     _id_like
+  4500-4513     14  same since Ken8            born Ken8     _learn_id
+  4515-4522      8  same since Ken8            born Ken8     _in_rows
+  4524-4530      7  same since Ken8            born Ken8     _llm_within
+  4532-4535      4  same since A2              born A2       _cache_head
+  4537-4538      2  same since A2              born A2       _busy
+  4540-4546      7  same since Ken8            born Ken8     _holds_words
+  4549-4558     10  same since Ken8            born Ken8     _fact_block
+  4560-4570     11  same since Ken8            born Ken8     _soft
+  4572-4583     12  same since Ken8            born Ken8     _filler
+  4585-4590      6  same since Ken8            born Ken8     _strings
+  4592-4597      6  same since Ken8            born Ken8     _says
+  4599-4606      8  changed after A4           born A4       _v14_query_value
+  4609-4615      7  changed after A4           born A4       _v14_query_noun
+  4618-4621      4  changed after A4           born A4       _v14_unit_joined
+  4624-4627      4  changed after A4           born A4       _v14_figure
+  4630-4638      9  changed after A4           born A4       _v14_head_noun
+  4641-4644      4  changed after A4           born A4       _v14_query_key
+  4647-4679     33  changed after A4           born A4       _v14_rewrites
+  4704-4710      7  new                        born -        _v22
+  4713-4723     11  new                        born -        _v22_put
+  4726-4734      9  new                        born -        _v22_page_said
+  4737-4762     26  new                        born -        _v22_start
+  4765-4773      9  new                        born -        _v22_row_price
+  4776-4811     36  new                        born -        _v22_seen
+  4814-4830     17  new                        born -        _v22_reply
+  4833-4865     33  new                        born -        _v22_derive
+  4868-4876      9  new                        born -        _v22_facts
+  4879-4884      6  new                        born -        _v22_rows
+  4887-4892      6  new                        born -        _v22_free_pages
+  4895-4904     10  new                        born -        _v22_pages_on
+  4907-4912      6  new                        born -        _v22_page_budget
+  4915-4928     14  new                        born -        _v22_full_rows
+  4931-4937      7  new                        born -        _v22_window
+  4940-4944      5  new                        born -        _v22_open_pages
+  4947-4952      6  new                        born -        _v22_walk
+  4955-4960      6  new                        born -        _v22_auto
+  4963-4964      2  new                        born -        _v22_number
+  4967-4998     32  new                        born -        _v22_kinds
+  5001-5012     12  new                        born -        _v22_new_rows
+  5015-5038     24  new                        born -        _v22_best_repick
+  5041-5046      6  new                        born -        _v22_owner
+  5049-5061     13  new                        born -        _v22_room
+  5064-5069      6  new                        born -        _v22_cost
+  5072-5103     32  new                        born -        _v22_budget_rows
+  5106-5109      4  new                        born -        _v22_item_pages
+  5112-5115      4  new                        born -        _v22_in_budget
+  5118-5126      9  new                        born -        _v22_names
+  5129-5164     36  new                        born -        _v22_cover_faults
+  5167-5174      8  new                        born -        _v22_nudge_at
+  5177-5181      5  new                        born -        _v22_push_at
+  5184-5191      8  new                        born -        _v22_push_now
+  5194-5197      4  new                        born -        _v22_band_mark
+  5200-5202      3  new                        born -        _v22_late_spent
+  5205-5210      6  new                        born -        _v22_ask_opened
+  5213-5218      6  new                        born -        _v22_label_words
+  5221-5227      7  new                        born -        _v22_view
+  5232-5239      8  same since Ken8            born Ken8     Item.__init__
+  5243-5417    175  same since A2              born Ken8     Cairn.__init__
+  5419-5420      2  same since Ken8            born Ken8     Cairn.left
+  5422-5423      2  same since Ken8            born Ken8     Cairn.clock
+  5425-5426      2  same since Ken8            born Ken8     Cairn.model_room
+  5428-5430      3  same since Ken8            born Ken8     Cairn.rushed
+  5432-5433      2  same since Ken8            born Ken8     Cairn.msgs_free
+  5435-5436      2  same since Ken8            born Ken8     Cairn.cart_mark
+  5438-5455     18  same since Ken8            born Ken8     Cairn.row_ids
+  5457-5459      3  same since Ken8            born Ken8     Cairn.page_tools
+  5461-5466      6  same since Ken8            born Ken8     Cairn.facts_tool
+  5468-5469      2  same since Ken8            born Ken8     Cairn.compare_facts
+  5471-5473      3  same since Ken8            born Ken8     Cairn.compare_bare
+  5475-5476      2  same since Ken8            born Ken8     Cairn.gate_due
+  5478-5480      3  same since Ken8            born Ken8     Cairn.tail
+  5482-5485      4  same since Ken8            born Ken8     Cairn.unread_lines
+  5487-5490      4  same since A3              born Ken8     Cairn.judges
+  5492-5525     34  same since A2              born Ken8     Cairn.think
+  5527-5569     43  same since A4              born Ken8     Cairn.call_model
+  5571-5580     10  same since Ken8            born Ken8     Cairn.usage_cost
+  5582-5590      9  same since A2              born Ken8     Cairn.ask_json
+  5592-5657     66  changed after A4           born Ken8     Cairn.act
+  5659-5680     22  same since Ken8            born Ken8     Cairn.unspelled
+  5682-5688      7  same since A2              born Ken8     Cairn.read_request
+  5690-5791    102  changed after A4           born A2       Cairn.read_request_now
+  5794-5797      4  same since Ken8            born Ken8     Cairn.shared_shelf
+  5799-5813     15  same since A2              born Ken8     Cairn.unmix
+  5815-5841     27  changed after A4           born Ken8     Cairn.described
+  5843-5893     51  changed after A4           born Ken8     Cairn.ledger
+  5895-5937     43  changed after A4           born Ken8     Cairn.status
+  5939-5950     12  same since Ken8            born Ken8     Cairn.ident
+  5952-5962     11  same since Ken8            born Ken8     Cairn.learn_rows
+  5964-5994     31  same since A2              born Ken8     Cairn.absorb
+  5996-6010     15  same since Ken8            born Ken8     Cairn.labels
+  6012-6031     20  same since Ken8            born Ken8     Cairn.category_key
+  6033-6087     55  same since Ken8            born Ken8     Cairn.key_table
+  6089-6101     13  same since Ken8            born Ken8     Cairn.not_stated
+  6104-6119     16  same since Ken8            born Ken8     Cairn.twins
+  6121-6130     10  same since Ken8            born Ken8     Cairn.item_groups
+  6132-6139      8  same since Ken8            born Ken8     Cairn.single_target
+  6141-6151     11  same since A4              born Ken8     Cairn.price_of
+  6153-6159      7  same since Ken8            born Ken8     Cairn.buyable
+  6161-6176     16  same since Ken8            born Ken8     Cairn.records_in
+  6178-6183      6  same since Ken8            born Ken8     Cairn.note_view
+  6185-6188      4  same since Ken8            born Ken8     Cairn.shown_already
+  6190-6221     32  same since A4              born Ken8     Cairn.read_shape
+  6223-6237     15  same since A4              born Ken8     Cairn.paging
+  6239-6245      7  same since A4              born Ken8     Cairn.price_sorted
+  6247-6282     36  same since A4              born Ken8     Cairn.page_ahead
+  6284-6285      2  same since A4              born A4       Cairn.v15_long
+  6287-6289      3  same since A4              born A4       Cairn.v15_room
+  6291-6319     29  same since A4              born A4       Cairn.v15_read_on
+  6321-6330     10  same since A4              born A4       Cairn.v15_values
+  6332-6348     17  same since A4              born A4       Cairn.v15_devices
+  6350-6374     25  same since A4              born A4       Cairn.v15_fit_rank
+  6376-6405     30  same since A4              born A4       Cairn.v15_picks
+  6408-6438     31  changed after A4           born A4       Cairn.v15_burst
+  6440-6482     43  changed after A4           born Ken8     Cairn.more_pages
+  6484-6502     19  same since Ken8            born Ken8     Cairn.cap_ignored
+  6504-6511      8  same since Ken8            born Ken8     Cairn.cheapest_here
+  6513-6518      6  changed after A4           born Ken8     Cairn.wider_hold
+  6520-6526      7  same since Ken8            born Ken8     Cairn.note_facts
+  6528-6530      3  same since Ken8            born Ken8     Cairn.lists_things
+  6532-6588     57  same since Ken8            born Ken8     Cairn.fill_facts
+  6590-6612     23  same since Ken8            born Ken8     Cairn.show_links
+  6614-6647     34  same since A2              born Ken8     Cairn.cap_template
+  6649-6679     31  same since A2              born A2       Cairn.shelf_args
+  6681-6690     10  same since Ken8            born Ken8     Cairn.cap_keys
+  6692-6718     27  same since Ken8            born Ken8     Cairn.cap_modes
+  6720-6763     44  changed after A4           born Ken8     Cairn.list_below
+  6765-6787     23  same since Ken8            born Ken8     Cairn.cheaper_rows
+  6790-6873     84  changed after A4           born Ken8     Cairn.u1_repick
+  6876-6899     24  same since Ken8            born Ken8     Cairn.u2_new_budget
+  6902-6914     13  same since Ken8            born Ken8     Cairn.below_cart
+  6916-6930     15  same since Ken8            born Ken8     Cairn.title_key
+  6932-6955     24  same since Ken8            born Ken8     Cairn.hunt_words
+  6957-6967     11  same since Ken8            born Ken8     Cairn.cheap_sizes
+  6969-6972      4  same since Ken8            born Ken8     Cairn.rows_of_item
+  6975-7006     32  same since A4              born Ken8     Cairn.hunt_cheaper
+  7008-7022     15  same since A3              born A3       Cairn.pointer_values
+  7025-7040     16  changed after A4           born A3       Cairn.short_forms
+  7042-7184    143  changed after A4           born Ken8     Cairn.hunt_item
+  7187-7243     57  same since Ken8            born Ken8     Cairn.hunt_fits
+  7245-7253      9  same since Ken8            born Ken8     Cairn.department_arg
+  7255-7293     39  same since Ken8            born Ken8     Cairn.value_walk
+  7295-7330     36  same since Ken8            born Ken8     Cairn.unread_pages
+  7332-7341     10  same since Ken8            born Ken8     Cairn.call_mark
+  7343-7350      8  same since Ken8            born Ken8     Cairn.note_read
+  7352-7357      6  same since Ken8            born Ken8     Cairn.query_is_new
+  7360-7389     30  same since Ken8            born Ken8     Cairn.last_page_first
+  7392-7400      9  same since Ken8            born Ken8     Cairn.names_code
+  7402-7408      7  same since Ken8            born Ken8     Cairn.first_look
+  7411-7434     24  same since Ken8            born Ken8     Cairn.shorter_search
+  7438-7521     84  same since Ken8            born Ken8     Cairn.not_x_pass
+  7524-7559     36  same since A4              born Ken8     Cairn.learn_words
+  7561-7562      2  same since Ken8            born Ken8     Cairn.lone_store
+  7564-7567      4  same since Ken8            born Ken8     Cairn.head_word
+  7569-7582     14  same since Ken8            born Ken8     Cairn.lone_words
+  7584-7588      5  same since Ken8            born Ken8     Cairn.lone_line
+  7590-7635     46  same since Ken8            born Ken8     Cairn.lone_read
+  7637-7654     18  same since Ken8            born Ken8     Cairn.lone_open
+  7656-7676     21  same since Ken8            born Ken8     Cairn.lone_probe
+  7678-7729     52  same since Ken8            born Ken8     Cairn.lone_more
+  7731-7759     29  same since Ken8            born Ken8     Cairn.lone_values
+  7761-7874    114  changed after A4           born Ken8     Cairn.first_moves
+  7876-7879      4  same since Ken8            born Ken8     Cairn.page_text
+  7881-7893     13  same since Ken8            born Ken8     Cairn.more_rows_for_keys
+  7895-7904     10  same since A2              born Ken8     Cairn.observe
+  7906-7952     47  same since Ken8            born Ken8     Cairn.widen
+  7954-7975     22  changed after A4           born Ken8     Cairn.widen_singly
+  7977-7986     10  same since Ken8            born Ken8     Cairn.item_for
+  7988-8004     17  same since Ken8            born Ken8     Cairn.stated_needs
+  8006-8021     16  same since Ken8            born Ken8     Cairn.drop_condition_musts
+  8023-8027      5  same since Ken8            born Ken8     Cairn.request_counts
+  8029-8037      9  same since Ken8            born Ken8     Cairn.stated_switch
+  8039-8049     11  changed after A4           born Ken8     Cairn.ready_to_ask
+  8051-8079     29  same since Ken8            born Ken8     Cairn.message_args
+  8081-8092     12  same since Ken8            born Ken8     Cairn.km_engine
+  8094-8107     14  same since A4              born Ken8     Cairn.km_interview
+  8109-8110      2  same since Ken8            born Ken8     Cairn.km_late_question
+  8112-8153     42  same since Ken8            born Ken8     Cairn.interview
+  8155-8184     30  same since Ken8            born Ken8     Cairn.late_question
+  8186-8212     27  same since Ken8            born Ken8     Cairn.search_template
+  8214-8229     16  same since A4              born Ken8     Cairn.value_words
+  8231-8237      7  same since A2              born Ken8     Cairn.value_forms
+  8239-8244      6  same since A2              born A2       Cairn.split_forms
+  8246-8247      2  same since Ken8            born Ken8     Cairn.floor_values
+  8249-8282     34  same since Ken8            born Ken8     Cairn.value_template
+  8284-8337     54  same since Ken8            born Ken8     Cairn.value_search
+  8339-8355     17  same since Ken8            born Ken8     Cairn.home_label
+  8357-8369     13  same since Ken8            born Ken8     Cairn.groups_for
+  8371-8429     59  same since Ken8            born Ken8     Cairn.ask_group
+  8431-8444     14  same since Ken8            born Ken8     Cairn.finish_ask
+  8446-8447      2  same since Ken8            born Ken8     Cairn.list_cap
+  8449-8451      3  same since Ken8            born Ken8     Cairn.list_now
+  8453-8460      8  same since Ken8            born Ken8     Cairn.next_ask
+  8462-8464      3  same since Ken8            born Ken8     Cairn.told_about
+  8466-8484     19  same since Ken8            born Ken8     Cairn.look_alikes
+  8486-8492      7  same since Ken8            born Ken8     Cairn.ask_text
+  8494-8502      9  same since A4              born Ken8     Cairn.fit_ask
+  8504-8527     24  same since Ken8            born Ken8     Cairn.ask_next
+  8529-8560     32  same since Ken8            born Ken8     Cairn.settle
+  8562-8574     13  same since Ken8            born Ken8     Cairn.answered_label
+  8576-8588     13  same since A3              born Ken8     Cairn.lane_keys
+  8590-8599     10  same since Ken8            born Ken8     Cairn.adopt_labels
+  8601-8624     24  same since Ken8            born Ken8     Cairn.owner_of
+  8626-8627      2  same since Ken8            born Ken8     Cairn.owns
+  8629-8632      4  same since Ken8            born Ken8     Cairn.records_of_item
+  8634-8717     84  changed after A4           born Ken8     Cairn.plan_lanes
+  8719-8724      6  same since Ken8            born Ken8     Cairn.name_parts
+  8726-8737     12  same since Ken8            born Ken8     Cairn.item_said
+  8739-8741      3  same since Ken8            born Ken8     Cairn.question
+  8743-8749      7  same since Ken8            born Ken8     Cairn.samples
+  8751-8771     21  same since Ken8            born Ken8     Cairn.send
+  8773-8802     30  same since A4              born Ken8     Cairn.take_heard
+  8804-8811      8  same since A4              born Ken8     Cairn.hear
+  8813-8834     22  same since Ken8            born Ken8     Cairn.check_negatives
+  8837-8856     20  same since Ken8            born Ken8     Cairn.quiet_reply
+  8858-8922     65  same since A2              born Ken8     Cairn.gate
+  8924-8928      5  same since A2              born A2       Cairn.gate_cart
+  8930-8941     12  same since A2              born A2       Cairn.cart_total_said
+  8943-8953     11  same since A2              born Ken10    Cairn.order_figures
+  8955-8983     29  same since A2              born A2       Cairn.tell_total
+  8985-9002     18  same since Ken8            born Ken8     Cairn.spoken
+  9004-9016     13  same since Ken8            born Ken8     Cairn.loose_lines
+  9018-9084     67  changed after A4           born Ken8     Cairn.take_note
+  9086-9092      7  same since Ken8            born Ken8     Cairn.needs_now
+  9094-9131     38  same since Ken8            born Ken8     Cairn.evidence
+  9133-9136      4  same since Ken8            born Ken8     Cairn.cart_text
+  9138-9151     14  same since A2              born Ken8     Cairn.held_units
+  9153-9157      5  same since Ken8            born Ken8     Cairn.cart_ids
+  9159-9161      3  same since Ken8            born Ken8     Cairn.record_of
+  9163-9181     19  same since A4              born Ken8     Cairn.others
+  9183-9197     15  same since Ken8            born Ken8     Cairn.fit_index
+  9199-9204      6  same since Ken8            born Ken8     Cairn.fit_set
+  9206-9209      4  same since Ken8            born Ken8     Cairn.item_ids
+  9211-9221     11  same since Ken8            born Ken8     Cairn.link_system
+  9223-9226      4  same since Ken8            born Ken8     Cairn.link_holds
+  9228-9242     15  same since Ken8            born Ken8     Cairn.link_faults
+  9244-9261     18  same since Ken8            born Ken8     Cairn.series_for
+  9263-9273     11  same since Ken8            born Ken8     Cairn.pair_fits
+  9275-9300     26  same since Ken8            born Ken8     Cairn.screened
+  9303-9372     70  same since Ken8            born Ken8     Cairn.cheaper_set
+  9374-9399     26  same since A4              born Ken8     Cairn.fit_faults
+  9401-9432     32  same since Ken8            born Ken8     Cairn.fit_plan
+  9435-9459     25  same since Ken8            born Ken8     Cairn.cheapest_sets
+  9461-9468      8  same since Ken8            born Ken8     Cairn.missing_items
+  9470-9482     13  same since Ken8            born Ken8     Cairn.states_needs
+  9484-9506     23  same since Ken8            born Ken8     Cairn.fill_short_cart
+  9508-9524     17  same since Ken8            born Ken8     Cairn.part_shelves
+  9526-9531      6  same since Ken8            born Ken8     Cairn.fuller_label
+  9533-9540      8  same since Ken8            born Ken8     Cairn.named_label
+  9542-9583     42  same since Ken8            born Ken8     Cairn.line_faults
+  9585-9596     12  same since Ken8            born Ken8     Cairn.count_fixes
+  9598-9635     38  same since A2              born Ken8     Cairn.fix_counts
+  9637-9638      2  same since Ken8            born Ken8     Cairn.check_key
+  9640-9651     12  same since A4              born A3       Cairn.settle_refs
+  9653-9696     44  same since A4              born Ken8     Cairn.check_cart
+  9698-9704      7  same since Ken8            born Ken8     Cairn.refuse_trail
+  9706-9717     12  same since Ken8            born Ken8     Cairn.early_trail
+  9719-9721      3  same since Ken8            born Ken8     Cairn.page_read
+  9723-9869    147  changed after A4           born Ken8     Cairn.trail
+  9871-9912     42  same since Ken8            born Ken8     Cairn.start_clash
+  9915-9944     30  same since Ken8            born Ken8     Cairn.start_mismatch
+  9946-9955     10  same since Ken8            born Ken8     Cairn.silent_page
+  9957-9962      6  same since Ken8            born Ken8     Cairn.short_fields
+  9965-9985     21  same since Ken8            born Ken8     Cairn.holds_value
+  9987-9995      9  same since Ken8            born Ken8     Cairn.page_shows
+  9997-10000     4  same since Ken8            born Ken8     Cairn.of_shop
+ 10002-10006     5  same since Ken8            born Ken8     Cairn.link_values
+ 10008-10012     5  same since Ken8            born Ken8     Cairn.other_than
+ 10014-10025    12  same since Ken8            born Ken8     Cairn.link_clash
+ 10027-10150   124  same since Ken8            born Ken8     Cairn.walk_link
+ 10152-10159     8  same since Ken8            born Ken8     Cairn.silent_search
+ 10162-10180    19  same since A4              born Ken8     Cairn.partner_value
+ 10183-10199    17  same since Ken8            born Ken8     Cairn.sends_further
+ 10201-10202     2  same since Ken8            born Ken8     Cairn.not_maker_keys
+ 10204-10213    10  same since Ken8            born Ken8     Cairn.shop_rows
+ 10215-10224    10  same since Ken8            born Ken8     Cairn.opened_shop
+ 10226-10238    13  same since Ken8            born Ken8     Cairn.store_kept
+ 10240-10288    49  changed after A4           born Ken8     Cairn.find_link
+ 10290-10310    21  same since Ken8            born Ken8     Cairn.anchor_view
+ 10312-10313     2  same since Ken8            born Ken8     Cairn.offer_tool
+ 10315-10351    37  changed after A4           born Ken8     Cairn.reread_offers
+ 10353-10354     2  same since Ken8            born Ken8     Cairn.sold_out
+ 10356-10383    28  same since Ken8            born Ken8     Cairn.overrides
+ 10385-10403    19  same since Ken8            born Ken8     Cairn.override_hint
+ 10405-10421    17  same since Ken8            born Ken8     Cairn.support
+ 10424-10508    85  same since A4              born Ken8     Cairn.proof_hold
+ 10511-10591    81  same since Ken8            born Ken8     Cairn.slice_hold
+ 10593-10619    27  same since Ken8            born Ken8     Cairn.free_text_lines
+ 10621-10638    18  same since A4              born Ken8     Cairn.shows_need
+ 10640-10689    50  same since A2              born A2       Cairn.pointed_lines
+ 10691-10703    13  same since A2              born A2       Cairn.named_values
+ 10705-10726    22  same since A2              born A2       Cairn.read_pages
+ 10728-10730     3  changed after A4           born A2       Cairn.page_room
+ 10732-10734     3  same since A2              born A2       Cairn.page_spent
+ 10736-10737     2  same since A2              born A2       Cairn.search_floor
+ 10739-10744     6  changed after A4           born A2       Cairn.pages_wanted
+ 10747-10783    37  changed after A4           born A2       Cairn.value_ahead
+ 10785-10804    20  same since A2              born A2       Cairn.store_vocab
+ 10806-10816    11  same since A2              born A2       Cairn.split_word
+ 10818-10841    24  same since A2              born A2       Cairn.fresh_search
+ 10844-10873    30  same since A2              born A2       Cairn.split_search
+ 10875-10881     7  same since A2              born A2       Cairn.probe_noun
+ 10883-10896    14  same since A2              born A2       Cairn.probe_line
+ 10899-10978    80  same since A4              born A2       Cairn.value_probes
+ 10980-11024    45  same since Ken8            born Ken8     Cairn.cheaper_fit_hint
+ 11026-11046    21  same since Ken8            born Ken8     Cairn.swap_hint
+ 11048-11065    18  same since Ken8            born Ken8     Cairn.proven
+ 11067-11074     8  same since Ken8            born Ken8     Cairn.find_sold
+ 11076-11099    24  changed after A4           born Ken8     Cairn.replacements
+ 11101-11112    12  same since A3              born Ken8     Cairn.audit
+ 11114-11152    39  same since A3              born A3       Cairn.audit_once
+ 11154-11179    26  same since A4              born Ken8     Cairn.audit_call
+ 11181-11221    41  changed after A4           born A2       Cairn.audit_order
+ 11223-11228     6  same since Ken8            born Ken8     Cairn.audit_fits
+ 11230-11253    24  same since Ken8            born Ken8     Cairn.open_rows
+ 11255-11292    38  same since Ken8            born Ken8     Cairn.cart_calls
+ 11294-11328    35  changed after A4           born Ken8     Cairn.complete_cart
+ 11330-11380    51  changed after A4           born A3       Cairn.place_lines
+ 11382-11383     2  same since A4              born A3       Cairn.review_on
+ 11385-11386     2  same since A3              born A3       Cairn.review_mark
+ 11388-11391     4  same since A3              born A3       Cairn.review_lost
+ 11393-11396     4  same since A3              born A3       Cairn.plan_reject
+ 11398-11399     2  same since A3              born A3       Cairn.review_due
+ 11401-11409     9  same since A3              born A3       Cairn.review_owner
+ 11411-11415     5  same since A3              born A3       Cairn.review_affordable
+ 11417-11447    31  same since A4              born A3       Cairn.review_plan
+ 11450-11515    66  same since A4              born A3       Cairn.review_buy
+ 11518-11573    56  changed after A4           born A3       Cairn.last_chance
+ 11575-11579     5  same since Ken8            born Ken8     Cairn.is_buy
+ 11581-11585     5  same since Ken8            born Ken8     Cairn.is_refuse
+ 11587-11602    16  changed after A4           born Ken8     Cairn.offered
+ 11604-11618    15  same since Ken8            born Ken8     Cairn.quiet
+ 11620-11649    30  same since Ken8            born Ken8     Cairn.resolve_ids
+ 11651-11655     5  same since Ken8            born Ken8     Cairn.cart_sets
+ 11657-11662     6  same since Ken8            born Ken8     Cairn.whole_removal
+ 11664-11710    47  changed after A4           born Ken8     Cairn.note_cart
+ 11712-11717     6  same since Ken8            born Ken8     Cairn.show
+ 11719-11725     7  same since Ken8            born Ken8     Cairn.compare_target
+ 11727-11739    13  same since A2              born Ken8     Cairn.compare_room
+ 11741-11767    27  same since Ken8            born Ken8     Cairn.join_opens
+ 11769-12218   450  changed after A4           born Ken8     Cairn.run_calls
+ 12220-12226     7  same since Ken8            born Ken8     Cairn.can_refuse
+ 12228-12325    98  changed after A4           born Ken8     Cairn.finish
+ 12327-12337    11  same since Ken8            born Ken8     Cairn.trim
+ 12339-12372    34  changed after A4           born Ken8     Cairn.run
+ 12374-12380     7  same since Ken8            born Ken8     Cairn.work
+ 12382-12390     9  same since Ken8            born Ken8     Cairn.answer_open_calls
+ 12392-12468    77  same since A4              born Ken8     Cairn.turns
+ 12588-12596     9  same since A2              born A2       _km_store_words
+ 12779-12781     3  same since Ken8            born Ken8     _km_codes
+ 12783-12788     6  same since Ken8            born Ken8     _km_code_hit
+ 12790-12808    19  changed after A4           born Ken8     _km_fit_marks
+ 12810-12814     5  same since Ken8            born Ken8     _km_series_marks
+ 12816-12822     7  same since Ken8            born Ken8     _km_failed
+ 12824-12835    12  same since Ken8            born Ken8     _km_plain
+ 12837-12839     3  same since Ken8            born Ken8     _km_block_value
+ 12841-12848     8  same since Ken8            born Ken8     _km_pair
+ 12850-12876    27  same since Ken8            born Ken8     _km_split_fields
+ 12878-12913    36  same since Ken8            born Ken8     _km_attr_block
+ 12915-12939    25  same since Ken8            born Ken8     _km_record_text
+ 12941-12953    13  same since Ken8            born Ken8     _km_table_text
+ 12955-12982    28  same since Ken8            born Ken8     _km_records_text
+ 12984-12990     7  same since Ken8            born Ken8     _km_block_text
+ 12992-13022    31  same since Ken8            born Ken8     _km_pairs_block
+ 13024-13033    10  same since Ken8            born Ken8     _km_column_rows
+ 13035-13038     4  same since Ken8            born Ken8     _km_id_texts
+ 13040-13046     7  same since Ken8            born Ken8     _km_keyed_rows
+ 13048-13049     2  same since Ken8            born Ken8     _km_holds_id
+ 13051-13060    10  same since Ken8            born Ken8     _km_flat_block
+ 13062-13066     5  same since Ken8            born Ken8     _km_restore_field
+ 13068-13094    27  same since Ken8            born Ken8     _km_restore
+ 13096-13108    13  same since Ken8            born Ken8     _km_join_twins
+ 13110-13131    22  same since Ken8            born Ken8     _km_fold_twins
+ 13133-13137     5  same since Ken8            born Ken8     _km_dump
+ 13139-13148    10  same since Ken8            born Ken8     _km_clip
+ 13150-13178    29  same since Ken8            born Ken8     _km_json_obj
+ 13180-13182     3  same since Ken8            born Ken8     _km_words
+ 13184-13185     2  same since Ken8            born Ken8     _km_snake
+ 13187-13188     2  same since Ken8            born Ken8     _km_stem
+ 13190-13196     7  same since Ken8            born Ken8     _km_roots
+ 13198-13199     2  same since Ken8            born Ken8     _km_spelled
+ 13201-13204     4  same since Ken8            born Ken8     _km_names
+ 13206-13208     3  same since Ken8            born Ken8     _km_same_prop
+ 13210-13216     7  same since Ken8            born Ken8     _km_value_words
+ 13218-13219     2  same since Ken8            born Ken8     _km_states
+ 13221-13229     9  same since Ken8            born Ken8     _km_near_word
+ 13231-13232     2  same since Ken8            born Ken8     _km_nearly
+ 13234-13241     8  same since Ken8            born Ken8     _km_key_rank
+ 13243-13250     8  same since Ken8            born Ken8     _km_absent_wanted
+ 13252-13258     7  same since Ken8            born Ken8     _km_figure_run
+ 13260-13261     2  same since Ken8            born Ken8     _km_run_in
+ 13263-13279    17  same since Ken8            born Ken8     _km_bound_said
+ 13287-13298    12  same since A2              born A2       _km_unframed
+ 13300-13321    22  same since A4              born A2       _km_relation_said
+ 13323-13327     5  same since Ken8            born Ken8     _km_kinds
+ 13329-13344    16  same since Ken8            born Ken8     _km_fits_kind
+ 13346-13405    60  same since Ken8            born Ken8     _km_shape
+ 13407-13412     6  same since Ken8            born Ken8     _km_items
+ 13414-13418     5  same since Ken8            born Ken8     _km_fit_words
+ 13420-13425     6  same since Ken8            born Ken8     _km_link_parts
+ 13427-13429     3  same since Ken8            born Ken8     _km_link_words
+ 13431-13440    10  same since Ken8            born Ken8     _km_count
+ 13442-13445     4  same since Ken8            born Ken8     _km_id_like
+ 13447-13460    14  same since Ken8            born Ken8     _km_learn_id
+ 13462-13473    12  same since Ken8            born Ken8     _km_sendable
+ 13475-13484    10  same since Ken8            born Ken8     _km_fact_block
+ 13486-13496    11  same since Ken8            born Ken8     _km_soft
+ 13498-13509    12  same since Ken8            born Ken8     _km_filler
+ 13511-13516     6  same since Ken8            born Ken8     _km_says
+ 13520-13527     8  same since Ken8            born Ken8     KM_Item.__init__
+ 13532-13700   169  same since A2              born Ken8     KmAsk.__init__
+ 13702-13703     2  same since Ken8            born Ken8     KmAsk.left
+ 13705-13706     2  same since Ken8            born Ken8     KmAsk.clock
+ 13708-13709     2  same since Ken8            born Ken8     KmAsk.model_room
+ 13711-13713     3  same since Ken8            born Ken8     KmAsk.rushed
+ 13715-13716     2  same since Ken8            born Ken8     KmAsk.msgs_free
+ 13718-13719     2  same since Ken8            born Ken8     KmAsk.cart_mark
+ 13721-13723     3  same since Ken8            born Ken8     KmAsk.page_tools
+ 13725-13730     6  same since Ken8            born Ken8     KmAsk.facts_tool
+ 13732-13733     2  same since Ken8            born Ken8     KmAsk.compare_facts
+ 13735-13737     3  same since Ken8            born Ken8     KmAsk.compare_bare
+ 13739-13740     2  same since Ken8            born Ken8     KmAsk.gate_due
+ 13742-13744     3  same since Ken8            born Ken8     KmAsk.tail
+ 13746-13749     4  same since Ken8            born Ken8     KmAsk.judges
+ 13751-13765    15  same since Ken8            born Ken8     KmAsk.think
+ 13767-13772     6  same since Ken8            born Ken8     KmAsk.pace
+ 13774-13833    60  same since A4              born Ken8     KmAsk.call_model
+ 13835-13845    11  same since A2              born Ken8     KmAsk.ask_json
+ 13847-13849     3  same since Ken8            born Ken8     KmAsk.act
+ 13851-13912    62  changed after A4           born Ken8     KmAsk.act_now
+ 13914-13935    22  same since Ken8            born Ken8     KmAsk.unspelled
+ 13937-13965    29  changed after A4           born Ken8     KmAsk.described
+ 13967-14013    47  changed after A4           born Ken8     KmAsk.ledger
+ 14015-14026    12  same since Ken8            born Ken8     KmAsk.ident
+ 14028-14038    11  same since Ken8            born Ken8     KmAsk.learn_rows
+ 14040-14071    32  same since A2              born Ken8     KmAsk.absorb
+ 14073-14087    15  same since Ken8            born Ken8     KmAsk.labels
+ 14089-14108    20  same since Ken8            born Ken8     KmAsk.category_key
+ 14110-14166    57  same since Ken8            born Ken8     KmAsk.key_table
+ 14168-14180    13  same since Ken8            born Ken8     KmAsk.not_stated
+ 14183-14198    16  same since Ken8            born Ken8     KmAsk.twins
+ 14200-14209    10  same since Ken8            born Ken8     KmAsk.item_groups
+ 14211-14218     8  same since Ken8            born Ken8     KmAsk.single_target
+ 14220-14227     8  same since Ken8            born Ken8     KmAsk.price_of
+ 14229-14235     7  same since Ken8            born Ken8     KmAsk.buyable
+ 14237-14252    16  same since Ken8            born Ken8     KmAsk.records_in
+ 14254-14259     6  same since Ken8            born Ken8     KmAsk.note_view
+ 14261-14291    31  same since A4              born Ken8     KmAsk.read_shape
+ 14293-14306    14  same since A4              born Ken8     KmAsk.paging
+ 14308-14314     7  same since Ken8            born Ken8     KmAsk.note_facts
+ 14316-14318     3  same since Ken8            born Ken8     KmAsk.lists_things
+ 14320-14376    57  same since Ken8            born Ken8     KmAsk.fill_facts
+ 14378-14412    35  same since A2              born Ken8     KmAsk.cap_template
+ 14414-14417     4  same since Ken8            born Ken8     KmAsk.unnamed_cap
+ 14419-14449    31  same since A2              born A2       KmAsk.shelf_args
+ 14451-14460    10  same since Ken8            born Ken8     KmAsk.cap_keys
+ 14462-14488    27  same since Ken8            born Ken8     KmAsk.cap_modes
+ 14490-14503    14  same since Ken8            born Ken8     KmAsk.read_on
+ 14505-14519    15  same since Ken8            born Ken8     KmAsk.title_key
+ 14521-14530    10  same since Ken8            born Ken8     KmAsk.call_mark
+ 14532-14538     7  same since Ken8            born Ken8     KmAsk.note_read
+ 14540-14545     6  same since Ken8            born Ken8     KmAsk.query_is_new
+ 14547-14556    10  same since A2              born Ken8     KmAsk.observe
+ 14558-14604    47  same since Ken8            born Ken8     KmAsk.widen
+ 14606-14627    22  changed after A4           born Ken8     KmAsk.widen_singly
+ 14629-14657    29  same since Ken8            born Ken8     KmAsk.message_args
+ 14659-14719    61  same since A3              born Ken8     KmAsk.interview
+ 14721-14743    23  same since A2              born A2       KmAsk.request_names
+ 14746-14747     2  same since A2              born A2       KmAsk.names_in
+ 14749-14793    45  same since A2              born A2       KmAsk.open_hints
+ 14795-14827    33  same since A2              born A2       KmAsk.story_hints
+ 14829-14845    17  same since A2              born A2       KmAsk.field_name
+ 14847-14863    17  same since A2              born A2       KmAsk.merge_story_hints
+ 14865-14888    24  changed after A4           born A2       KmAsk.next_hint
+ 14890-14917    28  changed after A4           born A2       KmAsk.ask_hinted
+ 14919-14920     2  same since A3              born A3       KmAsk.pairs_on
+ 14922-14938    17  same since A3              born A3       KmAsk.pair_partner
+ 14940-14955    16  same since A3              born A3       KmAsk.settle_pair
+ 14957-14960     4  changed after A4           born A3       KmAsk.scarce_size
+ 14962-14965     4  same since A3              born A3       KmAsk.scarce_lists
+ 14967-14985    19  same since A3              born A2       KmAsk.scarce_partner
+ 14987-15006    20  same since A3              born A3       KmAsk.scarce_partners
+ 15008-15039    32  same since A2              born Ken8     KmAsk.late_question
+ 15041-15073    33  same since Ken8            born Ken8     KmAsk.search_template
+ 15075-15093    19  same since A4              born Ken8     KmAsk.value_words
+ 15095-15128    34  same since Ken8            born Ken8     KmAsk.value_template
+ 15130-15209    80  same since Ken8            born Ken8     KmAsk.value_search
+ 15211-15226    16  same since Ken8            born Ken8     KmAsk.value_seen
+ 15228-15297    70  changed after A4           born Ken8     KmAsk.long_list
+ 15299-15323    25  changed after A4           born Ken8     KmAsk.value_pages
+ 15325-15341    17  same since Ken8            born Ken8     KmAsk.home_label
+ 15343-15357    15  changed after A4           born Ken8     KmAsk.groups_for
+ 15359-15421    63  changed after A4           born Ken8     KmAsk.ask_group
+ 15423-15449    27  changed after A4           born Ken8     KmAsk.finish_ask
+ 15451-15452     2  same since Ken8            born Ken8     KmAsk.list_cap
+ 15454-15470    17  changed after A4           born Ken8     KmAsk.list_now
+ 15472-15481    10  same since A3              born Ken8     KmAsk.next_ask
+ 15483-15485     3  same since Ken8            born Ken8     KmAsk.told_about
+ 15487-15505    19  same since Ken8            born Ken8     KmAsk.look_alikes
+ 15507-15513     7  same since Ken8            born Ken8     KmAsk.ask_text
+ 15515-15523     9  same since A4              born Ken8     KmAsk.fit_ask
+ 15525-15548    24  same since Ken8            born Ken8     KmAsk.ask_next
+ 15550-15596    47  changed after A4           born Ken8     KmAsk.settle
+ 15598-15610    13  same since Ken8            born Ken8     KmAsk.answered_label
+ 15612-15624    13  changed after A4           born Ken8     KmAsk.lane_keys
+ 15626-15636    11  same since Ken8            born Ken8     KmAsk.adopt_labels
+ 15638-15662    25  same since Ken8            born Ken8     KmAsk.owner_of
+ 15664-15665     2  same since Ken8            born Ken8     KmAsk.owns
+ 15667-15670     4  same since Ken8            born Ken8     KmAsk.records_of_item
+ 15672-15785   114  changed after A4           born Ken8     KmAsk.plan_lanes
+ 15787-15796    10  same since Ken8            born Ken8     KmAsk.key_carriers
+ 15798-15808    11  same since Ken8            born Ken8     KmAsk.keys_first
+ 15810-15815     6  same since Ken8            born Ken8     KmAsk.name_parts
+ 15817-15828    12  same since Ken8            born Ken8     KmAsk.item_said
+ 15830-15832     3  same since Ken8            born Ken8     KmAsk.question
+ 15834-15840     7  same since Ken8            born Ken8     KmAsk.samples
+ 15842-15862    21  changed after A4           born Ken8     KmAsk.send
+ 15864-15898    35  same since A4              born Ken8     KmAsk.take_heard
+ 15900-15950    51  changed after A4           born Ken8     KmAsk.hear
+ 15952-15970    19  same since Ken8            born Ken8     KmAsk.heard_key
+ 15972-15995    24  same since A4              born Ken8     KmAsk.plain_value
+ 15998-16017    20  same since Ken8            born Ken8     KmAsk.quiet_reply
+ 16019-16036    18  same since Ken8            born Ken8     KmAsk.spoken
+ 16038-16050    13  same since Ken8            born Ken8     KmAsk.loose_lines
+ 16052-16132    81  changed after A4           born Ken8     KmAsk.take_note
+ 16134-16164    31  same since A4              born Ken8     KmAsk.name_needs
+ 16166-16184    19  same since Ken8            born Ken8     KmAsk.dropped_by_value
+ 16186-16192     7  same since Ken8            born Ken8     KmAsk.scaled_same
+ 16194-16233    40  same since Ken8            born Ken8     KmAsk.drop_folded
+ 16235-16241     7  same since Ken8            born Ken8     KmAsk.needs_now
+ 16243-16256    14  same since A2              born Ken8     KmAsk.held_units
+ 16258-16262     5  same since Ken8            born Ken8     KmAsk.cart_ids
+ 16264-16278    15  same since Ken8            born Ken8     KmAsk.fit_index
+ 16280-16283     4  same since Ken8            born Ken8     KmAsk.item_ids
+ 16285-16301    17  same since Ken8            born Ken8     KmAsk.part_shelves
+ 16303-16313    11  changed after A4           born Ken8     KmAsk.early_trail
+ 16315-16328    14  same since Ken8            born Ken8     KmAsk.link_mismatch
+ 16330-16342    13  same since Ken8            born Ken8     KmAsk.names_property
+ 16344-16346     3  same since Ken8            born Ken8     KmAsk.page_read
+ 16348-16353     6  same since Ken8            born Ken8     KmAsk.spare_view
+ 16355-16360     6  same since Ken8            born Ken8     KmAsk.same_listing
+ 16362-16364     3  same since Ken8            born Ken8     KmAsk.link_read
+ 16366-16368     3  same since Ken8            born Ken8     KmAsk.split_view
+ 16370-16401    32  same since Ken8            born Ken8     KmAsk.open_link
+ 16403-16538   136  same since A4              born Ken8     KmAsk.trail
+ 16540-16552    13  same since A4              born A3       KmAsk.partner_said
+ 16554-16560     7  same since Ken8            born Ken8     KmAsk.keep_ref
+ 16562-16563     2  same since Ken8            born Ken8     KmAsk.not_maker_keys
+ 16565-16574    10  same since Ken8            born Ken8     KmAsk.shop_rows
+ 16576-16585    10  same since Ken8            born Ken8     KmAsk.opened_shop
+ 16587-16598    12  same since Ken8            born Ken8     KmAsk.of_shop
+ 16600-16615    16  same since Ken8            born Ken8     KmAsk.value_only
+ 16617-16632    16  same since Ken8            born Ken8     KmAsk.link_search
+ 16634-16649    16  same since Ken8            born Ken8     KmAsk.link_page
+ 16651-16659     9  same since Ken8            born Ken8     KmAsk.link_rows
+ 16661-16701    41  same since Ken8            born Ken8     KmAsk.find_link
+ 16703-16704     2  same since Ken8            born Ken8     KmAsk.sold_out
+ 16706-16714     9  same since Ken8            born Ken8     KmAsk.price_cap
+ 16716-16734    19  same since Ken8            born Ken8     KmAsk.bound_verdict
+ 16736-16740     5  same since Ken8            born Ken8     KmAsk.item_of
+ 16742-16752    11  same since Ken8            born Ken8     KmAsk.figure_stated
+ 16754-16758     5  same since Ken8            born Ken8     KmAsk.store_rank
+ 16760-16818    59  same since Ken8            born Ken8     KmAsk.key_verdict
+ 16820-16830    11  same since Ken8            born Ken8     KmAsk.candidates
+ 16832-16840     9  same since Ken8            born Ken8     KmAsk.price_fits
+ 16842-16846     5  same since Ken8            born Ken8     KmAsk.other_unit
+ 16848-16856     9  same since Ken8            born Ken8     KmAsk.over_lines
+ 16858-16862     5  same since Ken8            born Ken8     KmAsk.ref_need
+ 16864-16876    13  same since Ken8            born Ken8     KmAsk.unfit
+ 16878-16887    10  same since Ken8            born Ken8     KmAsk.figure_conflict
+ 16889-16904    16  same since Ken8            born Ken8     KmAsk.code_fit
+ 16906-16910     5  same since Ken8            born Ken8     KmAsk.foreign
+ 16912-16916     5  same since Ken8            born Ken8     KmAsk.show
+ 16918-16924     7  same since Ken8            born Ken8     KmAsk.compare_target
+ 16926-16938    13  same since A2              born Ken8     KmAsk.compare_room
+ 16941-16959    19  same since A4              born Ken8     agent_main

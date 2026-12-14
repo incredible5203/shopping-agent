@@ -1,0 +1,42 @@
+################ race 51
+   w-4b2b46: search tools ['hunt', 'itemsBag']; keys read as a price cap {('hunt', 'capLimit'): 902}
+   w-6000c8: search tools ['ExploreShelf', 'MyItemsSummary', 'SearchListings']; keys read as a price cap {}
+   w-796213: search tools ['bagList', 'queryItems']; keys read as a price cap {}
+   world     agent      runs  steps  searches (empty)  capped searches: runs with one / per run / falling caps per run / first at step   opens  cart writes  msgs   pass with a capped search / without
+   w-4b2b46  XING        60   42.4   19.2 ( 0.2)         53% /  2.5 /  0.8 /   24                                  18.5   1.6       2.00    34% of 32 /  29% of 28
+   w-4b2b46  sasu_v8     60   49.0   25.4 ( 0.5)         80% /  7.3 /  1.9 /   26                                  18.6   1.9       2.00    19% of 48 /  50% of 12
+   w-4b2b46  train       60   40.9   20.2 ( 0.4)         72% /  5.3 /  1.5 /   25                                  15.9   1.7       1.93    14% of 43 /  24% of 17
+   w-6000c8  XING        60   38.5   17.2 ( 0.2)          0% /  0.0 /  0.0 /    0                                  15.6   1.4       3.00     -  of  0 /  22% of 60
+   w-6000c8  sasu_v8     60   38.8   20.0 ( 0.5)          0% /  0.0 /  0.0 /    0                                  13.6   1.2       2.83     -  of  0 /  28% of 60
+   w-6000c8  train       60   31.5   15.9 ( 0.2)          0% /  0.0 /  0.0 /    0                                  10.6   1.1       2.63     -  of  0 /  25% of 60
+   w-796213  XING        60   50.4   25.1 ( 0.3)          0% /  0.0 /  0.0 /    0                                  19.8   1.3       3.00     -  of  0 /  28% of 60
+   w-796213  sasu_v8     60   48.8   24.5 ( 0.2)          0% /  0.0 /  0.0 /    0                                  18.8   1.4       3.00     -  of  0 /  30% of 60
+   w-796213  train       60   43.4   21.3 ( 0.3)          0% /  0.0 /  0.0 /    0                                  16.5   1.5       2.98     -  of  0 /  23% of 60
+################ race 52
+   w-0a1d70: search tools ['ItemsQuery', 'SummaryMyItems']; keys read as a price cap {('ItemsQuery', 'UpTo'): 1695}
+   w-8e8aeb: search tools ['query_listings', 'sift_inventory']; keys read as a price cap {('sift_inventory', 'cap'): 507}
+   w-b8a5cf: search tools ['listings_query', 'shelf_narrow', 'summary_my_items']; keys read as a price cap {('shelf_narrow', 'at_most'): 131}
+   world     agent      runs  steps  searches (empty)  capped searches: runs with one / per run / falling caps per run / first at step   opens  cart writes  msgs   pass with a capped search / without
+   w-0a1d70  XING        60   56.0   27.8 ( 1.0)         73% /  6.2 /  1.2 /   23                                  24.5   1.3       2.00    39% of 44 /  56% of 16
+   w-0a1d70  sasu_v8     60   57.7   30.0 ( 0.4)         78% / 11.6 /  3.6 /   26                                  23.6   1.5       1.98    30% of 47 /  62% of 13
+   w-0a1d70  train       60   56.8   30.4 ( 0.5)         77% / 10.5 /  3.1 /   24                                  22.3   1.6       1.92    28% of 46 /  64% of 14
+   w-8e8aeb  XING        60   43.6   17.4 ( 0.8)         30% /  1.9 /  0.6 /   29                                  20.7   1.6       2.92    50% of 18 /  36% of 42
+   w-8e8aeb  sasu_v8     60   47.0   22.9 ( 0.8)         35% /  3.9 /  1.6 /   51                                  17.7   2.1       3.00    29% of 21 /  46% of 39
+   w-8e8aeb  train       60   43.2   20.7 ( 0.6)         37% /  2.7 /  1.0 /   23                                  16.5   1.9       2.98    27% of 22 /  24% of 38
+   w-b8a5cf  XING        60   57.7   28.9 ( 1.4)         25% /  0.8 /  0.0 /   41                                  22.6   3.2       2.00    47% of 15 /  31% of 45
+   w-b8a5cf  sasu_v8     60   65.8   35.5 ( 2.1)         28% /  0.7 /  0.0 /    9                                  23.3   3.8       1.98    35% of 17 /  19% of 43
+   w-b8a5cf  train       60   60.6   33.6 ( 2.0)         23% /  0.7 /  0.0 /   28                                  20.5   3.5       1.93    36% of 14 /  26% of 46
+################ race 53
+   w-0ce5e4: search tools ['bag_items', 'hunt_items', 'list_range']; keys read as a price cap {}
+   w-3c4469: search tools ['bagItems', 'seekItems']; keys read as a price cap {}
+   w-ee5000: search tools ['SeekListings']; keys read as a price cap {('SeekListings', 'PriceCap'): 1314}
+   world     agent      runs  steps  searches (empty)  capped searches: runs with one / per run / falling caps per run / first at step   opens  cart writes  msgs   pass with a capped search / without
+   w-0ce5e4  XING        60   46.0   25.3 ( 1.4)          0% /  0.0 /  0.0 /    0                                  14.8   2.4       2.67     -  of  0 /  35% of 60
+   w-0ce5e4  sasu_v8     60   63.7   34.3 ( 1.2)          0% /  0.0 /  0.0 /    0                                  21.8   3.8       2.70     -  of  0 /  33% of 60
+   w-0ce5e4  train       60   57.0   30.7 ( 1.2)          0% /  0.0 /  0.0 /    0                                  19.6   2.9       2.58     -  of  0 /  23% of 60
+   w-3c4469  XING        60   66.2   30.3 ( 1.5)          0% /  0.0 /  0.0 /    0                                  29.7   3.1       2.00     -  of  0 /   5% of 60
+   w-3c4469  sasu_v8     60   69.8   32.9 ( 1.8)          0% /  0.0 /  0.0 /    0                                  29.0   4.8       2.00     -  of  0 /   0% of 60
+   w-3c4469  train       60   61.0   28.1 ( 1.5)          0% /  0.0 /  0.0 /    0                                  26.1   3.7       2.00     -  of  0 /   0% of 60
+   w-ee5000  XING        60   47.8   18.9 ( 0.3)         45% /  4.5 /  0.8 /   22                                  23.6   2.4       2.00    33% of 27 /  27% of 33
+   w-ee5000  sasu_v8     60   58.2   26.3 ( 0.2)         63% /  9.2 /  2.4 /   28                                  25.2   3.4       2.00    26% of 38 /  18% of 22
+   w-ee5000  train       60   56.3   27.4 ( 0.2)         67% /  8.2 /  1.8 /   28                                  23.2   2.5       2.00    20% of 40 /  15% of 20

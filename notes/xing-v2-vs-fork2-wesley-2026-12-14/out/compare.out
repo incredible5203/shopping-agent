@@ -1,0 +1,82 @@
+races [51, 52, 53]; harvested agents per race: 51: 25, 52: 23, 53: 20
+
+== 1. passes of 180 per race, by world (worlds in the order of their names) and by task shape ==
+  race 51: w-4b2b46 (budget 2, one-item tasks 9 of 30, field pass 23%); w-6000c8 (budget 3, one-item tasks 9 of 30, field pass 27%); w-796213 (budget 3, one-item tasks 13 of 30, field pass 32%)
+     agent        total   w-4b2b46  w-6000c8  w-796213    one-item  several   (harvested median per world: 14.0, 16.0, 20.0)
+     XING           49          19        13        17     31/62    18/118
+     sasu_v8        50          15        17        18     30/62    20/118
+     train          39          10        15        14     24/62    15/118
+     emerald        54          14        19        21     34/62    20/118
+     Pinnacle       53          14        18        21     33/62    20/118
+  race 52: w-0a1d70 (budget 2, one-item tasks 16 of 30, field pass 36%); w-8e8aeb (budget 3, one-item tasks 11 of 30, field pass 34%); w-b8a5cf (budget 2, one-item tasks 9 of 30, field pass 27%)
+     agent        total   w-0a1d70  w-8e8aeb  w-b8a5cf    one-item  several   (harvested median per world: 22.0, 22.0, 16.0)
+     XING           71          26        24        21     49/72    22/108
+     sasu_v8        60          22        24        14     43/72    17/108
+     train          54          22        15        17     39/72    15/108
+     emerald        63          25        23        15     48/72    15/108
+     Pinnacle       63          23        22        18     45/72    18/108
+  race 53: w-0ce5e4 (budget 3, one-item tasks 9 of 30, field pass 30%); w-3c4469 (budget 2, one-item tasks 4 of 30, field pass 1%); w-ee5000 (budget 2, one-item tasks 8 of 30, field pass 23%)
+     agent        total   w-0ce5e4  w-3c4469  w-ee5000    one-item  several   (harvested median per world: 19.0, 0.0, 14.0)
+     XING           42          21         3        18     15/42    27/138
+     sasu_v8        34          20         0        14     14/42    20/138
+     train          25          14         0        11     11/42    14/138
+     emerald        34          22         0        12     14/42    20/138
+     Pinnacle       31          19         0        12     16/42    15/138
+     Hero           44          24         0        20     19/42    25/138
+
+== 2. outcome classes and endings, per 180 runs (mean over the races an agent ran) ==
+     agent        races passed  process_requir request_not_me not_the_best_o needs_not_foun changes_missed did_not_finish   placed declined no-order  wrong-decline(one/several)
+     XING           3    54.0            69.3           37.3           10.3            0.7            0.0            8.3    139.3     32.3      8.3     4.0 / 6.0
+     sasu_v8        3    48.0            70.7           50.3           10.7            0.0            0.3            0.0    134.0     46.0      0.0     6.7 / 8.0
+     train          3    39.3            71.0           58.3            8.7            1.3            0.0            1.3    125.7     53.0      1.3     6.0 / 11.3
+     emerald        3    50.3            70.0           50.3            8.7            0.3            0.3            0.0    133.3     46.7      0.0     5.7 / 7.3
+     Pinnacle       3    49.0            73.7           48.3            8.3            0.0            0.3            0.3    137.7     42.0      0.3     4.7 / 7.3
+     Hero           1    44.0            83.0           47.0            6.0            0.0            0.0            0.0    136.0     44.0      0.0     1.0 / 7.0
+     termination codes seen: placed_order 2146, declined 704, no_final_order 30
+
+== 3. interview ==
+     agent        shape    runs  msgs/budget  first question lists 1 / 2 / 3 / 4+ props / none   held-back heard   passed when heard / not heard / task holds none
+     XING         one      176  2.48/2.48    35% /  65% /   0% /   0% /   0%       61% of  140      69% of  72 /  22% of  50 /  63% of  54
+     XING         several  364  2.36/2.43    31% /  38% /  31% /   0% /   0%       41% of  296      51% of  76 /   5% of 150 /  15% of 138
+     sasu_v8      one      176  2.45/2.48     0% /  99% /   1% /   0% /   0%       61% of  140      65% of  75 /  15% of  47 /  57% of  54
+     sasu_v8      several  364  2.36/2.43     1% /  97% /   2% /   0% /   1%       39% of  296      46% of  72 /   3% of 154 /  14% of 138
+     train        one      176  2.41/2.48     0% /  91% /   9% /   0% /   0%       60% of  140      58% of  72 /   6% of  50 /  54% of  54
+     train        several  364  2.29/2.43    31% /  63% /   4% /   0% /   2%       36% of  296      35% of  69 /   2% of 157 /  12% of 138
+     emerald      one      176  2.41/2.48     0% /  97% /   2% /   0% /   1%       64% of  140      70% of  76 /  17% of  46 /  65% of  54
+     emerald      several  364  2.36/2.43     0% /  97% /   2% /   0% /   1%       38% of  296      49% of  71 /   2% of 155 /  12% of 138
+     Pinnacle     one      176  2.46/2.48    52% /  48% /   0% /   0% /   0%       63% of  140      66% of  77 /  20% of  45 /  63% of  54
+     Pinnacle     several  364  2.38/2.43     1% /  67% /   4% /  29% /   0%       41% of  296      49% of  76 /   1% of 150 /  10% of 138
+     Hero         one       42  2.40/2.43     0% /  98% /   2% /   0% /   0%       63% of   30      68% of  19 /  18% of  11 /  33% of  12
+     Hero         several  138  2.19/2.30     0% /  99% /   1% /   0% /   0%       28% of   72      56% of  18 /   4% of  50 /  19% of  70
+
+== 3b. first-question size by world (one-item tasks): share of runs whose first message lists 1 property | held-back heard ==
+     agent        r51:4b2b46(b2) r51:6000c8(b3) r51:796213(b3) r52:0a1d70(b2) r52:8e8aeb(b3) r52:b8a5cf(b2) r53:0ce5e4(b3) r53:3c4469(b2) r53:ee5000(b2)
+     XING           6% |  65%  20    56% |  50%  16    69% |  54%  24     0% |  78%  18    73% |  81%  16     0% |  56%  16    94% |  50%  14     0% |  83%   6     0% |  30%  10  
+     sasu_v8        0% |  55%  20     0% |  56%  16     0% |  58%  24     0% |  78%  18     0% |  88%  16     0% |  44%  16     0% |  71%  14     0% |  50%   6     0% |  40%  10  
+     train          0% |  50%  20     0% |  62%  16     0% |  46%  24     0% |  72%  18     0% |  81%  16     0% |  50%  16     0% |  64%  14     0% |  83%   6     0% |  50%  10  
+     emerald        0% |  50%  20     0% |  53%  15     0% |  62%  24     0% |  67%  18     0% |  94%  16     0% |  62%  16     0% |  79%  14     0% |  83%   6     0% |  40%  10  
+     Pinnacle     100% |  65%  20     0% |  38%  16     0% |  54%  24   100% |  83%  18     0% |  81%  16   100% |  50%  16     0% |  79%  14   100% |  83%   6   100% |  40%  10  
+     Hero                        -                -                -                -                -                -   0% |  79%  14     0% |  67%   6     0% |  40%  10  
+
+== 4. the end of the run (means per run) ==
+     agent        shape   steps used/limit  first finish: steps left (median)  first finish refused with a note  finishing calls  cart writes  ended with no order
+     XING         one      33.3 /  41.1         7.0                  34%                  1.33          1.51          2%
+     XING         several  57.8 /  78.0        10.0                   0%                  0.94          2.27          6%
+     sasu_v8      one      33.6 /  41.1         4.5                  36%                  1.36          1.53          0%
+     sasu_v8      several  66.0 /  78.0         3.0                   0%                  1.00          3.22          0%
+     train        one      31.8 /  41.1         7.5                  40%                  1.38          1.65          2%
+     train        several  58.9 /  78.0         9.5                   0%                  1.01          2.56          0%
+     emerald      one      33.6 /  41.1         4.0                  35%                  1.35          1.65          0%
+     emerald      several  65.2 /  78.0         3.5                   0%                  1.01          3.29          0%
+     Pinnacle     one      33.2 /  41.1         5.0                  34%                  1.34          1.61          1%
+     Pinnacle     several  64.6 /  78.0         4.0                   0%                  1.00          3.32          0%
+     Hero         one      34.3 /  41.8         5.0                  36%                  1.36          1.57          0%
+     Hero         several  70.6 /  85.9         5.0                   0%                  1.00          4.77          0%
+
+== 5. task-paired against sasu_v8 (a task counts once per race; passes of its two runs compared) ==
+     agent        races  net passes/race   one-item   several   tasks better / worse / equal    by outcome class of the reference's failed runs the agent passed, and the reverse
+     XING           3      +6.0          +2.7      +3.3       41 /  22 / 207        won on: {'process_requirement_missed': 23, 'request_not_met': 23, 'not_the_best_option': 16, 'changes_missed': 1}; lost as: {'process_requirement_missed': 18, 'request_not_met': 10, 'not_the_best_option': 6, 'did_not_finish': 2}
+     train          3      -8.7          -4.3      -4.3       19 /  38 / 213        won on: {'process_requirement_missed': 13, 'request_not_met': 10, 'not_the_best_option': 6, 'changes_missed': 1}; lost as: {'process_requirement_missed': 28, 'request_not_met': 22, 'not_the_best_option': 4, 'did_not_finish': 3}
+     emerald        3      +2.3          +3.0      -0.7       31 /  22 / 217        won on: {'process_requirement_missed': 22, 'request_not_met': 19, 'not_the_best_option': 6, 'changes_missed': 1}; lost as: {'process_requirement_missed': 21, 'request_not_met': 8, 'not_the_best_option': 4, 'needs_not_found': 1}
+     Pinnacle       3      +1.0          +2.3      -1.3       22 /  20 / 228        won on: {'process_requirement_missed': 17, 'not_the_best_option': 9, 'request_not_met': 6}; lost as: {'process_requirement_missed': 22, 'request_not_met': 8, 'not_the_best_option': 2}
+     Hero           1     +10.0          +5.0      +5.0       11 /   3 /  76        won on: {'request_not_met': 9, 'process_requirement_missed': 6, 'not_the_best_option': 3}; lost as: {'process_requirement_missed': 4, 'request_not_met': 1}
