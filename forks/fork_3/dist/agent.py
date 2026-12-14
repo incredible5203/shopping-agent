@@ -19,6 +19,7 @@ VALIDATOR_EACH = 0.0067
 SPEND_CEILING = min(((cap - VALIDATOR_EACH * tasks) / tasks for cap, tasks in ((2.0, 30), (5.0, 90))))
 SPEND_GUESS = {('brief', HEAVY): 0.0058, ('plan', LIGHT): 0.0034, ('judge', HEAVY): 0.0188, ('judge', LIGHT): 0.0007, ('review', HEAVY): 0.0292, ('review', LIGHT): 0.0033, ('alts', HEAVY): 0.0065, ('loop', LIGHT): 0.0015, ('hear', LIGHT): 0.0003, ('shape', LIGHT): 0.0003, ('open', LIGHT): 0.0003, ('note', LIGHT): 0.0005}
 SPEND_PLAN = (0.0108, 0.0158, 0.0202, 0.0268, 0.0353)
+SPEND_LOOP = (0.0068, 0.0071, 0.0179, 0.0148, 0.029)
 SPEND_RESERVE = 3 * 0.0007
 RATES = {'anthropic/claude-haiku-5.5': (0.126, 0.011, 0.457), 'openai/gpt-6-luna': (0.125, 0.01, 0.5)}
 HEAVY_RATE = (2.0, 0.2, 10.0)
@@ -4991,6 +4992,8 @@ def _spend_fits(obj, kind, model):
     guess = _spend_guess(obj, kind, model)
     if guess > room:
         return False
+    if kind == 'plan' and _spend_side(model) == HEAVY:
+        return guess + SPEND_LOOP[min(max(len(obj.items), 1), len(SPEND_LOOP)) - 1] + SPEND_GUESS['judge', LIGHT] <= room
     return True
 
 
