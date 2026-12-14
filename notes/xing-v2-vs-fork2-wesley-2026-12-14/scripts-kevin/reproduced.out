@@ -1,0 +1,11 @@
+Reproduction of Wesley's fork_3 v0 review outputs (Kevin's builder session, December 14, 2026, about 17:20 UTC).
+Each script was run with python3 -I -B on the same inputs; 'identical' means diff found no difference.
+  plan_calls.py SOURCE m0 m0-long f3v0 -> out/plan_calls_f3v0.out: identical
+  pair_requests.py m0,m0-long f3v0 -> out/pair_requests_f3v0.out: identical
+  guard_variants.py m0 m0-long -> out/guard_variants_m0.out: identical
+  plan_agreement.py SOURCE m0,m0-long f3v0 -> out/plan_agreement_default.out: identical
+  plan_replay.py SOURCE plan-replay /dev/null 1.0 --read m0 m0-long -> out/plan_replay.out: identical
+  qualifying_pairs.py xing-v2 fork3-v0 fork2-v18 -> out/qualifying_pairs_suite160.out: identical
+  first_question_agreement.py CACHE(rebuilt from race53/raw) 53 sasu_v8 XING and 53 train XING -> out/first_question_agreement_race53.out lines 1-17: identical
+  the block over races 51-53 was not rebuilt
+Inputs: SOURCE = winners/research/xing-lineage-2026-12-14/sources/06b1adc2-b034-7c57-8000-8e1f4caa8b0e/agent.py; m0, m0-long, plan-replay under /work/_tensor/oro/local-runs/wesley-2026-12-14; f3v0 under /work/_tensor/oro/local-runs/kevin-2026-12-14; qualifying records under /work/_tensor/oro/local-runs/wesley-2026-12-14/qualifying.
