@@ -4,6 +4,9 @@ For the builder of v18 (v18-briefing.md). The default reference is arms/v17_j5k6
 in its fifth design and the planner rule in its final form. A build of v18 should hold the same code. Prints the
 functions that differ, the functions only one of them has, and the module-level constants that differ.
 
+With the spend ceiling raised for the light model (v18-briefing.md, section 2.3) the reference is
+arms/v17_j5k6_capl.py: give it as the second argument.
+
 Against arms/arm_v18_ref.py (the same with seven functions of class P returned to the source) three source helpers
 are expected to be missing from a build, because nothing calls them: CartLines.cheaper_read, CartLines.others,
 CartLines.showing_order.

@@ -13,9 +13,15 @@ Parts:
   0. tasks by size and world, and how many were sized from orders alone;
   1. the step limit: the largest step count any run reached on a task, by size;
   2. by size and group: runs, passes, how the runs ended, median step count of each ending;
-  3. with --fit STEPS_USED:GUESS@ITEMS,...: at each ceiling, the tasks whose first heavy call (the plan) fits under
-     fork_2's rule  cost so far + guessed cost + STEP_ROOM x steps left <= ceiling, taking each task's largest step
-     count as its limit. The guesses are the local ones (ceiling_report.py prints them); a race prompt may differ.
+  3. declines on tasks of three items or more: how much of the step limit the run had used, and the cart it had
+     (the last cart read: empty or never read, short of the task's size, whole);
+  4. the tasks of three items or more on which `train` declined with under 70% of the limit used: what `sasu_v8`,
+     XING and all agents did on the same tasks, and the same for the other tasks of that size;
+  5. with --fit ITEMS:GUESS,...: at each ceiling, the tasks whose first heavy call (the plan) fits under fork_2's
+     rule  cost so far + guessed cost + STEP_ROOM x steps left <= ceiling, taking each task's largest step count as
+     its limit. The guesses are the local ones (ceiling_report.py prints them); a race prompt may differ.
+
+A run's code in part 4: P passed, D declined, O ordered and failed, X ended otherwise; then its step count.
 
 usage: python3 -I -B race_by_size.py HARVEST_RAW CACHE_DIR RACE [--fit 1:0.021,2:0.024,...] [--used 4]
 """
@@ -126,8 +132,43 @@ for name, pick in groups:
         tot.update(runs=len(rs), passed=len(p), declined=len(d))
     print(f"   {name:11s} {'all':>5s} {tot['runs']:5d} {tot['passed']:5d} {tot['passed'] / max(tot['runs'], 1):5.0%} {tot['declined']:5d} {tot['declined'] / max(tot['runs'], 1):5.0%}")
 
+BIG = [t for t in size if size[t] >= 3]
+EARLY = 0.7
+print(f'\n3. declines on the {len(BIG)} tasks of three items or more: the share of the step limit used, and the cart at the end')
+print(f"   {'group':9s} {'runs':>5s} {'declined':>8s} | used >= 95% {'70-95%':>7s} {'under 70%':>9s} | cart of those under 70%: {'empty or unread':>15s} {'short':>6s} {'whole':>6s} | of the others: {'empty or unread':>15s} {'short':>6s} {'whole':>6s}")
+for name, pick in groups[:3]:
+    rs = [r for r in runs if pick(r['agent']) and size[r['task']] >= 3]
+    d = [r for r in rs if r['term'] == 'declined']
+    sh = [(r['steps'] / limit[r['task']], (r['cart'] or 0), size[r['task']]) for r in d]
+    def carts(xs):
+        return sum(c == 0 for _, c, n in xs), sum(0 < c < n for _, c, n in xs), sum(c >= n for _, c, n in xs)
+    e, o = carts([x for x in sh if x[0] < EARLY]), carts([x for x in sh if x[0] >= EARLY])
+    print(f"   {name:9s} {len(rs):5d} {len(d):8d} | {sum(x[0] >= .95 for x in sh):11d} {sum(EARLY <= x[0] < .95 for x in sh):7d} {sum(x[0] < EARLY for x in sh):9d} |"
+          f"                          {e[0]:15d} {e[1]:6d} {e[2]:6d} |                {o[0]:15d} {o[1]:6d} {o[2]:6d}")
+
+code = lambda r: ('P' if r['passed'] else 'D' if r['term'] == 'declined' else 'O' if r['term'] == 'placed_order' else 'X') + str(r['steps'])
+print(f'\n4. tasks of three items or more on which train declined with under {EARLY:.0%} of the step limit used')
+tot = collections.Counter()
+for t in sorted(BIG, key=lambda t: (size[t], limit[t])):
+    tr = [r for r in by_task[t] if r['agent'] == 'train']
+    early = [r for r in tr if r['term'] == 'declined' and r['steps'] < EARLY * limit[t]]
+    key = 'early' if early else 'rest'
+    for a in ('train', 'sasu_v8', 'XING'):
+        tot[key, a, 'passed'] += sum(r['passed'] for r in by_task[t] if r['agent'] == a)
+        tot[key, a, 'runs'] += sum(1 for r in by_task[t] if r['agent'] == a)
+    tot[key, 'all', 'passed'] += sum(r['passed'] for r in by_task[t])
+    tot[key, 'all', 'runs'] += len(by_task[t])
+    tot[key, 'tasks'] += 1
+    tot[key, 'nobody'] += not any(r['passed'] for r in by_task[t])
+    if early:
+        row = ' | '.join(f"{a} {' '.join(code(r) for r in by_task[t] if r['agent'] == a):11s}" for a in ('train', 'sasu_v8', 'XING'))
+        print(f"   {t} {world[t]} {size[t]} items, limit {limit[t]:3d} | {row} | all agents passed {sum(r['passed'] for r in by_task[t]):2d} of {len(by_task[t])}")
+for key, label in (('early', 'these tasks'), ('rest', 'the other tasks of three items or more')):
+    print(f"   {label}: {tot[key, 'tasks']} tasks ({tot[key, 'nobody']} that no agent passed); passed: "
+          + ', '.join(f"{a} {tot[key, a, 'passed']} of {tot[key, a, 'runs']}" for a in ('train', 'sasu_v8', 'XING', 'all')))
+
 if fit:
-    print('\n3. the plan as a heavy call: tasks where it fits under each ceiling (cost so far + guess + STEP_ROOM x steps left <= ceiling)')
+    print('\n5. the plan as a heavy call: tasks where it fits under each ceiling (cost so far + guess + STEP_ROOM x steps left <= ceiling)')
     print(f'   taken: ${BEFORE} spent before the plan, {used_each:g} steps used an item before it, a task\'s largest step count as its limit; guesses by size {fit}')
     print(f"   {'items':>5s} {'tasks':>6s} " + ' '.join(f'{"fits at $%.4f" % c:>16s} {"up to steps":>12s}' for c in CEILINGS))
     total = collections.Counter()

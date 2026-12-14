@@ -1,0 +1,86 @@
+race 53: 3600 runs of 20 agents on 90 tasks
+
+0. tasks by the number of items they want
+   w-0ce5e4  1 items: 10 (33%)  2 items:  3 (10%)  3 items:  9 (30%)  4 items:  8 (27%)  5 items:  0 ( 0%)   sized from orders alone: 12
+   w-3c4469  1 items:  4 (13%)  2 items:  4 (13%)  3 items: 12 (40%)  4 items:  7 (23%)  5 items:  3 (10%)   sized from orders alone: 28
+   w-ee5000  1 items:  8 (27%)  2 items:  4 (13%)  3 items: 14 (47%)  4 items:  4 (13%)  5 items:  0 ( 0%)   sized from orders alone: 9
+   all       1 items: 22 (24%)  2 items: 11 (12%)  3 items: 35 (39%)  4 items: 19 (21%)  5 items:  3 ( 3%)   sized from orders alone: 49
+
+1. the largest step count any run reached on a task (the task's step limit, or less), by size
+   1 items: 22 tasks; smallest 20, median 45, largest 46;  all: [20, 25, 37, 40, 40, 40, 43, 44, 44, 44, 44, 45, 45, 45, 45, 45, 46, 46, 46, 46, 46, 46]
+   2 items: 11 tasks; smallest 32, median 40, largest 46;  all: [32, 38, 39, 39, 40, 40, 43, 44, 45, 45, 46]
+   3 items: 35 tasks; smallest 40, median 87, largest 119;  all: [40, 40, 42, 43, 46, 46, 46, 46, 46, 52, 75, 77, 77, 77, 78, 84, 86, 87, 87, 93, 93, 93, 93, 94, 101, 102, 103, 103, 106, 107, 113, 115, 116, 117, 119]
+   4 items: 19 tasks; smallest 73, median 119, largest 145;  all: [73, 101, 101, 101, 101, 107, 111, 111, 116, 119, 120, 121, 121, 123, 123, 133, 139, 140, 145]
+   5 items:  3 tasks; smallest 116, median 122, largest 141;  all: [116, 122, 141]
+
+2. by size: runs, passes, how the runs ended, and the median step count of each ending
+   passes per agent: Hero 44, XING 42, StaffOnly 39, Cheer-up 38, success.com 37, ORO7 36, Knot 35, Knight 35, sasu_v8 34, emerald 34, Lecoo 33, kittiwake2 33, Pinnacle 31, Star 31, ghost-v2 28, MINATO 27, child 26, Curlew2 25, train 25, Cooooool 22
+   group       items  runs      passed    declined  ordered  other   steps: declined  ordered  passed
+   train           1    44    11   25%    11   25%       33      0                39       40      27
+   train           2    22     7   32%     5   23%       17      0                37       35      30
+   train           3    70     6    9%    28   40%       42      0                61       49      49
+   train           4    38     1    3%    16   42%       22      0                72       98     145
+   train           5     6     0    0%     6  100%        0      0                79        0       0
+   train         all   180    25   14%    66   37%
+   sasu_v8         1    44    14   32%    10   23%       34      0                42       39      42
+   sasu_v8         2    22     8   36%     3   14%       19      0                41       36      37
+   sasu_v8         3    70     7   10%    24   34%       46      0                84       50      45
+   sasu_v8         4    38     5   13%     5   13%       33      0               116      100     116
+   sasu_v8         5     6     0    0%     6  100%        0      0               122        0       0
+   sasu_v8       all   180    34   19%    48   27%
+   XING            1    44    15   34%     4    9%       37      3                45       40      40
+   XING            2    22     9   41%     0    0%       20      2                 0       32      30
+   XING            3    70    16   23%     7   10%       51     12                73       46      44
+   XING            4    38     2    5%    11   29%       19      8                67       78      85
+   XING            5     6     0    0%     5   83%        1      0               110      115       0
+   XING          all   180    42   23%    27   15%
+   first five      1   220    82   37%    35   16%      182      3                42       39      40
+   first five      2   110    48   44%    10    9%       98      2                38       34      32
+   first five      3   350    50   14%    88   25%      250     12                83       45      43
+   first five      4   190    20   11%    50   26%      131      9                92       96     114
+   first five      5    30     0    0%    28   93%        2      0               110      115       0
+   first five    all   900   200   22%   211   23%
+   all             1   880   282   32%   165   19%      707      8                41       39      38
+   all             2   440   169   38%    40    9%      398      2                40       34      32
+   all             3  1400   157   11%   360   26%     1025     15                75       46      39
+   all             4   760    47    6%   213   28%      537     10                80       92     116
+   all             5   120     0    0%   109   91%       11      0               101      105       0
+   all           all  3600   655   18%   887   25%
+
+3. declines on the 57 tasks of three items or more: the share of the step limit used, and the cart at the end
+   group      runs declined | used >= 95%  70-95% under 70% | cart of those under 70%: empty or unread  short  whole | of the others: empty or unread  short  whole
+   train       114       50 |           7      16        27 |                                       16     11      0 |                             11     12      0
+   sasu_v8     114       35 |          19      14         2 |                                        2      0      0 |                             11     15      7
+   XING        114       23 |           3      10        10 |                                       10      0      0 |                              6      7      0
+
+4. tasks of three items or more on which train declined with under 70% of the step limit used
+   t-a382ca607e w-0ce5e4 3 items, limit  78 | train O49 D43     | sasu_v8 O55 P41     | XING P48 P64     | all agents passed 27 of 40
+   t-ad64390e5f w-3c4469 3 items, limit  87 | train D57 O67     | sasu_v8 D70 D83     | XING X79 X80     | all agents passed  0 of 40
+   t-cec5a08f10 w-ee5000 3 items, limit  93 | train D46 O41     | sasu_v8 O61 O79     | XING X53 X53     | all agents passed  0 of 40
+   t-f804ef3ae3 w-3c4469 3 items, limit  93 | train D60 D59     | sasu_v8 D93 D93     | XING X46 X54     | all agents passed  0 of 40
+   t-fedc616152 w-ee5000 3 items, limit  93 | train D61 D58     | sasu_v8 P85 P64     | XING X31 X36     | all agents passed  7 of 40
+   t-ab643e9fb7 w-0ce5e4 3 items, limit 103 | train D72 D75     | sasu_v8 D95 D101    | XING X66 D65     | all agents passed  0 of 40
+   t-55005d1b3c w-0ce5e4 3 items, limit 106 | train D69 D58     | sasu_v8 D101 D103   | XING P83 P43     | all agents passed  6 of 40
+   t-7662ee553b w-ee5000 3 items, limit 116 | train D73 D113    | sasu_v8 D111 D113   | XING D81 D90     | all agents passed  0 of 40
+   t-0edc8640b3 w-0ce5e4 3 items, limit 119 | train D76 D72     | sasu_v8 O116 O116   | XING P75 D70     | all agents passed  7 of 40
+   t-4e4d0b0b41 w-ee5000 4 items, limit 107 | train D68 O64     | sasu_v8 O47 O85     | XING O48 O45     | all agents passed  0 of 40
+   t-8e8db4dcbf w-3c4469 4 items, limit 116 | train D66 D70     | sasu_v8 O88 O84     | XING D116 O112   | all agents passed  0 of 40
+   t-8a56964500 w-ee5000 4 items, limit 119 | train D64 D66     | sasu_v8 D119 O102   | XING D86 D84     | all agents passed  4 of 40
+   t-8aa77ecd80 w-0ce5e4 4 items, limit 121 | train D47 D57     | sasu_v8 P82 P52     | XING D67 D67     | all agents passed 10 of 40
+   t-fa23cf5f54 w-0ce5e4 4 items, limit 139 | train D43 D126    | sasu_v8 D80 O69     | XING X39 X43     | all agents passed  0 of 40
+   t-e281f0870d w-0ce5e4 4 items, limit 140 | train D72 D80     | sasu_v8 D138 D92    | XING X73 D65     | all agents passed  0 of 40
+   t-69f62e8487 w-3c4469 5 items, limit 116 | train D61 D64     | sasu_v8 D87 D83     | XING D116 D110   | all agents passed  0 of 40
+   t-6e684a42b5 w-3c4469 5 items, limit 122 | train D77 D100    | sasu_v8 D104 D122   | XING D101 D109   | all agents passed  0 of 40
+   t-8781421f5a w-3c4469 5 items, limit 141 | train D139 D79    | sasu_v8 D139 D131   | XING D112 O115   | all agents passed  0 of 40
+   these tasks: 18 tasks (12 that no agent passed); passed: train 0 of 36, sasu_v8 5 of 36, XING 5 of 36, all 61 of 720
+   the other tasks of three items or more: 39 tasks (27 that no agent passed); passed: train 7 of 78, sasu_v8 7 of 78, XING 13 of 78, all 143 of 1560
+
+5. the plan as a heavy call: tasks where it fits under each ceiling (cost so far + guess + STEP_ROOM x steps left <= ceiling)
+   taken: $0.002 spent before the plan, 4 steps used an item before it, a task's largest step count as its limit; guesses by size {1: 0.0224, 2: 0.0248, 3: 0.0271, 4: 0.0292, 5: 0.0314}
+   items  tasks  fits at $0.0377  up to steps  fits at $0.0489  up to steps
+       1     22        22 of 22             92       22 of 22            167
+       2     11        11 of 11             80       11 of 11            155
+       3     35        10 of 35             69       35 of 35            144
+       4     19         0 of 19             59       16 of 19            134
+       5      3         0 of  3             48        2 of  3            123
+     all     90        43 of 90 (48%)            86 of 90 (96%)    

@@ -1,0 +1,66 @@
+arms: v18b (ceiling $0.0377, soft limit $0.0264) and capl (ceiling $0.0489, soft limit $0.0342); episodes: v18b 192, capl 140
+
+1. spending and outcomes, by the number of goals of the task
+   goals arm     episodes      goals met  complete declined steps med | cost:    mean  median     p90     max | above $0.0264  $0.0342  $0.0377 | heavy share of cost
+       2 v18b          52    79/ 104  76%    28/ 52        1        20 |        0.0180  0.0161  0.0243  0.0348 |             3        1        0 |                 58%
+       3 v18b          36    84/ 108  78%    21/ 36        1        26 |        0.0147  0.0135  0.0233  0.0309 |             3        0        0 |                 12%
+       3 capl          36    79/ 108  73%    17/ 36        1        43 |        0.0155  0.0166  0.0244  0.0322 |             2        0        0 |                  4%
+       4 v18b          48   137/ 192  71%    16/ 48        2        75 |        0.0159  0.0131  0.0283  0.0315 |             8        0        0 |                  0%
+       4 capl          48   130/ 192  68%    14/ 48        4        79 |        0.0172  0.0132  0.0323  0.0378 |            12        3        1 |                  3%
+       5 v18b          40   137/ 200  68%     9/ 40        4        86 |        0.0193  0.0173  0.0322  0.0334 |            10        0        0 |                  0%
+       5 capl          40   142/ 200  71%     8/ 40        2        84 |        0.0201  0.0164  0.0374  0.0410 |            12        5        3 |                  0%
+       6 v18b          16    46/  96  48%     0/ 16        4        99 |        0.0211  0.0172  0.0313  0.0363 |             5        1        0 |                  0%
+       6 capl          16    59/  96  61%     1/ 16        2       102 |        0.0239  0.0211  0.0395  0.0406 |             5        5        5 |                  0%
+
+2. the guard's events: episodes with each (and the heavy calls an episode made, by kind)
+   goals arm     episodes plan by heavy plan by light no heavy call refused light refused heavy dear review skipped closed by code   heavy calls an episode
+       2 v18b          52            52             0             0             1            19                   0              1   plan 1.00, check.judges 0.13
+       3 v18b          36             0            36            31             2             4                   0              0   check.judges 0.14
+       3 capl          36             0            36            33             0             9                   0              0   check.judges 0.06, weigh 0.03
+       4 v18b          48             0            48            48             3            17                   0              0   
+       4 capl          48             0            48            46             0            17                   0              0   check.judges 0.04
+       5 v18b          40             0            40            40             8            13                   0              0   
+       5 capl          40             0            40            40             1            16                   0              0   
+       6 v18b          16             0            16            16             4             6                   0              1   
+       6 capl          16             0            16            16             4             8                   0              0   
+
+3. the plan as a heavy call: what the rule needs (cost so far + guess + STEP_ROOM x steps left), by size
+   the guess is recomputed from the logged plan request; cost so far and steps left are those the trace records when the light model planned
+   goals episodes prompt chars med  guess med         (min-max) cost so far steps left   of  needs med | fits at $0.0377 up to a limit of / at $0.0489 up to
+       2       52             7845     0.0248   (0.0239-0.0259)      0.0020        n/a   68     0.0358 |     81 steps /    155 steps
+       3       72             9698     0.0271   (0.0265-0.0279)      0.0016         86   98     0.0416 |     72 steps /    147 steps   (recomputed guess against the recorded one: largest difference 0.0039 over 72)
+       4       96            11361     0.0292   (0.0273-0.0303)      0.0018        108  128     0.0472 |     65 steps /    139 steps   (recomputed guess against the recorded one: largest difference 0.0000 over 96)
+       5       80            13090     0.0314   (0.0301-0.0323)      0.0020        137  158     0.0539 |     50 steps /    125 steps   (recomputed guess against the recorded one: largest difference 0.0000 over 80)
+       6       32            14926     0.0337   (0.0321-0.0353)      0.0021        161  188     0.0599 |     40 steps /    115 steps   (recomputed guess against the recorded one: largest difference 0.0000 over 32)
+   for race_by_size.py --fit: 2:0.0248,3:0.0271,4:0.0292,5:0.0314,6:0.0337
+
+4. episodes in which a call of the light model was refused (the loop ends there for want of money)
+   goals arm     episodes with a refusal | at the refusal: cost med guess med seconds med | ended declined goals they met | loop calls: mean, all mean, refused
+       2 v18b          52              1 |                   0.0348    0.0049          89 |              0            2/2 |                   4.3          10.0
+       3 v18b          36              2 |                   0.0309    0.0101         157 |              1            2/6 |                   6.6          18.5
+       3 capl          36              0 |                   0.0000    0.0000           0 |              0              - |                   8.4           0.0
+       4 v18b          48              3 |                   0.0301    0.0079         152 |              0          10/12 |                   7.1          17.3
+       4 capl          48              0 |                   0.0000    0.0000           0 |              0              - |                   7.4           0.0
+       5 v18b          40              8 |                   0.0322    0.0076         160 |              4          18/40 |                   7.2          13.1
+       5 capl          40              1 |                   0.0410    0.0093         189 |              0            4/5 |                   8.3          22.0
+       6 v18b          16              4 |                   0.0313    0.0089         165 |              4           0/24 |                   7.6          12.5
+       6 capl          16              4 |                   0.0395    0.0111         179 |              2           9/24 |                   8.4          14.5
+
+5. pairs (the same cell, seed and task): goals met by capl only / by v18b only
+   3 goals:  36 paired episodes; goals   4 /   9 (z = -1.39); whole tasks 2 / 6
+   4 goals:  48 paired episodes; goals  10 /  17 (z = -1.35); whole tasks 3 / 5
+   5 goals:  40 paired episodes; goals  14 /   9 (z = +1.04); whole tasks 2 / 3
+   6 goals:  16 paired episodes; goals  14 /   1 (z = +3.36); whole tasks 1 / 0
+   all sizes: 140 paired episodes; goals 42 / 36 (z = +0.68)
+   pairs in which one arm gave a budget to the whole order and the other did not (the first call of the episode): 4 (4 by capl, 0 by v18b); goals 0 / 15; declined capl 4, v18b 0; sizes [(4, 4)]
+   the other 136 pairs: goals 42 / 21 (z = +2.65); by size: 3 goals 4 / 9; 4 goals 10 / 2; 5 goals 14 / 9; 6 goals 14 / 1
+   the pairs by where a light call was refused (v18b, capl): pairs, goals each arm met, declines
+      v18b only   12 pairs; v18b met 22/55, declined 6; capl met 40/55, declined 2; cost v18b $0.0313, capl $0.0307
+      both         4 pairs; v18b met 5/23, declined 3; capl met 9/23, declined 2; cost v18b $0.0319, capl $0.0398
+      capl only    1 pairs; v18b met 4/6, declined 0; capl met 4/6, declined 0; cost v18b $0.0282, capl $0.0395
+      neither    119 pairs; v18b met 358/496, declined 2; capl met 357/496, declined 1; cost v18b $0.0151, capl $0.0157
+   episodes with a light call refused: v18b 17 of 140, capl 5; declined: v18b 11, capl 9 (of which with the whole-order reading: 4)
+
+6. the lines kept
+   v18b    episodes  192; dearest episode $0.0363; the most spent when a heavy call had just been paid $0.0270; episodes above $0.0377: 0; longest episode 183 s, past 175 s: 1
+   capl    episodes  140; dearest episode $0.0410; the most spent when a heavy call had just been paid $0.0228; episodes above $0.0377: 9; longest episode 193 s, past 175 s: 11

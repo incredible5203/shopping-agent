@@ -15,10 +15,18 @@ places, and each leaves a mark in the agent's trace or in the runner's log of ca
 Reads run folders CELL-ARM-sSEED under the roots given. One-item cells are pooled as size 1; K<n> is size n.
 
 Parts: 1 spending and outcomes by arm and size; 2 the guard's events; 3 the plan's arithmetic by size (what it
-needs, and the step limit under which it fits at each ceiling); 4 how the main loop ended; 5 pairs, same cell,
-seed and task (one-item: passes; baskets: goals).
+needs, and the step limit under which it fits at each ceiling); 4 the episodes in which a call of the light model
+was refused, which is where the loop ends for want of money: the cost and the guess at the refusal, how they ended
+and what they met; 5 pairs, same cell, seed and task (one-item: passes; baskets: goals), and the pairs of the
+episodes of part 4; 6 the lines kept: the dearest episode of each arm, and the most an episode had spent when a
+heavy call had just been paid.
 
-usage: python3 -I -B ceiling_report.py REF ARM ROOT [ROOT ...] [--seeds DIGITS]
+Part 5 sets apart the pairs in which the two arms read the request's money differently: one gave a budget to the
+whole order, the other to items only. That reading is the episode's first model call, made before any spend gate
+and on the same prompt in both arms, so a difference there is not the ceiling's doing (brief_replay.py measures
+how often the reading turns out each way).
+
+usage: python3 -I -B ceiling_report.py REF ARM ROOT [ROOT ...] [--seeds DIGITS] [--ceilings REF_USD ARM_USD]
 """
 import collections
 import glob
@@ -34,9 +42,14 @@ if '--seeds' in args:
     i = args.index('--seeds')
     seeds = set(args[i + 1])
     del args[i:i + 2]
+ceilings = (0.0377, 0.0489)
+if '--ceilings' in args:
+    i = args.index('--ceilings')
+    ceilings = (float(args[i + 1]), float(args[i + 2]))
+    del args[i:i + 3]
 ref, arm, roots = args[0], args[1], args[2:]
 HEAVY, STEP_ROOM, PLAN_HEAD = 'sonnet', 0.00015, 'You choose the questions a shopping agent sends to a shopper'
-CEILING = {ref: 0.0377, arm: 0.0489}
+CEILING = {ref: ceilings[0], arm: ceilings[1]}
 SOFT = {a: 0.7 * c for a, c in CEILING.items()}
 BASE_LOOPS, ITEM_LOOPS = 42, 12
 
@@ -78,15 +91,19 @@ for root in roots:
             else:
                 goals = {task: bool(v.get('correct'))}
                 complete, declined, steps = bool(v.get('correct')), bool(ep.get('declines')), len(ep.get('world_calls') or [])
-            cost_at_last_loop, cum, loops = 0.0, 0.0, 0
+            cost_at_last_loop, cum, loops, after_heavy = 0.0, 0.0, 0, 0.0
             for c in calls:
                 cum += c.get('usd') or 0
                 if c.get('call') == 'loop':
                     loops += 1
                     cost_at_last_loop = cum
+                if HEAVY in str(c.get('model')):
+                    after_heavy = cum
             pl = next((e for e in trace if e.get('kind') == 'plan_light'), None)
+            brief = next((e.get('brief') for e in trace if e.get('kind') == 'brief'), None) or {}
             plan = [HEAVY in str(c.get('model')) for c in calls if c.get('call') == 'plan']
             skips = [e for e in trace if e.get('kind') == 'spend_skip']
+            light_no = next((e for e in skips if 'haiku' in str(e.get('model'))), None)
             rows[(cell, name, seed, task)] = dict(
                 n=n, goals=goals, complete=complete, declined=declined, steps=steps, cost=ep.get('cost_usd') or 0.0,
                 heavy=collections.Counter(str(c.get('call')) for c in calls if HEAVY in str(c.get('model'))),
@@ -95,6 +112,8 @@ for root in roots:
                 skip_light=sum(1 for e in skips if HEAVY not in str(e.get('model')) and 'haiku' in str(e.get('model'))),
                 skip_heavy=sum(1 for e in skips if HEAVY in str(e.get('model'))),
                 dear=kinds['dear_review_skipped'], code_pass=kinds['code_pass'], loops=loops, cost_loop=cost_at_last_loop,
+                light_no=light_no, forced=bool(kinds['forced_refuse']), wall=ep.get('wall_seconds') or 0.0, after_heavy=after_heavy,
+                whole_order=brief.get('budget') is not None,
                 limit=30 * n + 8, all_calls=len(calls))
 
 sizes = sorted({r['n'] for r in rows.values()})
@@ -152,37 +171,60 @@ for n in sizes:
           + (f"   (recomputed guess against the recorded one: largest difference {max(bad):.4f} over {len(bad)})" if bad else ''))
 print('   for race_by_size.py --fit: ' + ','.join(fit_line))
 
-print('\n4. how the main loop ended (loop calls and cost at the last loop call, against the arm\'s own limits)')
-print(f"   {'goals':>5s} {'arm':7s} {'episodes':>8s} {'loop calls mean':>15s} {'past the base count':>19s} {'stopped at the soft limit':>25s} {'at the ceiling':>14s} {'loop calls used up':>18s} {'steps used up':>13s}")
+print('\n4. episodes in which a call of the light model was refused (the loop ends there for want of money)')
+print(f"   {'goals':>5s} {'arm':7s} {'episodes':>8s} {'with a refusal':>14s} | at the refusal: {'cost med':>8s} {'guess med':>9s} {'seconds med':>11s} | {'ended declined':>14s} {'goals they met':>14s} | loop calls: {'mean, all':>9s} {'mean, refused':>13s}")
 for n in sizes:
     for a in (ref, arm):
         rs = of(a, n)
         if not rs:
             continue
-        cap = BASE_LOOPS + ITEM_LOOPS * (n - 1)
-        soft = [r for r in rs if r['loops'] >= BASE_LOOPS and r['loops'] < cap and r['cost_loop'] >= SOFT[a]]
-        hard = [r for r in rs if r['cost'] + 0.004 > CEILING[a]]
-        print(f"   {n:5d} {a:7s} {len(rs):8d} {sum(r['loops'] for r in rs) / len(rs):15.1f} {sum(r['loops'] > BASE_LOOPS for r in rs):19d} {len(soft):25d} {len(hard):14d} {sum(r['loops'] >= cap for r in rs):18d}"
-              f" {sum(r['steps'] >= r['limit'] - 1 for r in rs):13d}")
+        no = [r for r in rs if r['light_no']]
+        g, t = sum(sum(r['goals'].values()) for r in no), sum(len(r['goals']) for r in no)
+        print(f"   {n:5d} {a:7s} {len(rs):8d} {len(no):14d} |                 {q([r['light_no']['cost'] for r in no], .5):8.4f} {q([r['light_no']['guess'] for r in no], .5):9.4f} {q([r['light_no'].get('at') or 0 for r in no], .5):11.0f} |"
+              f" {sum(r['declined'] for r in no):14d} {('%d/%d' % (g, t)) if no else '-':>14s} |             {sum(r['loops'] for r in rs) / len(rs):9.1f} {(sum(r['loops'] for r in no) / len(no)) if no else 0:13.1f}")
 
 print(f'\n5. pairs (the same cell, seed and task): goals met by {arm} only / by {ref} only')
-tw = tl = 0
+zed = lambda w, l: (w - l) / math.sqrt(w + l) if w + l else 0.0
+pairs = [(k, r, rows[(k[0], ref, k[2], k[3])]) for k, r in rows.items() if k[1] == arm and (k[0], ref, k[2], k[3]) in rows]
+
+
+def tally(ps):
+    w = sum(ok and not o['goals'].get(t) for _, r, o in ps for t, ok in r['goals'].items())
+    l = sum((not ok) and bool(o['goals'].get(t)) for _, r, o in ps for t, ok in r['goals'].items())
+    return w, l
+
+
 for n in sizes:
-    w = l = pairs = cw = cl = 0
-    for k, r in rows.items():
-        if k[1] != arm or r['n'] != n:
-            continue
-        o = rows.get((k[0], ref, k[2], k[3]))
-        if not o:
-            continue
-        pairs += 1
-        for t, ok in r['goals'].items():
-            w += ok and not o['goals'].get(t)
-            l += (not ok) and bool(o['goals'].get(t))
-        cw += r['complete'] and not o['complete']
-        cl += o['complete'] and not r['complete']
-    if pairs:
-        z = (w - l) / math.sqrt(w + l) if w + l else 0.0
-        print(f'   {n} goals: {pairs:3d} paired episodes; goals {w:3d} / {l:3d} (z = {z:+.2f}); whole tasks {cw} / {cl}')
-        tw, tl = tw + w, tl + l
-print(f'   all sizes: goals {tw} / {tl} (z = {((tw - tl) / math.sqrt(tw + tl) if tw + tl else 0.0):+.2f})')
+    ps = [x for x in pairs if x[1]['n'] == n]
+    if ps:
+        w, l = tally(ps)
+        print(f"   {n} goals: {len(ps):3d} paired episodes; goals {w:3d} / {l:3d} (z = {zed(w, l):+.2f}); whole tasks {sum(r['complete'] and not o['complete'] for _, r, o in ps)} / {sum(o['complete'] and not r['complete'] for _, r, o in ps)}")
+w, l = tally(pairs)
+print(f'   all sizes: {len(pairs)} paired episodes; goals {w} / {l} (z = {zed(w, l):+.2f})')
+apart = [x for x in pairs if x[1]['whole_order'] != x[2]['whole_order']]
+same = [x for x in pairs if x[1]['whole_order'] == x[2]['whole_order']]
+if apart:
+    w, l = tally(apart)
+    print(f"   pairs in which one arm gave a budget to the whole order and the other did not (the first call of the episode): {len(apart)}"
+          f" ({sum(r['whole_order'] for _, r, _ in apart)} by {arm}, {sum(o['whole_order'] for _, _, o in apart)} by {ref}); goals {w} / {l};"
+          f" declined {arm} {sum(r['declined'] for _, r, _ in apart)}, {ref} {sum(o['declined'] for _, _, o in apart)}; sizes {sorted(collections.Counter(r['n'] for _, r, _ in apart).items())}")
+    w, l = tally(same)
+    print(f'   the other {len(same)} pairs: goals {w} / {l} (z = {zed(w, l):+.2f}); by size: '
+          + '; '.join(f"{n} goals {tally([x for x in same if x[1]['n'] == n])[0]} / {tally([x for x in same if x[1]['n'] == n])[1]}" for n in sizes if any(x[1]['n'] == n for x in same)))
+print(f'   the pairs by where a light call was refused ({ref}, {arm}): pairs, goals each arm met, declines')
+for label, pick in ((f'{ref} only', lambda r, o: bool(o['light_no']) and not r['light_no']), ('both', lambda r, o: bool(o['light_no']) and bool(r['light_no'])),
+                    (f'{arm} only', lambda r, o: bool(r['light_no']) and not o['light_no']), ('neither', lambda r, o: not r['light_no'] and not o['light_no'])):
+    ps = [x for x in same if pick(x[1], x[2])]
+    if ps:
+        t = sum(len(r['goals']) for _, r, _ in ps)
+        print(f"      {label:10s} {len(ps):3d} pairs; {ref} met {sum(sum(o['goals'].values()) for _, _, o in ps)}/{t}, declined {sum(o['declined'] for _, _, o in ps)}; "
+              f"{arm} met {sum(sum(r['goals'].values()) for _, r, _ in ps)}/{t}, declined {sum(r['declined'] for _, r, _ in ps)}; cost {ref} ${sum(o['cost'] for _, _, o in ps) / len(ps):.4f}, {arm} ${sum(r['cost'] for _, r, _ in ps) / len(ps):.4f}")
+print(f"   episodes with a light call refused: {ref} {sum(bool(o['light_no']) for _, _, o in pairs)} of {len(pairs)}, {arm} {sum(bool(r['light_no']) for _, r, _ in pairs)};"
+      f" declined: {ref} {sum(o['declined'] for _, _, o in pairs)}, {arm} {sum(r['declined'] for _, r, _ in pairs)} (of which with the whole-order reading: {sum(r['declined'] for _, r, _ in apart)})")
+
+print('\n6. the lines kept')
+for a in (ref, arm):
+    rs = [r for k, r in rows.items() if k[1] == a]
+    if rs:
+        print(f"   {a:7s} episodes {len(rs):4d}; dearest episode ${max(r['cost'] for r in rs):.4f}; the most spent when a heavy call had just been paid ${max(r['after_heavy'] for r in rs):.4f}; "
+              f"episodes above $0.0377: {sum(r['cost'] > 0.0377 for r in rs)}; longest episode {max(r['wall'] for r in rs):.0f} s, past 175 s: {sum(r['wall'] > 175 for r in rs)}")

@@ -46,9 +46,9 @@ build itself, the cells the matrix still lacks, and the judge on the build.
    describes it. With the pairs corrected, E passes the rule.
 6. **The API key's total limit of $100 was reached during the first session's last runs.** The user raised it to
    $250, and everything left open was then run. Recorded spend: $96.69 in the first session, $86.89 in the
-   second, and $73.26 on December 14 (a second run of two arms of the phase 2 study, the repair of the plan
-   prompt's wording with the final form of the planner rule, and the compositions of the build for the v18
-   briefing); section 4.1 says which runs are whole.
+   second, and $88.19 on December 14 (a second run of two arms of the phase 2 study, the repair of the plan
+   prompt's wording with the final form of the planner rule, the compositions of the build for the v18
+   briefing, and the ceiling of point 8); section 4.1 says which runs are whole.
 7. **A second correction, and a revision (December 14, made while writing [the v18 briefing](v18-briefing.md)).**
    - *The correction.* This plan said that v17's code keeps the accepted cheaper listing out of the judge's view,
      and that the fourth design shows only listings whose record states every required property. Neither is so.
@@ -59,6 +59,14 @@ build itself, the cells the matrix still lacks, and the judge on the build.
      returned, as the rule decides, and with class P as v17 has it. The matrix does not separate them. What
      returns with the seven is not neutral for class E, and it reaches the decline path, which the matrix does not
      reach and where race 53 was lost. **For v18 the seven are left as they are** (section 5).
+8. **The ceiling, raised on the user's decision of December 14** ([the v18 briefing](v18-briefing.md), section
+   2.3). The user allowed a ceiling up to what the validator's evaluation permits: $0.0489 an episode by the
+   rule's own formula, in place of $0.0377. Measured on the build's reference: moving every gate there gains
+   nothing over 612 pairs (60 goals to 53) and costs 19% more, because the plan of a three- or four-item task goes
+   to the heavy model and takes the whole difference. Raising the line for the light model only leaves 97% of the
+   matrix's episodes untouched and, on long baskets, meets 49 goals of 78 against 27 where money had ended the
+   reference's loop. Race 53 shows that end on tasks of three items and more: 27 of v17's 50 declines there came
+   with under 70% of the step limit used, 2 of its source's 35.
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.
@@ -261,8 +269,21 @@ On December 14, 04:30 to 05:30 UTC, for [the v18 briefing](v18-briefing.md), in 
 | The rule's build, the fifth design, the planner rule | `arm_v18_ref.py` | the six | 0 to 3 | 568 | complete |
 | v17, the fifth design, the planner rule | `v17_j5k6.py` | the six | 0 to 3 | 568 | complete |
 
-These cost $26.34; every model call was answered and no episode was above the ceiling (largest $0.0348). Recorded
-spend of the whole work: $256.84.
+These cost $26.34; every model call was answered and no episode was above the ceiling (largest $0.0348).
+
+On December 14, 06:25 to 07:10 UTC, for the ceiling ([the v18 briefing](v18-briefing.md), section 2.3), in `e12/`
+and `e14/` (`e13/` and `e15/` hold links for the reports; `b1/` the replays):
+
+| Set | Arm | Cells | Seeds | Episodes | State |
+|---|---|---|---|---|---|
+| The reference with `CAP_SHARE = 1.0` | `v17_j5k6_cap10.py` | the six, K4, K5 | 0 to 3 | 612 | complete |
+| The reference on longer baskets | `v17_j5k6.py` | K4, K5; K6 | 0 to 7; 0 to 3 | 104 | complete |
+| The ceiling for the light model only | `v17_j5k6_capl.py` | K3; K4, K5; K6 | 0 to 3; 0 to 7; 0 to 3 | 140 | complete |
+| One recorded first reading of a request, sent again | the light model, the request as recorded | one basket of K4 | | 40 calls | complete |
+
+These cost $14.93 ($11.18, $3.69 and $0.06); every model call was answered; no episode was above its arm's
+ceiling (largest $0.0461 at $0.0489) and none of the reference's above $0.0377 (largest $0.0363). `run_cell.sh`
+now takes K5 and K6. Recorded spend of the whole work: $271.77.
 
 ### 4.2 The chain, four seeds
 
@@ -751,8 +772,14 @@ race make the bundled build the next submission as soon as it passes its judge; 
 user. The prototypes win the ceiling's tasks back without leaving it: no episode of any of them cost more than
 $0.0370. Race 53 raises it from another side, which this matrix cannot show: on long tasks the line stops with
 steps unused ([the study of XING v2](../xing-v2-vs-fork2-wesley-2026-12-14/analysis.md), section 6.3). Here a
-light-model call was refused by the guard in 2 of 568 episodes of v17. That question is the user's (AGENTS.md,
-"Run cost and key refusals", rule 3).
+light-model call was refused by the guard in 2 of 568 episodes of v17.
+
+**The user decided it on December 14**: a ceiling up to what the validator's evaluation permits. With the rule
+"one ceiling an episode that holds for any task mix" kept, that is $0.0489. [The v18 briefing](v18-briefing.md),
+section 2.3, measures two forms and gives the one to build: the line rises for the light model, and every heavy
+call keeps $0.0377. The one constant alone is not the form: it sends the plan of a three- or four-item task to
+the heavy model, which costs $0.010 more than the light plan and earns nothing on 60 baskets (143 goals against
+147). The wording of AGENTS.md is the builder's to revise.
 
 ## 6. Work packages, in order
 
