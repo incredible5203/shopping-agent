@@ -1,0 +1,86 @@
+races [50, 51, 52], tasks of several items
+
+1. runs on tasks with a known point
+   train    runs  232, points  354; messages 2.49 a run, 1.50 names each; on an item holding a point 65%; first name is a point of the item 25% (message one 33%, two 22%, three 17%); some name is 32%
+            points that led a message 138 (39%); runs in which every point led one 33%; points heard 155 (44%); runs that heard every point 74 (32%); passed 25 (11%)
+   sasu_v8  runs  232, points  354; messages 2.60 a run, 2.14 names each; on an item holding a point 64%; first name is a point of the item 25% (message one 30%, two 20%, three 23%); some name is 38%
+            points that led a message 128 (36%); runs in which every point led one 28%; points heard 178 (50%); runs that heard every point 88 (38%); passed 38 (16%)
+   leaders  runs 1486, points 2182; messages 2.54 a run, 2.77 names each; on an item holding a point 65%; first name is a point of the item 26% (message one 34%, two 23%, three 20%); some name is 40%
+            points that led a message 818 (37%); runs in which every point led one 31%; points heard 1058 (48%); runs that heard every point 548 (37%); passed 235 (16%)
+   XING     runs   78, points   96; messages 2.18 a run, 1.92 names each; on an item holding a point 72%; first name is a point of the item 32% (message one 40%, two 29%, three 6%); some name is 43%
+            points that led a message 37 (39%); runs in which every point led one 35%; points heard 41 (43%); runs that heard every point 29 (37%); passed 14 (18%)
+   field    runs 2800, points 4210; messages 2.50 a run, 2.92 names each; on an item holding a point 65%; first name is a point of the item 25% (message one 32%, two 23%, three 19%); some name is 41%
+            points that led a message 1457 (35%); runs in which every point led one 28%; points heard 2045 (49%); runs that heard every point 1020 (36%); passed 427 (15%)
+
+2. how runs end, by what they heard of the known points
+   train    heard every known point  runs    74: passed 25 (34%), declined 17 (23%), process miss 21 (28%), another failure 11 (15%)
+   train    heard some               runs    48: passed 0 (0%), declined 11 (23%), process miss 37 (77%), another failure 0 (0%)
+   train    heard none               runs   110: passed 0 (0%), declined 35 (32%), process miss 75 (68%), another failure 0 (0%)
+   train    no point known           runs    92: passed 14 (15%), declined 39 (42%), process miss 26 (28%), another failure 13 (14%)
+   train    all runs                 runs   324: passed 39 (12%), declined 102 (31%), process miss 159 (49%), another failure 24 (7%)
+   sasu_v8  heard every known point  runs    88: passed 38 (43%), declined 16 (18%), process miss 19 (22%), another failure 15 (17%)
+   sasu_v8  heard some               runs    46: passed 0 (0%), declined 16 (35%), process miss 30 (65%), another failure 0 (0%)
+   sasu_v8  heard none               runs    98: passed 0 (0%), declined 27 (28%), process miss 71 (72%), another failure 0 (0%)
+   sasu_v8  no point known           runs    92: passed 13 (14%), declined 31 (34%), process miss 34 (37%), another failure 14 (15%)
+   sasu_v8  all runs                 runs   324: passed 51 (16%), declined 90 (28%), process miss 154 (48%), another failure 29 (9%)
+   leaders  heard every known point  runs   548: passed 235 (43%), declined 122 (22%), process miss 124 (23%), another failure 67 (12%)
+   leaders  heard some               runs   291: passed 0 (0%), declined 58 (20%), process miss 233 (80%), another failure 0 (0%)
+   leaders  heard none               runs   647: passed 0 (0%), declined 158 (24%), process miss 489 (76%), another failure 0 (0%)
+   leaders  no point known           runs   616: passed 93 (15%), declined 230 (37%), process miss 226 (37%), another failure 67 (11%)
+   leaders  all runs                 runs  2102: passed 328 (16%), declined 568 (27%), process miss 1072 (51%), another failure 134 (6%)
+   XING     heard every known point  runs    29: passed 14 (48%), declined 3 (10%), process miss 6 (21%), another failure 6 (21%)
+   XING     heard some               runs    10: passed 0 (0%), declined 0 (0%), process miss 10 (100%), another failure 0 (0%)
+   XING     heard none               runs    39: passed 0 (0%), declined 10 (26%), process miss 29 (74%), another failure 0 (0%)
+   XING     no point known           runs    30: passed 8 (27%), declined 9 (30%), process miss 11 (37%), another failure 2 (7%)
+   XING     all runs                 runs   108: passed 22 (20%), declined 22 (20%), process miss 56 (52%), another failure 8 (7%)
+   field    heard every known point  runs  1020: passed 427 (42%), declined 184 (18%), process miss 240 (24%), another failure 169 (17%)
+   field    heard some               runs   558: passed 0 (0%), declined 114 (20%), process miss 444 (80%), another failure 0 (0%)
+   field    heard none               runs  1222: passed 0 (0%), declined 302 (25%), process miss 919 (75%), another failure 1 (0%)
+   field    no point known           runs  1138: passed 138 (12%), declined 420 (37%), process miss 408 (36%), another failure 172 (15%)
+   field    all runs                 runs  3938: passed 565 (14%), declined 1020 (26%), process miss 2011 (51%), another failure 342 (9%)
+
+3. every agent: runs, passed, declined, process misses, points heard, messages a run, names a message, first question of one / two / three or more names, pacing replies a run
+   sasu_v8           324   51   90  154   178 of 354 (50%)  2.58  2.13     3/314/  5   0.44
+   Curlew2           324   50  100  161   188 of 354 (53%)  2.60  3.57     0/  2/321   0.49
+   Star              324   48   73  176   158 of 354 (45%)  2.58  1.00   321/  0/  0   0.02
+   MINATO            324   43   85  172   171 of 354 (48%)  2.60  3.06     0/  0/324   0.49
+   train             324   39  102  159   155 of 354 (44%)  2.49  1.47   210/ 92/ 16   0.25
+   Pinnacle          226   38   67  104   113 of 224 (50%)  2.47  3.00     2/132/ 92   0.53
+   sk8               226   37   48  128    98 of 224 (44%)  2.45  2.10     2/219/  4   0.56
+   Cooooool          226   36   65  111   115 of 224 (51%)  2.45  3.44     0/  0/226   0.58
+   emerald           226   35   72  105   103 of 224 (46%)  2.42  2.11     1/218/  4   0.54
+   ORO8              216   31   56  107   140 of 258 (54%)  2.70  2.18     3/208/  2   0.27
+   Turnstone42       216   29   55  118   133 of 258 (52%)  2.77  1.73    74/142/  0   0.28
+   Tidewater         206   26   38  116   118 of 226 (52%)  2.61  2.03     0/202/  4   0.52
+   ghost-v2          108   26   31   41    43 of 96  (45%)  2.29  1.45    38/ 70/  0   0.40
+   engineer          108   26   29   45    47 of 96  (49%)  2.20  1.78     0/108/  0   0.69
+   MERCURY           118   23   43   49    65 of 128 (51%)  2.54  2.22     2/113/  1   0.32
+   youth             108   23   18   61    50 of 96  (52%)  2.22  1.73     0/108/  0   0.69
+   Massachusetts     118   22   44   48    72 of 128 (56%)  2.57  2.21     2/112/  2   0.34
+   XING              108   22   22   56    41 of 96  (43%)  2.17  2.02    27/ 49/ 32   0.61
+   child             108   22   30   44    47 of 96  (49%)  2.23  1.75     0/108/  0   0.64
+   brindle_v9        118   21   32   60    78 of 128 (61%)  2.62  3.97    42/  0/ 75   0.00
+   Janbi             118   20   18   68    63 of 128 (49%)  2.58  3.55     0/  1/115   0.35
+   kittiwake2        118   19   36   59    71 of 128 (55%)  2.63  4.95     0/  0/118   0.36
+   Love You          118   18   26   64    59 of 128 (46%)  2.64  4.47     1/  0/117   0.35
+   Why bad luck      118   18   36   57    69 of 128 (54%)  2.60  4.02     0/  1/117   0.36
+   Lecoo             118   18   44   48    69 of 128 (54%)  2.58  2.34     1/114/  1   0.34
+   Nobody loves nob  108   17    4   74    32 of 96  (33%)  2.24  1.83     0/107/  0   0.81
+   ORO4              108   17   18   60    44 of 96  (46%)  2.31  2.35     0/  0/108   0.93
+   Knight            108   17   21   59    36 of 96  (38%)  2.30  2.21     0/108/  0   1.04
+   StaffOnly          98   16   26   46    86 of 130 (66%)  2.73  4.74     0/  0/ 95   0.27
+   agent9             98   16   19   52    74 of 130 (57%)  2.95  5.00     0/  0/ 98   0.29
+   mamoru             98   16   33   41    85 of 130 (65%)  2.84  4.99     0/  0/ 98   0.27
+   Heron             118   16   40   54    54 of 128 (42%)  2.51  3.47     2/110/  2   0.31
+   sword             108   15   27   59    38 of 96  (40%)  2.29  2.71     0/  0/108   0.83
+   Honi              118   14   23   71    77 of 128 (60%)  2.62  3.10     3/ 16/ 99   0.36
+   Marklatte         118   14   35   59    75 of 128 (59%)  2.62  3.26     0/  1/117   0.33
+   I am gonna wake   118   14   25   70    56 of 128 (44%)  2.62  5.49     0/  0/118   0.35
+   ORO7              108   14   34   48    37 of 96  (39%)  2.31  1.98     2/102/  4   0.74
+   Do-you-believe-m  108   14   18   60    42 of 96  (44%)  2.31  3.03     0/108/  0   0.88
+   WinWinWin          98   13   21   55    69 of 130 (53%)  2.95  2.13     0/ 98/  0   0.23
+   paper              98   12   28   45    83 of 130 (64%)  2.74  4.81     0/  0/ 94   0.26
+   lumos             108   11    5   72    31 of 96  (32%)  2.33  2.94    66/  0/ 42   0.94
+   Meridian          118    5   65   42    46 of 128 (36%)  2.47  1.00   113/  0/  0   0.00
+   Vanguard          108    1   44   56    12 of 96  (12%)  0.97  3.65     1/  6/ 36   0.39
+   cruz               98    0   34   62    15 of 130 (12%)  2.02  1.04    73/  0/  2   0.01

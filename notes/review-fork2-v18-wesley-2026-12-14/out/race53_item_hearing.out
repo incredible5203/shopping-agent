@@ -1,0 +1,76 @@
+races [53]
+
+1. tasks of several items
+   2 items: 11 tasks; with a known held-back property 7 (7 properties on 7 items); more known properties than messages 0; more items than messages 0; budgets {'budget 2': 8, 'budget 3': 3}
+   3 items: 36 tasks; with a known held-back property 17 (17 properties on 17 items); more known properties than messages 0; more items than messages 26; budgets {'budget 2': 26, 'budget 3': 10}
+   4 or more: 22 tasks; with a known held-back property 10 (10 properties on 10 items); more known properties than messages 0; more items than messages 22; budgets {'budget 2': 14, 'budget 3': 8}
+
+2. known held-back properties by the first stage they did not pass
+   group    tasks of   properties   item not asked       not listed     not answered     not revealed            heard
+   train    2 items            14         1 (  7%)         3 ( 21%)         4 ( 29%)         0 (  0%)         6 ( 43%)
+   train    3 items            34         5 ( 15%)         6 ( 18%)         4 ( 12%)         0 (  0%)        19 ( 56%)
+   train    4 or more          20         2 ( 10%)        10 ( 50%)         2 ( 10%)         0 (  0%)         6 ( 30%)
+   train    all sizes          68         8 ( 12%)        19 ( 28%)        10 ( 15%)         0 (  0%)        31 ( 46%)
+   sasu_v8  2 items            14         0 (  0%)         4 ( 29%)         4 ( 29%)         0 (  0%)         6 ( 43%)
+   sasu_v8  3 items            34         5 ( 15%)        11 ( 32%)         4 ( 12%)         0 (  0%)        14 ( 41%)
+   sasu_v8  4 or more          20         3 ( 15%)         6 ( 30%)         5 ( 25%)         0 (  0%)         6 ( 30%)
+   sasu_v8  all sizes          68         8 ( 12%)        21 ( 31%)        13 ( 19%)         0 (  0%)        26 ( 38%)
+   leaders  2 items           112         0 (  0%)        21 ( 19%)        42 ( 38%)         1 (  1%)        48 ( 43%)
+   leaders  3 items           272        50 ( 18%)        50 ( 18%)        43 ( 16%)         0 (  0%)       129 ( 47%)
+   leaders  4 or more         160        37 ( 23%)        51 ( 32%)        44 ( 28%)         0 (  0%)        28 ( 18%)
+   leaders  all sizes         544        87 ( 16%)       122 ( 22%)       129 ( 24%)         1 (  0%)       205 ( 38%)
+   field    2 items           140         3 (  2%)        32 ( 23%)        25 ( 18%)         0 (  0%)        80 ( 57%)
+   field    3 items           340        63 ( 19%)        83 ( 24%)        44 ( 13%)         0 (  0%)       150 ( 44%)
+   field    4 or more         200        47 ( 24%)        70 ( 35%)        44 ( 22%)         0 (  0%)        39 ( 20%)
+   field    all sizes         680       113 ( 17%)       185 ( 27%)       113 ( 17%)         0 (  0%)       269 ( 40%)
+
+3. runs on tasks with a known held-back property
+   train    2 items    runs   14; messages 2.00 of a budget of 2.29; items holding a property named 13 of 14 (93%); heard 6 of 14 (43%); heard all 6 (43%); passed 3 (3 of them heard all); heard by a question that listed it alone 0, first of a list 6
+   train    3 items    runs   34; messages 2.00 of a budget of 2.29; items holding a property named 29 of 34 (85%); heard 19 of 34 (56%); heard all 19 (56%); passed 4 (4 of them heard all); heard by a question that listed it alone 1, first of a list 8
+   train    4 or more  runs   20; messages 2.00 of a budget of 2.60; items holding a property named 18 of 20 (90%); heard 6 of 20 (30%); heard all 6 (30%); passed 0 (0 of them heard all); heard by a question that listed it alone 0, first of a list 4
+   sasu_v8  2 items    runs   14; messages 2.00 of a budget of 2.29; items holding a property named 14 of 14 (100%); heard 6 of 14 (43%); heard all 6 (43%); passed 4 (4 of them heard all); heard by a question that listed it alone 0, first of a list 6
+   sasu_v8  3 items    runs   34; messages 1.97 of a budget of 2.29; items holding a property named 29 of 34 (85%); heard 14 of 34 (41%); heard all 14 (41%); passed 3 (3 of them heard all); heard by a question that listed it alone 2, first of a list 11
+   sasu_v8  4 or more  runs   20; messages 2.00 of a budget of 2.60; items holding a property named 17 of 20 (85%); heard 6 of 20 (30%); heard all 6 (30%); passed 2 (2 of them heard all); heard by a question that listed it alone 0, first of a list 4
+   leaders  2 items    runs  112; messages 2.00 of a budget of 2.29; items holding a property named 112 of 112 (100%); heard 48 of 112 (43%); heard all 48 (43%); passed 31 (31 of them heard all); heard by a question that listed it alone 13, first of a list 32
+   leaders  3 items    runs  272; messages 1.96 of a budget of 2.29; items holding a property named 222 of 272 (82%); heard 129 of 272 (47%); heard all 129 (47%); passed 54 (54 of them heard all); heard by a question that listed it alone 39, first of a list 69
+   leaders  4 or more  runs  160; messages 2.01 of a budget of 2.60; items holding a property named 123 of 160 (77%); heard 28 of 160 (18%); heard all 28 (18%); passed 2 (2 of them heard all); heard by a question that listed it alone 2, first of a list 17
+   field    2 items    runs  140; messages 1.99 of a budget of 2.29; items holding a property named 137 of 140 (98%); heard 80 of 140 (57%); heard all 80 (57%); passed 53 (53 of them heard all); heard by a question that listed it alone 13, first of a list 60
+   field    3 items    runs  340; messages 1.96 of a budget of 2.29; items holding a property named 277 of 340 (81%); heard 150 of 340 (44%); heard all 150 (44%); passed 55 (55 of them heard all); heard by a question that listed it alone 26, first of a list 91
+   field    4 or more  runs  200; messages 2.03 of a budget of 2.60; items holding a property named 153 of 200 (76%); heard 39 of 200 (20%); heard all 39 (20%); passed 10 (10 of them heard all); heard by a question that listed it alone 2, first of a list 23
+
+4. every run on a task of several items: the first question, and what follows a pacing reply to it
+   train    runs with a question 138; messages 2.00 of 2.30; items named 1.67 of 3.20; the first lists one property 0%, two 100%, three or more 0%; first reply pacing 20%; after it, the second names the same item 27 of 27, and lists one property 27
+   sasu_v8  runs with a question 138; messages 1.99 of 2.30; items named 1.68 of 3.20; the first lists one property 0%, two 99%, three or more 1%; first reply pacing 19%; after it, the second names the same item 26 of 26, and lists one property 26
+   leaders  runs with a question 1104; messages 1.99 of 2.30; items named 1.60 of 3.20; the first lists one property 16%, two 40%, three or more 44%; first reply pacing 24%; after it, the second names the same item 269 of 269, and lists one property 269
+   field    runs with a question 1377; messages 2.00 of 2.30; items named 1.58 of 3.20; the first lists one property 4%, two 86%, three or more 10%; first reply pacing 18%; after it, the second names the same item 241 of 241, and lists one property 241
+
+5. questions of one property in pacing worlds (worlds where 5% or more of the replies pace), all agents
+   item name holds "or" or a comma: 194 questions, paced 10 (5%)
+   item name plain: 617 questions, paced 3 (0%)
+
+6. messages that name two items or more ("for the ... for the ...")
+   train    0 messages; revealed a held-back property 0; paced 0
+   sasu_v8  0 messages; revealed a held-back property 0; paced 0
+   leaders  0 messages; revealed a held-back property 0; paced 0
+   field    1 messages; revealed a held-back property 1; paced 0
+
+7. the first reply, and the second question after it (runs with two questions or more)
+   train    first reply did not follow   runs   83; the second question is on the same item  20%, leads with the same name   1%, lists one name   0%
+   train    first reply pacing           runs   27; the second question is on the same item 100%, leads with the same name 100%, lists one name 100%
+   train    first reply revealed a point runs   13; the second question is on the same item   8%, leads with the same name   0%, lists one name   0%
+   train    first reply no preference    runs   14; the second question is on the same item   0%, leads with the same name   0%, lists one name   0%
+   train    first reply other            runs    1; the second question is on the same item   0%, leads with the same name   0%, lists one name   0%
+   sasu_v8  first reply did not follow   runs   83; the second question is on the same item  20%, leads with the same name   0%, lists one name   0%
+   sasu_v8  first reply pacing           runs   26; the second question is on the same item 100%, leads with the same name 100%, lists one name 100%
+   sasu_v8  first reply revealed a point runs   13; the second question is on the same item   0%, leads with the same name   0%, lists one name   0%
+   sasu_v8  first reply no preference    runs   15; the second question is on the same item   0%, leads with the same name   0%, lists one name   0%
+   leaders  first reply did not follow   runs  623; the second question is on the same item  22%, leads with the same name   1%, lists one name  20%
+   leaders  first reply pacing           runs  269; the second question is on the same item 100%, leads with the same name 100%, lists one name 100%
+   leaders  first reply revealed a point runs  100; the second question is on the same item  14%, leads with the same name   0%, lists one name  12%
+   leaders  first reply no preference    runs   95; the second question is on the same item   3%, leads with the same name   0%, lists one name  17%
+   leaders  first reply other            runs    3; the second question is on the same item   0%, leads with the same name   0%, lists one name  33%
+   field    first reply did not follow   runs  847; the second question is on the same item  33%, leads with the same name   2%, lists one name   9%
+   field    first reply pacing           runs  241; the second question is on the same item 100%, leads with the same name 100%, lists one name 100%
+   field    first reply revealed a point runs  135; the second question is on the same item  18%, leads with the same name   0%, lists one name   4%
+   field    first reply no preference    runs  127; the second question is on the same item  15%, leads with the same name   0%, lists one name   8%
+   field    first reply other            runs    5; the second question is on the same item   0%, leads with the same name   0%, lists one name  20%

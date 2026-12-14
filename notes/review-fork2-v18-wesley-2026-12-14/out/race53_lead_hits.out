@@ -1,0 +1,57 @@
+races [53], tasks of several items
+
+1. runs on tasks with a known point
+   train    runs   68, points   72; messages 2.00 a run, 2.38 names each; on an item holding a point 54%; first name is a point of the item 19% (message one 15%, two 24%, three 0%); some name is 34%
+            points that led a message 23 (32%); runs in which every point led one 32%; points heard 33 (46%); runs that heard every point 31 (46%); passed 7 (10%)
+   sasu_v8  runs   68, points   72; messages 1.99 a run, 2.39 names each; on an item holding a point 54%; first name is a point of the item 25% (message one 22%, two 28%, three 0%); some name is 34%
+            points that led a message 30 (42%); runs in which every point led one 41%; points heard 28 (39%); runs that heard every point 26 (38%); passed 9 (13%)
+   leaders  runs  544, points  576; messages 1.98 a run, 2.83 names each; on an item holding a point 55%; first name is a point of the item 24% (message one 22%, two 25%, three 0%); some name is 36%
+            points that led a message 216 (38%); runs in which every point led one 35%; points heard 226 (39%); runs that heard every point 205 (38%); passed 87 (16%)
+   XING     runs   68, points   72; messages 1.97 a run, 2.28 names each; on an item holding a point 57%; first name is a point of the item 28% (message one 28%, two 29%, three 0%); some name is 40%
+            points that led a message 34 (47%); runs in which every point led one 46%; points heard 39 (54%); runs that heard every point 35 (51%); passed 18 (26%)
+   field    runs  680, points  720; messages 1.99 a run, 2.57 names each; on an item holding a point 54%; first name is a point of the item 23% (message one 22%, two 24%, three 0%); some name is 34%
+            points that led a message 269 (37%); runs in which every point led one 36%; points heard 289 (40%); runs that heard every point 269 (40%); passed 118 (17%)
+
+2. how runs end, by what they heard of the known points
+   train    heard every known point  runs    31: passed 7 (23%), declined 17 (55%), process miss 4 (13%), another failure 3 (10%)
+   train    heard none               runs    37: passed 0 (0%), declined 12 (32%), process miss 25 (68%), another failure 0 (0%)
+   train    no point known           runs    70: passed 7 (10%), declined 28 (40%), process miss 30 (43%), another failure 5 (7%)
+   train    all runs                 runs   138: passed 14 (10%), declined 57 (41%), process miss 59 (43%), another failure 8 (6%)
+   sasu_v8  heard every known point  runs    26: passed 9 (35%), declined 10 (38%), process miss 3 (12%), another failure 4 (15%)
+   sasu_v8  heard none               runs    42: passed 0 (0%), declined 12 (29%), process miss 30 (71%), another failure 0 (0%)
+   sasu_v8  no point known           runs    70: passed 11 (16%), declined 18 (26%), process miss 37 (53%), another failure 4 (6%)
+   sasu_v8  all runs                 runs   138: passed 20 (14%), declined 40 (29%), process miss 70 (51%), another failure 8 (6%)
+   leaders  heard every known point  runs   205: passed 87 (42%), declined 41 (20%), process miss 31 (15%), another failure 46 (22%)
+   leaders  heard none               runs   339: passed 0 (0%), declined 79 (23%), process miss 251 (74%), another failure 9 (3%)
+   leaders  no point known           runs   560: passed 54 (10%), declined 139 (25%), process miss 307 (55%), another failure 60 (11%)
+   leaders  all runs                 runs  1104: passed 141 (13%), declined 259 (23%), process miss 589 (53%), another failure 115 (10%)
+   XING     heard every known point  runs    35: passed 18 (51%), declined 6 (17%), process miss 4 (11%), another failure 7 (20%)
+   XING     heard none               runs    33: passed 0 (0%), declined 5 (15%), process miss 19 (58%), another failure 9 (27%)
+   XING     no point known           runs    70: passed 9 (13%), declined 14 (20%), process miss 33 (47%), another failure 14 (20%)
+   XING     all runs                 runs   138: passed 27 (20%), declined 25 (18%), process miss 56 (41%), another failure 30 (22%)
+   field    heard every known point  runs   269: passed 118 (44%), declined 86 (32%), process miss 24 (9%), another failure 41 (15%)
+   field    heard none               runs   411: passed 0 (0%), declined 117 (28%), process miss 294 (72%), another failure 0 (0%)
+   field    no point known           runs   700: passed 80 (11%), declined 200 (29%), process miss 362 (52%), another failure 58 (8%)
+   field    all runs                 runs  1380: passed 198 (14%), declined 403 (29%), process miss 680 (49%), another failure 99 (7%)
+
+3. every agent: runs, passed, declined, process misses, points heard, messages a run, names a message, first question of one / two / three or more names, pacing replies a run
+   XING              138   27   25   56    39 of 72  (54%)  1.99  2.26    37/ 61/ 40   0.41
+   Hero              138   25   39   68    23 of 72  (32%)  1.99  4.43     0/136/  2   0.53
+   Cheer-up          138   24   44   59    32 of 72  (44%)  1.99  2.35     0/137/  1   0.41
+   StaffOnly         138   23   39   67    31 of 72  (43%)  1.99  3.12     0/  0/137   0.31
+   ORO7              138   21   40   69    28 of 72  (39%)  1.99  2.34     0/137/  1   0.37
+   Knot              138   21   44   66    30 of 72  (42%)  1.99  2.21     7/131/  0   0.37
+   kittiwake2        138   21   34   69    35 of 72  (49%)  1.99  2.26     0/136/  2   0.41
+   sasu_v8           138   20   40   70    28 of 72  (39%)  1.99  2.31     0/137/  1   0.43
+   emerald           138   20   39   70    27 of 72  (38%)  1.99  2.29     0/136/  2   0.41
+   Lecoo             138   19   42   70    29 of 72  (40%)  1.98  2.33     0/135/  3   0.45
+   success.com       138   19   39   69    30 of 72  (42%)  2.00  2.35     0/138/  0   0.41
+   Knight            138   17   33   78    29 of 72  (40%)  2.00  2.32     0/138/  0   0.41
+   MINATO            138   16   24   78    30 of 72  (42%)  1.98  2.99     0/  0/138   0.55
+   ghost-v2          138   16   42   68    29 of 72  (40%)  1.98  1.61    42/ 95/  0   0.33
+   Pinnacle          138   15   33   78    24 of 72  (33%)  1.99  2.69     0/111/ 27   0.41
+   Star              138   15   39   78    24 of 72  (33%)  1.99  1.00   138/  0/  0   0.01
+   train             138   14   57   59    33 of 72  (46%)  2.00  2.30     0/138/  0   0.38
+   Cooooool          138   14   29   84    23 of 72  (32%)  2.01  4.07     0/  2/136   0.62
+   Curlew2           138   13   36   76    24 of 72  (33%)  2.01  4.21     0/  0/138   0.62
+   child             138   13   41   66    28 of 72  (39%)  2.06  1.92     0/137/  0   0.31

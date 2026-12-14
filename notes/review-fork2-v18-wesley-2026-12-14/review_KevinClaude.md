@@ -256,6 +256,14 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
   (the phase 2 study, section 3.7). Tasks of three items and more were 64% of race 53.
 - This is the subject of the phase 2 candidates the briefing lists as not in v18 (its section 6). I add no new
   evidence here.
+- **Root cause, analysed on the user's instruction after this review** ([f4-root-cause.md](f4-root-cause.md),
+  December 14, 18:06 UTC). The figure is made by the measuring cell: every basket cell carries the pacing
+  shopper, which refuses every list and every question about an item whose own name holds "or", so two names
+  are answered a basket and a need is heard only when it leads one of two lanes. The source's functions hear 13
+  of 64 there. Setting it beside the one-item figure compared unlike cells.
+- **In races the fork hears on tasks of several items as the field does** (race 53: 46% of the known points, the
+  field 40%). Its own loss there comes after the hearing: it declined 17 of the 31 runs that had heard
+  everything. No change to the agent follows from F4; the analysis lists repairs for the test tooling.
 
 ### F5. The worst case of a run is the cap itself (a note; the rule now says so)
 

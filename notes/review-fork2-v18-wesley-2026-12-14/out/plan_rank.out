@@ -1,0 +1,97 @@
+1. the need's rank among the planner's picks for its item, and in the lane the code made of them
+   baskets  cap10   needs  120; by the planner: first 11%, second 22%, third 19%, fourth or later 30%, not ranked 18%; with a hint 12%, first with a hint 6%
+                               in the lane:    first 11%, second 22%, third 20%, fourth or later 44%, not ranked 2%
+   baskets  capl    needs  172; by the planner: first 12%, second 19%, third 21%, fourth or later 36%, not ranked 12%; with a hint 16%, first with a hint 9%
+                               in the lane:    first 12%, second 20%, third 21%, fourth or later 47%, not ranked 1%
+   baskets  ctl     needs   64; by the planner: first 12%, second 16%, third 6%, fourth or later 53%, not ranked 12%; with a hint 6%, first with a hint 2%
+                               in the lane:    first 12%, second 16%, third 6%, fourth or later 61%, not ranked 5%
+   baskets  gtq     needs   64; by the planner: first 5%, second 17%, third 12%, fourth or later 59%, not ranked 6%; with a hint 11%, first with a hint 2%
+                               in the lane:    first 5%, second 19%, third 14%, fourth or later 61%, not ranked 2%
+   baskets  gtqi    needs   64; by the planner: first 6%, second 17%, third 19%, fourth or later 38%, not ranked 20%; with a hint 9%, first with a hint 2%
+                               in the lane:    first 6%, second 17%, third 19%, fourth or later 50%, not ranked 8%
+   baskets  gtqip   needs   64; by the planner: first 9%, second 17%, third 22%, fourth or later 38%, not ranked 14%; with a hint 8%, first with a hint 2%
+                               in the lane:    first 9%, second 17%, third 23%, fourth or later 47%, not ranked 3%
+   baskets  v17     needs   64; by the planner: first 6%, second 17%, third 22%, fourth or later 39%, not ranked 16%; with a hint 12%, first with a hint 5%
+                               in the lane:    first 6%, second 17%, third 23%, fourth or later 48%, not ranked 5%
+   baskets  v18     needs  176; by the planner: first 14%, second 15%, third 27%, fourth or later 31%, not ranked 13%; with a hint 15%, first with a hint 10%
+                               in the lane:    first 14%, second 16%, third 27%, fourth or later 39%, not ranked 3%
+   baskets  v18b    needs  204; by the planner: first 15%, second 14%, third 22%, fourth or later 33%, not ranked 17%; with a hint 15%, first with a hint 9%
+                               in the lane:    first 15%, second 14%, third 22%, fourth or later 46%, not ranked 3%
+   one item cap10   needs  128; by the planner: first 18%, second 27%, third 22%, fourth or later 29%, not ranked 5%; with a hint 22%, first with a hint 9%
+                               in the lane:    first 18%, second 27%, third 22%, fourth or later 29%, not ranked 5%
+   one item ctl     needs  128; by the planner: first 12%, second 23%, third 23%, fourth or later 39%, not ranked 3%; with a hint 23%, first with a hint 8%
+                               in the lane:    first 12%, second 23%, third 23%, fourth or later 38%, not ranked 4%
+   one item gtq     needs  128; by the planner: first 11%, second 21%, third 30%, fourth or later 36%, not ranked 2%; with a hint 20%, first with a hint 7%
+                               in the lane:    first 11%, second 21%, third 30%, fourth or later 35%, not ranked 3%
+   one item gtqi    needs  128; by the planner: first 9%, second 30%, third 20%, fourth or later 38%, not ranked 3%; with a hint 20%, first with a hint 3%
+                               in the lane:    first 9%, second 30%, third 20%, fourth or later 38%, not ranked 3%
+   one item gtqip   needs  128; by the planner: first 8%, second 27%, third 22%, fourth or later 39%, not ranked 5%; with a hint 22%, first with a hint 5%
+                               in the lane:    first 8%, second 27%, third 21%, fourth or later 38%, not ranked 5%
+   one item v17     needs  128; by the planner: first 9%, second 33%, third 22%, fourth or later 33%, not ranked 4%; with a hint 23%, first with a hint 5%
+                               in the lane:    first 9%, second 33%, third 22%, fourth or later 32%, not ranked 5%
+   one item v18     needs  128; by the planner: first 20%, second 26%, third 20%, fourth or later 30%, not ranked 5%; with a hint 23%, first with a hint 12%
+                               in the lane:    first 20%, second 26%, third 20%, fourth or later 30%, not ranked 5%
+   one item v18b    needs  128; by the planner: first 16%, second 27%, third 20%, fourth or later 35%, not ranked 2%; with a hint 19%, first with a hint 10%
+                               in the lane:    first 16%, second 27%, third 20%, fourth or later 34%, not ranked 2%
+
+2. where the code moved it (cases of 3 or more)
+   baskets  cap10   not ranked by the planner, fourth or later in the lane: 17
+   baskets  capl    not ranked by the planner, fourth or later in the lane: 18
+   baskets  ctl     not ranked by the planner, fourth or later in the lane: 5
+   baskets  gtq     not ranked by the planner, fourth or later in the lane: 3
+   baskets  gtqi    not ranked by the planner, fourth or later in the lane: 8
+   baskets  gtqip   not ranked by the planner, fourth or later in the lane: 7
+   baskets  v17     not ranked by the planner, fourth or later in the lane: 6
+   baskets  v18     not ranked by the planner, fourth or later in the lane: 16
+   baskets  v18b    not ranked by the planner, fourth or later in the lane: 27
+   one item cap10   
+   one item ctl     
+   one item gtq     
+   one item gtqi    
+   one item gtqip   
+   one item v17     
+   one item v18     
+   one item v18b    
+   every arm together: needs with a lane 1950; the planner had it in its first three 1114; and the lane has it in the same place 1113; and the lane has it out of the first three 0; the planner had it later or not at all 836; and the code brought it into the first three 10
+
+3. baskets with a need: the items and their hints
+   cap10   baskets 76; items 3.32 a basket, holding a need 1.34, with a hinted pick 2.64
+   capl    baskets 96; items 4.38 a basket, holding a need 1.52, with a hinted pick 3.20
+   ctl     baskets 44; items 2.45 a basket, holding a need 1.27, with a hinted pick 1.91
+   gtq     baskets 44; items 2.45 a basket, holding a need 1.27, with a hinted pick 2.02
+   gtqi    baskets 44; items 2.45 a basket, holding a need 1.23, with a hinted pick 2.16
+   gtqip   baskets 44; items 2.45 a basket, holding a need 1.23, with a hinted pick 2.18
+   v17     baskets 44; items 2.45 a basket, holding a need 1.20, with a hinted pick 2.11
+   v18     baskets 108; items 3.67 a basket, holding a need 1.36, with a hinted pick 2.69
+   v18b    baskets 120; items 3.90 a basket, holding a need 1.43, with a hinted pick 2.92
+
+4. baskets by the model that made the plan
+   K2  cap10   plan on the heavy model: needs  32, first in its lane   2 (6%), heard   2 (6%)
+   K2  ctl     plan on the heavy model: needs  32, first in its lane   5 (16%), heard   5 (16%)
+   K2  gtq     plan on the heavy model: needs  32, first in its lane   2 (6%), heard   2 (6%)
+   K2  gtqi    plan on the heavy model: needs  32, first in its lane   1 (3%), heard   4 (12%)
+   K2  gtqip   plan on the heavy model: needs  32, first in its lane   5 (16%), heard   6 (19%)
+   K2  v17     plan on the heavy model: needs  32, first in its lane   3 (9%), heard   6 (19%)
+   K2  v18     plan on the heavy model: needs  32, first in its lane   5 (16%), heard   6 (19%)
+   K2  v18b    plan on the heavy model: needs  32, first in its lane   5 (16%), heard   7 (22%)
+   K3  cap10   plan on the heavy model: needs  32, first in its lane   5 (16%), heard   3 (9%)
+   K3  capl    plan on the light model: needs  32, first in its lane   1 (3%), heard   4 (12%)
+   K3  ctl     plan on the heavy model: needs  16, first in its lane   3 (19%), heard   4 (25%)
+   K3  ctl     plan on the light model: needs  16, first in its lane   0 (0%), heard   4 (25%)
+   K3  gtq     plan on the light model: needs  32, first in its lane   1 (3%), heard   4 (12%)
+   K3  gtqi    plan on the light model: needs  32, first in its lane   3 (9%), heard   4 (12%)
+   K3  gtqip   plan on the light model: needs  32, first in its lane   1 (3%), heard   5 (16%)
+   K3  v17     plan on the light model: needs  32, first in its lane   1 (3%), heard   4 (12%)
+   K3  v18     plan on the light model: needs  32, first in its lane   0 (0%), heard   4 (12%)
+   K3  v18b    plan on the light model: needs  32, first in its lane   0 (0%), heard   5 (16%)
+   K4  cap10   plan on the heavy model: needs  27, first in its lane   2 (7%), heard   0 (0%)
+   K4  cap10   plan on the light model: needs   1, first in its lane   0 (0%), heard   0 (0%)
+   K4  capl    plan on the light model: needs  56, first in its lane   7 (12%), heard   0 (0%)
+   K4  v18     plan on the light model: needs  56, first in its lane  10 (18%), heard   0 (0%)
+   K4  v18b    plan on the light model: needs  56, first in its lane  12 (21%), heard   0 (0%)
+   K5  cap10   plan on the light model: needs  28, first in its lane   4 (14%), heard   4 (14%)
+   K5  capl    plan on the light model: needs  56, first in its lane   9 (16%), heard   8 (14%)
+   K5  v18     plan on the light model: needs  56, first in its lane   9 (16%), heard   8 (14%)
+   K5  v18b    plan on the light model: needs  56, first in its lane  11 (20%), heard   9 (16%)
+   K6  capl    plan on the light model: needs  28, first in its lane   3 (11%), heard   1 (4%)
+   K6  v18b    plan on the light model: needs  28, first in its lane   2 (7%), heard   0 (0%)
