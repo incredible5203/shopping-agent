@@ -242,6 +242,8 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
 - **What making it run is worth is not shown.** In 21,992 recorded episodes the pass ran in 13 and no listing it
   opened was put in a cart. The repair of the handling stands by itself; a gain has to be measured first (the
   analysis, sections 3 and 6).
+- **Correction to the count above.** Of the 42 episodes, 6 are in the control and the arm at the source's limits,
+  which are the source's functions and hold no pass by code. In the arms that hold it the count is 6 of 36.
 
 ### F4. Needs held back on baskets are rarely heard (carried; not addressed by v18)
 
