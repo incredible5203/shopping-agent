@@ -1,0 +1,33 @@
+fork file forks/fork_3/agent.py; ceiling $0.0489; whole episodes read: 153
+episodes touched (the guard would not admit some call): 27; by shape {'2 goals': 2, '3 goals': 5, '4 goals': 5, '5 goals': 4, 'one item': 11}
+the first call not admitted, by kind and model: {('judge', 'heavy'): 16, ('review', 'heavy'): 6, ('loop', 'light'): 4, ('plan', 'heavy'): 1}
+largest spend above the ceiling, followed up to the first call not admitted: $0.0004
+episodes above the ceiling by more than the estimate of their last admitted call: 0  -> PASS
+touched episodes:
+   A   X0:t-19e695ad40                          one item first call not admitted: review (heavy) at $0.0239
+   A   X0:t-43bc201724                          one item first call not admitted: review (heavy) at $0.0209
+   A   X0:t-a9bf915ffc                          one item first call not admitted: judge (heavy) at $0.0335
+   B   X0:t-43bc201724                          one item first call not admitted: review (heavy) at $0.0355
+   C   X0:t-19e695ad40                          one item first call not admitted: review (heavy) at $0.0230
+   C   X0:t-a9bf915ffc                          one item first call not admitted: judge (heavy) at $0.0329
+   D   X0:t-0040fbe66b                          one item first call not admitted: judge (heavy) at $0.0309
+   D   X0:t-19e695ad40                          one item first call not admitted: review (heavy) at $0.0268
+   D   X0:t-32cbbe307e                          one item first call not admitted: judge (heavy) at $0.0350
+   D   X0:t-43bc201724                          one item first call not admitted: review (heavy) at $0.0231
+   D   X0:t-a9bf915ffc                          one item first call not admitted: judge (heavy) at $0.0342
+   K2  X0:t-32cbbe307e+t-3553587b35             2 goals  first call not admitted: judge (heavy) at $0.0368
+   K2  X0:t-56b3551396+t-58da11237f             2 goals  first call not admitted: judge (heavy) at $0.0309
+   K3  X0:t-0040fbe66b+t-108fbf1075+t-20fcb00ff0 3 goals  first call not admitted: judge (heavy) at $0.0382
+   K3  X0:t-32cbbe307e+t-3553587b35+t-38edeb49f9 3 goals  first call not admitted: judge (heavy) at $0.0356
+   K3  X0:t-56b3551396+t-58da11237f+t-6d9462687c 3 goals  first call not admitted: judge (heavy) at $0.0338
+   K3  X0:t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0 3 goals  first call not admitted: judge (heavy) at $0.0347
+   K3  X0:t-b47de9595e+t-b834e3e526+t-dea5de2a48 3 goals  first call not admitted: judge (heavy) at $0.0420
+   K4  X0:t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da 4 goals  first call not admitted: judge (heavy) at $0.0476
+   K4  X0:t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7 4 goals  first call not admitted: judge (heavy) at $0.0398
+   K4  X0:t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df 4 goals  first call not admitted: loop (light) at $0.0458
+   K4  X0:t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc 4 goals  first call not admitted: loop (light) at $0.0449
+   K4  X0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48 4 goals  first call not admitted: judge (heavy) at $0.0460
+   K5  X0:t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d 5 goals  first call not admitted: plan (heavy) at $0.0148
+   K5  X0:t-3254025544+t-32cbbe307e+t-3553587b35+t-38edeb49f9+t-4818b794cc 5 goals  first call not admitted: loop (light) at $0.0488
+   K5  X0:t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc 5 goals  first call not admitted: judge (heavy) at $0.0393
+   K5  X0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390 5 goals  first call not admitted: loop (light) at $0.0492
