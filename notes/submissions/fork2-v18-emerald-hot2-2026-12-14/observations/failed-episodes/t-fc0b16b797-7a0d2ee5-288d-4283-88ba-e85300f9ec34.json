@@ -1,0 +1,1710 @@
+{
+ "schema_version": "oro.episode_feedback.v1",
+ "episode_result_id": "7a0d2ee5-288d-4283-88ba-e85300f9ec34",
+ "task_id": "t-fc0b16b797",
+ "query": null,
+ "family": "world",
+ "phase": "QUALIFYING",
+ "outcome": "completed",
+ "passed": false,
+ "paid_reward": 0.0,
+ "step_count": 31,
+ "tool_call_count": 31,
+ "search_call_count": 0,
+ "termination_code": "placed_order",
+ "interaction": [
+  {
+   "step_index": 1,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "1",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription glasses"
+     },
+     "observation": {
+      "count_count": 653,
+      "further": "vuvepa4",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-f19f3add8927",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-749e25fece7c",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-70fe9e550b26",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-115ec17d0fa9",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 2,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "2",
+     "tool_name": "contrast_products",
+     "args": {
+      "chosen_listings": [
+       "p-115ec17d0fa9",
+       "p-70fe9e550b26",
+       "p-749e25fece7c",
+       "p-f19f3add8927"
+      ]
+     },
+     "observation": {
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "facts": {
+         "color": "multicolor",
+         "color_family": "multicolor",
+         "condition": "new",
+         "frame shape": "cat eye",
+         "frame type": "full rim",
+         "frame_shape": "cat eye",
+         "frame_type": "full rim",
+         "is_unisex": "unisex",
+         "lens color": "transparent",
+         "lens power": "-600",
+         "lens_color": "transparent",
+         "material": "plastic",
+         "metal": "plastic",
+         "metal_frame_material": "plastic",
+         "model": "men women glasses",
+         "options": "gray / -250",
+         "power_lenses": "600, 50",
+         "recommended_gender": "male",
+         "shape": "cat eye\", cat eye"
+        },
+        "id": "p-115ec17d0fa9",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "facts": {
+         "color": "multicolor",
+         "color_family": "multicolor",
+         "condition": "new",
+         "frame type": "full rim",
+         "frame_shape": "cat eye",
+         "frame_type": "full rim",
+         "gender": "unisex",
+         "is_unisex": "unisex",
+         "lens color": "transparent",
+         "lens_color": "transparent",
+         "material": "plastic",
+         "metal": "plastic",
+         "metal_frame_material": "plastic",
+         "model": "men women glasses",
+         "options": "cloth / -450",
+         "power_lenses": "600, 50",
+         "recommended_gender": "male",
+         "shape": "cat eye"
+        },
+        "id": "p-70fe9e550b26",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "facts": {
+         "color": "multicolor",
+         "color_family": "multicolor",
+         "frame shape": "square",
+         "frame type": "full rim",
+         "frame_shape": "square",
+         "frame_type": "full rim",
+         "gender": "female",
+         "is_unisex": "unisex",
+         "lens color": "multicolor",
+         "lens_color": "multicolor",
+         "material": "plastic",
+         "metal": "plastic",
+         "metal_frame_material": "plastic",
+         "options": "cloth / -350\u00b0",
+         "power": "0.1",
+         "power_lenses": "0.1-0.4",
+         "recommended_gender": "female",
+         "shape": "square\", square"
+        },
+        "id": "p-749e25fece7c",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "facts": {
+         "color family": "multicolor",
+         "color_family": "multicolor",
+         "frame type": "full rim",
+         "frame_shape": "square",
+         "frame_type": "full rim",
+         "is_unisex": "unisex",
+         "lens color": "multicolor",
+         "lens power": "0.1",
+         "lens_color": "multicolor",
+         "metal": "plastic",
+         "metal_frame_material": "plastic",
+         "options": "yellow / -400\u00b0",
+         "power_lenses": "0.1-0.4",
+         "recommended gender": "female",
+         "recommended_gender": "female",
+         "shape": "square"
+        },
+        "id": "p-f19f3add8927",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 3,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "3",
+     "tool_name": "contact_customer",
+     "args": {
+      "note_text": "What shape or recommended gender would you like for the prescription glasses?"
+     },
+     "observation": {
+      "value": "I haven't a favourite there, so go ahead and choose."
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": "I haven't a favourite there, so go ahead and choose.",
+   "message": "What shape or recommended gender would you like for the prescription glasses?"
+  },
+  {
+   "step_index": 4,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "4",
+     "tool_name": "contact_customer",
+     "args": {
+      "note_text": "What material or frame type would you like for the prescription glasses?"
+     },
+     "observation": {
+      "value": "Any of them will do for me, since I'm just here to tick the box."
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": "Any of them will do for me, since I'm just here to tick the box.",
+   "message": "What material or frame type would you like for the prescription glasses?"
+  },
+  {
+   "step_index": 5,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "5",
+     "tool_name": "contact_customer",
+     "args": {
+      "note_text": "What metal, color family or gender would you like for the prescription glasses?"
+     },
+     "observation": {
+      "value": "Ja, anything works on that front; I'm not casting a lead."
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": "Ja, anything works on that front; I'm not casting a lead.",
+   "message": "What metal, color family or gender would you like for the prescription glasses?"
+  },
+  {
+   "step_index": 6,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "6",
+     "tool_name": "put_quantity",
+     "args": {
+      "article": "p-749e25fece7c",
+      "count_needed": 1,
+      "verb_type": "plus"
+     },
+     "observation": {
+      "id": "p-749e25fece7c",
+      "qty": 1
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 7,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "7",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa4",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-f19f3add8927",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-749e25fece7c",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-e1270441bd08",
+        "name": "Dorri Women Minus Glasses 0~-600 Retro Fashion Anti Radiation Computer Eyeglasses Unisex Korean Style Oval Metal  Frames Men Anti Blue Light Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-e99d5bfb3387",
+        "name": "Dorri Women Minus Glasses 0~-600 Retro Fashion Anti Radiation Computer Eyeglasses Unisex Korean Style Oval Metal  Frames Men Anti Blue Light Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 8,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "8",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa4"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa8",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-157ef9be5f9a",
+        "name": "Dorri Myopia Glasses Women Men Fashion Korean Style\u00a0Anti Radiation Blue Light Nearsighted Eyeglasses Oversized Frames Unisex -100 150 200 250 300 350 400",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-70fe9e550b26",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-d344b2e15f5e",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-115ec17d0fa9",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 9,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "9",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa8"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa12",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-7cd607d1e426",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-9af47d425d08",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-a84e01bb4086",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-a9e422ca6b61",
+        "name": "Dorri Myopia Cat Eye Glasses -1.0 -1.5 -2.0 -2.5 -3.0 -3.5 -4.0 Men Women Korean Style Fashion Anti Radiation Shortsighted Eyeglasses With Graded Lensear",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 10,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "10",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa12"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa16",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-c15c86c295a3",
+        "name": "Dorri Myopia Glasses Women Men Fashion Korean Style\u00a0Anti Radiation Blue Light Nearsighted Eyeglasses Oversized Frames Unisex -100 150 200 250 300 350 400",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-f2694c9894e4",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-2a6c2485bb0c",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-63dfb09c5bcb",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 11,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "11",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa16"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa20",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-ab5ba49a4881",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-d2942c002a3c",
+        "name": "Ultra-Light Blue Light Blocking Glasses for Women Flat Top Prescription Glasses Anti-Radiation Fashionable Vintage Style",
+        "price": 61,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-e7e8387e06da",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-0ac53752a4e8",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 12,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "12",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa20"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa24",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-a7cdabf8ffe2",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-aa0ac2ca4c78",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-bacfa4d8450c",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-f6301e878ebd",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 13,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "13",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa24"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa28",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-588d83d3776d",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-b89a16090db2",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-d9ab5635cad2",
+        "name": "Ultra-Light round Frame Glasses for Near-Sighted Women High-Prescription Beauty Cold Tea Blue Light Filter Flat Lens Slimming Tool",
+        "price": 79,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-63ab633a4b29",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 14,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "14",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "prescription",
+      "token_token": "vuvepa28"
+     },
+     "observation": {
+      "count_count": 654,
+      "further": "vuvepa32",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-0e10dcb6ed79",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-6509e687b22b",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-185697eecdc2",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-e95ca4d7227a",
+        "name": "Star Sunglasses Womens round Face Slimming Black Retro Korean Style Fashionable Eyewear for Men And Women Square Frame",
+        "price": 85,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 15,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "15",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cat prescription"
+     },
+     "observation": {
+      "count_count": 75,
+      "further": "vuvepa4",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-115ec17d0fa9",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-7cd607d1e426",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-9af47d425d08",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-a84e01bb4086",
+        "name": "Dorri Photochromic Myopia Glasses -50~-600 Women Retro Computer  Anti Radiation Cat Eye Eyeglasses Unisex Anti Blue Light Change Color Lens Men Shortsighted Eyewear",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 16,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "16",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cat prescription",
+      "token_token": "vuvepa4"
+     },
+     "observation": {
+      "count_count": 75,
+      "further": "vuvepa8",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-a9e422ca6b61",
+        "name": "Dorri Myopia Cat Eye Glasses -1.0 -1.5 -2.0 -2.5 -3.0 -3.5 -4.0 Men Women Korean Style Fashion Anti Radiation Shortsighted Eyeglasses With Graded Lensear",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-2a6c2485bb0c",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-63dfb09c5bcb",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-ab5ba49a4881",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 17,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "17",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa4",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-749e25fece7c",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-70fe9e550b26",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-ab5ba49a4881",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-d2942c002a3c",
+        "name": "Ultra-Light Blue Light Blocking Glasses for Women Flat Top Prescription Glasses Anti-Radiation Fashionable Vintage Style",
+        "price": 61,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 18,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "18",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa4"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa8",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-0e10dcb6ed79",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-6509e687b22b",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-185697eecdc2",
+        "name": "Miu Style Bookworm Glasses for Women Flat round Frame Myopia Prescription Available Retro Flat Light Glasses Blue Light Blocking",
+        "price": 84,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-39b95f400891",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 19,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "19",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa8"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa12",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-eed0a9512328",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-460514bb550c",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-74b054230d3b",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-f34ac9ed5acc",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 20,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "20",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa12"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa16",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-2bdb3779f619",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-6969426d8eae",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-6b5537812094",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-8bede3cde6e5",
+        "name": "Ultra-Light White Enhancing Chestnut Brown Glasses for Near-Sighted Women INS High Aesthetic Value Blue Light Blocking Bifocal Glasses",
+        "price": 86,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 21,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "21",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa16"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa20",
+      "listings_set": [
+       {
+        "about_text": "K-style oversized frame square Slim Looking plain glasses Retro can be equipped with myopia glasses frame ins Popular women's plain glasses",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-214f8a842ce0",
+        "name": "Korean Style Large Frame Square Slimming Flat Top Glasses Retro Prescription Glasses for Women Natural Looking Eyewear",
+        "price": 92,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-862deb8f155a",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-0f4df7d93ba2",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-3ffbf218f9e1",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 22,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "22",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa20"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa24",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-84288d07b007",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-9de5da3d9201",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-dfe2d60dc4c3",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-1d6bdd134124",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 23,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "23",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa24"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa28",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-ccc34858e300",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-373b45773562",
+        "name": "Anti-blue Light Black Frame Glasses Womens Fashionable Myopia Prescription Glasses round Face Slimming Korean Style Trendy",
+        "price": 104,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-54c261716c56",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-847bd94f22ef",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 24,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "24",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa28"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa32",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-c3fbc9fdc1f2",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-00c165aaa4e6",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-300ea80f56f7",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-bb150dffb48e",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 25,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "25",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "eye prescription"
+     },
+     "observation": {
+      "count_count": 192,
+      "further": "vuvepa4",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-115ec17d0fa9",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-2a6c2485bb0c",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-63dfb09c5bcb",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": "Dorri",
+        "id": "p-ab5ba49a4881",
+        "name": "Dorri Women Myopia Glasses -50~-600 Men Korean Style Retro Anti Radiation Cat Eye Eyeglasses Unisex Fashion Anti Blue Light Shortsighted Eyewear Computer Eye Glasses For Ladies",
+        "price": 52,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 26,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "26",
+     "tool_name": "detail_product",
+     "args": {
+      "chosen_item_id": "p-749e25fece7c"
+     },
+     "observation": {
+      "about_text": "",
+      "aisle_name": "Prescription glasses",
+      "brand": "Dorri",
+      "facts": {
+       "color": "multicolor",
+       "color_family": "multicolor",
+       "frame shape": "square",
+       "frame type": "full rim",
+       "frame_shape": "square",
+       "frame_type": "full rim",
+       "gender": "female",
+       "is_unisex": "unisex",
+       "lens color": "multicolor",
+       "lens_color": "multicolor",
+       "material": "plastic",
+       "metal": "plastic",
+       "metal_frame_material": "plastic",
+       "options": "cloth / -350\u00b0",
+       "power": "0.1",
+       "power_lenses": "0.1-0.4",
+       "recommended_gender": "female",
+       "shape": "square\", square"
+      },
+      "id": "p-749e25fece7c",
+      "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+      "price": 52,
+      "stock_ok": true
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 27,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "27",
+     "tool_name": "trolley_contents",
+     "args": {},
+     "observation": {
+      "grand_total_cost": 52,
+      "lines_lines": [
+       {
+        "id": "p-749e25fece7c",
+        "name": "Dorri Blue Light Filter Myopia Glasses Women Men Square Frame UV Blocking Short Sighted Eyewear for Gaming Students -0.1- 0.4 With Graded Prescription",
+        "price": 52,
+        "qty": 1
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 28,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "28",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa32"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa36",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-cbfffccc7bbd",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-e36ccd95c2f2",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-e4d4a78751bb",
+        "name": "Ultra-Light Anti-Blue Light Bifocal Womens Glasses Enhanced Whiteness Shiny Design Fashionable round Frame Optical Glasses",
+        "price": 129,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-3bf9d165a247",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 29,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "29",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa36"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa40",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-c4f66f2b2c35",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-521bfefd1c6b",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-683b7d0aef88",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-b618e5dca57c",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 30,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "30",
+     "tool_name": "find_goods",
+     "args": {
+      "free_search_for": "cloth prescription",
+      "token_token": "vuvepa40"
+     },
+     "observation": {
+      "count_count": 73,
+      "further": "vuvepa44",
+      "listings_set": [
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-1ba35be5d7e2",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-24a94542bfd2",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-4a75f38800a4",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       },
+       {
+        "about_text": "",
+        "aisle_name": "Prescription glasses",
+        "brand": null,
+        "id": "p-7b55ce577df1",
+        "name": "Womens Black Frame Glasses Retro Style Large Frame Blue Light Blocking Glasses Suitable for round Faces Early Eight Beauty Tools",
+        "price": 138,
+        "stock_ok": true
+       }
+      ]
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  },
+  {
+   "step_index": 31,
+   "turn": null,
+   "calls": [
+    {
+     "call_id": "31",
+     "tool_name": "submit_purchase",
+     "args": {},
+     "observation": {
+      "fine": true
+     },
+     "done": null,
+     "error_code": null
+    }
+   ],
+   "shopper_message": null,
+   "message": null
+  }
+ ],
+ "observable_issues": [],
+ "diagnostics_state": "available",
+ "failure_category": "request_not_met",
+ "end_reason": "finished"
+}
