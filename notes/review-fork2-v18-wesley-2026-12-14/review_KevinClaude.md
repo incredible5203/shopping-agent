@@ -233,6 +233,15 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
   than $0.004 left. What the pass would have recovered in those 36 episodes is not measured.
 - **v18 makes the moment rare** (1 episode of 656), so this is no reason to hold v18. In a race the moment may
   be less rare (section 3.4).
+- **Root cause, analysed on the user's instruction after this review** ([f3-root-cause.md](f3-root-cause.md),
+  December 14, 16:00 UTC). The episode has no state for a loop call that no longer fits. The guard's refusal
+  reaches the loop as a provider miss, so the loop retries and waits to 150 seconds. The pass by code keeps a
+  test of its own, under $0.004 left, from the day before the guard's estimate changed; the loop's call is now
+  refused with $0.0068 left. In arms that hold the pass it ran in 6 of 44 starved episodes, exactly those with
+  under $0.004 left.
+- **What making it run is worth is not shown.** In 21,992 recorded episodes the pass ran in 13 and no listing it
+  opened was put in a cart. The repair of the handling stands by itself; a gain has to be measured first (the
+  analysis, sections 3 and 6).
 
 ### F4. Needs held back on baskets are rarely heard (carried; not addressed by v18)
 

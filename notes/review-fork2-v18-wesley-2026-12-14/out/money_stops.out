@@ -1,0 +1,88 @@
+episodes read: 4800 of one item, 1256 baskets; with a refused loop call: 10 and 40; with another light call refused and the loop's never: 0
+
+1. the episodes (line, spend, estimate and room at the first refusal of the loop's call, its last paid call and the cached share of that call's prompt, seconds at the refusal and at the end, steps of the limit, refused attempts, other light calls refused before it)
+   cap10  C   s1 t-19e695ad40 $0.0489 $0.0456 $0.0037 $0.0033 $0.0007  94%   76  156  34/38  11 0 code pass declined 1/1              fill_facts near_open forced_refuse
+   cap10  A   s2 t-19e695ad40 $0.0489 $0.0461 $0.0030 $0.0028 $0.0006  92%   78  158  34/38  11 0 code pass declined 1/1              fill_facts near_open forced_refuse
+   cap10  C   s2 t-19e695ad40 $0.0489 $0.0458 $0.0034 $0.0031 $0.0007  95%   75  155  34/38  11 0 code pass declined 1/1              fill_facts near_open forced_refuse
+   cap10  D   s2 t-19e695ad40 $0.0489 $0.0444 $0.0053 $0.0045 $0.0007  98%   72  152  33/38  11 0           declined 1/1              forced_refuse
+   cap10  B   s3 t-43bc201724 $0.0489 $0.0451 $0.0046 $0.0038 $0.0011  86%   68  158  32/38  12 0 code pass declined 1/1              forced_refuse
+   ctl    B   s0 t-32cbbe307e $0.0377 $0.0336 $0.0044 $0.0041 $0.0008  98%   56  156  36/38  13 0           ordered  0/1              forced_buy
+   ctl    B   s2 t-32cbbe307e $0.0377 $0.0337 $0.0046 $0.0040 $0.0005  98%   64  154  36/38  12 0           ordered  1/1              filled_empty_cart forced_buy
+   v18b   D   s0 t-4818b794cc $0.0377 $0.0334 $0.0049 $0.0043 $0.0005  98%   77  157  31/38  11 1           ordered  1/1              filled_empty_cart forced_buy
+   wide   C   s3 t-19e695ad40 $0.0780 $0.0756 $0.0029 $0.0024 $0.0004  97%   88  158  32/38  10 0           ordered  0/1              forced_buy
+   wide   B   s0 t-43bc201724 $0.0780 $0.0739 $0.0050 $0.0041 $0.0007  95%   92  152  32/38   9 0           declined 1/1              forced_refuse
+   v18b   K2  s1 t-38edeb49f9 $0.0377 $0.0348 $0.0042 $0.0029 $0.0006  93%   89  159  64/68  10 1 code pass ordered  2/2              forced_buy
+   ctl    K3  s2 t-a38af7fbd2 $0.0377 $0.0297 $0.0081 $0.0080 $0.0008  98%  144  154  70/98   4 0           declined 0/3 order budget short_cart_refused forced_refuse
+   ctl    K3  s1 t-e0ee1dc390 $0.0377 $0.0309 $0.0075 $0.0068 $0.0011  96%  101  151  56/98   8 0           declined 0/3 order budget short_cart_refused forced_refuse
+   ej4    K3  s2 t-e0ee1dc390 $0.0377 $0.0305 $0.0085 $0.0072 $0.0013  95%  119  159  84/98   7 0           ordered  2/3              forced_buy
+   epm    K3  s2 t-a38af7fbd2 $0.0377 $0.0317 $0.0074 $0.0060 $0.0012  96%  157  157  84/98   3 0           ordered  3/3              short_cart_refused proven_order
+   epm    K3  s3 t-a38af7fbd2 $0.0377 $0.0297 $0.0083 $0.0080 $0.0013  97%  144  154  73/98   4 0           ordered  3/3              forced_buy
+   v17    K3  s2 t-e0ee1dc390 $0.0377 $0.0297 $0.0097 $0.0080 $0.0014  96%  109  159  75/98   8 0           declined 0/3              short_cart_refused forced_refuse
+   v17    K3  s3 t-e0ee1dc390 $0.0377 $0.0331 $0.0093 $0.0046 $0.0012  97%  115  155  93/98   7 0           ordered  3/3              filled_line forced_buy
+   v18b   K3  s2 t-a38af7fbd2 $0.0377 $0.0309 $0.0073 $0.0068 $0.0009  98%  157  157  73/98   3 0           ordered  2/3              filled_line forced_buy
+   v18b   K3  s2 t-e0ee1dc390 $0.0377 $0.0297 $0.0101 $0.0080 $0.0017  96%  105  155  68/98   8 0           declined 0/3              short_cart_refused forced_refuse
+   v18j4  K3  s0 t-a38af7fbd2 $0.0377 $0.0312 $0.0075 $0.0065 $0.0014  93%  152  152  82/98   3 0           ordered  3/3              short_cart_refused proven_order
+   v18j4  K3  s1 t-a38af7fbd2 $0.0377 $0.0318 $0.0067 $0.0059 $0.0008  98%  157  157  77/98   3 0           ordered  2/3              forced_buy
+   v18j4  K3  s2 t-e0ee1dc390 $0.0377 $0.0291 $0.0095 $0.0086 $0.0016  94%  106  156  72/98   8 0           declined 0/3              short_cart_refused forced_refuse
+   v18ref K3  s2 t-e0ee1dc390 $0.0377 $0.0311 $0.0085 $0.0066 $0.0014  97%  120  150  90/98   6 0           declined 0/3              short_cart_refused forced_refuse
+   v18ref K3  s3 t-e0ee1dc390 $0.0377 $0.0296 $0.0083 $0.0081 $0.0013  96%  116  156  83/98   7 0           declined 0/3              short_cart_refused forced_refuse
+   cap10  K4  s0 t-b47de9595e $0.0489 $0.0429 $0.0070 $0.0060 $0.0011  98%  155  155 121/128  3 0           declined 0/4              filled_line short_cart_refused forced_refuse
+   cap10  K4  s1 t-b47de9595e $0.0489 $0.0424 $0.0070 $0.0065 $0.0009  96%  144  154 120/128  4 0           ordered  3/4              filled_line forced_buy
+   cap10  K4  s2 t-b47de9595e $0.0489 $0.0427 $0.0068 $0.0062 $0.0012  95%  150  160 119/128  4 0           declined 0/4              filled_line short_cart_refused forced_refuse
+   v18    K4  s6 t-2f74bb051d $0.0489 $0.0408 $0.0098 $0.0081 $0.0015  95%  192  192 107/128  3 0           declined 0/4 order budget short_cart_refused forced_refuse
+   v18b   K4  s7 t-2f74bb051d $0.0377 $0.0299 $0.0079 $0.0078 $0.0009  98%  151  151 118/128  3 0           ordered  3/4              forced_buy
+   v18b   K4  s4 t-b47de9595e $0.0377 $0.0301 $0.0082 $0.0076 $0.0012  95%  153  153  80/128  3 0           ordered  4/4              filled_line forced_buy
+   v18b   K4  s5 t-b47de9595e $0.0377 $0.0315 $0.0073 $0.0062 $0.0013  97%  152  152 106/128  3 0           ordered  3/4              forced_buy
+   cap10  K5  s0 t-4c419a2ae3 $0.0489 $0.0433 $0.0068 $0.0056 $0.0012  93%  123  153 110/158  6 0           ordered  5/5              forced_buy
+   capl   K5  s7 t-b47de9595e $0.0489 $0.0410 $0.0093 $0.0079 $0.0010  99%  189  189 146/158  3 0           ordered  4/5              forced_buy
+   v18b   K5  s7 t-3254025544 $0.0377 $0.0321 $0.0089 $0.0056 $0.0015  92%  145  155 115/158  4 0           ordered  4/5              filled_line forced_buy
+   v18b   K5  s4 t-4c419a2ae3 $0.0377 $0.0331 $0.0077 $0.0046 $0.0010  98%  160  160 152/158  3 0           ordered  4/5              forced_buy
+   v18b   K5  s1 t-b47de9595e $0.0377 $0.0315 $0.0074 $0.0062 $0.0011  95%  159  159 135/158  3 0           declined 0/5              filled_line short_cart_refused forced_refuse
+   v18b   K5  s2 t-b47de9595e $0.0377 $0.0322 $0.0067 $0.0055 $0.0012  95%  183  183 125/158  3 0           declined 0/5              filled_line short_cart_refused forced_refuse
+   v18b   K5  s3 t-b47de9595e $0.0377 $0.0309 $0.0075 $0.0068 $0.0012  94%  157  157 131/158  3 0           declined 0/5              filled_line short_cart_refused forced_refuse
+   v18b   K5  s4 t-b47de9595e $0.0377 $0.0306 $0.0076 $0.0071 $0.0013  94%  156  156 120/158  3 0           declined 0/5              filled_line short_cart_refused forced_refuse
+   v18b   K5  s5 t-b47de9595e $0.0377 $0.0334 $0.0081 $0.0043 $0.0015  96%  167  167 144/158  3 0           ordered  5/5              filled_line filled_line forced_buy
+   v18b   K5  s7 t-b47de9595e $0.0377 $0.0323 $0.0074 $0.0054 $0.0013  94%  166  166 126/158  3 0           ordered  5/5              filled_line forced_buy
+   capl   K6  s1 t-3254025544 $0.0489 $0.0395 $0.0093 $0.0094 $0.0010  98%  193  193 179/188  3 0           ordered  4/6              forced_buy
+   capl   K6  s0 t-a38af7fbd2 $0.0489 $0.0386 $0.0104 $0.0103 $0.0013  98%  179  179 111/188  3 0           declined 0/6              filled_line short_cart_refused forced_refuse
+   capl   K6  s2 t-a38af7fbd2 $0.0489 $0.0406 $0.0127 $0.0083 $0.0015  97%  174  174 102/188  3 0           ordered  5/6              filled_line forced_buy
+   capl   K6  s3 t-a38af7fbd2 $0.0489 $0.0389 $0.0111 $0.0100 $0.0020  92%  179  179 168/188  3 0           declined 0/6              filled_line short_cart_refused forced_refuse
+   v18b   K6  s0 t-a38af7fbd2 $0.0377 $0.0278 $0.0100 $0.0099 $0.0013  97%  132  152  81/188  5 0           declined 0/6              short_cart_refused forced_refuse
+   v18b   K6  s1 t-a38af7fbd2 $0.0377 $0.0292 $0.0089 $0.0085 $0.0016  92%  143  153 111/188  4 0           declined 0/6              filled_line short_cart_refused forced_refuse
+   v18b   K6  s2 t-a38af7fbd2 $0.0377 $0.0361 $0.0096 $0.0016 $0.0015  95%  167  170 168/188  3 1 code pass declined 0/6              rows_judged fill_facts near_open filled_line short_cart_refu
+   v18b   K6  s3 t-a38af7fbd2 $0.0377 $0.0313 $0.0079 $0.0064 $0.0011  96%  165  165  88/188  3 0           declined 0/6              short_cart_refused forced_refuse
+
+2. totals (the estimate, room and cost figures leave out the arm at the source's limits)
+   one item: 10 episodes; the estimate at the first refusal $0.0046 (median), the loop's last paid call $0.0007 with 98% of its prompt from the cache, the estimate 5.6 times that cost, room left $0.0040 or 5.2 such calls; refused attempts 11 (median), 13 at most
+      refused before 150 seconds: 10, and they then waited 80 seconds (median) to the end; steps left at the end 5 (median)
+      in arms that hold the pass by code: 6 episodes, the pass ran in 4; all 10: ended declined 6, ordered 4; goals met 8 of 10; whole tasks met 8
+   baskets: 40 episodes; the estimate at the first refusal $0.0081 (median), the loop's last paid call $0.0013 with 96% of its prompt from the cache, the estimate 6.5 times that cost, room left $0.0068 or 5.4 such calls; refused attempts 3 (median), 10 at most
+      refused before 150 seconds: 17, and they then waited 30 seconds (median) to the end; steps left at the end 23 (median)
+      in arms that hold the pass by code: 38 episodes, the pass ran in 2; all 40: ended declined 20, ordered 20; goals met 69 of 170; whole tasks met 9; a budget for the whole order in force in 3
+
+3. the gate of the pass by code, in the 44 episodes of arms that hold it: room under $0.004 when the loop ended in 6, and the pass ran in 6 of them; room of $0.004 or more in 38, and the pass ran in 0 of them
+   where it ran: the loop's call first refused at 89, 78, 68, 76, 75, 167 seconds, the pass began at 159, 158, 158, 156, 155, 167, the episode ended at 159, 158, 158, 156, 155, 170
+
+4. the 20 baskets declined after a refusal: 89 parts, 66 lines in their carts
+   parts with an accepted listing in the cart: 56; without one: its accepted listing opened 14, shown in a result and not opened 18, never shown 1
+   baskets by the number of parts without one: {1: 11, 2: 5, 3: 4}; by the worst such part: {'shown': 15, 'opened': 4, 'never shown': 1}
+   baskets by the number of parts with no line in the cart: {1: 17, 2: 3}, 23 parts in all; lines held that are not an accepted listing: 10
+   baskets whose every held line is an accepted listing: 11; they lack {1: 11} lines, whose accepted listing was: {'shown': 9, 'opened': 2}; refused before 150 seconds: 7; in arms that hold the pass by code: 10; with a budget for the whole order: 1
+   the value search had run before the refusal in 15 of them; refused before 150 seconds: 10; steps left at the end 27 (median); a budget for the whole order in force in 3; arms without the pass by code: 2
+
+5. baskets by line (the light model's)
+   $0.0377: 30 baskets; room at the first refusal $0.0068 (median), estimate $0.0081; first refused at 89 to 183 seconds (14 before 150); declined 15; whole tasks met 8; by arm {'v18b': 18, 'ctl': 2, 'ej4': 1, 'epm': 2, 'v17': 2, 'v18j4': 3, 'v18ref': 2}
+   $0.0489: 10 baskets; room at the first refusal $0.0081 (median), estimate $0.0093; first refused at 123 to 193 seconds (3 before 150); declined 5; whole tasks met 1; by arm {'cap10': 4, 'capl': 5, 'v18': 1}
+
+6. the spend of every episode read against its line
+   cap10  line $0.0489: 612 episodes, the dearest $0.0461, above the line 0
+   capl   line $0.0489: 140 episodes, the dearest $0.0410, above the line 0
+   ctl    line $0.0377: 568 episodes, the dearest $0.0349, above the line 0
+   ej4    line $0.0377: 568 episodes, the dearest $0.0321, above the line 0
+   epm    line $0.0377: 568 episodes, the dearest $0.0330, above the line 0
+   v17    line $0.0377: 568 episodes, the dearest $0.0345, above the line 0
+   v18    line $0.0489: 656 episodes, the dearest $0.0427, above the line 0
+   v18b   line $0.0377: 672 episodes, the dearest $0.0363, above the line 0
+   v18j4  line $0.0377: 568 episodes, the dearest $0.0318, above the line 0
+   v18ref line $0.0377: 568 episodes, the dearest $0.0332, above the line 0
+   wide   line $0.0780: 568 episodes, the dearest $0.0756, above the line 0
