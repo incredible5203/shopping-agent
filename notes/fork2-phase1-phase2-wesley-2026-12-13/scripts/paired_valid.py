@@ -62,7 +62,7 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
     refused = set()
     for line in open(run + '/calls.jsonl'):
         r = json.loads(line)
-        if r.get('status') == 403:
+        if r.get('status') in (402, 403):
             refused.add(r.get('episode'))
     for line in open(run + '/episodes.jsonl'):
         ep = json.loads(line)

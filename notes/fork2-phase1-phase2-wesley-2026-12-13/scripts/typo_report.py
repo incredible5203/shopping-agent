@@ -42,7 +42,7 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
     if arm not in arms:
         continue
     runs[arm] += 1
-    refused = {json.loads(l).get('episode') for l in open(run + '/calls.jsonl') if json.loads(l).get('status') == 403}
+    refused = {json.loads(l).get('episode') for l in open(run + '/calls.jsonl') if json.loads(l).get('status') in (402, 403)}
     for line in open(run + '/episodes.jsonl'):
         ep = json.loads(line)
         tally[arm]['episodes started'] += 1

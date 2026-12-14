@@ -479,14 +479,85 @@ and four of cell B; 98 episodes and 112 needs an arm.
 
 - **No key that was spelt properly was respelt**, which was the risk ("neckline" into "neck line" would lose the
   answer).
-- Plans and hearing are those of H4. **Passes are 16 lower than H4's on the same pairs (35 wins, 51 losses;
-  z = −1.73)** and one higher than the control's. No mechanism was found: the rule acts through the plan and the
-  question text, and both are the same as in `k1` here; the difference sits in what happened after the interview
-  (eight more orders that no real episode judges). It is recorded as an open point, not explained away.
+- Plans and hearing are those of H4. **Passes are 16 lower than H4's on the same pairs (35 wins, 51 losses)** and
+  one higher than the control's. Section 6.5 takes that difference apart: no cause in the rule was found, and it
+  has the size and the shape of chance.
 
-**Verdict on S1: verified where it is meant to act, harmless in what it does on clean cells, with one pass-rate
-difference against H4 that the data do not explain.** It can be built with H4; the fault above should be fixed
-first, and the build's own judge should watch the clean cells.
+**Verdict on S1: verified where it is meant to act, and it does nothing on clean cells that could cost a pass.**
+It can be built with H4; the fault above and the one of section 6.5 should be fixed first, and the build's own
+judge should watch the clean cells.
+
+### 6.5 The 16 passes between the two arms on the clean cells (MEASURED; the second run cut short)
+
+[`out/gap_k3_k1.out`](out/gap_k3_k1.out), from [`scripts/gap_analysis.py`](scripts/gap_analysis.py).
+
+**The question.** On the clean cells the arm with H4 and S1 (`k3`) passed 326 episodes of 480 and the arm with H4
+alone (`k1`) 342. If the spelling rule cost three points where no key is misspelt, it should not be built: its
+gain is confined to catalogues with misspelt keys.
+
+**The answer: no cause in the spelling rule, and a difference of the size and shape that chance gives.**
+
+1. **On clean cells the two arms take the same decisions in code.** S1's three code paths never acted: no key was
+   respelt and no label was left out in 480 episodes. One sentence of the plan prompt differs. It moves the plan a
+   little: the first two questions of two plans for the same cell and task have 63% of their labels in common
+   between the arms, and 65% to 67% between two plans of one arm.
+2. **13 of the 16 are on tasks where the plan cannot reach the verdict.** The 23 tasks without a held-back need:
+   267 passes against 280, of 368. The 7 tasks with one: 59 against 62, of 112. On tasks without a need the
+   interview changes nothing that is required: no value was taken from an answer in any of the 1,104 episodes of
+   the three arms there, and no requirement was dropped after an answer in any episode.
+3. **Before the order, the arms did the same on those tasks**:
+
+   | Tasks without a held-back need, 368 episodes | Control | H4 | H4 and S1 |
+   |---|---|---|---|
+   | Passed | 274 | 280 | 267 |
+   | Searches an episode | 8.1 | 8.1 | 8.2 |
+   | Steps an episode | 18.3 | 18.3 | 18.5 |
+   | Cost of an episode | $0.0140 | $0.0141 | $0.0145 |
+   | Heavy cart judgments | 80 | 55 | 66 |
+   | Orders that no real episode judges | 42 | 37 | 45 |
+
+   **The control is between the two arms.** H4 is the highest of three arms that behave alike on these tasks and
+   H4 with S1 the lowest.
+4. **The 13 are not in one place.** By where the accepted listing was lost, the S1 arm has 4 more "never shown", 1
+   more "shown, not opened", 5 more "opened, not carted" and 3 more "carted, not ordered". By task, thirteen of
+   the 23 tasks differ, by one to four episodes each: ten in favour of the H4 arm and three in favour of the S1
+   arm. Eleven of the 13 are in cell D, and ten are orders that no real episode judges, which never count as a
+   pass.
+5. **The same arm, run twice, differs from itself as much as the two arms differ from each other.** A second run
+   of both arms on the same cells and seeds was started and was cut off by the account's credit; 203 and 205
+   episodes an arm ran whole.
+
+   | Comparison, same cell, seed and task | Pairs | Outcomes differ | Net passes |
+   |---|---|---|---|
+   | H4 and S1 against H4, first run | 480 | 86 (18%) | −16 |
+   | H4, its second run against its first | 203 | 37 (18%) | −5 |
+   | H4 and S1, its second run against its first | 205 | 34 (17%) | −6 |
+   | H4 and S1 against H4, second run | 181 | 34 (19%) | **0** (122 against 122) |
+
+   For 480 pairs chance alone gives a standard deviation of 9.0 for the net; −16 is 1.8 of them, which happens
+   about once in thirteen. This work computed more than forty-five contrasts between arms; three or four of that
+   size are expected among them.
+6. **Paths looked at and ruled out.**
+   - The guard: the S1 arm ran more heavy cart judgments than the H4 arm, not fewer (92 against 79 over all
+     tasks).
+   - A reply of "I do not mind" to a question on one property drops the request's own requirement on that
+     property (the source's `take_changes`). It did not happen in any episode of the three arms.
+   - Asking about a property the request already settles: 45 episodes of the S1 arm and 32 of the H4 arm, of 368.
+     Such episodes passed 67% and 69% of the time against 73% and 77% of the others, which is worth about one
+     pass for either arm.
+   - The cost of the plan call: the same in both arms.
+
+**What is not settled.** The two runs together are −16 over 661 pairs, 1.5 standard deviations. A whole second
+run of both arms would either show nothing or bring a real difference of that size to about three; it costs about
+$14 and could not finish: the account's credit ran out.
+
+**A fault of the H4 wording, found on the way.** With the changed prompt the plan model writes prose before the
+JSON in a third of its replies (168 and 165 of 480; 26 with the source's prompt): "The request has nothing under
+ASK FIRST and no hinted-property sentences, so I rank the listed keys directly…". The reply is still read, and the
+call costs $0.0062 against $0.0053. Under the ceiling the dearer plan leaves room for fewer heavy cart judgments:
+79 and 92 in 480 episodes against the control's 112. It is not what separates the two arms, which share it. It is
+a cost of both, and the build should remove it: the added sentences invite an explanation where the prompt asks
+for "ONE JSON object and nothing else".
 
 ## 7. Verdict, and phase 2 as it should now read
 
@@ -498,8 +569,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
 | H1, one property per message at a budget of two | single askers heard 67-76% against 61% in the four budget-two worlds | a refused list costs half the budget | +25 and +20 needs of 80 where lists are refused; −12 of 80 where they are not | **works where the shopper paces; costs where it does not.** Needs either a way to know the shopper's kind, or the user's decision that the bet is acceptable |
 | D1, an unverifiable requirement does not veto a cart | declines with the accepted listing in hand: 1.75 runs a race for the source | a requirement no record states is checked against records | seen in traces (one task, both arms); no prototype | **cause established, not sized; worth a prototype** |
 | K1, the store's category decides the kind | "not the best option" with the accepted listing opened: 0.25 to 1.3 a race | the title is read against common sense | seen in traces (two tasks, both arms); no prototype | **cause seen, not sized; worth a prototype** |
-| H4, the planner picks among the keys read only | 0.2 to 0.9 runs a race; all 331 held-back properties are on a key | the prompt allows a property no listing names, and the code keeps the name | such questions fall from 121 and 103 to none; needs heard 71 of 128 against 59 and 64; passes +3.5 points on the control (z = +1.9), level on v17 | **verified: does what it is for, hearing up, no loss; build it** |
-| S1, spelling by the model | a misspelt name was asked twice in four races and never answered; 2 of 331 held-back properties have a spelling twin | the key's spelling is taken as the property's name | misspelt keys: needs heard 66 of 112 against 30 (z = +4.7), passes 48 of 98 against 26; clean cells: no key respelt in 480 episodes, passes 16 under H4's (z = −1.7, unexplained) | **verified where it acts; one fault to fix; build it with H4 and watch the clean cells** |
+| H4, the planner picks among the keys read only | 0.2 to 0.9 runs a race; all 331 held-back properties are on a key | the prompt allows a property no listing names, and the code keeps the name | such questions fall from 121 and 103 to none; needs heard 71 of 128 against 59 and 64; passes +3.5 points on the control (z = +1.9), level on v17 | **verified: does what it is for, hearing up, no loss; build it, with the wording fault of section 6.5 removed** |
+| S1, spelling by the model | a misspelt name was asked twice in four races and never answered; 2 of 331 held-back properties have a spelling twin | the key's spelling is taken as the property's name | misspelt keys: needs heard 66 of 112 against 30 (z = +4.7), passes 48 of 98 against 26; clean cells: no key respelt in 480 episodes; passes 16 under H4's, with no cause in the rule and of the size chance gives (section 6.5) | **verified where it acts; two faults to fix; build it with H4 and watch the clean cells** |
 | H3, a wide last question | 69-70% against 61% for two agents that do it | a short list is kept even when nothing can be lost | +2 and +5 needs of 80, inside the noise | **small; keep as a candidate** |
 | H2, ask again after "I did not follow" | 24% heard by the end after such a reply | the reply is read as an answer | −3 and −2 needs of 80 | **not supported** |
 | A, open the cheaper unread rows at the finish | 0.25 runs a race | steps are gone by then | not tested | **dropped** |
@@ -519,7 +590,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
    requested kind's aisle under another name. Judge each on the episodes it touches (70 or more a cell and arm),
    then on the whole matrix for harm.
 4. **Build H4 and S1 together** (done as arms: [`arms/control_k3.py`](arms/control_k3.py) and the same on v17),
-   with the one fault of section 6.4 fixed.
+   with the fault of section 6.4 fixed (both spellings asked when the item's category is not resolved) and the
+   wording fault of section 6.5 removed (prose before the JSON in a third of the plan replies).
 5. **Decide H1** by point 2, or as a stated bet.
 6. **Carry H3 along** with the next hearing test.
 
@@ -543,9 +615,10 @@ judgment), which is what [phase 1](phase1-plan.md) has to deliver.
   how often a race request hints at a property no listing names can only be read from the questions asked.
 - **D1 and K1 rest on single tasks of the qualifying world.** That the race judge treats an unstatable requirement
   and a category the same way is likely (the same generator), not shown.
-- **Runs cut off by the key's limit are not in any figure.** The first run of the H4 and S1 tests met the key's
-  total limit; both were run again whole after the limit was raised. Reports read only episodes in which no model
-  call was refused ([`scripts/paired_valid.py`](scripts/paired_valid.py),
-  [`scripts/typo_report.py`](scripts/typo_report.py)).
+- **Cut-off episodes are not in any figure.** The first run of the H4 and S1 tests met the key's total limit;
+  both were run again whole after the limit was raised. The second run of section 6.5 met the end of the account's
+  credit after 205 of 480 episodes an arm. Reports read only episodes in which no model call was refused
+  ([`scripts/paired_valid.py`](scripts/paired_valid.py), [`scripts/typo_report.py`](scripts/typo_report.py),
+  [`scripts/gap_analysis.py`](scripts/gap_analysis.py)).
 - **The misspelt-key condition is constructed.** It shows what the agent does when a key is misspelt and no
   properly spelt twin stands beside it; race catalogues mostly carry the twin.

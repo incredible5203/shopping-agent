@@ -218,7 +218,10 @@ this session spent $96.69 by their own records: $74.47 on this matrix and the pr
 hearing tests of [the phase 2 study](phase2-verification.md), and $1.57 on smokes, one wave stopped early and the
 misspelt-key test of that study. The second session spent $86.89: $66.58 on the matrix, $16.16 on the triages and
 $4.16 on the misspelt-key test. Before every wave of the second session the key's headroom was read
-([`scripts/key_headroom.py`](scripts/key_headroom.py)); $62.98 was left when it ended.
+([`scripts/key_headroom.py`](scripts/key_headroom.py)); $62.98 was left on the key when it ended. A further wave
+on December 14 (a second run of two arms of the phase 2 study, $9.14) was cut off half way by a third bound: the
+account's credit, which every key of the account draws on, was used up ($290 of $290). The key's headroom had been
+read and the account's had not; the script now reads both.
 
 ### 4.2 The chain, four seeds
 
@@ -648,8 +651,10 @@ The guard's estimates are no longer a package: lowering them bought nothing and 
 - **Check the key's limit before a wave.** The runner limits the spend of a run, not of the key. The first
   session reached the key's total limit with 116 runs in flight or queued; their episodes ended at once with no
   spend, and their folders still hold a `summary.json`. A report that takes a summary as the sign of a complete
-  run will read them as failures. `key_headroom.py` reads what is left on the key before a wave, and
-  `paired_valid.py` shows how to read only whole episodes (no call with status 403, some spend).
+  run will read them as failures. `key_headroom.py` reads what is left on the key and on the account before a
+  wave (the account's credit ended a wave on December 14 with $54 still left on the key; a request is refused for
+  lack of credit before the balance is zero, because requests in flight reserve what they may cost), and
+  `paired_valid.py` shows how to read only whole episodes (no call with status 402 or 403, some spend).
 - **Pair every unit, also the ones without a verdict.** The first version of the matrix report paired basket goals
   only where both arms had a verdict for the goal, and a declined basket has none (4.2). The arm that declines
   more looked better for it.

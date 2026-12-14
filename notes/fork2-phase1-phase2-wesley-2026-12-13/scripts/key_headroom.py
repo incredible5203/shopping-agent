@@ -1,9 +1,12 @@
-"""What the paid-run key has used and what it may still use, read from the provider; only the numbers are printed.
+"""What a paid wave can still spend: the key's own limit and the account's credit, read from the provider.
 
-The runner bounds the spend of one run, not of the key. On December 13 the key's total limit was reached with 116
-runs in flight or queued. Run this before a wave and compare what the wave will cost with what is left.
+The runner bounds the spend of one run. Two other bounds sit above it, and both stopped runs of this work:
+the key's total limit (December 13, 18:00 UTC: 116 runs cut off) and the account's credit, which every key of the
+account draws on (December 14, 00:40 UTC: a wave of 32 runs cut off half way, with $63 still left on the key).
+A request is refused for lack of credit before the balance is zero, because requests in flight reserve what they
+may cost. Only the numbers are printed, never the key.
 
-usage: python3 -I -B key_headroom.py [NEEDED_USD]      (exit status 1 when less than NEEDED_USD is left)
+usage: python3 -I -B key_headroom.py [NEEDED_USD]      (exit status 1 when less than twice NEEDED_USD is left)
 """
 import json
 import sys
@@ -11,11 +14,21 @@ import urllib.request
 
 sys.dont_write_bytecode = True
 key = open('/home/wesley/.oro-openrouter-key').read().strip()
-request = urllib.request.Request('https://openrouter.ai/api/v1/key', headers={'Authorization': 'Bearer ' + key})
-with urllib.request.urlopen(request, timeout=30) as reply:
-    data = json.loads(reply.read().decode()).get('data') or {}
-usage, limit, left = data.get('usage'), data.get('limit'), data.get('limit_remaining')
-print(f'key: used ${usage:.2f}' + (f' of ${limit:.2f}; left ${left:.2f}' if limit is not None else '; no limit set'))
-if len(sys.argv) > 1 and left is not None and left < float(sys.argv[1]):
-    print(f'not enough left for a wave of ${float(sys.argv[1]):.2f}')
+
+
+def get(path):
+    request = urllib.request.Request('https://openrouter.ai' + path, headers={'Authorization': 'Bearer ' + key})
+    with urllib.request.urlopen(request, timeout=30) as reply:
+        return json.loads(reply.read().decode()).get('data') or {}
+
+
+k, c = get('/api/v1/key'), get('/api/v1/credits')
+left_key = k.get('limit_remaining')
+left_account = (c.get('total_credits') or 0) - (c.get('total_usage') or 0)
+print(f"key: used ${k.get('usage'):.2f}" + (f" of ${k.get('limit'):.2f}; left ${left_key:.2f}" if k.get('limit') is not None else '; no limit set'))
+print(f"account: used ${c.get('total_usage'):.2f} of ${c.get('total_credits'):.2f} of credit; left ${left_account:.2f}")
+left = min(x for x in (left_key, left_account) if x is not None)
+print(f'a wave can use ${left:.2f}')
+if len(sys.argv) > 1 and left < 2 * float(sys.argv[1]):
+    print(f'not enough for a wave of ${float(sys.argv[1]):.2f}: twice its cost should be left, because requests in flight reserve credit')
     sys.exit(1)
