@@ -1,6 +1,6 @@
 # fork_3 v0 reviewed: does anything in it lower XING v2's level?
 
-**Written.** December 14, 2026, 15:05 to 15:35 UTC, by Wesley's Claude session, on the user's instruction
+**Written.** December 14, 2026, 15:05 to 15:35 UTC, with the test of section 7 added at 16:00 UTC, by Wesley's Claude session, on the user's instruction
 (translated): "fork_3 v0 was submitted and its qualifying score is lower than v18's. The qualifying score is not
 the base, so, while the update goes on, analyse whether there is any cause that lowers XING v2's performance."
 
@@ -10,7 +10,8 @@ the base, so, while the update goes on, analyse whether there is any cause that 
 [`make_f1.py`](../../forks/fork_3/analysis/v0-build/make_f1.py), the
 [build log](../../forks/fork_3/build-log-agent-v0.md)); the call logs of judges 3 and 4 (v0, 153 episodes) beside
 the logs of XING v2 on the same cells, tasks and seed (M0, 153 episodes); the public qualifying records of XING
-v2, fork_3 v0 and fork_2 v18 on suite 160; the source. No paid call was made for this review.
+v2, fork_3 v0 and fork_2 v18 on suite 160; the source. The review itself made no paid call; the test of section
+7, approved by the user afterwards, cost $0.24.
 
 ## In brief
 
@@ -34,9 +35,10 @@ v2, fork_3 v0 and fork_2 v18 on suite 160; the source. No paid call was made for
    in 2 episodes where it ran in 7, and the heavy cart judgment on baskets of two and three goals in 5 where it
    ran in 12. One basket was visibly lost to the second. What the first is worth on tasks that end in a purchase
    is still not measured.
-7. **For the next version:** the heavy model keeps the plan whenever the plan itself fits, and the light model is
-   not asked for a plan in the form that fails. Which cheaper plan replaces it where the heavy one does not fit
-   is a small paid test on the logged prompts, proposed in section 7.
+7. **For the next version:** the heavy model keeps the plan whenever the plan itself fits. Where it does not, the
+   light model plans at a low reasoning effort: tested on the 20 logged prompts, it returned a plan every time, in
+   13 seconds, for $0.002 (section 7.1). No cheaper plan comes near the heavy model's own, so it is a fallback
+   and not a replacement.
 
 **Terms.** *Heavy model*: sonnet. *Light model*: haiku. *Question plan*: the call that chooses, for each item,
 which properties to ask the shopper about and which of them the request hints at. *Goals*: the items of a request.
@@ -211,21 +213,26 @@ own estimate fits. Each episode is followed to the first call not admitted.
 
 ## 6. What to change in the next version
 
-Each line gives its state: *verified* (on logs or records), *supported in direction*, or *to be tested*.
+Each line gives its state: *verified* (on logs, records or the test of section 7), *supported in direction*, or
+*to be tested*.
 
 1. **The heavy model plans whenever the plan's own estimate fits.** The loop's allowance leaves rule 2a.
    - *State:* verified offline that it restores the plan at three and four goals (section 5); verified that the
-     alternative in v0 returns no plan (section 3). What the run then scores is judge 4's to show, on the same 11
-     baskets.
+     alternative in v0 returns no plan (section 3); verified that no cheaper call gives the heavy model's plan
+     (section 7.1: the best of them names the same first property for 64% of items, where two plans of the heavy
+     model on one request agree on 89%). What the run then scores is judge 4's to show, on the same 11 baskets.
    - It returns the fork to XING v2's own order on these requests, so it adds no behaviour of ours.
-2. **The light model is not asked for a plan in the form that fails.** Where the heavy plan's estimate does not
-   fit (five goals and more, when the episode has already spent about $0.014), two cheaper plans are candidates,
-   and neither has been run:
-   - the light model without the high reasoning effort;
-   - the heavy model without its thinking. One of XING v2's own five-goal plans came that way by itself: no
-     thinking tokens, $0.0164 against a median of $0.0262, 4.4 seconds, a full plan.
-   - *State:* to be tested (section 7). Until one of them is shown to return a plan, the call is better not made:
-     it costs 36 seconds and $0.0044 and returns a plan about one time in six.
+2. **Where the heavy model's plan does not fit, the light model plans at reasoning effort "low".** That is the
+   call's reasoning setting for the plan only; the light model's other calls keep the source's "high".
+   - *Where that is:* five goals when the episode has already spent about $0.014 (it paid for writing the
+     cache), and requests longer than any measured.
+   - *State:* verified that it returns a plan: 20 of 20 logged prompts, 13 seconds at the median and 18 at most,
+     $0.0017, with 1,800 to 3,100 thinking tokens and never more than 4,025 tokens in all (section 7.1). The form
+     v0 uses returned 2 of 13.
+   - *Not to be used:* the light model with no reasoning field (it thinks at "medium" and returned 4 plans of
+     20 within 3,500 tokens), the light model with thinking off (a plan every time, but only 29% of first
+     properties as the heavy model's), and the heavy model at effort "low" (it then does not think at all:
+     49%, at $0.0145).
 3. **Rule 5 keeps its first half only where the light model would judge.** As built it accepts the cart a heavy
    review named without any second look. The fork plan's wording was "not judged again by the light model". Where
    a heavy second judgment fits, let it run, as in XING v2.
@@ -233,11 +240,13 @@ Each line gives its state: *verified* (on logs or records), *supported in direct
 4. **Nothing else changes for this cause.** The ceiling, the estimates, the reserve, the reading of key refusals
    and the housekeeping show no fault in the logs.
 
-**What this does not settle:** five goals and more. With the heavy model's full plan the loop is cut in two of
-five; with no plan the interview is poorer and the clock runs out. A plan at about half the price is the lever,
-and section 7 measures whether one exists.
+**What this does not settle: five goals.** With the heavy model's full plan the loop is cut in two of five
+(section 5). The other choice there is the light model's plan at low effort with the whole loop. The test cannot
+choose between them: at five goals that plan names the heavy model's first property for 52% of items. Judge 4 on
+the next version shows what five-goal baskets then score; if they stay where v0 left them, the arm is the light
+model's plan from five goals on.
 
-## 7. The test proposed (paid, about $0.4; needs the user's word)
+## 7. The test of cheaper plans (paid; approved and run on December 14)
 
 **What.** The 20 plan prompts XING v2 sent on baskets of three, four and five goals are in M0's logs, with the
 heavy model's answers. They are sent again, unchanged, in four variants:
@@ -265,7 +274,7 @@ lines draw on while race 54 runs.
 
 **Approved by the user on December 14, about 15:37 UTC** (translated: "I approve running the replay test").
 
-**Addendum, written before any call (15:45 UTC).** After the registration the provider's documentation was read
+**Addendum, written and committed before any call (15:41 UTC, `66ac5e51b`).** After the registration the provider's documentation was read
 for the two models ([Claude 5.5 guide](https://openrouter.ai/docs/cookbook/evaluate-and-optimize/model-migrations/claude-5-5),
 [reasoning tokens](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)). It says:
 - thinking and the answer share the token limit, and a limit used up by thinking returns an empty answer with the
@@ -283,6 +292,41 @@ So three things are fixed before the run, beside the registered reading:
 
 Headroom read at 15:38 UTC: the key's account has $17.84 of credit left, of $395.00; the account the race lines
 draw on showed $1,163.00 of credit, so it is another account. No paid run was in flight.
+
+### 7.1 Result (15:41 to 15:52 UTC; 72 calls, $0.24)
+
+[`out/plan_replay.out`](out/plan_replay.out), [`scripts/plan_replay.py`](scripts/plan_replay.py); the answers are
+in `/work/_tensor/oro/local-runs/wesley-2026-12-14/plan-replay/replay.jsonl`.
+
+| Variant | Prompts | A plan for every item | Seconds, median / largest | Cost, median | Thinking tokens, median | Picks in common with the logged plan | Hinted picks in common | Same first property of an item | Works |
+|---|---|---|---|---|---|---|---|---|---|
+| **L-low**: light, effort "low" | 20 | **20** | 13.2 / 17.8 | $0.0017 | 2,365 | 78% | 62% | **64%** | **yes** |
+| L-none: light, no field (thinks at "medium"), 3,500 tokens | 20 | 4 | 16.3 / 17.1 | $0.0021 | 3,500, the whole limit | 87% | 80% | 60% | no |
+| L-off: light, thinking off | 20 | 20 | 2.0 / 4.2 | $0.0005 | 0 | 49% | 43% | 29% | yes |
+| H-low: heavy, effort "low" | 11 | 11 | 3.8 / 4.9 | $0.0145 | 0 | 85% | 45% | 49% | yes |
+| H-off: heavy, thinking off | 1 | 0 | refused | $0 | | | | | no |
+| *For comparison:* the logged plans (heavy, default) | 20 | 20 | 11.1 | $0.0206 | 912 to 1,157 | | | | |
+| *The measure of chance:* two default plans of the heavy model on the identical request, 45 pairs from the logs | | | | | | 91% | 92% | **89%** | |
+
+- **By the rule fixed before the run, L-low is the variant to use where the heavy model's full plan does not
+  fit**: three variants work, and of them L-low shares most first properties with the logged plans (64%, against
+  49% and 29%).
+- **None of them is the heavy model's plan.** Two default plans of the heavy model on the same request name the
+  same first property for 89% of items and share 92% of hinted picks
+  ([`out/plan_agreement_default.out`](out/plan_agreement_default.out), from 45 paired episodes whose plan requests
+  were identical; no call was made for it). L-low reaches 64% and 62%. So the cheaper plan is a fallback, and the
+  heavy model's plan is kept wherever it fits (section 6, line 1).
+- **Thinking is what the plan needs, not the model's size.** The heavy model at effort "low" did not think at all
+  (0 thinking tokens in 11 of 11) and fell to 49% and 45%, below the light model that thought for 2,400 tokens.
+  With thinking off the light model fell to 29%.
+- **The fault of section 3 is reproduced**: with no reasoning field the light model thinks at "medium", and within
+  3,500 tokens 16 of 20 answers stopped at the limit, 14 of them empty. At "high" within 8,000 it was 11 of 13.
+- **The provider refused thinking off for the heavy model**, as its documentation says; ten calls were not sent.
+- **By the number of goals** L-low's first properties agree for 63%, 75% and 52% of items at three, four and five
+  goals (9, 6 and 5 prompts).
+
+**What the test does not say:** what any of these plans scores. Agreement with the heavy model's plan is a
+stand-in for quality, and the only one the logs give.
 
 ## 8. Readings registered for race 54, before its bodies exist
 
@@ -303,6 +347,12 @@ names ("What X or Y would you like for the Z?" gives X).
 - **If the two gaps are alike**, v0's first questions on long tasks are as like XING v2's as chance allows, the
   plan was not missing, and section 3 does not describe the race. The reason is then to be found before a version
   is built on it.
+
+- **The instrument and its power** ([`scripts/first_question_agreement.py`](scripts/first_question_agreement.py),
+  tried on race 53 with other agents in v0's place: [`out/first_question_agreement_race53.out`](out/first_question_agreement_race53.out)).
+  XING v2's own two runs named the same first property on 52% of one-item tasks and on 86% of tasks of four items
+  or more. Two agents with other planners agreed with it on 27% and 36% of the long tasks, a difference of gaps
+  of 50 points. So the reading can tell a missing plan from chance in one race.
 
 **B. Passes by number of items** (one, two, three, four or more), v0 against XING v2. Reported. No threshold: on
 tasks of four items or more XING v2 itself passed 2 to 5 runs a race.
@@ -331,5 +381,8 @@ five.
 | [`scripts/plan_calls.py`](scripts/plan_calls.py), [`out/plan_calls_f3v0.out`](out/plan_calls_f3v0.out) | every plan call; calls cut at the token limit or empty; seconds by goals |
 | [`scripts/guard_variants.py`](scripts/guard_variants.py), [`out/guard_variants_m0.out`](out/guard_variants_m0.out) | the guard replayed on XING v2's logs, as built and with the heavy model's plan kept |
 | [`scripts/qualifying_fetch.py`](scripts/qualifying_fetch.py), [`scripts/qualifying_pairs.py`](scripts/qualifying_pairs.py), [`out/qualifying_pairs_suite160.out`](out/qualifying_pairs_suite160.out) | the three versions' qualifying on suite 160, task by task |
+| [`scripts/plan_replay.py`](scripts/plan_replay.py), [`out/plan_replay.out`](out/plan_replay.out) | the logged plan prompts sent again in five variants (`--read` prints the summary from the log without a call) |
+| [`scripts/plan_agreement.py`](scripts/plan_agreement.py), [`out/plan_agreement_default.out`](out/plan_agreement_default.out) | two default plans of the heavy model on the identical request: the measure of chance |
+| [`scripts/first_question_agreement.py`](scripts/first_question_agreement.py), [`out/first_question_agreement_race53.out`](out/first_question_agreement_race53.out) | reading A of section 8, and its trial on race 53 |
 | `/work/_tensor/oro/local-runs/wesley-2026-12-14/qualifying/` | the public records as fetched |
 | `/work/_tensor/oro/local-runs/kevin-2026-12-14/f3v0/`, `/work/_tensor/oro/local-runs/wesley-2026-12-14/m0`, `m0-long` | the call logs read |

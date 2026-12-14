@@ -23,7 +23,9 @@ Read for each variant: prompts that returned a plan with at least one pick for e
 common, and of items with the same first pick. A variant "works" when all but at most one of its prompts return
 such a plan and none takes more than 20 seconds.
 
-usage: python3 -I -B plan_replay.py SOURCE OUT_DIR KEY_FILE LIMIT_USD [--run] RUN_ROOT [RUN_ROOT ...]
+With --read no call is made: the summary is printed from the log of an earlier run (OUT_DIR/replay.jsonl).
+
+usage: python3 -I -B plan_replay.py SOURCE OUT_DIR KEY_FILE LIMIT_USD [--run | --read] RUN_ROOT [RUN_ROOT ...]
 """
 import ast
 import collections
@@ -38,8 +40,8 @@ import urllib.error
 import urllib.request
 
 args = sys.argv[1:]
-run = '--run' in args
-args = [a for a in args if a != '--run']
+run, read = '--run' in args, '--read' in args
+args = [a for a in args if a not in ('--run', '--read')]
 source, out_dir, key_file, limit = args[0], args[1], args[2], float(args[3])
 roots = args[4:]
 URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -115,51 +117,58 @@ for root in roots:
 jobs = [(v, p) for v in VARIANTS for p in prompts if p['goals'] >= v[4]]
 print(f"prompts {len(prompts)} (by goals {dict(sorted(collections.Counter(p['goals'] for p in prompts).items()))}); logged plans read {sum(p['logged'] is not None for p in prompts)}; "
       f"calls to make {len(jobs)}; the most they can cost ${sum(WORST[v[1]] for v, _ in jobs):.2f}; limit ${limit:.2f}")
-if not run:
+if not run and not read:
     for v in VARIANTS:
         print(f"   {v[0]:6s} {v[1]:28s} reasoning {v[2]} limit {v[3]} prompts {sum(p['goals'] >= v[4] for p in prompts)}")
     print('not run: give --run to make the calls')
     sys.exit(0)
 
-key = open(key_file).read().strip()
-os.makedirs(out_dir, exist_ok=True)
 log = os.path.join(out_dir, 'replay.jsonl')
 spent, rows, refused = 0.0, [], set()
-for (name, model, reasoning, tokens, _), p in jobs:
-    if name in refused:
-        continue
-    if spent + WORST[model] > limit:
-        print(f'stopped at the limit: ${spent:.4f} spent')
-        break
-    body = {'model': model, 'messages': p['messages'], 'max_tokens': tokens, 'temperature': 0, 'usage': {'include': True}}
-    if reasoning is not None:
-        body['reasoning'] = reasoning
-    request = urllib.request.Request(URL, data=json.dumps(body).encode(), method='POST', headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
-    began = time.monotonic()
-    try:
-        with urllib.request.urlopen(request, timeout=120) as reply:
-            status, data = reply.status, json.loads(reply.read().decode())
-    except urllib.error.HTTPError as error:
-        status, data = error.code, {'error': error.read().decode()[:400]}
-    except Exception as error:
-        status, data = None, {'error': repr(error)[:400]}
-    seconds = time.monotonic() - began
-    usage = data.get('usage') if isinstance(data, dict) else None
-    choice = ((data.get('choices') or [{}])[0] or {}) if isinstance(data, dict) else {}
-    content = text_of(choice.get('message') or {})
-    cost = float((usage or {}).get('cost') or 0.0)
-    spent += cost
-    row = dict(variant=name, prompt=p['name'], goals=p['goals'], model=model, status=status, seconds=round(seconds, 2), cost=cost,
-               out=(usage or {}).get('completion_tokens'), thought=((usage or {}).get('completion_tokens_details') or {}).get('reasoning_tokens'),
-               finish=choice.get('finish_reason'), content=content, error=data.get('error') if isinstance(data, dict) else None)
-    line = json.dumps(row, ensure_ascii=False)
-    assert not KEY_PATTERN.search(line)
-    with open(log, 'a') as handle:
-        handle.write(line + '\n')
-    rows.append((row, p))
-    if status == 400 and reasoning == {'enabled': False} and not any(r['variant'] == name and r['status'] == 200 for r, _ in rows):
-        refused.add(name)                      # the provider refuses the setting itself: the other prompts would be refused alike
-        print(f'{name}: refused by the provider ({str(row["error"])[:160]}); the rest of this variant is not sent')
+if read:
+    by_name = {p['name']: p for p in prompts}
+    for line in open(log):
+        row = json.loads(line)
+        rows.append((row, by_name[row['prompt']]))
+        spent += row['cost']
+else:
+    key = open(key_file).read().strip()
+    os.makedirs(out_dir, exist_ok=True)
+    for (name, model, reasoning, tokens, _), p in jobs:
+        if name in refused:
+            continue
+        if spent + WORST[model] > limit:
+            print(f'stopped at the limit: ${spent:.4f} spent')
+            break
+        body = {'model': model, 'messages': p['messages'], 'max_tokens': tokens, 'temperature': 0, 'usage': {'include': True}}
+        if reasoning is not None:
+            body['reasoning'] = reasoning
+        request = urllib.request.Request(URL, data=json.dumps(body).encode(), method='POST', headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+        began = time.monotonic()
+        try:
+            with urllib.request.urlopen(request, timeout=120) as reply:
+                status, data = reply.status, json.loads(reply.read().decode())
+        except urllib.error.HTTPError as error:
+            status, data = error.code, {'error': error.read().decode()[:400]}
+        except Exception as error:
+            status, data = None, {'error': repr(error)[:400]}
+        seconds = time.monotonic() - began
+        usage = data.get('usage') if isinstance(data, dict) else None
+        choice = ((data.get('choices') or [{}])[0] or {}) if isinstance(data, dict) else {}
+        content = text_of(choice.get('message') or {})
+        cost = float((usage or {}).get('cost') or 0.0)
+        spent += cost
+        row = dict(variant=name, prompt=p['name'], goals=p['goals'], model=model, status=status, seconds=round(seconds, 2), cost=cost,
+                   out=(usage or {}).get('completion_tokens'), thought=((usage or {}).get('completion_tokens_details') or {}).get('reasoning_tokens'),
+                   finish=choice.get('finish_reason'), content=content, error=data.get('error') if isinstance(data, dict) else None)
+        line = json.dumps(row, ensure_ascii=False)
+        assert not KEY_PATTERN.search(line)
+        with open(log, 'a') as handle:
+            handle.write(line + '\n')
+        rows.append((row, p))
+        if status == 400 and reasoning == {'enabled': False} and not any(r['variant'] == name and r['status'] == 200 for r, _ in rows):
+            refused.add(name)                      # the provider refuses the setting itself: the other prompts would be refused alike
+            print(f'{name}: refused by the provider ({str(row["error"])[:160]}); the rest of this variant is not sent')
 print(f'calls made {len(rows)}; spent ${spent:.4f}; log {log}')
 print('\nvariant  prompts  a plan for every item  seconds median / largest  cost median / largest  thinking tokens median  picks in common  hinted picks in common  same first pick of an item  works')
 for name, model, reasoning, tokens, least in VARIANTS:
@@ -179,8 +188,28 @@ for name, model, reasoning, tokens, least in VARIANTS:
             hinted.append(len(got_hint & ref_hint) / len(ref_hint) if ref_hint else 1.0)
             firsts.append(sum(got_first.get(k) == v for k, v in ref_first.items()) / max(1, len(ref_first)))
     seconds, costs = [r['seconds'] for r, _ in mine], [r['cost'] for r, _ in mine]
-    works = whole >= len(mine) - 1 and max(seconds) <= 20
+    works = whole >= max(1, len(mine) - 1) and len(mine) > 1 and max(seconds) <= 20
     mean = lambda v: f'{100 * statistics.mean(v):.0f}%' if v else '-'
     print(f"{name:7s} {len(mine):7d}  {whole:21d}  {statistics.median(seconds):6.1f} / {max(seconds):6.1f}          ${statistics.median(costs):.4f} / ${max(costs):.4f}      "
           f"{statistics.median([r['thought'] or 0 for r, _ in mine]):8.0f}              {mean(common):>6s}            {mean(hinted):>6s}                   {mean(firsts):>6s}              {'yes' if works else 'no'}")
 print(f"\nthe logged plans of the heavy model, for comparison: cost median ${statistics.median(p['logged_cost'] for p in prompts):.4f}, seconds median {statistics.median(p['logged_seconds'] for p in prompts):.1f}")
+print('\nby the number of goals: prompts; a plan for every item; picks in common; hinted picks in common; same first pick of an item')
+for name, model, reasoning, tokens, least in VARIANTS:
+    for goals in sorted({p['goals'] for _, p in rows}):
+        mine = [(r, p) for r, p in rows if r['variant'] == name and p['goals'] == goals and r['status'] == 200]
+        if not mine:
+            continue
+        whole, common, hinted, firsts = 0, [], [], []
+        for r, p in mine:
+            picks = picks_of(r['content'] or '')
+            if picks is None:
+                continue
+            got, got_hint, got_first = shape(picks)
+            whole += len({str(a.get('item')) for a in picks}) >= p['goals']
+            ref, ref_hint, ref_first = shape(p['logged'])
+            common.append(len(got & ref) / max(1, len(ref)))
+            if ref_hint:
+                hinted.append(len(got_hint & ref_hint) / len(ref_hint))
+            firsts.append(sum(got_first.get(k) == v for k, v in ref_first.items()) / max(1, len(ref_first)))
+        mean = lambda v: f'{100 * statistics.mean(v):3.0f}%' if v else '  - '
+        print(f'   {name:7s} {goals} goals: {len(mine):2d}; {whole:2d}; {mean(common)}; {mean(hinted)}; {mean(firsts)}')
