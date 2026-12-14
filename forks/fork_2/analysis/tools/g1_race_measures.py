@@ -89,6 +89,11 @@ def cart_of(call):
     Empty-cart writes (added after the v16 reviews) are read as {}:
     - a whole-selection call with an empty list, answered with success (`FullPicks: []` -> `was_fine: true`);
     - a cart call whose reply holds an empty list beside a cart total of 0 (`selection: []`, `running_total: 0`).
+
+    A per-line write whose reply is a bare success (added after race 53, whose world w-0ce5e4 has
+    `hold_to_cart {id_code, amount_total} -> {worked: true}`) is read as an absolute update of that one line: one
+    listing id and one integer count in the arguments, and a reply of at most two keys, all true. The world's cart view
+    shows the count as set, not added, and a count of 0 removes the line.
     """
     args = call.get('args') or {}
     obs = E.unwrap(call.get('observation'))
@@ -115,6 +120,10 @@ def cart_of(call):
             return {'_update': up}
         if 'pid_ref' in inner and isinstance(inner.get('count_total'), int):
             return {'_update': (inner['pid_ref'], inner['count_total'])}
+        ids = sorted(set(PID.findall(json.dumps(args))))
+        counts = [v for v in args.values() if isinstance(v, int) and not isinstance(v, bool)] if isinstance(args, dict) else []
+        if len(ids) == 1 and len(counts) == 1 and inner and len(inner) <= 2 and all(v is True for v in inner.values()):
+            return {'_update': (ids[0], counts[0])}
     return None
 
 

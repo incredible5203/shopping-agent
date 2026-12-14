@@ -1,0 +1,19 @@
+race53: 3600 runs, 20 agents
+  finishing roles w-0ce5e4: buy_item buy, refuse_order refuse
+  finishing roles w-3c4469: checkoutNow buy, standDown refuse
+  finishing roles w-ee5000: WrapUpTask By={'order': 'buy', 'abstain': 'refuse'}
+  read: w-0ce5e4: runs 1200, placed 849, with a cart write 1059, with a finishing call 1191, with a message 1200, placed or declined runs whose last call has a role 1190/1190
+  read: w-3c4469: runs 1200, placed 862, with a cart write 1119, with a finishing call 1192, with a message 1200, placed or declined runs whose last call has a role 1188/1188
+  read: w-ee5000: runs 1200, placed 967, with a cart write 1062, with a finishing call 1187, with a message 1197, placed or declined runs whose last call has a role 1187/1187
+== all runs: train 180 runs, sasu_v8 180 runs
+   LS 0 (tasks train-only 1, sasu_v8-only 1); kinds {'other': 1}; field null [-1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3] (n=15); bar (field maximum) 3; PASS
+   G1-2 property questions 359 against 359 (+0.0%; bar -2%) PASS | per world w-0ce5e4 120/120, w-3c4469 119/120, w-ee5000 120/119
+   G1-3 runs with a non-interview message before the first cart write: 0 against 0 (bar: at most 0 + 2) PASS
+   G1-4 (spread classifier) held-back heard, task-paired: +4.1 points over 49 tasks (report only; the frozen classifier: heard_by_shape.py)
+   endgame train: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 4, E-4 swap then return 14 (of 180 runs)
+   endgame sasu_v8: E-1 no final order 0, E-2 noted first finish with 0 left 0, E-3 A-B-A cart before the first finish 9, E-4 swap then return 17 (of 180 runs)
+   endgame field: E-1 no final order 35, E-2 noted first finish with 0 left 5, E-3 A-B-A cart before the first finish 113, E-4 swap then return 291 (of 3240 runs)
+   E-4 per field agent (maximum 24): {'Knot': 24, 'Hero': 23, 'Pinnacle': 23, 'success.com': 22, 'emerald': 21, 'ORO7': 21}
+   C-1 train: passed 25 of 180, process_requirement_missed 76, runs with a non-interview message before the first cart write 0 (report)
+   C-1 sasu_v8: passed 34 of 180, process_requirement_missed 85, runs with a non-interview message before the first cart write 0 (report)
+   (no shared validator: the all-runs pairing stands alone)
