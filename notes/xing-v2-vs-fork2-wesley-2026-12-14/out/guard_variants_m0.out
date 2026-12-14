@@ -1,0 +1,13 @@
+ceiling $0.04886; episodes 153
+== as fork_3 v0 holds it: the heavy model plans only if the loop's allowance fits as well
+   1 goals (120 episodes): touched  11, of them passed   8; the first call not admitted: heavy decline review 6, heavy cart judgment 5
+   2 goals ( 13 episodes): touched   2, of them passed   2; the first call not admitted: heavy cart judgment 2
+   3 goals (  9 episodes): touched   5, of them passed   4; the first call not admitted: heavy cart judgment 4, heavy question plan 1
+   4 goals (  6 episodes): touched   6, of them passed   1; the first call not admitted: heavy question plan 6
+   5 goals (  5 episodes): touched   5, of them passed   2; the first call not admitted: heavy question plan 5
+== the heavy model plans whenever the plan's own estimate fits
+   1 goals (120 episodes): touched  11, of them passed   8; the first call not admitted: heavy decline review 6, heavy cart judgment 5
+   2 goals ( 13 episodes): touched   2, of them passed   2; the first call not admitted: heavy cart judgment 2
+   3 goals (  9 episodes): touched   5, of them passed   4; the first call not admitted: heavy cart judgment 5
+   4 goals (  6 episodes): touched   5, of them passed   1; the first call not admitted: heavy cart judgment 3, light loop turn 2; where it is a loop turn, the loop loses 2 turns at the median (3 at most) and $0.0030
+   5 goals (  5 episodes): touched   4, of them passed   1; the first call not admitted: light loop turn 2, heavy question plan 1, heavy cart judgment 1; where it is a loop turn, the loop loses 6 turns at the median (8 at most) and $0.0177

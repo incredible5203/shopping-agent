@@ -11,6 +11,10 @@ any paid call of that measurement was made. Section 3 holds its result, and sect
 (December 14, about 07:10 UTC). The measurement on baskets of four and five goals (3.10) was added at about 07:30
 UTC; its reading was fixed and committed before its run.
 
+**Correction (December 14, 15:30 UTC).** Rule 2a of section 6.2 rests on a premise that the build's judge runs
+show to be false: the light model, as the source calls it, does not return a question plan. See
+[`fork3-v0-review.md`](fork3-v0-review.md).
+
 **In brief.**
 1. **fork_3 v0 is XING v2 with three changes**: housekeeping (F0), one ceiling for an episode with a check before
    each model call (F1), and one rule removed (F3). Nothing of fork_2 goes in.
@@ -465,6 +469,12 @@ so the guard carries a rule for it: rule 2a.
 2a. **Room for the loop.** The heavy model plans only if, after the plan's estimate, what is left covers the
    loop's allowance for the request's number of goals and one light cart judgment. Otherwise the light model
    plans, as the plan's chain already allows (X 15693).
+   - ***Corrected on December 14, 15:30 UTC: this rule's premise is wrong, and v0 carries the fault.*** The
+     chain allows the light model to plan, but at the source's settings that call returns nothing: in v0's judge
+     runs 11 of 13 plans by the light model stopped at 8,000 tokens of reasoning with no answer, after 36 seconds
+     each. On requests of four goals and more, and on some of three, v0 therefore runs without a plan. The
+     review, its evidence and what the next version should hold instead are in
+     [`fork3-v0-review.md`](fork3-v0-review.md). The figures below describe v0 as built.
    - **The figures** (90th percentiles of 3.10):
 
      | Goals | The plan's estimate | The loop's allowance | The heavy model plans while the episode has spent at most |

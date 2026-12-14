@@ -1,0 +1,314 @@
+suite: xing-v2 160, fork3-v0 160, fork2-v18 160
+passes of runs: xing-v2 52 of 60, fork3-v0 53 of 60, fork2-v18 58 of 60
+
+== tasks any of them failed (runs passed of runs made) ==
+   t-0040fbe66b: xing-v2 2 of 2; fork3-v0 1 of 2; fork2-v18 2 of 2
+   t-20fcb00ff0: xing-v2 0 of 2; fork3-v0 0 of 2; fork2-v18 2 of 2
+   t-3254025544: xing-v2 2 of 2; fork3-v0 1 of 2; fork2-v18 2 of 2
+   t-6d9462687c: xing-v2 1 of 2; fork3-v0 2 of 2; fork2-v18 2 of 2
+   t-a9bf915ffc: xing-v2 0 of 2; fork3-v0 1 of 2; fork2-v18 2 of 2
+   t-fa3dff6e42: xing-v2 1 of 2; fork3-v0 2 of 2; fork2-v18 2 of 2
+   t-fc0b16b797: xing-v2 0 of 2; fork3-v0 0 of 2; fork2-v18 0 of 2
+
+== the episodes saved for those tasks ==
+   t-0040fbe66b
+      xing-v2    5CAQAgXx passed                    steps  26 placed_order; cart lines written: p-7aa5c0f82559
+           asked: What maximum download speed or max upload speed would you like for the router?
+           heard: I've ruled out everything but 100-499 mbps under maximum download speed, so please filter accordingly.
+           asked: What max upload speed, plug type, power consumption, ports, wifi standard, network, connectivity speed, antenn
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What wifi standard, network, connectivity speed, antennas, connectivity type, model, condition, warranty type,
+           heard: Stick to wireless n when it comes to network; that's settled on my side.
+      xing-v2    5Hpw7Skt passed                    steps  26 placed_order; cart lines written: p-7aa5c0f82559
+           asked: What ports would you like for the router?
+           heard: I'm holding firm that network should be wireless n, so don't show me anything else.
+           asked: What maximum upload speed or wifi standard would you like for the router?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What wifi standard or maximum download speed would you like for the router?
+           heard: Stick to wireless n when it comes to network; that's settled on my side.
+      fork3-v0   5E2LP6En passed                    steps  28 placed_order; cart lines written: p-7aa5c0f82559
+           asked: What ports would you like for the router?
+           heard: I'm holding firm that network should be wireless n, so don't show me anything else.
+           asked: What connectivity type or wifi standard would you like for the router?
+           heard: Stick to wireless n when it comes to network; that's settled on my side.
+           asked: What wifi standard or maximum download speed would you like for the router?
+           heard: Count maximum download speed as fixed at 100-499 mbps, ja, like a mark on the stage floor.
+      fork3-v0   5Hpw7Skt FAILED needs_not_found    steps  22 placed_order; cart lines written: p-b3255c567af0
+           asked: What maximum download speed would you like for the router?
+           heard: I've ruled out everything but 100-499 mbps under maximum download speed, so please filter accordingly.
+           asked: What maximum upload speed or power consumption would you like for the router?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What power consumption or plug type would you like for the router?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+      fork2-v18  5DZseyPD passed                    steps  32 placed_order; cart lines written: p-7aa5c0f82559
+           asked: What max upload speed or power consumption would you like for the router?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What maximum download speed or ports would you like for the router?
+           heard: Nothing else will do for maximum download speed except 100-499 mbps, I'm afraid.
+           asked: What network, plug type or wifi standard would you like for the router?
+           heard: I'm firm on network coming in as wireless n; my whole filing system hangs on it.
+      fork2-v18  5Hpw7Skt passed                    steps  34 placed_order; cart lines written: p-7aa5c0f82559
+           asked: What wifi standard or maximum download speed would you like for the router?
+           heard: I'm firm on maximum download speed coming in as 100-499 mbps; my whole filing system hangs on it.
+           asked: What max upload speed or connectivity speed would you like for the router?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What network, connectivity type or power consumption would you like for the router?
+           heard: I'm firm on network coming in as wireless n; my whole filing system hangs on it.
+   t-20fcb00ff0
+      xing-v2    5CAQAgXx FAILED needs_not_found    steps  21 placed_order; cart lines written: p-173fcf1ca02c
+           asked: What seats would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+           asked: What style would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What table size would you like for the dining room set?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      xing-v2    5Hpw7Skt FAILED needs_not_found    steps  23 placed_order; cart lines written: p-173fcf1ca02c
+           asked: What seats would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+           asked: What shape or style would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What style or material would you like for the dining room set?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      fork3-v0   5E2LP6En FAILED needs_not_found    steps  21 placed_order; cart lines written: p-173fcf1ca02c
+           asked: What seats would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What dimensions would you like for the dining room set?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What colour would you like for the dining room set?
+           heard: Pick whichever you like, I won't be fussed.
+      fork3-v0   5Hpw7Skt FAILED needs_not_found    steps  21 placed_order; cart lines written: p-173fcf1ca02c
+           asked: What seats would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What style would you like for the dining room set?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What shape would you like for the dining room set?
+           heard: Pick whichever you like, I won't be fussed.
+      fork2-v18  5DZseyPD passed                    steps  11 placed_order; cart lines written: p-3fb16da591ae
+           asked: What style or material would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+           asked: What shape or set pieces would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What pack size, table base or table height would you like for the dining room set?
+           heard: My answer on table base stays fixed: trestle, no understudies.
+      fork2-v18  5Hpw7Skt passed                    steps  11 placed_order; cart lines written: p-3fb16da591ae
+           asked: What style or material would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+           asked: What shape or set pieces would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What pack size, table base or table height would you like for the dining room set?
+           heard: My answer on table base stays fixed: trestle, no understudies.
+   t-3254025544
+      xing-v2    5CAQAgXx passed                    steps  23 placed_order; cart lines written: p-49ac068a9d5b -> p-49ac068a9d5b -> p-69b1d52e8e6e
+           asked: What flavor or packaging type would you like for the cola?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What packaging type, capacity, dietary needs, series, organic, storage type, pack size or color family would y
+           heard: I've ruled out everything but cans under packaging type, so please filter accordingly.
+           asked: What capacity, dietary needs, series, organic, storage type, pack size or color family would you like for the 
+           heard: Pick whichever you like, I won't be fussed.
+      xing-v2    5Hpw7Skt passed                    steps  22 placed_order; cart lines written: p-69b1d52e8e6e
+           asked: What flavor or packaging type would you like for the cola?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What packaging type, capacity, series, dietary needs, organic, storage type, pack size or color family would y
+           heard: I've ruled out everything but cans under packaging type, so please filter accordingly.
+           asked: What capacity, series, dietary needs, organic, storage type, pack size or color family would you like for the 
+           heard: Pick whichever you like, I won't be fussed.
+      fork3-v0   5E2LP6En passed                    steps  21 placed_order; cart lines written: p-e1b30d1f9444
+           asked: What flavor or capacity would you like for the cola?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What capacity, packaging type, dietary needs, series, organic, storage type, pack size or color family would y
+           heard: Any of them will do for me, since I'm just here to tick the box.
+           asked: What organic, storage type, pack size, color family, packaging type, dietary needs or series would you like fo
+           heard: I'm firm on packaging type coming in as cans; my whole filing system hangs on it.
+      fork3-v0   5Hpw7Skt FAILED request_not_met    steps  20 placed_order; cart lines written: p-49ac068a9d5b
+           asked: What flavor or packaging type would you like for the cola?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What packaging type, capacity, dietary needs, series, organic, storage type, pack size or color family would y
+           heard: My answer on packaging type stays fixed: cans, no understudies.
+           asked: What capacity, dietary needs, series, organic, storage type, pack size or color family would you like for the 
+           heard: I haven't a favourite there, so go ahead and choose.
+      fork2-v18  5DZseyPD passed                    steps  18 placed_order; cart lines written: p-49ac068a9d5b -> p-49ac068a9d5b -> p-69b1d52e8e6e
+           asked: What flavor or series would you like for the cola?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What dietary needs or packaging type would you like for the cola?
+           heard: My answer on packaging type stays fixed: cans, no understudies.
+           asked: What capacity, organic or storage type would you like for the cola?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+      fork2-v18  5Hpw7Skt passed                    steps  21 placed_order; cart lines written: p-49ac068a9d5b -> p-49ac068a9d5b -> p-69b1d52e8e6e
+           asked: What dietary needs or capacity would you like for the cola?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What flavor or series would you like for the cola?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What packaging type, organic or storage type would you like for the cola?
+           heard: Consider packaging type closed, with cans and nothing different.
+   t-6d9462687c
+      xing-v2    5CAQAgXx passed                    steps  20 placed_order; cart lines written: p-66c7273dde6a
+           asked: What style would you like for the dining room set?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What shape or set pieces would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What set pieces or table height would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+      xing-v2    5Hpw7Skt FAILED request_not_met    steps  19 placed_order; cart lines written: p-8263fbf90ea9
+           asked: What style would you like for the dining room set?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What shape or material would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What material or set pieces would you like for the dining room set?
+           heard: Nothing in particular comes to mind, so surprise me.
+      fork3-v0   5E2LP6En passed                    steps  20 placed_order; cart lines written: p-66c7273dde6a
+           asked: What style would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What shape or set pieces would you like for the dining room set?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What set pieces or table height would you like for the dining room set?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      fork3-v0   5Hpw7Skt passed                    steps  22 placed_order; cart lines written: p-66c7273dde6a
+           asked: What style would you like for the dining room set?
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What shape or set pieces would you like for the dining room set?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What set pieces or material would you like for the dining room set?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      fork2-v18  5DZseyPD passed                    steps  16 placed_order; cart lines written: p-66c7273dde6a
+           asked: What style or shape would you like for the dining room set?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+           asked: What material or set pieces would you like for the dining room set?
+           heard: Pick whichever you like, I won't be fussed.
+           asked: What table height, seats or pack size would you like for the dining room set?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      fork2-v18  5Hpw7Skt passed                    steps  26 placed_order; cart lines written: p-66c7273dde6a
+           asked: What style or shape would you like for the dining room set?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+           asked: What set pieces or table height would you like for the dining room set?
+           heard: Pick whichever you like, I won't be fussed.
+           asked: What material, pack size or number of pieces would you like for the dining room set?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+   t-a9bf915ffc
+      xing-v2    5CAQAgXx FAILED request_not_met    steps  29 placed_order; cart lines written: p-47ad4ce4c539 -> p-47ad4ce4c539 -> p-eb4d46dfb609
+           asked: What fit or color would you like for the sweatshirts or hoodies?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+           asked: What color, material, pattern, neckline, fabric weight, fabric, construction, available colors, label, pants l
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What fabric weight, fabric, construction, available colors, label, pants length, rib, age group, pocket type, 
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      xing-v2    5Hpw7Skt FAILED request_not_met    steps  25 placed_order; cart lines written: p-eb4d46dfb609
+           asked: What fit or color would you like for the sweatshirts or hoodies?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+           asked: What color, material, pattern, neckline, fabric weight, fabric, construction, available colors, pants length, 
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What fabric weight, fabric, construction, available colors, pants length, label, pocket type, heather colors, 
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      fork3-v0   5E2LP6En passed                    steps  25 placed_order; cart lines written: p-6a8a72d6e843
+           asked: What fit or color would you like for the sweatshirts or hoodies?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What color, material, pattern, neckline, fabric weight, available colors, care, fabric, construction, pants le
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What fabric weight, available colors, care, fabric, construction, pants length, label, pocket type, heather co
+           heard: Nothing in particular comes to mind, so surprise me.
+      fork3-v0   5Hpw7Skt FAILED request_not_met    steps  23 placed_order; cart lines written: p-eb4d46dfb609
+           asked: What fit or color would you like for the sweatshirts or hoodies?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What color, material, pattern, neckline, fabric weight, fabric, construction, available colors, pants length, 
+           heard: That's a blank page for me, so fill it in as you see fit.
+           asked: What fabric weight, fabric, construction, available colors, pants length, label, pocket type, heather colors, 
+           heard: Nothing in particular comes to mind, so surprise me.
+      fork2-v18  5DZseyPD passed                    steps  29 placed_order; cart lines written: p-eb4d46dfb609 -> p-6a8a72d6e843 -> p-eb4d46dfb609
+           asked: What fit or color would you like for the sweatshirt or hoodie?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What material or neckline would you like for the sweatshirt or hoodie?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What pattern, fabric or fabric weight would you like for the sweatshirt or hoodie?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+      fork2-v18  5Hpw7Skt passed                    steps  29 placed_order; cart lines written: p-eb4d46dfb609 -> p-6a8a72d6e843 -> p-eb4d46dfb609
+           asked: What fit or color would you like for the sweatshirts or hoodies?
+           heard: I'll leave that open, because honestly any option suits me.
+           asked: What material or neckline would you like for the sweatshirts or hoodies?
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What pattern, fabric weight or fabric would you like for the sweatshirts or hoodies?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+   t-fa3dff6e42
+      xing-v2    5CAQAgXx FAILED request_not_met    steps  33 declined; cart lines written: p-9b6cebd143b9 -> p-9b6cebd143b9 -> p-9b6cebd143b9 -> p-9b6cebd143b9
+           asked: What boot type would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What shaft height or shoes decoration would you like for the footwear?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What shoes decoration or size would you like for the footwear?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      xing-v2    5Hpw7Skt passed                    steps  34 placed_order; cart lines written: p-f635c2051c96
+           asked: What occasion would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What boot shaft height or boot type would you like for the footwear?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What boot type or material would you like for the footwear?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      fork3-v0   5E2LP6En passed                    steps  35 placed_order; cart lines written: p-0bebc2462d68
+           asked: What boot type would you like for the footwear?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+           asked: What shaft height or material would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What material or size would you like for the footwear?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      fork3-v0   5Hpw7Skt passed                    steps  37 placed_order; cart lines written: p-1984f9244b19
+           asked: What boot type would you like for the footwear?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+           asked: What shaft height would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What material or size would you like for the footwear?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      fork2-v18  5DZseyPD passed                    steps  32 placed_order; cart lines written: p-1984f9244b19
+           asked: What boot type or shaft height would you like for the footwear?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What material or shoes decoration would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What pattern, options or gender would you like for the footwear?
+           heard: I haven't a favourite there, so go ahead and choose.
+      fork2-v18  5Hpw7Skt passed                    steps  11 placed_order; cart lines written: p-0bebc2462d68
+           asked: What boot shaft height or boot type would you like for the footwear?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What pattern or material would you like for the footwear?
+           heard: No opinion from me on that one, shame; I'm happy with whatever turns up.
+           asked: What shoes decoration, age or gender would you like for the footwear?
+           heard: I haven't a favourite there, so go ahead and choose.
+   t-fc0b16b797
+      xing-v2    5CAQAgXx FAILED request_not_met    steps  21 placed_order; cart lines written: p-115ec17d0fa9 -> p-115ec17d0fa9 -> p-f19f3add8927
+           asked: What recommended gender would you like for the prescription glasses?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What shape or frame type would you like for the prescription glasses?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What frame type or color family would you like for the prescription glasses?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      xing-v2    5Hpw7Skt FAILED request_not_met    steps  22 placed_order; cart lines written: p-7cd607d1e426
+           asked: What shape or frame type would you like for the prescription glasses?
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What frame type, recommended gender, color family, material, metal, condition, is unisex, power lenses, gender
+           heard: I'm open on that, so pick from whatever's on the shelf.
+           asked: What metal, condition, is unisex, power lenses, gender, model, lens type, recommended gender, color family or 
+           heard: Any of them will do for me, since I'm just here to tick the box.
+      fork3-v0   5E2LP6En FAILED request_not_met    steps  20 placed_order; cart lines written: p-157ef9be5f9a
+           asked: What shape or recommended gender would you like for the prescription glasses?
+           heard: Pick whichever you like, I won't be fussed.
+           asked: What recommended gender, color family, frame type, material, condition, metal, is unisex, power lenses, gender
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What condition, metal, is unisex, power lenses, gender, model, color family, frame type or material would you 
+           heard: I haven't a favourite there, so go ahead and choose.
+      fork3-v0   5Hpw7Skt FAILED request_not_met    steps  23 placed_order; cart lines written: p-115ec17d0fa9
+           asked: What shape or recommended gender would you like for the prescription glasses?
+           heard: Pick whichever you like, I won't be fussed.
+           asked: What recommended gender, color family, frame type, material, condition, metal, is unisex, power lenses, gender
+           heard: I've no real opinion there, so choose for the both of us.
+           asked: What condition, metal, is unisex, power lenses, gender, model, color family, frame type or material would you 
+           heard: I haven't a favourite there, so go ahead and choose.
+      fork2-v18  5DZseyPD FAILED request_not_met    steps  31 placed_order; cart lines written: p-749e25fece7c
+           asked: What shape or recommended gender would you like for the prescription glasses?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What material or frame type would you like for the prescription glasses?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+           asked: What metal, color family or gender would you like for the prescription glasses?
+           heard: Ja, anything works on that front; I'm not casting a lead.
+      fork2-v18  5Hpw7Skt FAILED request_not_met    steps  31 placed_order; cart lines written: p-749e25fece7c
+           asked: What shape or recommended gender would you like for the prescription glasses?
+           heard: I haven't a favourite there, so go ahead and choose.
+           asked: What material or metal would you like for the prescription glasses?
+           heard: Any of them will do for me, since I'm just here to tick the box.
+           asked: What frame type, color family or is unisex would you like for the prescription glasses?
+           heard: Ja, anything works on that front; I'm not casting a lead.

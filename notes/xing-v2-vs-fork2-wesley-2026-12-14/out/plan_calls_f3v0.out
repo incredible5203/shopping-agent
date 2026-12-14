@@ -1,0 +1,33 @@
+== /work/_tensor/oro/local-runs/wesley-2026-12-14/m0
+   question plans, by goals and model: calls; returned a plan; stopped at the token limit; seconds (median, largest); cost (median); output tokens (median) of which thinking (median); token limit; effort asked
+      1 goals, heavy: 120; a plan 120; at the limit   0;   1.8 s,   8.9 s; $0.0049;    258 of which      0; limit [3500]; effort ['None']
+      2 goals, heavy:  13; a plan  13; at the limit   0;   7.6 s,  11.1 s; $0.0133;   1000 of which    681; limit [3500]; effort ['None']
+      3 goals, heavy:   9; a plan   9; at the limit   0;   9.9 s,  11.1 s; $0.0194;   1383 of which    912; limit [3500]; effort ['None']
+   calls of any kind: 1807; stopped at the token limit: 0 {}; returned nothing: 0 {}
+   episodes by goals: seconds (median, largest), over 200 seconds; loop turns (median, largest)
+      1 goals (120):    39 s,   105 s, 0 over 200 s; turns 5, 15
+      2 goals ( 13):    54 s,    88 s, 0 over 200 s; turns 2, 7
+      3 goals (  9):    75 s,   167 s, 0 over 200 s; turns 4, 9
+== /work/_tensor/oro/local-runs/wesley-2026-12-14/m0-long
+   question plans, by goals and model: calls; returned a plan; stopped at the token limit; seconds (median, largest); cost (median); output tokens (median) of which thinking (median); token limit; effort asked
+      4 goals, heavy:   6; a plan   6; at the limit   0;  11.3 s,  13.6 s; $0.0244;   1673 of which   1009; limit [3500]; effort ['None']
+      5 goals, heavy:   5; a plan   5; at the limit   0;  12.0 s,  19.4 s; $0.0262;   1841 of which   1157; limit [3500]; effort ['None']
+   calls of any kind: 128; stopped at the token limit: 0 {}; returned nothing: 0 {}
+   episodes by goals: seconds (median, largest), over 200 seconds; loop turns (median, largest)
+      4 goals (  6):    97 s,   133 s, 0 over 200 s; turns 4, 6
+      5 goals (  5):   129 s,   225 s, 2 over 200 s; turns 7, 9
+== /work/_tensor/oro/local-runs/kevin-2026-12-14/f3v0
+   question plans, by goals and model: calls; returned a plan; stopped at the token limit; seconds (median, largest); cost (median); output tokens (median) of which thinking (median); token limit; effort asked
+      1 goals, heavy: 120; a plan 120; at the limit   0;   1.7 s,   8.7 s; $0.0046;    232 of which      0; limit [3500]; effort ['None']
+      2 goals, heavy:  13; a plan  13; at the limit   0;   7.9 s,  10.2 s; $0.0141;   1073 of which    756; limit [3500]; effort ['None']
+      3 goals, heavy:   7; a plan   7; at the limit   0;  10.2 s,  11.8 s; $0.0192;   1405 of which    953; limit [3500]; effort ['None']
+      3 goals, light:   2; a plan   1; at the limit   1;  32.5 s,  36.8 s; $0.0040;   7352 of which   7080; limit [8000]; effort ['high']
+      4 goals, light:   6; a plan   1; at the limit   5;  36.0 s,  37.0 s; $0.0043;   8000 of which   8000; limit [8000]; effort ['high']
+      5 goals, light:   5; a plan   0; at the limit   5;  36.5 s,  36.9 s; $0.0044;   8000 of which   8000; limit [8000]; effort ['high']
+   calls of any kind: 1932; stopped at the token limit: 11 {'<role> You choose the questions a ': 11}; returned nothing: 10 {'<role> You choose the questions a ': 10}
+   episodes by goals: seconds (median, largest), over 200 seconds; loop turns (median, largest)
+      1 goals (120):    38 s,   104 s, 0 over 200 s; turns 5, 12
+      2 goals ( 13):    49 s,   176 s, 0 over 200 s; turns 2, 14
+      3 goals (  9):    82 s,   198 s, 0 over 200 s; turns 4, 12
+      4 goals (  6):   102 s,   143 s, 0 over 200 s; turns 2, 5
+      5 goals (  5):   230 s,   248 s, 3 over 200 s; turns 8, 10
