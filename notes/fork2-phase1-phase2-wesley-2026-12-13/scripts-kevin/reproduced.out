@@ -1,0 +1,8 @@
+Wesley's outputs re-run by Kevin's builder session on December 14, 2026, about 07:15-07:30 UTC, from his recorded runs and harvests, and compared with the committed outputs.
+matrix_report.py e10 ctl wide v17 epm ej4 v18j4 v18ref v18b -> out/matrix_v18ref.out: identical
+ceiling_report.py v18b capl e15 -> out/ceiling_capl.out: identical
+j_report.py j e0 e2j e3j e4j e5j -> out/j_triage_e5.out: identical
+race53_check.py race53/raw train sasu_v8 XING -> out/race53_check.out: identical
+race_by_size.py race53/raw CACHE 53 -> out/race53_by_size.out: differs in world w-0ce5e4 only, because racedata.py imports g1_race_measures.cart_of, which was repaired on December 14 to read hold_to_cart (see race53_by_size_repaired_reader.out; without --fit, so section 5 is not printed)
+compare_build.py agent_v17.py arms/v17_j5k6_capl.py: 12 functions, _spelt_alike, CAP_SHARE, HEAVY_CEILING, HEAVY_SHARE, PLAN, as the briefing says
+sizes and SHA-256: v17_j5k6.py 788326 270f1604cb6676b8...; v17_j5k6_capl.py 788526 646b572c3f86514b..., as the briefing says
