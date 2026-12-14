@@ -135,6 +135,34 @@ cd /work/_tensor/oro/private/oro
 It prints the account's credit used and left, and `not enough …` if less than $10 is left: v18's worst case of $6.67
 plus $3.
 
+**Setting the key again** (asked by the user, December 14, about 14:20 UTC).
+- The key ORO stores for the hotkey must be an OpenRouter **management key**
+  (https://openrouter.ai/settings/management-keys), on the account that is to pay.
+- The block reads the key once, typed and not shown. It checks the account's balance, then connects the key and sets
+  OpenRouter as the default.
+- **Connect before the upload.** The default applies from the next claimed evaluation, so qualifying uses the key
+  connected at that time.
+- The key passes to `oro` as an argument. It stays out of the shell's history, but other users of the machine can see
+  it in the process list while the command runs.
+
+```bash
+cd /work/_tensor/oro/private/oro
+W="--wallet-name emerald --wallet-hotkey hot2 --base-url https://api.oroagents.com"
+( umask 077; read -rs -p 'management key: ' K; echo
+  f=$(mktemp /dev/shm/k.XXXXXX); printf '%s' "$K" > "$f"
+  python3 -I -B forks/fork_3/analysis/v0-build/key_headroom.py "$f" 7; ok=$?; rm -f "$f"
+  if [ $ok -eq 0 ]; then
+    .venv-oro-cli/bin/oro inference connect openrouter --api-key "$K" $W \
+      && .venv-oro-cli/bin/oro inference set-default openrouter $W
+  else echo 'under $10 left: not connected'; fi
+  unset K )
+.venv-oro-cli/bin/oro inference status $W
+```
+
+- **Read the status line:** `openrouter  yes  yes  <updated>`, with the updated time just now.
+- **The old management key** can be deleted on OpenRouter after that. Nothing of `emerald`/`hot2` is evaluating now.
+  Do not delete the key of `ridge`/`hot1`: fork_3 races on it in race 54.
+
 **The upload:**
 
 ```bash
