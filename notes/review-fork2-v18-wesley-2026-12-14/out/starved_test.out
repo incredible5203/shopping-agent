@@ -1,0 +1,34 @@
+v18b against starved: 92 pairs on cell, seed and basket
+
+1. every pair
+   K3                         v18b     episodes  36; goals  84 of 108; whole baskets 21; declined  1; cost $0.0147; seconds  74.8
+   K3                         starved  episodes  36; goals  85 of 108; whole baskets 21; declined  0; cost $0.0173; seconds  77.3
+   K3                         whole baskets only starved has 2, only v18b has 2; z = +0.00
+   K5                         v18b     episodes  40; goals 137 of 200; whole baskets  9; declined  4; cost $0.0193; seconds 106.7
+   K5                         starved  episodes  40; goals 139 of 200; whole baskets  9; declined  3; cost $0.0187; seconds 102.3
+   K5                         whole baskets only starved has 3, only v18b has 3; z = +0.00
+   K6                         v18b     episodes  16; goals  46 of  96; whole baskets  0; declined  4; cost $0.0211; seconds 115.9
+   K6                         starved  episodes  16; goals  52 of  96; whole baskets  0; declined  3; cost $0.0195; seconds 103.6
+   K6                         whole baskets only starved has 0, only v18b has 0; z = +0.00
+   all                        v18b     episodes  92; goals 267 of 404; whole baskets 30; declined  9; cost $0.0178; seconds  95.8
+   all                        starved  episodes  92; goals 276 of 404; whole baskets 30; declined  6; cost $0.0183; seconds  92.8
+   all                        whole baskets only starved has 5, only v18b has 5; z = +0.00
+
+2. the starved episodes of each arm
+   v18b     starved 14 of 92; refused attempts 3 (median); seconds from the first refusal to the end: [0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 10, 20, 50]
+            the pass by code ran in 1; it opened a listing in 1 (6 listings), of which put in the cart or ordered 0; the value search ran after it in 0; a line was filled after it in 1
+            ended ordered 5, declined 9; goals 20 of 70; whole baskets 2
+   starved  starved 12 of 92; refused attempts 1 (median); seconds from the first refusal to the end: [0, 0, 0, 0, 0, 0, 0, 3, 4, 6, 7, 11]
+            the pass by code ran in 12; it opened a listing in 5 (27 listings), of which put in the cart or ordered 1; the value search ran after it in 1; a line was filled after it in 10
+            ended ordered 6, declined 6; goals 23 of 59; whole baskets 3
+
+3. pairs by whether an arm starved
+   either arm starved         v18b     episodes  18; goals  34 of  86; whole baskets  4; declined  9; cost $0.0298; seconds 152.9
+   either arm starved         starved  episodes  18; goals  46 of  86; whole baskets  5; declined  6; cost $0.0285; seconds 137.8
+   either arm starved         whole baskets only starved has 3, only v18b has 2; z = +0.45
+   the reference starved      v18b     episodes  14; goals  20 of  70; whole baskets  2; declined  9; cost $0.0315; seconds 161.2
+   the reference starved      starved  episodes  14; goals  40 of  70; whole baskets  3; declined  4; cost $0.0276; seconds 132.9
+   the reference starved      whole baskets only starved has 3, only v18b has 2; z = +0.45
+   neither starved            v18b     episodes  74; goals 233 of 318; whole baskets 26; declined  0; cost $0.0149; seconds  81.9
+   neither starved            starved  episodes  74; goals 230 of 318; whole baskets 25; declined  0; cost $0.0158; seconds  81.8
+   neither starved            whole baskets only starved has 2, only v18b has 3; z = -0.45

@@ -130,6 +130,8 @@ if listing:
 print('\n2. totals (the estimate, room and cost figures leave out the arm at the source\'s limits)')
 for label, pick in (('one item', lambda r: r['n'] == 1), ('baskets', lambda r: r['n'] > 1)):
     rs = [r for r in rows if pick(r)]
+    if not rs:
+        continue
     own = [r for r in rs if r['arm'] != 'wide']
     early = [r for r in rs if r['at'] < 150]
     print(f"   {label}: {len(rs)} episodes; the estimate at the first refusal ${med([r['guess'] for r in own]):.4f} (median), the loop's last paid call ${med([r['last'] for r in own]):.4f}"

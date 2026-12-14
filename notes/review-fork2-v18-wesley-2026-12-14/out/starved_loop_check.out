@@ -1,0 +1,14 @@
+== ../fork2-phase1-phase2-wesley-2026-12-13/arms/v17_j5k6.py
+BAD the refused loop call is not sent again | 18 refused attempts
+BAD the loop does not sleep after a money refusal | 15 sleeps, 150 seconds
+BAD the pass by code runs with $0.006 left under the line | ['short_cart_refused']
+BAD the pass opens the unread fitting listing and the finish orders the whole basket | (False, ('declined', {}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | 16 sleeps, 0 money refusals of the light model, state absent
+passed 1 of 5
+== arms/v17_j5k6_starved.py
+ok  the refused loop call is not sent again | 1 refused attempts
+ok  the loop does not sleep after a money refusal | 0 sleeps, 0 seconds
+ok  the pass by code runs with $0.006 left under the line | ['starved', 'code_pass', 'near_open', 'filled_line']
+ok  the pass opens the unread fitting listing and the finish orders the whole basket | (True, ('bought', {'p-q00001': 1, 'p-w00001': 1}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | 16 sleeps, 0 money refusals of the light model, state False
+passed 5 of 5

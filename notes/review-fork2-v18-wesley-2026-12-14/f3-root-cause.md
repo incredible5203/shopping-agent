@@ -5,6 +5,9 @@ the root cause of defect F3. v18 has been submitted and passed qualifying; these
 update."). No paid call was made; every figure comes from recorded runs, the fork's sources, records and history,
 and the public bodies of race 53.
 
+**Added at 17:46 UTC, on the user's instruction ("Proceed with the paid verification run"):** section 9, the paid
+test of the stated change. It cost $1.68. The change repairs the handling as stated; it completes no basket.
+
 **For.** The user; Kevin's builder session, for the next fork_2 build.
 
 **What F3 is** ([the v18 review](review_KevinClaude.md), finding F3). When the spend guard refuses the loop's call,
@@ -53,6 +56,10 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts are in [`scripts/`](
    spend to the line and calls the pass directly, so it cannot see the gap.
 9. **That change repairs the handling; it does not promise passes** (point 5). What the unspent $0.0068 can buy
    is the larger question, and one part of it is the user's to decide: the loop's estimate (section 7).
+10. **The paid test confirms both halves** (section 9; 92 paired baskets, $1.68). With the change a starved
+    episode makes one refused attempt, does not wait, and runs the pass by code every time (12 of 12; the
+    reference 1 of 14). Whole baskets among starved episodes: 3 of 12 against 2 of 14; over all pairs 30 against
+    30. Of 27 listings the pass opened, one was put in a cart.
 
 ## 1. What happens after a refusal (MEASURED)
 
@@ -235,7 +242,7 @@ baskets is not shown by any record (section 3), so it is measured before a build
 | Test | What it shows | Cost |
 |---|---|---|
 | The check of point 4, on a scripted proxy | the state is reached through the loop; no second attempt, no sleep, the completion runs | none |
-| The change on the reference at the $0.0377 line: baskets of three, five and six goals, the seeds the reference already ran (92 episodes) | whole baskets among starved episodes (2 of 14 on those cells now), and what the completion opened and filled | about $2 |
+| The change on the reference at the $0.0377 line: baskets of three, five and six goals, the seeds the reference already ran (92 episodes) | whole baskets among starved episodes (2 of 14 on those cells now), and what the completion opened and filled | about $2. **Run: section 9** |
 | Race 54's readout for v18 | how often the starved ending is left at $0.0489 | none |
 
 - **The second test uses the old line on purpose.** There the loop starves often enough to count: 30 of the 40
@@ -282,6 +289,62 @@ baskets is not shown by any record (section 3), so it is measured before a build
   baskets had a budget for the whole order in force: two on the control, whose reading is the source's, and
   v18's one. All three were declined.
 
+## 9. The paid test of the change (December 14, 17:31 to 17:44 UTC)
+
+**The arm.** [`arms/v17_j5k6_starved.py`](arms/v17_j5k6_starved.py) (`3676dc81…`, 788,676 bytes), made by
+[`arms/build_starved.py`](arms/build_starved.py) from the reference of v18's changes B and C at the $0.0377 line.
+Four functions differ: `Runtime.start_counts`, `Runtime.think`, `Loom.turns`, `Loom.code_pass`. It carries points
+1 to 3 of section 6 and nothing else.
+
+**Offline, before the run.**
+
+- [`checks/starved_loop.py`](checks/starved_loop.py) is the check of point 4: it reaches the refusal through the
+  loop, with $0.006 left. The reference fails four of its five cases (18 refused attempts, 15 sleeps, no pass,
+  the basket declined). The arm passes all five (one attempt, no sleep, the pass opens the unread listing, the
+  whole basket is ordered; a provider failure is still handled as an outage).
+  [`out/starved_loop_check.out`](out/starved_loop_check.out) has both.
+- The fork's own 38 offline checks give the same output on both files
+  ([`out/fork_checks_starved.out`](out/fork_checks_starved.out)).
+
+**The run.** Baskets of three, five and six goals on the seeds the reference had run: 16 runs, 92 episodes,
+$1.68. Every one of 1,415 calls was answered, no episode cost nothing, and the dearest cost $0.0331. Run records:
+`/work/_tensor/oro/local-runs/wesley-2026-12-13/e17/` (`e18/` links both arms).
+[`scripts/starved_test_report.py`](scripts/starved_test_report.py) ([out](out/starved_test.out)) pairs the arms
+on cell, seed and basket.
+
+| | Reference | With the change |
+|---|---|---|
+| Starved episodes of 92 | 14 | 12 |
+| Refused attempts in a starved episode (median) | 3 | 1 |
+| Seconds from the first refusal to the end | 0 to 50 | 0 to 11 |
+| The pass by code ran | 1 | 12 |
+| Listings the pass opened; of them put in a cart | 6; 0 | 27; 1 |
+| Starved episodes that ended declined | 9 | 6 |
+| Starved episodes with every goal met | 2 of 14 | 3 of 12 |
+| All 92 pairs: whole baskets | 30 | 30 |
+| All 92 pairs: whole baskets only this arm has | 5 | 5 |
+| All 92 pairs: goals met of 404 | 267 | 276 |
+| The 74 pairs in which neither arm starved: whole baskets | 26 | 25 |
+
+- **The handling is repaired, as stated.** One refused attempt, no wait, and the pass by code runs in every
+  starved episode.
+- **The completion by code completes no basket.** It opened listings in 5 of its 12 runs and one of the 27 was
+  put in a cart: a correct line of a basket that then failed on another item (4 goals of 5). Of the three whole
+  baskets among the starved episodes, two were whole before the refusal and the third was filled by the finish
+  from a listing already read, as the reference's finish does too.
+- **Episodes that never starve are untouched**: 25 whole baskets against 26 in 74 pairs.
+- **Goals rose by 9 of 404, and a race counts none of them**: they are lines of baskets that stayed short of
+  whole. Fewer starved baskets ended declined (6 against 9).
+- **Time is given back**: on the 14 pairs in which the reference starved, its episodes took 161 seconds and the
+  arm's 133.
+
+**Verdict.** Points 1, 2 and 4 of section 6 are a repair to make with F1's fix, with no claim on the score. Point
+3 as N4 built it, completion by code alone, is measured now: it does not turn a starved basket into a whole one.
+What is left of this subject is in section 7: model calls that fit the room, and the loop's estimate.
+
+**What the test does not show.** Twelve starved episodes on three baskets. It shows no large effect; it could not
+show a small one. A race's store and tasks differ from the replica's.
+
 ## Appendix: scripts and outputs
 
 | Script | Output | What it gives |
@@ -290,3 +353,6 @@ baskets is not shown by any record (section 3), so it is measured before a build
 | [`scripts/fork_runs_code_pass.py`](scripts/fork_runs_code_pass.py) | [`out/fork_runs_code_pass.out`](out/fork_runs_code_pass.out) | the fork's own paid runs: refusals and the pass by code, by version |
 | [`scripts/code_pass_yield.py`](scripts/code_pass_yield.py) | [`out/code_pass_yield.out`](out/code_pass_yield.out) | every recorded episode in which the pass by code ran, and what it did |
 | [`scripts/race_decline_reach.py`](scripts/race_decline_reach.py) | [`out/race53_decline_reach.out`](out/race53_decline_reach.out) | race declines on passable tasks against the nearest passing cart |
+| [`arms/build_starved.py`](arms/build_starved.py), [`checks/starved_loop.py`](checks/starved_loop.py) | [`arms/v17_j5k6_starved.py`](arms/v17_j5k6_starved.py), [`out/fork_checks_starved.out`](out/fork_checks_starved.out) | the test arm, the check that reaches the refusal through the loop, and the fork's own checks on both files |
+| [`scripts/starved_test_report.py`](scripts/starved_test_report.py) | [`out/starved_test.out`](out/starved_test.out) | the paid test: the two arms paired on cell, seed and basket |
+| [`scripts/money_stops.py`](scripts/money_stops.py), [`scripts/code_pass_yield.py`](scripts/code_pass_yield.py) on the test's runs | [`out/money_stops_starved_test.out`](out/money_stops_starved_test.out), [`out/code_pass_yield_starved_test.out`](out/code_pass_yield_starved_test.out) | every starved episode of both arms, and what the pass did in the arm |
