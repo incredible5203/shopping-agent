@@ -1,6 +1,6 @@
 # fork_2 v18: briefing for the builder
 
-**Written.** December 14, 2026, 04:30 to 06:00 UTC, by Wesley's Claude session, on the user's instruction to brief
+**Written.** December 14, 2026, 04:30 to 05:45 UTC, by Wesley's Claude session, on the user's instruction to brief
 Kevin for the v18 build.
 
 **For.** Kevin and Kevin's builder session, which owns fork_2's builds.
