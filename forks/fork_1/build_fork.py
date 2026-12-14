@@ -13,7 +13,11 @@ Checks (AGENTS.md, "Public-winner fork submissions"):
   * no task identity: the public goal ids and goal texts of the local worlds;
   * similarity with ``candidate_structure.py`` metrics against the unmodified
     source, the source's own public ancestor, the six candidates and (with
-    --all-public) every public agent archived under winners/.
+    --all-public) every public agent archived under winners/. The 0.98 ceiling
+    applies to unpublished artifacts only (the six candidates and the other
+    forks): AGENTS.md, fork rule 3, counts no public code against a miner and
+    records similarity to the source as a measurement (the user, December 14,
+    2026, after fork_3 v0 kept its public source's prompts at 0.987).
 
 Usage: python3 -I forks/fork_1/build_fork.py [--all-public] [--json PATH] [--freeze --label BUILD]
 """
@@ -291,8 +295,11 @@ def main() -> None:
     pairs.sort(key=lambda p: -(p["structural_jaccard"] or 0))
     report["compared"] = len(pairs)
     report["similarity"] = pairs[:12]
-    worst_code = max(p["structural_jaccard"] or 0 for p in pairs)
-    worst_prompt = max(p["prompt_jaccard"] or 0 for p in pairs)
+    unpublished = [p for p in pairs if not p["against"].startswith(("source.", "public."))]
+    worst_code = max((p["structural_jaccard"] or 0 for p in unpublished), default=0)
+    worst_prompt = max((p["prompt_jaccard"] or 0 for p in unpublished), default=0)
+    report["similarity_ceiling_scope"] = "unpublished artifacts only (the team's and the other forks'); source and public values are measured, not binding"
+    report["similarity_worst_unpublished"] = {"structural_jaccard": worst_code, "prompt_jaccard": worst_prompt}
     report["similarity_ok"] = worst_code <= SIMILARITY_CEILING and worst_prompt <= SIMILARITY_CEILING
     report["ok"] = bool(report["size_ok"] and report["agent_main"] and not report["security_faults"] and not report["explanatory_text"]
                         and not report["identity_findings"] and not report["team_identity"] and report["similarity_ok"])
