@@ -1,0 +1,5 @@
+Wesley's v18 review outputs re-run by Kevin's builder session, December 14, 2026, about 14:00 UTC.
+static_checks.py forks/fork_2/agent_v18.py -> out/static_checks.out: identical
+team_overlap.py agent_v18.py control/agent_v8.py fork_3/agent_v0.py agent_v17.py -> out/team_overlap_fork3.out: identical
+run_facts.py: not re-run (its output does not name the run roots it read); its two findings (F1, F3) checked in code instead
+The exit judge's figures it reproduces are the builder's own (forks/fork_2/analysis/v18-build/out/).
