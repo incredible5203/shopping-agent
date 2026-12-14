@@ -9,7 +9,7 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-14, about 18:30 UTC).**
+**Status (2026-12-14, about 19:40 UTC).**
 - **v0** is frozen as [`agent_v0.py`](agent_v0.py) ([record](agent_v0.json), [build log](build-log-agent-v0.md)) and
   races in race 54 as `me` on `ridge`/`hot1`.
   - Wesley's [v0 review](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md) found that its plan call
@@ -19,7 +19,14 @@
   ([build log](build-log-agent-v1.md)).
   - Its plans came back, but on the dearest long basket the heavy plan left too little for the loop: two empty-cart
     declines, and 28 goals of 49 on four and five goals, against v0's 33.
-  - The next arm, v0 with L2 and L3, is the user's decision.
+- **v2** (v0 with L2 and L3; `03120746…`, built in `d1eb55918`) is built and judged, not frozen
+  ([build log](build-log-agent-v2.md)).
+  - The light model's plan at effort "low" works: 12 of 12 returned a plan in 12-17 seconds. Four goals reached 19 of
+    24, against v0's 16.
+  - The light decline review returned nothing on both baskets that reached it (the plan's defect again), and both
+    were declined with an empty cart. Four and five goals came to 32 of 49, against v0's 33.
+  - Cell B fell 4 against v0, 3 of them `unjudged` orders.
+  - The next step, effort "low" for the light decline review after a replay test, is the user's decision.
 
 ## Selection
 
