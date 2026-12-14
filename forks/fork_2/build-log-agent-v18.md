@@ -56,27 +56,86 @@ The result equals `arms/v17_j5k6_capl.py` byte for byte (788,526 bytes, `646b572
 | The suite against the reference | identical in every check but the restated `ceiling`: the build's two changes change no output |
 | Cross-replay of v17's smoke (run76, run77) ([`cross_replay_v18.py`](analysis/v18-build/cross_replay_v18.py), [out](analysis/v18-build/out/cross_replay.out)) | all 36 episodes diverge, each at its first question-plan call: C changes the plan's prompt. This is a record, not a gate |
 
-## The paid steps (not yet run)
+## The paid steps
 
-**When.** They wait for the user's word that the API key has been replaced (the instruction above). They must also
-finish before race 54 starts after 19:00 UTC, if the key draws on the account that ridge/hot1's management key uses.
+**The key** (translated): "I have replaced the key. Start the paid tests."
+- The user replaced `/root/.oro-openrouter-key` at 12:02 UTC. Its account is not the one behind ridge/hot1's
+  management key: $27.94 of credit was left on it, against $182.59 on that one.
+- So the runs did not overlap race 54's account, whose qualifying was still open and whose race starts after
+  19:00 UTC.
+- No other paid run was in flight.
 
-**The ledger.** D-F2-1 is at $15.4010 of $15.75. The user's permission covers raising it for these steps, to about
-$27.
+**The ledger.** D-F2-1 was raised from $15.75 to $27 under the user's permission ("Paid tests are allowed too").
 
-**What will run:**
-1. **The smoke on the bytes to freeze**, as for v17: run78 (the subject-shopper replica, 30 tasks, cap $0.60) and
-   run79 (six four-goal baskets, cap $0.22). About $0.5.
-2. **The briefing's exit judge** (its section 7), with [`run_cell_v18.sh`](analysis/v18-build/run_cell_v18.sh). This
-   is Wesley's `run_cell.sh` with the key file passed by path.
-   - **The runs.** The six cells (A, B, C, D, K2, K3) at four seeds, about $8. K4 and K5 at seeds 0-7 for D, about
-     $2.
-   - **The comparison.** Against Wesley's runs of v17, the controls and the reference (`e10/`, `e15/`), which are
-     not run again.
-   - **It passes when:**
-     - no cell is below v17 or the control at z ≤ −2;
-     - the one-item cells are not below the source at its own limits;
-     - there is no soft crash;
-     - no episode is above $0.0489;
-     - no heavy call is paid with more than $0.0377 spent after it.
-   - **And when it agrees with the reference:** within 18 one-item passes of its 361, and near its 163 basket goals.
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+| run78-f2v18-subject-replica | 12:03-12:20 Dec 14 | Smoke on the bytes to freeze (`9ea1bde8`, build `890e06a09`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 788,651 | $0.3967 | **28/30**; no call refused |
+| run79-f2v18-basket4-subject | 12:03-12:12 Dec 14 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.0905 | **19/24 goals**, 3/6 complete, none declined; no call refused |
+| exit judge (`v18x/`, 40 runs) | 12:03-12:30 Dec 14 | The briefing's exit judge with [`run_cell_v18.sh`](analysis/v18-build/run_cell_v18.sh): cells A, B, C, D, K2, K3 at seeds 0-3, and K4, K5 at seeds 0-7; limit $1.50 a run; 24 at a time | same | $9.6171 | 656 episodes; no error, hang, soft crash or refused call |
+
+**Spend after them.** $25.5053 of $27. The new key's account was left with $17.85.
+
+### The exit judge
+
+The runs are compared with Wesley's runs of the same cells and seeds (`e10/`, linked into `v18cmp/`). The arms are:
+- `ctl`: the source under the team's ceiling;
+- `wide`: the source at its own limits;
+- `v17`;
+- `v18b`: the briefing's reference with B and C, at $0.0377.
+
+The outputs are [matrix_v18.out](analysis/v18-build/out/matrix_v18.out), the direct pairs
+`matrix_{v17,wide,ctl}_v18.out` and [ceiling_v18.out](analysis/v18-build/out/ceiling_v18.out).
+
+| | ctl | wide | v17 | v18b (reference) | **v18** |
+|---|---|---|---|---|---|
+| One-item cells, of 480 | 325 (67.7%) | 354 (73.8%) | 349 (72.7%) | 361 (75.2%) | **370 (77.1%)** |
+| Basket goals K2 + K3, of 212 | 121 | 127 | 161 | 163 | **166** |
+| Held-back needs heard, of 128 | 59 | 66 | 64 | 69 | 68 |
+
+| v18 paired against | Cells A, B, C, D (net, z) | One-item, all | Basket goals |
+|---|---|---|---|
+| v17 | +8 (+2.14), +14 (+2.33), −2 (−0.53), +1 (+0.17) | +21, z = +2.13 | +5 |
+| wide | +4, +7, +2, +3 | +16, z = +1.89 | +39 |
+| ctl | +14, +13, +8, +10 | +45, z = +4.57 | +45 |
+| v18b | +2, +5, −2, +4 | +9, z = +1.10 | +3 |
+
+**The bars (briefing, section 7): all pass.**
+- **No cell below v17 or the control at z ≤ −2.** The lowest is cell C against v17, at −0.53.
+- **Not below the source at its own limits over the one-item cells:** +16.
+- **No soft crash, error or hang** in 656 episodes.
+- **No episode above $0.0489.** The dearest was $0.0427.
+- **No heavy call paid with more than $0.0377 spent after it.** The most was $0.0293.
+- **It agrees with the reference:** 370 one-item passes against 361 (the bar is within 18), and 166 basket goals
+  against 163.
+
+**Change D, on the long baskets** (`ceiling_report.py`, part 5; v18 against the reference, 176 paired episodes):
+- **Where the reference's loop was refused for want of money** (13 pairs): v18 met 44 goals of 56 against 29, and
+  declined 2 baskets against 5.
+- **Where it was not** (160 pairs): level, 394 against 400 of 538.
+- **A light call was refused for money** in 1 episode of 176, against 14.
+- **Four goals** are 10 against 20 in the pairs. Two of those pairs are the briefing's known fault, a first reading
+  that gives one item's budget to the whole order (section 6 there): 0 goals against 7. Without them it is 10
+  against 13.
+
+### The smoke against v17's (run76, run77)
+
+([out](analysis/v18-build/out/smoke_compare.out))
+
+| Measure | v18 (run78, run79) | v17 (run76, run77) |
+|---|---|---|
+| Correct of 30 | 28 | 28 |
+| Basket goals of 24 | **19** | 17 (+1 unjudged) |
+| Baskets complete / declined | 3 / 0 | 2 / 0 |
+
+- **Gained:**
+  - `t-e622afe641` (replica);
+  - basket 2's `t-32cbbe307e`;
+  - basket 6's `t-dea5de2a48` (unjudged in run77).
+- **Lost: `t-6fd2a792df` (the cola, held-back pack type), traced.**
+  - **v17.** It asked "pack size or capacity" second and heard "pack type locked to single".
+  - **v18.** It planned the same first three keys (packaging type, storage type, pack size) and asked "pack size or
+    flavor" second. The shopper answered generically.
+  - **The cause:** dialogue variance in the pairing of the second question and the shopper's answer. It is not a
+    defect of B, C or D.
+
+**The stop condition is traced:** the one loss is variance.
