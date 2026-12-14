@@ -9,10 +9,9 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-14, about 09:50 UTC).**
-- **v0 is built and its offline judges pass** ([build log](build-log-agent-v0.md)).
-- **It is not frozen.** The build gate's 0.98 prompt-similarity ceiling against the public source fails (0.987), and
-  that needs the user's decision (build log, "What is open").
+**Status (2026-12-14, about 10:00 UTC).** v0 is frozen as [`agent_v0.py`](agent_v0.py)
+([record](agent_v0.json), [build log](build-log-agent-v0.md)). Judges 3 and 4 (paid, Wesley's session, on approval)
+come next.
 
 ## Selection
 
@@ -57,4 +56,4 @@ or prompts (team check, build log):
 
 | Version | Completed | Build | Bytes | SHA-256 | Gates and judges | Paid evaluations | Submissions | Status |
 |---|---|---|---|---|---|---|---|---|
-| (v0, building) | — | the working source of [build log v0](build-log-agent-v0.md) | 894,830 | `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5` | <ul><li>Size, security, identity and explanatory text: pass</li><li>Team code: none beyond public inheritance</li><li>32 substantive reachable changes, none unreached</li><li>Judge 2: pass</li><li>35 of 35 fixtures</li><li>**The gate's 0.98 prompt ceiling against the public source: fails (0.987)**</li></ul> | none (judges 3 and 4 are paid; Wesley's session, on approval) | none | not frozen |
+| [v0](agent_v0.py) ([record](agent_v0.json)) | 2026-12-14 | `950028c8d` (source bytes from `599b9c70a`) | 894,830 | `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5` | <ul><li>[Gate](dist/gate-v0.json): pass against 386 files (size, security, identity, no explanatory text); the 0.98 ceiling on unpublished files only, worst 0.080 / 0.381</li><li>Measured against the source: structural Jaccard 0.937, prompt Jaccard 0.987</li><li>Team code: none beyond public inheritance</li><li>32 substantive reachable changes, none unreached</li><li>Judge 2 on M0's logs: pass</li><li>35 of 35 fixtures</li></ul> | none (judges 3 and 4 are paid; Wesley's session, on approval) | none | not submitted |

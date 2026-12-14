@@ -126,7 +126,9 @@ covers:
 
 ## What is open
 
-1. **The build gate's prompt-similarity ceiling** (a decision for the user).
+1. **The build gate's prompt-similarity ceiling: decided.** The user approved the proposal below (translated:
+   "I approve the build-tool change. Freeze v0."). `build_fork.py` now applies the ceiling to unpublished artifacts
+   only (`950028c8d`); fork_2's result is unchanged. The original text of this item follows.
    - **What fails.** `build_fork.py` fails `similarity_ok` when the structural or prompt Jaccard against *any*
      compared file passes 0.98, the public source included. fork_3 v0 keeps the source's prompts, as the plan
      requires, so its prompt Jaccard against XING v2 is 0.987.
@@ -135,10 +137,30 @@ covers:
      source is "measured and recorded (not binding)".
    - **Proposal:** apply the ceiling to unpublished artifacts only (the team's and the other forks'), and record
      the source and public values as measurements. That changes no result for fork_1 or fork_2.
-   - **Until it is decided, v0 cannot be frozen** (`--freeze` needs `ok`).
+   - Until it was decided, v0 could not be frozen (`--freeze` needs `ok`).
 2. **Judges 3 and 4** (paid, about $4, on approval). Wesley's session runs them on the frozen bytes.
 3. **Before a submission:**
    - the race readout registered;
    - the source's release read again at staging;
    - the hotkey checks (ridge/hot1 is foreseen);
    - staging by hash.
+
+## Frozen
+
+The bytes are frozen as `agent_v0.py` ([record](agent_v0.json)):
+- **Label:** "fork_3 v0 (XING v2 with F0, F1 and F3: housekeeping; one $0.0489 episode ceiling checked before each
+  model call; stated_switch removed)".
+- **Build commit:** `950028c8d`, as the record gives it. The source bytes are unchanged since `599b9c70a`.
+- **Size:** 894,830 bytes.
+- **SHA-256:** `45b23a83a874f0d857e669942f9a92734bf5cb456f11dd6dad8e5ac3aeb737b5`.
+- **Gate report:** [`dist/gate-v0.json`](dist/gate-v0.json): pass, against 386 files, every archived public agent
+  included. The worst unpublished values are 0.080 (structural) and 0.381 (prompt), against fork_2.
+
+**Next** (plan, section 9):
+- judges 3 and 4 on these bytes, by Wesley's session (paid, about $4, on the user's approval);
+- the race readout registered;
+- the hotkey decided by the user (ridge/hot1 is foreseen), with the wallet and hotkey checks;
+- staging by hash.
+
+Race 55's qualifying closes on December 15 at 19:00 UTC.
+
