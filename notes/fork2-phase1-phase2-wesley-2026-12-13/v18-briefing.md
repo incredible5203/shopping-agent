@@ -2,7 +2,7 @@
 
 **Written.** December 14, 2026, 04:30 to 05:45 UTC, by Wesley's Claude session, on the user's instruction to brief
 Kevin for the v18 build. **Revised 06:10 to 07:15 UTC** after the user's three decisions (section 8): section 2.3
-is new, and sections 1, 5, 6, 7 and 9 follow it. **Corrected at 13:10 UTC** from
+is new, and sections 1, 5, 6, 7 and 9 follow it. **Corrected at 13:00 UTC** from
 [the builder's assessment](assessment-kevin.md): the race-53 counts of section 2.3 and section 5, where the cart
 reader had not read one world's cart writes (one task is of three items, not one; no conclusion changes).
 

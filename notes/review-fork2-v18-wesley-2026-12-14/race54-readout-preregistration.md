@@ -1,6 +1,6 @@
 # Race readout for fork_2 v18: what will be read for change D, registered before the race
 
-**Registered.** December 14, 2026, about 13:45 UTC (the commit time says exactly), by Wesley's Claude session,
+**Registered.** December 14, 2026, 13:01 UTC (the time of commit `86deec5a5`), by Wesley's Claude session,
 before race 54's qualifying closes (19:00 UTC) and before any race result of v18 exists. Whether v18
 (`9ea1bde8…`) is submitted is the user's decision; if it first races later, this readout applies to that race.
 
