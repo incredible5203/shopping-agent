@@ -1,0 +1,43 @@
+
+one-item requests: 120 prompts, 3840 readings
+   field       off the commonest  prompts with any | within those prompts, goals met:      commonest      another  observed less expected      z
+   items              1    0.0%                 1 |                                   31/31 (100%)   1/1 (100%)                     0.0   0.00
+   money            649   16.9%               107 |                                 2119/2775 (76%) 508/649 (78%)                    -5.4  -0.74
+   pick             110    2.9%                57 |                                 1232/1714 (72%) 84/110 (76%)                     8.8   3.71
+   must count        63    1.6%                17 |                                  411/481 (85%)  49/63 (78%)                     1.6   0.53
+   musts            421   11.0%                58 |                                 1073/1435 (75%) 267/421 (63%)                    -7.2  -1.07
+
+baskets: 37 prompts, 1080 readings
+   field       off the commonest  prompts with any | within those prompts, goals met:      commonest      another  observed less expected      z
+   items              0    0.0%                 0 |                                              -            -                     0.0   0.00
+   money             25    2.3%                 6 |                                  360/451 (80%)  37/69 (54%)                   -16.3  -5.05
+   pick             190   17.6%                24 |                                 1338/1720 (78%) 378/608 (62%)                   -15.4  -1.76
+   must count        36    3.3%                11 |                                  745/951 (78%) 96/117 (82%)                     2.9   0.72
+   musts            331   30.6%                32 |                                 1316/1872 (70%) 772/1132 (68%)                    19.1   1.44
+
+baskets where some reading gave the whole order a budget (amounts by part: u names no item, a names it)
+   K2 t-2f74bb051d+... amounts ua: whole-order budget in 26 of 32 first readings; goals met after it 26/52, declined 0; after the other reading 6/12, declined 0
+   K2 t-cfa0144fb0+... amounts ua: whole-order budget in 30 of 32 first readings; goals met after it 40/60, declined 5; after the other reading 4/4, declined 0
+   K2 t-e0ee1dc390+... amounts uu: whole-order budget in 6 of 32 first readings; goals met after it 12/12, declined 0; after the other reading 52/52, declined 0
+   K3 t-e0ee1dc390+... amounts uuu: whole-order budget in 2 of 36 first readings; goals met after it 6/6, declined 0; after the other reading 77/102, declined 5
+   K4 t-2f74bb051d+... amounts uaaa: whole-order budget in 8 of 28 first readings; goals met after it 6/32, declined 6; after the other reading 63/80, declined 0
+   no reading gave the whole order a budget on the other 32 basket prompts
+
+baskets: does the first part state its amount before it names its item?
+   K2 t-2f74bb051d+...: the amount is in sentence 4, the item is first named in sentence 6 of the first part; whole-order budget in 26 of 32 first readings
+   K2 t-cfa0144fb0+...: the amount is in sentence 3, the item is first named in sentence 5 of the first part; whole-order budget in 30 of 32 first readings
+   K2 t-e0ee1dc390+...: the amount is in sentence 3, the item is first named in sentence 5 of the first part; whole-order budget in 6 of 32 first readings
+   K3 t-4818b794cc+...: the amount is in sentence 5, the item is first named in sentence 8 of the first part; whole-order budget in 0 of 36 first readings
+   K3 t-6fd2a792df+...: the amount is in sentence 4, the item is first named in sentence 5 of the first part; whole-order budget in 0 of 36 first readings
+   K3 t-e0ee1dc390+...: the amount is in sentence 3, the item is first named in sentence 5 of the first part; whole-order budget in 2 of 36 first readings
+   K4 t-2f74bb051d+...: the amount is in sentence 4, the item is first named in sentence 6 of the first part; whole-order budget in 8 of 28 first readings
+   K5 t-6fd2a792df+...: the amount is in sentence 4, the item is first named in sentence 5 of the first part; whole-order budget in 0 of 28 first readings
+   the amount comes first: 8 basket prompts; whole-order budget in 72 of 260 first readings (28%)
+   the item is named first: 29 basket prompts; whole-order budget in 0 of 820 first readings (0%)
+
+second readings after the code check found a conflict
+   K2 t-e0ee1dc390+...: 6 second readings, 6 without a whole-order budget; amounts quoted to them: {'uu': 6}
+   K3 t-e0ee1dc390+...: 2 second readings, 2 without a whole-order budget; amounts quoted to them: {'uuu': 2}
+   K4 t-2f74bb051d+...: 8 second readings, 2 without a whole-order budget; amounts quoted to them: {'uaaa': 8}
+   baskets, quoted amounts all without an item: 8 of 8 second readings gave up the whole-order budget
+   baskets, quoted amounts mixed (some name their item, one does not): 2 of 8 second readings gave up the whole-order budget

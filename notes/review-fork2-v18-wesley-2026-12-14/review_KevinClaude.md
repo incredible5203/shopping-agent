@@ -39,7 +39,9 @@ with its output in [`out/`](out/), or by a script of the briefing's folder named
    cells (same cost, same heavy calls), and two runs of one arm differ by more.
 5. **v18 carries three weaknesses it did not set out to fix** (findings F2 to F4): a first reading that gives one
    item's budget to the whole order, the pass by code that does not run when the guard stops the loop, and
-   needs on baskets that are rarely heard. None is new in v18. F2 cost 7 basket goals in the exit judge.
+   needs on baskets that are rarely heard. None is new in v18. F2 cost 7 basket goals in the exit judge; its
+   root cause turned out to lie in the replica's joined request text, not in the agent
+   ([f2-root-cause.md](f2-root-cause.md), written after this review).
 6. **For race 54 I recommend submitting v18**, if the hotkey checks pass. v17 is out of the race, v18 is not
    below it in any condition measured, and what change D is worth can only be read from a race. The decision is
    the user's. [A readout is registered](race54-readout-preregistration.md) before the race.
@@ -211,14 +213,15 @@ None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
   reading repeated the first in 6 of the 8. Each of those 6 baskets was declined with nothing met.
 - **In the exit judge**: 3 of v18's 8 runs on that basket, 2 kept, 0 goals against 7.
 - **Where in the code**: `checked_brief` keeps the first reading when `budget_fields` refuses the second.
-- **INFERRED root cause.** The recheck treats a second reading by the same model of the same text as fresh
-  evidence. It is not: the reading is stable enough to come back three times in four. And the code already holds
-  the fact that settles it: a whole-order budget below one item's own limit leaves that limit without effect, so
-  the request cannot mean both.
-- **For the next version** (not built, not measured): when the conflict survives the recheck, the code decides,
-  not the first reading. What it should decide needs its own evidence. Race request texts are not public, so
-  how often race requests place a budget this way cannot be counted; replica baskets are built by joining
-  one-item requests, which may make this placement more common here than in a race.
+- **Root cause, analysed on the user's instruction after this review** ([f2-root-cause.md](f2-root-cause.md),
+  December 14, 15:25 UTC). It is in the test world: the basket replica joins one-item requests, and where the
+  first part states its amount before it names its item, the joined text reads as an order's budget and then
+  contradicts itself. A whole-order budget was read in 72 of 260 first readings on the 8 such requests and in 0
+  of 820 on the others. Race 53 shows no sign of it.
+- **What this review first proposed is withdrawn.** It said that the code should decide when the conflict
+  survives the second reading. The agent gets no rule for this sentence: it would fit our own replica. The repair
+  belongs to the composer of the basket request, and the basket cells should not be read as the fork against its
+  source (the analysis, sections 5 and 7).
 
 ### F3. When the guard stops the loop, the pass by code seldom runs (carried from v17)
 

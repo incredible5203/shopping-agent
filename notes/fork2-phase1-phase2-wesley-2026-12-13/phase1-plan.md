@@ -33,6 +33,7 @@ build itself, the cells the matrix still lacks, and the judge on the build.
 2. **v17 is level with the source as it races on one-item tasks and ahead of it on baskets.** It does not win the
    ceiling's tasks back: its own cheaper judgment is shown the cheaper listing as a short record without the
    store's category, and takes it for another kind of product (corrected on December 14; see point 7).
+   **The lead on baskets is not an advantage a race would show** (found on December 14, point 9).
 3. **A cart judgment that fits under the ceiling, is told each listing's category, and is not undone by a light
    review wins them back**: 30 passes of 32 on the two tasks concerned in the fourth design, against v17's 16
    and the source's 27 at its own limits, with no episode above the ceiling. It took five designs; the fifth keeps
@@ -68,6 +69,14 @@ build itself, the cells the matrix still lacks, and the judge on the build.
    reference's loop. Race 53 shows that end on tasks of three items and more: 27 of v17's 52 declines there came
    with under 70% of the step limit used, 2 of its source's 37 (counts corrected on December 14 from the
    builder's assessment: the cart reader had not read one world's cart writes).
+9. **What the basket cells measure, found on December 14**
+   ([the root cause of the v18 review's finding F2](../review-fork2-v18-wesley-2026-12-14/f2-root-cause.md)). The
+   basket replica joins one-item requests, each with its own amount. The source's reading has one budget for the
+   order; scoped as a total on such a request it meets 51% of the basket goals, scoped as "each" 75%. The fork
+   reads a limit for each item and meets 78%. So the 34 goals between v17 and the source at its own limits on
+   baskets are the reading of joined requests, a property of our replica. The prediction this plan made for race
+   53 ("ahead on several-item tasks", section 4.3) rested on that lead. The basket cells compare arms that share
+   one reading prompt; they do not compare the fork with its source.
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.
