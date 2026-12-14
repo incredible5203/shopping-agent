@@ -2,14 +2,16 @@
 
 forks/fork_2/checks/ holds the builder's offline cases. This runs those that take only the agent's path (and, for
 some, the replica's catalogue) on a base file and on a candidate, with `python3 -I -B` from the fork's folder, and
-compares the two outputs. Nothing is written under forks/: outputs go to the folder given, which should be outside
-the repository. Checks that write files of their own, or that need run records or the practice pack, are left out
-and listed.
+compares the two outputs. Nothing is written in the repository: outputs go to the folder given, which must be
+outside it, and the checks run on copies of the two agent files made there (one of the checks loads the agent in a
+way that writes bytecode beside it). Checks that write files of their own, or that need run records or the
+practice pack, are left out and listed.
 
 usage: python3 -I -B fork_checks.py BASE_AGENT CANDIDATE_AGENT OUT_DIR
 """
 import difflib
 import os
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -27,6 +29,12 @@ base, cand, out_dir = (os.path.abspath(p) for p in sys.argv[1:4])
 assert not out_dir.startswith(ROOT), 'the output folder must be outside the repository'
 os.makedirs(out_dir + '/base', exist_ok=True)
 os.makedirs(out_dir + '/candidate', exist_ok=True)
+named = (base, cand)
+copies = []
+for side, path in (('base', base), ('candidate', cand)):
+    os.makedirs(f'{out_dir}/agents/{side}', exist_ok=True)
+    copies.append(shutil.copy(path, f'{out_dir}/agents/{side}/{os.path.basename(path)}'))
+base, cand = copies
 
 
 def run(job):
@@ -47,7 +55,7 @@ with ThreadPoolExecutor(8) as pool:
 last = lambda t: next((l.strip() for l in reversed(t.strip().split('\n')) if l.strip()), '')[:90]
 same = [n for n in ONE + TWO if got['base', n] == got['candidate', n]]
 diff = [n for n in ONE + TWO if got['base', n] != got['candidate', n]]
-print(f'base      {os.path.relpath(base, ROOT)}\ncandidate {os.path.relpath(cand, ROOT)}')
+print(f'base      {os.path.relpath(named[0], ROOT)}\ncandidate {os.path.relpath(named[1], ROOT)}')
 print(f'checks run on both: {len(ONE + TWO)}; the same output: {len(same)}; different: {len(diff)}; left out (they write files or need run records): {", ".join(LEFT_OUT)}')
 print('the same: ' + '; '.join(f'{n} [{last(got["base", n])}]' for n in same))
 for n in diff:
