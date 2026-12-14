@@ -155,7 +155,6 @@ The bytes are frozen as `agent_v18.py` ([record](agent_v18.json)):
 **Not reviewed.** Whether v18 races is the user's decision. Only `emerald`/`hot2` carries the line; its next
 submission has been allowed since 2026-12-14 10:27 UTC.
 
-**Open.**
-- **AGENTS.md's run-cost rules 1 and 3** still state 80% and $0.0377. Their wording for the user's decision of
-  December 14 is proposed in the assessment (its section 5) and awaits the user.
+**AGENTS.md's run-cost rules 1 and 3** now state the decision for forks: the cap itself, and $0.0489 an episode,
+with heavy calls allowed a lower line inside the episode (`33b3e54a4`, approved by the user as proposed).
 

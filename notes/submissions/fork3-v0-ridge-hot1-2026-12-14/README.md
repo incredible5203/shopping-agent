@@ -116,7 +116,7 @@ agent `Cairn`, and every shared function and paragraph also occurs in a public a
   the whole cap, by the user's decision of December 14.
   - **The worst case.** Qualifying, every task at its ceiling with the validator's $0.0067: $1.67 of $2. A race:
     $5.00 of $5, the cap itself.
-  - AGENTS.md's rules 1 and 3 still state 80% and $0.0377. Their rewording for the user's decision is open.
+  - AGENTS.md's rules 1 and 3 state this for forks since `33b3e54a4` (December 14, after the upload).
 - **Measured on these bytes** (judges 3 and 4, 153 episodes):
   - **mean per episode:** $0.019-0.020 on one-item cells, $0.033-0.038 on baskets of two and three goals, and
     $0.036 and $0.045 on baskets of four and five goals;

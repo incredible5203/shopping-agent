@@ -130,7 +130,7 @@ assessed here.
 
    **The exit judge's runner** names Wesley's key file. Either the runner is copied with this session's key path
    (passed by path only), or Wesley's session runs the judge on the frozen bytes.
-2. **AGENTS.md wording for D.** The proposal:
+2. **AGENTS.md wording for D.** Done in `33b3e54a4`, for forks only; the X agents keep 0.8. The proposal was:
    - **Rule 1:** "Run cost at most the cap (user, December 14, 2026; it was 80%, D33)".
    - **Rule 3:** the ceiling `(1.0 × cap − share × n) / n` = $0.0489, with the sentence "The 80% margin no
      longer absorbs guess errors; the guard's check before each call is the only bound."
