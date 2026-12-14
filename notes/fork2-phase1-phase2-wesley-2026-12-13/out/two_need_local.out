@@ -1,0 +1,33 @@
+tasks with two or more held-back needs in the replica: ['t-0040fbe66b'] of 30 tasks; t-0040fbe66b: maximum download speed, network
+
+1. per arm, the task with two needs
+   arm           episodes   heard both   one   none   passed (having heard both)   a reply restated a heard need   | of those that heard one, the other need was
+   e2:ctl           16          1       9      6       6 ( 1)                       0                         | named, and met by another reply 5, never named 3, named behind the answered one, not again 1
+   e2:wide          16          5       5      6       9 ( 5)                       0                         | named, and met by another reply 2, never named 2, named behind the answered one, not again 1
+   e2:k1            16          5       8      3      11 ( 5)                       0                         | named, and met by another reply 6, never named 2
+   e4:k1            16          5       4      7       7 ( 4)                       1                         | named, and met by another reply 2, never named 2
+   e2:k3            16          7       4      5       8 ( 7)                       1                         | named, and met by another reply 3, never named 1
+   e4:k3            16          9       4      3      12 ( 9)                       2                         | never named 3, named, and met by another reply 1
+   e5:k5a           16          4       8      4      11 ( 4)                       1                         | named, and met by another reply 4, never named 4
+   e6:k6            16          4       7      5       6 ( 4)                       0                         | named, and met by another reply 4, never named 3
+   e2:gtq           16          3       6      7       4 ( 3)                       0                         | named, and met by another reply 3, never named 2, named behind the answered one, not again 1
+   e2:gtqi          16          5       7      4      12 ( 5)                       0                         | never named 5, named, and met by another reply 2
+   e2:gtqip         16          5       7      4       9 ( 5)                       0                         | never named 4, named, and met by another reply 3
+   e2:epm           16          5       5      6       6 ( 5)                       1                         | never named 3, named, and met by another reply 2
+   e2:ej4           16          5       5      6       7 ( 5)                       1                         | never named 4, named, and met by another reply 1
+   e2:v17           16          4       6      6       8 ( 4)                       1                         | never named 5, named, and met by another reply 1
+   e2:v17k1         16          4       7      5       8 ( 4)                       1                         | never named 5, named, and met by another reply 2
+   e7:v17k6          4          1       2      1       2 ( 1)                       0                         | never named 2
+
+2. every run read, once each: episodes passed by needs heard
+   one need   heard all   episodes   773   passed   640 ( 83%)   failed as: not_the_best_option 59, request_not_met 48, unjudged 16, needs_not_found 10
+   one need   heard none  episodes   691   passed   151 ( 22%)   failed as: needs_not_found 422, request_not_met 111, unjudged 7
+   two needs  heard all   episodes    72   passed    71 ( 99%)   failed as: request_not_met 1
+   two needs  heard some  episodes    94   passed    54 ( 57%)   failed as: needs_not_found 28, request_not_met 12
+   two needs  heard none  episodes    78   passed     1 (  1%)   failed as: needs_not_found 70, request_not_met 7
+
+# the misspelt-key condition (cells A and B, 14 episodes an arm on this task); the two arms that say a misspelt key by its proper name
+1. per arm, the task with two needs
+   arm           episodes   heard both   one   none   passed (having heard both)   a reply restated a heard need   | of those that heard one, the other need was
+   tx:k6            14          9       4      1      10 ( 9)                       0                         | named, and met by another reply 2, never named 2
+   tx:v17k6         14          1       9      4       2 ( 1)                       8                         | named behind a name that drew the heard need again 8, never named 1

@@ -1,4 +1,4 @@
-"""Prototype arms for two hearing rules, each a small change to an arm's interview (phase-2 verification).
+"""Prototype arms for hearing rules, each a small change to an arm's interview (phase-2 verification).
 
   h1  With a budget of two messages, ask one property per message. A list risks a reply that answers nothing
       ("one at a time"), which costs half the budget; in races 49-52 every world with two messages had such
@@ -13,10 +13,19 @@
       that end with a list of eight heard 69-70% of the held-back properties of one-item tasks at a budget of
       three, against the source's 61%.
 
+  h5  A reply that reveals one name of a list leaves the names behind it open. Interview.settle marks every name
+      of a list of up to three as done after any reply that is not a pacing reply, also when the reply answered
+      the first name only; the second name of a pair is then never asked again. The shopper answers the first
+      subject it holds. With h5 the short-list rule applies only when the reply reveals nothing; after a reveal
+      the names behind the answered one lead the next question, which is what the arm already does for lists of
+      four or more (Interview.reorder_lane). Phase 2 study, section 3.7: in races 49-52 the source left 86 names
+      behind an answered one on one-item tasks and never listed one again; 3 of them were a held-back property.
+      Not run: the replica has one task with two held-back needs, and the case arose in 3 of its 244 episodes.
+
 Input: an arm file; output: the arm with the chosen rules, checked function by function (only the functions named
 below may differ).
 
-usage: python3 -I -B build_h.py IN_PATH OUT_PATH h1|h2|h3|h12|h123
+usage: python3 -I -B build_h.py IN_PATH OUT_PATH h1|h2|h3|h5|h12|h123
 """
 import ast
 import hashlib
@@ -46,8 +55,10 @@ H2 = [
      "            self.unclear_asked.add(again)\n            self.trace.append({'kind': 'ask_again', 'item': first, 'labels': list(again[1])})\n            return batch\n"),
 ]
 H3 = [("        self.list_last = 3\n", "        self.list_last = 8\n")]
+H5 = [("        if not crowded and len(labels) <= self.limits.list_short:\n            used.update((_words(label) for label in labels))\n",
+       "        if not crowded and (not new) and len(labels) <= self.limits.list_short:\n            used.update((_words(label) for label in labels))\n")]
 out = text
-for old, new in (H1 if '1' in which else []) + (H2 if '2' in which else []) + (H3 if '3' in which else []):
+for old, new in (H1 if '1' in which else []) + (H2 if '2' in which else []) + (H3 if '3' in which else []) + (H5 if '5' in which else []):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')

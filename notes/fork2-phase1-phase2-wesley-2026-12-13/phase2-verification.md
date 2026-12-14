@@ -4,7 +4,8 @@
 of phase 2; the paid runs it needs are allowed"). Phase 2 is section 8.3 of
 [the v17 review](../review-fork2-v17-wesley-2026-12-13/review_KevinClaude.md): after parity with the source, gain
 3 to 4 runs a race over it on one-item tasks.
-Sections 6.5 and 6.6 were added on December 14, on the user's two questions about the test of section 6.4.
+Sections 6.5, 6.6 and 3.7 were added on December 14, on the user's three questions about the test of section 6.4
+and what it showed on the way.
 
 **For.** The user; Kevin's builder session; Anthony.
 
@@ -52,6 +53,15 @@ records named beside it. Statements are marked **MEASURED** or **INFERRED**.
      and 58 against 29 (z = +4.6). On clean cells its passes and hearing are inside the range of the other runs
      with H4, and on the keys of 360 race tasks it would respell three run-together keys and none of the 316 keys
      that carry a held-back property's own name.
+   - **Asking again about a need already answered** (section 3.7, December 14; no paid run). Seen on the replica,
+     where one task has two keys for one property and the shopper gives the old answer to the second key every
+     time. In the races the shopper restates an answered property in 18% of the questions led by a name that
+     shares its words, and the source lost 2 properties to it in four races: at most 0.15 runs a race, and no
+     sound test tells such a name from a property worth asking. **No rule follows.** A neighbouring fault of the
+     code is worth about 0.3 runs a race: after a pair whose first name is answered, the second name is marked
+     done and never asked again (candidate H5). Two things for the local judge came out of the same count: in the
+     races a run on a task with two or more held-back properties passes only when it hears them all (0 of 1,842
+     otherwise), and the replica passes 57% of the episodes that heard one of two.
    - **The guard's estimates** can be lowered without any gain, and not safely.
 6. **The largest lever found today is not in the review's phase 2 at all: the cart judgment under the team's
    ceiling.** The source at its own spend limits passes 73.8% of one-item episodes on the replica and 67.7% under
@@ -281,6 +291,145 @@ held-back property, by how the question names it:
   for itself ([phase 1 plan, section 4.3](phase1-plan.md)). In each case a reading by code stands where the model
   read before.
 
+### 3.7 After a first answer: names that draw it again, and names left behind (MEASURED)
+
+Added on December 14, on the user's instruction to analyse the question-order problem noted at the end of section
+6.6. Reports: [`out/reask_heard.out`](out/reask_heard.out) from [`scripts/reask_heard.py`](scripts/reask_heard.py)
+(race bodies), [`out/two_need_local.out`](out/two_need_local.out) from
+[`scripts/two_need_local.py`](scripts/two_need_local.py) (the replica), and
+[`out/settle_check.out`](out/settle_check.out) from [`scripts/settle_check.py`](scripts/settle_check.py) (the
+code, offline). No paid run was made for this section.
+
+**What was seen.** The replica has one task with two held-back needs (maximum download speed, network). On
+misspelt keys, v17 in the final form of section 6.6 heard both in 1 episode of 14. In 8 episodes its third message
+read "What max download speed, network or connectivity type…", and the reply gave the maximum download speed
+again, which the second message had already heard. The control in the same form heard both in 9 of 14.
+
+**Why it happens there.** Three things together:
+
+1. That task's catalogue carries two keys for one fact, "maximum download speed" and "max download speed".
+2. The agent decides by the name alone that a property is already answered (`Interview.told_about`): a name
+   counts as told when its words hold the told property's words or sit inside them. "max download speed" does
+   neither, so it stays in the question order. The source and v17 share this function.
+3. The replica's shopper answers the first listed name that carries a need's distinguishing word with that need's
+   reveal, every time, also when it has given it before. (It uses a rate below one only where the qualifying
+   record measured one: "pack size" for pack type, 68% and 77%.) The open need behind is never reached.
+
+On clean keys the case is rare: a reply restated a need already heard in 9 of the 244 episodes of that task over
+16 arm-runs.
+
+**What the race shopper does** (races 49 to 52, all agents). After a property is heard, a later question lists a
+name that shares some of its words:
+
+| That name stands | Questions | Reply states the heard property again | Reply reveals another property | "No preference" |
+|---|---|---|---|---|
+| alone | 19 | 47% | 0% | 53% |
+| first of several | 200 | 18% | 6% | 68% |
+| second or later | 270 | 4% | 18% | 62% |
+
+And a property still open, by where its own name stands in a question asked after a first hearing:
+
+| The open property's name stands | Questions | Revealed |
+|---|---|---|
+| alone | 123 | 98% |
+| first of several | 278 | 73% |
+| second or later, behind other names | 598 | 41% |
+| second or later, behind a name that shares a word with a heard property | 42 | 33% |
+
+- **The race shopper restates far less than the replica's**: in one question of five led by such a name, against
+  every time. Behind such a name an open property is still revealed a third of the time; on the replica, never.
+- **33% against 41% on 42 questions is not a difference these data can show** (about one standard error).
+- **What costs is the place.** An open property is revealed 73% of the time when it leads and 41% when it does
+  not, whatever stands before it.
+
+**How often, and what it cost.**
+
+- On one-item tasks the source lists a name that shares words with a heard property in 20 of its 142 questions
+  asked after a first hearing (14%), `train` in 27 of 116 (23%), the leaders in 15%, the field in 21%.
+- **They are other properties of the same part, not second keys of the heard one**: "light fixture width" and
+  "light effects" after "light type", "toe style" after "style", "battery size" after "battery type". None was a
+  second spelling of the heard key. Of the 20 such names the source listed, the reply restated the heard property
+  for 5, revealed another for 6 and said "no preference" for 9.
+- **Where a second property was lost.** On the 13 one-item tasks with two held-back properties the source ran 26
+  times in four races: it heard both in 12 runs (8 passed), one in 10 (none passed), none in 4. What became of
+  each property left unheard in the runs that heard one:
+
+| | `sasu_v8` | `train` (three races) | leaders |
+|---|---|---|---|
+| Never listed in any question | 5 | 5 | 19 |
+| Last listed behind the name the reply answered, and never again | 3 | 2 | 1 |
+| Last listed behind a name that shares a word with a property already heard | 2 | 1 | 4 |
+| Last listed behind other names, reply "no preference" | 0 | 1 | 5 |
+| Properties left unheard | 10 | 9 | 29 |
+
+**Verdict on asking a heard need again: no rule follows.**
+
+1. **It is small.** Two properties of the source in four races. Had those names stood elsewhere, the open
+   property would have been revealed 41% of the time instead of 33%, or 73% had it led: 0.2 to 0.8 more properties
+   heard in four races. A run that hears both passes two times in three: 0.03 to 0.15 runs a race.
+2. **No sound test tells such a name from a property worth asking.** They are other properties of the same part,
+   and asking them is how a second preference on that part would be found. In the 13 tasks the two held-back
+   properties never share a word, so moving such names back would have cost nothing in these races; that is a
+   habit of the generator seen on 13 tasks, not something the shopper's rule says. A rule on it would lean on
+   these worlds.
+3. **The replica cannot judge it.** Its shopper gives the old answer every time.
+4. **The sound part cannot be sized.** Two keys for one fact, the replica's case, are one property to any
+   shopper. No question of the source in four races listed a second key of a property already heard.
+
+**A neighbouring fault in the code: the name left behind an answered one (candidate rule H5).**
+
+- **The code.** `Interview.settle` marks every name of a list of up to three as done after any reply that is not
+  a pacing reply. After "light type or material" answered with the light type, "material" is done, and the next
+  question is "light fixture width or power consumption". The source and v17 do the same
+  (`out/settle_check.out`). It is what the source did in race 50 on task t-5fcbe2e8c5, where material was the
+  second held-back property; the run failed.
+- **The assumption that does not hold: "a reply to a short list speaks for every name in it".** The shopper
+  answers the first subject it holds. When the name behind was a held-back property too, the same reply revealed
+  it in 55 of 113 cases (lists of two or three, all agents); in the other half it stayed open.
+- **The source's rule is right when the reply reveals nothing.** Of its 275 "no preference" replies to lists of
+  two or three on one-item tasks, a held-back property stood behind the first name in 5 (1.8%). It is wrong only
+  after a reveal, and for lists of four or more the source already keeps the names behind the answered one
+  (`Interview.reorder_lane`).
+- **In the races.** On one-item tasks the source's replies left 86 names behind an answered one, and 3 of them
+  were a held-back property (3.5%). Its next question never listed one of the 86 again (0 of 62 next questions),
+  and its first name was a held-back property once (1.6%). The leaders list a name left behind again in 78% of
+  their next questions, the field in 44%, `train` in none.
+- **What it is worth.** Three properties of the source in four races on one-item tasks, and one on several-item
+  tasks, were left behind and never heard. Leading the next question they would be revealed 73% of the time; the
+  name they displace was an open property once in 62. That is about two more properties heard in four races, or
+  0.3 runs a race. For `train`, two properties in three races.
+- **H5: after a reply that reveals one name of a list, the names behind it stay open and lead the next question.**
+  One condition in `settle` ([`arms/build_h.py`](arms/build_h.py), `h5`; [`arms/control_h5.py`](arms/control_h5.py);
+  the same edit applies to v17 and changes that one function). Offline, the next question becomes "material or
+  light fixture width", and the two other cases (the reply reveals the second name; the reply reveals nothing) are
+  unchanged.
+- **Not run, and the replica could not judge it**: the case arose in 3 of the 244 episodes of its one task with
+  two needs.
+
+**Two findings for the local judge.**
+
+1. **In the races a run on a task with two or more held-back properties passes only when it hears them all.**
+
+   | | Heard all | Heard some | Heard none |
+   |---|---|---|---|
+   | One item | 176 runs, 126 passed | 190 runs, none passed | 50 runs, none passed |
+   | Several items | 526 runs, 227 passed | 1,038 runs, none passed | 564 runs, none passed |
+
+   Of the 1,842 failures, 1,418 are process misses and 422 "request not met". **The replica has no such rule: its
+   verdict goes by the order placed.** On its one task with two needs, episodes that heard one of the two passed
+   54 times of 94 (57%), those that heard both 71 of 72, those that heard none 1 of 78. About six episodes of 480
+   an arm hear one of the two, so an arm's local figure holds three or four passes a race would not give, and what
+   an arm gains by hearing the second need is under-counted.
+2. **The list of held-back names over-counts.** Its 331 names are 310 properties: 21 names are a shorter wording
+   of another ("collar" beside "collar type") or words out of a reply that describes another listing. One-item
+   tasks with two or more properties are 13, not 19; several-item tasks 58, not 60. Where this study says "331
+   held-back properties" it counts names; no conclusion of it turns on the difference.
+
+**On several-item tasks the second property is lost to the message budget, not to the order after an answer.** The
+source ran 116 times on such tasks with two or more held-back properties: it heard all in 34 runs, some in 51,
+none in 31. Of the 51 properties left unheard in the runs that heard some, 27 were never listed, 20 met a "did not
+follow" or "one at a time" reply, and 1 was left behind an answered name.
+
 ## 4. Other causes seen in local traces
 
 Read from the control arm's failed episodes in the matrix of [the phase 1 plan](phase1-plan.md). Each is one or two
@@ -314,6 +463,7 @@ assumption stated. **INFERRED** unless marked.
 | **A** | (the review's item) open the cheaper unread rows at the finish | | | 0.25 |
 | **H4** | The planner picks among the keys it has read, and nothing else (section 3.5) | "an unwritten preference may be on a property that no listing names" | every world: all 331 known held-back properties are on a listing key | 0.2 to 0.9 |
 | **S1** | The model writes a misspelt key's name in its proper spelling, and the question says that (section 3.6; final form in section 6.6) | "a key's spelling is the property's name" | every world; it acts only where keys are misspelt | close to nothing in the races seen: 2 of 331 held-back properties have a spelling twin, and on the keys of the 360 race tasks the final form respells three run-together keys; the only one near a held-back property has its properly spelt twin listed beside it |
+| **H5** | After a reply that reveals one name of a list, the names behind it stay open and lead the next question (section 3.7) | "a reply to a short list speaks for every name in it" | every world: the shopper answers the first subject it holds, and reveals a second one in the same reply half the time | about 0.3: three properties of the source in four races were left behind an answered name and never heard, and a run on such a task passes only when it hears them all (MEASURED) |
 | **J1** | A cart judgment under the team's ceiling that reads the cheaper listings itself, and whose naming of a better listing is not undone by a second review on the light model ([phase 1 plan, 4.3 and 4.6.1](phase1-plan.md)) | for a fork under the ceiling: "a second review will settle it", and in v17 "the code may choose what the judge is shown" | wherever the rule is the cheapest and pages are unsorted | not a gain over the source, which has it at its own limits: it is what a fork under the ceiling is missing. On the replica 6 points of one-item passes for the source's design; prototypes win back the two tasks concerned (27 to 30 of 32 against v17's 16) with no episode above the ceiling. In races 50 to 52 `train` lost 2.3 runs a race as "not the best option" with the accepted listing opened or carted, the source 0.25 (section 2.1) |
 
 - **H1 is the only one that leans on a regularity of the worlds seen**, and by the team's rule it cannot be built
@@ -326,7 +476,7 @@ assumption stated. **INFERRED** unless marked.
   41% to 64% of the time in 7 of 12 worlds, knowing the kind of shopper in advance is worth more than any rule
   here.
 - **Added up**: H2, H3, D1, K1 and A are 2 to 3 runs a race if each works as sized, 3 to 4 with H1 where it
-  holds, and H4 adds a part of a run. That is the size of the steady leaders' edge over the source, and it is made
+  holds, and H4 and H5 each add a part of a run. That is the size of the steady leaders' edge over the source, and it is made
   of at least five separate builds. J1 is not in the sum: it belongs to parity with the source, which is phase 1.
 
 ## 6. Paid tests
@@ -723,7 +873,7 @@ of 360 race tasks. Not shown, as for every rule here: a gain in passes on clean 
    Its third message read "What max download speed, network or connectivity type…": "max download speed" is
    another key of that catalogue, the shopper takes it for its need "maximum download speed", already answered
    in the second message, and answers one subject a message. One task; it belongs to the question order, not to
-   this rule.
+   this rule. Section 3.7 analyses it: in the races it is small, and no rule follows.
 
 **Spend.** $23.84 for this section: $9.54 on the two wordings (`e5/`, `t5/`), $7.76 on the final form (`e6/`,
 `t6/`), $4.27 on v17 (`e7/`, `t7/`), and $2.27 on the 360 plan calls with race keys (`s1/`). Every model call was
@@ -742,6 +892,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
 | H4, the planner picks among the keys read only | 0.2 to 0.9 runs a race; all 331 held-back properties are on a key | the prompt allows a property no listing names, and the code keeps the name | such questions fall from 121 and 103 to none; needs heard 63 to 76 of 128 over six runs against 59, and 71 against 64 on v17; passes about two points up on the control over six runs, level on v17 | **verified: does what it is for, hearing up, no loss; build it in the form of section 6.6, which removes the wording fault** |
 | S1, spelling by the model | a misspelt name was asked twice in four races and never answered; 2 of 331 held-back properties have a spelling twin; on the keys of 360 race tasks the final form would respell none of the 316 keys that carry a held-back property's own name | the key's spelling is taken as the property's name; and, in the form first tested, the model's spelling rode on its pick | misspelt keys, final form: needs heard 91 of 112 and passes 60 of 98 on the control base, against 30 and 26 for H4 alone; on v17, 71 against 28 and 58 against 29 (z = +4.6); clean cells: the one key respelt is a run-together key of the catalogue, passes and hearing inside the range of the other runs with H4 | **verified where it acts and harmless elsewhere, on both bases; build it with H4 in the form of section 6.6** |
 | The plan reply holds nothing but the JSON | not measurable in races | the plan call has nowhere else to work, so a prompt that asks for more working gets it in the reply | words before the JSON: 35% under H4, 17% in v17 as raced, 5% in the source; none of 480 in the final form, and the plan call at $0.0055 against $0.0062 | **verified; part of the form of section 6.6. It also applies to v17 as it stands** |
+| H5, the names behind an answered one stay open | 3 properties of the source in four races left behind and never heard; the leaders list such a name again in 78% of their next questions, the source in none | a reply to a list of up to three settles every name in it, also when it answered the first only | not run: the replica has one task with two needs, and the case arose in 3 of its 244 episodes; offline the next question leads with the name left behind | **cause established in the code and in the bodies; about 0.3 runs a race; keep as a candidate** |
+| Asking a heard need again (section 3.7) | the shopper restates in 18% of questions led by a name that shares the heard property's words; 2 properties of the source in four races | the agent tells a told property by its name alone | the replica overstates it: its shopper gives the old answer every time | **no rule: small, and such names cannot be told from properties worth asking** |
 | H3, a wide last question | 69-70% against 61% for two agents that do it | a short list is kept even when nothing can be lost | +2 and +5 needs of 80, inside the noise | **small; keep as a candidate** |
 | H2, ask again after "I did not follow" | 24% heard by the end after such a reply | the reply is read as an answer | −3 and −2 needs of 80 | **not supported** |
 | A, open the cheaper unread rows at the finish | 0.25 runs a race | steps are gone by then | not tested | **dropped** |
@@ -766,7 +918,9 @@ is worth more than about one run a race. What the evidence supports is narrower:
    reply. On v17 it has run one seed of the clean cells and the misspelt-key condition; the exit judge of the
    phase 1 build is where it gets its four seeds.
 5. **Decide H1** by point 2, or as a stated bet.
-6. **Carry H3 along** with the next hearing test.
+6. **Carry H3 and H5 along** with the next hearing test. Before any rule about a second held-back property is
+   judged locally, the replica needs what the races have: a verdict that fails an order placed with a held-back
+   need unheard (section 3.7; [phase 1 plan](phase1-plan.md), WP3).
 
 **What it adds up to (INFERRED).** If H1 holds where it applies and D1 and K1 work as their traces suggest, one
 to two runs a race, with a part of a run from H4; not three to four. The steady leaders are three to four runs
@@ -803,5 +957,10 @@ judgment), which is what [phase 1](phase1-plan.md) has to deliver.
 - **What counts as a misspelling is the plan model's judgement**, and it changes with the prompt for run-together
   keys (section 6.6). The code bounds it on one side only: it takes a name that is another spelling of a key
   read, and nothing else.
+- **The list of held-back properties counts names.** 331 names are 310 properties (section 3.7): a name that no
+  reply states without another held-back name is a wording of that other one. Sections written before December
+  14 count names.
+- **The replica judges the order, not what was asked.** In the races a run with a held-back property unheard does
+  not pass on a task with two or more of them; on the replica's one such task it passes 57% of the time.
 - **The check on race keys used stand-in requests** and the keys the source had read before its first message. It
   shows what the field does with the keys of real catalogues, not what a race would give.

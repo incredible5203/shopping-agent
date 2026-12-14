@@ -657,6 +657,13 @@ The guard's estimates are no longer a package: lowering them bought nothing and 
 7. **Unjudged orders in the unsorted cells.** With pages unsorted an agent buys listings no real episode bought,
    and 3 to 7 orders of 30 have no label. They never count as a pass, which is fair between arms and adds noise;
    the report gives the judged-only figures beside the others.
+8. **A verdict that asks for every held-back need.** In races 49 to 52 no run passed on a task with two or more
+   held-back properties unless it heard them all: 0 of 1,842 runs that heard some or none, 1,418 of them process
+   misses ([phase 2 study](phase2-verification.md), section 3.7). The replica's verdict goes by the order placed:
+   on its one task with two needs, episodes that heard one of the two passed 54 times of 94. Each arm's local
+   figure holds three or four such passes in 480 episodes, and an arm that hears the second need more often is
+   under-credited. One task of 30 has two needs here, against 13 of 90 one-item tasks with a held-back property
+   in the races.
 
 ### Running the instruments
 
