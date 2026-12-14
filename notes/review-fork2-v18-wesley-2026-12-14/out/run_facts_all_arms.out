@@ -1,0 +1,29 @@
+runs read: 308; arms: cap10, capl, ctl, ej4, epm, v17, v18, v18b, v18j4, v18ref, wide
+
+1. cart judgments: (last answering call heavy, at least $0.004 paid, last READ call heavy) -> judgments
+   cap10   (False, False, False): 380; (False, True, False): 4; (True, True, True): 212 | calls of a cart judgment 646, by the heavy model 220, heavy, reply unread 0, with a status (failed) 0
+   capl    (False, False, False): 140; (True, True, True): 4 | calls of a cart judgment 146, by the heavy model 4, heavy, reply unread 0, with a status (failed) 0
+   ctl     (False, False, False): 482; (True, True, True): 113 | calls of a cart judgment 623, by the heavy model 114, heavy, reply unread 0, with a status (failed) 3
+   ej4     (False, False, False): 384; (True, True, True): 157 | calls of a cart judgment 566, by the heavy model 157, heavy, reply unread 0, with a status (failed) 1
+   epm     (False, False, False): 395; (False, True, False): 2; (True, True, True): 163 | calls of a cart judgment 589, by the heavy model 165, heavy, reply unread 1, with a status (failed) 0
+   v17     (False, False, False): 388; (False, True, False): 3; (True, True, True): 171 | calls of a cart judgment 591, by the heavy model 174, heavy, reply unread 0, with a status (failed) 0
+   v18     (False, False, False): 476; (True, True, True): 167 | calls of a cart judgment 677, by the heavy model 167, heavy, reply unread 0, with a status (failed) 1
+   v18b    (False, False, False): 488; (False, True, False): 3; (True, True, True): 165 | calls of a cart judgment 688, by the heavy model 168, heavy, reply unread 0, with a status (failed) 1
+   v18j4   (False, False, False): 377; (False, True, False): 1; (True, True, True): 170 | calls of a cart judgment 580, by the heavy model 171, heavy, reply unread 0, with a status (failed) 0
+   v18ref  (False, False, False): 386; (False, True, False): 1; (True, True, True): 158 | calls of a cart judgment 574, by the heavy model 159, heavy, reply unread 1, with a status (failed) 1
+   wide    (False, False, False): 351; (False, True, False): 1; (True, True, True): 237 | calls of a cart judgment 616, by the heavy model 239, heavy, reply unread 0, with a status (failed) 0
+   all arms: (False, False, False): 4247; (False, True, False): 15; (True, True, True): 1717
+
+2. episodes in which the guard refused a call of the light model
+   cap10   episodes 612, light call refused 9, then the pass by code ran 4, then declined for a short cart 7, then ordered 2
+   capl    episodes 140, light call refused 5, then the pass by code ran 0, then declined for a short cart 2, then ordered 3
+   ctl     episodes 568, light call refused 4, then the pass by code ran 0, then declined for a short cart 2, then ordered 2
+   ej4     episodes 568, light call refused 1, then the pass by code ran 0, then declined for a short cart 0, then ordered 1
+   epm     episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 0, then ordered 2
+   v17     episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 1, then ordered 1
+   v18     episodes 656, light call refused 1, then the pass by code ran 0, then declined for a short cart 1, then ordered 0
+   v18b    episodes 672, light call refused 19, then the pass by code ran 2, then declined for a short cart 9, then ordered 10
+   v18j4   episodes 568, light call refused 3, then the pass by code ran 0, then declined for a short cart 1, then ordered 2
+   v18ref  episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 2, then ordered 0
+   wide    episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 1, then ordered 1
+   all arms: episodes 6056, light call refused 50, then the pass by code ran 6, then declined for a short cart 26, then ordered 24

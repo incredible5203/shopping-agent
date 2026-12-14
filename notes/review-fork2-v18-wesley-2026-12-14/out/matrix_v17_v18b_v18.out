@@ -1,0 +1,112 @@
+runs under /work/_tensor/oro/local-runs/kevin-2026-12-14/v18cmp: one-item episodes 2400, baskets 440; arms ['v17', 'v18b', 'v18']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                 v17                              v18b                               v18
+   A     25/30 27/30 27/30 26/30  87.5% [88.2%; 0.2] 27/30 29/30 27/30 28/30  92.5% [94.1%; 0.5] 29/30 27/30 28/30 29/30  94.2% [95.8%; 0.5]
+   B     16/30 16/30 19/30 15/30  55.0% [71.0%; 6.8] 18/30 18/30 20/30 19/30  62.5% [78.1%; 6.0] 18/30 20/30 18/30 24/30  66.7% [79.2%; 4.8]
+   C     25/30 26/30 26/30 26/30  85.8% [85.8%; 0.0] 25/30 25/30 26/30 27/30  85.8% [85.8%; 0.0] 25/30 25/30 25/30 26/30  84.2% [84.2%; 0.0]
+   D     22/30 20/30 14/30 19/30  62.5% [70.8%; 3.5] 20/30 16/30 20/30 16/30  60.0% [75.0%; 6.0] 18/30 18/30 23/30 17/30  63.3% [76.8%; 5.2]
+   ALL                 72.7% [79.7%; 2.6]               75.2% [84.0%; 3.1]               77.1% [84.5%; 2.6]
+   B,C,D               67.8% [76.5%; 3.4]               69.4% [80.1%; 4.0]               71.4% [80.3%; 3.3]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        5/30                              4/30                              4/30          
+   B                       16/30                             12/30                             11/30          
+   C                        5/30                              4/30                              4/30          
+   D                       14/30                             10/30                             10/30          
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   v18b against v17
+      cell A: pairs 120; v18b only  9, v17 only  3; net  +6 (+5.0%); z = +1.73; p = 0.15   | both judged: 9 / 1
+      cell B: pairs 120; v18b only 20, v17 only 11; net  +9 (+7.5%); z = +1.62; p = 0.15   | both judged: 12 / 5
+      cell C: pairs 120; v18b only  5, v17 only  5; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 5 / 5
+      cell D: pairs 120; v18b only 14, v17 only 17; net  -3 (-2.5%); z = -0.54; p = 0.72   | both judged: 10 / 5
+      all cells: v18b only 48, v17 only 36; net +12; z = +1.31; p = 0.230   | both judged: 36 / 16, z = +2.77
+      race-like cells B, C, D: v18b only 39, v17 only 33; net +6; z = +0.71; p = 0.556   | both judged: 27 / 15, z = +1.85
+      basket goals (K cells): pairs 212; v18b only 13, v17 only 11; net +2; z = +0.41
+      THE RULE: race-like cells B, C, D and basket goals: v18b only 52, v17 only 44; net +8; z = +0.82   | every cell and basket goals: 61 / 47; z = +1.35
+      held-back needs heard on the same episodes: v18b 69 of 128, v17 64 of 128; episodes where v18b heard more 16, fewer 11
+   v18 against v18b
+      cell A: pairs 120; v18 only  5, v18b only  3; net  +2 (+1.7%); z = +0.71; p = 0.73   | both judged: 4 / 2
+      cell B: pairs 120; v18 only 16, v18b only 11; net  +5 (+4.2%); z = +0.96; p = 0.44   | both judged: 8 / 8
+      cell C: pairs 120; v18 only  3, v18b only  5; net  -2 (-1.7%); z = -0.71; p = 0.73   | both judged: 3 / 5
+      cell D: pairs 120; v18 only 14, v18b only 10; net  +4 (+3.3%); z = +0.82; p = 0.54   | both judged: 4 / 4
+      all cells: v18 only 38, v18b only 29; net +9; z = +1.10; p = 0.328   | both judged: 19 / 19, z = +0.00
+      race-like cells B, C, D: v18 only 33, v18b only 26; net +7; z = +0.91; p = 0.435   | both judged: 15 / 17, z = -0.35
+      basket goals (K cells): pairs 212; v18 only 13, v18b only 10; net +3; z = +0.63
+      THE RULE: race-like cells B, C, D and basket goals: v18 only 46, v18b only 36; net +10; z = +1.10   | every cell and basket goals: 51 / 39; z = +1.26
+      held-back needs heard on the same episodes: v18 68 of 128, v18b 69 of 128; episodes where v18 heard more 9, fewer 10
+   v18 against v17, all cells: v18 only 59, v17 only 38; net +21; p = 0.042
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     v17                 26.2            0.0            2.5            0.5            0.5            0.0            0.0            0.2         0.0             2.0
+   A     v18b                27.8            0.0            1.5            0.2            0.0            0.0            0.0            0.5         0.0             2.0
+   A     v18                 28.2            0.0            1.0            0.2            0.0            0.0            0.0            0.5         0.0             2.2
+   B     v17                 16.5            0.0            1.8            2.0            3.0            0.0            0.0            6.8         0.0             2.0
+   B     v18b                18.8            0.0            1.8            2.2            1.2            0.0            0.0            6.0         0.0             2.0
+   B     v18                 20.0            0.2            2.0            1.8            1.2            0.0            0.0            4.8         0.2             2.0
+   C     v17                 25.8            0.0            2.2            2.0            0.0            0.0            0.0            0.0         0.0             2.0
+   C     v18b                25.8            0.0            1.5            2.8            0.0            0.0            0.0            0.0         0.0             2.0
+   C     v18                 25.2            0.0            2.5            2.2            0.0            0.0            0.0            0.0         0.0             2.0
+   D     v17                 18.8            0.2            2.8            3.0            1.8            0.0            0.0            3.5         0.2             2.0
+   D     v18b                18.0            0.0            1.8            3.8            0.5            0.0            0.0            6.0         0.0             2.0
+   D     v18                 19.0            0.2            1.5            4.0            0.0            0.0            0.0            5.2         0.2             2.0
+   ALL   v17                 21.8            0.1            2.3            1.9            1.3            0.0            0.0            2.6         0.1             2.0
+   ALL   v18b                22.6            0.0            1.6            2.2            0.4            0.0            0.0            3.1         0.0             2.0
+   ALL   v18                 23.1            0.1            1.8            2.1            0.3            0.0            0.0            2.6         0.1             2.1
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     v17                         1.5                   0.5                   0.8                   0.0        0.5
+   A     v18b                        0.5                   0.2                   0.5                   0.0        0.0
+   A     v18                         0.2                   0.5                   0.2                   0.0        0.0
+   B     v17                         2.8                   1.0                   8.2                   0.5        4.0
+   B     v18b                        3.0                   0.8                   6.2                   0.2        1.8
+   B     v18                         2.0                   1.0                   6.0                   0.0        1.8
+   C     v17                         1.8                   0.0                   1.5                   0.0        0.5
+   C     v18b                        2.2                   0.0                   1.0                   0.0        0.2
+   C     v18                         2.0                   0.0                   1.5                   0.2        0.5
+   D     v17                         2.2                   1.0                   6.0                   1.0        3.5
+   D     v18b                        2.2                   1.5                   7.0                   0.2        2.0
+   D     v18                         2.8                   1.5                   5.5                   0.2        2.0
+   ALL   v17                         2.1                   0.6                   4.1                   0.4        2.1
+   ALL   v18b                        2.0                   0.6                   3.7                   0.1        1.0
+   ALL   v18                         1.8                   0.8                   3.3                   0.1        1.1
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     v17         24 of  32 ( 75%)      3.00        0.00 / 0.00            18.1       18.9 /  7.0          0.0137 (0.0337)     100%         41 /   0            0          0        16
+   A     v18b        30 of  32 ( 94%)      3.00        0.00 / 0.00            18.6       19.7 /  6.8          0.0131 (0.0288)     100%         42 /   1            0          1        21
+   A     v18         27 of  32 ( 84%)      3.00        0.00 / 0.00            18.3       19.4 /  6.8          0.0129 (0.0251)     100%         42 /   0            0          0        13
+   B     v17         17 of  32 ( 53%)      3.00        1.05 / 0.00            18.0       27.5 /  9.5          0.0142 (0.0323)     100%         39 /   0            0          0        93
+   B     v18b        17 of  32 ( 53%)      3.00        1.11 / 0.00            18.8       29.2 /  9.7          0.0140 (0.0290)     100%         39 /   1            0          1       103
+   B     v18         19 of  32 ( 59%)      3.00        1.07 / 0.00            18.5       29.7 / 10.2          0.0138 (0.0270)     100%         36 /   0            0          0       101
+   C     v17         13 of  32 ( 41%)      3.00        0.00 / 1.45            18.6       19.6 /  7.8          0.0135 (0.0295)     100%         40 /   0            0          0        49
+   C     v18b        14 of  32 ( 44%)      3.00        0.00 / 1.46            18.1       17.6 /  7.9          0.0130 (0.0275)     100%         36 /   1            0          1        44
+   C     v18         14 of  32 ( 44%)      3.00        0.00 / 1.48            18.9       19.7 /  8.0          0.0135 (0.0260)     100%         40 /   0            0          0        46
+   D     v17         10 of  32 ( 31%)      3.00        1.06 / 1.18            18.0       31.7 / 11.1          0.0146 (0.0297)     100%         34 /   1            0          2       100
+   D     v18b         8 of  32 ( 25%)      3.00        1.18 / 1.18            17.4       28.4 / 10.4          0.0144 (0.0333)     100%         39 /   2            0         25        99
+   D     v18          8 of  32 ( 25%)      3.00        0.89 / 1.26            17.8       30.0 / 10.4          0.0143 (0.0301)     100%         34 /   1            0          1       101
+   ALL   v17         64 of 128 ( 50%)      3.00        0.53 / 0.66            18.2       24.4 /  8.9          0.0140 (0.0337)     100%        154 /   1            0          2       258
+   ALL   v18b        69 of 128 ( 54%)      3.00        0.57 / 0.66            18.2       23.7 /  8.7          0.0136 (0.0333)     100%        156 /   5            0         28       267
+   ALL   v18         68 of 128 ( 53%)      3.00        0.49 / 0.68            18.4       24.7 /  8.9          0.0136 (0.0301)     100%        152 /   1            0          1       261
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    v17          52       31       81 of 104 ( 78%)       1       6 of 32        31.6    0.0189 (0.0345)      100%          0         12
+   K2    v18b         52       28       79 of 104 ( 76%)       1       7 of 32        34.2    0.0180 (0.0348)      100%          0         40
+   K2    v18          52       32       83 of 104 ( 80%)       1       6 of 32        31.7    0.0185 (0.0427)      100%          0         14
+         goals paired, v18b against v17: pairs 104; v18b only 7, v17 only 9; net -2; p = 0.80
+         goals paired, v18 against v18b: pairs 104; v18 only 9, v18b only 5; net +4; p = 0.42
+   K3    v17          36       18       80 of 108 ( 74%)       1       4 of 32        49.2    0.0166 (0.0331)        0%         36         39
+   K3    v18b         36       21       84 of 108 ( 78%)       1       5 of 32        37.9    0.0147 (0.0309)        0%         36         26
+   K3    v18          36       19       83 of 108 ( 77%)       0       4 of 32        48.7    0.0172 (0.0417)        0%         36          9
+         goals paired, v18b against v17: pairs 108; v18b only 6, v17 only 2; net +4; p = 0.29
+         goals paired, v18 against v18b: pairs 108; v18 only 4, v18b only 5; net -1; p = 1.00
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   v17      episodes   568; longest  159.3; past 170 s: 0; above the ceiling: 0 (largest 0.0345)
+   v18b     episodes   568; longest  158.7; past 170 s: 0; above the ceiling: 0 (largest 0.0348)
+   v18      episodes   568; longest  168.1; past 170 s: 0; above the ceiling: 3 (largest 0.0427)

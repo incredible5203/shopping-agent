@@ -1,0 +1,46 @@
+7582a7583
+>         self.said_as: dict[str, str] = {}
+7950c7951
+<         mine = _spelled(self.__dict__.get('said_as', {}).get(_words(label), label))
+---
+>         mine = _spelled(self.said_as.get(_words(label), label))
+7955c7956
+<             said = list(dict.fromkeys((self.__dict__.get('said_as', {}).get(_words(x), x) for x in labels)))
+---
+>             said = list(dict.fromkeys((self.said_as.get(_words(x), x) for x in labels)))
+8130c8131
+<             if key in keys_read and said and said != key and _spelt_alike(said, key) and (self.__dict__.setdefault('said_as', {}).get(key) != said):
+---
+>             if key in keys_read and said and said != key and _spelt_alike(said, key) and (self.said_as.get(key) != said):
+8151c8152
+<                     if self.__dict__.setdefault('said_as', {}).get(alike[0]) != label:
+---
+>                     if self.said_as.get(alike[0]) != label:
+8257c8258
+<         text = f"What {self.__dict__.get('said_as', {}).get(_words(label), label)} would you like for the {self.item_said(number)}"
+---
+>         text = f"What {self.said_as.get(_words(label), label)} would you like for the {self.item_said(number)}"
+11545a11547,11548
+>         self.review_named: tuple[int, set[str]] = (-1, set())
+>         self.review_stands: dict[str, list[Any]] = {}
+11660c11663
+<         named = self.__dict__.get('review_named') or (None, set())
+---
+>         named = self.review_named
+11666c11669
+<         stands = self.__dict__.setdefault('review_stands', {})
+---
+>         stands = self.review_stands
+11675c11678
+<         spent_before = self.cost
+---
+>         rows_before = len(self.model_rows)
+11677c11680,11681
+<         by_heavy = self.cost - spent_before >= 0.004
+---
+>         answered = [row for row in self.model_rows[rows_before:] if row.get('call') in ('check', 'check.judges') and 'status' not in row]
+>         by_heavy = bool(answered) and answered[-1].get('model') == HEAVY
+11704c11708
+<             self.__dict__.setdefault('review_stands', {})[key] = [0, text]
+---
+>             self.review_stands[key] = [0, text]

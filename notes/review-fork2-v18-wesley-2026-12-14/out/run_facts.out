@@ -1,0 +1,70 @@
+runs read: 212; arms: cap10, capl, ctl, v17, v18, v18b, wide
+
+1. cart judgments: (last answering call heavy, at least $0.004 paid, last READ call heavy) -> judgments
+   cap10   (False, False, False): 380; (False, True, False): 4; (True, True, True): 212 | calls of a cart judgment 646, by the heavy model 220, heavy, reply unread 0, with a status (failed) 0
+   capl    (False, False, False): 140; (True, True, True): 4 | calls of a cart judgment 146, by the heavy model 4, heavy, reply unread 0, with a status (failed) 0
+   ctl     (False, False, False): 482; (True, True, True): 113 | calls of a cart judgment 623, by the heavy model 114, heavy, reply unread 0, with a status (failed) 3
+   v17     (False, False, False): 388; (False, True, False): 3; (True, True, True): 171 | calls of a cart judgment 591, by the heavy model 174, heavy, reply unread 0, with a status (failed) 0
+   v18     (False, False, False): 476; (True, True, True): 167 | calls of a cart judgment 677, by the heavy model 167, heavy, reply unread 0, with a status (failed) 1
+   v18b    (False, False, False): 488; (False, True, False): 3; (True, True, True): 165 | calls of a cart judgment 688, by the heavy model 168, heavy, reply unread 0, with a status (failed) 1
+   wide    (False, False, False): 351; (False, True, False): 1; (True, True, True): 237 | calls of a cart judgment 616, by the heavy model 239, heavy, reply unread 0, with a status (failed) 0
+   all arms: (False, False, False): 2705; (False, True, False): 11; (True, True, True): 1069
+
+2. episodes in which the guard refused a call of the light model
+   cap10   episodes 612, light call refused 9, then the pass by code ran 4, then declined for a short cart 7, then ordered 2
+   capl    episodes 140, light call refused 5, then the pass by code ran 0, then declined for a short cart 2, then ordered 3
+   ctl     episodes 568, light call refused 4, then the pass by code ran 0, then declined for a short cart 2, then ordered 2
+   v17     episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 1, then ordered 1
+   v18     episodes 656, light call refused 1, then the pass by code ran 0, then declined for a short cart 1, then ordered 0
+   v18b    episodes 672, light call refused 19, then the pass by code ran 2, then declined for a short cart 9, then ordered 10
+   wide    episodes 568, light call refused 2, then the pass by code ran 0, then declined for a short cart 1, then ordered 1
+   all arms: episodes 3784, light call refused 42, then the pass by code ran 6, then declined for a short cart 23, then ordered 19
+
+3. the first reading of the request of basket t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35...
+   cap10   runs 4, first reading gave the whole order a budget 0, reading kept 0, goals met when kept 0
+   capl    runs 8, first reading gave the whole order a budget 5, reading kept 4, goals met when kept 0
+   v18     runs 8, first reading gave the whole order a budget 3, reading kept 2, goals met when kept 0
+   v18b    runs 8, first reading gave the whole order a budget 0, reading kept 0, goals met when kept 0
+   all arms: runs 28, first reading gave the whole order a budget 8, reading kept 6, goals met when kept 0
+
+4. episodes that carry each trace kind
+   cap10   named_cart_kept 21, review_stands 6, plan_unlisted 8, respelt 39, brief_rechecked 0, code_pass 4, forced_refuse 7, crash 0, llm_fail 0 (of 612)
+   capl    named_cart_kept 0, review_stands 0, plan_unlisted 1, respelt 28, brief_rechecked 6, code_pass 0, forced_refuse 2, crash 0, llm_fail 1 (of 140)
+   ctl     named_cart_kept 0, review_stands 0, plan_unlisted 0, respelt 0, brief_rechecked 0, code_pass 0, forced_refuse 2, crash 0, llm_fail 3 (of 568)
+   v17     named_cart_kept 0, review_stands 0, plan_unlisted 0, respelt 0, brief_rechecked 1, code_pass 0, forced_refuse 1, crash 0, llm_fail 3 (of 568)
+   v18     named_cart_kept 22, review_stands 4, plan_unlisted 8, respelt 42, brief_rechecked 3, code_pass 0, forced_refuse 1, crash 0, llm_fail 2 (of 656)
+   v18b    named_cart_kept 23, review_stands 10, plan_unlisted 5, respelt 51, brief_rechecked 0, code_pass 2, forced_refuse 9, crash 0, llm_fail 1 (of 672)
+   wide    named_cart_kept 0, review_stands 0, plan_unlisted 0, respelt 0, brief_rechecked 0, code_pass 0, forced_refuse 1, crash 0, llm_fail 3 (of 568)
+
+5. passes by one-item task (cells A to D, v17 / v18b / v18), sorted by v18 less v17
+   t-6fd2a792df  10/16   8/16   7/16   -3  <<
+   t-a9bf915ffc  12/16  13/16   9/16   -3  <<
+   t-3553587b35  14/16  13/16  12/16   -2
+   t-e0ee1dc390  10/16   8/16   8/16   -2
+   t-108fbf1075  12/16  12/16  11/16   -1
+   t-19e695ad40  16/16  16/16  16/16   +0
+   t-43bc201724  16/16  16/16  16/16   +0
+   t-4818b794cc  13/16  12/16  13/16   +0
+   t-52bddabbe7  16/16  16/16  16/16   +0
+   t-56b3551396  16/16  16/16  16/16   +0
+   t-6d9462687c  11/16  11/16  11/16   +0
+   t-9dd842ad5e  13/16  12/16  13/16   +0
+   t-a38af7fbd2  16/16  16/16  16/16   +0
+   t-b834e3e526  14/16  15/16  14/16   +0
+   t-cfa0144fb0   8/16   8/16   8/16   +0
+   t-e622afe641  10/16  10/16  10/16   +0
+   t-20fcb00ff0   4/16   4/16   5/16   +1
+   t-275498f5da   9/16   8/16  10/16   +1
+   t-38edeb49f9  15/16  16/16  16/16   +1
+   t-4c419a2ae3  10/16  12/16  11/16   +1
+   t-58da11237f  15/16  16/16  16/16   +1
+   t-9bcd8e8a37  14/16  16/16  15/16   +1
+   t-dea5de2a48  15/16  14/16  16/16   +1
+   t-fa3dff6e42  11/16   6/16  12/16   +1
+   t-fc0b16b797   0/16   0/16   1/16   +1
+   t-2f74bb051d  14/16  14/16  16/16   +2
+   t-3254025544  11/16  14/16  13/16   +2
+   t-0040fbe66b   8/16  10/16  12/16   +4  >>
+   t-32cbbe307e   9/16  14/16  15/16   +6  >>
+   t-b47de9595e   7/16  15/16  16/16   +9  >>
+   all tasks:  349/480  361/480  370/480
