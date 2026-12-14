@@ -45,15 +45,6 @@
          by_heavy = bool(answered) and answered[-1].get('model') == HEAVY
          self.trace.append({'kind': 'check', 'cart': ids, 'got': got, 'points': len(points)})
          ok = got.get('ok') if got else None
-@@ -13837,7 +13844,7 @@
-         return intro
- 
-     def code_pass(self) -> None:
--        if self.finished or self.broke or self.left() <= self.tail() + 2 or self.cost + self.limits.light_room <= self.limits.spend_hard:
-+        if self.finished or self.broke or self.left() <= self.tail() + 2 or (self.cost + self.limits.light_room <= self.limits.spend_hard and (not self.starved)):
-             return
-         self.trace.append({'kind': 'code_pass', 'step': self.step, 'cost': round(self.cost, 4)})
-         lines = self.cart_ids()
 @@ -13896,7 +13903,7 @@
              message = self.think('loop', messages, tools=tools)
              if message is None:

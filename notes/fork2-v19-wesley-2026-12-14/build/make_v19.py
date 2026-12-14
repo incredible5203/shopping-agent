@@ -9,13 +9,12 @@
   F  One state for "the loop's call no longer fits under the spend line".
      `Runtime.think` sets `starved` when the spend guard has refused every model of the loop's call, and records it
      once in the trace (kind `starved`). On that state `Loom.turns` leaves the loop at once: no second attempt of the
-     same call, no sleep (both belong to a provider that may come back). `Loom.code_pass` runs on that state, although
-     more than `light_room` is left under the line. Four units: `Runtime.start_counts`, `Runtime.think`, `Loom.turns`,
-     `Loom.code_pass`.
+     same call, no sleep (both belong to a provider that may come back). Three units: `Runtime.start_counts`,
+     `Runtime.think`, `Loom.turns`. The pass by code (`Loom.code_pass`) is left as v18 has it.
 
 Nothing of the agent is run here. v18 is read as text and checked by SHA-256; each edit is made inside the unit named,
 where its old text must occur exactly once; the result is compiled and compared with v18 by its syntax tree (exactly the
-five units above differ, no unit is added or removed, no top-level statement differs); and its size and SHA-256 must be
+four units above differ, no unit is added or removed, no top-level statement differs); and its size and SHA-256 must be
 the brief's. Only then is the file written. If any check fails, nothing is written.
 
 Usage (repository root):
@@ -33,9 +32,9 @@ V18 = ROOT / 'forks/fork_2/agent_v18.py'
 V18_SHA = '9ea1bde8769a937686a5c316140eea3629138006986c6cf15c098f341716b8d7'
 V18_BYTES = 788651
 OUT = ROOT / 'forks/fork_2/agent.py'
-V19_SHA = '43a738e744f85f00d3252508d95f4d320103fef1ffceff0605b6117e34f92110'
-V19_BYTES = 789029
-CHANGED = ['CartCheck.check_cart', 'Loom.code_pass', 'Loom.turns', 'Runtime.start_counts', 'Runtime.think']
+V19_SHA = '23d81f9c26caa4abba3177b448acdafd4f2784c0a6c20f6b663b899f620e360c'
+V19_BYTES = 789004
+CHANGED = ['CartCheck.check_cart', 'Loom.turns', 'Runtime.start_counts', 'Runtime.think']
 
 EDITS = [
     # E
@@ -77,9 +76,6 @@ EDITS = [
      "                    break",
      "                if self.no_credit or self.starved or self.calls >= self.limits.all_calls:\n"
      "                    break"),
-    ('Loom.code_pass',
-     "or self.cost + self.limits.light_room <= self.limits.spend_hard:",
-     "or (self.cost + self.limits.light_room <= self.limits.spend_hard and (not self.starved)):"),
 ]
 
 

@@ -1,36 +1,38 @@
 == starved_loop.py on forks/fork_2/agent_v18.py
-BAD the refused loop call is not sent again | 18 refused attempts
-BAD the loop does not sleep after a money refusal | 15 sleeps, 150 seconds
-BAD the pass by code runs with $0.006 left under the line | ['short_cart_refused']
-BAD the pass opens the unread fitting listing and the finish orders the whole basket | (False, ('declined', {}))
-ok  a provider failure is still an outage: the loop waits, and the state is not set | 16 sleeps, 0 money refusals of the light model, state absent
-passed 1 of 5
+BAD $0.006 left: the refused loop call is not sent again | 18 refused attempts
+BAD $0.006 left: the loop does not sleep after a money refusal | 15 sleeps, 150 seconds
+BAD $0.006 left: the refusal is recorded once | 0 entries of kind starved
+ok  $0.006 left: the finish ends the episode, and the pass by code does not run | ('declined', ['short_cart_refused'])
+BAD $0.002 left: one refused attempt, then the pass by code runs on its own rule and the whole basket is ordered | (18, 15, ['code_pass', 'near_open', 'filled_line'], ('bought', {'p-q00001': 1, 'p-w00001': 1}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | the loop waited: True; money refusals of the light model: 0; state absent
+passed 2 of 6
 
 == starved_loop.py on notes/fork2-v19-wesley-2026-12-14/reference/agent_v19_reference.py
-ok  the refused loop call is not sent again | 1 refused attempts
-ok  the loop does not sleep after a money refusal | 0 sleeps, 0 seconds
-ok  the pass by code runs with $0.006 left under the line | ['starved', 'code_pass', 'near_open', 'filled_line']
-ok  the pass opens the unread fitting listing and the finish orders the whole basket | (True, ('bought', {'p-q00001': 1, 'p-w00001': 1}))
-ok  a provider failure is still an outage: the loop waits, and the state is not set | 16 sleeps, 0 money refusals of the light model, state False
-passed 5 of 5
+ok  $0.006 left: the refused loop call is not sent again | 1 refused attempts
+ok  $0.006 left: the loop does not sleep after a money refusal | 0 sleeps, 0 seconds
+ok  $0.006 left: the refusal is recorded once | 1 entries of kind starved
+ok  $0.006 left: the finish ends the episode, and the pass by code does not run | ('declined', ['starved', 'short_cart_refused'])
+ok  $0.002 left: one refused attempt, then the pass by code runs on its own rule and the whole basket is ordered | (1, 0, ['starved', 'code_pass', 'near_open', 'filled_line'], ('bought', {'p-q00001': 1, 'p-w00001': 1}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | the loop waited: True; money refusals of the light model: 0; state False
+passed 6 of 6
 
 == review_unread.py on forks/fork_2/agent_v18.py
-ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [{'at': 0.0, 'call': 'check.judges', 'model': 'anthropic/claude-sonnet-5.5', 'part': 'check_cart', 'seconds': 0.0, 'in': 1200, 'out': 80, 'usd': 0.0004, 'e
+ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [('check.judges', 'claude-sonnet-5.5', 'unread')])
 BAD unread heavy reply: no listing is named for keeping and no review stands | (['p-c00002'], True)
 BAD unread heavy reply: the same cart is not answered with a standing review | (1, 'This cart was reviewed and has not changed. A careful review')
 BAD unread heavy reply: the listing the light verdict named is judged when it is alone in the cart | (True, True, ['claude-haiku-5.5', 'claude-sonnet-5.5'])
-ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [{'at': 0.0, 'call': 'check.judges', 'model': 'anthropic/claude-sonnet-5.5', 'part': 'check_cart', 'seconds': 0.0, 'in': 1200, 'out': 80, 'usd': 0.0004, 'end': 'stop'}])
+ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [('check.judges', 'claude-sonnet-5.5', 'read')])
 ok  read heavy reply: the same cart is answered once with the standing review | (1, 'This cart was reviewed and has not changed. A careful review')
 ok  read heavy reply: the named listing alone in the cart is kept without a second review | (True, True, ['claude-haiku-5.5', 'claude-sonnet-5.5'])
 ok  failed heavy call: no listing is named for keeping and no review stands | ([], False, False, 4)
 passed 5 of 8
 
 == review_unread.py on notes/fork2-v19-wesley-2026-12-14/reference/agent_v19_reference.py
-ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [{'at': 0.0, 'call': 'check.judges', 'model': 'anthropic/claude-sonnet-5.5', 'part': 'check_cart', 'seconds': 0.0, 'in': 1200, 'out': 80, 'usd': 0.0004, 'e
+ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [('check.judges', 'claude-sonnet-5.5', 'unread')])
 ok  unread heavy reply: no listing is named for keeping and no review stands | ([], False)
 ok  unread heavy reply: the same cart is not answered with a standing review | (0, '')
 ok  unread heavy reply: the listing the light verdict named is judged when it is alone in the cart | (True, False, ['claude-haiku-5.5', 'claude-sonnet-5.5', 'claude-haiku-5.5'])
-ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [{'at': 0.0, 'call': 'check.judges', 'model': 'anthropic/claude-sonnet-5.5', 'part': 'check_cart', 'seconds': 0.0, 'in': 1200, 'out': 80, 'usd': 0.0004, 'end': 'stop'}])
+ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [('check.judges', 'claude-sonnet-5.5', 'read')])
 ok  read heavy reply: the same cart is answered once with the standing review | (1, 'This cart was reviewed and has not changed. A careful review')
 ok  read heavy reply: the named listing alone in the cart is kept without a second review | (True, True, ['claude-haiku-5.5', 'claude-sonnet-5.5'])
 ok  failed heavy call: no listing is named for keeping and no review stands | ([], False, False, 4)

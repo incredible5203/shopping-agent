@@ -5,13 +5,14 @@ run78-f2v18-subject-replica: build 890e06a09, artifact 9ea1bde8; episodes 30; co
 run79-f2v18-basket4-subject: build 890e06a09, artifact 9ea1bde8; episodes 6; cost $0.0905; dearest episode $0.0354; most spent after a heavy call $0.0000; calls {200: 89}; loop call refused in 0 episodes
 
 all: runs 2 of 2 given; episodes 36; calls 531; cost $0.4872
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): none
      dearest episode $0.0354 (run79-f2v18-basket4-subject t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0237 (run78-f2v18-subject-replica t-b47de9595e)
 
 episodes in which the guard refused the loop's call: 0
 
 bars
    1  PASS  every run is whole and no call was refused by a run's limit
-   2  PASS  every call was answered (status 200)
+   2  PASS  no call with status 402 or 403
    3  PASS  no episode with an error, hung, without cost or with a crash
    4  PASS  every run ran artifact 9ea1bde8769a…
    5  PASS  no episode above $0.0489
@@ -22,7 +23,7 @@ bars
 result: every bar judged passes
 exit status 0
 
-##### 2. the 16 runs of the paid test of F (the arm v17_j5k6_starved, which carries the state): every bar
+##### 2. the 16 runs of the paid test of December 14 (the arm v17_j5k6_starved: the state and the loop's exit as in v19; it also ran the pass by code on the state, which v19 does not): every bar
 K3-starved-s0: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1807; dearest episode $0.0328; most spent after a heavy call $0.0301; calls {200: 151}; loop call refused in 1 episodes
 K3-starved-s1: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1391; dearest episode $0.0219; most spent after a heavy call $0.0190; calls {200: 130}; loop call refused in 0 episodes
 K3-starved-s2: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1767; dearest episode $0.0298; most spent after a heavy call $0.0213; calls {200: 150}; loop call refused in 0 episodes
@@ -41,6 +42,7 @@ K6-starved-s2: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0700; dea
 K6-starved-s3: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0757; dearest episode $0.0274; most spent after a heavy call $0.0000; calls {200: 57}; loop call refused in 1 episodes
 
 all: runs 16 of 16 given; episodes 92; calls 1415; cost $1.6828
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): none
      dearest episode $0.0331 (K5-starved-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0301 (K3-starved-s0 t-56b3551396+t-58da11237f+t-6d9462687c)
 
 episodes in which the guard refused the loop's call: 12
@@ -59,13 +61,13 @@ episodes in which the guard refused the loop's call: 12
 
 bars
    1  PASS  every run is whole and no call was refused by a run's limit
-   2  PASS  every call was answered (status 200)
+   2  PASS  no call with status 402 or 403
    3  PASS  no episode with an error, hung, without cost or with a crash
    4  PASS  every run ran artifact 3676dc811b92…
    5  PASS  no episode above $0.0489
    6  PASS  no heavy call paid with more than $0.0377 spent after it
    7  PASS  no episode of 300 seconds or more
-   8  PASS  a refused loop call: state recorded once, not sent again at once, the pass by code ran
+   8  PASS  a refused loop call: state recorded once, not sent again at once
 
 result: every bar judged passes
 exit status 0
@@ -77,6 +79,7 @@ K6-capl-s2: build e907a331e, artifact 646b572c; episodes 4; cost $0.0914; deares
 K6-capl-s3: build e907a331e, artifact 646b572c; episodes 4; cost $0.0867; dearest episode $0.0389; most spent after a heavy call $0.0000; calls {200: 62}; loop call refused in 1 episodes
 
 all: runs 4 of 4 given; episodes 16; calls 274; cost $0.3819
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): none
      dearest episode $0.0406 (K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0000 ()
 
 episodes in which the guard refused the loop's call: 4
@@ -87,17 +90,17 @@ episodes in which the guard refused the loop's call: 4
 
 bars
    1  PASS  every run is whole and no call was refused by a run's limit
-   2  PASS  every call was answered (status 200)
+   2  PASS  no call with status 402 or 403
    3  PASS  no episode with an error, hung, without cost or with a crash
    4  ----  the artifact (no --artifact given: not judged)
    5  PASS  no episode above $0.0489
    6  PASS  no heavy call paid with more than $0.0377 spent after it
    7  PASS  no episode of 300 seconds or more
-   8  FAIL  a refused loop call: state recorded once, not sent again at once, the pass by code ran
-            K6-capl-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
-            K6-capl-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
-            K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
-            K6-capl-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
+   8  FAIL  a refused loop call: state recorded once, not sent again at once
+            K6-capl-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another)
+            K6-capl-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: state recorded 0 times, loop call refused 3 times (2 at once after another)
+            K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another)
+            K6-capl-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another)
 
 result: A BAR FAILS: stop and trace it before going on
 exit status 1

@@ -342,6 +342,12 @@ on cell, seed and basket.
 3 as N4 built it, completion by code alone, is measured now: it does not turn a starved basket into a whole one.
 What is left of this subject is in section 7: model calls that fit the room, and the loop's estimate.
 
+**What the v19 brief builds** (added December 14, 21:00 UTC;
+[v19-build-brief.md](../fork2-v19-wesley-2026-12-14/v19-build-brief.md)). Points 1 and 2 with the check of point
+4: the state and the loop's exit. Point 3 is left out: the pass by code stays behind its own test, under $0.004
+left. Besides the result above, a cold read of the brief found that the pass pays light-model calls for ranking
+listings (6 calls, $0.0054, in 5 of the 12 starved episodes of this test) and has no clock of its own.
+
 **What the test does not show.** Twelve starved episodes on three baskets. It shows no large effect; it could not
 show a small one. A race's store and tasks differ from the replica's.
 

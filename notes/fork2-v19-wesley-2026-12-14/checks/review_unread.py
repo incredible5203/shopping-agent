@@ -15,6 +15,9 @@ Cases:
 The models are replaced by scripted replies at the proxy client, so the agent's own `check_cart`, `judged_check`,
 `ask_models`, `think` and `account` run and write the rows they write in a real episode. No network.
 
+Not covered: a heavy reply that is an empty JSON object. It is read, so its row is not marked, and `judged_check`
+drops it because it is empty. No such reply is among the recorded heavy calls.
+
 Usage: python3 -I checks/review_unread.py AGENT_PATH [FINISH_PY]
 FINISH_PY is the helper file `finish.py` of the fork's checks; left out, the file beside this one is used.
 """
@@ -67,7 +70,8 @@ def run(m, client, heavy_says):
     alone = ep.cart_ids() == [NAMED]
     ep.check_cart()
     kept = any(e.get('kind') == 'named_cart_kept' for e in ep.trace)
-    return {'first': first, 'heavy_rows': heavy_rows, 'named': named, 'stands': stands, 'again': again, 'stood': stood, 'alone': alone,
+    shown = [(r.get('call'), str(r.get('model')).split('/')[-1], 'unread' if r.get('unread') else f"status {r['status']}" if 'status' in r else 'read') for r in heavy_rows]
+    return {'first': first, 'heavy_rows': heavy_rows, 'shown': shown, 'named': named, 'stands': stands, 'again': again, 'stood': stood, 'alone': alone,
             'kept': kept, 'judged_again': len(sent) > before, 'sent': [s.split('/')[-1] for s in sent]}
 
 
@@ -77,14 +81,14 @@ def main():
 
     got = run(m, client, UNREADABLE)
     reached = got['first'].startswith('A careful review') and len(got['heavy_rows']) == 1 and bool(got['heavy_rows'][0].get('unread')) and 'status' not in got['heavy_rows'][0]
-    results.append(('unread heavy reply: the case is reached (light verdict in use, heavy row marked unread)', reached, (got['first'][:60], got['heavy_rows'])))
+    results.append(('unread heavy reply: the case is reached (light verdict in use, heavy row marked unread)', reached, (got['first'][:60], got['shown'])))
     results.append(('unread heavy reply: no listing is named for keeping and no review stands', not got['named'] and not got['stands'], (sorted(got['named']), got['stands'])))
     results.append(('unread heavy reply: the same cart is not answered with a standing review', got['stood'] == 0 and got['again'] == '', (got['stood'], got['again'][:60])))
     results.append(('unread heavy reply: the listing the light verdict named is judged when it is alone in the cart', got['alone'] and got['judged_again'] and not got['kept'], (got['alone'], got['kept'], got['sent'])))
 
     got = run(m, client, NOT_RIGHT)
     read = len(got['heavy_rows']) == 1 and 'unread' not in got['heavy_rows'][0] and 'status' not in got['heavy_rows'][0]
-    results.append(('read heavy reply: the listing is named and the review stands', read and got['named'] == {NAMED} and got['stands'], (sorted(got['named']), got['stands'], got['heavy_rows'])))
+    results.append(('read heavy reply: the listing is named and the review stands', read and got['named'] == {NAMED} and got['stands'], (sorted(got['named']), got['stands'], got['shown'])))
     results.append(('read heavy reply: the same cart is answered once with the standing review', got['stood'] == 1 and got['again'].startswith('This cart was reviewed'), (got['stood'], got['again'][:60])))
     results.append(('read heavy reply: the named listing alone in the cart is kept without a second review', got['alone'] and got['kept'] and not got['judged_again'], (got['alone'], got['kept'], got['sent'])))
 

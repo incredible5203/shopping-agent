@@ -13844,7 +13844,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
         return intro
 
     def code_pass(self) -> None:
-        if self.finished or self.broke or self.left() <= self.tail() + 2 or (self.cost + self.limits.light_room <= self.limits.spend_hard and (not self.starved)):
+        if self.finished or self.broke or self.left() <= self.tail() + 2 or self.cost + self.limits.light_room <= self.limits.spend_hard:
             return
         self.trace.append({'kind': 'code_pass', 'step': self.step, 'cost': round(self.cost, 4)})
         lines = self.cart_ids()
