@@ -46,10 +46,24 @@ turn the verdict round. With the source's own limits both run on the heavy model
       the same judge rejects that listing when it is the cart. What a record does not state, code can tell; what
       kind of product a listing is, it cannot (the filters by title and by v17's rulings stay out).
 
-Input: an arm file with the source's cart check (G+T+Q+I), or for ej123, ej2, ej3 and ej4 with class E's; output: the
-arm with the rule, checked function by function (only the functions named may differ).
+      A correction (December 14): the filter does not do what this says. unstated_need passes over a record that
+      does not carry the property at all, and over a requirement that is a negation; it names a need only when
+      the record carries the property with another value. So ej4 still shows the judge a cheaper listing that is
+      silent on a required property (the fork's own case for this, checks/picks.py, fails on it).
 
-usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2|ej3|ej4
+  ej5  The record, not the list. Reading the check prompts of v17's runs showed that v17 did show the judge the
+      accepted cheaper listing, in every check that listed others; the judge said the dearer cart was right
+      because the short record gave a title ("... Blouse") and no category. With the category label in the record
+      the same judge names the listing ("it is in the Women's Sweaters and Cardigans aisle"). So what ej2 gained
+      came from its second change, and its first (taking the fork's rulings out of the list) was not needed and
+      is what lost the task with sleeves "not short". ej5 is class E's check with the list as v17 builds it
+      (verdict_listings untouched, the fork's rulings and its silence rule in force), the category label in the
+      short record, and the two rules of j123 in check_cart.
+
+Input: an arm file with the source's cart check (G+T+Q+I), or for ej123, ej2, ej3, ej4 and ej5 with class E's;
+output: the arm with the rule, checked function by function (only the functions named may differ).
+
+usage: python3 -I -B build_j.py IN_PATH OUT_PATH j1|j2|j12|j123|ej123|ej2|ej3|ej4|ej5
 """
 import ast
 import hashlib
@@ -57,7 +71,7 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2', 'ej3', 'ej4'), which
+assert which in ('j1', 'j2', 'j12', 'j123', 'ej123', 'ej2', 'ej3', 'ej4', 'ej5'), which
 J1 = [("            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 15, first)\n",
        "            prompt += f'\\n\\nOTHER LISTINGS SEEN ({label}):\\n' + self.others(ids, 8, first)\n")]
 J2 = [("        key = self.check_key(ids)\n        if key in self.checked or not self.judges(limit) or (not ids):\n            return ''\n        self.checked.add(key)\n",
@@ -134,7 +148,7 @@ J3 = [("        key = self.check_key(ids)\n        if key in self.checked or not
 EJ4 = [(EJ2[0][0], EJ2[0][1].replace("and ((self.price_of(i) or 0.0) < top - 1e-09)), key=", "and ((self.price_of(i) or 0.0) < top - 1e-09) and (self.unstated_need(i, number) is None)), key=")), EJ2[1]]
 assert EJ4[0][1] != EJ2[0][1]
 out = text
-for old, new in (J23 + EJ4 if which == 'ej4' else J3 + EJ2 if which == 'ej3' else J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
+for old, new in (J23 + [EJ2[1]] if which == 'ej5' else J23 + EJ4 if which == 'ej4' else J3 + EJ2 if which == 'ej3' else J23 + EJ2 if which == 'ej2' else J23 + EJ1 if which == 'ej123' else J23 + J1 if which == 'j123' else (J1 if '1' in which else []) + (J2 if '2' in which else [])):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
@@ -161,6 +175,8 @@ if which in ('ej2', 'ej4'):
     want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record'))
 if which == 'ej3':
     want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'verdict_listings', 'short_record', 'judged_check'))
+if which == 'ej5':
+    want = sorted(n for n in a if n.split('.')[-1] in ('check_cart', 'short_record'))
 assert sorted(a) == sorted(b) and changed == sorted(want), changed
 open(sys.argv[2], 'w').write(out)
 print(f'{sys.argv[2]}: {", ".join(changed)} differ; bytes {len(out.encode())}; sha256 {hashlib.sha256(out.encode()).hexdigest()}')
