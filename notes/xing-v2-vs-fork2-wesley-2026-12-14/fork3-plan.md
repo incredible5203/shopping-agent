@@ -475,7 +475,7 @@ so the guard carries a rule for it: rule 2a.
      | 4 | $0.0268 | $0.0148 | $0.0066 |
      | 5 and more | $0.0353 | $0.0290 | never |
 
-   - Each figure is the largest but few of a small group (9, 6 and 5 baskets at three, four and five goals), which
+   - At three, four and five goals each figure is the largest value of a small group (9, 6 and 5 baskets), which
      is why the loop's allowance at four goals stands below the one at three.
    - **What that does** on the measured episodes: the heavy model plans at one and two goals always, at three
      goals in all but a run's first episode, and at four and five goals never.
