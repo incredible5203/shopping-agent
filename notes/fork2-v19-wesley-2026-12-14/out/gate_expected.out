@@ -1,0 +1,26 @@
+The build gate's values (forks/fork_1/build_fork.py --line fork_2 --all-public), computed with its own functions.
+Nothing is written into forks/.
+
+== v18 (frozen): forks/fork_2/agent_v18.py
+   artifact_bytes 788651; artifact_sha256 9ea1bde8769a937686a5c316140eea3629138006986c6cf15c098f341716b8d7
+   size_ok True; agent_main True; security_faults []; identity_findings []; explanatory_text []; team_identity []
+   identity_inherited_from_source 8; identity_collisions_accepted 56; compared 369
+   against source.sasu_v8: structural_jaccard 0.811428, prompt_jaccard 0.892027, identical_functions 985
+   similarity_worst_unpublished: structural_jaccard 0.077322, prompt_jaccard 0.360532; similarity_ok True
+   ok True
+
+== v19 reference (v18 with E and F): notes/fork2-v19-wesley-2026-12-14/reference/agent_v19_reference.py
+   artifact_bytes 789029; artifact_sha256 43a738e744f85f00d3252508d95f4d320103fef1ffceff0605b6117e34f92110
+   size_ok True; agent_main True; security_faults []; identity_findings []; explanatory_text []; team_identity []
+   identity_inherited_from_source 8; identity_collisions_accepted 56; compared 369
+   against source.sasu_v8: structural_jaccard 0.810671, prompt_jaccard 0.892027, identical_functions 985
+   similarity_worst_unpublished: structural_jaccard 0.077313, prompt_jaccard 0.360532; similarity_ok True
+   ok True
+
+== appendix: the reference with G: notes/fork2-v19-wesley-2026-12-14/appendix-g/agent_v19_with_g.py
+   artifact_bytes 789021; artifact_sha256 d2c96884d97216cb877a079770a5c23388eeca7a370c7f6036b805021fedb436
+   size_ok True; agent_main True; security_faults []; identity_findings []; explanatory_text []; team_identity []
+   identity_inherited_from_source 8; identity_collisions_accepted 56; compared 369
+   against source.sasu_v8: structural_jaccard 0.810671, prompt_jaccard 0.892027, identical_functions 985
+   similarity_worst_unpublished: structural_jaccard 0.077313, prompt_jaccard 0.360532; similarity_ok True
+   ok True

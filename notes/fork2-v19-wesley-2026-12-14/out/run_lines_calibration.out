@@ -1,0 +1,103 @@
+run_lines.py on recorded runs, to show what its bars do. No run was made for this.
+
+##### 1. v18's two smoke runs, with --no-state (v18 has no state for a refused loop call): bars 1 to 7
+run78-f2v18-subject-replica: build 890e06a09, artifact 9ea1bde8; episodes 30; cost $0.3967; dearest episode $0.0246; most spent after a heavy call $0.0237; calls {200: 442}; loop call refused in 0 episodes
+run79-f2v18-basket4-subject: build 890e06a09, artifact 9ea1bde8; episodes 6; cost $0.0905; dearest episode $0.0354; most spent after a heavy call $0.0000; calls {200: 89}; loop call refused in 0 episodes
+
+all: runs 2 of 2 given; episodes 36; calls 531; cost $0.4872
+     dearest episode $0.0354 (run79-f2v18-basket4-subject t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0237 (run78-f2v18-subject-replica t-b47de9595e)
+
+episodes in which the guard refused the loop's call: 0
+
+bars
+   1  PASS  every run is whole and no call was refused by a run's limit
+   2  PASS  every call was answered (status 200)
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  PASS  every run ran artifact 9ea1bde8769a…
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  ----  a refused loop call (--no-state: listed, not judged)
+
+result: every bar judged passes
+exit status 0
+
+##### 2. the 16 runs of the paid test of F (the arm v17_j5k6_starved, which carries the state): every bar
+K3-starved-s0: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1807; dearest episode $0.0328; most spent after a heavy call $0.0301; calls {200: 151}; loop call refused in 1 episodes
+K3-starved-s1: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1391; dearest episode $0.0219; most spent after a heavy call $0.0190; calls {200: 130}; loop call refused in 0 episodes
+K3-starved-s2: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1767; dearest episode $0.0298; most spent after a heavy call $0.0213; calls {200: 150}; loop call refused in 0 episodes
+K3-starved-s3: build f766b8b25, artifact 3676dc81; episodes 9; cost $0.1277; dearest episode $0.0309; most spent after a heavy call $0.0173; calls {200: 128}; loop call refused in 1 episodes
+K5-starved-s0: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0872; dearest episode $0.0331; most spent after a heavy call $0.0000; calls {200: 74}; loop call refused in 1 episodes
+K5-starved-s1: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0917; dearest episode $0.0296; most spent after a heavy call $0.0000; calls {200: 78}; loop call refused in 0 episodes
+K5-starved-s2: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0901; dearest episode $0.0316; most spent after a heavy call $0.0000; calls {200: 73}; loop call refused in 1 episodes
+K5-starved-s3: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0891; dearest episode $0.0310; most spent after a heavy call $0.0000; calls {200: 74}; loop call refused in 0 episodes
+K5-starved-s4: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0951; dearest episode $0.0302; most spent after a heavy call $0.0000; calls {200: 76}; loop call refused in 1 episodes
+K5-starved-s5: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0990; dearest episode $0.0307; most spent after a heavy call $0.0000; calls {200: 84}; loop call refused in 1 episodes
+K5-starved-s6: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.0924; dearest episode $0.0315; most spent after a heavy call $0.0000; calls {200: 76}; loop call refused in 1 episodes
+K5-starved-s7: build f766b8b25, artifact 3676dc81; episodes 5; cost $0.1021; dearest episode $0.0311; most spent after a heavy call $0.0000; calls {200: 85}; loop call refused in 2 episodes
+K6-starved-s0: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0794; dearest episode $0.0279; most spent after a heavy call $0.0000; calls {200: 62}; loop call refused in 1 episodes
+K6-starved-s1: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0868; dearest episode $0.0290; most spent after a heavy call $0.0000; calls {200: 65}; loop call refused in 0 episodes
+K6-starved-s2: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0700; dearest episode $0.0283; most spent after a heavy call $0.0000; calls {200: 52}; loop call refused in 1 episodes
+K6-starved-s3: build f766b8b25, artifact 3676dc81; episodes 4; cost $0.0757; dearest episode $0.0274; most spent after a heavy call $0.0000; calls {200: 57}; loop call refused in 1 episodes
+
+all: runs 16 of 16 given; episodes 92; calls 1415; cost $1.6828
+     dearest episode $0.0331 (K5-starved-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0301 (K3-starved-s0 t-56b3551396+t-58da11237f+t-6d9462687c)
+
+episodes in which the guard refused the loop's call: 12
+   K3-starved-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 32; first refusal at 151.3 s, end at 151.3 s; ordered (correct); cost $0.0308
+   K3-starved-s3 t-4818b794cc+t-4c419a2ae3+t-52bddabbe7: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 9; first refusal at 134.3 s, end at 134.4 s; ordered (correct); cost $0.0309
+   K5-starved-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 46; first refusal at 171.5 s, end at 174.7 s; declined (declined); cost $0.0331
+   K5-starved-s2 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 17; first refusal at 151.0 s, end at 157.0 s; declined (declined); cost $0.0316
+   K5-starved-s4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 35; first refusal at 143.3 s, end at 143.4 s; ordered (correct); cost $0.0302
+   K5-starved-s5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 36; first refusal at 151.8 s, end at 151.9 s; ordered (incomplete); cost $0.0307
+   K5-starved-s6 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 21; first refusal at 155.2 s, end at 158.9 s; declined (declined); cost $0.0315
+   K5-starved-s7 t-3254025544+t-32cbbe307e+t-3553587b35+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 59; first refusal at 149.7 s, end at 160.8 s; ordered (incomplete); cost $0.0311
+   K5-starved-s7 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 41; first refusal at 156.2 s, end at 156.3 s; ordered (incomplete); cost $0.0310
+   K6-starved-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 119; first refusal at 125.6 s, end at 125.6 s; declined (declined); cost $0.0279
+   K6-starved-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 108; first refusal at 107.6 s, end at 114.5 s; declined (declined); cost $0.0283
+   K6-starved-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 1 times (0 at once after another); state recorded 1 times; pass by code after it True; steps left 120; first refusal at 116.8 s, end at 116.9 s; declined (declined); cost $0.0274
+
+bars
+   1  PASS  every run is whole and no call was refused by a run's limit
+   2  PASS  every call was answered (status 200)
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  PASS  every run ran artifact 3676dc811b92…
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  PASS  a refused loop call: state recorded once, not sent again at once, the pass by code ran
+
+result: every bar judged passes
+exit status 0
+
+##### 3. the v18 prototype (capl) on six-goal baskets, judged as if it carried the state: bar 8 must fail
+K6-capl-s0: build e907a331e, artifact 646b572c; episodes 4; cost $0.0876; dearest episode $0.0386; most spent after a heavy call $0.0000; calls {200: 63}; loop call refused in 1 episodes
+K6-capl-s1: build e907a331e, artifact 646b572c; episodes 4; cost $0.1161; dearest episode $0.0395; most spent after a heavy call $0.0000; calls {200: 84}; loop call refused in 1 episodes
+K6-capl-s2: build e907a331e, artifact 646b572c; episodes 4; cost $0.0914; dearest episode $0.0406; most spent after a heavy call $0.0000; calls {200: 65}; loop call refused in 1 episodes
+K6-capl-s3: build e907a331e, artifact 646b572c; episodes 4; cost $0.0867; dearest episode $0.0389; most spent after a heavy call $0.0000; calls {200: 62}; loop call refused in 1 episodes
+
+all: runs 4 of 4 given; episodes 16; calls 274; cost $0.3819
+     dearest episode $0.0406 (K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0000 ()
+
+episodes in which the guard refused the loop's call: 4
+   K6-capl-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 3 times (2 at once after another); state recorded 0 times; pass by code after it False; steps left None; first refusal at 178.8 s, end at 178.8 s; declined (declined); cost $0.0386
+   K6-capl-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: loop call refused 3 times (2 at once after another); state recorded 0 times; pass by code after it False; steps left None; first refusal at 193.3 s, end at 193.4 s; ordered (incomplete); cost $0.0395
+   K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 3 times (2 at once after another); state recorded 0 times; pass by code after it False; steps left None; first refusal at 174.1 s, end at 174.2 s; ordered (incomplete); cost $0.0406
+   K6-capl-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: loop call refused 3 times (2 at once after another); state recorded 0 times; pass by code after it False; steps left None; first refusal at 179.0 s, end at 179.0 s; declined (declined); cost $0.0389
+
+bars
+   1  PASS  every run is whole and no call was refused by a run's limit
+   2  PASS  every call was answered (status 200)
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  ----  the artifact (no --artifact given: not judged)
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  FAIL  a refused loop call: state recorded once, not sent again at once, the pass by code ran
+            K6-capl-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
+            K6-capl-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
+            K6-capl-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
+            K6-capl-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: state recorded 0 times, loop call refused 3 times (2 at once after another), pass by code after it False, steps left None
+
+result: A BAR FAILS: stop and trace it before going on
+exit status 1
