@@ -1,0 +1,49 @@
+episodes 142, passed 107; heavy model anthropic/claude-sonnet-5.5; 90th percentile of a heavy cart judgment $0.0188, of a heavy decline review $0.0292
+
+== 1. the decline review ==
+   one-item cells: episodes 120; with a decline review 7 (passed 7); with one by the heavy model 7 (passed 7)
+      reviewed by the light model alone: 0 episodes, passed 0; its first answer named a listing in 0
+      heavy reviews 7: named a listing 0, named rows to open 3; admitted by real cost / by the 90th percentile at $0.0377: 1 / 0, $0.0433: 2 / 0, $0.0489: 3 / 1
+         A-xing2-s0   t-19e695ad40   passed True  spend before $0.0239 cost $0.0275 episode $0.0545; light before it: named False, rows to open 6; heavy: named False, rows to open 6
+         A-xing2-s0   t-43bc201724   passed True  spend before $0.0209 cost $0.0173 episode $0.0397; light before it: named False, rows to open 0; heavy: named False, rows to open 0
+         B-xing2-s0   t-43bc201724   passed True  spend before $0.0355 cost $0.0277 episode $0.0633; light before it: named False, rows to open 0; heavy: named False, rows to open 0
+         C-xing2-s0   t-19e695ad40   passed True  spend before $0.0230 cost $0.0276 episode $0.0531; light before it: named False, rows to open 0; heavy: named False, rows to open 2
+         C-xing2-s0   t-43bc201724   passed True  spend before $0.0154 cost $0.0189 episode $0.0360; light before it: named False, rows to open 0; heavy: named False, rows to open 0
+         D-xing2-s0   t-19e695ad40   passed True  spend before $0.0268 cost $0.0292 episode $0.0582; light before it: named False, rows to open 0; heavy: named False, rows to open 2
+         D-xing2-s0   t-43bc201724   passed True  spend before $0.0231 cost $0.0254 episode $0.0484; light before it: named False, rows to open 0; heavy: named False, rows to open 0
+   baskets: episodes 22; with a decline review 0 (passed 0); with one by the heavy model 0 (passed 0)
+      reviewed by the light model alone: 0 episodes, passed 0; its first answer named a listing in 0
+
+== 2. the cart judgment by the heavy model ==
+   one-item cells: heavy cart judgments 40 in 35 episodes
+      with no light verdict on the same cart before it: 38; verdict right 32, not right 6, unread 0; episodes passed where it said right 20, where it said not right 4; admitted by real cost / by the 90th percentile at $0.0377: 31 / 28, $0.0433: 33 / 31, $0.0489: 36 / 33
+      after the light model rejected the same cart: 2; the heavy model agreed (not right) 0, overturned it (right) 2; episodes passed where it overturned 0, where it agreed 0; admitted by real cost / by the 90th percentile at $0.0377: 2 / 2, $0.0433: 2 / 2, $0.0489: 2 / 2
+      light cart judgments 80: right 78, not right 2, unread 0
+   baskets: heavy cart judgments 12 in 12 episodes
+      with no light verdict on the same cart before it: 11; verdict right 10, not right 1, unread 0; episodes passed where it said right 6, where it said not right 1; admitted by real cost / by the 90th percentile at $0.0377: 0 / 0, $0.0433: 3 / 1, $0.0489: 5 / 4
+      after the light model rejected the same cart: 1; the heavy model agreed (not right) 0, overturned it (right) 1; episodes passed where it overturned 1, where it agreed 0; admitted by real cost / by the 90th percentile at $0.0377: 0 / 0, $0.0433: 1 / 0, $0.0489: 1 / 1
+      light cart judgments 12: right 10, not right 2, unread 0
+
+== 3. heavy calls whose answer changed the course of an episode, and the levels ==
+   a call "changed the course" when it is (a) a decline review that named a listing or rows to open, (b) a cart judgment that said the cart
+   is not right, with no light verdict on that cart before it, or (c) a cart judgment that overturned a light rejection
+   review named something: 3 calls, episodes passed 3 of 3; admitted by real cost / by the 90th percentile at $0.0377: 0 / 0, $0.0433: 0 / 0, $0.0489: 0 / 0
+      A-xing2-s0   t-19e695ad40                passed True  correct              spend before $0.0239 cost $0.0275; rows to open 6
+      C-xing2-s0   t-19e695ad40                passed True  correct              spend before $0.0230 cost $0.0276; rows to open 2
+      D-xing2-s0   t-19e695ad40                passed True  correct              spend before $0.0268 cost $0.0292; rows to open 2
+   judgment rejected the cart: 7 calls, episodes passed 5 of 7; admitted by real cost / by the 90th percentile at $0.0377: 6 / 6, $0.0433: 6 / 6, $0.0489: 6 / 6
+      A-xing2-s0   t-a9bf915ffc                passed False request_not_met      spend before $0.0127 cost $0.0190; The cart listing p-eb4d46dfb609 has no sleeve length attribute, and nothing else in its record says the sleeve
+      B-xing2-s0   t-a9bf915ffc                passed True  correct              spend before $0.0122 cost $0.0189; The cart's pick is not the cheapest fit. The Crewneck Sweatshirt (p-eb4d46dfb609) costs 900 against the cart's
+      B-xing2-s0   t-b47de9595e                passed True  correct              spend before $0.0127 cost $0.0102; The cart's cheapest-pick is wrong. p-10dea96f8a77 is in the Women's Sweaters and Cardigans aisle, is in stock,
+      C-xing2-s0   t-a9bf915ffc                passed True  correct              spend before $0.0126 cost $0.0188; The cart listing p-eb4d46dfb609 (Crewneck Sweatshirt, Heavy Blend) has no sleeve length attribute, so nothing 
+      D-xing2-s0   t-32cbbe307e                passed True  correct              spend before $0.0189 cost $0.0143; The cart's pick, p-b015bb8aa16a at 4818, is not the cheapest fit. p-f1dd99609db5 (Waffle Lounge Jogger) is und
+      D-xing2-s0   t-a9bf915ffc                passed False request_not_met      spend before $0.0131 cost $0.0193; The cart's pick, p-6a8a72d6e843 at 3199, is not the cheapest listing that fits. p-eed2cdbc196f (Zenlenshi Unis
+      K3-xing2-s0  t-a38af7fbd2+t-a9bf915ffc+t passed True  correct              spend before $0.0347 cost $0.0240; Mary janes line p-15adabe81084 (748) is not the cheapest listing that fits. p-97eb98e713a9 costs 353, lists br
+   judgment overturned a light rejection: 3 calls, episodes passed 1 of 3; admitted by real cost / by the 90th percentile at $0.0377: 2 / 2, $0.0433: 3 / 2, $0.0489: 3 / 3
+      C-xing2-s0   t-6fd2a792df                passed False needs_not_found      spend before $0.0172 cost $0.0055; 
+      D-xing2-s0   t-6fd2a792df                passed False needs_not_found      spend before $0.0164 cost $0.0051; 
+      K2-xing2-s0  t-cfa0144fb0+t-dea5de2a48   passed True  correct              spend before $0.0275 cost $0.0116; 
+   passed episodes holding such a call that a level would not have admitted (by real cost / by the 90th percentile):
+      $0.0377: 5 / 5
+      $0.0433: 4 / 5
+      $0.0489: 4 / 4

@@ -1,0 +1,143 @@
+source HEAVY model anthropic/claude-sonnet-5.5; prompt heads known 22; episodes 142, whole 142
+
+== 1. spend of an episode ==
+   cell     episodes  mean     median   90th pct  largest   above $0.0377 / $0.0433 / $0.0489 / $0.07   model calls (mean)
+   A                30  $0.0197  $0.0152  $0.0397   $0.0545   10% / 7% / 7% / 0%           13.4
+   B                30  $0.0209  $0.0188  $0.0345   $0.0633   7% / 3% / 3% / 0%           13.2
+   C                30  $0.0216  $0.0176  $0.0383   $0.0531   10% / 7% / 3% / 0%           12.9
+   D                30  $0.0227  $0.0171  $0.0484   $0.0582   17% / 17% / 7% / 0%           12.6
+   K2               13  $0.0357  $0.0391  $0.0488   $0.0555   54% / 31% / 8% / 0%           10.2
+   K3                9  $0.0483  $0.0526  $0.0710   $0.0710   67% / 67% / 56% / 11%           12.1
+   one-item cells  120  $0.0212  $0.0174  $0.0389   $0.0633   11% / 8% / 5% / 0%           13.0
+   baskets          22  $0.0408  $0.0406  $0.0555   $0.0710   59% / 45% / 27% / 5%           11.0
+   all             142  $0.0243  $0.0189  $0.0468   $0.0710   18% / 14% / 8% / 1%           12.7
+
+== 2. spend by kind of call (mean per episode; share of all spend; calls per episode; mean cost of a call) ==
+   one-item cells: 120 episodes, $2.55
+      question plan                                $0.0063   30%    1.00 calls   $0.0063 a call
+      request reading                              $0.0048   22%    1.00 calls   $0.0048 a call
+      cart judgment, heavy                         $0.0042   20%    0.33 calls   $0.0125 a call
+      loop                                         $0.0035   17%    5.51 calls   $0.0006 a call
+      decline review                               $0.0016    8%    0.14 calls   $0.0116 a call
+      reply reader                                 $0.0003    1%    2.38 calls   $0.0001 a call
+      cart judgment, light                         $0.0002    1%    0.67 calls   $0.0003 a call
+      open-requirement check                       $0.0002    1%    1.00 calls   $0.0002 a call
+      shape reader                                 $0.0002    1%    1.00 calls   $0.0002 a call
+      note reader                                  $0.0000    0%    0.02 calls   $0.0003 a call
+   baskets: 22 episodes, $0.90
+      question plan                                $0.0157   39%    1.00 calls   $0.0157 a call
+      cart judgment, heavy                         $0.0093   23%    0.55 calls   $0.0171 a call
+      loop                                         $0.0077   19%    3.77 calls   $0.0020 a call
+      request reading                              $0.0063   15%    1.00 calls   $0.0063 a call
+      cart judgment, light                         $0.0006    1%    0.55 calls   $0.0011 a call
+      alternates                                   $0.0005    1%    0.09 calls   $0.0058 a call
+      open-requirement check                       $0.0003    1%    1.00 calls   $0.0003 a call
+      reply reader                                 $0.0002    1%    2.05 calls   $0.0001 a call
+      shape reader                                 $0.0002    0%    1.00 calls   $0.0002 a call
+
+== 3. the heavy cart judgment, and the rule for the ceiling ==
+   heavy cart judgments 52; cost mean $0.0135, median $0.0138, 90th percentile (H90) $0.0188, largest $0.0240
+   one-item cells  episodes with a heavy cart judgment 35 of 120; spend before the first one: median $0.0136, 90th pct $0.0199; kept at $0.0377: 86%, $0.0433: 94%, $0.0489: 97%; episodes with a second heavy judgment 5
+   baskets         episodes with a heavy cart judgment 12 of 22; spend before the first one: median $0.0323, 90th pct $0.0382; kept at $0.0377: 0%, $0.0433: 8%, $0.0489: 42%; episodes with a second heavy judgment 0
+   all             episodes with a heavy cart judgment 47 of 142; spend before the first one: median $0.0167, 90th pct $0.0347; kept at $0.0377: 64%, $0.0433: 72%, $0.0489: 83%; episodes with a second heavy judgment 5
+   rule: kept(L) = $0.0377: 63.8%, $0.0433: 72.3%, $0.0489: 83.0%; level taken: $0.0489 (threshold 75%); units 47; undecided (a deciding share within 5 points of its threshold, or fewer than 40 units): no
+
+== 4. verdicts by cell (reported; no part of the rule) ==
+   A    episodes  30  correct 26, needs_not_found 2, request_not_met 2
+   B    episodes  30  correct 22, unjudged 3, needs_not_found 3, not_the_best_option 1, request_not_met 1
+   C    episodes  30  correct 26, needs_not_found 3, request_not_met 1
+   D    episodes  30  correct 21, needs_not_found 6, request_not_met 3
+   K2   episodes  13  correct 7, incomplete 6
+   K3   episodes   9  correct 5, incomplete 4
+
+== 5. for the guard: cost of a call by kind and model (whole episodes) ==
+   kind                                     model    calls   mean      median    90th pct  largest   input tokens (90th)  output tokens (90th)
+   question plan                            heavy      142  $0.00775  $0.00691  $0.01403  $0.02017       2808               1094
+   request reading                          heavy      142  $0.00501  $0.00451  $0.00579  $0.01264       3299                438
+   cart judgment, heavy                     heavy       52  $0.01354  $0.01385  $0.01882  $0.02399       7290                898
+   loop                                     light      744  $0.00079  $0.00064  $0.00149  $0.00530      25691               1386
+   decline review                           heavy        7  $0.02477  $0.02745  $0.02919  $0.02919      11446                816
+   cart judgment, light                     light       92  $0.00045  $0.00033  $0.00069  $0.00328       2261               1033
+   reply reader                             light      330  $0.00012  $0.00010  $0.00019  $0.00037        868                335
+   open-requirement check                   light      142  $0.00018  $0.00017  $0.00027  $0.00037        967                336
+   decline review                           light       10  $0.00244  $0.00247  $0.00326  $0.00326      11446               4411
+   shape reader                             light      142  $0.00017  $0.00016  $0.00018  $0.00038        831                222
+   alternates                               heavy        2  $0.00579  $0.00579  $0.00647  $0.00647       2146                259
+   note reader                              light        2  $0.00030  $0.00030  $0.00047  $0.00047        596                836
+   the gate and the note reader together, per episode: mean $0.00000, 90th pct $0.00000, largest $0.00047; episodes with any 2 of 142
+   episodes with two or more heavy cart judgments: 5; at the start of the second, spend median $0.0335; the second admitted (start + H90 within the level) at $0.0377: 0 of 5, $0.0433: 0 of 5, $0.0489: 1 of 5
+
+== 6. the two sides of a call's cost (whole episodes; calls whose log holds both sides) ==
+   kind                                     model  calls   input side: median  90th pct   output side: median  90th pct   output share of cost   prompt read from cache (median)   reasoning tokens (median)
+   question plan                            heavy    142   $0.00205  $0.00363    $0.00480  $0.01094      70%                     52%                            332
+   request reading                          heavy    142   $0.00082  $0.00133    $0.00373  $0.00438      76%                     91%                              0
+   cart judgment, heavy                     heavy     52   $0.00916  $0.01225    $0.00412  $0.00898      35%                     21%                            384
+   loop                                     light    744   $0.00032  $0.00088    $0.00024  $0.00069      40%                     87%                            325
+   decline review                           heavy      7   $0.02018  $0.02289    $0.00482  $0.00816      23%                      0%                            366
+   cart judgment, light                     light     92   $0.00010  $0.00015    $0.00023  $0.00052      73%                     46%                            442
+   reply reader                             light    330   $0.00002  $0.00002    $0.00008  $0.00017      85%                     88%                            118
+   open-requirement check                   light    142   $0.00007  $0.00010    $0.00010  $0.00017      59%                      0%                            186
+   decline review                           light     10   $0.00102  $0.00114    $0.00145  $0.00221      60%                      0%                           2772
+   shape reader                             light    142   $0.00007  $0.00008    $0.00008  $0.00011      56%                      0%                            112
+   alternates                               heavy      2   $0.00409  $0.00429    $0.00170  $0.00259      29%                      0%                            106
+   note reader                              light      2   $0.00005  $0.00006    $0.00025  $0.00042      82%                      0%                            417
+   the first loop call of an episode    142 calls; cost median $0.00019, 90th pct $0.00243, largest $0.00379; prompt tokens median 4806; read from cache median 88%
+   later loop calls                     602 calls; cost median $0.00072, 90th pct $0.00142, largest $0.00530; prompt tokens median 13194; read from cache median 84%
+
+== 7. a guard read on these logs: the first call of an episode it would not have admitted ==
+   reserve for the ending: three gate rounds at $0.00069 and one note reading at $0.00047 = $0.0026   (a kind the stage lacks is stood in for by the light cart judgment's 90th percentile)
+   one-item cells: 120 episodes, 95 passed
+      level $0.0377 reserve $0.0000 foresight               : touched  13 ( 11%), of them passed  10; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0172; first refused: cart judgment, heavy 7, decline review 6
+      level $0.0377 reserve $0.0000 seen or prior           : touched  16 ( 13%), of them passed  11; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0169; first refused: cart judgment, heavy 9, decline review 7
+      level $0.0377 reserve $0.0000 larger of seen and prior: touched  17 ( 14%), of them passed  12; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0167; first refused: cart judgment, heavy 10, decline review 7
+      level $0.0377 reserve $0.0026 larger of seen and prior: touched  24 ( 20%), of them passed  15; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0146; first refused: cart judgment, heavy 17, decline review 6, loop 1
+      level $0.0433 reserve $0.0000 foresight               : touched  10 (  8%), of them passed   7; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0213; first refused: decline review 5, cart judgment, heavy 5
+      level $0.0433 reserve $0.0000 seen or prior           : touched  13 ( 11%), of them passed  10; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0188; first refused: decline review 7, cart judgment, heavy 6
+      level $0.0433 reserve $0.0000 larger of seen and prior: touched  14 ( 12%), of them passed  11; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0180; first refused: decline review 7, cart judgment, heavy 7
+      level $0.0433 reserve $0.0026 larger of seen and prior: touched  15 ( 12%), of them passed  12; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0172; first refused: cart judgment, heavy 8, decline review 7
+      level $0.0489 reserve $0.0000 foresight               : touched   6 (  5%), of them passed   4; furthest past the level $0.0000; calls from the refused one to the end: median 2; spend that followed: median $0.0289; first refused: decline review 4, cart judgment, heavy 2
+      level $0.0489 reserve $0.0000 seen or prior           : touched  11 (  9%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0188; first refused: decline review 6, cart judgment, heavy 5
+      level $0.0489 reserve $0.0000 larger of seen and prior: touched  11 (  9%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0188; first refused: decline review 6, cart judgment, heavy 5
+      level $0.0489 reserve $0.0026 larger of seen and prior: touched  11 (  9%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0188; first refused: decline review 6, cart judgment, heavy 5
+   baskets: 22 episodes, 12 passed
+      level $0.0377 reserve $0.0000 foresight               : touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 10, loop 3
+      level $0.0377 reserve $0.0000 seen or prior           : touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 2; spend that followed: median $0.0188; first refused: cart judgment, heavy 8, loop 5
+      level $0.0377 reserve $0.0000 larger of seen and prior: touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 2; spend that followed: median $0.0188; first refused: cart judgment, heavy 8, loop 5
+      level $0.0377 reserve $0.0026 larger of seen and prior: touched  14 ( 64%), of them passed   9; furthest past the level $0.0000; calls from the refused one to the end: median 2; spend that followed: median $0.0186; first refused: loop 8, cart judgment, heavy 6
+      level $0.0433 reserve $0.0000 foresight               : touched  10 ( 45%), of them passed   6; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0176; first refused: cart judgment, heavy 8, loop 1, cart judgment, light 1
+      level $0.0433 reserve $0.0000 seen or prior           : touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0167; first refused: cart judgment, heavy 10, loop 3
+      level $0.0433 reserve $0.0000 larger of seen and prior: touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0167; first refused: cart judgment, heavy 10, loop 3
+      level $0.0433 reserve $0.0026 larger of seen and prior: touched  13 ( 59%), of them passed   8; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 10, loop 3
+      level $0.0489 reserve $0.0000 foresight               : touched   6 ( 27%), of them passed   5; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0183; first refused: cart judgment, heavy 6
+      level $0.0489 reserve $0.0000 seen or prior           : touched   7 ( 32%), of them passed   6; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 7
+      level $0.0489 reserve $0.0000 larger of seen and prior: touched   7 ( 32%), of them passed   6; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 7
+      level $0.0489 reserve $0.0026 larger of seen and prior: touched   7 ( 32%), of them passed   6; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 7
+   all: 142 episodes, 107 passed
+      level $0.0377 reserve $0.0000 foresight               : touched  26 ( 18%), of them passed  18; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0176; first refused: cart judgment, heavy 17, decline review 6, loop 3
+      level $0.0377 reserve $0.0000 seen or prior           : touched  29 ( 20%), of them passed  19; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0179; first refused: cart judgment, heavy 17, decline review 7, loop 5
+      level $0.0377 reserve $0.0000 larger of seen and prior: touched  30 ( 21%), of them passed  20; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0176; first refused: cart judgment, heavy 18, decline review 7, loop 5
+      level $0.0377 reserve $0.0026 larger of seen and prior: touched  38 ( 27%), of them passed  24; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0166; first refused: cart judgment, heavy 23, loop 9, decline review 6
+      level $0.0433 reserve $0.0000 foresight               : touched  20 ( 14%), of them passed  13; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0176; first refused: cart judgment, heavy 13, decline review 5, loop 1, cart judgment, light 1
+      level $0.0433 reserve $0.0000 seen or prior           : touched  26 ( 18%), of them passed  18; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0173; first refused: cart judgment, heavy 16, decline review 7, loop 3
+      level $0.0433 reserve $0.0000 larger of seen and prior: touched  27 ( 19%), of them passed  19; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0172; first refused: cart judgment, heavy 17, decline review 7, loop 3
+      level $0.0433 reserve $0.0026 larger of seen and prior: touched  28 ( 20%), of them passed  20; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0176; first refused: cart judgment, heavy 18, decline review 7, loop 3
+      level $0.0489 reserve $0.0000 foresight               : touched  12 (  8%), of them passed   9; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0188; first refused: cart judgment, heavy 8, decline review 4
+      level $0.0489 reserve $0.0000 seen or prior           : touched  18 ( 13%), of them passed  14; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0183; first refused: cart judgment, heavy 12, decline review 6
+      level $0.0489 reserve $0.0000 larger of seen and prior: touched  18 ( 13%), of them passed  14; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0183; first refused: cart judgment, heavy 12, decline review 6
+      level $0.0489 reserve $0.0026 larger of seen and prior: touched  18 ( 13%), of them passed  14; furthest past the level $0.0000; calls from the refused one to the end: median 1; spend that followed: median $0.0183; first refused: cart judgment, heavy 12, decline review 6
+
+== 8. four estimates of a call's cost, each call against its own estimate (whole episodes; kinds with 5 calls or more) ==
+   characters of a prompt for each prompt token: heavy: median 3.14, 10th pct 2.66, least 2.39; light: median 2.93, 10th pct 2.52, least 2.34
+   input rates of the source's table ($ a million tokens): heavy 2.0, claude-haiku-5.5 0.126, gpt-6-luna 0.125
+   each cell: share of calls the estimate covered / the worst shortfall / the mean excess where it covered
+   kind                                     model  calls   prior                          seen or prior                  larger of seen and prior       by size                     
+   loop                                     light    744    90% / $0.00380 / $0.00088    64% / $0.00377 / $0.00081    94% / $0.00377 / $0.00096   100% / $0.00000 / $0.00215
+   reply reader                             light    330    90% / $0.00019 / $0.00008    64% / $0.00024 / $0.00007    92% / $0.00019 / $0.00008   100% / $0.00002 / $0.00023
+   request reading                          heavy    142    90% / $0.00684 / $0.00121    90% / $0.00684 / $0.00121    90% / $0.00684 / $0.00121   100% / $0.00000 / $0.00885
+   shape reader                             light    142    90% / $0.00020 / $0.00002    90% / $0.00020 / $0.00002    90% / $0.00020 / $0.00002    98% / $0.00015 / $0.00007
+   open-requirement check                   light    142    90% / $0.00010 / $0.00010    90% / $0.00010 / $0.00010    90% / $0.00010 / $0.00010    99% / $0.00003 / $0.00013
+   question plan                            heavy    142    90% / $0.00613 / $0.00740    90% / $0.00613 / $0.00740    90% / $0.00613 / $0.00740    99% / $0.00013 / $0.00949
+   cart judgment, light                     light     92    90% / $0.00259 / $0.00034    90% / $0.00259 / $0.00034    90% / $0.00259 / $0.00034    96% / $0.00152 / $0.00049
+   cart judgment, heavy                     heavy     52    90% / $0.00517 / $0.00598    90% / $0.00517 / $0.00571    90% / $0.00517 / $0.00599   100% / $0.00000 / $0.00935
+   decline review                           light     10   100% / $0.00000 / $0.00082    80% / $0.00051 / $0.00080   100% / $0.00000 / $0.00082   100% / $0.00000 / $0.00127
+   decline review                           heavy      7   100% / $0.00000 / $0.00442   100% / $0.00000 / $0.00442   100% / $0.00000 / $0.00442   100% / $0.00000 / $0.00541

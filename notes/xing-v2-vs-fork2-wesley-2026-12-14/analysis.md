@@ -101,6 +101,12 @@ code) or **INFERRED** (my reasoning from them).
 **Not done.**
 - **XING v2 was not run.** Its spend per call is an estimate from its own rate table and our lineage's token logs
   (section 5.1); what is measured is that the validator stopped 25 of its episodes for a spent run key in race 53.
+  - *Corrected on December 14, 07:10 UTC:* XING v2 has since been run on the replica, 142 episodes with every call
+    logged ([`fork3-plan.md`](fork3-plan.md), section 3). **The estimates of spend in this study were two to
+    three times too high**: a one-item episode costs $0.017 at the median (estimated here at $0.03 to $0.07) and
+    the request reading $0.0045 (estimated at $0.014 to $0.026). The dearest calls are the question plan, which
+    grows with the number of goals, and the cart judgment, not the request reading. Where sections 5.1 and 8.1
+    reason from the estimate, the plan's section 3 replaces them.
 - **Race request texts are not public** (decision D44), so nothing here reads a race request.
 - **Readings R6 and R8 of the registered readout** (hearing where the plan stays on the heavy model; the stage of
   loss on tasks with nothing hidden) were not run; they need the registered scripts moved to the race-53 harvest.
@@ -472,6 +478,9 @@ on the results.
   one-item episode at $0.03 to $0.05 on an "any" pick and $0.05 to $0.07 on a cheapest pick, a four-item episode at
   $0.055 to $0.085, and the sonnet brief alone at $0.014 to $0.026 ([`reads/runtime.md`](reads/runtime.md),
   section 2). The realistic worst case of one episode is $0.08 to $0.10; nothing in the code guarantees a ceiling.
+  - *Corrected on December 14, 07:10 UTC, by measurement* ([`fork3-plan.md`](fork3-plan.md), section 3): a
+    one-item episode costs $0.017 at the median ($0.021 mean, $0.063 at most in 120), a basket of three goals
+    $0.053, the request reading $0.0045. The largest episode of 142 cost $0.071.
 - **What is measured**: in race 53 the run key was spent on both validators (section 4.7).
 - **The effort switch on long tasks is about time**: A v4's comment gives 10 to 11 seconds a turn at high, 7.7 at
   medium and 7.1 with none.
@@ -724,6 +733,10 @@ behind switches that are off out; the profile stamp in the returned dialogue out
 - *The one saving that could keep the rule as it stands:* the reading of the request is the dearest single call.
   Whether haiku at high effort reads a request as well as sonnet at medium is a paired test of one arm; if it
   does, about a third of an episode's estimated spend is gone and $0.0377 comes within reach.
+  - *Corrected on December 14, 07:10 UTC, by measurement:* the request reading is not the dearest call. It costs
+    $0.0045 at the median; the question plan ($0.005, $0.013 and $0.019 at one, two and three goals) and the
+    heavy cart judgment ($0.014) cost more. The level was decided by the registered rule: $0.0489
+    ([`fork3-plan.md`](fork3-plan.md), sections 3.4 and 6).
 - *Judge:* no episode above the ceiling; the projected run total with the validator's share; passes paired
   against XING v2 unmodified, cell by cell.
 
@@ -810,6 +823,11 @@ behind switches that are off out; the profile stamp in the returned dialogue out
 - **The matrix may not show XING v2's race level** (it did not show fork_2's deficit). Then only the race judges.
 
 ## 9. Decisions that are the user's
+
+**Taken on December 14, about 06:20 UTC** (after this document was written): XING v2 becomes the third fork; the
+ceiling follows the recommendation of point 2; whether v18 races stays the user's decision; the hotkey is decided
+after the build, with ridge/hot1 foreseen. They are recorded, with the plan that follows from them, in
+[fork3-plan.md](fork3-plan.md). The points below are kept as they were put to the user.
 
 1. **Whether XING v2 is forked as the third fork line.** Recommended. By the fork rules a team member records the
    selection, and the builds are Kevin's.

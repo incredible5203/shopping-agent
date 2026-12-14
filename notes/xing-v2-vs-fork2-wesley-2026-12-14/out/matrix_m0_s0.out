@@ -1,0 +1,249 @@
+######## xing2 against wide (seed 0)
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-14/m0-ctx: one-item episodes 720, baskets 132; arms ['wide', 'xing2']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                wide                             xing2
+   A            27/30  90.0% [90.0%; 0.0]        26/30  86.7% [86.7%; 0.0]
+   B            17/30  56.7% [73.9%; 7.0]        22/30  73.3% [81.5%; 3.0]
+   C            26/30  86.7% [86.7%; 0.0]        26/30  86.7% [86.7%; 0.0]
+   D            19/30  63.3% [79.2%; 6.0]        21/30  70.0% [70.0%; 0.0]
+   ALL                 74.2% [83.2%; 3.2]               79.2% [81.2%; 0.8]
+   B,C,D               68.9% [80.5%; 4.3]               76.7% [79.3%; 1.0]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        0/0                               0/0           
+   B                        0/0                               0/0           
+   C                        0/0                               0/0           
+   D                        0/0                               0/0           
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   xing2 against wide
+      cell A: pairs  30; xing2 only  2, wide only  3; net  -1 (-3.3%); z = -0.45; p = 1.00   | both judged: 2 / 3
+      cell B: pairs  30; xing2 only  7, wide only  2; net  +5 (+16.7%); z = +1.67; p = 0.18   | both judged: 2 / 1
+      cell C: pairs  30; xing2 only  2, wide only  2; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 2 / 2
+      cell D: pairs  30; xing2 only  6, wide only  4; net  +2 (+6.7%); z = +0.63; p = 0.75   | both judged: 2 / 4
+      all cells: xing2 only 17, wide only 11; net +6; z = +1.13; p = 0.345   | both judged: 8 / 10, z = -0.47
+      race-like cells B, C, D: xing2 only 15, wide only 8; net +7; z = +1.46; p = 0.210   | both judged: 6 / 7, z = -0.28
+      basket goals (K cells): pairs 53; xing2 only 14, wide only 1; net +13; z = +3.36
+      THE RULE: race-like cells B, C, D and basket goals: xing2 only 29, wide only 9; net +20; z = +3.24   | every cell and basket goals: 31 / 12; z = +2.90
+      held-back needs heard on the same episodes: xing2 13 of 32, wide 17 of 32; episodes where xing2 heard more 2, fewer 6
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     wide                27.0            0.0            2.0            1.0            0.0            0.0            0.0            0.0         0.0             2.0
+   A     xing2               26.0            0.0            2.0            2.0            0.0            0.0            0.0            0.0         0.0             2.0
+   B     wide                17.0            0.0            3.0            2.0            1.0            0.0            0.0            7.0         0.0             2.0
+   B     xing2               22.0            0.0            1.0            3.0            1.0            0.0            0.0            3.0         0.0             1.0
+   C     wide                26.0            0.0            3.0            1.0            0.0            0.0            0.0            0.0         0.0             2.0
+   C     xing2               26.0            0.0            1.0            3.0            0.0            0.0            0.0            0.0         0.0             2.0
+   D     wide                19.0            0.0            2.0            2.0            1.0            0.0            0.0            6.0         0.0             2.0
+   D     xing2               21.0            0.0            3.0            6.0            0.0            0.0            0.0            0.0         0.0             2.0
+   ALL   wide                22.2            0.0            2.5            1.5            0.5            0.0            0.0            3.2         0.0             2.0
+   ALL   xing2               23.8            0.0            1.8            3.5            0.2            0.0            0.0            0.8         0.0             1.8
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     wide                        2.0                   0.0                   0.0                   0.0        0.0
+   A     xing2                       0.0                   1.0                   2.0                   0.0        2.0
+   B     wide                        4.0                   0.0                   6.0                   2.0        3.0
+   B     xing2                       0.0                   0.0                   6.0                   0.0        1.0
+   C     wide                        2.0                   0.0                   1.0                   0.0        1.0
+   C     xing2                       0.0                   0.0                   3.0                   0.0        1.0
+   D     wide                        2.0                   2.0                   6.0                   0.0        3.0
+   D     xing2                       1.0                   1.0                   5.0                   1.0        3.0
+   ALL   wide                        2.5                   0.5                   3.2                   0.5        1.8
+   ALL   xing2                       0.2                   0.5                   4.0                   0.2        1.8
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     wide         7 of   8 ( 88%)      3.00        0.00 / 0.00            18.5       18.6 /  6.8          0.0174 (0.0716)     100%         11 /   0            0          0         4
+   A     xing2        6 of   8 ( 75%)      3.00        0.00 / 0.00            21.2       22.9 /  8.6          0.0197 (0.0545)       0%          0 /   0            0          0        11
+   B     wide         4 of   8 ( 50%)      3.00        0.97 / 0.00            17.6       27.7 / 10.4          0.0214 (0.0739)     100%         13 /   1            0         19        23
+   B     xing2        3 of   8 ( 38%)      3.00        1.03 / 0.00            20.3       36.9 / 11.8          0.0209 (0.0633)       0%          0 /   0            0          0        26
+   C     wide         4 of   8 ( 50%)      3.00        0.00 / 1.47            19.9       21.7 /  7.9          0.0169 (0.0392)     100%         12 /   0            0          0        12
+   C     xing2        4 of   8 ( 50%)      3.00        0.00 / 1.37            19.1       21.6 /  9.3          0.0216 (0.0531)       0%          0 /   0            0          0        14
+   D     wide         2 of   8 ( 25%)      3.00        1.23 / 1.13            18.8       33.3 / 11.4          0.0211 (0.0732)     100%         12 /   0            0          0        24
+   D     xing2        0 of   8 (  0%)      3.00        0.97 / 0.83            18.9       38.0 / 11.5          0.0227 (0.0582)       0%          0 /   0            0          0        28
+   ALL   wide        17 of  32 ( 53%)      3.00        0.55 / 0.65            18.7       25.3 /  9.1          0.0192 (0.0739)     100%         48 /   1            0         19        63
+   ALL   xing2       13 of  32 ( 41%)      3.00        0.50 / 0.55            19.9       29.9 / 10.3          0.0212 (0.0633)       0%          0 /   0            0          0        79
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    wide         13        3       11 of  26 ( 42%)       5       1 of  8        44.5    0.0339 (0.0621)      100%          0          1
+   K2    xing2        13        7       19 of  26 ( 73%)       0       2 of  8        37.8    0.0357 (0.0555)        0%          0          0
+         goals paired, xing2 against wide: pairs 26; xing2 only 8, wide only 0; net +8; p = 0.01
+   K3    wide          9        3       17 of  27 ( 63%)       1       0 of  8        56.7    0.0339 (0.0652)      100%          0          1
+   K3    xing2         9        5       22 of  27 ( 81%)       0       2 of  8        64.9    0.0483 (0.0710)        0%          0          0
+         goals paired, xing2 against wide: pairs 27; xing2 only 6, wide only 1; net +5; p = 0.12
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   wide     episodes   142; longest  152.1; past 170 s: 0; above the ceiling: 23 (largest 0.0739)
+   xing2    episodes   142; longest  167.0; past 170 s: 0; above the ceiling: 26 (largest 0.0710)
+
+######## xing2 against v17 (seed 0)
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-14/m0-ctx: one-item episodes 720, baskets 132; arms ['v17', 'xing2']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                 v17                             xing2
+   A            25/30  83.3% [83.3%; 0.0]        26/30  86.7% [86.7%; 0.0]
+   B            16/30  53.3% [69.6%; 7.0]        22/30  73.3% [81.5%; 3.0]
+   C            25/30  83.3% [83.3%; 0.0]        26/30  86.7% [86.7%; 0.0]
+   D            22/30  73.3% [81.5%; 3.0]        21/30  70.0% [70.0%; 0.0]
+   ALL                 73.3% [80.0%; 2.5]               79.2% [81.2%; 0.8]
+   B,C,D               70.0% [78.8%; 3.3]               76.7% [79.3%; 1.0]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        0/0                               0/0           
+   B                        0/0                               0/0           
+   C                        0/0                               0/0           
+   D                        0/0                               0/0           
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   xing2 against v17
+      cell A: pairs  30; xing2 only  4, v17 only  3; net  +1 (+3.3%); z = +0.38; p = 1.00   | both judged: 4 / 3
+      cell B: pairs  30; xing2 only 10, v17 only  4; net  +6 (+20.0%); z = +1.60; p = 0.18   | both judged: 4 / 3
+      cell C: pairs  30; xing2 only  1, v17 only  0; net  +1 (+3.3%); z = +1.00; p = 1.00   | both judged: 1 / 0
+      cell D: pairs  30; xing2 only  3, v17 only  4; net  -1 (-3.3%); z = -0.38; p = 1.00   | both judged: 1 / 4
+      all cells: xing2 only 18, v17 only 11; net +7; z = +1.30; p = 0.265   | both judged: 10 / 10, z = +0.00
+      race-like cells B, C, D: xing2 only 14, v17 only 8; net +6; z = +1.28; p = 0.286   | both judged: 6 / 7, z = -0.28
+      basket goals (K cells): pairs 53; xing2 only 4, v17 only 5; net -1; z = -0.33
+      THE RULE: race-like cells B, C, D and basket goals: xing2 only 18, v17 only 13; net +5; z = +0.90   | every cell and basket goals: 22 / 16; z = +0.97
+      held-back needs heard on the same episodes: xing2 13 of 32, v17 15 of 32; episodes where xing2 heard more 5, fewer 7
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     v17                 25.0            0.0            3.0            1.0            1.0            0.0            0.0            0.0         0.0             2.0
+   A     xing2               26.0            0.0            2.0            2.0            0.0            0.0            0.0            0.0         0.0             2.0
+   B     v17                 16.0            0.0            1.0            2.0            4.0            0.0            0.0            7.0         0.0             2.0
+   B     xing2               22.0            0.0            1.0            3.0            1.0            0.0            0.0            3.0         0.0             1.0
+   C     v17                 25.0            0.0            2.0            3.0            0.0            0.0            0.0            0.0         0.0             2.0
+   C     xing2               26.0            0.0            1.0            3.0            0.0            0.0            0.0            0.0         0.0             2.0
+   D     v17                 22.0            0.0            1.0            3.0            1.0            0.0            0.0            3.0         0.0             2.0
+   D     xing2               21.0            0.0            3.0            6.0            0.0            0.0            0.0            0.0         0.0             2.0
+   ALL   v17                 22.0            0.0            1.8            2.2            1.5            0.0            0.0            2.5         0.0             2.0
+   ALL   xing2               23.8            0.0            1.8            3.5            0.2            0.0            0.0            0.8         0.0             1.8
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     v17                         3.0                   0.0                   1.0                   0.0        1.0
+   A     xing2                       0.0                   1.0                   2.0                   0.0        2.0
+   B     v17                         3.0                   0.0                   9.0                   1.0        5.0
+   B     xing2                       0.0                   0.0                   6.0                   0.0        1.0
+   C     v17                         3.0                   0.0                   1.0                   0.0        1.0
+   C     xing2                       0.0                   0.0                   3.0                   0.0        1.0
+   D     v17                         1.0                   1.0                   4.0                   1.0        3.0
+   D     xing2                       1.0                   1.0                   5.0                   1.0        3.0
+   ALL   v17                         2.5                   0.2                   3.8                   0.5        2.5
+   ALL   xing2                       0.2                   0.5                   4.0                   0.2        1.8
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     v17          5 of   8 ( 62%)      3.00        0.00 / 0.00            17.6       17.5 /  6.7          0.0139 (0.0337)     100%         10 /   0            0          0         5
+   A     xing2        6 of   8 ( 75%)      3.00        0.00 / 0.00            21.2       22.9 /  8.6          0.0197 (0.0545)       0%          0 /   0            0          0        11
+   B     v17          5 of   8 ( 62%)      3.00        1.13 / 0.00            18.0       28.8 /  9.5          0.0142 (0.0272)     100%         11 /   0            0          0        22
+   B     xing2        3 of   8 ( 38%)      3.00        1.03 / 0.00            20.3       36.9 / 11.8          0.0209 (0.0633)       0%          0 /   0            0          0        26
+   C     v17          3 of   8 ( 38%)      3.00        0.00 / 1.43            18.0       19.7 /  7.7          0.0133 (0.0257)     100%          9 /   0            0          0        12
+   C     xing2        4 of   8 ( 50%)      3.00        0.00 / 1.37            19.1       21.6 /  9.3          0.0216 (0.0531)       0%          0 /   0            0          0        14
+   D     v17          2 of   8 ( 25%)      3.00        1.13 / 1.10            18.5       32.6 / 12.3          0.0151 (0.0297)     100%          8 /   0            0          0        24
+   D     xing2        0 of   8 (  0%)      3.00        0.97 / 0.83            18.9       38.0 / 11.5          0.0227 (0.0582)       0%          0 /   0            0          0        28
+   ALL   v17         15 of  32 ( 47%)      3.00        0.57 / 0.63            18.1       24.6 /  9.0          0.0141 (0.0337)     100%         38 /   0            0          0        63
+   ALL   xing2       13 of  32 ( 41%)      3.00        0.50 / 0.55            19.9       29.9 / 10.3          0.0212 (0.0633)       0%          0 /   0            0          0        79
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    v17          13        9       22 of  26 ( 85%)       0       2 of  8        27.5    0.0188 (0.0345)      100%          0          3
+   K2    xing2        13        7       19 of  26 ( 73%)       0       2 of  8        37.8    0.0357 (0.0555)        0%          0          0
+         goals paired, xing2 against v17: pairs 26; xing2 only 1, v17 only 4; net -3; p = 0.38
+   K3    v17           9        4       20 of  27 ( 74%)       0       1 of  8        53.4    0.0171 (0.0295)        0%          9          4
+   K3    xing2         9        5       22 of  27 ( 81%)       0       2 of  8        64.9    0.0483 (0.0710)        0%          0          0
+         goals paired, xing2 against v17: pairs 27; xing2 only 3, v17 only 1; net +2; p = 0.62
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   v17      episodes   142; longest  150.7; past 170 s: 0; above the ceiling: 0 (largest 0.0345)
+   xing2    episodes   142; longest  167.0; past 170 s: 0; above the ceiling: 26 (largest 0.0710)
+
+######## xing2 against v18b (seed 0)
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-14/m0-ctx: one-item episodes 720, baskets 132; arms ['v18b', 'xing2']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                v18b                             xing2
+   A            27/30  90.0% [93.1%; 1.0]        26/30  86.7% [86.7%; 0.0]
+   B            18/30  60.0% [81.8%; 8.0]        22/30  73.3% [81.5%; 3.0]
+   C            25/30  83.3% [83.3%; 0.0]        26/30  86.7% [86.7%; 0.0]
+   D            20/30  66.7% [80.0%; 5.0]        21/30  70.0% [70.0%; 0.0]
+   ALL                 75.0% [84.9%; 3.5]               79.2% [81.2%; 0.8]
+   B,C,D               70.0% [81.8%; 4.3]               76.7% [79.3%; 1.0]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        0/0                               0/0           
+   B                        0/0                               0/0           
+   C                        0/0                               0/0           
+   D                        0/0                               0/0           
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   xing2 against v18b
+      cell A: pairs  30; xing2 only  2, v18b only  3; net  -1 (-3.3%); z = -0.45; p = 1.00   | both judged: 1 / 3
+      cell B: pairs  30; xing2 only  7, v18b only  3; net  +4 (+13.3%); z = +1.26; p = 0.34   | both judged: 0 / 2
+      cell C: pairs  30; xing2 only  2, v18b only  1; net  +1 (+3.3%); z = +0.58; p = 1.00   | both judged: 2 / 1
+      cell D: pairs  30; xing2 only  6, v18b only  5; net  +1 (+3.3%); z = +0.30; p = 1.00   | both judged: 1 / 5
+      all cells: xing2 only 17, v18b only 12; net +5; z = +0.93; p = 0.458   | both judged: 4 / 11, z = -1.81
+      race-like cells B, C, D: xing2 only 15, v18b only 9; net +6; z = +1.22; p = 0.307   | both judged: 3 / 8, z = -1.51
+      basket goals (K cells): pairs 53; xing2 only 4, v18b only 4; net +0; z = +0.00
+      THE RULE: race-like cells B, C, D and basket goals: xing2 only 19, v18b only 13; net +6; z = +1.06   | every cell and basket goals: 21 / 16; z = +0.82
+      held-back needs heard on the same episodes: xing2 13 of 32, v18b 17 of 32; episodes where xing2 heard more 3, fewer 7
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     v18b                27.0            0.0            1.0            1.0            0.0            0.0            0.0            1.0         0.0             2.0
+   A     xing2               26.0            0.0            2.0            2.0            0.0            0.0            0.0            0.0         0.0             2.0
+   B     v18b                18.0            0.0            1.0            2.0            1.0            0.0            0.0            8.0         0.0             2.0
+   B     xing2               22.0            0.0            1.0            3.0            1.0            0.0            0.0            3.0         0.0             1.0
+   C     v18b                25.0            0.0            2.0            3.0            0.0            0.0            0.0            0.0         0.0             2.0
+   C     xing2               26.0            0.0            1.0            3.0            0.0            0.0            0.0            0.0         0.0             2.0
+   D     v18b                20.0            0.0            2.0            3.0            0.0            0.0            0.0            5.0         0.0             2.0
+   D     xing2               21.0            0.0            3.0            6.0            0.0            0.0            0.0            0.0         0.0             2.0
+   ALL   v18b                22.5            0.0            1.5            2.2            0.2            0.0            0.0            3.5         0.0             2.0
+   ALL   xing2               23.8            0.0            1.8            3.5            0.2            0.0            0.0            0.8         0.0             1.8
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     v18b                        1.0                   0.0                   1.0                   0.0        0.0
+   A     xing2                       0.0                   1.0                   2.0                   0.0        2.0
+   B     v18b                        2.0                   2.0                   7.0                   0.0        2.0
+   B     xing2                       0.0                   0.0                   6.0                   0.0        1.0
+   C     v18b                        3.0                   0.0                   1.0                   0.0        0.0
+   C     xing2                       0.0                   0.0                   3.0                   0.0        1.0
+   D     v18b                        3.0                   0.0                   6.0                   0.0        1.0
+   D     xing2                       1.0                   1.0                   5.0                   1.0        3.0
+   ALL   v18b                        2.2                   0.5                   3.8                   0.0        0.8
+   ALL   xing2                       0.2                   0.5                   4.0                   0.2        1.8
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     v18b         7 of   8 ( 88%)      3.00        0.00 / 0.00            18.1       19.0 /  6.5          0.0131 (0.0217)     100%         11 /   1            0          1         6
+   A     xing2        6 of   8 ( 75%)      3.00        0.00 / 0.00            21.2       22.9 /  8.6          0.0197 (0.0545)       0%          0 /   0            0          0        11
+   B     v18b         5 of   8 ( 62%)      3.00        1.07 / 0.00            19.8       30.5 /  9.8          0.0145 (0.0274)     100%         11 /   0            0          0        27
+   B     xing2        3 of   8 ( 38%)      3.00        1.03 / 0.00            20.3       36.9 / 11.8          0.0209 (0.0633)       0%          0 /   0            0          0        26
+   C     v18b         3 of   8 ( 38%)      3.00        0.00 / 1.47            17.7       17.1 /  8.4          0.0129 (0.0260)     100%          9 /   0            0          0        10
+   C     xing2        4 of   8 ( 50%)      3.00        0.00 / 1.37            19.1       21.6 /  9.3          0.0216 (0.0531)       0%          0 /   0            0          0        14
+   D     v18b         2 of   8 ( 25%)      3.00        1.10 / 1.17            17.3       28.3 / 10.0          0.0146 (0.0333)     100%         10 /   0            0         23        26
+   D     xing2        0 of   8 (  0%)      3.00        0.97 / 0.83            18.9       38.0 / 11.5          0.0227 (0.0582)       0%          0 /   0            0          0        28
+   ALL   v18b        17 of  32 ( 53%)      3.00        0.54 / 0.66            18.2       23.7 /  8.7          0.0138 (0.0333)     100%         41 /   1            0         24        69
+   ALL   xing2       13 of  32 ( 41%)      3.00        0.50 / 0.55            19.9       29.9 / 10.3          0.0212 (0.0633)       0%          0 /   0            0          0        79
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    v18b         13        6       19 of  26 ( 73%)       0       1 of  8        30.7    0.0178 (0.0243)      100%          0          5
+   K2    xing2        13        7       19 of  26 ( 73%)       0       2 of  8        37.8    0.0357 (0.0555)        0%          0          0
+         goals paired, xing2 against v18b: pairs 26; xing2 only 3, v18b only 3; net +0; p = 1.00
+   K3    v18b          9        6       22 of  27 ( 81%)       0       1 of  8        36.0    0.0143 (0.0268)        0%          9          1
+   K3    xing2         9        5       22 of  27 ( 81%)       0       2 of  8        64.9    0.0483 (0.0710)        0%          0          0
+         goals paired, xing2 against v18b: pairs 27; xing2 only 1, v18b only 1; net +0; p = 1.00
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   v18b     episodes   142; longest  156.7; past 170 s: 0; above the ceiling: 0 (largest 0.0333)
+   xing2    episodes   142; longest  167.0; past 170 s: 0; above the ceiling: 26 (largest 0.0710)
+
