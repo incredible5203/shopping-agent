@@ -1,0 +1,49 @@
+base      forks/fork_2/agent_v17.py
+candidate notes/fork2-phase1-phase2-wesley-2026-12-13/arms/arm_v18_ref.py
+checks run on both: 38; the same output: 34; different: 4; left out (they write files or need run records): brief_conflicts, cost_replay, held_back_reveals, hidden_needs, lead_allocation, race_shopper, review_v10_cases, review_v9_cases, subject_shopper, value_match
+the same: approval_proof [passed 3 of 4]; authority_r1_r2 [passed 13 of 13]; budgets [passed 7 of 7]; caps [passed 5 of 5]; ceiling [passed 7 of 7]; d123_replay [passed]; finish [passed 10 of 13]; heard_named [passed]; hearing_layer [passed 0 of 1]; interview [passed 1 of 4]; items [passed 5 of 5]; nested_schemas [passed 7 of 7]; no_wrong_decline [passed 1 of 3]; order_gate [passed 0 of 6 (no order gate in this source)]; overrule_strict [passed 20 of 20]; pick_code [this agent has no code pick (D1 not built)]; plan_room [passed 5 of 5]; process_steps [passed 6 of 8]; purchase_validation [passed 1 of 7]; refusals [passed 5 of 5]; review_v4_cases [passed 61 of 62]; review_v5_cases [passed 12 of 14]; silent_search [passed 2 of 2]; source_width [passed 10 of 10]; step_wordings [AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SE]; twin_keys [passed 4 of 4]; twin_pair [AttributeError: 'Loom' object has no attribute 'twin_pair']; vocab_binding [passed]; check_overrule [passed 5 of 5]; choose_told [passed 1 of 6]; decline_tasks [passed 3 of 3]; decline_verify [passed 9 of 9]; late_buy [passed 2 of 4]; near_hold_cases [passed 8 of 8]
+
+=== evidence
+   base:      passed 9 of 13
+   candidate: passed 5 of 13
+      -ok  one shelf and one brand in view: the shelf field is the shelf | aisle_name
+      +BAD one shelf and one brand in view: the shelf field is the shelf | brand
+      -ok  "formal, not casual": casual is ruled out, formal is proven | ('occasion: formal, not casual', True)
+      -ok  "100% cotton, nothing blended": the blend is ruled out, pure cotton is proven | ('material: 100% cotton, nothing blended', True)
+      -ok  an excluded list in parentheses, no listing saying slip-on, lines the model read: the buckle is ruled out, hook and loop is not | ('fastening: slip-on only (no laces, buckles or straps)', '')
+      +BAD "formal, not casual": casual is ruled out, formal is proven | ('occasion: formal, not casual', False)
+      +BAD "100% cotton, nothing blended": the blend is ruled out, pure cotton is proven | ('material: 100% cotton, nothing blended', False)
+      +BAD an excluded list in parentheses, no listing saying slip-on, lines the model read: the buckle is ruled out, hook and loop is not | ('', '')
+      -passed 9 of 13
+      +passed 5 of 13
+
+=== finish_rule
+   base:      passed 4 of 6
+   candidate: passed 3 of 6
+      -ok  the older holds do not hold the model's "single" line where no listing states "single can" | None
+      +BAD the older holds do not hold the model's "single" line where no listing states "single can" | ('pack type: single can or single bottle', 'pack type=single')
+      -passed 4 of 6
+      +passed 3 of 6
+
+=== picks
+   base:      passed 8 of 8
+   candidate: passed 8 of 8
+      -ok  a jam line no record proves gets the strawberry jams no record rules out, not itself, at most three | (['p-b00001', 'p-b00003'], 'r: strawberry\np-b00001 (listings of item 2 that no record rules out, for a line no record proves): Jam listing p-b00001 with
+      -ok  "not short" on a shelf that states sleeve length: a cheaper listing silent on it is not shown; a cheaper one stating it is | ts):
+      -p-e00003 (cheaper than p-e00001 and stating nothing against item 1): Sweatshirts listing p-e00003 with a long descriptive title for the store page | price 2500 | size: Large | sleeve length: long
+      +ok  a jam line no record proves gets the strawberry jams no record rules out, not itself, at most three | (['p-b00001', 'p-b00003'], 'b00001 (listings of item 2 that no record rules out, for a line no record proves): Jam listing p-b00001 with a long descripti
+      +ok  "not short" on a shelf that states sleeve length: a cheaper listing silent on it is not shown; a cheaper one stating it is | han p-e00001 and stating nothing against item 1): Sweatshirts listing p-e00003 with a long descriptive title for the store page | 
+
+=== reading
+   base:      passed 8 of 9
+   candidate: passed 5 of 9
+      -ok  capability: "-6.00 to +6.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": true}}
+      -ok  capability: "+/- 8.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": true}}
+      +BAD capability: "-6.00 to +6.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": false}}
+      +BAD capability: "+/- 8.00" reaches +/- 6.00: proven | {"got": {"ruled_out": false, "proven": false}}
+      -ok  capability verb: "120 kg" reaches "supports up to 100 kg": proven | {"got": {"ruled_out": false, "proven": true}}
+      -ok  plain limit: "25 mm" for "up to 30 mm" is not ruled out (unchanged reading) | {"got": {"ruled_out": false, "proven": true}}
+      +BAD capability verb: "120 kg" reaches "supports up to 100 kg": proven | {"got": {"ruled_out": false, "proven": false}}
+      +ok  plain limit: "25 mm" for "up to 30 mm" is not ruled out (unchanged reading) | {"got": {"ruled_out": false, "proven": false}}
+      -passed 8 of 9
+      +passed 5 of 9

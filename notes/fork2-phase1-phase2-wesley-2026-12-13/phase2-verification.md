@@ -65,10 +65,12 @@ records named beside it. Statements are marked **MEASURED** or **INFERRED**.
    - **The guard's estimates** can be lowered without any gain, and not safely.
 6. **The largest lever found today is not in the review's phase 2 at all: the cart judgment under the team's
    ceiling.** The source at its own spend limits passes 73.8% of one-item episodes on the replica and 67.7% under
-   the ceiling, and neither v17 nor any arm of the chain wins the lost tasks back; v17's cheaper judgment is not
-   shown the cheaper listings ([phase 1 plan, section 4.3](phase1-plan.md)). Prototypes of a judgment that reads
-   those listings and stays under the ceiling win them back: 27 to 30 passes of 32 on the two tasks, against
-   v17's 16 ([phase 1 plan, section 4.6.1](phase1-plan.md)).
+   the ceiling, and neither v17 nor any arm of the chain wins the lost tasks back; v17's cheaper judgment is
+   shown the cheaper listing without its category and takes it for another kind of product
+   ([phase 1 plan, section 4.3](phase1-plan.md), as corrected on December 14: the first version said the listing
+   was kept out of the judge's view). Prototypes of a judgment that is told the category and stays under the
+   ceiling win them back: 27 to 30 passes of 32 on the two tasks, against v17's 16
+   ([phase 1 plan, section 4.6.1](phase1-plan.md)).
 7. **The API key's total limit of $100 was reached during the first run of the last two tests**, and the user
    raised it to $250 on the same evening. Both tests were then run again whole, in new folders; the figures here
    are from those runs. The cut-off runs are kept and are read by no report.
@@ -287,9 +289,10 @@ held-back property, by how the question names it:
   section 6.4 shows the model does it when told to, and not otherwise.
 - **The same pattern shows in two other places today (INFERRED).** Class P, which reads records by code, loses in
   the cell where fact keys and values are spelt differently (7 wins, 19 losses) and nowhere else. v17's cart judge
-  is shown only the listings its code has not ruled out, and misses the cheaper fit that the source's judge reads
-  for itself ([phase 1 plan, section 4.3](phase1-plan.md)). In each case a reading by code stands where the model
-  read before.
+  is shown each cheaper listing as a short record that the code composes, without the listing's category, and
+  misses the cheaper fit that the source's judge finds in the full record
+  ([phase 1 plan, section 4.3](phase1-plan.md), corrected on December 14). In each case a reading by code stands
+  where the model read before.
 
 ### 3.7 After a first answer: names that draw it again, and names left behind (MEASURED)
 
@@ -464,7 +467,7 @@ assumption stated. **INFERRED** unless marked.
 | **H4** | The planner picks among the keys it has read, and nothing else (section 3.5) | "an unwritten preference may be on a property that no listing names" | every world: all 331 known held-back properties are on a listing key | 0.2 to 0.9 |
 | **S1** | The model writes a misspelt key's name in its proper spelling, and the question says that (section 3.6; final form in section 6.6) | "a key's spelling is the property's name" | every world; it acts only where keys are misspelt | close to nothing in the races seen: 2 of 331 held-back properties have a spelling twin, and on the keys of the 360 race tasks the final form respells three run-together keys; the only one near a held-back property has its properly spelt twin listed beside it |
 | **H5** | After a reply that reveals one name of a list, the names behind it stay open and lead the next question (section 3.7) | "a reply to a short list speaks for every name in it" | every world: the shopper answers the first subject it holds, and reveals a second one in the same reply half the time | about 0.3: three properties of the source in four races were left behind an answered name and never heard, and a run on such a task passes only when it hears them all (MEASURED) |
-| **J1** | A cart judgment under the team's ceiling that reads the cheaper listings itself, and whose naming of a better listing is not undone by a second review on the light model ([phase 1 plan, 4.3 and 4.6.1](phase1-plan.md)) | for a fork under the ceiling: "a second review will settle it", and in v17 "the code may choose what the judge is shown" | wherever the rule is the cheapest and pages are unsorted | not a gain over the source, which has it at its own limits: it is what a fork under the ceiling is missing. On the replica 6 points of one-item passes for the source's design; prototypes win back the two tasks concerned (27 to 30 of 32 against v17's 16) with no episode above the ceiling. In races 50 to 52 `train` lost 2.3 runs a race as "not the best option" with the accepted listing opened or carted, the source 0.25 (section 2.1) |
+| **J1** | A cart judgment under the team's ceiling that is told each cheaper listing's category, and whose naming of a better listing is not undone by a second review on the light model ([phase 1 plan, 4.3 and 4.6.1](phase1-plan.md), fifth design) | for a fork under the ceiling: "a second review will settle it", and in v17 "a short record of title, price and the needed properties tells the judge enough" | wherever the rule is the cheapest and pages are unsorted | not a gain over the source, which has it at its own limits: it is what a fork under the ceiling is missing. On the replica 6 points of one-item passes for the source's design; prototypes win back the two tasks concerned (27 to 30 of 32 against v17's 16) with no episode above the ceiling. In races 50 to 52 `train` lost 2.3 runs a race as "not the best option" with the accepted listing opened or carted, the source 0.25 (section 2.1) |
 
 - **H1 is the only one that leans on a regularity of the worlds seen**, and by the team's rule it cannot be built
   on that alone. What would make it sound is a way to know the shopper's kind before the first message. Some
@@ -902,7 +905,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
 **Phase 2, restated.**
 
 1. **First, outside phase 2: the cart judgment under the ceiling** (J1; [phase 1 plan](phase1-plan.md), sections
-   4.6.1 and 5). It is the largest effect measured today, it is a parity item, and a prototype of it exists.
+   4.6.1 and 5). It is the largest effect measured today, it is a parity item, and a prototype of it exists. It
+   and the planner rule of point 4 are the two changes of [the v18 briefing](v18-briefing.md).
 2. **Find out whether the shopper's kind can be known before the first message.** It is worth more than any rule
    here: lists are refused 41% to 64% of the time in 7 of 12 worlds, and the source loses a message to learn it.
    Two places to look, both free: the practice world's tasks (decision D44 allows reading them) for request

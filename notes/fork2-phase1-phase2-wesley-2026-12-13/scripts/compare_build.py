@@ -1,12 +1,14 @@
 """A candidate build against a reference arm, function by function, with docstrings left out of the comparison.
 
-For the builder of v18 (v18-briefing.md): the candidate is built from v17's bytes, the reference
-(arms/arm_v18_ref.py) from the source's text with the fork's changes added, so the two should hold the same code.
-Prints the functions that differ, the functions only one of them has, and the module-level constants that differ.
-Three source helpers in the reference are expected to be missing from a build, because nothing calls them there:
-CartLines.cheaper_read, CartLines.others, CartLines.showing_order.
+For the builder of v18 (v18-briefing.md). The default reference is arms/v17_j5k6.py: v17 with the cart judgment
+in its fifth design and the planner rule in its final form. A build of v18 should hold the same code. Prints the
+functions that differ, the functions only one of them has, and the module-level constants that differ.
 
-usage: python3 -I -B compare_build.py CANDIDATE [REFERENCE]      (default reference: arms/arm_v18_ref.py)
+Against arms/arm_v18_ref.py (the same with seven functions of class P returned to the source) three source helpers
+are expected to be missing from a build, because nothing calls them: CartLines.cheaper_read, CartLines.others,
+CartLines.showing_order.
+
+usage: python3 -I -B compare_build.py CANDIDATE [REFERENCE]      (default reference: arms/v17_j5k6.py)
 """
 import ast
 import os
@@ -15,7 +17,7 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 candidate = sys.argv[1]
-reference = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'arms', 'arm_v18_ref.py')
+reference = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'arms', 'v17_j5k6.py')
 EXPECTED_ONLY_IN_REFERENCE = {'CartLines.cheaper_read', 'CartLines.others', 'CartLines.showing_order'}
 
 
@@ -55,7 +57,7 @@ const_diff = sorted(k for k in set(cc) | set(rc) if cc.get(k) != rc.get(k))
 print(f'candidate {candidate}: {len(cf)} functions, {os.path.getsize(candidate)} bytes; reference {os.path.relpath(reference)}: {len(rf)} functions')
 print(f'functions that differ (docstrings aside): {len(differ)}' + (': ' + ', '.join(differ) if differ else ''))
 print(f'only in the reference: {len(only_ref)}' + (': ' + ', '.join(only_ref) if only_ref else '')
-      + ('   (as expected: the three source helpers nothing calls)' if set(only_ref) == EXPECTED_ONLY_IN_REFERENCE else ''))
+      + ('   (the three source helpers nothing calls)' if only_ref and set(only_ref) == EXPECTED_ONLY_IN_REFERENCE else ''))
 print(f'only in the candidate: {len(only_cand)}' + (': ' + ', '.join(only_cand) if only_cand else ''))
 print(f'module constants that differ: {len(const_diff)}' + (': ' + ', '.join(const_diff) if const_diff else ''))
 same = not differ and not only_cand and not const_diff and set(only_ref) <= EXPECTED_ONLY_IN_REFERENCE

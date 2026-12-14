@@ -1,0 +1,262 @@
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e10: one-item episodes 3840, baskets 704; arms ['ctl', 'wide', 'v17', 'epm', 'ej4', 'v18j4', 'v18ref', 'v18b']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                 ctl                              wide                               v17                               epm                               ej4                             v18j4                            v18ref                              v18b
+   A     24/30 26/30 24/30 25/30  82.5% [84.6%; 0.8] 27/30 28/30 28/30 26/30  90.8% [90.8%; 0.0] 25/30 27/30 27/30 26/30  87.5% [88.2%; 0.2] 27/30 26/30 26/30 27/30  88.3% [88.3%; 0.0] 26/30 27/30 26/30 27/30  88.3% [90.6%; 0.8] 29/30 26/30 27/30 27/30  90.8% [92.4%; 0.5] 28/30 27/30 27/30 28/30  91.7% [91.7%; 0.0] 27/30 29/30 27/30 28/30  92.5% [94.1%; 0.5]
+   B     18/30 15/30 16/30 18/30  55.8% [69.8%; 6.0] 17/30 20/30 17/30 19/30  60.8% [78.5%; 6.8] 16/30 16/30 19/30 15/30  55.0% [71.0%; 6.8] 17/30 15/30 16/30 19/30  55.8% [68.4%; 5.5] 20/30 16/30 21/30 18/30  62.5% [76.5%; 5.5] 20/30 19/30 16/30 19/30  61.7% [76.3%; 5.8] 18/30 21/30 23/30 21/30  69.2% [83.0%; 5.0] 18/30 18/30 20/30 19/30  62.5% [78.1%; 6.0]
+   C     25/30 23/30 23/30 22/30  77.5% [78.2%; 0.2] 26/30 25/30 24/30 24/30  82.5% [83.2%; 0.2] 25/30 26/30 26/30 26/30  85.8% [85.8%; 0.0] 27/30 25/30 26/30 25/30  85.8% [85.8%; 0.0] 25/30 24/30 26/30 25/30  83.3% [84.0%; 0.2] 24/30 24/30 24/30 27/30  82.5% [84.6%; 0.8] 25/30 27/30 26/30 26/30  86.7% [86.7%; 0.0] 25/30 25/30 26/30 27/30  85.8% [85.8%; 0.0]
+   D     16/30 17/30 15/30 18/30  55.0% [64.1%; 4.2] 19/30 18/30 21/30 15/30  60.8% [74.5%; 5.5] 22/30 20/30 14/30 19/30  62.5% [70.8%; 3.5] 19/30 17/30 16/30 20/30  60.0% [67.9%; 3.5] 19/30 15/30 21/30 21/30  63.3% [75.2%; 4.8] 19/30 20/30 14/30 18/30  59.2% [68.3%; 4.0] 20/30 19/30 19/30 18/30  63.3% [75.2%; 4.8] 20/30 16/30 20/30 16/30  60.0% [75.0%; 6.0]
+   ALL                 67.7% [74.7%; 2.8]               73.8% [82.3%; 3.1]               72.7% [79.7%; 2.6]               72.5% [78.4%; 2.2]               74.4% [82.1%; 2.8]               73.5% [81.0%; 2.8]               77.7% [84.6%; 2.4]               75.2% [84.0%; 3.1]
+   B,C,D               62.8% [71.1%; 3.5]               68.1% [79.0%; 4.2]               67.8% [76.5%; 3.4]               67.2% [74.7%; 3.0]               69.7% [78.9%; 3.5]               67.8% [76.7%; 3.5]               73.1% [81.9%; 3.2]               69.4% [80.1%; 4.0]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        9/30                              4/30                              5/30                              5/30                              4/30                              4/30                              1/30                              4/30          
+   B                       14/30                             12/30                             16/30                             12/30                             18/30                             12/30                             12/30                             12/30          
+   C                        7/30                              5/30                              5/30                              5/30                              6/30                              8/30                              2/30                              4/30          
+   D                       11/30                             11/30                             14/30                             14/30                             15/30                             12/30                             12/30                             10/30          
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   wide against ctl
+      cell A: pairs 120; wide only 14, ctl only  4; net +10 (+8.3%); z = +2.36; p = 0.03   | both judged: 11 / 4
+      cell B: pairs 120; wide only 17, ctl only 11; net  +6 (+5.0%); z = +1.13; p = 0.34   | both judged: 11 / 3
+      cell C: pairs 120; wide only  9, ctl only  3; net  +6 (+5.0%); z = +1.73; p = 0.15   | both judged: 8 / 3
+      cell D: pairs 120; wide only 15, ctl only  8; net  +7 (+5.8%); z = +1.46; p = 0.21   | both judged: 11 / 3
+      all cells: wide only 55, ctl only 26; net +29; z = +3.22; p = 0.002   | both judged: 41 / 13, z = +3.81
+      race-like cells B, C, D: wide only 41, ctl only 22; net +19; z = +2.39; p = 0.023   | both judged: 30 / 9, z = +3.36
+      basket goals (K cells): pairs 212; wide only 28, ctl only 22; net +6; z = +0.85
+      THE RULE: race-like cells B, C, D and basket goals: wide only 69, ctl only 44; net +25; z = +2.35   | every cell and basket goals: 83 / 48; z = +3.06
+      held-back needs heard on the same episodes: wide 66 of 128, ctl 59 of 128; episodes where wide heard more 18, fewer 11
+   v17 against wide
+      cell A: pairs 120; v17 only  3, wide only  7; net  -4 (-3.3%); z = -1.26; p = 0.34   | both judged: 3 / 7
+      cell B: pairs 120; v17 only 14, wide only 21; net  -7 (-5.8%); z = -1.18; p = 0.31   | both judged: 5 / 9
+      cell C: pairs 120; v17 only 10, wide only  6; net  +4 (+3.3%); z = +1.00; p = 0.45   | both judged: 9 / 6
+      cell D: pairs 120; v17 only 14, wide only 12; net  +2 (+1.7%); z = +0.39; p = 0.85   | both judged: 6 / 9
+      all cells: v17 only 41, wide only 46; net -5; z = -0.54; p = 0.668   | both judged: 23 / 31, z = -1.09
+      race-like cells B, C, D: v17 only 38, wide only 39; net -1; z = -0.11; p = 1.000   | both judged: 20 / 24, z = -0.60
+      basket goals (K cells): pairs 212; v17 only 43, wide only 9; net +34; z = +4.71
+      THE RULE: race-like cells B, C, D and basket goals: v17 only 81, wide only 48; net +33; z = +2.91   | every cell and basket goals: 84 / 55; z = +2.46
+      held-back needs heard on the same episodes: v17 64 of 128, wide 66 of 128; episodes where v17 heard more 17, fewer 18
+   epm against v17
+      cell A: pairs 120; epm only  6, v17 only  5; net  +1 (+0.8%); z = +0.30; p = 1.00   | both judged: 6 / 5
+      cell B: pairs 120; epm only 14, v17 only 13; net  +1 (+0.8%); z = +0.19; p = 1.00   | both judged: 2 / 6
+      cell C: pairs 120; epm only  5, v17 only  5; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 5 / 5
+      cell D: pairs 120; epm only 14, v17 only 17; net  -3 (-2.5%); z = -0.54; p = 0.72   | both judged: 8 / 11
+      all cells: epm only 39, v17 only 40; net -1; z = -0.11; p = 1.000   | both judged: 21 / 27, z = -0.87
+      race-like cells B, C, D: epm only 33, v17 only 35; net -2; z = -0.24; p = 0.904   | both judged: 15 / 22, z = -1.15
+      basket goals (K cells): pairs 212; epm only 14, v17 only 16; net -2; z = -0.37
+      THE RULE: race-like cells B, C, D and basket goals: epm only 47, v17 only 51; net -4; z = -0.40   | every cell and basket goals: 53 / 56; z = -0.29
+      held-back needs heard on the same episodes: epm 66 of 128, v17 64 of 128; episodes where epm heard more 13, fewer 11
+   ej4 against epm
+      cell A: pairs 120; ej4 only  6, epm only  6; net  +0 (+0.0%); z = +0.00; p = 1.00   | both judged: 6 / 3
+      cell B: pairs 120; ej4 only 24, epm only 16; net  +8 (+6.7%); z = +1.26; p = 0.27   | both judged: 14 / 6
+      cell C: pairs 120; ej4 only  3, epm only  6; net  -3 (-2.5%); z = -1.00; p = 0.51   | both judged: 3 / 5
+      cell D: pairs 120; ej4 only 19, epm only 15; net  +4 (+3.3%); z = +0.69; p = 0.61   | both judged: 15 / 4
+      all cells: ej4 only 52, epm only 43; net +9; z = +0.92; p = 0.412   | both judged: 38 / 18, z = +2.67
+      race-like cells B, C, D: ej4 only 46, epm only 37; net +9; z = +0.99; p = 0.380   | both judged: 32 / 15, z = +2.48
+      basket goals (K cells): pairs 212; ej4 only 16, epm only 12; net +4; z = +0.76
+      THE RULE: race-like cells B, C, D and basket goals: ej4 only 62, epm only 49; net +13; z = +1.23   | every cell and basket goals: 68 / 55; z = +1.17
+      held-back needs heard on the same episodes: ej4 71 of 128, epm 66 of 128; episodes where ej4 heard more 13, fewer 9
+   v18j4 against ej4
+      cell A: pairs 120; v18j4 only  5, ej4 only  2; net  +3 (+2.5%); z = +1.13; p = 0.45   | both judged: 3 / 1
+      cell B: pairs 120; v18j4 only 15, ej4 only 16; net  -1 (-0.8%); z = -0.18; p = 1.00   | both judged: 5 / 6
+      cell C: pairs 120; v18j4 only  4, ej4 only  5; net  -1 (-0.8%); z = -0.33; p = 1.00   | both judged: 3 / 3
+      cell D: pairs 120; v18j4 only 13, ej4 only 18; net  -5 (-4.2%); z = -0.90; p = 0.47   | both judged: 4 / 12
+      all cells: v18j4 only 37, ej4 only 41; net -4; z = -0.45; p = 0.734   | both judged: 15 / 22, z = -1.15
+      race-like cells B, C, D: v18j4 only 32, ej4 only 39; net -7; z = -0.83; p = 0.477   | both judged: 12 / 21, z = -1.57
+      basket goals (K cells): pairs 212; v18j4 only 8, ej4 only 5; net +3; z = +0.83
+      THE RULE: race-like cells B, C, D and basket goals: v18j4 only 40, ej4 only 44; net -4; z = -0.44   | every cell and basket goals: 45 / 46; z = -0.10
+      held-back needs heard on the same episodes: v18j4 77 of 128, ej4 71 of 128; episodes where v18j4 heard more 11, fewer 6
+   v18ref against v18j4
+      cell A: pairs 120; v18ref only  4, v18j4 only  3; net  +1 (+0.8%); z = +0.38; p = 1.00   | both judged: 2 / 3
+      cell B: pairs 120; v18ref only 17, v18j4 only  8; net  +9 (+7.5%); z = +1.80; p = 0.11   | both judged: 10 / 3
+      cell C: pairs 120; v18ref only  8, v18j4 only  3; net  +5 (+4.2%); z = +1.51; p = 0.23   | both judged: 6 / 3
+      cell D: pairs 120; v18ref only 15, v18j4 only 10; net  +5 (+4.2%); z = +1.00; p = 0.42   | both judged: 11 / 2
+      all cells: v18ref only 44, v18j4 only 24; net +20; z = +2.43; p = 0.021   | both judged: 29 / 11, z = +2.85
+      race-like cells B, C, D: v18ref only 40, v18j4 only 21; net +19; z = +2.43; p = 0.020   | both judged: 27 / 8, z = +3.21
+      basket goals (K cells): pairs 212; v18ref only 6, v18j4 only 14; net -8; z = -1.79
+      THE RULE: race-like cells B, C, D and basket goals: v18ref only 46, v18j4 only 35; net +11; z = +1.22   | every cell and basket goals: 50 / 38; z = +1.28
+      held-back needs heard on the same episodes: v18ref 76 of 128, v18j4 77 of 128; episodes where v18ref heard more 10, fewer 11
+   v18b against v18ref
+      cell A: pairs 120; v18b only  5, v18ref only  4; net  +1 (+0.8%); z = +0.33; p = 1.00   | both judged: 5 / 2
+      cell B: pairs 120; v18b only  9, v18ref only 17; net  -8 (-6.7%); z = -1.57; p = 0.17   | both judged: 5 / 9
+      cell C: pairs 120; v18b only  5, v18ref only  6; net  -1 (-0.8%); z = -0.30; p = 1.00   | both judged: 5 / 6
+      cell D: pairs 120; v18b only  7, v18ref only 11; net  -4 (-3.3%); z = -0.94; p = 0.48   | both judged: 3 / 2
+      all cells: v18b only 26, v18ref only 38; net -12; z = -1.50; p = 0.169   | both judged: 18 / 19, z = -0.16
+      race-like cells B, C, D: v18b only 21, v18ref only 34; net -13; z = -1.75; p = 0.105   | both judged: 13 / 17, z = -0.73
+      basket goals (K cells): pairs 212; v18b only 12, v18ref only 7; net +5; z = +1.15
+      THE RULE: race-like cells B, C, D and basket goals: v18b only 33, v18ref only 41; net -8; z = -0.93   | every cell and basket goals: 38 / 45; z = -0.77
+      held-back needs heard on the same episodes: v18b 69 of 128, v18ref 76 of 128; episodes where v18b heard more 5, fewer 12
+   v18b against ctl, all cells: v18b only 69, ctl only 33; net +36; p = 0.000
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     ctl                 24.8            0.8            2.5            0.5            0.8            0.0            0.0            0.8         0.8             2.0
+   A     wide                27.2            0.0            1.8            1.0            0.0            0.0            0.0            0.0         0.0             2.0
+   A     v17                 26.2            0.0            2.5            0.5            0.5            0.0            0.0            0.2         0.0             2.0
+   A     epm                 26.5            0.0            2.2            0.8            0.5            0.0            0.0            0.0         0.0             2.0
+   A     ej4                 26.5            0.2            2.5            0.0            0.0            0.0            0.0            0.8         0.2             2.0
+   A     v18j4               27.2            0.0            2.2            0.0            0.0            0.0            0.0            0.5         0.0             2.0
+   A     v18ref              27.5            0.0            2.0            0.5            0.0            0.0            0.0            0.0         0.0             2.0
+   A     v18b                27.8            0.0            1.5            0.2            0.0            0.0            0.0            0.5         0.0             2.0
+   B     ctl                 16.8            0.0            1.8            2.8            2.8            0.0            0.0            6.0         0.0             1.8
+   B     wide                18.2            0.0            2.0            1.8            1.2            0.0            0.0            6.8         0.0             2.0
+   B     v17                 16.5            0.0            1.8            2.0            3.0            0.0            0.0            6.8         0.0             2.0
+   B     epm                 16.8            0.0            2.0            2.5            3.2            0.0            0.0            5.5         0.0             2.0
+   B     ej4                 18.8            0.2            2.2            2.0            1.2            0.0            0.0            5.5         0.2             1.8
+   B     v18j4               18.5            0.0            2.2            1.8            1.8            0.0            0.0            5.8         0.0             2.0
+   B     v18ref              20.8            0.0            1.2            1.8            1.2            0.0            0.0            5.0         0.0             2.0
+   B     v18b                18.8            0.0            1.8            2.2            1.2            0.0            0.0            6.0         0.0             2.0
+   C     ctl                 23.2            0.8            3.0            2.2            0.5            0.0            0.0            0.2         0.8             2.0
+   C     wide                24.8            0.2            2.8            2.0            0.0            0.0            0.0            0.2         0.2             1.8
+   C     v17                 25.8            0.0            2.2            2.0            0.0            0.0            0.0            0.0         0.0             2.0
+   C     epm                 25.8            0.2            2.0            2.0            0.0            0.0            0.0            0.0         0.2             2.0
+   C     ej4                 25.0            0.5            2.2            2.0            0.0            0.0            0.0            0.2         0.5             2.0
+   C     v18j4               24.8            0.2            2.5            1.8            0.0            0.0            0.0            0.8         0.2             2.0
+   C     v18ref              26.0            0.2            2.0            1.8            0.0            0.0            0.0            0.0         0.2             2.0
+   C     v18b                25.8            0.0            1.5            2.8            0.0            0.0            0.0            0.0         0.0             2.0
+   D     ctl                 16.5            0.5            3.2            4.0            1.5            0.0            0.0            4.2         0.5             2.0
+   D     wide                18.2            0.2            1.2            3.5            1.2            0.0            0.0            5.5         0.2             2.0
+   D     v17                 18.8            0.2            2.8            3.0            1.8            0.0            0.0            3.5         0.2             2.0
+   D     epm                 18.0            0.0            2.8            3.5            2.2            0.0            0.0            3.5         0.0             2.0
+   D     ej4                 19.0            0.0            1.8            4.0            0.5            0.0            0.0            4.8         0.0             2.0
+   D     v18j4               17.8            0.2            3.0            3.5            1.5            0.0            0.0            4.0         0.2             2.0
+   D     v18ref              19.0            0.2            2.0            3.8            0.2            0.0            0.0            4.8         0.2             2.0
+   D     v18b                18.0            0.0            1.8            3.8            0.5            0.0            0.0            6.0         0.0             2.0
+   ALL   ctl                 20.3            0.5            2.6            2.4            1.4            0.0            0.0            2.8         0.5             1.9
+   ALL   wide                22.1            0.1            1.9            2.1            0.6            0.0            0.0            3.1         0.1             1.9
+   ALL   v17                 21.8            0.1            2.3            1.9            1.3            0.0            0.0            2.6         0.1             2.0
+   ALL   epm                 21.8            0.1            2.2            2.2            1.5            0.0            0.0            2.2         0.1             2.0
+   ALL   ej4                 22.3            0.2            2.2            2.0            0.4            0.0            0.0            2.8         0.2             1.9
+   ALL   v18j4               22.1            0.1            2.5            1.8            0.8            0.0            0.0            2.8         0.1             2.0
+   ALL   v18ref              23.3            0.1            1.8            1.9            0.4            0.0            0.0            2.4         0.1             2.0
+   ALL   v18b                22.6            0.0            1.6            2.2            0.4            0.0            0.0            3.1         0.0             2.0
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     ctl                         0.8                   0.0                   1.5                   2.0        1.2
+   A     wide                        1.0                   0.0                   0.2                   0.5        0.2
+   A     v17                         1.5                   0.5                   0.8                   0.0        0.5
+   A     epm                         1.2                   0.0                   1.2                   0.0        0.5
+   A     ej4                         1.0                   0.0                   1.0                   0.5        0.2
+   A     v18j4                       0.8                   0.0                   0.8                   0.2        0.5
+   A     v18ref                      0.8                   0.0                   0.2                   0.5        0.0
+   A     v18b                        0.5                   0.2                   0.5                   0.0        0.0
+   B     ctl                         2.8                   0.5                   7.2                   1.5        4.2
+   B     wide                        3.2                   0.8                   5.8                   1.0        2.8
+   B     v17                         2.8                   1.0                   8.2                   0.5        4.0
+   B     epm                         2.5                   0.2                   8.8                   0.8        4.5
+   B     ej4                         3.0                   1.2                   5.5                   0.2        2.5
+   B     v18j4                       2.5                   0.2                   7.0                   0.8        2.0
+   B     v18ref                      2.5                   0.8                   5.0                   0.0        1.8
+   B     v18b                        3.0                   0.8                   6.2                   0.2        1.8
+   C     ctl                         1.5                   0.5                   3.0                   0.8        2.0
+   C     wide                        2.0                   0.0                   1.8                   0.2        1.0
+   C     v17                         1.8                   0.0                   1.5                   0.0        0.5
+   C     epm                         1.5                   0.2                   1.2                   0.2        0.8
+   C     ej4                         2.0                   0.0                   2.0                   0.0        1.5
+   C     v18j4                       1.8                   0.2                   1.5                   0.8        1.0
+   C     v18ref                      2.0                   0.2                   0.5                   0.2        0.5
+   C     v18b                        2.2                   0.0                   1.0                   0.0        0.2
+   D     ctl                         3.0                   1.5                   6.8                   1.2        3.5
+   D     wide                        2.2                   1.8                   6.0                   0.8        2.5
+   D     v17                         2.2                   1.0                   6.0                   1.0        3.5
+   D     epm                         2.5                   0.8                   7.0                   0.8        3.5
+   D     ej4                         2.5                   1.0                   6.0                   0.5        1.8
+   D     v18j4                       1.8                   2.0                   7.0                   0.5        3.0
+   D     v18ref                      2.0                   1.2                   6.0                   0.8        1.5
+   D     v18b                        2.2                   1.5                   7.0                   0.2        2.0
+   ALL   ctl                         2.0                   0.6                   4.6                   1.4        2.8
+   ALL   wide                        2.1                   0.6                   3.4                   0.6        1.6
+   ALL   v17                         2.1                   0.6                   4.1                   0.4        2.1
+   ALL   epm                         1.9                   0.3                   4.6                   0.4        2.3
+   ALL   ej4                         2.1                   0.6                   3.6                   0.3        1.5
+   ALL   v18j4                       1.7                   0.6                   4.1                   0.6        1.6
+   ALL   v18ref                      1.8                   0.6                   2.9                   0.4        0.9
+   ALL   v18b                        2.0                   0.6                   3.7                   0.1        1.0
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     ctl         27 of  32 ( 84%)      3.00        0.00 / 0.00            19.1       20.6 /  7.1          0.0145 (0.0349)     100%         38 /   7            0          7        16
+   A     wide        27 of  32 ( 84%)      3.00        0.00 / 0.00            18.4       18.4 /  6.8          0.0177 (0.0716)     100%         43 /   0            0          0        15
+   A     v17         24 of  32 ( 75%)      3.00        0.00 / 0.00            18.1       18.9 /  7.0          0.0137 (0.0337)     100%         41 /   0            0          0        16
+   A     epm         25 of  32 ( 78%)      3.00        0.00 / 0.00            18.6       20.5 /  7.2          0.0137 (0.0324)     100%         41 /   0            0          0        16
+   A     ej4         29 of  32 ( 91%)      3.00        0.00 / 0.00            19.1       20.2 /  7.0          0.0141 (0.0304)     100%         43 /   2            0          2        16
+   A     v18j4       31 of  32 ( 97%)      3.00        0.00 / 0.00            19.3       20.5 /  6.8          0.0134 (0.0302)     100%         44 /   1            0          1        18
+   A     v18ref      30 of  32 ( 94%)      3.00        0.00 / 0.00            18.7       20.2 /  7.0          0.0133 (0.0332)     100%         40 /   1            0          0        21
+   A     v18b        30 of  32 ( 94%)      3.00        0.00 / 0.00            18.6       19.7 /  6.8          0.0131 (0.0288)     100%         42 /   1            0          1        21
+   B     ctl         18 of  32 ( 56%)      3.00        1.13 / 0.00            18.2       28.2 /  9.9          0.0139 (0.0337)     100%         23 /  13            0         63        93
+   B     wide        15 of  32 ( 47%)      3.00        1.17 / 0.00            18.0       27.8 / 10.0          0.0211 (0.0745)     100%         48 /   1            0         19        94
+   B     v17         17 of  32 ( 53%)      3.00        1.05 / 0.00            18.0       27.5 /  9.5          0.0142 (0.0323)     100%         39 /   0            0          0        93
+   B     epm         18 of  32 ( 56%)      3.00        1.11 / 0.00            18.0       26.6 /  9.6          0.0133 (0.0281)     100%         35 /   1            0          1        94
+   B     ej4         21 of  32 ( 66%)      3.00        1.09 / 0.00            19.2       30.2 / 10.2          0.0144 (0.0304)     100%         37 /   0            0          0        99
+   B     v18j4       22 of  32 ( 69%)      3.00        1.16 / 0.00            18.8       29.1 / 10.0          0.0141 (0.0292)     100%         38 /   0            0          0        98
+   B     v18ref      22 of  32 ( 69%)      3.00        1.18 / 0.00            19.1       29.6 / 10.2          0.0139 (0.0278)     100%         36 /   2            0          3       102
+   B     v18b        17 of  32 ( 53%)      3.00        1.11 / 0.00            18.8       29.2 /  9.7          0.0140 (0.0290)     100%         39 /   1            0          1       103
+   C     ctl         11 of  32 ( 34%)      3.00        0.00 / 1.47            18.4       19.1 /  8.2          0.0132 (0.0278)     100%         26 /  16            0         16        42
+   C     wide        17 of  32 ( 53%)      3.00        0.00 / 1.47            18.6       19.2 /  8.0          0.0181 (0.0756)     100%         43 /   0            0         20        46
+   C     v17         13 of  32 ( 41%)      3.00        0.00 / 1.45            18.6       19.6 /  7.8          0.0135 (0.0295)     100%         40 /   0            0          0        49
+   C     epm         16 of  32 ( 50%)      3.00        0.00 / 1.48            19.3       20.4 /  8.2          0.0142 (0.0271)     100%         42 /   0            0          0        45
+   C     ej4         15 of  32 ( 47%)      3.00        0.00 / 1.45            18.1       18.1 /  7.6          0.0136 (0.0294)     100%         36 /   1            0          1        41
+   C     v18j4       16 of  32 ( 50%)      3.00        0.00 / 1.46            18.7       19.0 /  8.2          0.0135 (0.0289)     100%         38 /   2            0          2        48
+   C     v18ref      16 of  32 ( 50%)      3.00        0.00 / 1.46            18.2       17.9 /  7.7          0.0132 (0.0288)     100%         37 /   0            0          0        45
+   C     v18b        14 of  32 ( 44%)      3.00        0.00 / 1.46            18.1       17.6 /  7.9          0.0130 (0.0275)     100%         36 /   1            0          1        44
+   D     ctl          3 of  32 (  9%)      3.00        1.08 / 1.22            17.7       29.0 / 10.9          0.0144 (0.0340)     100%         25 /  16            0         16        98
+   D     wide         7 of  32 ( 22%)      3.00        1.18 / 1.20            18.2       31.4 / 10.9          0.0207 (0.0732)     100%         50 /   6            0          6        96
+   D     v17         10 of  32 ( 31%)      3.00        1.06 / 1.18            18.0       31.7 / 11.1          0.0146 (0.0297)     100%         34 /   1            0          2       100
+   D     epm          7 of  32 ( 22%)      3.00        1.08 / 1.18            17.5       30.7 / 10.7          0.0142 (0.0330)     100%         31 /   5            0          4       100
+   D     ej4          6 of  32 ( 19%)      3.00        1.03 / 1.16            17.3       29.9 / 10.4          0.0143 (0.0321)     100%         31 /   3            0          3       101
+   D     v18j4        8 of  32 ( 25%)      3.00        1.07 / 1.21            18.4       32.1 / 10.8          0.0148 (0.0302)     100%         37 /   4            0          4       103
+   D     v18ref       8 of  32 ( 25%)      3.00        0.93 / 1.23            18.6       32.5 / 11.6          0.0142 (0.0278)     100%         32 /   4            0          4        97
+   D     v18b         8 of  32 ( 25%)      3.00        1.18 / 1.18            17.4       28.4 / 10.4          0.0144 (0.0333)     100%         39 /   2            0         25        99
+   ALL   ctl         59 of 128 ( 46%)      3.00        0.55 / 0.67            18.3       24.2 /  9.0          0.0140 (0.0349)     100%        112 /  52            0        102       249
+   ALL   wide        66 of 128 ( 52%)      3.00        0.59 / 0.67            18.3       24.2 /  8.9          0.0194 (0.0756)     100%        184 /   7            0         45       251
+   ALL   v17         64 of 128 ( 50%)      3.00        0.53 / 0.66            18.2       24.4 /  8.9          0.0140 (0.0337)     100%        154 /   1            0          2       258
+   ALL   epm         66 of 128 ( 52%)      3.00        0.55 / 0.66            18.4       24.6 /  8.9          0.0138 (0.0330)     100%        149 /   6            0          5       255
+   ALL   ej4         71 of 128 ( 55%)      3.00        0.53 / 0.65            18.4       24.6 /  8.8          0.0141 (0.0321)     100%        147 /   6            0          6       257
+   ALL   v18j4       77 of 128 ( 60%)      3.00        0.56 / 0.67            18.8       25.2 /  8.9          0.0139 (0.0302)     100%        157 /   7            0          7       267
+   ALL   v18ref      76 of 128 ( 59%)      3.00        0.53 / 0.67            18.6       25.0 /  9.1          0.0136 (0.0332)     100%        145 /   7            0          7       265
+   ALL   v18b        69 of 128 ( 54%)      3.00        0.57 / 0.66            18.2       23.7 /  8.7          0.0136 (0.0333)     100%        156 /   5            0         28       267
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+   K2    ctl          52       16       58 of 104 ( 56%)       7       5 of 32        43.1    0.0174 (0.0307)      100%          0         19
+   K2    wide         52       19       59 of 104 ( 57%)       9       4 of 32        42.0    0.0324 (0.0685)      100%          0          2
+   K2    v17          52       31       81 of 104 ( 78%)       1       6 of 32        31.6    0.0189 (0.0345)      100%          0         12
+   K2    epm          52       27       77 of 104 ( 74%)       1       5 of 32        28.9    0.0182 (0.0308)      100%          0          9
+   K2    ej4          52       31       80 of 104 ( 77%)       1       6 of 32        33.1    0.0178 (0.0306)      100%          0         12
+   K2    v18j4        52       33       84 of 104 ( 81%)       0       6 of 32        31.3    0.0184 (0.0302)      100%          0         20
+   K2    v18ref       52       31       82 of 104 ( 79%)       1       6 of 32        32.9    0.0173 (0.0275)      100%          0         15
+   K2    v18b         52       28       79 of 104 ( 76%)       1       7 of 32        34.2    0.0180 (0.0348)      100%          0         40
+         goals paired, wide against ctl: pairs 104; wide only 11, ctl only 10; net +1; p = 1.00
+         goals paired, v17 against wide: pairs 104; v17 only 24, wide only 2; net +22; p = 0.00
+         goals paired, epm against v17: pairs 104; epm only 5, v17 only 9; net -4; p = 0.42
+         goals paired, ej4 against epm: pairs 104; ej4 only 10, epm only 7; net +3; p = 0.63
+         goals paired, v18j4 against ej4: pairs 104; v18j4 only 5, ej4 only 1; net +4; p = 0.22
+         goals paired, v18ref against v18j4: pairs 104; v18ref only 3, v18j4 only 5; net -2; p = 0.73
+         goals paired, v18b against v18ref: pairs 104; v18b only 3, v18ref only 6; net -3; p = 0.51
+   K3    ctl          36       12       63 of 108 ( 58%)       6       8 of 32        60.3    0.0170 (0.0309)       11%         32         37
+   K3    wide         36       12       68 of 108 ( 63%)       4       0 of 32        59.8    0.0351 (0.0652)      100%          0          3
+   K3    v17          36       18       80 of 108 ( 74%)       1       4 of 32        49.2    0.0166 (0.0331)        0%         36         39
+   K3    epm          36       17       82 of 108 ( 76%)       0       5 of 32        51.7    0.0164 (0.0317)        0%         36         22
+   K3    ej4          36       19       83 of 108 ( 77%)       0       4 of 32        46.0    0.0151 (0.0305)        0%         36         24
+   K3    v18j4        36       20       82 of 108 ( 76%)       1       3 of 32        44.8    0.0157 (0.0318)        0%         36         42
+   K3    v18ref       36       16       76 of 108 ( 70%)       2       4 of 32        43.2    0.0167 (0.0311)        0%         36         34
+   K3    v18b         36       21       84 of 108 ( 78%)       1       5 of 32        37.9    0.0147 (0.0309)        0%         36         26
+         goals paired, wide against ctl: pairs 108; wide only 17, ctl only 12; net +5; p = 0.46
+         goals paired, v17 against wide: pairs 108; v17 only 19, wide only 7; net +12; p = 0.03
+         goals paired, epm against v17: pairs 108; epm only 9, v17 only 7; net +2; p = 0.80
+         goals paired, ej4 against epm: pairs 108; ej4 only 6, epm only 5; net +1; p = 1.00
+         goals paired, v18j4 against ej4: pairs 108; v18j4 only 3, ej4 only 4; net -1; p = 1.00
+         goals paired, v18ref against v18j4: pairs 108; v18ref only 3, v18j4 only 9; net -6; p = 0.15
+         goals paired, v18b against v18ref: pairs 108; v18b only 9, v18ref only 1; net +8; p = 0.02
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   ctl      episodes   568; longest  156.5; past 170 s: 0; above the ceiling: 0 (largest 0.0349)
+   wide     episodes   568; longest  179.3; past 170 s: 1; above the ceiling: 100 (largest 0.0756)
+   v17      episodes   568; longest  159.3; past 170 s: 0; above the ceiling: 0 (largest 0.0345)
+   epm      episodes   568; longest  157.2; past 170 s: 0; above the ceiling: 0 (largest 0.0330)
+   ej4      episodes   568; longest  158.8; past 170 s: 0; above the ceiling: 0 (largest 0.0321)
+   v18j4    episodes   568; longest  157.2; past 170 s: 0; above the ceiling: 0 (largest 0.0318)
+   v18ref   episodes   568; longest  155.8; past 170 s: 0; above the ceiling: 0 (largest 0.0332)
+   v18b     episodes   568; longest  158.7; past 170 s: 0; above the ceiling: 0 (largest 0.0348)

@@ -23,17 +23,21 @@ build itself, the cells the matrix still lacks, and the judge on the build.
 | The source at its own spend limits, as it races | 73.8% | 127 | 31 |
 | v17 | 72.7% | 161 | 49 |
 | The build the rule gives: v17 with seven functions of class P returned to the source | 72.5% | 159 | 44 |
-| **That build with a cart judgment that reads the cheaper listings itself (section 4.6.1)** | **74.4%** | **163** | **50** |
+| That build with the cart judgment in its fourth design (section 4.6.1) | 74.4% | 163 | 50 |
+| That build with the cart judgment in its fifth design and the planner rule (section 4.6.4) | 77.7% | 158 | 47 |
+| **v17 with those two changes and class P left as it is (section 4.6.4; the composition the v18 briefing recommends)** | **75.2%** | **163** | **49** |
 
 1. **The team's ceiling costs the source's design six points on one-item tasks** (z = +3.2). Under it the second
    heavy judgment of a cart does not fit, and that judgment is what settles the cheaper listing on cheapest-rule
    tasks.
 2. **v17 is level with the source as it races on one-item tasks and ahead of it on baskets.** It does not win the
-   ceiling's tasks back: its own cheaper judgment is shown only the listings its code has not ruled out, and the
-   answer is among those it rules out.
-3. **A cart judgment that fits under the ceiling and reads those listings itself wins them back**: 30 passes of
-   32 on the two tasks concerned, against v17's 16 and the source's 27 at its own limits, with no episode above
-   the ceiling. It took four designs; the fourth is the best arm measured on both kinds of task.
+   ceiling's tasks back: its own cheaper judgment is shown the cheaper listing as a short record without the
+   store's category, and takes it for another kind of product (corrected on December 14; see point 7).
+3. **A cart judgment that fits under the ceiling, is told each listing's category, and is not undone by a light
+   review wins them back**: 30 passes of 32 on the two tasks concerned in the fourth design, against v17's 16
+   and the source's 27 at its own limits, with no episode above the ceiling. It took five designs; the fifth keeps
+   the fork's own list of cheaper listings and passes 80 of 96 episodes on three such tasks, where the fourth
+   passes 74 and the arm without it 62 (section 4.6.1).
 4. **By the registered rule, classes T, Q, I and E stay and class P returns, except the three functions E cannot
    run without.** The other seven functions of P make no measurable difference. Class I's gain on baskets comes
    from the plan's inputs.
@@ -42,8 +46,19 @@ build itself, the cells the matrix still lacks, and the judge on the build.
    describes it. With the pairs corrected, E passes the rule.
 6. **The API key's total limit of $100 was reached during the first session's last runs.** The user raised it to
    $250, and everything left open was then run. Recorded spend: $96.69 in the first session, $86.89 in the
-   second, and $46.92 on December 14 (a second run of two arms of the phase 2 study, and the repair of the plan
-   prompt's wording with the final form of the planner rule); section 4.1 says which runs are whole.
+   second, and $73.26 on December 14 (a second run of two arms of the phase 2 study, the repair of the plan
+   prompt's wording with the final form of the planner rule, and the compositions of the build for the v18
+   briefing); section 4.1 says which runs are whole.
+7. **A second correction, and a revision (December 14, made while writing [the v18 briefing](v18-briefing.md)).**
+   - *The correction.* This plan said that v17's code keeps the accepted cheaper listing out of the judge's view,
+     and that the fourth design shows only listings whose record states every required property. Neither is so.
+     The recorded prompts show the listing in every check of v17; what was missing was its category (section
+     4.3). The fourth design's filter passes over listings that are silent on a property (section 4.6.1). One of
+     the fork's own offline cases caught the second fault. The fifth design follows from both.
+   - *The revision.* The build was measured in two compositions (section 4.6.4): with seven functions of class P
+     returned, as the rule decides, and with class P as v17 has it. The matrix does not separate them. What
+     returns with the seven is not neutral for class E, and it reaches the decline path, which the matrix does not
+     reach and where race 53 was lost. **For v18 the seven are left as they are** (section 5).
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.
@@ -234,8 +249,20 @@ repaired, and the final form of the planner and spelling rules), in `e5/` to `e7
 | The same on v17 | `v17k6`; v17 itself on the misspelt-key condition | A, B, C, D | 0 | 120, and 196 on the misspelt-key condition | complete |
 | The spelling field on the keys of race catalogues | the plan prompt of `k6` | | | 360 single plan calls | complete |
 
-These cost $23.84; every model call was answered and no episode was above the ceiling. Recorded spend of the
-whole work: $230.50.
+These cost $23.84; every model call was answered and no episode was above the ceiling.
+
+On December 14, 04:30 to 05:30 UTC, for [the v18 briefing](v18-briefing.md), in `e8/`, `e9/`, `e11/` and `j/`
+(`e10/` holds links to every arm of section 4.6.4 for the reports):
+
+| Set | Arm | Cells | Seeds | Episodes | State |
+|---|---|---|---|---|---|
+| The rule's build, the fourth design of the cart judgment, the planner rule | `arm_v18_ref_j4.py` | the six | 0 to 3 | 568 | complete |
+| Triage of the fifth design | `arm_gtqie_pmin_j5.py` on three tasks | A, B, C, D | 0 to 7 | 96 | complete |
+| The rule's build, the fifth design, the planner rule | `arm_v18_ref.py` | the six | 0 to 3 | 568 | complete |
+| v17, the fifth design, the planner rule | `v17_j5k6.py` | the six | 0 to 3 | 568 | complete |
+
+These cost $26.34; every model call was answered and no episode was above the ceiling (largest $0.0348). Recorded
+spend of the whole work: $256.84.
 
 ### 4.2 The chain, four seeds
 
@@ -322,21 +349,39 @@ ceiling. With the source's limits (`v17w`, [`out/matrix_v17_v17w_seeds01.out`](o
 did not gain: seeds 0 and 1, one-item cells, 18 wins and 25 losses (z = −1.07; cell D alone 4 to 13); baskets 10 to
 8; over all 347 whole pairs of the four seeds, 27 to 33.
 
-**But v17's cheaper judgment sees less, and it does not find what the source's judgment finds.** On the two tasks
-above no arm under the ceiling recovers the loss, and v17 does not recover it with the source's limits either:
+**But v17's cheaper judgment is told less about each listing, and it does not find what the source's judgment
+finds.** On the two tasks above no arm under the ceiling recovers the loss, and v17 does not recover it with the
+source's limits either:
 
 | Passes of 16 (four cells, four seeds) | Control | G+T+Q | +I | +P | v17 | The source at its own limits | v17 at the source's limits (of 8) |
 |---|---|---|---|---|---|---|---|
 | Cardigan, cheapest rule (`t-b47de9595e`) | 9 | 10 | 7 | 8 | 7 | 15 | 3 |
 | Jogger, cheapest rule (`t-32cbbe307e`) | 6 | 7 | 9 | 8 | 9 | 12 | 5 |
 
-The difference is in what the judge is shown. Under a cheapest rule the source's check prompt lists up to 15 other
-listings the run has seen, the cheaper ones first, and the judge reads them (`CartCheck.check_prompt`, `others`,
-`cheaper_read`). v17 shows the judge only the listings its own code has not ruled out, each as a short record of
-title, price and the needed properties (`verdict_listings`, `ruled_out`, `short_record`). In the five v17 episodes
-of the cardigan task that were read, with and without the ceiling, the accepted listing had been opened and the
-one heavy judgment said the dearer cart was right. The source's judge said "not the cheapest fit" and named the
-accepted listing. **The code decides what the judge may see, and here it removes the answer.**
+The difference is in what the judge is shown of each listing. Under a cheapest rule the source's check prompt
+lists up to 15 other listings the run has seen, the cheaper ones first, each as its full record
+(`CartCheck.check_prompt`, `others`, `cheaper_read`). v17 lists the cheaper listings its own code has not ruled
+out, each as a short record of title, price and the needed properties (`verdict_listings`, `ruled_out`,
+`short_record`).
+
+**Corrected on December 14.** The first version of this section said that v17's code keeps the accepted listing
+out of the judge's view. The recorded check prompts do not bear that out
+([`out/check_views.out`](out/check_views.out), from [`scripts/check_views.py`](scripts/check_views.py)). On the
+two tasks, four cells and four seeds:
+
+| Arm | Checks that list other listings | The accepted listing is among them | Its record carries the store's category | The reply names it as better |
+|---|---|---|---|---|
+| v17 | 16 | 16 | 0 | 0 |
+| The rule's build (section 5) | 16 | 16 | 0 | 1 |
+| The source at its own limits | 43 | 13 | 13 | 13 |
+| The second and fourth designs of 4.6.1 | 43 | 35 | 35 | 33 |
+
+v17 showed the judge the accepted listing every time. Its short record read "Textured Sheer Lined Flutter Sleeve
+Blouse | price 2290 | colour: light brown", and the judge answered that the dearer cardigan was right. With one
+more field in the record, "aisle_name: Women's Sweaters and Cardigans", the same judge answers "a cheaper listing
+fits the request … it is in the Women's Sweaters and Cardigans aisle". The source's full records carry that field.
+**The code decides what the judge is told about a listing, and here it left out the fact that decides the
+listing's kind: the store's category.**
 
 **v17 against the source as it races** ([`out/matrix_pairs_seeds0123.out`](out/matrix_pairs_seeds0123.out)), four
 seeds, v17 under the ceiling against `wide`:
@@ -464,18 +509,20 @@ its own reading ("its type says blouse, so it is not a cardigan"), and the sourc
   errors, and level on baskets. Against the source at its own limits: 39 wins, 36 losses on one-item cells, and 35
   to 14 on basket goals.
 
-**The same idea inside class E's own check took four designs.** v17's check is not the source's: it is smaller,
-and its code chooses which other listings the judge is shown. The rules were put into the arm of 4.6.3 (class E
-with the least of class P), which is the build the rule gives (section 5).
+**The same idea inside class E's own check took five designs.** v17's check is not the source's: it is smaller,
+and its code chooses which other listings the judge is shown and what of each. The rules were put into the arm of
+4.6.3 (class E with the least of class P), which is the build the rule gives (section 5).
 [`out/matrix_ej.out`](out/matrix_ej.out), [`out/matrix_ej2.out`](out/matrix_ej2.out),
-[`out/matrix_ej4.out`](out/matrix_ej4.out), [`out/j_triage_e.out`](out/j_triage_e.out).
+[`out/matrix_ej4.out`](out/matrix_ej4.out), [`out/j_triage_e.out`](out/j_triage_e.out), and for the fifth design
+[`out/j_triage_e5.out`](out/j_triage_e5.out) and [`out/check_views.out`](out/check_views.out).
 
 | Design | What the judge is shown beside the cart | After a review | Tested on |
 |---|---|---|---|
 | First (`ej123`) | the source's eight full records | j2 and j3 | the matrix |
 | Second (`ej2`) | v17's short records with the store's category label added; every read listing of the item that costs less than the cart line, not only those v17's code has not ruled out | j2 and j3 | the matrix and three tasks |
 | Third (`ej3`) | as the second | no j2; a second review on the heavy model when its own guess fits; j3 | three tasks |
-| **Fourth (`ej4`)** | as the second, and only listings whose record states every property the requirements name | j2 and j3 | three tasks and the matrix |
+| Fourth (`ej4`) | as the second, less the listings whose record states a required property with another value (the first version of this table said "only listings whose record states every property the requirements name"; the filter does not do that, see below) | j2 and j3 | three tasks and the matrix |
+| **Fifth (`ej5`, December 14)** | the list as v17 builds it, with the fork's rulings and its rule on silence in force; each short record with the store's category label added | j2 and j3 | three tasks; the matrix inside the compositions of 4.6.4 |
 
 On three cheapest-rule tasks (the two of section 4.3 and a third, `t-a9bf915ffc`, which asks for sleeves "not
 short"), four cells and eight seeds, 96 episodes an arm:
@@ -485,7 +532,8 @@ short"), four cells and eight seeds, 96 episodes an arm:
 | Class E with the least of P | 62 | 16 of 32 | 19 | 27 | |
 | Second design | 71 | 25 | 30 | **16** | 26 wins, 17 losses; z = +1.37 |
 | Third design | 64 | 23 | 22 | 19 | 19, 17 |
-| **Fourth design** | **74** | 24 | 29 | 21 | 22, 10; z = +2.12 |
+| Fourth design | 74 | 24 | 29 | 21 | 22, 10; z = +2.12 |
+| **Fifth design** | **80** | 23 | 31 | **26** | 24, 6; z = +3.29 |
 
 On the six cells of the matrix, four seeds:
 
@@ -506,11 +554,28 @@ On the six cells of the matrix, four seeds:
   cart, the same judge rejects it. **The judge reads a cart strictly and an alternative loosely.**
 - **The third design did not get its second heavy review**: the admission by the call's own guess never fired in
   96 episodes, so its second reviews stayed on the light model and the cardigan fell back to 22 of 32.
-- **The fourth design keeps the one filter the code can decide**: whether a record states a required property at
-  all. What kind of product a listing is, the code cannot decide, and the filters by title and by v17's rulings
-  stay out of the judge's view. It keeps the gains on the two tasks (53 of 64 against 35) and loses less on the
-  third (21 of 32 against 27; two of twelve carts kept without a second review failed there, against seven of
-  fourteen).
+- **The fourth design put one of the code's filters back, and not the one its description named.** It was written
+  as "a cheaper listing is shown only when its record states every required property". The function it uses
+  (`unstated_need`) passes over a record that does not carry the property at all, and over a requirement that is
+  a negation such as "not short"; it names a need only when the record carries the property with another value.
+  So the fourth design still showed the judge listings that are silent on a required property. The fork's own
+  case for this (`forks/fork_2/checks/picks.py`, "not short" on a shelf that states sleeve length) fails on it.
+  It kept the gains on the two tasks (53 of 64 against 35) and lost less on the third than the second design (21
+  of 32 against 16; the arm without the rules has 27).
+- **The fifth design came from reading what the judge had been shown** (section 4.3, corrected). The second design
+  had changed two things at once: which listings are listed, and what a short record says. The gain belongs to
+  the second change. v17's list already held the accepted listing in every check of the two tasks; what the judge
+  lacked was the listing's category. So the fifth design leaves v17's list alone (`verdict_listings` untouched),
+  adds the category label to the short record, and keeps the two review rules.
+  - On the three tasks it passes 80 of 96 (the fourth design 74, the arm without the rules 62): 31 and 23 of 32 on
+    the two tasks, and 26 of 32 on the third, where the arm without the rules has 27. Paired against that arm: 24
+    wins, 6 losses, z = +3.29.
+  - The judge named the accepted listing as better in every check that listed it on the cardigan task (16 of 16)
+    and on the jogger task (11 of 11).
+  - No episode above the ceiling (largest $0.0308); 42 carts kept without a second review.
+  - On v17 with this design and the planner rule, 37 of the fork's 38 offline checks that take only an agent file
+    give the same output as on v17; the other, `picks.py`, passes 8 of 8 on both and differs in the record it
+    prints ([`out/fork_checks_v17_j5k6.out`](out/fork_checks_v17_j5k6.out)).
 - **On the matrix the fourth design is the best arm measured on both kinds of task**: 74.4% on one-item cells and
   163 basket goals. Against the arm without it: 52 wins, 43 losses on one-item cells (38 to 18 among the episodes
   judged in both arms, z = +2.67) and 16 to 12 on basket goals. Against v17: 51 to 43 and 12 to 10. Against the
@@ -564,6 +629,47 @@ four seeds ([`out/matrix_e_arm.out`](out/matrix_e_arm.out)).
   losses), as it did when the whole of P was added (7 to 19)**. The loss where facts are spelt differently
   belongs to those three functions, not to the seven that were returned.
 
+#### 4.6.4 The build in two compositions (December 14)
+
+[`out/matrix_v18ref.out`](out/matrix_v18ref.out), [`out/unproven_lines.out`](out/unproven_lines.out),
+[`out/fork_checks_v18ref.out`](out/fork_checks_v18ref.out),
+[`out/fork_checks_v17_j5k6.out`](out/fork_checks_v17_j5k6.out). Each composition ran the six cells at four seeds,
+568 episodes.
+
+| Composition | Arm | One-item cells | Basket goals of 212 | Baskets complete of 88 | Needs heard of 128 | Largest episode |
+|---|---|---|---|---|---|---|
+| The rule's build, the fourth design, the planner rule | `arm_v18_ref_j4.py` | 73.5% | 166 | 53 | 77 | $0.0318 |
+| **The rule's build, the fifth design, the planner rule** | `arm_v18_ref.py` | **77.7%** | 158 | 47 | 76 | $0.0332 |
+| **v17, the fifth design, the planner rule** (class P as v17 has it) | `v17_j5k6.py` | **75.2%** | 163 | 49 | 69 | $0.0348 |
+| v17 | | 72.7% | 161 | 49 | 64 | $0.0345 |
+| The source at its own limits | | 73.8% | 127 | 31 | 66 | $0.0756 |
+
+| Paired on cell, seed and task or goal | One-item cells | Basket goals | Every cell and basket goals |
+|---|---|---|---|
+| The rule's build with both changes, against v17 | 54 wins, 30 losses; z = +2.62 | 13, 16 | 67, 46; z = +1.98 |
+| v17 with both changes, against v17 | 48, 36; z = +1.31 | 13, 11 | 61, 47; z = +1.35 |
+| The first against the second | 38, 26; z = +1.50 | 7, 12 (three-goal baskets: 1, 9) | 45, 38; z = +0.77 |
+| v17 with both changes, against the source at its own limits | 39, 32 | 44, 8; z = +4.99 | 83, 40; z = +3.88 |
+
+- **Both compositions with the fifth design are above v17 on one-item cells and level with it on baskets**, with
+  no episode above the ceiling. The gain over v17 is in cells A and B (the rule's build: +5 and +17 passes of 120;
+  v17 with both changes: +6 and +9); cells C and D are level.
+- **The two compositions differ only in seven functions of class P, and the matrix does not separate them.** With
+  the seven returned: 12 more one-item passes of 480 (8 of them in cell B), 5 fewer basket goals of 212. By the
+  measure of the phase 2 study (its section 6.5), neither is a finding.
+- **What returns with the seven is not neutral for class E, which the rule keeps.**
+  - `CartFit.states_needs` is one of the seven, and the fork's cart check reads it: a cart line that no record
+    proves gets a list of the item's other listings for the judge. With the source's proof that list is in 25% to
+    31% of the one-item checks; with the fork's, in 15% (four arms against two).
+  - One basket goal follows it. The jam goal (`t-dea5de2a48`) passes 7 times of 16 in the two arms with the seven
+    returned and the fork's list of listings, and 15 of 16 in the two arms with class P as v17 has it.
+  - Eight cases of three of the fork's offline checks change: the category field chosen with one shelf and one
+    brand in view (`evidence.py`); three proofs of "X, not Y" and excluded lists (`evidence.py`); three capability
+    ranges (`reading.py`); one older hold on a "single" line (`finish_rule.py`). With class P as v17 has it, no
+    case changes.
+- **The first composition is superseded.** With the fourth design the same build stands at 73.5% and 166 goals;
+  against it the fifth design wins 44 one-item pairs and loses 24 (z = +2.43), and loses 14 basket goals to 6.
+
 ## 5. Decisions, and the build they give
 
 **By the rule of section 3, on the corrected pairs of 4.2:**
@@ -583,42 +689,70 @@ and 161 (40 wins to 39; 14 to 16).
 **The first version of this plan said otherwise**: that E returns and the build is G+T+Q+I. That came from the
 pairing error described in 4.2 and is withdrawn.
 
+**Revised on December 14: for v18 the seven functions of class P stay as v17 has them.** The rule's decision on
+class P is not withdrawn; it is not carried out in this build, for three reasons measured in section 4.6.4.
+
+1. **The matrix does not separate the two compositions**: 45 wins to 38 over every cell and basket goal for the
+   seven returned (z = +0.77), with the one-item cells on one side and the baskets on the other.
+2. **The rule kept three functions of class P because class E does not build without them. Class E also reads
+   the proof of a need, which is among the seven.** With the source's proof the cart check lists alternatives for
+   an unproven line nearly twice as often, one basket goal falls from 15 passes of 16 to 7, and eight of the
+   fork's own offline cases change. Class E earned its place (z = +2.04) with the whole of class P present; on
+   the rule's build its contrast was +0.99 (4.6.3).
+3. **The seven feed the decline path** (the source's fills run on `states_needs`), which no cell of the matrix
+   reaches (4.4) and where v17 lost race 53: 66 declines against the source's 48
+   ([`out/race53_check.out`](out/race53_check.out)). The fork's proof proves more than the source's in the
+   cases its own checks hold; what the source's proof does to the fills at a decline in race worlds is not
+   measured. The instrument that reaches it is the builder's decline replay on race bodies
+   (`forks/fork_2/analysis/v17-build/decline_replay.py`).
+
+So the return of the seven becomes a change of its own, to be judged on the decline replay and then on the
+matrix, and v18 carries the two changes that have a traced mechanism and a measurement on v17 itself.
+
 **What the three contrasts add to the rule's build:**
 
-1. **The cart judgment, in its fourth design** (4.6.1): v17's short records with the store's category label; the
-   judge shown every cheaper read listing of the item whose record states each required property, whatever the
-   code's rulings on its kind; no second review of a one-line cart that the heavy review named; the heavy review
-   stands once. Measured as [`arms/arm_gtqie_pmin_j4.py`](arms/arm_gtqie_pmin_j4.py): **74.4% on one-item cells,
-   163 basket goals, 50 baskets complete of 88, no episode above the ceiling**: the best arm on both kinds of task,
-   level with the source at its own limits on one-item cells and far ahead of it on baskets.
+1. **The cart judgment, in its fifth design** (4.6.1, 4.6.4): v17's list of cheaper listings as it is; each short
+   record with the store's category label; no second review of a one-line cart that the heavy review named; the
+   heavy review stands once. On three cheapest-rule tasks it passes 80 episodes of 96 against 62 without it
+   (z = +3.29). In the build ([`arms/v17_j5k6.py`](arms/v17_j5k6.py), with the planner rule): **75.2% on one-item
+   cells against v17's 72.7%, 163 basket goals against 161, no episode above the ceiling.** The fourth design
+   ([`arms/arm_gtqie_pmin_j4.py`](arms/arm_gtqie_pmin_j4.py): 74.4%, 163 goals) is superseded.
 2. **Class I: the plan's inputs are what earns its place.** The question order after replies and the grounding of
    heard needs gained 1 and 4 basket goals of 212 and were not run on one-item cells. They stay by the class
    decision, and they are the first candidates if a later judge wants a smaller surface.
-3. **Class P: seven functions return.** The loss in the cell with respelt facts stays with the three value-matching
-   functions that E needs (11 wins to 20 there). That is the next thing to look at in this class; it is the same
-   kind of fault as v17's check: code reading in a place where spelling varies.
+3. **Class P: the return of seven functions waits for its own judge** (the revision above). The loss in the cell
+   with respelt facts stays with the three value-matching functions that E needs (11 wins to 20 there). That is
+   the next thing to look at in this class: code reading in a place where spelling varies.
 
 **What a build has to do differently from the prototype.**
 
 - Read which model gave a review from the call itself. The prototype reads it from the call's cost (at least
   $0.004), which holds for these two models and prompts and is not a rule.
-- Apply "no second review of a named cart" to baskets line by line. The prototype applies it to one-line carts
-  only, so its basket figures come from the judge's view alone.
-- Look at the judge's loose reading of alternatives where it still shows: on the "sleeves not short" task the
-  fourth design is at 21 of 32 against 27 without the rules. The second review cannot be afforded as the guard
-  stands (third design); a sentence in the check prompt that an alternative must state each required value, or a
-  second review of the named listing alone, are the two things to try.
+- "No second review of a named cart" is measured for one-line carts only. Applying it to baskets line by line
+  is a change of its own and has not been run; the prototype's basket figures come from the judge's view alone.
+- The judge's loose reading of alternatives no longer shows with the fifth design: on the "sleeves not short"
+  task it passes 26 of 32 against 27 without the rules, because the fork's own list keeps listings that are
+  silent on a required property away from the judge.
 
-**Recommendation.** The phase 1 build is the rule's build with the cart judgment in its fourth design, and with the
-planner rule of [the phase 2 study](phase2-verification.md) in its final form (its sections 6.3, 6.4 and 6.6: the
-planner picks among the keys it has read, lists a misspelt key with its name put right in a field of its own, and
-replies with nothing but the JSON), which was verified on both bases. v17 as raced has the wording fault that this
-form removes: its plan model writes its working before the JSON in 17% of its replies. v17 stays the raced
-version until the race-53 readout is read. If that readout puts v17 at or above `sasu_v8`, nothing here changes:
-the build above is v17 with seven functions returned and two changes added, each with its own measurement.
+**Recommendation (as revised on December 14).** The build is v17 with two changes: the cart judgment in its
+fifth design, and the planner rule of [the phase 2 study](phase2-verification.md) in its final form (its sections
+6.3, 6.4 and 6.6: the planner picks among the keys it has read, lists a misspelt key with its name put right in a
+field of its own, and replies with nothing but the JSON). Six functions and one prompt change, and one helper is
+added ([`arms/v17_j5k6.py`](arms/v17_j5k6.py)). [The v18 briefing](v18-briefing.md) is written for its builder.
 
-**The ceiling needs no decision.** The first version of this plan raised it with the user. The prototypes win the
-ceiling's tasks back without leaving it: no episode of any of them cost more than $0.0370.
+**Race 53 has been read** ([`out/race53_check.out`](out/race53_check.out); the readout itself is in
+[the study of XING v2](../xing-v2-vs-fork2-wesley-2026-12-14/analysis.md), section 3.2). v17 passed 25 runs of
+180, its source 34. The prediction this plan made from the matrix (section 4.3: within a few runs of the source on
+one-item tasks, ahead on several-item tasks) was wrong by about nine runs. The readings registered before the
+race make the bundled build the next submission as soon as it passes its judge; none of its changes answers the
+66 declines against 48, and the matrix does not reach them.
+
+**The ceiling needs no decision for the tasks of this matrix.** The first version of this plan raised it with the
+user. The prototypes win the ceiling's tasks back without leaving it: no episode of any of them cost more than
+$0.0370. Race 53 raises it from another side, which this matrix cannot show: on long tasks the line stops with
+steps unused ([the study of XING v2](../xing-v2-vs-fork2-wesley-2026-12-14/analysis.md), section 6.3). Here a
+light-model call was refused by the guard in 2 of 568 episodes of v17. That question is the user's (AGENTS.md,
+"Run cost and key refusals", rule 3).
 
 ## 6. Work packages, in order
 
@@ -628,8 +762,8 @@ exists and what is still to do.
 | | Package | Exists | To do | Judge |
 |---|---|---|---|---|
 | **WP0** | Race-53 readout | registered before the race | run it on the race-53 harvest (review, section 8.1) | its own readings |
-| **WP1** | The build | the rule's build and the cart judgment as arms (`arm_gtqie_pmin.py`, `arm_gtqie_pmin_j4.py`); the planner rule in its final form as arms on the control and on v17 (`control_k6.py`, `v17_k6.py`) | the builder's version of the three together, with the three points of section 5, and with the submission checks an evaluation arm does not carry | WP5 |
-| **WP2** | The loose reading of alternatives, and P's value matching where facts are respelt | traces and figures (4.6.1, 4.6.3) | a root cause for each before any change | the three tasks of 4.6.1; cell B |
+| **WP1** | The build | the rule's build and the cart judgment as arms (`arm_gtqie_pmin.py`, `arm_gtqie_pmin_j4.py`); the build as one arm ([`arms/v17_j5k6.py`](arms/v17_j5k6.py): v17, the cart judgment in its fifth design, the planner rule in its final form), measured on the six cells; the same with seven functions of class P returned (`arm_v18_ref.py`) | the builder's version ([the v18 briefing](v18-briefing.md)), with the submission checks an evaluation arm does not carry | WP5 |
+| **WP2** | The return of seven functions of class P, and P's value matching where facts are respelt | both compositions measured (4.6.4); the fork's decline replay on race bodies not run | the decline replay on both compositions; a root cause for the loss in cell B before any change | the decline replay; cell B |
 | **WP3** | Cells the matrix lacks | message budget and pacing count as options of the runner wrapper; a misspelt-key condition (`scripts/run_typos.py`) | move them into the replica as variants; add the others below | replay of real episodes through each variant |
 | **WP4** | Suite fixtures in the other value of each condition | Kevin-Claude's whole-cart fixture | refused checkout; sold-out-on-add; a budget; text records | the suite |
 | **WP5** | Exit judge of the build | runner, reports, control arm, `wide`, every arm of this plan | the candidate against v17, the control and `wide` on every cell, four seeds | not below v17 or the control at z ≤ −2 in any cell; not below `wide` over the one-item cells; no soft crash; no episode above the ceiling |
