@@ -8,17 +8,20 @@ plan of the XING v2 fork version"). It follows [the study of XING v2](analysis.m
 
 **State of this file.** Section 2 (the measurement and the rule for the ceiling) was written and committed before
 any paid call of that measurement was made. Section 3 holds its result, and sections 4 to 10 were written with it
-(December 14, about 07:10 UTC).
+(December 14, about 07:10 UTC). The measurement on baskets of four and five goals (3.10) was added at about 07:30
+UTC; its reading was fixed and committed before its run.
 
 **In brief.**
 1. **fork_3 v0 is XING v2 with three changes**: housekeeping (F0), one ceiling for an episode with a check before
    each model call (F1), and one rule removed (F3). Nothing of fork_2 goes in.
-2. **The ceiling is $0.0489 an episode**, by the rule registered before the measurement (142 episodes, $3.50).
+2. **The ceiling is $0.0489 an episode**, by the rule registered before the measurement (153 episodes and a
+   two-task smoke in all, $4.18).
 3. **The ceiling alone is not the design.** 78% of XING v2's spend is four kinds of call to the heavy model, and
    the question plan among them grows with the number of goals and is paid first. F1 therefore carries a rule for
    what the plan may take, so that the loop keeps its room.
-4. **One measurement is missing for that rule**: XING v2 on baskets of four and five goals, 11 baskets, about
-   $0.9. It needs the user's word (section 8.1).
+4. **Measured up to five goals**: the plan costs $0.005, $0.013, $0.019, $0.024 and $0.026 at one to five goals.
+   By the rule the heavy model plans at one and two goals and in all but a run's first episode at three; the
+   light model plans from four goals on. Four goals is at the margin; five is not (3.10).
 5. **On the replica XING v2 is not far above our line** (95 of 120 one-item passes against 88 to 90, one seed,
    inside chance) and spends 1.5 to 2.5 times as much. Its measured lead is in the race.
 
@@ -162,8 +165,8 @@ Mean per episode, and the share of all spend.
 
 - **The heavy model takes 78% of the spend** in about 2.4 calls an episode. The loop takes under a fifth.
 - **The question plan grows with the number of goals**: median $0.0049 at one goal, $0.0133 at two, $0.0194 at
-  three. 70% of it is output. *At that slope it would be about $0.027 at four goals and $0.034 at five: this is
-  extrapolated, not measured* (the call's own limit is 3,500 output tokens, $0.035 of output).
+  three. 70% of it is output. At four and five goals it was measured afterwards: $0.0244 and $0.0262 (3.10). The
+  call's own limit is 3,500 output tokens, $0.035 of output.
 - **The cart judgment is the heavy model's in two cases only** (READ, X 9672-9679): at once when the request names
   an objective (cheapest, most, least), and otherwise only to confirm a rejection by the light model, which judges
   first.
@@ -231,6 +234,8 @@ which no guard knows beforehand; "by the guard's estimate" uses the estimate of 
 | Question plan, one goal | heavy | 120 | $0.0049 | $0.0108 | $0.0121 |
 | Question plan, two goals | heavy | 13 | $0.0133 | $0.0158 | $0.0192 |
 | Question plan, three goals | heavy | 9 | $0.0194 | $0.0202 | $0.0202 |
+| Question plan, four goals (3.10) | heavy | 6 | $0.0244 | $0.0268 | $0.0268 |
+| Question plan, five goals (3.10) | heavy | 5 | $0.0262 | $0.0353 | $0.0353 |
 | Cart judgment | heavy | 52 | $0.0138 | $0.0188 | $0.0240 |
 | Decline review | heavy | 7 | $0.0275 | $0.0292 | $0.0292 |
 | Alternates | heavy | 2 | $0.0058 | $0.0065 | $0.0065 |
@@ -242,7 +247,8 @@ which no guard knows beforehand; "by the guard's estimate" uses the estimate of 
 | Gate | | none in 142 episodes | | | |
 
 - **The loop of an episode**: median $0.0026 at one goal (90th percentile $0.0068, largest $0.0176), $0.0050 at
-  two goals, $0.0090 at three (largest $0.0179).
+  two goals, $0.0090 at three (largest $0.0179), $0.0104 at four (largest $0.0148), $0.0170 at five (largest
+  $0.0290).
 - **Four estimates were tested, each call against its own estimate** (part 8 of the output):
 
   | Estimate | Calls it covered | Worst shortfall | Mean excess over a heavy call |
@@ -282,7 +288,8 @@ Reported for context; no part of the rule. The other arms are the other session'
 
 ### 3.8 What M0 does not show
 
-- Baskets of four goals and more, the tasks that spend most in a race. The plan's cost there is extrapolated.
+- More than a few long baskets: 3.10 rests on six baskets of four goals and five of five, and on nothing
+  longer.
 - A world whose requests carry steps due at the order stage: the gate was never called.
 - A decline review that finds a listing. None of the seven did, so its worth is not measured in either direction.
 - What the light model answers where the heavy model is refused. That needs the build, or an arm.
@@ -291,16 +298,89 @@ Reported for context; no part of the rule. The other arms are the other session'
 ### 3.9 What follows for the build
 
 1. **The ceiling is $0.0489 an episode.**
-2. **A ceiling with first come, first served is not enough.** The plan is paid first and grows with the goals;
-   at three goals it leaves the heavy cart judgment no room, and at four and five it would leave the loop one cent
-   or less (extrapolated). An episode whose loop is starved ends with a basket half filled. So the guard also
-   needs a rule for what the plan may take: section 6.2, rule 2a.
+2. **A ceiling with first come, first served is not enough.** The plan is paid first and grows with the goals.
+   At three goals it leaves the heavy cart judgment no room. On the 11 baskets of four and five goals a guard
+   would have refused a loop turn first in 3 of them by real cost and in 5 to 7 by its estimate (3.10). An
+   episode whose loop is starved ends with a basket half filled. So the guard also needs a rule for what the
+   plan may take: section 6.2, rule 2a.
 3. **The estimate** is the larger of the dearest call of the kind seen in the episode and the prior of 3.6.
 4. **The reserve** is not held in every episode: rule 4 is rewritten.
 5. **Rule 5 enters**: second judgments exist (5 of 142 episodes), and at $0.0489 four of the five would fall to
    the light model.
-6. **One measurement is missing for rule 2a**: XING v2 on baskets of four and five goals. It is proposed in
-   section 8 and needs the user's word.
+6. **Rule 2a's figures for four and five goals** were measured the same day: 3.10.
+
+### 3.10 Baskets of four and five goals (December 14, 07:13 to 07:25 UTC; the measurement of 8.1)
+
+XING v2 unmodified on cells K4 and K5 at seed 0: **11 baskets, $0.68**, every episode whole (every call answered
+with status 200; none refused, hung or in error). Outputs: [`out/by_goals_m0.out`](out/by_goals_m0.out),
+[`out/spend_by_kind_m0_long.out`](out/spend_by_kind_m0_long.out),
+[`out/arm_table_long_s0.out`](out/arm_table_long_s0.out).
+
+**Cost by the number of goals** (both stages; median / 90th percentile / largest):
+
+| Goals | Episodes | Request reading, median | Question plan | Plan's output tokens, median | Loop's spend | Loop turns, median | Spent before the first cart judgment, median | Episode, median / largest |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 120 | $0.0045 | $0.0049 / $0.0108 / $0.0121 | 258 | $0.0026 / $0.0068 / $0.0176 | 5 | $0.0136 | $0.0174 / $0.0633 |
+| 2 | 13 | $0.0055 | $0.0133 / $0.0158 / $0.0192 | 1,000 | $0.0050 / $0.0071 / $0.0113 | 2 | $0.0262 | $0.0391 / $0.0555 |
+| 3 | 9 | $0.0062 | $0.0194 / $0.0202 / $0.0202 | 1,383 | $0.0090 / $0.0179 / $0.0179 | 4 | $0.0351 | $0.0526 / $0.0710 |
+| **4** | 6 | $0.0071 | **$0.0244 / $0.0268 / $0.0268** | 1,673 | $0.0104 / $0.0148 / $0.0148 | 4 | $0.0458 | $0.0632 / $0.0708 |
+| **5** | 5 | $0.0080 | **$0.0262 / $0.0353 / $0.0353** | 1,841 | $0.0170 / $0.0290 / $0.0290 | 7 | $0.0470 | $0.0663 / $0.0724 |
+
+- **The plan flattens above three goals.** The slope of the first three would have put it at $0.027 and $0.034;
+  the medians are $0.0244 and $0.0262. One plan of five goals did cost $0.0353.
+- **On these 11 baskets the plan is 41% of the spend**, the loop 22%, the heavy cart judgment 20%, the request
+  reading 15%. Every one of the 11 cost more than $0.0377, and 9 more than $0.0489.
+
+**The sum of rule 2a, as fixed before the run** (the 90th percentiles of the request reading, the plan and the
+loop at n goals, and $0.0007):
+
+| Goals | Sum | The check as an episode meets it: the heavy model plans while the episode has spent at most | Episodes of the measurement in which it would have planned |
+|---|---|---|---|
+| 1 | $0.0233 | $0.0306 | 120 of 120 |
+| 2 | $0.0293 | $0.0253 | 13 of 13 |
+| 3 | $0.0514 | $0.0101 | 8 of 9: not in the run's first episode, which paid $0.0126 for a request reading that wrote the cache |
+| **4** | **$0.0562** | $0.0066 | **0 of 6**: an episode has spent $0.0073 at least when its plan starts |
+| **5** | **$0.0792** | none | **0 of 5** |
+
+- **By the rule fixed before the run the light model plans at four and at five goals.**
+- **Four goals is at the margin.** The registration took the largest value but one for the 90th percentile of six;
+  the script takes the largest, as it did in M0. With the largest but one the sum is $0.0510, still above the
+  ceiling, but an episode that reads its request from the cache would meet the check at $0.0454 and the heavy
+  model would plan. Six baskets cannot place the line better than that.
+- **Five goals is not at the margin**: with medians throughout the sum is $0.0519.
+- **The three-goal line of M0 is corrected by the same reading**: the heavy model plans there except in an
+  episode that pays for writing the provider's cache.
+
+**How the long baskets ended** (XING v2 at its own limits):
+
+| Goals | Baskets complete | Goals correct | Steps used of the limit, median | Fewest steps left | Seconds, median and largest | Last loop turn within half a cent of the source's $0.07 |
+|---|---|---|---|---|---|---|
+| 3 | 5 of 9 | 22 of 27 | 70 of 98 | 4 | 75, 167 | 1 |
+| 4 | 1 of 6 | 18 of 24 | 87 of 128 | 32 | 97, 133 | 1 |
+| 5 | 2 of 5 | 19 of 25 | 101 of 158 | 52 | 129, 225 | 2 |
+
+- **Every long basket ended in an order of its own, with steps left.** Steps did not end one. In 3 of 11 the
+  last loop turn started within half a cent of the source's own limit of $0.07, and two baskets of five goals ran
+  past the source's 200 seconds.
+- **What a ceiling with first come, first served would have done to them**: 9 of 11 touched at $0.0489. By real
+  cost the first call refused is the heavy cart judgment in 6 and a loop turn in 3; by the guard's estimate a
+  loop turn in 5 to 7. With the heavy model's plan the spend before the first cart judgment stayed within
+  $0.0489 in all six baskets of four goals (by $0.001 to $0.009) and in two of five at five goals.
+- **What a plan by the light model would cost is not measured.** The 17 calls to the light model with an answer
+  of 1,500 tokens or more cost $0.0024 at the median and $0.0034 at most, so a light plan would free about two
+  cents at four and five goals: enough for the loop at five goals, and for a heavy cart judgment at four.
+- **Beside the other session's runs on the same baskets and seed** (context, 11 baskets):
+
+  | Arm | Goals correct of 49 | Baskets complete of 11 | Mean cost of a basket |
+  |---|---|---|---|
+  | The v18 reference under $0.0377 | 35 | 1 | $0.0169 |
+  | The v18 reference at $0.0489 | 32 | 2 | $0.0289 |
+  | **XING v2** | 37 | 3 | **$0.0621** |
+
+  XING v2 spends 3.7 times what the v18 reference spends for two goals more of 49. That reference plans with the
+  light model on every one of these baskets. Raised to $0.0489 it planned with the heavy model in five of the six
+  baskets of four goals and reached 13 goals of 24 there against 17 (p = 0.12): in that line a heavy plan under
+  this ceiling bought nothing at four goals. It is another agent and six baskets.
 
 ## 4. What the first version is
 
@@ -385,15 +465,26 @@ so the guard carries a rule for it: rule 2a.
 2a. **Room for the loop.** The heavy model plans only if, after the plan's estimate, what is left covers the
    loop's allowance for the request's number of goals and one light cart judgment. Otherwise the light model
    plans, as the plan's chain already allows (X 15693).
-   - **The allowance** is M0's 90th percentile of a loop's spend: $0.0068 at one goal (120 episodes), $0.0071 at
-     two (13), $0.0179 at three (9).
-   - **With M0's figures the heavy model still plans at one, two and three goals**: the request reading, the
-     plan, the loop and a light judgment come to $0.024, $0.029 and $0.045.
-   - **At four goals and more nothing is measured.** By the slope of 3.3 the plan and the loop would not both
-     fit, and the light model would plan. The measurement of section 8.1 gives those figures before the build
-     fixes them.
-   - *State:* that the rule is needed follows from measured costs. What a plan by the light model costs in
-     passes is not known: judge 4 asks it.
+   - **The figures** (90th percentiles of 3.10):
+
+     | Goals | The plan's estimate | The loop's allowance | The heavy model plans while the episode has spent at most |
+     |---|---|---|---|
+     | 1 | $0.0108 | $0.0068 | $0.0306 |
+     | 2 | $0.0158 | $0.0071 | $0.0253 |
+     | 3 | $0.0202 | $0.0179 | $0.0101 |
+     | 4 | $0.0268 | $0.0148 | $0.0066 |
+     | 5 and more | $0.0353 | $0.0290 | never |
+
+   - Each figure is the largest but few of a small group (9, 6 and 5 baskets at three, four and five goals), which
+     is why the loop's allowance at four goals stands below the one at three.
+   - **What that does** on the measured episodes: the heavy model plans at one and two goals always, at three
+     goals in all but a run's first episode, and at four and five goals never.
+   - **Four goals is at the margin** (3.10): the loop fitted behind the heavy model's plan in six baskets of six.
+     The rule gives the plan to the light model there because the figures fixed before the run say so, not
+     because a loop was seen to starve. Judge 4 reads those six baskets with the model that planned.
+   - **Above five goals nothing is measured**; the five-goal figures stand in.
+   - *State:* that the rule is needed follows from measured costs: without it the guard would have cut the loop
+     in 3 to 7 of 11 long baskets. What a plan by the light model costs in passes is not known: judge 4 asks it.
    - **What gives way at two and three goals** is the heavy cart judgment, which comes last: the light model
      judges, as it does in XING v2 above $0.05. Whether the plan should give way instead is a test after v0
      (section 8.2).
@@ -456,7 +547,7 @@ so the guard carries a rule for it: rule 2a.
 | 1 | **Static** | untouched units equal the source's by syntax tree; size under 900,000; no docstring; no unit unreached; the fork rules' binding checks (source public first; no function or prompt paragraph shared with an unpublished agent of ours, fork_2 and the six included; no identity; no `exec`, `eval` or packing) | none |
 | 2 | **The guard, offline** | on M0's own call logs, with the build's own figures ([`scripts/spend_by_kind.py`](scripts/spend_by_kind.py), parts 7 and 8, is the instrument): which calls the guard would not have admitted, and in which episodes. No episode of M0 may end above the ceiling by more than one call's estimate | none |
 | 3 | **Paired on the matrix** | v0 against XING v2 unmodified on the cells and seed of M0: no episode above the ceiling; no cell lower at z ≤ −2 and not lower over all cells at z ≤ −2; baskets read apart; the 18 episodes of 3.5, the five with a second judgment and the basket whose wrong cart the heavy model caught read one by one | v0 only, 142 episodes, about $3 (XING v2's side is M0); needs approval |
-| 4 | **Long tasks** | v0 against XING v2 on baskets of four and five goals, the only long tasks the cell runner has: which model planned; the loop must end by the wrap-up, never by waiting; steps left, spend and goals correct at the end | v0 only, 11 baskets, under $1 (XING v2's side is the measurement of 8.1); needs approval |
+| 4 | **Long tasks** | v0 against XING v2 on baskets of four and five goals, the only long tasks the cell runner has: which model planned; the loop must end by the wrap-up, never by waiting; steps left, spend and goals correct at the end | v0 only, 11 baskets, under $1 (XING v2's side is measured: 3.10, 3 baskets complete and 37 goals of 49); needs approval |
 | 5 | **In the race, registered before it** | v0 against XING v2 in the same race: in total; in the worst world; by budget; by number of items; episodes the validator stopped, which must be none | none |
 
 - **What judge 3 cannot show**: the matrix did not predict fork_2's race results, and its tasks are short. It is
@@ -467,7 +558,7 @@ so the guard carries a rule for it: rule 2a.
 
 ## 8. Measurements and tests still open
 
-### 8.1 Before the build fixes rule 2a: baskets of four and five goals (approved by the user on December 14, about 07:10 UTC)
+### 8.1 Baskets of four and five goals: done (approved by the user on December 14, about 07:10 UTC; run 07:13 to 07:25; result in 3.10)
 
 - **What:** XING v2 unmodified on cells K4 and K5 at seed 0, with the instrument of M0: 6 and 5 baskets, **11
   episodes, about $0.9** (XING v2's own limit is $0.082 an episode).
@@ -479,8 +570,8 @@ so the guard carries a rule for it: rule 2a.
   costs what the slope says, the light model plans from four goals on.
 - **Beside it, for nothing:** the other session's runs of the v18 reference on the same cells, under $0.0377 and
   under $0.0489, at four seeds. At seed 0 they completed 1 of 6 and 0 to 1 of 5 baskets.
-- **Fixed before the run** (07:15 UTC; headroom read at 07:12: the account's credit $33.61, no other paid run in
-  flight):
+- **Fixed before the run** (07:12 UTC, commit `a85fb70f1`; headroom read at 07:12: the account's credit $33.61,
+  no other paid run in flight):
   - *The sum of rule 2a at n goals* is the 90th percentile of the request reading, of the plan and of the loop's
     spend at n goals, and $0.0007 for a light cart judgment. **The heavy model plans at n goals when the sum is
     within $0.0489; otherwise the light model does.** With 6 and 5 baskets a 90th percentile is the largest
@@ -490,12 +581,18 @@ so the guard carries a rule for it: rule 2a.
     seconds, against the source's 200 and 255), and whether the episode ordered or declined of itself.
   - *Whole episodes only*, as in M0. Outputs go to `/work/_tensor/oro/local-runs/wesley-2026-12-14/m0-long/`,
     apart from M0's stage, whose registered reading is not re-read with them.
+- **Run and read**: $0.68 for 11 baskets. The light model plans at four and at five goals; four is at the margin
+  (3.10). One word of the registration did not match the script: it called the 90th percentile of six values the
+  largest but one, and the script takes the largest. Both are reported, and they give the same verdict.
 
 ### 8.2 After v0
 
 - **Which heavy call gives way at two and three goals.** v0 keeps the plan on the heavy model and lets the cart
   judgment fall to the light one. The other order (the light model plans, the heavy model judges) is an arm of
   v0 on K2 and K3, read on baskets complete. It is run only if judge 3 shows v0 below XING v2 on baskets.
+- **The same question at four goals, the other way round.** v0 gives the plan to the light model there. If judge
+  4 shows v0 below XING v2 on the six baskets of four goals, the arm is the heavy model's plan with the light
+  model's judgment, which fitted in six of six.
 - **F2**, the partner for the hinted property at a budget of three or four. *State:* supported in direction, not
   verified (study, section 8.3). M0 adds one reading in the same direction and inside chance: XING v2 heard 13
   of 32 held-back needs at a budget of three, the v18 reference 17. *Test:* the hearing cells of the phase 2
@@ -518,7 +615,7 @@ measurements and the registrations, and reviews the build.
 | When | What | Who |
 |---|---|---|
 | December 14, 06:32 to 06:55 | M0, stages 0 and 1: done. The ceiling is $0.0489; the figures for the guard are in 3.6 | this session |
-| December 14, on the user's word | the measurement of 8.1 (11 baskets, about $0.9, about 15 minutes); rule 2a's figures for four goals and more | this session |
+| December 14, 07:13 to 07:25 | the measurement of 8.1: done. Rule 2a's figures for four and five goals are in 3.10 and 6.2 | this session |
 | December 14 | the selector's record and `forks/fork_3/` with its README (provenance, the study's strengths and weaknesses, the decisions) | Kevin |
 | December 14 | the build of v0: F0, F1, F3; judges 1 and 2 | Kevin; this session reviews |
 | December 14 to 15 | judges 3 and 4 (paid, about $4 together, on approval); the race readout registered | this session |
@@ -533,13 +630,12 @@ measurements and the registrations, and reviews the build.
 
 ## 10. What would change this plan
 
-- **The plan at four and five goals costs less than the slope says** (section 8.1): rule 2a keeps its form and
-  the heavy model plans further up.
 - **Judge 3 shows harm**: the guard's estimates are the first suspect, then rule 2a's allowances, then the order
   in which the heavy calls give way (section 8.2). The level is at the top of what the run-cost rules allow a
   fork; above it there is only the user's decision.
-- **Judge 4 shows that a plan by the light model loses long baskets**: then no split of $0.0489 serves a long
-  basket well, and that is a finding for the user with its figures, not a thing to tune.
+- **Judge 4 shows that a plan by the light model loses long baskets**: at four goals the other split is tried
+  (section 8.2). At five goals no split of $0.0489 keeps the heavy model's plan and a whole loop, and a loss there
+  is a finding for the user with its figures, not a thing to tune.
 - **XING's author releases a new version** that repairs the cost: the fork is rebased on it only if it is public,
   and F1 is then measured against it.
 - **The anchor rises with forks of XING v2**: the plan is the same, and the cut decides whether a version at XING
