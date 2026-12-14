@@ -293,13 +293,27 @@ python3 -I -B $N/scripts/matrix_report.py $R v17 v18b v18
 - **What the replica does not judge**: on its one task with two held-back needs it passes episodes that heard
   one of the two (57%); in the races no such run passed (phase 2 study, 3.7).
 
-## 8. Decisions that are not the builder's
+## 8. Decisions of the user (December 14, about 06:05 UTC)
 
-1. **Whether v18 enters race 54.** The other study gives 19:00 UTC on December 14 as the close of its qualifying.
-   The registered readout says the build goes in as soon as it passes its judge; the other study recommends
-   racing it as a measurement and putting the builder's time into a fork of XING v2 first.
-2. **Class P.** If the user wants the composition the rule gives, section 4 has what it takes and what it costs.
-3. **The ceiling** on long tasks (section 5).
+The first version of this briefing left three things to the user. The user answered them, in these words
+(translated):
+
+1. **Race 54.** "Whether to submit for race 54 will be decided later." The build goes on; submission waits for
+   the user. (The other study gives 19:00 UTC on December 14 as the close of race 54's qualifying.)
+2. **Class P.** "Class P stays as v18 treats it and is not returned." Section 4 stands as written: the seven
+   functions stay as v17 has them.
+3. **The ceiling.** "The ceiling: if it is a limit that the validator's actual evaluation permits, it is allowed."
+   - **How I read it:** the team's own margin of 80% of the run cap (AGENTS.md, "Run cost and key refusals",
+     rule 1) no longer binds a fork build; the bound is the validator's own cap, $5 a race run of 90 tasks and $2
+     a qualifying run of 30, with the validator's share counted. For a guard that holds for any task mix (rule 3
+     of the same section, which the user did not change) that is $0.0489 an episode in place of $0.0377. In v17's
+     source it is one constant: `CAP_SHARE = 0.8` becomes `1.0`, and `SPEND_CEILING` and both spend limits follow
+     ($0.0342 soft, $0.0489 hard).
+   - **It is not in section 2 yet.** What the higher ceiling does to the reference is being measured (long
+     baskets, where the ceiling binds, and the six cells of the matrix for harm). The result will be added here as
+     section 2.3. Until then the builder leaves `CAP_SHARE` as it is.
+   - **AGENTS.md is the builder's file.** Rules 1 and 3 of that section still state 80% and $0.0377; the wording
+     that records this decision is Kevin's to write.
 
 ## 9. What this briefing cost
 
