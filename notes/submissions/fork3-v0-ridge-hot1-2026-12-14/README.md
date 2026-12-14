@@ -109,6 +109,29 @@ agent `Cairn`, and every shared function and paragraph also occurs in a public a
 
 ## 7. Upload (the user runs it; never record keys)
 
+**The API key: what is connected and what it can pay** (asked by the user, December 14, about 11:30 UTC).
+- **What ORO holds for the hotkey.** An OpenRouter **management key**, connected with `oro inference connect`. ORO
+  mints from it a scoped run key for each evaluation, with the $2 or $5 cap.
+- **What `oro inference status` shows.** It shows only "connected", "default" and when the credential was last
+  updated. It does not show which OpenRouter account the key belongs to, its limit or the account's credit. It needs
+  the wallet's signature, so the user runs it.
+- **Checks:**
+  1. `inference status` (below) shows `openrouter  yes  yes  <updated>`. With no provider, with "no", or if the
+     management key was rotated or revoked on OpenRouter after the updated time, reconnect it:
+     `oro inference connect openrouter --api-key <management key>`, then
+     `oro inference set-default openrouter`, both with `--wallet-name ridge --wallet-hotkey hot1`. The key is typed
+     by the user, never pasted into a chat or recorded.
+  2. **The account behind that key.** On OpenRouter (Settings, Management keys and Credits), confirm which account
+     it is and that its credit covers qualifying (at most $1.67) and the race (expected about $3.5, at most $5).
+     Also confirm that any limit set on the management key leaves room for those run keys.
+  3. **If the key is on the same OpenRouter account as this session's evaluation key,** that account's credit was
+     $182.59 at 11:28 UTC (read by [`key_headroom.py`](../../../forks/fork_3/analysis/v0-build/key_headroom.py), numbers
+     only). That is enough.
+     - With a key file at hand, `python3 -I -B forks/fork_3/analysis/v0-build/key_headroom.py <key file> 7` prints the
+       same numbers.
+     - With a management key, the key's own usage may not be readable.
+  4. No local paid run draws on that account while the qualifier or race 55 runs. This session plans none.
+
 **Before the upload, the user's own checks.**
 1. `ridge`/`hot1` is registered on subnet 15. The cooldown has ended, and the hotkey can submit.
 2. OpenRouter is connected and set as the default (`inference status` below).

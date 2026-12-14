@@ -18,14 +18,17 @@ def get(path):
         return json.loads(reply.read().decode()).get('data') or {}
 
 
-k = get('/api/v1/key')
+try:
+    k = get('/api/v1/key')
+except Exception:
+    k = {}
 try:
     c = get('/api/v1/credits')
 except Exception:
     c = {}
 left_key = k.get('limit_remaining')
 left_account = (c.get('total_credits') or 0) - (c.get('total_usage') or 0) if c else None
-print(f"key: used ${k.get('usage') or 0:.2f}" + (f" of ${k.get('limit'):.2f}; left ${left_key:.2f}" if k.get('limit') is not None else '; no limit set'))
+print((f"key: used ${k.get('usage') or 0:.2f}" + (f" of ${k.get('limit'):.2f}; left ${left_key:.2f}" if k.get('limit') is not None else '; no limit set')) if k else 'key: its own usage is not readable with this key (a management key may not read it)')
 print(f"account: used ${c.get('total_usage') or 0:.2f} of ${c.get('total_credits') or 0:.2f} of credit; left ${left_account:.2f}" if c else 'account: credit not readable with this key')
 left = min(x for x in (left_key, left_account) if x is not None) if any(x is not None for x in (left_key, left_account)) else None
 print(f'a wave can use ${left:.2f}' if left is not None else 'a wave: no bound readable')
