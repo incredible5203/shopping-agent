@@ -192,6 +192,11 @@ study, section 3.7, on what the replica cannot judge).
 
 None blocks v18. F1 is the build's; F2 to F4 were in v17; F5 and F6 are notes.
 
+**What became of them** (December 14, 20:09 UTC). The
+[v19 build brief](../fork2-v19-wesley-2026-12-14/v19-build-brief.md) carries the changes of F1 and F3 as its two
+repairs. F6's example is prepared there and left out, because it changes a measured prompt. F2, F4 and F5 change
+no code of the agent.
+
 ### F1. An unread heavy reply would count as the answering call (minor; never seen)
 
 - **MEASURED.** `ask_models` marks a reply it cannot read as JSON with `unread` on its row and goes on. The new
