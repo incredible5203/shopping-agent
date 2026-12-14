@@ -38,10 +38,19 @@ replica is on an attribute key of the item's listings, and no own-named label na
       stand for a name spelt differently had no keys to look at, and both spellings were asked. It now looks at
       the same keys the check of k1 uses in that case (every key read, for a one-item request).
 
-Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
-differ; k2, k3 and k5 add _spelt_alike).
+  k6  k5a with a place of its own for the spelling. In k3 the model's spelling rode on its pick: a key was put
+      right only when the model picked it and wrote the pick's name differently, and a key that came into the
+      question order from the code was asked as listed. Once the plan model no longer wrote its working (k5a), it
+      also put a misspelt key right less than half as often (20 of 112 names on the misspelt-key condition
+      against 48). Here the reply has a field of its own, "spelt", written before the picks: every listed key
+      with an evident misspelling, with its name put right, whether picked or not. The code takes an entry only
+      when it is another spelling of a key read (_spelt_alike), and then says that key by the name given wherever
+      the key is asked; a message never says one name twice (two keys read that are one name).
 
-usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2|k3|k5a|k5b
+Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
+differ; k2, k3, k5 and k6 add _spelt_alike).
+
+usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2|k3|k5a|k5b|k6
 """
 import ast
 import hashlib
@@ -50,8 +59,8 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('k1', 'k2', 'k3', 'k5a', 'k5b'), which
-fixed = which if which in ('k5a', 'k5b') else ''
+assert which in ('k1', 'k2', 'k3', 'k5a', 'k5b', 'k6'), which
+fixed = which if which in ('k5a', 'k5b', 'k6') else ''
 if fixed:
     which = 'k3'            # the k3 edits first, then the two repairs below
 LABEL_OLD = ("\"label\" is the property\\'s plain name: for a listed key, all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never "
@@ -140,8 +149,31 @@ REPAIRS = [
 ]
 HEAD = ("PLAN = 'You choose the questions a shopping agent sends to a shopper. ",
         "PLAN = 'You choose the questions a shopping agent sends to a shopper, and your whole reply is one JSON object. ")
+SLOT = [
+    # after the repairs: the reply's field for spellings, and the code that reads it
+    ("{\"ask\": [{\"item\": item number, \"label\": \"...\", \"hint\": \"at most 8 of the story\\'s words it comes from, or an empty string\"}]}, each item\\'s picks in rank order'",
+     "{\"spelt\": {\"a listed key, as it is listed\": \"its name put right\"}, \"ask\": [{\"item\": item number, \"label\": \"...\", "
+     "\"hint\": \"at most 8 of the story\\'s words it comes from, or an empty string\"}]}. \"spelt\" comes first and has an entry for every listed key with an evident misspelling in "
+     "its name (letters swapped, a letter missing or one too many, two words run together), whether you pick that key or not: {\"closuretype\": \"closure type\", "
+     "\"lenght\": \"length\"}; it is {} when no listed key is misspelt. \"ask\" holds each item\\'s picks in rank order'"),
+    ("    def lanes_in_order(self, lanes, table, hinted, plan):\n        for number in lanes:\n",
+     "    def lanes_in_order(self, lanes, table, hinted, plan):\n"
+     "        keys_read = {key for _, key, _, _ in table}\n"
+     "        spelt = plan.get('spelt') if isinstance(plan.get('spelt'), dict) else {}\n"
+     "        for raw, right in spelt.items():\n"
+     "            key, said = (_words(str(raw)), _words(str(right)))\n"
+     "            if key in keys_read and said and said != key and _spelt_alike(said, key) and (self.__dict__.setdefault('said_as', {}).get(key) != said):\n"
+     "                self.said_as[key] = said\n"
+     "                self.trace.append({'kind': 'respelt', 'key': key, 'said': said})\n"
+     "        for number in lanes:\n"),
+    ("            said = [self.__dict__.get('said_as', {}).get(_words(x), x) for x in labels]\n"
+     "            return f\"What {', '.join(said[:-1])} or {said[-1]} would you like for the {self.item_said(number)}?\"\n",
+     "            said = list(dict.fromkeys((self.__dict__.get('said_as', {}).get(_words(x), x) for x in labels)))\n"
+     "            if len(said) >= 2:\n"
+     "                return f\"What {', '.join(said[:-1])} or {said[-1]} would you like for the {self.item_said(number)}?\"\n"),
+]
 out = text
-for old, new in EDITS + (REPAIRS if fixed else []) + ([HEAD] if fixed == 'k5b' else []):
+for old, new in EDITS + (REPAIRS if fixed else []) + ([HEAD] if fixed == 'k5b' else []) + (SLOT if fixed == 'k6' else []):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
