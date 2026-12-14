@@ -28,10 +28,20 @@ replica is on an attribute key of the item's listings, and no own-named label na
       (_spelt_alike) stands for that key in the lane, and the question says the model's spelling (PLAN as in k2;
       lanes_in_order.spelled records it, traced as kind respelt; question, ask_text and told_about use it).
 
-Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
-differ; k2 and k3 add _spelt_alike).
+  k5a, k5b  k3 with its two faults removed (phase 2 study, sections 6.4 and 6.5).
+      The wording fault: with k1's sentences the plan model writes its working before the JSON in a third of its
+      replies ("The request has no ASK FIRST section, so I start with hinted properties..."), 530 output tokens
+      against 176, because the rule now asks it to match each story sentence to a listed key and the plan call has
+      no room to think elsewhere. k5a tells it, where the reply is asked for, to work that out without writing it
+      down. k5b says so at the head of the prompt as well.
+      The other fault: when the item owns no category label among the records read, the step that lets a key
+      stand for a name spelt differently had no keys to look at, and both spellings were asked. It now looks at
+      the same keys the check of k1 uses in that case (every key read, for a one-item request).
 
-usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2|k3
+Input: an arm file; output: the arm with the rule, checked function by function (only the functions named may
+differ; k2, k3 and k5 add _spelt_alike).
+
+usage: python3 -I -B build_k.py IN_PATH OUT_PATH k1|k2|k3|k5a|k5b
 """
 import ast
 import hashlib
@@ -40,7 +50,10 @@ import sys
 
 text = open(sys.argv[1]).read()
 which = sys.argv[3]
-assert which in ('k1', 'k2', 'k3'), which
+assert which in ('k1', 'k2', 'k3', 'k5a', 'k5b'), which
+fixed = which if which in ('k5a', 'k5b') else ''
+if fixed:
+    which = 'k3'            # the k3 edits first, then the two repairs below
 LABEL_OLD = ("\"label\" is the property\\'s plain name: for a listed key, all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never "
              "shortened to \"colour\" or \"finish\"); only the property\\'s name, no example values, no brackets, no second property.")
 LABEL_K1 = ("\"label\" is the listed key\\'s plain name: all of the key\\'s words in plain spelling (\"lid colour\" for lidColour, \"rim finish\" for rim_finish; never shortened to "
@@ -111,8 +124,24 @@ if which == 'k2':
     EDITS += [(TAIL_OLD, TAIL_K2), (ANCHOR, ALIKE + ANCHOR)]
 if which == 'k3':
     EDITS += [(ANCHOR, ALIKE + ANCHOR), (SPELLED_OLD, SPELLED_K3), (QUESTION_OLD, QUESTION_K3), (ASK_OLD, ASK_K3), (TOLD_OLD, TOLD_K3)]
+REPAIRS = [
+    # the reply: worked out without being written down
+    ("Choose up to COUNT for each item, best first. Return ONE JSON object and nothing else: ",
+     "Choose up to COUNT for each item, best first. Work this out without writing it down: your whole reply is ONE JSON object, with no word before or after it: "),
+    # the keys a name may stand for, when the item owns no category label among the records read
+    ("                    named |= _spelled(label)\n\n            def spelled(label: str) -> str:\n",
+     "                    named |= _spelled(label)\n"
+     "            known = list(own) or (list(dict.fromkeys((key for _, key, _, _ in table))) if len(self.items) == 1 else [])\n\n"
+     "            def spelled(label: str) -> str:\n"),
+    ("                same = next((k for k in own if plain(k) == plain(label)), None)\n", "                same = next((k for k in known if plain(k) == plain(label)), None)\n"),
+    ("                alike = [k for k in own if _spelt_alike(label, k)]\n", "                alike = [k for k in known if _spelt_alike(label, k)]\n"),
+    ("                wider = [k for k in own if mine and mine < _spelled(k) and (_spelled(k) - mine <= named)]\n",
+     "                wider = [k for k in known if mine and mine < _spelled(k) and (_spelled(k) - mine <= named)]\n"),
+]
+HEAD = ("PLAN = 'You choose the questions a shopping agent sends to a shopper. ",
+        "PLAN = 'You choose the questions a shopping agent sends to a shopper, and your whole reply is one JSON object. ")
 out = text
-for old, new in EDITS:
+for old, new in EDITS + (REPAIRS if fixed else []) + ([HEAD] if fixed == 'k5b' else []):
     assert out.count(old) == 1, (out.count(old), old[:70])
     out = out.replace(old, new)
 compile(out, 'arm', 'exec')
