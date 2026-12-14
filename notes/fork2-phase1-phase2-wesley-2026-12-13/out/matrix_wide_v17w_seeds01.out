@@ -24,8 +24,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs  60; v17w only  7, wide only 11; net  -4 (-6.7%); z = -0.94; p = 0.48   | both judged: 2 / 6
       all cells: v17w only 19, wide only 29; net -10; z = -1.44; p = 0.193   | both judged: 10 / 16, z = -1.18
       race-like cells B, C, D: v17w only 16, wide only 26; net -10; z = -1.54; p = 0.164   | both judged: 7 / 13, z = -1.34
-      basket goals (K cells): pairs 90; v17w only 10, wide only 5; net +5; z = +1.29
-      THE RULE: race-like cells B, C, D and basket goals: v17w only 26, wide only 31; net -5; z = -0.66   | every cell and basket goals: 29 / 34; z = -0.63
+      basket goals (K cells): pairs 106; v17w only 24, wide only 5; net +19; z = +3.53
+      THE RULE: race-like cells B, C, D and basket goals: v17w only 40, wide only 31; net +9; z = +1.07   | every cell and basket goals: 43 / 34; z = +1.03
       held-back needs heard on the same episodes: v17w 35 of 64, wide 34 of 64; episodes where v17w heard more 9, fewer 9
 
 == 3. how episodes ended, per 30 episodes (pooled seeds) ==
@@ -71,10 +71,10 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
    cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
    K2    wide         26        9       29 of  52 ( 56%)       5       2 of 16        41.1    0.0318 (0.0673)      100%          0          2
    K2    v17w         26       17       43 of  52 ( 83%)       0       4 of 16        30.1    0.0224 (0.0378)      100%          0          0
-         goals paired, v17w against wide: pairs 42; v17w only 6, wide only 1; net +5; p = 0.12
+         goals paired, v17w against wide: pairs 52; v17w only 15, wide only 1; net +14; p = 0.00
    K3    wide         18        6       34 of  54 ( 63%)       2       0 of 16        60.5    0.0350 (0.0652)      100%          0          2
    K3    v17w         18        6       39 of  54 ( 72%)       0       2 of 16        51.5    0.0342 (0.0622)      100%          0          0
-         goals paired, v17w against wide: pairs 48; v17w only 4, wide only 4; net +0; p = 1.00
+         goals paired, v17w against wide: pairs 54; v17w only 9, wide only 4; net +5; p = 0.27
 
 episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
    wide     episodes   284; longest  152.1; past 170 s: 0; above the ceiling: 47 (largest 0.0739)

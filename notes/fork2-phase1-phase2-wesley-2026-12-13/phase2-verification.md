@@ -34,19 +34,23 @@ records named beside it. Statements are marked **MEASURED** or **INFERRED**.
      shopper.
    - **Asking again after "I did not follow"** gains nothing. **A list of eight in the last message** gains a
      little, inside the noise.
-   - **The planner picking among the keys it has read, only** removes every question about a property the model
-     named itself (33 of 387 questions in the control, none with the rule) and changes no pass rate at the size
-     run. The model's part in spelling a misspelt key right is supported by a small constructed test and is not
-     yet verified in its final form (sections 3.5, 3.6, 6.3, 6.4).
+   - **The planner picking among the keys it has read, only** (H4) removes every question about a property the
+     model named itself (121 of 1,440 questions in the control, none with the rule), and more held-back needs are
+     heard: 71 of 128 against 59 on the control, 71 against 64 on v17. Passes: +3.5 points on the control
+     (z = +1.9), level on v17 (sections 3.5, 6.3).
+   - **The model putting a misspelt key's name right** (S1), in its final form, doubles the hearing where keys are
+     misspelt: 66 of 112 needs heard against 30 (z = +4.7), passes 48 of 98 against 26. On clean cells it respelt
+     no key in 480 episodes (sections 3.6, 6.4).
    - **The guard's estimates** can be lowered without any gain, and not safely.
 6. **The largest lever found today is not in the review's phase 2 at all: the cart judgment under the team's
    ceiling.** The source at its own spend limits passes 73.8% of one-item episodes on the replica and 67.7% under
-   the ceiling, and no arm under the ceiling wins the lost tasks back; v17's cheaper judgment is not shown the
-   cheaper listings ([phase 1 plan, section 4.3](phase1-plan.md)). A judgment that fits twice under the ceiling
-   and still reads those listings is the first thing to build.
-7. **The API key's total limit of $100 was reached during the last tests.** The hearing tests and the guard test
-   are whole. The planner rule has 129 of 480 planned episodes, the spelling test 37 of 392, and the final form of
-   the spelling rule did not run.
+   the ceiling, and neither v17 nor any arm of the chain wins the lost tasks back; v17's cheaper judgment is not
+   shown the cheaper listings ([phase 1 plan, section 4.3](phase1-plan.md)). Prototypes of a judgment that reads
+   those listings and stays under the ceiling win them back: 27 to 30 passes of 32 on the two tasks, against
+   v17's 16 ([phase 1 plan, section 4.6.1](phase1-plan.md)).
+7. **The API key's total limit of $100 was reached during the first run of the last two tests**, and the user
+   raised it to $250 on the same evening. Both tests were then run again whole, in new folders; the figures here
+   are from those runs. The cut-off runs are kept and are read by no report.
 
 ## 1. What was to be verified, and how
 
@@ -299,7 +303,7 @@ assumption stated. **INFERRED** unless marked.
 | **A** | (the review's item) open the cheaper unread rows at the finish | | | 0.25 |
 | **H4** | The planner picks among the keys it has read, and nothing else (section 3.5) | "an unwritten preference may be on a property that no listing names" | every world: all 331 known held-back properties are on a listing key | 0.2 to 0.9 |
 | **S1** | The model writes a misspelt key's name in its proper spelling, and the question says that (section 3.6) | "a key's spelling is the property's name" | every world; it acts only where keys are misspelt | close to nothing in the races seen: 2 of 331 held-back properties have a spelling twin |
-| **J1** | A cart judgment that fits twice under the team's ceiling and reads the cheaper listings itself ([phase 1 plan, 4.3 and 5](phase1-plan.md)) | for a fork under the ceiling: "one heavy judgment is enough", and in v17 "the code may choose what the judge is shown" | wherever the rule is the cheapest and pages are unsorted | not a gain over the source, which has it at its own limits: it is what a fork under the ceiling is missing. On the replica 6 points of one-item passes; in races 50 to 52 `train` lost 2.3 runs a race as "not the best option" with the accepted listing opened or carted, the source 0.25 (section 2.1) |
+| **J1** | A cart judgment under the team's ceiling that reads the cheaper listings itself, and whose naming of a better listing is not undone by a second review on the light model ([phase 1 plan, 4.3 and 4.6.1](phase1-plan.md)) | for a fork under the ceiling: "a second review will settle it", and in v17 "the code may choose what the judge is shown" | wherever the rule is the cheapest and pages are unsorted | not a gain over the source, which has it at its own limits: it is what a fork under the ceiling is missing. On the replica 6 points of one-item passes for the source's design; prototypes win back the two tasks concerned (27 to 30 of 32 against v17's 16) with no episode above the ceiling. In races 50 to 52 `train` lost 2.3 runs a race as "not the best option" with the accepted listing opened or carted, the source 0.25 (section 2.1) |
 
 - **H1 is the only one that leans on a regularity of the worlds seen**, and by the team's rule it cannot be built
   on that alone. What would make it sound is a way to know the shopper's kind before the first message. Some
@@ -318,7 +322,7 @@ assumption stated. **INFERRED** unless marked.
 
 All on the replica of the qualifying world, paired against the control arm (the source's functions under the
 team's spend guard) on the same tasks and shopper seeds. Run records are under
-`/work/_tensor/oro/local-runs/wesley-2026-12-13/` (`h/` for 6.1, `e1/` for 6.2 and 6.3); the reports are in `out/`.
+`/work/_tensor/oro/local-runs/wesley-2026-12-13/` (`h/` for 6.1, `e1/` for 6.2, `e2/` for 6.3 and the clean cells of 6.4, `t2/` for the misspelt-key condition); the reports are in `out/`.
 
 ### 6.1 The three hearing rules (MEASURED)
 
@@ -397,60 +401,92 @@ message in three, with unsorted pages; E a pacing shopper with text records and 
   its own spend limits passes six points more of the one-item episodes than under the ceiling, through the second
   heavy judgment of a cart, which no estimate can make fit ([phase 1 plan, section 4.3](phase1-plan.md)).
 
-### 6.3 The planner rule H4: keys read only (MEASURED on the episodes that ran)
+### 6.3 The planner rule H4: keys read only (MEASURED)
 
-[`out/paired_valid_k1.out`](out/paired_valid_k1.out). The rule of section 3.5 as an arm
+[`out/paired_h4_s1_clean.out`](out/paired_h4_s1_clean.out),
+[`out/matrix_ctl_k1_seeds0123.out`](out/matrix_ctl_k1_seeds0123.out),
+[`out/matrix_v17_v17k1_seeds0123.out`](out/matrix_v17_v17k1_seeds0123.out). The rule of section 3.5 as an arm
 ([`arms/build_k.py`](arms/build_k.py), `k1`): four sentences of `PLAN` changed, and one check in
 `Interview.lanes_in_order` that leaves a name no key read carries out of the question order. On the control arm
-and on v17, cells A to D. **Planned: 480 episodes an arm. Run before the key's limit: 129 and 130** (cell A two
-seeds, cells B, C and D one seed, each short of a few tasks). Only whole episodes are read.
+and on v17, cells A to D, four seeds: 480 episodes an arm, paired on cell, seed and task.
 
 | | Control | Control with H4 | v17 | v17 with H4 |
 |---|---|---|---|---|
-| Pairs of whole episodes | 129 | | 130 | |
-| Questions led by a name no key read carries | 33 of 387 | **0 of 387** | 25 of 390 | **0 of 390** |
-| Episodes with such a name in a question | 25 | 0 | 18 | 0 |
+| Questions led by a name no key read carries | 121 of 1,440 | **0** | 103 of 1,437 | **0** |
+| Episodes with such a name in a question | 89 | 0 | 77 | 0 |
 | Names the code had to leave out | | 0 | | 0 |
-| Held-back needs heard of 36 | 20 | 23 | 21 | 19 |
-| Episodes passed | 101 | 99 (9 wins, 11 losses) | 105 | 102 (9 wins, 12 losses) |
+| Held-back needs heard of 128 | 59 | **71** | 64 | **71** |
+| Episodes that heard more / fewer than their pair | | 18 / 6 | | 22 / 15 |
+| The need's key in the first two places of the question order | 45 of 128 | 50 | | |
+| Episodes passed of 480 | 325 (67.7%) | 342 (71.2%): 50 wins, 33 losses, z = +1.87 | 349 (72.7%) | 348 (72.5%): 41 wins, 42 losses |
 
-- **The rule does what it is for.** With the changed prompt the model stopped writing names of its own in every
-  episode; the code check never had to act.
-- **No effect on passes or hearing can be seen at this size**, in either direction. The expected effect is a part
-  of a run a race, far under what 130 pairs resolve.
-- Not done: the other 350 episodes an arm, and the baskets, where hints from a longer story are more frequent.
+- **The rule does what it is for.** With the changed prompt the model wrote no name of its own in 960 episodes;
+  the code check never had to act.
+- **More needs are heard, on both bases**: 12 and 7 more of 128. The place the question order gives the need's
+  key moves up a little (mean place 3.20 to 2.98 on the control).
+- **Passes: up on the control, level on v17.** The control gains 3.5 points, short of the two standard errors that
+  would settle it; a second arm with the same rule (`k3`, section 6.4) gained 0.2 points on the same pairs. The
+  honest size is between nothing and three points, and nothing shows a loss.
 
-### 6.4 Spelling by the model: a constructed condition (MEASURED, cut short by the key's limit)
+### 6.4 Spelling by the model, S1 (MEASURED)
 
-[`out/typo_report.out`](out/typo_report.out). The user's point was that a model should put a spelling right; the
-instruction was to verify that before building on it. The race bodies cannot show it: the field asked a misspelt
-name twice (section 3.6). So the condition was built ([`scripts/run_typos.py`](scripts/run_typos.py)): in every
-record shown, the keys of a task's held-back properties are misspelt the way race catalogues misspell keys
-("pack type" as "packtype", "neckline" as "neckilne"); the shopper, the verdicts and every other key are the
-replica's own. The seven tasks with a held-back need, ten seeds of cell A and four of cell B. **Planned: 98
-episodes an arm. Run before the limit: 10 to 15, all in cell A.**
+The user's point was that a model should put a spelling right; the instruction was to verify that before building
+on it. The race bodies cannot show it: the field asked a misspelt name twice (section 3.6). So a condition was
+built ([`scripts/run_typos.py`](scripts/run_typos.py)): in every record shown, the keys of a task's held-back
+properties are misspelt the way race catalogues misspell keys ("pack type" as "packtype", "neckline" as
+"neckilne"); the shopper, the verdicts and every other key are the replica's own.
 
-| Arm | Whole episodes | Held-back needs | Named by the misspelt key | Named by the proper name | Heard |
-|---|---|---|---|---|---|
-| Control (the source's prompt) | 15 | 19 | 18 | **0** | 4 (21%) |
-| H4, keys only (`k1`) | 12 | 15 | 15 | **0** | 1 (7%) |
-| H4 and "write the key's name with an evident misspelling put right" (`k2`) | 10 | 13 | 8 | **8** | 6 (46%); 5 of the 8 named properly |
+**The rule, in the form tested** (`k3` of [`arms/build_k.py`](arms/build_k.py)): H4, and
+- `PLAN` asks for the key's name "with an evident misspelling in the key put right";
+- a name that spells exactly one key of the item differently stands for that key in the question order, and the
+  question says the model's spelling (`lanes_in_order`, `question`, `ask_text`, `told_about`);
+- "spells differently" is decided by one helper: the same letters once spaces are dropped, or two neighbouring
+  letters swapped, or one letter added or left out. On the keys of the 360 race tasks it joins 14 pairs, each one
+  property in two spellings. A first version that also allowed a changed letter joined "frame height" with "frame
+  weight", and was dropped before any run.
 
-- **Without the instruction the model copies the misspelt key** (0 of 34 needs named properly): the prompt tells
-  it to give "all of the key's words", and it does.
-- **With the instruction it puts most of them right** ("maximum download speed" and "network" three times of
-  three, "packaging type" once of once, "pack type" once of three, "table base" never of three), and the properly
-  named ones were heard five times of eight.
-- **So the point holds in direction, on thin data**: three seeds of one cell.
-- **The arm that ran is not the form to build.** `k2` kept the model's spelling as a question of its own, and the
-  misspelt key came back beside it (both asked in 3 of 8 cases), because the question order goes by key names
-  everywhere. The final form (`k3`) keeps the key as what the order holds and uses the model's spelling only in
-  the sentence sent to the shopper. Its matcher, which decides that a name is another spelling of a key, joins 14
-  pairs of keys over the 360 race tasks, each one property in two spellings; a matcher that also allowed a changed
-  letter joined "frame height" with "frame weight" and was dropped. **`k3` did not run at all.**
-- **Two checks are still owed before this is built**: `k3` on the misspelt-key condition (14 runs, about $1.50),
-  and `k3` on the four clean cells (8 runs, about $3.50), reading how often the model respells a key that was
-  spelt properly ("neckline" into "neck line" would lose the answer). Until then S1 is a candidate, not a rule.
+**On misspelt keys** ([`out/typo_report_k3.out`](out/typo_report_k3.out),
+[`out/typo_hearing_k3.out`](out/typo_hearing_k3.out)): the seven tasks with a held-back need, ten seeds of cell A
+and four of cell B; 98 episodes and 112 needs an arm.
+
+| Arm | Needs named by the misspelt key | by the proper name | Needs heard | Episodes passed |
+|---|---|---|---|---|
+| Control (the source's prompt) | 92 | 1 | 32 (29%) | 34 |
+| H4, keys only (`k1`) | 85 | 3 | 30 (27%) | 26 |
+| H4 and S1 (`k3`) | 50 | **48** | **66 (59%)** | **48** |
+
+- **S1 against H4 alone, paired on cell, seed, task and need: 47 needs heard by S1 only, 11 by H4 only
+  (z = +4.73)**; episodes passed by one arm only, 31 and 9. In the cell with a confused shopper as well: 8 and 2.
+- **Without the instruction the model copies the misspelt key** (4 proper names in 224 needs): the prompt tells it
+  to give "all of the key's words", and it does. A name asked properly was heard 44 times of 48; a need asked by
+  the misspelt key only, 13 times of 44.
+- **The model puts a swapped letter right more often than a missing space**: "network" 10 of 14, "neckline" and
+  "maximum download speed" 8 of 14, "style" 7 of 14, "packaging type" 10 of 14, but "pack type" 4 of 28 and "table
+  base" 1 of 14. All 38 respellings the code recorded were of a misspelt key into its proper name.
+- **One fault remains in the form tested.** In 6 of 112 cases both spellings were asked, all on one task: when the
+  code cannot tell which category belongs to the item, it skips the step that makes the model's spelling stand for
+  the key, and the misspelt key comes back as a question of its own. The step should use the same keys the check
+  of H4 uses in that case.
+
+**On clean cells** (cells A to D, four seeds, 480 episodes; [`out/paired_h4_s1_clean.out`](out/paired_h4_s1_clean.out)):
+
+| | Control | H4 (`k1`) | H4 and S1 (`k3`) |
+|---|---|---|---|
+| Keys said in another spelling | | | **0 in 480 episodes** |
+| Held-back needs heard of 128 | 59 | 71 | 68 |
+| The need's key in the first two places of the question order | 45 | 50 | 49 |
+| Episodes passed of 480 | 325 | 342 | 326 |
+
+- **No key that was spelt properly was respelt**, which was the risk ("neckline" into "neck line" would lose the
+  answer).
+- Plans and hearing are those of H4. **Passes are 16 lower than H4's on the same pairs (35 wins, 51 losses;
+  z = −1.73)** and one higher than the control's. No mechanism was found: the rule acts through the plan and the
+  question text, and both are the same as in `k1` here; the difference sits in what happened after the interview
+  (eight more orders that no real episode judges). It is recorded as an open point, not explained away.
+
+**Verdict on S1: verified where it is meant to act, harmless in what it does on clean cells, with one pass-rate
+difference against H4 that the data do not explain.** It can be built with H4; the fault above should be fixed
+first, and the build's own judge should watch the clean cells.
 
 ## 7. Verdict, and phase 2 as it should now read
 
@@ -462,8 +498,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
 | H1, one property per message at a budget of two | single askers heard 67-76% against 61% in the four budget-two worlds | a refused list costs half the budget | +25 and +20 needs of 80 where lists are refused; −12 of 80 where they are not | **works where the shopper paces; costs where it does not.** Needs either a way to know the shopper's kind, or the user's decision that the bet is acceptable |
 | D1, an unverifiable requirement does not veto a cart | declines with the accepted listing in hand: 1.75 runs a race for the source | a requirement no record states is checked against records | seen in traces (one task, both arms); no prototype | **cause established, not sized; worth a prototype** |
 | K1, the store's category decides the kind | "not the best option" with the accepted listing opened: 0.25 to 1.3 a race | the title is read against common sense | seen in traces (two tasks, both arms); no prototype | **cause seen, not sized; worth a prototype** |
-| H4, the planner picks among the keys read only | 0.2 to 0.9 runs a race; all 331 held-back properties are on a key | the prompt allows a property no listing names, and the code keeps the name | such questions fall from 33 and 25 to none; passes level; 129 of 480 episodes run | **does what it is for; cheap; finish its test** |
-| S1, spelling by the model | a misspelt name was asked twice in four races and never answered; 2 of 331 held-back properties have a spelling twin | the key's spelling is taken as the property's name | constructed condition: named properly 0 of 34 without the instruction, 8 of 13 with it, 5 of those 8 heard; final form not run | **supported in direction; two checks owed before it is built** |
+| H4, the planner picks among the keys read only | 0.2 to 0.9 runs a race; all 331 held-back properties are on a key | the prompt allows a property no listing names, and the code keeps the name | such questions fall from 121 and 103 to none; needs heard 71 of 128 against 59 and 64; passes +3.5 points on the control (z = +1.9), level on v17 | **verified: does what it is for, hearing up, no loss; build it** |
+| S1, spelling by the model | a misspelt name was asked twice in four races and never answered; 2 of 331 held-back properties have a spelling twin | the key's spelling is taken as the property's name | misspelt keys: needs heard 66 of 112 against 30 (z = +4.7), passes 48 of 98 against 26; clean cells: no key respelt in 480 episodes, passes 16 under H4's (z = −1.7, unexplained) | **verified where it acts; one fault to fix; build it with H4 and watch the clean cells** |
 | H3, a wide last question | 69-70% against 61% for two agents that do it | a short list is kept even when nothing can be lost | +2 and +5 needs of 80, inside the noise | **small; keep as a candidate** |
 | H2, ask again after "I did not follow" | 24% heard by the end after such a reply | the reply is read as an answer | −3 and −2 needs of 80 | **not supported** |
 | A, open the cheaper unread rows at the finish | 0.25 runs a race | steps are gone by then | not tested | **dropped** |
@@ -471,8 +507,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
 
 **Phase 2, restated.**
 
-1. **First, outside phase 2: the cart judgment under the ceiling** (J1; [phase 1 plan](phase1-plan.md), section
-   5, contrast 1). It is the largest effect measured today and it is a parity item.
+1. **First, outside phase 2: the cart judgment under the ceiling** (J1; [phase 1 plan](phase1-plan.md), sections
+   4.6.1 and 5). It is the largest effect measured today, it is a parity item, and a prototype of it exists.
 2. **Find out whether the shopper's kind can be known before the first message.** It is worth more than any rule
    here: lists are refused 41% to 64% of the time in 7 of 12 worlds, and the source loses a message to learn it.
    Two places to look, both free: the practice world's tasks (decision D44 allows reading them) for request
@@ -482,8 +518,8 @@ is worth more than about one run a race. What the evidence supports is narrower:
    no record states (delivery, a use, a service), and cheapest-rule tasks whose accepted listing sits in the
    requested kind's aisle under another name. Judge each on the episodes it touches (70 or more a cell and arm),
    then on the whole matrix for harm.
-4. **Finish H4 and S1**: the rest of H4's test and S1's two checks, $10 to $15 of runs together. Both arms exist
-   ([`arms/control_k1.py`](arms/control_k1.py), [`arms/control_k3.py`](arms/control_k3.py), and the same on v17).
+4. **Build H4 and S1 together** (done as arms: [`arms/control_k3.py`](arms/control_k3.py) and the same on v17),
+   with the one fault of section 6.4 fixed.
 5. **Decide H1** by point 2, or as a stated bet.
 6. **Carry H3 along** with the next hearing test.
 
@@ -507,9 +543,9 @@ judgment), which is what [phase 1](phase1-plan.md) has to deliver.
   how often a race request hints at a property no listing names can only be read from the questions asked.
 - **D1 and K1 rest on single tasks of the qualifying world.** That the race judge treats an unstatable requirement
   and a category the same way is likely (the same generator), not shown.
-- **The tests of H4 and S1 are partial.** The API key's total limit of $100 was reached while they ran: 129 of 480
-  episodes an arm for H4, 10 to 15 of 98 for the spelling condition, none for the final form of S1. Reports read
-  only episodes in which no model call was refused ([`scripts/paired_valid.py`](scripts/paired_valid.py),
+- **Runs cut off by the key's limit are not in any figure.** The first run of the H4 and S1 tests met the key's
+  total limit; both were run again whole after the limit was raised. Reports read only episodes in which no model
+  call was refused ([`scripts/paired_valid.py`](scripts/paired_valid.py),
   [`scripts/typo_report.py`](scripts/typo_report.py)).
 - **The misspelt-key condition is constructed.** It shows what the agent does when a key is misspelt and no
   properly spelt twin stands beside it; race catalogues mostly carry the twin.

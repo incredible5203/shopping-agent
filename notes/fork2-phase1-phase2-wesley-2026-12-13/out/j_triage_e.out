@@ -1,0 +1,18 @@
+whole one-item episodes read: e0 96, e2j 96, e3j 96, e4j 96; tasks 3; cells ['A', 'B', 'C', 'D']
+
+arm     episodes   passed              t-32cbbe307e    t-a9bf915ffc    t-b47de9595e          A       B       C       D
+e0          96     62 (64.6%)          16 of  32       27 of  32       19 of  32      20/24    11/24    22/24     9/24 
+e2j         96     71 (74.0%)          25 of  32       16 of  32       30 of  32      21/24    16/24    18/24    16/24 
+e3j         96     64 (66.7%)          23 of  32       19 of  32       22 of  32      23/24     8/24    18/24    15/24 
+e4j         96     74 (77.1%)          24 of  32       21 of  32       29 of  32      23/24    14/24    23/24    14/24 
+
+arm     heavy judgments   light judgments   episodes with a refused heavy call   reviews that said "not right"   carts kept without a second review   cost mean   largest   above the ceiling   steps mean
+e0              91                33                     2                             31                               0                  0.0208    0.0304         0           28.6
+e2j             91                13                     4                             60                              41                  0.0229    0.0326         0           31.6
+e3j             86                58                     6                             88                               0                  0.0228    0.0326         0           31.4
+e4j             92                11                     3                             50                              25                  0.0223    0.0330         0           30.6
+
+each arm against e0, paired on cell, seed and task
+   e2j   : pairs   96; passed 71 against 62; e2j only 26, e0 only 17; net +9; z = +1.37
+   e3j   : pairs   96; passed 64 against 62; e3j only 19, e0 only 17; net +2; z = +0.33
+   e4j   : pairs   96; passed 74 against 62; e4j only 22, e0 only 10; net +12; z = +2.12

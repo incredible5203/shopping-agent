@@ -1,4 +1,4 @@
-runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 1680, baskets 308; arms ['ctl', 'ctlgc']; errors 0, hung 0, soft crashes 0
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 3120, baskets 396; arms ['ctl', 'ctlgc']; errors 0, hung 0, soft crashes 0
 
 == 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
    (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
@@ -24,8 +24,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs  60; ctlgc only  9, ctl only  6; net  +3 (+5.0%); z = +0.77; p = 0.61   | both judged: 3 / 3
       all cells: ctlgc only 22, ctl only 22; net +0; z = +0.00; p = 1.000   | both judged: 11 / 15, z = -0.78
       race-like cells B, C, D: ctlgc only 18, ctl only 17; net +1; z = +0.17; p = 1.000   | both judged: 8 / 11, z = -0.69
-      basket goals (K cells): pairs 84; ctlgc only 6, ctl only 3; net +3; z = +1.00
-      THE RULE: race-like cells B, C, D and basket goals: ctlgc only 24, ctl only 20; net +4; z = +0.60   | every cell and basket goals: 28 / 25; z = +0.41
+      basket goals (K cells): pairs 106; ctlgc only 9, ctl only 8; net +1; z = +0.24
+      THE RULE: race-like cells B, C, D and basket goals: ctlgc only 27, ctl only 25; net +2; z = +0.28   | every cell and basket goals: 31 / 30; z = +0.13
       held-back needs heard on the same episodes: ctlgc 34 of 64, ctl 33 of 64; episodes where ctlgc heard more 5, fewer 4
 
 == 3. how episodes ended, per 30 episodes (pooled seeds) ==
@@ -69,9 +69,13 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
 
 == 5. baskets: goals correct of goals, baskets complete, hearing ==
    cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
-   K2    ctl          26       10       32 of  52 ( 62%)       3       0 of 16        41.4    0.0163 (0.0274)      100%          0         10
-   K2    ctlgc        26        9       29 of  52 ( 56%)       5       0 of 16        42.9    0.0184 (0.0321)      100%          0          9
-         goals paired, ctlgc against ctl: pairs 42; ctlgc only 2, ctl only 2; net +0; p = 1.00
-   K3    ctl          18        4       28 of  54 ( 52%)       3       0 of 16        62.8    0.0167 (0.0309)       11%         16         22
-   K3    ctlgc        18        7       32 of  54 ( 59%)       3       0 of 16        61.0    0.0249 (0.0367)      100%          0         92
-         goals paired, ctlgc against ctl: pairs 42; ctlgc only 4, ctl only 1; net +3; p = 0.38
+   K2    ctl          26       10       32 of  52 ( 62%)       3       3 of 16        41.4    0.0163 (0.0274)      100%          0         10
+   K2    ctlgc        26        9       29 of  52 ( 56%)       5       3 of 16        42.9    0.0184 (0.0321)      100%          0          9
+         goals paired, ctlgc against ctl: pairs 52; ctlgc only 2, ctl only 5; net -3; p = 0.45
+   K3    ctl          18        4       28 of  54 ( 52%)       3       4 of 16        62.8    0.0167 (0.0309)       11%         16         22
+   K3    ctlgc        18        7       32 of  54 ( 59%)       3       2 of 16        61.0    0.0249 (0.0367)      100%          0         92
+         goals paired, ctlgc against ctl: pairs 54; ctlgc only 7, ctl only 3; net +4; p = 0.34
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   ctl      episodes   284; longest  156.5; past 170 s: 0; above the ceiling: 0 (largest 0.0349)
+   ctlgc    episodes   284; longest  159.5; past 170 s: 0; above the ceiling: 2 (largest 0.0444)

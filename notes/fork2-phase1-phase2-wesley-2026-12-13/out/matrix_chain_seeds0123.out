@@ -1,4 +1,4 @@
-runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 3120, baskets 585; arms ['ctl', 'gtq', 'gtqi', 'gtqip', 'v17']; errors 0, hung 0, soft crashes 0
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e2: one-item episodes 4770, baskets 902; arms ['ctl', 'gtq', 'gtqi', 'gtqip', 'v17']; errors 0, hung 0, soft crashes 0
 
 == 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
    (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
@@ -24,8 +24,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs 120; gtq only 16, ctl only 10; net  +6 (+5.0%); z = +1.18; p = 0.33   | both judged: 11 / 4
       all cells: gtq only 49, ctl only 31; net +18; z = +2.01; p = 0.057   | both judged: 32 / 18, z = +1.98
       race-like cells B, C, D: gtq only 37, ctl only 28; net +9; z = +1.12; p = 0.321   | both judged: 23 / 15, z = +1.30
-      basket goals (K cells): pairs 174; gtq only 11, ctl only 7; net +4; z = +0.94
-      THE RULE: race-like cells B, C, D and basket goals: gtq only 48, ctl only 35; net +13; z = +1.43   | every cell and basket goals: 60 / 38; z = +2.22
+      basket goals (K cells): pairs 212; gtq only 31, ctl only 12; net +19; z = +2.90
+      THE RULE: race-like cells B, C, D and basket goals: gtq only 68, ctl only 40; net +28; z = +2.69   | every cell and basket goals: 80 / 43; z = +3.34
       held-back needs heard on the same episodes: gtq 60 of 128, ctl 59 of 128; episodes where gtq heard more 10, fewer 10
    gtqi against gtq
       cell A: pairs 120; gtqi only  5, gtq only 11; net  -6 (-5.0%); z = -1.50; p = 0.21   | both judged: 5 / 11
@@ -34,8 +34,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs 120; gtqi only 14, gtq only 16; net  -2 (-1.7%); z = -0.37; p = 0.86   | both judged: 9 / 10
       all cells: gtqi only 43, gtq only 43; net +0; z = +0.00; p = 1.000   | both judged: 31 / 32, z = -0.13
       race-like cells B, C, D: gtqi only 38, gtq only 32; net +6; z = +0.72; p = 0.550   | both judged: 26 / 21, z = +0.73
-      basket goals (K cells): pairs 189; gtqi only 11, gtq only 1; net +10; z = +2.89
-      THE RULE: race-like cells B, C, D and basket goals: gtqi only 49, gtq only 33; net +16; z = +1.77   | every cell and basket goals: 54 / 44; z = +1.01
+      basket goals (K cells): pairs 212; gtqi only 17, gtq only 7; net +10; z = +2.04
+      THE RULE: race-like cells B, C, D and basket goals: gtqi only 55, gtq only 39; net +16; z = +1.65   | every cell and basket goals: 60 / 50; z = +0.95
       held-back needs heard on the same episodes: gtqi 65 of 128, gtq 60 of 128; episodes where gtqi heard more 18, fewer 13
    gtqip against gtqi
       cell A: pairs 120; gtqip only  8, gtqi only  9; net  -1 (-0.8%); z = -0.24; p = 1.00   | both judged: 8 / 8
@@ -44,8 +44,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs 120; gtqip only 15, gtqi only 19; net  -4 (-3.3%); z = -0.69; p = 0.61   | both judged: 8 / 12
       all cells: gtqip only 37, gtqi only 51; net -14; z = -1.49; p = 0.165   | both judged: 27 / 34, z = -0.90
       race-like cells B, C, D: gtqip only 29, gtqi only 42; net -13; z = -1.54; p = 0.154   | both judged: 19 / 26, z = -1.04
-      basket goals (K cells): pairs 192; gtqip only 10, gtqi only 9; net +1; z = +0.23
-      THE RULE: race-like cells B, C, D and basket goals: gtqip only 39, gtqi only 51; net -12; z = -1.26   | every cell and basket goals: 47 / 60; z = -1.26
+      basket goals (K cells): pairs 212; gtqip only 21, gtqi only 14; net +7; z = +1.18
+      THE RULE: race-like cells B, C, D and basket goals: gtqip only 50, gtqi only 56; net -6; z = -0.58   | every cell and basket goals: 58 / 65; z = -0.63
       held-back needs heard on the same episodes: gtqip 64 of 128, gtqi 65 of 128; episodes where gtqip heard more 14, fewer 15
    v17 against gtqip
       cell A: pairs 120; v17 only 10, gtqip only  6; net  +4 (+3.3%); z = +1.00; p = 0.45   | both judged: 9 / 5
@@ -54,8 +54,8 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
       cell D: pairs 120; v17 only 18, gtqip only  9; net  +9 (+7.5%); z = +1.73; p = 0.12   | both judged: 9 / 6
       all cells: v17 only 51, gtqip only 31; net +20; z = +2.21; p = 0.035   | both judged: 36 / 19, z = +2.29
       race-like cells B, C, D: v17 only 41, gtqip only 25; net +16; z = +1.97; p = 0.064   | both judged: 27 / 14, z = +2.03
-      basket goals (K cells): pairs 198; v17 only 9, gtqip only 8; net +1; z = +0.24
-      THE RULE: race-like cells B, C, D and basket goals: v17 only 50, gtqip only 33; net +17; z = +1.87   | every cell and basket goals: 60 / 39; z = +2.11
+      basket goals (K cells): pairs 212; v17 only 17, gtqip only 13; net +4; z = +0.73
+      THE RULE: race-like cells B, C, D and basket goals: v17 only 58, gtqip only 38; net +20; z = +2.04   | every cell and basket goals: 68 / 44; z = +2.27
       held-back needs heard on the same episodes: v17 64 of 128, gtqip 64 of 128; episodes where v17 heard more 15, fewer 14
    v17 against ctl, all cells: v17 only 61, ctl only 37; net +24; p = 0.020
 
@@ -150,19 +150,19 @@ runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e1: one-item episodes 
    K2    gtqi         52       27       75 of 104 ( 72%)       3       4 of 32        35.1    0.0179 (0.0289)      100%          0         16
    K2    gtqip        52       25       73 of 104 ( 70%)       3       6 of 32        37.5    0.0173 (0.0324)      100%          0         30
    K2    v17          52       31       81 of 104 ( 78%)       1       6 of 32        31.6    0.0189 (0.0345)      100%          0         12
-         goals paired, gtq against ctl: pairs 90; gtq only 5, ctl only 4; net +1; p = 1.00
-         goals paired, gtqi against gtq: pairs 96; gtqi only 8, gtq only 0; net +8; p = 0.01
-         goals paired, gtqip against gtqi: pairs 96; gtqip only 5, gtqi only 7; net -2; p = 0.77
-         goals paired, v17 against gtqip: pairs 96; v17 only 7, gtqip only 3; net +4; p = 0.34
+         goals paired, gtq against ctl: pairs 104; gtq only 15, ctl only 4; net +11; p = 0.02
+         goals paired, gtqi against gtq: pairs 104; gtqi only 9, gtq only 3; net +6; p = 0.15
+         goals paired, gtqip against gtqi: pairs 104; gtqip only 7, gtqi only 9; net -2; p = 0.80
+         goals paired, v17 against gtqip: pairs 104; v17 only 13, gtqip only 5; net +8; p = 0.10
    K3    ctl          36       12       63 of 108 ( 58%)       6       8 of 32        60.3    0.0170 (0.0309)       11%         32         37
    K3    gtq          36       15       71 of 108 ( 66%)       4       4 of 32        56.4    0.0176 (0.0343)        3%         35         18
    K3    gtqi         36       17       75 of 108 ( 69%)       3       4 of 32        54.8    0.0180 (0.0343)        0%         36         30
    K3    gtqip        36       21       84 of 108 ( 78%)       1       5 of 32        50.9    0.0141 (0.0309)        0%         36         21
    K3    v17          36       18       80 of 108 ( 74%)       1       4 of 32        49.2    0.0166 (0.0331)        0%         36         39
-         goals paired, gtq against ctl: pairs 84; gtq only 6, ctl only 3; net +3; p = 0.51
-         goals paired, gtqi against gtq: pairs 93; gtqi only 3, gtq only 1; net +2; p = 0.62
-         goals paired, gtqip against gtqi: pairs 96; gtqip only 5, gtqi only 2; net +3; p = 0.45
-         goals paired, v17 against gtqip: pairs 102; v17 only 2, gtqip only 5; net -3; p = 0.45
+         goals paired, gtq against ctl: pairs 108; gtq only 16, ctl only 8; net +8; p = 0.15
+         goals paired, gtqi against gtq: pairs 108; gtqi only 8, gtq only 4; net +4; p = 0.39
+         goals paired, gtqip against gtqi: pairs 108; gtqip only 14, gtqi only 5; net +9; p = 0.06
+         goals paired, v17 against gtqip: pairs 108; v17 only 4, gtqip only 8; net -4; p = 0.39
 
 episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
    ctl      episodes   568; longest  156.5; past 170 s: 0; above the ceiling: 0 (largest 0.0349)

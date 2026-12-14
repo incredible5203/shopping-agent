@@ -1,0 +1,74 @@
+runs under /work/_tensor/oro/local-runs/wesley-2026-12-13/e2: one-item episodes 4920, baskets 902; arms ['k1', 'k3']; errors 0, hung 0, soft crashes 0
+
+== 1. one-item cells: passes per run (each seed), the pooled pass rate, and [the rate among judged episodes; unjudged per 30] ==
+   (an order is unjudged when no real episode and no validated rule judges it; it never counts as a pass)
+   cell                                  k1                                k3
+   A     24/30 28/30 28/30 28/30  90.0% [90.0%; 0.0] 26/30 22/30 27/30 28/30  85.8% [85.8%; 0.0]
+   B     19/30 16/30 20/30 17/30  60.0% [72.7%; 5.2] 15/30 18/30 17/30 16/30  55.0% [68.8%; 6.0]
+   C     23/30 23/30 25/30 21/30  76.7% [77.3%; 0.2] 26/30 24/30 23/30 24/30  80.8% [81.5%; 0.2]
+   D     19/30 14/30 19/30 18/30  58.3% [67.3%; 4.0] 17/30 13/30 14/30 16/30  50.0% [60.6%; 5.2]
+   ALL                 71.2% [77.4%; 2.4]               67.9% [75.1%; 2.9]
+   B,C,D               65.0% [72.7%; 3.2]               61.9% [71.0%; 3.8]
+
+   the same task with the two seeds, same arm: episodes that passed with one seed and failed with the other (of the pairs)
+   A                        6/30                              9/30          
+   B                       11/30                             11/30          
+   C                        7/30                              7/30          
+   D                       13/30                             12/30          
+
+== 2. paired on task and seed: each arm against the arm before it (wins / losses, two-sided sign test) ==
+   k3 against k1
+      cell A: pairs 120; k3 only  6, k1 only 11; net  -5 (-4.2%); z = -1.21; p = 0.33   | both judged: 6 / 11
+      cell B: pairs 120; k3 only 11, k1 only 17; net  -6 (-5.0%); z = -1.13; p = 0.34   | both judged: 7 / 10
+      cell C: pairs 120; k3 only 10, k1 only  5; net  +5 (+4.2%); z = +1.29; p = 0.30   | both judged: 9 / 4
+      cell D: pairs 120; k3 only  8, k1 only 18; net -10 (-8.3%); z = -1.96; p = 0.08   | both judged: 5 / 8
+      all cells: k3 only 35, k1 only 51; net -16; z = -1.73; p = 0.105   | both judged: 27 / 33, z = -0.77
+      race-like cells B, C, D: k3 only 29, k1 only 40; net -11; z = -1.32; p = 0.228   | both judged: 21 / 22, z = -0.15
+      THE RULE: race-like cells B, C, D and basket goals: k3 only 29, k1 only 40; net -11; z = -1.32   | every cell and basket goals: 35 / 51; z = -1.73
+      held-back needs heard on the same episodes: k3 68 of 128, k1 71 of 128; episodes where k3 heard more 12, fewer 15
+
+== 3. how episodes ended, per 30 episodes (pooled seeds) ==
+   cell  arm              correct       declined request_not_me needs_not_foun not_the_best_o process_requir did_not_finish       unjudged    wrong declines   declines on decline-correct tasks
+   A     k1                  27.0            0.0            1.8            0.5            0.8            0.0            0.0            0.0         0.0             2.0
+   A     k3                  25.8            0.8            2.2            0.8            0.5            0.0            0.0            0.0         0.8             2.0
+   B     k1                  18.0            0.5            1.8            1.5            3.0            0.0            0.0            5.2         0.5             2.0
+   B     k3                  16.5            0.5            2.5            2.0            2.5            0.0            0.0            6.0         0.5             2.0
+   C     k1                  23.0            1.2            3.0            1.8            0.8            0.0            0.0            0.2         1.2             2.0
+   C     k3                  24.2            0.5            2.5            1.8            0.8            0.0            0.0            0.2         0.5             2.0
+   D     k1                  17.5            1.0            2.2            4.0            1.2            0.0            0.0            4.0         1.0             2.0
+   D     k3                  15.0            0.5            3.0            3.5            2.8            0.0            0.0            5.2         0.5             2.0
+   ALL   k1                  21.4            0.7            2.2            1.9            1.4            0.0            0.0            2.4         0.7             2.0
+   ALL   k3                  20.4            0.6            2.6            2.0            1.6            0.0            0.0            2.9         0.6             2.0
+
+   failed episodes on tasks with an accepted listing: where it was lost, per 30 episodes
+   cell  arm                 never shown     shown, not opened    opened, not carted   carted, not ordered     of the failures: cheapest-rule tasks
+   A     k1                          0.8                   0.0                   0.5                   0.8        1.2
+   A     k3                          1.0                   0.0                   1.0                   1.2        0.8
+   B     k1                          3.2                   0.2                   6.5                   1.0        3.5
+   B     k3                          3.5                   0.5                   8.0                   0.5        3.5
+   C     k1                          2.5                   0.0                   2.0                   1.5        1.5
+   C     k3                          1.8                   0.0                   1.5                   1.5        1.5
+   D     k1                          1.2                   1.5                   7.0                   1.8        3.8
+   D     k3                          2.2                   1.0                   8.0                   2.8        4.5
+   ALL   k1                          1.9                   0.4                   4.0                   1.2        2.5
+   ALL   k3                          2.1                   0.4                   4.6                   1.5        2.6
+
+== 4. hearing, messages, steps, cost, models ==
+   cell  arm       held-back needs heard   messages   confused/pacing replies   steps   listings shown / opened   cost mean (max)    plan heavy   judge heavy/light   plan_light  spend_skip  fallbacks
+   A     k1          29 of  32 ( 91%)      3.00        0.00 / 0.00            18.3       19.2 /  7.0          0.0138 (0.0357)     100%         27 /  13            0         37        12
+   A     k3          27 of  32 ( 84%)      3.00        0.00 / 0.00            19.1       20.4 /  7.2          0.0150 (0.0340)     100%         34 /  11            0         12        19
+   B     k1          22 of  32 ( 69%)      3.00        1.04 / 0.00            18.3       28.2 / 10.2          0.0147 (0.0349)     100%         20 /  16            0         68        91
+   B     k3          18 of  32 ( 56%)      3.00        1.12 / 0.00            18.1       27.6 /  9.6          0.0144 (0.0355)     100%         22 /  12            0         36        93
+   C     k1          15 of  32 ( 47%)      3.00        0.00 / 1.47            18.8       19.6 /  8.5          0.0133 (0.0342)     100%         20 /  21            0         22        40
+   C     k3          17 of  32 ( 53%)      3.00        0.00 / 1.47            18.5       18.4 /  8.2          0.0136 (0.0333)     100%         21 /  18            0         18        45
+   D     k1           5 of  32 ( 16%)      3.00        1.09 / 1.26            18.1       29.6 / 11.0          0.0142 (0.0339)     100%         12 /  30            0         30       101
+   D     k3           6 of  32 ( 19%)      3.00        1.18 / 1.12            18.6       31.2 / 11.6          0.0148 (0.0346)     100%         15 /  26            0         26        99
+   ALL   k1          71 of 128 ( 55%)      3.00        0.53 / 0.68            18.4       24.1 /  9.2          0.0140 (0.0357)     100%         79 /  80            0        157       244
+   ALL   k3          68 of 128 ( 53%)      3.00        0.57 / 0.65            18.6       24.4 /  9.2          0.0145 (0.0355)     100%         92 /  67            0         92       256
+
+== 5. baskets: goals correct of goals, baskets complete, hearing ==
+   cell  arm       baskets   complete   goals correct        declined   needs heard     steps    cost mean (max)   plan heavy   plan_light  spend_skip
+
+episodes by arm: longest in seconds, how many ran past 170 seconds (the agent winds down at 175), how many cost more than the ceiling of $0.0377
+   k1       episodes   480; longest  157.5; past 170 s: 0; above the ceiling: 0 (largest 0.0357)
+   k3       episodes   480; longest  153.4; past 170 s: 0; above the ceiling: 0 (largest 0.0355)

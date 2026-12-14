@@ -11,31 +11,38 @@ measurement in its favour, and which is not below its source in any measured con
 runs of `sasu_v8` in total and no world more than 3 below it, on average over races.
 
 **What exists after today.** The instruments (section 2), a measurement of every class of fork-only change on a
-six-cell condition matrix at four seeds (section 4), and from it a build recipe and an ordered list of work
-(sections 5 and 6). What remains is the builder's: the build itself, three contrasts the matrix could not finish,
-the cells it still lacks, and the second round of the judge on the build.
+six-cell condition matrix at four seeds (section 4), the three contrasts that measurement left open (section 4.6),
+and from them a build recipe and an ordered list of work (sections 5 and 6). What remains is the builder's: the
+build itself, the cells the matrix still lacks, and the judge on the build.
 
-**The result in brief** (section 4; passes on one-item cells, 480 episodes an arm):
+**The result in brief** (section 4; passes on one-item cells, 480 episodes an arm; 88 baskets with 212 goals):
 
-| Arm | One-item passes | Basket goals correct of 212 |
-|---|---|---|
-| The source under the team's ceiling (the control) | 67.7% | 121 |
-| The source at its own spend limits, as it races | 73.8% | 127 |
-| The control with classes T, Q and I | 71.5% | 150 |
-| v17 | 72.7% | 161 |
+| Arm | One-item passes | Basket goals correct | Baskets complete |
+|---|---|---|---|
+| The source under the team's ceiling (the control) | 67.7% | 121 | 28 |
+| The source at its own spend limits, as it races | 73.8% | 127 | 31 |
+| v17 | 72.7% | 161 | 49 |
+| The build the rule gives: v17 with seven functions of class P returned to the source | 72.5% | 159 | 44 |
+| **That build with a cart judgment that reads the cheaper listings itself (section 4.6.1)** | **74.4%** | **163** | **50** |
 
-1. **The team's ceiling costs the source's design six points** (z = +3.2). Under it the second heavy judgment of
-   a cart does not fit, and that judgment is what finds the cheaper listing on cheapest-rule tasks.
-2. **v17 is level with the source as it races on one-item tasks and ahead of it on baskets.** It gets there by
-   reading requests better, not by winning those tasks back: its own cheaper judgment is not shown the cheaper
-   listings.
-3. **By the registered rule, classes T, Q and I stay and classes P and E return to the source.** P costs three
-   points and loses most where facts are spelt differently; E gives four back, partly on the tasks P loses. The
-   arm with T, Q and I cannot be told apart from v17 here and carries 702 fewer lines.
-4. **The next gain inside the ceiling is a cart judgment that fits twice and still reads the cheaper listings**
-   (section 5, contrast 1).
-5. **The API key's total limit of $100 was reached during the last runs.** Three contrasts and part of two
-   arms are not run; section 4.1 says which data are whole.
+1. **The team's ceiling costs the source's design six points on one-item tasks** (z = +3.2). Under it the second
+   heavy judgment of a cart does not fit, and that judgment is what settles the cheaper listing on cheapest-rule
+   tasks.
+2. **v17 is level with the source as it races on one-item tasks and ahead of it on baskets.** It does not win the
+   ceiling's tasks back: its own cheaper judgment is shown only the listings its code has not ruled out, and the
+   answer is among those it rules out.
+3. **A cart judgment that fits under the ceiling and reads those listings itself wins them back**: 30 passes of
+   32 on the two tasks concerned, against v17's 16 and the source's 27 at its own limits, with no episode above
+   the ceiling. It took four designs; the fourth is the best arm measured on both kinds of task.
+4. **By the registered rule, classes T, Q, I and E stay and class P returns, except the three functions E cannot
+   run without.** The other seven functions of P make no measurable difference. Class I's gain on baskets comes
+   from the plan's inputs.
+5. **A correction.** The first version of this plan (committed at 18:19 UTC on December 13) had class E
+   returning and G+T+Q+I as the build. That rested on an error in how my report paired basket goals; section 4.2
+   describes it. With the pairs corrected, E passes the rule.
+6. **The API key's total limit of $100 was reached during the first session's last runs.** The user raised it to
+   $250, and everything left open was then run. Recorded spend: $96.69 in the first session and $86.89 in the
+   second; section 4.1 says which runs are whole.
 
 Every number comes from a script in [`scripts/`](scripts/) with its output in [`out/`](out/), or from the run
 records named beside it.
@@ -103,11 +110,16 @@ An arm without P is the first place the source's fills run on the source's proof
 | The source at its own limits | [`arms/control_wide.py`](arms/control_wide.py), built by [`arms/build_wide.py`](arms/build_wide.py) | the control arm with the source's two spend limits ($0.055, $0.078); above the team's ceiling by design, for local pairs only | done; `89748fc6…` |
 | v17 at the source's limits | [`arms/v17_wide.py`](arms/v17_wide.py), same builder | v17 with those two limits | done; `562cbaa7…` |
 | Chain arms | `arms/arm_gtq.py`, `arm_gtqi.py`, `arm_gtqip.py` | G+T+Q, +I, +P; v17 is the full arm | done |
+| Parts of class I | `arms/arm_gtq_ia.py`, `_ib.py`, `_ic.py` (the arm builder with `--add`) | G+T+Q with one rule of class I each: the question order after replies, the plan's inputs, the grounding of heard needs | done |
+| Class E with the least of class P | [`arms/arm_gtqie_pmin.py`](arms/arm_gtqie_pmin.py) | G+T+Q+I+E and the three value-matching functions of P that E's helpers call; P's other seven functions as in the source | done; `ec3e19e8…` |
+| Cart-judgment prototypes | [`arms/build_j.py`](arms/build_j.py): `arm_gtqi_j1.py`, `_j2.py`, `_j12.py`, `_j123.py`, `arm_gtqie_pmin_j123.py` | section 4.6 | done |
 | Logged runner | [`scripts/run_logged.py`](scripts/run_logged.py) | the fork track's runner and the replica world, unchanged, with the store's own record of every call saved per episode (`worlds/`) | done |
 | Cell runner | [`scripts/run_cell.sh`](scripts/run_cell.sh) | one arm on one cell with one shopper seed | done |
 | Matrix report | [`scripts/matrix_report.py`](scripts/matrix_report.py) | passes per cell and arm, paired differences, failure stages, hearing, model use | done |
 | Guard report | [`scripts/guard_effect.py`](scripts/guard_effect.py) | two arms that differ in their spend limits, paired, by what the guard did in each episode | done |
 | Whole-episode pairs | [`scripts/paired_valid.py`](scripts/paired_valid.py) | two arms paired over the episodes in which no model call was refused for the key's limit | done |
+| Cart-judgment reports | [`scripts/j_report.py`](scripts/j_report.py), [`scripts/review_follow.py`](scripts/review_follow.py), [`scripts/judge_calls.py`](scripts/judge_calls.py) | passes, judge calls and what the rule did on the tasks named; what a run did after a review named the accepted listing; the size and cost of each kind of call | done |
+| Key headroom | [`scripts/key_headroom.py`](scripts/key_headroom.py) | what the paid-run key has used and may still use, before a wave | done |
 | Race readout | [`../review-fork2-v17-wesley-2026-12-13/race53-readout-preregistration.md`](../review-fork2-v17-wesley-2026-12-13/race53-readout-preregistration.md) | the same comparison against `sasu_v8` inside a race | registered before race 53 |
 
 The arms are evaluation arms for paired local runs. None is a submission candidate, and none carries the
@@ -182,8 +194,21 @@ four seeds under about 3; the rule returns such a class, which is the intent.
 | v17 at the source's spend limits (`v17w`) | v17 with the same two limits | the same six | 0 and 1 complete; 2 and 3 cut off | 284 whole, 128 more in part | see below |
 | Lower guard estimates (`ctlgc`, `v17gc`) | control and v17 | the same six | 0 and 1 | 568 | complete |
 
-No episode of the complete sets ended in an error, a hang or a soft crash, and no arm of the chain spent more than
-the team's ceiling of $0.0377 in an episode (largest: $0.0363).
+After the key's limit was raised (second session, December 13, 21:25 UTC to December 14, 00:06 UTC), in
+`e2/` (the matrix) and `j/` (single tasks):
+
+| Set | Arms | Cells | Seeds | Episodes | State |
+|---|---|---|---|---|---|
+| Parts of class I | G+T+Q with one rule of class I each (three arms) | K2, K3 | 0 to 3 | 264 baskets | complete |
+| Class E with the least of class P | `epm` | the six | 0 to 3 | 568 | complete |
+| The cart judgment on the source's check | `j123` | the six | 0 to 3 | 568 | complete |
+| The cart judgment on class E's check | first, second and fourth design (`ej`, `ej2`, `ej4`) | the six | 0 to 3 | 1,704 | complete |
+| Triage of the cart judgment | G+T+Q+I and four prototypes on two tasks; class E's arm and three designs on three tasks | A, B, C, D | 0 to 7 | 704 | complete |
+| The planner rule and the spelling rule of the phase 2 study | on the control and on v17 | A, B, C, D | 0 to 3 | 1,440, and 294 on the misspelt-key condition | complete |
+
+No episode of the complete sets ended in an error, a hang or a soft crash, and no arm under the team's ceiling
+spent more than $0.0377 in an episode, except the two episodes of the arm with lowered guard estimates (4.5).
+The largest episode of any other arm cost $0.0370.
 
 **The API key reached its total limit of $100 at about 18:00 UTC**, while the last sets were in flight. Every model
 call after that was refused and the episodes ended at once. The chain and `wide` were complete before it. Of `v17w`,
@@ -191,7 +216,9 @@ seeds 0 and 1 are whole; of seeds 2 and 3 only the episodes that ran before the 
 ([`scripts/paired_valid.py`](scripts/paired_valid.py) reads episodes in which no call was refused). The runs of
 this session spent $96.69 by their own records: $74.47 on this matrix and the prototypes run in it, $20.65 on the
 hearing tests of [the phase 2 study](phase2-verification.md), and $1.57 on smokes, one wave stopped early and the
-misspelt-key test of that study.
+misspelt-key test of that study. The second session spent $86.89: $66.58 on the matrix, $16.16 on the triages and
+$4.16 on the misspelt-key test. Before every wave of the second session the key's headroom was read
+([`scripts/key_headroom.py`](scripts/key_headroom.py)); $62.98 was left when it ended.
 
 ### 4.2 The chain, four seeds
 
@@ -217,16 +244,26 @@ over the race-like cells B, C and D and the basket goals.
 
 | Class | Rule statistic at two seeds | Rule statistic at four seeds | Where the difference is |
 |---|---|---|---|
-| T+Q | 22 wins, 21 losses; z = +0.15 | 48, 35; z = +1.43 | every cell and basket goals together: 60, 38; z = +2.22. Cell A +7.5 points, D +5.0, C +2.5, B 0 |
-| I | 28, 11; z = +2.72 | 49, 33; z = +1.77 | basket goals: 11, 1 (z = +2.89). One-item race-like cells: 38, 32. Seeds 2 and 3 alone: 21, 22 |
-| P | 20, 27; z = −1.02 | 39, 51; z = −1.26 | cell B: 7, 19 (z = −2.35). The other cells and the baskets together are level |
-| E | 27, 19; z = +1.18 | 50, 33; z = +1.87 | one-item cells together: 51, 31 (z = +2.21). Basket goals level (9, 8) |
+| T+Q | 31 wins, 23 losses; z = +1.09 | 68, 40; z = +2.69 | every cell and basket goals together: 80, 43; z = +3.34. Basket goals 31, 12. Cell A +7.5 points, D +5.0, C +2.5, B 0 |
+| I | 31, 13; z = +2.71 | 55, 39; z = +1.65 | basket goals: 17, 7 (z = +2.04). One-item race-like cells: 38, 32. Seeds 2 and 3 alone: 24, 26 |
+| P | 23, 30; z = −0.96 | 50, 56; z = −0.58 | cell B: 7, 19 (z = −2.35). Basket goals 21, 14. The other one-item cells are level |
+| E | 33, 21; z = +1.63 | 58, 38; z = +2.04 | one-item cells together: 51, 31 (z = +2.21). Basket goals 17, 13 |
 
-- **v17 against the control:** 69 wins, 35 losses on the rule statistic (z = +3.33); on one-item cells 61 to 37
+- **v17 against the control:** 98 wins, 40 losses on the rule statistic (z = +4.94); on one-item cells 61 to 37
   (p = 0.020).
-- **v17 against G+T+Q+I:** 49 to 44 (z = +0.52). **Classes P and E together add nothing that this matrix can
-  see**: P takes about three points of one-item passes and E gives about four back.
+- **v17 against G+T+Q+I:** 60 to 46 (z = +1.36): one point of one-item passes (P takes about three, E gives about
+  four back) and 11 basket goals (19 to 8; z = +2.12).
 - Hearing is level across the chain: 59, 60, 65, 64 and 64 of 128 held-back needs heard.
+
+**Corrected on December 13 at 22:30 UTC.** The first version of this table, and every basket pair in the first
+version of this document, left out the goals of baskets that an arm had declined or left without an order: such a
+basket has no verdict for its parts, and the report paired only goals with a verdict in both arms. A declined
+basket's goals are failures of the arm that declined, so the pairs were biased towards the arm that declined
+more (the control and the source at its own limits declined 13 baskets of 88 each, v17 two). The totals of goals
+correct were right throughout. With every goal of every basket paired, the rule statistics changed as follows:
+T+Q from +1.43 to +2.69, I from +1.77 to +1.65, P from −1.26 to −0.58, **E from +1.87 to +2.04, which crosses the
+rule's bar**. [`scripts/matrix_report.py`](scripts/matrix_report.py) now pairs every goal, and every output in
+[`out/`](out/) was made again with it.
 
 ### 4.3 The ceiling
 
@@ -238,8 +275,8 @@ the team's ceiling of $0.0377 an episode. `sasu_v8` races with limits of $0.055 
 
 **MEASURED. The ceiling costs the source 6 points of one-item passes: 73.8% against 67.7%.** Paired over 480 tasks
 and seeds: 55 wins, 26 losses (z = +3.22, p = 0.002); positive in every cell (+5.0 to +8.3 points); on the rule
-statistic 54 to 29 (z = +2.74). It is the largest effect in the matrix, larger than any class of fork-only change.
-On baskets the two are level (127 and 121 goals of 212).
+statistic 69 to 44 (z = +2.35). On one-item cells it is the largest effect in the matrix. On baskets the two are
+level (127 and 121 goals of 212; 28 wins, 22 losses).
 
 **The mechanism, read from the traces.** The source judges a cart on the heavy model, and when that judgment names
 a cheaper or better listing the run swaps the line and judges again. One heavy judgment costs $0.016 on average
@@ -265,7 +302,7 @@ $0.0377 one heavy judgment fits and the second does not:
 **Lifting the ceiling does nothing for v17.** v17's own check prompt is less than half the size (2,300 input
 tokens; a heavy judgment costs $0.008), so its cart judges ran on the heavy model 154 times of 155 under the
 ceiling. With the source's limits (`v17w`, [`out/matrix_v17_v17w_seeds01.out`](out/matrix_v17_v17w_seeds01.out)) it
-did not gain: seeds 0 and 1, one-item cells, 18 wins and 25 losses (z = −1.07; cell D alone 4 to 13); baskets 8 to
+did not gain: seeds 0 and 1, one-item cells, 18 wins and 25 losses (z = −1.07; cell D alone 4 to 13); baskets 10 to
 8; over all 347 whole pairs of the four seeds, 27 to 33.
 
 **But v17's cheaper judgment sees less, and it does not find what the source's judgment finds.** On the two tasks
@@ -291,7 +328,7 @@ seeds, v17 under the ceiling against `wide`:
 |---|---|---|---|
 | One-item cells | 72.7% | 73.8% | 41 wins, 46 losses; z = −0.54 |
 | Race-like cells B, C, D | 67.8% | 68.1% | 38, 39 |
-| Basket goals of 212 | 161 | 127 | 15, 4; z = +2.52 |
+| Basket goals of 212 | 161 | 127 | 43, 9; z = +4.71 |
 | Complete baskets of 88 | 49 | 31 | |
 | Held-back needs heard of 128 | 64 | 66 | |
 | Mean cost of a one-item episode | $0.0140 | $0.0194 | |
@@ -343,56 +380,226 @@ because a cart judge on the heavy model can think for 2,000 tokens
 ([phase 2 study, section 6.2](phase2-verification.md)). The estimates are not where runs are lost; the size of the
 judgment is.
 
+### 4.6 The three open contrasts, measured
+
+The first version of this plan left three contrasts open because the key's limit had been reached. The user raised
+the limit, and all three were run between 21:25 UTC on December 13 and 00:06 UTC on December 14, in new folders
+(`/work/_tensor/oro/local-runs/wesley-2026-12-13/e2/` and `j/`; the complete runs of the first session are linked
+into `e2/` so that one report reads both). [`out/arm_table.out`](out/arm_table.out) has one line per arm.
+
+#### 4.6.1 A cart judgment under the ceiling
+
+[`arms/build_j.py`](arms/build_j.py), on the arm G+T+Q+I, which carries the source's cart check. Three rules:
+
+- **j1.** The judge is shown 8 other listings instead of 15, in the source's own order (the cheaper read listings
+  of the cart's item first, then the others, cheapest first), each record as the source renders it. The judge
+  still reads the listings itself; the call is smaller, so the guard admits it more often.
+- **j2.** A cart of one line that is the first listing the last review named as better is not reviewed again, as
+  long as no requirement has changed since. The judge named that listing after reading its record; the second
+  reading is the call that does not fit.
+- **j3.** A cart that the heavy review found not right, naming a better listing, is refused once more when it comes
+  back unchanged; after that it goes through as in the source.
+
+**Triage on the two cheapest-rule tasks of section 4.3** ([`out/j_triage.out`](out/j_triage.out)): four cells,
+eight seeds, 64 episodes an arm, paired on cell, seed and task.
+
+| Arm | Passed of 64 | Against G+T+Q+I | Heavy judgments | Episodes with a refused heavy judgment | Carts kept without a second review |
+|---|---|---|---|---|---|
+| G+T+Q+I | 32 | | 33 | 37 | |
+| j1 | 39 | 18 wins, 11 losses; z = +1.30 | 57 | 6 | |
+| j2 | 43 | 21, 10; z = +1.98 | 39 | 25 | 18 |
+| j1 and j2 | 45 | 23, 10; z = +2.26 | 49 | 13 | 21 |
+| j1, j2 for heavy reviews only, and j3 (`j123`) | 46 | 22, 8; z = +2.56 | 48 | 13 | 16 |
+
+**What a run does after a heavy review names the accepted listing** ([`out/review_follow.out`](out/review_follow.out))
+shows why each rule is needed:
+
+| Arm | Such reviews | The loop then took the listing | Episodes that passed |
+|---|---|---|---|
+| Control (the source under the ceiling) | 10 | 8 | **1** |
+| The source at its own limits | 13 | 11 | **10** |
+| j1 alone | 24 | 15 | 6 |
+| j1 and j2 | 23 | 16 | 16 |
+| `j123` | 20 | 13 | 16 |
+| v17 | 0 in 32 episodes | | |
+
+Under the ceiling the heavy review names the right listing, the run takes it, and the second review on the light
+model turns it round: one pass in ten. j1 makes the heavy review run more often and changes nothing after it; j2
+is what keeps the result. In a few episodes the loop, which is the light model, sends the rejected cart again with
+its own reading ("its type says blouse, so it is not a cardigan"), and the source lets it through; j3 is for those.
+
+**On the whole matrix** ([`out/matrix_j123.out`](out/matrix_j123.out)): `j123`, six cells, four seeds, 568 episodes.
+
+| | G+T+Q+I | with `j123` | Paired |
+|---|---|---|---|
+| One-item cells | 71.5% | **74.4%** | 46 wins, 32 losses; z = +1.59 |
+| Cells A / B / C / D | 85.0 / 63.3 / 79.2 / 58.3 | 88.3 / 65.0 / 79.2 / 65.0 | |
+| The cardigan task, passes of 16 | 7 | **15** | the source at its own limits: 15 |
+| The jogger task, passes of 16 | 9 | **12** | the source at its own limits: 12 |
+| "Not the best option" endings, per 30 episodes | 1.2 | 0.7 | |
+| Basket goals of 212 | 150 | 148 | 13, 15 |
+| Cart judgments on the heavy model / the light one | 96 / 74 | 121 / 42 | |
+| Largest episode cost | $0.0363 | $0.0353 | none above the ceiling |
+
+- **On the two tasks the ceiling loses, the prototype reaches the source's own-limits result, 27 of 32, inside the
+  ceiling.** Carts kept without a second review: 21 in 568 episodes; reviews that stood once: 8.
+- On the whole matrix it is 2.9 points above G+T+Q+I on one-item cells, which alone is short of two standard
+  errors, and level on baskets. Against the source at its own limits: 39 wins, 36 losses on one-item cells, and 35
+  to 14 on basket goals.
+
+**The same idea inside class E's own check took four designs.** v17's check is not the source's: it is smaller,
+and its code chooses which other listings the judge is shown. The rules were put into the arm of 4.6.3 (class E
+with the least of class P), which is the build the rule gives (section 5).
+[`out/matrix_ej.out`](out/matrix_ej.out), [`out/matrix_ej2.out`](out/matrix_ej2.out),
+[`out/matrix_ej4.out`](out/matrix_ej4.out), [`out/j_triage_e.out`](out/j_triage_e.out).
+
+| Design | What the judge is shown beside the cart | After a review | Tested on |
+|---|---|---|---|
+| First (`ej123`) | the source's eight full records | j2 and j3 | the matrix |
+| Second (`ej2`) | v17's short records with the store's category label added; every read listing of the item that costs less than the cart line, not only those v17's code has not ruled out | j2 and j3 | the matrix and three tasks |
+| Third (`ej3`) | as the second | no j2; a second review on the heavy model when its own guess fits; j3 | three tasks |
+| **Fourth (`ej4`)** | as the second, and only listings whose record states every property the requirements name | j2 and j3 | three tasks and the matrix |
+
+On three cheapest-rule tasks (the two of section 4.3 and a third, `t-a9bf915ffc`, which asks for sleeves "not
+short"), four cells and eight seeds, 96 episodes an arm:
+
+| Arm | Passed of 96 | Jogger | Cardigan | Sleeves "not short" | Against the arm without the rules |
+|---|---|---|---|---|---|
+| Class E with the least of P | 62 | 16 of 32 | 19 | 27 | |
+| Second design | 71 | 25 | 30 | **16** | 26 wins, 17 losses; z = +1.37 |
+| Third design | 64 | 23 | 22 | 19 | 19, 17 |
+| **Fourth design** | **74** | 24 | 29 | 21 | 22, 10; z = +2.12 |
+
+On the six cells of the matrix, four seeds:
+
+| Arm | One-item cells | The two tasks of 4.3, passes of 32 | Basket goals of 212 | Baskets complete of 88 | Heavy judgments the guard refused (one-item) |
+|---|---|---|---|---|---|
+| Class E with the least of P | 72.5% | 15 | 159 | 44 | 5 |
+| First design | 69.4% | 22 | 163 | 50 | 95 |
+| Second design | 73.3% | 29 | 158 | 48 | 10 |
+| **Fourth design** | **74.4%** | **30** | **163** | **50** | 6 |
+| v17 | 72.7% | 16 | 161 | 49 | 2 |
+| The source at its own limits | 73.8% | 27 | 127 | 31 | 45 |
+
+- **The first design lost three points of one-item passes.** The full records made the judgment dear again; the
+  guard refused it 95 times in 480 episodes, where it refuses v17's own check 5 times.
+- **The second design showed the other side of taking the code out of the judge's view.** It won the two tasks and
+  lost the third: the judge named as better a listing that states no sleeve length ("it does not state a short
+  sleeve, so it also fits"), the run took it, and no second review looked again. When that same listing is the
+  cart, the same judge rejects it. **The judge reads a cart strictly and an alternative loosely.**
+- **The third design did not get its second heavy review**: the admission by the call's own guess never fired in
+  96 episodes, so its second reviews stayed on the light model and the cardigan fell back to 22 of 32.
+- **The fourth design keeps the one filter the code can decide**: whether a record states a required property at
+  all. What kind of product a listing is, the code cannot decide, and the filters by title and by v17's rulings
+  stay out of the judge's view. It keeps the gains on the two tasks (53 of 64 against 35) and loses less on the
+  third (21 of 32 against 27; two of twelve carts kept without a second review failed there, against seven of
+  fourteen).
+- **On the matrix the fourth design is the best arm measured on both kinds of task**: 74.4% on one-item cells and
+  163 basket goals. Against the arm without it: 52 wins, 43 losses on one-item cells (38 to 18 among the episodes
+  judged in both arms, z = +2.67) and 16 to 12 on basket goals. Against v17: 51 to 43 and 12 to 10. Against the
+  source at its own limits: level on one-item cells (45 to 42) and 40 to 4 on basket goals. No episode above the
+  ceiling (largest $0.0321); mean cost of a one-item episode $0.0141, as v17's.
+- Two tasks in thirty move the whole matrix by under two points, so the matrix alone does not separate the fourth
+  design from v17 (z = +0.9). What carries the claim is the mechanism on the tasks it is for: 30 passes of 32 where
+  v17 has 16 and the source at its own limits 27.
+
+#### 4.6.2 Class I in three parts
+
+[`out/matrix_i_parts.out`](out/matrix_i_parts.out). Each rule of class I alone on G+T+Q, on the basket cells, where
+the whole class gains; four seeds, 88 baskets and 212 goals an arm, paired on goal. One-item cells were not run for
+the parts.
+
+| Arm | Basket goals correct | Against G+T+Q |
+|---|---|---|
+| G+T+Q | 140 | |
+| + the question order after replies (`Interview._state`, `set_lanes`, `next_ask`, `reorder_lane`) | 141 | 13 wins, 12 losses |
+| + **the plan's inputs** (`CatalogRows._state`, `table_of`, `Interview.plan_lanes`, `lanes_in_order`, the `PLAN` prompt, the shelf lead) | **152** | 22, 10; z = +2.12 |
+| + the grounding of heard needs (`Interview.hear`) | 144 | 9, 5; z = +1.07 |
+| + all of class I | 150 | 17, 7; z = +2.04 |
+
+**Class I's gain on baskets is in the plan's inputs**: what the planner is told about how a key's values spread
+over the listings read, and the order it is asked to rank by. That part alone does as well as the whole class.
+The question order after replies adds nothing here.
+
+#### 4.6.3 Class E without class P
+
+**It cannot be built.** Five of E's helpers (`bound_key`, `held_under_twin`, `need_stated`, `ruled_out`,
+`shelf_says`) call `_near_holds` and `SearchRank.near_need` with arguments that only class P's versions take, and
+P's `_near_holds` calls P's `_words_held`. The arm builder refuses the mix. So E runs on P's value matching by
+construction.
+
+**What can be built is E with those three functions and the source's version of P's other seven**
+(`CatalogRows.category_key`, `better_key`, `SearchRank.near_gap`, `near_hold`, `CartFit.missing_items`,
+`states_needs`, `states_value`): [`arms/arm_gtqie_pmin.py`](arms/arm_gtqie_pmin.py), measured on the six cells at
+four seeds ([`out/matrix_e_arm.out`](out/matrix_e_arm.out)).
+
+| | G+T+Q+I | G+T+Q+I+E with the least of P | v17 |
+|---|---|---|---|
+| One-item cells | 71.5% | 72.5% | 72.7% |
+| Cell B (fact keys and values in other spellings) | 63.3% | 55.8% | 55.0% |
+| Basket goals of 212 | 150 | 159 | 161 |
+| Baskets complete of 88 | 44 | 44 | 49 |
+
+- **P's other seven functions make no measurable difference**: v17 against this arm is 40 wins to 39 on one-item
+  cells and 16 to 14 on basket goals. They can return to the source.
+- **E with P's value matching, against G+T+Q+I**: 44 to 39 on one-item cells and 18 to 9 on basket goals; rule
+  statistic 56 to 46 (z = +0.99). The gain is on baskets and in cells A and C; **cell B loses 9 (11 wins, 20
+  losses), as it did when the whole of P was added (7 to 19)**. The loss where facts are spelt differently
+  belongs to those three functions, not to the seven that were returned.
+
 ## 5. Decisions, and the build they give
 
-**By the rule of section 3:**
+**By the rule of section 3, on the corrected pairs of 4.2:**
 
 | Class | Decision | Ground |
 |---|---|---|
 | G | stays (the cost rule) | its estimates stay as they are (4.5) |
-| T, Q | **stay** | not negative anywhere; positive over all cells and baskets (z = +2.22) |
-| I | **stays, on the registered reading; open on the full data** | z = +2.72 at the two seeds the rule was read at; +1.77 at four. Its gain is on baskets (11 wins, 1 loss) and there is none on one-item cells |
-| P | **returns to the source** | z = −1.26; a loss in cell B, where fact keys and values are spelt differently (z = −2.35) |
-| E | **returns to the source by default** | z = +1.87 at four seeds, under the +2 the rule asks of it. Positive on one-item cells (z = +2.21), and measured only with P present |
+| T, Q | **stay** | z = +2.69; positive on one-item cells and on baskets |
+| I | **stays** | z = +2.71 at the two seeds the rule was read at; +1.65 at four. The gain is on baskets and comes from the plan's inputs (4.6.2) |
+| P | **returns to the source, except three functions** | z = −0.58. `_near_holds`, `_words_held` and `SearchRank.near_need` stay because class E does not build without them; the other seven make no measurable difference (4.6.3) |
+| E | **stays** | z = +2.04 at four seeds; it was inside 2 at two seeds, so four seeds decide |
 
-**The build this gives is G+T+Q+I, and it exists as an arm** ([`arms/arm_gtqi.py`](arms/arm_gtqi.py)): 71.5% on
-one-item cells and 150 of 212 basket goals, against v17's 72.7% and 161. The two cannot be told apart on this
-matrix (z = +0.52), and the arm carries 702 fewer lines of fork-only code (classes P and E). Against the source at
-its own limits the arm is 2.3 points under on one-item cells (32 wins, 43 losses; z = −1.27) and ahead on baskets
-(14 to 3).
+**The build the rule gives exists as an arm, and it is v17 in all but seven functions**:
+[`arms/arm_gtqie_pmin.py`](arms/arm_gtqie_pmin.py), 72.5% on one-item cells and 159 basket goals against v17's 72.7%
+and 161 (40 wins to 39; 14 to 16).
 
-**Three things the rule's outcome leaves open, each a single contrast.** None could be run: the key's limit was
-reached first.
+**The first version of this plan said otherwise**: that E returns and the build is G+T+Q+I. That came from the
+pairing error described in 4.2 and is withdrawn.
 
-1. **A cart judgment that fits twice under the ceiling and still reads the cheaper listings itself.** The source's
-   judgment finds the cheaper fit and costs $0.016 on average; v17's costs $0.008 and is not shown it (4.3). Two
-   designs to try, each an arm on G+T+Q+I: the source's own view (the other listings seen, cheaper first, not
-   filtered by code) cut to short records; or no second heavy judgment after a swap to a listing the first
-   judgment itself named. Judge it on the two cheapest-rule tasks first (32 episodes an arm at four seeds), then
-   on the six cells; about $9 an arm. This is where the six points of 4.3 can be won without touching the ceiling.
-2. **Class I in two parts.** The order of questions across items (`plan_order`, `next_ask`, `set_lanes`,
-   `reorder_lane`), which is where baskets can gain, against the plan's inputs (the value spread in `PLAN`, the
-   shelf lead). About $9 an arm.
-3. **Class E without class P.** E's proof rules call P's `need_holds`, and part of E's gain is on the tasks where
-   P loses: passes of 16 with +I, +P and v17 were 16, 11, 13 on `t-9dd842ad5e`; 8, 5, 8 on `t-cfa0144fb0`; 12, 9,
-   11 on `t-6d9462687c`. A build that returns P and keeps any of E has to say which proof those rules then run on.
+**What the three contrasts add to the rule's build:**
 
-**Recommendation.** Take G+T+Q+I as the phase 1 build, add a cart judgment of contrast 1 when one is positive, and
-let each other rule of P and E come back only with a contrast of its own and a cell that reaches it. v17 stays the
-raced version until the race-53 readout is read; if that readout puts v17 at or above `sasu_v8`, the order
-reverses: v17 is kept and its classes are removed one at a time, each against this same matrix.
+1. **The cart judgment, in its fourth design** (4.6.1): v17's short records with the store's category label; the
+   judge shown every cheaper read listing of the item whose record states each required property, whatever the
+   code's rulings on its kind; no second review of a one-line cart that the heavy review named; the heavy review
+   stands once. Measured as [`arms/arm_gtqie_pmin_j4.py`](arms/arm_gtqie_pmin_j4.py): **74.4% on one-item cells,
+   163 basket goals, 50 baskets complete of 88, no episode above the ceiling**: the best arm on both kinds of task,
+   level with the source at its own limits on one-item cells and far ahead of it on baskets.
+2. **Class I: the plan's inputs are what earns its place.** The question order after replies and the grounding of
+   heard needs gained 1 and 4 basket goals of 212 and were not run on one-item cells. They stay by the class
+   decision, and they are the first candidates if a later judge wants a smaller surface.
+3. **Class P: seven functions return.** The loss in the cell with respelt facts stays with the three value-matching
+   functions that E needs (11 wins to 20 there). That is the next thing to look at in this class; it is the same
+   kind of fault as v17's check: code reading in a place where spelling varies.
 
-**The ceiling: what the user may want to decide.** The ceiling is the team's rule 3: one bound per episode that
-holds for any task mix, $0.0377 from a run cap of $5 for 90 tasks. The source does not bound an episode that way;
-it spends $0.0194 on average, about half the ceiling, and goes over it in 100 episodes of 568. Two ways to get the
-six points back:
+**What a build has to do differently from the prototype.**
 
-- **Inside the rule:** contrast 1. It costs a build and about $9 to $18 of runs, and may not recover all of it.
-- **By changing the rule for one call:** allow the second heavy judgment above the ceiling when the first one
-  named a better listing. On this matrix that is the source's behaviour, at a mean of $0.0194 an episode and a
-  largest episode of $0.0756. It needs the user's decision, because it gives up the per-episode bound.
+- Read which model gave a review from the call itself. The prototype reads it from the call's cost (at least
+  $0.004), which holds for these two models and prompts and is not a rule.
+- Apply "no second review of a named cart" to baskets line by line. The prototype applies it to one-line carts
+  only, so its basket figures come from the judge's view alone.
+- Look at the judge's loose reading of alternatives where it still shows: on the "sleeves not short" task the
+  fourth design is at 21 of 32 against 27 without the rules. The second review cannot be afforded as the guard
+  stands (third design); a sentence in the check prompt that an alternative must state each required value, or a
+  second review of the named listing alone, are the two things to try.
 
-I recommend the first, and bringing the second back with the result if the first falls short.
+**Recommendation.** The phase 1 build is the rule's build with the cart judgment in its fourth design, and with the
+planner rule of [the phase 2 study](phase2-verification.md) (its sections 6.3 and 6.4: the planner picks among the
+keys it has read, and puts a misspelt key's name right), which was verified on both bases. v17 stays the raced
+version until the race-53 readout is read. If that readout puts v17 at or above `sasu_v8`, nothing here changes:
+the build above is v17 with seven functions returned and two changes added, each with its own measurement.
+
+**The ceiling needs no decision.** The first version of this plan raised it with the user. The prototypes win the
+ceiling's tasks back without leaving it: no episode of any of them cost more than $0.0370.
 
 ## 6. Work packages, in order
 
@@ -401,12 +608,12 @@ exists and what is still to do.
 
 | | Package | Exists | To do | Judge |
 |---|---|---|---|---|
-| **WP0** | Race-53 readout | registered before the race | run it on the race-53 harvest; it picks the path (review, section 8.1, and section 5 above) | its own readings |
-| **WP1** | The three open contrasts (section 5) | arm builder, runner, report | three to four arms, four seeds, six cells; about $30 in all | the rule of section 3 |
-| **WP2** | The build | `arm_gtqi.py` as the measured starting point | the builder's version by the recipe of section 5, with the submission checks an evaluation arm does not carry | WP5 |
-| **WP3** | Cells the matrix lacks | message budget and pacing count as options of the runner wrapper | move both into the replica as variants; add the others below | replay of real episodes through each variant |
+| **WP0** | Race-53 readout | registered before the race | run it on the race-53 harvest (review, section 8.1) | its own readings |
+| **WP1** | The build | the rule's build and the cart judgment as arms (`arm_gtqie_pmin.py`, `arm_gtqie_pmin_j4.py`); the planner rule as arms on the control and on v17 (`control_k3.py`, `v17_k3.py`) | the builder's version of the three together, with the three points of section 5 and the one fault of the phase 2 study's section 6.4, and with the submission checks an evaluation arm does not carry | WP5 |
+| **WP2** | The loose reading of alternatives, and P's value matching where facts are respelt | traces and figures (4.6.1, 4.6.3) | a root cause for each before any change | the three tasks of 4.6.1; cell B |
+| **WP3** | Cells the matrix lacks | message budget and pacing count as options of the runner wrapper; a misspelt-key condition (`scripts/run_typos.py`) | move them into the replica as variants; add the others below | replay of real episodes through each variant |
 | **WP4** | Suite fixtures in the other value of each condition | Kevin-Claude's whole-cart fixture | refused checkout; sold-out-on-add; a budget; text records | the suite |
-| **WP5** | Exit judge of the build | runner, report, control arm, `wide` | the candidate against the control and against `wide` on every cell, four seeds | not below the control at z ≤ −2 in any cell; not below `wide` over the one-item cells; no soft crash; no episode above the ceiling |
+| **WP5** | Exit judge of the build | runner, reports, control arm, `wide`, every arm of this plan | the candidate against v17, the control and `wide` on every cell, four seeds | not below v17 or the control at z ≤ −2 in any cell; not below `wide` over the one-item cells; no soft crash; no episode above the ceiling |
 | **WP6** | Submission and hold | the review's rule | apply it with the race-53 readout | |
 
 The guard's estimates are no longer a package: lowering them bought nothing and broke the ceiling twice (4.5).
@@ -438,10 +645,14 @@ The guard's estimates are no longer a package: lowering them bought nothing and 
 - One process per run with one worker, as the line's smokes do. Up to 36 runs in parallel gave no failed call and
   no slower episodes: the median one-item episode took 25 seconds in every wave and the slowest 157, inside the
   agent's own time limits (it winds down at 175 seconds).
-- **Check the key's limit before a wave.** The runner limits the spend of a run, not of the key. This session
-  reached the key's total limit with 78 runs in flight or queued; their episodes ended at once with no spend, and
-  their folders still hold a `summary.json`. A report that takes a summary as the sign of a complete run will read
-  them as failures. `paired_valid.py` shows how to read only whole episodes (no call with status 403, some spend).
+- **Check the key's limit before a wave.** The runner limits the spend of a run, not of the key. The first
+  session reached the key's total limit with 116 runs in flight or queued; their episodes ended at once with no
+  spend, and their folders still hold a `summary.json`. A report that takes a summary as the sign of a complete
+  run will read them as failures. `key_headroom.py` reads what is left on the key before a wave, and
+  `paired_valid.py` shows how to read only whole episodes (no call with status 403, some spend).
+- **Pair every unit, also the ones without a verdict.** The first version of the matrix report paired basket goals
+  only where both arms had a verdict for the goal, and a declined basket has none (4.2). The arm that declines
+  more looked better for it.
 - **Do not edit `run_cell.sh` while runs are in flight.** Bash reads a script as it goes; an in-place edit made
   the instances already waiting on their run fail on their last line (the line that reports the exit code). The
   runs themselves were complete, which was checked from their own records (episodes, store logs, summaries), but
@@ -453,6 +664,10 @@ The guard's estimates are no longer a package: lowering them bought nothing and 
   (R6) and [the phase 2 tests](phase2-verification.md) are where hearing is judged.
 - **Conditions no cell has yet** (WP3, points 3 to 5). A class that passes here has not met a refused checkout or a
   whole-basket cart, and seventeen of v17's rules were never reached.
-- **Race level.** The matrix puts v17 level with the source as it races on one-item tasks and ahead on baskets.
-  `train` was 6 to 11 runs under `sasu_v8` in races 50 to 52 with earlier versions. If race 53 repeats that gap
-  for v17, the cause is in something this matrix does not hold, and the first places to look are the three above.
+- **Several-item tasks as races write them.** Several-item tasks are 54% to 70% of a race's tasks (races 49 to
+  52). On this matrix every arm of the fork is ahead of the source on baskets (38 to 50 baskets complete of 88
+  against 31). A basket here is two or three qualifying goals joined, with 30 steps an item; a race task of two
+  items had a median of 36 steps. `train` was 6 to 11 runs under `sasu_v8` in races 50 to 52 with earlier versions,
+  so the size of the fork's edge on baskets here should not be read as its size in a race.
+- **Small effects.** The matrix resolves about three points of one-item passes at four seeds. The cart judgment
+  moves two tasks of thirty; its case rests on those tasks, not on the matrix total.

@@ -86,6 +86,10 @@ for run in sorted(glob.glob(root + '/*-s[0-9]*')):
         if '+' in task:
             detail = (ep['verdict'].get('details') or [{}])[0]
             parts = detail.get('parts') or []
+            judged = {p.get('task'): p.get('category') for p in parts}
+            # every goal of the basket counts, also in a basket that was declined or has no order: such a basket has no
+            # part verdicts, and its goals are not correct (until December 13, 22:30 UTC these goals were left out of the pairs)
+            parts = [{'task': t, 'category': judged.get(t, 'no order')} for t in task.split('+')]
             base.update(correct=bool(ep['verdict'].get('correct')), category=ep['verdict'].get('category'), n_goals=len(task.split('+')),
                         goals_ok=sum(p.get('category') == 'correct' for p in parts), declined=bool(detail.get('declined')), parts=parts)
             needs = heard = 0
