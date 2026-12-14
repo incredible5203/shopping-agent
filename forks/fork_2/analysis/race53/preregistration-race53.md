@@ -230,3 +230,87 @@ unchanged. It answers a different question from these bars: whether the line cam
 - `g1_race_measures.py` takes it as in sections 2 and 5.1;
 - Wesley's scripts take it as his document says.
 
+
+## 7. Addendum for v18 (December 14, 2026, about 14:20 UTC, before any v18 submission)
+
+**The instruction** (translated): "Submit v18 to race 54. Proceed with the pre-registration and the hotkey check."
+
+**The sources.**
+- The [v18 build log](../../build-log-agent-v18.md), and the plan it follows, Wesley's
+  [v18 briefing](../../../../notes/fork2-phase1-phase2-wesley-2026-12-13/v18-briefing.md).
+- Wesley's [v18 review](../../../../notes/review-fork2-v18-wesley-2026-12-14/review_KevinClaude.md) and its
+  [race-54 readout](../../../../notes/review-fork2-v18-wesley-2026-12-14/race54-readout-preregistration.md) (D1-D5),
+  registered at 13:01 UTC in `86deec5a5`.
+- The [assessment of that review](../../../../notes/review-fork2-v18-wesley-2026-12-14/assessment-kevin.md).
+
+**The candidate.** v18 (`agent_v18.py`, `9ea1bde8…`) = v17 + B + C + D:
+- **B:** the cart judge is told each cheaper listing's category, and a heavy review is not undone by a light one;
+- **C:** the question planner picks among the keys read, with a field for a misspelt key and a JSON-only reply;
+- **D:** the spend line rises to $0.0489 for calls of the light model; heavy calls keep $0.0377.
+
+**The race.** Race 54, if the upload qualifies; otherwise the first race v18 runs in. fork_3 v0 (`me`, `ridge`/`hot1`)
+is in the same race. It is judged by its own readout, not here.
+
+**Not a decision.** No pass count or race score is predicted. The exit judge (one-item +21 against v17, z = +2.13)
+did not predict race 53 for v17, so it predicts no level here either.
+
+### 7.1 What carries over
+
+**Sections 1-4, 5.1 and 6.1 stand for v18, with race 53's values as the latest baseline.**
+- **B** acts in the cart judgment, after the interview. **D** acts on money.
+- **C** changes which keys the plan picks, not the message budget or its gate. So LS, G1-2 and G1-3 keep their bars.
+  If G1-2 falls below −2% while LS and G1-3 pass, the first suspect is C, through a plan that returns fewer keys.
+- **The field for LS** is defined as in section 2. `me` (fork_3 v0) counts like any other agent. If it sets the
+  field maximum, the verdict is also given without it.
+
+| Measure | Race 53 (v17), `train` / `sasu_v8` | **Bar for v18** |
+|---|---|---|
+| LS | 0 (field maximum 3) | at most the field maximum |
+| G1-2 | 359 / 359 | at least −2% |
+| G1-3 | 0 / 0 | at most `sasu_v8` + 2 |
+| E-1, runs with no final order | 0 / 0 | **3 or more falsifies** |
+| E-1 of the decline-fill kind (`fill_sig_nofinal`) | 0 / 0 | **2 or more falsifies** |
+| E-2, first finishing call noted with 0 steps left | 0 / 0 | **2 or more falsifies** |
+| E-3, E-4 | 4 / 9; 14 / 17 (field maximum 24) | report |
+| Purchases on decline-correct tasks (`dc_bought`) | no such task | **3 or more above `sasu_v8` falsifies** (6.2) |
+| `not_the_best_option` | report | report |
+
+### 7.2 D: Wesley's readout, by reference
+
+**The readout D1-D5 is part of this addendum, unchanged**, with its readings and paths
+([race54-readout-preregistration.md](../../../../notes/review-fork2-v18-wesley-2026-12-14/race54-readout-preregistration.md)).
+
+Its two binding readings:
+- **D1.** Any run of `train` that the validator ended for budget means the guarantee of the user's ceiling decision
+  failed. The recommended consequence is the light line back to $0.0377 in the next build.
+- **D2.** Early declines on tasks of three items and more, as a share of `train`'s runs on such tasks: **10% or under,
+  the money-stop inference is supported; 17% or over, it is not.** Race 53: v17 23%, `sasu_v8` 2%.
+
+**Failed declines** (`decl_fail`, 6.2) are reported against `sasu_v8` + 3. Race 53: 66 against 48.
+- **D2 supported, `decl_fail` still above `sasu_v8` + 3:** the excess left is not money. V1c's decline rules come
+  next.
+- **D2 at 17% or over:** money did not end those runs. The probe of what did comes first (the readout's path).
+
+**Wesley's race-53 readout R1-R8** applies with v18 in v17's place. His race-54 readout says so, and so does
+section 6.4.
+
+### 7.3 B and C: no race measure
+
+**No race body shows a model call, its model or its cost.** So nothing in a race separates B or C from the rest of
+the agent.
+- They rest on the exit judge (build log, "The exit judge") and the offline suite.
+- **A visible trace of C would be** questions that name a property key the task's listings do not carry. No
+  instrument reads that. It is recorded as a gap, not measured.
+
+### 7.4 The instruments (frozen by this commit)
+
+| Instrument | State | Use |
+|---|---|---|
+| `analysis/tools/g1_race_measures.py` | unchanged since `3659a99f0` (the `hold_to_cart` reader of the race-53 judgement) | LS, G1-2, G1-3, E-1 to E-4 |
+| Anthony's `decline_baselines.py` | as committed in `0bcc4dd2a` | `fill_sig_nofinal`, `dc_bought`, `decl_fail` |
+| Wesley's [`race_by_size.py`](../../../../notes/fork2-phase1-phase2-wesley-2026-12-13/scripts/race_by_size.py) | as committed in `226eb3d92` | D1-D5 |
+| Wesley's [v17 review scripts](../../../../notes/review-fork2-v17-wesley-2026-12-13/scripts/) | as committed in `4692cb819` | R1-R8 |
+| The signature reading of E-1 and E-2 runs | by hand, as in section 5.2 | the kind of each run |
+
+**How to run.** When the race-54 harvest exists, each script takes its raw directory as in sections 2, 5.1 and 6.5. Wesley's
+`race_by_size.py` is run as his readout gives it. v18 races as `train`, the name the scripts expect.
