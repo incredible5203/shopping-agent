@@ -467,7 +467,7 @@ so the guard carries a rule for it: rule 2a.
 
 ## 8. Measurements and tests still open
 
-### 8.1 Before the build fixes rule 2a: baskets of four and five goals (proposed; needs the user's word)
+### 8.1 Before the build fixes rule 2a: baskets of four and five goals (approved by the user on December 14, about 07:10 UTC)
 
 - **What:** XING v2 unmodified on cells K4 and K5 at seed 0, with the instrument of M0: 6 and 5 baskets, **11
   episodes, about $0.9** (XING v2's own limit is $0.082 an episode).
@@ -479,6 +479,17 @@ so the guard carries a rule for it: rule 2a.
   costs what the slope says, the light model plans from four goals on.
 - **Beside it, for nothing:** the other session's runs of the v18 reference on the same cells, under $0.0377 and
   under $0.0489, at four seeds. At seed 0 they completed 1 of 6 and 0 to 1 of 5 baskets.
+- **Fixed before the run** (07:15 UTC; headroom read at 07:12: the account's credit $33.61, no other paid run in
+  flight):
+  - *The sum of rule 2a at n goals* is the 90th percentile of the request reading, of the plan and of the loop's
+    spend at n goals, and $0.0007 for a light cart judgment. **The heavy model plans at n goals when the sum is
+    within $0.0489; otherwise the light model does.** With 6 and 5 baskets a 90th percentile is the largest
+    value but one and the largest; the medians are reported beside them.
+  - *What ended an episode's loop* is read from four figures at its end: money (the spend when the last loop
+    turn started, against the source's $0.07), steps (the world's limit less the calls made), the clock (wall
+    seconds, against the source's 200 and 255), and whether the episode ordered or declined of itself.
+  - *Whole episodes only*, as in M0. Outputs go to `/work/_tensor/oro/local-runs/wesley-2026-12-14/m0-long/`,
+    apart from M0's stage, whose registered reading is not re-read with them.
 
 ### 8.2 After v0
 
