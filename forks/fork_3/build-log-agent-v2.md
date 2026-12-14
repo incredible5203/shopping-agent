@@ -52,6 +52,18 @@ name.
 
 **The paid ledger.** D-F3-v2: at most $6, under the user's approval of December 14.
 
+**A departure before the runs (19:10 UTC): lower run limits.**
+- **The new limits:**
+  - A, B, C, D: $1.00 each;
+  - K2: $0.80;
+  - K3: $0.60;
+  - K4, K5: $0.50 each.
+- **The total** is $6.40, against v1's $8.00. Each limit is still about 1.6 to 2 times v1's measured cost of the cell.
+- **Why.** The evaluation account showed $8.33 left at 19:08 UTC.
+  - Since 17:57 UTC it had lost $7.59, of which v1's runs were $3.63.
+  - No other paid run was in flight on this machine, and nothing was written under `local-runs/` in the 45 minutes
+    before. So another user of the account is spending on it.
+
 **Bars (fixed here, before any paid call):**
 
 | Judge | Bar | Kind |
