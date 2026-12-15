@@ -210,6 +210,26 @@ differ by about this much: v18's exit judge passed 27 to 29 of 30 over four seed
 
 ## Status
 
-**Built (`fd1b8e044`); every paid bar passes; the records of the paid steps are committed with this log.** The
-freeze follows (step 12). v18 is the submitted version, for race 54. The submission of v19 is not part of this
+**Built (`fd1b8e044`); every paid bar passes; frozen (below).** The paid records were committed (`47511082d`)
+before the freeze (step 12). v18 is the submitted version, for race 54. The submission of v19 is not part of this
 build.
+
+## Frozen
+
+The bytes are frozen as `agent_v19.py` ([record](agent_v19.json); [out](analysis/v19-build/out/freeze.out),
+exit 0):
+- **Label:** "U20 (v19: v18 with two repairs from the v18 review: an unread reply of the heavy cart judge is not its
+  answer; a loop call the spend guard refuses ends the loop at once)".
+- **Build commit:** `999d005d7`, as the record gives it. That was HEAD at the freeze, a fork_3 commit of another
+  session. The source bytes are unchanged since `fd1b8e044`, the build the paid steps measured.
+- **Size:** 789,004 bytes.
+- **SHA-256:** `23d81f9c26caa4abba3177b448acdafd4f2784c0a6c20f6b663b899f620e360c`. `agent_v19.py`, `agent.py`
+  and `dist/agent.py` are equal.
+- **Gate report:** `dist/gate-v19.json`, rewritten by the freeze run, which passed again (`ok: true`, every list
+  empty).
+
+**Not reviewed.** Who reviews v19 is the user's to say.
+
+**Submission.** It is not part of this build. v18 stays the submitted version (race 54). A submission of v19 follows
+fork rule 11 and "Submission wallet and hotkey: check, then recommend", on the decision of the brief's section 3,
+row 3.
