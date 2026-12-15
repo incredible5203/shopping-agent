@@ -6,7 +6,7 @@ ROOT=/work/_tensor/oro/private/oro
 R=$ROOT/forks/fork_2/analysis/v21-instruments/replay
 OUT=$ROOT/forks/fork_2/analysis/v21-build/out/replays
 W=/work/_tensor/oro/local-runs/anthony-2026-12-15
-V21=$W/v21-stages/agent_v21_f.py
+V21=$W/v21-stages/agent_v21_g.py
 mkdir -p $OUT
 for r in 49 50 51 52 53 54; do
   cd $W/v21-replay$r

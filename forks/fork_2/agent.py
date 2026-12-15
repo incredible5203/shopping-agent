@@ -11618,6 +11618,11 @@ class CartFit:
                 total = sum((prices[i] * self.held_units(i) for i in ids))
                 if self.budget + 1e-09 < total <= 10 * self.budget:
                     faults.append(f'the total is {total:g}, over the budget of {self.budget:g}')
+        limit = getattr(self, 'stated_limit', None)
+        if limit is not None and all((p is not None for p in prices.values())):
+            total = sum((prices[i] * (self.held_units(i) or 0) for i in ids))
+            if total > limit + 1e-09:
+                faults.append(f'the total is {total:g}, over the new limit of {limit:g} the shopper stated')
         return faults
 
     def pointer_faults(self, ids: list[str], owner: dict[str, list[int]]) -> list[str]:
@@ -12886,6 +12891,9 @@ class Ending:
                 self.trace.append({'kind': 'end_cart_changed', 'broken': broken})
                 if broken:
                     return self.decline_now(refuse)
+            if self.over_stated_limit():
+                self.trace.append({'kind': 'stated_limit_holds', 'limit': self.stated_limit})
+                return self.decline_now(refuse)
         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
             faults: list[str] = []
             args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
@@ -12955,6 +12963,13 @@ class Ending:
 
     def end_keep(self) -> int:
         return 1 + (self.limits.gate_steps - 1 if any((p['when'] == 'order' for p in self.process)) else 0)
+
+    def over_stated_limit(self) -> bool:
+        limit = getattr(self, 'stated_limit', None)
+        if limit is None:
+            return False
+        total = sum(((self.price_of(i) or 0.0) * (self.held_units(i) or 0) for i in self.cart_ids()))
+        return total > limit + 1e-09
 
     def basket_refused(self) -> bool:
         held = {i: self.held_units(i) or 0 for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
@@ -13113,9 +13128,16 @@ class Ending:
             ground = 'drop'
         elif re.search('limit|budget|spend|afford|price|cost|charge|\\bover\\b|\\d{2,}', text, re.I):
             ground = 'price'
-        if ground == 'price':
+            figures = [float(f.replace(',', '')) for f in re.findall('\\d[\\d,]*(?:\\.\\d+)?', text)]
+            figures = [f for f in figures if f >= 10]
+            if figures and max(figures) >= total - 1e-09:
+                ground = 'budget up'
+            elif figures and max(figures) >= 0.2 * total:
+                ground = 'limit'
+                self.stated_limit = min(getattr(self, 'stated_limit', None) or float('inf'), max(figures))
+        if ground in ('price', 'limit'):
             self.refused_total = min(self.refused_total, total)
-        if ground in ('stock', 'price', 'other'):
+        if ground in ('stock', 'price', 'limit', 'other'):
             self.refused_orders.add(tuple(sorted(cart.items())))
         self.trace.append({'kind': 'checkout_refused', 'ground': ground, 'basket': cart, 'text': text[:160]})
 
@@ -13144,6 +13166,8 @@ class Ending:
                 if capped and (not each) and spent > self.budget + 1e-09:
                     continue
                 if tuple(sorted(picks.items())) in self.refused_orders or spent >= self.refused_total - 1e-09:
+                    continue
+                if getattr(self, 'stated_limit', None) is not None and spent > self.stated_limit + 1e-09:
                     continue
                 return picks
         return None
