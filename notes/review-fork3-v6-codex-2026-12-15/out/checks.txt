@@ -1,0 +1,44 @@
+a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913 896882 bytes, maximum additional bytes 3117
+same bytes fda55bff7 forks/fork_3/agent.py
+same bytes afafc4476cc08e19f76c88107b165dd6077bf7f5 forks/fork_3/agent.py
+same bytes e0be5a85a forks/fork_3/agent_v6.py
+units changed (7): Cairn.act, Cairn.cart_calls, Cairn.cart_took, Cairn.gate, Cairn.note_cart, Cairn.run_calls, _shuns_ok
+units added (9): Cairn.approval_due, Cairn.approval_proof, Cairn.buy_faults, Cairn.buy_repair, Cairn.note_stated, Cairn.settle_pending, _cart_after, _receipt, _receipt_read
+KmAsk methods now taken from Cairn (22, identical syntax trees): left, clock, rushed, msgs_free, page_tools, facts_tool, compare_facts, compare_bare, gate_due, labels, category_key, twins, records_in, note_view, note_facts, observe, needs_now, item_ids, page_read, not_maker_keys, sold_out, compare_room
+written: forks/fork_3/agent.py: 896882 bytes (3118 under the limit), SHA-256 a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913
+clean build identical
+gate reproduced 9 rows
+gate-native reproduced 8 rows
+cart reproduced 18 rows
+swap reproduced 3 rows
+exclusions reproduced 17 rows
+guard_fixtures_v3_on_v6.out passed 42 of 42 []
+guard_fixtures_v4_on_v6.out passed 23 of 24 ['BAD A2: cart_took, a removal is taken without the line in the answer']
+checks_v6.out passed 69 of 69 []
+original checklist every required check is present, on the candidate, and passes
+negative control missing C1 results => every required check is present, on the candidate, and passes
+negative control stale CE1 identity => every required check is present, on the candidate, and passes
+negative control one playback entry only => every required check is present, on the candidate, and passes
+negative control J5 missing coverage and error => every required check is present, on the candidate, and passes
+empty event input B2: PASS
+   B3: PASS
+   B1: not read (fork_2 trace); C0 counts its part
+jc3_read_v6 exact match
+judge5_read_v6 exact match
+ce1_read_v6 exact match
+receipt replay exact match excluding source filename
+   additions: 40845
+   additions, positive: 40805
+   v5 refuses a store-taken addition: 1542
+   v6 taken (store-taken additions): 40805
+   store-taken additions whose answer shows the request: 23123
+   exact unique whole-cart writes: 12345
+   exact unique whole-cart writes, Kevin's five tools: 9993
+      of them refused by v5: 1541
+      exact: v6 taken with the exact map: 12345
+   repeated-id writes answered with the last rows: 1307
+      repeated: v6 taken: 1307
+   additions, no positive evidence: 40
+race 53 partial removals (count fell by the units, line still held): 32; v6 verdicts {'taken': 32}; units stated 20, omitted 12
+store-taken writes whose answer shows the request, not taken by v6: 0
+exact writes not taken exactly: 0

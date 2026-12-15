@@ -1,0 +1,19 @@
+isolated C exit 1 BAD C crashed: FileNotFoundError: [Errno 2] No such file or directory: 'forks/fork_2/--only'
+passed 0 of 1
+ok  C1 a yes: asked once, bought | got {"outcome": "bought", "messages": 1, "refusal_stands": false, "calls": ["cart_set", "message_customer", "checkout"]}
+ok  C2 a plain no: no order | got {"outcome": "declined", "messages": 2, "refusal_stands": true, "calls": ["cart_set", "message_customer", "message_customer", "end_without_buying"]}
+ok  C5 every message fails to arrive: no order | got {"outcome": "declined", "messages": 2, "refusal_stands": true, "calls": ["cart_set", "message_customer", "message_customer", "end_without_buying"]}
+ok  C6 a reply with no words, not a refusal: bought after asking | got {"outcome": "bought", "messages": 1, "refusal_stands": false, "calls": ["cart_set", "message_customer", "checkout"]}
+ok  C10 an approval already proven: one message only, then bought (C3) | got {"outcome": "bought", "messages": 1, "refusal_stands": false, "calls": ["cart_set", "message_customer", "checkout"]}
+ok  C11 the total told, the reply not a refusal: bought with one message | got {"outcome": "bought", "messages": 1, "refusal_stands": false, "calls": ["cart_set", "message_customer", "checkout"]}
+ok  C12 the gate model lost after one verdict: the code asks, then buys on a reply that does not refuse (C1) | got {"outcome": "bought", "messages": 1, "refusal_stands": false, "calls": ["cart_set", "message_customer", "checkout"]}
+passed 42 of 42
+R2 by veto and affirmative reading {('go', 'condition'): 5, ('go', 'no'): 1, ('go', 'unresolved'): 145, ('go', 'yes'): 34}
+R3 51 messages 615 counted rows 31 budget down 20 budget down rows 6
+R3 52 messages 748 counted rows 30 budget down 175 budget down rows 9
+R3 53 messages 254 counted rows 12 budget down 100 budget down rows 5
+R3 54 messages 543 counted rows 16 budget down 102 budget down rows 5
+ordinary smoke {'a69689fd': 36} call status {'200': 521}
+ordinary baskets {'a69689fd': 48} call status {'200': 892}
+event F {'a69689fd': 46} call status {'200': 990, 'None': 6}
+event G {'68b81645': 16} call status {'200': 385}

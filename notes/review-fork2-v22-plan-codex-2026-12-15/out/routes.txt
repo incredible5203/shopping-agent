@@ -1,0 +1,12 @@
+call site 2334 self.env.call(name, args)
+call site 14163 episode.bare_finish()
+normal held store limit 1200 read 1200.0 trace ['stated_limit_holds'] store ['checkout 1500 refused (budget)', 'end_without_buying'] outcome ('declined', {})
+single held store limit 1200 read 1200.0 trace ['crash', 'stated_limit_holds'] store ['checkout 1500 refused (budget)', 'end_without_buying'] outcome ('declined', {})
+direct held store limit 1200 read 1200.0 trace ['bare_buy'] store ['checkout 1500 refused (budget)', 'checkout 1500'] outcome ('bought', {'p-c00001': 1})
+double held store limit 1200 read 1200.0 trace ['crash', 'crash', 'bare_buy'] store ['checkout 1500 refused (budget)', 'checkout 1500'] outcome ('bought', {'p-c00001': 1})
+double held store limit 1600 read None trace ['crash', 'crash', 'bare_buy'] store ['checkout 1500 refused (budget)', 'checkout 1500'] outcome ('bought', {'p-c00001': 1})
+double empty store limit None read None trace ['crash', 'crash', 'bare_refuse'] store ['end_without_buying'] outcome ('declined', {})
+carry_plan after method ['checkout 1500 refused (budget)', 'open_item', 'checkout 1500'] read None
+carry_plan terminal ['checkout 1500 refused (budget)', 'open_item', 'checkout 1500'] outcome ('bought', {'p-c00001': 1})
+swap_checkout after method ['checkout 1500 refused (budget)'] read None
+swap_checkout terminal ['checkout 1500 refused (budget)', 'checkout 1500'] outcome ('bought', {'p-c00001': 1})

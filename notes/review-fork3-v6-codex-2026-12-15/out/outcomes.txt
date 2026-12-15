@@ -1,0 +1,49 @@
+p-4870309abef3 HQ FASHION ELEGANT MUSLIM ABAYA LONG SLEEVE BLACK MAXI DRESS  can fit mediu 552
+p-b48b1a5477d6 Dress for Baby and Kids / New born to 4 Year old Princess Dress for baby gi 155
+dress hidden requirements []
+5 K4 t-4818b794cc misses [] routed question ['What sleeve length would you like for the dress?']
+ ordered ['p-4870309abef3']
+ call 7 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3', 'p-b48b1a5477d6'] actions [('open', 'p-4870309abef3')] judgment None
+ call 8 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3', 'p-b48b1a5477d6'] actions [('stash_to_cart', 'p-4870309abef3')] judgment None
+ call 10 anthropic/claude-sonnet-5.5 visible IDs ['p-4870309abef3'] actions [] judgment {"ok": true, "problems": [], "better": []}
+5 K4 t-a9bf915ffc misses [] routed question []
+ ordered ['p-6a8a72d6e843']
+ call 10 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-eb4d46dfb609')] judgment Four picks fit: shirt p-e28019b54cf9 (70, cotton/polyester),
+ call 11 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-eb4d46dfb609'), ('stash_to_cart', 'p-6a8a72d6e843')] judgment The sweatshirt I just carted (p-eb4d46dfb609) lists its size
+ call 13 anthropic/claude-sonnet-5.5 visible IDs ['p-6a8a72d6e843'] actions [] judgment {"ok": true, "problems": [], "better": []}
+5 K5 t-4818b794cc misses [('t-3254025544', 'request_not_met')] routed question []
+ ordered ['p-4870309abef3']
+ call 10 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3', 'p-b48b1a5477d6'] actions [('stash_to_cart', 'p-4870309abef3')] judgment None
+ call 12 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3'] actions [] judgment {"ok": true, "problems": [], "better": []}
+6 K4 t-4818b794cc misses [('t-4818b794cc', 'request_not_met')] routed question ['What sleeve length would you like for the dress?']
+ ordered ['p-b48b1a5477d6']
+ call 7 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3', 'p-b48b1a5477d6'] actions [('stash_to_cart', 'p-b48b1a5477d6')] judgment None
+ call 9 anthropic/claude-sonnet-5.5 visible IDs ['p-b48b1a5477d6'] actions [] judgment {"ok": true, "problems": [], "better": []}
+6 K4 t-a9bf915ffc misses [('t-a9bf915ffc', 'request_not_met')] routed question []
+ ordered ['p-eb4d46dfb609']
+ call 9 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-eb4d46dfb609')] judgment None
+ call 11 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-6a8a72d6e843')] judgment None
+ call 12 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-eb4d46dfb609')] judgment None
+ call 14 anthropic/claude-haiku-5.5 visible IDs ['p-6a8a72d6e843', 'p-eb4d46dfb609'] actions [('stash_to_cart', 'p-6a8a72d6e843'), ('stash_to_cart', 'p-eb4d46dfb609')] judgment None
+ call 16 anthropic/claude-sonnet-5.5 visible IDs ['p-eb4d46dfb609'] actions [] judgment {"ok": true, "problems": [], "better": []}
+ hoodie facts {'size': 'Small, Medium, Large, X-Large, 2X-Large, 3X-Large, 4X-Large, 5X-Large', 'sizes': 'small', 'sleeve length': None}
+6 K5 t-4818b794cc misses [('t-3254025544', 'request_not_met'), ('t-4818b794cc', 'request_not_met')] routed question []
+ ordered ['p-b48b1a5477d6']
+ call 6 anthropic/claude-haiku-5.5 visible IDs ['p-b48b1a5477d6'] actions [('stash_to_cart', 'p-b48b1a5477d6')] judgment None
+ call 7 anthropic/claude-haiku-5.5 visible IDs ['p-b48b1a5477d6'] actions [('stash_to_cart', 'p-b48b1a5477d6')] judgment None
+ call 8 anthropic/claude-haiku-5.5 visible IDs ['p-b48b1a5477d6'] actions [('stash_to_cart', 'p-b48b1a5477d6')] judgment None
+ call 11 anthropic/claude-haiku-5.5 visible IDs ['p-4870309abef3', 'p-b48b1a5477d6'] actions [('line_up_options', 'p-4870309abef3')] judgment None
+ call 13 anthropic/claude-haiku-5.5 visible IDs ['p-b48b1a5477d6'] actions [] judgment {"ok": true, "problems": [], "better": []}
+KE2 lower cap 3944 orders 0 declined True
+(5, 'single') {'calls': 1606, 'complete': 91, 'decline': 8, 'episodes': 120, 'unjudged': 9}
+(5, 'K2-K3') {'calls': 254, 'complete': 12, 'correct parts': 42, 'decline': 0, 'episodes': 22, 'possible': 53, 'unjudged': 0}
+(5, 'K4-K5') {'calls': 138, 'complete': 4, 'correct parts': 38, 'decline': 0, 'episodes': 11, 'heavy calls': 18, 'heavy cost': 0.22585, 'possible': 49, 'total cost': 0.436297, 'unjudged': 0}
+(6, 'single') {'calls': 1648, 'complete': 93, 'decline': 8, 'episodes': 120, 'unjudged': 7}
+(6, 'K2-K3') {'calls': 252, 'complete': 13, 'correct parts': 42, 'decline': 0, 'episodes': 22, 'possible': 53, 'unjudged': 0}
+(6, 'K4-K5') {'calls': 132, 'complete': 2, 'correct parts': 34, 'decline': 0, 'episodes': 11, 'heavy calls': 17, 'heavy cost': 0.214824, 'possible': 49, 'total cost': 0.420645, 'unjudged': 0}
+(6, 'KE2') {'calls': 192, 'complete': 5, 'correct parts': 15, 'decline': 1, 'episodes': 13, 'event budget down': 1, 'event budget up': 1, 'event drop': 4, 'event price': 3, 'event stock': 4, 'possible': 26, 'price over own cap': 0, 'stock repurchased': 3, 'unjudged': 0}
+(6, 'KE3') {'calls': 138, 'complete': 3, 'correct parts': 18, 'decline': 1, 'episodes': 9, 'event drop': 1, 'event none': 1, 'event price': 2, 'event stock': 5, 'possible': 27, 'price over own cap': 0, 'stock repurchased': 4, 'unjudged': 0}
+one paired 120 wins 10 losses 8 same 102
+short paired 22 wins 3 losses 2 same 17
+long paired 11 wins 0 losses 2 same 9
+joint paired 153 wins 13 losses 12 same 128
