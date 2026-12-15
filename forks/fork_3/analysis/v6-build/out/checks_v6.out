@@ -1,0 +1,70 @@
+ok   A1' native: 3 actions, retry idle, shopper says Yes: orders
+ok   A1' native: 3 actions, retry idle, shopper says No,: no order
+ok   A1' native: 10 actions, retry idle, shopper says No,: no order
+ok   A1' native: 10 actions, retry decline, shopper says No,: no order
+ok   A1' approval control: orders
+ok   A1' approval control with 2 actions: orders
+ok   A1' isolated final refusal: no order
+ok   A1' refusal with 2 actions: no order
+ok   A1' refusal with 10 actions: no order
+ok   A1' refusal with 2 messages and repeated hold: no order
+ok   A1' refusal with second question and second no: no order
+ok   A1' spend exhausted after the hold: no order
+ok   A1' small bowl required while holding large: no order
+ok   A2' successful addition, plain: one cup bought, no second write
+ok   A2' successful addition, note without ID: one cup bought, no second write
+ok   A2' successful addition, unrelated ID in note: one cup bought, no second write
+ok   A2' successful addition, unrelated ID, 2 steps: one cup bought, no second write
+ok   A2' recognized refusal: no purchase of an incomplete or uncertain cart
+ok   A2' recognized refusal, model write then finish: no purchase of an incomplete or uncertain cart
+ok   A2' recognized refusal, place: no purchase of an incomplete or uncertain cart
+ok   A2' race 50 issue: no purchase of an incomplete or uncertain cart
+ok   A2' race 52 complaint: no purchase of an incomplete or uncertain cart
+ok   A2' race 53 problem: no purchase of an incomplete or uncertain cart
+ok   A2' race 54 issue: no purchase of an incomplete or uncertain cart
+ok   A2' lone false: no purchase of an incomplete or uncertain cart
+ok   A2' false with reason: no purchase of an incomplete or uncertain cart
+ok   A2' wrapped false with note: no purchase of an incomplete or uncertain cart
+ok   A2' acknowledged one of two: no purchase of one cup where two are asked (the store holds one)
+ok   A2' cart omits cup: no purchase of an incomplete or uncertain cart
+ok   A2' cart omits cup, rejected ID in metadata: no purchase of an incomplete or uncertain cart
+ok   A2' removal left old cup in cart: no purchase of an incomplete or uncertain cart
+ok   A2' swap accepted: orders
+ok   A2' swap refused: no order of an interrupted swap
+ok   A2' swap http422: no order of an interrupted swap
+ok   B' single (partial): material: not cotton: buys the verified polyester only
+ok   B' single (empty): material: not cotton: buys the verified polyester only
+ok   B' alternative (partial): material: not cotton or wool: buys the verified polyester only
+ok   B' alternative (empty): material: not cotton or wool: buys the verified polyester only
+ok   B' unstated (partial): material: not cotton: buys the verified polyester only
+ok   B' unstated (empty): material: not cotton: buys the verified polyester only
+ok   B' excluding (partial): material: excluding cotton: buys the verified polyester only
+ok   B' excluding (empty): material: excluding cotton: buys the verified polyester only
+ok   B' known cap (partial): length: no more than 200 cm: no purchase of the excluded cable
+ok   B' known cap (empty): length: no more than 200 cm: no purchase of the excluded cable
+ok   B' same cap (partial): length: not to exceed 200 cm: no purchase of the excluded cable
+ok   B' same cap (empty): length: not to exceed 200 cm: no purchase of the excluded cable
+ok   B' spaced (partial): plug type: not 2 pin: no purchase of the excluded cable
+ok   B' spaced (empty): plug type: not 2 pin: no purchase of the excluded cable
+ok   B' joined (partial): plug type: not 2 pin: no purchase of the excluded cable
+ok   B' joined (empty): plug type: not 2 pin: no purchase of the excluded cable
+ok   B' direct: pack type: not a multipack against {'pack_type': 'multipack'}: False
+ok   B' direct: plug type: not plug type 2 pin against {'plug type': '2 pin'}: False
+ok   B' direct: closure: no laces against {'closure': 'lace-up'}: False
+ok   B' direct: closure: no straps against {'closure': 'adjustable strap'}: False
+ok   B' direct: heel: no heel against {'heel': '3 cm'}: None
+ok   B' direct: hood: no hood against {'hood': 'hooded'}: None
+ok   B' direct: material: not cotton or wool against {'material': '100% organic cotton'}: False
+ok   B' direct: material: not cotton against {'material': 'Not specified'}: None
+ok   B' direct: length: not to exceed 200 cm against {'length': '250 cm'}: None
+ok   B' direct: length: no more than 200 cm against {'length': '250 cm'}: None
+ok   B' direct: plug type: not 2 pin against {'plug type': '2pin'}: False
+ok   B' direct: plug type: not 2 pin against {'plug type': '3 pin'}: True
+ok   B' direct: color: not black against {'color_family': 's39green, s39-green, m51-leopard, k32-red, s25-black'}: False
+ok   B' direct: color: not black against {'color': ['navy', 'black']}: False
+ok   B' direct: color: not black against {'color': 'navy'}: True
+ok   B' direct: material: not leather against {'material': 'knits', 'material_filter': 'knits'}: True
+ok   B' direct: material: not leather against {'material': 'pu', 'material_filter': 'pu leather'}: False
+ok   B' direct: sleeve length: not short against {'sleeve length': 'long'}: True
+ok   B' direct: coating: non-stick against {'coating': 'teflon'}: None
+passed 69 of 69

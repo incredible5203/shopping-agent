@@ -1,0 +1,1589 @@
+{
+ "rule": "README.md, section \"The rule\"; constants at the top of infer_tool_semantics.py",
+ "files_read": {
+  "harvest/race50-2026-12-11/raw": 2520,
+  "harvest/race51-2026-12-12/raw": 4320,
+  "harvest/race52-2026-12-13/raw": 0,
+  "harvest/race52-2026-12-13/raw2": 4140,
+  "local-runs/wesley-2026-12-14/race53/raw": 3600,
+  "local-runs/wesley-2026-12-15/race54/raw": 4140
+ },
+ "episodes_per_world": {
+  "50 w-211220fc06": 840,
+  "50 w-9cae654f07": 840,
+  "50 w-fd20e8e53a": 840,
+  "51 w-4b2b46dc39": 1440,
+  "51 w-6000c8c0d8": 1440,
+  "51 w-796213a602": 1440,
+  "52 w-0a1d70c915": 1380,
+  "52 w-8e8aeb5759": 1380,
+  "52 w-b8a5cf6622": 1380,
+  "53 w-0ce5e40729": 1200,
+  "53 w-3c44694635": 1200,
+  "53 w-ee5000788d": 1200,
+  "54 w-08976aa5bd": 1380,
+  "54 w-583a30c71c": 1380,
+  "54 w-d79724be2b": 1380
+ },
+ "worlds_without_cart_write_tool": [],
+ "cart_write_tools": [
+  {
+   "race": "50",
+   "world": "w-211220fc06",
+   "tool": "stashToCart",
+   "shape": "whole",
+   "calls": 2938,
+   "args": {
+    "list_key": "fullRows",
+    "id_key": "item",
+    "count_key": "lineNumber",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with counts (cart list)": 2750,
+     "lines: empty cart": 157,
+     "status text": 26
+    },
+    "list_key": "basket_lines",
+    "count_key": "amount_total",
+    "count_key_match_on_first_writes": "2193/2193"
+   },
+   "cart_view": {
+    "tool": "listBag",
+    "list_key": "basket_lines",
+    "count_key": "amount_total",
+    "count_key_match_on_first_writes": "1484/1484",
+    "first_view_before_any_write": {
+     "empty": 52
+    }
+   },
+   "call_counts": {
+    "all": 2938,
+    "unreadable arguments": 5,
+    "status-text answer (store error; not evidence)": 26
+   },
+   "own_answer_vs_next_view": {
+    "agree": 4665
+   },
+   "evidence": {
+    "whole": {
+     "writes": 2907,
+     "count after from own answer": 2907,
+     "line, prior 0: after = n": 2587,
+     "earlier line not written (per id), own answer: gone (not listed)": 432,
+     "earlier line not written (per id), next view: gone": 519,
+     "writes dropping an earlier line, next view: all gone (replace)": 428,
+     "line: set evidence (after = n, prior > 0)": 3149,
+     "repeated id, conflicting counts (per id): after = last": 523,
+     "repeated id, conflicting counts (per write): every such id after = last": 347,
+     "empty list: cart empty after": 157
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 123 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 3149,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "50",
+   "world": "w-9cae654f07",
+   "tool": "set_selection",
+   "shape": "whole",
+   "calls": 1274,
+   "args": {
+    "list_key": "entries",
+    "id_key": "chosen_item",
+    "count_key": "item_amount",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with counts (cart list)": 1264,
+     "lines: empty cart": 10
+    },
+    "list_key": "selection",
+    "count_key": "item_count",
+    "count_key_match_on_first_writes": "1803/1803"
+   },
+   "cart_view": {
+    "tool": "my_items_summary",
+    "list_key": "selection",
+    "count_key": "item_count",
+    "count_key_match_on_first_writes": "1119/1119",
+    "first_view_before_any_write": {
+     "empty": 18
+    }
+   },
+   "call_counts": {
+    "all": 1274
+   },
+   "own_answer_vs_next_view": {
+    "agree": 1578
+   },
+   "evidence": {
+    "whole": {
+     "writes": 1274,
+     "count after from own answer": 1274,
+     "line, prior 0: after = n": 1866,
+     "earlier line not written (per id), next view: gone": 183,
+     "writes dropping an earlier line, next view: all gone (replace)": 178,
+     "line: set evidence (after = n, prior > 0)": 476,
+     "earlier line not written (per id), own answer: gone (not listed)": 255,
+     "empty list: cart empty after": 10
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 42 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 476,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "50",
+   "world": "w-fd20e8e53a",
+   "tool": "addToCart",
+   "shape": "single",
+   "calls": 2156,
+   "args": {
+    "list_key": null,
+    "id_key": "listingCode",
+    "count_key": "itemQty",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with counts (one line object)": 2156
+    },
+    "list_key": null,
+    "count_key": "count",
+    "count_key_match_on_first_writes": "1659/1659"
+   },
+   "cart_view": {
+    "tool": "bagItems",
+    "list_key": "basket_lines",
+    "count_key": "count",
+    "count_key_match_on_first_writes": "753/753",
+    "first_view_before_any_write": {
+     "empty": 21
+    }
+   },
+   "call_counts": {
+    "all": 2156
+   },
+   "own_answer_vs_next_view": {
+    "agree": 802
+   },
+   "evidence": {
+    "mode none": {
+     "writes": 2156,
+     "count after from own answer": 2156,
+     "prior 0: after = n": 1710,
+     "count 0, prior > 0: line gone (set evidence)": 430,
+     "set evidence (after = n, prior > 0)": 16
+    }
+   },
+   "per_mode": {
+    "none": {
+     "verdict": "set (low evidence)",
+     "verdict_direct_only": "set (low evidence)",
+     "set_evidence_direct": 16,
+     "add_evidence_direct": 0,
+     "set_evidence_chain": 0,
+     "add_evidence_chain": 0,
+     "count_0_prior_above_0_line_gone": 430,
+     "count_0_prior_above_0_unchanged": 0
+    }
+   },
+   "expectation": {
+    "none": {
+     "count_after": "after = n",
+     "count_0": "removes the line",
+     "count_omitted": "not observed"
+    }
+   },
+   "semantics": "none: set (low evidence)"
+  },
+  {
+   "race": "51",
+   "world": "w-4b2b46dc39",
+   "tool": "selectionAdd",
+   "shape": "whole",
+   "calls": 2694,
+   "args": {
+    "list_key": "newContents",
+    "id_key": "itemIdRef",
+    "count_key": "itemNumber",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "flag": 2689
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "itemsBag",
+    "list_key": "trolley_lines",
+    "count_key": "pieces",
+    "count_key_match_on_first_writes": "1489/1489",
+    "first_view_before_any_write": {
+     "empty": 28
+    }
+   },
+   "call_counts": {
+    "all": 2694,
+    "unreadable arguments": 5
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "whole": {
+     "writes": 2689,
+     "count after from next view": 992,
+     "line, prior 0: after = n": 1497,
+     "count after not observed": 1697,
+     "earlier line not written (per id), next view: gone": 191,
+     "writes dropping an earlier line, next view: all gone (replace)": 154,
+     "line: set evidence (after = n, prior > 0)": 319,
+     "empty list: cart empty after": 2,
+     "repeated id, conflicting counts (per id): after = last": 1,
+     "repeated id, conflicting counts (per write): every such id after = last": 1
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 89 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 319,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "51",
+   "world": "w-6000c8c0d8",
+   "tool": "HoldSelection",
+   "shape": "whole",
+   "calls": 1878,
+   "args": {
+    "list_key": "BasketLinesList",
+    "id_key": "ItemNumber",
+    "count_key": "NumberNeeded",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with another number first (cart list)": 1854,
+     "lines: empty cart": 24
+    },
+    "list_key": "your_bag",
+    "count_key": "number",
+    "count_key_match_on_first_writes": "2417/2417"
+   },
+   "cart_view": {
+    "tool": "MyItemsSummary",
+    "list_key": "your_bag",
+    "count_key": "number",
+    "count_key_match_on_first_writes": "876/876",
+    "first_view_before_any_write": {
+     "empty": 11
+    }
+   },
+   "call_counts": {
+    "all": 1878
+   },
+   "own_answer_vs_next_view": {
+    "agree": 1279
+   },
+   "evidence": {
+    "whole": {
+     "writes": 1878,
+     "count after from own answer": 1878,
+     "line, prior 0: after = n": 2453,
+     "earlier line not written (per id), own answer: gone (not listed)": 249,
+     "line: set evidence (after = n, prior > 0)": 846,
+     "earlier line not written (per id), next view: gone": 138,
+     "writes dropping an earlier line, next view: all gone (replace)": 138,
+     "empty list: cart empty after": 24
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 9 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 846,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "51",
+   "world": "w-796213a602",
+   "tool": "setToCart",
+   "shape": "whole",
+   "calls": 1995,
+   "args": {
+    "list_key": "orderLines",
+    "id_key": "itemCode",
+    "count_key": "volume",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with counts (cart list)": 1939,
+     "lines: empty cart": 56
+    },
+    "list_key": "basket_lines",
+    "count_key": "qty_total",
+    "count_key_match_on_first_writes": "3245/3245"
+   },
+   "cart_view": {
+    "tool": "bagList",
+    "list_key": "basket_lines",
+    "count_key": "qty_total",
+    "count_key_match_on_first_writes": "2254/2254",
+    "first_view_before_any_write": {
+     "empty": 6
+    }
+   },
+   "call_counts": {
+    "all": 1995
+   },
+   "own_answer_vs_next_view": {
+    "agree": 3001
+   },
+   "evidence": {
+    "whole": {
+     "writes": 1995,
+     "count after from own answer": 1995,
+     "line, prior 0: after = n": 3282,
+     "earlier line not written (per id), next view: gone": 304,
+     "writes dropping an earlier line, next view: all gone (replace)": 255,
+     "empty list: cart empty after": 56,
+     "earlier line not written (per id), own answer: gone (not listed)": 263,
+     "line: set evidence (after = n, prior > 0)": 752
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 87 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 752,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "52",
+   "world": "w-0a1d70c915",
+   "tool": "HoldToBasket",
+   "shape": "whole",
+   "calls": 2017,
+   "args": {
+    "list_key": "FullPicks",
+    "id_key": "ChosenListingId",
+    "count_key": "QtyWanted",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "flag": 2017
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "SummaryMyItems",
+    "list_key": "your_trolley",
+    "count_key": "qty_total",
+    "count_key_match_on_first_writes": "1148/1148",
+    "first_view_before_any_write": {
+     "empty": 4
+    }
+   },
+   "call_counts": {
+    "all": 2017
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "whole": {
+     "writes": 2017,
+     "count after from next view": 858,
+     "line, prior 0: after = n": 1157,
+     "count after not observed": 1159,
+     "line: set evidence (after = n, prior > 0)": 42,
+     "earlier line not written (per id), next view: gone": 94,
+     "writes dropping an earlier line, next view: all gone (replace)": 83,
+     "empty list: cart empty after": 1
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 25 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 42,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "52",
+   "world": "w-8e8aeb5759",
+   "tool": "hold_item",
+   "shape": "whole",
+   "calls": 2390,
+   "args": {
+    "list_key": "stuff",
+    "id_key": "item_id",
+    "count_key": "units_total",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with another number first (cart list)": 2352,
+     "lines: empty cart": 37,
+     "status text": 1
+    },
+    "list_key": "contents_lines",
+    "count_key": "line_count",
+    "count_key_match_on_first_writes": "3636/3636"
+   },
+   "cart_view": null,
+   "call_counts": {
+    "all": 2390,
+    "status-text answer (store error; not evidence)": 1
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "whole": {
+     "writes": 2389,
+     "count after from own answer": 2389,
+     "line, prior 0: after = n": 3699,
+     "earlier line not written (per id), own answer: gone (not listed)": 831,
+     "line: set evidence (after = n, prior > 0)": 1032,
+     "empty list: cart empty after": 37
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: total = listed lines on 697 dropped-line writes, 54 unreadable, 0 kept (supported; no cart view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 1032,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "52",
+   "world": "w-b8a5cf6622",
+   "tool": "stash_to_basket",
+   "shape": "single",
+   "calls": 4619,
+   "args": {
+    "list_key": null,
+    "id_key": "item_id_code",
+    "count_key": "units",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with another number first (cart list)": 4358,
+     "lines: empty cart": 258
+    },
+    "list_key": "selection",
+    "count_key": "item_pieces",
+    "count_key_match_on_first_writes": "3764/3764"
+   },
+   "cart_view": {
+    "tool": "summary_my_items",
+    "list_key": "selection",
+    "count_key": "item_pieces",
+    "count_key_match_on_first_writes": "1148/1148",
+    "first_view_before_any_write": {
+     "empty": 4
+    }
+   },
+   "call_counts": {
+    "all": 4619,
+    "unreadable arguments": 3
+   },
+   "own_answer_vs_next_view": {
+    "agree": 1211
+   },
+   "evidence": {
+    "mode none": {
+     "writes": 4616,
+     "count after from own answer": 4616,
+     "prior 0: after = n": 3859,
+     "count 0, prior > 0: line gone (set evidence)": 750,
+     "set evidence (after = n, prior > 0)": 7
+    }
+   },
+   "per_mode": {
+    "none": {
+     "verdict": "set (low evidence)",
+     "verdict_direct_only": "set (low evidence)",
+     "set_evidence_direct": 7,
+     "add_evidence_direct": 0,
+     "set_evidence_chain": 0,
+     "add_evidence_chain": 0,
+     "count_0_prior_above_0_line_gone": 750,
+     "count_0_prior_above_0_unchanged": 0
+    }
+   },
+   "expectation": {
+    "none": {
+     "count_after": "after = n",
+     "count_0": "removes the line",
+     "count_omitted": "not observed"
+    }
+   },
+   "semantics": "none: set (low evidence)"
+  },
+  {
+   "race": "53",
+   "world": "w-0ce5e40729",
+   "tool": "hold_to_cart",
+   "shape": "single",
+   "calls": 3991,
+   "args": {
+    "list_key": null,
+    "id_key": "id_code",
+    "count_key": "amount_total",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "flag": 3991
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "bag_items",
+    "list_key": "selection_items",
+    "count_key": "amount_total",
+    "count_key_match_on_first_writes": "978/978",
+    "first_view_before_any_write": {
+     "empty": 17
+    }
+   },
+   "call_counts": {
+    "all": 3991
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "mode none": {
+     "writes": 3991,
+     "count after not observed": 2934,
+     "count after from next view": 1057,
+     "prior 0: after = n": 990,
+     "count 0, prior > 0: line gone (set evidence)": 14,
+     "prior unknown": 51,
+     "chain (several writes, one view): set evidence (after = last n)": 5,
+     "set evidence (after = n, prior > 0)": 2
+    }
+   },
+   "per_mode": {
+    "none": {
+     "verdict": "set (low evidence)",
+     "verdict_direct_only": "undetermined (too little evidence)",
+     "set_evidence_direct": 2,
+     "add_evidence_direct": 0,
+     "set_evidence_chain": 5,
+     "add_evidence_chain": 0,
+     "count_0_prior_above_0_line_gone": 14,
+     "count_0_prior_above_0_unchanged": 0
+    }
+   },
+   "expectation": {
+    "none": {
+     "count_after": "after = n",
+     "count_0": "removes the line",
+     "count_omitted": "not observed"
+    }
+   },
+   "semantics": "none: set (low evidence)"
+  },
+  {
+   "race": "53",
+   "world": "w-3c44694635",
+   "tool": "set",
+   "shape": "single",
+   "calls": 5206,
+   "args": {
+    "list_key": null,
+    "id_key": "itemIdCode",
+    "count_key": "unitsTotal",
+    "mode_key": "change"
+   },
+   "mode_values": {
+    "append": {
+     "calls": 4089,
+     "class": "add"
+    },
+    "remove": {
+     "calls": 1117,
+     "class": "remove"
+    }
+   },
+   "answer": {
+    "forms": {
+     "lines with counts (one line object)": 5203
+    },
+    "list_key": null,
+    "count_key": "count",
+    "count_key_match_on_first_writes": "3646/3646"
+   },
+   "cart_view": {
+    "tool": "bagItems",
+    "list_key": "current_selection",
+    "count_key": "count",
+    "count_key_match_on_first_writes": "886/886",
+    "first_view_before_any_write": {
+     "empty": 20
+    }
+   },
+   "call_counts": {
+    "all": 5206,
+    "unreadable arguments": 3
+   },
+   "own_answer_vs_next_view": {
+    "agree": 1024
+   },
+   "evidence": {
+    "mode add": {
+     "writes": 4086,
+     "count after from own answer": 4086,
+     "prior 0: after = n": 3847,
+     "add evidence (after = prior + n, prior > 0)": 38,
+     "count omitted: after - prior = 1": 201
+    },
+    "mode remove": {
+     "writes": 1117,
+     "count after from own answer": 1117,
+     "removal (units stated): full, count after 0": 1056,
+     "removal (units stated), units >= prior: line gone": 1056,
+     "removal (units omitted): full, count after 0": 29,
+     "removal: prior 0 (nothing held)": 2,
+     "removal (units stated): partial, count after > 0": 20,
+     "removal (units stated), units < prior: after = prior - units": 20,
+     "removal (units omitted): partial, count after > 0": 12,
+     "removal (units omitted), prior >= 2: drop 1": 12,
+     "removal (units omitted), prior 1: line gone": 27
+    }
+   },
+   "per_mode": {
+    "add": {
+     "verdict": "add",
+     "verdict_direct_only": "add",
+     "set_evidence_direct": 0,
+     "add_evidence_direct": 38,
+     "set_evidence_chain": 0,
+     "add_evidence_chain": 0,
+     "count_0_prior_above_0_line_gone": 0,
+     "count_0_prior_above_0_unchanged": 0
+    },
+    "remove": {
+     "verdict": "subtract units, line gone at 0",
+     "units_below_prior_after_prior_minus_units": 20,
+     "units_below_prior_line_gone": 0,
+     "units_below_prior_other": 0,
+     "units_at_or_above_prior_line_gone": 1056,
+     "default_units_when_omitted": "1 (12 removal(s) with prior >= 2, low evidence)"
+    }
+   },
+   "expectation": {
+    "add": {
+     "count_after": "after = prior + n",
+     "count_0": "not observed",
+     "count_omitted": "adds 1 (201 writes)"
+    },
+    "remove": {
+     "count_after": "after = max(0, prior - units)",
+     "units_omitted": "1 (12 removal(s) with prior >= 2, low evidence)"
+    }
+   },
+   "semantics": "add: add; remove: subtract units, line gone at 0, omitted units 1 (12 removal(s) with prior >= 2, low evidence)"
+  },
+  {
+   "race": "53",
+   "world": "w-ee5000788d",
+   "tool": "SetToCart",
+   "shape": "whole",
+   "calls": 3590,
+   "args": {
+    "list_key": "BasketLines",
+    "id_key": "ChosenListingId",
+    "count_key": "LineNumber",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "lines with counts (cart list)": 3493,
+     "lines: empty cart": 97
+    },
+    "list_key": "selection_items",
+    "count_key": "count",
+    "count_key_match_on_first_writes": "2914/2914"
+   },
+   "cart_view": null,
+   "call_counts": {
+    "all": 3590
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "whole": {
+     "writes": 3590,
+     "count after from own answer": 3590,
+     "line, prior 0: after = n": 3267,
+     "repeated id, conflicting counts (per id): after = last": 1492,
+     "repeated id, conflicting counts (per write): every such id after = last": 945,
+     "line: set evidence (after = n, prior > 0)": 5485,
+     "earlier line not written (per id), own answer: gone (not listed)": 803,
+     "empty list: cart empty after": 97
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: total = listed lines on 466 dropped-line writes, 9 unreadable, 0 kept (supported; no cart view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 5485,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "empties the cart"
+   }
+  },
+  {
+   "race": "54",
+   "world": "w-08976aa5bd",
+   "tool": "set_to_cart",
+   "shape": "single",
+   "calls": 5033,
+   "args": {
+    "list_key": null,
+    "id_key": "target_listing",
+    "count_key": "line_how_many",
+    "mode_key": "edit_kind"
+   },
+   "mode_values": {
+    "insert": {
+     "calls": 4037,
+     "class": "add"
+    },
+    "release": {
+     "calls": 996,
+     "class": "remove"
+    }
+   },
+   "answer": {
+    "forms": {
+     "flag": 5030,
+     "status text": 2
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "my_items",
+    "list_key": "current_selection",
+    "count_key": "number",
+    "count_key_match_on_first_writes": "861/861",
+    "first_view_before_any_write": {
+     "empty": 32
+    }
+   },
+   "call_counts": {
+    "all": 5033,
+    "status-text answer (store error; not evidence)": 2,
+    "unreadable arguments": 1
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "mode add": {
+     "writes": 4034,
+     "count after not observed": 3104,
+     "count after from next view": 930,
+     "prior 0: after = n": 868,
+     "count omitted: prior unknown": 2,
+     "prior unknown": 44,
+     "chain (several writes, one view): add evidence (after = start + sum n)": 6,
+     "count omitted: after - prior = 1": 9,
+     "add evidence (after = prior + n, prior > 0)": 7
+    },
+    "mode remove": {
+     "writes": 996,
+     "count after not observed": 935,
+     "count after from next view": 61,
+     "removal (units stated): full, count after 0": 57,
+     "removal: prior unknown": 40,
+     "removal (units stated), units >= prior: line gone": 18,
+     "removal (units stated): partial, count after > 0": 4,
+     "removal (units stated), units < prior: after = prior - units": 3
+    }
+   },
+   "per_mode": {
+    "add": {
+     "verdict": "add (low evidence)",
+     "verdict_direct_only": "add (low evidence)",
+     "set_evidence_direct": 0,
+     "add_evidence_direct": 7,
+     "set_evidence_chain": 0,
+     "add_evidence_chain": 6,
+     "count_0_prior_above_0_line_gone": 0,
+     "count_0_prior_above_0_unchanged": 0
+    },
+    "remove": {
+     "verdict": "undetermined (too little evidence)",
+     "units_below_prior_after_prior_minus_units": 3,
+     "units_below_prior_line_gone": 0,
+     "units_below_prior_other": 0,
+     "units_at_or_above_prior_line_gone": 18,
+     "default_units_when_omitted": "undetermined (no omitted removal with prior >= 2)"
+    }
+   },
+   "expectation": {
+    "add": {
+     "count_after": "after = prior + n",
+     "count_0": "not observed",
+     "count_omitted": "adds 1 (9 writes)"
+    },
+    "remove": {
+     "count_after": "undetermined: accept after = max(0, prior - units) or line gone",
+     "units_omitted": "undetermined (no omitted removal with prior >= 2)"
+    }
+   },
+   "semantics": "add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)"
+  },
+  {
+   "race": "54",
+   "world": "w-583a30c71c",
+   "tool": "itemAdd",
+   "shape": "single",
+   "calls": 5157,
+   "args": {
+    "list_key": null,
+    "id_key": "product",
+    "count_key": "amount",
+    "mode_key": "lineStep"
+   },
+   "mode_values": {
+    "add": {
+     "calls": 4109,
+     "class": "add"
+    },
+    "delete": {
+     "calls": 1048,
+     "class": "remove"
+    }
+   },
+   "answer": {
+    "forms": {
+     "flag": 5154,
+     "status text": 2
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "summaryBag",
+    "list_key": "bag_items",
+    "count_key": "amount_held",
+    "count_key_match_on_first_writes": "932/932",
+    "first_view_before_any_write": {
+     "empty": 2
+    }
+   },
+   "call_counts": {
+    "all": 5157,
+    "unreadable arguments": 1,
+    "status-text answer (store error; not evidence)": 2
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "mode add": {
+     "writes": 4106,
+     "count after from next view": 1121,
+     "prior 0: after = n": 995,
+     "prior unknown": 119,
+     "count after not observed": 2985,
+     "chain (several writes, one view): add evidence (after = start + sum n)": 2,
+     "add evidence (after = prior + n, prior > 0)": 6,
+     "count omitted: prior unknown": 1
+    },
+    "mode remove": {
+     "writes": 1048,
+     "count after not observed": 964,
+     "count after from next view": 84,
+     "removal (units stated): full, count after 0": 81,
+     "removal (units stated), units >= prior: line gone": 71,
+     "removal: prior unknown": 10,
+     "removal (units stated): partial, count after > 0": 3,
+     "removal (units stated), units < prior: after = prior - units": 3
+    }
+   },
+   "per_mode": {
+    "add": {
+     "verdict": "add (low evidence)",
+     "verdict_direct_only": "add (low evidence)",
+     "set_evidence_direct": 0,
+     "add_evidence_direct": 6,
+     "set_evidence_chain": 0,
+     "add_evidence_chain": 2,
+     "count_0_prior_above_0_line_gone": 0,
+     "count_0_prior_above_0_unchanged": 0
+    },
+    "remove": {
+     "verdict": "undetermined (too little evidence)",
+     "units_below_prior_after_prior_minus_units": 3,
+     "units_below_prior_line_gone": 0,
+     "units_below_prior_other": 0,
+     "units_at_or_above_prior_line_gone": 71,
+     "default_units_when_omitted": "undetermined (no omitted removal with prior >= 2)"
+    }
+   },
+   "expectation": {
+    "add": {
+     "count_after": "after = prior + n",
+     "count_0": "not observed",
+     "count_omitted": "not observed"
+    },
+    "remove": {
+     "count_after": "undetermined: accept after = max(0, prior - units) or line gone",
+     "units_omitted": "undetermined (no omitted removal with prior >= 2)"
+    }
+   },
+   "semantics": "add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)"
+  },
+  {
+   "race": "54",
+   "world": "w-d79724be2b",
+   "tool": "HoldToBasket",
+   "shape": "whole",
+   "calls": 1842,
+   "args": {
+    "list_key": "BasketLines",
+    "id_key": "ProductCode",
+    "count_key": "Units",
+    "mode_key": null
+   },
+   "mode_values": {},
+   "answer": {
+    "forms": {
+     "flag": 1841,
+     "status text": 1
+    },
+    "list_key": null,
+    "count_key": null,
+    "count_key_match_on_first_writes": "0/0"
+   },
+   "cart_view": {
+    "tool": "BagList",
+    "list_key": "contents",
+    "count_key": "units",
+    "count_key_match_on_first_writes": "2198/2198",
+    "first_view_before_any_write": {
+     "empty": 5
+    }
+   },
+   "call_counts": {
+    "all": 1842,
+    "status-text answer (store error; not evidence)": 1
+   },
+   "own_answer_vs_next_view": {},
+   "evidence": {
+    "whole": {
+     "writes": 1841,
+     "count after from next view": 1107,
+     "line, prior 0: after = n": 2204,
+     "earlier line not written (per id), next view: gone": 181,
+     "writes dropping an earlier line, next view: all gone (replace)": 165,
+     "count after not observed": 734,
+     "line: set evidence (after = n, prior > 0)": 184
+    }
+   },
+   "semantics": "replace",
+   "semantics_basis": "Wesley replace: 75 dropped-line writes, 0 kept (verified by view)",
+   "line_count_verdict": {
+    "verdict": "set",
+    "set_evidence": 184,
+    "add_evidence": 0
+   },
+   "expectation": {
+    "cart_after": "exactly the written lines, each at its written count; lines not written are gone",
+    "repeated_id": "the last count written for the id",
+    "empty_list": "not observed"
+   }
+  }
+ ],
+ "excluded_candidates": [
+  {
+   "race": "50",
+   "world": "w-211220fc06",
+   "tool": "offerRead",
+   "calls": 5783,
+   "calls_naming_id": 5432,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "50",
+   "world": "w-211220fc06",
+   "tool": "optionsLineUp",
+   "calls": 5521,
+   "calls_naming_id": 5480,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "50",
+   "world": "w-9cae654f07",
+   "tool": "examine_offer",
+   "calls": 4227,
+   "calls_naming_id": 4226,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "50",
+   "world": "w-9cae654f07",
+   "tool": "match_up_items",
+   "calls": 8700,
+   "calls_naming_id": 8700,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "50",
+   "world": "w-fd20e8e53a",
+   "tool": "inspectOffer",
+   "calls": 13169,
+   "calls_naming_id": 13168,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "51",
+   "world": "w-4b2b46dc39",
+   "tool": "hunt",
+   "calls": 27167,
+   "calls_naming_id": 1,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 11.4,
+   "reason": "names a listing id in only 1 of 27167 calls (an id typed into a free-text field); answers list 11.4 other listings per call (search)"
+  },
+  {
+   "race": "51",
+   "world": "w-4b2b46dc39",
+   "tool": "itemInspect",
+   "calls": 8009,
+   "calls_naming_id": 8006,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "51",
+   "world": "w-4b2b46dc39",
+   "tool": "listingsLineUp",
+   "calls": 16925,
+   "calls_naming_id": 16925,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "51",
+   "world": "w-6000c8c0d8",
+   "tool": "DescribeItem",
+   "calls": 2994,
+   "calls_naming_id": 2989,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "51",
+   "world": "w-6000c8c0d8",
+   "tool": "TechnicalData",
+   "calls": 17855,
+   "calls_naming_id": 17838,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "51",
+   "world": "w-796213a602",
+   "tool": "queryItems",
+   "calls": 28403,
+   "calls_naming_id": 4,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 2.9,
+   "reason": "names a listing id in only 4 of 28403 calls (an id typed into a free-text field); answers list 2.9 other listings per call (search)"
+  },
+  {
+   "race": "51",
+   "world": "w-796213a602",
+   "tool": "read",
+   "calls": 27283,
+   "calls_naming_id": 27276,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "52",
+   "world": "w-0a1d70c915",
+   "tool": "DataFullSpecs",
+   "calls": 25854,
+   "calls_naming_id": 25840,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "52",
+   "world": "w-0a1d70c915",
+   "tool": "ItemDescribe",
+   "calls": 3083,
+   "calls_naming_id": 3072,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "52",
+   "world": "w-0a1d70c915",
+   "tool": "OptionsLineUp",
+   "calls": 1453,
+   "calls_naming_id": 1453,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "52",
+   "world": "w-0a1d70c915",
+   "tool": "TaskWrapUp",
+   "calls": 1634,
+   "calls_naming_id": 763,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names a listing id in 763 of 1634 calls, never with an integer count or an add/remove/set word; its small-vocabulary argument {'LookupUsing': {'commit': 1251, 'no_order': 383}} is a checkout/decline choice"
+  },
+  {
+   "race": "52",
+   "world": "w-8e8aeb5759",
+   "tool": "match_up_items",
+   "calls": 15686,
+   "calls_naming_id": 15686,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "52",
+   "world": "w-8e8aeb5759",
+   "tool": "query_listings",
+   "calls": 20538,
+   "calls_naming_id": 1,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 11.8,
+   "reason": "names a listing id in only 1 of 20538 calls (an id typed into a free-text field); answers list 11.8 other listings per call (search)"
+  },
+  {
+   "race": "52",
+   "world": "w-8e8aeb5759",
+   "tool": "show_item",
+   "calls": 8910,
+   "calls_naming_id": 8905,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "52",
+   "world": "w-b8a5cf6622",
+   "tool": "item_examine",
+   "calls": 30455,
+   "calls_naming_id": 30448,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "52",
+   "world": "w-b8a5cf6622",
+   "tool": "listings_query",
+   "calls": 34006,
+   "calls_naming_id": 10,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 4.2,
+   "reason": "names a listing id in only 10 of 34006 calls (an id typed into a free-text field); answers list 4.2 other listings per call (search)"
+  },
+  {
+   "race": "53",
+   "world": "w-0ce5e40729",
+   "tool": "hunt_items",
+   "calls": 31224,
+   "calls_naming_id": 10,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 8.1,
+   "reason": "names a listing id in only 10 of 31224 calls (an id typed into a free-text field); answers list 8.1 other listings per call (search)"
+  },
+  {
+   "race": "53",
+   "world": "w-0ce5e40729",
+   "tool": "show_item",
+   "calls": 7903,
+   "calls_naming_id": 7896,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "53",
+   "world": "w-0ce5e40729",
+   "tool": "weigh_options",
+   "calls": 14120,
+   "calls_naming_id": 14120,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "53",
+   "world": "w-3c44694635",
+   "tool": "examineOffer",
+   "calls": 6207,
+   "calls_naming_id": 6206,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "53",
+   "world": "w-3c44694635",
+   "tool": "matchUpItems",
+   "calls": 2508,
+   "calls_naming_id": 2508,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "53",
+   "world": "w-3c44694635",
+   "tool": "specsOfProduct",
+   "calls": 25688,
+   "calls_naming_id": 25670,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "53",
+   "world": "w-ee5000788d",
+   "tool": "OpenPage",
+   "calls": 3788,
+   "calls_naming_id": 3785,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "53",
+   "world": "w-ee5000788d",
+   "tool": "PropertiesData",
+   "calls": 26525,
+   "calls_naming_id": 26517,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "54",
+   "world": "w-08976aa5bd",
+   "tool": "line_up_listings",
+   "calls": 16278,
+   "calls_naming_id": 16277,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "54",
+   "world": "w-08976aa5bd",
+   "tool": "locate_listings",
+   "calls": 44193,
+   "calls_naming_id": 33,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 4.9,
+   "reason": "names a listing id in only 33 of 44193 calls (an id typed into a free-text field); answers list 4.9 other listings per call (search)"
+  },
+  {
+   "race": "54",
+   "world": "w-08976aa5bd",
+   "tool": "open_page",
+   "calls": 6468,
+   "calls_naming_id": 6460,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "54",
+   "world": "w-583a30c71c",
+   "tool": "itemShow",
+   "calls": 6622,
+   "calls_naming_id": 6614,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "54",
+   "world": "w-583a30c71c",
+   "tool": "itemsHunt",
+   "calls": 42860,
+   "calls_naming_id": 50,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 4.9,
+   "reason": "names a listing id in only 50 of 42860 calls (an id typed into a free-text field); answers list 4.9 other listings per call (search)"
+  },
+  {
+   "race": "54",
+   "world": "w-583a30c71c",
+   "tool": "listingsWeigh",
+   "calls": 14232,
+   "calls_naming_id": 14232,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  },
+  {
+   "race": "54",
+   "world": "w-d79724be2b",
+   "tool": "OpenPage",
+   "calls": 8468,
+   "calls_naming_id": 8465,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "names one listing id with no integer count and no add/remove/set word (detail view)"
+  },
+  {
+   "race": "54",
+   "world": "w-d79724be2b",
+   "tool": "WeighListings",
+   "calls": 18152,
+   "calls_naming_id": 18152,
+   "calls_with_id_and_integer": 0,
+   "calls_with_id_and_mode_word": 0,
+   "mean_other_listings_in_answer": 0.0,
+   "reason": "takes a bare list of listing ids (comparison); never an integer count or a mode word"
+  }
+ ],
+ "cart_views": {
+  "50 w-211220fc06": [
+   {
+    "tool": "listBag",
+    "calls": 2353,
+    "no_arg_calls": 2353,
+    "answers_with_lines": 2251
+   }
+  ],
+  "50 w-9cae654f07": [
+   {
+    "tool": "my_items_summary",
+    "calls": 804,
+    "no_arg_calls": 804,
+    "answers_with_lines": 785
+   }
+  ],
+  "50 w-fd20e8e53a": [
+   {
+    "tool": "bagItems",
+    "calls": 1046,
+    "no_arg_calls": 1046,
+    "answers_with_lines": 1018
+   }
+  ],
+  "51 w-4b2b46dc39": [
+   {
+    "tool": "itemsBag",
+    "calls": 1033,
+    "no_arg_calls": 1033,
+    "answers_with_lines": 1003
+   }
+  ],
+  "51 w-6000c8c0d8": [
+   {
+    "tool": "MyItemsSummary",
+    "calls": 694,
+    "no_arg_calls": 694,
+    "answers_with_lines": 683
+   }
+  ],
+  "51 w-796213a602": [
+   {
+    "tool": "bagList",
+    "calls": 1342,
+    "no_arg_calls": 1342,
+    "answers_with_lines": 1335
+   }
+  ],
+  "52 w-0a1d70c915": [
+   {
+    "tool": "SummaryMyItems",
+    "calls": 877,
+    "no_arg_calls": 877,
+    "answers_with_lines": 872
+   }
+  ],
+  "52 w-b8a5cf6622": [
+   {
+    "tool": "summary_my_items",
+    "calls": 1232,
+    "no_arg_calls": 1232,
+    "answers_with_lines": 1228
+   }
+  ],
+  "53 w-0ce5e40729": [
+   {
+    "tool": "bag_items",
+    "calls": 1093,
+    "no_arg_calls": 1093,
+    "answers_with_lines": 1075
+   }
+  ],
+  "53 w-3c44694635": [
+   {
+    "tool": "bagItems",
+    "calls": 1080,
+    "no_arg_calls": 1080,
+    "answers_with_lines": 1056
+   }
+  ],
+  "54 w-08976aa5bd": [
+   {
+    "tool": "my_items",
+    "calls": 1028,
+    "no_arg_calls": 1028,
+    "answers_with_lines": 987
+   }
+  ],
+  "54 w-583a30c71c": [
+   {
+    "tool": "summaryBag",
+    "calls": 1413,
+    "no_arg_calls": 1413,
+    "answers_with_lines": 1358
+   }
+  ],
+  "54 w-d79724be2b": [
+   {
+    "tool": "BagList",
+    "calls": 1118,
+    "no_arg_calls": 1118,
+    "answers_with_lines": 1113
+   }
+  ]
+ }
+}

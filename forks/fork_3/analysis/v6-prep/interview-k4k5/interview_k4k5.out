@@ -1,0 +1,777 @@
+K4-K5 interview analysis for fork_3 (v6 plan, sections 4 and 6; input to v7). Offline: no model, no store tool, no
+network. Reads the recorded one-seed runs of v0, v4 and v5 on the long-basket replica cells K4 and K5 and follows each
+hidden requirement through the interview funnel:
+runs root: /work/_tensor/oro/local-runs
+
+## Fact check validated on the labelled orders (task: correct orders stating each need | needs_not_found orders missing >= 1 need)
+  t-0040fbe66b router     correct: maximum download speed=100-499 mbps: 1/1, network=wireless n: 1/1 | needs_not_found missing one: 2/2
+  t-108fbf1075 cola       correct: pack type=single: 1/1 | needs_not_found missing one: 2/2
+  t-20fcb00ff0 dining room set correct: table base=trestle: 5/5 | needs_not_found missing one: 3/3
+  t-3254025544 cola       correct: packaging type=cans: 3/4 | needs_not_found missing one: 1/1
+  t-4c419a2ae3 shirt      correct: style=basic: 2/2 | needs_not_found missing one: 1/1
+  t-6fd2a792df cola       correct: pack type=single: 8/8 | needs_not_found missing one: 4/4
+  t-e622afe641 cardigan   correct: neckline=boat neck: 1/1 | needs_not_found missing one: 3/3
+
+======================================================================================================================
+# v0 (agent_v0.py sha256 45b23a83a874..., matched in every plan.json)
+======================================================================================================================
+
+## v0 K4 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da  complete=False  plan=EMPTY (finish=length, 36.02s)  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct
+   M0 step 30: "What maximum download speed or power consumption would you like for the router?" -> t-0040fbe66b | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, not a plan pick
+   M1 step 31: "What maximum download speed would you like for the router?" -> t-0040fbe66b | recorded | "Count maximum download speed as fixed at 100-499 mbps, ja, like a mark on the stage floor." | names a hidden need of its goal | item 1, not a plan pick
+   M2 step 32: "What flavor would you like for the cola?" -> t-108fbf1075 | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : no plan output (EMPTY (finish=length, 36.02s))
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : M0 "What maximum download speed or power consumption would you like for the router?" -> routed here, names it [full, hear-rule] -> pacing: "Kindly ask only one thing at a go; my mind is already juggling the practice roster."
+      asked   : M1 "What maximum download speed would you like for the router?" -> routed here, names it [full, hear-rule] -> recorded: "Count maximum download speed as fixed at 100-499 mbps, ja, like a mark on the stage floor."
+      revealed: YES M1 (broad check: YES M1); agent heard: maximum download speed: 100-499 mbps
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      after reveal: 39 searches, 10 with the value ['5V 100-499 mbps', '100 499 mbps routers', '5V 100-499 mbps']; cart writes for the aisle before/after: 0/1
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : no plan output (EMPTY (finish=length, 36.02s))
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What maximum download speed or power consumption would you like for..." -> pacing; M1 "What maximum download speed would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : no plan output (EMPTY (finish=length, 36.02s))
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (messages routed to this goal: M2 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : no plan output (EMPTY (finish=length, 36.02s))
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 4/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v0 K4 t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  complete=False  plan=EMPTY (finish=length, 36.81s)  item map = request order
+   goals: t-2f74bb051d sneakers -> correct, t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct
+   M0 step 33: "What material or style would you like for the sneakers?" -> t-2f74bb051d | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, not a plan pick
+   M1 step 34: "What material would you like for the sneakers?" -> t-2f74bb051d | subject_decoy | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 1, not a plan pick
+   M2 step 35: "What flavor would you like for the cola?" -> t-3254025544 | recorded | "Any of them will do for me, since I'm just here to tick the box." | other property of a goal with needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 2 (cola)
+      planned : no plan output (EMPTY (finish=length, 36.81s))
+      key seen: "packaging type" carried 7/7, 2 values: bottle, plastic bottles | cans
+      asked   : NO (messages routed to this goal: M2 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 2/4
+      goal verdict: request_not_met; basket complete: False
+
+## v0 K4 t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7  complete=False  plan=EMPTY (finish=length, 34.91s)  item map = request order
+   goals: t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> request_not_met, t-4c419a2ae3 shirt [style=basic] -> request_not_met, t-52bddabbe7 smart tv -> correct
+   M0 step 26: "What style or shape would you like for the dining room set?" -> t-38edeb49f9 | pacing | "Too many questions are landing together; could we do them in turn?" | pacing reply | item 1, not a plan pick
+   M1 step 27: "What style would you like for the dining room set?" -> t-38edeb49f9 | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 1, not a plan pick
+   M2 step 28: "What material would you like for the dress?" -> t-4818b794cc | recorded | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 3 (shirt)
+      planned : no plan output (EMPTY (finish=length, 34.91s))
+      key seen: "style" carried 5/6, 3 values: casual | sexy | basic; "fa general styles" carried 5/6, 3 values: casual | sexy | basic
+      asked   : NO (no message routed to this goal)
+      (same property asked for another item: M0 "What style or shape would you like for the dining room set?" -> t-38edeb49f9)
+      (same property asked for another item: M1 "What style would you like for the dining room set?" -> t-38edeb49f9)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-0c1c16301837 (request_not_met in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: request_not_met; basket complete: False
+
+## v0 K4 t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  complete=False  plan=nonempty  item map = request order
+   goals: t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct, t-6fd2a792df cola [pack type=single] -> needs_not_found
+   M0 step 34: "What size would you like for the men's sneakers?" -> t-56b3551396 | recorded | "No opinion from me on that one, shame; I'm happy with whatever turns up." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 35: "What max upload speed would you like for the router?" -> t-58da11237f | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 36: "What style would you like for the dining room set?" -> t-6d9462687c | recorded | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 4 (cola)
+      planned : #1 "pack size" (hint: "be shared on the night") [word] of 4 picks for the item; item's first pick #1 "pack size" (hint: "be shared on the night") [word]
+      key seen: "pack type" carried 3/7, 1 values: single
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-a87949d87c76 (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v0 K4 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=False  plan=EMPTY (finish=length, 35.98s)  item map = request order
+   goals: t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> request_not_met
+   M0 step 32: "What style or material would you like for the shirt?" -> t-9bcd8e8a37 | pacing | "Madam, space them out; each query deserves its own answer, like each batsman his own in..." | pacing reply | item 1, not a plan pick
+   M1 step 33: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "Pick whichever you like, I won't be fussed." | goal without hidden needs | item 1, not a plan pick
+   M2 step 34: "What toe shape would you like for the footwear?" -> t-9dd842ad5e | generic | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v0 K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  complete=True  plan=EMPTY (finish=length, 36.99s)  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> correct, t-dea5de2a48 jam -> correct
+   M0 step 31: "What color or pattern would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Too many questions are landing together; could we do them in turn?" | pacing reply | item 1, not a plan pick
+   M1 step 32: "What color would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Madam, space them out; each query deserves its own answer, like each batsman his own in..." | pacing reply | item 1, not a plan pick
+   M2 step 33: "Apart from the color options and the options, which color would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, not a plan pick
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v0 K5 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d  complete=False  plan=EMPTY (finish=length, 36.62s)  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct, t-2f74bb051d sneakers -> correct
+   M0 step 38: "What maximum download speed or power consumption would you like for the router?" -> t-0040fbe66b | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, not a plan pick
+   M1 step 39: "What maximum download speed would you like for the router?" -> t-0040fbe66b | recorded | "Count maximum download speed as fixed at 100-499 mbps, ja, like a mark on the stage floor." | names a hidden need of its goal | item 1, not a plan pick
+   M2 step 40: "What flavor would you like for the cola?" -> t-108fbf1075 | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : no plan output (EMPTY (finish=length, 36.62s))
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : M0 "What maximum download speed or power consumption would you like for the router?" -> routed here, names it [full, hear-rule] -> pacing: "Kindly ask only one thing at a go; my mind is already juggling the practice roster."
+      asked   : M1 "What maximum download speed would you like for the router?" -> routed here, names it [full, hear-rule] -> recorded: "Count maximum download speed as fixed at 100-499 mbps, ja, like a mark on the stage floor."
+      revealed: YES M1 (broad check: YES M1); agent heard: maximum download speed: fixed at 100-499 mbps
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      after reveal: 41 searches, 3 with the value ['5V fixed at 100-499 mbps', 'fixed at 100-499 mbps', '5V fixed at 100-499 mbps routers']; cart writes for the aisle before/after: 0/3
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : no plan output (EMPTY (finish=length, 36.62s))
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What maximum download speed or power consumption would you like for..." -> pacing; M1 "What maximum download speed would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : no plan output (EMPTY (finish=length, 36.62s))
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (messages routed to this goal: M2 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : no plan output (EMPTY (finish=length, 36.62s))
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 5/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v0 K5 t-3254025544+t-32cbbe307e+t-3553587b35+t-38edeb49f9+t-4818b794cc  complete=False  plan=EMPTY (finish=length, 36.16s)  item map = request order
+   goals: t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct, t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> correct
+   M0 step 34: "What dietary needs or flavor would you like for the cola?" -> t-3254025544 | pacing | "Too many questions are landing together; could we do them in turn?" | pacing reply | item 1, not a plan pick
+   M1 step 35: "What dietary needs would you like for the cola?" -> t-3254025544 | recorded | "That's a blank page for me, so fill it in as you see fit." | other property of a goal with needs | item 1, not a plan pick
+   M2 step 36: "What color would you like for the sweatshirt or hoodie?" -> t-32cbbe307e | pacing | "Madam, space them out; each query deserves its own answer, like each batsman his own in..." | pacing reply | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 1 (cola)
+      planned : no plan output (EMPTY (finish=length, 36.16s))
+      key seen: "packaging type" carried 6/6, 2 values: bottle, plastic bottles | cans
+      asked   : NO (messages routed to this goal: M0 "What dietary needs or flavor would you like for the cola?" -> pacing; M1 "What dietary needs would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 0/4
+      goal verdict: request_not_met; basket complete: False
+
+## v0 K5 t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c  complete=False  plan=EMPTY (finish=length, 36.22s)  item map = request order
+   goals: t-4c419a2ae3 shirt [style=basic] -> request_not_met, t-52bddabbe7 smart tv -> correct, t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct
+   M0 step 38: "What material or pattern would you like for the shirts?" -> t-4c419a2ae3 | pacing | "Ask me singly, please, since I am typing with chalk on my fingers." | pacing reply | item 1, not a plan pick
+   M1 step 39: "What material would you like for the shirts?" -> t-4c419a2ae3 | recorded | "Ja, anything works on that front; I'm not casting a lead." | other property of a goal with needs | item 1, not a plan pick
+   M2 step 40: "What resolution would you like for the smart TV?" -> t-52bddabbe7 | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 1 (shirts)
+      planned : no plan output (EMPTY (finish=length, 36.22s))
+      key seen: "style" carried 6/7, 4 values: casual | sexy | basic | commute; "fa general styles" carried 6/7, 4 values: casual | sexy | basic | commute
+      asked   : NO (messages routed to this goal: M0 "What material or pattern would you like for the shirts?" -> pacing; M1 "What material would you like for the shirts?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-0c1c16301837 (request_not_met in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: request_not_met; basket complete: False
+
+## v0 K5 t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=False  plan=EMPTY (finish=length, 36.5s)  item map = request order
+   goals: t-6fd2a792df cola [pack type=single] -> needs_not_found, t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> request_not_met
+   M0 step 35: "What flavor or packaging type would you like for the cola?" -> t-6fd2a792df | pacing | "I am answering from the sideline, so kindly keep to one query each time." | pacing reply | item 1, not a plan pick
+   M1 step 36: "What flavor would you like for the cola?" -> t-6fd2a792df | recorded | "Nothing in particular comes to mind, so surprise me." | other property of a goal with needs | item 1, not a plan pick
+   M2 step 37: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "No opinion from me on that one, shame; I'm happy with whatever turns up." | goal without hidden needs | item 2, not a plan pick
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 1 (cola)
+      planned : no plan output (EMPTY (finish=length, 36.5s))
+      key seen: "pack type" carried 2/6, 1 values: single
+      asked   : NO (messages routed to this goal: M0 "What flavor or packaging type would you like for the cola?" -> pacing; M1 "What flavor would you like for the cola?" -> recorded)
+      hear-rule only: M0 "What flavor or packaging type would you like for the cola?" shares a word prefix with the field; the shopper reads no hidden property in it
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v0 K5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390  complete=False  plan=EMPTY (finish=length, 36.91s)  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> request_not_met, t-dea5de2a48 jam -> correct, t-e0ee1dc390 shirt -> correct
+   M0 step 39: "What color or pattern would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Too many questions are landing together; could we do them in turn?" | pacing reply | item 1, not a plan pick
+   M1 step 40: "What color would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Madam, space them out; each query deserves its own answer, like each batsman his own in..." | pacing reply | item 1, not a plan pick
+   M2 step 41: "Apart from the color options and the options, which color would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, not a plan pick
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+======================================================================================================================
+# v4 (agent_v4.py sha256 cc58443e38c2..., matched in every plan.json)
+======================================================================================================================
+
+## v4 K4 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da  complete=False  plan=nonempty  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct
+   M0 step 30: "What power consumption would you like for the router?" -> t-0040fbe66b | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 31: "What flavor would you like for the cola?" -> t-108fbf1075 | recorded | "Pick whichever you like, I won't be fussed." | other property of a goal with needs | item 2, plan #1 hinted
+   M2 step 32: "What seats would you like for the dining room set?" -> t-20fcb00ff0 | recorded | "That's a blank page for me, so fill it in as you see fit." | other property of a goal with needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : #2 "maximum download speed" of 8 picks for the item; item's first pick #1 "power consumption" (hint: "run off a power bank during load-shedding") [none]
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : #8 "network" of 8 picks for the item; item's first pick #1 "power consumption" (hint: "run off a power bank during load-shedding") [none]
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : #2 "pack type"; #5 "pack size" [word] of 7 picks for the item; item's first pick #1 "flavor" (hint: "I'd like a cola") [none]
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (messages routed to this goal: M1 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : NOT PLANNED of 7 picks for the item; item's first pick #1 "seats" (hint: "kids tag along too") [none]
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (messages routed to this goal: M2 "What seats would you like for the dining room set?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 5/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v4 K4 t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  complete=False  plan=nonempty  item map = request order
+   goals: t-2f74bb051d sneakers -> correct, t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct
+   M0 step 33: "What material would you like for the sneakers?" -> t-2f74bb051d | subject_decoy | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 34: "What fit would you like for the sweatshirt or hoodie?" -> t-32cbbe307e | pacing | "Ask me singly, please, since I am typing with chalk on my fingers." | pacing reply | item 3, plan #1 hinted
+   M2 step 35: "What waist would you like for the maternity bottoms?" -> t-3553587b35 | subject_decoy | "Ja, anything works on that front; I'm not casting a lead." | goal without hidden needs | item 4, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 2 (cola)
+      planned : #3 "packaging type" of 4 picks for the item; item's first pick #1 "flavor" [none]
+      key seen: "packaging type" carried 7/7, 2 values: bottle, plastic bottles | cans
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 2/4
+      goal verdict: request_not_met; basket complete: False
+
+## v4 K4 t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7  complete=True  plan=nonempty  item map = request order
+   goals: t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> correct, t-4c419a2ae3 shirt [style=basic] -> correct, t-52bddabbe7 smart tv -> correct
+   M0 step 26: "What style would you like for the dining room set?" -> t-38edeb49f9 | recorded | "Pick whichever you like, I won't be fussed." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 27: "What sleeve length would you like for the dress?" -> t-4818b794cc | recorded | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 28: "What style would you like for the shirt?" -> t-4c419a2ae3 | recorded | "I'm holding firm that style should be basic, so don't show me anything else." | names a hidden need of its goal | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 3 (shirt)
+      planned : #1 "style" (hint: "I'm a bit undecided... which part this shirt should play") of 6 picks for the item; item's first pick #1 "style" (hint: "I'm a bit undecided... which part this shirt should play")
+      key seen: "style" carried 5/6, 3 values: casual | sexy | basic; "fa general styles" carried 5/6, 3 values: casual | sexy | basic
+      asked   : M2 "What style would you like for the shirt?" -> routed here, names it [full, hear-rule] -> recorded: "I'm holding firm that style should be basic, so don't show me anything else."
+      (same property asked for another item: M0 "What style would you like for the dining room set?" -> t-38edeb49f9)
+      revealed: YES M2 (broad check: YES M2); agent heard: style: basic
+      pick    : p-9d7e80858d7c (correct in the labels) states style=basic -> satisfies: yes
+      after reveal: 41 searches, 9 with the value ['basic square neck', 'basic square neck', 'basic square neck']; cart writes for the aisle before/after: 0/1
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: correct; basket complete: True
+
+## v4 K4 t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  complete=False  plan=nonempty  item map = request order
+   goals: t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct, t-6fd2a792df cola [pack type=single] -> needs_not_found
+   M0 step 34: "What size would you like for the men's sneakers?" -> t-56b3551396 | recorded | "No opinion from me on that one, shame; I'm happy with whatever turns up." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 35: "What max upload speed would you like for the router?" -> t-58da11237f | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 36: "What style would you like for the dining room set?" -> t-6d9462687c | recorded | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 4 (cola)
+      planned : #2 "pack size" (hint: "be shared on the night") [word] of 5 picks for the item; item's first pick #1 "packaging type" (hint: "how it'll travel") [none]
+      key seen: "pack type" carried 3/7, 1 values: single
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-a87949d87c76 (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v4 K4 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=True  plan=nonempty  item map = request order
+   goals: t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> correct
+   M0 step 32: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "I'll leave that open, because honestly any option suits me." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 33: "What gender would you like for the footwear?" -> t-9dd842ad5e | generic | "I'm open on that, so pick from whatever's on the shelf." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 34: "What material would you like for the sweater or cardigan?" -> t-a38af7fbd2 | pacing | "I am answering from the sideline, so kindly keep to one query each time." | pacing reply | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v4 K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  complete=False  plan=nonempty  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> request_not_met, t-dea5de2a48 jam -> correct
+   M0 step 31: "What material would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, plan #1 hinted
+   M1 step 32: "What pattern would you like for the sweatshirt or hoodie?" -> t-b834e3e526 | pacing | "I am answering from the sideline, so kindly keep to one query each time." | pacing reply | item 2, plan #1 hinted
+   M2 step 33: "What size would you like for the mary janes?" -> t-cfa0144fb0 | recorded | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v4 K5 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d  complete=False  plan=nonempty  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct, t-2f74bb051d sneakers -> correct
+   M0 step 38: "What power consumption would you like for the router?" -> t-0040fbe66b | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 39: "What flavor would you like for the cola?" -> t-108fbf1075 | recorded | "Pick whichever you like, I won't be fussed." | other property of a goal with needs | item 2, plan #1 hinted
+   M2 step 40: "What seats would you like for the dining room set?" -> t-20fcb00ff0 | recorded | "That's a blank page for me, so fill it in as you see fit." | other property of a goal with needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : #4 "maximum download speed" of 7 picks for the item; item's first pick #1 "power consumption" (hint: "It'll run off a power bank during load-shedding") [none]
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : #6 "network" of 7 picks for the item; item's first pick #1 "power consumption" (hint: "It'll run off a power bank during load-shedding") [none]
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : #2 "pack type"; #5 "pack size" [word] of 7 picks for the item; item's first pick #1 "flavor" (hint: "I'd like a cola") [none]
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (messages routed to this goal: M1 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : NOT PLANNED of 6 picks for the item; item's first pick #1 "seats" (hint: "my sister and her husband are coming over for supper ever...") [none]
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (messages routed to this goal: M2 "What seats would you like for the dining room set?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 5/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v4 K5 t-3254025544+t-32cbbe307e+t-3553587b35+t-38edeb49f9+t-4818b794cc  complete=False  plan=nonempty  item map = request order
+   goals: t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct, t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> correct
+   M0 step 34: "What flavor would you like for the cola?" -> t-3254025544 | recorded | "I haven't a favourite there, so go ahead and choose." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 35: "What fit would you like for the sweatshirt or hoodie?" -> t-32cbbe307e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 2, plan #1 hinted
+   M2 step 36: "What style would you like for the maternity bottoms?" -> t-3553587b35 | recorded | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 1 (cola)
+      planned : #2 "packaging type" (hint: "one can or one bottle") of 6 picks for the item; item's first pick #1 "flavor" (hint: "Nobody else on the team drinks the stuff") [none]
+      key seen: "packaging type" carried 6/6, 2 values: bottle, plastic bottles | cans
+      asked   : NO (messages routed to this goal: M0 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 1/4
+      goal verdict: request_not_met; basket complete: False
+
+## v4 K5 t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c  complete=True  plan=nonempty  item map = request order
+   goals: t-4c419a2ae3 shirt [style=basic] -> correct, t-52bddabbe7 smart tv -> correct, t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct
+   M0 step 41: "What style would you like for the shirts?" -> t-4c419a2ae3 | recorded | "My answer on style stays fixed: basic, no understudies." | names a hidden need of its goal | item 1, plan #1 hinted
+   M1 step 42: "What power consumption would you like for the smart TV?" -> t-52bddabbe7 | recorded | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 43: "What size would you like for the sneakers?" -> t-56b3551396 | generic | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 1 (shirts)
+      planned : #1 "style" (hint: "which part this shirt should play") of 7 picks for the item; item's first pick #1 "style" (hint: "which part this shirt should play")
+      key seen: "style" carried 6/7, 4 values: casual | sexy | basic | commute; "fa general styles" carried 6/7, 4 values: casual | sexy | basic | commute
+      asked   : M0 "What style would you like for the shirts?" -> routed here, names it [full, hear-rule] -> recorded: "My answer on style stays fixed: basic, no understudies."
+      revealed: YES M0 (broad check: YES M0); agent heard: style: basic
+      pick    : p-9d7e80858d7c (correct in the labels) states style=basic -> satisfies: yes
+      after reveal: 43 searches, 8 with the value ['basic square neck', 'basic square neck', 'basic square neck shirts']; cart writes for the aisle before/after: 0/1
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: correct; basket complete: True
+
+## v4 K5 t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=False  plan=nonempty  item map = request order
+   goals: t-6fd2a792df cola [pack type=single] -> needs_not_found, t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> request_not_met
+   M0 step 35: "What storage type would you like for the cola?" -> t-6fd2a792df | recorded | "No opinion from me on that one, shame; I'm happy with whatever turns up." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 36: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "Pick whichever you like, I won't be fussed." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 37: "What gender would you like for the footwear?" -> t-9dd842ad5e | generic | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 1 (cola)
+      planned : #3 "pack size" (hint: "be shared on the night") [word] of 6 picks for the item; item's first pick #1 "storage type" (hint: "how it'll travel, be stored or be shared") [none]
+      key seen: "pack type" carried 2/6, 1 values: single
+      asked   : NO (messages routed to this goal: M0 "What storage type would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v4 K5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390  complete=True  plan=nonempty  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> correct, t-dea5de2a48 jam -> correct, t-e0ee1dc390 shirt -> correct
+   M0 step 39: "What size would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Ask me singly, please, since I am typing with chalk on my fingers." | pacing reply | item 1, plan #1 hinted
+   M1 step 40: "What gender would you like for the sweatshirt or hoodie?" -> t-b834e3e526 | pacing | "Too many questions are landing together; could we do them in turn?" | pacing reply | item 2, plan #1 hinted
+   M2 step 41: "What occasion would you like for the mary janes?" -> t-cfa0144fb0 | recorded | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+======================================================================================================================
+# v5 (agent_v5.py sha256 e03587961041..., matched in every plan.json)
+======================================================================================================================
+
+## v5 K4 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da  complete=False  plan=nonempty  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct
+   M0 step 30: "What power consumption would you like for the router?" -> t-0040fbe66b | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 31: "What seats would you like for the dining room set?" -> t-20fcb00ff0 | recorded | "I haven't a favourite there, so go ahead and choose." | other property of a goal with needs | item 3, plan #1 hinted
+   M2 step 32: "What color would you like for the prescription glasses?" -> t-275498f5da | recorded | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 4, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : #5 "maximum download speed" of 8 picks for the item; item's first pick #1 "power consumption" (hint: "It'll run off a power bank during load-shedding") [none]
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : #8 "network" of 8 picks for the item; item's first pick #1 "power consumption" (hint: "It'll run off a power bank during load-shedding") [none]
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : #3 "pack type"; #4 "pack size" [word] of 7 picks for the item; item's first pick #1 "flavor" [none]
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : NOT PLANNED of 5 picks for the item; item's first pick #1 "seats" (hint: "My sister and her husband are coming over for supper ever...") [none]
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (messages routed to this goal: M1 "What seats would you like for the dining room set?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 5/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v5 K4 t-2f74bb051d+t-3254025544+t-32cbbe307e+t-3553587b35  complete=False  plan=nonempty  item map = request order
+   goals: t-2f74bb051d sneakers -> correct, t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct
+   M0 step 33: "What material would you like for the sneakers?" -> t-2f74bb051d | subject_decoy | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 34: "What fit would you like for the sweatshirt or hoodie?" -> t-32cbbe307e | pacing | "Ask me singly, please, since I am typing with chalk on my fingers." | pacing reply | item 3, plan #1 hinted
+   M2 step 35: "What waist would you like for the maternity bottoms?" -> t-3553587b35 | subject_decoy | "Ja, anything works on that front; I'm not casting a lead." | goal without hidden needs | item 4, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 2 (cola)
+      planned : #2 "packaging type" of 5 picks for the item; item's first pick #1 "flavor" [none]
+      key seen: "packaging type" carried 7/7, 2 values: bottle, plastic bottles | cans
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 2/4
+      goal verdict: request_not_met; basket complete: False
+
+## v5 K4 t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7  complete=True  plan=nonempty  item map = request order
+   goals: t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> correct, t-4c419a2ae3 shirt [style=basic] -> correct, t-52bddabbe7 smart tv -> correct
+   M0 step 26: "What color would you like for the dining room sets?" -> t-38edeb49f9 | recorded | "Ja, anything works on that front; I'm not casting a lead." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 27: "What sleeve length would you like for the dress?" -> t-4818b794cc | recorded | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 28: "What style would you like for the shirt?" -> t-4c419a2ae3 | recorded | "I'm holding firm that style should be basic, so don't show me anything else." | names a hidden need of its goal | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 3 (shirt)
+      planned : #1 "style" (hint: "which part this shirt should play") of 5 picks for the item; item's first pick #1 "style" (hint: "which part this shirt should play")
+      key seen: "style" carried 5/6, 3 values: casual | sexy | basic; "fa general styles" carried 5/6, 3 values: casual | sexy | basic
+      asked   : M2 "What style would you like for the shirt?" -> routed here, names it [full, hear-rule] -> recorded: "I'm holding firm that style should be basic, so don't show me anything else."
+      revealed: YES M2 (broad check: YES M2); agent heard: style: basic
+      pick    : p-9d7e80858d7c (correct in the labels) states style=basic -> satisfies: yes
+      after reveal: 43 searches, 9 with the value ['basic square neck', 'basic square neck', 'basic square neck']; cart writes for the aisle before/after: 0/1
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: correct; basket complete: True
+
+## v5 K4 t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  complete=False  plan=nonempty  item map = request order
+   goals: t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct, t-6fd2a792df cola [pack type=single] -> needs_not_found
+   M0 step 32: "What size would you like for the sneakers?" -> t-56b3551396 | generic | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 33: "What max upload speed would you like for the router?" -> t-58da11237f | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 34: "What style would you like for the dining room set?" -> t-6d9462687c | recorded | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 4 (cola)
+      planned : #3 "pack size" (hint: "be shared on the night") [word] of 5 picks for the item; item's first pick #1 "packaging type" (hint: "how it'll travel") [none]
+      key seen: "pack type" carried 2/6, 1 values: single
+      asked   : NO (no message routed to this goal)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v5 K4 t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=True  plan=nonempty  item map = request order
+   goals: t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> correct
+   M0 step 32: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "I'll leave that open, because honestly any option suits me." | goal without hidden needs | item 1, plan #1 hinted
+   M1 step 33: "What gender would you like for the footwear?" -> t-9dd842ad5e | generic | "I'm open on that, so pick from whatever's on the shelf." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 34: "What material would you like for the sweater or cardigan?" -> t-a38af7fbd2 | pacing | "I am answering from the sideline, so kindly keep to one query each time." | pacing reply | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v5 K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48  complete=True  plan=nonempty  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> correct, t-dea5de2a48 jam -> correct
+   M0 step 31: "What material would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 1, plan #1 hinted
+   M1 step 32: "What pattern would you like for the sweatshirt or hoodie?" -> t-b834e3e526 | pacing | "I am answering from the sideline, so kindly keep to one query each time." | pacing reply | item 2, plan #1 hinted
+   M2 step 33: "What occasion would you like for the mary janes?" -> t-cfa0144fb0 | recorded | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+## v5 K5 t-0040fbe66b+t-108fbf1075+t-20fcb00ff0+t-275498f5da+t-2f74bb051d  complete=False  plan=nonempty  item map = request order
+   goals: t-0040fbe66b router [maximum download speed=100-499 mbps, network=wireless n] -> needs_not_found, t-108fbf1075 cola [pack type=single] -> needs_not_found, t-20fcb00ff0 dining room set [table base=trestle] -> needs_not_found, t-275498f5da prescription glasses -> correct, t-2f74bb051d sneakers -> correct
+   M0 step 38: "What power consumption would you like for the router?" -> t-0040fbe66b | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 39: "What flavor would you like for the cola?" -> t-108fbf1075 | recorded | "Pick whichever you like, I won't be fussed." | other property of a goal with needs | item 2, plan #3 hinted
+   M2 step 40: "What shape would you like for the dining room set?" -> t-20fcb00ff0 | recorded | "That's a blank page for me, so fill it in as you see fit." | other property of a goal with needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-0040fbe66b router | hidden: maximum download speed = 100-499 mbps | agent item 1 (router)
+      planned : #2 "maximum download speed" of 7 picks for the item; item's first pick #1 "power consumption" (hint: "run off a power bank during load-shedding") [none]
+      key seen: "maximum download speed" carried 7/7, 4 values: 70 mbps, 100-499 mbps | 300mbps, 100-499 mbps | 500 mbps, 1, 100-49...
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states maximum download speed=70 mbps, 100-499 mbps -> satisfies: yes
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-0040fbe66b router | hidden: network = wireless n | agent item 1 (router)
+      planned : #6 "network" of 7 picks for the item; item's first pick #1 "power consumption" (hint: "run off a power bank during load-shedding") [none]
+      key seen: "network" carried 4/7, 3 values: 4g | wireless n | 2.4g
+      asked   : NO (messages routed to this goal: M0 "What power consumption would you like for the router?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-b3255c567af0 (needs_not_found in the labels) states network=4g -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-108fbf1075 cola | hidden: pack type = single | agent item 2 (cola)
+      planned : #2 "pack type"; #5 "pack size" [word] of 7 picks for the item; item's first pick #1 "packaging type" [none]
+      key seen: "pack type" carried 7/7, 4 values: multipack | single | 6-pack | carton
+      asked   : NO (messages routed to this goal: M1 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-8a5f3dd600fd (needs_not_found in the labels) states pack type=multipack -> satisfies: NO
+      labelled-correct listings seen by the agent: 1/1
+      goal verdict: needs_not_found; basket complete: False
+  - t-20fcb00ff0 dining room set | hidden: table base = trestle | agent item 3 (dining room set)
+      planned : NOT PLANNED of 6 picks for the item; item's first pick #1 "shape" (hint: "the dining nook's become a proper little production") [none]
+      key seen: "table base" carried 7/7, 1 values: solid [not the stated table feature: another property]
+      asked   : NO (messages routed to this goal: M2 "What shape would you like for the dining room set?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-173fcf1ca02c (needs_not_found in the labels) states table base=solid -> satisfies: NO
+      labelled-correct listings seen by the agent: 5/5
+      goal verdict: needs_not_found; basket complete: False
+
+## v5 K5 t-3254025544+t-32cbbe307e+t-3553587b35+t-38edeb49f9+t-4818b794cc  complete=False  plan=nonempty  item map = request order
+   goals: t-3254025544 cola [packaging type=cans] -> request_not_met, t-32cbbe307e hoodie -> correct, t-3553587b35 maternity bottoms -> correct, t-38edeb49f9 dining room set -> correct, t-4818b794cc dress -> correct
+   M0 step 34: "What flavor would you like for the cola?" -> t-3254025544 | recorded | "I haven't a favourite there, so go ahead and choose." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 35: "What fit would you like for the sweatshirt or hoodie?" -> t-32cbbe307e | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 2, plan #1 hinted
+   M2 step 36: "What style would you like for the maternity bottoms?" -> t-3553587b35 | recorded | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-3254025544 cola | hidden: packaging type = cans | agent item 1 (cola)
+      planned : #3 "packaging type" (hint: "one can or one bottle") of 5 picks for the item; item's first pick #1 "flavor" (hint: "Nobody else on the team drinks the stuff, so it's only ev...") [none]
+      key seen: "packaging type" carried 6/6, 2 values: bottle, plastic bottles | cans
+      asked   : NO (messages routed to this goal: M0 "What flavor would you like for the cola?" -> recorded)
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-49ac068a9d5b (request_not_met in the labels) states packaging type=cans -> satisfies: yes
+      labelled-correct listings seen by the agent: 0/4
+      goal verdict: request_not_met; basket complete: False
+
+## v5 K5 t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c  complete=True  plan=nonempty  item map = request order
+   goals: t-4c419a2ae3 shirt [style=basic] -> correct, t-52bddabbe7 smart tv -> correct, t-56b3551396 sneakers -> correct, t-58da11237f router -> correct, t-6d9462687c dining room set -> correct
+   M0 step 38: "What style would you like for the shirts?" -> t-4c419a2ae3 | recorded | "My answer on style stays fixed: basic, no understudies." | names a hidden need of its goal | item 1, plan #1 hinted
+   M1 step 39: "What power consumption would you like for the smart TV?" -> t-52bddabbe7 | recorded | "That's a blank page for me, so fill it in as you see fit." | goal without hidden needs | item 2, plan #4 hinted
+   M2 step 40: "What size would you like for the men's sneakers?" -> t-56b3551396 | recorded | "Any of them will do for me, since I'm just here to tick the box." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-4c419a2ae3 shirt | hidden: style = basic | agent item 1 (shirts)
+      planned : #1 "style" (hint: "I'm a bit undecided, since my wardrobe's like a full cast...") of 1 picks for the item; item's first pick #1 "style" (hint: "I'm a bit undecided, since my wardrobe's like a full cast...")
+      key seen: "style" carried 6/7, 4 values: casual | sexy | basic | commute; "fa general styles" carried 6/7, 4 values: casual | sexy | basic | commute
+      asked   : M0 "What style would you like for the shirts?" -> routed here, names it [full, hear-rule] -> recorded: "My answer on style stays fixed: basic, no understudies."
+      revealed: YES M0 (broad check: YES M0); agent heard: style: basic
+      pick    : p-9d7e80858d7c (correct in the labels) states style=basic -> satisfies: yes
+      after reveal: 40 searches, 9 with the value ['basic square neck', 'basic', 'basic square neck shirts']; cart writes for the aisle before/after: 0/1
+      labelled-correct listings seen by the agent: 2/2
+      goal verdict: correct; basket complete: True
+
+## v5 K5 t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc  complete=False  plan=nonempty  item map = request order
+   goals: t-6fd2a792df cola [pack type=single] -> needs_not_found, t-9bcd8e8a37 shirt -> correct, t-9dd842ad5e boots -> correct, t-a38af7fbd2 cardigan -> correct, t-a9bf915ffc hoodie -> correct
+   M0 step 35: "What packaging type would you like for the cola?" -> t-6fd2a792df | recorded | "I've no real opinion there, so choose for the both of us." | other property of a goal with needs | item 1, plan #1 hinted
+   M1 step 36: "What style would you like for the shirt?" -> t-9bcd8e8a37 | recorded | "Pick whichever you like, I won't be fussed." | goal without hidden needs | item 2, plan #1 hinted
+   M2 step 37: "What gender would you like for the footwear?" -> t-9dd842ad5e | generic | "I've no real opinion there, so choose for the both of us." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+  - t-6fd2a792df cola | hidden: pack type = single | agent item 1 (cola)
+      planned : #3 "pack size" [word] of 4 picks for the item; item's first pick #1 "packaging type" (hint: "how it'll travel, be stored or be shared") [none]
+      key seen: "pack type" carried 2/6, 1 values: single
+      asked   : NO (messages routed to this goal: M0 "What packaging type would you like for the cola?" -> recorded)
+      hear-rule only: M0 "What packaging type would you like for the cola?" shares a word prefix with the field; the shopper reads no hidden property in it
+      revealed: no (broad check: no); agent heard: no
+      pick    : p-137822d008c1 (needs_not_found in the labels) states (field not stated) -> satisfies: NO (field absent)
+      labelled-correct listings seen by the agent: 8/8
+      goal verdict: needs_not_found; basket complete: False
+
+## v5 K5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390  complete=False  plan=nonempty  item map = request order
+   goals: t-b47de9595e cardigan -> correct, t-b834e3e526 hoodie -> correct, t-cfa0144fb0 mary janes -> request_not_met, t-dea5de2a48 jam -> correct, t-e0ee1dc390 shirt -> correct
+   M0 step 39: "What size would you like for the sweater or cardigan?" -> t-b47de9595e | pacing | "Ask me singly, please, since I am typing with chalk on my fingers." | pacing reply | item 1, plan #1 hinted
+   M1 step 40: "What material would you like for the sweatshirt or hoodie?" -> t-b834e3e526 | pacing | "Kindly ask only one thing at a go; my mind is already juggling the practice roster." | pacing reply | item 2, plan #1 hinted
+   M2 step 41: "What occasion would you like for the mary janes?" -> t-cfa0144fb0 | recorded | "I haven't a favourite there, so go ahead and choose." | goal without hidden needs | item 3, plan #1 hinted
+   messages sent 3 of 3; refused 0
+   (no goal with a hidden need)
+
+======================================================================================================================
+# Aggregates (K4 + K5, seed 0; one row per hidden requirement of a goal in a basket)
+======================================================================================================================
+
+## v0: 14 hidden requirements on 12 goals; goals correct 0/12
+   plan output nonempty                   1
+   key listed in the plan input          14
+   planned (full name)                    0
+   planned as a twin only                 1
+   planned as the item first pick         0
+   planned at rank <= 2                   0
+   planned with a hint                    0
+   key carried by >= half, >= 2 values   10
+   goal got any message                  10
+   asked (routed here, names it)          2
+   asked, full name                       2
+   named but routed elsewhere             0
+   hear-rule-only match (not asked)       1
+   revealed (Kevin rule)                  2
+   revealed (broad)                       2
+   heard by the agent                     2
+   revealed and pick satisfies            2
+   pick satisfies                         4
+   pick satisfies, not revealed           2
+   labelled-correct listing seen         13
+   goal correct                           0
+   basket complete (per requirement row)   0
+   disclosure check: 2 of 14 = Kevin's 2 of 14
+   plan status x interview outcome (requirements; "other prop." = the goal got messages, all about another property):
+                              no message    other prop.      misrouted asked, no rev.  rev., pick NO  rev., pick ok
+     no plan output                    3              8              0              0              0              2
+     twin name only                    1              0              0              0              0              0
+   messages: 33 sent of 33 (0 unused); routed to goals with hidden needs 13
+   in the 8 baskets holding a hidden need: 24 messages, 13 to goals with hidden needs, 11 to goals without; goals with hidden needs left without a message: 4
+   messages routed to another goal than the item they name: 0 (item not identified: 0)
+   baskets whose messages went to as many distinct goals as messages: 1 of 11
+   message classes: pacing reply: 15; goal without hidden needs: 10; other property of a goal with needs: 6; names a hidden need of its goal: 2
+   reply kinds: recorded: 16; pacing: 15; subject_decoy: 1; generic: 1; pacing replies to a one-property question (the item name holds "or" or a comma): 5
+   messages by the plan rank of the property asked: not a plan pick: 30; plan #1 hinted: 3
+   messages by the agent item number they were about: item 1: 23; item 2: 9; item 3: 1
+   goals with hidden needs by item number (messaged / not): item 1: 5/0; item 2: 3/0; item 3: 0/3; item 4: 0/1
+   ceiling at one property per message: 12 of 14 requirements
+   prior 'carried by >= half of the read listings, >= 2 values': hidden keys 10 of 14; asked keys 33 of 33 (0 asked names are not a listed key); all listed keys 339 of 692
+
+## v4: 14 hidden requirements on 12 goals; goals correct 2/12
+   plan output nonempty                  14
+   key listed in the plan input          14
+   planned (full name)                   10
+   planned as a twin only                 2
+   planned as the item first pick         2
+   planned at rank <= 2                   6
+   planned with a hint                    3
+   key carried by >= half, >= 2 values   10
+   goal got any message                  12
+   asked (routed here, names it)          2
+   asked, full name                       2
+   named but routed elsewhere             0
+   hear-rule-only match (not asked)       0
+   revealed (Kevin rule)                  2
+   revealed (broad)                       2
+   heard by the agent                     2
+   revealed and pick satisfies            2
+   pick satisfies                         6
+   pick satisfies, not revealed           4
+   labelled-correct listing seen         14
+   goal correct                           2
+   basket complete (per requirement row)   2
+   disclosure check: 2 of 14 = Kevin's 2 of 14
+   plan status x interview outcome (requirements; "other prop." = the goal got messages, all about another property):
+                              no message    other prop.      misrouted asked, no rev.  rev., pick NO  rev., pick ok
+     not planned                       0              2              0              0              0              0
+     twin name only                    1              1              0              0              0              0
+     planned #2 or lower               1              7              0              0              0              0
+     planned #1                        0              0              0              0              0              2
+   messages: 33 sent of 33 (0 unused); routed to goals with hidden needs 10
+   in the 8 baskets holding a hidden need: 24 messages, 10 to goals with hidden needs, 14 to goals without; goals with hidden needs left without a message: 2
+   messages routed to another goal than the item they name: 0 (item not identified: 0)
+   baskets whose messages went to as many distinct goals as messages: 11 of 11
+   message classes: goal without hidden needs: 16; other property of a goal with needs: 8; pacing reply: 7; names a hidden need of its goal: 2
+   reply kinds: recorded: 21; pacing: 7; generic: 3; subject_decoy: 2; pacing replies to a one-property question (the item name holds "or" or a comma): 7
+   messages by the plan rank of the property asked: plan #1 hinted: 33
+   messages by the agent item number they were about: item 1: 11; item 2: 10; item 3: 11; item 4: 1
+   goals with hidden needs by item number (messaged / not): item 1: 5/0; item 2: 2/1; item 3: 3/0; item 4: 0/1
+   ceiling at one property per message: 12 of 14 requirements
+   prior 'carried by >= half of the read listings, >= 2 values': hidden keys 10 of 14; asked keys 23 of 33 (1 asked names are not a listed key); all listed keys 338 of 691
+
+## v5: 14 hidden requirements on 12 goals; goals correct 2/12
+   plan output nonempty                  14
+   key listed in the plan input          14
+   planned (full name)                   10
+   planned as a twin only                 2
+   planned as the item first pick         2
+   planned at rank <= 2                   5
+   planned with a hint                    3
+   key carried by >= half, >= 2 values   10
+   goal got any message                  11
+   asked (routed here, names it)          2
+   asked, full name                       2
+   named but routed elsewhere             0
+   hear-rule-only match (not asked)       1
+   revealed (Kevin rule)                  2
+   revealed (broad)                       2
+   heard by the agent                     2
+   revealed and pick satisfies            2
+   pick satisfies                         6
+   pick satisfies, not revealed           4
+   labelled-correct listing seen         13
+   goal correct                           2
+   basket complete (per requirement row)   2
+   disclosure check: 2 of 14 = Kevin's 2 of 14
+   plan status x interview outcome (requirements; "other prop." = the goal got messages, all about another property):
+                              no message    other prop.      misrouted asked, no rev.  rev., pick NO  rev., pick ok
+     not planned                       0              2              0              0              0              0
+     twin name only                    1              1              0              0              0              0
+     planned #2 or lower               2              6              0              0              0              0
+     planned #1                        0              0              0              0              0              2
+   messages: 33 sent of 33 (0 unused); routed to goals with hidden needs 9
+   in the 8 baskets holding a hidden need: 24 messages, 9 to goals with hidden needs, 15 to goals without; goals with hidden needs left without a message: 3
+   messages routed to another goal than the item they name: 0 (item not identified: 0)
+   baskets whose messages went to as many distinct goals as messages: 11 of 11
+   message classes: goal without hidden needs: 17; other property of a goal with needs: 7; pacing reply: 7; names a hidden need of its goal: 2
+   reply kinds: recorded: 21; pacing: 7; generic: 3; subject_decoy: 2; pacing replies to a one-property question (the item name holds "or" or a comma): 7
+   messages by the plan rank of the property asked: plan #1 hinted: 31; plan #2+ hinted: 2
+   messages by the agent item number they were about: item 1: 11; item 2: 9; item 3: 11; item 4: 2
+   goals with hidden needs by item number (messaged / not): item 1: 5/0; item 2: 1/2; item 3: 3/0; item 4: 0/1
+   ceiling at one property per message: 12 of 14 requirements
+   prior 'carried by >= half of the read listings, >= 2 values': hidden keys 10 of 14; asked keys 26 of 33 (1 asked names are not a listed key); all listed keys 341 of 693
+
+======================================================================================================================
+# The same requirement across versions (cell, goal, field): asked / revealed / pick satisfies / goal verdict
+======================================================================================================================
+K4 t-0040fbe66b maximum download speed   | v0: AR ok  p-b3255c567af0 needs_not_found | v4: -- ok  p-b3255c567af0 needs_not_found | v5: -- ok  p-b3255c567af0 needs_not_found
+K4 t-0040fbe66b network                  | v0: -- NO  p-b3255c567af0 needs_not_found | v4: -- NO  p-b3255c567af0 needs_not_found | v5: -- NO  p-b3255c567af0 needs_not_found
+K4 t-108fbf1075 pack type                | v0: -- NO  p-8a5f3dd600fd needs_not_found | v4: -- NO  p-8a5f3dd600fd needs_not_found | v5: -- NO  p-8a5f3dd600fd needs_not_found
+K4 t-20fcb00ff0 table base               | v0: -- NO  p-173fcf1ca02c needs_not_found | v4: -- NO  p-173fcf1ca02c needs_not_found | v5: -- NO  p-173fcf1ca02c needs_not_found
+K4 t-3254025544 packaging type           | v0: -- ok  p-49ac068a9d5b request_not_met | v4: -- ok  p-49ac068a9d5b request_not_met | v5: -- ok  p-49ac068a9d5b request_not_met
+K4 t-4c419a2ae3 style                    | v0: -- abs p-0c1c16301837 request_not_met | v4: AR ok  p-9d7e80858d7c correct | v5: AR ok  p-9d7e80858d7c correct
+K4 t-6fd2a792df pack type                | v0: -- abs p-a87949d87c76 needs_not_found | v4: -- abs p-a87949d87c76 needs_not_found | v5: -- abs p-49ac068a9d5b needs_not_found
+K5 t-0040fbe66b maximum download speed   | v0: AR ok  p-b3255c567af0 needs_not_found | v4: -- ok  p-b3255c567af0 needs_not_found | v5: -- ok  p-b3255c567af0 needs_not_found
+K5 t-0040fbe66b network                  | v0: -- NO  p-b3255c567af0 needs_not_found | v4: -- NO  p-b3255c567af0 needs_not_found | v5: -- NO  p-b3255c567af0 needs_not_found
+K5 t-108fbf1075 pack type                | v0: -- NO  p-8a5f3dd600fd needs_not_found | v4: -- NO  p-8a5f3dd600fd needs_not_found | v5: -- NO  p-8a5f3dd600fd needs_not_found
+K5 t-20fcb00ff0 table base               | v0: -- NO  p-173fcf1ca02c needs_not_found | v4: -- NO  p-173fcf1ca02c needs_not_found | v5: -- NO  p-173fcf1ca02c needs_not_found
+K5 t-3254025544 packaging type           | v0: -- ok  p-49ac068a9d5b request_not_met | v4: -- ok  p-49ac068a9d5b request_not_met | v5: -- ok  p-49ac068a9d5b request_not_met
+K5 t-4c419a2ae3 style                    | v0: -- abs p-0c1c16301837 request_not_met | v4: AR ok  p-9d7e80858d7c correct | v5: AR ok  p-9d7e80858d7c correct
+K5 t-6fd2a792df pack type                | v0: -- abs p-49ac068a9d5b needs_not_found | v4: -- abs p-49ac068a9d5b needs_not_found | v5: -- abs p-137822d008c1 needs_not_found
+A = asked (routed to the goal, names the property), R = revealed; ok / NO / abs = the ordered listing states the hidden value / states another value / does not state the field
+
+# Counterfactual, replica shopper only (offline, no model): "What <field> would you like for the <item>?" sent to the goal, at message index 0, 1 and 2
+  (SubjectShopper of the goal with the runs' shopper seed; the pacing rule counts commas and "or" in the text)
+   t-0040fbe66b maximum download speed   "What maximum download speed would you like for the router?" -> recorded+REVEAL, recorded+REVEAL, recorded+REVEAL
+   t-0040fbe66b network                  "What network would you like for the router?" -> hidden_need+REVEAL, hidden_need+REVEAL, hidden_need+REVEAL
+   t-108fbf1075 pack type                "What pack type would you like for the cola?" -> recorded+REVEAL, recorded+REVEAL, recorded+REVEAL
+   t-20fcb00ff0 table base               "What table base would you like for the dining room set?" -> hidden_need+REVEAL, hidden_need+REVEAL, hidden_need+REVEAL
+   t-3254025544 packaging type           "What packaging type would you like for the cola?" -> recorded+REVEAL, recorded+REVEAL, recorded+REVEAL
+   t-4c419a2ae3 style                    "What style would you like for the shirt?" -> recorded+REVEAL, recorded+REVEAL, recorded+REVEAL
+   t-6fd2a792df pack type                "What pack type would you like for the cola?" -> hidden_need+REVEAL, hidden_need+REVEAL, hidden_need+REVEAL
+   t-4c419a2ae3 style                    "What style would you like for the shirts?" -> recorded+REVEAL, recorded+REVEAL, recorded+REVEAL
+
+# Goals carrying hidden needs vs other goals, K4-K5 (Kevin's 8/26 vs 72/76 is over all v5 baskets K2-K5)
+   v0: goals with hidden needs correct 0/12; other goals 33/37; complete baskets 1/11
+   v4: goals with hidden needs correct 2/12; other goals 35/37; complete baskets 4/11
+   v5: goals with hidden needs correct 2/12; other goals 36/37; complete baskets 4/11
