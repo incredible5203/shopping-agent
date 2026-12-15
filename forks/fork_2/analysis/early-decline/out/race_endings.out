@@ -1,0 +1,91 @@
+== race 50: 2520 runs, 90 tasks, 31 of three items and more
+1. endings on tasks of three items and more (early: under 70% of the step limit)
+   train     runs   62; early declines  10 (16%); early orders  13 (21%, passed 2); all declines 28 (45%); passed 4; median share of the limit: declines 0.84, orders 0.76
+   sasu_v8   runs   62; early declines   3 (5%); early orders  13 (21%, passed 5); all declines 21 (34%); passed 6; median share of the limit: declines 0.95, orders 0.9
+   the field runs  744; early declines 111 (15%); early orders 161 (22%, passed 34); all declines 239 (32%); passed 62; median share of the limit: declines 0.72, orders 0.83
+2. early declines on these tasks, every agent (runs; passes): mamoru 24/62 (39%; 5), Curlew2 18/62 (29%; 6), paper 16/62 (26%; 5), Turnstone42 13/62 (21%; 4), cruz 13/62 (21%; 0), MINATO 12/62 (19%; 6), StaffOnly 11/62 (18%; 4), train 10/62 (16%; 4), agent9 3/62 (5%; 8), sasu_v8 3/62 (5%; 6), WinWinWin 1/62 (2%; 6), ORO8 0/62 (0%; 6), Star 0/62 (0%; 5), Tidewater 0/62 (0%; 7)
+3. twin runs and validators
+   train: tasks where both runs declined early 2 (step gaps [0, 0], median 0.0); tasks where one did 6; by validator: 5CAQAg 5/31, 5FRa6j 5/31
+   sasu_v8: tasks where both runs declined early 0 (step gaps [], median -); tasks where one did 3; by validator: 5DZsey 1/31, 5Et5W6 2/31
+4. the prefix train shares with sasu_v8 on the same task, and the steps after it (questions left out)
+   train early decline runs  10: shared prefix median 4.5; after it: train median 37.5, sasu_v8 median 77.5; train ended within 10 steps of the prefix in 3
+   train other decline runs  18: shared prefix median 9.0; after it: train median 72.0, sasu_v8 median 62.5; train ended within 10 steps of the prefix in 1
+   train order         runs  34: shared prefix median 11.5; after it: train median 23.0, sasu_v8 median 27.5; train ended within 10 steps of the prefix in 6
+5. raw observation volume per world (JSON characters per step, median over the runs on these tasks)
+   w-211220: train: runs 26, early declines 3 (12%), 3,563 characters per step; sasu_v8: runs 26, early declines 2 (8%), 3,282 characters per step
+   w-9cae65: train: runs 18, early declines 5 (28%), 2,825 characters per step; sasu_v8: runs 18, early declines 0 (0%), 3,082 characters per step
+   w-fd20e8: train: runs 18, early declines 2 (11%), 1,473 characters per step; sasu_v8: runs 18, early declines 1 (6%), 1,456 characters per step
+6. on the 8 tasks where train declined early (10 runs; 0 tasks some agent passed): the rest of the field passed 0 of 208 runs (0.0%); sasu_v8 0 of 16; train 0 of 16
+== race 51: 4320 runs, 90 tasks, 36 of three items and more
+1. endings on tasks of three items and more (early: under 70% of the step limit)
+   train     runs   72; early declines  13 (18%); early orders  20 (28%, passed 4); all declines 25 (35%); passed 5; median share of the limit: declines 0.64, orders 0.83
+   sasu_v8   runs   72; early declines   0 (0%); early orders  17 (24%, passed 7); all declines 20 (28%); passed 7; median share of the limit: declines 0.96, orders 0.94
+   the field runs 1584; early declines 159 (10%); early orders 375 (24%, passed 125); all declines 503 (32%); passed 150; median share of the limit: declines 0.89, orders 0.86
+2. early declines on these tasks, every agent (runs; passes): Meridian 35/72 (49%; 2), kittiwake2 14/72 (19%; 10), Cooooool 13/72 (18%; 8), Curlew2 13/72 (18%; 8), Why bad luck 13/72 (18%; 8), train 13/72 (18%; 5), Turnstone42 10/72 (14%; 7), brindle_v9 10/72 (14%; 8), Honi 8/72 (11%; 6), Love You 8/72 (11%; 9), Marklatte 8/72 (11%; 5), Janbi 6/72 (8%; 8), MINATO 6/72 (8%; 8), I am gonna wake up 3/72 (4%; 6), Lecoo 3/72 (4%; 6), MERCURY 2/72 (3%; 8), ORO8 2/72 (3%; 7), Pinnacle 2/72 (3%; 5), emerald 2/72 (3%; 6), sk8 1/72 (1%; 7), Heron 0/72 (0%; 4), Massachusetts 0/72 (0%; 7), Star 0/72 (0%; 7), sasu_v8 0/72 (0%; 7)
+3. twin runs and validators
+   train: tasks where both runs declined early 2 (step gaps [5, 23], median 14.0); tasks where one did 9; by validator: 5CAQAg 2/36, 5E2LP6 11/36
+   sasu_v8: tasks where both runs declined early 0 (step gaps [], median -); tasks where one did 0; by validator: 5CAQAg 0/36, 5Et5W6 0/36
+4. the prefix train shares with sasu_v8 on the same task, and the steps after it (questions left out)
+   train early decline runs  13: shared prefix median 18; after it: train median 20, sasu_v8 median 67; train ended within 10 steps of the prefix in 5
+   train other decline runs  12: shared prefix median 22.5; after it: train median 38.0, sasu_v8 median 41.0; train ended within 10 steps of the prefix in 1
+   train order         runs  47: shared prefix median 17; after it: train median 26, sasu_v8 median 26; train ended within 10 steps of the prefix in 10
+5. raw observation volume per world (JSON characters per step, median over the runs on these tasks)
+   w-4b2b46: train: runs 32, early declines 7 (22%), 4,360 characters per step; sasu_v8: runs 32, early declines 0 (0%), 4,367 characters per step
+   w-6000c8: train: runs 14, early declines 3 (21%), 3,087 characters per step; sasu_v8: runs 14, early declines 0 (0%), 3,256 characters per step
+   w-796213: train: runs 26, early declines 3 (12%), 1,536 characters per step; sasu_v8: runs 26, early declines 0 (0%), 1,520 characters per step
+6. on the 11 tasks where train declined early (13 runs; 1 tasks some agent passed): the rest of the field passed 1 of 506 runs (0.2%); sasu_v8 0 of 22; train 0 of 22
+== race 52: 4140 runs, 90 tasks, 41 of three items and more
+1. endings on tasks of three items and more (early: under 70% of the step limit)
+   train     runs   82; early declines   8 (10%); early orders  19 (23%, passed 4); all declines 29 (35%); passed 7; median share of the limit: declines 0.86, orders 0.83
+   sasu_v8   runs   82; early declines   1 (1%); early orders  18 (22%, passed 4); all declines 25 (30%); passed 10; median share of the limit: declines 0.97, orders 0.95
+   the field runs 1722; early declines 212 (12%); early orders 572 (33%, passed 88); all declines 500 (29%); passed 172; median share of the limit: declines 0.8, orders 0.72
+2. early declines on these tasks, every agent (runs; passes): Vanguard 36/82 (44%; 0), Curlew2 33/82 (40%; 7), MINATO 26/82 (32%; 8), Cooooool 19/82 (23%; 6), sword 19/82 (23%; 7), Knight 15/82 (18%; 7), child 15/82 (18%; 11), Do-you-believe-me 11/82 (13%; 5), youth 10/82 (12%; 12), XING 8/82 (10%; 13), ghost-v2 8/82 (10%; 13), train 8/82 (10%; 7), ORO4 6/82 (7%; 7), lumos 3/82 (4%; 2), Nobody loves nobody 2/82 (2%; 9), Pinnacle 1/82 (1%; 12), sasu_v8 1/82 (1%; 10), ORO7 0/82 (0%; 8), Star 0/82 (0%; 8), Tidewater 0/82 (0%; 5), emerald 0/82 (0%; 7), engineer 0/82 (0%; 17), sk8 0/82 (0%; 8)
+3. twin runs and validators
+   train: tasks where both runs declined early 2 (step gaps [2, 19], median 10.5); tasks where one did 4; by validator: 5CAQAg 4/41, 5FRa6j 4/41
+   sasu_v8: tasks where both runs declined early 0 (step gaps [], median -); tasks where one did 1; by validator: 5Et5W6 1/41, 5FRa6j 0/41
+4. the prefix train shares with sasu_v8 on the same task, and the steps after it (questions left out)
+   train early decline runs   8: shared prefix median 23.5; after it: train median 32.5, sasu_v8 median 63.5; train ended within 10 steps of the prefix in 0
+   train other decline runs  21: shared prefix median 12; after it: train median 78, sasu_v8 median 77; train ended within 10 steps of the prefix in 0
+   train order         runs  53: shared prefix median 19; after it: train median 45, sasu_v8 median 54; train ended within 10 steps of the prefix in 6
+5. raw observation volume per world (JSON characters per step, median over the runs on these tasks)
+   w-0a1d70: train: runs 20, early declines 0 (0%), 1,493 characters per step; sasu_v8: runs 20, early declines 0 (0%), 1,513 characters per step
+   w-8e8aeb: train: runs 28, early declines 5 (18%), 4,123 characters per step; sasu_v8: runs 28, early declines 1 (4%), 4,199 characters per step
+   w-b8a5cf: train: runs 34, early declines 3 (9%), 1,713 characters per step; sasu_v8: runs 34, early declines 0 (0%), 1,652 characters per step
+6. on the 6 tasks where train declined early (8 runs; 2 tasks some agent passed): the rest of the field passed 2 of 264 runs (0.8%); sasu_v8 0 of 12; train 0 of 12
+== race 53: 3600 runs, 90 tasks, 58 of three items and more
+1. endings on tasks of three items and more (early: under 70% of the step limit)
+   train     runs  116; early declines  27 (23%); early orders  19 (16%, passed 4); all declines 52 (45%); passed 7; median share of the limit: declines 0.68, orders 0.9
+   sasu_v8   runs  116; early declines   2 (2%); early orders  22 (19%, passed 8); all declines 37 (32%); passed 12; median share of the limit: declines 0.95, orders 0.93
+   the field runs 2088; early declines 192 (9%); early orders 545 (26%, passed 110); all declines 630 (30%); passed 185; median share of the limit: declines 0.89, orders 0.85
+2. early declines on these tasks, every agent (runs; passes): kittiwake2 29/116 (25%; 12), Curlew2 27/116 (23%; 7), train 27/116 (23%; 7), child 21/116 (18%; 6), Cooooool 18/116 (16%; 6), Knight 18/116 (16%; 7), MINATO 14/116 (12%; 10), StaffOnly 14/116 (12%; 10), ghost-v2 14/116 (12%; 6), XING 10/116 (9%; 18), Pinnacle 6/116 (5%; 7), Lecoo 5/116 (4%; 11), Star 4/116 (3%; 6), Cheer-up 3/116 (3%; 14), Knot 3/116 (3%; 12), Hero 2/116 (2%; 17), sasu_v8 2/116 (2%; 12), success.com 2/116 (2%; 11), ORO7 1/116 (1%; 13), emerald 1/116 (1%; 12)
+3. twin runs and validators
+   train: tasks where both runs declined early 9 (step gaps [1, 2, 3, 3, 4, 4, 8, 10, 11], median 4); tasks where one did 9; by validator: 5DZsey 11/58, 5Et5W6 16/58
+   sasu_v8: tasks where both runs declined early 0 (step gaps [], median -); tasks where one did 2; by validator: 5E2LP6 1/58, 5Hpw7S 1/58
+4. the prefix train shares with sasu_v8 on the same task, and the steps after it (questions left out)
+   train early decline runs  27: shared prefix median 20; after it: train median 42, sasu_v8 median 76; train ended within 10 steps of the prefix in 0
+   train other decline runs  25: shared prefix median 25; after it: train median 48, sasu_v8 median 59; train ended within 10 steps of the prefix in 1
+   train order         runs  64: shared prefix median 20.0; after it: train median 52.0, sasu_v8 median 54.5; train ended within 10 steps of the prefix in 6
+5. raw observation volume per world (JSON characters per step, median over the runs on these tasks)
+   w-0ce5e4: train: runs 36, early declines 11 (31%), 4,505 characters per step; sasu_v8: runs 36, early declines 2 (6%), 4,619 characters per step
+   w-3c4469: train: runs 44, early declines 9 (20%), 1,495 characters per step; sasu_v8: runs 44, early declines 0 (0%), 1,668 characters per step
+   w-ee5000: train: runs 36, early declines 7 (19%), 3,202 characters per step; sasu_v8: runs 36, early declines 0 (0%), 3,231 characters per step
+6. on the 18 tasks where train declined early (27 runs; 6 tasks some agent passed): the rest of the field passed 61 of 684 runs (8.9%); sasu_v8 5 of 36; train 0 of 36
+== race 54: 4140 runs, 90 tasks, 61 of three items and more
+1. endings on tasks of three items and more (early: under 70% of the step limit)
+   train     runs  122; early declines  29 (24%); early orders  31 (25%, passed 9); all declines 60 (49%); passed 12; median share of the limit: declines 0.7, orders 0.71
+   sasu_v8   runs  122; early declines   8 (7%); early orders  35 (29%, passed 7); all declines 53 (43%); passed 10; median share of the limit: declines 0.94, orders 0.7
+   the field runs 2562; early declines 411 (16%); early orders 667 (26%, passed 154); all declines 1026 (40%); passed 236; median share of the limit: declines 0.8, orders 0.71
+2. early declines on these tasks, every agent (runs; passes): me 61/122 (50%; 8), emerald 42/122 (34%; 9), peanut 41/122 (34%; 8), KING1 39/122 (32%; 6), child 37/122 (30%; 8), Thunder 33/122 (27%; 7), Turnstone44 33/122 (27%; 4), train 29/122 (24%; 12), StaffOnly 14/122 (11%; 12), XING 14/122 (11%; 6), MAGIC 12/122 (10%; 14), Cheer-up 11/122 (9%; 17), Lecoo 11/122 (9%; 9), Hero 10/122 (8%; 15), KISAME 10/122 (8%; 16), success.com 10/122 (8%; 12), Chime 9/122 (7%; 14), sasu_v8 8/122 (7%; 10), Pentarch 6/122 (5%; 16), GAIKO 5/122 (4%; 9), Knot 5/122 (4%; 11), top or never tmr 4/122 (3%; 17), tosky-inquiry-1 4/122 (3%; 18)
+3. twin runs and validators
+   train: tasks where both runs declined early 10 (step gaps [0, 1, 2, 2, 3, 4, 4, 6, 7, 7], median 3.5); tasks where one did 9; by validator: 5DZsey 15/61, 5E2LP6 14/61
+   sasu_v8: tasks where both runs declined early 2 (step gaps [2, 2], median 2.0); tasks where one did 4; by validator: 5DZsey 3/61, 5E2LP6 5/61
+4. the prefix train shares with sasu_v8 on the same task, and the steps after it (questions left out)
+   train early decline runs  29: shared prefix median 22; after it: train median 32, sasu_v8 median 74; train ended within 10 steps of the prefix in 2
+   train other decline runs  31: shared prefix median 25; after it: train median 54, sasu_v8 median 49; train ended within 10 steps of the prefix in 1
+   train order         runs  62: shared prefix median 17.0; after it: train median 36.0, sasu_v8 median 38.0; train ended within 10 steps of the prefix in 2
+5. raw observation volume per world (JSON characters per step, median over the runs on these tasks)
+   w-08976a: train: runs 42, early declines 8 (19%), 3,179 characters per step; sasu_v8: runs 42, early declines 2 (5%), 3,045 characters per step
+   w-583a30: train: runs 44, early declines 17 (39%), 3,235 characters per step; sasu_v8: runs 44, early declines 5 (11%), 3,276 characters per step
+   w-d79724: train: runs 36, early declines 4 (11%), 3,616 characters per step; sasu_v8: runs 36, early declines 1 (3%), 3,393 characters per step
+6. on the 19 tasks where train declined early (29 runs; 4 tasks some agent passed): the rest of the field passed 22 of 836 runs (2.6%); sasu_v8 0 of 38; train 1 of 38
+all races: train's early declines 87; on their tasks the rest of the field passed 86 of 2498 runs (3.4%), sasu_v8 5 of 124 (4.0%)
