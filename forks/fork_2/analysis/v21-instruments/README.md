@@ -1,5 +1,8 @@
 # fork_2 v21 phase I: the instrument repairs
 
+**Status: phase I is done** (December 15). Every repair has its check, and every check passes. The one open step is
+the fork_3 session's check of I10 before any paid run uses it.
+
 Anthony's builder session, under the approved [v21 plan](../../update-plan-agent-v21-2026-12-15.md) (sections 1.5
 and 2). **The instruction** (translated): "I approve the plan. Leave the notice and carry out phase I." The notice to
 the fork_3 session: [instrument-notice-fork2-v21.md](../../../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21.md)
@@ -19,8 +22,8 @@ the fork_3 session: [instrument-notice-fork2-v21.md](../../../../notes/fork-diag
 | **I9** | A fixture store that can refuse: cart writes (by line, by the n-th write, adds only), a checkout ceiling, checkout events (stock, budget, price, drop), shopper replies and failed deliveries, a scripted model; every call, the message count and the key trace entries recorded | [fixture_store.py](fixture_store.py) | `--self-test` ([out](out/fixture_store_selftest.out)): the store's rules without an agent; and Codex's twelve end-path cases rebuilt on this store, on v19 and v20, against Codex's recorded output | **done.** Store rules **10 of 10**; equal to Codex's outcome, purchase and calls in **24 of 24** |
 | **I11** | F's safety bar alone, over every run folder of a phase (`--phase DIR`), per run, per cell and in total, with the smallest estimate/cost ratio | [f_safety.py](f_safety.py) | self-test 3 of 3; all of P2 (the 12 cell runs, run82 and run83) ([out](out/f_safety_p2.out)) | **done.** **410 calls, 1 above** (`KL6-v20-s0`), smallest ratio **0.85**: the figures of both reviews. FAIL on v20, as it should |
 | **I12** | The suite compared with crashes, retired checks and unmet expectations shown apart; a registry of the known state | [suite_report.py](suite_report.py), [suite_registry.json](suite_registry.json) | v19 against v20 on the build's outputs ([out](out/suite_report_v19_v20.out)) | **done.** 50 checks: 44 equal, 3 different, **3 retired** (`review_v9_cases`, `twin_pair`, `step_wordings`: their targets left in v12 and v15); 4 not carried since v12; unmet expectations not in the registry: none; to explain: `finish` 10 → 9 (v20's recorded role change) |
-| **I1-I5, I13** | The race replay's inputs: roles, checkout keys and carts learned once per race and validated per world against the race's own cart views, with no tool named ([replay/roles_v21.py](replay/roles_v21.py), [replay/learn_race.py](replay/learn_race.py)); the pipeline's stages run with those roles ([replay/pipeline_v21.py](replay/pipeline_v21.py)); the search text argument learned ([replay/searches_v21.py](replay/searches_v21.py)); needs without a silent fallback ([replay/needs_v21.py](replay/needs_v21.py)); one table of checks ([replay/instrument_check.py](replay/instrument_check.py)) | see the files | `learn_race.py` on races 49-54 ([out](replay/out/)): C1 placed runs found, C2 no unknown last checkout, C3 every world scored, C4 (49-52) table roles and final carts equal to the engine's, C5 (53, 54) roles and final carts equal to Wesley's independent rebuild; `pipeline_v21.py`: C6 searches read in every world, C7 no task unlocated, C8 | **C1-C5 pass on all six races.** Race 53: placed runs found 1,816 → **2,678 of 2,678** (`is_accepted` learned); race 54: Wesley's eight roles found without naming them, final carts equal to his in **1,531 of 1,531**; races 49-52: no table role changed, final carts equal to the engine's in every run. Race 53's search file 5 bytes → 1.76 MB, search-inferred needs 0 → 319; C6-C8 pass (races 49-52 and 54: in the run below) |
-| **I6** | The replay's store refuses a checkout holding a line the run saw unavailable, by the inferred stock field; runs in unscored worlds or unlocated tasks are `excluded`; the refined rule retires ([replay/replay_v21.py](replay/replay_v21.py)); the bars without any rule after the data ([replay/judge_v21.py](replay/judge_v21.py)) | see the files | v19 and v20 replayed on races 49-54 ([replay/run_all.sh](replay/run_all.sh), [out](replay/out/replays/)) | running; race 53: v19 = v20 on both modes and the decline path (+235, +206, +37) |
+| **I1-I5, I13** | The race replay's inputs: roles, checkout keys and carts learned once per race and validated per world against the race's own cart views, with no tool named ([replay/roles_v21.py](replay/roles_v21.py), [replay/learn_race.py](replay/learn_race.py)); the pipeline's stages run with those roles ([replay/pipeline_v21.py](replay/pipeline_v21.py)); the search text argument learned ([replay/searches_v21.py](replay/searches_v21.py)); needs without a silent fallback ([replay/needs_v21.py](replay/needs_v21.py)); one table of checks ([replay/instrument_check.py](replay/instrument_check.py)) | see the files | `learn_race.py` on races 49-54 ([out](replay/out/)): C1 placed runs found, C2 no unknown last checkout, C3 every world scored, C4 (49-52) table roles and final carts equal to the engine's, C5 (53, 54) roles and final carts equal to Wesley's independent rebuild; `pipeline_v21.py`: C6 searches read in every world, C7 no task unlocated, C8 | **C1-C5 pass on all six races.** Race 53: placed runs found 1,816 → **2,678 of 2,678** (`is_accepted` learned); race 54: Wesley's eight roles found without naming them, final carts equal to his in **1,531 of 1,531**; races 49-52: no table role changed, final carts equal to the engine's in every run. Race 53's search file 5 bytes → 1.76 MB, search-inferred needs 0 → 319. **C6-C8 pass on all six races**; [instrument_check.py](replay/instrument_check.py) over all six: **PASS** ([out](replay/out/instrument_check.out)) |
+| **I6** | The replay's store refuses a checkout holding a line the run saw unavailable, by the inferred stock field; runs in unscored worlds or unlocated tasks are `excluded`; the refined rule retires ([replay/replay_v21.py](replay/replay_v21.py)); the bars without any rule after the data ([replay/judge_v21.py](replay/judge_v21.py)) | see the files | v19 and v20 replayed on races 49-54 ([replay/run_all.sh](replay/run_all.sh), [out](replay/out/replays/)) | **done.** Every replay bar passes on races 49-54 ([out](replay/out/judge_v19_v20.out)); **no ending differs** between v19 and v20 in any race, mode or step count, and no excluded run. The v20 build's two traced runs (races 51, 52): the old store let v19 order the line that went out of stock; the refusing store refuses it, and v19 recovers to the line v20 orders ([out](replay/out/i6_traced.out)). [i6_direct.py](replay/i6_direct.py) shows it on race 51's run with each arm's own file, with and without refusals ([out](replay/out/i6_direct.out)). So the convergence is the refusal's doing, not one file run twice |
 | **I7** | The judge states that the replay cannot see budget, quantity or consent | the v21 plan, section 4 | | recorded in the plan |
 | **I10** | The replica's opt-in variant `checkout_events`, from R3 ([r3_checkout_events.py](r3_checkout_events.py), [out](out/r3_checkout_events.out)), under the protocol of plan section 2: [second notice](../../../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21-second.md) | `tests/r20_replica_world.py`, `forks/fork_1/replica_basket.py` (90 lines added, none changed) | [i10/](i10/): default digests, the fork_3 session's 306 recorded episodes and fork_2's 240, the variant's self-test | **done** (`d67d2dab0`): digests identical; 306 of 306 and 240 of 240 identical; self-test 14 of 14. **No paid run uses it before the fork_3 session's check** |
 
@@ -28,6 +31,26 @@ the fork_3 session: [instrument-notice-fork2-v21.md](../../../../notes/fork-diag
 checkout, in 8.5% to 15.6% of the runs that check out (1.2% to 29.7% by world). Grounds of 2,160 messages: stock 47%,
 budget 22%, drop 16%, price 15%. After a refusal most runs check out again, about two thirds of them with another cart.
 A second checkout with the same cart was accepted in races 51-54 (race 51: 96 runs).
+
+**v19 against v20 on the repaired replay** (nets, at the least end steps; 20 steps left gives the same except the decline
+path):
+
+| Race | End path, cart items | End path, task items | Decline path | Endings that differ |
+|---|---|---|---|---|
+| 49 | +79 / +79 | +65 / +65 | +8 / +8 | 0 |
+| 50 | +103 / +103 | +97 / +97 | +0 / +0 | 0 |
+| 51 | +126 / +126 | +107 / +107 | +14 / +14 | 0 |
+| 52 | +126 / +126 | +93 / +93 | +10 / +10 | 0 |
+| 53 | +235 / +235 | +206 / +206 | +37 / +37 | 0 |
+| 54 | +167 / +167 | +134 / +134 | +10 / +10 | 0 |
+
+- **Against Wesley's corrected replay** (v20 review, V4): race 54 equals his v20 arm (15 / 182 / +167; task items
+  4 / 138 / +134; decline +10). His one differing ending (v19 ordering a line the run saw go) is refused here, so v19
+  now equals v20. Race 53 is higher than his (+208, +193): the `is_accepted` orders (Codex) and the learned search
+  argument add accepted lines and requirements that his correction did not have.
+- **What it means for v20:** A and B change no replayed ending once the store refuses what the race's store would
+  refuse. The replay still cannot see budget, quantity or consent (I7). So Codex's witnesses stand, and their bar is
+  the fixtures (I9) and the replica's checkout events (I10).
 
 ## Corrections to the plan found in phase I
 
