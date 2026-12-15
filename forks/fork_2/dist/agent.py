@@ -2089,7 +2089,11 @@ class Runtime:
         self.out_seen: dict[tuple[str, str], float] = {}
         self.thin = THIN
         self.replies: dict[tuple[str, str], str] = {}
+        self.replied_by: str | None = None
+        self.judged_by: str | None = None
         self.loop_seen: tuple[int, int] | None = None
+        self.loop_paid = 0.0
+        self.prompt_rate = 0.0
         self.tail_size = 0
         self.status_at = -1
         self.calls = 0
@@ -2138,7 +2142,14 @@ class Runtime:
         rate = self.in_rate.get(model) or IN_PRIOR.get(model, HEAVY_CHAR)
         seen = [v for (m, k), v in self.out_seen.items() if m == model and k == kind]
         out = max(seen) if seen else max([OUT_PRIOR.get(model, OUT_PRIOR_OTHER)] + [v for (m, _), v in self.out_seen.items() if m == model])
-        return (_chars(messages) * rate + out) * GUESS_MARGIN
+        guess = (_chars(messages) * rate + out) * GUESS_MARGIN
+        if kind == 'loop' and model == LIGHT and seen and self.loop_seen and self.loop_seen[1] and (self.loop_paid > 0) and (self.prompt_rate > 0):
+            grown = max(0.0, _sized(messages) * self.loop_seen[0] / self.loop_seen[1] - self.loop_seen[0])
+            cached = 2 * GUESS_MARGIN * (self.loop_paid + grown * self.prompt_rate + max(seen))
+            if cached < guess:
+                self.trace.append({'kind': 'loop_guess', 'full': round(guess, 5), 'f': round(cached, 5), 'cost': round(self.cost, 5)})
+                guess = cached
+        return guess
 
     def heavy_plan_fits(self, prompt: str) -> bool:
         guess = self.call_guess(HEAVY, [{'role': 'user', 'content': prompt}], 'plan')
@@ -2255,6 +2266,13 @@ class Runtime:
             paid[0] += float(usage['cost'])
             paid[1] += _chars(messages)
             self.note_rates(usage, model, ticket.kind, _chars(messages))
+            if model == LIGHT and isinstance(row.get('in'), int) and (row['in'] > 0):
+                split = usage.get('cost_details') if isinstance(usage.get('cost_details'), dict) else {}
+                given = split.get('upstream_inference_prompt_cost')
+                given = float(given) if isinstance(given, (int, float)) else float(usage['cost'])
+                self.prompt_rate = max(self.prompt_rate, given / row['in'])
+                if ticket.kind == 'loop':
+                    self.loop_paid = given
 
     def note_rates(self, usage, model, kind, chars):
         split = usage.get('cost_details') if isinstance(usage.get('cost_details'), dict) else {}
@@ -2277,6 +2295,7 @@ class Runtime:
         return (None, status)
 
     def ask(self, kind: str, prompt: str, models: list[str] | None=None, max_tokens: int | None=None, started: Any=None) -> dict[str, Any] | None:
+        self.replied_by = None
         if (kind, prompt) in self.replies:
             self.trace.append({'kind': 'same_prompt', 'call': kind})
             return json.loads(self.replies[kind, prompt])
@@ -2291,6 +2310,7 @@ class Runtime:
             got = _reply_obj((message or {}).get('content'))
             if got is not None:
                 self.replies[kind, prompt] = json.dumps(got)
+                self.replied_by = model
                 return got
             if message is not None and self.model_rows:
                 self.model_rows[-1]['unread'] = True
@@ -10581,6 +10601,12 @@ class CartGate:
                 self.done_log.append(f'(Aura: no line made since the cart last changed at step {self.cart_at} shows ' + '; '.join((str(e.get('step') or '') for e in unproven))[:200] + f' done, and {self.msg_limit - self.msg_used} message(s) and {self.left()} steps are left: give the call that does it)')
                 self.done_steps.append(-1)
                 continue
+            if not call and unproven and nudged:
+                self.trace.append({'kind': 'gate_code_asks', 'steps': _clip(unproven, 120)})
+                go, text = self.code_gate(stage, steps, said)
+                if go:
+                    self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
+                return (go, text)
             if not call or name not in self.schemas or name in ending:
                 if not call:
                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
@@ -11682,10 +11708,9 @@ class CartCheck:
             return ''
         self.checked.add(key)
         points, prompt = self.check_prompt(lead, ids)
-        rows_before = len(self.model_rows)
+        self.judged_by = None
         got = self.judged_check(limit, lead, prompt)
-        answered = [row for row in self.model_rows[rows_before:] if row.get('call') in ('check', 'check.judges') and 'status' not in row and (not row.get('unread'))]
-        by_heavy = bool(answered) and answered[-1].get('model') == HEAVY
+        by_heavy = self.judged_by == HEAVY
         self.trace.append({'kind': 'check', 'cart': ids, 'got': got, 'points': len(points)})
         ok = got.get('ok') if got else None
         if isinstance(ok, str):
@@ -11818,13 +11843,17 @@ class CartCheck:
 
     def judged_check(self, limit, lead, prompt):
         judges = self.judges(limit)
-        got = None
+        got, by = (None, None)
         if len(judges) > 1 and (not lead) and (not self.audited) and (self.brief.get('pick') not in ('cheapest', 'most', 'least')):
             got = self.ask('check', prompt)
+            by = self.replied_by if got else None
             if got:
                 judges = [HEAVY] if got.get('ok') is False and HEAVY in self.judges(limit) else []
         if judges and (not self.no_credit):
-            got = (self.ask('check', prompt, judges) if judges == [LIGHT] else self.ask('check.judges', prompt, judges)) or got
+            again = self.ask('check', prompt, judges) if judges == [LIGHT] else self.ask('check.judges', prompt, judges)
+            if again:
+                got, by = (again, self.replied_by)
+        self.judged_by = by
         return got
 
     def code_checks(self, ids: list[str]) -> str:
@@ -12735,30 +12764,6 @@ class Ending:
         if drop and self.run_cart({i: self.held_units(i) or 1 for i in held if i not in drop}, drop, 1):
             self.trace.append({'kind': 'surplus_dropped', 'dropped': drop})
 
-    def rebuild_cart(self) -> bool:
-        cart = self.roles.get('cart')
-        if not cart or self.finished or self.left() < len(self.items) + 2 or (not self.know_prices()):
-            return False
-        each = self.brief.get('budget_scope') == 'each'
-        capped = isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool))
-        picks: dict[str, int] = {}
-        spend = 0.0
-        for number, item in enumerate(self.items, 1):
-            share = 1 if each else item.qty
-            pick = next((i for i in self.ranked_fits(number, picks) if not capped or (self.price_of(i) or 0.0) * share + (0.0 if each else spend) <= self.budget + 1e-09), None)
-            if not pick:
-                return False
-            picks[pick] = item.qty
-            spend += (self.price_of(pick) or 0.0) * share
-        now = self.cart_ids()
-        drop = [i for i in now if i not in picks]
-        if not drop and all((self.held_units(i) == n for i, n in picks.items())):
-            return False
-        if not self.run_cart(picks, drop, 1):
-            return False
-        self.trace.append({'kind': 'cart_rebuilt', 'lines': picks, 'dropped': drop})
-        return True
-
     def can_refuse(self) -> bool:
         refuse = self.roles.get('refuse')
         if not refuse:
@@ -12793,6 +12798,8 @@ class Ending:
         whole = self.whole_cart(holding)
         if self.finished or self.left() <= 0:
             return ''
+        if whole and buy and holding and self.end_repaired():
+            return ''
         if whole and buy and (holding or (self.cart_touched and (not fresh) and (self.left() >= self.limits.blind_buy_steps))):
             faults: list[str] = []
             args = _shape(dict(self.brief.get('buy_args') or {}), self.schemas.get(buy), 'args', faults)
@@ -12823,14 +12830,33 @@ class Ending:
                 if reply is not None:
                     self.buys += 1
                     self.observe(buy, reply.get('observation'))
-                    if self.rebuild_cart() and (not self.finished) and (self.left() > 0):
-                        last = self.act(buy, args)
-                        self.trace.append({'kind': 'rebuilt_buy', 'reply': _clip(last, 200)})
                     if self.finished or self.left() <= 0:
                         return ''
         if self.order_proven('finish'):
             return ''
         return self.decline_now(refuse)
+
+    def end_repaired(self) -> bool:
+        wrong = self.count_fixes()
+        fixed = self.fix_counts(wrong) if wrong else []
+        if fixed:
+            self.trace.append({'kind': 'end_counts_fixed', 'fixed': fixed})
+        faults = self.end_faults()
+        if not faults or self.finished:
+            return self.finished
+        self.trace.append({'kind': 'end_faults', 'faults': faults[:6]})
+        return self.order_proven('finish') or self.finished
+
+    def end_faults(self) -> list[str]:
+        self.adopt_labels()
+        cat_key = self.category_key()
+        ids = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0]
+        if not ids or not cat_key:
+            return []
+        known, label, owner = self.line_kinds(cat_key, ids)
+        faults = [f'{i} is sold out' for i in ids if self.sold_out(i)]
+        faults += [f'{i} states {prop} "{value}"' for i in ids for n in owner[i] for prop, value in self.forbidden_values(n) if self.states_value(i, prop, value)]
+        return self.price_faults(known, ids, owner, faults)
 
     def cart_holding(self):
         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
@@ -12968,20 +12994,22 @@ class Ending:
 
     def proven_basket(self) -> dict[str, int] | None:
         each = self.brief.get('budget_scope') == 'each'
-        picks: dict[str, int] = {}
-        spent = 0.0
         owned = self.line_items()
-        for number, item in enumerate(self.items, 1):
-            pool = self.proven_candidates(number, 0.0 if each else spent)
-            held = [i for i in pool if owned.get(i) == number]
-            pick = (held or pool or [''])[0]
-            if not pick:
-                return None
-            picks[pick] = picks.get(pick, 0) + item.qty
-            spent += (self.price_of(pick) or 0.0) * item.qty
-        if isinstance(self.budget, (int, float)) and (not each) and spent > self.budget + 1e-09:
-            return None
-        return picks
+        for held_first in (True, False):
+            picks: dict[str, int] = {}
+            spent = 0.0
+            for number, item in enumerate(self.items, 1):
+                pool = self.proven_candidates(number, 0.0 if each else spent)
+                held = [i for i in pool if owned.get(i) == number] if held_first else []
+                pick = (held or pool or [''])[0]
+                if not pick:
+                    break
+                picks[pick] = picks.get(pick, 0) + item.qty
+                spent += (self.price_of(pick) or 0.0) * item.qty
+            else:
+                if not (isinstance(self.budget, (int, float)) and (not each) and spent > self.budget + 1e-09):
+                    return picks
+        return None
 
     def cart_basket(self, picks: dict[str, int], why: str) -> bool | None:
         cart = self.roles.get('cart') or ''

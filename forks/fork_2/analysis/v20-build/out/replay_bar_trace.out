@@ -1,0 +1,11 @@
+race 51 t-ab6b4f744f Heron 0: the run ended declined (passed False); replayed to call 30; p-62f8634cad73 unavailable to the agent: True; flips: [('p-62f8634cad73', {'in_stock': 'True -> False'}, None)]
+race 51 t-ce5a839272 train 1: the run ended declined (passed False); replayed to call 23; p-4eb526cfad33 unavailable to the agent: True; flips: [('p-4eb526cfad33', {'in_stock': 'True -> False'}, None)]
+race 52 t-c5cf522d5b ghost-v2 0: the run ended declined (passed False); replayed to call 36; p-1c9372cf7be6 unavailable to the agent: True; flips: [('p-1c9372cf7be6', {'orderable': 'True -> False'}, None)]
+== t-ab6b4f744f Heron 0: cart {'p-62f8634cad73': 1} -> ('bought', ['p-fbc271792c37'])
+   needs: [(1, 'material: cotton')] | budget: None None
+    {'kind': 'end_faults', 'faults': "['p-62f8634cad73 is sold out']"}
+    {'kind': 'proven_order', 'why': 'finish', 'picks': "{'p-fbc271792c37': 1}"}
+== t-c5cf522d5b ghost-v2 0: cart {'p-1c9372cf7be6': 1} -> ('bought', ['p-9061a9e426cb'])
+   needs: [(1, 'storage: 256 gb')] | budget: None None
+    {'kind': 'end_faults', 'faults': "['p-1c9372cf7be6 is sold out']"}
+    {'kind': 'proven_order', 'why': 'finish', 'picks': "{'p-9061a9e426cb': 1}"}

@@ -19,7 +19,7 @@ for run in sys.argv[1:]:
     for path in glob.glob(os.path.join(run, 'events', '*.json')):
         raw = json.load(open(path))
         evs = [x for x in (raw if isinstance(raw, list) else raw.get('events', [])) if isinstance(x, dict)]
-        let = sum(1 for x in evs if x.get('kind') == 'loop_guess' and x['cost'] + x['v19'] > LINE >= x['cost'] + x['f'])
+        let = sum(1 for x in evs if x.get('kind') == 'loop_guess' and x['cost'] + x.get('full', x.get('v19', 0)) > LINE >= x['cost'] + x['f'])
         n += let
         e_n += let > 0
     print(f'{os.path.basename(run)}: loop calls F let through that v19 would have refused: {n}, in {e_n} episodes')
