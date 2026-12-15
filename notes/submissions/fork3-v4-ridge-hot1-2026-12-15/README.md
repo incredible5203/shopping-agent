@@ -85,7 +85,8 @@ This session read no wallet file, no key and no authenticated listing.
   itself ($5.00), as accepted for v0.
 - **Measured on these bytes** (J3 + J4, 153 episodes): $3.56 for the eight cells; one episode $0.0018 above the
   ceiling, within its last call's $0.0215.
-- **v0 in race 54:** no run stopped by the validator.
+- **v0 in race 54:** no run stopped by the validator: 180 of 180 episodes `finished` (race 54's bodies, Wesley's
+  harvest, read December 15), against XING v2's 49 stopped for a spent run key.
 
 ## 6. Recommendation
 

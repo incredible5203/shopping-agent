@@ -209,3 +209,18 @@ outputs). Ledger D-F3-v4: $7.5619.
   Freezing and submitting are decisions outside this build.
 - **The version number.** `build_fork.py --freeze` would write `agent_v1.py` (the next after `agent_v0.py`: v1 to v3
   were built and judged but never frozen), while the build logs name this build v4. The file name is put to the user.
+
+## After the freeze: is a rebuild needed? (December 15, after the replica check)
+
+**No.** Each question that could have reopened v4 was checked:
+
+| Question | Finding | Bearing on v4 |
+|---|---|---|
+| The shared replica changed between v3's and v4's judges (`cbb01439d`, fork_2 v20's I3) | Default cells unchanged: 306 recorded episodes of both judges replayed through the old and new code give identical digests ([check](../../notes/fork-diagnostics-2026-12-15/replica-i3-check-anthony.md)) | J3 + J4 (108 against 107) stand on the same cells |
+| The replica's "heard" defect (F1 of that check) | It sits in `ReplicaBasket.hearing`, used only under `ask_rule`; JC read hearing from the held-back value in the replies | JC's measure is unaffected |
+| The proposed fixes of F1-F3 | Default cells unchanged with them (306 identical digests) | none |
+| Race 54's bodies, R4 of v0's readout | **v0: 0 of 180 episodes stopped by the validator** (`finished` 180); XING v2: **49 of 180 stopped** (`budget_exhausted`); fork_2 v18 and `sasu_v8`: 0 | The guard holds; no stop condition. On the 63 tasks XING v2 finished twice, v0 passed 28 and XING v2 29; on the 27 tasks with a stopped XING v2 run, v0 3 and XING v2 1. The level, not the guard, separates the line from the anchor |
+| JC's pacing cells | In cells C and D the default pacing shopper refuses every list: the arm drew 56 refusals of real lists against v4's 41, and both drew refusals of one-property questions on "sweater or cardigan" (v4 16, the arm 12; the replica's "or" artifact) | **C stays out of v4 by its registered rule.** JC does not settle C under race-like pacing (a race answers about half the pairs where it paces, and 6 of 15 worlds do not pace): C is re-tested for the next version on the repaired one-item cells (`list_names` with `pacing_half`, and `no_pacing`), with hearing read from reply texts |
+
+**So v4 stays frozen as built.** The next changes (the interview's reach, R1; C re-tested; R4-R6 of the plan) go to the
+next version.
