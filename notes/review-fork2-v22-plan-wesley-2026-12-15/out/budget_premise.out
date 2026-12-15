@@ -1,0 +1,18 @@
+run folders read 2882; episodes with a brief budget and an order 31349
+(budget scope "each": the order total is compared with a per-item budget, so the "above" counts of those rows are not violations; per-line prices are not in the episode record. R1 found no race request with "each".)
+fork_2 (its versions and trial arms); basket, budget scope each: orders 4; judged correct 4; above the budget the agent read 1; of those judged correct 1
+      e.g. run04-v8-vs-f2-basket2-race48 t-56b3551396+t-58da11237f: read budget 2500 cents, charged 2750, items 2
+fork_2 (its versions and trial arms); basket, budget scope total: orders 244; judged correct 74; above the budget the agent read 0; of those judged correct 0
+fork_2 (its versions and trial arms); one item, budget scope each: orders 2; judged correct 0; above the budget the agent read 0; of those judged correct 0
+fork_2 (its versions and trial arms); one item, budget scope total: orders 17692; judged correct 12822; above the budget the agent read 0; of those judged correct 0
+the source (sasu_v8 and its control arms); basket, budget scope each: orders 187; judged correct 113; above the budget the agent read 22; of those judged correct 15
+      e.g. K2-ctl-s0 t-b47de9595e+t-b834e3e526: read budget 4800 US cents, charged 4930, items 2
+      e.g. K2-ctl-s1 t-9bcd8e8a37+t-9dd842ad5e: read budget 715 US cents, charged 774, items 2
+      e.g. K3-wide-s3 t-b47de9595e+t-b834e3e526+t-dea5de2a48: read budget 4800 US cents, charged 5087, items 3
+      e.g. K2-ctlgc-s1 t-b47de9595e+t-b834e3e526: read budget 4800 US cents, charged 4930, items 2
+      e.g. K2-ctl-s0 t-b47de9595e+t-b834e3e526: read budget 4800 US cents, charged 4930, items 2
+      e.g. K2-ctl-s1 t-9bcd8e8a37+t-9dd842ad5e: read budget 715 US cents, charged 774, items 2
+the source (sasu_v8 and its control arms); basket, budget scope total: orders 482; judged correct 158; above the budget the agent read 1; of those judged correct 1
+      e.g. run04-v8-vs-f2-basket2-race48 t-4c419a2ae3+t-52bddabbe7: read budget 396 cents, charged 12716, items 2
+the source (sasu_v8 and its control arms); one item, budget scope total: orders 12738; judged correct 8241; above the budget the agent read 0; of those judged correct 0
+budget units as read: {'US cents': 28233, 'cents': 3116}

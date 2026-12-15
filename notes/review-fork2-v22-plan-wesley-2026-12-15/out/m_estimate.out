@@ -1,0 +1,11 @@
+X0:t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c4: the call after the cut is loop call 22: prompt 58406 tokens, cached 3786, written 53795, completion 831; billed $0.00726 (prompt $0.00684, completion $0.00042)
+   earlier loop calls: 21; their cached share 92%; highest prompt rate $0.1102 a million tokens; highest completion $0.00108
+   rate: the highest rate of the kind so far, $0.1102 a million tokens:
+      with the earlier calls' highest completion: 1.25 x (58406 x rate + $0.00108) = $0.00939; bill / estimate 0.77
+      with the call's own completion: 1.25 x (58406 x rate + $0.00042) = $0.00856; bill / estimate 0.85
+   rate: the mean rate of the kind so far (prompt cost over prompt tokens), $0.0186 a million tokens:
+      with the earlier calls' highest completion: 1.25 x (58406 x rate + $0.00108) = $0.00271; bill / estimate 2.68
+      with the call's own completion: 1.25 x (58406 x rate + $0.00042) = $0.00188; bill / estimate 3.86
+   rate: the last call's rate, $0.0156 a million tokens:
+      with the earlier calls' highest completion: 1.25 x (58406 x rate + $0.00108) = $0.00248; bill / estimate 2.93
+      with the call's own completion: 1.25 x (58406 x rate + $0.00042) = $0.00166; bill / estimate 4.39
