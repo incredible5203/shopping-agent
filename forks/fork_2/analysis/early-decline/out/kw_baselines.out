@@ -1,0 +1,62 @@
+688 baskets read; 0 set apart (the runner capped calls in them): 
+per cell and arm: baskets; correct; declined; early declines (starved / model's / other); starved endings at any step; baskets with a loop refusal; with any refused call; baskets where the model tried to decline (attempts); light plans; medians of loop calls, cost, end clock, share of max_steps
+   K3   capl   36; correct 17; declined  1; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  9; tried to decline  9 (10); light plans 36; loop calls 8.0, cost $0.0156, end 74.0 s, steps 0.43
+   K3   ctl    36; correct 12; declined  6; early  2 (1 / 1 / 0); starved  2; loop refusals  2; any refusal 15; tried to decline  7 (17); light plans 32; loop calls 7.5, cost $0.0168, end 78.0 s, steps 0.61
+   K3   ej4    36; correct 19; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  1; any refusal 11; tried to decline  5 (5); light plans 36; loop calls 7.0, cost $0.0146, end 72.0 s, steps 0.38
+   K3   epm    36; correct 17; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  2; any refusal 10; tried to decline  9 (12); light plans 36; loop calls 6.0, cost $0.0179, end 64.0 s, steps 0.55
+   K3   v17    36; correct 18; declined  1; early  0 (0 / 0 / 0); starved  1; loop refusals  2; any refusal 11; tried to decline  6 (10); light plans 36; loop calls 5.5, cost $0.0166, end 64.0 s, steps 0.51
+   K3   v18    36; correct 19; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  8; tried to decline  9 (14); light plans 36; loop calls 7.0, cost $0.0168, end 75.0 s, steps 0.41
+   K3   v18b   36; correct 21; declined  1; early  1 (1 / 0 / 0); starved  1; loop refusals  2; any refusal  6; tried to decline  4 (7); light plans 36; loop calls 4.5, cost $0.0129, end 58.0 s, steps 0.27
+   K3   v18j4  36; correct 20; declined  1; early  0 (0 / 0 / 0); starved  1; loop refusals  3; any refusal 17; tried to decline  7 (12); light plans 36; loop calls 5.0, cost $0.0136, end 65.0 s, steps 0.29
+   K3   v18ref  36; correct 16; declined  2; early  0 (0 / 0 / 0); starved  2; loop refusals  2; any refusal 10; tried to decline  6 (7); light plans 36; loop calls 5.5, cost $0.0172, end 66.0 s, steps 0.34
+   K3   wide   36; correct 12; declined  4; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  3; tried to decline  8 (17); light plans  0; loop calls 6.5, cost $0.0332, end 67.0 s, steps 0.58
+   K4   capl   48; correct 14; declined  4; early  1 (0 / 1 / 0); starved  0; loop refusals  0; any refusal 17; tried to decline 12 (30); light plans 48; loop calls 5.0, cost $0.0132, end 76.0 s, steps 0.6
+   K4   v18    48; correct 12; declined  4; early  1 (0 / 1 / 0); starved  1; loop refusals  1; any refusal 18; tried to decline  9 (28); light plans 48; loop calls 6.0, cost $0.0126, end 77.0 s, steps 0.34
+   K4   v18b   48; correct 16; declined  2; early  0 (0 / 0 / 0); starved  0; loop refusals  3; any refusal 20; tried to decline  6 (9); light plans 48; loop calls 5.0, cost $0.013, end 76.0 s, steps 0.55
+   K5   capl   40; correct  8; declined  2; early  0 (0 / 0 / 0); starved  0; loop refusals  1; any refusal 17; tried to decline  7 (20); light plans 40; loop calls 5.0, cost $0.0164, end 92.0 s, steps 0.53
+   K5   v18    40; correct 11; declined  2; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal 14; tried to decline  8 (14); light plans 40; loop calls 5.0, cost $0.0154, end 92.0 s, steps 0.48
+   K5   v18b   40; correct  9; declined  4; early  0 (0 / 0 / 0); starved  4; loop refusals  8; any refusal 20; tried to decline 10 (12); light plans 40; loop calls 5.5, cost $0.0171, end 100.0 s, steps 0.54
+   K6   v19    16; correct  1; declined  2; early  1 (1 / 0 / 0); starved  2; loop refusals  4; any refusal  9; tried to decline  4 (6); light plans 16; loop calls 7.0, cost $0.0187, end 110.0 s, steps 0.53
+   K6   v21    16; correct  1; declined  1; early  0 (0 / 0 / 0); starved  1; loop refusals  3; any refusal 10; tried to decline  4 (9); light plans 16; loop calls 5.5, cost $0.0179, end 96.0 s, steps 0.57
+   KL6  v21    16; correct  0; declined  2; early  0 (0 / 0 / 0); starved  1; loop refusals  2; any refusal  5; tried to decline  4 (9); light plans 16; loop calls 7.0, cost $0.019, end 103.0 s, steps 0.59
+   KP6  v21    16; correct  2; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  1; any refusal  6; tried to decline  3 (5); light plans 16; loop calls 7.0, cost $0.0195, end 109.0 s, steps 0.49
+every declined basket:
+   K3-capl-s3     model's  late   94/98 steps, loop calls 10, cost $0.0203, end 110 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K3-ctl-s0      model's  late   86/98 steps, loop calls 15, cost $0.0222, end 123 s, refused calls 1 (loop refusals 0), decline attempts 5, holds 0, last part run_calls
+   K3-ctl-s1      model's  late   94/98 steps, loop calls  6, cost $0.0165, end 94 s, refused calls 1 (loop refusals 0), decline attempts 1, holds 0, last part run_calls
+   K3-ctl-s1      starved  early  56/98 steps, loop calls 23, cost $0.0309, end 151 s, refused calls 16 (loop refusals 8), decline attempts 0, holds 0, last part finish
+   K3-ctl-s2      model's  early  37/98 steps, loop calls 11, cost $0.0230, end 92 s, refused calls 0 (loop refusals 0), decline attempts 7, holds 2, last part run_calls
+   K3-ctl-s2      starved  late   70/98 steps, loop calls 17, cost $0.0297, end 154 s, refused calls 8 (loop refusals 4), decline attempts 1, holds 0, last part finish
+   K3-ctl-s3      model's  late   94/98 steps, loop calls 13, cost $0.0255, end 148 s, refused calls 1 (loop refusals 0), decline attempts 1, holds 0, last part run_calls
+   K3-v17-s2      starved  late   75/98 steps, loop calls 23, cost $0.0297, end 159 s, refused calls 16 (loop refusals 8), decline attempts 0, holds 0, last part finish
+   K3-v18b-s2     starved  early  68/98 steps, loop calls 21, cost $0.0297, end 155 s, refused calls 16 (loop refusals 8), decline attempts 0, holds 0, last part finish
+   K3-v18j4-s2    starved  late   72/98 steps, loop calls 22, cost $0.0291, end 156 s, refused calls 16 (loop refusals 8), decline attempts 0, holds 0, last part finish
+   K3-v18ref-s2   starved  late   90/98 steps, loop calls 20, cost $0.0311, end 150 s, refused calls 12 (loop refusals 6), decline attempts 1, holds 0, last part finish
+   K3-v18ref-s3   starved  late   83/98 steps, loop calls 19, cost $0.0296, end 156 s, refused calls 14 (loop refusals 7), decline attempts 1, holds 0, last part finish
+   K3-wide-s0     model's  late   92/98 steps, loop calls 15, cost $0.0343, end 133 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K3-wide-s1     model's  late   91/98 steps, loop calls 12, cost $0.0311, end 101 s, refused calls 0 (loop refusals 0), decline attempts 5, holds 0, last part run_calls
+   K3-wide-s2     model's  late   94/98 steps, loop calls 19, cost $0.0481, end 179 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K3-wide-s3     model's  late   91/98 steps, loop calls  8, cost $0.0308, end 88 s, refused calls 0 (loop refusals 0), decline attempts 3, holds 0, last part run_calls
+   K4-capl-s4     model's  late  102/128 steps, loop calls 22, cost $0.0356, end 179 s, refused calls 0 (loop refusals 0), decline attempts 5, holds 2, last part run_calls
+   K4-capl-s5     model's  late  106/128 steps, loop calls 16, cost $0.0328, end 167 s, refused calls 0 (loop refusals 0), decline attempts 5, holds 2, last part run_calls
+   K4-capl-s6     model's  early  73/128 steps, loop calls 24, cost $0.0378, end 182 s, refused calls 0 (loop refusals 0), decline attempts 4, holds 1, last part run_calls
+   K4-capl-s7     model's  late   95/128 steps, loop calls 14, cost $0.0315, end 163 s, refused calls 0 (loop refusals 0), decline attempts 5, holds 2, last part run_calls
+   K4-v18-s4      model's  late  121/128 steps, loop calls 14, cost $0.0311, end 167 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K4-v18-s6      starved  late  107/128 steps, loop calls 20, cost $0.0408, end 192 s, refused calls 6 (loop refusals 3), decline attempts 2, holds 1, last part finish
+   K4-v18-s7      model's  early  71/128 steps, loop calls 16, cost $0.0291, end 145 s, refused calls 1 (loop refusals 0), decline attempts 6, holds 2, last part run_calls
+   K4-v18-s7      model's  late  122/128 steps, loop calls 13, cost $0.0256, end 134 s, refused calls 0 (loop refusals 0), decline attempts 3, holds 0, last part run_calls
+   K4-v18b-s1     model's  late  121/128 steps, loop calls 12, cost $0.0266, end 134 s, refused calls 0 (loop refusals 0), decline attempts 3, holds 0, last part run_calls
+   K4-v18b-s2     model's  late  122/128 steps, loop calls 15, cost $0.0283, end 152 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K5-capl-s1     model's  late  149/158 steps, loop calls 18, cost $0.0347, end 178 s, refused calls 0 (loop refusals 0), decline attempts 4, holds 0, last part run_calls
+   K5-capl-s5     model's  late  152/158 steps, loop calls 19, cost $0.0382, end 193 s, refused calls 0 (loop refusals 0), decline attempts 4, holds 0, last part run_calls
+   K5-v18-s0      model's  late  150/158 steps, loop calls 15, cost $0.0340, end 177 s, refused calls 0 (loop refusals 0), decline attempts 4, holds 1, last part run_calls
+   K5-v18-s3      model's  late  152/158 steps, loop calls 12, cost $0.0337, end 171 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   K5-v18b-s1     starved  late  135/158 steps, loop calls 12, cost $0.0315, end 159 s, refused calls 6 (loop refusals 3), decline attempts 1, holds 0, last part finish
+   K5-v18b-s2     starved  late  125/158 steps, loop calls 10, cost $0.0322, end 183 s, refused calls 6 (loop refusals 3), decline attempts 2, holds 0, last part finish
+   K5-v18b-s3     starved  late  131/158 steps, loop calls 12, cost $0.0309, end 157 s, refused calls 6 (loop refusals 3), decline attempts 1, holds 0, last part finish
+   K5-v18b-s4     starved  late  120/158 steps, loop calls 14, cost $0.0306, end 156 s, refused calls 6 (loop refusals 3), decline attempts 1, holds 0, last part finish
+   K6-v19-s1      starved  early 128/188 steps, loop calls 15, cost $0.0393, end 169 s, refused calls 2 (loop refusals 1), decline attempts 1, holds 0, last part finish
+   K6-v19-s2      starved  late  148/188 steps, loop calls 15, cost $0.0375, end 150 s, refused calls 2 (loop refusals 1), decline attempts 1, holds 0, last part finish
+   K6-v21-s1      starved  late  168/188 steps, loop calls 15, cost $0.0448, end 190 s, refused calls 2 (loop refusals 1), decline attempts 2, holds 0, last part finish; F estimates 14 (median full $0.0094, F $0.0059)
+   KL6-v21-s0     starved  late  165/188 steps, loop calls 19, cost $0.0412, end 153 s, refused calls 2 (loop refusals 1), decline attempts 1, holds 0, last part finish; F estimates 17 (median full $0.0094, F $0.0054)
+   KL6-v21-s2     model's  late  164/188 steps, loop calls 15, cost $0.0437, end 180 s, refused calls 0 (loop refusals 0), decline attempts 5, holds 1, last part run_calls; F estimates 12 (median full $0.01, F $0.006)

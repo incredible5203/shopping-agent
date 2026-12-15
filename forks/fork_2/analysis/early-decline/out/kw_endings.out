@@ -1,0 +1,17 @@
+84 baskets read; 5 set apart (the runner capped calls in them): KW4-src-s0 (24 calls, declined, 48/128 steps), KW4-src-s1 (20 calls, placed_order, 121/128 steps), KW4-src-s1 (28 calls, declined, 38/128 steps), KW6-src-s0 (12 calls, placed_order, 164/188 steps), KW6-src-s1 (12 calls, declined, 84/188 steps)
+per cell and arm: baskets; correct; declined; early declines (starved / model's / other); starved endings at any step; baskets with a loop refusal; with any refused call; baskets where the model tried to decline (attempts); light plans; medians of loop calls, cost, end clock, share of max_steps
+   KW4  src     9; correct  1; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  0; tried to decline  0 (0); light plans  0; loop calls 5, cost $0.0492, end 87.0 s, steps 0.72
+   KW4  v18    12; correct  3; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  7; tried to decline  2 (3); light plans 12; loop calls 5.0, cost $0.0135, end 76.0 s, steps 0.54
+   KW4  v21    12; correct  3; declined  0; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  5; tried to decline  2 (2); light plans 12; loop calls 6.5, cost $0.0134, end 78.0 s, steps 0.32
+   KW6  src    14; correct  0; declined  2; early  0 (0 / 0 / 0); starved  0; loop refusals  0; any refusal  0; tried to decline  2 (3); light plans  0; loop calls 7.5, cost $0.0612, end 100.0 s, steps 0.53
+   KW6  v18    16; correct  1; declined  1; early  1 (1 / 0 / 0); starved  1; loop refusals  4; any refusal 10; tried to decline  3 (3); light plans 16; loop calls 8.0, cost $0.021, end 110.0 s, steps 0.51
+   KW6  v21    16; correct  1; declined  1; early  1 (1 / 0 / 0); starved  1; loop refusals  2; any refusal  8; tried to decline  2 (2); light plans 16; loop calls 7.0, cost $0.0199, end 111.0 s, steps 0.46
+every declined basket:
+   KW6-src-s2     model's  late  169/188 steps, loop calls 10, cost $0.0763, end 218 s, refused calls 0 (loop refusals 0), decline attempts 2, holds 0, last part run_calls
+   KW6-src-s3     model's  late  181/188 steps, loop calls 13, cost $0.0659, end 216 s, refused calls 0 (loop refusals 0), decline attempts 1, holds 0, last part run_calls
+   KW6-v18-s2     starved  early 125/188 steps, loop calls 10, cost $0.0396, end 160 s, refused calls 12 (loop refusals 6), decline attempts 1, holds 0, last part finish
+   KW6-v21-s3     starved  early  71/188 steps, loop calls 18, cost $0.0427, end 135 s, refused calls 2 (loop refusals 1), decline attempts 0, holds 0, last part finish; F estimates 14 (median full $0.0104, F $0.0065)
+registered expectations (section 9), on the KW cells:
+   E1 v18 has at least 2 starved endings: 1 of 28 -> not met
+   E2 v21 has fewer starved endings than v18: 1 against 1 -> not met
+   E3 the source has none: 0 of 23 -> met

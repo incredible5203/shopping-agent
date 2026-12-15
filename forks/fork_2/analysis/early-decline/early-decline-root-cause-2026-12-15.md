@@ -31,7 +31,9 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 - [fetch_problem_logs.py](fetch_problem_logs.py) ([out](out/fetch_problem_logs.out)) and
   [fetch_problems.py](fetch_problems.py) ([out](out/fetch_problems.out)): the requests to ORO's public API
   (section 8);
-- [run_cell_ed.sh](run_cell_ed.sh) and [run_wave.sh](run_wave.sh): the paid test (section 9).
+- [run_cell_ed.sh](run_cell_ed.sh) and [run_wave.sh](run_wave.sh): the paid test (section 9), read by
+  [kw_endings.py](kw_endings.py) ([out](out/kw_endings.out); the four-listing baselines in
+  [out](out/kw_baselines.out)).
 
 ## In brief
 
@@ -72,7 +74,8 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 
    The replica seldom gets there. Its baskets need a median of 6 loop calls, and its observations are half the size of
    most race worlds' observations.
-6. **Most likely cause: the check starves the loop on race-sized prompts** (INFERRED).
+6. **The cause favoured before the paid test: the check starves the loop on race-sized prompts** (INFERRED; the
+   paid test did not confirm it, point 10).
    - **The mechanism:** the loop's estimate is built from the highest prompt cost per character seen in the episode,
      which comes from uncached calls. The loop's prompt is 94-97% cached, so its real cost per character is about 14%
      of that rate. The estimate grows with the prompt. On race-sized prompts it refuses the loop's call while real
@@ -95,15 +98,24 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 8. **What it costs is small** (MEASURED). On the tasks where `train` declined early, the rest of the field passed 86
    of 2,498 runs (3.4%) and the source 5 of 124 (4.0%, all in race 53). Ending those runs the source's way could win
    about one pass a race at most.
-9. **v21 already carries the repair for the most likely cause, untested in a race.** F′ estimates the loop's call
-   from the cached prefix when it is unchanged ([`agent_v21.py`](../../agent_v21.py) line 2146).
-10. **Next** ([section 8](#8-next)):
-    - **Done: our own race-episode logs are not served.** The user approved the request. ORO answered 404, "Problem
-      logs not found", for two early declines, one on each validator.
-    - **Done: the public problem lists carry no time or calls.** The user approved both requests. The endpoint now
-      lists the current suite's 30 qualifying problems, with no validator results.
-    - **Running: the paid test on race-sized prompts,** approved by the user and registered before the run
-      ([section 9](#9-the-paid-test-on-race-sized-prompts-registered-before-the-run)).
+9. **v21 already carries the repair for the starved loop, untested in a race.** F′ estimates the loop's call from the
+   cached prefix when it is unchanged ([`agent_v21.py`](../../agent_v21.py) line 2146).
+10. **The probes** ([section 8](#8-next)):
+    - **Our own race-episode logs are not served.** The user approved the request. ORO answered 404, "Problem logs not
+      found", for two early declines, one on each validator.
+    - **The public problem lists carry no time or calls.** The user approved both requests. The endpoint now lists the
+      current suite's 30 qualifying problems, with no validator results.
+    - **The paid test did not confirm the starved loop** ([section 9](#9-the-paid-test-on-race-sized-prompts-registered-before-the-run);
+      $2.67). On replica baskets with race-sized pages, v18 starved in 1 basket of 28 and v21 in 1 of 28, short of
+      the registered expectation. The source never starved (0 of 23).
+    - **Why that does not settle it:** with eight listings a page the loop still makes only 7-8 calls a basket, so
+      its prompt never grows as in a long race search. The money explanation is weaker, not refuted, and the race's
+      cause stays open between it and the model's own decline.
+11. **A side finding of the test.** The fork plans every basket of three items or more on the light model, at its
+    line, because the heavy plan's check sets aside $0.00015 for every step left. The source plans on the heavy
+    model. On the replica this does not lower the fork's correct orders.
+12. **The recommendation:** stop the search for the cause. Its value is small (point 8). Carry the cheap repairs that
+    make the money route harmless, whatever its race frequency (section 8).
 
 ## 1. Who ends early, and how (MEASURED)
 
@@ -241,12 +253,22 @@ million tokens (part 3).
 | **The check starves the loop** (the most likely) | Only in the fork, and the only fork-only route that can end a run early. Set by content, which fits the twins. The main cause of the replica's early declines (13 of 16). Its estimate grows with the prompt, and race prompts grow about twice as fast as the replica's. The source has no check and searches about twice as long after the shared start | No race trace carries cost. v18's extra $0.0112 should have bought several more loop calls, yet D2 stayed at 23-24%, and race 54's early declines are shorter after the shared start than race 53's (different tasks). Race 53's `w-3c4469` (replica-sized observations) still has 20% early declines |
 | **The model's own decline** | 3 of the replica's 16. The fork's brief, plan and messages during the run differ from the source's | Its decline rules and the loop's system prompt are the source's. The bodies cannot tell it from a starved loop |
 
-**Conclusion.**
+**Conclusion before the paid test.**
 - **The most likely cause:** the check before calls, with its cache-blind estimate, starves the loop on race-sized
   prompts before the run's steps are used. `finish` then declines the short cart.
 - **What remains possible:** the measures against it are real, so the model's own declines may account for part of
   the gap.
 - **What would settle it:** a race trace with cost (section 8).
+
+**After the paid test (section 9).** Its registered prediction failed: on race-sized pages the check starved v18's
+loop in 1 basket of 28. That one ending also began with the model's own attempt to decline. The test reproduced
+race-sized pages, not race-length searches, so the starved loop is weakened but not refuted.
+
+**The cause of the race's extra early declines stays open,** between:
+- a loop starved in long searches;
+- the model's own decline.
+
+No public source and no affordable test separates them.
 
 ## 7. What it costs (MEASURED)
 
@@ -298,12 +320,19 @@ opened (Wesley's race-53 decline-reach readout).
 3. **Paid, running (approved by the user):** replica baskets with race-sized observations
    ([section 9](#9-the-paid-test-on-race-sized-prompts-registered-before-the-run)). No shared file is changed.
 
-**Repair directions for a next version, whatever the probes show:**
+**Repair directions for a next version, whatever the probes show.** Each is cheap, and each makes the money route
+harmless whatever its race frequency:
 - **Keep v21's F′** (the cached-prefix estimate of the loop's call).
 - **One state for a starved loop** (Wesley's F3, point 8). When the check refuses the loop's call, the loop ends at
   once and the completion runs with the steps and money left. No 10-second waits.
 - **The estimate's rate per kind of call,** not the highest rate the episode has seen.
 - **The priority stays low** (section 7). The clock rules and decline holds are the source's and are not the subject.
+
+**Recommendation after the paid test (section 9).**
+- **Stop the search for the cause here.** Neither the public API nor an affordable test separates the two remaining
+  explanations, and the most it could win is about one pass a race.
+- **The light plan is a measured difference, not a repair to make blind.** The fork plans every basket on the light
+  model at its line. Whether the heavy plan helps in races is not known, and on the replica it does not.
 
 ## 9. The paid test on race-sized prompts (registered before the run)
 
@@ -351,6 +380,63 @@ seldom starves the loop there.
   model's own decline becomes the likelier cause.
 - **If E1 holds and E2 fails:** F′ does not repair it, and the starved state of section 8's repair directions comes
   first.
+
+### The results (added after the run)
+
+**The run.** December 15, 16:57-17:41 UTC, on build `7e3301b33`. All 18 runs exited 0, giving 84 baskets.
+- **The cost:** $2.6738 (the source $1.5127, v18 $0.5902, v21 $0.5708).
+- **The ledger:** D-F2-1 now stands at **$40.0311 of $43**.
+- **Readers:** [kw_endings.py](kw_endings.py) ([out](out/kw_endings.out)), with the same reader on the four-listing
+  baskets of the same arms ([out](out/kw_baselines.out)).
+
+**A fault of the test, set apart.** In 5 of the source's 28 baskets the runner refused 96 calls, because the run's cap
+could not reserve them; the agent saw them as failed calls.
+- **Why:** the source spends 3-4 times what the fork spends on a basket ($0.049-0.061 against $0.013-0.021, medians),
+  so its run cap of $0.36 was too low.
+- **What it affected:** its 3 early declines were all in those baskets, and say nothing about the source.
+- **What was done:** they are left out below.
+
+| Cell, arm | Baskets | Correct | Declined | Early declines (starved / model's / other) | Starved at any step | Baskets with a refused loop call | Baskets where the model tried to decline | Light plans | Median loop calls, cost, end clock |
+|---|---|---|---|---|---|---|---|---|---|
+| KW4, v18 | 12 | 3 | 0 | 0 | 0 | 0 | 2 | 12 | 5, $0.0135, 76 s |
+| KW4, v21 | 12 | 3 | 0 | 0 | 0 | 0 | 2 | 12 | 6.5, $0.0134, 78 s |
+| KW4, source | 9 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5, $0.0492, 87 s |
+| KW6, v18 | 16 | 1 | 1 | 1 (1 / 0 / 0) | 1 | 4 | 3 | 16 | 8, $0.0210, 110 s |
+| KW6, v21 | 16 | 1 | 1 | 1 (1 / 0 / 0) | 1 | 2 | 2 | 16 | 7, $0.0199, 111 s |
+| KW6, source | 14 | 0 | 2 | 0 | 0 | 0 | 2 | 0 | 7.5, $0.0612, 100 s |
+
+**The expectations.**
+- **E1 not met:** v18 starved in 1 basket of 28.
+- **E2 not met:** v21 starved in 1, as v18 did.
+- **E3 met:** the source never starved (0 of 23).
+
+**The two starved endings.**
+- **v18, KW6 seed 2.**
+  - At 102 seconds the model itself called the refusal ("Items 3 and 6 have no fitting listing…"). The code did not
+    let it through.
+  - From about 130 seconds the check refused the loop's calls, with $0.0396 spent.
+  - `finish` declined at 160 seconds, at step 125 of 188.
+- **v21, KW6 seed 3.**
+  - At 135 seconds, with $0.0427 spent, the check refused the loop's call on F′'s estimate of $0.0065.
+  - The money had run out; the estimate was not inflated (the old one would have been $0.0104).
+  - `finish` declined at step 71 of 188.
+
+**The reading, as registered.** The starved loop's prediction fails on the replica with race-sized pages.
+- **Why it is not refuted:** even with eight listings a page the loop makes only 7-8 calls a basket (median), so its
+  prompt never grows as in a long race search. The test reproduced race-sized pages, not race-length searches.
+- **The baseline:** eight-listing pages did not make starving more common
+  ([out](out/kw_baselines.out)). On four-listing six-item baskets v19 starved in 2 of 16 and v21 in 1 of 16, and on
+  baskets of 3-5 items v18 starved in 1 of 124.
+
+**Side findings.**
+- **The light plan.** Every arm at the fork's line planned nearly every basket on the light model, on four-listing
+  pages too. `wide`, the fork's rules at the source's line, never did.
+  - **Why:** `heavy_plan_fits` sets aside $0.00015 for every step left. On a basket of 98-188 steps that alone takes
+    $0.015-0.028 of the $0.0377 heavy ceiling.
+  - **Effect on the replica:** none on correct orders. On K3, v18 ordered correctly in 19 of 36, `wide` in 12 of 36.
+- **The money gap.** The source spends 3-4 times what the fork spends on a basket.
+- **The model's own decline attempts are close.** The model tried to decline in 5 of 28 baskets for v18, 4 of 28 for
+  v21 and 2 of 23 for the source.
 
 ## Limits
 
