@@ -88,7 +88,10 @@ class ReplicaBasket(RW.ReplicaWorld):
                 part.shopper = RW.SubjectShopper(part.task, part.store.shopper_model)
         self.aisles = [aisle_of(task, self.store) for task in tasks]
         self.kinds = [_words(RW.L.GoalSpec.load(task).kind) | _words(aisle) for task, aisle in zip(tasks, self.aisles)]
-        body = " Also, ".join(_strip_rules(part.task["goal_text"]) for part in self.parts)
+        texts = [_strip_rules(part.task["goal_text"]) for part in self.parts]
+        if "tied_budgets" in self.variants:
+            texts = [f"For the {RW.L.GoalSpec.load(task).kind}: {text}" for task, text in zip(tasks, texts)]
+        body = " Also, ".join(texts)
         self.query = (f"I need {len(tasks)} things this time. {body} Total of 3 messages from your side, no more. "
                       f"Wrap up inside {steps} steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute.")
         if "pacing_shopper" in self.variants:
@@ -104,11 +107,46 @@ class ReplicaBasket(RW.ReplicaWorld):
             best = touched[0] if touched else 0
         return best
 
+    def item_names(self):
+        return [name for task in self.tasks for name in RW.item_names_of(task)]
+
     def _contact_customer(self, args):
         index = self.part_for(str(args.get("note_text") or ""))
         self.routed.append(self.tasks[index])
         self.shopper = self.parts[index].shopper
-        return super()._contact_customer(args)
+        before = len(self.shopper_log)
+        out = super()._contact_customer(args)
+        needs = list(self.parts[index].task.get("hidden_needs") or [])
+        if ("not_followed" in self.variants and len(self.shopper_log) > before
+                and (self.shopper_log[-1].get("kind") in ("generic", "subject_decoy")
+                     or (self.shopper_log[-1].get("kind") == "recorded"
+                         and not any(RW.SubjectShopper._is_reveal(self.replies[-1], need) for need in needs)))):
+            text, at = str(args.get("note_text") or ""), len(self.messages) - 1
+            reply = RW.CONFUSED_REPLIES[int(RW._unit_draw("not_followed", self.tasks[index], text, at) * len(RW.CONFUSED_REPLIES))
+                                        % len(RW.CONFUSED_REPLIES)]
+            self.replies[-1] = reply
+            self.shopper_log[-1]["kind"] = "not_followed"
+            out = {"value": reply}
+        return out
+
+    def hearing(self, k):
+        """For goal k: its held-back points, and of them those a routed message named, led with, and heard revealed."""
+        part = self.parts[k]
+        needs = list(part.task.get("hidden_needs") or [])
+        sent = [(i, text) for i, text in enumerate(self.messages) if i < len(self.routed) and self.routed[i] == self.tasks[k]]
+        kinds = {row["message_index"]: row.get("kind") for row in self.shopper_log}
+        asked, led, heard = set(), set(), set()
+        for n, need in enumerate(needs):
+            labels = [need.get("field", "")] + list(need.get("aliases") or [])
+            for i, text in sent:
+                if any(RW.names_property(text, label) for label in labels if label):
+                    asked.add(n)
+                    listed = RW.listed_properties(text)
+                    if not listed or any(RW.names_property(listed[0], label) for label in labels if label):
+                        led.add(n)
+                    if kinds.get(i) == "hidden_need":
+                        heard.add(n)
+        return {"points": len(needs), "asked": len(asked), "led": len(led), "heard": len(heard)}
 
     def basket_verdict(self) -> dict:
         out = {"tasks": self.tasks, "finished": bool(self.orders or self.declines), "declined": bool(self.declines),
@@ -138,7 +176,12 @@ class ReplicaBasket(RW.ReplicaWorld):
                             "charged": sum((_row(self.store, l["id"]).get("price") or 0) * int(l.get("how_many") or 1) for l in lines)}]
             part.declines, part.finished, part.end_reason, part.termination_code = [], True, "finished", "placed_order"
             verdict = RW.judge(part)
-            parts.append({"task": part.task_id, "category": verdict.category, "basis": getattr(verdict, "basis", "")})
+            row = {"task": part.task_id, "category": verdict.category, "basis": getattr(verdict, "basis", "")}
+            if "ask_rule" in self.variants:
+                row.update(self.hearing(k))
+                if row["points"] and row["asked"] < row["points"] and row["category"] == "correct":
+                    row.update(category="point_not_asked", judged=verdict.category)
+            parts.append(row)
         complete = extra == 0 and all(p["category"] == "correct" for p in parts)
         out.update(items_covered=sum(len(v) == 1 for v in assigned.values()), extra_lines=extra, parts=parts,
                    complete=complete, unjudged=sum(p["category"] == "unjudged" for p in parts))

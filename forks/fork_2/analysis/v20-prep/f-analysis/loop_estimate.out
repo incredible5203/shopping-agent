@@ -1,0 +1,25 @@
+run folders 94; episodes 1568; light-model loop rows 10177
+fitted prices per token: new 1.055e-07, cache read 1.065e-08, cache write 1.281e-07, completion 2.737e-07
+fit residual: median |r| $0.000014, largest |r| $0.000165
+
+loop calls judged (light model, with an earlier loop call in the episode): 8609
+  guard estimate / actual cost (approximated): median 4.1, p10 2.1, p90 7.7
+  cache-aware estimate / actual cost: median 1.34, p10 0.82, p90 2.17
+  calls costing more than the cache-aware estimate: 1892 of 8609 (21.98%)
+  by how much: median $0.00006, largest $0.00072; actual / estimate up to 1.90
+    excess $0.00072: forks/fork_2/eval/run74-f2v16-subject-replica/events/X0-t-a9bf915ffc.json | in 11425, cached 7223, previous loop in 7225 | actual $0.00160, estimate $0.00088
+    excess $0.00064: forks/fork_2/eval/run37-f2v3-replica/events/X0-t-a9bf915ffc.json | in 11456, cached 7223, previous loop in 7225 | actual $0.00153, estimate $0.00088
+    excess $0.00051: forks/fork_2/eval/run19-f2pn-replica/events/X0-t-a9bf915ffc.json | in 11475, cached 7233, previous loop in 7235 | actual $0.00140, estimate $0.00089
+    excess $0.00050: forks/fork_2/eval/run23-f2next-replica/events/X0-t-a9bf915ffc.json | in 11400, cached 7217, previous loop in 7219 | actual $0.00135, estimate $0.00086
+    excess $0.00048: forks/fork_2/eval/run35-f2v3-replica/events/X0-t-a9bf915ffc.json | in 11550, cached 7291, previous loop in 7293 | actual $0.00138, estimate $0.00089
+  multiplier on the cache-aware estimate: calls that would still cost more than it
+    x1.0 : 1892 of 8609 (21.98%)
+    x1.25: 719 of 8609 (8.35%)
+    x1.5 : 244 of 8609 (2.83%)
+    x2.0 : 0 of 8609 (0.00%)
+
+starved moments (episodes with a `starved` entry):
+  a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42.json: spent $0.0396, room $0.0093; guard estimate $0.0100; last loop call $0.0013; cache-aware estimate of the next $0.0023; more loop calls that fit at x1, x1.5, x2: 3, 2, 1
+  a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42.json: spent $0.0393, room $0.0096; guard estimate $0.0118; last loop call $0.0016; cache-aware estimate of the next $0.0025; more loop calls that fit at x1, x1.5, x2: 3, 2, 1
+  a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42.json: spent $0.0375, room $0.0114; guard estimate $0.0113; last loop call $0.0013; cache-aware estimate of the next $0.0026; more loop calls that fit at x1, x1.5, x2: 4, 2, 2
+  a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42.json: spent $0.0390, room $0.0099; guard estimate $0.0106; last loop call $0.0016; cache-aware estimate of the next $0.0024; more loop calls that fit at x1, x1.5, x2: 4, 2, 2

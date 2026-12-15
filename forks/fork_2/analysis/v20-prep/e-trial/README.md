@@ -45,3 +45,34 @@ counts:
 - **E passes:** it is eligible for v20. The plan is revised to include it, in its v20 form, inside A's fault test.
 - **E fails any bar:** it stays out of v20. The failing races and their harm lines are recorded, and E is not
   refitted on these races.
+
+## The result (run after the commit above; outputs in [out/](out/))
+
+**E fails.** ([`summarize.py`](summarize.py), [out](out/e_trial_summary.out); the runs that differ:
+[`e_diffs.py`](e_diffs.py), [out](out/e_diffs.out).)
+
+| Race | End path, cart items: harms / rescues / net, v19 → E | End path, task items | Decline path | Bars |
+|---|---|---|---|---|
+| 49 | 0 / 79 / +79 → 0 / 81 / +81 | 0 / 65 / +65 → 0 / 67 / +67 | unchanged (9 / 17 / +8) | pass |
+| 50 | **25 / 128 / +103 → 45 / 132 / +87** | **25 / 122 / +97 → 45 / 126 / +81** | unchanged (21 / 21 / 0) | **fail** |
+| 51 | 33 / 160 / +127 → 33 / 161 / +128 | 30 / 138 / +108 → 30 / 139 / +109 | unchanged (33 / 47 / +14) | pass |
+| 52 | 0 / 127 / +127 → 0 / 129 / +129 | 0 / 94 / +94 → 0 / 96 / +96 | unchanged (10 / 20 / +10) | pass |
+| 53 | 21 / 215 / +194 → 21 / 218 / +197 | 44 / 163 / +119 → 44 / 166 / +122 | unchanged (4 / 16 / +12) | pass |
+
+The same figures hold with 20 steps left.
+
+**Over the five races** the end path nets +630 for v19 and +622 for E: 12 rescues gained against 20 harms added (the
+replay's counts, cart items).
+
+**Where the harms are.** Of the 21 race-50 runs that `e_diffs.py` labels as new harms:
+- 9 are on `t-7ba534058f` and 8 on `t-90248eebd2`. In each, the accepted listing `p-a79a24e34dbb` is read by
+  `ruled_out(…, absent=False)` as ruled out for its item, and the proven basket replaces it with a listing that no
+  passing run bought.
+- Race 51's one harm is on `t-0b7b9d5f91`.
+
+This is the misfire of `ruled_out`'s value tests on accepted listings that E2 found in the veto. Limiting E to V1c's
+form and to proven replacements does not remove it.
+
+**The decision, as pre-registered:**
+- E stays out of v20, and it is not refitted on these races.
+- It returns only with a fixed `ruled_out` value test, judged on races it was not fitted to.

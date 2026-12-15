@@ -670,6 +670,22 @@ STORE_VARIANTS.update({
     "pacing_shopper": "the request asks for one question at a time, and a question listing several properties gets a "
                       "pacing reply in race-48 wording instead of an answer (the message still counts)",
 })
+STORE_VARIANTS.update({   # fork_2 v20 plan, I3: repairs of the basket cells (Wesley's v18 review, F2 and F4); opt-in only
+    "list_names": "the pacing check counts the properties a question lists, not the commas and 'or' of the item's own "
+                  "name (F4: a race refuses a one-name question with such a name 11% of the time, the replica every time)",
+    "pacing_half": "with pacing_shopper, a question listing several properties is refused for pace half the time (drawn "
+                   "per task, question, message index and REPLICA_SHOPPER_SEED) and answered otherwise (F4: where a "
+                   "world paces, half the pairs are answered)",
+    "no_pacing": "removes pacing_shopper from a preset: the request asks nothing about pace and lists are answered "
+                 "(F4: 6 of 15 race worlds do not pace)",
+    "not_followed": "baskets only: a message whose name the shopper holds nothing on gets a did-not-follow reply in race "
+                    "wording instead of a no-preference reply (F4: 89% of such one-name questions on tasks of several "
+                    "items)",
+    "ask_rule": "baskets only: a goal with a held-back point that no message routed to it named fails, whatever was "
+                "bought (the race's rule, F4); the verdict reports each goal's points asked, led and heard",
+    "tied_budgets": "baskets only: each goal's text is introduced by its item ('For the <item>: ...'), so its amount "
+                    "reads as that item's, not the order's (F2)",
+})
 VARIANT_PRESETS = {"race_like": ("shuffled_order", "page_size_8", "opaque_tokens", "fact_spellings", "confused_shopper"),
                    "race48_contract": ("text_records", "wrapped_observations", "renamed_contract", "pacing_shopper")}
 CONTRACT_VARIANTS = {"text_records", "wrapped_observations", "renamed_contract"}
@@ -758,6 +774,8 @@ def expand_variants(variants):
                 out.append(item)
     if "page_size_3" in out and "page_size_8" in out:
         raise ValueError("choose one page size")
+    if "no_pacing" in out:
+        out = [item for item in out if item != "pacing_shopper"]
     return tuple(out)
 
 
@@ -797,6 +815,17 @@ def present_record(record, style, detail, as_text):
     if as_text:
         return " | ".join(f"{k}: {_text_value(v)}" for k, v in pairs)
     return {k: v for k, v in pairs}
+
+
+def item_names_of(task_id):
+    """The product kind of a task's goal, and every "x or y" of its goal text where x or y is the kind's last word."""
+    spec = L.GoalSpec.load(task_id)
+    names = [spec.kind]
+    last = spec.kind.split()[-1].lower()
+    for match in re.finditer(r"\b([a-z']+)\s+or\s+([a-z']+)\b", spec.goal, re.I):
+        if last in {match.group(1).lower().rstrip("s"), match.group(2).lower().rstrip("s"), match.group(1).lower(), match.group(2).lower()}:
+            names.append(match.group(0).lower())
+    return names
 
 
 def _unit_draw(*parts):
@@ -1243,7 +1272,7 @@ class ReplicaWorld:
             self.replies.append(reply)
             self.shopper_log.append({"message_index": index, "kind": "confused"})
             return {"value": reply}
-        if "pacing_shopper" in self.variants and named_count(asked) > 1:
+        if "pacing_shopper" in self.variants and self._paced(asked, index):
             reply = PACING_REPLIES[int(_unit_draw("pace", self.task_id, asked, index) * len(PACING_REPLIES))
                                    % len(PACING_REPLIES)]
             self.replies.append(reply)
@@ -1255,6 +1284,24 @@ class ReplicaWorld:
         self.replies.append(reply)
         self.shopper_log.append({"message_index": len(self.messages) - 1, "kind": how})
         return {"value": reply}
+
+    def item_names(self):
+        """The requested item's own names: its product kind and any "x or y" of the goal text that holds the kind's
+        word ("sweatshirt or hoodie", "jam or marmalade"), which a message may repeat."""
+        return item_names_of(self.task_id)
+
+    def _paced(self, asked, index):
+        """Whether pacing_shopper refuses this message for pace. Without list_names and pacing_half: named_count > 1."""
+        text = asked
+        if "list_names" in self.variants:
+            for name in sorted(self.item_names(), key=len, reverse=True):
+                pattern = r"\s+".join(rf"{re.escape(word)}(?:e?s)?" for word in name.split())
+                text = re.sub(rf"\b{pattern}\b", " ", text, flags=re.I)
+        if named_count(text) <= 1:
+            return False
+        if "pacing_half" in self.variants:
+            return _unit_draw("pace_half", self.task_id, asked, index, os.environ.get("REPLICA_SHOPPER_SEED", "0")) < 0.5
+        return True
 
     def _trolley_contents(self, args):
         return self.trolley_state()

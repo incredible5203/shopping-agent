@@ -1,6 +1,18 @@
-# fork_2 update plan: agent v20 (draft, December 15, 2026)
+# fork_2 update plan: agent v20 (draft, revised December 15, 2026)
 
-Anthony's builder session. **Status: a draft for the user's approval. Nothing is built.**
+Anthony's builder session. **Status: a draft for the user's approval, revised after the free preparation. Nothing is
+built.**
+
+**History.**
+1. **The first draft:** `890f4d152`.
+2. **The user's question** (translated): "Shouldn't the instruments be updated before v20 starts? Shouldn't E, F and
+   G be analysed or trial-judged first, to see whether they can go in together?"
+3. **The instruction:** "Start with the free items, and revise the v20 plan."
+4. **This revision** records what the free items settled (section 0) and changes the plan accordingly:
+   - E is out (it failed its pre-registered trial);
+   - F becomes a candidate with a measured form, for the user's decision and a paid trial;
+   - G waits for the repaired cells' baselines;
+   - the paid steps now come in two phases.
 
 **The instruction** (translated): "Write the v20 update plan draft." Before it, the user approved the v19 record
 corrections and asked (translated): "Even if the defects Codex found were in the fork already, now that their causes
@@ -29,7 +41,40 @@ the submitted version, and it was not eliminated in race 54 (raw 0.2000, rank 31
 - **Several changes in one version,** as in v17. It stays judgeable because:
   - each change has its own fixture and its own measure;
   - changes that act at the same decision point are **one design**, not stacked changes (A and B);
-  - a change that reverses a race-judged decision enters only through its own pre-registered judge (E).
+  - a change that reverses a race-judged decision, or touches the run-cost guarantee, enters only through its own
+    pre-registered judge. That covered E (it failed) and covers F.
+
+## 0. What the free preparation settled ([analysis/v20-prep/](analysis/v20-prep/README.md))
+
+**Instruments.**
+
+| | What | State |
+|---|---|---|
+| I1 | One suite runner: the 46 checks, v19's two, the v19 builder's 11 cases, and `checks/end_path_cases.py` (Codex's probe with this plan's outcomes, both cart states) | done. v19 gives 50 outputs; `end_path_cases` 7 of 12, its BAD lines being A, B, C (both states) and D |
+| I2 | The end-path and decline-path replays for any arm, on races 49-53; race 53's roles checked (3,565 of 3,565 finishing calls) | done. Race 54 waits for its harvest |
+| I3 | The repaired basket cells of Wesley's F2 and F4 as opt-in replica variants; cells `KLn` (lists answered) and `KPn` (a pair refused half the time) in `run_cell_v20.sh` | done offline: 6 of 6 variant cases; nine default digests equal before and after, so no existing cell, check or run changes. **Their baselines are paid** |
+| I4 | Wesley's corrected bar 8 | done |
+
+**E failed its pre-registered trial** ([e-trial/](analysis/v20-prep/e-trial/README.md), bars committed in
+`80cdf1c90` before any replay).
+- **Where.** On race 50 the end-path replay's harms rose from 25 to 45, and net fell from +103 to +87, in both modes.
+  Races 49, 51, 52 and 53 gained one to three rescues each. Over the five races the end path nets +622 against v19's
+  +630.
+- **Why.** The harms sit on two tasks. `ruled_out(…, absent=False)` reads an accepted listing (`p-a79a24e34dbb`) as
+  contradicted, and the proven basket replaces it. This is the misfire E2 found in the veto.
+- **So E stays out, and is not refitted on these races.** The held brown line of Codex's probe stays as v19 has it.
+
+**F, the loop's estimate, measured** ([f-analysis/](analysis/v20-prep/f-analysis/loop_estimate.out); 8,609 loop calls
+in 94 run folders).
+- **The guard's estimate today** is 4.1 times the call's cost at the median, and 7.7 times at p90.
+- **A cache-aware estimate** (the previous loop prompt at the cache-read price, the new part at the cache-write price,
+  plus the highest completion seen, × 1.25) is 1.34 times at the median. **But 22% of calls cost more than it.**
+- **Twice the cache-aware estimate covers 8,609 of 8,609 calls** (×1.5 leaves 2.8% above).
+- **At v19's four starved moments,** it would let at least one or two more loop calls through, where today none
+  fits.
+
+**G cannot be judged on the current K cells** ([g-analysis.md](analysis/v20-prep/g-analysis.md)). They favour single
+questions by construction. It can be judged on `KLn` and `KPn` after their baselines.
 
 ## 1. The defects and their causes (all present before v19)
 
@@ -45,7 +90,7 @@ Measured by Codex's probe, re-run on six versions
 | Dearer cardigan held, cheaper fitting one read, joint budget: declined | declined | v8 or earlier | `fill_short_cart` (11996) and `affordable_pick` (12012) fill missing items around the held lines. `proven_basket` (12969) takes a held candidate first (`held or pool`) and gives up when that basket breaks the budget. It never tries the basket without the held preference |
 | Approval required; the procedure verdict says "not done" twice and gives no call: checked out without asking (two messages left) | checked out | v8 or earlier | `CartGate.gate` (10534) nudges once, then reads "no call" as "nothing left to do" (`gate_ok`, `break`, returns go). The code's own approval question, `code_gate` (10624), runs only when the model gave no verdict at all |
 | Heavy cart verdict `{}`: the light verdict gets the heavy rights | rights given | v18 (change B) | `judged_check` (11819) falls back to the light verdict (`or got`) without saying so; `check_cart` infers the producer from `model_rows`. This is the route the v19 brief left open |
-| Held brown line, blue required, blue on hand: brown bought | bought brown | **v13** | v13's V1 removed `finish`'s `swap_ruled`, chosen by a pre-registered race judge (veto −64, narrow fix −23, V1 0 on races 49-51) |
+| Held brown line, blue required, blue on hand: brown bought | bought brown | **v13** | v13's V1 removed `finish`'s `swap_ruled`, chosen by a pre-registered race judge (veto −64, narrow fix −23, V1 0 on races 49-51). **E, its proven-basket form, failed its own trial (section 0): it stays** |
 
 **The assumption that does not hold** (the first four): "the cart at the end has passed the buy path's checks". It
 has not when the loop ended without the model's checkout.
@@ -53,7 +98,7 @@ has not when the loop ended without the model's checkout.
 **What it costs is not measured for races.** In v19's paid six-goal runs, two of the four starved episodes ordered
 straight after `starved`, with no check. None of the four was whole. The race replay of section 3 measures it.
 
-## 2. v20 = v19 + A + B + C + D, and E only if it passes its judge
+## 2. v20 = v19 + A + B + C + D, and F only if the user decides it and its trial passes
 
 ### A: the code's own checkout runs the buy path's code checks
 
@@ -134,14 +179,34 @@ show it: the gate needs model replies.
 - `review_unread` stays 8 of 8;
 - the empty-object case of Codex's probe gives no heavy rights.
 
-### E (only through its judge): a positive contradiction at the code's own checkout
+### F (the user's decision, then a paid trial): the loop's call estimated with the cache in mind
 
-**The change.** In A's fault test, a cart line whose record states another value for a wanted property is a fault.
-That routes the code checkout to `order_proven` first. It uses `ruled_out(…, absent=False)`, the form V1c gave
-`cart_sound`: a record that states another value or an excluded value counts; a missing key does not.
+**The cause** (f3-root-cause.md, section 7; section 0 here). `Runtime.call_guess` prices every loop call at the highest
+prompt cost per character the model has shown, which is a call that wrote the cache or found none. Most of a loop
+call's prompt is read from the cache at about a tenth of that price. So the guard refuses the loop's call with a
+fifth of the line unspent.
 
-**Why behind a judge.** It reverses part of v13's V1, which a race judge chose. It enters only if it passes its own bar
-(section 3, item 6). It is built as a separate step after A-D, and dropped as VR was in v17 if it fails.
+**The change.** For a loop call of the light model with an earlier loop call in the episode, the estimate becomes
+twice the cache-aware estimate, but never more than v19's:
+- **The cache-aware estimate:** the previous loop call's prompt at the cache-read price, the new part at the
+  cache-write price, plus the highest completion cost seen for loop calls, × 1.25.
+- **The prices** come from the provider's usage records of the episode's own loop calls, not from constants.
+- **Every other call is estimated as in v19.**
+
+**What it touches.** AGENTS.md says an episode ends above its line by no more than its last call's estimate. At twice
+the cache-aware estimate, no recorded loop call cost more than its estimate (0 of 8,609), so the statement held on the
+record. It is still a new estimate on a guarantee, so **it is the user's to decide, and its wording in AGENTS.md
+follows that decision.**
+
+**Its judge,** pre-registered before any run:
+- **Offline.** A fixture in which v19 refuses a loop call and F lets it through, and one in which twice the
+  cache-aware estimate does not fit and F refuses. `loop_estimate.py` re-run: 0 recorded calls above F's estimate.
+- **Paid.** A trial arm v19+F against v19 on `K6` and `KP6`, seeds 0-3: the cells where baskets starve.
+- **The bars:**
+  - v19's eight bars;
+  - bar 5 (no episode above $0.0489) read with the guarantee as the user words it;
+  - every loop call's cost at or under its estimate.
+- **Reported:** among starved episodes, goals met and whole baskets against v19.
 
 ## 3. The judge (pre-registered; scripts committed before the build)
 
@@ -150,10 +215,9 @@ That routes the code checkout to `order_proven` first. It uses `ruled_out(…, a
    - the build gate;
    - binding check 2;
    - originality: substantive reachable changes, none unreached.
-2. **One suite runner** (Wesley's R4) against v19, line by line: the 46 checks, `starved_loop`, `review_unread` and
-   `selfcheck_v19`. Every changed output must be an end-path or gate decision, and each is listed.
-3. **The fixtures:** Codex's nine finish cases and the empty verdict, each from both cart states (empty and held), as
-   Codex asks.
+2. **One suite runner** (`analysis/v20-prep/suite_all.sh`, done) against v19, line by line: the 50 outputs. Every
+   changed output must be an end-path or gate decision, and each is listed.
+3. **The fixtures** (`checks/end_path_cases.py`, done): Codex's cases and the empty verdict, from both cart states.
 
    | Case | v20 must |
    |---|---|
@@ -163,26 +227,36 @@ That routes the code checkout to `order_proven` first. It uses `ruled_out(…, a
    | empty verdict | give no heavy rights |
    | over budget with no fitting alternative | stay as v19 (ordered) and be recorded as such |
    | correct, empty cart, joint (none held or cheaper held) | stay unchanged |
-   | wrong colour | stay unchanged unless E enters |
+   | wrong colour | stay unchanged (E failed its trial) |
 4. **The cross-replay of v19's smoke** (run80, run81): every divergence starts at an end-path or gate event.
-5. **The end-path race replay** (`analysis/v17-build/finish_replay.py`, made to take v19 and v20).
+5. **The end-path race replay** (`analysis/v17-build/finish_replay.py`, which takes any arm; inputs rebuilt for
+   races 49-53, done).
    - **Races:** 49-53, and 54 when its harvest is in.
    - **The accounting:** E2's, at the runs' steps and with 20 steps left.
    - **The bars, for A and B:**
      - net at least v19's in every race at both step counts;
      - **no ending turns from an order into a decline;**
      - declines not above v19's.
-6. **E's own bar,** on the same replay: net with E at least net without E in every race, and harms not above in any
-   race. If it fails, E is removed and recorded.
-7. **The decline-path replay** (`analysis/v17-build/decline_replay.py`), because `sound_end` reaches A: net at least
+6. **The decline-path replay** (`analysis/v17-build/decline_replay.py`), because `sound_end` reaches A: net at least
    v19's in every race.
 
-**Paid** (only on the user's word):
-- **What runs:** the smoke (30 replica tasks and six four-goal baskets) and the six-goal baskets at seeds 0-3. That
-  cell starved in 4 of 16 episodes, which is where the code checkout runs.
-- **The bars:** v19's eight bars, with bar 8 as Wesley corrected it.
-- **Reported:** every code checkout with its repair events, and any order holding a fault that A's test knows.
-- **Cost:** about $0.90, with limits of $2.02.
+**Paid, in two phases** (each only on the user's word):
+
+**P1, before the build: the baselines and F's trial.**
+- **Baselines.** v19 and the source arm on `KL4`, `KL6`, `KP4` and `KP6`, seeds 0-3: 32 runs. They are the repaired
+  cells' reference for v20 and for G. About $3.20, with limits of $9.60.
+- **F's trial,** if the user decides F: v19+F on `K6` and `KP6`, seeds 0-3, against v19's (`K6`: v19's runs exist;
+  `KP6`: from the baselines). About $0.80, with limits of $2.40.
+
+**P2, on v20's bytes.**
+- **What runs:**
+  - the smoke: the 30 replica tasks and the four-goal baskets;
+  - `K6`, seeds 0-3, for continuity with v19's runs;
+  - `KL6` and `KP6`, seeds 0-3.
+- **The bars:** v19's eight, with bar 8 as Wesley corrected it.
+- **Reported:** every code checkout with its repair events; any order holding a fault that A's test knows; on the
+  repaired cells, goals met and whole baskets against v19's baselines.
+- **Cost:** about $1.70, with limits of $4.42.
 
 **In races** (a dated addendum before any submission). Baselines from races 50-53
 ([`analysis/v20-plan/end_path_baselines.py`](analysis/v20-plan/end_path_baselines.py),
@@ -202,35 +276,34 @@ That routes the code checkout to `order_proven` first. It uses `ruled_out(…, a
 
 | Item | Why not | When |
 |---|---|---|
-| **F. The loop's estimate** (Wesley's R2: a starved basket stops with a fifth of its line unspent; the estimate is 7-9 times the call's cost) | It touches the run-cost statement "an episode ends above its line by no more than its last call's estimate" | **The user's decision.** If the user decides, it can join v20 as its own change with its own fixture and the paid bars 5 and 6 |
-| **G. Question allocation on baskets** (Codex's section 2) | Part of what K6 measures is the cell itself: it refuses every list, and names with "or" (F4) | After the test-tooling repairs of F2 and F4, judged on race bodies |
-| **H. `process_requirement_missed`** | The largest failure category in every race, and `train` is level with `sasu_v8`. No root-cause analysis exists | An analysis first, from race bodies. It may outweigh everything above |
-| **Race 54's readout** for v18 (Wesley's D1-D5) | No harvest of race 54 is in the workspace | When it is harvested. Its D2 decides whether F comes before the rest |
+| **E. A positive contradiction at the code checkout** | It failed its pre-registered trial: race 50's end-path harms 25 → 45, on an accepted listing that `ruled_out` misreads (section 0) | Not refitted on these races. It returns only with a fixed `ruled_out` value test, judged on races it was not fitted to |
+| **G. Question allocation on baskets** (Codex's section 2) | The current K cells favour single questions by construction (F4) | After P1's baselines on `KLn` and `KPn`: the trial arms g1 (an item named without its "or") and g3 (Codex's ranking) against v19, with bars registered first. g2 (one name a message at a budget of two) is the user's decision ([g-analysis.md](analysis/v20-prep/g-analysis.md)) |
+| **H. `process_requirement_missed`** | The largest failure category in every race (34-47% of every agent's runs), and `train` is level with `sasu_v8`. No root-cause analysis exists | An analysis first, from race bodies. It may outweigh everything above |
+| **Race 54's readout** for v18 (Wesley's D1-D5) | No harvest of race 54 is in the workspace | When it is harvested; it adds a sixth race to the replays of section 3 |
 
 ## 5. Order and spend
 
-1. **The user approves this plan,** with the decision on F.
-2. **The instruments come first,** committed before the build:
-   - the one suite runner;
-   - the fixtures of section 3, item 3;
-   - `finish_replay.py` and `decline_replay.py` made to take v19 and v20;
-   - E's judge script.
-3. **The build:** A+B, C and D, each applied by its own script in that order, each checked by the suite. Then E as a
-   separate step, kept only if its judge passes.
-4. The offline gates and the judge.
-5. The paid step (the user's word), then the freeze and the reviews.
+1. **The user approves this revision** and decides F.
+2. **P1** (the user's word): the baselines on the repaired cells, and F's trial if F is decided.
+3. **The build:** A+B, C and D, each applied by its own script in that order, each checked by the suite. Then F as a
+   separate step, if decided and its trial passed.
+4. **The offline judge:** the gates, the 50 outputs against v19, the fixtures, and the two race replays.
+5. **P2** (the user's word), then the freeze and the reviews.
 
 **Spend.**
 - **The ledger.** D-F2-1 is at $26.4053 of $27.
-- **What it needs.** The paid step needs about $0.90, with limits of $2.02, so a raise to about $28.50.
-- **The key and its account** are the user's to name.
+- **P1:** about $3.20, or $4.00 with F's trial; limits $9.60 or $12.00.
+- **P2:** about $1.70; limits $4.42.
+- **Together** about $5.70, with limits up to $16.42. A raise of D-F2-1 to about $43 covers the limits.
+- **The key and its account** are the user's to name. The last paid step used the account behind the team's hotkeys,
+  on the user's decision after race 54.
 
 ## 6. Decisions
 
 | Item | Decision |
 |---|---|
-| This plan (A+B, C, D; E behind its judge) | open: the user |
-| F, the loop's estimate | open: the user |
-| The raise of D-F2-1 for the paid step | open: the user, with the word for paid runs |
-| Who builds v20 | open: the user (Anthony's session built v19) |
+| This revision (A+B, C, D; F behind the user's decision and its trial; E out; G after P1) | open: the user |
+| F, the loop's estimate, and its wording in AGENTS.md | open: the user |
+| P1 and P2, the raise of D-F2-1, and the key | open: the user |
+| Who builds v20 | open: the user (Anthony's session built v19 and did this preparation) |
 | The submission of any version | Kevin as the fork's author, and the user |
