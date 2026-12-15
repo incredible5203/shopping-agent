@@ -1,0 +1,7 @@
+ok  the state at the first refusal, then the finish | passes bar 8: True | {'pairs': 1, 'marks': 1, 'by_refusal': True, 'again': 0, 'later': 0, 'before': 0, 'loop_went_on': False} 
+ok  the same, the finish turned back: a note refused, then the loop refused once more | passes bar 8: True | {'pairs': 3, 'marks': 1, 'by_refusal': True, 'again': 0, 'later': 2, 'before': 0, 'loop_went_on': False} 
+ok  no state: the refused call sent three times (v18) | passes bar 8: False | {'pairs': 3, 'marks': 0, 'by_refusal': False, 'again': 2, 'later': 0, 'before': 0, 'loop_went_on': False} ['a refused pair, no starved entry and no loop turn after it: the state was not recorded']
+ok  the state, and the call sent again at once | passes bar 8: False | {'pairs': 2, 'marks': 1, 'by_refusal': True, 'again': 1, 'later': 0, 'before': 0, 'loop_went_on': False} ['a refused pair directly after the starved entry: the call was sent again at once']
+ok  a refused call of another kind, the loop goes on | passes bar 8: True | {'pairs': 1, 'marks': 0, 'by_refusal': False, 'again': 0, 'later': 0, 'before': 0, 'loop_went_on': True} 
+ok  the state recorded twice | passes bar 8: False | {'pairs': 2, 'marks': 2, 'by_refusal': True, 'again': 0, 'later': 1, 'before': 0, 'loop_went_on': False} ['the state was recorded 2 times']
+passed 6 of 6

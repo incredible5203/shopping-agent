@@ -702,6 +702,12 @@ totals must read `runs 6 of 6 given`.
   small calls (`note`, `dropped`) ask the same two models as the loop. A refusal of one of them would show as a
   refused pair with no `starved` entry, after which the loop goes on. None is in the records. If bar 8 fails with
   "state recorded 0 times", read that episode's trace before concluding.
+- **Corrected after the build (December 15).** The builder found a sequence in which bar 8 fails a correct v19: a
+  refused `note` call directly before the loop's refusal, in a loop entered again after the store turned the
+  finish back. The rule is corrected in
+  [the v19 review](../review-fork2-v19-wesley-2026-12-15/review_AnthonyClaude.md), finding R1, and the script to
+  use from now on is `scripts/run_lines.py` of that review's folder. The script of this folder is left as the
+  build ran it; on the build's six runs both give the same result.
 - **Calibration on recorded runs** ([`out/run_lines_calibration.out`](out/run_lines_calibration.out)): on v18's
   two smoke runs with `--no-state` bars 1 to 7 pass; on the 16 runs of the paid test every bar passes, with 12
   starved episodes; on the v18 prototype's six-goal runs bar 8 fails, as it must for a build without the state.
@@ -828,6 +834,7 @@ interface and the numbers it checked against their sources, and it found what th
 - **v19's ending of a starved episode is not in any record as such**: the loop's exit followed at once by the
   finish, with no pass. It is v18's ending without the wait (section 2.2), and step 11's basket runs show it on
   the replica.
+  *Added December 15:* the build's paid runs hold four such episodes (the v19 review, section 3.2).
 - **The four suite checks named in step 8.**
 - **The gate and the two originality tools on a file inside `forks/fork_2`.** I ran their functions on the
   reference from outside, which is why steps 6 and 7 can give expected values. The builder's runs are the binding

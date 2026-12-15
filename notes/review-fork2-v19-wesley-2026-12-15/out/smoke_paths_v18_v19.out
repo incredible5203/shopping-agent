@@ -1,0 +1,11 @@
+===== the 30 one-item tasks: run78-f2v18-subject-replica -> run80-f2v19-subject-replica
+   goals correct 28 of 30 -> 27 of 30; lost 2: [('t-3254025544', 'correct', 'unjudged'), ('t-e622afe641', 'correct', 'request_not_met')]; gained 1: [('t-6fd2a792df', 'needs_not_found', 'correct')]
+   lost ['t-3254025544']: the traces first part at event 1 (forbidden / forbidden); in the newer trace: starved entries 0, unread heavy check.judges rows 0, cart-judge calls 1
+   lost ['t-e622afe641']: the traces first part at event 2 (brief / brief); in the newer trace: starved entries 0, unread heavy check.judges rows 0, cart-judge calls 2
+   episodes 30: with the same events throughout 0; where the others first part: {'event 1 (forbidden)': 16, 'event 2 (brief)': 14}
+   the newer run in all: starved entries 0; unread heavy check.judges rows 0; cart-judge calls 31; rows marked unread, by call and model: none
+===== the six four-goal baskets: run79-f2v18-basket4-subject -> run81-f2v19-basket4-subject
+   goals correct 19 of 24 -> 18 of 24; lost 1: [('t-dea5de2a48', 'correct', 'unjudged')]; gained 0: []
+   lost ['t-dea5de2a48']: the traces first part at event 4 (brief / brief); in the newer trace: starved entries 0, unread heavy check.judges rows 0, cart-judge calls 1
+   episodes 6: with the same events throughout 0; where the others first part: {'event 1 (item_budgets)': 3, 'event 4 (brief)': 2, 'event 2 (forbidden)': 1}
+   the newer run in all: starved entries 0; unread heavy check.judges rows 0; cart-judge calls 6; rows marked unread, by call and model: none

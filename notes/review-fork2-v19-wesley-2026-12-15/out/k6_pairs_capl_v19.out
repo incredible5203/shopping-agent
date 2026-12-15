@@ -1,0 +1,28 @@
+capl against v19: 16 pairs on cell, seed and basket
+
+1. every pair
+   K6                         capl     episodes  16; goals  59 of  96; whole baskets  1; declined  2; cost $0.0239; seconds 121.8
+   K6                         v19      episodes  16; goals  54 of  96; whole baskets  1; declined  2; cost $0.0245; seconds 120.0
+   K6                         whole baskets only v19 has 1, only capl has 1; z = +0.00
+   all                        capl     episodes  16; goals  59 of  96; whole baskets  1; declined  2; cost $0.0239; seconds 121.8
+   all                        v19      episodes  16; goals  54 of  96; whole baskets  1; declined  2; cost $0.0245; seconds 120.0
+   all                        whole baskets only v19 has 1, only capl has 1; z = +0.00
+
+2. the starved episodes of each arm
+   capl     starved 4 of 16; refused attempts 3 (median); seconds from the first refusal to the end: [0, 0, 0, 0]
+            the pass by code ran in 0; it opened a listing in 0 (0 listings), of which put in the cart or ordered 0; the value search ran after it in 0; a line was filled after it in 0
+            ended ordered 2, declined 2; goals 9 of 24; whole baskets 0
+   v19      starved 4 of 16; refused attempts 1 (median); seconds from the first refusal to the end: [0, 0, 0, 0]
+            the pass by code ran in 0; it opened a listing in 0 (0 listings), of which put in the cart or ordered 0; the value search ran after it in 0; a line was filled after it in 0
+            ended ordered 2, declined 2; goals 8 of 24; whole baskets 0
+
+3. pairs by whether an arm starved
+   either arm starved         capl     episodes   5; goals  15 of  30; whole baskets  1; declined  2; cost $0.0393; seconds 177.4
+   either arm starved         v19      episodes   5; goals  12 of  30; whole baskets  0; declined  2; cost $0.0344; seconds 147.4
+   either arm starved         whole baskets only v19 has 0, only capl has 1; z = -1.00
+   the reference starved      capl     episodes   4; goals   9 of  24; whole baskets  0; declined  2; cost $0.0394; seconds 181.3
+   the reference starved      v19      episodes   4; goals  12 of  24; whole baskets  0; declined  1; cost $0.0332; seconds 142.1
+   the reference starved      whole baskets only v19 has 0, only capl has 0; z = +0.00
+   neither starved            capl     episodes  11; goals  44 of  66; whole baskets  0; declined  0; cost $0.0168; seconds  96.5
+   neither starved            v19      episodes  11; goals  42 of  66; whole baskets  1; declined  0; cost $0.0200; seconds 107.5
+   neither starved            whole baskets only v19 has 1, only capl has 0; z = +1.00
