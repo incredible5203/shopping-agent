@@ -96,7 +96,7 @@ cases = [('yes', [YES], False), ('no', [NO], False), ('no then yes', [NO, YES], 
          ('no twice', [NO, NO], False), ('no then undecided', [NO, PENDING], False),
          ('yes then stock check', [YES], True), ('no then stock check', [NO], True)]
 for version, digest in [('v4', 'cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed'),
-                        ('v5', 'e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5'), ('v6', '82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a')]:
+                        ('v5', 'e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5'), ('v6', '3f0fe412e1aab1c202aedae098c9be29f094bea8e876b6aa49c5d6e396db8acd')]:
     path = FORK / (f'agent_{version}.py' if version != 'v6' else 'agent.py')
     assert sha256(path.read_bytes()).hexdigest() == digest
     sys.argv = [str(FIXTURE), str(path)]

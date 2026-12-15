@@ -1,8 +1,8 @@
 """fork_3 v7: v6 corrected (the assessment of the v6 reviews, notes/fork-diagnostics-2026-12-15/
 assessment-anthony-fork_3-v6-and-v7-draft-reviews.md, section 5.2).
 
-Reads v6's bytes (forks/fork_3/agent.py, checked by SHA-256 against agent_v6.py), applies the edits below and writes it
-back. Each edit is made inside one named unit (found by syntax tree) and must match there exactly once.
+Reads v6's bytes (the frozen forks/fork_3/agent_v6.py, checked by SHA-256), applies the edits below and writes
+forks/fork_3/agent.py. Each edit is made inside one named unit (found by syntax tree) and must match there exactly once.
 
 - **X1** (Wesley's v6 review, A3; the user's decision, notes/fork-diagnostics-2026-12-15/decision-fork3-v6-x1-fix-wesley.md):
   C0's requirement test no longer calls a listing broken when the field lists several numbers or a range and one of
@@ -36,7 +36,30 @@ back. Each edit is made inside one named unit (found by syntax tree) and must ma
      qualified as an imitation (PU, faux, vegan, synthetic, artificial, imitation, fake, eco, pleather). PU leather under
      "not leather", which the replica labels correct, still passes.
 
-Usage (from private/oro): python3 -I -B forks/fork_3/analysis/v7-build/make_v7.py
+- **Scope C** (the user, December 15: "if possible, widen it to C"; measured first, as the assessment's section 5.2 asks):
+  1. **Extra and duplicate lines** (Kevin's K2): C0 takes two of `line_faults`' faults: a second line for one item
+     ("keep one"), and a line of a kind no item asks for, the latter only when every item already has its own line (so
+     a line the shelf labels fail to tie to its item is never called extra). `buy_repair` takes an extra line out with
+     the cart tool's own call (`_c0_write`); a duplicate is left to the agent.
+  2. **Plain contradictions** (K2): `_c0_clash(block, need)`, called beside `_c0_broken`: for a plain requirement (not an
+     exclusion, no number, every word three letters or more), the listing's own field for that property holds values
+     that share no word stem with it (the same first five letters, or one word the start of the other), and
+     `holds_value` agrees. The stem rule is what keeps "embroidered" for "embroidery" (4 correct-labelled listings the
+     first form blocked).
+  3. **Sold-out lines** (R1, R2; Wesley's M1, the refusal fixtures): a held line the agent knows is sold out (its own
+     mark, or a page read after the refusal showing the stock out) blocks the purchase; `buy_repair` swaps it
+     (`_c0_swap`) for the cheapest listing of the same item that states every requirement and keeps the budget, if one
+     is known and the steps allow. After a refused checkout whose note says a line sold out without naming it
+     (`_v18_refusal_read` keeps the cart's lines), the same lines block the purchase until a line changes or the
+     sold-out line is found; `buy_repair` reads the lines first (`find_sold`).
+  4. **A price rise** (R3): after a refused checkout whose note says a price went up (`take_note` keeps the note's
+     reading), the same lines make C0 read the cart's listings again once before the purchase (`reread_offers`), so
+     scope B's budget check binds on the new prices. Race stores do show the new price after such a refusal. The wrap-up
+     treated a price note as explained and did not re-read. When no store read is possible (no listing tool, or no
+     steps for it), nothing is blocked.
+
+Usage (from private/oro): python3 -I -B forks/fork_3/analysis/v7-build/make_v7.py [--scope B|C] [--out PATH]
+(default: scope C into forks/fork_3/agent.py; `--scope B` rebuilds scope B, `82d06256…`).
 """
 import ast
 import hashlib
@@ -47,7 +70,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 SOURCE = ROOT / 'forks/fork_3/agent_v6.py'
-SCOPE = sys.argv[sys.argv.index('--scope') + 1] if '--scope' in sys.argv else 'B'
+SCOPE = sys.argv[sys.argv.index('--scope') + 1] if '--scope' in sys.argv else 'C'
 PATH = Path(sys.argv[sys.argv.index('--out') + 1]).resolve() if '--out' in sys.argv else ROOT / 'forks/fork_3/agent.py'
 V6_SHA = 'a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913'
 
@@ -237,6 +260,18 @@ C0_C = r"""def _c0_clash(block, need):
     return bool(vals and want and have) and all((len(w) > 2 and (not re.search('\\d', w)) for w in want | have)) and (not any((a[:5] == b[:5] or a.startswith(b) or b.startswith(a) for a in want for b in have))) and (not any((Cairn.holds_value(v, pv[1], pv[0]) for v in vals)))
 
 
+def _c0_gone(obj):
+    return [i for i in obj.cart_ids() if (obj.held_units(i) or 0) > 0 and (obj.sold_out(i) or _v18_page_out(obj, i))]
+
+
+def _c0_mark(obj):
+    return _dump(sorted(obj.cart_ids()))
+
+
+def _c0_stale(obj):
+    return [i for i in obj.cart_ids() if obj.offer_seen.get(i, -99) <= obj.refused_at] if obj.__dict__.get('c0_price_mark') == _c0_mark(obj) else []
+
+
 def _c0_write(obj, lines, drop):
     cart = obj.roles.get('cart') or ''
     calls = obj.cart_calls(lines, drop) if cart in obj.schemas else None
@@ -256,7 +291,7 @@ def _c0_swap(obj):
     cat = obj.category_key()
     each = obj.brief.get('budget_scope') == 'each'
     cap = obj.budget if isinstance(obj.budget, (int, float)) and (not isinstance(obj.budget, bool)) else None
-    for ident in [i for i in obj.cart_ids() if (obj.held_units(i) or 0) > 0 and (obj.sold_out(i) or _v18_page_out(obj, i))]:
+    for ident in _c0_gone(obj):
         label = str((obj.rows.get(ident) or {}).get(cat) or '') if cat else ''
         owners = [1] if len(obj.items) == 1 else [n for n, item in enumerate(obj.items, 1) if label and obj.owns(item, label)]
         if len(owners) != 1:
@@ -274,28 +309,40 @@ C_EDITS = [
      "_shuns_ok(block, need, True) is False or _c0_broken(block, need) or _c0_clash(block, need)"),
     ('Cairn.buy_faults',
      "        prices = {i: self.price_of(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}\n",
-     "        gone = [i for i in self.cart_ids() if (self.held_units(i) or 0) > 0 and (self.sold_out(i) or _v18_page_out(self, i))]\n"
+     "        gone = _c0_gone(self)\n"
      "        out += [f'{i} is sold out' for i in gone]\n"
-     "        if not gone and self.cart_ids() and self.__dict__.get('c0_sold_mark') == _dump(sorted(self.cart_ids())):\n"
-     "            out.append('the shopper said a line in the cart sold out, and the cart is unchanged since: find that line and replace it')\n"
+     "        if not gone and self.cart_ids() and self.__dict__.get('c0_sold_mark') == _c0_mark(self):\n"
+     "            out.append('a line in the cart sold out (the shopper said so): find it and replace it')\n"
+     "        if _c0_stale(self) and self.single_target(self.offer_tool()) and self.left() > len(_c0_stale(self)) + self.tail():\n"
+     "            out.append('a price went up (the shopper said so): read the listings in the cart again')\n"
      "        lf = self.line_faults()\n"
-     "        out += [f for f in lf if f.endswith('; keep one') or (' is not a kind the shopper asked for' in f and (not any(('has no line in the cart' in g for g in lf))))]\n"
+     "        out += [f for f in lf if f.endswith('; keep one') or ('not a kind' in f and (not any(('has no line' in g for g in lf))))]\n"
      "        prices = {i: self.price_of(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}\n"),
     ('Cairn.buy_repair',
      "        if wrong and self.left() > self.tail() + 2:\n            _v21_fix_counts(self, wrong)\n",
      "        if wrong and self.left() > self.tail() + 2:\n            _v21_fix_counts(self, wrong)\n"
-     "        if not self.finished and any((f.endswith(' is sold out') or f.startswith('the shopper said a line') for f in faults)) and self.left() > self.tail() + 1:\n"
+     "        if not self.finished and any(('sold out' in f for f in faults)) and self.left() > self.tail() + 1:\n"
      "            if not any((self.sold_out(i) for i in self.cart_ids())):\n"
      "                self.find_sold()\n"
      "            _c0_swap(self)\n"
-     "        extra = [f.split(' ', 1)[0] for f in faults if ' is not a kind the shopper asked for' in f]\n"
+     "        if not self.finished and any((f.startswith('a price went up') for f in faults)):\n"
+     "            stale = _c0_stale(self)\n"
+     "            self.__dict__['c0_price_mark'] = None\n"
+     "            self.reread_offers(stale)\n"
+     "        extra = [f.split(' ', 1)[0] for f in faults if 'not a kind' in f]\n"
      "        if extra and (not self.finished):\n"
      "            _c0_write(self, {i: self.cart_lines[i] for i in self.cart_ids() if i in self.cart_lines and i not in extra}, extra)\n"),
     ('_v18_refusal_read',
      "    obj.__dict__['v18_refusal_read'] = (obj.refused_at, explained)\n",
      "    obj.__dict__['v18_refusal_read'] = (obj.refused_at, explained)\n"
      "    if obj.note_sold and (not obj.note_named):\n"
-     "        obj.__dict__['c0_sold_mark'] = _dump(sorted(obj.cart_ids()))\n"),
+     "        obj.__dict__['c0_sold_mark'] = _c0_mark(obj)\n"
+     "    if obj.__dict__.get('c0_price_moved'):\n"
+     "        obj.__dict__['c0_price_mark'] = _c0_mark(obj)\n"),
+    ('Cairn.take_note',
+     "        got = self.ask_json(prompt, [LIGHT, SPARE], 2500) or {}\n",
+     "        got = self.ask_json(prompt, [LIGHT, SPARE], 2500) or {}\n"
+     "        self.__dict__['c0_price_moved'] = got.get('price_moved') is True\n"),
 ]
 
 

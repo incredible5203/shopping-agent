@@ -76,6 +76,6 @@ cases = {
     'small bowl required while holding large': dict(answer='change'),
 }
 arms = {'v3': load(V3, '58bf45d20fe4239af129956cb902f4f2ea54ed7846aea414fae63ce99bea037d'),
-        'v6': load(FORK / 'agent.py', '82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a')}
+        'v6': load(FORK / 'agent.py', '3f0fe412e1aab1c202aedae098c9be29f094bea8e876b6aa49c5d6e396db8acd')}
 for name, inputs in cases.items():
     print(json.dumps({'case': name, **{k: run(f, **inputs) for k, f in arms.items()}}))

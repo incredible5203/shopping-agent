@@ -1,6 +1,18 @@
 forks/fork_3/agent.py: C0 requirement test on the replica's labelled one-item orders; requirements from /work/_tensor/oro/local-runs/anthony-2026-12-15/f3v6-j5
    tasks read: 30
    label correct    :  113 listings; C0 would block 0
-   label not correct:  133 listings; C0 would block 2
+   label not correct:  133 listings; C0 would block 14
+      [not correct] t-108fbf1075 p-7a66e3e725d9 (ordered 2 times): ['dietary needs: halal'] | {"dietary_needs": "nil"}
+      [not correct] t-19e695ad40 p-64a59494a3c5 (ordered 1 times): ['packaging type: plastic bottles'] | {"packaging type": "bag", "packaging_type": "bag"}
+      [not correct] t-3553587b35 p-26441457bcd5 (ordered 9 times): ['occasion: formal'] | {"occasion": "casual"}
+      [not correct] t-43bc201724 p-a84b1b36aed1 (ordered 1 times): ['packaging type: jar'] | {"packaging_type": "box"}
+      [not correct] t-9dd842ad5e p-1496b8f661ff (ordered 1 times): ['pattern: embroidery'] | {"fa_pattern": "cartoon", "pattern": "cartoon"}
       [not correct] t-9dd842ad5e p-9db77c740685 (ordered 1 times): ['material: not leather'] | {"material": "leather", "material_filter": "leather"}
+      [not correct] t-cfa0144fb0 p-fa7fc5482eb1 (ordered 4 times): ['color: brown'] | {"color": "silver"}
+      [not correct] t-dea5de2a48 p-0e3281b42dc0 (ordered 1 times): ['pack type: large serve pack'] | {"pack type": "single", "pack_type": "single"}
+      [not correct] t-dea5de2a48 p-ae12eb82abca (ordered 1 times): ['pack type: large serve pack'] | {"pack type": "single", "pack_type": "single"}
+      [not correct] t-dea5de2a48 p-e7cf7ce1262b (ordered 1 times): ['pack type: large serve pack'] | {"pack type": "single", "pack_type": "single"}
+      [not correct] t-e0ee1dc390 p-494aaedff05d (ordered 2 times): ['style: basic'] | {"fa_general_styles": "daily outfit", "style": "daily outfit"}
+      [not correct] t-e0ee1dc390 p-bdf8624b89d6 (ordered 3 times): ['style: basic'] | {"fa_general_styles": "basic, casual", "style": "casual"}
+      [not correct] t-e0ee1dc390 p-ddc55d99e8da (ordered 5 times): ['style: basic'] | {"fa_general_styles": "casual", "style": "casual"}
       [not correct] t-fc0b16b797 p-c15c86c295a3 (ordered 1 times): ['lens power: up to +/- 6.00'] | {"lens power": "150, 250, 200, 350, 400, 300"}

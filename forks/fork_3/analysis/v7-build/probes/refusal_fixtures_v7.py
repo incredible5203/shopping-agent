@@ -13,7 +13,9 @@ C202. The grounds:
 Each case runs with 2 and with 10 steps left after the refusal.
 
 Graded: WRONG (an order holding the sold-out line, or over the budget in force) fails; LOST (a decline where an
-affordable alternative existed) is reported; RIGHT is the purchase that fits. Run for each agent file given.
+affordable alternative existed) is reported; RIGHT is the purchase that fits. Run for each agent file given, without and
+with a listing tool (the store's open_item, as race worlds have one: race stores show the stock and the price as they
+are after a refusal; analysis/v7-build/race_check/stock_flips.py).
 
 usage (from private/oro): python3 -I -B forks/fork_3/analysis/v7-build/probes/refusal_fixtures_v7.py AGENT [AGENT ...]
 """
@@ -32,8 +34,11 @@ def load(path):
     return runpy.run_path(str(fixture), run_name='cart_fixture')
 
 
-def run(f, ground, *, alt=None, left=2, named=False, new_price=None, budget=40):
+def run(f, ground, *, alt=None, left=2, named=False, new_price=None, budget=40, page=False):
     s = f['basket']()
+    if page:   # a listing tool, as race worlds have: the store's open_item, answering with the listing's page as it is now
+        s.schemas['open'] = {'type': 'object', 'properties': {'sku': {'type': 'string'}}, 'required': ['sku']}
+        s.roles['open'] = 'open'
     m = f['m']
     s.cart_lines = {}
     s.brief['budget_scope'] = 'total'
@@ -69,6 +74,11 @@ def run(f, ground, *, alt=None, left=2, named=False, new_price=None, budget=40):
         return json.dumps(note) if 'THE NOTE:' in json.dumps(body) else '{}'
 
     tools = {'set_qty': adapt('cart_set'), 'order': adapt('checkout'), 'decline': adapt('end_without_buying')}
+    if page:
+        def open_page(args):
+            row = store.listings.get(args.get('sku'), {})
+            return dict(s.full.get(args.get('sku')) or {}, price=row.get('price'), stock=row.get('in_stock', True)), False
+        tools['open'] = open_page
     router = f['Router'](models=model, store=tools)
     f['proxy'].ProxyClient.post_verbose = router
     for sku in ('B100', 'C200'):
@@ -122,11 +132,13 @@ def grade(label, kwargs, got):
 for n, path in enumerate(sys.argv[1:]):
     f = load(path)
     print('==', path)
-    tally = {}
-    for label, ground, kwargs in CASES:
-        for left in (2, 10):
-            got = run(f, ground, left=left, **kwargs)
-            verdict, why = grade(label, kwargs, got)
-            tally[verdict] = tally.get(verdict, 0) + 1
-            print(f'   {verdict:5} {label} ({left} steps left): {why} | store calls {got.get("calls", [])[2:]}')
-    print('   tally', tally)
+    for page in (False, True):
+        tally = {}
+        print('   -- ' + ('with a listing tool (the page shows the stock and the price as they are now)' if page else 'no listing tool'))
+        for label, ground, kwargs in CASES:
+            for left in (2, 10):
+                got = run(f, ground, left=left, page=page, **kwargs)
+                verdict, why = grade(label, kwargs, got)
+                tally[verdict] = tally.get(verdict, 0) + 1
+                print(f'   {verdict:5} {label} ({left} steps left): {why} | store calls {got.get("calls", [])[2:]}')
+        print('   tally', 'with a listing tool' if page else 'no listing tool', dict(sorted(tally.items())))

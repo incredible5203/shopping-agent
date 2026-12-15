@@ -74,7 +74,7 @@ def order(f, path, first, second, *, reverse=False, cap=None):
 fixtures = {
     'v4': load(4, 'cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed'),
     'v5': load(5, 'e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5'),
-    'v6': load(6, '82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a'),
+    'v6': load(6, '3f0fe412e1aab1c202aedae098c9be29f094bea8e876b6aa49c5d6e396db8acd'),
 }
 for path, bowls, cups, options in [
     ('finish', 1, 1, {}), ('finish', 2, 1, {}), ('finish', 1, 2, {}),

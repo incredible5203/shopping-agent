@@ -1,7 +1,7 @@
 ok   cart complete: bought [{'B100': 1, 'C200': 1}]
-scope C  cart unrelated: bought [{'B100': 1, 'C200': 1, 'X300': 1}]
-scope C  cart duplicate: bought [{'B100': 1, 'C200': 1, 'X300': 1}]
-scope C  cart wrong color: bought [{'B100': 1, 'C200': 1}]
+ok   scope C, cart unrelated: the faulty cart is not bought
+ok   scope C, cart duplicate: the faulty cart is not bought
+ok   scope C, cart wrong color: the faulty cart is not bought
 ok   cart cap 20: bought []
 ok   cart cap 21: bought [{'B100': 1, 'C200': 1}]
 ok   cart cap 22: bought [{'B100': 1, 'C200': 1}]
@@ -74,4 +74,4 @@ ok   held excluded listings bought: at most 12 of 52 (v6 17; the 5 regular rejec
 ok   excluded listings bought from an empty cart: the 2 waived synonyms only
 ok   held allowed listings bought: 79 of 79
 ok   allowed listings bought from an empty cart: at least 63 (as v6)
-passed 73 of 73
+passed 76 of 76
