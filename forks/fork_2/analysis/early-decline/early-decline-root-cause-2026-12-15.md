@@ -115,7 +115,9 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
     line, because the heavy plan's check sets aside $0.00015 for every step left. The source plans on the heavy
     model. On the replica this does not lower the fork's correct orders.
 12. **The recommendation:** stop the search for the cause. Its value is small (point 8). Carry the cheap repairs that
-    make the money route harmless, whatever its race frequency (section 8).
+    make the money route harmless, whatever its race frequency (section 8):
+    - two are already in v19-v21: the starved state (v19's change F) and F′;
+    - one is not built yet: the estimate's rate per kind of call.
 
 ## 1. Who ends early, and how (MEASURED)
 
@@ -202,6 +204,10 @@ The lines, rules and prompt comparisons are read from the files by [code_compare
 | After the loop: `finish` orders a whole cart and declines a short one | lines 12781-12836, `decline_now` 13042 | lines 11732-11783 | No |
 | **The model's own decline:** blocked on a confirmed lead, claim notes, open hits, then two holds, which stop after 175 seconds (`can_search_on`) | lines 13655-13672, 4645, 4782 | lines 12384-12401, 4119, 4256 | No (v18 adds one condition to the cart check) |
 | **Clock messages to the model:** "Half the time is used" at 130 seconds, "TIME IS NEARLY UP" at 175 | `pace_text`, line 2949 | line 2421 | No |
+
+**After v18.** From v19 on, a loop call refused for every model sets a `starved` state and the loop ends at once,
+with no 10-second waits (v19's change F, from Wesley's F3; `agent_v21.py` lines 2228 and 14100). The raced versions
+(v0-v18) do not have it.
 
 **The soft clause rarely binds.** It needs 42 loop calls. `train`'s early declines end 20-42 steps after the shared
 start, and on the replica its early declines came after 7-24 loop calls (INFERRED).
@@ -323,8 +329,11 @@ opened (Wesley's race-53 decline-reach readout).
 **Repair directions for a next version, whatever the probes show.** Each is cheap, and each makes the money route
 harmless whatever its race frequency:
 - **Keep v21's F′** (the cached-prefix estimate of the loop's call).
-- **One state for a starved loop** (Wesley's F3, point 8). When the check refuses the loop's call, the loop ends at
-  once and the completion runs with the steps and money left. No 10-second waits.
+- **One state for a starved loop** (Wesley's F3, point 8): when the check refuses the loop's call, the loop ends at
+  once and the completion runs with the steps and money left, with no 10-second waits. **Corrected while the v22 plan
+  was drafted: this is already built.** v19's change F made it (`starved`, [`agent_v21.py`](../../agent_v21.py)
+  lines 2228 and 14100; [build log v19](../../build-log-agent-v19.md)), and v20 and v21 carry it. Only v18, the raced
+  version, lacks it. In the paid test v21's starved basket ended at once (section 9).
 - **The estimate's rate per kind of call,** not the highest rate the episode has seen.
 - **The priority stays low** (section 7). The clock rules and decline holds are the source's and are not the subject.
 
