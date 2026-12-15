@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v20 (approved December 15, 2026)
 
-Anthony's builder session. **Status: approved by the user (December 15), after the free preparation. P1 (the
-repaired cells' baselines and F's trial) comes next; nothing is built.**
+Anthony's builder session. **Status: approved by the user (December 15). P1 is done: the repaired cells' baselines
+are measured, and F passed its trial, so v20 = v19 + A + B + C + D + F. Nothing is built.**
 
 **History.**
 1. **The first draft:** `890f4d152`.
@@ -76,6 +76,16 @@ in 94 run folders).
 **G cannot be judged on the current K cells** ([g-analysis.md](analysis/v20-prep/g-analysis.md)). They favour single
 questions by construction. It can be judged on `KLn` and `KPn` after their baselines.
 
+**P1, done** ([analysis/v20-prep/p1/](analysis/v20-prep/p1/README.md); 40 runs, $4.1054, every bar passing).
+- **F passed every pre-registered bar** ([f-trial/](analysis/v20-prep/f-trial/README.md)):
+  - safety: 0 of 201 loop calls above F's estimate, and every run bar passes;
+  - effect, on `K6` + `KP6`: goals met 128 against v19's 120; loop calls in v19's starved baskets 111 against 105.
+  - It let through 11 loop calls that v19 would have refused, and starved episodes fell from 7 to 2.
+  - **It joins v20.**
+  - AGENTS.md's run-cost rule 3 holds as worded: every F estimate was at least its call's cost.
+- **The repaired cells' baselines** (v19 against the source): v19 leads on `KL6`, `KP4` and `KP6` by 11 to 16 goals,
+  and is level on `KL4`. Points are rarely asked by either arm (G's subject).
+
 ## 1. The defects and their causes (all present before v19)
 
 Measured by Codex's probe, re-run on six versions
@@ -98,7 +108,7 @@ has not when the loop ended without the model's checkout.
 **What it costs is not measured for races.** In v19's paid six-goal runs, two of the four starved episodes ordered
 straight after `starved`, with no check. None of the four was whole. The race replay of section 3 measures it.
 
-## 2. v20 = v19 + A + B + C + D, and F only if the user decides it and its trial passes
+## 2. v20 = v19 + A + B + C + D + F (F passed its trial in P1)
 
 ### A: the code's own checkout runs the buy path's code checks
 
@@ -303,7 +313,7 @@ follows that decision.**
 | Item | Decision |
 |---|---|
 | This revision (A+B, C, D; F behind the user's decision and its trial; E out; G after P1) | **approved** (the user, December 15: "I approve the revised plan") |
-| F, the loop's estimate | **introduced if it passes its trial** (the user: "F is introduced if it passes its trial"). Its trial and bars: [analysis/v20-prep/f-trial/README.md](analysis/v20-prep/f-trial/README.md). AGENTS.md's wording follows the result |
-| P1 and P2, the raise of D-F2-1, and the key | **paid runs allowed** (the user: "Paid runs are allowed"). D-F2-1 is raised to $43, as proposed. The key is the one the user registered for the v19 paid step |
+| F, the loop's estimate | **introduced if it passes its trial** (the user: "F is introduced if it passes its trial"). **It passed** ([f-trial/README.md](analysis/v20-prep/f-trial/README.md)), so it joins v20. AGENTS.md's rule 3 needs no new wording |
+| P1 and P2, the raise of D-F2-1, and the key | **paid runs allowed** (the user: "Paid runs are allowed"). D-F2-1 is raised to $43, as proposed. The key is the one the user registered for the v19 paid step. **P1 done: $4.1054; the ledger stands at $30.5107 of $43** |
 | Who builds v20 | open: the user (Anthony's session built v19 and did this preparation) |
 | The submission of any version | Kevin as the fork's author, and the user |

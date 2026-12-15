@@ -76,3 +76,28 @@ F passes only if all hold.
 **The baselines' use.** They are the reference that v20's `KL6` and `KP6` runs (P2) and G's later trials are read
 against. They carry no bar of their own: every bar of `run_lines.py` is reported for them, and a failing one is
 reported to the user before anything is read from that run.
+
+## The result (run after the commit above, `64547798a`)
+
+**F passes every bar.** It joins the v20 build, as the user decided. The outputs are in [../p1/](../p1/).
+
+| Bar | Reading | |
+|---|---|---|
+| 1. `run_lines.py` (corrected bar 8), 8 F runs, artifact `8268973d…` | all eight bars pass. 32 episodes and 563 calls, all answered; dearest episode below $0.0489. Two episodes starved, each with one refusal and one `starved` entry ([out](../p1/run_lines_v19f.out)) | pass |
+| 2. F1 | 201 light loop calls were made at F's estimate; none cost more than it ([out](../p1/f_bars.out)) | pass |
+| 3. E1, goals met on `K6` + `KP6` | F 128 of 192, against v19's 120 | pass |
+| 4. E2, light loop calls in the baskets where v19 starved | F 111, against v19's 105, in 7 baskets | pass |
+
+**Reported** ([f_mechanism.py](f_mechanism.py), [out](../p1/f_mechanism.out)):
+- F let through 11 loop calls that v19 would have refused, in 5 episodes;
+- starved episodes fell from 7 to 2;
+- whole baskets: 2 against 2.
+
+**By cell,** which the bars do not judge:
+- `K6`: goals 58 against 54. E2 runs the other way, 60 against 64 loop calls, because the paired episodes ended at
+  different points.
+- `KP6`: goals 70 against 66; loop calls 51 against 41.
+
+**AGENTS.md's run-cost rule 3 needs no new wording.** It says the guard's check before each call is the only bound,
+and that the last call may carry an episode over its ceiling by no more than that call's own estimate. Under F every
+estimate was at least the call's cost: 8,609 of 8,609 recorded calls, and 201 of 201 in the trial.
