@@ -1,0 +1,46 @@
+# fork_3 v5, R4: long-task loop turns at a cheaper reasoning setting, a replay (registered before any call)
+
+**Registered.** December 15, 2026, about 10:55 UTC, by Anthony's builder session (a worker of it), before any paid
+call of this replay.
+- **The approval.** The user approved the v5 plan with its paid tests (translated: "I approve the v5 plan. Proceed with
+  the build. I also approve the paid tests."). The plan: [update-plan-agent-v5-2026-12-15.md](../../update-plan-agent-v5-2026-12-15.md),
+  section 2, "R4".
+
+**The question.** On a task of 60 steps or more, fork_3 sends the light model's loop turns with no reasoning field
+(`_v15_effort_due`, `agent_v4.py` line 2617; the body is built at line 5359), and the provider then thinks at its
+default. Does a cheaper setting choose the same tool calls?
+
+**The prompts.**
+- Every light-model call with tools and no reasoning field in the logs of v3's and v4's judges, cells K2-K5:
+  **347 turns** (`/work/_tensor/oro/local-runs/kevin-2026-12-15/f3v3/K*-s0`, `.../anthony-2026-12-15/f3v4/K*-s0`).
+- **A fixed sample of 100** (seed 0), stratified by run folder in proportion to its count.
+- Each is sent with its recorded body (messages, tools, tool choice, `max_tokens` 8,000, temperature). Only the
+  reasoning setting changes.
+
+**The settings.**
+- **low**: `{"effort": "low", "exclude": true}`.
+- **off**: `{"enabled": false}`. One probe call first records what the response shows (reasoning tokens), so that the
+  setting is known to be real.
+- **control**: no reasoning field, as recorded, on 25 of the 100 turns: the measure of chance. Reported only.
+
+**The measure.**
+- A turn **agrees** when the set of its tool calls (name and arguments, the arguments parsed and key-sorted) equals the
+  recorded set.
+- Agreement on **tool names alone** is reported beside it.
+- A call is **invalid** when its arguments do not parse as a JSON object or its name is not one of the request's
+  tools.
+
+**The bar (fixed here):**
+- **R4 enters v5 with a setting** if that setting's turns agree with the recorded turn in **at least 90%** of the
+  replayed turns, **and** it produces no invalid call that the recorded turn did not.
+- If both settings pass, the cheaper one by median cost enters.
+- **Otherwise R4 does not enter.** The control's agreement is reported beside the result, as the measure of how much
+  of the disagreement is chance; it does not change the bar.
+
+**The instrument.** [`long_turn_replay.py`](long_turn_replay.py). The key is read by path and never printed. Calls go
+on this session's evaluation key (`/home/anthony/.oro-openrouter-key`). **Spend limit $0.50**: the script stops before
+a call when the spend plus $0.008 (above the dearest recorded long-task turn, $0.0075) would pass it.
+
+## Result
+
+(Written after the run, below this line.)
