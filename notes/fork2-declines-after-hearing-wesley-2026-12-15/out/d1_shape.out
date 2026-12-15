@@ -1,0 +1,57 @@
+Runs that heard a held-back requirement, races 50, 51, 52, 53, 54 (best five: totals, and per agent where marked)
+
+=== tasks with a passing order
+   train     heard 200; declined (request_not_met) 32 (16%; per agent 32.0); passed 105 (52%)
+      declined n=  32: end at 0.84 of the limit (under 0.70: 12); first heard at step 17 (0.33 of the limit); steps after hearing 22; after it: searches 10, listings opened 2, compares 3, cart writes 0
+      passed   n= 105: end at 0.76 of the limit (under 0.70: 46); first heard at step 12 (0.29 of the limit); steps after hearing 17; after it: searches 3, listings opened 3, compares 0, cart writes 2
+      declined: tasks {'one item': 14, 'two or more': 18}; cart when declining {'every item': 5, 'empty': 17, 'some items': 10}; checkout tried before 1; first requirement a bound 5 of 32
+      the requirement's item, a line a passing order held: shown after hearing, not opened after 15; never seen 8; seen before hearing only 5; opened after hearing 4
+   sasu_v8   heard 199; declined (request_not_met) 24 (12%; per agent 24.0); passed 131 (66%)
+      declined n=  24: end at 0.94 of the limit (under 0.70: 0); first heard at step 14 (0.32 of the limit); steps after hearing 22; after it: searches 10, listings opened 4, compares 4, cart writes 0
+      passed   n= 131: end at 0.87 of the limit (under 0.70: 42); first heard at step 12 (0.29 of the limit); steps after hearing 19; after it: searches 6, listings opened 3, compares 1, cart writes 2
+      declined: tasks {'two or more': 11, 'one item': 13}; cart when declining {'every item': 8, 'some items': 5, 'empty': 11}; checkout tried before 2; first requirement a bound 3 of 24
+      the requirement's item, a line a passing order held: shown after hearing, not opened after 10; never seen 7; opened after hearing 4; seen before hearing only 3
+   best five heard 1030; declined (request_not_met) 104 (10%; per agent 20.8); passed 717 (70%)
+      declined n= 104: end at 0.93 of the limit (under 0.70: 7); first heard at step 14 (0.33 of the limit); steps after hearing 24; after it: searches 12, listings opened 4, compares 3, cart writes 1
+      passed   n= 717: end at 0.79 of the limit (under 0.70: 262); first heard at step 12 (0.30 of the limit); steps after hearing 18; after it: searches 5, listings opened 3, compares 1, cart writes 2
+      declined: tasks {'two or more': 52, 'one item': 52}; cart when declining {'some items': 28, 'empty': 48, 'every item': 28}; checkout tried before 9; first requirement a bound 11 of 104
+      the requirement's item, a line a passing order held: shown after hearing, not opened after 50; never seen 28; opened after hearing 20; seen before hearing only 6
+
+=== tasks that no run passed by ordering
+   train     heard 102; declined (request_not_met) 39 (38%; per agent 39.0); passed 6 (6%)
+      declined n=  39: end at 0.89 of the limit (under 0.70: 9); first heard at step 20 (0.30 of the limit); steps after hearing 32; after it: searches 23, listings opened 6, compares 3, cart writes 1
+      passed   n=   6: end at 0.91 of the limit (under 0.70: 0); first heard at step 14 (0.34 of the limit); steps after hearing 21; after it: searches 10, listings opened 4, compares 3, cart writes 0
+      declined: tasks {'two or more': 39}; cart when declining {'some items': 21, 'empty': 17, 'every item': 1}; checkout tried before 0; first requirement a bound 6 of 39
+   sasu_v8   heard 106; declined (request_not_met) 44 (42%; per agent 44.0); passed 7 (7%)
+      declined n=  44: end at 0.94 of the limit (under 0.70: 1); first heard at step 19 (0.32 of the limit); steps after hearing 26; after it: searches 14, listings opened 7, compares 0, cart writes 1
+      passed   n=   7: end at 0.93 of the limit (under 0.70: 0); first heard at step 13 (0.32 of the limit); steps after hearing 21; after it: searches 9, listings opened 2, compares 6, cart writes 0
+      declined: tasks {'two or more': 44}; cart when declining {'some items': 26, 'empty': 16, 'every item': 2}; checkout tried before 0; first requirement a bound 13 of 44
+   best five heard 518; declined (request_not_met) 163 (31%; per agent 32.6); passed 28 (5%)
+      declined n= 163: end at 0.91 of the limit (under 0.70: 37); first heard at step 19 (0.34 of the limit); steps after hearing 25; after it: searches 12, listings opened 6, compares 0, cart writes 0
+      passed   n=  28: end at 0.94 of the limit (under 0.70: 0); first heard at step 13 (0.32 of the limit); steps after hearing 21; after it: searches 10, listings opened 2, compares 5, cart writes 0
+      declined: tasks {'two or more': 160, 'one item': 3}; cart when declining {'empty': 87, 'some items': 73, 'every item': 3}; checkout tried before 0; first requirement a bound 25 of 163
+
+=== by race, tasks with a passing order: runs that heard a requirement, and how they ended (best five: totals)
+   train     race 50: heard  50; declined   2 (4%; early 0); passed  31 (62%); failed otherwise  17 (34%: process_requirement_missed (placed_order) 14, not_the_best_option (placed_order) 3)
+   train     race 51: heard  43; declined  13 (30%; early 6); passed  18 (42%); failed otherwise  12 (28%: process_requirement_missed (placed_order) 6, not_the_best_option (placed_order) 4, needs_not_found (placed_order) 2)
+   train     race 52: heard  46; declined   0 (0%; early 0); passed  27 (59%); failed otherwise  19 (41%: process_requirement_missed (placed_order) 11, not_the_best_option (placed_order) 5, needs_not_found (placed_order) 2, request_not_met (placed_order) 1)
+   train     race 53: heard  33; declined  11 (33%; early 5); passed  15 (45%); failed otherwise   7 (21%: process_requirement_missed (placed_order) 7)
+   train     race 54: heard  28; declined   6 (21%; early 1); passed  14 (50%); failed otherwise   8 (29%: process_requirement_missed (placed_order) 5, request_not_met (placed_order) 3)
+   sasu_v8   race 50: heard  52; declined   3 (6%; early 0); passed  33 (63%); failed otherwise  16 (31%: process_requirement_missed (placed_order) 12, not_the_best_option (placed_order) 3, request_not_met (placed_order) 1)
+   sasu_v8   race 51: heard  47; declined   9 (19%; early 0); passed  26 (55%); failed otherwise  12 (26%: process_requirement_missed (placed_order) 7, not_the_best_option (placed_order) 5)
+   sasu_v8   race 52: heard  47; declined   0 (0%; early 0); passed  38 (81%); failed otherwise   9 (19%: process_requirement_missed (placed_order) 4, not_the_best_option (placed_order) 4, changes_missed (placed_order) 1)
+   sasu_v8   race 53: heard  30; declined   7 (23%; early 0); passed  19 (63%); failed otherwise   4 (13%: process_requirement_missed (placed_order) 3, not_the_best_option (placed_order) 1)
+   sasu_v8   race 54: heard  23; declined   5 (22%; early 0); passed  15 (65%); failed otherwise   3 (13%: request_not_met (placed_order) 2, process_requirement_missed (placed_order) 1)
+   best five race 50: heard 274; declined   9 (3%; early 0); passed 204 (74%); failed otherwise  61 (22%: process_requirement_missed (placed_order) 56, request_not_met (placed_order) 4, not_the_best_option (placed_order) 1)
+   best five race 51: heard 238; declined  37 (16%; early 0); passed 148 (62%); failed otherwise  53 (22%: process_requirement_missed (placed_order) 32, not_the_best_option (placed_order) 17, request_not_met (placed_order) 3, needs_not_found (placed_order) 1)
+   best five race 52: heard 247; declined   9 (4%; early 4); passed 181 (73%); failed otherwise  57 (23%: process_requirement_missed (placed_order) 29, not_the_best_option (placed_order) 13, request_not_met (placed_order) 12, needs_not_found (placed_order) 3)
+   best five race 53: heard 148; declined  23 (16%; early 2); passed 103 (70%); failed otherwise  22 (15%: not_the_best_option (placed_order) 10, process_requirement_missed (placed_order) 9, request_not_met (placed_order) 3)
+   best five race 54: heard 123; declined  26 (21%; early 1); passed  81 (66%); failed otherwise  16 (13%: process_requirement_missed (placed_order) 11, request_not_met (placed_order) 4, not_the_best_option (placed_order) 1)
+
+=== the requirement's form, all tasks: decline rate after hearing (request_not_met) and pass rate, by the first requirement's value
+   train     a bound       heard   54: declined 11 (20%), passed 19 (35%)
+   train     a plain value heard  248: declined 60 (24%), passed 92 (37%)
+   sasu_v8   a bound       heard   63: declined 16 (25%), passed 25 (40%)
+   sasu_v8   a plain value heard  242: declined 52 (21%), passed 113 (47%)
+   best five a bound       heard  276: declined 36 (13%), passed 122 (44%)
+   best five a plain value heard 1272: declined 231 (18%), passed 623 (49%)

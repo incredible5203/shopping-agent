@@ -1,0 +1,37 @@
+race 51, t-9136caae6f: train's two runs, from the first question on
+   5CAQAg: 28 steps, placed_order, passed
+       17 ask {"BodyText": "What style would you like for the women's boots?"} -> Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+       18 ask {"BodyText": "What fit would you like for the workwear & suits?"} -> Sorry love, the jargon has me spinning my wheels, so could you break it down for me?
+       19 ask {"BodyText": "What style, pants length or clothing material would you like for the workwear & suits?"} -> Put style of the workwear & suits down as casual and treat it as locked in, like wheel nuts on a truck.
+       20 search {"QString": "casual"}
+       21 open {"IdKey": "p-24f10e683b66"}
+       22 open {"IdKey": "p-2c627a1354c5"}
+   5E2LP6: 20 steps, declined, request_not_met
+       17 ask {"BodyText": "What style would you like for the boots?"} -> Hmm, I am not following the gist, and I do not want to nod along like a bobblehead on a dashboard.
+       18 ask {"BodyText": "What fit would you like for the workwear?"} -> Sorry love, the jargon has me spinning my wheels, so could you break it down for me?
+       19 ask {"BodyText": "What style, pants length or place of origin would you like for the workwear?"} -> Put style of the workwear & suits down as casual and treat it as locked in, like wheel nuts on a truck.
+       20 refuse {}
+race 53, t-0edc8640b3: train's carts when it declined (item; held by a passing order?)
+   5Et5W6: 76 steps, declined, request_not_met; p-2b242b31f909 (Accent Chairs; yes); p-76fefac141ec (Furniture Covers; yes)
+   5DZsey: 72 steps, declined, request_not_met; p-196fd998f48b (Accent Chairs; no); p-76fefac141ec (Furniture Covers; yes)
+race 53, t-55005d1b3c: train's carts when it declined (item; held by a passing order?)
+   5Et5W6: 69 steps, declined, request_not_met; p-00b8b8141dff (Light Fixtures; no); p-45bb53700ed7 (Compact Fluorescent Bulbs; no)
+   5DZsey: 58 steps, declined, request_not_met; p-1c8f29b2c2ee (Light Fixtures; no); p-45bb53700ed7 (Compact Fluorescent Bulbs; no)
+race 53, t-c7604a2cfb: a passing line's search row and page, and how train and the source ended
+   p-1c0d674d79a9 search row, description: Brand :V380Color: WhiteMaterial: PlasticLens: 2.8mmPixel :2.0 pixelsResolution :1280*720 (30fps)Video compression format
+   p-1c0d674d79a9 page: facts color = cream; memo: None
+   train 5Et5W6: 39 steps, declined, request_not_met; opened a passing line: no; compare or cart calls naming one: none
+   train 5DZsey: 41 steps, declined, request_not_met; opened a passing line: no; compare or cart calls naming one: none
+   sasu_v8 5Hpw7S: 41 steps, declined, request_not_met; opened a passing line: no; compare or cart calls naming one: none
+   sasu_v8 5E2LP6: 45 steps, placed_order, passed; opened a passing line: no; compare or cart calls naming one: 41 compare, 42 cart
+race 50, t-7ba534058f: train's declining run after the hearing
+   5FRa6j: 32 steps, declined, request_not_met
+        5 compare -> id: p-a79a24e34dbb | seller_notes_text:  ... facts: color=green khaki; size=11 us; style=mocassins | description: 
+        7 ask -> Thirty years in the classroom taught me to hold firm, so I need style showing moccasin.
+        8 ask -> On style, I'm standing firm on moccasin.
+        9 search {"find_terms": "green showing moccasin"} -> 0 listings
+       10 search {"find_terms": "showing moccasin"} -> 0 listings
+       11 search {"find_terms": "moccasin green women's"} -> 2 listings
+       12 compare -> id: p-7342ff488efa | seller_notes_text:  ... facts: color=green; size=us 5; style=moccasin | description: 
+       27 search {"find_terms": "showing moccasin women"} -> 0 listings
+       29 search {"find_terms": "showing moccasin"} -> 0 listings

@@ -59,6 +59,9 @@ reveal parse recognises, a reference to another listing's value left out.
    baskets) and H (`process_requirement_missed`), and of its decline behaviour, not of the consolidation (P, R′, W,
    V, M, L). Section 4 sizes them at roughly two to three passes a race.
 
+   > **Correction, December 15, 21:40 UTC.** For v18 the decline part of that size is not within reach; see the
+   > correction in section 4 and the [decline analysis](../fork2-declines-after-hearing-wesley-2026-12-15/declines-after-hearing.md).
+
 ## 1. R7: the losses, task by task
 
 **Method** (the plan review's [`gap_pairs.py`](../review-fork2-v22-plan-wesley-2026-12-15/scripts/gap_pairs.py)). For
@@ -160,6 +163,19 @@ that heard only some passed 2 of 83, 3 of 68 and 8 of 388.
 
 The search found the right line about as often for `train` as for the others.
 
+> **Correction, December 15, 21:40 UTC** (the
+> [decline analysis](../fork2-declines-after-hearing-wesley-2026-12-15/declines-after-hearing.md), sections 1 and 6).
+> The sizes below are five-race figures, and `train` raced a different version in each race.
+> - **The decline gap.** By race, its excess over the source is −1, +4, 0, +4 and +2 runs (races 50-54). Most of it is
+>   runs that stopped before 70% of the step limit in races 51 (v8) and 53 (v17). In race 54, the only race of v18,
+>   the excess is 1 to 2 runs, under one pass, and `train`'s decline rate after hearing equals the others' (21%, 22%
+>   and 21%).
+> - **The hearing gap holds in race 54:** all requirements heard in 1 of 16 runs, against 4 of 15 and 13 of 71, about
+>   one to one and a half passes.
+> - **For v18,** then, "about 11 to 13 passes in five races" is mostly the five races' history. What is still within
+>   reach is the hearing gap, and the orders that fail after hearing (8 of 28 heard runs in race 54, against 3 of 23
+>   and 16 of 123).
+
 **What the gaps are worth** (INFERRED, rough, races 50-54; the arithmetic from the counts above):
 - **All held-back requirements heard.**
   - At the best five's 34% instead of 22%, 13 more of `train`'s 106 runs would have heard all of them; at the
@@ -210,7 +226,8 @@ Also, from other records:
    - **every held-back requirement of a task heard.** This is the subject of the plan's deferred G (question
      allocation on baskets) and H (`process_requirement_missed`): which properties to name, and how many to a
      question, on tasks with several requirements especially;
-   - **fewer declines after a requirement is heard, where the right line had been seen.** Why `train` declines there
+   - **fewer declines after a requirement is heard, where the right line had been seen** (corrected December 15: not
+     within reach for v18, see section 4). Why `train` declines there
      more than the others is the next question. The early-decline analysis found that its decline rules are the
      source's, and that only its money and pace rules differ (its point 4).
 2. **The consolidation has little reach.** Keep only what removes harm at small cost:
