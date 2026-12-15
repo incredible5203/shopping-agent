@@ -357,6 +357,9 @@ Totals: about $4.7 without O1 (limits $8.40), or about $8.7 with it (limits $21.
 3. **The request note for a several-line replica variant** (Wesley M6). It would go to the replica's maintainer as a
    note in `notes/fork-diagnostics-2026-12-15/`, and is sent only on approval. Until then, several-line receipts are
    covered offline only.
+   *Sent December 15, about 15:40 UTC, on the user's instruction:*
+   [`replica-request-several-lines-fork3.md`](../../notes/fork-diagnostics-2026-12-15/replica-request-several-lines-fork3.md).
+   It asks for two opt-in variants, `several_lines` and `unit_counts`, because every replica task asks for one unit.
 4. **The account timing:** after race 55's runs, or earlier if the headroom allows.
 5. Still open from the v4 plan: the dated corrections of the v2 and v3 build logs' "declined with an empty cart".
 
