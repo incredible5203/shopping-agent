@@ -1,0 +1,20 @@
+Sizes of the replay pipeline's search files in the builder's work folder (bytes):
+race 49  1203925
+race 50  918235
+race 51  1404482
+race 52  495948
+race 53  5
+
+engine51.SUCCESS_KEYS (forks/fork_2/analysis/e2-judge/replay/engine51.py):
+67:SUCCESS_KEYS = ('success_flag', 'accepted', 'worked', 'was_applied', 'applied', 'fine_flag', 'fine_result',
+68-                'was_fine', 'went_through')
+'is_accepted' in it: 0
+Wesley's replay_roles.py reads the same keys:
+54:    return isinstance(inner, dict) and any(inner.get(k) is True for k in E.SUCCESS_KEYS)
+
+C's fallback call in agent_v20.py (all steps, not the unproven ones):
+10606:                go, text = self.code_gate(stage, steps, said)
+
+Bar 8 in run_lines.py tests raw trace adjacency (no event kind skipped):
+93:    facts['again'] = int(mark + 1 in pairs)
+(no 'loop_guess' line above means the script does not skip it)

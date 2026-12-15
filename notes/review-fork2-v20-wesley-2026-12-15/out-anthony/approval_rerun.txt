@@ -1,0 +1,36 @@
+v 19
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+simple bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+refused_lost bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+duplicate bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('May I place the order for the blue cardigan at 1500?', 'Yes, go ahead.')]
+total bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('The order total is 1500.', 'Thanks for the information.')]
+empty bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+lost bought gate_ok False refusal_stands False ['cart_set', 'checkout'] []
+heavy {} warning True named True stands True kept True
+heavy {"ok":null} warning False named False stands False kept False
+heavy {"problems":[]} warning False named False stands False kept False
+heavy {"ok": false, "probl warning True named True stands True kept True
+v 20
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'Yes, proceed.')]
+simple declined gate_ok False refusal_stands True ['cart_set', 'message_customer', 'message_customer', 'end_without_buying'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'No'), ('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'No')]
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', '{"reply":"No"}')]
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'I do not approve this order.')]
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'Message delivery failed.')]
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', '{"results":[]}')]
+simple bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'Only if the total is below 1000.')]
+simple declined gate_ok False refusal_stands True ['cart_set', 'message_customer', 'message_customer', 'end_without_buying'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'No, do not place the order.'), ('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'No, do not place the order.')]
+refused_lost bought gate_ok False refusal_stands True ['cart_set', 'message_customer', 'checkout'] [('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'No, do not place the order.')]
+duplicate bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'message_customer', 'checkout'] [('May I place the order for the blue cardigan at 1500?', 'Yes, go ahead.'), ('Before I place the order: The basket holds 1 line, total 1500. Shall I go ahead?', 'Yes, go ahead.')]
+total bought gate_ok True refusal_stands False ['cart_set', 'message_customer', 'checkout'] [('The order total is 1500.', 'Thanks for the information.')]
+empty bought gate_ok True refusal_stands False ['cart_set', 'checkout'] []
+lost bought gate_ok False refusal_stands False ['cart_set', 'checkout'] []
+heavy {} warning True named False stands False kept False
+heavy {"ok":null} warning False named False stands False kept False
+heavy {"problems":[]} warning False named False stands False kept False
+heavy {"ok": false, "probl warning True named True stands True kept True
