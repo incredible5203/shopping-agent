@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 SOURCE = ROOT / 'forks/fork_3/agent.py'
 OUT = ROOT / 'forks/fork_3/analysis/v4-build/agent_v4c.py'
-V4_SHA = 'd0d250dd82ebdfc1932f79a0b56b14e45a51efafa683730c151cb65ca0ff1c8f'
+V4_SHA = 'cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed'
 
 spec = importlib.util.spec_from_file_location('make_v4', ROOT / 'forks/fork_3/analysis/v4-build/make_v4.py')
 make_v4 = importlib.util.module_from_spec(spec)

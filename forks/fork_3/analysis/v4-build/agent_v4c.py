@@ -1104,7 +1104,7 @@ def _v16_fit(obj, ident, number):
 def _shuns_ok(block, need):
     prop, _, value = str(need).partition(':')
     shun = re.fullmatch('\\s*(?:not|no|without|anything but|anything except|other than|except|excluding)\\s+(.+?)\\s*', value, re.I)
-    if not shun or not prop.strip():
+    if not shun or not prop.strip() or re.match('(?:more|less|fewer|greater|larger|smaller|bigger|higher|lower|longer|shorter|wider|narrower|taller|heavier|lighter|older|newer|thicker|thinner|over|under|above|below|beyond|exceeding|cheaper|dearer|than|up to|at most|at least)\\b', shun.group(1), re.I) or _v16_limit_state(block, need) == 'broken':
         return None
     split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
     banned = split(shun.group(1))

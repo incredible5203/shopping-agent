@@ -8,7 +8,7 @@ set -u
 ROOT=/work/_tensor/oro/private/oro
 BUILD=ab189881a73441f7248447ee5d1b9ad9dc90d194
 P=forks/fork_3/agent.py
-SHA=d0d250dd82ebdfc1932f79a0b56b14e45a51efafa683730c151cb65ca0ff1c8f
+SHA=cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed
 OUT_ROOT=$1; CELL=$2; SEED=$3; LIMIT=$4
 TASKS=${5:-}
 case "$CELL" in

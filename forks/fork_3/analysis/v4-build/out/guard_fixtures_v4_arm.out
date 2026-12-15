@@ -21,9 +21,11 @@ ok  B: _v16_fit, the same three: the knit listing fits, the PU and the silent on
 ok  B: a positive must keeps its test (brown meets "color: brown", black does not), in both paths | {'p-knit': (True, 1), 'p-black': (False, None)}
 ok  B: every word of the excluded value counts ("not 2 pin": 3 pin meets it, 2 pin does not)
 ok  B: "non-stick" is not read as an exclusion
+ok  B: a limit worded with "no" is not an exclusion: 250 cm never meets "length: no more than 200 cm", in either path; 150 cm keeps v3's verdicts | {'p-long': (False, None), 'p-short': (False, 1)}
+ok  B: limit words and a broken numeric test give None ("not longer than", "no less than")
 ok  C: budget three, a hinted property: the first message carries it with one partner | ['What material or colour would you like for the lamp 1?']
 ok  C: budget two: as v4 (scarce_partners: the hint with one partner) | ['What material or colour would you like for the lamp 1?']
 ok  C: budget three, two items: the hint alone, as v4 | ['What material would you like for the lamp 1?']
 ok  C: budget three after a reply that asked for one thing at a time (lists off): the hint alone, as v4 | ['What material would you like for the lamp 1?']
 ok  C: budget three, the last message: no partner
-passed 27 of 27
+passed 29 of 29

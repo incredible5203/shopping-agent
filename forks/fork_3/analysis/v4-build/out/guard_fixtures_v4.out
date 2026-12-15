@@ -21,4 +21,6 @@ ok  B: _v16_fit, the same three: the knit listing fits, the PU and the silent on
 ok  B: a positive must keeps its test (brown meets "color: brown", black does not), in both paths | {'p-knit': (True, 1), 'p-black': (False, None)}
 ok  B: every word of the excluded value counts ("not 2 pin": 3 pin meets it, 2 pin does not)
 ok  B: "non-stick" is not read as an exclusion
-passed 22 of 22
+ok  B: a limit worded with "no" is not an exclusion: 250 cm never meets "length: no more than 200 cm", in either path; 150 cm keeps v3's verdicts | {'p-long': (False, None), 'p-short': (False, 1)}
+ok  B: limit words and a broken numeric test give None ("not longer than", "no less than")
+passed 24 of 24

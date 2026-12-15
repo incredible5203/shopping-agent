@@ -24,7 +24,10 @@ added after named units.
   "excluding", true when a field named for the property states a value and no field named for the property contains
   every word of the excluded value; None for any other must. `Cairn.states_needs` and `_v16_fit` accept an exclusion
   must when it is true. Every other must keeps v3's test, and an exclusion must that v3's test accepted is still
-  accepted. "non" is left out: "non-stick" and "non-slip" are values the shopper wants, not exclusions.
+  accepted. "non" is left out: "non-stick" and "non-slip" are values the shopper wants, not exclusions. A value whose
+  excluded part starts with a limit word ("no more than 200 cm", "not longer than …") is a limit, not an exclusion, and
+  gets None, as does any must whose numeric test reads `broken`: a broken limit is never accepted (correction by the
+  builder's review of the first build, `ab189881a`, which accepted a 250 cm listing for "no more than 200 cm").
 
 Usage (repository root): python3 -I -B forks/fork_3/analysis/v4-build/make_v4.py
 """
@@ -165,7 +168,7 @@ ADD_AFTER = [
 def _shuns_ok(block, need):
     prop, _, value = str(need).partition(':')
     shun = re.fullmatch('\\\\s*(?:not|no|without|anything but|anything except|other than|except|excluding)\\\\s+(.+?)\\\\s*', value, re.I)
-    if not shun or not prop.strip():
+    if not shun or not prop.strip() or re.match('(?:more|less|fewer|greater|larger|smaller|bigger|higher|lower|longer|shorter|wider|narrower|taller|heavier|lighter|older|newer|thicker|thinner|over|under|above|below|beyond|exceeding|cheaper|dearer|than|up to|at most|at least)\\\\b', shun.group(1), re.I) or _v16_limit_state(block, need) == 'broken':
         return None
     split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
     banned = split(shun.group(1))

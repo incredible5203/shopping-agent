@@ -6,7 +6,8 @@ Kept by Anthony's builder session.
 charge of the build and carry it out." Recorded in AGENTS.md, "Roles" (fork_3 update build). The plan is
 [update-plan-agent-v4-2026-12-15.md](update-plan-agent-v4-2026-12-15.md) (`a32bdd385`).
 
-**Status.** Built; offline gates and fixtures pass; **no paid run; not frozen**. The paid judges below are registered
+**Status.** Built; offline gates and fixtures pass; **no paid run; not frozen**. The first build (`ab189881a`) was
+reviewed by the builder before any paid call and rebuilt with one correction to B (below, "The builder's review"). The paid judges below are registered
 before any paid call and wait for the user's instruction (fork rule 8).
 
 ## The build
@@ -18,17 +19,17 @@ built in `9b48e488a`) and writes `forks/fork_3/agent.py`.
 |---|---|---|
 | **A1** | The wrap-up reads the answers of the order and end gates. On "not yet" (the shopper's reply changes the task, or a hold) with `again`, the gate's text goes back to the loop, as the model's own checkout does. Without `again` the order gate places no order and the episode ends without a purchase: the decline review's and the strict rescue's code orders are skipped too. The end gate without `again` ends as before | `Cairn.finish` |
 | **A2** | A code cart write counts only when the store took it (`Cairn.cart_took`): not when the answer carries a failure key with a value or is a lone false, looked for through single-key wrappers; not when the answer names known listings but not the listing an adding write named. On a refused write `fill_short_cart` returns False before any note, `place_lines` observes the answer and returns '' before the checkout, and `cheaper_set` stops and returns a "Not run yet" text that `run_calls` gives to the loop instead of going on to the checkout | `Cairn.cart_took` (new), `Cairn.fill_short_cart`, `Cairn.place_lines`, `Cairn.cheaper_set`, `Cairn.run_calls` |
-| **B** | One exclusion test (`_shuns_ok`): for a must whose value starts with "not", "no", "without", "anything but", "anything except", "other than", "except" or "excluding", a listing meets it when a field named for the property states a value and no field named for the property contains every word of the excluded value. `states_needs` and `_v16_fit` accept an exclusion must when it holds; every other must keeps v3's test, and an exclusion must v3's test accepted is still accepted | `_shuns_ok` (new), `Cairn.states_needs`, `_v16_fit` |
+| **B** | One exclusion test (`_shuns_ok`): for a must whose value starts with "not", "no", "without", "anything but", "anything except", "other than", "except" or "excluding", a listing meets it when a field named for the property states a value and no field named for the property contains every word of the excluded value. A value whose excluded part starts with a limit word ("no more than 200 cm") is a limit and gets None, and so does any must whose numeric test reads `broken`. `states_needs` and `_v16_fit` accept an exclusion must when it holds; every other must keeps v3's test, and an exclusion must v3's test accepted is still accepted | `_shuns_ok` (new), `Cairn.states_needs`, `_v16_fit` |
 
-**The result.** **898,014 bytes, SHA-256 `d0d250dd82ebdfc1932f79a0b56b14e45a51efafa683730c151cb65ca0ff1c8f`.**
+**The result.** **898,325 bytes, SHA-256 `cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed`.**
 - Seven units changed, two added (`Cairn.cart_took`, `_shuns_ok`), none removed; the module level is unchanged.
-- 1,986 bytes under the 900,000 limit.
+- 1,675 bytes under the 900,000 limit.
 
 **The C arm** ([`make_v4c.py`](analysis/v4-build/make_v4c.py), [out](analysis/v4-build/out/make_v4c.out)): v4 with
 the first condition of the one-partner guard in `KmAsk.scarce_partner` removed (`self.msg_limit > KM_SCARCE_MESSAGES`),
 so a hinted property gets one partner at a budget of three or more (one item, lists on, two or more messages left).
-It is kept as [`analysis/v4-build/agent_v4c.py`](analysis/v4-build/agent_v4c.py), **897,975 bytes, SHA-256
-`cd35e31ad3a9fc2b6ac8b87a13d801dded072ae627c54243d8168a56d3dabec9`**, and enters v4 only through judge JC.
+It is kept as [`analysis/v4-build/agent_v4c.py`](analysis/v4-build/agent_v4c.py), **898,286 bytes, SHA-256
+`0ccd55bfe8d822150b517dfbb09b8da3214e0eb8eaf16310145d3d110eef6b3e`**, and enters v4 only through judge JC.
 
 ### Where the build departs from the plan, and why
 
@@ -54,9 +55,9 @@ It is kept as [`analysis/v4-build/agent_v4c.py`](analysis/v4-build/agent_v4c.py)
 | Originality ([source_similarity.out](analysis/v4-build/out/source_similarity.out)) | v4: **38** substantive reachable changes (29 changed logic, 9 added), none unreached; structural Jaccard 0.925 against XING v2, prompt 0.987. The arm: 39, none unreached |
 | Binding check 2 ([team_overlap_public.out](analysis/v4-build/out/team_overlap_public.out), [team_overlap_extra.out](analysis/v4-build/out/team_overlap_extra.out)) | **pass.** Every function and paragraph shared with fork_2 (v0-v19, its dist, its working source, which is v19's bytes, and the other session's untracked v20 trial file `analysis/v20-prep/e-trial/v19e.py`) also occurs in a public agent; nothing shared with the six. The new units `cart_took` and `_shuns_ok` are fork_3's own. The arm differs from v4 by one removed condition and was not run separately |
 | v3's fixtures on v4 ([out](analysis/v4-build/out/guard_fixtures_v3_on_v4.out)) and on the arm ([out](analysis/v4-build/out/guard_fixtures_v3_on_v4c.out)) | **42 of 42** each |
-| v4's fixtures ([guard_fixtures_v4.py](analysis/v4-build/guard_fixtures_v4.py), [out](analysis/v4-build/out/guard_fixtures_v4.out)) | **22 of 22** |
-| v4's fixtures on v3 ([out](analysis/v4-build/out/guard_fixtures_v4_on_v3.out)) | 8 of 22: exactly the 14 checks of A1, A2 and B that require v4's behaviour fail; the accepted branches and the unchanged cases pass |
-| The arm's fixtures ([out](analysis/v4-build/out/guard_fixtures_v4_arm.out)) | **27 of 27**. On v4 ([out](analysis/v4-build/out/guard_fixtures_v4_arm_on_v4.out)) exactly the one check of C fails |
+| v4's fixtures ([guard_fixtures_v4.py](analysis/v4-build/guard_fixtures_v4.py), [out](analysis/v4-build/out/guard_fixtures_v4.out)) | **24 of 24** |
+| v4's fixtures on v3 ([out](analysis/v4-build/out/guard_fixtures_v4_on_v3.out)) | 9 of 24: exactly the 15 checks of A1, A2 and B that require v4's behaviour fail; the accepted branches and the unchanged cases (the numeric limit's v3 verdicts among them) pass |
+| The arm's fixtures ([out](analysis/v4-build/out/guard_fixtures_v4_arm.out)) | **29 of 29**. On v4 ([out](analysis/v4-build/out/guard_fixtures_v4_arm_on_v4.out)) exactly the one check of C fails |
 
 **What the fixtures cover** (each runs the fork's code with a scripted client):
 - **A1** (Codex's approval probe): approval given, with and without `again`: ordered as in v3. Approval refused with
@@ -67,9 +68,26 @@ It is kept as [`analysis/v4-build/agent_v4c.py`](analysis/v4-build/agent_v4c.py)
   taken; a removal taken; an answer naming no listing taken; a wrapped error not taken.
 - **B**: "material: not leather" met by a listing stating knits, not by one whose `material_filter` says "pu leather",
   not by one that does not state the material, in `states_needs` and in `_v16_fit`; "color: brown" unchanged; "not 2
-  pin" met by 3 pin and not by 2 pin; "non-stick" not read as an exclusion.
+  pin" met by 3 pin and not by 2 pin; "non-stick" not read as an exclusion; "length: no more than 200 cm" never met
+  by 250 cm in either path, and 150 cm keeping v3's verdicts; "not longer than" and "no less than" read as limits.
 - **C** (arm): at a budget of three, a hinted property's first message carries one partner ("What material or colour
   …"); budget two as v4; two items, lists off, and the last message: the hint alone, as v4.
+
+### The builder's review of the first build (before any paid call)
+
+- **What was wrong.** In the first build (`ab189881a`, `d0d250dd…`) `_shuns_ok` read every value that starts with
+  "no" or "not" as an exclusion. A limit worded that way ("length: no more than 200 cm") then counted as met by any
+  listing that states the property: a 250 cm listing met it in `states_needs`, and in `_v16_fit` a `broken` numeric
+  verdict was overruled. Shown by a direct call on the first build (`_shuns_ok` True for 250 cm, numeric test
+  `broken`).
+- **The correction** (in `make_v4.py`): an excluded part that starts with a limit word ("more", "less", "longer",
+  "than", "up to", …) gets None, and so does any must whose numeric test reads `broken`. A first attempt wrote the
+  word boundary as `\b` inside a plain string, which Python reads as a backspace; the fixture of 150 cm caught it (v4
+  said True where v3 said False), and the pattern now carries `\\b`.
+- **Two fixtures added** (24 in all): the limit in both paths, and the limit words.
+- **Everything else re-run on the rebuilt bytes**: v3's 42 checks, v4's and the arm's fixtures, the K4 replay
+  (unchanged: steps 1-92 match; the accepted write orders at step 98; the refused write declines at step 94), the
+  build gate, the originality count and binding check 2.
 
 ### The K4 decline, replayed with v4
 

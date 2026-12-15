@@ -1,4 +1,4 @@
-agent: /tmp/claude-1000/s/716015162067/scratchpad/agent_v3.py
+agent: /tmp/claude-1000/s/716015162067/scratchpad/v35qbc/agent.py
 ok  A2: fill_short_cart, an accepted cart write: ordered as in v3 | store calls ['set_qty', 'order']
 BAD A2: fill_short_cart, a cart write the store refuses: no order, and the line is not recorded | store calls ['set_qty', 'order'], cart {'B100': 1, 'C200': 1}
 ok  A1: approval given, again=True: ordered as in v3 | store calls ['ask', 'order']
@@ -21,4 +21,6 @@ BAD B: _v16_fit, the same three: the knit listing fits, the PU and the silent on
 ok  B: a positive must keeps its test (brown meets "color: brown", black does not), in both paths | {'p-knit': (True, 1), 'p-black': (False, None)}
 BAD B: every word of the excluded value counts ("not 2 pin": 3 pin meets it, 2 pin does not)
 BAD B: "non-stick" is not read as an exclusion | AttributeError: module 'fork3_under_test' has no attribute '_shuns_ok'
-passed 8 of 22
+ok  B: a limit worded with "no" is not an exclusion: 250 cm never meets "length: no more than 200 cm", in either path; 150 cm keeps v3's verdicts | {'p-long': (False, None), 'p-short': (False, 1)}
+BAD B: limit words and a broken numeric test give None ("not longer than", "no less than") | AttributeError: module 'fork3_under_test' has no attribute '_shuns_ok'
+passed 9 of 24

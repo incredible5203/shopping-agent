@@ -230,6 +230,16 @@ def main():
           s.states_needs('p-3', 1) is True and s.states_needs('p-2', 1) is False)
     check('B: "non-stick" is not read as an exclusion', lambda: m._shuns_ok({'coating': 'teflon'}, 'coating: non-stick') is None
           and m._shuns_ok({'coating': 'teflon'}, 'coating: not stick') is True)
+    s = shoe_episode(['length: no more than 200 cm'])
+    s.full['p-long'] = {'id': 'p-long', 'price': 5, 'details': {'length': '250 cm', 'color': 'brown'}}
+    s.full['p-short'] = {'id': 'p-short', 'price': 5, 'details': {'length': '150 cm', 'color': 'brown'}}
+    lim = {i: (s.states_needs(i, 1), m._v16_fit(s, i, 1)) for i in ('p-long', 'p-short')}
+    check('B: a limit worded with "no" is not an exclusion: 250 cm never meets "length: no more than 200 cm", in either path; '
+          '150 cm keeps v3\'s verdicts', lim['p-long'][0] is False and lim['p-long'][1] is None
+          and lim['p-short'][0] is False and lim['p-short'][1] is not None, str(lim))
+    check('B: limit words and a broken numeric test give None ("not longer than", "no less than")',
+          lambda: m._shuns_ok({'length': '250 cm'}, 'length: not longer than 200 cm') is None
+          and m._shuns_ok({'width': '10 cm'}, 'width: no less than 20 cm') is None)
 
     if ARM:
         def interviewer(limit, items=1, listing=True):
