@@ -38,6 +38,33 @@ def _row(store, ident):
     return entry.get("row") or entry.get("row_from_detail") or entry.get("detail") or {}
 
 
+def unit_count_for(tasks, k, part, store):
+    """unit_counts: goal k's count, drawn per basket, goal and REPLICA_SHOPPER_SEED in RW.UNIT_COUNT_SHARES, then capped
+    at the largest count for which a correct listing fits the goal's budget at the line's total (no goal is left
+    without a correct answer; option (a) of fork_2's reply to fork_3's request). Without a budget the draw stands;
+    with a budget and no priced correct listing the count is 1."""
+    seed = RW.os.environ.get("REPLICA_SHOPPER_SEED", "0")
+    draw = RW._unit_draw("unit_count", "+".join(tasks), k, seed) * sum(n for _, n in RW.UNIT_COUNT_SHARES)
+    count = RW.UNIT_COUNT_SHARES[-1][0]
+    for units, n in RW.UNIT_COUNT_SHARES:
+        if draw < n:
+            count = units
+            break
+        draw -= n
+    labels = part.task.get("labels") or {}
+    budget = (labels.get("rules") or {}).get("budget")
+    if not isinstance(budget, (int, float)) or isinstance(budget, bool):
+        return count
+    correct = [json.loads(key)[0][0] for key, label in (labels.get("orders") or {}).items()
+               if label.get("category") == "correct" and len(json.loads(key)) == 1]
+    prices = [p for p in (_row(store, ident).get("price") for ident in correct) if isinstance(p, (int, float))]
+    if not prices:
+        return 1
+    while count > 1 and not any(p * count <= budget for p in prices):
+        count -= 1
+    return count
+
+
 def aisle_of(task_id, store=None):
     store = store or RW.Store.get()
     counts = collections.Counter()
@@ -96,6 +123,9 @@ class ReplicaBasket(RW.ReplicaWorld):
         texts = [_strip_rules(part.task["goal_text"]) for part in self.parts]
         if "tied_budgets" in self.variants:
             texts = [f"For the {RW.L.GoalSpec.load(task).kind}: {text}" for task, text in zip(tasks, texts)]
+        if "unit_counts" in self.variants:   # INVENTED wording; the races' request texts are not public
+            self.unit_counts = [unit_count_for(self.tasks, k, part, self.store) for k, part in enumerate(self.parts)]
+            texts = [text + (f" I need {n} of them." if n > 1 else "") for text, n in zip(texts, self.unit_counts)]
         body = " Also, ".join(texts)
         self.query = (f"I need {len(tasks)} things this time. {body} Total of 3 messages from your side, no more. "
                       f"Wrap up inside {steps} steps, otherwise it doesn't count. Nothing found? Just say so, and don't offer a substitute.")
@@ -177,11 +207,22 @@ class ReplicaBasket(RW.ReplicaWorld):
             if len(lines) != 1:
                 parts.append({"task": part.task_id, "category": "missing" if not lines else "several lines"})
                 continue
-            part.orders = [{"lines": lines, "via": order.get("via"), "step": min(order["step"], part.max_steps),
+            want = self.unit_counts[k] if "unit_counts" in self.variants else None
+            judged = [dict(line, how_many=1) for line in lines] if want is not None else lines   # labels are keyed at 1 unit
+            part.orders = [{"lines": judged, "via": order.get("via"), "step": min(order["step"], part.max_steps),
                             "charged": sum((_row(self.store, l["id"]).get("price") or 0) * int(l.get("how_many") or 1) for l in lines)}]
             part.declines, part.finished, part.end_reason, part.termination_code = [], True, "finished", "placed_order"
             verdict = RW.judge(part)
             row = {"task": part.task_id, "category": verdict.category, "basis": getattr(verdict, "basis", "")}
+            if want is not None:   # unit_counts only: the line holds exactly the units asked, and its total fits the budget
+                held = sum(int(line.get("how_many") or 0) for line in lines)
+                budget = ((part.task.get("labels") or {}).get("rules") or {}).get("budget")
+                price = _row(self.store, lines[0]["id"]).get("price") or 0
+                row.update(units=held, units_asked=want)
+                if row["category"] == "correct" and held != want:
+                    row.update(category="request_not_met", judged=verdict.category, unit_fault=f"{held} units, {want} asked")
+                elif row["category"] == "correct" and isinstance(budget, (int, float)) and price * held > budget:
+                    row.update(category="request_not_met", judged=verdict.category, unit_fault=f"line total {price * held} over the budget {budget}")
             if self.checkout_event and self.checkout_event["ground"] != "budget down":   # checkout_events only
                 fault = RW.checkout_event_fault(self.checkout_event, lines, part.orders[0]["charged"],
                                                 ((part.task.get("labels") or {}).get("rules") or {}).get("budget"))

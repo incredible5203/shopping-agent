@@ -1,0 +1,20 @@
+ok  1 default: no unit clause in the request, the single-line cart tool 
+ok  2 a basket with a goal of 2 units exists 
+ok  2 the goal text says it 
+ok  2 exact counts: each part judged as its listing (no unit fault) 
+ok  2 a short count on the 2-unit goal: request_not_met 
+ok  2 an excess count on it: request_not_met 
+ok  3 the list replaces the cart: an earlier line dropped 
+ok  3 an empty list empties the cart 
+ok  3 the cart tool takes a list of lines 
+ok  4 the answer form "counts" under wrapped_observations and text_records 
+ok  4 the answer form "price_first" under wrapped_observations and text_records 
+ok  4 the answer form "flag" under wrapped_observations and text_records 
+ok  5 a repeated id keeps its last row 
+ok  6 an unknown id: refused whole with a race failure answer, the cart unchanged 
+ok  7 a basket with goals of different counts exists 
+ok  7 counts [2, 1, 1, 1]: larger first and larger last give the same verdict, every count exact 
+ok  8 checkout_events: the first checkout refused, the cart rewritten, then ordered 
+ok  9 draws fixed per basket, goal and seed; every drawn count of a goal with a correct listing has one within the budget 
+   unit counts over the six-goal baskets of the 30 tasks, seeds 0-3 (after the cap): {1: '100 (83%)', 2: '17 (14%)', 3: '3 (2%)'} | answer forms by basket: {'counts': 11, 'price_first': 6, 'flag': 3}
+passed 18 of 18

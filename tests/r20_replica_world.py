@@ -694,6 +694,31 @@ STORE_VARIANTS.update({   # fork_2 v20 plan, I3: repairs of the basket cells (We
                        "and an order whose line passes the budget is over it; drop: a requirement no longer matters, "
                        "the verdict is unchanged. A second checkout is not refused, as in the races",
 })
+STORE_VARIANTS.update({
+    "unit_counts": "baskets only: each goal asks for 1, 2 or 3 units, drawn per basket, goal and REPLICA_SHOPPER_SEED in "
+                   "the races' shares (75/16/9%, the passed orders of the nine several-line worlds of races 50-54, fork_3's "
+                   "request), then capped at the largest count for which a correct listing fits the goal's budget at "
+                   "the line's total (unit price x count), so no goal is left without a correct answer; the goal's text "
+                   "says 'I need N of them.' (INVENTED wording); the goal's line must hold exactly N units, and its total "
+                   "must fit the budget (both ASSUMED)",
+    "several_lines": "baskets in the renamed contract only: the cart tool takes a list of lines (one listing id and one "
+                     "count each) and replaces the cart with them; an empty list empties it; a repeated id keeps its last "
+                     "row; a write naming an unknown id is refused whole, the cart unchanged (ASSUMED from one race trace); "
+                     "the answer is drawn per basket and REPLICA_SHOPPER_SEED in the nine race tools' shares 4:2:3: lines "
+                     "with counts, lines with the unit price before the count, or a bare success flag (names and keys from "
+                     "race samples of races 50-54); no cart view is added",
+})
+UNIT_COUNT_SHARES = ((1, 3859), (2, 814), (3, 470))   # races 50-54, passed orders' lines (fork_3's ordered_unit_counts.py)
+SEVERAL_LINE_TOOLS = {   # FAITHFUL names and keys: race 50 stashToCart (style A), race 53 SetToCart (style B)
+    "A": ("stash_to_cart", "fullRows", "item", "lineNumber"),
+    "B": ("SetToCart", "BasketLines", "ChosenListingId", "LineNumber"),
+}
+SEVERAL_LINE_FORMS = (("counts", 4), ("price_first", 2), ("flag", 3))   # the nine race tools (fork_2's check, 4:2:3)
+SEVERAL_LINE_FAILURES = {   # FAITHFUL race wordings of a write naming an unknown id
+    "counts": {"problem_text": "Product absent from catalog."},   # race 53
+    "price_first": {"fault_text": "NO_SUCH_ID"},                   # race 52
+    "flag": {"issue_text": "E77"},                                 # race 50
+}
 CHECKOUT_GROUNDS = (("stock", 1016), ("budget down", 397), ("budget up", 71), ("price", 329), ("drop", 343))   # R3 counts
 CHECKOUT_TEXTS = {   # FAITHFUL wordings of races 51-54 (fork_2 v21 R3, out/r3_messages<RACE>.txt); budget figures replaced
     "stock": ("Just so you know, the last of those has been bought, and the page is showing zero left.",
@@ -942,6 +967,16 @@ class ReplicaWorld:
             self.contract_style = contract_style if contract_style in ("A", "B") else \
                 ("A" if _unit_draw("style", task_id) < 0.5 else "B")
             self.tools = renamed_tools(self.contract_style, self.canonical_tools)
+        if "several_lines" in self.variants:
+            if not self.contract_style:
+                raise ValueError("several_lines needs the renamed contract (race48_contract)")
+            name, rows_key, id_key, count_key = SEVERAL_LINE_TOOLS[self.contract_style]
+            set_name = RACE48_STYLES[self.contract_style]["put_quantity"][0]
+            row = {"type": "object", "properties": {id_key: {"type": "string"}, count_key: {"type": "integer", "minimum": 0}},
+                   "required": [id_key, count_key]}
+            listed = L._tool(name, "Set the whole cart to these lines: one listing id and its unit count each. The cart "
+                                   "is replaced; an empty list empties it.", {rows_key: {"type": "array", "items": row}}, [rows_key])
+            self.tools = [listed if t["function"]["name"] == set_name else t for t in self.tools]   # INVENTED description
         if "pacing_shopper" in self.variants:
             self.query = self.query + PACING_REQUEST
         self.canonical_calls, self.canonical_observations = [], []
@@ -1040,6 +1075,8 @@ class ReplicaWorld:
             problem = check_arguments(declared, args)
             if problem is not None:
                 return self.wrap(problem)
+            if "several_lines" in self.variants and name == SEVERAL_LINE_TOOLS[self.contract_style][0]:
+                return self.wrap(self.several_lines_write(args))
             canonical_name, canonical_args, local = self.from_contract(name, args)
         if local is not None:
             observation = local
@@ -1380,6 +1417,52 @@ class ReplicaWorld:
             self.finished, self.end_reason, self.termination_code = True, "finished", "declined"
             return {"fine": True}
         return issue("no such tool")
+
+    def several_lines_form(self):
+        """several_lines: the answer form, drawn per task (or basket) and shopper seed in SEVERAL_LINE_FORMS' shares."""
+        key = "+".join(getattr(self, "tasks", None) or [self.task_id])
+        draw = _unit_draw("several_lines_form", key, os.environ.get("REPLICA_SHOPPER_SEED", "0")) * \
+            sum(n for _, n in SEVERAL_LINE_FORMS)
+        for name, n in SEVERAL_LINE_FORMS:
+            if draw < n:
+                return name
+            draw -= n
+        return SEVERAL_LINE_FORMS[-1][0]
+
+    def several_lines_write(self, args):
+        """several_lines: replace the cart with the listed lines, through the canonical single-line cart tool (whose
+        calls are recorded as canonical calls, so a replay of them rebuilds the same cart)."""
+        _, rows_key, id_key, count_key = SEVERAL_LINE_TOOLS[self.contract_style]
+        form = self.several_lines_form()
+        wanted = {}
+        for row in args.get(rows_key) or []:
+            if not isinstance(row, dict) or not isinstance(row.get(id_key), str):
+                return invalid_arguments(f"$.{rows_key}: each line needs {id_key} and {count_key}")   # ASSUMED wording
+            count = row.get(count_key, 1)
+            wanted[row[id_key]] = count if isinstance(count, int) and not isinstance(count, bool) else 1   # last row wins
+        if any(self.product(ident) is None for ident in wanted):
+            return dict(SEVERAL_LINE_FAILURES[form])   # refused whole, the cart unchanged (ASSUMED)
+        steps = [("discard", row["id"], row["qty"]) for row in self.trolley if row["qty"] > 0 and wanted.get(row["id"], 0) <= 0]
+        for ident, want in wanted.items():
+            have = next((row["qty"] for row in self.trolley if row["id"] == ident), 0)
+            if want > have:
+                steps.append(("plus", ident, want - have))
+            elif 0 < want < have:
+                steps.append(("discard", ident, have - want))
+        for verb, ident, n in steps:
+            call = {"article": ident, "count_needed": n, "verb_type": verb}
+            seen = self.call("put_quantity", call)
+            self.canonical_calls.append({"name": "put_quantity", "args": call})
+            self.canonical_observations.append(copy.deepcopy(seen))
+        lines = [row for row in self.trolley if row["qty"] > 0]
+        total = sum((row["price"] or 0) * row["qty"] for row in lines)
+        if form == "flag":
+            return {"was_applied": True}
+        if form == "price_first":
+            return {"cart_running_total": total, "contents_lines": [{"item_amount": row["price"], "item_product_id": row["id"],
+                                                                      "line_count": row["qty"], "product_name_text": row["name"]} for row in lines]}
+        return {"amount_due_cost": total, "selection_items": [{"count": row["qty"], "pid": row["id"], "price": row["price"],
+                                                               "product_name_text": row["name"]} for row in lines]}
 
     def draw_checkout_event(self, lines):
         """checkout_events: the ground, its wording and its effect, drawn per task (or basket) and shopper seed."""
