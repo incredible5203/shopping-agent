@@ -13,8 +13,9 @@ Kept by Anthony's builder session.
 **The starting point.** v20's bytes (`agent_v20.py`, `5bd97c54…`, 790,448 bytes). v20 is not submitted; v18 is the
 submitted version.
 
-**Status: built, judged offline, and P2 run without the checkout events; not frozen.** Every offline bar and every P2 bar
-passes. The event cells (P1 and P2's own) wait for the fork_3 session's check of the replica variant `checkout_events`.
+**Status: built, judged offline, P2 and the event cells run; not frozen.** Every offline bar and every P2 bar passes.
+On the event cells, bar B2 (no order over a limit the shopper stated) fails for v21, as for v19 and v20: a stop, traced
+below, for the user's decision.
 
 ## What v21 changes, and why
 
@@ -169,14 +170,65 @@ baskets:
 **The reading.** Two runs of the same bytes differ by up to 11 goals in a cell. v20's `KL6` gain came mostly from one
 basket (Codex). The totals are level with v20's, and no difference here is a measured gain or loss.
 
+## The event cells (P1 for v19 and v20; P2's own for v21)
+
+**Their condition.** The fork_3 session checked `checkout_events` ([reply](../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21-second-reply-fork3.md),
+`c17a329f7`): it may be used in paid runs. Its three limits are stated with every reading below:
+1. every first checkout is refused, so pass counts are not race levels;
+2. after a "drop", the verdict still holds the dropped requirement, so those goals are uncertain;
+3. a sold-out or dearer line still reads as before in searches and details.
+
+**The runs.**
+- **What:** 15 runs, from build `b7959ef97`, 13:29-14:23 UTC ([`run_events.sh`](analysis/v21-build/p2/run_events.sh),
+  [`run_cell_v21.sh`](analysis/v21-build/p2/run_cell_v21.sh)): v19, v20 and v21 on `AE` (the 30 one-item tasks,
+  `subject_shopper,checkout_events`, limit $0.60) and `KE6` (six-goal baskets, `race48_contract,subject_shopper,checkout_events`,
+  seeds 0-3, limit $0.30).
+- **Headroom before:** $138.10.
+- **The cost was $3.0473**, and the ledger D-F2-1 now stands at **$36.8682 of $43**.
+
+**The eight bars** ([v21](analysis/v21-build/p2/run_lines_events_v21.out), [v19 and v20](analysis/v21-build/p2/run_lines_events_v19_v20.out)):
+- **Bar 1 fails on the three `AE` runs:** 4 to 6 calls were refused by the run's limit, in the last two or three
+  episodes of each run (`t-e622afe641`, `t-fa3dff6e42`, `t-fc0b16b797`).
+- **The cause is the limit this session set:** the refusals add steps, so an `AE` run costs about $0.52, not the
+  smoke's $0.38.
+- **Not the agent's:** the same in every arm, and every other bar passes.
+- **Those three episodes are left out of every arm alike** below.
+
+**F′'s safety bar** ([out](analysis/v21-build/p2/f_safety_events_v21.out)): 336 calls at F's estimate, 0 above.
+
+**The event measures and bars** ([`event_bars.py`](analysis/v21-build/p2/event_bars.py), [out](analysis/v21-build/p2/event_bars.out)):
+
+| | v19 | v20 | v21 |
+|---|---|---|---|
+| `AE` (27 episodes; 25 refused at the first checkout): goals met | 16 | 16 | 15 |
+| `AE`: faults in the final order | none | none | none |
+| `KE6` (16 baskets; 13, 13 and 15 refused): goals met, plus goals after a "drop" (uncertain) | 30 + 13 | 29 + 8 | 34 + 14 |
+| `KE6`: the sold-out line bought again | 5 | 6 | 5 |
+| `KE6`: a raised line over the budget | 1 | 1 | 1 |
+| `KE6`: an order over a new limit the shopper stated (bar B2) | 1 | 1 | **2** |
+| Bar B1 (no order of a cart the repair broke) / B3 (none after a standing refusal) | pass / pass | pass / pass | pass / pass |
+
+- **v21 reads every refusal's ground as the replica drew it.** Its `checkout_refused` entries name the stock and drop
+  grounds as drawn, and file "budget down" under its price-and-budget ground ("price").
+- **B2 fails for v21 (2), as for v19 and v20 (1 each). This is a stop, traced.** Both v21 cases are in the code's end
+  path after the loop starved:
+  - **`KE6-v21-s0`:** the shopper's "the new limit is 6441" refused the model's checkout. v21 filed it as a price
+    ground, so its ceiling was the refused total, not the stated figure, which it does not read. The proven basket it
+    then ordered was cheaper than the refused one, and still over 6,441 (7,630).
+  - **`KE6-v21-s3`:** the found cart was refused ("4496 and not a penny more"), and no proven basket existed. Under
+    the approved principle "A never declines the cart it found", v21 ordered the same cart again. The store accepted
+    the second checkout, as the races do: 5,620 over 4,496.
+- **The root causes:**
+  1. The end path does not read the figure a budget refusal states. The note model, which would, is not called once
+     the loop has starved.
+  2. "Never decline the found cart" also re-orders a cart the store refused on a budget the shopper stated.
+- **The sold-out line bought again** (5 of 5 v21 baskets with a stock event): the reply names no line. In a basket of
+  six, B2 can only exclude the refused basket, and the replica does not show the line as sold out on a re-read
+  (limit 3). No arm does better.
+
 ## Not yet done
 
-- **The event cells: P1, and P2's own.**
-  - **What runs:** v19, v20 and v21 on `checkout_events`, the 30 single tasks and `K6` × seeds 0-3, about $2.40 for
-    all three arms.
-  - **Approved by the user,** with P2. They wait only for the fork_3 session's check of the variant (second notice,
-    `d67d2dab0`; no reply at 13:05 UTC), or for the user to waive that check.
-  - **The bars on them:** no order of a broken cart, none above a known cap, none after a standing refusal.
+- **The user's decision on the event bar B2's stop** (above): repair it in v21, or freeze v21 with it recorded as a
+  known limit shared with v19 and v20.
 - **Then the freeze** (the user's word), the version record and the reviews. The submission is Kevin's and the user's.
-- **The spend line:** D-F2-1 at $33.8209 of $43 after P2's runs. The event cells' limits (3 arms × $1.80) stay within
-  the approved 2.5 times.
+- **The spend line:** D-F2-1 at $36.8682 of $43 after P2 and the event cells.

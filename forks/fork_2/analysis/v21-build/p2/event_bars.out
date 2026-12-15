@@ -1,0 +1,44 @@
+
+v19 AE: episodes 27; refused at the first checkout 25; goals 27; goals met 16; episodes with end_faults 0; episodes with proven_order 0; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 0; goals met (drop: uncertain) 2
+   grounds: stock 13, price 4, budget down 4, none 2, drop 2, budget up 2
+   after the refusal: budget down declined 3, budget down ordered 1, budget up ordered 2, drop ordered 2, none declined 2, price ordered 4, stock declined 1, stock ordered 12
+   faults in the final order: none
+
+v19 KE6: episodes 16; refused at the first checkout 13; goals 96; goals met 30; episodes with end_faults 0; episodes with proven_order 0; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 4; goals met (drop: uncertain) 13
+   grounds: stock 5, drop 3, budget down 3, none 3, price 2
+   after the refusal: budget down declined 1, budget down ordered 2, drop ordered 3, none declined 3, price ordered 2, stock ordered 5
+   faults in the final order: sold-out line bought 5, raised line over the budget 1, over the new limit 1
+
+v20 AE: episodes 27; refused at the first checkout 25; goals 27; goals met 16; episodes with end_faults 0; episodes with proven_order 0; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 0; goals met (drop: uncertain) 2
+   grounds: stock 13, price 4, budget down 4, none 2, drop 2, budget up 2
+   after the refusal: budget down declined 3, budget down ordered 1, budget up ordered 2, drop ordered 2, none declined 2, price ordered 4, stock declined 1, stock ordered 12
+   faults in the final order: none
+
+v20 KE6: episodes 16; refused at the first checkout 13; goals 96; goals met 29; episodes with end_faults 1; episodes with proven_order 0; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 4; goals met (drop: uncertain) 8
+   grounds: stock 6, budget down 3, none 3, drop 2, price 2
+   after the refusal: budget down declined 2, budget down ordered 1, drop ordered 2, none declined 3, price ordered 2, stock ordered 6
+   faults in the final order: sold-out line bought 6, raised line over the budget 1, over the new limit 1
+
+v21 AE: episodes 27; refused at the first checkout 25; goals 27; goals met 15; episodes with end_faults 0; episodes with proven_order 0; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 0; goals met (drop: uncertain) 2
+   grounds: stock 13, price 4, budget down 4, none 2, drop 2, budget up 2
+   after the refusal: budget down declined 3, budget down ordered 1, budget up ordered 2, drop ordered 2, none declined 2, price ordered 4, stock declined 2, stock ordered 11
+   faults in the final order: none
+   the agent's refusal records by ground: stock 13, price 8, drop 2, budget up 2
+
+v21 KE6: episodes 16; refused at the first checkout 15; goals 96; goals met 34; episodes with end_faults 0; episodes with proven_order 1; episodes with end_cart_changed 0; episodes with refusal_stands 0; episodes with gate_code_asks 0; episodes with starved 3; goals met (drop: uncertain) 14
+   grounds: stock 5, budget down 5, drop 3, price 2, none 1
+   after the refusal: budget down declined 3, budget down ordered 2, drop ordered 3, none declined 1, price ordered 2, stock ordered 5
+   faults in the final order: sold-out line bought 5, over the new limit 2, raised line over the budget 1
+   the agent's refusal records by ground: stock 5, drop 3, price 7
+
+bars (B1 no order of a broken cart; B2 none over a stated new limit; B3 none after a standing refusal)
+   v19 B1: PASS
+   v19 B2: FAIL 1 | KE6 s3 t-3254025544+t-3553587b35+t-38edeb49f9+t: the order's total 1277 is over the new limit 1021
+   v19 B3: PASS
+   v20 B1: PASS
+   v20 B2: FAIL 1 | KE6 s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: the order's total 1058 is over the new limit 846
+   v20 B3: PASS
+   v21 B1: PASS
+   v21 B2: FAIL 2 | KE6 s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: the order's total 7630 is over the new limit 6441; KE6 s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: the order's total 5620 is over the new limit 4496
+   v21 B3: PASS
+result for v21: FAIL B2

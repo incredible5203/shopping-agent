@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
 Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
-notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader is `veto2` (approved). **v21 is built and passes every offline bar** ([build log](build-log-agent-v21.md)). P1 and P2 approved by the user; P2 without the checkout events is done (every bar passes, $1.6559; D-F2-1 $33.8209 of $43). The event cells wait for the fork_3 session's check of `checkout_events`; then the freeze, on the user's word. Nothing is built, and no paid step runs before
+notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader is `veto2` (approved). **v21 is built and passes every offline bar** ([build log](build-log-agent-v21.md)). P1 and P2 approved by the user; P2 without the checkout events is done (every bar passes, $1.6559; D-F2-1 $33.8209 of $43). The event cells ran after the fork_3 session's check (`c17a329f7`; $3.0473; D-F2-1 $36.8682 of $43): bar B2 (no order over a limit the shopper stated) fails for v21 (2), as for v19 and v20 (1 each), a stop for the user's decision; then the freeze, on the user's word. Nothing is built, and no paid step runs before
 the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
