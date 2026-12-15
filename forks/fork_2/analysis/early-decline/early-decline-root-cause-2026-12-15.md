@@ -1,8 +1,9 @@
 # Early declines of fork_2 on tasks of three items and more: the root cause
 
 **Written.** December 15, 2026, by the builder session of fork_2 (v19-v21), on the user's instruction (translated:
-"I approve the record corrections. Start with the analysis of the cause of the early declines"). No paid call and no
-network call was made. Every figure comes from:
+"I approve the record corrections. Start with the analysis of the cause of the early declines"). No paid call was
+made. Two requests to ORO's public API were sent later, with the user's approval (translated: "I approve the
+EVAL_PROBLEM_LOGS request. Proceed"); section 8 gives their answers. Every figure comes from:
 - the recorded race bodies of races 50-54;
 - the recorded local runs on the replica;
 - the sources.
@@ -22,7 +23,9 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 - [race_endings.py](race_endings.py) ([out](out/race_endings.out)): the race bodies;
 - [local_endings.py](local_endings.py) ([out](out/local_endings.out)): the replica's traces;
 - [code_compare.py](code_compare.py) ([out](out/code_compare.out)): the lines, rules and prompts of the source, v17,
-  v18 and v21.
+  v18 and v21;
+- [fetch_problem_logs.py](fetch_problem_logs.py) ([out](out/fetch_problem_logs.out)): the request for our own
+  race-episode logs (section 8).
 
 ## In brief
 
@@ -89,8 +92,10 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 9. **v21 already carries the repair for the most likely cause, untested in a race.** F′ estimates the loop's call
    from the cached prefix when it is unchanged ([`agent_v21.py`](../../agent_v21.py) line 2146).
 10. **Next** ([section 8](#8-next)):
-    - **First, a free probe that needs the user's go-ahead for network calls:** our own race-episode logs, if ORO
-      serves them.
+    - **Done: our own race-episode logs are not served.** The user approved the request. ORO answered 404, "Problem
+      logs not found", for two early declines, one on each validator.
+    - **Next free probe, which needs the user's go-ahead:** the per-problem execution time and model-call counts of
+      the public problems endpoint, if it now fills them.
     - **Otherwise, a paid one:** a replica with race-sized observations.
 
 ## 1. Who ends early, and how (MEASURED)
@@ -257,15 +262,33 @@ opened (Wesley's race-53 decline-reach readout).
 ## 8. Next
 
 **Probes (the user's decision):**
-1. **Free; needs network calls.** Ask ORO for our own episode logs of race 54's early declines:
+1. **Done (December 15, 16:39 UTC, approved by the user): our own episode logs are not served.**
    - **The request:** `POST /v1/public/artifacts/download-url` with `artifact_type` `EVAL_PROBLEM_LOGS`, `train`'s
-     agent version, the run id and the problem id. Start with 2-4 episodes.
-   - **Why it settles the question:** the validator stores the agent's returned output with each episode
+     agent version, the run id and the problem id ([fetch_problem_logs.py](fetch_problem_logs.py),
+     [out](out/fetch_problem_logs.out)). No key was used, and no download URL was stored.
+   - **Why it was tried:** the validator stores the agent's returned output with each episode
      (`subnet/validator/episode_emitter.py`). Our output is our trace: refused calls, loop calls, the clock and the
-     cost. If ORO serves it, it settles the cause run by run.
-   - **It may not be served:** `EVAL_LOGS_BUNDLE` returned 404 for six runs in an earlier analysis
-     (`notes/submissions/primary-v19-4520891/zero-score-analysis/`).
-2. **Paid; if probe 1 is not served.** Run baskets of 3-6 items with race-sized observations through an opt-in
+     cost.
+   - **The pairing of task and problem:** the harvest does not pair a task with its problem id. In race 54, the
+     worlds of the 90 problems sorted by problem id equal the worlds of the 90 tasks sorted by task id, position
+     by position, so the k-th task was paired with the k-th problem (INFERRED).
+   - **The answer:** 404, `ARTIFACT_NOT_FOUND`, "Problem logs not found", for `t-2ee4084af7` (validator
+     `5DZsey`) and `t-24f12f5001` (validator `5E2LP6`). Two further episodes planned were not sent.
+   - **What it means:** the endpoint withholds race artifacts with 403 `RACE_IN_FLIGHT` until the race and its
+     reveal window are over, so race 54's are no longer withheld. No problem log is stored for these episodes.
+     A wrong pairing would return the same 404, so the pairing stays unconfirmed.
+   - **Not tried, outside the approval:** the endpoint says qualifying-phase logs are available at once, but those
+     are other tasks.
+2. **Free; needs the user's go-ahead for one or two network calls.** `GET /v1/public/agent-versions/{id}/problems`
+   for `train` (v18) and the source in race 54:
+   - **Why:** each problem's `validator_results` has fields for the sandbox execution time in seconds and the number
+     of model calls.
+   - **What they would show:**
+     - a starved loop waits until 150 seconds, so it would show up as runs of 150-180 seconds;
+     - the clock would show up as runs near 300 seconds;
+     - the soft clause would need about 50 or more calls.
+   - **The risk:** in the harvest of 03:52 UTC these fields were empty for every agent, and they may stay empty.
+3. **Paid; if probe 2 shows nothing.** Run baskets of 3-6 items with race-sized observations through an opt-in
    variant of the shared replica, under the shared protocol (a notice first, then fork_3's check):
    - **The arms:** v18, v21 (with F′) and the source.
    - **The measures:** starved endings and early declines.
