@@ -112,6 +112,20 @@ plus $1 left. No race may be running on the account behind the race hotkeys.
 [`run_f3v4c_cell.sh`](analysis/v4-build/run_f3v4c_cell.sh) (the arm): v3's runner with the file, build commit, SHA-256
 and arm name changed. The cells and store variants are M0's.
 
+**The user's instruction** (December 15, 2026, about 07:15 UTC, translated): "Proceed with the paid judges." It
+covers J3 + J4 and JC as registered here; the R4 replay of the plan is not part of it and is not run.
+
+**The paid ledger.** D-F3-v4: run limits $19.20 (J3 + J4 $6.40, JC $12.80); about $10 expected.
+- **The key** is the one the user registered for this session's paid judging, `/home/anthony/.oro-openrouter-key`
+  (the runners first named v3's `/root/` path, which this session cannot read; only the path changed).
+- **The account** (`key_headroom.py`, 07:17 UTC, numbers only): $1,004.61 used of $1,163.00 of credit, $158.39 left;
+  exit 0 for $19.20 plus $3. It is the account behind the team's hotkeys. Race 55 is in qualifying (it starts at
+  19:00 UTC) and no race runs on it now.
+- **The wave**: [`run_wave_v4.sh`](analysis/v4-build/run_wave_v4.sh), at most ten runs at once, out root
+  `/work/_tensor/oro/local-runs/anthony-2026-12-15/` (`f3v4/` for J3 + J4, `f3v4-jc/` for JC).
+- **The replica.** The shared replica files gained opt-in variants after v3's judges (`cbb01439d`, the fork_2 v20
+  session). Without those variants their behaviour is unchanged (read in the diff), so v3's cells are the same cells.
+
 ### J3 + J4: v4 against v3 (v3's cells, seed 0)
 
 - **Runs**: one-item cells A-D ($1.00 each) and baskets K2 ($0.80), K3 ($0.60), K4 and K5 ($0.50 each): $6.40 in

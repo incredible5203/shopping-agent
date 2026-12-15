@@ -25,7 +25,7 @@ mkdir -p "$OUT_ROOT"
 cd $ROOT
 export REPLICA_SHOPPER_SEED=$SEED
 RUN=notes/xing-v2-vs-fork2-wesley-2026-12-14/scripts/run_xing.py
-COMMON="--out $OUT --slots X0 --build $BUILD --path X0=$P --artifact X0=$SHA --key-file /root/.oro-openrouter-key --limit-usd $LIMIT --workers 1 --per-episode-calls 120"
+COMMON="--out $OUT --slots X0 --build $BUILD --path X0=$P --artifact X0=$SHA --key-file /home/anthony/.oro-openrouter-key --limit-usd $LIMIT --workers 1 --per-episode-calls 120"
 case "$CELL" in
   K*) python3 -I -B $RUN $COMMON --replica-basket ${CELL#K} --replica-variants $V > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
   *)  python3 -I -B $RUN $COMMON --store-variants $V ${TASKS:+--tasks $TASKS} > $OUT_ROOT/$CELL-$NAME-s$SEED.log 2>&1 ;;
