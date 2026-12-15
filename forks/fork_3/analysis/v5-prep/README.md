@@ -41,6 +41,18 @@ default. Does a cheaper setting choose the same tool calls?
 on this session's evaluation key (`/home/anthony/.oro-openrouter-key`). **Spend limit $0.50**: the script stops before
 a call when the spend plus $0.008 (above the dearest recorded long-task turn, $0.0075) would pass it.
 
+## Amendment (December 15, about 11:00 UTC, before the run; after two probe calls only)
+
+- **The probes** (one turn, `K2-f3v3-s0:t-e0ee1dc390+t-e622afe641#9`): **off** returned 0 reasoning tokens, so the
+  setting is real; **low** returned 335. Each cost about $0.0033: the input dominates, and the replay has no prompt
+  cache, unlike the recorded runs (recorded median $0.0019). 225 calls would pass the $0.50 limit.
+- **What changes:** the order. Every sampled turn's **low** and **off** calls go first, turn by turn, and the 25 control
+  calls after them, so the limit cuts the control first. **The bar is read on the turns where both low and off
+  answered**, and needs **at least 60** such turns; with fewer it is "not decided". The sample, the settings, the
+  measure and the 90% bar are unchanged.
+- **Cost comparison:** the replay's cost is compared with the recorded turns' cost with that caveat (no cache in the
+  replay); the comparison between the settings is like for like.
+
 ## Result
 
 (Written after the run, below this line.)

@@ -80,7 +80,7 @@ for run in sorted(by_run):
     k = round(SAMPLE * len(by_run[run]) / len(turns))
     sample += rng.sample(by_run[run], min(k, len(by_run[run])))
 control = rng.sample(sample, min(CONTROL, len(sample)))
-jobs = [(t, s) for t in sample for s in ('low', 'off') + (('control',) if t in control else ())]
+jobs = [(t, s) for t in sample for s in ('low', 'off')] + [(t, 'control') for t in control]
 print(f'long-task light turns {len(turns)} in {len(by_run)} folders; sample {len(sample)} {dict(collections.Counter(t["run"] for t in sample))}; '
       f'control {len(control)}; calls {len(jobs)}; worst ${WORST * len(jobs):.2f}; limit ${limit:.2f}')
 if mode == '--list':
@@ -148,7 +148,8 @@ for setting in ('low', 'off', 'control'):
     mine = [r for r in rows if r['setting'] == setting]
     if not mine:
         continue
-    ok = [r for r in mine if r['status'] == 200]
+    paired = {r['turn'] for r in rows if r['setting'] == 'low' and r['status'] == 200} & {r['turn'] for r in rows if r['setting'] == 'off' and r['status'] == 200}
+    ok = [r for r in mine if r['status'] == 200 and (setting == 'control' or r['turn'] in paired)]
     agree = names = invalid = invalid_new = 0
     for r in ok:
         t = by_name[r['turn']]
@@ -172,6 +173,9 @@ print(f'\ntotal spent ${sum(r["cost"] for r in rows):.4f} over {len(rows)} calls
 for setting in ('low', 'off'):
     s = summary.get(setting)
     if s:
+        if s['answered'] < 60:
+            print(f'REGISTERED BAR, {setting}: {s["answered"]} paired turns, under the 60 needed -> not decided')
+            continue
         enters = s['agree_share'] is not None and s['agree_share'] >= 0.90 and s['invalid_not_in_recorded'] == 0
         print(f'REGISTERED BAR, {setting}: agreement {s["agree_share"]} (needs >= 0.90), new invalid calls {s["invalid_not_in_recorded"]} (needs 0) -> '
               f'{"ENTERS" if enters else "does not enter"}')
