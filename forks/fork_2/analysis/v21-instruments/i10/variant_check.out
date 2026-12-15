@@ -1,0 +1,16 @@
+ok  1 without the variant the first checkout is accepted 
+ok  2 the first checkout is refused in the races' shape 
+ok  2 a second checkout is accepted 
+ok  3 stock: an order holding the sold-out line is request_not_met 
+ok  3 budget down: a limit of four fifths, named in the text; the same cart is over it 
+ok  3 budget up: more room, no fault 
+ok  3 price: the cart line costs a fifth more 
+ok  3 drop: the text names a requirement, the verdict is unchanged 
+ok  4 race48_contract: the refusal stays beside the contract's success flag 
+ok  4 the wrapper leaves the refusal at the top 
+ok  4 the plain contract result is unchanged 
+ok  5 basket, stock: refused, then ordered; the goal holding the line is request_not_met 
+ok  5 basket, budget down: the new limit is read on the whole order 
+ok  6 the draw is fixed per task and seed 
+   grounds over every task and seeds 0-3: {'stock': '57 (48%)', 'price': '22 (18%)', 'drop': '19 (16%)', 'budget down': '13 (11%)', 'budget up': '9 (8%)'} | R3 shares: {'stock': '47%', 'budget down': '18%', 'budget up': '3%', 'price': '15%', 'drop': '16%'}
+passed 14 of 14

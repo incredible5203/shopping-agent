@@ -182,6 +182,11 @@ class ReplicaBasket(RW.ReplicaWorld):
             part.declines, part.finished, part.end_reason, part.termination_code = [], True, "finished", "placed_order"
             verdict = RW.judge(part)
             row = {"task": part.task_id, "category": verdict.category, "basis": getattr(verdict, "basis", "")}
+            if self.checkout_event and self.checkout_event["ground"] != "budget down":   # checkout_events only
+                fault = RW.checkout_event_fault(self.checkout_event, lines, part.orders[0]["charged"],
+                                                ((part.task.get("labels") or {}).get("rules") or {}).get("budget"))
+                if fault:
+                    row.update(category="request_not_met", judged=verdict.category, checkout_event=fault)
             if "ask_rule" in self.variants:
                 row.update(self.hearing(k))
                 if row["points"] and row["asked"] < row["points"] and row["category"] == "correct":
@@ -190,4 +195,9 @@ class ReplicaBasket(RW.ReplicaWorld):
         complete = extra == 0 and all(p["category"] == "correct" for p in parts)
         out.update(items_covered=sum(len(v) == 1 for v in assigned.values()), extra_lines=extra, parts=parts,
                    complete=complete, unjudged=sum(p["category"] == "unjudged" for p in parts))
+        if self.checkout_event:   # checkout_events only: the event, and a new limit read on the whole order
+            whole = RW.checkout_event_fault(self.checkout_event, order["lines"], order.get("charged"), None) \
+                if self.checkout_event["ground"] == "budget down" else None
+            out.update(checkout_event={k: v for k, v in self.checkout_event.items() if k != "text"},
+                       checkout_event_fault=whole, complete=complete and not whole)
         return out

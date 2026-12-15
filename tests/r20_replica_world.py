@@ -685,7 +685,28 @@ STORE_VARIANTS.update({   # fork_2 v20 plan, I3: repairs of the basket cells (We
                 "bought (the race's rule, F4); the verdict reports each goal's points asked, led and heard",
     "tied_budgets": "baskets only: each goal's text is introduced by its item ('For the <item>: ...'), so its amount "
                     "reads as that item's, not the order's (F2)",
+    "checkout_events": "the first checkout is refused, every time (an upper bound: races 51-54 refuse 8.5-15.6% of the "
+                       "runs that check out, always at the first checkout and once), in race wording, on one ground "
+                       "drawn per task and REPLICA_SHOPPER_SEED from the races' message shares (stock 47%, budget 22%, "
+                       "drop 16%, price 15%; fork_2 v21 R3). stock: a cart line sells out, and an order holding it is "
+                       "not on the shelf; budget down: a new limit of four fifths of the cart's total, and an order above "
+                       "it is over budget; budget up: more room, no fault; price: a cart line's price rises by a fifth, "
+                       "and an order whose line passes the budget is over it; drop: a requirement no longer matters, "
+                       "the verdict is unchanged. A second checkout is not refused, as in the races",
 })
+CHECKOUT_GROUNDS = (("stock", 1016), ("budget down", 397), ("budget up", 71), ("price", 329), ("drop", 343))   # R3 counts
+CHECKOUT_TEXTS = {   # FAITHFUL wordings of races 51-54 (fork_2 v21 R3, out/r3_messages<RACE>.txt); budget figures replaced
+    "stock": ("Just so you know, the last of those has been bought, and the page is showing zero left.",
+              "That pick is gone, mate, stalled right at the starting line, so we will need a new one.",
+              "Sorry to interrupt, but the supplier shows none left of that suggestion, and the delivery truck is not due for ages."),
+    "budget down": ("Money's tighter after the rent left my account, so the new limit is {amount} in total.",
+                    "Right, new plan on the money side: that's {amount} and not a penny more."),
+    "budget up": ("Good news from the household purse: I can spend up to the amount of {amount} now, thanks to a tidy tax refund.",),
+    "price": ("Your suggestion has gone up since you named it, a proper googly from the shop.",
+              "Small storm warning: the listing for your suggestion has crept upward since we started chatting."),
+    "drop": ("No need to worry about {prop} any more, I was being a bit precious about it.",
+             "Don't trouble yourself over {prop} any more; I was holding that tighter than a vice for no good reason."),
+}
 VARIANT_PRESETS = {"race_like": ("shuffled_order", "page_size_8", "opaque_tokens", "fact_spellings", "confused_shopper"),
                    "race48_contract": ("text_records", "wrapped_observations", "renamed_contract", "pacing_shopper")}
 CONTRACT_VARIANTS = {"text_records", "wrapped_observations", "renamed_contract"}
@@ -907,6 +928,7 @@ class ReplicaWorld:
         self.calls, self.observations, self.envelopes, self.results = [], [], [], []
         self.messages, self.replies, self.refused_messages, self.shopper_log = [], [], [], []
         self.trolley, self.orders, self.declines = [], [], []
+        self.checkout_event = None   # checkout_events only: the event of the first checkout
         self.finished, self.end_reason, self.termination_code = False, None, None
         self.fallbacks, self.unrecorded_details = [], []
         self.verb_default = None
@@ -1088,6 +1110,8 @@ class ReplicaWorld:
             lines = [{line_keys[k]: row[k] for k in ("id", "name", "price", "qty")} for row in self.trolley if row["qty"] > 0]
             return {key: lines, total_key: sum(row["price"] * row["qty"] for row in self.trolley if row["qty"] > 0)}
         if name in ("submit_purchase", "decline") and style:
+            if "refusal" in observation:   # checkout_events only: keep the refusal beside the contract's success flag
+                return {"observation": dict(style["finish_ok"]), "refusal": list(observation["refusal"])}
             return dict(style["finish_ok"])
         if name == "allowance" and style:
             first, second = style["allowance_keys"]
@@ -1099,6 +1123,9 @@ class ReplicaWorld:
         """wrapped_observations: nest under one or two random pseudo-word keys (half of the observations)."""
         if "wrapped_observations" not in self.variants:
             return observation
+        if isinstance(observation, dict) and set(observation) == {"observation", "refusal"}:
+            # checkout_events only: the result is nested, and the refusal stays at the top, where races 51-54 put it
+            return {"observation": self.wrap(observation["observation"]), "refusal": observation["refusal"]}
         step = len(self.calls)
         if _unit_draw("wrap?", self.task_id, step) < 0.5:
             return observation
@@ -1338,6 +1365,10 @@ class ReplicaWorld:
             lines = [row for row in self.trolley if row["qty"] > 0]
             if not lines:
                 return issue("nothing selected")                       # FAITHFUL: submit_purchase on an empty bag
+            if "checkout_events" in self.variants and self.checkout_event is None:
+                self.checkout_event = self.draw_checkout_event(lines)
+                # FAITHFUL shape (races 51-54): the store's success flag beside a list of shopper messages
+                return {"observation": {"fine": True}, "refusal": [self.checkout_event["text"]]}
             self.orders.append({"lines": [{"id": row["id"], "how_many": row["qty"], "variant": None} for row in lines],
                                 "via": name, "step": len(self.calls),
                                 "charged": sum((row["price"] or 0) * row["qty"] for row in lines)})
@@ -1349,6 +1380,36 @@ class ReplicaWorld:
             self.finished, self.end_reason, self.termination_code = True, "finished", "declined"
             return {"fine": True}
         return issue("no such tool")
+
+    def draw_checkout_event(self, lines):
+        """checkout_events: the ground, its wording and its effect, drawn per task (or basket) and shopper seed."""
+        key = "+".join(getattr(self, "tasks", None) or [self.task_id])
+        seed = os.environ.get("REPLICA_SHOPPER_SEED", "0")
+        draw = _unit_draw("checkout_event", key, seed) * sum(n for _, n in CHECKOUT_GROUNDS)
+        ground = CHECKOUT_GROUNDS[-1][0]
+        for name, n in CHECKOUT_GROUNDS:
+            if draw < n:
+                ground = name
+                break
+            draw -= n
+        texts = CHECKOUT_TEXTS[ground]
+        text = texts[int(_unit_draw("checkout_text", key, seed) * len(texts)) % len(texts)]
+        line = lines[int(_unit_draw("checkout_line", key, seed) * len(lines)) % len(lines)]
+        total = sum((row["price"] or 0) * row["qty"] for row in lines)
+        event = {"ground": ground, "line": line["id"], "step": len(self.calls)}
+        if ground in ("budget down", "budget up"):
+            event["limit"] = int(total * (4 if ground == "budget down" else 6) / 5)    # ASSUMED: a fifth either way
+            text = text.format(amount=event["limit"])
+        elif ground == "price":
+            event["old_price"], event["new_price"] = line["price"], round((line["price"] or 0) * 6 / 5)   # ASSUMED
+            line["price"] = event["new_price"]
+        elif ground == "drop":
+            rules = (self.task.get("labels") or {}).get("rules") or {}
+            fields = [c.get("field") for c in (rules.get("constraints") or []) + (rules.get("needs") or []) if c.get("field")]
+            event["field"] = fields[0] if fields else None
+            text = text.format(prop=event["field"] or "that last condition")
+        event["text"] = text
+        return event
 
     def final_termination(self):
         """The observed termination code this episode would carry."""
@@ -1500,6 +1561,11 @@ def judge(world):
 
     if world.orders:
         order = world.orders[-1]
+        fault = checkout_event_fault(world.checkout_event, order["lines"], order.get("charged"),
+                                     (labels.get("rules") or {}).get("budget"))
+        if fault:   # checkout_events only
+            details.append("checkout event: " + fault)
+            return verdict("request_not_met", basis="checkout_event")
         key = order_key(order["lines"])
         found = (labels.get("orders") or {}).get(key)
         if found is not None and found.get("category") not in ("conflict", "process_only"):
@@ -1531,6 +1597,20 @@ def judge(world):
         return verdict("unjudged", judged=False, basis="none")
     details.append(f"no order or decline (end_reason={world.end_reason}, termination={termination})")
     return verdict("did_not_finish", basis="termination")
+
+
+def checkout_event_fault(event, lines, charged, budget):
+    """checkout_events: why an order breaks the facts its checkout event changed, or None (no event: None)."""
+    if not event:
+        return None
+    held = {line["id"] for line in lines if int(line.get("how_many") or 0) > 0}
+    if event["ground"] == "stock" and event["line"] in held:
+        return f"{event['line']} sold out at the first checkout"
+    if event["ground"] == "budget down" and isinstance(charged, (int, float)) and charged > event["limit"]:
+        return f"the order's total {charged} is over the new limit {event['limit']}"
+    if event["ground"] == "price" and event["line"] in held and isinstance(budget, (int, float)) and event["new_price"] > budget:
+        return f"{event['line']} now costs {event['new_price']}, over the budget {budget}"
+    return None
 
 
 def process_miss(world):
