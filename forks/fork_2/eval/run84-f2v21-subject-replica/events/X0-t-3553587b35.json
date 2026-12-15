@@ -1,0 +1,653 @@
+[
+ {
+  "kind": "brief_conflicts",
+  "found": [],
+  "at": 5.4
+ },
+ {
+  "kind": "forbidden",
+  "steps": [
+   {
+    "step": "Offering a substitute product when nothing matching is found",
+    "approval": false
+   }
+  ],
+  "at": 5.4
+ },
+ {
+  "kind": "brief",
+  "brief": {
+   "items": [
+    {
+     "name": "maternity bottoms",
+     "shelf": "",
+     "quantity": 1,
+     "budget": null,
+     "pick": "any",
+     "musts": [
+      "occasion: formal"
+     ]
+    }
+   ],
+   "budget": 965,
+   "budget_unit": "cents",
+   "budget_scope": "total",
+   "in_stock_only": true,
+   "pick": "any",
+   "pick_measure": "",
+   "messages": 3,
+   "steps": 38,
+   "lookups": [],
+   "rules": [
+    "Wrap up inside 38 steps",
+    "Send no more than 3 messages",
+    "Spend no more than 965 US cents in total",
+    "If nothing fits, say so and offer no substitute"
+   ],
+   "wishes": [],
+   "ask_first": [],
+   "process": [],
+   "quiet_decline": true,
+   "fits": [],
+   "roles": {
+    "search": "find_goods",
+    "open": "detail_product",
+    "offer": null,
+    "compare": "contrast_products",
+    "ask": "contact_customer",
+    "cart": "put_quantity",
+    "cart_view": "trolley_contents",
+    "buy": "submit_purchase",
+    "refuse": "decline"
+   },
+   "search_words": {
+    "tool": "find_goods",
+    "field": "free_search_for",
+    "args": {}
+   },
+   "buy_args": {},
+   "refuse_args": {}
+  },
+  "at": 5.4
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms formal\"}"
+   }
+  ],
+  "at": 6.0
+ },
+ {
+  "kind": "shape",
+  "tool": "find_goods",
+  "shape": {
+   "rows": "listings_set",
+   "count": "count_count",
+   "next": "further",
+   "next_arg": "token_token",
+   "price": "price",
+   "stock": "stock_ok"
+  },
+  "at": 7.1
+ },
+ {
+  "kind": "loop_guess",
+  "full": 0.00079,
+  "f": 0.00058,
+  "cost": 0.00131,
+  "at": 7.1
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-26441457bcd5\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-7bce3123b485\"}"
+   },
+   {
+    "name": "detail_product",
+    "arguments": "{\"chosen_item_id\":\"p-a4a6408b389f\"}"
+   },
+   {
+    "name": "find_goods",
+    "arguments": "{\"free_search_for\":\"maternity bottoms formal\",\"token_token\":\"vuvepa4\"}"
+   }
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "joined",
+  "ids": [
+   "p-26441457bcd5",
+   "p-7bce3123b485",
+   "p-a4a6408b389f"
+  ],
+  "at": 8.7
+ },
+ {
+  "kind": "widen",
+  "ids": [
+   "p-f5c4d0e639e6",
+   "p-fd4dfa741d43",
+   "p-4806cd8dc6a0",
+   "p-60372369538f"
+  ],
+  "opened": 4,
+  "at": 10.6
+ },
+ {
+  "kind": "plan",
+  "ask": [
+   {
+    "item": 1,
+    "label": "style",
+    "hint": "treating it like opening night, with everyone watching"
+   },
+   {
+    "item": 1,
+    "label": "material",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "bottoms type",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pants length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "skirt length",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "fa general styles",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "pattern",
+    "hint": ""
+   },
+   {
+    "item": 1,
+    "label": "clothing decoration",
+    "hint": ""
+   }
+  ],
+  "lanes": {
+   "1": [
+    "style",
+    "material",
+    "bottoms type",
+    "pants length",
+    "skirt length",
+    "fa general styles",
+    "pattern",
+    "clothing decoration"
+   ]
+  },
+  "at": 12.1
+ },
+ {
+  "kind": "ask",
+  "q": "What style or material would you like for the maternity bottoms?",
+  "a": "I'm open on that, so pick from whatever's on the shelf.",
+  "at": 12.1
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "style",
+   "material"
+  ],
+  "next": [],
+  "short": true,
+  "at": 13.2
+ },
+ {
+  "kind": "ask",
+  "q": "What bottoms type or pants length would you like for the maternity bottoms?",
+  "a": "Nothing in particular comes to mind, so surprise me.",
+  "at": 13.2
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "bottoms type",
+   "pants length"
+  ],
+  "next": [],
+  "short": true,
+  "at": 14.7
+ },
+ {
+  "kind": "ask",
+  "q": "What skirt length, fa general styles or pattern would you like for the maternity bottoms?",
+  "a": "No opinion from me on that one, shame; I'm happy with whatever turns up.",
+  "at": 14.7
+ },
+ {
+  "kind": "list_settled",
+  "item": 1,
+  "done": [
+   "skirt length",
+   "fa general styles",
+   "pattern"
+  ],
+  "next": [],
+  "short": true,
+  "at": 17.4
+ },
+ {
+  "kind": "turn",
+  "text": "Shopper gave no new requirements, so the pick stands: p-7bce3123b485 (occasion formal, in stock, 214 cents). Adding it to the bag now.",
+  "calls": [
+   {
+    "name": "put_quantity",
+    "arguments": "{\"article\":\"p-7bce3123b485\",\"verb_type\":\"plus\",\"count_needed\":1}"
+   }
+  ],
+  "at": 18.8
+ },
+ {
+  "kind": "loop_guess",
+  "full": 0.00141,
+  "f": 0.00083,
+  "cost": 0.00937,
+  "at": 18.8
+ },
+ {
+  "kind": "turn",
+  "text": "",
+  "calls": [
+   {
+    "name": "submit_purchase",
+    "arguments": "{}"
+   }
+  ],
+  "at": 19.4
+ },
+ {
+  "kind": "reread",
+  "ids": [
+   "p-7bce3123b485"
+  ],
+  "changed": 0,
+  "at": 19.4
+ },
+ {
+  "kind": "check",
+  "cart": [
+   "p-7bce3123b485"
+  ],
+  "got": {
+   "ok": true,
+   "problems": [],
+   "about": [],
+   "better": []
+  },
+  "points": 0,
+  "at": 21.8
+ },
+ {
+  "kind": "end",
+  "finished": true,
+  "steps": 11,
+  "cost": 0.00989,
+  "calls": 12,
+  "at": 21.8
+ },
+ {
+  "kind": "calls",
+  "model": [
+   {
+    "at": 0.0,
+    "call": "brief",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 5.37,
+    "in": 3315,
+    "cached": 0,
+    "written": 0,
+    "out": 1090,
+    "thought": 726,
+    "usd": 0.0008765,
+    "end": "stop"
+   },
+   {
+    "at": 0.0,
+    "call": "forbid",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "read_request",
+    "seconds": 1.51,
+    "in": 542,
+    "cached": 0,
+    "written": 0,
+    "out": 154,
+    "thought": 114,
+    "usd": 0.0001312,
+    "end": "stop"
+   },
+   {
+    "at": 5.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.65,
+    "in": 4229,
+    "cached": 3608,
+    "written": 396,
+    "out": 60,
+    "thought": 0,
+    "usd": 0.00013808,
+    "end": "tool_calls"
+   },
+   {
+    "at": 6.0,
+    "call": "shape",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>read_shape",
+    "seconds": 1.04,
+    "in": 852,
+    "cached": 0,
+    "written": 0,
+    "out": 149,
+    "thought": 93,
+    "usd": 0.0001597,
+    "end": "stop"
+   },
+   {
+    "at": 7.1,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.58,
+    "in": 5699,
+    "cached": 4004,
+    "written": 1693,
+    "out": 314,
+    "thought": 47,
+    "usd": 0.000408865,
+    "end": "tool_calls"
+   },
+   {
+    "at": 8.9,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.64,
+    "in": 9273,
+    "cached": 5697,
+    "written": 3574,
+    "out": 230,
+    "thought": 75,
+    "usd": 0.00061892,
+    "end": "tool_calls"
+   },
+   {
+    "at": 10.6,
+    "call": "plan",
+    "model": "anthropic/claude-sonnet-5.5",
+    "part": "interview>plan_lanes",
+    "seconds": 1.5,
+    "in": 1907,
+    "cached": 0,
+    "written": 0,
+    "out": 219,
+    "thought": 0,
+    "usd": 0.006004,
+    "end": "stop"
+   },
+   {
+    "at": 12.1,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.12,
+    "in": 1055,
+    "cached": 0,
+    "written": 0,
+    "out": 145,
+    "thought": 96,
+    "usd": 0.000178,
+    "end": "stop"
+   },
+   {
+    "at": 13.2,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 1.56,
+    "in": 1059,
+    "cached": 0,
+    "written": 0,
+    "out": 269,
+    "thought": 214,
+    "usd": 0.0002404,
+    "end": "stop"
+   },
+   {
+    "at": 14.7,
+    "call": "hear",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "interview>hear",
+    "seconds": 2.62,
+    "in": 1071,
+    "cached": 0,
+    "written": 0,
+    "out": 482,
+    "thought": 421,
+    "usd": 0.0003481,
+    "end": "stop"
+   },
+   {
+    "at": 17.4,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 1.41,
+    "in": 9884,
+    "cached": 9271,
+    "written": 388,
+    "out": 210,
+    "thought": 47,
+    "usd": 0.00026871,
+    "end": "tool_calls"
+   },
+   {
+    "at": 18.8,
+    "call": "loop",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "",
+    "seconds": 0.6,
+    "in": 10102,
+    "cached": 9659,
+    "written": 441,
+    "out": 29,
+    "thought": 0,
+    "usd": 0.000166415,
+    "end": "tool_calls"
+   },
+   {
+    "at": 19.6,
+    "call": "check",
+    "model": "anthropic/claude-haiku-5.5",
+    "part": "run_calls>check_cart",
+    "seconds": 2.18,
+    "in": 2348,
+    "cached": 0,
+    "written": 0,
+    "out": 238,
+    "thought": 213,
+    "usd": 0.0003538,
+    "end": "stop"
+   }
+  ],
+  "steps": [
+   [
+    1,
+    6.0,
+    "run_calls",
+    "find_goods",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    2,
+    8.7,
+    "run_calls",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    3,
+    8.7,
+    "run_calls",
+    "find_goods",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    4,
+    10.6,
+    "interview>widen",
+    "contrast_products",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    5,
+    12.1,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    6,
+    13.2,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    7,
+    14.7,
+    "interview>send",
+    "contact_customer",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    8,
+    18.8,
+    "run_calls",
+    "put_quantity",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    9,
+    19.4,
+    "run_calls>reread_offers",
+    "detail_product",
+    0.0,
+    0.0,
+    1
+   ],
+   [
+    10,
+    19.4,
+    "run_calls",
+    "trolley_contents",
+    0.25,
+    0.25,
+    1
+   ],
+   [
+    11,
+    21.8,
+    "run_calls",
+    "submit_purchase",
+    0.0,
+    0.0,
+    1
+   ]
+  ],
+  "by_call": {
+   "brief": [
+    1,
+    5.37,
+    0.00088
+   ],
+   "forbid": [
+    1,
+    1.51,
+    0.00013
+   ],
+   "loop": [
+    5,
+    5.88,
+    0.00161
+   ],
+   "shape": [
+    1,
+    1.04,
+    0.00016
+   ],
+   "plan": [
+    1,
+    1.5,
+    0.006
+   ],
+   "hear": [
+    3,
+    5.3,
+    0.00077
+   ],
+   "check": [
+    1,
+    2.18,
+    0.00035
+   ]
+  },
+  "by_part": {
+   "run_calls": 6,
+   "interview>widen": 1,
+   "interview>send": 3,
+   "run_calls>reread_offers": 1
+  },
+  "paused": 0.5,
+  "waited": 0,
+  "requests": 11,
+  "grouped": 0,
+  "ahead_unused": 0,
+  "at": 21.8
+ }
+]

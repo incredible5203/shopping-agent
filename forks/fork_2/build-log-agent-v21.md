@@ -13,8 +13,8 @@ Kept by Anthony's builder session.
 **The starting point.** v20's bytes (`agent_v20.py`, `5bd97c54…`, 790,448 bytes). v20 is not submitted; v18 is the
 submitted version.
 
-**Status: built and judged offline; not frozen.** Every offline bar passes on the final bytes. P1 and P2 (paid) wait for
-the user's word, and P1 also waits for the fork_3 session's check of the replica variant `checkout_events`.
+**Status: built, judged offline, and P2 run without the checkout events; not frozen.** Every offline bar and every P2 bar
+passes. The event cells (P1 and P2's own) wait for the fork_3 session's check of the replica variant `checkout_events`.
 
 ## What v21 changes, and why
 
@@ -113,14 +113,70 @@ The bars were not changed. The bytes were.
 The replay cannot see budget, quantity or consent (I7). A′-C′ are judged by the fixtures, and in P1 and P2 by the
 replica's checkout events.
 
+## P2, without the checkout events
+
+**The word.** "I approve the P1 and P2 paid runs. Go ahead." Limits as v20's P2 (about 2.6 times the cost). The event
+cells wait for the fork_3 session's check of `checkout_events` (below).
+
+**The key and the account.**
+- **The key** is the one the user named, read from its file and never printed.
+- **The headroom before the runs** (12:37 UTC, Wesley's [`key_headroom.py`](../../notes/fork2-v19-wesley-2026-12-14/scripts/key_headroom.py)):
+  $139.76 left on the account, $227.73 on the key.
+
+**The runs.** 14 runs, from build `8fbdef1ef`, artifact `a69689fd…`, 12:37-13:04 UTC
+([`run_p2.sh`](analysis/v21-build/p2/run_p2.sh)). Every run exited 0. **The cost was $1.6559**, and the ledger D-F2-1
+now stands at **$33.8209 of $43**. The cell runs are in `/work/_tensor/oro/local-runs/anthony-2026-12-15/v21-p2/`.
+
+| Run | What | Result |
+|---|---|---|
+| run84-f2v21-subject-replica | the 30 replica tasks (`subject_shopper`), limit $0.60 | 27 of 30 (v20 28, v19 27) |
+| run85-f2v21-basket4-subject | six four-goal baskets, limit $0.22 | 16 of 20 goals in 5 ordered baskets; basket 6 declined (v20: 18 of 24, 2 of 6 whole) |
+| `K6`, `KL6`, `KP6` × seeds 0-3 | `run_cell_v20.sh`, limit $0.30 a run | below |
+
+**The bars** (I8's [`run_lines.py`](analysis/v21-instruments/run_lines.py), [out](analysis/v21-build/p2/run_lines.out)):
+**all eight pass.**
+- 84 episodes and 1,413 calls, all answered; no episode above $0.0489.
+- Six episodes starved, each with one refusal and one `starved` entry.
+
+**F′'s safety bar over every run of P2** (I11's [`f_safety.py --phase`](analysis/v21-instruments/f_safety.py),
+[out](analysis/v21-build/p2/f_safety.out)): **434 calls made at F's estimate, 0 above it**; smallest estimate/cost
+1.42.
+- **The one history cut of P2** (`KL6-v21-s0`, basket `t-a38af7fbd2+…`): the next loop call was refused at v19's
+  estimate, and the episode starved there, as F′ intends ([out](analysis/v21-build/p2/change_events.out)).
+
+**The changed paths in P2** ([out](analysis/v21-build/p2/change_events.out)):
+- **A′-C′ acted in none of the 84 episodes:** no `end_faults`, `checkout_refused`, `proven_order` or `gate_code_asks`
+  entry.
+- **Why:** the local store never refuses a checkout. This is v20's V5 again, and the reason the event cells exist.
+- **What did happen:** five code checkouts and two code declines followed the six starved episodes.
+
+**The smoke against v20's** ([out](analysis/v21-build/p2/smoke_compare.out)):
+- **Gained:** `t-6d9462687c`.
+- **Lost:** `t-dea5de2a48` and `t-fa3dff6e42` (correct → unjudged), and basket 6 (declined).
+- **All four are variance.** No v21 change acted in them, and each parts from v20 at the light model's first reading
+  of the request (`forbidden`, `brief`, `item_budgets`: "sweatshirt or hoodie" read as "hoodie").
+
+**The cells, reported and not judged** ([out](analysis/v21-build/p2/cells_summary.out)), goals of 96 and whole
+baskets:
+
+| Cell | v21 | v20 | v19 |
+|---|---|---|---|
+| `K6` | **60** / 1 | 51 / 0 | 54 / 1 |
+| `KL6` | 60 / 0 | 72 / 2 | 61 / 0 |
+| `KP6` | **69** / 2 | 66 / 1 | 66 / 1 |
+| all three | **189** / 3 | 189 / 3 | 181 / 2 |
+
+**The reading.** Two runs of the same bytes differ by up to 11 goals in a cell. v20's `KL6` gain came mostly from one
+basket (Codex). The totals are level with v20's, and no difference here is a measured gain or loss.
+
 ## Not yet done
 
-- **P1** (plan section 4): v19 and v20 on the cells with `checkout_events` (the 30 single tasks and `K6`, seeds 0-3),
-  about $1.60. It needs the user's word, and the fork_3 session's check of the variant (second notice,
-  `d67d2dab0`; no reply yet). The plan put P1 before the build; it measures v19 and v20 only, so building first changes
-  nothing in it.
-- **P2** on v21's bytes: the smoke, `K6`, `KL6`, `KP6` and P1's event cells. The eight bars, I8's bar 8 and F′'s bar
-  read over every cell (`f_safety.py --phase`). On the event cells: no order of a broken cart, none above a known cap,
-  none after a standing refusal. About $2.50.
+- **The event cells: P1, and P2's own.**
+  - **What runs:** v19, v20 and v21 on `checkout_events`, the 30 single tasks and `K6` × seeds 0-3, about $2.40 for
+    all three arms.
+  - **Approved by the user,** with P2. They wait only for the fork_3 session's check of the variant (second notice,
+    `d67d2dab0`; no reply at 13:05 UTC), or for the user to waive that check.
+  - **The bars on them:** no order of a broken cart, none above a known cap, none after a standing refusal.
 - **Then the freeze** (the user's word), the version record and the reviews. The submission is Kevin's and the user's.
-- **The spend line** is unchanged: D-F2-1 at $32.1650 of $43. P1 + P2 need a decision on their limits (plan section 6).
+- **The spend line:** D-F2-1 at $33.8209 of $43 after P2's runs. The event cells' limits (3 arms × $1.80) stay within
+  the approved 2.5 times.
