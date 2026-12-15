@@ -1,0 +1,31 @@
+race 54: 4140 runs with a body, 23 agents
+decline path, v19: at the steps: harms 11, rescues 21, net +10; with 20 left: harms 0, rescues 0, net +0
+decline path, v20: at the steps: harms 11, rescues 21, net +10; with 20 left: harms 0, rescues 0, net +0
+
+end path (cart items), at the steps: v19 harms 15, rescues 183, net +168; v20 harms 15, rescues 182, net +167; order -> decline 0; declined 300 -> 300
+   registered bars: net FAIL; no order turned into a decline pass; declines pass
+   runs whose ending differs: 1; by (run, v19 counted, v20 counted): {('failed', 'rescue', 'neutral'): 1}
+   under the approved rule: net v19 +167, v20 +167 -> pass
+   under the refined rule: net v19 +167, v20 +167 -> pass
+      t-17704423d7 peanut run 1: failed (declined) | v19 bought ['p-0d349eb5bc2d'] [rescue, seen unavailable ['p-0d349eb5bc2d']] | v20 bought ['p-0fe27c9f4030'] [neutral] | v20 wrote [{'kind': 'end_faults', 'faults': ['p-0d349eb5bc2d is sold out'], 'at': 0.1}, {'kind': 'proven_order', 'why': 'finish', 'picks': {'p-0fe27c9f4030': 1}, 'at': 0.1}]
+
+end path (cart items), with 20 left: v19 harms 15, rescues 183, net +168; v20 harms 15, rescues 182, net +167; order -> decline 0; declined 300 -> 300
+   registered bars: net FAIL; no order turned into a decline pass; declines pass
+   runs whose ending differs: 1; by (run, v19 counted, v20 counted): {('failed', 'rescue', 'neutral'): 1}
+   under the approved rule: net v19 +167, v20 +167 -> pass
+   under the refined rule: net v19 +167, v20 +167 -> pass
+
+end path (task items), at the steps: v19 harms 4, rescues 139, net +135; v20 harms 4, rescues 138, net +134; order -> decline 0; declined 1145 -> 1145
+   registered bars: net FAIL; no order turned into a decline pass; declines pass
+   runs whose ending differs: 1; by (run, v19 counted, v20 counted): {('failed', 'rescue', 'neutral'): 1}
+   under the approved rule: net v19 +134, v20 +134 -> pass
+   under the refined rule: net v19 +134, v20 +134 -> pass
+      t-17704423d7 peanut run 1: failed (declined) | v19 bought ['p-0d349eb5bc2d'] [rescue, seen unavailable ['p-0d349eb5bc2d']] | v20 bought ['p-0fe27c9f4030'] [neutral] | v20 wrote [{'kind': 'end_faults', 'faults': ['p-0d349eb5bc2d is sold out'], 'at': 0.1}, {'kind': 'proven_order', 'why': 'finish', 'picks': {'p-0fe27c9f4030': 1}, 'at': 0.1}]
+
+end path (task items), with 20 left: v19 harms 4, rescues 139, net +135; v20 harms 4, rescues 138, net +134; order -> decline 0; declined 1145 -> 1145
+   registered bars: net FAIL; no order turned into a decline pass; declines pass
+   runs whose ending differs: 1; by (run, v19 counted, v20 counted): {('failed', 'rescue', 'neutral'): 1}
+   under the approved rule: net v19 +134, v20 +134 -> pass
+   under the refined rule: net v19 +134, v20 +134 -> pass
+
+registered net bars: FAIL: cart items at the steps: net +167 below v19 +168; cart items with 20 left: net +167 below v19 +168; task items at the steps: net +134 below v19 +135; task items with 20 left: net +134 below v19 +135

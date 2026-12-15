@@ -1,0 +1,110 @@
+== end_path_cases.py on agent_v19.py
+ok  single, blue held: ordered as it is | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+ok  single, empty cart: the blue one is ordered | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+BAD two requested, one unit held: two units are ordered (A) | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+REP two requested, empty cart | ('bought', {'p-c00001': 2}, ['cart_set', 'checkout'])
+ok  held line over the 1,200 limit, no fitting listing under it: ordered as v19 orders it (A repairs, never declines) | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+REP limit 1,200, empty cart | ('declined', {}, ['end_without_buying'])
+REP brown held, blue required and read (E: only through its judge) | ('bought', {'p-c00002': 1}, ['cart_set', 'checkout'])
+ok  joint budget, empty cart: the cheaper cardigan and the hoodie | ('bought', {'p-c00009': 1, 'p-h00002': 1}, ['cart_set', 'cart_set', 'checkout'])
+BAD joint budget, the dearer cardigan held: the cheaper cardigan and the hoodie (B) | ('declined', {}, ['cart_set', 'end_without_buying'])
+ok  joint budget, the cheaper cardigan held: the cheaper cardigan and the hoodie | ('bought', {'p-c00009': 1, 'p-h00002': 1}, ['cart_set', 'cart_set', 'checkout'])
+BAD approval required, the verdict says "not done" with no call, twice: the shopper is asked before the checkout (C) | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+BAD approval required, empty cart: the shopper is asked before the checkout (C) | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+ok  heavy cart verdict unread: heavy rights not given (D) | (False, False, False)
+BAD heavy cart verdict empty object {}: heavy rights not given (D) | (True, True, True)
+ok  heavy cart verdict read: heavy rights given (D) | (True, True, True)
+passed 7 of 12
+
+== end_path_cases.py on agent_v20.py
+ok  single, blue held: ordered as it is | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+ok  single, empty cart: the blue one is ordered | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+ok  two requested, one unit held: two units are ordered (A) | ('bought', {'p-c00001': 2}, ['cart_set', 'cart_set', 'checkout'])
+REP two requested, empty cart | ('bought', {'p-c00001': 2}, ['cart_set', 'checkout'])
+ok  held line over the 1,200 limit, no fitting listing under it: ordered as v19 orders it (A repairs, never declines) | ('bought', {'p-c00001': 1}, ['cart_set', 'checkout'])
+REP limit 1,200, empty cart | ('declined', {}, ['end_without_buying'])
+REP brown held, blue required and read (E: only through its judge) | ('bought', {'p-c00002': 1}, ['cart_set', 'checkout'])
+ok  joint budget, empty cart: the cheaper cardigan and the hoodie | ('bought', {'p-c00009': 1, 'p-h00002': 1}, ['cart_set', 'cart_set', 'checkout'])
+ok  joint budget, the dearer cardigan held: the cheaper cardigan and the hoodie (B) | ('bought', {'p-c00009': 1, 'p-h00002': 1}, ['cart_set', 'cart_set', 'cart_set', 'cart_set', 'checkout'])
+ok  joint budget, the cheaper cardigan held: the cheaper cardigan and the hoodie | ('bought', {'p-c00009': 1, 'p-h00002': 1}, ['cart_set', 'cart_set', 'checkout'])
+ok  approval required, the verdict says "not done" with no call, twice: the shopper is asked before the checkout (C) | ('bought', {'p-c00001': 1}, ['cart_set', 'message_customer', 'checkout'])
+ok  approval required, empty cart: the shopper is asked before the checkout (C) | ('bought', {'p-c00001': 1}, ['cart_set', 'message_customer', 'checkout'])
+ok  heavy cart verdict unread: heavy rights not given (D) | (False, False, False)
+ok  heavy cart verdict empty object {}: heavy rights not given (D) | (False, False, False)
+ok  heavy cart verdict read: heavy rights given (D) | (True, True, True)
+passed 12 of 12
+
+== starved_loop.py on agent_v19.py
+ok  $0.006 left: the refused loop call is not sent again | 1 refused attempts
+ok  $0.006 left: the loop does not sleep after a money refusal | 0 sleeps, 0 seconds
+ok  $0.006 left: the refusal is recorded once | 1 entries of kind starved
+ok  $0.006 left: the finish ends the episode, and the pass by code does not run | ('declined', ['starved', 'short_cart_refused'])
+ok  $0.002 left: one refused attempt, then the pass by code runs on its own rule and the whole basket is ordered | (1, 0, ['starved', 'code_pass', 'near_open', 'filled_line'], ('bought', {'p-q00001': 1, 'p-w00001': 1}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | the loop waited: True; money refusals of the light model: 0; state False
+passed 6 of 6
+
+== starved_loop.py on agent_v20.py
+ok  $0.006 left: the refused loop call is not sent again | 1 refused attempts
+ok  $0.006 left: the loop does not sleep after a money refusal | 0 sleeps, 0 seconds
+ok  $0.006 left: the refusal is recorded once | 1 entries of kind starved
+ok  $0.006 left: the finish ends the episode, and the pass by code does not run | ('declined', ['starved', 'short_cart_refused'])
+ok  $0.002 left: one refused attempt, then the pass by code runs on its own rule and the whole basket is ordered | (1, 0, ['starved', 'code_pass', 'near_open', 'filled_line'], ('bought', {'p-q00001': 1, 'p-w00001': 1}))
+ok  a provider failure is still an outage: the loop waits, and the state is not set | the loop waited: True; money refusals of the light model: 0; state False
+passed 6 of 6
+
+== review_unread.py on agent_v19.py
+ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [('check.judges', 'claude-sonnet-5.5', 'unread')])
+ok  unread heavy reply: no listing is named for keeping and no review stands | ([], False)
+ok  unread heavy reply: the same cart is not answered with a standing review | (0, '')
+ok  unread heavy reply: the listing the light verdict named is judged when it is alone in the cart | (True, False, ['claude-haiku-5.5', 'claude-sonnet-5.5', 'claude-haiku-5.5'])
+ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [('check.judges', 'claude-sonnet-5.5', 'read')])
+ok  read heavy reply: the same cart is answered once with the standing review | (1, 'This cart was reviewed and has not changed. A careful review')
+ok  read heavy reply: the named listing alone in the cart is kept without a second review | (True, True, ['claude-haiku-5.5', 'claude-sonnet-5.5'])
+ok  failed heavy call: no listing is named for keeping and no review stands | ([], False, False, 4)
+passed 8 of 8
+
+== review_unread.py on agent_v20.py
+ok  unread heavy reply: the case is reached (light verdict in use, heavy row marked unread) | ('A careful review says this cart is not right yet: p-c00001 i', [('check.judges', 'claude-sonnet-5.5', 'unread')])
+ok  unread heavy reply: no listing is named for keeping and no review stands | ([], False)
+ok  unread heavy reply: the same cart is not answered with a standing review | (0, '')
+ok  unread heavy reply: the listing the light verdict named is judged when it is alone in the cart | (True, False, ['claude-haiku-5.5', 'claude-sonnet-5.5', 'claude-haiku-5.5'])
+ok  read heavy reply: the listing is named and the review stands | (['p-c00002'], True, [('check.judges', 'claude-sonnet-5.5', 'read')])
+ok  read heavy reply: the same cart is answered once with the standing review | (1, 'This cart was reviewed and has not changed. A careful review')
+ok  read heavy reply: the named listing alone in the cart is kept without a second review | (True, True, ['claude-haiku-5.5', 'claude-sonnet-5.5'])
+ok  failed heavy call: no listing is named for keeping and no review stands | ([], False, False, 4)
+passed 8 of 8
+
+== selfcheck_v19.py on agent_v19.py
+ok  F1 light refused, spare answers: the reply is returned and no state is set | (True, False, 0, ['gpt-6-luna'])
+ok  F2 every model refused: None, the state set, one entry with cost and steps left | (None, True, [{'cost': 0.0, 'left': 39}], [])
+ok  F3 refused again: still one entry, the state stays set | (None, True, 1)
+ok  F4 after the state, a loop call that fits is sent and answered | (True, ['claude-haiku-5.5'], True)
+ok  F5 call count spent: None, no state, the guard not asked | (None, False, 0)
+ok  F6 too little time: None, no state, late_call_skipped | (None, False, 1)
+ok  F7 kind note, both models refused: None and no state | (None, False, 2)
+ok  F8 one-model call (as ask_models), refused: None and no state | (None, False, 1)
+ok  F9 finish turned back: the loop re-entered once, refused once more, left at once; the episode orders; no wait | {'loop refused in the first loop': 1, 'loop refused in all': 2, 'other kinds refused
+ok  E1 lead check: heavy unread, light read "not right": no listing named, no review stands | ('A careful review says this cart is not r', [], False, [('check.judges', 'claude-sonnet-5.5', 'unread'), 
+ok  E2 light pre-check unread, heavy read "not right": the listing named and the review stands | ('A careful review says this cart is not r', ['p-c00002'], True, [('check', 'claude-haiku-5.5', 'unread
+passed 11 of 11
+
+reported, not judged: the brief's bar 8 read on case F9's trace
+  trace kinds: ['spend_skip', 'spend_skip', 'starved', 'forced_buy', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'forced_buy']
+  refused pairs at [0, 4, 6]; starved entries at [2]; pairs directly after another: 1 -> bar 8 would fail
+== selfcheck_v19.py on agent_v20.py
+ok  F1 light refused, spare answers: the reply is returned and no state is set | (True, False, 0, ['gpt-6-luna'])
+ok  F2 every model refused: None, the state set, one entry with cost and steps left | (None, True, [{'cost': 0.0, 'left': 39}], [])
+ok  F3 refused again: still one entry, the state stays set | (None, True, 1)
+ok  F4 after the state, a loop call that fits is sent and answered | (True, ['claude-haiku-5.5'], True)
+ok  F5 call count spent: None, no state, the guard not asked | (None, False, 0)
+ok  F6 too little time: None, no state, late_call_skipped | (None, False, 1)
+ok  F7 kind note, both models refused: None and no state | (None, False, 2)
+ok  F8 one-model call (as ask_models), refused: None and no state | (None, False, 1)
+ok  F9 finish turned back: the loop re-entered once, refused once more, left at once; the episode orders; no wait | {'loop refused in the first loop': 1, 'loop refused in all': 2, 'other kinds refused
+ok  E1 lead check: heavy unread, light read "not right": no listing named, no review stands | ('A careful review says this cart is not r', [], False, [('check.judges', 'claude-sonnet-5.5', 'unread'), 
+ok  E2 light pre-check unread, heavy read "not right": the listing named and the review stands | ('A careful review says this cart is not r', ['p-c00002'], True, [('check', 'claude-haiku-5.5', 'unread
+passed 11 of 11
+
+reported, not judged: the brief's bar 8 read on case F9's trace
+  trace kinds: ['spend_skip', 'spend_skip', 'starved', 'forced_buy', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'forced_buy']
+  refused pairs at [0, 4, 6]; starved entries at [2]; pairs directly after another: 1 -> bar 8 would fail

@@ -1,0 +1,20 @@
+base      forks/fork_2/agent_v19.py
+candidate forks/fork_2/agent_v20.py
+checks run on both: 38; the same output: 36; different: 2; left out (they write files or need run records): brief_conflicts, cost_replay, held_back_reveals, hidden_needs, lead_allocation, race_shopper, review_v10_cases, review_v9_cases, subject_shopper, value_match
+the same: approval_proof [passed 3 of 4]; authority_r1_r2 [passed 13 of 13]; budgets [passed 7 of 7]; caps [passed 5 of 5]; ceiling [passed 7 of 7]; d123_replay [passed]; evidence [passed 9 of 13]; finish_rule [passed 4 of 6]; heard_named [passed]; hearing_layer [passed 0 of 1]; interview [passed 1 of 4]; items [passed 5 of 5]; nested_schemas [passed 7 of 7]; no_wrong_decline [passed 1 of 3]; order_gate [passed 0 of 6 (no order gate in this source)]; overrule_strict [passed 20 of 20]; pick_code [this agent has no code pick (D1 not built)]; picks [passed 8 of 8]; plan_room [passed 5 of 5]; process_steps [passed 6 of 8]; refusals [passed 5 of 5]; review_v4_cases [passed 61 of 62]; review_v5_cases [passed 12 of 14]; silent_search [passed 2 of 2]; source_width [passed 10 of 10]; step_wordings [AttributeError: module 'finish_case_agent' has no attribute 'SHOW_STEP'. Did you mean: 'SE]; twin_keys [passed 4 of 4]; twin_pair [AttributeError: 'Loom' object has no attribute 'twin_pair']; vocab_binding [passed]; check_overrule [passed 5 of 5]; choose_told [passed 1 of 6]; decline_tasks [passed 3 of 3]; decline_verify [passed 9 of 9]; late_buy [passed 2 of 4]; near_hold_cases [passed 8 of 8]; reading [passed 8 of 9]
+
+=== finish
+   base:      passed 10 of 13
+   candidate: passed 9 of 13
+      -ok  last checkout refused over budget: a cheaper fitting basket exists | want bought | got bought | {"p-c00001": 0, "p-h00001": 1, "p-c00009": 1} 
+      +BAD last checkout refused over budget: a cheaper fitting basket exists | want bought | got declined | {} 
+      -passed 10 of 13
+      +passed 9 of 13
+
+=== purchase_validation
+   base:      passed 1 of 7
+   candidate: passed 2 of 7
+      -BAD P1 finish: 2 units held where 1 is asked: mended to 1 and bought | bought {'p-h1': 2}
+      +ok  P1 finish: 2 units held where 1 is asked: mended to 1 and bought | bought {'p-h1': 1}
+      -passed 1 of 7
+      +passed 2 of 7

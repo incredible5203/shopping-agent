@@ -1,0 +1,30 @@
+race 51
+   train: runs 180; runs with a refused checkout 20; refused checkouts 20; ... followed by cart edits only, then a checkout 3; ...... and that checkout was accepted 3; runs whose last checkout was refused 3; ... declined after it 3; ... and the run passed 0; ... and nothing but cart edits or the decline followed 1; ... followed at once by another checkout 8
+      e.g. ('t-255250c2cf', 0, True, ['buy', 'cart', 'cart', 'buy'])
+      e.g. ('t-e0bc813fa3', 0, False, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-ab6b4f744f', 1, True, ['buy', 'cart', 'buy'])
+   sasu_v8: runs 180; runs with a refused checkout 11; refused checkouts 11; runs whose last checkout was refused 1; ... declined after it 1; ... and the run passed 0; ... and nothing but cart edits or the decline followed 1; ... followed by cart edits only, then a checkout 2; ...... and that checkout was accepted 2; ... followed at once by another checkout 1
+      e.g. ('t-e0bc813fa3', 0, True, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-255250c2cf', 1, False, ['buy', 'cart', 'buy'])
+race 52
+   train: runs 180; runs with a refused checkout 24; refused checkouts 24; ... followed by cart edits only, then a checkout 2; ...... and that checkout was accepted 2; runs whose last checkout was refused 2; ... ended with no order and no decline 2; ... and the run passed 0; ... and nothing but cart edits or the decline followed 2; ... followed at once by another checkout 1
+      e.g. ('t-513218ef23', 0, False, ['buy', 'cart', 'buy'])
+      e.g. ('t-513218ef23', 1, False, ['buy', 'cart', 'buy'])
+   sasu_v8: runs 180; runs with a refused checkout 24; refused checkouts 24; runs whose last checkout was refused 0; ... followed by cart edits only, then a checkout 3; ...... and that checkout was accepted 3; ... followed at once by another checkout 3
+      e.g. ('t-513218ef23', 0, False, ['buy', 'cart', 'buy'])
+      e.g. ('t-8c6042ab78', 0, False, ['buy', 'cart', 'cart', 'buy'])
+      e.g. ('t-d2e51af3c6', 0, True, ['buy', 'cart', 'buy'])
+race 53
+   train: runs 180; runs with a refused checkout 11; refused checkouts 11; ... followed at once by another checkout 4; runs whose last checkout was refused 0; ... followed by cart edits only, then a checkout 4; ...... and that checkout was accepted 0
+      e.g. ('t-21e666cc9d', 0, False, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-e881e46ea3', 0, False, ['buy', 'cart_view', 'cart', 'cart', 'buy'])
+      e.g. ('t-642bd3de76', 1, False, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-e881e46ea3', 1, False, ['buy', 'cart_view', 'buy'])
+   sasu_v8: runs 180; runs with a refused checkout 13; refused checkouts 13; ... followed at once by another checkout 5; runs whose last checkout was refused 1; ... followed by cart edits only, then a checkout 3; ...... and that checkout was accepted 1; ... declined after it 1; ... and the run passed 0; ... and nothing but cart edits or the decline followed 1
+      e.g. ('t-642bd3de76', 0, False, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-e881e46ea3', 0, False, ['buy', 'cart_view', 'buy'])
+      e.g. ('t-235af47e56', 1, False, ['buy', 'cart', 'cart', 'buy'])
+race 54
+   train: runs 180; runs with a refused checkout 15; refused checkouts 15; runs whose last checkout was refused 1; ... declined after it 1; ... and the run passed 0; ... and nothing but cart edits or the decline followed 0; ... followed at once by another checkout 1; ... followed by cart edits only, then a checkout 1; ...... and that checkout was accepted 1
+      e.g. ('t-7744e7e01c', 1, False, ['buy', 'cart', 'cart', 'buy'])
+   sasu_v8: runs 180; runs with a refused checkout 16; refused checkouts 16; runs whose last checkout was refused 0

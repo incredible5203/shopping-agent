@@ -1,0 +1,32 @@
+the trial of F and the baselines (P1: v19f, v19 and the source on K6, KL4, KL6, KP4, KP6) and v19's six-goal runs: run folders 44; episodes 208; loop calls of the light model 1688
+
+1. fidelity: episodes whose own trace holds loop_guess entries 29; replay gives the same estimates in 27, within $0.0001 in 27
+   differs: K6-v19f-s0 t-a38af7fbd2+t-a9bf915ff: trace [0.00576, 0.00589, 0.00545, 0.00535, 0.00521, 0.00513] | replay [0.00576, 0.00589, 0.00545, 0.00535, 0.00521, 0.00513]
+   differs: KP6-v19f-s0 t-a38af7fbd2+t-a9bf915ff: trace [0.00632, 0.00635, 0.00561, 0.0056, 0.00587, 0.00521] | replay [0.00632, 0.00635, 0.00561, 0.0056, 0.00587, 0.00521]
+
+2. loop calls after the first of their episode 1480; with the new estimate (below v19's) 1138 (77%)
+   calls costing more than the new estimate: 0 of 1138
+   estimate / cost: smallest 2.01, 1st percentile 2.49, 10th 3.18, median 4.12, 90th 5.41
+   v19's estimate / cost on the same calls: median 5.78; new estimate / v19's: median 0.74
+   v19's estimate / cost on every later loop call: smallest 1.78, median 5.33; calls costing more than v19's estimate: 0
+
+3. by the share of the prompt read from the cache (calls with the new estimate)
+   cached 50% to 80%: calls     16; estimate / cost smallest 2.34, median 2.98; cost median $0.0022, largest $0.0026
+   cached 80% to 95%: calls    632; estimate / cost smallest 2.07, median 3.96; cost median $0.0013, largest $0.0026
+   cached 95% to 100%: calls    490; estimate / cost smallest 2.01, median 4.41; cost median $0.0011, largest $0.0022
+   by prompt size
+    20000 to  40000 tokens: calls    482; estimate / cost smallest 2.07, median 4.13; cached share median 93%
+    40000 to  60000 tokens: calls    497; estimate / cost smallest 2.01, median 4.20; cached share median 95%
+    60000 to  90000 tokens: calls    159; estimate / cost smallest 2.74, median 3.84; cached share median 96%
+
+4. the calls costing the most against the new estimate
+   KL6-ctl-s2 t-3254025544+t-3553587b35+t- loop call 9: cost $0.00220, new estimate $0.00441 (2.01 times), v19's $0.00775; prompt 49177 tokens, cached 47497, written 1170, completion 3053
+   KP4-v19-s0 t-56b3551396+t-58da11237f+t- loop call 5: cost $0.00181, new estimate $0.00375 (2.07 times), v19's $0.00431; prompt 30248 tokens, cached 26096, written 3567, completion 2096
+   KP4-v19-s2 t-56b3551396+t-58da11237f+t- loop call 6: cost $0.00181, new estimate $0.00407 (2.24 times), v19's $0.00460; prompt 31999 tokens, cached 25855, written 5604, completion 1601
+   KL6-v19-s3 t-56b3551396+t-58da11237f+t- loop call 3: cost $0.00168, new estimate $0.00388 (2.31 times), v19's $0.00465; prompt 28619 tokens, cached 24375, written 3564, completion 1843
+   KP4-v19-s3 t-56b3551396+t-58da11237f+t- loop call 4: cost $0.00187, new estimate $0.00439 (2.34 times), v19's $0.00445; prompt 31594 tokens, cached 23244, written 7789, completion 1221
+   KL4-ctl-s0 t-56b3551396+t-58da11237f+t- loop call 4: cost $0.00204, new estimate $0.00482 (2.36 times), v19's $0.00572; prompt 35759 tokens, cached 29338, written 5958, completion 1912
+   KP4-v19-s2 t-56b3551396+t-58da11237f+t- loop call 3: cost $0.00126, new estimate $0.00299 (2.38 times), v19's $0.00347; prompt 22504 tokens, cached 20428, written 1634, completion 1612
+   KP6-v19f-s3 t-56b3551396+t-58da11237f+t- loop call 2: cost $0.00150, new estimate $0.00359 (2.39 times), v19's $0.00446; prompt 29960 tokens, cached 27261, written 2130, completion 1814
+
+5. episodes with a history cut: 0; largest prompt of a loop call: 80158 tokens

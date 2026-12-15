@@ -1,0 +1,174 @@
+race 54: 4140 runs, 3 worlds
+   world w-08976aa5bd58: 1380 runs; calls with no role 6061
+      locate_listings        cart_view  learned   44193  args {"needle": "RAM"} -> {"afterwards": 5, "search_rows": [{"amount": 28175, "available": true, "item_vendor": null, "name_line": "Replacement for Crucial CT16G56C46S5 | 16GB 
+      line_up_listings       cart       learned   16278  args {"picked_listings": ["p-000cd87ab001", "p-000d3bc9fa2f", "p-002314152c8d", "p-005a0797be7a", "p-00388020e743"] -> {"search_rows": [{"amount": 28175, "available": true, "facts": {"ecc type": "non-ecc", "frequency": "5600MHz", "memory module size": "16GB", "memory t
+      open_page              cart       learned    6468  args {"item_id_ref": "p-6810ab110023"} -> {"amount": 9378, "available": true, "facts": {"capacity": "32GB", "cl": "22", "ecc": "yes", "form factor": "dimm 2rx4", "memory type": "DDR4", "option
+      set_to_cart            None       none       5033  args {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-017faffc5870"} -> {"accepted": true}
+      explore_aisle          cart_view  learned    3196  args {"department": "home soundbars, speakers & subwoofers", "row_skip": 0} -> {"afterwards": 5, "search_rows": [{"amount": 1036, "available": true, "item_vendor": "Anqisa", "name_line": "Anqisa FT-12W 12-inches Professional Hi-F
+      message_buyer          ask        learned    2747  args {"text_text": "What capacity or memory type would you like for the RAM?"} -> {"value": "That's gone over me like a hailstorm over a greenhouse, so give us it again in plain English."}
+      my_items               None       none       1028  args {} -> {"amount_due_cost": 28742, "current_selection": [{"amount": 304, "name_line": "【3 year warranty】Mirashi DDR3 2GB 4GB 8GB DIMM RAM 1333/1600/1866MHZ fo
+      buy_selection          buy        learned     809  args {} -> {"accepted": true}
+      stand_down             refuse     learned     550  args {} -> {"observation": {"accepted": true}, "refusal": ["Right, new plan on the money side: that's 774 cents and not a penny more."]}
+   world w-583a30c71cc5: 1380 runs; calls with no role 5157
+      itemsHunt              search     learned   42860  args {"keywordsString": "Belvexzensa feature phone 1.8 inch display"} -> {"next_token": "kava5", "search_listings": ["id: p-1dfbbc4fbb95 | title: keypad Phone E1205 basic Phone Dual Sim Mobile Phone 800 mAh battery | brand:
+      listingsWeigh          compare    learned   14232  args {"targetRefs": ["p-00834da32382", "p-01b98d4914a8"]} -> {"search_listings": ["id: p-00834da32382 | title: 16GB PC4-17000 DDR4-2133 ECC Registered Server Memory RAM (part NE9-43450) | brand: None | good_to_k
+      itemShow               open       learned    6622  args {"idKey": "p-021169c99301"} -> {"jukejo": ["Let's take cas latency off the table, my flatmate talked me round over breakfast."], "nido": "id: p-021169c99301 | title: CT855945 - Cruc
+      list                   search     learned    5624  args {"kind": "computer memory"} -> {"next_token": "kava5", "search_listings": ["id: p-003889937b6d | title: VENGEANCE® RGB PRO 16GB (2 x 8GB) DDR4 DRAM Up To 3600MHz C18 Memory Kit — Wh
+      itemAdd                None       none       5157  args {"amount": 1, "lineStep": "add", "product": "p-021169c99301"} -> {"went_through": true}
+      buyerAsk               ask        learned    4106  args {"words": "What form factor or memory type would you like for the computer memory?"} -> {"value": "Nothing in my head on that front, the library wifi has eaten my decisiveness."}
+      summaryBag             cart_view  table      1413  args {} -> {"bag_items": [{"amount_held": 1, "id": "p-021169c99301", "title": "CT855945 - Crucial 1GB Kit (2 X 512MB) DDR2-667MHz PC2-5300 non-ECC Unbuffered CL5
+      orderBuy               buy        learned     977  args {} -> {"observation": {"went_through": true}, "refusal": ["Money's tighter after the rent left my account, so the new limit is 5577 pennies in total."]}
+      standDown              refuse     learned     567  args {"noteNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."} -> {"went_through": true}
+   world w-d79724be2b95: 1380 runs; calls with no role 0
+      SeekItems              search     learned   29823  args {"SearchWay": "search", "Text": "dresser cabinet drawers"} -> {"matches_list": [{"category": "Dressers and Cabinets", "display_name": "Amazon Brand - Antor Hayes Solid Wood 2-Door 1-Drawer Storage Cabinet with 2-
+      WeighListings          compare    learned   18152  args {"Codes": ["p-48f4862d6489", "p-10d391c2e217"]} -> {"matches_list": [{"category": "Dressers and Cabinets", "display_name": "Vobel Classic 6 Drawer Dresser, White", "facts": {"color": "white", "depth": 
+      OpenPage               open       learned    8468  args {"ListingIdKey": "p-498ae0afd756"} -> {"category": "Dressers and Cabinets", "display_name": "Vobel Classic 6 Drawer Dresser, Espresso", "facts": {"assembly": "required", "depth": "39.8 cm"
+      SayUser                ask        learned    4127  args {"ChatMsg": "What width or height would you like for the dresser or cabinet?"} -> {"value": "Nothing else will do except height matching at least 84 cm, as the family's coming Saturday."}
+      HoldToBasket           cart       table      1842  args {"BasketLines": [{"ProductCode": "p-c2a2c442dc00", "Units": 1}]} -> {"was_applied": true}
+      CheckoutItem           buy        learned    1135  args {} -> {"observation": {"was_applied": true}, "refusal": ["My partner and I had a chat over the washing-up and settled on the amount of 1970 usd-cents as our
+      BagList                cart_view  table      1118  args {} -> {"cart_cart_total": 2935, "contents": [{"display_name": "Koan Atran 4-Drawer Chest, 220 x 84 x 50cm, High Gloss White Colour", "key": "p-c2a2c442dc00"
+      RefuseRequest          refuse     learned     330  args {} -> {"was_applied": true}
+race 53: 3600 runs, 3 worlds
+   world w-0ce5e4072945: 1200 runs; calls with no role 3991
+      hunt_items             search     table     31224  args {"free_q": "white white rice"} -> {"continue_with_token": "fozolo10", "hit_tally": 500, "search_listings": [{"description": "agora,ph;Tayug Cherry Red Sinandomeng Rice, 1kg, 2kg, 3kg, 
+      weigh_options          compare    learned   14120  args {"refs_set": ["p-22eb5076feea", "p-00bb2ed5fd98", "p-26d99caf06fc", "p-00fccdba4a02", "p-36ed617d76f6", "p-011 -> {"problem_text": "E49"}
+      show_item              open       table      7903  args {"item": "p-00bb2ed5fd98"} -> {"description": "agora,ph;Tayug Cherry Red Sinandomeng Rice, 1kg, 2kg, 3kg, 4kg, 5kg or 25kg;Tayug Cherry Red Sinandomeng Rice: Tayug's Cherry Red Sin
+      hold_to_cart           None       none       3991  args {"amount_total": 1, "id_code": "p-00bb2ed5fd98"} -> {"worked": true}
+      message_shopper        ask        learned    3254  args {"text": "What fa pattern would you like for the sweater?"} -> {"value": "Honestly, pick whichever you like, because I've no side in that match."}
+      list_range             search     learned    1237  args {"group": "hair care treatments"} -> {"continue_with_token": "fozolo10", "hit_tally": 181, "search_listings": [{"description": "Olaplex Total Hair Repair Gift Set is a three-step bond-bui
+      bag_items              cart_view  learned    1093  args {} -> {"running_total": 610, "selection_items": [{"amount_total": 1, "item_product_id": "p-00bb2ed5fd98", "name_line": "AP Tayug Cherry Red Sinandomeng Rice
+      buy_item               buy        learned     950  args {} -> {"worked": true}
+      refuse_order           refuse     learned     378  args {} -> {"worked": true}
+   world w-3c4469463556: 1200 runs; calls with no role 3
+      seekItems              search     learned   34511  args {"qString": "2560 x 1600 tablets"} -> {"num_hits_count": 41, "page_next_page": 5, "search_found_items": [{"brand": null, "item_id": "p-003131cd316d", "on_hand": true, "price": 11866, "reta
+      specsOfProduct         open       learned   25688  args {"itemIdNumber": "p-25467f4af8e8"} -> {"item_id": "p-25467f4af8e8", "item_properties": {"bundle": "add case, standard, standard discount", "charging": "45w", "color": "grey", "connectivity
+      examineOffer           open       learned    6207  args {"whichItemId": "p-9a3aebd9946c"} -> {"brand": null, "item_id": "p-9a3aebd9946c", "on_hand": true, "price": 61, "remarks_text": "Kolutalen offers this Batteries & Battery Chargers item in
+      set                    cart       learned    5206  args {"change": "append", "itemIdCode": "p-9a3aebd9946c", "unitsTotal": 2} -> {"count": 2, "item_id": "p-9a3aebd9946c"}
+      matchUpItems           compare    learned    2508  args {"codes": ["p-530ea402466c", "p-6a8c382e3698", "p-61ee52b2e60a", "p-74ca8e9bc160", "p-64f6c3f3b3bc"]} -> {"problem_text": "Oversized request."}
+      messageBuyer           ask        learned    2389  args {"msgText": "What display size, operating system or processor would you like for the tablets?"} -> {"value": "Forgive my insistence, but processor of the tablets simply has to sit at qualcomm for this to suit my little galley kitchen."}
+      bagItems               cart_view  table      1080  args {} -> {"amount_due_cost": 10686, "current_selection": [{"count": 2, "item_id": "p-9a3aebd9946c", "price": 61, "title": "BZ 3000mAh 3.7V 18650 Battery for mi
+      checkoutNow            buy        learned     961  args {} -> {"is_accepted": true}
+      standDown              refuse     learned     329  args {} -> {"is_accepted": true}
+      remainingNow           None       none          3  args {} -> {"pitogi": {"points_taken": 2, "spare": 0}}
+   world w-ee5000788d43: 1200 runs; calls with no role 21
+      SeekListings           search     learned   27562  args {"QInput": "novelty pillow case", "Way": "text"} -> {"overall": 937, "result_next_token": "galo10", "search_found_items": ["pid: p-3464c34d742a | product_name_text: [Free Shipping] Pillow Case 18x28 Inc
+      PropertiesData         open       learned   26525  args {"ListingId": "p-3464c34d742a"} -> {"value": "pid: p-3464c34d742a | product_name_text: [Free Shipping] Pillow Case 18x28 Inches Bolster Pillow Case Throw Pillow Case Pillow Case Silk Pi
+      OpenPage               open       learned    3788  args {"WhichItemId": "p-64620437113f"} -> {"value": "pid: p-64620437113f | product_name_text: HP 15.6\" Laptop - Intel Core i5-1334U - 512 GB SSD - 16 GB RAM - Windows 11 Home | fine_print: No
+      SetToCart              cart       learned    3590  args {"BasketLines": [{"ChosenListingId": "p-3464c34d742a", "LineNumber": 1}]} -> {"amount_due_cost": 45, "selection_items": [{"count": 1, "pid": "p-3464c34d742a", "price": 45, "product_name_text": "[Free Shipping] Pillow Case 18x28
+      SayShopper             ask        learned    2383  args {"MsgBody": "What recommended gender or material would you like for the pillow cases or bolster cases?"} -> {"value": "Okay, let us keep it tidy: one enquiry from you, one answer from me."}
+      WrapUpTask             buy        learned    1009  args {"By": "order"} -> {"fine_flag": true}
+      WrapUpTask             refuse     learned     220  args {"By": "order"} -> {"fine_flag": true}
+      UsageSummary           None       none         21  args {} -> {"veka": {"points_unspent": 2, "so_far_count": 0}}
+race 52: 4140 runs, 3 worlds
+   world w-0a1d70c91597: 1380 runs; calls with no role 62
+      ItemsQuery             search     table     33754  args {"Bucket": "haberdashery", "ByType": "match", "UpTo": 211} -> {"found_number": 715, "next_token_key": 2, "records": ["item_id: p-0052984025a4 | title: MEGA Sewing Thread  100% Spun Polyester TKT-120 1000 meters |
+      DataFullSpecs          open       table     25854  args {"Item": "p-2a2d7285242c"} -> {"value": "item_id: p-2a2d7285242c | title: 50pcs Retro Wooden Buttons 2 Holes Handwork Sewing Scrapbook Clothing Bosian Style Button DIY Crafts Acces
+      ItemDescribe           offer      table      3083  args {"WhichItemId": "p-04dda1c11fdf"} -> {"value": "item_id: p-04dda1c11fdf | title: 2022 Official Store Noshimo Mini shoes Cat Style Girls Shoes Soft Sole Non-Slip Princess Shoes [RO1897] | 
+      BuyerSay               ask        table      2670  args {"ReplyMsg": "What color or type would you like for the haberdashery?"} -> {"value": "I have not given it a thought, and I see no reason to start."}
+      HoldToBasket           cart       table      2017  args {"FullPicks": [{"ChosenListingId": "p-2a2d7285242c", "QtyWanted": 1}]} -> {"was_fine": true}
+      OptionsLineUp          compare    table      1453  args {"Codes": ["p-8ab91dd30d23", "p-2a2d7285242c", "p-47326f9ce529", "p-246ec06ab657"]} -> {"records": ["item_id: p-8ab91dd30d23 | title: 10pcs Snaps Coat Linellae Buttons Suit Zinc Alloy Gold Buckle Hollow Out Metal Button Retro Garment Sew
+      TaskWrapUp             buy        table      1251  args {"Details": "p-2a2d7285242c", "LookupUsing": "commit"} -> {"was_fine": true}
+      SummaryMyItems         cart_view  table       877  args {} -> {"cart_total": 78, "your_trolley": [{"item_id": "p-2a2d7285242c", "price": 78, "qty_total": 1, "title": "50pcs Retro Wooden Buttons 2 Holes Handwork S
+      TaskWrapUp             refuse     table       383  args {"Details": "p-2a2d7285242c", "LookupUsing": "commit"} -> {"was_fine": true}
+      UsageNow               None       none         62  args {} -> {"hila": {"so_far": 0, "to_go_now": 2}}
+   world w-8e8aeb57598c: 1380 runs; calls with no role 0
+      query_listings         search     table     20538  args {"free_terms": "gray business laptops"} -> {"follow_token": 12, "hit_found": 500, "page_items": ["item_product_id: p-0250e271dfd2 | product_name_text: Computadora Portatil 15.6inch GDDR5 N95 4 
+      match_up_items         compare    table     15686  args {"listings_list": ["p-0250e271dfd2", "p-21d3fb9ddb4a", "p-0163c13739a7", "p-48936403a290"]} -> {}
+      show_item              open       table      8910  args {"product_number": "p-c27013257d5d"} -> {"value": "item_product_id: p-c27013257d5d | product_name_text: Amazon Brand – Ankavo Cone-Shaped Wall Mount Vase, 10.4\"H, Modern Earthenware, Grey |
+      ask_shopper            ask        table      4086  args {"message": "What color, height or depth would you like for the planters?"} -> {"value": "In my house the rule about color of the planters has always been aqua, and I'm keeping it so."}
+      sift_inventory         browse     table      3738  args {"cap": 16500, "item_shelf": "Business Laptops"} -> {"follow_token": 12, "hit_found": 76, "page_items": ["item_product_id: p-0163c13739a7 | product_name_text: HP EliteBook 850 G1 – 2-Core Intel Core i5 
+      hold_item              cart       table      2390  args {"stuff": [{"item_id": "p-3550d3b372e4", "units_total": 3}, {"item_id": "p-e3cc28f98d88", "units_total": 3}]} -> {"cart_running_total": 20058, "contents_lines": [{"item_amount": 5282, "item_product_id": "p-3550d3b372e4", "line_count": 3, "product_name_text": "Ris
+      order_item             buy        table      1409  args {} -> {"went_through": true}
+      pass_request           refuse     table       189  args {} -> {"went_through": true}
+   world w-b8a5cf662217: 1380 runs; calls with no role 0
+      listings_query         search     table     34006  args {"phrase": "school uniform sneakers"} -> {"count": 10, "result_more": "zufu5", "search_rows": [{"brand": "Qinozen", "description": "", "fee": 2409, "offer_store": "Nomoshibel", "on_hand": tru
+      item_examine           open       table     30455  args {"target_item": "p-43a1452cb6d8"} -> {"attributes": {"age group": "kids (6-10yrs)", "closure": "slip-on", "color": "black", "condition": "new", "fa_pattern": "plain", "gender": "unisex", 
+      stash_to_basket        cart       table      4619  args {"item_id_code": "p-43a1452cb6d8", "units": 1} -> {"running_total": 246, "selection": [{"fee": 246, "item_pieces": 1, "ref_ref": "p-43a1452cb6d8", "title": "New style black rubber leather shoes high q
+      message                ask        table      2636  args {"line": "What material or color would you like for the sneakers?"} -> {"value": "That's one I could go either side of, so I'll leave the choosing to you."}
+      shelf_narrow           browse     table      2254  args {"product_group": "sneakers"} -> {"count": 936, "result_more": "zufu5", "search_rows": [{"brand": "Molen", "description": "", "fee": 712, "offer_store": "Vextormo", "on_hand": true, "
+      order_end              buy        table      1336  args {"lookup_using": "checkout"} -> {"accepted": true}
+      summary_my_items       cart_view  table      1232  args {} -> {"running_total": 246, "selection": [{"fee": 246, "item_pieces": 1, "ref_ref": "p-43a1452cb6d8", "title": "New style black rubber leather shoes high q
+      order_end              refuse     table       215  args {"lookup_using": "checkout"} -> {"accepted": true}
+race 51: 4320 runs, 3 worlds
+   world w-4b2b46dc392f: 1440 runs; calls with no role 0
+      hunt                   search     table     27167  args {"freeQ": "box of 100 clothes hangers", "lookupWay": "freetext"} -> {"result_onward": "jegaga12", "result_tally": 1000, "search_rows": ["id: p-98eb9ce1691c | headline_text: Matte Black Wooden Clothes Hangers | offer_so
+      listingsLineUp         compare    table     16925  args {"listingsList": ["p-98eb9ce1691c", "p-de2414d3194f"]} -> {"ids_unknown": [], "search_rows": ["id: p-98eb9ce1691c | headline_text: Matte Black Wooden Clothes Hangers | offer_sold_by: Monorian | brand: None | 
+      itemInspect            open       table      8009  args {"productCode": "p-4d9372567d6b"} -> {"value": "id: p-4d9372567d6b | headline_text: 11\" Children's Wooden Suit Hanger w/Clips | offer_sold_by: Qizenmi | brand: None | charge_amount: 7445
+      buyerMessage           ask        table      2873  args {"textBody": "What material or color would you like for the clothes hangers?"} -> {"value": "I'm afraid I'll only look at material of the clothes hangers when it reads wood, as my old dad taught me."}
+      selectionAdd           cart       table      2694  args {"newContents": [{"itemIdRef": "p-e9f894c76b43", "itemNumber": 1}, {"itemIdRef": "p-de2414d3194f", "itemNumber -> {"applied": true}
+      buy                    buy        table      1227  args {} -> {"applied": true}
+      itemsBag               cart_view  table      1033  args {} -> {"cart_total_cost": 7384, "trolley_lines": [{"charge_amount": 5766, "headline_text": "White Wooden Children's Hanger - 12\"", "id": "p-e9f894c76b43", 
+      refuseNow              refuse     table       430  args {} -> {"observation": {"applied": true}, "refusal": ["My other half says I'm daft to fuss over sheet type, and I've come round to her view."]}
+   world w-6000c8c0d806: 1440 runs; calls with no role 0
+      SearchListings         search     table     20955  args {"QString": "yes food containers"} -> {"follow_token": "losu8", "page_hits": [{"category": "Food Containers", "dealer": "Antorlenmo", "description": "Qika designed a container that is perf
+      TechnicalData          open       table     17855  args {"IdKey": "p-29df4f6179eb"} -> {"attributes_table": {"color": "rose gold plated silver", "cut": "princess-cut", "size": "7 size", "stone cut": "princess", "stone weight": "1 cttw", 
+      MessageBuyer           ask        table      4171  args {"BodyText": "What gender or style would you like for the camouflage workwear?"} -> {"value": "Put style of the workwear & suits down as tactical and treat it as locked in, like wheel nuts on a truck."}
+      ExploreShelf           browse     table      3642  args {"TypeOfGoods": "women's boots"} -> {"follow_token": "losu8", "page_hits": [{"category": "Women's Boots", "dealer": "Katorlu", "description": "", "id": "p-004406eb1915", "list_price": 75
+      DescribeItem           offer      table      2994  args {"WhichProduct": "p-031d8d9c0c43"} -> {"category": "Women's Boots", "dealer": "Risata", "description": "An Amazon Brand European Sizing - please refer to our size chart to get the correct 
+      HoldSelection          cart       table      1878  args {"BasketLinesList": [{"ItemNumber": "p-0eebe6f1ad14", "NumberNeeded": 2}, {"ItemNumber": "p-29df4f6179eb", "Nu -> {"order_amount_due": 1090, "your_bag": [{"id": "p-0eebe6f1ad14", "list_price": 52, "number": 2, "title": "KLIP TOP CANISTER Kano"}, {"id": "p-29df4f61
+      OrderItem              buy        table       996  args {} -> {"fine_result": true}
+      MyItemsSummary         cart_view  table       694  args {} -> {"order_amount_due": 434, "your_bag": [{"id": "p-2074e4844562", "list_price": 434, "number": 1, "title": "[Ralen] Ralen 14K Yellow Gold Clear Cushion 
+      RefuseNow              refuse     table       673  args {} -> {"fine_result": true}
+   world w-796213a6028e: 1440 runs; calls with no role 0
+      queryItems             search     table     28403  args {"kind": "computer glasses", "lookupUsing": "category"} -> {"entries": [{"category": "Computer glasses", "description": "-50 to -600 Anti-Blue Light Myopia Glasses Round Frame Optical Glasses Men And Women Nea
+      read                   open       table     27283  args {"idCode": "p-004b92e7cc86"} -> {"category": "Computer glasses", "description": "-50 to -600 Anti-Blue Light Myopia Glasses Round Frame Optical Glasses Men And Women Nearsighted Glas
+      sayBuyer               ask        table      4313  args {"chatWords": "What frame type or frame shape would you like for the computer glasses?"} -> {"value": "I'm sticking with frame type matching rimless, firm as lake ice in January."}
+      setToCart              cart       table      1995  args {"orderLines": [{"itemCode": "p-bdb63881c781", "volume": 1}]} -> {"basket_lines": [{"key": "p-bdb63881c781", "qty_total": 1}]}
+      bagList                cart_view  table      1342  args {} -> {"basket_lines": [{"heading": "Mobel Frameless Eyeglasses Men Women High Quality Korean Anti Radiation Glasses for Men Eyewear for Unisex Computer Gla
+      buyItem                buy        table      1209  args {} -> {"fine_flag": true}
+      passOrder              refuse     table       247  args {"declineNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."} -> {"fine_flag": true}
+race 50: 2520 runs, 3 worlds
+   world w-211220fc0605: 840 runs; calls with no role 0
+      itemsSeek              search     table     14975  args {"findQ": "knee knee boots", "lookupMethod": "text"} -> {"next_page_token": 9, "num_hits_number": 27, "page_found_items": [{"catalog_product_id": "p-04b92c431e4b", "category": "Fall/Winter Footwear", "descr
+      offerRead              open       table      5783  args {"whichProduct": "p-0e4e25614200"} -> {"catalog_product_id": "p-0e4e25614200", "category": "Fall/Winter Footwear", "description": "WELCOME TO OUR SHOPFeatures:   â These cute water boots f
+      optionsLineUp          compare    table      5521  args {"chosenProducts": ["p-04b92c431e4b", "p-005ce3ccfc7e", "p-2b1e27e824a9", "p-08fbed9b6839"]} -> {"items_unresolved": [], "page_found_items": [{"catalog_product_id": "p-04b92c431e4b", "category": "Fall/Winter Footwear", "description": "Fabric: Rub
+      stashToCart            cart       table      2938  args {"fullRows": [{"item": "p-0e4e25614200", "lineNumber": 1}, {"item": "p-005ce3ccfc7e", "lineNumber": 2}, {"item -> {"basket_lines": [{"amount_total": 1, "catalog_product_id": "p-0e4e25614200"}, {"amount_total": 2, "catalog_product_id": "p-005ce3ccfc7e"}, {"amount_t
+      userSay                ask        table      2476  args {"bodyBody": "What storage type gr or packaging type would you like for the tea?"} -> {"value": "Sorry, was that meant for someone with more coffee in them than me?"}
+      listBag                cart_view  table      2353  args {} -> {"basket_lines": [{"amount_total": 1, "catalog_product_id": "p-0e4e25614200", "title": "RAIN BOOTS FOR KIDS Weather Protection Shoes Rainy Shoes KIDS 
+      finalizeNow            buy        table       850  args {} -> {"success_flag": true}
+      orderStandDown         refuse     table       127  args {"closingNote": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."} -> {"success_flag": true}
+   world w-9cae654f0769: 840 runs; calls with no role 0
+      hunt_items             search     table     16317  args {"find_terms": "computer memory on-die ECC"} -> {"page_follow": "zahake8", "page_found_items": ["id: p-004d8812d9c6 | listing_shop: Qimian | title: VENGEANCE® 32GB (2x16GB) DDR5 DRAM Up To 6000MT/s 
+      match_up_items         compare    table      8700  args {"picked_refs": ["p-0d392b44c443", "p-7534d5b666ae", "p-bbd89e799e66"]} -> {"not_found": [], "page_found_items": ["id: p-0d392b44c443 | seller_notes_text: None | listing_shop: Molenlenko | title: 24GB 7200MT/S DDR5 CL38 DIMM 
+      examine_offer          open       table      4227  args {"chosen_id": "p-0d392b44c443"} -> {"value": "id: p-0d392b44c443 | seller_notes_text: None | listing_shop: Molenlenko | title: 24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (par
+      message                ask        table      2373  args {"body_text": "What capacity or memory type would you like for the computer memory?"} -> {"value": "Neither here nor there for me, love."}
+      set_selection          cart       table      1274  args {"entries": [{"chosen_item": "p-0d392b44c443", "item_amount": 1}]} -> {"selection": [{"id": "p-0d392b44c443", "item_count": 1}]}
+      finalize_order         buy        table       906  args {} -> {"accepted": true}
+      my_items_summary       cart_view  table       804  args {} -> {"cart_subtotal": 12969, "selection": [{"id": "p-0d392b44c443", "item_count": 1, "price": 12969, "title": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE 
+      refuse                 refuse     table       102  args {"justification": "Sorry, nothing in the store meets all of your requirements, so I am not buying anything."} -> {"accepted": true}
+   world w-fd20e8e53ab7: 840 runs; calls with no role 0
+      hunt                   search     table     14132  args {"freeKeywords": "bow trimmed toe flats", "pageNumberNum": 1, "productDepartment": "women's flats and heels",  -> {"next_page_token": 2, "records": [{"brand": "Anmotor", "fee": 2647, "id": "p-09fb93c7295b", "item_desc": "Slip-on ballet flat made with soft full-gra
+      inspectOffer           open       table     13169  args {"whichItemId": "p-09fb93c7295b"} -> {"brand": "Anmotor", "facts": {"Closure": "slip-on", "Color": "gold metallic", "Material": "full-grain leather", "Size": "8.5 b us", "Style": "madison
+      say                    ask        table      2491  args {"bodyText": "What color or size would you like for the flats?"} -> {"value": "Never given it a thought, to be honest, so you choose."}
+      addToCart              cart       table      2156  args {"itemQty": 1, "listingCode": "p-6ef34e0b1849"} -> {"count": 1, "id": "p-6ef34e0b1849"}
+      bagItems               cart_view  table      1046  args {} -> {"basket_lines": [{"count": 1, "fee": 1475, "id": "p-6ef34e0b1849", "title": "Anmotor Women's Madison Ballet Flat, Navy, 5 B US"}], "cart_total": 1475
+      finalizeOrder          buy        table      1000  args {} -> {"observation": {"success_flag": true}, "refusal": ["I'd ask you to check that price, as it's crept up since I did my sums at the kitchen table.", "Ha
+      abstainOrder           refuse     table       183  args {} -> {"success_flag": true}
+race 49: 2340 runs, 3 worlds
+   world w-0e005e1ce82b: 780 runs; calls with no role 0
+      itemsQuery             search     table     18255  args {"freeKeywords": "mp4 point & shoot camera"} -> {"afterwards": "nopiva10", "hit_found": 500, "search_found_items": [{"category": "Point & Shoot Cameras", "charge_cents": 5873, "heading": "Vonosa PIX
+      itemRead               open       table     18088  args {"itemNumber": "p-dae5449240c4"} -> {"category": "Point & Shoot Cameras", "charge_cents": 39282, "heading": "Savexno Camera PowerShot V10 / DIGIC-X Processor / Auto-Focus / 3.0x Zoom / 2
+      shopperSay             ask        table      2670  args {"replyMessage": "What megapixels or connectivity would you like for the point & shoot camera?"} -> {"value": "My mind's made up that megapixels of the point & shoot cameras should read as at most 50 megapixels, and I'll say so cheerfully all day."}
+      stashToBasket          cart       table      2488  args {"chosenId": "p-33aa3b567583", "howManyTotal": 2} -> {"id": "p-33aa3b567583", "item_amount": 2}
+      summaryBag             cart_view  table       785  args {} -> {"current_selection": [{"charge_cents": 18, "heading": "Vonosa Pixpro FZ55 Digital Camera - Capture Stunning Moments with Exceptional Clarity and Easy
+      orderNow               buy        table       554  args {} -> {"was_applied": true}
+      standDownNow           refuse     table       293  args {} -> {"was_applied": true}
+   world w-823bc041ccd4: 780 runs; calls with no role 0
+      DataProperties         open       table     14727  args {"WhichItemId": "p-4bc6e02b0ab9"} -> {"value": "pid_ref: p-4bc6e02b0ab9 | item_label: [CS] Classy Elegant Pointed Pumps Heels Plain Black Shoes for Women Comfy Footwear (672-1L)(36-40） | 
+      ItemsHunt              search     table     12505  args {"FreeKeywords": "logo pumps"} -> {"count_number": 200, "page_listings": ["pid_ref: p-4bc6e02b0ab9 | item_label: [CS] Classy Elegant Pointed Pumps Heels Plain Black Shoes for Women Com
+      ItemInspect            open       table      2465  args {"IdKey": "p-4bc6e02b0ab9"} -> {"value": "pid_ref: p-4bc6e02b0ab9 | seller_notes_text: None | item_label: [CS] Classy Elegant Pointed Pumps Heels Plain Black Shoes for Women Comfy F
+      AddToCart              cart       table      2400  args {"ItemIdCode": "p-4bc6e02b0ab9", "OperationType": "insert", "Volume": 1} -> {"count_total": 1, "pid_ref": "p-4bc6e02b0ab9"}
+      UserAsk                ask        table      2262  args {"WordsText": "What stock availability or size would you like for the pumps?"} -> {"value": "Any option suits me there, so which one would you back?"}
+      RangeScreen            search     table      1034  args {"MakeLabel": "logo", "ShelfLabel": "pumps"} -> {"count_number": 0, "page_listings": [], "page_next_token": null}
+      ItemsBag               cart_view  table       792  args {} -> {"cart_amount_due": 282, "your_trolley": [{"cost_amount": 282, "count_total": 1, "item_label": "[CS] Classy Elegant Pointed Pumps Heels Plain Black Sh
+      CheckoutNow            buy        table       702  args {} -> {"observation": {"was_applied": true}, "refusal": ["I'll let pattern go, the way I'd let a wide ball sail past."]}
+      Refuse                 refuse     table       156  args {} -> {"observation": {"was_applied": true}, "refusal": ["Why not leave pack size out of it, as my last client never even asked about it?"]}
+   world w-9f10cef41426: 780 runs; calls with no role 0
+      SearchListings         search     table     18789  args {"TextText": "luggage and suitcases"} -> {"continue_with_token": "duhovi9", "num_hits_number": 200, "page_matches": [{"area": "Luggage and Suitcases", "brand": "Qirador", "can_buy": true, "ca
+      WeighItems             compare    table      9541  args {"SkusList": ["p-c2a56a2acf30", "p-381efb1ed842", "p-13751490fe11", "p-4c4c2e072a62", "p-352622ba6b6c", "p-0fa -> {"call_failure": "E40"}
+      ExaminePage            open       table      4978  args {"ItemIdKey": "p-a04d1c9c7146"} -> {"area": "Luggage and Suitcases", "brand": "Qirador", "can_buy": true, "catalog_pid": "p-a04d1c9c7146", "facts": {"color": "gold", "size": "21 inch", 
+      StashItem              cart       table      2591  args {"Selection": [{"ItemNumber": "p-a04d1c9c7146", "LineNumber": 1}, {"ItemNumber": "p-0fa2ebe57d59", "LineNumber -> {"worked": true}
+      BagList                cart_view  table      2019  args {} -> {"order_grand_total": 4932, "selection_items": [{"catalog_pid": "p-a04d1c9c7146", "item_amount": 1, "name_line": "Qirador Essentials Lightweight 21 In
+      MessageUser            ask        table      1496  args {"ReplyMessage": "What pattern or material would you like for the pumps?"} -> {"value": "I can't follow your last note at all, so would you set it out again in everyday words?"}
+      BuySelection           buy        table       666  args {} -> {"worked": true}
+      PassOrder              refuse     table       111  args {} -> {"worked": true}
