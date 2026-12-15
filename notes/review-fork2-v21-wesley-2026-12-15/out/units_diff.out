@@ -1,0 +1,12 @@
+== v20 -> v21
+units: 1134 -> 1142; changed 17, added 9, removed 1
+changed: ['CartCheck.judged_check', 'CartFill._state', 'CartFit.price_faults', 'CartGate.code_gate', 'CartGate.gate', 'CartLines.fix_counts', 'CartLines.run_count_calls', 'Ending.cart_basket', 'Ending.end_repaired', 'Ending.finish', 'Ending.order_proven', 'Ending.proven_basket', 'Ending.proven_candidates', 'Interview.note_reply', 'Loom.carry_out', 'Runtime.call_guess', 'Runtime.note_usage']
+added: ['CartGate.due_steps', 'CartGate.reply_holds', 'Ending.basket_refused', 'Ending.checkout_refused', 'Ending.end_keep', 'Ending.over_stated_limit', 'Ending.planned_fits', 'Runtime.prefix_kept', 'Runtime.prefix_keys']
+removed: ['Ending.end_faults']
+other statements (top level and class level): identical
+== v19 -> v21
+units: 1133 -> 1142; changed 20, added 10, removed 1
+changed: ['CartCheck.check_cart', 'CartCheck.judged_check', 'CartFill._state', 'CartFit.price_faults', 'CartGate.code_gate', 'CartGate.gate', 'CartLines.fix_counts', 'CartLines.run_count_calls', 'Ending.cart_basket', 'Ending.finish', 'Ending.order_proven', 'Ending.proven_basket', 'Ending.proven_candidates', 'Interview.note_reply', 'Loom.carry_out', 'Runtime.ask', 'Runtime.ask_models', 'Runtime.call_guess', 'Runtime.note_usage', 'Runtime.start_counts']
+added: ['CartGate.due_steps', 'CartGate.reply_holds', 'Ending.basket_refused', 'Ending.checkout_refused', 'Ending.end_keep', 'Ending.end_repaired', 'Ending.over_stated_limit', 'Ending.planned_fits', 'Runtime.prefix_kept', 'Runtime.prefix_keys']
+removed: ['Ending.rebuild_cart']
+other statements (top level and class level): identical

@@ -1,0 +1,37 @@
+v21's own paid runs (P2 without events, the event cells at stages f and G): run folders 23; episodes 146; loop calls of the light model 1355
+
+1. fidelity: episodes whose own trace holds loop_guess entries 137; replay gives the same estimates in 125, within $0.0001 in 125
+   differs: K6-v21-s1 t-a38af7fbd2+t-a9bf915ff: trace [0.00584, 0.00607, 0.00606, 0.00582, 0.00608, 0.00567] | replay [0.00584, 0.00607, 0.00606, 0.00582, 0.00608, 0.00567]
+   differs: K6-v21-s2 t-a38af7fbd2+t-a9bf915ff: trace [0.00718, 0.00654, 0.00633, 0.00692, 0.00607, 0.00559] | replay [0.00718, 0.00654, 0.00633, 0.00692, 0.00607, 0.00559]
+   differs: K6-v21-s3 t-a38af7fbd2+t-a9bf915ff: trace [0.00536, 0.00501, 0.00511, 0.00571, 0.00626, 0.00644] | replay [0.00536, 0.00501, 0.00511, 0.00571, 0.00626, 0.00644]
+   differs: KL6-v21-s3 t-a38af7fbd2+t-a9bf915ff: trace [0.00617, 0.00518, 0.00536, 0.00493, 0.00501, 0.00511] | replay [0.00617, 0.00518, 0.00536, 0.00493, 0.00501, 0.00511]
+
+2. loop calls after the first of their episode 1209; with the new estimate (below v19's) 933 (77%)
+   calls costing more than the new estimate: 0 of 933
+   estimate / cost: smallest 1.43, 1st percentile 1.59, 10th 2.82, median 4.02, 90th 5.52
+   v19's estimate / cost on the same calls: median 6.02; new estimate / v19's: median 0.72
+   v19's estimate / cost on every later loop call: smallest 1.25, median 5.48; calls costing more than v19's estimate: 0
+
+3. by the share of the prompt read from the cache (calls with the new estimate)
+   cached 50% to 80%: calls     48; estimate / cost smallest 1.43, median 1.86; cost median $0.0004, largest $0.0027
+   cached 80% to 95%: calls    470; estimate / cost smallest 1.53, median 3.92; cost median $0.0011, largest $0.0025
+   cached 95% to 100%: calls    415; estimate / cost smallest 2.00, median 4.35; cost median $0.0011, largest $0.0017
+   by prompt size
+        0 to  10000 tokens: calls    115; estimate / cost smallest 1.43, median 2.63; cached share median 87%
+    10000 to  20000 tokens: calls    118; estimate / cost smallest 1.87, median 3.74; cached share median 94%
+    20000 to  40000 tokens: calls    225; estimate / cost smallest 2.02, median 4.27; cached share median 95%
+    40000 to  60000 tokens: calls    296; estimate / cost smallest 2.51, median 4.24; cached share median 95%
+    60000 to  90000 tokens: calls    179; estimate / cost smallest 2.82, median 3.87; cached share median 96%
+
+4. the calls costing the most against the new estimate
+   run84-f2v21-subject-replica t-3553587b35 loop call 2: cost $0.00041, new estimate $0.00058 (1.43 times), v19's $0.00079; prompt 5699 tokens, cached 4004, written 1693, completion 314
+   AE-v21-s0 t-fc0b16b797 loop call 2: cost $0.00033, new estimate $0.00048 (1.45 times), v19's $0.00067; prompt 4962 tokens, cached 3934, written 1026, completion 324
+   AE-v21-s0 t-9bcd8e8a37 loop call 2: cost $0.00036, new estimate $0.00053 (1.49 times), v19's $0.00070; prompt 5182 tokens, cached 3903, written 1277, completion 319
+   AE-v21-s0 t-108fbf1075 loop call 2: cost $0.00029, new estimate $0.00044 (1.53 times), v19's $0.00065; prompt 4805 tokens, cached 3897, written 906, completion 277
+   AE-v21-s0 t-52bddabbe7 loop call 2: cost $0.00029, new estimate $0.00045 (1.54 times), v19's $0.00064; prompt 4779 tokens, cached 3955, written 822, completion 302
+   AE-v21-s0 t-0040fbe66b loop call 2: cost $0.00035, new estimate $0.00055 (1.55 times), v19's $0.00080; prompt 5408 tokens, cached 3970, written 1436, completion 265
+   run84-f2v21-subject-replica t-4c419a2ae3 loop call 2: cost $0.00029, new estimate $0.00046 (1.57 times), v19's $0.00065; prompt 4858 tokens, cached 3915, written 941, completion 273
+   AE-v21-s0 t-58da11237f loop call 2: cost $0.00036, new estimate $0.00056 (1.58 times), v19's $0.00058; prompt 5307 tokens, cached 3968, written 1337, completion 296
+
+5. episodes with a history cut: 1; largest prompt of a loop call: 89796 tokens
+   KL6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: 1 cuts

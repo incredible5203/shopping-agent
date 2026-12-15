@@ -1,0 +1,12 @@
+=== agent_v20.py
+W1 race 53's price drop; another proven line on hand: bought {'p-c00001': 1} | calls ['checkout 1500 refused (drop)', 'checkout 1500'] | refusal records [] | marked sold out [] | stated limit None
+W2 race 53's price drop; no other proven line: bought {'p-c00001': 1} | calls ['checkout 1500 refused (drop)', 'checkout 1500'] | refusal records [] | marked sold out [] | stated limit None
+W3 race 51's drop with 'over'; another proven line on hand: bought {'p-c00001': 1} | calls ['checkout 1500 refused (drop)', 'checkout 1500'] | refusal records [] | marked sold out [] | stated limit None
+W4 race 51's budget wording, figure above the cart: bought {'p-c00001': 1} | calls ['checkout 1500 refused (drop)', 'checkout 1500'] | refusal records [] | marked sold out [] | stated limit None
+W5 race 54 shape: stock-out and a new limit of 1,200 in one refusal; the alternative at 1,300: bought {'p-c00001': 1} | calls ['checkout 1500 refused (stock + budget 1200)', 'checkout 1500'] | refusal records [] | marked sold out [] | stated limit None
+=== agent_v21.py
+W1 race 53's price drop; another proven line on hand: bought {'p-c00009': 1} | calls ['checkout 1500 refused (drop)', 'p-c00009=1', 'p-c00001=0', 'checkout 1000'] | refusal records [{'ground': 'stock', 'basket': {'p-c00001': 1}}] | marked sold out ['p-c00001'] | stated limit None
+W2 race 53's price drop; no other proven line: bought {'p-c00001': 1} | calls ['checkout 1500 refused (drop)', 'checkout 1500'] | refusal records [{'ground': 'stock', 'basket': {'p-c00001': 1}}] | marked sold out ['p-c00001'] | stated limit None
+W3 race 51's drop with 'over'; another proven line on hand: bought {'p-c00009': 1} | calls ['checkout 1500 refused (drop)', 'p-c00009=1', 'p-c00001=0', 'checkout 1000'] | refusal records [{'ground': 'price', 'basket': {'p-c00001': 1}}] | marked sold out [] | stated limit None
+W4 race 51's budget wording, figure above the cart: bought {'p-c00009': 1} | calls ['checkout 1500 refused (drop)', 'p-c00009=1', 'p-c00001=0', 'checkout 1000'] | refusal records [{'ground': 'stock', 'basket': {'p-c00001': 1}}] | marked sold out ['p-c00001'] | stated limit None
+W5 race 54 shape: stock-out and a new limit of 1,200 in one refusal; the alternative at 1,300: bought {'p-c00011': 1} | calls ['checkout 1500 refused (stock + budget 1200)', 'p-c00011=1', 'p-c00001=0', 'checkout 1300'] | refusal records [{'ground': 'stock', 'basket': {'p-c00001': 1}}] | marked sold out ['p-c00001'] | stated limit None

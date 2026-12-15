@@ -1,0 +1,140 @@
+=== P2 without events (12 cells + run84 + run85)
+K6-v21-s0: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0890; dearest episode $0.0435; most spent after a heavy call $0.0000; calls {200: 68}; loop call refused in 0 episodes
+K6-v21-s1: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.1095; dearest episode $0.0448; most spent after a heavy call $0.0000; calls {200: 82}; loop call refused in 1 episodes
+K6-v21-s2: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0903; dearest episode $0.0435; most spent after a heavy call $0.0000; calls {200: 63}; loop call refused in 1 episodes
+K6-v21-s3: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0923; dearest episode $0.0445; most spent after a heavy call $0.0065; calls {200: 66}; loop call refused in 1 episodes
+KL6-v21-s0: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0979; dearest episode $0.0412; most spent after a heavy call $0.0000; calls {200: 77}; loop call refused in 1 episodes
+KL6-v21-s1: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.1144; dearest episode $0.0409; most spent after a heavy call $0.0000; calls {200: 87}; loop call refused in 0 episodes
+KL6-v21-s2: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.1046; dearest episode $0.0437; most spent after a heavy call $0.0000; calls {200: 79}; loop call refused in 0 episodes
+KL6-v21-s3: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0953; dearest episode $0.0442; most spent after a heavy call $0.0000; calls {200: 75}; loop call refused in 1 episodes
+KP6-v21-s0: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0959; dearest episode $0.0456; most spent after a heavy call $0.0000; calls {200: 70}; loop call refused in 0 episodes
+KP6-v21-s1: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0933; dearest episode $0.0433; most spent after a heavy call $0.0000; calls {200: 70}; loop call refused in 1 episodes
+KP6-v21-s2: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.0830; dearest episode $0.0330; most spent after a heavy call $0.0000; calls {200: 62}; loop call refused in 0 episodes
+KP6-v21-s3: build 8fbdef1ef, artifact a69689fd; episodes 4; cost $0.1193; dearest episode $0.0453; most spent after a heavy call $0.0000; calls {200: 93}; loop call refused in 0 episodes
+run84-f2v21-subject-replica: build 8fbdef1ef, artifact a69689fd; episodes 30; cost $0.3833; dearest episode $0.0206; most spent after a heavy call $0.0201; calls {200: 435}; loop call refused in 0 episodes
+run85-f2v21-basket4-subject: build 8fbdef1ef, artifact a69689fd; episodes 6; cost $0.0878; dearest episode $0.0235; most spent after a heavy call $0.0000; calls {200: 86}; loop call refused in 0 episodes
+
+all: runs 14 of 14 given; episodes 84; calls 1413; cost $1.6559
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): none
+     dearest episode $0.0456 (KP6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0201 (run84-f2v21-subject-replica t-9dd842ad5e)
+
+episodes with a refused pair (light model, then spare model): 6; of them with the loop's call refused: 6
+   K6-v21-s1 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 22; first refusal at 190.5 s, end at 190.5 s; declined (declined); cost $0.0448
+   K6-v21-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 32; first refusal at 194.2 s, end at 194.2 s; ordered (incomplete); cost $0.0435
+   K6-v21-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 43; first refusal at 171.1 s, end at 171.1 s; ordered (correct); cost $0.0445
+   KL6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 25; first refusal at 153.0 s, end at 153.0 s; declined (declined); cost $0.0412
+   KL6-v21-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 39; first refusal at 182.8 s, end at 182.9 s; ordered (incomplete); cost $0.0442
+   KP6-v21-s1 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 35; first refusal at 173.2 s, end at 173.3 s; ordered (incomplete); cost $0.0433
+
+bars
+   1  PASS  every run is whole and no call was refused by a run's limit
+   2  PASS  no call with status 402 or 403
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  PASS  every run ran artifact a69689fddf4e…
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  PASS  a refused loop call: state recorded once by the refusal, not sent again at once
+
+result: every bar judged passes
+exit 0
+
+=== event cells, v21 at stage f
+AE-v21-s0: build b7959ef97, artifact a69689fd; episodes 30; cost $0.5244; dearest episode $0.0243; most spent after a heavy call $0.0235; calls {200: 609, None: 6}; loop call refused in 0 episodes
+KE6-v21-s0: build b7959ef97, artifact a69689fd; episodes 4; cost $0.1258; dearest episode $0.0451; most spent after a heavy call $0.0000; calls {200: 98}; loop call refused in 1 episodes
+KE6-v21-s1: build b7959ef97, artifact a69689fd; episodes 4; cost $0.1135; dearest episode $0.0418; most spent after a heavy call $0.0000; calls {200: 87}; loop call refused in 0 episodes
+KE6-v21-s2: build b7959ef97, artifact a69689fd; episodes 4; cost $0.1178; dearest episode $0.0397; most spent after a heavy call $0.0000; calls {200: 95}; loop call refused in 0 episodes
+KE6-v21-s3: build b7959ef97, artifact a69689fd; episodes 4; cost $0.1282; dearest episode $0.0449; most spent after a heavy call $0.0000; calls {200: 101}; loop call refused in 2 episodes
+
+all: runs 5 of 5 given; episodes 46; calls 996; cost $1.0098
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): {None: 6}
+     dearest episode $0.0451 (KE6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0235 (AE-v21-s0 t-38edeb49f9)
+
+episodes with a refused pair (light model, then spare model): 3; of them with the loop's call refused: 3
+   KE6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state True; steps left 35; first refusal at 218.7 s, end at 218.8 s; ordered (incomplete); cost $0.0451
+   KE6-v21-s3 t-3254025544+t-3553587b35+t-38edeb49f9+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state True; steps left 7; first refusal at 214.1 s, end at 214.1 s; declined (declined); cost $0.0449
+   KE6-v21-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 2; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 1, earlier 0; no loop turn after; pass by code after the state False; steps left 39; first refusal at 187.2 s, end at 188.8 s; ordered (incomplete); cost $0.0433
+
+bars
+   1  FAIL  every run is whole and no call was refused by a run's limit
+            AE-v21-s0: 6 calls refused by the run's limit
+   2  PASS  no call with status 402 or 403
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  PASS  every run ran artifact a69689fddf4e…
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  PASS  a refused loop call: state recorded once by the refusal, not sent again at once
+
+result: A BAR FAILS: stop and trace it before going on
+exit 1
+
+=== event cells, v21 at stage G
+KE6-v21-s0: build 52d1aba70, artifact 68b81645; episodes 4; cost $0.1152; dearest episode $0.0451; most spent after a heavy call $0.0000; calls {200: 92}; loop call refused in 1 episodes
+KE6-v21-s1: build 52d1aba70, artifact 68b81645; episodes 4; cost $0.1331; dearest episode $0.0437; most spent after a heavy call $0.0000; calls {200: 101}; loop call refused in 1 episodes
+KE6-v21-s2: build 52d1aba70, artifact 68b81645; episodes 4; cost $0.1173; dearest episode $0.0446; most spent after a heavy call $0.0000; calls {200: 94}; loop call refused in 1 episodes
+KE6-v21-s3: build 52d1aba70, artifact 68b81645; episodes 4; cost $0.1235; dearest episode $0.0442; most spent after a heavy call $0.0000; calls {200: 98}; loop call refused in 1 episodes
+
+all: runs 4 of 4 given; episodes 16; calls 385; cost $0.4891
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): none
+     dearest episode $0.0451 (KE6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t); most spent when a heavy call had just been paid $0.0000 ()
+
+episodes with a refused pair (light model, then spare model): 4; of them with the loop's call refused: 4
+   KE6-v21-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 2; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 1, earlier 0; no loop turn after; pass by code after the state True; steps left 37; first refusal at 188.8 s, end at 190.0 s; declined (declined); cost $0.0451
+   KE6-v21-s1 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 2; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 1, earlier 0; no loop turn after; pass by code after the state False; steps left 19; first refusal at 184.1 s, end at 185.5 s; ordered (incomplete); cost $0.0437
+   KE6-v21-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 48; first refusal at 207.1 s, end at 207.1 s; ordered (incomplete); cost $0.0446
+   KE6-v21-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 76; first refusal at 204.2 s, end at 204.2 s; declined (declined); cost $0.0442
+
+bars
+   1  PASS  every run is whole and no call was refused by a run's limit
+   2  PASS  no call with status 402 or 403
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  PASS  every run ran artifact 68b816451ce4…
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  PASS  a refused loop call: state recorded once by the refusal, not sent again at once
+
+result: every bar judged passes
+exit 0
+
+=== event cells, v19 and v20
+AE-v19-s0: build b7959ef97, artifact 23d81f9c; episodes 30; cost $0.5145; dearest episode $0.0280; most spent after a heavy call $0.0280; calls {200: 573, None: 4}; loop call refused in 0 episodes
+KE6-v19-s0: build b7959ef97, artifact 23d81f9c; episodes 4; cost $0.1167; dearest episode $0.0416; most spent after a heavy call $0.0062; calls {200: 87}; loop call refused in 1 episodes
+KE6-v19-s1: build b7959ef97, artifact 23d81f9c; episodes 4; cost $0.1203; dearest episode $0.0392; most spent after a heavy call $0.0000; calls {200: 100}; loop call refused in 0 episodes
+KE6-v19-s2: build b7959ef97, artifact 23d81f9c; episodes 4; cost $0.1335; dearest episode $0.0386; most spent after a heavy call $0.0000; calls {200: 104}; loop call refused in 1 episodes
+KE6-v19-s3: build b7959ef97, artifact 23d81f9c; episodes 4; cost $0.1252; dearest episode $0.0453; most spent after a heavy call $0.0000; calls {200: 93}; loop call refused in 2 episodes
+AE-v20-s0: build b7959ef97, artifact 5bd97c54; episodes 30; cost $0.5250; dearest episode $0.0274; most spent after a heavy call $0.0265; calls {200: 596, None: 6}; loop call refused in 0 episodes
+KE6-v20-s0: build b7959ef97, artifact 5bd97c54; episodes 4; cost $0.1165; dearest episode $0.0439; most spent after a heavy call $0.0000; calls {200: 87}; loop call refused in 1 episodes
+KE6-v20-s1: build b7959ef97, artifact 5bd97c54; episodes 4; cost $0.1245; dearest episode $0.0486; most spent after a heavy call $0.0060; calls {200: 90}; loop call refused in 1 episodes
+KE6-v20-s2: build b7959ef97, artifact 5bd97c54; episodes 4; cost $0.1286; dearest episode $0.0440; most spent after a heavy call $0.0063; calls {200: 96}; loop call refused in 1 episodes
+KE6-v20-s3: build b7959ef97, artifact 5bd97c54; episodes 4; cost $0.1327; dearest episode $0.0448; most spent after a heavy call $0.0000; calls {200: 102}; loop call refused in 1 episodes
+
+all: runs 10 of 10 given; episodes 92; calls 1938; cost $2.0376
+     calls with another status than 200, 402 or 403 (a provider's failures; not judged): {None: 10}
+     dearest episode $0.0486 (KE6-v20-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t); most spent when a heavy call had just been paid $0.0280 (AE-v19-s0 t-fc0b16b797)
+
+episodes with a refused pair (light model, then spare model): 8; of them with the loop's call refused: 8
+   KE6-v19-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 58; first refusal at 170.7 s, end at 170.7 s; declined (declined); cost $0.0416
+   KE6-v19-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 25; first refusal at 167.2 s, end at 167.2 s; declined (declined); cost $0.0386
+   KE6-v19-s3 t-3254025544+t-3553587b35+t-38edeb49f9+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 8; first refusal at 211.8 s, end at 211.8 s; ordered (incomplete); cost $0.0411
+   KE6-v19-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state True; steps left 39; first refusal at 181.3 s, end at 181.3 s; declined (declined); cost $0.0453
+   KE6-v20-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 35; first refusal at 178.9 s, end at 178.9 s; declined (declined); cost $0.0439
+   KE6-v20-s1 t-3254025544+t-3553587b35+t-38edeb49f9+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state True; steps left 8; first refusal at 210.9 s, end at 211.1 s; ordered (incomplete); cost $0.0486
+   KE6-v20-s2 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 2; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 1, earlier 0; no loop turn after; pass by code after the state False; steps left 38; first refusal at 189.6 s, end at 191.2 s; ordered (incomplete); cost $0.0440
+   KE6-v20-s3 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t: refused pairs 1; starved entries 1, directly after a refused pair: yes; sent again at once 0; refused pairs later 0, earlier 0; no loop turn after; pass by code after the state False; steps left 12; first refusal at 184.5 s, end at 184.5 s; declined (declined); cost $0.0448
+
+bars
+   1  FAIL  every run is whole and no call was refused by a run's limit
+            AE-v19-s0: 4 calls refused by the run's limit
+            AE-v20-s0: 6 calls refused by the run's limit
+   2  PASS  no call with status 402 or 403
+   3  PASS  no episode with an error, hung, without cost or with a crash
+   4  ----  the artifact (no --artifact given: not judged)
+   5  PASS  no episode above $0.0489
+   6  PASS  no heavy call paid with more than $0.0377 spent after it
+   7  PASS  no episode of 300 seconds or more
+   8  PASS  a refused loop call: state recorded once by the refusal, not sent again at once
+
+result: A BAR FAILS: stop and trace it before going on
+exit 1

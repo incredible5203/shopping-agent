@@ -1,0 +1,8 @@
+After refusals whose messages v21 misreads: what the race runs did next, and whether they passed (all agents).
+"the same cart" = the run's final accepted order holds exactly the cart refused; "another cart" = it differs.
+race 51, "fuss over sheet type" (v21 files it as {'price': 23}; train met it 1 times): another cart failed 5; another cart passed 1; no_final_order failed 1; the same cart failed 7; the same cart passed 9
+race 51, "no more (budget)" (v21 files it as {'price': 1}; train met it 1 times): declined failed 1
+race 52, "drop condition" (v21 files it as {'budget up': 43, 'limit': 1, 'other': 2}; train met it 2 times): another cart failed 26; the same cart failed 18; the same cart passed 2
+race 52, "fussed over style" (v21 files it as {'price': 6}; train met it 2 times): the same cart failed 6
+race 52, "stop filtering" (v21 files it as {'other': 3}; train met it 0 times): the same cart failed 1; the same cart passed 2
+race 53, "got cheaper" (v21 files it as {'stock': 19}; train met it 0 times): another cart failed 1; another cart passed 3; the same cart failed 2; the same cart passed 13

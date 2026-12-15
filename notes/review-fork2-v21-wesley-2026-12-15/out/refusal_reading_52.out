@@ -1,0 +1,22 @@
+
+race 52: runs with a refused checkout 541; refused checkouts 541
+   R3's grounds of the refusal's messages -> the ground v21 files (counts)
+      stock                             191: {'stock': 191}
+      drop                              126: {'drop': 115, 'price': 6, 'other': 5}
+      budget down                        67: {'budget up': 67}
+      budget down+drop                   62: {'budget up': 58, 'drop': 3, 'limit': 1}
+      price+stock                        46: {'price': 46}
+      budget down+drop+price             44: {'price': 44}
+      budget up+drop                      3: {'budget up': 3}
+      budget down+stock                   2: {'stock': 2}
+   refusals holding a "budget down" message: 175
+       125  filed "budget up": the figure is at or above the cart total
+        44  not read: filed "price" (messages: budget down+drop+price)
+         3  not read: filed "drop" (messages: budget down+drop)
+         2  not read: filed "stock" (messages: budget down+stock)
+         1  read: the stated limit is the message figure
+   refusals with no "budget down" message for which v21 records a stated limit: 0
+   after a "budget down" message (all): no_final_order failed: 3; ordered over the stated figure failed: 5; ordered within the stated figure failed: 143; ordered within the stated figure passed: 24
+   after a "budget down" message (train): ordered within the stated figure failed: 6; ordered within the stated figure passed: 1
+   after a stock refusal of a one-line cart (all): declined failed: 3; ordered the same line again failed: 9; ordered without that line failed: 30; ordered without that line passed: 143
+   after a stock refusal of a one-line cart (train): ordered without that line failed: 2; ordered without that line passed: 6

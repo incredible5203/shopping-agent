@@ -11,6 +11,18 @@ this folder) or **INFERRED** (a conclusion from measured facts). I made no paid 
 `forks/`, in `AGENTS.md` or in another session's folder. A second review of this build exists
 (`notes/review-fork2-v20-codex-2026-12-15/`); I did not read it before writing this one.
 
+> **Corrections, December 15** (added during the v21 review; the text below is left as written). The builder's
+> [assessment](assessment-anthony.md) and Kevin's Codex review found four points where this review was wrong or went
+> too far; the v21 review, section 5, confirms them:
+> 1. **V4, race 53:** my corrected replay missed race 53's success key `is_accepted` and its search argument names, so
+>    its levels are wrong. The repaired instrument gives v20 +235 / +206 / +37. "No ending differs" holds.
+> 2. **Section 3, A and C:** "A cannot make an ending worse than v19's by declining" and "C can only add a question"
+>    were inferences from the code. Codex's witnesses show A ordering a partial basket and a quantity over the cap,
+>    and C's path ordering after a refusal it recorded.
+> 3. **V4's "A and B are neutral on six races"** holds only for what the replay can see: no budget, quantity or
+>    consent.
+> 4. **Section 6, "safe to submit once V1 is repaired",** did not stand: V1 was the smallest of v20's faults.
+
 ## 0. The verdict in brief
 
 **The build is what its log says.** Bytes, changed units, gates, fixtures and the paid bars all reproduce
