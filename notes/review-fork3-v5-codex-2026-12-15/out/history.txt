@@ -1,0 +1,16 @@
+harvest/race50-2026-12-11/raw {'positive': 5737, 'total': 5739, 'unknown': 2, 'v4_reject_positive': 0, 'v4_reject_unknown': 0, 'v5_reject_positive': 656, 'v5_reject_unknown': 1}
+harvest/race51-2026-12-12/raw {'positive': 6420, 'total': 6420, 'v4_reject_positive': 0, 'v5_reject_positive': 631}
+harvest/race52-2026-12-13/raw {}
+harvest/race52-2026-12-13/raw2 {'positive': 8170, 'total': 8171, 'unknown': 1, 'v4_reject_positive': 0, 'v4_reject_unknown': 1, 'v5_reject_positive': 0, 'v5_reject_unknown': 1}
+Excluded non-exact response (53, 'SetToCart') request and receipt lengths 4 3 unique IDs 3 3 maps equal True
+local-runs/wesley-2026-12-14/race53/raw {'positive': 10623, 'total': 10624, 'unknown': 1, 'v4_reject_positive': 0, 'v4_reject_unknown': 0, 'v5_reject_positive': 255, 'v5_reject_unknown': 0}
+local-runs/wesley-2026-12-15/race54/raw {'positive': 9855, 'total': 9860, 'unknown': 5, 'v4_reject_positive': 0, 'v4_reject_unknown': 4, 'v5_reject_positive': 0, 'v5_reject_unknown': 5}
+All {'positive': 40805, 'total': 40814, 'unknown': 9, 'v4_reject_positive': 0, 'v4_reject_unknown': 5, 'v5_reject_positive': 1542, 'v5_reject_unknown': 7}
+v5 rejected positive by tool [((50, 'set_selection'), 307), ((50, 'stashToCart'), 349), ((51, 'HoldSelection'), 338), ((51, 'setToCart'), 293), ((53, 'SetToCart'), 255)]
+v5 accepted unknown by response [((50, 'stashToCart', '{"issue_text": "E77"}', 'known ID values', 0), 1), ((53, 'set', '{"problem_text": "Product absent from catalog."}', 'known ID values', 0), 1)]
+Exact matches (50, 'set_selection') {'exact': 1253, 'mixed': 576, 'known': 1253, 'v4_rejected': 0, 'v5_rejected': 307, 'rejected_known': 307, 'rejected_mixed': 307, 'sorted_rejected': 0, 'sorted_recovered': 307}
+Exact matches (50, 'stashToCart') {'exact': 2392, 'mixed': 1320, 'known': 2392, 'v4_rejected': 0, 'v5_rejected': 349, 'rejected_known': 349, 'rejected_mixed': 349, 'sorted_rejected': 0, 'sorted_recovered': 349}
+Exact matches (51, 'HoldSelection') {'exact': 1748, 'mixed': 551, 'known': 1748, 'v4_rejected': 0, 'v5_rejected': 338, 'rejected_known': 338, 'rejected_mixed': 338, 'sorted_rejected': 0, 'sorted_recovered': 338}
+Exact matches (51, 'setToCart') {'exact': 1936, 'mixed': 756, 'known': 1936, 'v4_rejected': 0, 'v5_rejected': 293, 'rejected_known': 293, 'rejected_mixed': 293, 'sorted_rejected': 0, 'sorted_recovered': 293}
+Exact matches (53, 'SetToCart') {'exact': 2532, 'mixed': 1828, 'known': 2532, 'v4_rejected': 0, 'v5_rejected': 254, 'rejected_known': 254, 'rejected_mixed': 254, 'sorted_rejected': 0, 'sorted_recovered': 254}
+Exact matches total {'exact': 9861, 'mixed': 5031, 'known': 9861, 'v4_rejected': 0, 'v5_rejected': 1541, 'rejected_known': 1541, 'rejected_mixed': 1541, 'sorted_rejected': 0, 'sorted_recovered': 1541}
