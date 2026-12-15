@@ -1,7 +1,9 @@
 # fork_3 update plan: agent v6 (December 15, 2026)
 
-Anthony's builder session. **Status: revised draft, for the user's approval.** Nothing is built and no paid call is
-made before the user approves.
+Anthony's builder session. **Status: approved** (the user, December 15, about 15:40 UTC, translated): "I approve the
+revised v6 plan and the paid judges J5 (about $3.7) and CE1 (about $1). Include the recommended O1 (JC3, about $4)."
+The build is under way; its record is `build-log-agent-v6.md`. The paid steps follow section 3's conditions (the
+headroom read; not while race 55's runs draw on the same account).
 
 **History.**
 - The first draft is `c9a4c000e`.
