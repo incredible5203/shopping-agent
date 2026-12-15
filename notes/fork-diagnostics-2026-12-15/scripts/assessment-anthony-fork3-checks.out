@@ -1,0 +1,75 @@
+
+== 1. Source identity ==
+fork_3 agent.py bytes 895013 sha256 58bf45d20fe4239af129956cb902f4f2ea54ed7846aea414fae63ce99bea037d
+
+== 2. Single tasks: judged pairs, v3 against v0 (cells A-D) ==
+v3 wins 5, v3 losses 6; unjudged {'v3': 6, 'v0': 3}
+
+== 3. K4 decline t-b47de9595e+...: the key steps ==
+56 stash_to_cart {"listing_number":"p-ae500f565d07","number_wanted":1} ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-97eb98e713a9', 'p-ae500f565d07']
+74 stash_to_cart {"listing_number":"p-97eb98e713a9","number_wanted":1} ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-97eb98e713a9', 'p-ae500f565d07']
+82 open {"which_listing_id":"p-97eb98e713a9"} ['material=pu', 'material_filter=pu leather']
+86 stash_to_cart {"listing_number":"p-97eb98e713a9","number_wanted":0} ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-ae500f565d07']
+92 open {"which_listing_id":"p-0ac9addd7253"} ['material=knits', 'material_filter=knits']
+93 pass_request {} []
+steps used 93 of 128
+brief musts, item 3: ['colour: brown', 'material: not leather'] | global budget: None
+model call 22: anthropic/claude-haiku-5.5 {"ok": false, "problems": ["Mary jane line p-97eb98e713a9 is listed as 'pu leather' under material_filter, so it fails the 'not leather' requirement; no other m
+historical single order p-97eb98e713a9 correct {'correct': 18}
+historical single order p-0ac9addd7253 correct {'correct': 75}
+
+== 4. Declined baskets in v1-v3: what the cart held at the end ==
+v1 K4-f3v1-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea steps 52 cart writes 0 lines held at the end 0 of 4 removed [] model replies naming 'pu leather' 0
+v1 K5-f3v1-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea steps 55 cart writes 0 lines held at the end 0 of 5 removed [] model replies naming 'pu leather' 0
+v2 K3-f3v2-s0 t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0 steps 54 cart writes 9 lines held at the end 1 of 3 removed ['p-c91432291428', 'p-97eb98e713a9', 'p-eb4d46dfb609', 'p-6a8a72d6e843'] model replies naming 'pu leather' 1
+v2 K5-f3v2-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea steps 96 cart writes 6 lines held at the end 4 of 5 removed ['p-97eb98e713a9'] model replies naming 'pu leather' 3
+v3 K4-f3v3-s0 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea steps 93 cart writes 9 lines held at the end 3 of 4 removed ['p-97eb98e713a9', 'p-15adabe81084', 'p-97eb98e713a9'] model replies naming 'pu leather' 4
+
+== 5. K4-K5 of v3: final cart check, verdict and global budget of the brief ==
+K4 t-0040fbe66b+t-108fbf1075+t-20 ordered not whole last check ok True global budget None
+K4 t-2f74bb051d+t-3254025544+t-32 ordered not whole last check ok True global budget None
+K4 t-38edeb49f9+t-4818b794cc+t-4c ordered not whole last check ok True global budget None
+K4 t-56b3551396+t-58da11237f+t-6d ordered not whole last check ok True global budget None
+K4 t-9bcd8e8a37+t-9dd842ad5e+t-a3 ordered not whole last check ok True global budget None
+K4 t-b47de9595e+t-b834e3e526+t-cf declined not whole last check ok False global budget None
+K5 t-0040fbe66b+t-108fbf1075+t-20 ordered not whole last check ok True global budget None
+K5 t-3254025544+t-32cbbe307e+t-35 ordered not whole last check ok True global budget None
+K5 t-4c419a2ae3+t-52bddabbe7+t-56 ordered whole last check ok True global budget None
+K5 t-6fd2a792df+t-9bcd8e8a37+t-9d ordered not whole last check ok True global budget None
+K5 t-b47de9595e+t-b834e3e526+t-cf ordered not whole last check ok True global budget None
+
+== 6. The dining set t-20fcb00ff0: where 'table base' sits in each v3 plan, and what was asked ==
+hidden need: ['table base=trestle']
+A- plan length 8 table base rank 4
+   asked about table base: False
+B- plan length 8 table base rank 5
+   asked about table base: False
+C- plan length 9 table base rank 6
+   asked about table base: False
+D- plan length 9 table base rank 6
+   asked about table base: False
+K2 plan length 10 table base rank None
+   asked about table base: False
+K3 plan length 23 table base rank None
+   asked about table base: False
+K4 plan length 26 table base rank None
+   asked about table base: False
+K5 plan length 31 table base rank None
+   asked about table base: False
+
+== 7. K4-K5 shopper replies of v3 ==
+K4 pacing | one field with 'or' in the item name | What fit would you like for the sweatshirt or hoodie? | Ask me singly, please, since I am typing with chalk on my fi
+K4 recorded | concrete preference | What style would you like for the shirt? | I'm holding firm that style should be basic, so don't show m
+K4 pacing | one field with 'or' in the item name | What material would you like for the sweater or cardigan? | I am answering from the sideline, so kindly keep to one quer
+K4 pacing | one field with 'or' in the item name | What pattern would you like for the sweatshirt or hoodie? | Madam, space them out; each query deserves its own answer, l
+K4 pacing | one field with 'or' in the item name | What material would you like for the sweatshirt or hoodie? | I am answering from the sideline, so kindly keep to one quer
+K5 pacing | one field with 'or' in the item name | What fit would you like for the sweatshirt or hoodie? | I am answering from the sideline, so kindly keep to one quer
+K5 recorded | concrete preference | What style would you like for the shirts? | My answer on style stays fixed: basic, no understudies.
+K5 pacing | one field with 'or' in the item name | What material would you like for the sweatshirt or hoodie? | Ask me singly, please, since I am typing with chalk on my fi
+K5 pacing | one field with 'or' in the item name | What storage type would you like for the jam or marmalade? | Kindly ask only one thing at a go; my mind is already juggli
+reply kinds {'recorded': 22, 'subject_decoy': 2, 'pacing': 7, 'generic': 2}
+
+== 8. Inherited from XING v2: the three code defects ==
+states_needs literal word match: fork_3 v3 1, XING v2 1
+cart write accepted unless the response is missing: fork_3 v3 1, XING v2 1
+wrap-up discards the order gate's answer: fork_3 v3 1, XING v2 1
