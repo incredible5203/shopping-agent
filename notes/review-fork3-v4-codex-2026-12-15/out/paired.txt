@@ -1,0 +1,79 @@
+A 30 {'v3': 26, 'v4': 26, 'wins': 2, 'losses': 2, 'v3goals': 26, 'v4goals': 26, 'slots': 30, 'heard3': 6, 'heard4': 6}
+B 30 {'v3': 21, 'v4': 20, 'wins': 1, 'losses': 2, 'v3goals': 21, 'v4goals': 20, 'slots': 30, 'heard3': 4, 'heard4': 5}
+C 30 {'v3': 24, 'v4': 27, 'wins': 3, 'losses': 0, 'v3goals': 24, 'v4goals': 27, 'slots': 30, 'heard3': 4, 'heard4': 5}
+D 30 {'v3': 21, 'v4': 21, 'wins': 2, 'losses': 2, 'v3goals': 21, 'v4goals': 21, 'slots': 30, 'heard3': 1, 'heard4': 2}
+K2 13 {'v3': 8, 'v4': 6, 'wins': 0, 'losses': 2, 'v3goals': 21, 'v4goals': 19, 'slots': 26, 'short_one': 7, 'last_ok': 13, 'last_ok_same_cart': 13, 'last_ok_same_cart_incomplete': 7}
+K3 9 {'v3': 6, 'v4': 4, 'wins': 1, 'losses': 3, 'v3goals': 23, 'v4goals': 20, 'slots': 27, 'short_one': 4, 'last_ok': 7, 'last_ok_same_cart': 7, 'last_ok_same_cart_incomplete': 3}
+K4 6 {'v3': 0, 'v4': 2, 'wins': 2, 'losses': 0, 'v3goals': 13, 'v4goals': 18, 'slots': 24, 'short_one': 3, 'last_ok': 6, 'last_ok_same_cart': 6, 'last_ok_same_cart_incomplete': 4}
+K5 5 {'v3': 1, 'v4': 2, 'wins': 1, 'losses': 0, 'v3goals': 17, 'v4goals': 19, 'slots': 25, 'short_one': 1, 'last_ok': 4, 'last_ok_same_cart': 4, 'last_ok_same_cart_incomplete': 3}
+singles 120 {'v3': 92, 'v4': 94, 'wins': 8, 'losses': 6, 'v3goals': 92, 'v4goals': 94, 'slots': 120, 'heard3': 15, 'heard4': 18}
+  hidden {'correct': 19, 'needs_not_found': 7, 'request_not_met': 1, 'not_the_best_option': 1} other {'correct': 75, 'request_not_met': 8, 'unjudged': 9}
+  transitions {'correct to needs_not_found': 1, 'correct to request_not_met': 1, 'correct to unjudged': 4, 'needs_not_found to correct': 5, 'request_not_met to correct': 2, 'unjudged to correct': 1}
+K2+K3 22 {'v3': 14, 'v4': 10, 'wins': 1, 'losses': 5, 'v3goals': 44, 'v4goals': 39, 'slots': 53, 'short_one': 11, 'last_ok': 20, 'last_ok_same_cart': 20, 'last_ok_same_cart_incomplete': 10}
+  hidden {'correct': 4, 'needs_not_found': 8, 'request_not_met': 2} other {'correct': 35, 'request_not_met': 3, 'not_the_best_option': 1}
+  transitions {'correct to needs_not_found': 2, 'correct to not_the_best_option': 1, 'correct to request_not_met': 3, 'request_not_met to correct': 1, 'unjudged to request_not_met': 1}
+K4+K5 11 {'v3': 1, 'v4': 4, 'wins': 3, 'losses': 0, 'v3goals': 30, 'v4goals': 37, 'slots': 49, 'short_one': 4, 'last_ok': 10, 'last_ok_same_cart': 10, 'last_ok_same_cart_incomplete': 7}
+  hidden {'needs_not_found': 8, 'request_not_met': 2, 'correct': 2} other {'correct': 35, 'request_not_met': 2}
+  transitions {'declined to correct': 3, 'declined to request_not_met': 1, 'request_not_met to correct': 4}
+baskets 33 {'v3': 15, 'v4': 14, 'wins': 4, 'losses': 5, 'v3goals': 74, 'v4goals': 76, 'slots': 102, 'short_one': 15, 'last_ok': 30, 'last_ok_same_cart': 30, 'last_ok_same_cart_incomplete': 17}
+  hidden {'correct': 6, 'needs_not_found': 16, 'request_not_met': 4} other {'correct': 70, 'request_not_met': 5, 'not_the_best_option': 1}
+  transitions {'correct to needs_not_found': 2, 'correct to not_the_best_option': 1, 'correct to request_not_met': 3, 'declined to correct': 3, 'declined to request_not_met': 1, 'request_not_met to correct': 5, 'unjudged to request_not_met': 1}
+all 153 {'v3': 107, 'v4': 108, 'wins': 12, 'losses': 11, 'v3goals': 166, 'v4goals': 170, 'slots': 222, 'short_one': 15, 'last_ok': 30, 'last_ok_same_cart': 30, 'last_ok_same_cart_incomplete': 17}
+Per task v4. One letter per cell A B C D K2 K3 K4 K5. A dash means absent.
+C correct, N needs_not_found, R request_not_met, U unjudged, D declined, B not_the_best_option
+  single with final OK and no pass A t-20fcb00ff0 needs_not_found
+  single with final OK and no pass A t-3254025544 request_not_met
+  single with final OK and no pass A t-6fd2a792df needs_not_found
+  single with final OK and no pass A t-fc0b16b797 request_not_met
+  single with final OK and no pass B t-108fbf1075 not_the_best_option
+  single with final OK and no pass B t-20fcb00ff0 needs_not_found
+  single with final OK and no pass B t-275498f5da unjudged
+  single with final OK and no pass B t-3553587b35 unjudged
+  single with final OK and no pass B t-4818b794cc unjudged
+  single with final OK and no pass B t-6d9462687c request_not_met
+  single with final OK and no pass B t-cfa0144fb0 unjudged
+  single with final OK and no pass B t-dea5de2a48 unjudged
+  single with final OK and no pass B t-fa3dff6e42 unjudged
+  single with final OK and no pass B t-fc0b16b797 request_not_met
+  single with final OK and no pass C t-20fcb00ff0 needs_not_found
+  single with final OK and no pass C t-a9bf915ffc request_not_met
+  single with final OK and no pass C t-fc0b16b797 request_not_met
+  single with final OK and no pass D t-0040fbe66b needs_not_found
+  single with final OK and no pass D t-108fbf1075 needs_not_found
+  single with final OK and no pass D t-20fcb00ff0 needs_not_found
+  single with final OK and no pass D t-3553587b35 request_not_met
+  single with final OK and no pass D t-6d9462687c unjudged
+  single with final OK and no pass D t-9bcd8e8a37 unjudged
+  single with final OK and no pass D t-a9bf915ffc request_not_met
+  single with final OK and no pass D t-fa3dff6e42 unjudged
+  single with final OK and no pass D t-fc0b16b797 request_not_met
+t-0040fbe66b CCCNCNNN hidden
+t-108fbf1075 CBCNNNNN hidden
+t-19e695ad40 CCCC----
+t-20fcb00ff0 NNNNNNNN hidden
+t-275498f5da CUCCCCCC
+t-2f74bb051d CCCCCCCC
+t-3254025544 RCCCRRRR hidden
+t-32cbbe307e CCCCCBCC
+t-3553587b35 CUCRCCCC
+t-38edeb49f9 CCCCCCCC
+t-43bc201724 CCCC----
+t-4818b794cc CUCCRCCC
+t-4c419a2ae3 CCCCCCCC hidden
+t-52bddabbe7 CCCCCCCC
+t-56b3551396 CCCCCCCC
+t-58da11237f CCCCCCCC
+t-6d9462687c CRCUCCCC
+t-6fd2a792df NCCCNNNN hidden
+t-9bcd8e8a37 CCCUCCCC
+t-9dd842ad5e CCCCCCCC
+t-a38af7fbd2 CCCCCCCC
+t-a9bf915ffc CCRRRRCR
+t-b47de9595e CCCCCCCC
+t-b834e3e526 CCCCCCCC
+t-cfa0144fb0 CUCCCCRC
+t-dea5de2a48 CUCCCCCC
+t-e0ee1dc390 CCCCCC-C
+t-e622afe641 CCCCNC-- hidden
+t-fa3dff6e42 CUCU-C--
+t-fc0b16b797 RRRR----

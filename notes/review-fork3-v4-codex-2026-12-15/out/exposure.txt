@@ -1,0 +1,40 @@
+Order exposures {'correct': Counter({'detail': 76}), 'needs_not_found': Counter({'detail': 12, 'search only': 4}), 'request_not_met': Counter({'detail': 5, 'search only': 3, 'no witness': 1}), 'not_the_best_option': Counter({'detail': 1})}
+Messages per basket Counter({3: 33}) distinct destinations Counter({3: 17, 2: 15, 1: 1}) first reply Counter({'recorded': 23, 'pacing': 8, 'subject_decoy': 2}) all replies Counter({'recorded': 58, 'pacing': 27, 'subject_decoy': 9, 'generic': 5})
+Router touched goal {'correct': Counter({True: 61, False: 15}), 'needs_not_found': Counter({True: 14, False: 2}), 'request_not_met': Counter({True: 6, False: 3}), 'not_the_best_option': Counter({True: 1})}
+Decline label for glasses {'category': 'correct', 'counts': {'correct': 13}, 'n': 13, 'why': 'real declines on this task'}
+A t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What shape would you like for the dining room set?', 'What seats would you like for the dining room set?', 'What style would you like for the dining room set?']
+A t-fc0b16b797 request_not_met p-115ec17d0fa9 catalogue power_lenses 600, 50
+B t-20fcb00ff0 needs_not_found table base asked True trestle heard False questions ['What shape or style would you like for the dining room set?', 'What style, material or table base would you like for the dining room set?', 'What table height, color, seating capacity, set pieces, condition, warranty period, options, model, warranty type, leg material, seats or pack size would you like for the dining room set?']
+B t-fc0b16b797 request_not_met p-749e25fece7c catalogue power_lenses 0.1-0.4
+C t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What seats would you like for the dining room set?', 'What style or shape would you like for the dining room set?', 'What style would you like for the dining room set?']
+C t-fc0b16b797 request_not_met p-749e25fece7c catalogue power_lenses 0.1-0.4
+D t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What style would you like for the dining room set?', 'What shape or material would you like for the dining room set?', 'What shape would you like for the dining room set?']
+D t-fc0b16b797 request_not_met p-a84e01bb4086 catalogue power_lenses unisex
+K2 t-0040fbe66b correct exact replies 1 of 2
+K2 t-108fbf1075 needed ['pack type'] routed questions ['What flavor or pack size would you like for the cola?', 'What flavor would you like for the cola?']
+K2 t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What style would you like for the dining room set?', 'What color would you like for the prescription glasses?', 'What seats would you like for the dining room set?']
+K2 t-20fcb00ff0 needed ['table base'] routed questions ['What style would you like for the dining room set?', 'What seats would you like for the dining room set?']
+K2 t-4c419a2ae3 correct exact replies 1 of 1
+K2 t-6fd2a792df needed ['pack type'] routed questions ['What packaging type would you like for the cola?']
+K2 t-e622afe641 needed ['neckline'] routed questions ['What color would you like for the sweater or cardigan?', 'Apart from the color options and the options, which color would you like for the sweater or cardigan?']
+K3 t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What power consumption would you like for the router?', 'What style would you like for the dining room set?', 'What seats would you like for the dining room set?']
+K3 t-0040fbe66b needed ['maximum download speed', 'network'] routed questions ['What power consumption would you like for the router?']
+K3 t-108fbf1075 needed ['pack type'] routed questions []
+K3 t-20fcb00ff0 needed ['table base'] routed questions ['What style would you like for the dining room set?', 'What seats would you like for the dining room set?']
+K3 t-4c419a2ae3 correct exact replies 1 of 1
+K3 t-6fd2a792df needed ['pack type'] routed questions ['What travel would you like for the cola?']
+K4 t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What power consumption would you like for the router?', 'What flavor would you like for the cola?', 'What seats would you like for the dining room set?']
+K4 t-0040fbe66b needed ['maximum download speed', 'network'] routed questions ['What power consumption would you like for the router?']
+K4 t-108fbf1075 needed ['pack type'] routed questions ['What flavor would you like for the cola?']
+K4 t-20fcb00ff0 needed ['table base'] routed questions ['What seats would you like for the dining room set?']
+K4 t-4c419a2ae3 correct exact replies 1 of 1
+K4 t-6fd2a792df needed ['pack type'] routed questions []
+K5 t-20fcb00ff0 needs_not_found table base asked False trestle heard False questions ['What power consumption would you like for the router?', 'What flavor would you like for the cola?', 'What seats would you like for the dining room set?']
+K5 t-0040fbe66b needed ['maximum download speed', 'network'] routed questions ['What power consumption would you like for the router?']
+K5 t-108fbf1075 needed ['pack type'] routed questions ['What flavor would you like for the cola?']
+K5 t-20fcb00ff0 needed ['table base'] routed questions ['What seats would you like for the dining room set?']
+K5 t-4c419a2ae3 correct exact replies 1 of 1
+K5 t-6fd2a792df needed ['pack type'] routed questions ['What storage type would you like for the cola?']
+needs_not_found by message destination {True: 14, False: 2}
+Basket requirements and matching disclosures {'available': 30, 'exact_reply': 5}
+Flagged goals by verdict and any exact disclosure {('correct', False): 1, ('correct', True): 5, ('needs_not_found', False): 16, ('request_not_met', False): 4}
