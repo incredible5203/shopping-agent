@@ -6,13 +6,15 @@ translated): "We go as recommended". That is: fix X1 narrowly inside C0 before v
 and J5 on the rebuilt bytes, if it fits before race 56's qualifying closes (19:00 UTC on December 16). Otherwise v6 is
 staged as frozen, with a race-56 reading for X1.
 
+**The scope** (the user, December 15, about 19:00 UTC, translated): "Proceed with scope B; I approve the J5 and KL runs. When this work is done, consider whether the scope can be widened to C; if possible, widen it to C, and I approve the paid runs it needs."
+
 **The reviews behind it.** The [assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v6-and-v7-draft-reviews.md)
 (`ae754f791`) covers Wesley's v6 review and Kevin's reviews of v6 and of the v7 draft. Its section 5.2 sets out the
-scopes A (X1 only, the decision as it stands), B (A plus narrow fixes) and C. **The wider scope is not decided.**
+scopes A (X1 only, the decision as it stands), B (A plus narrow fixes) and C. Scope B is decided; C is to be considered once B is done.
 The version name is proposed there: the correction is v7, and the interview plan becomes v8.
 
-**Status.** Scope A is built and passes every offline check. No paid call has been made, and the build is not frozen.
-J5 waits for race 55's runs to end.
+**Status.** Scope A is built and passes every offline check. Scope B is being built. No paid call has been made, and
+the build is not frozen. J5 and KL wait for race 55's runs to end.
 
 ## The build (scope A)
 
