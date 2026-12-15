@@ -9,7 +9,9 @@ request"). Every difference is printed with the first diverging store call and b
 Coverage on the candidate, counted per episode: the exclusion test's verdicts, the receipt check's verdicts (taken,
 other, refused, unknown), C0's blocks, the gate's results, and whether an approval duty was seen.
 
-usage (from private/oro): python3 -I -B forks/fork_3/analysis/v6-build/playback/playback_v6.py CANDIDATE_SHA256 v5=RUN_ROOT [v4=RUN_ROOT]
+usage (from private/oro): python3 -I -B forks/fork_3/analysis/v6-build/playback/playback_v6.py CANDIDATE_SHA256 v5=RUN_ROOT [v4=RUN_ROOT] [v6=RUN_ROOT]
+PLAYBACK_CELLS=K4,K5 limits the cells. An episode above the ceiling prints its last call's estimate at admission and its bill
+(J5's ceiling bar).
 """
 from collections import Counter
 import copy
@@ -33,6 +35,7 @@ cand_sha, specs = sys.argv[1], dict(a.split('=', 1) for a in sys.argv[2:])
 spec = importlib.util.spec_from_file_location('offline', fork / 'analysis/v3-build/guard_fixtures_v3.py')
 stub = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(stub)
+ONLY = os.environ.get('PLAYBACK_CELLS', '').split(',') if os.environ.get('PLAYBACK_CELLS') else None
 SOURCES = {'v4': (fork / 'agent_v4.py', 'cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed'),
            'v5': (fork / 'agent_v5.py', 'e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5'),
            'v6': (fork / 'agent.py', cand_sha)}
@@ -152,7 +155,7 @@ def expected(e):
 
 def check(data, source):
     totals, coverage = Counter(), Counter()
-    for cell in ('A', 'B', 'C', 'D', 'K2', 'K3', 'K4', 'K5'):
+    for cell in ONLY or ('A', 'B', 'C', 'D', 'K2', 'K3', 'K4', 'K5'):
         d = data / f'{cell}-f3{source}-s0'
         recordings = replay.load_calls(d / 'calls.jsonl')
         for line in (d / 'episodes.jsonl').read_text().splitlines():
@@ -170,6 +173,8 @@ def check(data, source):
                       'store', len(native['calls']), len(w['calls']), native.get('matched_store'))
                 raise RuntimeError('Native replay failed')
             totals['native'] += 1
+            if native['cost'] > agents[source].SPEND_CEILING:
+                print(label, 'over the ceiling', native['cost'], 'excess', native['cost'] - agents[source].SPEND_CEILING, 'last call (kind, estimate at admission, bill)', native['sent'][-1])
             cand = play('v6', rec, w, t)
             for key, value in cand['counts'].items():
                 coverage[key] += value

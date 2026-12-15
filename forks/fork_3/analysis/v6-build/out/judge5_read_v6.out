@@ -1,0 +1,21 @@
+candidate root /work/_tensor/oro/local-runs/anthony-2026-12-15/f3v6-j5 (arm f3v6); v5 root /work/_tensor/oro/local-runs/anthony-2026-12-15/f3v5; ceiling $0.048856
+
+== The race measure: v5 91 + 16 = 107; candidate one-item 93 of 120, complete baskets 15 of 33, together 108 of 153
+   BAR: all 153 distinct cases present -> PASS {'A': 30, 'B': 30, 'C': 30, 'D': 30, 'K2': 13, 'K3': 9, 'K4': 6, 'K5': 5}
+   BAR: at least 102 of 153 -> PASS (108)
+
+== Per group, paired with v5 by task (gains, losses, unjudged)
+   one-item: gains 10, losses 8, candidate unjudged 7 -> ok
+   K2-K3: gains 3, losses 2, candidate unjudged 0 -> ok
+   K4-K5: gains 0, losses 2, candidate unjudged 0 -> ok
+   BAR: no group collapse -> PASS
+
+== Binding bars
+   errors, hangs: none
+   episodes over 300 s: none
+   episodes above the ceiling (cell, task, cost, excess, last call bill, verdict): [('K4', 't-9bcd8e8a37+t-9dd842ad5e+t-a3', 0.051799, 0.002943, 0.023433, 'estimate replay needed')]
+   orders after a refused cart write (trace by hand if any): none
+   ordered episodes whose gate gave a hold (trace by hand if any): none
+
+== Reported: opportunities
+   cart writes (canonical): 248; several-line writes: 0 (several-line receipts: covered offline only); gate prompts: 0

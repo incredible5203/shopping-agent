@@ -28,5 +28,6 @@ was incomplete; the freeze then goes ahead on v6 without C).
 | Originality against XING v2 | source_similarity_v6.out | `added or changed but never reached: 0` | required |
 | Team code, binding check 2 | team_overlap_v6.out | `binding check 2 with public inheritance set apart: PASS`; `binding check 2 against these files: PASS` | required |
 | JC3 (O1) | jc3_read_v6.out | `REGISTERED RULE:` | required (O1 approved) |
-| J5 | judge5_read_v6.out | `BAR: at least 102 of 153 -> PASS`; `BAR: no group collapse -> PASS` | required |
+| J5 | judge5_read_v6.out | `BAR: at least 102 of 153 -> PASS`; `BAR: no group collapse -> PASS`; `orders after a refused cart write (trace by hand if any): none` | required |
+| J5's ceiling estimate | ceiling_estimate_j5.txt | read in the build log (excess under the last call's estimate) | required |
 | CE1 | ce1_read_v6.out | `B2: PASS`; `B3: PASS` | required |

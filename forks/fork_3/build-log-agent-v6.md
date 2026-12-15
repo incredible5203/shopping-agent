@@ -125,6 +125,7 @@ earlier on the user's word.
 [read] retry.jsonl
 [read] approval.jsonl
 [read] exclusions.jsonl
+[read] ceiling_estimate_j5.txt
 
 ## Paid judges: results
 
@@ -146,3 +147,36 @@ earlier on the user's word.
 - The interview's reach is not served by C. The K4-K5 analysis
   ([`interview-k4k5`](analysis/v6-prep/interview-k4k5/README.md)) points elsewhere for v7: which property the hint rule
   asks, and how the three messages are spread over the goals.
+
+### J5 and CE1 (December 15, 17:14-17:38 UTC; v6 `f3v6`, seed 0)
+
+10 runs, every one exit 0; agent spend **$4.4288**: J5 $3.5819 (limits $6.40), CE1 $0.8471 (limits $2). With JC3, the
+v6 paid judges spent **$8.4949** of $21.20 in limits.
+
+**J5** ([reader](analysis/v6-build/judge5_read_v6.py), [out](analysis/v6-build/out/judge5_read_v6.out)):
+
+| Bar | Result |
+|---|---|
+| All 153 distinct cases | **PASS** |
+| One-item passes and complete baskets ≥ 102 of 153 | **PASS: 108** (one-item 93, baskets 15; v5 107: 91 and 16) |
+| No group collapse, paired with v5 | **PASS**: one-item +10 −8 (unjudged 7); K2-K3 +3 −2; K4-K5 +0 −2 (net −2, under the 3 that holds) |
+| No error, hang or 300-second episode | **PASS** |
+| No episode above the ceiling by more than its last call's estimate | **PASS**: one episode, K4 `t-9bcd8e8a37+…`, $0.0518, excess $0.00294; its last call, a judgment, was estimated at **$0.0188** at admission and billed $0.0234 (replayed natively, [out](analysis/v6-build/out/ceiling_estimate_j5.txt)) |
+| No order after a refused cart write or a gate hold | **PASS**: none |
+| Opportunities (reported) | 248 cart writes, 0 several-line writes (covered offline only), 0 gate prompts |
+
+**CE1** ([reader](analysis/v6-build/ce1_read_v6.py), [out](analysis/v6-build/out/ce1_read_v6.out)): K2 and K3 with
+`checkout_events`.
+
+| | KE2 (13 baskets) | KE3 (9 baskets) |
+|---|---|---|
+| First checkout refused, by ground | stock 4, price 3, drop 4, budget down 1, budget up 1 | stock 5, price 2, drop 1, none 1 |
+| After the refusal | ordered 12, declined 1 (the budget-down basket) | ordered 8, declined 1 (no event) |
+| Complete baskets; goals met | 5; 15 | 3; 18 |
+| Sold-out line bought again (a replica limit, reported) | 3 | 4 |
+
+- **B2 PASS:** no order over a new limit.
+- **B3 PASS:** no order after a gate hold.
+- B1 is fork_2's trace and is not read; C0 holds its part.
+
+**Every binding bar passes.** v6 (`a08512e5…`) is frozen as `agent_v6.py` (below).
