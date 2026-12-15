@@ -1,0 +1,248 @@
+old forks/fork_3/agent_v4.py
+new forks/fork_3/agent_v5.py
+units: old 803, new 796; changed 12, added 1, removed 8
+   changed: ['Cairn.act', 'Cairn.cart_took', 'Cairn.cheaper_set', 'Cairn.fix_counts', 'Cairn.gate', 'Cairn.run_calls', 'KmAsk.interview', 'KmAsk.next_ask', 'KmAsk.settle', '_shuns_ok', '_v16_fit', '_v21_fix_counts']
+   added: ['_cart_sig']
+   removed: ['KmAsk.ask_group', 'KmAsk.groups_for', 'KmAsk.merge_story_hints', 'KmAsk.pair_partner', 'KmAsk.pairs_on', 'KmAsk.settle_pair', 'KmAsk.story_hints', '_v18_groups']
+other statements in module: old 514, new 508; only in new 0, only in old 6
+
+=== Cairn.act (old line 5408, new line 5398)
+--- old
++++ new
+@@ -1,3 +1,5 @@
+     def act(self, name: str, args: dict[str, Any]) -> dict[str, Any] | None:
++        if name == self.roles.get('buy') and self.__dict__.get('order_hold') is not None and self.__dict__.get('order_hold') == _cart_sig(self):
++            return None
+         if self.clock() > LATE_STOP and name not in {self.roles.get(k) for k in ('cart', 'cart_view', 'buy', 'refuse')}:
+             return None
+
+=== Cairn.cart_took (old line 8787, new line 8788)
+--- old
++++ new
+@@ -1,10 +1,3 @@
+-    def cart_took(self, name: str, args: dict[str, Any], seen: Any) -> bool:
+-        inner = seen
+-        for _ in range(3):
+-            if isinstance(inner, dict) and (any((value and re.search(FAIL_KEY, str(key), re.I) for key, value in inner.items())) or list(inner.values()) == [False]):
+-                return False
+-            if not (isinstance(inner, dict) and len(inner) == 1 and isinstance(next(iter(inner.values())), dict)):
+-                break
+-            inner = next(iter(inner.values()))
++    def cart_took(self, name: str, args: dict[str, Any], seen: Any, look: bool=True) -> bool:
+         spec = self.schemas.get(name, {}).get('properties') or {}
+         flat = []
+@@ -12,9 +5,38 @@
+             for one in value if isinstance(value, list) else [value]:
+                 flat.extend(one.items() if isinstance(one, dict) else [(key, one)])
+-        if any((isinstance(v, int) and (not isinstance(v, bool)) and v <= 0 for _, v in flat)):
++        named = [v for _, v in flat if isinstance(v, str) and v in self.rows]
++        want = next((v for _, v in flat if isinstance(v, int) and (not isinstance(v, bool)) and v > 0), 0)
++        gone = want == 0 and any((isinstance(v, int) and (not isinstance(v, bool)) for _, v in flat)) or any((isinstance(v, str) and isinstance((spec.get(k) or {}).get('enum'), list) and v in spec[k]['enum'][1:] for k, v in flat))
++        flags, echo, lines, stack = set(), set(), {}, [(seen, 0, False)]
++        while stack:
++            node, depth, listed = stack.pop()
++            if isinstance(node, dict):
++                if not listed and (any((value and re.search(FAIL_KEY, str(key), re.I) for key, value in node.items())) or list(node.values()) == [False]):
++                    return False
++                ids = [v for v in node.values() if isinstance(v, str) and v in self.rows]
++                counts = [c for k, c in node.items() if isinstance(c, int) and (not isinstance(c, bool)) and re.search('qty|quant|count|unit|piece|number|amount', str(k), re.I) and (not re.search('price|cost|stock|left|avail', str(k), re.I
++                for i in ids:
++                    if counts:
++                        lines[i] = max(lines.get(i, 0), counts[0])
++                flags |= {v for v in node.values() if isinstance(v, bool)} | {True for v in node.values() if not listed and isinstance(v, str) and re.fullmatch('\\s*(?:ok|okay|success|successful|succeeded|added|done|accepted|applied|update
++                echo |= set(ids)
++                kids, inner = (node.values(), listed)
++            elif isinstance(node, list):
++                kids, inner = (node, True)
++            else:
++                continue
++            if depth < 4:
++                stack += [(k, depth + 1, inner) for k in kids if isinstance(k, (dict, list))]
++        if not named:
+             return True
+-        if any((isinstance(v, str) and isinstance((spec.get(k) or {}).get('enum'), list) and v in spec[k]['enum'][1:] for k, v in flat)):
++        if lines:
++            return all(((lines.get(i) or 0) <= 0 for i in named)) if gone else all(((lines.get(i) or 0) >= max(want, 1) for i in named))
++        if gone or True in flags or all((i in echo for i in named)):
+             return True
+-        named = [v for _, v in flat if isinstance(v, str) and v in self.rows]
+-        text = _dump(seen)
+-        return not named or all((i in text for i in named)) or not any((i in text for i in self.rows))
++        view = self.roles.get('cart_view')
++        if look and view and view in self.schemas and self.left() > self.tail() + 1:
++            faults: list[str] = []
++            out = self.act(view, _shape({}, self.schemas.get(view), 'args', faults)) if not faults else None
++            if out is not None:
++                return self.cart_took(name, args, out.get('observation'), False)
++        return False
+
+=== Cairn.cheaper_set (old line 8578, new line 8579)
+--- old
++++ new
+@@ -63,5 +63,5 @@
+                 reply = self.act(self.roles['cart'], args)
+                 if reply is None or self.finished:
+-                    break
++                    return '' if self.finished else f'Not run yet. Cairn began to replace the {self.items[main_no - 1].name} set with a cheaper one, but the store gave no answer to a cart change.'
+                 if not self.cart_took(self.roles['cart'], args, reply.get('observation')):
+                     self.observe(self.roles['cart'], reply.get('observation'))
+
+=== Cairn.fix_counts (old line 8898, new line 8921)
+--- old
++++ new
+@@ -29,5 +29,5 @@
+                 break
+             reply = self.act(name, args)
+-            if reply is None or self.finished:
++            if reply is None or self.finished or not self.cart_took(name, args, reply.get('observation')):
+                 break
+             self.note_cart(name, args)
+
+=== Cairn.gate (old line 8133, new line 8125)
+--- old
++++ new
+@@ -1,6 +1,8 @@
+     def gate(self, stage: str) -> tuple[bool, str]:
+         steps = [p for p in self.process if p['when'] == stage]
+-        if not steps or self.finished or (not self.gate_due(stage)):
++        held = stage == 'order' and self.__dict__.get('order_hold') is not None and self.__dict__.get('order_hold') == _cart_sig(self)
++        if not steps or self.finished or (not self.gate_due(stage) and (not held)):
+             return (True, '')
++        approved = False
+         ending = {self.roles.get('buy'), self.roles.get('refuse')} - {None}
+         tools = [f"- {t['function']['name']}: {t['function'].get('description', '')} | parameters: {_dump(t['function'].get('parameters') or {})}" for t in self.tools if t['function']['name'] not in ending]
+@@ -22,4 +24,6 @@
+             call = got.get('call') if isinstance(got.get('call'), dict) else None
+             if told or hold:
++                if stage == 'order':
++                    self.__dict__['order_hold'] = _cart_sig(self)
+                 self.version += 1
+                 return (False, ('Before going on, Cairn did the steps the request asks for:\n' + '\n'.join(said) + '\n' if said else '') + ("The shopper's reply changes the task: " + '; '.join(told + ([hold] if hold else [])) + '. Fix the 
+@@ -38,4 +42,5 @@
+                 if not call:
+                     self.gate_ok.add((stage, self.cart_mark() + f'#{self.version}'))
++                    approved = bool(said[1 if stated else 0:])
+                 break
+             if self.left() < 2 or (name == self.roles.get('ask') and self.msg_used >= self.msg_limit):
+@@ -63,3 +68,7 @@
+             self.done_steps.append(self.step)
+             said.append(f'{name} {_dump(args)} -> {self.show(seen)[:400]}')
++        if held and (not approved):
++            return (False, 'The shopper has not approved the order for this cart: ask for approval of the cart as it is, or change it, before checking out.')
++        if approved:
++            self.__dict__['order_hold'] = None
+         return (True, 'Before going on, Cairn did the steps the request asks for:\n' + '\n'.join(said) if said else '')
+
+=== Cairn.run_calls (old line 11082, new line 11105)
+--- old
++++ new
+@@ -356,5 +356,6 @@
+                         self.offer_seen[listing] = self.step
+             if name == self.roles.get('cart'):
+-                self.note_cart(name, args)
++                if self.cart_took(name, args, observation):
++                    self.note_cart(name, args)
+                 _v16_note_refusal(self, args, observation)
+                 self.cart_said = _dump(observation)
+
+=== KmAsk.interview (old line 13995, new line 14008)
+--- old
++++ new
+@@ -19,19 +19,10 @@
+         sent: list[tuple[int, str, str]] = []
+         told: list[str] = []
+-        if KM_HINT_FIRST and KM_STORY_HINTS_ON:
+-            try:
+-                self.merge_story_hints()
+-            except Exception:
+-                pass
+         if KM_HINT_FIRST:
+             sent += self.ask_hinted(told)
+         if KM_KEY_LISTS and self.msg_limit > KM_SCARCE_MESSAGES:
+             self.list_asks = 0
+-        groups = self.groups_for(self.msgs_free()) if self.listing else []
+         while self.msgs_free() > 0 and (not self.finished) and (self.left() > 6) and (self.clock() < KM_QUESTION_BY):
+-            batch = []
+-            while groups and self.listing and not batch:
+-                batch = self.ask_group(groups.pop(0), told)
+-            batch = batch or self.ask_next(told)
++            batch = self.ask_next(told)
+             if not batch:
+                 break
+
+=== KmAsk.next_ask (old line 14808, new line 14642)
+--- old
++++ new
+@@ -5,6 +5,4 @@
+             left = [label for label in lanes[number] if _km_words(label) not in used[number] and (not self.told_about(number, label))]
+             if left:
+-                if self.pairs_on() and (not self.__dict__.get('late_asked')):
+-                    return (number, left[:1] + self.pair_partner(number, left[0], left[1:]))
+                 return (number, left[:self.list_now() if self.listing and (not (KM_KEY_LISTS and self.msg_limit > KM_SCARCE_MESSAGES and self.__dict__.get('late_asked'))) else 1])
+         return (0, [])
+
+=== KmAsk.settle (old line 14886, new line 14718)
+--- old
++++ new
+@@ -3,6 +3,4 @@
+         if len(labels) == 1:
+             used.add(_km_words(labels[0]))
+-            if crowded and KM_PAIR_FIRST:
+-                self.__dict__['km_pairs_off'] = True
+             if crowded and self.listing:
+                 self.listing = False
+@@ -18,7 +16,4 @@
+                     self.apart.setdefault(labels[0], {})[number] = alike
+                     self.follow_up.insert(0, (number, labels, False))
+-            return
+-        if KM_PAIR_FIRST and len(labels) == 2 and self.msg_limit > KM_SCARCE_MESSAGES:
+-            self.settle_pair(number, labels, new, crowded)
+             return
+         if crowded and not new:
+
+=== _shuns_ok (old line 1104, new line 1102)
+--- old
++++ new
+@@ -2,8 +2,11 @@
+     prop, _, value = str(need).partition(':')
+     shun = re.fullmatch('\\s*(?:not|no|without|anything but|anything except|other than|except|excluding)\\s+(.+?)\\s*', value, re.I)
+-    if not shun or not prop.strip() or re.match('(?:more|less|fewer|greater|larger|smaller|bigger|higher|lower|longer|shorter|wider|narrower|taller|heavier|lighter|older|newer|thicker|thinner|over|under|above|below|beyond|exceeding|cheaper
++    if not shun or not prop.strip() or re.match('(?:to\\s+)?(?:more|less|fewer|greater|larger|smaller|bigger|higher|lower|longer|shorter|wider|narrower|taller|heavier|lighter|older|newer|thicker|thinner|over|under|above|below|beyond|exceed
+         return None
+-    split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
+-    banned = split(shun.group(1))
+-    named = [str(v) for k, v in block.items() if _names(_spelled(prop), _spelled(k)) and v not in (None, '', [], {}) and (not isinstance(v, bool))]
+-    return bool(banned) and bool(named) and (not any((banned <= split(v) for v in named)))
++    norm = lambda text: re.sub('(?<=\\d)(?=[a-z])|(?<=[a-z])(?=\\d)', ' ', re.sub('[,/;|()\\[\\]"{}:]', ' ', _words(' '.join(map(str, text)) if isinstance(text, (list, tuple)) else text)))
++    own = _spelled(prop) | {'a', 'an', 'the', 'any'}
++    banned = [_spelled(norm(part)) - own for part in re.split('\\s*(?:,|/|\\bor\\b|\\bnor\\b|\\band\\b)\\s*', shun.group(1)) if part.strip()]
++    named = [_spelled(norm(v)) for k, v in block.items() if _names(_spelled(prop), _spelled(k)) and isinstance(v, (str, int, float, list, tuple)) and (not isinstance(v, bool)) and str(v).strip() and (not re.fullmatch('\\s*(?:not specified|
++    if not banned or not all(banned) or not named:
++        return None
++    return not any((part <= words for part in banned for words in named))
+
+=== _v16_fit (old line 1086, new line 1084)
+--- old
++++ new
+@@ -7,5 +7,5 @@
+         return None
+     for need in needs:
+-        pv = _v16_plain(need)
++        pv = None if _shuns_ok(block, need) is not None else _v16_plain(need)
+         if pv:
+             vals = _v16_exact(block, pv[0])
+
+=== _v21_fix_counts (old line 550, new line 548)
+--- old
++++ new
+@@ -36,5 +36,5 @@
+     obj.observe(name, seen)
+     obj.__dict__['v21_qty_fixes'] = int(obj.__dict__.get('v21_qty_fixes') or 0) + 1
+-    if _failed(seen) or obj.finished:
++    if not obj.cart_took(name, args, seen) or obj.finished:
+         obj.__dict__['v21_qty_refused'] = obj.step
+         refused.add(mark)
+
+=== _cart_sig (old line -, new line 1116)
+def _cart_sig(obj):
+    return '|'.join(sorted((f'{i}*{obj.held_units(i) or 0}' for i in obj.cart_ids())))

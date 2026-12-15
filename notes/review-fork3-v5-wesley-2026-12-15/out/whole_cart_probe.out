@@ -1,0 +1,25 @@
+=== v4: forks/fork_3/agent_v4.py
+   check alone, lines written and held [('B100', 1), ('C200', 2)]: taken = True
+   check alone, lines written and held [('C200', 2), ('B100', 1)]: taken = True
+   items ['bowl x1', 'cup x2']; model write C200 x2 + B100 x1 through run_calls: the store holds {'C200': 2, 'B100': 1}
+      the agent noted: cart_lines {'C200': 2, 'B100': 1}; it believes the cart holds ['C200', 'B100']
+      the tool result the model reads: {"lines":[{"sku":"C200","qty":2},{"sku":"B100","qty":1}]}
+      wrap-up (finish): store actions ['set_cart', 'order']; bought [{'C200': 2, 'B100': 1}]; finished True; said ''
+   items ['cup x2', 'bowl x1']; model write C200 x2 + B100 x1 through run_calls: the store holds {'C200': 2, 'B100': 1}
+      the agent noted: cart_lines {'C200': 2, 'B100': 1}; it believes the cart holds ['C200', 'B100']
+      the tool result the model reads: {"lines":[{"sku":"C200","qty":2},{"sku":"B100","qty":1}]}
+      wrap-up (finish): store actions ['set_cart', 'order']; bought [{'C200': 2, 'B100': 1}]; finished True; said ''
+   the model checks out itself, attempt 1: tool result '{"accepted":true} [episode finished]'; store actions ['set_cart', 'ask', 'order']; bought [{'C200': 2, 'B100': 1}]
+=== v5: forks/fork_3/agent_v5.py
+   check alone, lines written and held [('B100', 1), ('C200', 2)]: taken = True
+   check alone, lines written and held [('C200', 2), ('B100', 1)]: taken = False
+   items ['bowl x1', 'cup x2']; model write C200 x2 + B100 x1 through run_calls: the store holds {'C200': 2, 'B100': 1}
+      the agent noted: cart_lines {}; it believes the cart holds []
+      the tool result the model reads: {"lines":[{"sku":"C200","qty":2},{"sku":"B100","qty":1}]}
+      wrap-up (finish): store actions ['set_cart', 'set_cart', 'order']; bought [{'B100': 1, 'C200': 2}]; finished True; said ''
+   items ['cup x2', 'bowl x1']; model write C200 x2 + B100 x1 through run_calls: the store holds {'C200': 2, 'B100': 1}
+      the agent noted: cart_lines {}; it believes the cart holds []
+      the tool result the model reads: {"lines":[{"sku":"C200","qty":2},{"sku":"B100","qty":1}]}
+      wrap-up (finish): store actions ['set_cart', 'set_cart', 'decline']; bought []; finished True; said ''
+   the model checks out itself, attempt 1: tool result "Not run (no step used): by Cairn's record the cart is empty, so there is nothing to check out. Put the listings to buy in the cart first, or end without a purchase if not"; store actions ['set_cart']; bought []
+   the model checks out itself, attempt 2: tool result '{"accepted":true} [episode finished]'; store actions ['set_cart', 'ask', 'order']; bought [{'C200': 2, 'B100': 1}]

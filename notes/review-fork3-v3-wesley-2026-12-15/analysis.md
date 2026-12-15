@@ -67,7 +67,8 @@ No paid call was made. Evidence is marked MEASURED (logs, public records), READ 
      tasks of four items or more; Hero's cost Hero about 2.
    - v1 to v3 only moved the deficit between the plan, the loop and the review.
    - A lever not yet tried: on long tasks a loop turn costs three to four times a short task's, because XING v2
-     sends it with no reasoning field and the provider then thinks at its default.
+     sends it with no reasoning field and the provider then thinks at its default. *Corrected December 15: thinking is
+     about a third of a long turn's cost; the rest is mostly input (section 5).*
 6. **The cart judgment is a third candidate, with mixed evidence.** On the replica the heavy judge approved
    carts that then failed as "request not met" in 31 of 149 cases, all on two tasks where the listing does not
    state a required property or nothing fits. In races XING v2 has the fewest "request not met" of the agents
@@ -446,6 +447,11 @@ MEASURED ([`out/loop_turn_cost.out`](out/loop_turn_cost.out), [`scripts/loop_tur
 - **So a long-task turn costs three to four times a short one**, and a long basket's loop costs $0.0083 at the
   median and up to $0.029. Under a ceiling of $0.0489 that is the money v1 to v3 kept moving between the plan, the
   loop and the review.
+  - *Correction, December 15 (the v5 review, section 6).* The "so" overstates thinking's part. In these runs, with
+    the provider's prompt cache, thinking is a median 32-38% of a long-task turn's cost. That is a median of about
+    $0.002 of a long basket's loop ($0.0031-0.0041 on average, up to about $0.017). The rest of the gap to short
+    turns is mostly the turn's input: long tasks carry longer contexts.
+    ([`../review-fork3-v5-wesley-2026-12-15/out/thinking_share.out`](../review-fork3-v5-wesley-2026-12-15/out/thinking_share.out))
 - **The run-cost rules name this lever** ("large tasks fit by spending less per step"). No version has tried it.
   Whether a long-task turn decides as well with less thinking is not known. A replay of logged turns, comparing the
   tool calls chosen, would show it for a few cents.

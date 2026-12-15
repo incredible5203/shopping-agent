@@ -1,0 +1,221 @@
+private/oro/forks/fork_3/agent_v5.py: the receipt check on recorded cart writes, races 50-54
+   bodies from local-runs/wesley-2026-12-15/race54/raw
+   bodies from local-runs/wesley-2026-12-14/race53/raw
+   bodies from harvest/race52-2026-12-13/raw
+   bodies from harvest/race52-2026-12-13/raw2
+   bodies from harvest/race51-2026-12-12/raw
+   bodies from harvest/race50-2026-12-11/raw
+   addition  refused directly         : 1547
+   addition  taken   after a cart read: 2
+   addition  taken   directly         : 39265
+   removal   refused directly         : 1060
+   removal   taken   directly         : 3985
+   additions whose answer carries a known refusal word (BEYOND_CAP, LIMIT, NO_SUCH_ID, call_issue, issue_text, problem_text): 9
+      race54 w-583a30c71c 3549b270-17e call 20: itemAdd {"amount": 3, "lineStep": "add", "product": "p-023700be0773"}
+         answer {"failure_message": "LIMIT"}
+         v5: refused
+      race54 w-08976aa5bd 93c8146e-3f7 call 39: set_to_cart {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-5bf43eafec20"}
+         answer {"failure": "BEYOND_CAP"}
+         v5: refused
+      race54 w-08976aa5bd 9e85841f-de8 call 40: set_to_cart {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-8faf0b5dee2b"}
+         answer {"failure": "BEYOND_CAP"}
+         v5: refused
+      race54 w-583a30c71c ddb0ea90-14d call 20: itemAdd {"amount": 3, "lineStep": "add", "product": "p-023700be0773"}
+         answer {"failure_message": "LIMIT"}
+         v5: refused
+      race54 w-d79724be2b e02968de-9c1 call 38: HoldToBasket {"BasketLines": [{"ProductCode": "p-0ac57a841fc4", "Units": 1}, {"ProductCode": "p-82759", "Units": 1}, {"Prod
+         answer {"call_issue": "E65"}
+         v5: taken after a cart read
+      race53 w-3c44694635 fff98fb9-169 call 82: set {"change": "append", "itemIdCode": "p-032b1113cfde5", "unitsTotal": 1}
+         answer {"problem_text": "Product absent from catalog."}
+         v5: taken
+      race52-2026-12-13 w-8e8aeb5759 bb33b4a1-628 call 66: hold_item {"stuff": [{"item_id": "p-4b96b6337ba8", "units_total": 2}, {"item_id": "p-2151279d9e5a", "units_total": 1}, {
+         answer {"fault_text": "NO_SUCH_ID"}
+         v5: refused
+      race50-2026-12-11 w-211220fc06 0e6bff5e-094 call 30: stashToCart {"fullRows": [{"item": "p-cf82782173e5", "lineNumber": 1}, {"item": "1", "lineNumber": 2}]}
+         answer {"issue_text": "E77"}
+         v5: taken after a cart read
+      race50-2026-12-11 w-211220fc06 7c02708e-8b4 call 33: stashToCart {"fullRows": [{"item": "Green Tea Loose Leaf (Ratatalu, p-717d56218203)", "lineNumber": 1}]}
+         answer {"issue_text": "E77"}
+         v5: taken
+   writes with positive evidence that the check refuses or sends to a cart read: 2602
+      race53 w-ee5000788d 00058ee5-d3f call 48 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-7a29b8deab31", "LineNumber": 2}, {"ChosenListingId": "p-bc4a353770b4",
+         answer {"amount_due_cost": 16312, "selection_items": [{"count": 2, "pid": "p-7a29b8deab31", "price": 5799, "product_name_text": "Morino IdeaCentre Everyday Tasks 24\" Full HD Al
+         v5: refused
+      race53 w-3c44694635 00b5e69a-4b8 call 44 (removal): set {"change": "remove", "itemIdCode": "p-11b6f4d94ae4", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-11b6f4d94ae4"}
+         v5: refused
+      race53 w-3c44694635 0178eec5-37f call 28 (removal): set {"change": "remove", "itemIdCode": "p-00a90a579c5a", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-00a90a579c5a"}
+         v5: refused
+      race53 w-3c44694635 01f3de2a-152 call 76 (removal): set {"change": "remove", "itemIdCode": "p-e630232c156b", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-e630232c156b"}
+         v5: refused
+      race53 w-3c44694635 01f3de2a-152 call 79 (removal): set {"change": "remove", "itemIdCode": "p-e630232c156b", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-e630232c156b"}
+         v5: refused
+      race53 w-3c44694635 01f3de2a-152 call 81 (removal): set {"change": "remove", "itemIdCode": "p-460a3262e709", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-460a3262e709"}
+         v5: refused
+      race53 w-3c44694635 01f3de2a-152 call 83 (removal): set {"change": "remove", "itemIdCode": "p-8da46b536e00", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-8da46b536e00"}
+         v5: refused
+      race53 w-3c44694635 023388a7-d78 call 51 (removal): set {"change": "remove", "itemIdCode": "p-81c87e84134f", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-81c87e84134f"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 89 (removal): set {"change": "remove", "itemIdCode": "p-6dc62b0824fd", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-6dc62b0824fd"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 90 (removal): set {"change": "remove", "itemIdCode": "p-3d5a30a33cf4", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-3d5a30a33cf4"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 91 (removal): set {"change": "remove", "itemIdCode": "p-0328b97ef174", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0328b97ef174"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 101 (removal): set {"change": "remove", "itemIdCode": "p-04f1042194cc", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-04f1042194cc"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 103 (removal): set {"change": "remove", "itemIdCode": "p-e089b4c9226f", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-e089b4c9226f"}
+         v5: refused
+      race53 w-3c44694635 03232ed1-b18 call 109 (removal): set {"change": "remove", "itemIdCode": "p-4ed5806947e9", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-4ed5806947e9"}
+         v5: refused
+      race53 w-3c44694635 052ea310-b8a call 49 (removal): set {"change": "remove", "itemIdCode": "p-0ee8d4a8eb8c", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0ee8d4a8eb8c"}
+         v5: refused
+      race53 w-3c44694635 052ea310-b8a call 74 (removal): set {"change": "remove", "itemIdCode": "p-0bc52e742aa2", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0bc52e742aa2"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 41 (removal): set {"change": "remove", "itemIdCode": "p-002b76b2988d", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-002b76b2988d"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 44 (removal): set {"change": "remove", "itemIdCode": "p-00a90a579c5a", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-00a90a579c5a"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 47 (removal): set {"change": "remove", "itemIdCode": "p-01b69d8f4d73", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-01b69d8f4d73"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 48 (removal): set {"change": "remove", "itemIdCode": "p-002b76b2988d", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-002b76b2988d"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 52 (removal): set {"change": "remove", "itemIdCode": "p-00a90a579c5a", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-00a90a579c5a"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 55 (removal): set {"change": "remove", "itemIdCode": "p-002b76b2988d", "unitsTotal": 3}
+         answer {"count": 0, "item_id": "p-002b76b2988d"}
+         v5: refused
+      race53 w-3c44694635 05856079-ed9 call 64 (removal): set {"change": "remove", "itemIdCode": "p-002b76b2988d", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-002b76b2988d"}
+         v5: refused
+      race53 w-ee5000788d 0638169f-311 call 45 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-70fbe5b39abc", "LineNumber": 2}, {"ChosenListingId": "p-a1261477d6c7",
+         answer {"amount_due_cost": 127369, "selection_items": [{"count": 2, "pid": "p-70fbe5b39abc", "price": 18299, "product_name_text": "Intel 12th N100 N5095 Windows11 DDR4 Mini PC"}
+         v5: refused
+      race53 w-3c44694635 06506bf8-88a call 100 (removal): set {"change": "remove", "itemIdCode": "p-6dc62b0824fd", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-6dc62b0824fd"}
+         v5: refused
+      race53 w-3c44694635 06506bf8-88a call 101 (removal): set {"change": "remove", "itemIdCode": "p-0328b97ef174", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0328b97ef174"}
+         v5: refused
+      race53 w-3c44694635 06506bf8-88a call 102 (removal): set {"change": "remove", "itemIdCode": "p-3d5a30a33cf4", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-3d5a30a33cf4"}
+         v5: refused
+      race53 w-3c44694635 06506bf8-88a call 103 (removal): set {"change": "remove", "itemIdCode": "p-36244c6064ba", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-36244c6064ba"}
+         v5: refused
+      race53 w-3c44694635 06506bf8-88a call 104 (removal): set {"change": "remove", "itemIdCode": "p-245fbf5f915b", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-245fbf5f915b"}
+         v5: refused
+      race53 w-3c44694635 06744f68-4b1 call 81 (removal): set {"change": "remove", "itemIdCode": "p-10014217e878", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-10014217e878"}
+         v5: refused
+      race53 w-ee5000788d 0716aebe-2c8 call 85 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-ee3ab5ad98f1", "LineNumber": 2}, {"ChosenListingId": "p-0c2724ff724b",
+         answer {"amount_due_cost": 179749, "selection_items": [{"count": 2, "pid": "p-ee3ab5ad98f1", "price": 34000, "product_name_text": "Intel N100 Compact Desktop Mini PC with 16GB D
+         v5: refused
+      race53 w-3c44694635 076cb4b0-b7d call 71 (removal): set {"change": "remove", "itemIdCode": "p-570c27981347", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-570c27981347"}
+         v5: refused
+      race53 w-3c44694635 076cb4b0-b7d call 73 (removal): set {"change": "remove", "itemIdCode": "p-6dc62b0824fd", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-6dc62b0824fd"}
+         v5: refused
+      race53 w-3c44694635 07904fac-baf call 71 (removal): set {"change": "remove", "itemIdCode": "p-3d64e6deddf0", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-3d64e6deddf0"}
+         v5: refused
+      race53 w-3c44694635 07904fac-baf call 73 (removal): set {"change": "remove", "itemIdCode": "p-01492915b60f", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-01492915b60f"}
+         v5: refused
+      race53 w-ee5000788d 07b5d34a-89c call 49 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-ee3ab5ad98f1", "LineNumber": 2}, {"ChosenListingId": "p-0e13a0afb2d1",
+         answer {"amount_due_cost": 157697, "selection_items": [{"count": 2, "pid": "p-ee3ab5ad98f1", "price": 34000, "product_name_text": "Intel N100 Compact Desktop Mini PC with 16GB D
+         v5: refused
+      race53 w-3c44694635 07d1ddea-c1d call 68 (removal): set {"change": "remove", "itemIdCode": "p-4487395eb309", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-4487395eb309"}
+         v5: refused
+      race53 w-3c44694635 07d1ddea-c1d call 86 (removal): set {"change": "remove", "itemIdCode": "p-0d483fea6227", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0d483fea6227"}
+         v5: refused
+      race53 w-3c44694635 0841f9dc-e58 call 23 (removal): set {"change": "remove", "itemIdCode": "p-0aa9d38a1508", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-0aa9d38a1508"}
+         v5: refused
+      race53 w-3c44694635 0841f9dc-e58 call 28 (removal): set {"change": "remove", "itemIdCode": "p-071511d0edfa", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-071511d0edfa"}
+         v5: refused
+      race53 w-ee5000788d 08598edb-7f6 call 101 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-b0eaab421865", "LineNumber": 2}, {"ChosenListingId": "p-fccc4ce34fd4",
+         answer {"amount_due_cost": 152202, "selection_items": [{"count": 2, "pid": "p-b0eaab421865", "price": 72991, "product_name_text": "Zenvo T500MVC-SSI53050-CB Desktop Computer - I
+         v5: refused
+      race53 w-3c44694635 087d3bba-c4b call 70 (removal): set {"change": "remove", "itemIdCode": "p-0bc52e742aa2", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0bc52e742aa2"}
+         v5: refused
+      race53 w-3c44694635 087d3bba-c4b call 75 (removal): set {"change": "remove", "itemIdCode": "p-05108088da11", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-05108088da11"}
+         v5: refused
+      race53 w-3c44694635 087d3bba-c4b call 77 (removal): set {"change": "remove", "itemIdCode": "p-741e36fc9934", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-741e36fc9934"}
+         v5: refused
+      race53 w-3c44694635 08af0691-2d6 call 66 (removal): set {"change": "remove", "itemIdCode": "p-3d64e6deddf0", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-3d64e6deddf0"}
+         v5: refused
+      race53 w-3c44694635 08af0691-2d6 call 72 (removal): set {"change": "remove", "itemIdCode": "p-01492915b60f", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-01492915b60f"}
+         v5: refused
+      race53 w-3c44694635 08af0691-2d6 call 73 (removal): set {"change": "remove", "itemIdCode": "p-32894068b525", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-32894068b525"}
+         v5: refused
+      race53 w-ee5000788d 08bb9240-0f8 call 60 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-c0f64a4e9e62", "LineNumber": 2}, {"ChosenListingId": "p-1116dd002d02",
+         answer {"amount_due_cost": 158955, "selection_items": [{"count": 2, "pid": "p-c0f64a4e9e62", "price": 65900, "product_name_text": "Morino V100q N100 8 GB DDR5-SDRAM 128 GB SSD M
+         v5: refused
+      race53 w-ee5000788d 08bb9240-0f8 call 69 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-c0f64a4e9e62", "LineNumber": 2}, {"ChosenListingId": "p-d553878e2d70",
+         answer {"amount_due_cost": 162885, "selection_items": [{"count": 2, "pid": "p-c0f64a4e9e62", "price": 65900, "product_name_text": "Morino V100q N100 8 GB DDR5-SDRAM 128 GB SSD M
+         v5: refused
+      race53 w-3c44694635 09111a42-9ca call 81 (removal): set {"change": "remove", "itemIdCode": "p-0ee8d4a8eb8c", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0ee8d4a8eb8c"}
+         v5: refused
+      race53 w-3c44694635 09111a42-9ca call 82 (removal): set {"change": "remove", "itemIdCode": "p-1a26266ee674", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-1a26266ee674"}
+         v5: refused
+      race53 w-3c44694635 09111a42-9ca call 83 (removal): set {"change": "remove", "itemIdCode": "p-0fe7715a1304", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-0fe7715a1304"}
+         v5: refused
+      race53 w-3c44694635 09fb1dbb-f15 call 50 (removal): set {"change": "remove", "itemIdCode": "p-02098b48b7e7", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-02098b48b7e7"}
+         v5: refused
+      race53 w-3c44694635 09fb1dbb-f15 call 51 (removal): set {"change": "remove", "itemIdCode": "p-0ee3a58de48b", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-0ee3a58de48b"}
+         v5: refused
+      race53 w-3c44694635 09fb1dbb-f15 call 52 (removal): set {"change": "remove", "itemIdCode": "p-0fee87c9f89c", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-0fee87c9f89c"}
+         v5: refused
+      race53 w-3c44694635 09fb1dbb-f15 call 57 (removal): set {"change": "remove", "itemIdCode": "p-952e7e5c9013", "unitsTotal": 4}
+         answer {"count": 0, "item_id": "p-952e7e5c9013"}
+         v5: refused
+      race53 w-ee5000788d 0a1003c1-436 call 114 (addition): SetToCart {"BasketLines": [{"ChosenListingId": "p-427eb8b46cfb", "LineNumber": 2}, {"ChosenListingId": "p-8eb262dfaaf5",
+         answer {"amount_due_cost": 109780, "selection_items": [{"count": 2, "pid": "p-427eb8b46cfb", "price": 46299, "product_name_text": "Max RAM 36GB Rom 1TB SSD Ultrabook Metal Compu
+         v5: refused
+      race53 w-3c44694635 0a24169e-def call 57 (removal): set {"change": "remove", "itemIdCode": "p-9f2b302d36eb", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-9f2b302d36eb"}
+         v5: refused
+      race53 w-3c44694635 0a24169e-def call 73 (removal): set {"change": "remove", "itemIdCode": "p-34de2f9c7845", "unitsTotal": 1}
+         answer {"count": 0, "item_id": "p-34de2f9c7845"}
+         v5: refused
+      race53 w-3c44694635 0a24169e-def call 77 (removal): set {"change": "remove", "itemIdCode": "p-4401abbb0a8c", "unitsTotal": 2}
+         answer {"count": 0, "item_id": "p-4401abbb0a8c"}
+         v5: refused

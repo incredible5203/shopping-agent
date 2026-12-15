@@ -1,0 +1,19 @@
+Part 1. several-line writes with the larger count first: world, tool, answer form; writes; v5 takes; v5 takes with the count key first
+   race 50:
+      w-211220fc06 stashToCart      count first        writes  349; v5 takes    0; with the count key first    0
+      w-9cae654f07 set_selection    count first        writes  307; v5 takes    0; with the count key first    0
+   race 51:
+      w-4b2b46dc39 selectionAdd     flag               writes  614; v5 takes  614; with the count key first  614
+      w-6000c8c0d8 HoldSelection    count first        writes  338; v5 takes    0; with the count key first    0
+      w-796213a602 setToCart        count first        writes  293; v5 takes    0; with the count key first    0
+   race 52:
+      w-0a1d70c915 HoldToBasket     flag               writes   38; v5 takes   38; with the count key first   38
+      w-8e8aeb5759 hold_item        other              writes    1; v5 takes    0; with the count key first    0
+      w-8e8aeb5759 hold_item        other number first writes  541; v5 takes  541; with the count key first    0
+   race 53:
+      w-ee5000788d SetToCart        count first        writes  255; v5 takes    0; with the count key first    0
+   race 54:
+      w-d79724be2b HoldToBasket     flag               writes  417; v5 takes  417; with the count key first  417
+
+Part 2. removals told by a word, answered with the line still listed with a count: the drop from the previous count
+   race 53 w-3c44694635 set: 32 removals; drops {1: 26, 2: 4, 3: 1, 4: 1}

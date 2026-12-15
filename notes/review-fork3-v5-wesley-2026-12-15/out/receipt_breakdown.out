@@ -1,0 +1,47 @@
+private/oro/forks/fork_3/agent_v5.py: the receipt check against the store, races 50-54
+   bodies from local-runs/wesley-2026-12-15/race54/raw
+   bodies from local-runs/wesley-2026-12-14/race53/raw
+   bodies from harvest/race52-2026-12-13/raw
+   bodies from harvest/race52-2026-12-13/raw2
+   bodies from harvest/race51-2026-12-12/raw
+   bodies from harvest/race50-2026-12-11/raw
+   writes by kind, the reference (positive evidence) and the check (taken):
+      addition reference no evidence check refused: 5
+      addition reference no evidence check taken  : 4
+      addition reference positive    check refused: 1542
+      addition reference positive    check taken  : 39263
+      removal  reference no evidence check taken  : 753
+      removal  reference positive    check refused: 20
+      removal  reference positive    check taken  : 4272
+   by race: tasks with recorded additions; tasks with an addition the check refuses although the store took it; runs (any version) with one
+      race50-2026-12-11: 90 tasks; 28 tasks; 387 runs
+      race51-2026-12-12: 90 tasks; 22 tasks; 482 runs
+      race52-2026-12-13: 90 tasks; 0 tasks; 0 runs
+      race53: 90 tasks; 15 tasks; 191 runs
+      race54: 90 tasks; 0 tasks; 0 runs
+   refused by the check with positive evidence, by cause:
+      addition count from a non-count argument ("lineNumber"): 349
+      addition count from a non-count argument ("NumberNeeded"): 338
+      addition first line's count for every line: 307
+      addition count from a non-count argument ("volume"): 293
+      addition count from a non-count argument ("LineNumber"): 255
+      removal  removal: the line still listed with a count: 20
+   by world and tool (count, kind, cause), with one example each:
+        349  addition | count from a non-count argument ("lineNumber") | w-211220fc06 stashToCart
+            {"fullRows": [{"item": "p-1d7d9fdab940", "lineNumber": 3}, {"item": "p-10f09fa11983", "lineNumber": 1}]}
+            answer {"basket_lines": [{"amount_total": 3, "catalog_product_id": "p-1d7d9fdab940"}, {"amount_total": 1, "catalog_product_id": "p-10f09fa11983"}]}
+        338  addition | count from a non-count argument ("NumberNeeded") | w-6000c8c0d8 HoldSelection
+            {"BasketLinesList": [{"ItemNumber": "p-9be1681e22f8", "NumberNeeded": 3}, {"ItemNumber": "p-6094a7cef38c", "NumberNeeded": 2}]}
+            answer {"order_amount_due": 1647, "your_bag": [{"id": "p-9be1681e22f8", "list_price": 543, "number": 3, "title": "Nomo Women's Chunky Gumsole, Grey Taupe), US 7.5"}, {"id": "p-6094a7cef38c", "list_price": 9,
+        307  addition | first line's count for every line | w-9cae654f07 set_selection
+            {"entries": [{"chosen_item": "p-d7248606bcbb", "item_amount": 2}, {"chosen_item": "p-daba360758bb", "item_amount": 1}]}
+            answer {"selection": [{"id": "p-d7248606bcbb", "item_count": 2}, {"id": "p-daba360758bb", "item_count": 1}]}
+        293  addition | count from a non-count argument ("volume") | w-796213a602 setToCart
+            {"orderLines": [{"itemCode": "p-7808ff7591a9", "volume": 2}, {"itemCode": "p-2afe2e454e7a", "volume": 1}, {"itemCode": "p-24ef723b5e94", "vo
+            answer {"basket_lines": [{"key": "p-7808ff7591a9", "qty_total": 2}, {"key": "p-2afe2e454e7a", "qty_total": 1}, {"key": "p-24ef723b5e94", "qty_total": 3}]}
+        255  addition | count from a non-count argument ("LineNumber") | w-ee5000788d SetToCart
+            {"BasketLines": [{"ChosenListingId": "p-7a29b8deab31", "LineNumber": 2}, {"ChosenListingId": "p-bc4a353770b4", "LineNumber": 2}, {"ChosenLis
+            answer {"amount_due_cost": 16312, "selection_items": [{"count": 2, "pid": "p-7a29b8deab31", "price": 5799, "product_name_text": "Morino IdeaCentre Everyday Tasks 24\" Full HD All-in-One Desktop Computer \u20
+         20  removal | removal: the line still listed with a count | w-3c44694635 set
+            {"change": "remove", "itemIdCode": "p-2fb735c54696", "unitsTotal": 1}
+            answer {"count": 3, "item_id": "p-2fb735c54696"}
