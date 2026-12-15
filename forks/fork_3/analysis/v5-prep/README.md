@@ -56,3 +56,28 @@ a call when the spend plus $0.008 (above the dearest recorded long-task turn, $0
 ## Result
 
 (Written after the run, below this line.)
+
+**The run** ([`out/replay_run.out`](out/replay_run.out), per-turn rows in [`out/replay.jsonl`](out/replay.jsonl),
+[`out/summary.json`](out/summary.json)): 165 calls, **$0.4968** spent; the limit stopped the run after 83 low and 82 off
+calls, before any control call. **82 turns** have both settings answered, above the 60 needed.
+
+| | recorded turns (the sample) | **low** | **off** |
+|---|---|---|---|
+| Turns read | 100 | 82 | 82 |
+| Tool calls agree with the recorded turn (name and arguments) | — | **29 (35.4%)** | **26 (31.7%)** |
+| Tool names agree | — | 44 (53.7%) | 41 (50.0%) |
+| Invalid calls | — | 0 | 0 |
+| Thinking tokens, median | 1,144 | 778 | 0 |
+| Seconds, median | 6.5 | 5.2 | **2.1** |
+| Cost, median | $0.0017 (with the runs' prompt cache) | $0.0031 (no cache) | $0.00285 (no cache) |
+
+**The reading, by the registered bar: R4 does not enter v5.** Neither setting reaches 90% agreement (35% and 32%).
+
+**What the run says beyond the bar** (reported, not judged):
+- **No control was run**, so how often the recorded setting itself repeats its own tool calls is not measured here.
+  The agreement figures therefore mix the setting's effect with the model's own variation between samples.
+- **Money.** Like for like (both without a cache), turning thinking off saves about $0.00025 a turn (8%): the turn's
+  cost is mostly its input. The premise that the long-task turn is dear because of its thinking is not supported by
+  this replay; the recorded runs' lower cost comes from their prompt cache.
+- **Time.** Off answers in 2.1 seconds at the median against 6.5 recorded; low in 5.2.
+
