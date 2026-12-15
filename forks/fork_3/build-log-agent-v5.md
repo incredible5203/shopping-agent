@@ -83,6 +83,7 @@ JC2's P, N, Dp) and [`run_wave_v5.sh`](analysis/v5-build/run_wave_v5.sh), at mos
 - **C enters v5** if the race-weighted heard (0.6 on P + Dp, 0.4 on N) rises by **4 or more of 112**, race-weighted
   passes are not lower at **z ≤ −2**, and no repaired cell (P, N, Dp) is lower at **z ≤ −2**. **Otherwise C stays
   out.** Cell A is reported only.
+- **The weighting, fixed in [`jc2_read_v5.py`](analysis/v5-build/jc2_read_v5.py) before any JC2 result was read**: the heard gain on the 112 scale is 4 × (0.3 dP + 0.3 dDp + 0.4 dN); race-weighted passes weigh each cell's wins and losses the same way (× 3, so equal weights give the plain sums), z = (W − L) / √(W + L).
 
 ### What follows
 
