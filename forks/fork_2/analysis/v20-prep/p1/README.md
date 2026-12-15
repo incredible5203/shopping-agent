@@ -38,3 +38,30 @@ reported, not judged. They are the reference for v20's runs (P2) and for G's tri
 - **v19 leads the source on three of the four cells, by 11 to 16 goals,** and is level on `KL4`. Wesley's F2 found
   the old cells' joined budgets behind part of the fork's lead. That part is now repaired (`tied_budgets`), and the
   lead remains.
+
+## Correction (December 15, after the fork_3 session's check of I3)
+
+**The "heard" figures above are wrong.**
+- **The finding.** The fork_3 session found that `ask_rule`'s `heard` counted only replies of kind `hidden_need`
+  ([request](../../../../../notes/fork-diagnostics-2026-12-15/replica-i3-fix-request-fork2-v20.md), F1). A reveal
+  drawn from the recorded qualifying replies has the kind `recorded`.
+- **Checked here.** The example world reproduces it: a recorded reveal text gives `heard` 0.
+- **Fixed** in `forks/fork_1/replica_basket.py`: a reply that is one of the point's reveal texts now counts.
+- **Recomputed** from the saved worlds, replayed through the fixed replica
+  ([`../i3/hearing_recount.py`](../i3/hearing_recount.py), [out](../i3/hearing_recount_p1.out)). Goals, whole baskets
+  and every part's category are unchanged.
+
+| Cell | Points asked, heard: v19 (as reported → corrected) | `ctl` (as reported → corrected) |
+|---|---|---|
+| `KL4` | 5, 2 → **5, 4** of 28 | 8, 5 → **8, 8** of 24 |
+| `KL6` | 6, 0 → **6, 5** of 28 | 2, 1 → 2, 1 of 24 |
+| `KP4` | 3, 1 → 3, 1 of 28 | 8, 1 → **8, 4** of 28 |
+| `KP6` | 2, 0 → **2, 2** of 28 | 5, 0 → **5, 1** of 28 |
+| `KP6`, v19f | 3, 0 → **3, 2** of 28 | — |
+
+**The line "Points are rarely asked by either arm …, and almost never heard"** becomes: points are rarely asked (2 to
+8 of 24 to 28). Once asked they are mostly heard where lists are answered (`KL`: 18 of 21), and about half the time
+where a pair is refused half the time (`KP`: 10 of 21). Over all cells: 28 of 42.
+
+[`baselines_summary.out`](baselines_summary.out) keeps the figures the runs saved; the corrected ones are in
+`hearing_recount_p1.out`.

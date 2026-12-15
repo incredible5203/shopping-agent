@@ -247,3 +247,16 @@ The bytes are frozen as `agent_v20.py` ([record](agent_v20.json); [out](analysis
 
 **Submission.** It is not part of this build. v18 is the submitted version. The decision is Kevin's as the fork's
 author, and the user's.
+
+### Correction to P2's hearing figures (December 15, after freezing)
+
+- **The fork_3 session found** that the repaired cells' `heard` count missed reveals drawn from the recorded replies
+  (F1 of its [request](../../notes/fork-diagnostics-2026-12-15/replica-i3-fix-request-fork2-v20.md)).
+- **The replica is fixed;** the frozen agent is not touched.
+- **P2's `KL6` and `KP6` worlds, replayed through the fixed replica**
+  ([out](analysis/v20-prep/i3/hearing_recount_p2.out)):
+  - v20's `KL6`: 6 points asked, **6 heard** (saved: 1);
+  - `KP6`: 1 asked, 0 heard (as saved).
+- **Unchanged:** goals, whole baskets and every part's category, so P2's results above stand.
+- **Not affected:** [cells_summary.out](analysis/v20-build/p2/cells_summary.out) keeps the saved figures. The table
+  above quotes no hearing figure.

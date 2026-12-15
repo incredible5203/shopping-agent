@@ -77,6 +77,11 @@ def _words(text):
     return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in re.findall(r"[a-z]+", str(text).lower()) if len(w) > 2}
 
 
+def _reveal_text(reply, need):
+    """Whether a reply is one of a held-back point's recorded reveal texts (its ``reveal`` or a key of ``reveals``)."""
+    return str(reply) in (set(need.get("reveals") or {}) | {need.get("reveal") or ""}) - {""}
+
+
 class ReplicaBasket(RW.ReplicaWorld):
     def __init__(self, tasks: list[str], variants=("race48_contract",), search: str = "observed"):
         steps = 30 * len(tasks) + 8
@@ -120,7 +125,7 @@ class ReplicaBasket(RW.ReplicaWorld):
         if ("not_followed" in self.variants and len(self.shopper_log) > before
                 and (self.shopper_log[-1].get("kind") in ("generic", "subject_decoy")
                      or (self.shopper_log[-1].get("kind") == "recorded"
-                         and not any(RW.SubjectShopper._is_reveal(self.replies[-1], need) for need in needs)))):
+                         and not any(_reveal_text(self.replies[-1], need) for need in needs)))):
             text, at = str(args.get("note_text") or ""), len(self.messages) - 1
             reply = RW.CONFUSED_REPLIES[int(RW._unit_draw("not_followed", self.tasks[index], text, at) * len(RW.CONFUSED_REPLIES))
                                         % len(RW.CONFUSED_REPLIES)]
@@ -144,7 +149,7 @@ class ReplicaBasket(RW.ReplicaWorld):
                     listed = RW.listed_properties(text)
                     if not listed or any(RW.names_property(listed[0], label) for label in labels if label):
                         led.add(n)
-                    if kinds.get(i) == "hidden_need":
+                    if kinds.get(i) == "hidden_need" or (i < len(self.replies) and _reveal_text(self.replies[i], need)):
                         heard.add(n)
         return {"points": len(needs), "asked": len(asked), "led": len(led), "heard": len(heard)}
 

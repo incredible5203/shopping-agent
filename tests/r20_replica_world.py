@@ -679,8 +679,8 @@ STORE_VARIANTS.update({   # fork_2 v20 plan, I3: repairs of the basket cells (We
     "no_pacing": "removes pacing_shopper from a preset: the request asks nothing about pace and lists are answered "
                  "(F4: 6 of 15 race worlds do not pace)",
     "not_followed": "baskets only: a message whose name the shopper holds nothing on gets a did-not-follow reply in race "
-                    "wording instead of a no-preference reply (F4: 89% of such one-name questions on tasks of several "
-                    "items)",
+                    "wording instead of a no-preference reply, every time: an upper bound of the race's rate (F4: 89% of "
+                    "such one-name questions on tasks of several items; 6% get no preference)",
     "ask_rule": "baskets only: a goal with a held-back point that no message routed to it named fails, whatever was "
                 "bought (the race's rule, F4); the verdict reports each goal's points asked, led and heard",
     "tied_budgets": "baskets only: each goal's text is introduced by its item ('For the <item>: ...'), so its amount "

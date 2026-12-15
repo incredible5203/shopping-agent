@@ -9,7 +9,8 @@ Cases:
                 reveals
   tied_budgets  every goal's text in the basket request starts "For the <item>:"
   ask_rule      a basket order of labelled-correct lines with no message: every goal with a held-back point fails
-                as point_not_asked; with a message naming each point routed to its goal, the goals stand as judged
+                as point_not_asked; with a message naming each point routed to its goal, the goals stand as judged;
+                and a recorded reply that is a reveal text of the point named counts as heard (added December 15)
 
 Usage (repository root):  python3 -I -B forks/fork_2/analysis/v20-prep/i3/variants_check.py
 """
@@ -116,6 +117,17 @@ def main():
             and all(asked[t][0] != 'point_not_asked' for t in with_points if asked[t][1] == asked[t][2]))
     record('ask_rule: correct lines with a point unasked fail; with every point asked they stand as judged', good,
            {'silent': silent, 'asked': asked})
+
+    # ask_rule's heard count: a reveal drawn from the recorded replies (kind `recorded`) counts as heard (the fork_3
+    # session's finding F1, December 15)
+    group4 = ['t-38edeb49f9', 't-4818b794cc', 't-4c419a2ae3', 't-52bddabbe7']
+    hb = RB.ReplicaBasket(group4, variants=('race48_contract', 'subject_shopper', 'ask_rule'))
+    k = group4.index('t-4c419a2ae3')
+    hb._contact_customer({'note_text': 'What style would you like for the shirt?'})
+    kind, reply = hb.shopper_log[-1]['kind'], hb.replies[-1]
+    record('ask_rule: a recorded reply that is a reveal text of the point named counts as heard',
+           kind == 'recorded' and RB._reveal_text(reply, hb.parts[k].task['hidden_needs'][0]) and hb.hearing(k)['heard'] == 1,
+           (kind, reply[:60], hb.hearing(k)))
 
     for name, ok, detail in RESULTS:
         print('ok ' if ok else 'BAD', name, '|', str(detail)[:300])

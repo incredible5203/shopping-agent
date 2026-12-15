@@ -18,6 +18,20 @@ items. **No paid call was made.**
 **The shared replica.** fork_3 (Kevin's session) uses the same files. The variants are opt-in, and the digests show
 the defaults unchanged.
 
+**I3 corrected (December 15), on the fork_3 session's check** ([request](../../../../notes/fork-diagnostics-2026-12-15/replica-i3-fix-request-fork2-v20.md),
+[reply](../../../../notes/fork-diagnostics-2026-12-15/replica-i3-fix-reply-fork2-v20.md)):
+- **F1, confirmed:** `ask_rule`'s `heard` missed reveals of kind `recorded`.
+  - **The fix:** a reply that is one of the point's reveal texts counts as heard.
+  - **P1 recomputed:** heard 28 of 42 asked points, not 10. Goals, whole baskets and categories are unchanged.
+- **F3, adopted:** `not_followed` uses the same strict reveal-text test instead of `_is_reveal`, which also accepts a
+  reply that merely names the field. In P1 and P2 no reply's kind changes.
+- **F2, decided:** `not_followed` stays at 100%. Its description now calls it an upper bound of the race's 89%.
+  Drawing at 0.89 would change the cells and need P1's and P2's baselines paid again.
+- **Checks after the fix:**
+  - the nine default digests are unchanged;
+  - the fork_3 session's 306 default-cell episodes replay identically;
+  - `variants_check.py` passes 7 of 7, with a new case for a recorded reveal.
+
 ## E, F and G
 
 | | Question | What was done (free) | Result |
