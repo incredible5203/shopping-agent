@@ -1,7 +1,6 @@
 # fork_3 update plan: agent v5 (December 15, 2026)
 
-Anthony's builder session. **Status: the plan, completed after Kevin's and Wesley's reviews of v4, for the user's
-approval. Nothing is built and nothing is paid until then.** It supersedes the
+Anthony's builder session. **Status: approved** (the user, December 15, translated: "I approve the v5 plan. Proceed with the build. I also approve the paid tests."). The build is under way. It supersedes the
 [draft](update-plan-agent-v5-draft-2026-12-15.md) (`6762cccd2`).
 
 **The instruction** (translated): "Put the re-test of C on cells closer to a race into the next version's plan draft,
