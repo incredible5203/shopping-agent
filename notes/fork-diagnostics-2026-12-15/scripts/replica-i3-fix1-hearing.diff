@@ -1,0 +1,10 @@
+79a80,84
+> def _reveal_text(reply, need):
+>     """Whether a reply is one of a held-back point's recorded reveal texts (its ``reveal`` or a key of ``reveals``)."""
+>     return str(reply) in (set(need.get("reveals") or {}) | {need.get("reveal") or ""}) - {""}
+> 
+> 
+147c152
+<                     if kinds.get(i) == "hidden_need":
+---
+>                     if kinds.get(i) == "hidden_need" or (i < len(self.replies) and _reveal_text(self.replies[i], need)):

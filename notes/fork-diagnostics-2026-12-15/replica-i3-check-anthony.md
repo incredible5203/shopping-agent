@@ -19,6 +19,9 @@ J3 + J4 and JC ran after it (07:19 UTC).
   v20's P1 runs the field reports 10 points heard; 28 routed replies are reveal texts of their points. The verdict of
   `ask_rule` does not use the field and is unaffected; reports that quote it understate hearing.
 
+**Follow-up.** The fix of F1, the corrected P1 figures and the decisions on F2 and F3 are put to the fork_2 v20
+session in [replica-i3-fix-request-fork2-v20.md](replica-i3-fix-request-fork2-v20.md).
+
 ## 1. What changed
 
 | Variant (opt-in) | File | Effect |

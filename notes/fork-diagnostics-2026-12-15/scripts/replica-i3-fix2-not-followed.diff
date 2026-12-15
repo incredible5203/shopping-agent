@@ -1,0 +1,4 @@
+128c128
+<                          and not any(RW.SubjectShopper._is_reveal(self.replies[-1], need) for need in needs)))):
+---
+>                          and not any(_reveal_text(self.replies[-1], need) for need in needs)))):
