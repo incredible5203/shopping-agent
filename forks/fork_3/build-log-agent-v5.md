@@ -6,7 +6,7 @@ Kept by Anthony's builder session.
 paid tests." Then: "When v5 is complete, submit v5 to race 55." The plan is
 [update-plan-agent-v5-2026-12-15.md](update-plan-agent-v5-2026-12-15.md).
 
-**Status.** Built; offline checks pass (below). Paid judges registered here before any paid call.
+**Status.** Built; offline checks pass; **J3 + J4 pass every binding bar; JC2 keeps C out; R4 out by its replay.** Frozen as `agent_v5.py` (below).
 
 ## The build
 
@@ -91,3 +91,41 @@ JC2's P, N, Dp) and [`run_wave_v5.sh`](analysis/v5-build/run_wave_v5.sh), at mos
   frozen, after the gate). Then the race readout, the hotkey check and the staging for race 55, whose qualifying closes
   at 19:00 UTC.
 - **The 103 bar fails**: the per-cell read comes first; nothing is frozen.
+
+## Paid judges: results (December 15, 10:58-11:29 UTC)
+
+**The wave**: 40 runs, every one exit 0, **$7.6821** spent of the $19.20 in limits. Ledger D-F3-v5: $7.6821 (and the
+R4 replay's $0.503).
+
+### J3 + J4 ([`judge34_read_v5.py`](analysis/v5-build/judge34_read_v5.py), [out](analysis/v5-build/out/judge34_read_v5.out))
+
+| | v4 | **v5** |
+|---|---|---|
+| One-item passes, of 120 (A / B / C / D) | 94 (26 / 20 / 27 / 21) | **91** (26 / 22 / 24 / 19) |
+| Complete baskets, of 33 (K2 / K3 / K4 / K5) | 14 (6 / 4 / 2 / 2) | **16** (7 / 5 / 3 / 1) |
+| **Together, of 153** | 108 | **107** |
+
+- **Binding bars: all pass.** 107 against the bar of 103. No error, hang or missing episode; no episode over 300
+  seconds. One episode above the ceiling (K5 `t-6fd2a792df+…`, $0.051998, $0.003142 over); its last call was a heavy
+  judgment (`claude-sonnet-5.5`, billed $0.0225), whose estimate is at least $0.0188: within it. No order after a
+  refused cart write; no ordered episode whose gate held.
+- **Within one seed's noise** (about ±5): level with v4. The reader's per-cell lines print "v3"/"v4" for v4/v5.
+- The K4 basket `t-b47de9595e+…` was ordered whole this time (4 of 4).
+
+### JC2 ([`jc2_read_v5.py`](analysis/v5-build/jc2_read_v5.py), [out](analysis/v5-build/out/jc2_read_v5.out))
+
+| Cell | heard v5 → C | passes v5 → C (C wins / losses, z) | first message with two properties v5 / C |
+|---|---|---|---|
+| P (pacing half) | 17 → 19 | 16 → 18 (4 / 2, +0.82) | 11 / 27 |
+| N (no pacing) | 22 → 24 | 17 → 19 (5 / 3, +0.71) | 14 / 27 |
+| Dp (P, confused) | 12 → 10 | 13 → 12 (6 / 7, −0.28) | 11 / 28 |
+| A (control) | 25 → 22 | 19 → 18 (0 / 1, −1.00) | 14 / 28 |
+
+- **By the registered rule C stays out:** the race-weighted heard gain is **+3.20**, under the 4 required. Race-weighted
+  passes lean towards C (z **+0.64**; P +0.82, N +0.71, Dp −0.28), so on cells closer to a race C did not cost passes,
+  unlike JC's pacing cells. A further test with more seeds would decide it; it is not part of v5.
+
+### What follows
+
+v5 without C is frozen; its readout is registered (`f7901670c`); the hotkey check and the staging follow in
+[the ledger](../../notes/submissions/fork3-v5-ridge-hot1-2026-12-15/README.md).
