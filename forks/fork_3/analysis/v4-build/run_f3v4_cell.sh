@@ -6,7 +6,7 @@
 # usage: run_f3_cell.sh OUT_ROOT CELL SEED LIMIT_USD ["TASK TASK ..."]
 set -u
 ROOT=/work/_tensor/oro/private/oro
-BUILD=__BUILD_COMMIT__
+BUILD=ab189881a73441f7248447ee5d1b9ad9dc90d194
 P=forks/fork_3/agent.py
 SHA=d0d250dd82ebdfc1932f79a0b56b14e45a51efafa683730c151cb65ca0ff1c8f
 OUT_ROOT=$1; CELL=$2; SEED=$3; LIMIT=$4

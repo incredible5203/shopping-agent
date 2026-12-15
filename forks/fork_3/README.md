@@ -33,6 +33,10 @@
   - Judges 3 and 4 (December 15, $3.72): every plan call and decline review answered. But the dearest long basket was
     again declined with an empty cart when its money ran out. Four and five goals came to 30 of 49, against v0's 33.
     Not proposed for freezing.
+- **v4** (v3 with A1, A2 and B of the [v4 plan](update-plan-agent-v4-2026-12-15.md); `d0d250dd…`, 898,014 bytes,
+  built in `ab189881a` by Anthony's builder session) passes its offline gates and fixtures; its paid judges J3 + J4
+  and JC are registered and not run ([build log](build-log-agent-v4.md)). The C arm (`cd35e31a…`,
+  `analysis/v4-build/agent_v4c.py`) enters only through JC. Not frozen.
 - **v0's race 54:** eliminated with a race score of 0.1775, against XING v2's 0.2286 (public status API). Its
   registered readout comes next.
 

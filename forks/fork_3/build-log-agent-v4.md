@@ -90,7 +90,7 @@ answers after step 92 are synthetic: **these are simulated continuations, not me
 account is checked with `analysis/v0-build/key_headroom.py` (numbers only); the runs start only with the run limits
 plus $1 left. No race may be running on the account behind the race hotkeys.
 
-**Runners**: [`run_f3v4_cell.sh`](analysis/v4-build/run_f3v4_cell.sh) (v4) and
+**Runners** (build commit `ab189881a`): [`run_f3v4_cell.sh`](analysis/v4-build/run_f3v4_cell.sh) (v4) and
 [`run_f3v4c_cell.sh`](analysis/v4-build/run_f3v4c_cell.sh) (the arm): v3's runner with the file, build commit, SHA-256
 and arm name changed. The cells and store variants are M0's.
 
