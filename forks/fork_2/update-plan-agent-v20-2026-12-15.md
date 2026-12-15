@@ -1,0 +1,236 @@
+# fork_2 update plan: agent v20 (draft, December 15, 2026)
+
+Anthony's builder session. **Status: a draft for the user's approval. Nothing is built.**
+
+**The instruction** (translated): "Write the v20 update plan draft." Before it, the user approved the v19 record
+corrections and asked (translated): "Even if the defects Codex found were in the fork already, now that their causes
+are known, shouldn't the problems whose fixes do not harm each other be fixed together?" This plan answers that
+question:
+- **it groups the defects** by cause and by the decision point each fix touches;
+- **it fixes together** the groups that do not interfere;
+- **it keeps behind a judge** the one fix that reverses a decision a race judge made.
+
+**Where it comes from.**
+- [The v19 review assessment](../../notes/review-fork2-v19-wesley-2026-12-15/assessment-anthony.md) (`1480aa03a`):
+  Codex's four offline defects on v19, v18 and back to v8.
+- [Kevin's Codex analysis](../../notes/fork-diagnostics-2026-12-15/fork_2-v19-analysis-Codex.md) and its probe.
+- [Wesley's v19 review](../../notes/review-fork2-v19-wesley-2026-12-15/review_AnthonyClaude.md) (R2, R4).
+- [The v17 review](../../notes/review-fork2-v17-2026-12-13/review_Anthony.md), section 2.1: `rebuild_cart` keeps P-A's
+  fill rule.
+
+**The starting point.** v19 (`agent_v19.py`, `23d81f9c…`, 789,004 bytes): frozen and reviewed, not submitted. v18 is
+the submitted version, and it was not eliminated in race 54 (raw 0.2000, rank 31, against `sasu_v8`'s 0.1889, rank 52).
+
+**The principle.**
+- **Unchanged.**
+  - A change removes a defect at its cause.
+  - Subtract before adding; reuse the agent's own machinery before writing new.
+  - A change whose effect is below one race's noise is judged on pre-registered mechanism measures.
+- **Several changes in one version,** as in v17. It stays judgeable because:
+  - each change has its own fixture and its own measure;
+  - changes that act at the same decision point are **one design**, not stacked changes (A and B);
+  - a change that reverses a race-judged decision enters only through its own pre-registered judge (E).
+
+## 1. The defects and their causes (all present before v19)
+
+Measured by Codex's probe, re-run on six versions
+([out](../../notes/review-fork2-v19-wesley-2026-12-15/out-anthony/codex_probe_by_version.out)). Every case is a
+**code checkout**: the loop ended without the model's own checkout (the spend guard, the loop cap or the clock), and
+`end_episode` → `finish` ordered.
+
+| Defect (probe) | v19 | Since | Cause in the code (v19 lines) |
+|---|---|---|---|
+| One unit held, two requested: one bought | bought one | v8 or earlier | `finish` (12788-12833) orders the cart it holds. The buy path's code checks are in `Loom.buy_holds` (13566): `line_faults` (11463) and `fix_counts` (10817). They answer the model's checkout call, and the code's own checkout never runs them |
+| Held line over the price cap: bought | bought | v8 or earlier | the same: `price_faults` (11508) is part of `line_faults` |
+| Dearer cardigan held, cheaper fitting one read, joint budget: declined | declined | v8 or earlier | `fill_short_cart` (11996) and `affordable_pick` (12012) fill missing items around the held lines. `proven_basket` (12969) takes a held candidate first (`held or pool`) and gives up when that basket breaks the budget. It never tries the basket without the held preference |
+| Approval required; the procedure verdict says "not done" twice and gives no call: checked out without asking (two messages left) | checked out | v8 or earlier | `CartGate.gate` (10534) nudges once, then reads "no call" as "nothing left to do" (`gate_ok`, `break`, returns go). The code's own approval question, `code_gate` (10624), runs only when the model gave no verdict at all |
+| Heavy cart verdict `{}`: the light verdict gets the heavy rights | rights given | v18 (change B) | `judged_check` (11819) falls back to the light verdict (`or got`) without saying so; `check_cart` infers the producer from `model_rows`. This is the route the v19 brief left open |
+| Held brown line, blue required, blue on hand: brown bought | bought brown | **v13** | v13's V1 removed `finish`'s `swap_ruled`, chosen by a pre-registered race judge (veto −64, narrow fix −23, V1 0 on races 49-51) |
+
+**The assumption that does not hold** (the first four): "the cart at the end has passed the buy path's checks". It
+has not when the loop ended without the model's checkout.
+
+**What it costs is not measured for races.** In v19's paid six-goal runs, two of the four starved episodes ordered
+straight after `starved`, with no check. None of the four was whole. The race replay of section 3 measures it.
+
+## 2. v20 = v19 + A + B + C + D, and E only if it passes its judge
+
+### A: the code's own checkout runs the buy path's code checks
+
+**Where.** `Ending.finish`, before the order gate and the checkout.
+
+**The change.** For the cart `finish` is about to order:
+1. **Quantities:** `fix_counts(count_fixes())`, the buy path's own code repair.
+2. **The remaining faults:** `line_faults(False)`, the buy path's test.
+3. **If a fault remains** (a line sold out, over a price cap or the budget, or stating a value the shopper rules out),
+   `finish` tries `order_proven` **first**: B's proven basket, fault-free by construction.
+4. **If that builds nothing,** `finish` orders as v19 does.
+
+**A repairs; it never declines.** It never turns an order into a decline: a cart it cannot repair is ordered as v19
+orders it.
+- **Why.** The budget reading can be wrong on baskets (F2 of the v18 review). Declining a cart that the agent wrongly
+  believes over budget would be a new harm.
+
+**Its reach.** `finish` is also reached:
+- by `sound_end` (12716), the conversion of a decline into a purchase;
+- by `agent_main`'s crash fallback.
+
+So A is judged on the decline path as well (section 3).
+
+### B: a held line that makes the whole basket impossible is reconsidered (one design with A)
+
+**Where.** `Ending.proven_basket`.
+
+**The change.**
+1. When the basket that prefers held candidates breaks the budget, `proven_basket` tries once more with the cheapest
+   proven candidate of each item. `proven_candidates` already applies the needs, the price cap, the budget, stock and
+   the refused set.
+2. If that basket fits, `order_proven` carts it: its existing `cart_basket`, then the gate, then the checkout.
+3. **The held preference stays for every basket that fits.** B adds no new selection rule.
+
+**`rebuild_cart` takes the same rule.**
+- **Why.** It is fork-only since v0. It rebuilds the cart from `ranked_fits`, which lets in unproven listings, after a
+  refused code checkout: P-A's widened rule, which DF removed from every other fill (v17).
+- **What it has done.** It has never run: there is no `cart_rebuilt` event in any of the 91 run folders under
+  `forks/fork_2/eval/`, nor in v19's six-goal runs.
+- **The change.** It takes B's candidates, proven only. If B's path covers its case, it is removed instead; the build
+  decides, by the first-pass rule that no unreachable branch is left.
+
+### C: at the approval step, "not done" with no call is not a pass
+
+**Where.** `CartGate.gate`.
+
+**The change.** After the one nudge, a verdict that still lists unproven steps and gives no call goes to
+`code_gate(stage, steps, said)`, the code's own approval question. `code_gate`:
+- asks only steps that need a message;
+- asks only while messages and steps remain;
+- honours forbidden messages;
+- reads a hold reply as a hold.
+
+**Its reach.** `gate('order')` is called by:
+- `carry_plan` (12378);
+- `finish` (12802);
+- `order_proven` (13028);
+- `swap_checkout` (13385).
+
+So C also acts on the model's own checkout. It is judged on the suite's approval checks (`approval_proof`,
+`authority_r1_r2`, `process_steps`, `order_gate`), which must not change except where this case is reached.
+
+**Why it matters in races.** `process_requirement_missed` is the largest failure category in every harvested race,
+34-47% of every agent's runs in races 50-53 (section 3). C covers one narrow route into it. Its share is not known, and no replay can
+show it: the gate needs model replies.
+
+### D: the cart verdict carries its producer
+
+**Where.** `Runtime.ask_models`, `CartCheck.judged_check` and `CartCheck.check_cart`.
+
+**The change.**
+- `ask_models` records which model's reply it returned. A cached reply has no producer and counts as not heavy, as in
+  v18.
+- `judged_check` returns the verdict with its producer, and `check_cart` reads `by_heavy` from it.
+- **Removed:** the `model_rows` filter (v18's `answered` and v19's E). One rule replaces two.
+
+**Fixtures:**
+- `review_unread` stays 8 of 8;
+- the empty-object case of Codex's probe gives no heavy rights.
+
+### E (only through its judge): a positive contradiction at the code's own checkout
+
+**The change.** In A's fault test, a cart line whose record states another value for a wanted property is a fault.
+That routes the code checkout to `order_proven` first. It uses `ruled_out(…, absent=False)`, the form V1c gave
+`cart_sound`: a record that states another value or an excluded value counts; a missing key does not.
+
+**Why behind a judge.** It reverses part of v13's V1, which a race judge chose. It enters only if it passes its own bar
+(section 3, item 6). It is built as a separate step after A-D, and dropped as VR was in v17 if it fails.
+
+## 3. The judge (pre-registered; scripts committed before the build)
+
+**Offline:**
+1. **The standard gates:**
+   - the build gate;
+   - binding check 2;
+   - originality: substantive reachable changes, none unreached.
+2. **One suite runner** (Wesley's R4) against v19, line by line: the 46 checks, `starved_loop`, `review_unread` and
+   `selfcheck_v19`. Every changed output must be an end-path or gate decision, and each is listed.
+3. **The fixtures:** Codex's nine finish cases and the empty verdict, each from both cart states (empty and held), as
+   Codex asks.
+
+   | Case | v20 must |
+   |---|---|
+   | short | buy 2 units |
+   | joint, dearer held | buy the cheaper cardigan and the hoodie |
+   | approval | send the code's approval question before the checkout |
+   | empty verdict | give no heavy rights |
+   | over budget with no fitting alternative | stay as v19 (ordered) and be recorded as such |
+   | correct, empty cart, joint (none held or cheaper held) | stay unchanged |
+   | wrong colour | stay unchanged unless E enters |
+4. **The cross-replay of v19's smoke** (run80, run81): every divergence starts at an end-path or gate event.
+5. **The end-path race replay** (`analysis/v17-build/finish_replay.py`, made to take v19 and v20).
+   - **Races:** 49-53, and 54 when its harvest is in.
+   - **The accounting:** E2's, at the runs' steps and with 20 steps left.
+   - **The bars, for A and B:**
+     - net at least v19's in every race at both step counts;
+     - **no ending turns from an order into a decline;**
+     - declines not above v19's.
+6. **E's own bar,** on the same replay: net with E at least net without E in every race, and harms not above in any
+   race. If it fails, E is removed and recorded.
+7. **The decline-path replay** (`analysis/v17-build/decline_replay.py`), because `sound_end` reaches A: net at least
+   v19's in every race.
+
+**Paid** (only on the user's word):
+- **What runs:** the smoke (30 replica tasks and six four-goal baskets) and the six-goal baskets at seeds 0-3. That
+  cell starved in 4 of 16 episodes, which is where the code checkout runs.
+- **The bars:** v19's eight bars, with bar 8 as Wesley corrected it.
+- **Reported:** every code checkout with its repair events, and any order holding a fault that A's test knows.
+- **Cost:** about $0.90, with limits of $2.02.
+
+**In races** (a dated addendum before any submission). Baselines from races 50-53
+([`analysis/v20-plan/end_path_baselines.py`](analysis/v20-plan/end_path_baselines.py),
+[out](analysis/v20-plan/end_path_baselines.out)), as `train` / `sasu_v8` / field median:
+
+| Measure | 50 | 51 | 52 | 53 |
+|---|---|---|---|---|
+| `process_requirement_missed` | 69 / 65 / 71 | 70 / 62 / 69 | 67 / 65 / 69 | 76 / 85 / 84 |
+| Declines that failed | 33 / 28 / 26 | 57 / 56 / 45 | 33 / 30 / 31 | 66 / 48 / 45 |
+| Orders failed `request_not_met` | 4 / 6 / 6 | 7 / 3 / 5 | 9 / 11 / 8.5 | 3 / 3 / 5 |
+| `did_not_finish` | 0 / 0 / 0 | 0 / 0 / 0 | 4 / 0 / 0 | 0 / 0 / 0 |
+
+- **A and B predict** failed declines no higher against `sasu_v8` than v18's in race 54.
+- **C's effect** cannot be told apart in `process_requirement_missed`. It is reported, not judged.
+
+## 4. Not in v20
+
+| Item | Why not | When |
+|---|---|---|
+| **F. The loop's estimate** (Wesley's R2: a starved basket stops with a fifth of its line unspent; the estimate is 7-9 times the call's cost) | It touches the run-cost statement "an episode ends above its line by no more than its last call's estimate" | **The user's decision.** If the user decides, it can join v20 as its own change with its own fixture and the paid bars 5 and 6 |
+| **G. Question allocation on baskets** (Codex's section 2) | Part of what K6 measures is the cell itself: it refuses every list, and names with "or" (F4) | After the test-tooling repairs of F2 and F4, judged on race bodies |
+| **H. `process_requirement_missed`** | The largest failure category in every race, and `train` is level with `sasu_v8`. No root-cause analysis exists | An analysis first, from race bodies. It may outweigh everything above |
+| **Race 54's readout** for v18 (Wesley's D1-D5) | No harvest of race 54 is in the workspace | When it is harvested. Its D2 decides whether F comes before the rest |
+
+## 5. Order and spend
+
+1. **The user approves this plan,** with the decision on F.
+2. **The instruments come first,** committed before the build:
+   - the one suite runner;
+   - the fixtures of section 3, item 3;
+   - `finish_replay.py` and `decline_replay.py` made to take v19 and v20;
+   - E's judge script.
+3. **The build:** A+B, C and D, each applied by its own script in that order, each checked by the suite. Then E as a
+   separate step, kept only if its judge passes.
+4. The offline gates and the judge.
+5. The paid step (the user's word), then the freeze and the reviews.
+
+**Spend.**
+- **The ledger.** D-F2-1 is at $26.4053 of $27.
+- **What it needs.** The paid step needs about $0.90, with limits of $2.02, so a raise to about $28.50.
+- **The key and its account** are the user's to name.
+
+## 6. Decisions
+
+| Item | Decision |
+|---|---|
+| This plan (A+B, C, D; E behind its judge) | open: the user |
+| F, the loop's estimate | open: the user |
+| The raise of D-F2-1 for the paid step | open: the user, with the word for paid runs |
+| Who builds v20 | open: the user (Anthony's session built v19) |
+| The submission of any version | Kevin as the fork's author, and the user |
