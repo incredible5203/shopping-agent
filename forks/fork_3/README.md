@@ -9,7 +9,7 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-15, about 00:55 UTC).**
+**Status (2026-12-15, about 02:35 UTC).**
 - **v0** is frozen as [`agent_v0.py`](agent_v0.py) ([record](agent_v0.json), [build log](build-log-agent-v0.md)) and
   races in race 54 as `me` on `ridge`/`hot1`.
   - Wesley's [v0 review](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md) found that its plan call
@@ -30,7 +30,11 @@
   offline gates pass ([build log](build-log-agent-v3.md)).
   - The replay of every logged light decline review at "low" answered 45 of 45
     ([v3-prep](analysis/v3-prep/README.md)). The user approved the one 20.27-second basket call as an exception.
-  - Judges 3 and 4 are registered and wait for the evaluation account to be refilled.
+  - Judges 3 and 4 (December 15, $3.72): every plan call and decline review answered. But the dearest long basket was
+    again declined with an empty cart when its money ran out. Four and five goals came to 30 of 49, against v0's 33.
+    Not proposed for freezing.
+- **v0's race 54:** eliminated with a race score of 0.1775, against XING v2's 0.2286 (public status API). Its
+  registered readout comes next.
 
 ## Selection
 
