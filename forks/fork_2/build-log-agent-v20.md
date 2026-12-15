@@ -133,3 +133,80 @@ were v19's, no v20 path existed, and nothing of fork_2 was uncommitted.
   or unorderable is counted as neither a rescue nor a harm, because the replay's store cannot tell.
 - **Under it,** both races' nets equal v19's, and every replay bar passes.
 - **Until the user decides,** v20 is built and not frozen, and P2 waits.
+
+### The correction: approved, applied, and found incomplete
+
+**The user's decision** (translated): "I approve the replay correction; go on to P2."
+
+**The approved rule, applied as worded** ([`judge_replays_corrected.py`](analysis/v20-build/judge_replays_corrected.py)
+`--rule approved`, [out](analysis/v20-build/out/judge_replays_corrected_approved.out)): **races 50 and 51 still fail
+by one.**
+- Among the runs whose ending differs, two of v19's endings are **harms** that also order a line the run had seen go
+  out of stock:
+  - race 50, `t-49b5b0880c` paper 0;
+  - race 51, `t-0b7b9d5f91` `sasu_v8` 1.
+- The rule drops them as "neither", which raises v19's net while v20's real harm on the same run stays.
+- **This session's proposal checked only the lost rescues, so its "every replay bar passes" was wrong.**
+
+**A refined rule, for the user's decision** (`--rule refined`,
+[out](analysis/v20-build/out/judge_replays_corrected_refined.out)).
+- **The rule.** An order of a line that the run saw go out of stock or become unorderable fails at the store. So it
+  cannot rescue a failing run, but it still harms a passing run, because that run would no longer pass.
+- **Under it,** every end-path net bar passes in races 49-53, in both modes and at both step counts.
+- **Unchanged by either rule:** the other replay bars (no order turned into a decline, declines not above v19's, the
+  decline path).
+
+**The freeze waits for that decision.** P2 runs meanwhile, as instructed. It measures the bytes, not this
+instrument.
+
+## P2: the paid runs on v20's bytes
+
+**The word.** "I approve the replay correction; go on to P2."
+
+**The key and the account.**
+- **The key** is the one the user registered.
+- **The headroom before the runs** (08:10 UTC): $150.82 left on the account.
+- **Another user of the key.** Its use had risen by about $7.56 more than P1 accounts for. Another session appears
+  to use the same key.
+
+**The runs.** 14 runs, from build `346764665`, artifact `5bd97c54…`, 08:10-08:30 UTC. Every run exited 0.
+**The cost was $1.6543**, and the ledger D-F2-1 now stands at $32.1650 of $43. The cell runs are in
+`/work/_tensor/oro/local-runs/anthony-2026-12-15/p2/`.
+
+| Run | What | Cost | Result |
+|---|---|---|---|
+| run82-f2v20-subject-replica | the 30 replica tasks (`replica_eval.py … --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | $0.3751 | **28/30** (v19 27/30) |
+| run83-f2v20-basket4-subject | six four-goal baskets (`fork_eval.py … --limit-usd 0.22 … --replica-basket 4 --replica-variants subject_shopper`) | $0.0868 | **18/24 goals** (v19 18/24), 2/6 whole |
+| `K6`, `KL6`, `KP6` × seeds 0-3 | `run_cell_v20.sh`, limit $0.30 a run | $1.1924 | below |
+
+**The bars** ([`run_lines.py`](analysis/v20-prep/run_lines.py) with bar 8 as Wesley corrected it;
+[out](analysis/v20-build/p2/run_lines.out)): **all eight pass.**
+- 84 episodes and 1,401 calls, all answered; no episode above $0.0489.
+- Six episodes starved, each with one refusal and one `starved` entry.
+
+**F on v20's bytes** ([`f_bars.py`](analysis/v20-prep/f-trial/f_bars.py), [out](analysis/v20-build/p2/f_bars.out);
+[`f_mechanism.py`](analysis/v20-prep/f-trial/f_mechanism.py), [out](analysis/v20-build/p2/f_mechanism.out)):
+- 200 light loop calls were made at F's estimate; none cost more than it.
+- F let through 25 loop calls that v19 would have refused, in 11 episodes.
+- Starved episodes on `K6` + `KP6`: 3, against v19's 7.
+
+**The smoke against v19's (run80, run81)** ([out](analysis/v20-build/p2/smoke_compare.out)):
+- **Gained:** `t-3254025544`, `t-e622afe641`, and basket 1's `t-108fbf1075`.
+- **Lost:** `t-6d9462687c` and basket 6's `t-b47de9595e`, both traced
+  ([`smoke_losses.py`](analysis/v20-build/p2/smoke_losses.py), [out](analysis/v20-build/p2/smoke_losses.out)).
+  - No v20 change acted in either episode: no A, B or C event, no `starved` entry, and no loop call F let through.
+  - Both part from v19 at the light model's first reading of the request (`brief`, `item_budgets`).
+  - **This is variance.**
+
+**The cells against v19's and the source's baselines** (reported, not judged;
+[out](analysis/v20-build/p2/cells_summary.out)):
+
+| Cell | v20: goals / whole / declined | v19 | `ctl` (the source) |
+|---|---|---|---|
+| `K6` | 51 of 96 / 0 / 3 | 54 / 1 / 2 | (not run) |
+| `KL6` (lists answered) | **72** of 96 / **2** / **0** | 61 / 0 / 2 | 49 / 0 / 3 |
+| `KP6` (a pair refused half the time) | 66 of 96 / 1 / 0 | 66 / 1 / 0 | 50 / 0 / 3 |
+
+**The reading.** Two runs of the same bytes on sixteen baskets differ by about five goals, so these are not a
+measured gain. The direction is the one the end-path changes aim at: on `KL6`, two baskets are whole against none,
+and no basket is declined, against two.
