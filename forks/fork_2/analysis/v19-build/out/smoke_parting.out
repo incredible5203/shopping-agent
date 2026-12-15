@@ -1,0 +1,33 @@
+===== t-3254025544: v18 run78-f2v18-subject-replica, v19 run80-f2v19-subject-replica
+  v19: starved entries 0; unread heavy check.judges rows 0
+  first parting at event 1 (v18: forbidden, v19: forbidden)
+    v18 0 {'kind': 'brief_conflicts', 'found': []}
+    v19 0 {'kind': 'brief_conflicts', 'found': []}
+    v18 1 {'kind': 'forbidden', 'steps': [{'step': "Offering a substitute product when the requested cola isn't found", 'approval': False}]}
+    v19 1 {'kind': 'forbidden', 'steps': [{'step': 'Offering a substitute product when the requested cola is not found', 'approval': False}]}
+    v18 2 {'kind': 'brief', 'brief': {'items': [{'name': 'cola', 'shelf': '', 'quantity': 1, 'budget': 126, 'pick': 'any', 'musts': ['pack type: one can or one bottle']}], 'budget': 126, 'budget_unit': 'US cents', 'budget_scope': 'total', 'in_stock_only': True, 'pick': 'any', 'pick_measure': '', 'messages': 3
+    v19 2 {'kind': 'brief', 'brief': {'items': [{'name': 'cola', 'shelf': '', 'quantity': 1, 'budget': 126, 'pick': 'any', 'musts': ['pack type: one can or one bottle, not a multipack']}], 'budget': 126, 'budget_unit': 'US cents', 'budget_scope': 'total', 'in_stock_only': True, 'pick': 'any', 'pick_measure': 
+    v18 3 {'kind': 'turn', 'text': '', 'calls': [{'name': 'find_goods', 'arguments': '{"free_search_for":"cola single can bottle"}'}]}
+    v19 3 {'kind': 'turn', 'text': '', 'calls': [{'name': 'find_goods', 'arguments': '{"free_search_for":"cola"}'}]}
+===== t-e622afe641: v18 run78-f2v18-subject-replica, v19 run80-f2v19-subject-replica
+  v19: starved entries 0; unread heavy check.judges rows 0
+  first parting at event 2 (v18: brief, v19: brief)
+    v18 1 {'kind': 'forbidden', 'steps': [{'step': 'Offering a substitute product when nothing matches the request', 'approval': False}]}
+    v19 1 {'kind': 'forbidden', 'steps': [{'step': 'Offering a substitute product when nothing matches the request', 'approval': False}]}
+    v18 2 {'kind': 'brief', 'brief': {'items': [{'name': "women's sweater or cardigan", 'shelf': '', 'quantity': 1, 'budget': None, 'pick': 'any', 'musts': ['material: polyester']}], 'budget': 3250, 'budget_unit': 'US cents', 'budget_scope': 'total', 'in_stock_only': True, 'pick': 'any', 'pick_measure': '', '
+    v19 2 {'kind': 'brief', 'brief': {'items': [{'name': 'sweater or cardigan', 'shelf': '', 'quantity': 1, 'budget': None, 'pick': 'any', 'musts': ['material: polyester', "audience: women's"]}], 'budget': 3250, 'budget_unit': 'US cents', 'budget_scope': 'total', 'in_stock_only': True, 'pick': 'any', 'pick_me
+    v18 3 {'kind': 'turn', 'text': '', 'calls': [{'name': 'find_goods', 'arguments': '{"free_search_for":"women\'s polyester sweater cardigan"}'}]}
+    v19 3 {'kind': 'turn', 'text': '', 'calls': [{'name': 'find_goods', 'arguments': '{"free_search_for":"women\'s polyester sweater"}'}, {'name': 'find_goods', 'arguments': '{"free_search_for":"women\'s polyester cardigan"}'}]}
+    v18 4 {'kind': 'shape', 'tool': 'find_goods', 'shape': {'rows': 'listings_set', 'count': 'count_count', 'next': 'further', 'next_arg': 'token_token', 'price': 'price', 'stock': 'stock_ok'}}
+    v19 4 {'kind': 'shape', 'tool': 'find_goods', 'shape': {'rows': 'listings_set', 'count': 'count_count', 'next': 'further', 'next_arg': 'token_token', 'price': 'price', 'stock': 'stock_ok'}}
+===== t-dea5de2a48: v18 run79-f2v18-basket4-subject, v19 run81-f2v19-basket4-subject
+  v19: starved entries 0; unread heavy check.judges rows 0
+  first parting at event 4 (v18: brief, v19: brief)
+    v18 3 {'kind': 'calls_scaled', 'items': 4, 'all_calls': 108, 'loop_calls': 78}
+    v19 3 {'kind': 'calls_scaled', 'items': 4, 'all_calls': 108, 'loop_calls': 78}
+    v18 4 {'kind': 'brief', 'brief': {'items': [{'name': "women's sweater or cardigan", 'shelf': '', 'quantity': 1, 'budget': 4800, 'pick': 'cheapest', 'musts': ['colour: brown']}, {'name': 'hoodie', 'shelf': 'sweatshirts and hoodies', 'quantity': 1, 'budget': 8450, 'pick': 'any', 'musts': ['colour: blue']}, 
+    v19 4 {'kind': 'brief', 'brief': {'items': [{'name': "women's sweater or cardigan", 'shelf': '', 'quantity': 1, 'budget': 4800, 'pick': 'cheapest', 'musts': ['colour: brown']}, {'name': 'hoodie', 'shelf': 'sweatshirts and hoodies', 'quantity': 1, 'budget': 8450, 'pick': 'any', 'musts': ['colour: blue']}, 
+    v18 5 {'kind': 'shape', 'tool': 'find_goods', 'shape': {'rows': 'listings_set', 'count': 'count_count', 'next': 'further', 'next_arg': 'token_token', 'price': 'price', 'stock': 'stock_ok'}}
+    v19 5 {'kind': 'shape', 'tool': 'find_goods', 'shape': {'rows': 'listings_set', 'count': 'count_count', 'next': 'further', 'next_arg': 'token_token', 'price': 'price', 'stock': 'stock_ok'}}
+    v18 6 {'kind': 'widen', 'ids': ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-6e26e23b419e', 'p-e7cf7ce1262b'], 'opened': 4}
+    v19 6 {'kind': 'widen', 'ids': ['p-10dea96f8a77', 'p-3cd39e875c73', 'p-6e26e23b419e', 'p-e7cf7ce1262b'], 'opened': 4}

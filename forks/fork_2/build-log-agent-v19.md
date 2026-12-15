@@ -123,18 +123,93 @@ brief's checks: the edges of the code as written, and the rules around it that m
   8's reading.
 - **The script was not changed here.**
 
-## The paid steps (brief, section 5): not run
+## The paid steps (brief, section 5)
 
-There is no word from the user for paid runs, and fork rule 8 requires none. They also need:
-- a key the user names, on an account that is not the one behind the team's hotkeys (race 54);
-- credit that the brief found short: $3.50 on December 14 at 19:32 UTC, against $5.02;
-- no other paid run in flight;
-- a decision on bar 8 (above).
+**The instructions** (December 15, translated):
+- "Run the paid smoke and the six-goal baskets first."
+- On the key: "I will register an OpenRouter key for the paid judging; give me the commands." Then: "I have
+  registered the key. Proceed."
+
+**The key.** The user wrote it to `/home/anthony/.oro-openrouter-key` (mode 600, owner `anthony`). It is not
+recorded here.
+
+**The account: a stop, then the user's decision.**
+- **What the headroom check read** ([`key_headroom.py`](../../notes/fork2-v19-wesley-2026-12-14/scripts/key_headroom.py),
+  02:03 UTC, numbers only):
+  - the key: $17.81 used of its $250.00 limit;
+  - the account: $995.99 used of $1,163.00 of credit, **$167.01 left**;
+  - exit 0 for the wave's $2.02 plus $3.
+- **The credit total equals that of the account behind the team's hotkeys** ($1,163.00 in the
+  [v18 ledger](../../notes/submissions/fork2-v18-emerald-hot2-2026-12-14/README.md), $981.80 used at 14:28 UTC on
+  December 14). Section 5.1 of the brief and the v18 ledger rule out local paid runs on that account while race 54
+  runs, so this session stopped and asked.
+- **The user's decision** (translated): "Race 54's evaluation has already finished. Proceed with this key."
+
+**The ledger.** D-F2-1 was at $25.5053 of $27.
+- The wave's run limits come to $2.02. The user gave the word to run after being told this, and that the expected
+  spend was about $0.90.
+- **The wave spent $0.9000, which leaves the ledger at $26.4053 of $27.**
+
+| Run | When (UTC) | What | Bytes | Cost | Result |
+|---|---|---|---|---|---|
+| run80-f2v19-subject-replica | 02:08-02:23 Dec 15 | Smoke on the bytes to freeze (`23d81f9c`, build `fd1b8e044`): the subject-shopper replica, 30 tasks (`replica_eval.py ... --limit-usd 0.60 --workers 1 --per-episode-calls 120 --store-variants subject_shopper`) | 789,004 | $0.4016 | **27/30**; 432 calls, all answered |
+| run81-f2v19-basket4-subject | 02:08-02:18 Dec 15 | The same bytes: six four-goal baskets (`fork_eval.py --replica-basket 4 --replica-variants subject_shopper --limit-usd 0.22 --workers 1 --per-episode-calls 120`) | same | $0.1069 | **18/24 goals**, 2/6 complete; 105 calls, all answered |
+| K6-v19-s0 … s3 | 02:08-02:17 Dec 15 | Six-goal baskets, seeds 0-3, with `run_cell_v18.sh` (limit $0.30 a run), in `/work/_tensor/oro/local-runs/anthony-2026-12-15/v19k6/` | same | $0.3915 | 16 episodes, 1 whole basket; 298 calls, all answered |
+
+### The eight bars: all pass
+
+([`run_lines.py`](../../notes/fork2-v19-wesley-2026-12-14/scripts/run_lines.py),
+[out](analysis/v19-build/out/run_lines.out); exit 0, "every bar judged passes", runs 6 of 6.)
+
+- **Bars 1 to 7:**
+  - every run whole;
+  - no 402 or 403, and no other non-200 status at all (835 calls);
+  - no error, hang, costless episode or crash;
+  - every run on `23d81f9c…`;
+  - the dearest episode $0.0396, below $0.0489;
+  - the most spent after a heavy call $0.0241, below $0.0377;
+  - no episode of 300 seconds or more.
+- **Bar 8, F on v19's own bytes:** the guard refused the loop's call in **4 episodes**, as the brief expected
+  ("about 4"). All four are the same six-goal basket, one in each seed.
+
+| Seed | Refusal at | Episode ended | Loop call refused | `starved` entries | Pass by code | Ending |
+|---|---|---|---|---|---|---|
+| 0 | 174.0 s | 174.0 s | once | 1 | no | ordered (incomplete) |
+| 1 | 169.0 s | 169.0 s | once | 1 | no | declined |
+| 2 | 150.0 s | 150.0 s | once | 1 | no | declined |
+| 3 | 162.1 s | 162.2 s | once | 1 | no | ordered (incomplete) |
+
+- **F does what section 2.2 says.** There is one refusal, the state is recorded once, and the episode ends at once
+  through the finish. Each refusal came more than $0.004 under the line, so the pass by code did not run.
+- **The bar-8 sequence that the self-review found** (a refused `note` pair directly before the loop's refusal, after
+  a turned-back finish) did not occur.
+
+### The smoke against v18's (run78, run79)
+
+([smoke_compare.out](analysis/v19-build/out/smoke_compare.out))
+
+| Measure | v19 (run80, run81) | v18 (run78, run79) |
+|---|---|---|
+| Correct of 30 | 27 | 28 |
+| Basket goals of 24 | 18 | 19 |
+
+- **Gained:** `t-6fd2a792df` (the cola with a held-back pack type).
+- **Lost:** three goals, each traced ([`smoke_parting.py`](analysis/v19-build/smoke_parting.py),
+  [out](analysis/v19-build/out/smoke_parting.out)).
+- **The stop signatures are absent.** None of the three v19 episodes, and none of run80's and run81's 36, holds a
+  `starved` entry or an unread heavy `check.judges` row. Those are the only two places where v19 can act unlike v18.
+
+| Goal v18 passed | v19 | Where the traces first part | Cause |
+|---|---|---|---|
+| `t-3254025544` (replica cola) | `p-f7a3ce088ba4`, unjudged | event 1: the light model's `forbid` reply ("isn't found" against "is not found"); the request readings and the first search then differ | model variance at the first call |
+| `t-e622afe641` (replica; held-back "neckline: boat neck") | `p-0ceb7b672714`, `request_not_met` | event 2: the request reading; the loop then opens other listings, and the question plan leads with "collar, sleeves" instead of "pattern, neckline" | model variance (v17's run76 lost it the same way) |
+| `t-dea5de2a48` (basket 6, jam) | unjudged | event 4: the request reading of the four-goal request | model variance |
+
+**The stop condition is traced.** Every loss is variance before either repair could act. Two runs of the same bytes
+differ by about this much: v18's exit judge passed 27 to 29 of 30 over four seeds.
 
 ## Status
 
-**Built and committed (`fd1b8e044`); not frozen; not reviewed.**
-- **The freeze (step 12) waits for the user's word on the paid step.** If the user grants none, the brief allows the
-  freeze without it. If the user grants it, the freeze follows the bars. A version file is never edited, so this
-  session does not freeze before that word.
-- **The submission** is not part of this build. v18 is the submitted version, for race 54.
+**Built (`fd1b8e044`); every paid bar passes; the records of the paid steps are committed with this log.** The
+freeze follows (step 12). v18 is the submitted version, for race 54. The submission of v19 is not part of this
+build.
