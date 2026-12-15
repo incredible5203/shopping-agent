@@ -1,0 +1,26 @@
+private/oro/forks/fork_3/agent_v4.py: cart writes that add lines, races 50-54, by cart_took and by the positive-evidence rule
+   bodies from local-runs/wesley-2026-12-15/race54/raw
+   bodies from local-runs/wesley-2026-12-14/race53/raw
+   bodies from harvest/race52-2026-12-13/raw
+   bodies from harvest/race52-2026-12-13/raw2
+   bodies from harvest/race51-2026-12-12/raw
+   bodies from harvest/race50-2026-12-11/raw
+   one listing  cart_took refused  rule unknown : 4
+   one listing  cart_took taken    rule positive: 28294
+   one listing  cart_took taken    rule unknown : 3
+   several      cart_took refused  rule unknown : 1
+   several      cart_took taken    rule positive: 12511
+   several      cart_took taken    rule unknown : 1
+   called taken by cart_took, unknown by the rule: 4
+      race54 w-d79724be2b e02968de-9c1 call 38: HoldToBasket {"BasketLines": [{"ProductCode": "p-0ac57a841fc4", "Units": 1}, {"ProductCode": "p-82759", "Units": 1}, {"Prod
+         answer {"call_issue": "E65"}
+         next: HoldToBasket {"BasketLines": [{"ProductCode": "p-0ac57a841fc4", "Units": 1}, {"ProductCode":  -> {"was_applied": true}
+      race53 w-3c44694635 fff98fb9-169 call 82: set {"change": "append", "itemIdCode": "p-032b1113cfde5", "unitsTotal": 1}
+         answer {"problem_text": "Product absent from catalog."}
+         next: set {"change": "append", "itemIdCode": "p-039b2e7a4dde", "unitsTotal": 1} -> {"count": 1, "item_id": "p-039b2e7a4dde"}
+      race50-2026-12-11 w-211220fc06 0e6bff5e-094 call 30: stashToCart {"fullRows": [{"item": "p-cf82782173e5", "lineNumber": 1}, {"item": "1", "lineNumber": 2}]}
+         answer {"issue_text": "E77"}
+         next: offerRead {"whichProduct": "p-cf82782173e5"} -> {"catalog_product_id": "p-cf82782173e5", "category": "Ceiling Lights", "description": "Light Source: LEDPower: 3W, 5W, 7W 12WInput
+      race50-2026-12-11 w-211220fc06 7c02708e-8b4 call 33: stashToCart {"fullRows": [{"item": "Green Tea Loose Leaf (Ratatalu, p-717d56218203)", "lineNumber": 1}]}
+         answer {"issue_text": "E77"}
+         next: listBag {} -> {"basket_lines": [], "order_amount_due": 0}

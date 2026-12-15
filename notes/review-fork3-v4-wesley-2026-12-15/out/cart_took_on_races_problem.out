@@ -1,0 +1,25 @@
+private/oro/forks/fork_3/agent_v4.py: cart_took on recorded additions (FAIL_KEY widened: error|fail|(?<!de)fault|trouble(?!shoot)|denied|refus|invalid|problem)
+   bodies from local-runs/wesley-2026-12-15/race54/raw
+   bodies from local-runs/wesley-2026-12-14/race53/raw
+   bodies from harvest/race52-2026-12-13/raw
+   bodies from harvest/race52-2026-12-13/raw2
+   bodies from harvest/race51-2026-12-12/raw
+   bodies from harvest/race50-2026-12-11/raw
+   additions put to the check: 20759; called refused: 5
+   of those, the listing id appears in that answer or a later one: 4
+   of those, an earlier addition of the same listing in the episode was taken: 4
+      world w-583a30c7 itemAdd {"amount": 3, "lineStep": "add", "product": "p-023700be0773"}
+         answer {"failure_message": "LIMIT"}
+         id seen later: True; same listing added and taken earlier: True
+      world w-583a30c7 itemAdd {"amount": 3, "lineStep": "add", "product": "p-023700be0773"}
+         answer {"failure_message": "LIMIT"}
+         id seen later: True; same listing added and taken earlier: True
+      world w-08976aa5 set_to_cart {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-8faf0b5dee2b"}
+         answer {"failure": "BEYOND_CAP"}
+         id seen later: True; same listing added and taken earlier: True
+      world w-08976aa5 set_to_cart {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-5bf43eafec20"}
+         answer {"failure": "BEYOND_CAP"}
+         id seen later: True; same listing added and taken earlier: True
+      world w-3c446946 set {"change": "append", "itemIdCode": "p-032b1113cfde5", "unitsTotal": 1}
+         answer {"problem_text": "Product absent from catalog."}
+         id seen later: False; same listing added and taken earlier: False

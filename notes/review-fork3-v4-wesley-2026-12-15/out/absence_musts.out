@@ -1,0 +1,166 @@
+Part 1. request readings parsed: 20076 in 41 run folders
+   requirements read as an exclusion: 41 (task, requirement) pairs on 26 tasks
+   of which absences (the excluded words share a word with the property name): 1
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df  "plug type: not plug type 2 pin"  in 1 folders, e.g. ['wesley-2026-12-13/e14']
+   readings per run folder:
+      anthony-2026-12-15/f3v4: 153
+      anthony-2026-12-15/f3v4-jc: 222
+      anthony-2026-12-15/p1: 192
+      anthony-2026-12-15/p2: 48
+      anthony-2026-12-15/v19k6: 16
+      kevin-2026-12-14/f3v0: 152
+      kevin-2026-12-14/f3v0-smoke: 2
+      kevin-2026-12-14/f3v1: 152
+      kevin-2026-12-14/f3v1-smoke: 2
+      kevin-2026-12-14/f3v2: 152
+      kevin-2026-12-14/f3v2-smoke: 2
+      kevin-2026-12-14/v18x: 659
+      kevin-2026-12-15/f3v3: 151
+      kevin-2026-12-15/f3v3-smoke: 2
+      local-runs/wesley-2026-12-13: 5
+      wesley-2026-12-13/e1: 4686
+      wesley-2026-12-13/e1-stopped-no-world-log: 57
+      wesley-2026-12-13/e11: 568
+      wesley-2026-12-13/e12: 656
+      wesley-2026-12-13/e14: 206
+      wesley-2026-12-13/e17: 92
+      wesley-2026-12-13/e2: 4553
+      wesley-2026-12-13/e3: 813
+      wesley-2026-12-13/e4: 960
+      wesley-2026-12-13/e5: 600
+      wesley-2026-12-13/e6: 480
+      wesley-2026-12-13/e7: 120
+      wesley-2026-12-13/e8: 569
+      wesley-2026-12-13/e9: 570
+      wesley-2026-12-13/h: 1526
+      wesley-2026-12-13/j: 800
+      wesley-2026-12-13/smoke-arms: 15
+      wesley-2026-12-13/smoke-h: 9
+      wesley-2026-12-13/t: 45
+      wesley-2026-12-13/t2: 294
+      wesley-2026-12-13/t5: 98
+      wesley-2026-12-13/t6: 98
+      wesley-2026-12-13/t7: 196
+      wesley-2026-12-14/m0: 142
+      wesley-2026-12-14/m0-long: 11
+      wesley-2026-12-14/m0-smoke: 2
+   every requirement read as an exclusion (task: requirement; the run folders that wrote it):
+      t-3254025544: "pack type: not a multipack"  <- wesley-2026-12-13/t2
+      t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7: "occasion: not casual"  <- anthony-2026-12-15/p1
+      t-3254025544+t-3553587b35+t-38edeb49f9+t-4818b794cc+t-4c419a2ae3+t-52bddabbe7: "style: not casual"  <- anthony-2026-12-15/p2, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-32cbbe307e+t-3553587b35: "style: not casual"  <- kevin-2026-12-14/v18x, wesley-2026-12-13/e1, wesley-2026-12-13/e2
+      t-32cbbe307e+t-3553587b35+t-38edeb49f9: "style: not casual"  <- wesley-2026-12-13/e1, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2
+      t-3553587b35: "occasion: not casual"  <- wesley-2026-12-13/e1, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5
+      t-3553587b35: "style: not casual"  <- kevin-2026-12-14/v18x, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e9
+      t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c: "color: not black"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-14/m0-long
+      t-4c419a2ae3+t-52bddabbe7+t-56b3551396+t-58da11237f+t-6d9462687c: "plug type: not 2 pin"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-14/m0-long
+      t-56b3551396: "color: not black"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e6, wesley-2026-12-13/e7, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-56b3551396+t-58da11237f: "color: not black"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-56b3551396+t-58da11237f: "plug type: not 2 pin"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-56b3551396+t-58da11237f+t-6d9462687c: "color: not black"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-56b3551396+t-58da11237f+t-6d9462687c: "plug type: not 2 pin"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df: "color: not black"  <- anthony-2026-12-15/f3v4, anthony-2026-12-15/p1, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-14/m0-long
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df: "plug type: not 2 pin"  <- anthony-2026-12-15/f3v4, anthony-2026-12-15/p1, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-14/m0-long
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df: "plug type: not plug type 2 pin"  [absence]  <- wesley-2026-12-13/e14
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e: "color: not black"  <- anthony-2026-12-15/p1, anthony-2026-12-15/p2, anthony-2026-12-15/v19k6, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e: "material: not leather"  <- anthony-2026-12-15/p1, anthony-2026-12-15/p2, anthony-2026-12-15/v19k6, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-56b3551396+t-58da11237f+t-6d9462687c+t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e: "plug type: not 2 pin"  <- anthony-2026-12-15/p1, anthony-2026-12-15/p2, anthony-2026-12-15/v19k6, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-58da11237f: "plug type: not 2 pin"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e6, wesley-2026-12-13/e7, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-14/m0-long
+      t-6fd2a792df+t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc: "sleeve length: not short"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-14/m0-long
+      t-9bcd8e8a37+t-9dd842ad5e: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc: "material: not leather"  <- anthony-2026-12-15/f3v4, anthony-2026-12-15/p1, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-14/m0-long
+      t-9bcd8e8a37+t-9dd842ad5e+t-a38af7fbd2+t-a9bf915ffc: "sleeve length: not short"  <- anthony-2026-12-15/f3v4, anthony-2026-12-15/p1, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-14/m0-long
+      t-9dd842ad5e: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e6, wesley-2026-12-13/e7, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-a38af7fbd2+t-a9bf915ffc: "sleeve length: not short"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0: "sleeve length: not short"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42: "material: not leather"  <- anthony-2026-12-15/p1, anthony-2026-12-15/p2, anthony-2026-12-15/v19k6, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390+t-fa3dff6e42: "sleeve length: not short"  <- anthony-2026-12-15/p1, anthony-2026-12-15/p2, anthony-2026-12-15/v19k6, wesley-2026-12-13/e14, wesley-2026-12-13/e17
+      t-a9bf915ffc: "sleeve length: not short"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e6, wesley-2026-12-13/e7, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-13/j, wesley-2026-12-14/m0
+      t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48: "material: not leather"  <- anthony-2026-12-15/f3v4, anthony-2026-12-15/p1, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-14/m0-long
+      t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1dc390: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e12, wesley-2026-12-13/e14, wesley-2026-12-13/e17, wesley-2026-12-14/m0-long
+      t-cfa0144fb0: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e3, wesley-2026-12-13/e4, wesley-2026-12-13/e5, wesley-2026-12-13/e6, wesley-2026-12-13/e7, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-cfa0144fb0+t-dea5de2a48: "material: not leather"  <- anthony-2026-12-15/f3v4, kevin-2026-12-14/f3v0, kevin-2026-12-14/f3v1, kevin-2026-12-14/f3v2, kevin-2026-12-14/v18x, kevin-2026-12-15/f3v3, wesley-2026-12-13/e1, wesley-2026-12-13/e11, wesley-2026-12-13/e12, wesley-2026-12-13/e2, wesley-2026-12-13/e8, wesley-2026-12-13/e9, wesley-2026-12-14/m0
+      t-e0ee1dc390+t-e622afe641+t-fa3dff6e42: "closure: no buckles"  <- wesley-2026-12-13/e1
+      t-e0ee1dc390+t-e622afe641+t-fa3dff6e42: "closure: no laces"  <- wesley-2026-12-13/e1
+      t-e0ee1dc390+t-e622afe641+t-fa3dff6e42: "closure: no straps"  <- wesley-2026-12-13/e1
+
+Part 2. replica catalogue: 2750 listings; properties stated as absent somewhere: 9
+
+   requirement "heel: no heel": 2 listings state the absence, 44 state something else
+      fill test accepts:   absence v3 2 v4 2;  something else v3 0 v4 35
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 35
+         false accept (11): "3 cm"
+         false accept (5): "flat"
+         false accept (4): "flats"
+         false accept (4): "1 cm"
+         false accept (4): "flat sandal"
+         false accept (2): "3cm"
+         false accept (2): "low-heeled"
+         false accept (1): "5 cm"
+
+   requirement "hood: no hood": 1 listings state the absence, 5 state something else
+      fill test accepts:   absence v3 1 v4 1;  something else v3 0 v4 4
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 4
+         false accept (1): "attached, roomy"
+         false accept (1): "hooded"
+         false accept (1): "attached, drawstring"
+         false accept (1): "drawstring"
+
+   requirement "pocket: no pocket": 18 listings state the absence, 20 state something else
+      fill test accepts:   absence v3 18 v4 18;  something else v3 0 v4 8
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 8
+         false accept (2): "oversized"
+         false accept (1): "kangaroo pockets"
+         false accept (1): "deep oversized side pockets"
+         false accept (1): "two side pockets"
+         false accept (1): "hidden"
+         false accept (1): "hand pockets"
+         false accept (1): "side pockets"
+
+   requirement "prescription: no prescription": 2 listings state the absence, 5 state something else
+      fill test accepts:   absence v3 2 v4 2;  something else v3 0 v4 4
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 4
+         false accept (4): "myopia"
+
+   requirement "stretch: no stretch": 6 listings state the absence, 6 state something else
+      fill test accepts:   absence v3 6 v4 6;  something else v3 0 v4 0
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 0
+
+   requirement "stretch level: no stretch": 6 listings state the absence, 1 state something else
+      fill test accepts:   absence v3 6 v4 6;  something else v3 0 v4 0
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 0
+
+   requirement "warranty: no warranty": 320 listings state the absence, 173 state something else
+      fill test accepts:   absence v3 320 v4 320;  something else v3 22 v4 70
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 48
+         false accept (45): "Set"
+         false accept (10): "Set; no warranty"
+         false accept (9): "[{"label":"English","key":"en_PH"}]; no warranty"
+         false accept (1): "DAMAGE"
+         false accept (1): "[{"label":"English","key":"en_PH"}]"
+         false accept (1): "1 week; No video No refund Policy; no warranty"
+         false accept (1): "1 month"
+         false accept (1): "1 week; no warranty"
+
+   requirement "warranty policy: no video no refund policy": 1 listings state the absence, 87 state something else
+      fill test accepts:   absence v3 1 v4 1;  something else v3 0 v4 87
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 87
+         false accept (55): "Set"
+         false accept (11): "NEED PROOF VIDEO"
+         false accept (10): "[{"label":"English","key":"en_PH"}]"
+         false accept (7): "need proof video"
+         false accept (1): "FACTORY DEFECT ONLY"
+         false accept (1): "DAMAGE"
+         false accept (1): "NEED PROOF VIDEO UNBOXING"
+         false accept (1): "1 WEEK OUTRIGHT"
+
+   requirement "warranty type: no warranty": 342 listings state the absence, 103 state something else
+      fill test accepts:   absence v3 342 v4 342;  something else v3 0 v4 0
+      rescue test accepts: absence v3 0 v4 0;  something else v3 0 v4 0
+
+   all properties together:
+      field states the absence  :   698 listings; fill test accepts v3 698, v4 698; rescue test accepts v3 0, v4 0
+      field states something else:   444 listings; fill test accepts v3 22, v4 208; rescue test accepts v3 0, v4 186
