@@ -1,0 +1,33 @@
+patched agent: (the patched copy, written outside the repository) | 898282 bytes (v6 896882; limit 900,000) | SHA-256 86d7193cab383665e7429b0614a48bc77053692714d8dbdc0410bccf790f6dc5
+diff: notes/review-fork3-v6-wesley-2026-12-15/patch/c0_multi_number.diff
+
+2. direct calls: does C0 fault the listing? (v6 / patched)
+   'size: 38'                           {"size": "36, 37, 38, 39, 40"}                         v6 True  patched False
+   'shoe size: 38'                      {"shoe size": "EU 36-41"}                              v6 True  patched False
+   'capacity: 2TB'                      {"capacity": "1TB / 2TB / 4TB"}                        v6 True  patched False
+   'pack size: 4'                       {"pack size": "2, 4, 6 pieces"}                        v6 True  patched False
+   'input voltage: 120'                 {"input voltage": "100-240 v"}                         v6 True  patched False
+   'light bulb wattage: 60w'            {"light bulb wattage": "50w, 25w, 60w, 40w, 25, 100w   v6 True  patched False
+   'size: 38'                           {"size": "36, 37, 39, 40"}                             v6 True  patched True
+   'capacity: 2TB'                      {"capacity": "1TB / 4TB"}                              v6 True  patched True
+   'size: 38'                           {"size": "40"}                                         v6 True  patched True
+   'size: 38'                           {"size": "38"}                                         v6 False patched False
+   'lens power: up to +/- 6.00'         {"lens power": "150, 250, 200, 350, 400, 300"}         v6 True  patched True
+   'screen size: 15.6 inch or bigger'   {"screen size": "13.3, 14 inch"}                       v6 False patched False
+   'screen size: 15.6 inch or bigger'   {"screen size": "13.3, 16 inch"}                       v6 False patched False
+   'material: not leather'              {"material": "leather"}                                v6 True  patched True
+
+3. end to end, the fork's fixture (a bowl and a cup held; finish): store actions
+   v6       'size: 38'   size='36, 37, 38, 39, 40'  : ['decline']
+   v6       'size: 38'   size='EU 36-41'            : ['decline']
+   v6       'size: 38'   size='36, 37, 39, 40'      : ['decline']
+   v6       'size: 38'   size='38'                  : ['order']
+   patched  'size: 38'   size='36, 37, 38, 39, 40'  : ['order']
+   patched  'size: 38'   size='EU 36-41'            : ['order']
+   patched  'size: 38'   size='36, 37, 39, 40'      : ['decline']
+   patched  'size: 38'   size='38'                  : ['order']
+
+4. never more: listings the patched agent blocks and v6 does not / v6 blocks and the patched agent releases
+   replica labelled one-item orders x requirements: 344; blocked more 0; released 0
+   race 54: several-number fields tested 1922; listings broken for the second listed number: v6 965, patched 0; blocked more 0
+   race 53: several-number fields tested 1266; listings broken for the second listed number: v6 586, patched 1; blocked more 0

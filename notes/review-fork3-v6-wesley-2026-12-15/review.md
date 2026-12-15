@@ -213,6 +213,14 @@ listed number, or no range, satisfies it.
   answer holds a listing with a several-number field named like a requirement's property, which then declined or
   swapped that listing before ordering.
 
+*Decided, December 15, about 18:30 UTC: the user chose the recommendation.* A candidate fix, checked offline, is in
+[`patch/`](patch/), and the note to the builder session is
+[`decision-fork3-v6-x1-fix-wesley.md`](../fork-diagnostics-2026-12-15/decision-fork3-v6-x1-fix-wesley.md). Its results:
+- the X1 cases are released;
+- the controls are unchanged;
+- 0 listings are blocked beyond v6's;
+- v3's fixtures pass 42 of 42 and v4's 23 of 24, as v6.
+
 ## Part B. The v7 plan draft
 
 ### B1. What the draft gets right (supported)

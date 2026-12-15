@@ -1,0 +1,26 @@
+agent: (the patched copy, written outside the repository)
+ok  A2: fill_short_cart, an accepted cart write: ordered as in v3 | store calls ['set_qty', 'order']
+ok  A2: fill_short_cart, a cart write the store refuses: no order, and the line is not recorded | store calls ['set_qty', 'set_qty', 'decline'], cart {'B100': 1}
+ok  A1: approval given, again=True: ordered as in v3 | store calls ['ask', 'order']
+ok  A1: approval given, again=False: ordered as in v3 | store calls ['ask', 'order']
+ok  A1: approval refused, again=True: no order, the gate's text goes back to the loop | store calls ['ask']; returned 'Before going on, Cairn did the steps the request asks for:\nQ: May I order the bowl and cup'
+ok  A1: approval refused, again=False: no order; the episode ends by the end path | store calls ['ask', 'decline']
+ok  A2: place_lines, an accepted cart write: ordered as in v3 | store calls ['set_qty', 'order']
+ok  A2: place_lines, a refused cart write: no order, returns nothing | store calls ['set_qty']
+ok  A2: cheaper_set, accepted writes: the swap goes through as in v3 | store calls ['set_qty', 'set_qty', 'set_qty', 'set_qty']; cart {'D2': 1, 'P2': 1}
+ok  A2: cheaper_set, a refused cart write: stops, records nothing, and returns a "Not run yet" text for the loop | store calls ['set_qty']; 'Not run yet. Cairn began to replace the phone set with a cheaper one, but the st'
+ok  A2: cart_took, a race-style "worked: true" is taken; "worked: false" is not
+ok  A2: cart_took, a cart that lists other lines but not the one written is not taken (a race-style sold-out note)
+BAD A2: cart_took, a removal is taken without the line in the answer
+ok  A2: cart_took, an answer that names no listing is taken ({"status": "added"})
+ok  A2: cart_took, a wrapped error is not taken
+ok  B: states_needs, a listing that states another material meets "material: not leather" | {'p-knit': True, 'p-pu': False, 'p-none': False}
+ok  B: states_needs, the excluded word in a field named for the property (material_filter "pu leather") does not | {'p-knit': True, 'p-pu': False, 'p-none': False}
+ok  B: states_needs, a listing that does not state the property does not | {'p-knit': True, 'p-pu': False, 'p-none': False}
+ok  B: _v16_fit, the same three: the knit listing fits, the PU and the silent ones do not | {'p-knit': 2, 'p-pu': None, 'p-none': None}
+ok  B: a positive must keeps its test (brown meets "color: brown", black does not), in both paths | {'p-knit': (True, 1), 'p-black': (False, None)}
+ok  B: every word of the excluded value counts ("not 2 pin": 3 pin meets it, 2 pin does not)
+ok  B: "non-stick" is not read as an exclusion
+ok  B: a limit worded with "no" is not an exclusion: 250 cm never meets "length: no more than 200 cm", in either path; 150 cm keeps v3's verdicts | {'p-long': (False, None), 'p-short': (False, 1)}
+ok  B: limit words and a broken numeric test give None ("not longer than", "no less than")
+passed 23 of 24

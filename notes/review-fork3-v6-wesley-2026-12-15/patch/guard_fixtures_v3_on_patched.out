@@ -1,0 +1,44 @@
+agent: (the patched copy, run from inside the repository)
+ok  the ceiling is the run-cost formula with the whole cap | 0.048856
+ok  rule 2: each call kind is read from its prompt | {}
+ok  rule 2: CHECK and READING read as the cart judgment and the request reading
+ok  judges(): both models at the start
+ok  judges(): the heavy cart judgment does not fit at $0.031 ($0.031 + $0.0188 > $0.0489)
+ok  judges(): no model fits at $0.0485
+ok  rule 4: with a step due at the order, the loop keeps back the reserve
+ok  rule 4: the gate itself may use the reserve
+ok  rule 4: with no step due, nothing is held back
+ok  rule 2a (as v0): 1 goal(s), the heavy model plans up to $0.0306
+ok  rule 2a (as v0): 2 goal(s), the heavy model plans up to $0.0253
+ok  rule 2a (as v0): 3 goal(s), the heavy model plans up to $0.0101
+ok  rule 2a (as v0): 4 goal(s), the heavy model plans up to $0.0066
+ok  rule 2a (as v0): five goals, the light model plans
+ok  L2: the light model plans at effort "low" within the 8,000-token floor | {'model': 'anthropic/claude-haiku-5.5', 'max_tokens': 8000, 'reasoning': {'effort': 'low', 'exclude': True}}
+ok  L2: every other light call keeps the source's effort | {'effort': 'high', 'exclude': True}
+ok  rule 2a: where the loop fits too, the heavy model plans, as in the source (no reasoning field, its 3,500-token limit) | {'model': 'anthropic/claude-sonnet-5.5', 'max_tokens': 3500, 'reasoning': None}
+ok  L4: the light decline review is sent at effort "low" within the 8,000-token floor | {'model': 'anthropic/claude-haiku-5.5', 'max_tokens': 8000, 'reasoning': {'effort': 'low', 'exclude': True}}
+ok  L4: the light cart judgment keeps the source's effort | {'effort': 'high', 'exclude': True}
+ok  L4: where the heavy review fits, the heavy model reviews, as in the source | {'model': 'anthropic/claude-sonnet-5.5', 'reasoning': None}
+ok  rule 2: a call that fits is sent and its cost is seen
+ok  rule 2: the estimate is the larger of seen and prior
+ok  rule 3: a call that does not fit is not sent, and is marked as not made for cost
+ok  rule 2: in a chain the next model that fits is used
+ok  rule 3: a loop turn not admitted ends the loop at once, with no wait and no call | 0.00 s, misses 0, loop calls 1
+ok  rule 6: "can only afford" gets one retry with fewer tokens | max_tokens 8000 then 2936
+ok  rule 6: a 402 "insufficient credits" ends model use
+ok  rule 6: a 403 "key limit exceeded" ends model use
+ok  rule 6: any other 402 is transient
+ok  rule 6, interviewer: "can only afford" gets one retry with fewer tokens, not a spent key | max_tokens [8000, 2436]
+ok  rule 6, interviewer: a 402 "insufficient credits" ends model use
+ok  rule 2, interviewer: a call that does not fit is not sent
+ok  rule 1: one ledger for both engines
+ok  rule 3: a question is not sent when the reading of its reply would not fit
+ok  rule 3: a store note whose reading does not fit is not counted as missed | returned ''
+ok  rule 5: a heavy review that turns a cart down names a better listing | A careful review says this cart is not right yet: the material is not glass. Lis
+ok  L3: where the heavy judgment fits, the named listing is judged again, by the heavy model, as in the source | cost 0.0230
+ok  L3: where only the light judgment fits, the named listing is kept without another review
+ok  rule 5: the cart the heavy review turned down is turned down once more when it comes back unchanged
+ok  rule 5: after that it goes through as in the source
+ok  rule 5: after the requirements change, the named listing is reviewed again
+ok  rule 5: a light review that turns a cart down sets nothing
+passed 42 of 42
