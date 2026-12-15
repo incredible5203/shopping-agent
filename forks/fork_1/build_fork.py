@@ -239,6 +239,7 @@ def main() -> None:
     parser.add_argument("--json", type=Path, help="Write the report here.")
     parser.add_argument("--freeze", action="store_true", help="After every gate passes, write the next version file and its record.")
     parser.add_argument("--label", help="Build name for the version record, for example R5.2.")
+    parser.add_argument("--version", type=int, help="With --freeze: the version number to write, only where the user decided a number other than the next (it must exceed every existing one).")
     parser.add_argument("--line", default="fork_1", choices=sorted(LINES), help="Fork line to build (its directory under forks/).")
     args = parser.parse_args()
     use_line(args.line)
@@ -329,6 +330,10 @@ def freeze(report: dict, args) -> None:
         if hashlib.sha256((FORK / f"agent_v{n}.py").read_bytes()).hexdigest() == digest:
             raise SystemExit(f"freeze refused: these bytes are already version {n}")
     version = numbers[-1] + 1 if numbers else 0
+    if getattr(args, "version", None) is not None:
+        if args.version < version:
+            raise SystemExit(f"freeze refused: --version {args.version} is not above the existing versions")
+        version = args.version
     target, record = FORK / f"agent_v{version}.py", FORK / f"agent_v{version}.json"
     if target.exists() or record.exists():
         raise SystemExit(f"freeze refused: version {version} exists")
