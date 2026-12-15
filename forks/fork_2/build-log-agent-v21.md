@@ -1,0 +1,126 @@
+# fork_2 `agent_v21.py`: build log
+
+Kept by Anthony's builder session.
+- **The plan** is [update-plan-agent-v21-2026-12-15.md](update-plan-agent-v21-2026-12-15.md), approved by the user.
+- **Its instruments, analyses and fixtures** are in [analysis/v21-instruments/](analysis/v21-instruments/README.md).
+
+**The instructions** (December 15, translated):
+- "I approve the plan. Leave the notice and carry out phase I."
+- "Carry out phase R and phase X."
+- "I approve the change to veto2. This session carries out the v21 build too."
+- **Recorded in AGENTS.md** ("Roles") in `cae16e060`.
+
+**The starting point.** v20's bytes (`agent_v20.py`, `5bd97c54…`, 790,448 bytes). v20 is not submitted; v18 is the
+submitted version.
+
+**Status: built and judged offline; not frozen.** Every offline bar passes on the final bytes. P1 and P2 (paid) wait for
+the user's word, and P1 also waits for the fork_3 session's check of the replica variant `checkout_events`.
+
+## What v21 changes, and why
+
+The root causes are in the plan (section 1). R1-R6 are in the [phase R record](analysis/v21-instruments/README.md).
+
+| | Root cause | Change |
+|---|---|---|
+| **B′** | One budget scope read two ways; a refused checkout changed no selection; joint selection had no item identity | B1: under "each" `proven_candidates` tests the unit price, as `price_faults` does (R1). B2: `checkout_refused` (new) records a refused basket and its ground, read by words from the reply (R3's grounds), at every refused checkout (`finish`, `order_proven`, the model's own checkout in `carry_out`). B3: `proven_basket` tries the held basket, then combinations by total, distinct listings first (R4), skipping refused baskets and, on a price ground, any basket at or above the refused total |
+| **A′** | The end path ran buy-path helpers whose results nobody read, and reused its decision to buy after they changed the cart | A1: additions before removals in `cart_basket`; `finish` takes the cart's state again after a repair and declines a cart the repair left incomplete or with a fault the found cart did not have. A2: `planned_fits` (new) skips a quantity fix that would break the total budget. A3: `run_count_calls` returns only accepted writes. A4: `end_keep` (new): the end path's fix reserves only what remains to do. A5: `line_faults(False)` as the v20 plan named; `end_faults` removed. With B2: a basket the store refused is not ordered again while another proven basket exists (`basket_refused`, new) |
+| **C′** | Approval read as "go unless a veto is seen", and a gate that ended without a verdict let the order go | C1: the gate does not return go while a refusal stands; when the gate model fails after a verdict that listed unproven steps, the code's question runs; `finish` and `order_proven` check the refusal once more just before the checkout. C2 (`veto2`, approved after R2): `reply_holds` (new): a refusal, a refused approval, or a condition with a figure the cart breaks holds the order; a JSON-wrapped reply is read inside; a message that did not arrive is no reply (sent again while messages remain; with none, the order is held). C3: `due_steps` (new): only the steps still due go to the code's question |
+| **D′** | A non-empty malformed second verdict replaced a valid first one | `judged_check` takes a second verdict only if its `ok` is true or false |
+| **F′** | F assumed the last loop call's prompt is still in the provider's cache; a history rewrite voids it | `prefix_keys` and `prefix_kept` (new): F's estimate applies only while the new messages begin with the last loop call's cached part unchanged; otherwise v19's estimate |
+| S′ | (S1: any boolean flip marks a line unavailable without a stock key) | **Not built:** R5 found no wrong mark in 21,060 race runs |
+
+## The build
+
+Five stage scripts, in the order B′, A′, C′, D′, F′ (A2 uses B1's predicate). Each checks its input's SHA-256 against
+the record of the stage before, edits only inside the units it names, compiles, and compares its output with its input
+by syntax tree. The units changed, added and removed must be exactly those it declares, and no top-level statement may
+differ. [`stage.py`](analysis/v21-build/stage.py); the record is [out/stages.txt](analysis/v21-build/out/stages.txt).
+
+| Stage | Script | Units changed / added / removed | Bytes, SHA-256 | Fixtures (39) |
+|---|---|---|---|---|
+| B′ | [`make_b.py`](analysis/v21-build/make_b.py) | `CartFill._state`, `Ending.proven_candidates`, `Ending.proven_basket`, `Ending.order_proven`, `Ending.finish`, `Loom.carry_out` / `Ending.checkout_refused` / - | 793,618, `1bf6376e…` | 20 |
+| A′ | [`make_a.py`](analysis/v21-build/make_a.py) | `Ending.finish`, `Ending.end_repaired`, `Ending.cart_basket`, `CartLines.fix_counts`, `CartLines.run_count_calls` / `Ending.planned_fits`, `Ending.end_keep`, `Ending.basket_refused` / `Ending.end_faults` | 795,352, `a8351e15…` | 29 |
+| C′ | [`make_c.py`](analysis/v21-build/make_c.py) | `Interview.note_reply`, `CartGate.gate`, `CartGate.code_gate`, `Ending.finish`, `Ending.order_proven` / `CartGate.reply_holds`, `CartGate.due_steps` / - | 799,045, `13d963f5…` | 36 |
+| D′ | [`make_d.py`](analysis/v21-build/make_d.py) | `CartCheck.judged_check` | 799,083, `68463c4d…` | 38 |
+| F′ | [`make_f.py`](analysis/v21-build/make_f.py) | `Runtime.call_guess`, `Runtime.note_usage` / `Runtime.prefix_keys`, `Runtime.prefix_kept` / - | **799,686, `a69689fd…`** (written to `agent.py`) | **39** |
+
+Every new function is called (checked by name). The fixtures per stage are in
+[out/v21_cases_stage_*.out](analysis/v21-build/out/).
+
+### Two build defects the replay bars found, repaired before the judge was read again
+
+The bars were not changed. The bytes were.
+
+1. **B′'s held line was looked up among the five cheapest candidates only.** A held line dearer than those five was
+   replaced by the cheapest one.
+   - **Where it showed:** the decline path's refusal call (`call_reply` → `order_proven('refuse call')`). v21 lost
+     rescues in races 49 (−2), 50 (−3), 52 (−2), 53 (−6) and 54 (−1).
+   - **Race 53's six:** all on `t-e58ec9a056`. v20 kept the held 780 line, which the race accepted; v21 swapped in a
+     266 one.
+   - **Repair:** the held line is looked up among all proven candidates, and always joins the enumerated pool.
+   - **Traced with:** [`trace_replay_diffs.py`](analysis/v21-build/trace_replay_diffs.py).
+2. **A′'s broken-cart test counted faults the found cart already had.** In two runs a quantity fix changed the cart,
+   a label fault the found cart had remained, and `finish` declined: an order turned into a decline.
+   - **The runs:** race 49 `t-3927233f70` `Mel` 1, and race 52 `t-22197c9574` `Vanguard` 1, task-items mode.
+   - **Repair:** the found cart's faults are kept (`end_known`), and only a fault the repair added makes the cart
+     broken. That is the approved principle's own reading: A did not break what it found.
+
+## The offline judge (plan section 4), on the final bytes `a69689fd…`
+
+| Item | Result |
+|---|---|
+| 1. Build gate ([`dist/gate-v21.json`](dist/gate-v21.json)) | **ok: true.** 799,686 bytes (limit 900,000); `agent_main`; no security fault, identity finding, explanatory text or team identity; 56 accepted collisions; 371 compared; against `sasu_v8` structural Jaccard 0.793703, prompt 0.882225, 977 identical functions; worst unpublished 0.076522 / 0.361194 |
+| Binding check 2 ([out](analysis/v21-build/out/team_overlap_public.out)) | **PASS.** fork_3's `agent_v0.py`, `agent_v4.py`, `agent_v5.py`, `dist/agent.py` and its v4 and v5 builds share 85 functions and 82 paragraphs, none outside public agents |
+| Originality against the source ([out](analysis/v21-build/out/source_similarity.out)) | **173 substantive reachable changes (v20 161), none unreached**; 2 unreachable functions, the source's 2 |
+| 2. The suite, against v20 and v19 (I12's [`suite_report.py`](analysis/v21-instruments/suite_report.py); [v20](analysis/v21-build/out/suite_report_v20_v21.out), [v19](analysis/v21-build/out/suite_report_v19_v21.out)) | **No crash, no unmet expectation outside the registry, no passed count fallen against v20.** Of 51 outputs (the 50 and `v21_cases`): 45 equal, 3 retired, 3 differ, each explained: `v21_cases` (v20 15 of 39, exit 1 by design; v21 39 of 39); `selfcheck_v19` (11 of 11 on both; v21's trace holds one more entry, B2's `checkout_refused`); `d123_replay` (passed on both; its counts grew with the recordings added since v20's suite ran: v20 run again now gives v21's output exactly, [out](analysis/v21-build/out/d123_replay_v20_rerun.out)). Against v19, `finish` 10 → 9 of 13 is v20's recorded role change |
+| 3. The fixtures ([checks/v21_cases.py](checks/v21_cases.py), registered before the build) | **39 of 39** (v19 14, v20 15) |
+| 4. Cross-replay of v20's P2 smoke recordings ([`cross_replay_v21.py`](analysis/v21-build/cross_replay_v21.py), [out](analysis/v21-build/out/cross_replay.out)) | v20 reproduces all 36 episodes; **all 36 equal under v21** |
+| 5. F′'s cost bar (Wesley's [`f_replay.py`](../../notes/review-fork2-v20-wesley-2026-12-15/scripts/f_replay.py), unchanged) | see below |
+| 6. The race replays on the repaired instrument, races 49-54 ([v20 against v21](analysis/v21-build/out/judge_v20_v21.out), [v19 against v21](analysis/v21-build/out/judge_v19_v21.out)) | **Every bar passes** against both. No harm added, no order turned into a decline, declines equal; race 49 gains 2 rescues in both modes |
+
+**F′ on recorded loop calls** ([P1 and P2](analysis/v21-build/out/f_replay_v21.out), [v20 on the same](analysis/v21-build/out/f_replay_v20.out)):
+
+| Record | Loop calls | v20: with F's estimate / above it | v21: with F's estimate / above it |
+|---|---|---|---|
+| P1 and P2 (v19+F, v19, the source, v20) | 2,171 | 1,434 / **1** (the call after the history cut) | 1,433 / **0** |
+| Wesley's fork_2 runs of December 13-14 (`agent_v17`, 41 folders; [out](analysis/v21-build/out/f_replay_wesley_fork2_v21.out)) | 4,324 | n/a | 1,972 / 0 |
+| Wesley's December 13-14 run folders, all 1,410 ([v20](analysis/v21-build/out/f_replay_wesley_v20.out), [v21](analysis/v21-build/out/f_replay_wesley_v21.out)) | 114,952 | 52,621 / 56 | 52,621 / 56 |
+
+- **F′ withdraws F's estimate only after a rewrite.** On the 1,410 folders, which hold no history cut, v20 and v21 are
+  identical. On P1 and P2 they differ by exactly the call after the one cut.
+- **A residual risk, not F′'s, recorded here.** The 56 calls above the estimate are all in Wesley's experimental arms
+  (`control_k1`, `control_k3` and others), not in any fork_2 run. Each is a call that read nothing from the cache
+  although nothing was rewritten: the provider lost the cache. v20 and v21 alike estimate such a call at down to 0.53
+  of its cost (largest such call $0.0052).
+  - **How often:** 0.1% of calls in those arms; none in the 6,495 loop calls of P1, P2 and Wesley's fork_2 runs.
+  - **The bound:** the line keeps $0.0067 under the validator's allowance (Wesley's v20 review), more than one such
+    call costs.
+  - The same calls also pass v19's estimate in 132 cases on those records, so the effect is not F's alone.
+- The wide replay ran on earlier bytes of this build (`a9a7d6d4…`). Its `Runtime` units are identical to the final
+  bytes' by syntax tree; only `Ending.proven_basket`, `Ending.finish` and `Ending.end_repaired` differ.
+
+**Race replays, nets (cart items / task items / decline path, at the run's steps):**
+
+| Race | v20 | v21 |
+|---|---|---|
+| 49 | +79 / +65 / +8 | **+81 / +67** / +8 |
+| 50 | +103 / +97 / +0 | +103 / +97 / +0 |
+| 51 | +126 / +107 / +14 | +126 / +107 / +14 |
+| 52 | +126 / +93 / +10 | +126 / +93 / +10 |
+| 53 | +235 / +206 / +37 | +235 / +206 / +37 |
+| 54 | +167 / +134 / +10 | +167 / +134 / +10 |
+
+The replay cannot see budget, quantity or consent (I7). A′-C′ are judged by the fixtures, and in P1 and P2 by the
+replica's checkout events.
+
+## Not yet done
+
+- **P1** (plan section 4): v19 and v20 on the cells with `checkout_events` (the 30 single tasks and `K6`, seeds 0-3),
+  about $1.60. It needs the user's word, and the fork_3 session's check of the variant (second notice,
+  `d67d2dab0`; no reply yet). The plan put P1 before the build; it measures v19 and v20 only, so building first changes
+  nothing in it.
+- **P2** on v21's bytes: the smoke, `K6`, `KL6`, `KP6` and P1's event cells. The eight bars, I8's bar 8 and F′'s bar
+  read over every cell (`f_safety.py --phase`). On the event cells: no order of a broken cart, none above a known cap,
+  none after a standing refusal. About $2.50.
+- **Then the freeze** (the user's word), the version record and the reviews. The submission is Kevin's and the user's.
+- **The spend line** is unchanged: D-F2-1 at $32.1650 of $43. P1 + P2 need a decision on their limits (plan section 6).

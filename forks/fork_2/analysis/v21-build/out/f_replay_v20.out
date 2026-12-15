@@ -1,0 +1,38 @@
+v20: run folders 54; episodes 276; loop calls of the light model 2171
+
+1. fidelity: episodes whose own trace holds loop_guess entries 104; replay gives the same estimates in 97, within $0.0001 in 97
+   differs: K6-v19f-s0 t-a38af7fbd2+t-a9bf915ff: trace [0.00576, 0.00589, 0.00545, 0.00535, 0.00521, 0.00513] | replay [0.00576, 0.00589, 0.00545, 0.00535, 0.00521, 0.00513]
+   differs: KP6-v19f-s0 t-a38af7fbd2+t-a9bf915ff: trace [0.00632, 0.00635, 0.00561, 0.0056, 0.00587, 0.00521] | replay [0.00632, 0.00635, 0.00561, 0.0056, 0.00587, 0.00521]
+   differs: K6-v20-s3 t-a38af7fbd2+t-a9bf915ff: trace [0.00634, 0.00613, 0.00618, 0.00649, 0.00597, 0.00544] | replay [0.00634, 0.00613, 0.00618, 0.00649, 0.00597, 0.00544]
+   differs: KL6-v20-s1 t-a38af7fbd2+t-a9bf915ff: trace [0.00619, 0.00608, 0.00564, 0.00526, 0.00491, 0.00503] | replay [0.00619, 0.00608, 0.00564, 0.00526, 0.00491, 0.00503]
+
+2. loop calls after the first of their episode 1895; with the new estimate (below v19's) 1434 (76%)
+   calls costing more than the new estimate: 1 of 1434
+   estimate / cost: smallest 0.85, 1st percentile 1.66, 10th 3.09, median 4.06, 90th 5.33
+   v19's estimate / cost on the same calls: median 5.78; new estimate / v19's: median 0.73
+   v19's estimate / cost on every later loop call: smallest 1.18, median 5.31; calls costing more than v19's estimate: 0
+
+3. by the share of the prompt read from the cache (calls with the new estimate)
+   cached 0% to 20%: calls      1; estimate / cost smallest 0.85, median 0.85; cost median $0.0073, largest $0.0073
+   cached 50% to 80%: calls     40; estimate / cost smallest 1.32, median 2.48; cost median $0.0017, largest $0.0026
+   cached 80% to 95%: calls    792; estimate / cost smallest 1.44, median 3.95; cost median $0.0013, largest $0.0026
+   cached 95% to 100%: calls    601; estimate / cost smallest 2.01, median 4.38; cost median $0.0011, largest $0.0022
+   by prompt size
+        0 to  10000 tokens: calls     47; estimate / cost smallest 1.32, median 2.13; cached share median 83%
+    10000 to  20000 tokens: calls     28; estimate / cost smallest 2.54, median 3.50; cached share median 92%
+    20000 to  40000 tokens: calls    539; estimate / cost smallest 2.07, median 4.15; cached share median 93%
+    40000 to  60000 tokens: calls    586; estimate / cost smallest 0.85, median 4.16; cached share median 95%
+    60000 to  90000 tokens: calls    234; estimate / cost smallest 2.60, median 3.85; cached share median 96%
+
+4. the calls costing the most against the new estimate
+   KL6-v20-s0 t-3254025544+t-3553587b35+t- loop call 22: cost $0.00726, new estimate $0.00614 (0.85 times), v19's $0.00860; prompt 58406 tokens, cached 3786, written 53795, completion 831
+   run82-f2v20-subject-replica t-9dd842ad5e loop call 2: cost $0.00051, new estimate $0.00068 (1.32 times), v19's $0.00076; prompt 5560 tokens, cached 3939, written 1619, completion 545
+   run82-f2v20-subject-replica t-4c419a2ae3 loop call 2: cost $0.00032, new estimate $0.00046 (1.44 times), v19's $0.00065; prompt 4868 tokens, cached 3915, written 951, completion 326
+   run82-f2v20-subject-replica t-43bc201724 loop call 2: cost $0.00039, new estimate $0.00058 (1.48 times), v19's $0.00072; prompt 5304 tokens, cached 4017, written 1285, completion 374
+   run82-f2v20-subject-replica t-38edeb49f9 loop call 2: cost $0.00032, new estimate $0.00048 (1.51 times), v19's $0.00065; prompt 4984 tokens, cached 3922, written 1060, completion 297
+   run82-f2v20-subject-replica t-108fbf1075 loop call 2: cost $0.00029, new estimate $0.00044 (1.52 times), v19's $0.00065; prompt 4788 tokens, cached 3897, written 889, completion 279
+   run82-f2v20-subject-replica t-9bcd8e8a37 loop call 2: cost $0.00035, new estimate $0.00054 (1.52 times), v19's $0.00070; prompt 5194 tokens, cached 3903, written 1289, completion 305
+   run82-f2v20-subject-replica t-56b3551396 loop call 2: cost $0.00034, new estimate $0.00054 (1.59 times), v19's $0.00074; prompt 5154 tokens, cached 3994, written 1158, completion 306
+
+5. episodes with a history cut: 1; largest prompt of a loop call: 88683 tokens
+   KL6-v20-s0 t-3254025544+t-3553587b35+t-38edeb49f9+t: 1 cuts

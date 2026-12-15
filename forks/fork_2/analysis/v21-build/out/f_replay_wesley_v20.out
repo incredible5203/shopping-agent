@@ -1,0 +1,32 @@
+v20 on Wesley's December 13-14 run folders: run folders 1410; episodes 19781; loop calls of the light model 114952
+
+2. loop calls after the first of their episode 96832; with the new estimate (below v19's) 52621 (54%)
+   calls costing more than the new estimate: 56 of 52621
+   estimate / cost: smallest 0.53, 1st percentile 1.21, 10th 1.52, median 3.39, 90th 5.23
+   v19's estimate / cost on the same calls: median 4.48; new estimate / v19's: median 0.77
+   v19's estimate / cost on every later loop call: smallest 0.34, median 3.59; calls costing more than v19's estimate: 132
+
+3. by the share of the prompt read from the cache (calls with the new estimate)
+   cached 0% to 20%: calls     44; estimate / cost smallest 0.53, median 0.73; cost median $0.0023, largest $0.0053
+   cached 20% to 50%: calls     76; estimate / cost smallest 0.64, median 1.21; cost median $0.0013, largest $0.0023
+   cached 50% to 80%: calls   8898; estimate / cost smallest 0.91, median 1.55; cost median $0.0004, largest $0.0030
+   cached 80% to 95%: calls  29589; estimate / cost smallest 1.01, median 3.42; cost median $0.0005, largest $0.0041
+   cached 95% to 100%: calls  14014; estimate / cost smallest 1.26, median 4.23; cost median $0.0005, largest $0.0026
+   by prompt size
+        0 to  10000 tokens: calls  18121; estimate / cost smallest 0.53, median 1.79; cached share median 81%
+    10000 to  20000 tokens: calls  17385; estimate / cost smallest 0.62, median 3.66; cached share median 93%
+    20000 to  40000 tokens: calls  15326; estimate / cost smallest 0.56, median 3.67; cached share median 95%
+    40000 to  60000 tokens: calls   1643; estimate / cost smallest 1.76, median 3.77; cached share median 96%
+    60000 to  90000 tokens: calls    146; estimate / cost smallest 2.32, median 3.66; cached share median 96%
+
+4. the calls costing the most against the new estimate
+   C-k1-s1 t-52bddabbe7 loop call 2: cost $0.00069, new estimate $0.00037 (0.53 times), v19's $0.00064; prompt 4908 tokens, cached 0, written 4906, completion 161
+   D-k3-s0 t-43bc201724 loop call 14: cost $0.00410, new estimate $0.00228 (0.56 times), v19's $0.00430; prompt 31130 tokens, cached 0, written 31128, completion 412
+   D-k1-s0 t-43bc201724 loop call 13: cost $0.00433, new estimate $0.00242 (0.56 times), v19's $0.00460; prompt 33532 tokens, cached 0, written 33530, completion 274
+   C-k1-s2 t-43bc201724 loop call 12: cost $0.00301, new estimate $0.00169 (0.56 times), v19's $0.00297; prompt 22843 tokens, cached 0, written 22841, completion 315
+   D-k3-s2 t-a9bf915ffc loop call 23: cost $0.00519, new estimate $0.00305 (0.59 times), v19's $0.00527; prompt 39798 tokens, cached 3662, written 36134, completion 1274
+   A-k3-s3 t-56b3551396 loop call 2: cost $0.00070, new estimate $0.00042 (0.59 times), v19's $0.00074; prompt 5118 tokens, cached 0, written 5116, completion 121
+   D-k1-s0 t-58da11237f loop call 10: cost $0.00397, new estimate $0.00241 (0.61 times), v19's $0.00404; prompt 31961 tokens, cached 3665, written 28294, completion 797
+   C-k3-s0 t-43bc201724 loop call 11: cost $0.00309, new estimate $0.00192 (0.62 times), v19's $0.00311; prompt 23284 tokens, cached 0, written 23282, completion 369
+
+5. episodes with a history cut: 0; largest prompt of a loop call: 85229 tokens

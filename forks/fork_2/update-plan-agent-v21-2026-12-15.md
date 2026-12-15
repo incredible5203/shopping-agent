@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
 Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
-notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader is `veto2` (approved); the build is under way in this session. Nothing is built, and no paid step runs before
+notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader is `veto2` (approved). **v21 is built and passes every offline bar** ([build log](build-log-agent-v21.md)); P1, P2 and the freeze wait for the user's word. Nothing is built, and no paid step runs before
 the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
