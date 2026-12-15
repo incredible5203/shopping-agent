@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
 Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
-notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader after R2 is the user's decision (section 7). Nothing is built, and no paid step runs before
+notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader is `veto2` (approved); the build is under way in this session. Nothing is built, and no paid step runs before
 the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
@@ -271,10 +271,11 @@ The alternative is listed in section 7.
 | The base | **v20's bytes**, as proposed (approved with the plan) |
 | A's principle | **"A never declines the cart it found, and never orders a cart it broke"** (approved with the plan) |
 | C2: positive consent where consent is asked | approved with the plan, with R2's reader and bar. **R2: the positive reader fails the bar** (next row) |
-| C2's reader after R2 | **Proposed: `veto2`.** v20's veto reading, with its gaps closed: a reply in a JSON wrapper is unwrapped; a negated approval ("I do not approve") holds; a condition with a figure is tested against the cart's total; a failed delivery is no reply. It holds 0 of the 56 passing race orders and reads all of Codex's cases as he intended. The fixtures C1-C12 are registered with it. **Open: the user's decision** |
+| C2's reader after R2 | **Proposed: `veto2`.** v20's veto reading, with its gaps closed: a reply in a JSON wrapper is unwrapped; a negated approval ("I do not approve") holds; a condition with a figure is tested against the cart's total; a failed delivery is no reply. It holds 0 of the 56 passing race orders and reads all of Codex's cases as he intended. The fixtures C1-C12 are registered with it. **Approved** (the user, December 15: "I approve the change to veto2") |
 | The shared replica: a new opt-in variant `checkout_events` under section 2's protocol, and the notice to the fork_3 session now | **approved** (the user: "Leave the notice"). The notice: [instrument-notice-fork2-v21.md](../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21.md) |
 | P1, P2, and the spend line | the user's word at each phase; limits at 2.5× or a raise to about $45 (open) |
-| Who carries out phase I | **Anthony's builder session** (the user: "carry out phase I"; AGENTS.md "Roles"). The build is not yet assigned |
+| Who carries out phase I | **Anthony's builder session** (the user: "carry out phase I"; AGENTS.md "Roles") |
+| Who builds v21 | **Anthony's builder session** (the user, December 15: "This session carries out the v21 build too"; AGENTS.md "Roles") |
 | The submission of any version | Kevin as the fork's author, and the user |
 
 **One order change inside the approved plan.** I10's rates and grounds come from R3 (section 1.6). So R3 runs within
