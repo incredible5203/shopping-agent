@@ -264,3 +264,18 @@ Each design cause becomes one change of v6 (C1-C3). Each process cause becomes a
 - **P3 → a shape inventory from races 50-54.** Each write shape and answer form gets at least one fixture. The race
   check runs on every recorded write.
 - **P4 → opportunity counts** in the reader, reported apart from outcomes.
+
+## Corrections (December 15, about 15:30 UTC)
+
+After the reviews of the v6 plan ([assessment](../../../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v6-plan-reviews.md)).
+The text above is kept as written.
+1. **`count_fixes` and `_v21_qty_guard` do not correct every wrong count before the checkout.**
+   - `_v21_qty_guard` (line 593) returns early unless the cart tool takes a list of lines (`_v21_list_cart`, line 535).
+   - With a single-line set tool, v5 finds `[C200, 1, 2]` or `[C200, 3, 2]` and still orders 1 or 3 cups (Kevin's
+     v6-plan probes).
+   - So "they then correct the cart from a true record" (D1, "What the fix must be") needs a final check at the buy
+     tool. It is C0 of the revised plan; a fourth design cause, D4, is named there.
+2. **The denominator.** V1's 1,542 is of the **40,805 store-taken additions**; 40,814 is all additions, the 9 failures
+   included.
+3. **Repeated ids.** 1,292 race writes repeat an id with conflicting counts, and the last row wins. "The same verdict
+   for every order" holds only for requests with unique ids.

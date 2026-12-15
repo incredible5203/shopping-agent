@@ -173,3 +173,9 @@ These are added as dated notes, with the original text kept:
   B′ removes the 162 false accepts of v4 under Wesley's label.
 - **The readout after race 55** runs R1-R14 with R13a-c. A decline that held a complete cart after a trigger is traced
   first.
+
+## Correction (December 15, about 15:30 UTC)
+
+Kevin's review of the v6 plan (`c9af3210c`) found a wrong denominator here. 40,814 is **all** additions of races 50-54
+selected by the original filter: **40,805 with positive evidence of being taken, plus the 9 failures**. So V1's count
+is **1,542 of the 40,805 store-taken additions**, not "of 40,814 store-taken". The text above is kept as written.

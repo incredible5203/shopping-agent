@@ -116,6 +116,7 @@ carries it; nothing is shared beyond public code.
      overstated the fixes.
      - A2′ adds a defect: v5 refuses a correct several-line cart write when a later line's count is below the first's.
        That is 1,542 of 40,814 store-taken race additions (V1). In the other order, it takes a short cart.
+       *Corrected December 15, about 15:30 UTC: of the 40,805 store-taken additions; 40,814 includes the 9 failures.*
      - A1′ still clears a refusal after any gate step followed by "no call".
      - B′ still accepts excluded listings on hyphenated or compound wordings.
      - None of these occurred in v5's 153 judged episodes, which had no such opportunity.

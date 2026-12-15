@@ -168,3 +168,9 @@ The text above is kept as written.
    - a price named `amount` is read as a line's count (V4), which masks V1 in race 52's `hold_item`;
    - a removal of some units is read as refused (V4);
    - any gate step followed by "no call" clears a hold (Kevin P1-3; Wesley's A1′ gap 3).
+
+**Addendum (December 15, about 15:30 UTC), after Kevin's review of the v6 plan.** v4's fixture at
+[`guard_fixtures_v4.py`](analysis/v4-build/guard_fixtures_v4.py) line 198 expects a removal to be taken while the
+answer still lists the line (`{'lines': [{'sku': 'B100', 'qty': 1}]}`). That expectation was wrong. So the "23 of 24,
+the one that fails is intended" in the offline-checks table means that v5 refuses that removal correctly. The fixture
+is not changed; v6 runs it through an adapter with the corrected verdict.
