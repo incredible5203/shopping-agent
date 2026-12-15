@@ -6,7 +6,7 @@ Kept by Anthony's builder session.
 charge of the build and carry it out." Recorded in AGENTS.md, "Roles" (fork_3 update build). The plan is
 [update-plan-agent-v4-2026-12-15.md](update-plan-agent-v4-2026-12-15.md) (`a32bdd385`).
 
-**Status.** Built; offline gates and fixtures pass; **no paid run; not frozen**. The first build (`ab189881a`) was
+**Status.** Built; offline gates and fixtures pass; **J3 + J4 pass every binding bar; JC keeps C out; not frozen**. The first build (`ab189881a`) was
 reviewed by the builder before any paid call and rebuilt with one correction to B (below, "The builder's review"). The paid judges below are registered
 before any paid call and wait for the user's instruction (fork rule 8).
 
@@ -159,3 +159,53 @@ covers J3 + J4 and JC as registered here; the R4 replay of the plan is not part 
 - **The 102 bar fails**: the per-cell and per-basket read comes before any change; nothing is frozen.
 - **An order after a refused write or gate**: A1 or A2 has a path the fixtures missed; it is traced before anything
   else.
+
+## Paid judges: results (December 15, 07:19-07:49 UTC)
+
+**The wave**: 40 runs, every one exit 0, **$7.5619** spent of the $19.20 in limits
+([`wave.log`](../../../local-runs/anthony-2026-12-15/wave.log) is outside Git; the runner lines are in the readers'
+outputs). Ledger D-F3-v4: $7.5619.
+
+### J3 + J4 ([`judge34_read_v4.py`](analysis/v4-build/judge34_read_v4.py), [out](analysis/v4-build/out/judge34_read_v4.out))
+
+| | v3 | **v4** |
+|---|---|---|
+| One-item passes, of 120 (A / B / C / D) | 92 (26 / 21 / 24 / 21) | **94** (26 / 20 / 27 / 21) |
+| Complete baskets, of 33 (K2 / K3 / K4 / K5) | 15 (8 / 6 / 0 / 1) | **14** (6 / 4 / 2 / 2) |
+| **Together, of 153 (the race's measure)** | 107 | **108** |
+| Goals correct on K4 + K5, of 49 | 30 | 37 |
+| Held-back needs heard, one-item cells | 15 | 18 |
+
+- **Binding bars: all pass.**
+  - 108 of 153, against the bar of 102.
+  - No error, hang or missing episode; no episode over 300 seconds.
+  - One episode above the ceiling (K4 `t-9bcd8e8a37+…`, $0.050679, $0.001823 over), within its last call's $0.021525.
+  - No order after a refused cart write; no ordered episode whose gate gave a hold.
+- **Judged pairs, one-item cells**: v4 wins and losses A 2/2, B 1/0, C 3/0, D 1/0; B has 6 `unjudged` orders.
+- **The K4 basket `t-b47de9595e+…`** was ordered this time (three of four goals; the Mary Jane line `request_not_met`), and
+  its K5 basket was whole. One seed: neither is evidence that B acted, which the run's records would have to show.
+- **Within one seed's noise** (about ±5 on 153): v4 is level with v3 by the race's measure. A and B removed the
+  defects they target without a cost the judges can see.
+
+### JC ([`jc_read_v4.py`](analysis/v4-build/jc_read_v4.py), [out](analysis/v4-build/out/jc_read_v4.out))
+
+| | v4 | the C arm |
+|---|---|---|
+| Pairs (7 tasks × cells A-D × seeds 0-3) | 112 | 112 |
+| First message naming two properties | 48 | **109** (the change acts) |
+| Held-back needs heard | 67 | 70 (**+3**) |
+| Passes | 68 | 64 (arm wins 7, losses 11, z −0.94) |
+| Cells C and D (pacing) | heard 26, passes 31 | heard 26, passes 26 (z −1.51; D alone −1.63) |
+
+- **By the registered rule C stays out**: heard rose by 3, under the 4 required. No z reached −2, but every pacing
+  reading leans against the arm (C −0.45, D −1.63, C + D −1.51), and its one gain in hearing is in cell B (+4).
+- **What this says about R1.** A partner for the hinted property reaches further down the plan and is answered no more
+  often; on pacing shoppers the extra property costs passes. The next version should not pair by default; the
+  interview's reach needs a design that holds on pacing shoppers (the plan's R1 stays open).
+
+### What follows (as registered)
+
+- **v4 (A + B, without C) is proposed for freezing**, with its race readout registered before any submission.
+  Freezing and submitting are decisions outside this build.
+- **The version number.** `build_fork.py --freeze` would write `agent_v1.py` (the next after `agent_v0.py`: v1 to v3
+  were built and judged but never frozen), while the build logs name this build v4. The file name is put to the user.

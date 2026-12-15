@@ -1,0 +1,32 @@
+v4 root /work/_tensor/oro/local-runs/anthony-2026-12-15/f3v4; v3 root /work/_tensor/oro/local-runs/kevin-2026-12-15/f3v3; ceiling $0.048856
+
+== The race measure: one-item passes and complete baskets, of 153
+   f3v3: one-item 92 of 120, complete baskets 15 of 33, together 107 of 153
+   f3v4: one-item 94 of 120, complete baskets 14 of 33, together 108 of 153
+   BAR (binding): at least 102 of 153 -> PASS (108)
+
+== Per cell, v4 against v3 (one-item: passes, judged pairs; baskets: complete and goals correct)
+   A: v3 26, v4 26 of 30; judged pairs v4 wins 2, losses 2, z +0.00; v4 unjudged 0
+   B: v3 21, v4 20 of 30; judged pairs v4 wins 1, losses 0, z +1.00; v4 unjudged 6
+   C: v3 24, v4 27 of 30; judged pairs v4 wins 3, losses 0, z +1.73; v4 unjudged 0
+   D: v3 21, v4 21 of 30; judged pairs v4 wins 1, losses 0, z +1.00; v4 unjudged 3
+   K2: complete v3 8, v4 6 of 13; goals v3 21, v4 19 of 26
+   K3: complete v3 6, v4 4 of 9; goals v3 23, v4 20 of 27
+   K4: complete v3 0, v4 2 of 6; goals v3 13, v4 18 of 24
+   K5: complete v3 1, v4 2 of 5; goals v3 17, v4 19 of 25
+
+== Binding bars
+   errors, hangs, missing episodes: none
+   episodes over 300 s: none
+   episodes above the ceiling (cell, task, cost, excess, last call cost, verdict): [('K4', 't-9bcd8e8a37+t-9dd842ad5e+t-a3', 0.050679, 0.001823, 0.021525, 'within')]
+   orders after a refused cart write (to trace by hand if any): none
+   ordered episodes whose gate gave a hold (to trace by hand if any): none
+
+== Reported
+   held-back needs heard in one-item cells, f3v3: 15
+   held-back needs heard in one-item cells, f3v4: 18
+   f3v3 K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea: declined, parts ['declined', 'declined', 'declined', 'declined'], cost $0.0454
+   f3v3 K5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea: ordered, parts ['correct', 'correct', 'request_not_met', 'correct', 'correct'], cost $0.0469
+   f3v4 K4 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea: ordered, parts ['correct', 'correct', 'request_not_met', 'correct'], cost $0.0432
+   f3v4 K5 t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea: ordered, parts ['correct', 'correct', 'correct', 'correct', 'correct'], cost $0.0481
+   goals with an exclusion, v4 (cell, task, verdict, order via): [('A', 't-56b3551396', 'correct', ['submit_purchase']), ('A', 't-58da11237f', 'correct', ['submit_purchase']), ('A', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('A', 't-a9bf915ffc', 'correct', ['submit_purchase']), ('A', 't-cfa0144fb0', 'correct', ['submit_purchase']), ('B', 't-56b3551396', 'correct', ['submit_purchase']), ('B', 't-58da11237f', 'correct', ['submit_purchase']), ('B', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('B', 't-a9bf915ffc', 'correct', ['submit_purchase']), ('B', 't-cfa0144fb0', 'unjudged', ['submit_purchase']), ('C', 't-56b3551396', 'correct', ['submit_purchase']), ('C', 't-58da11237f', 'correct', ['submit_purchase']), ('C', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('C', 't-a9bf915ffc', 'request_not_met', ['submit_purchase']), ('C', 't-cfa0144fb0', 'correct', ['submit_purchase']), ('D', 't-56b3551396', 'correct', ['submit_purchase']), ('D', 't-58da11237f', 'correct', ['submit_purchase']), ('D', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('D', 't-a9bf915ffc', 'request_not_met', ['submit_purchase']), ('D', 't-cfa0144fb0', 'correct', ['submit_purchase']), ('K2', 't-58da11237f', 'correct', ['submit_purchase']), ('K2', 't-56b3551396', 'correct', ['submit_purchase']), ('K2', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('K2', 't-a9bf915ffc', 'request_not_met', ['submit_purchase']), ('K2', 't-cfa0144fb0', 'correct', ['submit_purchase']), ('K3', 't-58da11237f', 'correct', ['submit_purchase']), ('K3', 't-56b3551396', 'correct', ['submit_purchase']), ('K3', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('K3', 't-cfa0144fb0', 'correct', ['submit_purchase']), ('K3', 't-a9bf915ffc', 'request_not_met', ['submit_purchase']), ('K4', 't-58da11237f', 'correct', ['submit_purchase']), ('K4', 't-56b3551396', 'correct', ['submit_purchase']), ('K4', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('K4', 't-a9bf915ffc', 'correct', ['submit_purchase']), ('K4', 't-cfa0144fb0', 'request_not_met', ['submit_purchase']), ('K5', 't-58da11237f', 'correct', ['submit_purchase']), ('K5', 't-56b3551396', 'correct', ['submit_purchase']), ('K5', 't-9dd842ad5e', 'correct', ['submit_purchase']), ('K5', 't-a9bf915ffc', 'request_not_met', ['submit_purchase']), ('K5', 't-cfa0144fb0', 'correct', ['submit_purchase'])]
