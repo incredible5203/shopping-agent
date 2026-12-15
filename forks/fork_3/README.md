@@ -37,7 +37,7 @@
   built in `6e4c3b738` by Anthony's builder session; first build `ab189881a` corrected) passes its offline gates and fixtures; its paid judges J3 + J4
   and JC are registered and not run ([build log](build-log-agent-v4.md)). The C arm (`0ccd55bf…`,
   `analysis/v4-build/agent_v4c.py`) enters only through JC. J3 + J4 passed every binding bar (108 of 153 against v3's 107); JC kept C out. **Frozen as [`agent_v4.py`](agent_v4.py)** on the user's decision; race 55 preparation under way, not submitted.
-- **Next version (draft):** [update-plan-agent-v5-draft-2026-12-15.md](update-plan-agent-v5-draft-2026-12-15.md): C re-tested on cells closer to a race (JC2); completed after Kevin's and Wesley's reviews of v4.
+- **Next version:** [update-plan-agent-v5-2026-12-15.md](update-plan-agent-v5-2026-12-15.md), completed after Kevin's and Wesley's reviews of v4 ([assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v4-reviews.md)): B′, A1′ and A2′ for the reviews' confirmed defects; R4 and C (JC2) each through its judge. For the user's approval.
 - **v0's race 54:** eliminated with a race score of 0.1775, against XING v2's 0.2286 (public status API). Its
   registered readout comes next.
 

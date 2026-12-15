@@ -1,5 +1,7 @@
 # fork_3 update plan: agent v5 (DRAFT, December 15, 2026)
 
+**Superseded** by the completed plan, [update-plan-agent-v5-2026-12-15.md](update-plan-agent-v5-2026-12-15.md), after the reviews of v4.
+
 Anthony's builder session. **Status: a draft. It is completed after Kevin's and Wesley's reviews of v4, which are in
 progress; the user says when they are done.** Nothing is built and no paid run is planned until then.
 
