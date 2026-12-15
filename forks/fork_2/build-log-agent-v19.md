@@ -16,7 +16,8 @@ yourself whether all the logic was implemented correctly."
 - `agent.py`, `dist/agent.py` and `agent_v18.py` were v18's;
 - the last commit on `agent.py` was `890e06a09`;
 - no v19 path existed;
-- the brief's manifest of 80 files verified.
+- the brief's manifest verified. It lists 81 files; "80" was written here first (corrected December 15, approved
+  by the user, after Wesley's v19 review, R4).
 
 **v19 claims no gain in score.** Both repairs act on rare paths:
 - E's path occurred in none of 5,979 recorded cart reviews;
@@ -122,6 +123,9 @@ brief's checks: the edges of the code as written, and the rules around it that m
   a trace. For example, it could judge `again` only up to the first `starved` entry. The case's output prints bar
   8's reading.
 - **The script was not changed here.**
+- **Corrected since** (December 15, approved by the user): Wesley corrected bar 8 in his v19 review (`d6040d645`,
+  R1, `notes/review-fork2-v19-wesley-2026-12-15/scripts/run_lines.py`). Under the corrected rule the six paid runs
+  pass as before, and the case F9 sequence passes.
 
 ## The paid steps (brief, section 5)
 

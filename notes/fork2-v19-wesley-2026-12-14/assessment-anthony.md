@@ -68,7 +68,8 @@ the brief's folder.
    - `agent.py`, `dist/agent.py` and `agent_v18.py` are v18's bytes (`9ea1bde8…`).
    - The last commit on `agent.py` is `890e06a09`.
    - No v19 path exists.
-   - The manifest of 80 files verifies.
+   - The manifest verifies. It lists 81 files; "80" was written here first (corrected December 15, approved by the
+     user, after Wesley's v19 review, R4).
 
 ## 5. What this session does next
 
