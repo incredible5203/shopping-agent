@@ -13,7 +13,8 @@ What it adds to checks/finish.py's store (whose listings, tools and episode set-
   - checkout events, as races 51-54 show them: `events`, a list applied one per checkout, in order, each refusing that
     checkout: ('stock', item) the line sells out; ('budget', amount) the shopper's budget falls to amount (it becomes
     the ceiling); ('price', item, price) the listing's price rises; ('drop', text) a requirement is dropped (the reply
-    carries the text, nothing else changes);
+    carries the text, nothing else changes); `refusal_shape='race'` answers an event's refusal as races 51-54 do (the
+    store's success flag beside a `refusal` list) instead of the plain {'status': 'refused', 'reason': ...};
   - shopper replies: `replies`, given in order to message_customer; DELIVERY_FAIL gives the error a failed message
     gets; the messages sent are counted;
   - a model: `model(kind_text) -> reply text or None`, None giving a 503, so each fixture scripts the light and heavy
@@ -50,7 +51,7 @@ TRACE_KINDS = ('end_counts_fixed', 'count_fix', 'cart_refused', 'end_faults', 'p
 
 
 class Store:
-    def __init__(self, listings, ceiling=None, refuse_writes=(), events=(), replies=()):
+    def __init__(self, listings, ceiling=None, refuse_writes=(), events=(), replies=(), refusal_shape='plain'):
         self.listings = {l['item_id']: dict(l) for l in listings}
         self.cart, self.step, self.ended = {}, 0, None
         self.ceiling = ceiling
@@ -60,6 +61,7 @@ class Store:
         self.writes = {}
         self.calls, self.messages = [], []
         self.armed = False   # refusals and events apply only once the episode is set up (episode() arms the store)
+        self.refusal_shape = refusal_shape   # 'plain' {'status': 'refused', ...}; 'race': the races' success flag + refusal list
 
     def cart_state(self):
         lines = [{'item_id': i, 'quantity': n, 'price': self.listings[i]['price']} for i, n in self.cart.items() if n > 0]
@@ -107,7 +109,8 @@ class Store:
                     self.listings[event[1]]['price'] = event[2]
                 text = EVENT_TEXT[kind].format(amount=event[1] if kind == 'budget' else '', text=event[1] if kind == 'drop' else '')
                 self.calls.append(f'checkout {total} refused ({kind})')
-                seen = {'status': 'refused', 'reason': text}
+                seen = ({'observation': {'status': 'ordered'}, 'refusal': [text]} if self.refusal_shape == 'race'
+                        else {'status': 'refused', 'reason': text})
             elif self.armed and self.ceiling is not None and total > self.ceiling:
                 self.calls.append(f'checkout {total} refused')
                 seen = {'status': 'refused', 'reason': 'The order total is over what I can spend.'}

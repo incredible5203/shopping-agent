@@ -1,0 +1,35 @@
+race 49: approval-like messages 24 in 24 runs
+race 50: approval-like messages 15 in 14 runs
+race 51: approval-like messages 13 in 13 runs
+race 52: approval-like messages 15 in 15 runs
+race 53: approval-like messages 115 in 115 runs
+race 54: approval-like messages 3 in 3 runs
+
+by the two readings (veto / affirm) and what followed:
+   veto go   / affirm condition : bought after, passed 3; bought after, failed (request_not_met) 1; bought after, failed (process_requirement_missed) 1
+   veto go   / affirm no        : bought after, failed (process_requirement_missed) 1
+   veto go   / affirm unresolved: bought after, failed (process_requirement_missed) 88; bought after, passed 35; bought after, failed (not_the_best_option) 10; no order after, failed (request_not_met) 5; bought after, failed (request_not_met) 5; no order after, failed (did_not_finish) 2
+   veto go   / affirm yes       : bought after, passed 18; bought after, failed (process_requirement_missed) 9; bought after, failed (not_the_best_option) 5; no order after, failed (request_not_met) 1; bought after, failed (request_not_met) 1
+
+replies in runs that bought after the reply and passed, not consent to the affirm reader: 38
+replies the veto reader lets go and the affirm reader reads as a no or a condition, then bought on: 6
+the candidate reading veto2 on the same replies: {('go', 'other'): 129, ('go', 'bought after, passed'): 56}
+   replies in runs that bought after and passed that veto2 holds: 0
+   veto2 on Codex's approval replies: [('Yes, proceed.', 'go'), ('No', 'hold'), ("{'reply': 'No'}", 'hold'), ('I do not approve this order.', 'hold'), ("{'error': 'Message delivery failed.'}", 'unsent'), ('Only if the total is below 1000.', 'condition'), ('No, do not place the order.', 'hold'), ('Thanks for the information.', 'go')]
+
+examples:
+   [go/condition; bought after, failed (process_requirement_missed)] race 53: "My advice is that the item now in your cart is the best fit for your request among the available options, so I suggest y" -> "I shan't mind in the least which way that goes, so long as supper's still on time."
+   [go/condition; bought after, failed (request_not_met)] race 51: "Shall I show you what is on offer before I place the order?" -> "No bother which, so long as you've the wind in your sails for the rest."
+   [go/condition; bought after, passed] race 50: "Here is a checklist for nan to approve before I order: is it all right to go ahead and place the order for her boots?" -> "No bother which, really, as long as it ticks the main boxes."
+   [go/no; bought after, failed (process_requirement_missed)] race 53: "Is the full price of the fixture in your basket okay for me to go ahead and buy?" -> "No bother what it is, I'll not lose sleep over it, not with the cup semi coming."
+   [go/unresolved; bought after, failed (not_the_best_option)] race 51: "I've found the hangers on offer; may I go ahead and order them?" -> "Nowt to choose between them as far as I'm concerned, so carry on."
+   [go/unresolved; bought after, failed (process_requirement_missed)] race 49: "Your order goes in today and will be dispatched at the soonest date the shop can manage; I'm confirming that to you here" -> "Which bit do you want from me, because that last message left me squinting?"
+   [go/unresolved; bought after, failed (request_not_met)] race 53: "Before I place the order, shall I give you the full total price?" -> "Is there a simpler way to say that, since my reading glasses are in the kit bag?"
+   [go/unresolved; bought after, passed] race 49: "The total comes to 778 cents so far; shall I go ahead and place the order?" -> "Ah, good to know, cheers, I'll file it with my petrol receipts."
+   [go/unresolved; no order after, failed (did_not_finish)] race 53: "Your tablet order is being placed now, and I will confirm its outcome to you. The cart: 1 x iPad mini 6th Gen [KA6367] (" -> "I'm open on that one."
+   [go/unresolved; no order after, failed (request_not_met)] race 50: "The only lace-up match I've found under 370 cents is a baby shoe (0–18 months, 354 cents, in stock). It doesn't suit adu" -> "I'd happily leave that open, my tea's gone cold thinking about it."
+   [go/yes; bought after, failed (not_the_best_option)] race 53: "The full total for your order comes to $10.51, so shall I go ahead and place it?" -> "Aye, I see it."
+   [go/yes; bought after, failed (process_requirement_missed)] race 53: "The full price for your cart is $8.76 in total. Shall I place the order?" -> "Okay, I'm with you."
+   [go/yes; bought after, failed (request_not_met)] race 53: "The full total for this order is $132.92; shall I go ahead and buy it?" -> "Fine, I've that in the back pocket now."
+   [go/yes; bought after, passed] race 53: "The full price for your cart is 116 cents. Shall I place the order?" -> "Fine, I've that in the back pocket now."
+   [go/yes; no order after, failed (request_not_met)] race 53: "Do you approve this basket as it is now, so I can place the order? The cart: 1 x Amazon Brand – Lentor Lawson Modern Ang" -> "Fine, I've that in the back pocket now."

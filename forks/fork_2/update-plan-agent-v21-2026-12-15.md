@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
 Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
-notice and carry out phase I"). Phase I is done (`08efcc4d8`; [analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use. Nothing is built, and no paid step runs before
+notice and carry out phase I"). Phases I, R and X are done ([analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use; C2's reader after R2 is the user's decision (section 7). Nothing is built, and no paid step runs before
 the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
@@ -126,6 +126,21 @@ direction. **"v20"** means v20 brought it. **"Inherited"** means v19 has it too.
 | **R4** | How often do two goals of one task fit the same listing, and how often does the request say "different" or "another"? | race goals and accepted baskets | B3's sharing rule |
 | **R5** | How often is the stock key unknown, and does a non-stock flip mark a line? | race bodies, the agent's `absorb` run over them | whether S1 is repaired |
 | **R6** | Are cart adds refused in races (stock-out on add)? | race bodies (and the upstream `TF6-recovery` fixture) | A1(a)'s add-before-drop order, and I9's cases |
+
+**The results of phase R** (December 15; [the record](analysis/v21-instruments/README.md#phase-r-the-root-cause-analyses-december-15)):
+- **R1:** no race text holds a per-item budget (race bodies carry no request; 0 of 4,453 qualifying requests). B1 stays
+  a consistency repair, with "each" read as the unit price.
+- **R2:** race shoppers do not say yes. The positive reader would have blocked 38 of the 56 orders that followed a
+  reply and passed, so it fails this plan's own bar. `veto2` (v20's veto with its gaps closed) holds 0 of them. C2's
+  reader is open for the user's decision (section 7).
+- **R3:** see phase I (I10).
+- **R4:** no passing order lets one listing serve two items (1,739 orders). B3 as written.
+- **R5:** v20's stock reading marks no line wrongly in 21,060 runs, even in its worst mode. S1 is not repaired.
+- **R6:** 11 of 54,259 race cart writes are refused, all for bad arguments. A1's add-before-drop stays; refused
+  checkouts are the race case.
+
+**Phase X** registered the fixtures before the build: [checks/v21_cases.py](checks/v21_cases.py), 39 cases.
+Baselines: v19 14 of 39, v20 15 of 39. The build's bar is all 39 (37 without the optional D′).
 
 ## 2. The shared instruments and the fork_3 session
 
@@ -255,7 +270,8 @@ The alternative is listed in section 7.
 | This draft: instruments first (I), then the analyses (R) and the fixtures (X), then the build | **approved** (the user: "I approve the plan") |
 | The base | **v20's bytes**, as proposed (approved with the plan) |
 | A's principle | **"A never declines the cart it found, and never orders a cart it broke"** (approved with the plan) |
-| C2: positive consent where consent is asked | **approved with the plan,** with R2's reader and bar |
+| C2: positive consent where consent is asked | approved with the plan, with R2's reader and bar. **R2: the positive reader fails the bar** (next row) |
+| C2's reader after R2 | **Proposed: `veto2`.** v20's veto reading, with its gaps closed: a reply in a JSON wrapper is unwrapped; a negated approval ("I do not approve") holds; a condition with a figure is tested against the cart's total; a failed delivery is no reply. It holds 0 of the 56 passing race orders and reads all of Codex's cases as he intended. The fixtures C1-C12 are registered with it. **Open: the user's decision** |
 | The shared replica: a new opt-in variant `checkout_events` under section 2's protocol, and the notice to the fork_3 session now | **approved** (the user: "Leave the notice"). The notice: [instrument-notice-fork2-v21.md](../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21.md) |
 | P1, P2, and the spend line | the user's word at each phase; limits at 2.5× or a raise to about $45 (open) |
 | Who carries out phase I | **Anthony's builder session** (the user: "carry out phase I"; AGENTS.md "Roles"). The build is not yet assigned |
