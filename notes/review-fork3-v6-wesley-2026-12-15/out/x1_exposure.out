@@ -1,0 +1,22 @@
+Part 1. replica: 30 one-item tasks; requirements holding a number: {'input voltage: 5V': 1, 'material: 100% cotton': 1, 'screen size: 43 inches or bigger': 1, 'input voltage: 5v': 1, 'plug type: not 2 pin': 1, 'lens power: up to +/- 6.00': 1}
+   labelled listings with a multi-number field named for such a requirement: 4
+      ('t-0040fbe66b', 'input voltage: 5V', 'p-e4432790c467', 'needs_not_found', 'dc 5v/1.0a', 'kept')
+      ('t-58da11237f', 'input voltage: 5v', 'p-a5e4132ef67d', 'request_not_met', '100-240 v', 'unknown')
+      ('t-58da11237f', 'input voltage: 5v', 'p-e4432790c467', 'request_not_met', 'dc 5v/1.0a', 'kept')
+      ('t-fc0b16b797', 'lens power: up to +/- 6.00', 'p-c15c86c295a3', 'request_not_met', '150, 250, 200, 350, 400, 300', 'broken')
+
+Part 2. race listings: a hypothetical equality requirement copying the second listed number as written
+   race 54: 4108 listings with a numeric-property field; 1312 with several numbers in one; broken for the second listed number: 965 (23.5% of the first)
+      4348 observations  input_voltage: 100-240 v | asked 240
+      3200 observations  power_consumption: 1-500 | asked 500
+      3051 observations  power_consumption: 500-1000 | asked 1000
+      1535 observations  power_consumption: 2000-3000 | asked 3000
+      1292 observations  power consumption: 2000-3000 | asked 3000
+      1291 observations  power_consumption: 1000-2000 | asked 2000
+   race 53: 2886 listings with a numeric-property field; 916 with several numbers in one; broken for the second listed number: 586 (20.3% of the first)
+      4686 observations  power_consumption: 1-500 | asked 500
+      1144 observations  input_voltage: 100-240 v | asked 240
+       543 observations  light_bulb_wattage: 50w, 25w, 60w, 40w, 25, 100w | asked 25w
+       496 observations  power_consumption: 500-1000 | asked 1000
+       421 observations  power_consumption: 1000-2000 | asked 2000
+       414 observations  input voltage: 100-240 v | asked 240

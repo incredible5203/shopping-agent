@@ -1,0 +1,73 @@
+race check of the v6 candidate: private/oro/forks/fork_3/agent_v6.py
+   additions: 40845
+   additions, positive: 40805
+   v5 refuses a store-taken addition: 1542
+   v6 taken (store-taken additions): 40805
+   store-taken additions whose answer shows the request: 23123
+   exact unique whole-cart writes: 12345
+   exact unique whole-cart writes, Kevin's five tools: 9993
+      of them refused by v5: 1541
+      exact: v6 taken with the exact map: 12345
+   repeated-id writes answered with the last rows: 1307
+      repeated: v6 taken: 1307
+   additions, no positive evidence: 40
+per world tool (store-taken additions):
+   50 addToCart           v5 taken 1723, v6 taken 1723
+   50 set_selection       v5 refused 307, v5 taken 957, v6 taken 1264
+   50 stashToCart         v5 refused 349, v5 taken 2401, v6 taken 2750
+   51 HoldSelection       v5 refused 338, v5 taken 1516, v6 taken 1854
+   51 selectionAdd        v5 taken 2627, v6 taken 2627
+   51 setToCart           v5 refused 293, v5 taken 1646, v6 taken 1939
+   52 HoldToBasket        v5 taken 1955, v6 taken 1955
+   52 hold_item           v5 taken 2352, v6 taken 2352
+   52 stash_to_basket     v5 taken 3863, v6 taken 3863
+   53 SetToCart           v5 refused 255, v5 taken 3238, v6 taken 3493
+   53 hold_to_cart        v5 taken 3245, v6 taken 3245
+   53 set                 v5 taken 3885, v6 taken 3885
+   54 HoldToBasket        v5 taken 1817, v6 taken 1817
+   54 itemAdd             v5 taken 4105, v6 taken 4105
+   54 set_to_cart         v5 taken 3933, v6 taken 3933
+additions without positive evidence (the failures): 40
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken False {"fullRows": [{"item": "p-cf82782173e5", "lineNumber": 1}, {"item": "1", "lineNumber": 2}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "green, black & classic tea", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "cartoon-pattern boots", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Beldorno Oolong Tea 52 teabags", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Toran Premium Loose Leaf Top Graded Dark Roast Tieguanyin Tea", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf (Ratatalu, p-717d56218203)", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Vexlen ICED TEA (GLASS BOTTLES)", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "LOPTOP HP Chromebook 11 G5 EE Chromebook Laptop N3060 4G RAM 16G", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Qibel Green Tea 473ml", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Pure Organic Matcha Powder Ceremonial and Culinary 50grams and", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Green Tea Loose Leaf", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "New Baby Boots... White me -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP (part", "lineNumber": 1}, {"item": "2022 Baby Autumn Winter Bo -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "24GB 7200MT/S DDR5 CL38 DIMM FURY RENEGADE SILVER XMP", "lineNumber": 1}, {"item": "Qibel Green Tea 473ml", "lineNum -> {"issue_text": "E77"}
+    50 stashToCart v6 unknown v5 taken True {"fullRows": [{"item": "Pure Organic Matcha Powder Ceremonial and Culinary 50grams and", "lineNumber": 1}]} -> {"issue_text": "E77"}
+    52 stash_to_basket v6 unknown v5 taken True {"item_id_code": "Sneakers", "units": 2} -> {"complaint": "E12"}
+    52 hold_item v6 refused v5 taken False {"stuff": [{"item_id": "p-4b96b6337ba8", "units_total": 2}, {"item_id": "p-2151279d9e5a", "units_total": 1}, {"item_id": "p-15c45fc02506", " -> {"fault_text": "NO_SUCH_ID"}
+    52 stash_to_basket v6 unknown v5 taken True {"item_id_code": "p-86c6e10c49b", "units": 1} -> {"complaint": "E12"}
+    52 stash_to_basket v6 unknown v5 taken True {"item_id_code": "p-86c6e10c49b", "units": 1} -> {"complaint": "E12"}
+    53 set v6 unknown v5 taken True {"change": "append", "itemIdCode": "p-30758c0f772", "unitsTotal": 1} -> {"problem_text": "Product absent from catalog."}
+    53 set v6 unknown v5 taken True {"change": "append", "itemIdCode": "p-65b81569a0e", "unitsTotal": 1} -> {"problem_text": "Product absent from catalog."}
+    53 set v6 unknown v5 taken True {"change": "append", "itemIdCode": "p-032b1113cfde5", "unitsTotal": 1} -> {"problem_text": "Product absent from catalog."}
+    54 itemAdd v6 refused v5 taken False {"amount": 1, "lineStep": "add", "product": "p-02347c9f7e9"} -> {"failure_message": "MISSING_ITEM"}
+    54 itemAdd v6 refused v5 taken False {"amount": 3, "lineStep": "add", "product": "p-023700be0773"} -> {"failure_message": "LIMIT"}
+    54 set_to_cart v6 refused v5 taken False {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-5bf43eafec20"} -> {"failure": "BEYOND_CAP"}
+    54 set_to_cart v6 refused v5 taken False {"edit_kind": "insert", "line_how_many": 2, "target_listing": "p-8faf0b5dee2b"} -> {"failure": "BEYOND_CAP"}
+    54 set_to_cart v6 refused v5 taken False {"edit_kind": "insert", "line_how_many": 1, "target_listing": "p-48f91747d8e"} -> {"failure": "GONE"}
+    54 itemAdd v6 refused v5 taken False {"amount": 3, "lineStep": "add", "product": "p-023700be0773"} -> {"failure_message": "LIMIT"}
+    54 HoldToBasket v6 unknown v5 taken False {"BasketLines": [{"ProductCode": "p-0ac57a841fc4", "Units": 1}, {"ProductCode": "p-82759", "Units": 1}, {"ProductCode": "p-11013", "Units":  -> {"call_issue": "E65"}
+race 53 partial removals (count fell by the units, line still held): 32; v6 verdicts {'taken': 32}; units stated 20, omitted 12
+store-taken writes whose answer shows the request, not taken by v6: 0
+exact writes not taken exactly: 0
