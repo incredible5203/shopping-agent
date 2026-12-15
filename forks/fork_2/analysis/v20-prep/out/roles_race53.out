@@ -1,0 +1,10 @@
+race 53 ask: ['SayShopper', 'messageBuyer', 'message_shopper']
+race 53 buy: ['buy_item', 'checkoutNow']
+race 53 cart: ['SetToCart', 'set']
+race 53 cart_view: ['bag_items']
+race 53 compare: ['matchUpItems', 'weigh_options']
+race 53 mode tool ('By', {'order': 'buy', 'abstain': 'refuse'}): ['WrapUpTask']
+race 53 open: ['OpenPage', 'PropertiesData', 'examineOffer', 'specsOfProduct']
+race 53 refuse: ['refuse_order', 'standDown']
+race 53 search: ['SeekListings', 'list_range', 'seekItems']
+race 53: roles the replay needs and lacks: none; last call of placed or declined runs read as buy or refuse: 3565 of 3565
