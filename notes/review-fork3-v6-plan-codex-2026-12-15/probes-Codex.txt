@@ -1,0 +1,14 @@
+Target two cups, held 1 {"actions": ["order"], "bought": [{"B100": 1, "C200": 1}], "count_fixes": [["C200", 1, 2]]}
+Target two cups, held 2 {"actions": ["order"], "bought": [{"B100": 1, "C200": 2}], "count_fixes": []}
+Target two cups, held 3 {"actions": ["order"], "bought": [{"B100": 1, "C200": 3}], "count_fixes": [["C200", 3, 2]]}
+Target two cups {'id': 'C200', 'qty': 1, 'stock': 2} v5 taken False
+Target two cups {'id': 'C200', 'qty': 1, 'requested': 2} v5 taken False
+First reply YES {"cart": {"p-c10000000001": 1}, "gate": [{"approval_done": false, "call": "ask", "held_on_entry": null, "hold": false}, {"approval_done": true, "call": null, "held_on_entry": null, "hold": false}], "shopper": ["Yes, proceed."], "store": ["set_quantity", "ask", "order"], "unauthorized": false}
+First reply NO {"cart": {"p-c10000000001": 1}, "gate": [{"approval_done": false, "call": "ask", "held_on_entry": null, "hold": false}, {"approval_done": false, "call": null, "held_on_entry": null, "hold": true}, {"approval_done": false, "call": null, "held_on_entry": "p-c10000000001*1", "hold": false}], "shopper": ["No, do not place the order."], "store": ["set_quantity", "ask", "decline"], "unauthorized": false}
+First reply PENDING {"cart": {"p-c10000000001": 1}, "gate": [{"approval_done": false, "call": "ask", "held_on_entry": null, "hold": false}, {"approval_done": false, "call": null, "held_on_entry": null, "hold": false}], "shopper": ["I need more time to decide."], "store": ["set_quantity", "ask", "order"], "unauthorized": true}
+Gate mutation False {"actions": ["ask", "stock", "order"], "approved": [{"B100": 1, "C200": 1}], "bought": [{"B100": 1, "C200": 1}], "recorded": {"B100": 1, "C200": 1}}
+Gate mutation True {"actions": ["ask", "set_qty", "order"], "approved": [{"B100": 1, "C200": 1}], "bought": [{"B100": 1, "C200": 2}], "recorded": {"B100": 1, "C200": 1}}
+In-stock Cola singles 29 missing size 20
+All present sizes [('p-0b213627c5a5', '1 pieces'), ('p-1d307b3e2a14', 'single'), ('p-2e417ecf02ce', 'single'), ('p-674f0aeb5015', '24 pieces'), ('p-69b1d52e8e6e', 'single'), ('p-6afd9494fb84', '1 pieces'), ('p-895d4bb366d9', '12 pieces'), ('p-a528611ac181', '12 pieces'), ('p-f7a3ce088ba4', 'single')]
+Held p-361d8da5721d multipack states_needs False fit None actions ['order'] bought [{'p-361d8da5721d': 1}]
+Held p-69b1d52e8e6e single states_needs True fit 1 actions ['order'] bought [{'p-69b1d52e8e6e': 1}]
