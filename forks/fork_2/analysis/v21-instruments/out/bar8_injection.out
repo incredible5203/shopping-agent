@@ -1,0 +1,9 @@
+run, basket: recorded passes (v20-prep / v21); injected re-send passes (v20-prep / v21); injected re-send begins with loop_guess
+  K6-v20-s3 t-a38af7fbd2+t-a9bf915ffc+t-: recorded True / True; injected True / False; loop_guess first True
+  KL6-v20-s0 t-3254025544+t-3553587b35+t-: recorded True / True; injected False / False; loop_guess first False
+  KL6-v20-s1 t-a38af7fbd2+t-a9bf915ffc+t-: recorded True / True; injected True / False; loop_guess first True
+  KL6-v20-s2 t-a38af7fbd2+t-a9bf915ffc+t-: recorded True / True; injected True / False; loop_guess first True
+  KP6-v20-s0 t-a38af7fbd2+t-a9bf915ffc+t-: recorded True / True; injected True / False; loop_guess first True
+  KP6-v20-s1 t-a38af7fbd2+t-a9bf915ffc+t-: recorded True / True; injected True / False; loop_guess first True
+episodes with a starved entry: 6; injected re-sends caught: v20-prep 1, v21 6
+result: PASS (recorded traces pass both readings; v21 catches every injected re-send)

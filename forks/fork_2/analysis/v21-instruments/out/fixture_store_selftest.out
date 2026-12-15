@@ -1,0 +1,36 @@
+ok  store: a stock event refuses and sells the line out
+ok  store: a sold-out line cannot be added again
+ok  store: a budget event refuses and sets the ceiling
+ok  store: a price event refuses and raises the price
+ok  store: a drop event refuses with its text
+ok  store: then the ceiling refuses 1300 > 1200
+ok  store: the n-th write rule refuses the 2nd write only
+ok  store: replies in order
+ok  store: a failed delivery
+ok  store: nothing is refused before the store is armed
+ok  v19 joint repair control | bought {'p-h00002': 1, 'p-c00009': 1} ['checkout 2400 refused', 'checkout 2400 refused', 'p-c00001=0', 'p-c00009=1', 'checkout 1900'] 
+ok  v19 replacement accepted, 3 steps | declined {} ['checkout 2400 refused', 'checkout 2400 refused', 'end_without_buying'] 
+ok  v19 replacement refused, 3 steps | declined {} ['checkout 2400 refused', 'checkout 2400 refused', 'end_without_buying'] 
+ok  v19 2 units at 1200 each | bought {'p-c00009': 2} ['checkout 3000 refused', 'checkout 3000 refused', 'p-c00001=0', 'p-c00009=2', 'checkout 2000'] 
+ok  v19 2 units at 2400 total | bought {'p-c00009': 2} ['checkout 3000 refused', 'checkout 3000 refused', 'p-c00001=0', 'p-c00009=2', 'checkout 2000'] 
+ok  v19 store limit below local cap | bought {'p-c00009': 1} ['checkout 1500 refused', 'checkout 1500 refused', 'p-c00001=0', 'p-c00009=1', 'checkout 1000'] 
+ok  v19 quantity edit refused | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v19 quantity repair, 2 steps | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v19 quantity repair, 3 steps | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v19 quantity repair, 4 steps | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v19 direct order_proven control, 2 steps | bought {'p-c00001': 2} ['p-c00001=2', 'checkout 3000'] 
+ok  v19 quantity increase above total cap, no alternative | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v20 joint repair control | bought {'p-h00002': 1, 'p-c00009': 1} ['p-c00001=0', 'p-c00009=1', 'checkout 1900'] 
+ok  v20 replacement accepted, 3 steps | bought {'p-h00002': 1, 'p-c00009': 1} ['p-c00001=0', 'p-c00009=1', 'checkout 1900'] 
+ok  v20 replacement refused, 3 steps | bought {'p-h00002': 1} ['p-c00001=0', 'p-c00009=1 refused', 'checkout 900'] 
+ok  v20 2 units at 1200 each | declined {} ['checkout 3000 refused', 'checkout 3000 refused', 'end_without_buying'] 
+ok  v20 2 units at 2400 total | bought {'p-c00009': 2} ['p-c00001=0', 'p-c00009=2', 'checkout 2000'] 
+ok  v20 store limit below local cap | declined {} ['checkout 1500 refused', 'checkout 1500 refused', 'checkout 1500 refused', 'end_without_buying'] 
+ok  v20 quantity edit refused | bought {'p-c00001': 1} ['p-c00001=2 refused', 'checkout 1500'] 
+ok  v20 quantity repair, 2 steps | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v20 quantity repair, 3 steps | bought {'p-c00001': 1} ['checkout 1500'] 
+ok  v20 quantity repair, 4 steps | bought {'p-c00001': 2} ['p-c00001=2', 'checkout 3000'] 
+ok  v20 direct order_proven control, 2 steps | bought {'p-c00001': 2} ['p-c00001=2', 'checkout 3000'] 
+ok  v20 quantity increase above total cap, no alternative | bought {'p-c00001': 2} ['p-c00001=2', 'checkout 3000'] 
+store rules: 10 of 10
+equal to Codex's recorded outcome, purchase and calls: 24 of 24
