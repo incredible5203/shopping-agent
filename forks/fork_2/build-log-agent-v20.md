@@ -3,6 +3,11 @@
 Kept by Anthony's builder session. **The plan** is [update-plan-agent-v20-2026-12-15.md](update-plan-agent-v20-2026-12-15.md),
 approved by the user, with its free preparation and P1 in [analysis/v20-prep/](analysis/v20-prep/README.md).
 
+**Status (December 15, after the reviews): v20 is not to be submitted.** Kevin's Codex review (`14ee5f0a4`) found
+offline witnesses of a partial order, an order above a known total cap, an order after a recorded refusal and two lost
+proven orders. All of them reproduce. See the builder's [assessment](../../notes/review-fork2-v20-wesley-2026-12-15/assessment-anthony.md). The corrections it proposed were approved by
+the user (translated: "I approve the record corrections") and are marked "corrected after the reviews" below.
+
 **The instructions** (December 15, translated):
 - "I approve the revised plan. F is introduced if it passes its trial. Paid runs are allowed."
 - "This session takes the v20 build as well, and carries it out."
@@ -20,6 +25,19 @@ were v19's, no v20 path existed, and nothing of fork_2 was uncommitted.
 | **C** | `gate` read "no call" as "nothing left to do", even when the same verdict listed steps not done | after its one nudge, such a verdict goes to `code_gate`, the code's own approval question |
 | **D** | `check_cart` inferred the verdict's producer from `model_rows`; an empty object from the heavy judge kept the light verdict and gave it heavy rights | `judged_check` returns the verdict with its producer; the row filter goes |
 | **F** | the guard priced every loop call at the highest prompt rate seen, about four times its cost, so a basket starved with a fifth of its line unspent | the light model's loop call is estimated from the episode's own usage, at most v19's estimate; passed its pre-registered trial in P1 |
+
+**Corrected after the reviews (A and B).**
+- **A deviates from the approved plan, and this log did not say so.** The plan (section 2, A, step 2) names
+  `line_faults(False)`, the buy path's test. The build wrote `Ending.end_faults`, which keeps only its sold-out,
+  forbidden-value and price tests and drops the missing, duplicate, quantity, label and ownership tests. It caused no
+  regression (Codex's three wrong carts are bought by v19 too), but A covers less than was approved.
+- **A can make an ending worse by ordering.** `finish` decides to buy before `end_repaired`, so a failed replacement
+  can leave a partial cart that is then ordered, and the quantity repair can raise a line above a known total cap
+  (Codex P1, `14ee5f0a4`).
+- **B's ground for removing `rebuild_cart` was incomplete.** "Never run in the record" says nothing about races: its
+  race reach is at most 10 of 720 runs, and the source shows the same pattern in 8 (Wesley V6, `2a3d8c432`). And the
+  proven basket does not recover everything the rebuild did: v20 declines two fully proven orders that v19 made
+  (Codex P1).
 
 **Not in v20** (plan section 4):
 - E failed its trial;
@@ -90,7 +108,7 @@ were v19's, no v20 path existed, and nothing of fork_2 was uncommitted.
 
 | Gate | Result |
 |---|---|
-| Build gate ([`dist/gate-v20.json`](dist/gate-v20.json)) | **ok: true.** 790,448 bytes; no security fault, identity finding, explanatory text or team identity; 56 accepted collisions (`free`, `single`); 369 compared; against `sasu_v8` structural Jaccard 0.806657, prompt 0.892027, 982 identical functions; worst unpublished 0.077178 / 0.360532 |
+| Build gate ([`dist/gate-v20.json`](dist/gate-v20.json)) | **ok: true.** 790,448 bytes; no security fault, identity finding, explanatory text or team identity; 56 accepted collisions (`free`, `single`); 369 compared at the build (370 in the report as the freeze run rewrote it; corrected after the reviews); against `sasu_v8` structural Jaccard 0.806657, prompt 0.892027, 982 identical functions; worst unpublished 0.077178 / 0.360532 |
 | Binding check 2 ([out](analysis/v20-build/out/team_overlap_public.out)) | **PASS.** fork_3's `agent_v0.py`, `dist/agent.py` and its v4 build share 85 functions and 82 paragraphs, none outside public agents |
 | Originality against the source ([out](analysis/v20-build/out/source_similarity.out)) | **161 substantive reachable changes (v19 157), none unreached**; 2 unreachable functions, the source's 2 |
 | The whole suite, 50 outputs, against v19 ([out](analysis/v20-build/out/suite_v19_v20.txt)) | **47 identical; 3 differ, all end-path decisions** (listed below). The stages A+B, C and D give the same three differences ([`suite_v19_v20ab.txt`](analysis/v20-build/out/suite_v19_v20ab.txt), `…_v20c`, `…_v20d`) |
@@ -102,6 +120,11 @@ were v19's, no v20 path existed, and nothing of fork_2 was uncommitted.
 | `finish` | 10 of 13 → 9 of 13 | "last checkout refused over budget: a cheaper fitting basket exists" now ends declined. The basket v19 bought came from `rebuild_cart`, and its hoodie does not state the asked colour, so it is an unproven listing. The case tests the fork-only unproven rebuild that B removes. It **changes role**, as the three P-A cases of `finish` did under v17's DF. The source declines here too |
 
 ## The race replays (plan section 3, items 5 and 6): one bar fails, traced
+
+**Corrected after the reviews: race 53 was judged on a damaged pipeline.** `searches.py` and `needs.py` never learn
+tool roles, so race 53's `search53.pkl` is 5 bytes and the race has no search-inferred requirement (Wesley V3); and
+race 53's `checkoutNow` answers `is_accepted`, which is not among the engine's success keys (Codex). Wesley's replay
+with roles and carts corrected from outside also finds no differing ending on race 53. Races 49-52 are untouched.
 
 [`run_replays.sh`](analysis/v20-build/run_replays.sh), [`judge_replays.py`](analysis/v20-build/judge_replays.py)
 ([out](analysis/v20-build/out/judge_replays.out)).
@@ -186,7 +209,10 @@ instrument.
 
 **F on v20's bytes** ([`f_bars.py`](analysis/v20-prep/f-trial/f_bars.py), [out](analysis/v20-build/p2/f_bars.out);
 [`f_mechanism.py`](analysis/v20-prep/f-trial/f_mechanism.py), [out](analysis/v20-build/p2/f_mechanism.out)):
-- 200 light loop calls were made at F's estimate; none cost more than it.
+- **Corrected after the reviews:** 410 light loop calls over P2's three cells were made at F's estimate, and **1 cost
+  more than it** (`KL6-v20-s0`, the first loop call after a history cut: estimate $0.00614, bill $0.00726). The figure
+  first written here, "200 calls, none above", came from `f_bars.py`, which reads `K6` and `KP6` only. **The plan's
+  paid bar for F (every loop call at or under its estimate) does not hold in v20's own runs.**
 - F let through 25 loop calls that v19 would have refused, in 11 episodes.
 - Starved episodes on `K6` + `KP6`: 3, against v19's 7.
 
@@ -246,7 +272,7 @@ The bytes are frozen as `agent_v20.py` ([record](agent_v20.json); [out](analysis
 4. `finish`'s unproven-rebuild case, which changes role.
 
 **Submission.** It is not part of this build. v18 is the submitted version. The decision is Kevin's as the fork's
-author, and the user's.
+author, and the user's. **After the reviews: v20 is not to be submitted** (see the status at the top).
 
 ### Correction to P2's hearing figures (December 15, after freezing)
 

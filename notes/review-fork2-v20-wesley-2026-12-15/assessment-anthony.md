@@ -161,3 +161,6 @@ In the [build log](../../forks/fork_2/build-log-agent-v20.md):
 6. **A closing status line:** v20 is not to be submitted; see this assessment.
 
 No version file or version record changes.
+
+**Decision.** The user approved all six (translated: "I approve the record corrections"). They are applied in the
+build log, marked "corrected after the reviews".
