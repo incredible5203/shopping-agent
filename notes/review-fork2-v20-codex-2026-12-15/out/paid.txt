@@ -1,0 +1,27 @@
+single
+  {'episodes': 30, 'goals': 30, 'v19': 27, 'v20': 28, 'gains': 2, 'losses': 1, 'whole19': 27, 'whole20': 28, 'starved19': 0, 'starved20': 0}
+  v20 failures {'request_not_met': 2}
+four
+  {'episodes': 6, 'goals': 24, 'v19': 18, 'v20': 18, 'gains': 1, 'losses': 1, 'whole19': 2, 'whole20': 2, 'starved19': 0, 'starved20': 0}
+  v20 failures {'needs_not_found': 3, 'not_the_best_option': 1, 'request_not_met': 1, 'unjudged': 1}
+K6
+  K6-v20-s0 t-a38af7fbd2 4 ['proven_order'] refuse call
+  K6-v20-s3 t-a38af7fbd2 0 ['starved', 'forced_refuse']
+  {'episodes': 16, 'goals': 96, 'v19': 54, 'v20': 51, 'gains': 5, 'losses': 8, 'whole19': 1, 'whole20': 0, 'starved19': 4, 'starved20': 1}
+  v20 failures {'declined': 18, 'missing': 1, 'needs_not_found': 18, 'request_not_met': 6, 'unjudged': 2}
+  net by basket {'t-0040fbe66b': 2, 't-3254025544': 1, 't-56b3551396': -2, 't-a38af7fbd2': -4} by seed {0: 0, 1: 1, 2: -1, 3: -3}
+KL6
+  KL6-v20-s0 t-3254025544 4 ['history_cut', 'starved', 'forced_buy']
+  KL6-v20-s1 t-a38af7fbd2 4 ['starved', 'forced_buy']
+  KL6-v20-s2 t-a38af7fbd2 5 ['starved', 'forced_buy']
+  {'episodes': 16, 'goals': 96, 'v19': 61, 'v20': 72, 'gains': 15, 'losses': 4, 'whole19': 0, 'whole20': 2, 'starved19': 3, 'starved20': 3}
+  v20 failures {'needs_not_found': 14, 'request_not_met': 7, 'unjudged': 3}
+  net by basket {'t-0040fbe66b': 2, 't-3254025544': -3, 't-56b3551396': 0, 't-a38af7fbd2': 12} by seed {0: 7, 1: -1, 2: -1, 3: 6}
+KP6
+  KP6-v20-s0 t-a38af7fbd2 4 ['starved', 'forced_buy']
+  KP6-v20-s1 t-a38af7fbd2 5 ['starved', 'forced_buy']
+  {'episodes': 16, 'goals': 96, 'v19': 66, 'v20': 66, 'gains': 6, 'losses': 6, 'whole19': 1, 'whole20': 1, 'starved19': 3, 'starved20': 2}
+  v20 failures {'needs_not_found': 18, 'not_the_best_option': 1, 'request_not_met': 8, 'unjudged': 3}
+  net by basket {'t-0040fbe66b': -1, 't-3254025544': -1, 't-56b3551396': -1, 't-a38af7fbd2': 3} by seed {0: -2, 1: -1, 2: 1, 3: 2}
+P2 trace counts {'end_counts_fixed': 0, 'end_faults': 0, 'proven_order': 1, 'forced_buy': 5, 'forced_refuse': 1, 'gate_code_asks': 0, 'code_gate': 0, 'starved': 6, 'history_cut': 1}
+Retry check failures out of six traces per condition {'original': 0, 'synthetic': 1, 'synthetic_without_guess': 6}
