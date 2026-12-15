@@ -1,0 +1,39 @@
+races [54]
+== me: 180 runs
+   no held-back property known     74 runs: passed 18.9%; process requirement missed 12.2%; request not met 66.2%; other  2.7%
+   every one heard                 43 runs: passed 34.9%; process requirement missed 11.6%; request not met 44.2%; other  9.3%
+   some heard                      11 runs: passed 18.2%; process requirement missed 18.2%; request not met 63.6%; other  0.0%
+   none heard                      52 runs: passed  0.0%; process requirement missed 55.8%; request not met 42.3%; other  1.9%
+== XING: 180 runs
+   no held-back property known     74 runs: passed 20.3%; process requirement missed 16.2%; request not met 33.8%; other 29.7%
+   every one heard                 37 runs: passed 32.4%; process requirement missed 13.5%; request not met 21.6%; other 32.4%
+   some heard                      11 runs: passed  9.1%; process requirement missed 27.3%; request not met 63.6%; other  0.0%
+   none heard                      58 runs: passed  3.4%; process requirement missed 50.0%; request not met 10.3%; other 36.2%
+== train: 180 runs
+   no held-back property known     74 runs: passed 18.9%; process requirement missed 20.3%; request not met 56.8%; other  4.1%
+   every one heard                 50 runs: passed 40.0%; process requirement missed 10.0%; request not met 40.0%; other 10.0%
+   some heard                      18 runs: passed  0.0%; process requirement missed 50.0%; request not met 44.4%; other  5.6%
+   none heard                      38 runs: passed  5.3%; process requirement missed 68.4%; request not met 23.7%; other  2.6%
+== Hero: 180 runs
+   no held-back property known     74 runs: passed 17.6%; process requirement missed 21.6%; request not met 56.8%; other  4.1%
+   every one heard                 48 runs: passed 45.8%; process requirement missed 20.8%; request not met 20.8%; other 12.5%
+   some heard                      15 runs: passed 33.3%; process requirement missed 33.3%; request not met 33.3%; other  0.0%
+   none heard                      43 runs: passed  4.7%; process requirement missed 79.1%; request not met 16.3%; other  0.0%
+== sasu_v8: 180 runs
+   no held-back property known     74 runs: passed 18.9%; process requirement missed 17.6%; request not met 58.1%; other  5.4%
+   every one heard                 45 runs: passed 35.6%; process requirement missed 13.3%; request not met 44.4%; other  6.7%
+   some heard                      15 runs: passed 13.3%; process requirement missed 40.0%; request not met 40.0%; other  6.7%
+   none heard                      46 runs: passed  4.3%; process requirement missed 78.3%; request not met 17.4%; other  0.0%
+== all agents: 4140 runs
+   no held-back property known   1702 runs: passed 19.7%; process requirement missed 20.6%; request not met 51.9%; other  7.8%
+   every one heard                989 runs: passed 38.6%; process requirement missed 13.5%; request not met 35.3%; other 12.5%
+   some heard                     350 runs: passed 17.1%; process requirement missed 31.7%; request not met 46.3%; other  4.9%
+   none heard                    1099 runs: passed  3.9%; process requirement missed 65.9%; request not met 23.1%; other  7.1%
+
+== each agent, race by race: runs facing a held-back property; share that heard every one; passes
+   race 54 Hero         facing 106; heard every one 45.3%; passes 42
+   race 54 train        facing 106; heard every one 47.2%; passes 36
+   race 54 sasu_v8      facing 106; heard every one 42.5%; passes 34
+   race 54 me           facing 106; heard every one 40.6%; passes 31
+   race 54 XING         facing 106; heard every one 34.9%; passes 30
+   race 54: 23 agents; share heard every one, median 41.5% (lowest 30.2%, highest 47.2%); correlation with passes 0.37

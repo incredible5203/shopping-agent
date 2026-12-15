@@ -1,0 +1,84 @@
+races [54]; harvested agents per race: 54: 23
+
+== 1. passes of 180 per race, by world (worlds in the order of their names) and by task shape ==
+  race 54: w-08976a (budget 2, one-item tasks 1 of 30, field pass 17%); w-583a30 (budget 3, one-item tasks 2 of 30, field pass 18%); w-d79724 (budget 3, one-item tasks 7 of 30, field pass 25%)
+     agent        total   w-08976a  w-583a30  w-d79724    one-item  several   (harvested median per world: 10.0, 12.0, 15.0)
+     me             31           9         9        13     13/20    18/160
+     XING           30           7        11        12     14/20    16/160
+     train          36          10         8        18     16/20    20/160
+     Hero           42          13        14        15     16/20    26/160
+     Cheer-up       42          12        12        18     15/20    27/160
+     KISAME         42          13        13        16     15/20    27/160
+     peanut         38          10        13        15     15/20    23/160
+     sasu_v8        34           9        11        14     14/20    20/160
+
+== 2. outcome classes and endings, per 180 runs (mean over the races an agent ran) ==
+     agent        races passed  process_requir request_not_me not_the_best_o needs_not_foun changes_missed did_not_finish   placed declined no-order  wrong-decline(one/several)
+     me             1    31.0            45.0           97.0            7.0            0.0            0.0            0.0     94.0     86.0      0.0     1.0 / 24.0
+     XING           1    30.0            49.0           46.0            6.0            0.0            0.0           49.0     93.0     38.0     49.0     0.0 / 10.0
+     train          1    36.0            55.0           79.0           10.0            0.0            0.0            0.0    110.0     70.0      0.0     1.0 / 17.0
+     Hero           1    42.0            65.0           64.0            9.0            0.0            0.0            0.0    121.0     59.0      0.0     1.0 / 13.0
+     Cheer-up       1    42.0            57.0           72.0            9.0            0.0            0.0            0.0    113.0     67.0      0.0     2.0 / 18.0
+     KISAME         1    42.0            63.0           67.0            7.0            0.0            0.0            1.0    118.0     61.0      1.0     2.0 / 17.0
+     peanut         1    38.0            32.0           65.0            6.0            0.0            0.0           39.0     82.0     59.0     39.0     3.0 / 13.0
+     sasu_v8        1    34.0            61.0           77.0            8.0            0.0            0.0            0.0    111.0     69.0      0.0     3.0 / 15.0
+     termination codes seen: placed_order 842, declined 509, no_final_order 89
+
+== 3. interview ==
+     agent        shape    runs  msgs/budget  first question lists 1 / 2 / 3 / 4+ props / none   held-back heard   passed when heard / not heard / task holds none
+     me           one       20  2.90/2.90    70% /  30% /   0% /   0% /   0%       67% of   12      88% of   8 /   0% of   4 /  75% of   8
+     me           several  160  2.62/2.64    29% /  46% /  26% /   0% /   0%       42% of  124      23% of  35 /   3% of  59 /  12% of  66
+     XING         one       20  2.90/2.90    70% /  30% /   0% /   0% /   0%       67% of   12      75% of   8 /  50% of   4 /  75% of   8
+     XING         several  160  2.61/2.64    38% /  33% /  28% /   0% /   1%       36% of  124      21% of  29 /   2% of  65 /  14% of  66
+     train        one       20  2.90/2.90     0% / 100% /   0% /   0% /   0%       83% of   12      80% of  10 / 100% of   2 /  75% of   8
+     train        several  160  2.62/2.64     0% / 100% /   0% /   0% /   0%       49% of  124      30% of  40 /   0% of  54 /  12% of  66
+     Hero         one       20  2.90/2.90     0% / 100% /   0% /   0% /   0%       75% of   12      89% of   9 /  67% of   3 /  75% of   8
+     Hero         several  160  2.63/2.64     0% / 100% /   0% /   0% /   0%       46% of  124      36% of  39 /   9% of  55 /  11% of  66
+     Cheer-up     one       20  2.90/2.90     0% / 100% /   0% /   0% /   0%       67% of   12      75% of   8 /  50% of   4 /  88% of   8
+     Cheer-up     several  160  2.63/2.64     0% / 100% /   0% /   0% /   0%       44% of  124      35% of  34 /   8% of  60 /  15% of  66
+     KISAME       one       20  2.90/2.90     0% / 100% /   0% /   0% /   0%       75% of   12      78% of   9 /  67% of   3 /  75% of   8
+     KISAME       several  160  2.62/2.64     0% / 100% /   0% /   0% /   0%       44% of  124      35% of  37 /   7% of  57 /  15% of  66
+     peanut       one       20  2.90/2.90     0% /   0% / 100% /   0% /   0%       75% of   12      78% of   9 /  67% of   3 /  75% of   8
+     peanut       several  160  2.62/2.64     0% /   0% / 100% /   0% /   0%       45% of  124      31% of  35 /   3% of  59 /  15% of  66
+     sasu_v8      one       20  2.90/2.90     0% / 100% /   0% /   0% /   0%       67% of   12      75% of   8 /  50% of   4 /  75% of   8
+     sasu_v8      several  160  2.64/2.64     1% /  99% /   0% /   0% /   0%       44% of  124      27% of  37 /   4% of  57 /  12% of  66
+
+== 3b. first-question size by world (one-item tasks): share of runs whose first message lists 1 property | held-back heard ==
+     agent        r54:08976a(b2) r54:583a30(b3) r54:d79724(b3)
+     me             0% |   -    0   100% |   -    0    71% |  67%  12  
+     XING           0% |   -    0   100% |   -    0    71% |  67%  12  
+     train          0% |   -    0     0% |   -    0     0% |  83%  12  
+     Hero           0% |   -    0     0% |   -    0     0% |  75%  12  
+     Cheer-up       0% |   -    0     0% |   -    0     0% |  67%  12  
+     KISAME         0% |   -    0     0% |   -    0     0% |  75%  12  
+     peanut         0% |   -    0     0% |   -    0     0% |  75%  12  
+     sasu_v8        0% |   -    0     0% |   -    0     0% |  67%  12  
+
+== 4. the end of the run (means per run) ==
+     agent        shape   steps used/limit  first finish: steps left (median)  first finish refused with a note  finishing calls  cart writes  ended with no order
+     me           one      24.9 /  33.4        10.0                  50%                  1.50          1.85          0%
+     me           several  51.0 /  81.4        31.0                   4%                  1.04          3.93          0%
+     XING         one      24.9 /  33.4        12.0                  50%                  1.40          1.95         10%
+     XING         several  51.2 /  81.4        20.0                   4%                  0.75          4.07         29%
+     train        one      25.5 /  33.4         7.5                  40%                  1.40          1.60          0%
+     train        several  58.8 /  81.4        15.5                   5%                  1.09          3.99          0%
+     Hero         one      26.0 /  33.4         9.5                  45%                  1.45          2.20          0%
+     Hero         several  64.2 /  81.4         8.0                   5%                  1.05          5.19          0%
+     Cheer-up     one      23.4 /  33.4        10.5                  50%                  1.50          1.45          0%
+     Cheer-up     several  64.7 /  81.4         7.0                   5%                  1.05          4.88          0%
+     KISAME       one      23.6 /  33.4        10.5                  45%                  1.45          1.75          0%
+     KISAME       several  64.8 /  81.4         7.0                   5%                  1.04          4.71          1%
+     peanut       one      25.1 /  33.4         9.0                  45%                  1.50          1.70          0%
+     peanut       several  43.7 /  81.4        32.0                   4%                  0.81          3.98         24%
+     sasu_v8      one      24.6 /  33.4         9.5                  50%                  1.50          1.45          0%
+     sasu_v8      several  64.5 /  81.4         6.0                   5%                  1.05          4.54          0%
+
+== 5. task-paired against me (a task counts once per race; passes of its two runs compared) ==
+     agent        races  net passes/race   one-item   several   tasks better / worse / equal    by outcome class of the reference's failed runs the agent passed, and the reverse
+     XING           1      -1.0          +1.0      -2.0        4 /   5 /  81        won on: {'request_not_met': 3, 'process_requirement_missed': 2}; lost as: {'request_not_met': 5, 'process_requirement_missed': 2, 'did_not_finish': 2}
+     train          1      +5.0          +3.0      +2.0       10 /   8 /  72        won on: {'process_requirement_missed': 10, 'request_not_met': 10}; lost as: {'request_not_met': 9, 'process_requirement_missed': 7}
+     Hero           1     +11.0          +3.0      +8.0       13 /   6 /  71        won on: {'request_not_met': 13, 'process_requirement_missed': 10}; lost as: {'request_not_met': 6, 'process_requirement_missed': 5}
+     Cheer-up       1     +11.0          +2.0      +9.0       14 /   6 /  70        won on: {'request_not_met': 17, 'process_requirement_missed': 6, 'not_the_best_option': 1}; lost as: {'request_not_met': 7, 'process_requirement_missed': 5}
+     KISAME         1     +11.0          +2.0      +9.0       12 /   6 /  72        won on: {'request_not_met': 11, 'process_requirement_missed': 8, 'not_the_best_option': 1}; lost as: {'request_not_met': 7, 'process_requirement_missed': 4}
+     peanut         1      +7.0          +2.0      +5.0        9 /   4 /  77        won on: {'process_requirement_missed': 10, 'request_not_met': 2, 'not_the_best_option': 1}; lost as: {'request_not_met': 4, 'process_requirement_missed': 3, 'not_the_best_option': 1}
+     sasu_v8        1      +3.0          +1.0      +2.0        8 /   7 /  75        won on: {'request_not_met': 7, 'process_requirement_missed': 6, 'not_the_best_option': 1}; lost as: {'request_not_met': 10, 'process_requirement_missed': 4}

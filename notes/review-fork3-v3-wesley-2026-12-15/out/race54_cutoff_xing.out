@@ -1,0 +1,64 @@
+== 1. episodes that did not end by themselves, by end reason (agents with any) ==
+   race 54 KISAME         {'finished': 179, 'budget_exhausted': 1}  by validator: {('5CAQAg', 'budget_exhausted'): 1}
+   race 54 peanut         {'finished': 141, 'budget_exhausted': 39}  by validator: {('5FRa6j', 'budget_exhausted'): 21, ('5CAQAg', 'budget_exhausted'): 18}
+   race 54 StaffOnly      {'finished': 178, 'budget_exhausted': 2}  by validator: {('5CAQAg', 'budget_exhausted'): 2}
+   race 54 XING           {'finished': 131, 'budget_exhausted': 49}  by validator: {('5DZsey', 'budget_exhausted'): 26, ('5Et5W6', 'budget_exhausted'): 23}
+   race 54 KING1          {'finished': 141, 'budget_exhausted': 39}  by validator: {('5FRa6j', 'budget_exhausted'): 17, ('5CAQAg', 'budget_exhausted'): 22}
+   race 54 Turnstone44    {'finished': 136, 'budget_exhausted': 44}  by validator: {('5CAQAg', 'budget_exhausted'): 21, ('5DZsey', 'budget_exhausted'): 23}
+   race 54 Thunder        {'finished': 179, 'budget_exhausted': 1}  by validator: {('5Et5W6', 'budget_exhausted'): 1}
+
+== 2. race 54, XING: runs 180, passed 30, stopped without an ending 49 ==
+   XING's pass rate on its finished runs: one item 77.8%, several items 14.2%; on all 131 finished runs 22.9%
+   world     task          items  steps/limit  validator  others passed  own run under the other validator
+   w-08976a  t-a34d020b83   11     61/123     5DZsey      2 of 44      also stopped
+   w-08976a  t-a34d020b83   11     61/123     5Et5W6      2 of 44      also stopped
+   w-08976a  t-b0aebcd243    6     59/81      5DZsey      0 of 44      also stopped
+   w-08976a  t-b0aebcd243    6     68/81      5Et5W6      0 of 44      also stopped
+   w-08976a  t-b821fcd636    4     62/95      5DZsey     21 of 44      also stopped
+   w-08976a  t-b821fcd636    4     59/95      5Et5W6     21 of 44      also stopped
+   w-08976a  t-c5490ae412    4     45/85      5DZsey      9 of 44      also stopped
+   w-08976a  t-c5490ae412    4     51/85      5Et5W6      9 of 44      also stopped
+   w-08976a  t-c6e3a5c1e7    3     33/93      5DZsey      4 of 44      also stopped
+   w-08976a  t-c6e3a5c1e7    3     46/93      5Et5W6      4 of 44      also stopped
+   w-08976a  t-db6b8ebc6f    2     38/43      5DZsey     33 of 44      passed
+   w-08976a  t-e92b62a2e0    2     21/43      5DZsey      1 of 44      also stopped
+   w-08976a  t-e92b62a2e0    2     28/43      5Et5W6      1 of 44      also stopped
+   w-08976a  t-f127465667    4     34/75      5DZsey      0 of 44      also stopped
+   w-08976a  t-f127465667    4     42/75      5Et5W6      0 of 44      also stopped
+   w-08976a  t-f23b6ece55   10     26/94      5DZsey      0 of 44      also stopped
+   w-08976a  t-f23b6ece55   10     39/94      5Et5W6      0 of 44      also stopped
+   w-08976a  t-f6aec1bb43    4     20/83      5DZsey      0 of 44      also stopped
+   w-08976a  t-f6aec1bb43    4     27/83      5Et5W6      0 of 44      also stopped
+   w-583a30  t-77a7fdcc26    4     58/108     5DZsey      0 of 44      failed
+   w-583a30  t-adf31cbcef    5     71/108     5DZsey      0 of 44      also stopped
+   w-583a30  t-adf31cbcef    5     75/108     5Et5W6      0 of 44      also stopped
+   w-583a30  t-af50ca89e4    4     44/118     5DZsey      0 of 44      also stopped
+   w-583a30  t-af50ca89e4    4     46/118     5Et5W6      0 of 44      also stopped
+   w-583a30  t-b204e0a721    3     63/83      5DZsey      0 of 44      also stopped
+   w-583a30  t-b204e0a721    3     72/83      5Et5W6      0 of 44      also stopped
+   w-583a30  t-b8ba307ba2    5     39/118     5DZsey      0 of 44      also stopped
+   w-583a30  t-b8ba307ba2    5     42/118     5Et5W6      0 of 44      also stopped
+   w-583a30  t-e5fd646692    3     21/73      5DZsey      0 of 44      also stopped
+   w-583a30  t-e5fd646692    3     32/73      5Et5W6      0 of 44      also stopped
+   w-583a30  t-f2d69c0bb1    5     18/84      5DZsey      0 of 44      also stopped
+   w-583a30  t-f2d69c0bb1    5     27/84      5Et5W6      0 of 44      also stopped
+   w-583a30  t-f70a268229    3     24/82      5DZsey      0 of 44      also stopped
+   w-583a30  t-f70a268229    3     25/82      5Et5W6      0 of 44      also stopped
+   w-583a30  t-f7f5c67903    6     32/148     5DZsey      0 of 44      also stopped
+   w-583a30  t-f7f5c67903    6     39/148     5Et5W6      0 of 44      also stopped
+   w-583a30  t-ffbde78e8f    4     13/92      5DZsey      0 of 44      also stopped
+   w-583a30  t-ffbde78e8f    4     18/92      5Et5W6      0 of 44      also stopped
+   w-d79724  t-ac81b41737    3     75/80      5DZsey      0 of 44      failed
+   w-d79724  t-bcd2c81e18    1     32/35      5DZsey     38 of 44      also stopped
+   w-d79724  t-bcd2c81e18    1     33/35      5Et5W6     38 of 44      also stopped
+   w-d79724  t-c70648bb14    3     73/80      5Et5W6      0 of 44      failed
+   w-d79724  t-c8183bf387    5     75/109     5DZsey      0 of 44      also stopped
+   w-d79724  t-c8183bf387    5     69/109     5Et5W6      0 of 44      also stopped
+   w-d79724  t-d42c0aa94b    4     41/97      5DZsey      0 of 44      failed
+   w-d79724  t-dc67a9e4f8    3     33/87      5DZsey      0 of 44      also stopped
+   w-d79724  t-dc67a9e4f8    3     43/87      5Et5W6      0 of 44      also stopped
+   w-d79724  t-ea1d193cd5    4     35/75      5DZsey     34 of 44      also stopped
+   w-d79724  t-ea1d193cd5    4     43/75      5Et5W6     34 of 44      also stopped
+   stopped runs by shape: {'several': 47, 'one': 2}; by world: {'w-583a30': 19, 'w-08976a': 19, 'w-d79724': 11}; by validator: {'5DZsey': 26, '5Et5W6': 23}
+   step limit of the stopped runs' tasks (median) 85; of all tasks 82.5
+   passes lost, three estimates: other agents' pass rate on the same tasks 5.7; XING's own pass rate by shape 8.2; stopped runs whose twin run finished 5, of which passed 1

@@ -1,0 +1,38 @@
+== 1. worlds ==
+   race world     budget  tasks one/several  steps(median limit)  list questions paced   any question not followed   kind       first finish refused   field pass   held-back tasks
+   54   w-08976a   2       1/29                84              0% of  2609 (singles   0%)    20% of  2747        confusion    2%                  17%        18 of 30
+   54   w-583a30   3       2/28                84             21% of  2356 (singles   2%)     9% of  4072        pacing      16%                  18%        13 of 30
+   54   w-d79724   3       7/23                68             30% of  2237 (singles   1%)     7% of  4096        pacing       9%                  25%        22 of 30
+
+== 2. per world: passes of 60 against XING and the harvested median; outcome classes; hearing ==
+   world            kind      b  agent      pass (one/several)   vs XING    vs median   declined  req-not-met  not-best  process   held heard one / several   first q single (one-item)   steps left at first finish (one / several)
+   r54 w-08976a    confusion 2  me           9  ( 2/2   7/58)     +2        -1.0       38        37          5        9       -    0 /  42%  40          0%                     17.0 / 29.5
+   r54 w-08976a    confusion 2  train       10  ( 2/2   8/58)     +3        +0.0       26        29          4       17       -    0 /  55%  40          0%                     23.5 / 14.5
+   r54 w-08976a    confusion 2  Hero        13  ( 2/2  11/58)     +6        +3.0       24        22          6       19       -    0 /  52%  40          0%                     17.5 /  7.0
+   r54 w-08976a    confusion 2  sasu_v8      9  ( 2/2   7/58)     +2        -1.0       28        28          3       20       -    0 /  50%  40          0%                     22.5 /  5.0
+   r54 w-08976a    confusion 2  XING         7  ( 2/2   5/58)     +0        -3.0       15        17          4       13       -    0 /  32%  40          0%                     19.5 / 18.0
+
+   r54 w-583a30    pacing    3  me           9  ( 4/4   5/56)     -2        -3.0       27        33          1       17       -    0 /  35%  40        100%                     17.5 / 33.0
+   r54 w-583a30    pacing    3  train        8  ( 4/4   4/56)     -3        -4.0       27        30          6       16       -    0 /  52%  40          0%                     15.0 / 24.0
+   r54 w-583a30    pacing    3  Hero        14  ( 4/4  10/56)     +3        +2.0       22        24          3       19       -    0 /  45%  40          0%                     10.5 /  9.0
+   r54 w-583a30    pacing    3  sasu_v8     11  ( 4/4   7/56)     +0        -1.0       27        30          5       14       -    0 /  45%  40          0%                     18.5 /  6.0
+   r54 w-583a30    pacing    3  XING        11  ( 4/4   7/56)     +0        -1.0       16        17          1       12       -    0 /  35%  40        100%                     18.0 / 25.0
+
+   r54 w-d79724    pacing    3  me          13  ( 7/14  6/46)     +1        -2.0       21        27          1       19      67%  12 /  48%  44         71%                      9.0 / 23.5
+   r54 w-d79724    pacing    3  train       18  (10/14  8/46)     +6        +3.0       17        20          0       22      83%  12 /  41%  44          0%                      5.5 /  7.0
+   r54 w-d79724    pacing    3  Hero        15  (10/14  5/46)     +3        +0.0       13        18          0       27      75%  12 /  41%  44          0%                      8.5 /  8.5
+   r54 w-d79724    pacing    3  sasu_v8     14  ( 8/14  6/46)     +2        -1.0       14        19          0       27      67%  12 /  39%  44          0%                      5.0 /  5.0
+   r54 w-d79724    pacing    3  XING        12  ( 8/14  4/46)     +0        -3.0        7        12          1       24      67%  12 /  41%  44         71%                      8.0 / 15.0
+
+== 3. by kind of world (sums over the worlds an agent ran) ==
+   agent      kind       worlds  passes per world   vs XING per world   vs median per world   one-item pass rate   several-item pass rate
+   Hero       confusion    1      13.0              +6.0                   +3.0              100%                  19%
+   Hero       pacing       2      14.5              +3.0                   +1.0               78%                  15%
+   XING       confusion    1       7.0              +0.0                   -3.0              100%                   9%
+   XING       pacing       2      11.5              +0.0                   -2.0               67%                  11%
+   me         confusion    1       9.0              +2.0                   -1.0              100%                  12%
+   me         pacing       2      11.0              -0.5                   -2.5               61%                  11%
+   sasu_v8    confusion    1       9.0              +2.0                   -1.0              100%                  12%
+   sasu_v8    pacing       2      12.5              +1.0                   -1.0               67%                  13%
+   train      confusion    1      10.0              +3.0                   +0.0              100%                  14%
+   train      pacing       2      13.0              +1.5                   -0.5               78%                  12%

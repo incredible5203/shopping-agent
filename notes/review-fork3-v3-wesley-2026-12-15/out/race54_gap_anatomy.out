@@ -1,0 +1,60 @@
+race 54: train 36 passes, me 31
+runs train passed beyond me on the same task, by how me's run failed: 14
+     4  me placed_order   process_requirement_missed   items 1   heard none
+     3  me placed_order   process_requirement_missed   items 2   heard none
+     2  me declined       request_not_met              items 4+  heard none
+     2  me placed_order   request_not_met              items 4+  none held back
+     1  me placed_order   process_requirement_missed   items 2   heard some
+     1  me declined       request_not_met              items 4+  none held back
+     1  me declined       request_not_met              items 3   heard none
+runs me passed beyond train: 9
+     1  train placed_order   process_requirement_missed   items 4+  heard none
+     1  train placed_order   process_requirement_missed   items 2   heard some
+     1  train placed_order   request_not_met              items 4+  heard all
+     1  train declined       request_not_met              items 1   heard all
+     1  train placed_order   request_not_met              items 2   none held back
+     1  train declined       request_not_met              items 3   heard all
+     1  train placed_order   process_requirement_missed   items 2   heard none
+     1  train declined       request_not_met              items 3   none held back
+     1  train placed_order   request_not_met              items 3   none held back
+   train over me: ordered 10, heard none 10, ended by declining 4, none held back 3, heard some 1
+   me over train: ordered 6, heard all 3, ended by declining 3, none held back 3, heard none 2, heard some 1
+
+race 54: Hero 42 passes, me 31
+runs Hero passed beyond me on the same task, by how me's run failed: 19
+     3  me placed_order   process_requirement_missed   items 1   heard none
+     3  me placed_order   process_requirement_missed   items 2   heard none
+     3  me declined       request_not_met              items 4+  heard none
+     2  me declined       request_not_met              items 3   heard some
+     2  me placed_order   request_not_met              items 4+  none held back
+     1  me declined       request_not_met              items 2   none held back
+     1  me placed_order   process_requirement_missed   items 4+  heard none
+     1  me declined       request_not_met              items 4+  none held back
+     1  me declined       request_not_met              items 4+  heard some
+     1  me placed_order   process_requirement_missed   items 2   heard some
+     1  me declined       request_not_met              items 4+  heard all
+runs me passed beyond Hero: 8
+     2  Hero placed_order   request_not_met              items 3   none held back
+     1  Hero placed_order   process_requirement_missed   items 3   heard none
+     1  Hero placed_order   process_requirement_missed   items 2   none held back
+     1  Hero declined       request_not_met              items 2   heard some
+     1  Hero declined       request_not_met              items 3   heard all
+     1  Hero declined       request_not_met              items 3   none held back
+     1  Hero placed_order   process_requirement_missed   items 3   none held back
+   Hero over me: ordered 10, heard none 10, ended by declining 9, none held back 4, heard some 4, heard all 1
+   me over Hero: ordered 5, none held back 5, ended by declining 3, heard none 1, heard some 1, heard all 1
+
+race 54: me 31 passes, XING 30
+runs me passed beyond XING on the same task, by how XING's run failed: 6
+     2  XING no_final_order did_not_finish               items 1   heard all
+     1  XING declined       request_not_met              items 2   heard some
+     1  XING declined       request_not_met              items 3   none held back
+     1  XING declined       request_not_met              items 3   heard all
+     1  XING placed_order   process_requirement_missed   items 4+  heard none
+runs XING passed beyond me: 5
+     2  me placed_order   process_requirement_missed   items 1   heard none
+     1  me placed_order   request_not_met              items 1   heard all
+     1  me placed_order   request_not_met              items 2   none held back
+     1  me declined       request_not_met              items 2   none held back
+   me over XING: ended by declining 3, heard all 3, stopped 2, heard some 1, none held back 1, ordered 1, heard none 1
+   XING over me: ordered 4, none held back 2, heard none 2, heard all 1, ended by declining 1

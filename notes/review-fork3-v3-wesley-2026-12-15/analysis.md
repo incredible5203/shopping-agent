@@ -11,7 +11,8 @@ lacking and which part is weak."
 - The call logs of the judges of v0 to v3 and of XING v2 on the same cells and seed (M0).
 - The public status records of all 151 versions that raced in race 54.
 - The public bodies of races 51 to 53, as harvested for the XING v2 study.
-- Race 54's bodies, once public (section 1.1).
+- Race 54's bodies for 23 versions, harvested once public at 03:39 UTC (section 1.1, added at about 04:10 UTC
+  after the first commit of this file).
 
 No paid call was made. Evidence is marked MEASURED (logs, public records), READ (source) or INFERRED.
 
@@ -20,6 +21,9 @@ No paid call was made. Evidence is marked MEASURED (logs, public records), READ 
 1. **In race 54 fork_3 v0 kept its source's level, and the source's level was low.**
    - v0 passed 31 runs of 180, and XING v2 passed 30, on the same tasks. The anchor was 36 runs; fork_2 v18 passed
      36 and Hero 42.
+   - Half of race 54's tasks asked for four items or more (17% to 24% in races 51 to 53). XING v2 failed them by
+     overspending (the validator stopped 49 of its runs), and v0 by declining early (86 declines, the median long
+     one with 47 steps left). v0 was never stopped.
    - v0 was eliminated and XING v2 was carried. The difference is the window, not the race:
      - a new version carries two seed races at −0.02;
      - race 54 carried every new version at the anchor less one run or better, and none below;
@@ -44,7 +48,8 @@ No paid call was made. Evidence is marked MEASURED (logs, public records), READ 
    - "Process requirement missed", the largest failure class (38% of XING v2's runs), is mostly the second case:
      73% of the runs that heard nothing end there, against 12% of those that heard everything.
    - XING v2 hears every held-back property in 33% to 50% of the runs that face one. That is the field's level,
-     not better.
+     not better. In race 54 it was below it (35%; v0 41%, fork_2 v18 47%), and the XING family was the only one
+     that led with a single property. v18's 5-run lead over v0 came where v0 heard nothing (10 of 14 runs).
    - Of the 436 held-back properties XING v2 faced, it heard 47%. It named 22% without hearing them, mostly inside
      a list that the shopper answered with "one at a time" or not at all. **It never named 31%** (136), although in
      132 of those cases the property's words stood in records it had read before its first message.
@@ -55,21 +60,26 @@ No paid call was made. Evidence is marked MEASURED (logs, public records), READ 
        v18 names 7 ("2-2-3").
      - So the plan finds the property, and the interview does not reach far enough down the plan to ask it.
    - No version since v0 touched the interview.
-5. **The cart judgment is the second weak part, with mixed evidence.** On the replica the heavy judge approved
+5. **Long baskets are the second weakness, and race 54 made them large.**
+   - XING v2 itself gives long baskets up early (36 steps left at a decline in race 54) or overspends on them.
+     fork_3's ceiling turns the overspending into more early declines.
+   - By the other agents' pass rate, v0's failed declines in race 54 cost it about 5 passes, about 3 of them on
+     tasks of four items or more; Hero's cost Hero about 2.
+   - v1 to v3 only moved the deficit between the plan, the loop and the review.
+   - A lever not yet tried: on long tasks a loop turn costs three to four times a short task's, because XING v2
+     sends it with no reasoning field and the provider then thinks at its default.
+6. **The cart judgment is a third candidate, with mixed evidence.** On the replica the heavy judge approved
    carts that then failed as "request not met" in 31 of 149 cases, all on two tasks where the listing does not
    state a required property or nothing fits. In races XING v2 has the fewest "request not met" of the agents
    compared, so a change there needs its own test.
-6. **The fork's own cost, the ceiling on long tasks, is real on the replica and small in a race.**
-   - Tasks of four items or more are a fifth of a race, and XING v2 passed 10 of its 108 runs on them in races 51
-     to 53.
-   - v1 to v3 moved the deficit between the plan, the loop and the review.
-   - A lever not yet tried: on long tasks a loop turn costs three to four times a short task's, because XING v2
-     sends it with no reasoning field and the provider then thinks at its default.
 7. **What follows (section 7).**
-   - Stop tuning the guard, and take v3's guard as it is.
-   - Put the next versions' work into the interview's reach: ask further down the plan while the shopper accepts
-     a list, and after a refused list ask the next unasked pick rather than the refused list's first.
-   - Test it on hearing, and register a reading for the race before submitting.
+   - Stop moving money between the guard's calls, and take v3's guard as it is.
+   - First, the interview's reach: ask further down the plan while the shopper accepts a list. *This line also said
+     "after a refused list ask the next unasked pick rather than the refused list's first". That is withdrawn
+     (December 15, after the v4 plan's count from this file's own data): the held-back property stood first in the
+     refused list 34 times and later 23, so the rule would skip the likelier one.*
+   - Second, long baskets: spend less per long-task turn, so that the loop can finish a basket within the ceiling.
+   - Test each on its own measure, and register a reading for the race before submitting.
 
 **Terms.** *Held-back property*: a preference the shopper states only when asked about it by name; the race readers
 infer them from the specific answers two or more harvested runs heard. *Heard*: a reply of the run answered it
@@ -105,24 +115,88 @@ MEASURED: the public status records of the 151 versions that raced
 
 ### 1.1 Race 54, read from its bodies
 
-**Pending.** A race's bodies become public about two and a half hours after it completes. Race 54 completed at
-01:54 UTC, so its bodies are expected at about 04:25 UTC. At 03:10 UTC the public results still showed no episode.
+**Read** December 15, 03:39 to 04:10 UTC. The bodies were public at 03:39 UTC. 23 versions were harvested (4,140
+runs): ours, XING v2, the top of the race and a spread below. MEASURED, outputs `out/race54_*.out`.
 
-What will be read, fixed here before any body of race 54 is seen:
-- **The registered readings A to C** of the v0 review (section 8 there):
-  - A, the first question against XING v2's own two runs (the builder's assessment put its false-alarm rate at
-    about one in five);
-  - B, passes by number of items;
-  - C, declines on one-item tasks.
-- **The builder's readout R1 to R8** is the builder's to run
-  ([registration](../../forks/fork_3/analysis/race55/preregistration-race55.md), with its race-54 addendum).
-- **For this analysis:**
-  - hearing (3.1 and 3.2) for v0, XING v2, fork_2 v18 and Hero;
-  - passes by world and by number of items;
-  - runs the validator stopped.
-- **The question.** Does hearing explain the 5 to 6 runs by which fork_2 v18 led the XING family, and the 11 to
-  12 by which Hero did?
-- **The harvest.** 23 versions (ours, XING v2, the top of the race and a spread below), public routes only.
+**The race was made of long baskets.** Of its 90 tasks, 46 asked for four items or more (51%). In races 51 to 53
+that share was 17%, 19% and 24%, and one-item tasks fell from 31 and 36 to 21 and now 10.
+
+| Items | Tasks | fork_3 v0 | XING v2 | fork_2 v18 | Hero |
+|---|---|---|---|---|---|
+| 1 | 10 | 13 of 20 | 14 of 20 | 16 of 20 | 16 of 20 |
+| 2 | 14 | 5 of 28 | 6 of 28 | 6 of 28 | 8 of 28 |
+| 3 | 20 | 9 of 40 | 7 of 40 | 7 of 40 | 5 of 40 |
+| 4 or more | 46 | 4 of 92 | 3 of 92 | 7 of 92 | **13 of 92** |
+| **All** | 90 | **31** | **30** | **36** | **42** |
+
+([`out/race54_by_items.out`](out/race54_by_items.out); this is reading B of the v0 review.)
+
+**How the long tasks ended** ([`out/race54_decline_cost.out`](out/race54_decline_cost.out),
+[`scripts/decline_cost.py`](scripts/decline_cost.py), [`out/race54_cutoff_xing.out`](out/race54_cutoff_xing.out),
+[`out/race54_declines.out`](out/race54_declines.out)).
+
+| Tasks of four items or more (92 runs each) | Passed | Declined | Steps left at a decline, median | Stopped by the validator |
+|---|---|---|---|---|
+| fork_3 v0 | 4 | **63** | **47** | 0 |
+| XING v2 | 3 | 26 | 36 | **32** |
+| fork_2 v18 | 7 | 49 | 31 | 0 |
+| Hero | 13 | 40 | 7 | 0 |
+
+- **XING v2 overspent again.** The validator stopped 49 of its 180 runs for a spent run key: 32 on long tasks, but
+  also 2 on one-item tasks late in a run. Three other versions lost 39 to 44 runs the same way.
+- **fork_3 v0 was never stopped: the guard held.** Instead it declined 86 runs, 79 of them with ten steps or more
+  left.
+- **The guard turned validator stops into early declines, and neither passes a long basket.** By the other agents'
+  pass rate on the same tasks:
+  - v0's failed declines cost it about 5 passes (84 runs); the 61 on tasks of four items or more cost about 3;
+  - XING v2's stops cost about 6 (about 3 on tasks of four items or more) and its declines about 2;
+  - Hero's declines cost about 2, and v18's about 3.
+  - *These costs count every task size unless the line says otherwise; the long-task figures were added on
+    December 15, when the first version's "about 5" was found cited as a long-task figure.*
+- **Declining early on a long basket is XING v2's own habit, not only the ceiling's.** XING v2 also declined with
+  36 steps left; Hero declined with 7 left. The study found the same in races 51 to 53 (a median of 33.5 steps
+  unused on tasks of four items or more).
+
+**Hearing in race 54** ([`out/race54_hearing.out`](out/race54_hearing.out),
+[`out/race54_held_exploration.out`](out/race54_held_exploration.out), [`out/race54_compare.out`](out/race54_compare.out)).
+
+| | fork_3 v0 | XING v2 | fork_2 v18 | Hero | sasu_v8 |
+|---|---|---|---|---|---|
+| Runs facing a held-back property that heard every one (of 106) | 40.6% | 34.9% | **47.2%** | 45.3% | 42.5% |
+| Held-back properties heard (of 136) | 44.1% | 39.0% | **52.2%** | 48.5% | 46.3% |
+| Held-back properties never named | 34.5% | 36.7% | 26.5% | 25.7% | 27.9% |
+| First message names one property: several-item / one-item tasks | 29% / 70% | 38% / 70% | 0% / 0% | 0% / 0% | 1% / 0% |
+
+- **Every other harvested version leads with two properties** (peanut with three). Only the XING family leads
+  with one, and it hears least.
+- **The field's median share that heard every one was 41.5%**; v18 had the highest of the 23.
+
+**Where the gaps come from** ([`out/race54_gap_anatomy.out`](out/race54_gap_anatomy.out),
+[`scripts/gap_anatomy.py`](scripts/gap_anatomy.py)). On each task, the runs one version passed beyond the other,
+by how the other's run failed:
+
+| | Net | v0's failed runs on those tasks |
+|---|---|---|
+| fork_2 v18 over v0 | +5 (14 against 9) | v0 heard nothing in **10 of 14** (7 orders missing a process requirement on one- and two-item tasks); 4 v0 declines on tasks of three items or more |
+| Hero over v0 | +11 (19 against 8) | v0 heard nothing in **10 of 19**; v0 declined in **9 of 19**, mostly on tasks of three items or more |
+| v0 over XING v2 | +1 (6 against 5) | XING v2 was stopped in 2 of the 6 and declined in 3; v0 heard nothing in 2 of the 5 it lost |
+
+**The registered readings of the v0 review (section 8 there).**
+- **A, the first property against XING v2's own two runs**
+  ([`out/race54_reading_A.out`](out/race54_reading_A.out)):
+  - XING v2's two runs agreed on 50.0% of one-item tasks and 73.3% of tasks of four items or more.
+  - v0 agreed with XING v2 on 55.0% and 49.5%.
+  - The gap on long tasks less the gap on one-item tasks is **+28.9 points, above the registered 15**. It reads as
+    v0 asking without XING v2's plan on long tasks: v0 sends those plans to the light model, which returned none in
+    11 of 13 calls on the replica. The builder's assessment puts this reading's false alarms at about one in five.
+- **B, passes by number of items**: the table above.
+- **C, declines on one-item tasks**: v0 1, on a task other runs passed; XING v2 0, with 2 runs stopped.
+
+**What race 54 adds.**
+- **The interview is still the first weakness.** v18's lead over v0 came where v0 heard nothing (10 of 14), and
+  the XING family is the only one that leads with a single property.
+- **Long baskets are the second, and the races are moving towards them.** In race 54 they were half the tasks.
+  XING v2 failed them by overspending, v0 by declining early. Hero passed 13 of 92.
 
 ## 2. What v1 to v3 changed, and what the judges can see
 
@@ -375,8 +449,16 @@ MEASURED ([`out/loop_turn_cost.out`](out/loop_turn_cost.out), [`scripts/loop_tur
 - **The run-cost rules name this lever** ("large tasks fit by spending less per step"). No version has tried it.
   Whether a long-task turn decides as well with less thinking is not known. A replay of logged turns, comparing the
   tool calls chosen, would show it for a few cents.
-- **What it is worth in a race: little.** Over races 51 to 53, a fifth of the tasks had four items or more, and
-  XING v2 passed 10 of its 108 runs on them. In race 54 v0 matched XING v2 in total.
+- **What it is worth in a race depends on the mix.**
+  - Over races 51 to 53, a fifth of the tasks had four items or more, and XING v2 passed 10 of its 108 runs on them.
+  - In race 54 they were half the tasks (section 1.1). v0 declined 63 of its 92 runs on them, with a median of 47
+    steps left; by the other agents' pass rate its 61 failed declines there cost it about 3 passes (all its failed
+    declines, at every task size, about 5). *This figure was first given as about 5, which counts every task size;
+    corrected December 15.*
+  - XING v2, with no ceiling, did no better: its long-task runs were stopped by the validator or declined with 36
+    steps left. Hero passed 13 of 92.
+  - So the limit is the cost of a step on a long task, not the ceiling's level. *This sentence was "little" in the
+    first version of this file, written before race 54's bodies were read; corrected December 15, after 04:10 UTC.*
 
 ## 6. Why no version shows a clear update
 
@@ -410,9 +492,11 @@ In order of what the evidence supports.
    - **Two candidate changes, both to be tested:**
      - **Reach further down the plan while the shopper accepts a list.** At a budget of three, ask two properties
        where XING v2 asks one. That is F2 of the fork plan, still unbuilt and untested.
-     - **After a refused list, ask the next unasked pick, alone.** Today XING v2 asks the refused list's first
-       property again (78 of 143); where the held-back property stood later in that list, it was heard twice in
-       23 (3.2).
+     - ~~**After a refused list, ask the next unasked pick, alone.**~~ **Withdrawn December 15.** Today XING v2
+       asks the refused list's first property again (78 of 143); where the held-back property stood later in that
+       list, it was heard twice in 23 (3.2). But it stood first in that list 34 times, against 23 later (the v4
+       plan's count from this file's data), so asking the next unasked pick would skip the likelier one. I had
+       not checked where it stood before recommending this.
      - **The cost to weigh**: a list loses its later properties to a pacing shopper (3.2), which is why XING v2
        asks one at a time. The two changes pull in opposite directions on pacing worlds, so the test must hold
        pacing and confused shoppers apart.
@@ -421,18 +505,23 @@ In order of what the evidence supports.
        shopper.
      - A race reading registered before submission.
      - The rule must not lean on one world's wording.
-3. **The cart judgment on unstated properties** (section 4): read the race bodies first. Take orders that failed as
+3. **Long baskets: spend less per step** (section 5 and 1.1).
+   - A replay of logged long-task turns at effort "low" and with thinking off, comparing the tool calls chosen with
+     the source's, costs a few cents.
+   - If the calls agree, judge the change on the long baskets (K4, K5) by complete baskets, and register a race
+     reading on tasks of four items or more: declines and steps left at a decline.
+   - Race 54's mix is the reason this comes second and not last.
+4. **The cart judgment on unstated properties** (section 4): read the race bodies first. Take orders that failed as
    "request not met" where another run passed with another listing. Ask whether the failed listing left a required
    property unstated. No change before that.
-4. **Cheaper long-task loop turns** (section 5): a replay of logged long-task turns at effort "low" and with
-   thinking off, comparing the tool calls chosen. A few cents. A change enters only if the calls agree with the
-   source's.
 5. **Judge as the race pays.** Count one-item passes and complete baskets, not goals. Add seeds where a change is
    meant to move a few runs. Keep a registered race reading for every submitted version.
 
 ## 8. Limits
 
 - **One race of v0.** Race 54 shows v0 level with XING v2 in total. It cannot show a loss of a few runs.
+- **The cost of a decline** in 1.1 is estimated by the other harvested agents' pass rate on the same task. It is
+  an estimate of what an ordering run would have passed, not a measurement.
 - **The held-back properties are inferred** from what two or more harvested runs heard. Tasks whose need no run
   heard count as holding none, so the hearing figures are lower bounds.
 - **"Read before the first message"** shows that the name was available, not that it was prominent (3.2).
@@ -455,4 +544,5 @@ In order of what the evidence supports.
 | [`scripts/coverage.py`](scripts/coverage.py), [`out/coverage_replica.out`](out/coverage_replica.out) | how many properties a run names, and its question sizes (replica) |
 | [`scripts/replica_named.py`](scripts/replica_named.py), [`out/replica_named.out`](out/replica_named.out) | the held-back property named first and at all, task by task (replica) |
 | [`scripts/loop_turn_cost.py`](scripts/loop_turn_cost.py), [`out/loop_turn_cost.out`](out/loop_turn_cost.out) | a loop turn's thinking, cost and time on short and long tasks |
-| `/work/_tensor/oro/local-runs/wesley-2026-12-15/` | race 54's status records as fetched |
+| [`scripts/gap_anatomy.py`](scripts/gap_anatomy.py), `out/race54_*.out` | race 54: the run records' build, outcomes, by world and by items, the validator's stops, declines, hearing, the registered readings A to C, and the gaps between versions |
+| `/work/_tensor/oro/local-runs/wesley-2026-12-15/` | race 54's status records and bodies as fetched (`race54/raw`, 23 versions) |

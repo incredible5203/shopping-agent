@@ -1,0 +1,19 @@
+== tasks XING passed more often than train: where train lost its runs ==
+   one-item tasks 1 (net runs +2; of these tasks 1 hold back a property and 0 do not); the loser's failed runs by stage:
+        1  never shown (declined)
+        1  never shown (ordered another)
+   several-item tasks 5 (net runs +6; of these tasks 2 hold back a property and 3 do not); the loser's failed runs by stage:
+        5  ordered: process_requirement_missed
+        2  declined: request_not_met
+        2  ordered: request_not_met
+
+== tasks train passed more often than XING: where XING lost its runs ==
+   one-item tasks 2 (net runs +4; of these tasks 2 hold back a property and 0 do not); the loser's failed runs by stage:
+        2  no ending
+        1  never shown (ordered another)
+        1  opened, not carted (ordered another)
+   several-item tasks 8 (net runs +10; of these tasks 6 hold back a property and 2 do not); the loser's failed runs by stage:
+       10  no ending
+        4  ordered: process_requirement_missed
+        2  declined: request_not_met
+
