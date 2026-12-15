@@ -104,15 +104,53 @@ carries it; nothing is shared beyond public code.
    account behind this session's evaluation key showed $148.67 left at 10:58 UTC, before the $7.68 wave.
 4. **No local paid run on that account** while v5's qualifier or race 55 runs. This session plans none.
 
+**The full sequence, with OpenRouter reconnected** (asked by the user; the commands follow
+`notes/cli-registration-and-submission.md`, sections 2-5). The key is typed at a hidden prompt, never pasted into a
+chat, a file or the shell history.
+
 ```bash
 cd /work/_tensor/oro/private/oro
+O=.venv-oro-cli/bin/oro
+
+# 1. The bytes to upload
 F=forks/fork_3/agent_v5.py
 test "$(sha256sum "$F" | cut -d' ' -f1)" = e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5 \
   && test "$(wc -c < "$F")" = 890562 && echo staged-ok
-.venv-oro-cli/bin/oro inference status --wallet-name ridge --wallet-hotkey hot1 --base-url https://api.oroagents.com
-.venv-oro-cli/bin/oro submit --wallet-name ridge --wallet-hotkey hot1 --agent-name me \
+
+# 2. ridge/hot1 is registered on subnet 15
+btcli --network finney --wallet ridge wallet registrations
+
+# 3. The provider now
+$O inference status --wallet-name ridge --wallet-hotkey hot1 --base-url https://api.oroagents.com
+
+# 4. Reconnect OpenRouter (a management key, not an inference key)
+read -rsp "OpenRouter management key: " ORO_MANAGEMENT_KEY; printf '\n'
+$O inference connect openrouter --wallet-name ridge --wallet-hotkey hot1 \
+  --api-key "$ORO_MANAGEMENT_KEY" --base-url https://api.oroagents.com
+unset ORO_MANAGEMENT_KEY
+$O inference set-default openrouter --wallet-name ridge --wallet-hotkey hot1 --base-url https://api.oroagents.com
+$O inference status --wallet-name ridge --wallet-hotkey hot1 --base-url https://api.oroagents.com
+#    expect: openrouter  yes  yes  <updated just now>
+
+# 5. Upload
+$O submit --wallet-name ridge --wallet-hotkey hot1 --agent-name me \
   --agent-file forks/fork_3/agent_v5.py --base-url https://api.oroagents.com
+#    save the returned version UUID and "Next allowed at"
+
+# 6. Qualifying status (public; repeat until ELIGIBLE, about four minutes)
+ORO_AGENT_VERSION_ID="PASTE_RETURNED_UUID"
+curl --fail-with-body --compressed "https://api.oroagents.com/v1/public/agent-versions/$ORO_AGENT_VERSION_ID/status"
+
+# 7. Only if the new version is ELIGIBLE but not among race 55's qualifiers before 19:00 UTC
+$O pin --agent-version-id "$ORO_AGENT_VERSION_ID" --wallet-name ridge --wallet-hotkey hot1
 ```
+
+- **Before step 4,** on OpenRouter: the management key's account has credit for qualifying (at most $1.67) and the
+  race (at most $5); in Default Workspace → Observability, **Input & Output Logging** and **Broadcast** are off.
+- **Step 5** is refused by the CLI if the hotkey's cooldown has not ended or no provider is connected; one submit
+  request per minute per hotkey. After an uncertain answer, check step 6's listing before retrying.
+- **Step 7:** an existing pin survives new uploads; without one, the selector takes the hotkey's highest-scoring
+  eligible version. Pin and unpin are locked once qualifying closes.
 
 **Afterwards.**
 - **Record the receipt here:** the version id and `next_allowed_at`.
