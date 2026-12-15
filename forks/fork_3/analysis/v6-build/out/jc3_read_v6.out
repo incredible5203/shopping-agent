@@ -1,0 +1,18 @@
+new pairs (seeds 4-7, v6 / v6 + C): 112 of 112; JC2 pairs (seeds 0-3, v5 / v5 + C): 112 of 112
+   [seeds 4-7] cell P  pairs  28 | heard base  19, C  18 (diff -1) | passes base 18, C 17; C wins 3, losses 4, z -0.38
+   [seeds 4-7] cell N  pairs  28 | heard base  25, C  24 (diff -1) | passes base 20, C 16; C wins 2, losses 6, z -1.41
+   [seeds 4-7] cell Dp pairs  28 | heard base  10, C   7 (diff -3) | passes base 13, C 10; C wins 3, losses 6, z -1.00
+   [seeds 4-7] cell A  pairs  28 | heard base  23, C  22 (diff -1) | passes base 20, C 17; C wins 0, losses 3, z -1.73
+   [seeds 4-7] race-weighted heard gain -6.40; race-weighted passes W 7.80, L 16.20, z -1.71; cells P -0.38, N -1.41, Dp -1.00
+   [pooled 0-7] cell P  pairs  56 | heard base  36, C  37 (diff +1) | passes base 34, C 35; C wins 7, losses 6, z +0.28
+   [pooled 0-7] cell N  pairs  56 | heard base  47, C  48 (diff +1) | passes base 37, C 35; C wins 7, losses 9, z -0.50
+   [pooled 0-7] cell Dp pairs  56 | heard base  22, C  17 (diff -5) | passes base 26, C 22; C wins 9, losses 13, z -0.85
+   [pooled 0-7] cell A  pairs  56 | heard base  48, C  44 (diff -4) | passes base 39, C 35; C wins 0, losses 4, z -2.00
+   [pooled 0-7] race-weighted heard gain -3.20; race-weighted passes W 22.80, L 27.90, z -0.72; cells P +0.28, N -0.50, Dp -0.85
+   pass  112 new complete pairs
+   FAIL  pooled heard gain >= 8
+   FAIL  seeds 4-7 heard gain not negative
+   pass  race-weighted passes z > -2 on seeds 4-7
+   pass  race-weighted passes z > -2 pooled
+   pass  P, N, Dp each z > -2 on seeds 4-7 and pooled
+REGISTERED RULE: C STAYS OUT (v6 is the candidate)

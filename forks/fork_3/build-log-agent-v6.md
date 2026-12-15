@@ -125,3 +125,24 @@ earlier on the user's word.
 [read] retry.jsonl
 [read] approval.jsonl
 [read] exclusions.jsonl
+
+## Paid judges: results
+
+### JC3 (December 15, 16:55-17:14 UTC; [reader](analysis/v6-build/jc3_read_v6.py), [out](analysis/v6-build/out/jc3_read_v6.out))
+
+32 runs, every one exit 0; agent spend **$4.0661** (limits $12.80). 112 new complete pairs (seeds 4-7) beside JC2's
+112.
+
+| | Seeds 4-7 (v6 / v6 + C) | Pooled 0-7 |
+|---|---|---|
+| Race-weighted heard gain | **−6.40** (P −1, N −1, Dp −3) | **−3.20** (needs ≥ 8) |
+| Race-weighted passes | W 7.80, L 16.20, z −1.71 | W 22.80, L 27.90, z −0.72 |
+| Cells P, N, Dp | z −0.38, −1.41, −1.00 | z +0.28, −0.50, −0.85 |
+
+**The registered rule: C stays out. v6 (`f3v6`) is the candidate J5 and CE1 run.**
+- On the new seeds C heard fewer held-back needs and passed fewer tasks in every cell.
+- JC2's lean towards C (passes z +0.64) did not repeat. Pooled over eight seeds, C's passes are lower in every cell
+  but P.
+- The interview's reach is not served by C. The K4-K5 analysis
+  ([`interview-k4k5`](analysis/v6-prep/interview-k4k5/README.md)) points elsewhere for v7: which property the hint rule
+  asks, and how the three messages are spread over the goals.
