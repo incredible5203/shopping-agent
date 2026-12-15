@@ -224,3 +224,22 @@ outputs). Ledger D-F3-v4: $7.5619.
 
 **So v4 stays frozen as built.** The next changes (the interview's reach, R1; C re-tested; R4-R6 of the plan) go to the
 next version.
+
+## After the reviews (December 15, dated note)
+
+Kevin's Codex review and Wesley's review of v4 are assessed in
+[assessment-anthony-fork_3-v4-reviews.md](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v4-reviews.md).
+What it changes in this log:
+- **The line "A and B removed the defects they target without a cost the judges can see"** (J3 + J4 results) holds
+  for the cost only. The judges did not exercise the changed paths on v4's runs: 0 gate prompts, 0 calls of
+  `cart_took`, `_shuns_ok` never true. The binding bars "no order after a refused write or gate" passed with no
+  opportunity. The evidence of B's effect is the K4 replay (one basket).
+- **Confirmed defects of v4**, none observed in its recorded runs:
+  - B accepts excluded or unverified listings on wordings other than the plain ones (alternatives with "or", articles,
+    repeated property names, plurals against the seller's form, placeholders, "not to exceed", joined numbers,
+    absences); v3 declined them;
+  - A1 still orders after a refusal on a retry, with one action left, after the spend runs out, or after a changed
+    requirement (as v3 did);
+  - A2 can add a line twice when a success answer's note names another listing (not seen in 40,814 race writes), and
+    misses refusals worded outside its failure words (4 in 40,814; v3 had no check).
+- The fixes are v5's (B′, A1′, A2′).

@@ -59,3 +59,13 @@ not what v4 is worth.
 After the race's bodies are public (about two and a half hours after the race completes): harvest v4, XING v2, fork_2
 v18 and `sasu_v8` with the public routes, as for race 53; then the scripts named above. The readings are written into
 fork_3's README and the submission ledger.
+
+## Addendum (December 15, about 10:45 UTC, before any upload of v4): two readings from Wesley's review (W6)
+
+Registered before v4 is uploaded (race 55's qualifying closes at 19:00 UTC; at 10:32 UTC no fork_3 version was among
+its qualifiers).
+
+| Measure | How it is computed | Baseline | Reading |
+|---|---|---|---|
+| **R11. Tasks of four items or more** | v4 against XING v2 on those tasks: declines, runs stopped by the validator, the median of steps left at a decline, and the cost of the failed declines at the other harvested versions' pass rate on the same tasks | race 54, v0: 63 declines of 92 runs, 47 steps left at the median, about 3 passes (Wesley's race-54 readout) | reported; it is the measure R4 would move |
+| **R9, read again.** Orders after a refused cart write | a refusal is a cart write whose line no later cart answer holds, with carts rebuilt from the calls' arguments and the answers used only to accept or refuse (the method of the fork_2 v21 notice, section 3) | v4's judges: 0 | as registered: **0**; any is traced. The answer's words are not used to find refusals |

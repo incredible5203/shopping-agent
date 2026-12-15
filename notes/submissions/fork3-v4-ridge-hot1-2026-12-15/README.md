@@ -101,7 +101,12 @@ carries it; nothing is shared beyond public code.
 3. **Registration, `can_submit` and the provider** are not readable by this session; the user's check comes first.
 4. **Time.** v0's qualifier took four minutes (upload 11:34, `ELIGIBLE` 11:38). An upload well before 19:00 UTC leaves
    room for a retry if the qualifier fails.
-5. **One account.** The run keys draw on the account behind this session's evaluation key, which also pays fork_2
+5. **The reviews' defects** (added December 15, after the assessment of Kevin's and Wesley's reviews): B can accept
+   an excluded listing on wordings other than the plain ones, A1 can still order after a refusal on a retry, and A2
+   can add a line twice in one answer shape. None occurred in v4's 153 recorded episodes; B's wordings were not
+   written in 1,145 readings of fork_3 and its source; A2's shape was not seen in 40,814 race writes; A1's paths
+   order on v3 too. They are fixed in v5.
+6. **One account.** The run keys draw on the account behind this session's evaluation key, which also pays fork_2
    v18's race 55 runs. No local paid run is planned while v4's qualifier or race 55 runs.
 
 ## 7. Upload (the user runs it; never record keys)
