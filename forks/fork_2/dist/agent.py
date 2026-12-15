@@ -2082,6 +2082,7 @@ class Runtime:
         self.refusal = ''
         self.waited = 0
         self.misses = 0
+        self.starved = False
         self.cost = 0.0
         self.model_paid: dict[str, list[float]] = {}
         self.in_rate: dict[str, float] = {}
@@ -2166,13 +2167,16 @@ class Runtime:
 
     def think(self, kind: str, messages: list[dict[str, Any]], models: list[str] | None=None, max_tokens: int | None=None, tools: list[dict[str, Any]] | None=None) -> dict[str, Any] | None:
         call = CALLS[kind]
-        for model in call.models if models is None else models:
+        asked = call.models if models is None else models
+        refused = 0
+        for model in asked:
             if self.calls >= self.limits.all_calls:
                 return None
             if self.model_room() < self.limits.call_floor:
                 self.trace.append({'kind': 'late_call_skipped', 'at': round(self.clock(), 1)})
                 return None
             if not self.fits(model, messages, kind):
+                refused += 1
                 continue
             self.calls += 1
             tries = 0
@@ -2200,6 +2204,9 @@ class Runtime:
                 if self.key_spent(status):
                     self.no_credit = True
                     return None
+        if kind == 'loop' and refused == len(asked) and (not self.starved):
+            self.starved = True
+            self.trace.append({'kind': 'starved', 'cost': round(self.cost, 4), 'left': self.left()})
         return None
 
     def key_spent(self, status: Any) -> bool:
@@ -11677,7 +11684,7 @@ class CartCheck:
         points, prompt = self.check_prompt(lead, ids)
         rows_before = len(self.model_rows)
         got = self.judged_check(limit, lead, prompt)
-        answered = [row for row in self.model_rows[rows_before:] if row.get('call') in ('check', 'check.judges') and 'status' not in row]
+        answered = [row for row in self.model_rows[rows_before:] if row.get('call') in ('check', 'check.judges') and 'status' not in row and (not row.get('unread'))]
         by_heavy = bool(answered) and answered[-1].get('model') == HEAVY
         self.trace.append({'kind': 'check', 'cart': ids, 'got': got, 'points': len(points)})
         ok = got.get('ok') if got else None
@@ -13896,7 +13903,7 @@ class Loom(Runtime, Request, Catalog, Search, Interview, Chains, Follow, Cart, E
             message = self.think('loop', messages, tools=tools)
             if message is None:
                 self.misses += 1
-                if self.no_credit or self.calls >= self.limits.all_calls:
+                if self.no_credit or self.starved or self.calls >= self.limits.all_calls:
                     break
                 if self.misses > self.limits.miss_turns:
                     if self.clock() >= self.limits.outage_by:

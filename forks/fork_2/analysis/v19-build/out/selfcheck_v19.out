@@ -1,0 +1,36 @@
+== selfcheck_v19.py on forks/fork_2/agent_v18.py
+ok  F1 light refused, spare answers: the reply is returned and no state is set | (True, 'absent', 0, ['gpt-6-luna'])
+BAD F2 every model refused: None, the state set, one entry with cost and steps left | (None, 'absent', [], [])
+BAD F3 refused again: still one entry, the state stays set | (None, 'absent', 0)
+BAD F4 after the state, a loop call that fits is sent and answered | (True, ['claude-haiku-5.5'], 'absent')
+ok  F5 call count spent: None, no state, the guard not asked | (None, 'absent', 0)
+ok  F6 too little time: None, no state, late_call_skipped | (None, 'absent', 1)
+ok  F7 kind note, both models refused: None and no state | (None, 'absent', 2)
+ok  F8 one-model call (as ask_models), refused: None and no state | (None, 'absent', 1)
+BAD F9 finish turned back: the loop re-entered once, refused once more, left at once; the episode orders; no wait | {'loop refused in the first loop': 18, 'loop refused in all': 19, 'other kinds refused': ['note'], 'waits of a second or more': 15, 'seconds waited': 150, 'starved entries': 0, 'checkouts': 2, 'ended': 'bought', 'models sent': 0}
+ok  E1 lead check: heavy unread, light read "not right": no listing named, no review stands | ('A careful review says this cart is not r', [], False, [('check.judges', 'claude-sonnet-5.5', 'unread'), ('check.judges', 'claude-haiku-5.5', 'read')])
+ok  E2 light pre-check unread, heavy read "not right": the listing named and the review stands | ('A careful review says this cart is not r', ['p-c00002'], True, [('check', 'claude-haiku-5.5', 'unread'), ('check.judges', 'claude-sonnet-5.5', 'read')])
+passed 7 of 11
+
+reported, not judged: the brief's bar 8 read on case F9's trace
+  trace kinds: ['spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'forced_buy', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'forced_buy']
+  refused pairs at [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 37, 39]; starved entries at []; pairs directly after another: 18 -> bar 8 would fail
+
+== selfcheck_v19.py on forks/fork_2/agent.py
+ok  F1 light refused, spare answers: the reply is returned and no state is set | (True, False, 0, ['gpt-6-luna'])
+ok  F2 every model refused: None, the state set, one entry with cost and steps left | (None, True, [{'cost': 0.0, 'left': 39}], [])
+ok  F3 refused again: still one entry, the state stays set | (None, True, 1)
+ok  F4 after the state, a loop call that fits is sent and answered | (True, ['claude-haiku-5.5'], True)
+ok  F5 call count spent: None, no state, the guard not asked | (None, False, 0)
+ok  F6 too little time: None, no state, late_call_skipped | (None, False, 1)
+ok  F7 kind note, both models refused: None and no state | (None, False, 2)
+ok  F8 one-model call (as ask_models), refused: None and no state | (None, False, 1)
+ok  F9 finish turned back: the loop re-entered once, refused once more, left at once; the episode orders; no wait | {'loop refused in the first loop': 1, 'loop refused in all': 2, 'other kinds refused': ['note'], 'waits of a second or more': 0, 'seconds waited': 0, 'starved entries': 1, 'checkouts': 2, 'ended': 'bought', 'models sent': 0}
+ok  E1 lead check: heavy unread, light read "not right": no listing named, no review stands | ('A careful review says this cart is not r', [], False, [('check.judges', 'claude-sonnet-5.5', 'unread'), ('check.judges', 'claude-haiku-5.5', 'read')])
+ok  E2 light pre-check unread, heavy read "not right": the listing named and the review stands | ('A careful review says this cart is not r', ['p-c00002'], True, [('check', 'claude-haiku-5.5', 'unread'), ('check.judges', 'claude-sonnet-5.5', 'read')])
+passed 11 of 11
+
+reported, not judged: the brief's bar 8 read on case F9's trace
+  trace kinds: ['spend_skip', 'spend_skip', 'starved', 'forced_buy', 'spend_skip', 'spend_skip', 'spend_skip', 'spend_skip', 'forced_buy']
+  refused pairs at [0, 4, 6]; starved entries at [2]; pairs directly after another: 1 -> bar 8 would fail
+
