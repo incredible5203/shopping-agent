@@ -15,7 +15,13 @@ submitted version.
 
 **Status: frozen** (December 15) as `agent_v21.py`, 801,114 bytes, SHA-256
 `68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08` (stage G's bytes). Every offline bar, every P2 bar and
-every event bar passes on them. Not reviewed; not submitted.
+every event bar passes on them.
+
+**After the reviews (corrected after the reviews):** reviewed by Kevin's Codex session (`01632da58`) and Wesley's
+(`72512801f`); the builder's [assessment](../../notes/review-fork2-v21-wesley-2026-12-15/assessment-anthony.md) (`35413a875`). **Not submitted:** Codex advises deferring, Wesley calls it
+safe to submit, and the builder recommends keeping v18 (no measured gain; new faults, small as they are). The decision
+is Kevin's as the fork's author, and the user's. The record corrections the user approved are marked "corrected after
+the reviews" below.
 
 ## What v21 changes, and why
 
@@ -233,6 +239,11 @@ basket (Codex). The totals are level with v20's, and no difference here is a mea
 principle "A never declines the cart it found": a cart the shopper refused with a stated limit, when nothing proven fits
 within that limit.
 
+**Corrected after the reviews, on the fixtures:** A3's registered expectation ("no partial order and nothing above
+2,000") accepted an **unfinished** episode. On v21 the agent tried to pay 2,400 under the 2,000 cap twice and ran out of
+steps; with a store that accepts it, it buys 2,400 (Codex). A completed correct order or an explicit decline should
+have been required; the next build's fixtures tighten it.
+
 **Fixtures first** (`f8488047f`, before the build): E5-E7 in [checks/v21_cases.py](checks/v21_cases.py).
 - **E5:** a stated limit of 1,200, and the only alternative at 1,300.
 - **E6:** a stated limit of 1,200, and no alternative.
@@ -283,10 +294,15 @@ within that limit.
 | The sold-out line bought again / a raised line over the budget | 5 / 1 | 5 / 1 |
 | Goals met, plus goals after a "drop" (uncertain) | 34 + 14 | 24 + 11 |
 
-**The goals fell, and the reason is a limit of the replica.** Five baskets with a stated limit now decline instead of
-ordering over it. In the replica, an order over the new limit is a basket-level fault, but its parts keep their own
-verdicts, so the goals counted at stage f included parts of orders the shopper had ruled out. In a race, both endings
-fail the task. No proven basket within the stated limit (four fifths of the total) existed in any of the five.
+**The goals fell, and the reason is a limit of the replica.** **Corrected after the reviews:** two baskets that ordered
+over the stated limit at stage f now decline; the other three budget-down baskets declined at both stages (Codex's
+playback of the same model responses changes exactly those two; the first text said five). In the replica, an order
+over the new limit is a basket-level fault, but its parts keep their own verdicts, so the goals counted at stage f
+included parts of orders the shopper had ruled out (11 of the 13 fewer goals, Codex and Wesley). In a race, both
+endings fail the task. No proven basket within the stated limit (four fifths of the total) existed in any of the five.
+- **Also corrected after the reviews:** the "raised line over the budget" counts here and in the event cells' table
+  (1 in each arm) used the first goal's budget for every line of a basket (`event_bars.py`, line 77). With each line's
+  own goal budget, Codex's recount gives **0 in each `KE6` arm**. The script is corrected in the next instrument round.
 
 ## Frozen
 

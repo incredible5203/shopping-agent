@@ -136,8 +136,9 @@ direction. **"v20"** means v20 brought it. **"Inherited"** means v19 has it too.
 - **R3:** see phase I (I10).
 - **R4:** no passing order lets one listing serve two items (1,739 orders). B3 as written.
 - **R5:** v20's stock reading marks no line wrongly in 21,060 runs, even in its worst mode. S1 is not repaired.
-- **R6:** 11 of 54,259 race cart writes are refused, all for bad arguments. A1's add-before-drop stays; refused
-  checkouts are the race case.
+- **R6:** about 0.1% of race cart writes fail. **Corrected after the v21 reviews:** 53 failure signals in 54,259 writes
+  (46 runs), not 11, and they include stock (`GONE`), caps and unknown ids; v21 recognises 20 of them. A1's
+  add-before-drop stays; refused checkouts are the race case.
 
 **Phase X** registered the fixtures before the build: [checks/v21_cases.py](checks/v21_cases.py), 39 cases.
 Baselines: v19 14 of 39, v20 15 of 39. The build's bar is all 39 (37 without the optional D′).

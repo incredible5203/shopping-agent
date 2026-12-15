@@ -120,6 +120,9 @@ is a fault of the build, it says so.
 
 No version file or version record changes.
 
+**Decision.** The user approved all five (translated: "I approve the record corrections"). They are applied, marked
+"corrected after the reviews"; the README row's status says "reviewed" accordingly.
+
 ## 5. For the next version
 
 In order:
