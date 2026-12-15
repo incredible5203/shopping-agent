@@ -5,8 +5,10 @@ and CE1 (about $1). Include the recommended O1 (JC3, about $4)." The plan is
 [`update-plan-agent-v6-2026-12-15.md`](update-plan-agent-v6-2026-12-15.md) (revised after Kevin's and Wesley's plan
 reviews; [assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v6-plan-reviews.md)).
 
-**Status.** Built (`a08512e5…`); every offline check passes, C3's label bar waived by the user. Paid judges started
-(December 15, about 17:00 UTC, the user: "Start the paid judges now", before race 55's runs).
+**Status.** **Frozen as `agent_v6.py`** (a08512e5…, 896,882 bytes; December 15, about 17:45 UTC). Every offline check
+passes, C3's label bar waived by the user, and every paid bar passes: JC3 keeps C out, J5 108 of 153, CE1 B2 and B3.
+Paid judges started on the user's word (December 15, about 17:00 UTC: "Start the paid judges now"), before race 55's
+runs; they spent $8.49. Not staged: staging waits for race 55's readout (the plan, section 4).
 
 ## The build
 
@@ -180,3 +182,19 @@ v6 paid judges spent **$8.4949** of $21.20 in limits.
 - B1 is fork_2's trace and is not read; C0 holds its part.
 
 **Every binding bar passes.** v6 (`a08512e5…`) is frozen as `agent_v6.py` (below).
+
+## The freeze
+
+`python3 -I forks/fork_1/build_fork.py --line fork_3 --all-public --freeze --version 6 --label "fork_3 v6 (v5 with C0, C1, C2 and C3)"`
+([out](analysis/v6-build/out/freeze_v6.out), [record](agent_v6.json), [gate](dist/gate-v6.json)):
+- **`agent_v6.py`**: 896,882 bytes, SHA-256 `a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913`, the bytes the
+  paid judges ran;
+- the record names `afafc4476`, the HEAD at the freeze, with the same source bytes as the build commit `fda55bff7`;
+- the gate against all public agents: ok.
+
+**Next** (the plan, sections 4 and 5):
+- **Once race 55's bodies are public:** v5's readout R3, R4, R9, R12 and R13 and the validator stops. The upload is held
+  if a stop rule fires, or if R13a shows V1 in a shape C1 does not cover.
+- **Then:** the race-56 readout (drafted, [`preregistration-race56-v6.md`](analysis/race56/preregistration-race56-v6.md)),
+  the full fork checks, combined cost projections, and the ledger. The upload is the user's, from about 05:46 UTC on
+  December 16.
