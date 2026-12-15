@@ -1,0 +1,15 @@
+=== v5: forks/fork_3/agent_v5.py
+   requirement 'size: 38'       field size='36, 37, 38, 39, 40'  : store actions ['order']; bought True
+   requirement 'size: 38'       field size='EU 36-41'            : store actions ['order']; bought True
+   requirement 'size: 38'       field size='38'                  : store actions ['order']; bought True
+   requirement 'size: 38 EU'    field size='36, 37, 38, 39, 40'  : store actions ['order']; bought True
+=== v6: forks/fork_3/agent_v6.py
+   requirement 'size: 38'       field size='36, 37, 38, 39, 40'  : store actions ['decline']; bought False
+   requirement 'size: 38'       field size='EU 36-41'            : store actions ['decline']; bought False
+   requirement 'size: 38'       field size='38'                  : store actions ['order']; bought True
+   requirement 'size: 38 EU'    field size='36, 37, 38, 39, 40'  : store actions ['order']; bought True
+=== candidate: forks/fork_3/agent.py
+   requirement 'size: 38'       field size='36, 37, 38, 39, 40'  : store actions ['order']; bought True
+   requirement 'size: 38'       field size='EU 36-41'            : store actions ['order']; bought True
+   requirement 'size: 38'       field size='38'                  : store actions ['order']; bought True
+   requirement 'size: 38 EU'    field size='36, 37, 38, 39, 40'  : store actions ['order']; bought True

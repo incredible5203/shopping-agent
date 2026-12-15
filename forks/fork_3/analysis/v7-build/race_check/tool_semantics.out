@@ -1,0 +1,373 @@
+Cart-write tool semantics, races 50-54 (inferred from the race bodies by the rule in README.md)
+files read: harvest/race50-2026-12-11/raw 2520, harvest/race51-2026-12-12/raw 4320, harvest/race52-2026-12-13/raw 0, harvest/race52-2026-12-13/raw2 4140, local-runs/wesley-2026-12-14/race53/raw 3600, local-runs/wesley-2026-12-15/race54/raw 4140
+
+Table
+race world        tool             shape  cart view        mode values                          semantics
+50   w-211220fc06 stashToCart      whole  listBag          -                                    replace
+50   w-9cae654f07 set_selection    whole  my_items_summary -                                    replace
+50   w-fd20e8e53a addToCart        single bagItems         -                                    none: set (low evidence)
+51   w-4b2b46dc39 selectionAdd     whole  itemsBag         -                                    replace
+51   w-6000c8c0d8 HoldSelection    whole  MyItemsSummary   -                                    replace
+51   w-796213a602 setToCart        whole  bagList          -                                    replace
+52   w-0a1d70c915 HoldToBasket     whole  SummaryMyItems   -                                    replace
+52   w-8e8aeb5759 hold_item        whole  none             -                                    replace
+52   w-b8a5cf6622 stash_to_basket  single summary_my_items -                                    none: set (low evidence)
+53   w-0ce5e40729 hold_to_cart     single bag_items        -                                    none: set (low evidence)
+53   w-3c44694635 set              single bagItems         append=add(4089), remove=remove(1117) add: add; remove: subtract units, line gone at 0, omitted units 1 (12 removal(s) with prior >= 2, low evidence)
+53   w-ee5000788d SetToCart        whole  none             -                                    replace
+54   w-08976aa5bd set_to_cart      single my_items         insert=add(4037), release=remove(996) add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)
+54   w-583a30c71c itemAdd          single summaryBag       add=add(4109), delete=remove(1048)   add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)
+54   w-d79724be2b HoldToBasket     whole  BagList          -                                    replace
+
+Arguments and answers
+   race 50 w-211220fc06 stashToCart (2938 calls): list fullRows / id item / count lineNumber
+      answer forms: {'lines with counts (cart list)': 2750, 'lines: empty cart': 157, 'status text': 26}
+      answer lines: list key basket_lines, count key amount_total (equals the written count on 2193/2193 first writes)
+      cart view listBag: list key basket_lines, count key amount_total (1484/1484 first writes); first view before any write {'empty': 52}
+      count in own answer vs next view: {'agree': 4665}
+      calls: {'all': 2938, 'unreadable arguments': 5, 'status-text answer (store error; not evidence)': 26}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 50 w-9cae654f07 set_selection (1274 calls): list entries / id chosen_item / count item_amount
+      answer forms: {'lines with counts (cart list)': 1264, 'lines: empty cart': 10}
+      answer lines: list key selection, count key item_count (equals the written count on 1803/1803 first writes)
+      cart view my_items_summary: list key selection, count key item_count (1119/1119 first writes); first view before any write {'empty': 18}
+      count in own answer vs next view: {'agree': 1578}
+      calls: {'all': 1274}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 50 w-fd20e8e53a addToCart (2156 calls): id listingCode / count itemQty / mode None
+      answer forms: {'lines with counts (one line object)': 2156}
+      answer lines: list key None, count key count (equals the written count on 1659/1659 first writes)
+      cart view bagItems: list key basket_lines, count key count (753/753 first writes); first view before any write {'empty': 21}
+      count in own answer vs next view: {'agree': 802}
+      calls: {'all': 2156}
+      expectation: {'none': {'count_after': 'after = n', 'count_0': 'removes the line', 'count_omitted': 'not observed'}}
+   race 51 w-4b2b46dc39 selectionAdd (2694 calls): list newContents / id itemIdRef / count itemNumber
+      answer forms: {'flag': 2689}
+      cart view itemsBag: list key trolley_lines, count key pieces (1489/1489 first writes); first view before any write {'empty': 28}
+      calls: {'all': 2694, 'unreadable arguments': 5}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 51 w-6000c8c0d8 HoldSelection (1878 calls): list BasketLinesList / id ItemNumber / count NumberNeeded
+      answer forms: {'lines with another number first (cart list)': 1854, 'lines: empty cart': 24}
+      answer lines: list key your_bag, count key number (equals the written count on 2417/2417 first writes)
+      cart view MyItemsSummary: list key your_bag, count key number (876/876 first writes); first view before any write {'empty': 11}
+      count in own answer vs next view: {'agree': 1279}
+      calls: {'all': 1878}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 51 w-796213a602 setToCart (1995 calls): list orderLines / id itemCode / count volume
+      answer forms: {'lines with counts (cart list)': 1939, 'lines: empty cart': 56}
+      answer lines: list key basket_lines, count key qty_total (equals the written count on 3245/3245 first writes)
+      cart view bagList: list key basket_lines, count key qty_total (2254/2254 first writes); first view before any write {'empty': 6}
+      count in own answer vs next view: {'agree': 3001}
+      calls: {'all': 1995}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 52 w-0a1d70c915 HoldToBasket (2017 calls): list FullPicks / id ChosenListingId / count QtyWanted
+      answer forms: {'flag': 2017}
+      cart view SummaryMyItems: list key your_trolley, count key qty_total (1148/1148 first writes); first view before any write {'empty': 4}
+      calls: {'all': 2017}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 52 w-8e8aeb5759 hold_item (2390 calls): list stuff / id item_id / count units_total
+      answer forms: {'lines with another number first (cart list)': 2352, 'lines: empty cart': 37, 'status text': 1}
+      answer lines: list key contents_lines, count key line_count (equals the written count on 3636/3636 first writes)
+      calls: {'all': 2390, 'status-text answer (store error; not evidence)': 1}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 52 w-b8a5cf6622 stash_to_basket (4619 calls): id item_id_code / count units / mode None
+      answer forms: {'lines with another number first (cart list)': 4358, 'lines: empty cart': 258}
+      answer lines: list key selection, count key item_pieces (equals the written count on 3764/3764 first writes)
+      cart view summary_my_items: list key selection, count key item_pieces (1148/1148 first writes); first view before any write {'empty': 4}
+      count in own answer vs next view: {'agree': 1211}
+      calls: {'all': 4619, 'unreadable arguments': 3}
+      expectation: {'none': {'count_after': 'after = n', 'count_0': 'removes the line', 'count_omitted': 'not observed'}}
+   race 53 w-0ce5e40729 hold_to_cart (3991 calls): id id_code / count amount_total / mode None
+      answer forms: {'flag': 3991}
+      cart view bag_items: list key selection_items, count key amount_total (978/978 first writes); first view before any write {'empty': 17}
+      calls: {'all': 3991}
+      expectation: {'none': {'count_after': 'after = n', 'count_0': 'removes the line', 'count_omitted': 'not observed'}}
+   race 53 w-3c44694635 set (5206 calls): id itemIdCode / count unitsTotal / mode change
+      answer forms: {'lines with counts (one line object)': 5203}
+      answer lines: list key None, count key count (equals the written count on 3646/3646 first writes)
+      cart view bagItems: list key current_selection, count key count (886/886 first writes); first view before any write {'empty': 20}
+      count in own answer vs next view: {'agree': 1024}
+      calls: {'all': 5206, 'unreadable arguments': 3}
+      expectation: {'add': {'count_after': 'after = prior + n', 'count_0': 'not observed', 'count_omitted': 'adds 1 (201 writes)'}, 'remove': {'count_after': 'after = max(0, prior - units)', 'units_omitted': '1 (12 removal(s) with prior >= 2, low evidence)'}}
+   race 53 w-ee5000788d SetToCart (3590 calls): list BasketLines / id ChosenListingId / count LineNumber
+      answer forms: {'lines with counts (cart list)': 3493, 'lines: empty cart': 97}
+      answer lines: list key selection_items, count key count (equals the written count on 2914/2914 first writes)
+      calls: {'all': 3590}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'empties the cart'}
+   race 54 w-08976aa5bd set_to_cart (5033 calls): id target_listing / count line_how_many / mode edit_kind
+      answer forms: {'flag': 5030, 'status text': 2}
+      cart view my_items: list key current_selection, count key number (861/861 first writes); first view before any write {'empty': 32}
+      calls: {'all': 5033, 'status-text answer (store error; not evidence)': 2, 'unreadable arguments': 1}
+      expectation: {'add': {'count_after': 'after = prior + n', 'count_0': 'not observed', 'count_omitted': 'adds 1 (9 writes)'}, 'remove': {'count_after': 'undetermined: accept after = max(0, prior - units) or line gone', 'units_omitted': 'undetermined (no omitted removal with prior >= 2)'}}
+   race 54 w-583a30c71c itemAdd (5157 calls): id product / count amount / mode lineStep
+      answer forms: {'flag': 5154, 'status text': 2}
+      cart view summaryBag: list key bag_items, count key amount_held (932/932 first writes); first view before any write {'empty': 2}
+      calls: {'all': 5157, 'unreadable arguments': 1, 'status-text answer (store error; not evidence)': 2}
+      expectation: {'add': {'count_after': 'after = prior + n', 'count_0': 'not observed', 'count_omitted': 'not observed'}, 'remove': {'count_after': 'undetermined: accept after = max(0, prior - units) or line gone', 'units_omitted': 'undetermined (no omitted removal with prior >= 2)'}}
+   race 54 w-d79724be2b HoldToBasket (1842 calls): list BasketLines / id ProductCode / count Units
+      answer forms: {'flag': 1841, 'status text': 1}
+      cart view BagList: list key contents, count key units (2198/2198 first writes); first view before any write {'empty': 5}
+      calls: {'all': 1842, 'status-text answer (store error; not evidence)': 1}
+      expectation: {'cart_after': 'exactly the written lines, each at its written count; lines not written are gone', 'repeated_id': 'the last count written for the id', 'empty_list': 'not observed'}
+
+Evidence (prior = last observed count in the episode; after = own answer, else next cart view before any other write)
+   race 50 w-211220fc06 stashToCart [whole] -> replace
+      basis: Wesley replace: 123 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 3149, 'add_evidence': 0}
+      whole:
+         count after from own answer: 2907
+         earlier line not written (per id), next view: gone: 519
+         earlier line not written (per id), own answer: gone (not listed): 432
+         empty list: cart empty after: 157
+         line, prior 0: after = n: 2587
+         line: set evidence (after = n, prior > 0): 3149
+         repeated id, conflicting counts (per id): after = last: 523
+         repeated id, conflicting counts (per write): every such id after = last: 347
+         writes: 2907
+         writes dropping an earlier line, next view: all gone (replace): 428
+   race 50 w-9cae654f07 set_selection [whole] -> replace
+      basis: Wesley replace: 42 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 476, 'add_evidence': 0}
+      whole:
+         count after from own answer: 1274
+         earlier line not written (per id), next view: gone: 183
+         earlier line not written (per id), own answer: gone (not listed): 255
+         empty list: cart empty after: 10
+         line, prior 0: after = n: 1866
+         line: set evidence (after = n, prior > 0): 476
+         writes: 1274
+         writes dropping an earlier line, next view: all gone (replace): 178
+   race 50 w-fd20e8e53a addToCart [single] -> none: set (low evidence)
+      mode none:
+         count 0, prior > 0: line gone (set evidence): 430
+         count after from own answer: 2156
+         prior 0: after = n: 1710
+         set evidence (after = n, prior > 0): 16
+         writes: 2156
+   race 51 w-4b2b46dc39 selectionAdd [whole] -> replace
+      basis: Wesley replace: 89 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 319, 'add_evidence': 0}
+      whole:
+         count after from next view: 992
+         count after not observed: 1697
+         earlier line not written (per id), next view: gone: 191
+         empty list: cart empty after: 2
+         line, prior 0: after = n: 1497
+         line: set evidence (after = n, prior > 0): 319
+         repeated id, conflicting counts (per id): after = last: 1
+         repeated id, conflicting counts (per write): every such id after = last: 1
+         writes: 2689
+         writes dropping an earlier line, next view: all gone (replace): 154
+   race 51 w-6000c8c0d8 HoldSelection [whole] -> replace
+      basis: Wesley replace: 9 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 846, 'add_evidence': 0}
+      whole:
+         count after from own answer: 1878
+         earlier line not written (per id), next view: gone: 138
+         earlier line not written (per id), own answer: gone (not listed): 249
+         empty list: cart empty after: 24
+         line, prior 0: after = n: 2453
+         line: set evidence (after = n, prior > 0): 846
+         writes: 1878
+         writes dropping an earlier line, next view: all gone (replace): 138
+   race 51 w-796213a602 setToCart [whole] -> replace
+      basis: Wesley replace: 87 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 752, 'add_evidence': 0}
+      whole:
+         count after from own answer: 1995
+         earlier line not written (per id), next view: gone: 304
+         earlier line not written (per id), own answer: gone (not listed): 263
+         empty list: cart empty after: 56
+         line, prior 0: after = n: 3282
+         line: set evidence (after = n, prior > 0): 752
+         writes: 1995
+         writes dropping an earlier line, next view: all gone (replace): 255
+   race 52 w-0a1d70c915 HoldToBasket [whole] -> replace
+      basis: Wesley replace: 25 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 42, 'add_evidence': 0}
+      whole:
+         count after from next view: 858
+         count after not observed: 1159
+         earlier line not written (per id), next view: gone: 94
+         empty list: cart empty after: 1
+         line, prior 0: after = n: 1157
+         line: set evidence (after = n, prior > 0): 42
+         writes: 2017
+         writes dropping an earlier line, next view: all gone (replace): 83
+   race 52 w-8e8aeb5759 hold_item [whole] -> replace
+      basis: Wesley replace: total = listed lines on 697 dropped-line writes, 54 unreadable, 0 kept (supported; no cart view)
+      per-line count: {'verdict': 'set', 'set_evidence': 1032, 'add_evidence': 0}
+      whole:
+         count after from own answer: 2389
+         earlier line not written (per id), own answer: gone (not listed): 831
+         empty list: cart empty after: 37
+         line, prior 0: after = n: 3699
+         line: set evidence (after = n, prior > 0): 1032
+         writes: 2389
+   race 52 w-b8a5cf6622 stash_to_basket [single] -> none: set (low evidence)
+      mode none:
+         count 0, prior > 0: line gone (set evidence): 750
+         count after from own answer: 4616
+         prior 0: after = n: 3859
+         set evidence (after = n, prior > 0): 7
+         writes: 4616
+   race 53 w-0ce5e40729 hold_to_cart [single] -> none: set (low evidence)
+      mode none:
+         chain (several writes, one view): set evidence (after = last n): 5
+         count 0, prior > 0: line gone (set evidence): 14
+         count after from next view: 1057
+         count after not observed: 2934
+         prior 0: after = n: 990
+         prior unknown: 51
+         set evidence (after = n, prior > 0): 2
+         writes: 3991
+   race 53 w-3c44694635 set [single] -> add: add; remove: subtract units, line gone at 0, omitted units 1 (12 removal(s) with prior >= 2, low evidence)
+      mode add:
+         add evidence (after = prior + n, prior > 0): 38
+         count after from own answer: 4086
+         count omitted: after - prior = 1: 201
+         prior 0: after = n: 3847
+         writes: 4086
+      mode remove:
+         count after from own answer: 1117
+         removal (units omitted), prior 1: line gone: 27
+         removal (units omitted), prior >= 2: drop 1: 12
+         removal (units omitted): full, count after 0: 29
+         removal (units omitted): partial, count after > 0: 12
+         removal (units stated), units < prior: after = prior - units: 20
+         removal (units stated), units >= prior: line gone: 1056
+         removal (units stated): full, count after 0: 1056
+         removal (units stated): partial, count after > 0: 20
+         removal: prior 0 (nothing held): 2
+         writes: 1117
+   race 53 w-ee5000788d SetToCart [whole] -> replace
+      basis: Wesley replace: total = listed lines on 466 dropped-line writes, 9 unreadable, 0 kept (supported; no cart view)
+      per-line count: {'verdict': 'set', 'set_evidence': 5485, 'add_evidence': 0}
+      whole:
+         count after from own answer: 3590
+         earlier line not written (per id), own answer: gone (not listed): 803
+         empty list: cart empty after: 97
+         line, prior 0: after = n: 3267
+         line: set evidence (after = n, prior > 0): 5485
+         repeated id, conflicting counts (per id): after = last: 1492
+         repeated id, conflicting counts (per write): every such id after = last: 945
+         writes: 3590
+   race 54 w-08976aa5bd set_to_cart [single] -> add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)
+      mode add:
+         add evidence (after = prior + n, prior > 0): 7
+         chain (several writes, one view): add evidence (after = start + sum n): 6
+         count after from next view: 930
+         count after not observed: 3104
+         count omitted: after - prior = 1: 9
+         count omitted: prior unknown: 2
+         prior 0: after = n: 868
+         prior unknown: 44
+         writes: 4034
+      mode remove:
+         count after from next view: 61
+         count after not observed: 935
+         removal (units stated), units < prior: after = prior - units: 3
+         removal (units stated), units >= prior: line gone: 18
+         removal (units stated): full, count after 0: 57
+         removal (units stated): partial, count after > 0: 4
+         removal: prior unknown: 40
+         writes: 996
+   race 54 w-583a30c71c itemAdd [single] -> add: add (low evidence); remove: undetermined (too little evidence), omitted units undetermined (no omitted removal with prior >= 2)
+      mode add:
+         add evidence (after = prior + n, prior > 0): 6
+         chain (several writes, one view): add evidence (after = start + sum n): 2
+         count after from next view: 1121
+         count after not observed: 2985
+         count omitted: prior unknown: 1
+         prior 0: after = n: 995
+         prior unknown: 119
+         writes: 4106
+      mode remove:
+         count after from next view: 84
+         count after not observed: 964
+         removal (units stated), units < prior: after = prior - units: 3
+         removal (units stated), units >= prior: line gone: 71
+         removal (units stated): full, count after 0: 81
+         removal (units stated): partial, count after > 0: 3
+         removal: prior unknown: 10
+         writes: 1048
+   race 54 w-d79724be2b HoldToBasket [whole] -> replace
+      basis: Wesley replace: 75 dropped-line writes, 0 kept (verified by view)
+      per-line count: {'verdict': 'set', 'set_evidence': 184, 'add_evidence': 0}
+      whole:
+         count after from next view: 1107
+         count after not observed: 734
+         earlier line not written (per id), next view: gone: 181
+         line, prior 0: after = n: 2204
+         line: set evidence (after = n, prior > 0): 184
+         writes: 1841
+         writes dropping an earlier line, next view: all gone (replace): 165
+
+Checks against published numbers
+   Wesley: 9 several-line tools replace. Here: 9 whole tools, verdicts Counter({'replace': 9}); same tools as Wesley's: True
+      race 50 stashToCart: writes dropping an earlier line with a view after: all gone 428, some kept 0; Wesley: replace: 123 dropped-line writes, 0 kept (verified by view)
+      race 50 set_selection: writes dropping an earlier line with a view after: all gone 178, some kept 0; Wesley: replace: 42 dropped-line writes, 0 kept (verified by view)
+      race 51 selectionAdd: writes dropping an earlier line with a view after: all gone 154, some kept 0; Wesley: replace: 89 dropped-line writes, 0 kept (verified by view)
+      race 51 HoldSelection: writes dropping an earlier line with a view after: all gone 138, some kept 0; Wesley: replace: 9 dropped-line writes, 0 kept (verified by view)
+      race 51 setToCart: writes dropping an earlier line with a view after: all gone 255, some kept 0; Wesley: replace: 87 dropped-line writes, 0 kept (verified by view)
+      race 52 HoldToBasket: writes dropping an earlier line with a view after: all gone 83, some kept 0; Wesley: replace: 25 dropped-line writes, 0 kept (verified by view)
+      race 52 hold_item: writes dropping an earlier line with a view after: all gone 0, some kept 0; Wesley: replace: total = listed lines on 697 dropped-line writes, 54 unreadable, 0 kept (supported; no cart view)
+      race 53 SetToCart: writes dropping an earlier line with a view after: all gone 0, some kept 0; Wesley: replace: total = listed lines on 466 dropped-line writes, 9 unreadable, 0 kept (supported; no cart view)
+      race 54 HoldToBasket: writes dropping an earlier line with a view after: all gone 165, some kept 0; Wesley: replace: 75 dropped-line writes, 0 kept (verified by view)
+   Kevin: 1292 conflicting repeated-id writes match the last count (347 stashToCart, 945 SetToCart). Here: stashToCart 347, SetToCart 945 = 1292
+   Kevin: race 53 set removals: partial stated: Kevin 20, here 20 (match); partial omitted: Kevin 12, here 12 (match); full stated: Kevin 1054, here 1056 (mismatch); full omitted: Kevin 29, here 29 (match)
+
+Excluded candidates (args name a listing id, but not a cart write)
+   race 50 w-211220fc06 offerRead        calls   5783, naming an id   5432, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 50 w-211220fc06 optionsLineUp    calls   5521, naming an id   5480, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 50 w-9cae654f07 examine_offer    calls   4227, naming an id   4226, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 50 w-9cae654f07 match_up_items   calls   8700, naming an id   8700, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 50 w-fd20e8e53a inspectOffer     calls  13169, naming an id  13168, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 51 w-4b2b46dc39 hunt             calls  27167, naming an id      1, id with integer    0, id with mode word   0: names a listing id in only 1 of 27167 calls (an id typed into a free-text field); answers list 11.4 other listings per call (search)
+   race 51 w-4b2b46dc39 itemInspect      calls   8009, naming an id   8006, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 51 w-4b2b46dc39 listingsLineUp   calls  16925, naming an id  16925, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 51 w-6000c8c0d8 DescribeItem     calls   2994, naming an id   2989, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 51 w-6000c8c0d8 TechnicalData    calls  17855, naming an id  17838, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 51 w-796213a602 queryItems       calls  28403, naming an id      4, id with integer    0, id with mode word   0: names a listing id in only 4 of 28403 calls (an id typed into a free-text field); answers list 2.9 other listings per call (search)
+   race 51 w-796213a602 read             calls  27283, naming an id  27276, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 52 w-0a1d70c915 DataFullSpecs    calls  25854, naming an id  25840, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 52 w-0a1d70c915 ItemDescribe     calls   3083, naming an id   3072, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 52 w-0a1d70c915 OptionsLineUp    calls   1453, naming an id   1453, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 52 w-0a1d70c915 TaskWrapUp       calls   1634, naming an id    763, id with integer    0, id with mode word   0: names a listing id in 763 of 1634 calls, never with an integer count or an add/remove/set word; its small-vocabulary argument {'LookupUsing': {'commit': 1251, 'no_order': 383}} is a checkout/decline choice
+   race 52 w-8e8aeb5759 match_up_items   calls  15686, naming an id  15686, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 52 w-8e8aeb5759 query_listings   calls  20538, naming an id      1, id with integer    0, id with mode word   0: names a listing id in only 1 of 20538 calls (an id typed into a free-text field); answers list 11.8 other listings per call (search)
+   race 52 w-8e8aeb5759 show_item        calls   8910, naming an id   8905, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 52 w-b8a5cf6622 item_examine     calls  30455, naming an id  30448, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 52 w-b8a5cf6622 listings_query   calls  34006, naming an id     10, id with integer    0, id with mode word   0: names a listing id in only 10 of 34006 calls (an id typed into a free-text field); answers list 4.2 other listings per call (search)
+   race 53 w-0ce5e40729 hunt_items       calls  31224, naming an id     10, id with integer    0, id with mode word   0: names a listing id in only 10 of 31224 calls (an id typed into a free-text field); answers list 8.1 other listings per call (search)
+   race 53 w-0ce5e40729 show_item        calls   7903, naming an id   7896, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 53 w-0ce5e40729 weigh_options    calls  14120, naming an id  14120, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 53 w-3c44694635 examineOffer     calls   6207, naming an id   6206, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 53 w-3c44694635 matchUpItems     calls   2508, naming an id   2508, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 53 w-3c44694635 specsOfProduct   calls  25688, naming an id  25670, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 53 w-ee5000788d OpenPage         calls   3788, naming an id   3785, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 53 w-ee5000788d PropertiesData   calls  26525, naming an id  26517, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 54 w-08976aa5bd line_up_listings calls  16278, naming an id  16277, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 54 w-08976aa5bd locate_listings  calls  44193, naming an id     33, id with integer    0, id with mode word   0: names a listing id in only 33 of 44193 calls (an id typed into a free-text field); answers list 4.9 other listings per call (search)
+   race 54 w-08976aa5bd open_page        calls   6468, naming an id   6460, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 54 w-583a30c71c itemShow         calls   6622, naming an id   6614, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 54 w-583a30c71c itemsHunt        calls  42860, naming an id     50, id with integer    0, id with mode word   0: names a listing id in only 50 of 42860 calls (an id typed into a free-text field); answers list 4.9 other listings per call (search)
+   race 54 w-583a30c71c listingsWeigh    calls  14232, naming an id  14232, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+   race 54 w-d79724be2b OpenPage         calls   8468, naming an id   8465, id with integer    0, id with mode word   0: names one listing id with no integer count and no add/remove/set word (detail view)
+   race 54 w-d79724be2b WeighListings    calls  18152, naming an id  18152, id with integer    0, id with mode word   0: takes a bare list of listing ids (comparison); never an integer count or a mode word
+
+Worlds without a cart-write tool: none
+Cart views (no-argument tools whose answers list line objects):
+   50 w-211220fc06: listBag (2251 of 2353 answers list lines)
+   50 w-9cae654f07: my_items_summary (785 of 804 answers list lines)
+   50 w-fd20e8e53a: bagItems (1018 of 1046 answers list lines)
+   51 w-4b2b46dc39: itemsBag (1003 of 1033 answers list lines)
+   51 w-6000c8c0d8: MyItemsSummary (683 of 694 answers list lines)
+   51 w-796213a602: bagList (1335 of 1342 answers list lines)
+   52 w-0a1d70c915: SummaryMyItems (872 of 877 answers list lines)
+   52 w-b8a5cf6622: summary_my_items (1228 of 1232 answers list lines)
+   53 w-0ce5e40729: bag_items (1075 of 1093 answers list lines)
+   53 w-3c44694635: bagItems (1056 of 1080 answers list lines)
+   54 w-08976aa5bd: my_items (987 of 1028 answers list lines)
+   54 w-583a30c71c: summaryBag (1358 of 1413 answers list lines)
+   54 w-d79724be2b: BagList (1113 of 1118 answers list lines)
