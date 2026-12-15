@@ -223,3 +223,27 @@ Freeze v20."
   bar passes in races 49-53, in both modes and at both step counts. The other replay bars passed as registered.
 - **For the reviews:** check this departure in particular. A stricter form is possible: the replay's store could
   refuse such orders itself, and the endings could be judged again.
+
+## Frozen
+
+The bytes are frozen as `agent_v20.py` ([record](agent_v20.json); [out](analysis/v20-build/out/freeze.out), exit 0):
+- **Label:** "U21 (v20: v19 with the v20 plan's A+B, C, D and F: the code checkout runs the buy path's checks and
+  reconsiders a held line that breaks a feasible budget; an approval verdict 'not done' with no call goes to the
+  code's own question; the cart verdict carries its producer; the light loop call estimated from the episode's
+  usage)".
+- **Build commit:** `924f5e095`, as the record gives it (HEAD at the freeze). The source bytes are unchanged since
+  `346764665`, the build P2 measured.
+- **Size:** 790,448 bytes.
+- **SHA-256:** `5bd97c54a80a862161c51296d7e0b44e52c813ed8b14dcf699e03772a1986b37`. `agent_v20.py`, `agent.py` and
+  `dist/agent.py` are equal.
+- **Gate report:** `dist/gate-v20.json`, rewritten by the freeze run, which passed again (`ok: true`, every list
+  empty, 370 compared).
+
+**Not reviewed.** The reviews should check above all:
+1. the refined replay rule, a departure decided after the data;
+2. D's form (`judged_by` beside an unchanged `judged_check`);
+3. A's choice never to decline;
+4. `finish`'s unproven-rebuild case, which changes role.
+
+**Submission.** It is not part of this build. v18 is the submitted version. The decision is Kevin's as the fork's
+author, and the user's.
