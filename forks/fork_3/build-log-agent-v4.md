@@ -1,0 +1,129 @@
+# fork_3 `agent_v4.py`: build log
+
+Kept by Anthony's builder session.
+
+**The instruction** (December 15, 2026, translated): "Make the fork_3 update plan and tell me its contents. You take
+charge of the build and carry it out." Recorded in AGENTS.md, "Roles" (fork_3 update build). The plan is
+[update-plan-agent-v4-2026-12-15.md](update-plan-agent-v4-2026-12-15.md) (`a32bdd385`).
+
+**Status.** Built; offline gates and fixtures pass; **no paid run; not frozen**. The paid judges below are registered
+before any paid call and wait for the user's instruction (fork rule 8).
+
+## The build
+
+[`make_v4.py`](analysis/v4-build/make_v4.py) ([out](analysis/v4-build/out/make_v4.out)) reads v3's bytes (`58bf45d2…`,
+built in `9b48e488a`) and writes `forks/fork_3/agent.py`.
+
+| | Change | Where |
+|---|---|---|
+| **A1** | The wrap-up reads the answers of the order and end gates. On "not yet" (the shopper's reply changes the task, or a hold) with `again`, the gate's text goes back to the loop, as the model's own checkout does. Without `again` the order gate places no order and the episode ends without a purchase: the decline review's and the strict rescue's code orders are skipped too. The end gate without `again` ends as before | `Cairn.finish` |
+| **A2** | A code cart write counts only when the store took it (`Cairn.cart_took`): not when the answer carries a failure key with a value or is a lone false, looked for through single-key wrappers; not when the answer names known listings but not the listing an adding write named. On a refused write `fill_short_cart` returns False before any note, `place_lines` observes the answer and returns '' before the checkout, and `cheaper_set` stops and returns a "Not run yet" text that `run_calls` gives to the loop instead of going on to the checkout | `Cairn.cart_took` (new), `Cairn.fill_short_cart`, `Cairn.place_lines`, `Cairn.cheaper_set`, `Cairn.run_calls` |
+| **B** | One exclusion test (`_shuns_ok`): for a must whose value starts with "not", "no", "without", "anything but", "anything except", "other than", "except" or "excluding", a listing meets it when a field named for the property states a value and no field named for the property contains every word of the excluded value. `states_needs` and `_v16_fit` accept an exclusion must when it holds; every other must keeps v3's test, and an exclusion must v3's test accepted is still accepted | `_shuns_ok` (new), `Cairn.states_needs`, `_v16_fit` |
+
+**The result.** **898,014 bytes, SHA-256 `d0d250dd82ebdfc1932f79a0b56b14e45a51efafa683730c151cb65ca0ff1c8f`.**
+- Seven units changed, two added (`Cairn.cart_took`, `_shuns_ok`), none removed; the module level is unchanged.
+- 1,986 bytes under the 900,000 limit.
+
+**The C arm** ([`make_v4c.py`](analysis/v4-build/make_v4c.py), [out](analysis/v4-build/out/make_v4c.out)): v4 with
+the first condition of the one-partner guard in `KmAsk.scarce_partner` removed (`self.msg_limit > KM_SCARCE_MESSAGES`),
+so a hinted property gets one partner at a budget of three or more (one item, lists on, two or more messages left).
+It is kept as [`analysis/v4-build/agent_v4c.py`](analysis/v4-build/agent_v4c.py), **897,975 bytes, SHA-256
+`cd35e31ad3a9fc2b6ac8b87a13d801dded072ae627c54243d8168a56d3dabec9`**, and enters v4 only through judge JC.
+
+### Where the build departs from the plan, and why
+
+1. **"non" is not an exclusion prefix.** The plan listed "non-X". "non-stick" and "non-slip" are values a shopper
+   wants, and treating them as exclusions would let a listing that states any other coating or sole meet them.
+2. **A1 without `again` also skips the decline review's and the strict rescue's code orders.** The plan said "the
+   episode ends by the end path". The first build left those two paths on, since their orders pass the gate again in
+   `place_lines`. The fixture showed the order going through: on a second run the gate reads a verdict with no call as
+   "nothing left to do" (`Cairn.gate`), so the order the shopper refused was placed by the rescue. Skipping both paths
+   when the order gate said "not yet" without `again` is the plan's own rule ("a shopper's refusal never becomes an
+   order").
+3. **A2's failure test does not use `_failed`'s lone-string rule.** `_failed` also reads a one-key answer with a short
+   string value as a failure, which would refuse `{"status": "added"}`. Race 53's cart answers (1,500 bodies read)
+   come in four shapes: the whole cart (`selection_items` or `current_selection`), `{"worked": true}`, and both wrapped
+   beside a list of store notes (for example "no pieces are left on the shelf"). The test reads failure keys
+   (`FAIL_KEY`) and a lone false, and the cart's listing ids.
+
+## Offline gates
+
+| Gate | Result |
+|---|---|
+| Build gate ([`dist/gate-v4-build.json`](dist/gate-v4-build.json), [out](analysis/v4-build/out/gate_v4_build.out), all public agents) | **pass** (`ok`): size, `agent_main`, no security fault, no identity finding, no explanatory text, no team identity. The four inherited names as before. Worst unpublished similarity 0.080 structural and 0.381 prompt, as v3 |
+| Originality ([source_similarity.out](analysis/v4-build/out/source_similarity.out)) | v4: **38** substantive reachable changes (29 changed logic, 9 added), none unreached; structural Jaccard 0.925 against XING v2, prompt 0.987. The arm: 39, none unreached |
+| Binding check 2 ([team_overlap_public.out](analysis/v4-build/out/team_overlap_public.out), [team_overlap_extra.out](analysis/v4-build/out/team_overlap_extra.out)) | **pass.** Every function and paragraph shared with fork_2 (v0-v19, its dist, its working source, which is v19's bytes, and the other session's untracked v20 trial file `analysis/v20-prep/e-trial/v19e.py`) also occurs in a public agent; nothing shared with the six. The new units `cart_took` and `_shuns_ok` are fork_3's own. The arm differs from v4 by one removed condition and was not run separately |
+| v3's fixtures on v4 ([out](analysis/v4-build/out/guard_fixtures_v3_on_v4.out)) and on the arm ([out](analysis/v4-build/out/guard_fixtures_v3_on_v4c.out)) | **42 of 42** each |
+| v4's fixtures ([guard_fixtures_v4.py](analysis/v4-build/guard_fixtures_v4.py), [out](analysis/v4-build/out/guard_fixtures_v4.out)) | **22 of 22** |
+| v4's fixtures on v3 ([out](analysis/v4-build/out/guard_fixtures_v4_on_v3.out)) | 8 of 22: exactly the 14 checks of A1, A2 and B that require v4's behaviour fail; the accepted branches and the unchanged cases pass |
+| The arm's fixtures ([out](analysis/v4-build/out/guard_fixtures_v4_arm.out)) | **27 of 27**. On v4 ([out](analysis/v4-build/out/guard_fixtures_v4_arm_on_v4.out)) exactly the one check of C fails |
+
+**What the fixtures cover** (each runs the fork's code with a scripted client):
+- **A1** (Codex's approval probe): approval given, with and without `again`: ordered as in v3. Approval refused with
+  `again`: no order, the gate's text returned. Refused without `again`: no order; the episode declines.
+- **A2** (Codex's refused-write probe and the other two writes): `fill_short_cart`, `place_lines` and `cheaper_set`,
+  each accepted (orders or swaps as in v3) and refused (no order, nothing recorded). `cart_took` on race-style answers:
+  `{"worked": true}` taken, `{"worked": false}` not; a cart with a sold-out note that lacks the written line not
+  taken; a removal taken; an answer naming no listing taken; a wrapped error not taken.
+- **B**: "material: not leather" met by a listing stating knits, not by one whose `material_filter` says "pu leather",
+  not by one that does not state the material, in `states_needs` and in `_v16_fit`; "color: brown" unchanged; "not 2
+  pin" met by 3 pin and not by 2 pin; "non-stick" not read as an exclusion.
+- **C** (arm): at a budget of three, a hinted property's first message carries one partner ("What material or colour
+  …"); budget two as v4; two items, lists off, and the last message: the hint alone, as v4.
+
+### The K4 decline, replayed with v4
+
+[`replay_k4_v4.py`](analysis/v4-build/replay_k4_v4.py) ([out](analysis/v4-build/out/replay_k4_v4.out); on v3,
+[out](analysis/v4-build/out/replay_k4_on_v3.out)) drives v4's `Cairn.run` with v3's 25 recorded model replies on the
+basket `t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48` (`local-runs/kevin-2026-12-15/f3v3/K4-f3v3-s0`). Store
+answers after step 92 are synthetic: **these are simulated continuations, not measured passes.**
+
+| | Store steps 1-92 | Spend at the wrap-up | After step 92 |
+|---|---|---|---|
+| v3 (both modes) | match the record | $0.045410, `spend_out` | step 93 declines, as recorded |
+| v4, the write accepted | **match the record; no divergence** | the same | step 93 writes the knit listing `p-0ac9addd7253`; steps 94-97 re-read the four lines; **step 98 orders** |
+| v4, the write refused | match the record | the same | step 93 writes the knit listing and is refused; **step 94 declines, no order** (v3 with Codex's matcher ordered here) |
+
+## Paid judges: registered before any paid call
+
+**Nothing below has been run.** Paid runs need the user's instruction (fork rule 8). Before any run, the evaluation
+account is checked with `analysis/v0-build/key_headroom.py` (numbers only); the runs start only with the run limits
+plus $1 left. No race may be running on the account behind the race hotkeys.
+
+**Runners**: [`run_f3v4_cell.sh`](analysis/v4-build/run_f3v4_cell.sh) (v4) and
+[`run_f3v4c_cell.sh`](analysis/v4-build/run_f3v4c_cell.sh) (the arm): v3's runner with the file, build commit, SHA-256
+and arm name changed. The cells and store variants are M0's.
+
+### J3 + J4: v4 against v3 (v3's cells, seed 0)
+
+- **Runs**: one-item cells A-D ($1.00 each) and baskets K2 ($0.80), K3 ($0.60), K4 and K5 ($0.50 each): $6.40 in
+  limits, about $3.7 expected (v3: $3.67).
+- **Binding bars**:
+  - one-item passes and complete baskets together **at least 102 of 153** (v3: 107; the paired noise is about ±5);
+  - no error, hang or episode over 300 seconds;
+  - no episode above the ceiling by more than its last call's estimate;
+  - no order after a cart write the store refused, and none after a gate "not yet", read from the world records and
+    the call logs.
+- **Reported**: goals correct; each declined basket with the lines its cart held at the end; held-back needs heard;
+  the K4 basket `t-b47de9595e+…` and every code-made order of a must with an exclusion.
+
+### JC: the C arm against v4
+
+- **Runs**: the seven one-item tasks that hold a need back (`t-0040fbe66b`, `t-108fbf1075`, `t-20fcb00ff0`,
+  `t-3254025544`, `t-4c419a2ae3`, `t-6fd2a792df`, `t-e622afe641`), cells A-D, seeds 0-3, for the arm and for v4: 112
+  episodes each, 224 in all. Limit $0.40 for each run of seven tasks ($12.80 in limits); about $6 expected.
+- **Measures**:
+  - **heard**: a shopper reply in the world record states the task's held-back value (`hidden_needs[].value` in the
+    replica's task data);
+  - **passes**: the replica's verdict, paired by task, cell and seed; z = (arm wins − arm losses) / √(wins + losses).
+- **C enters v4** if held-back needs heard rise by **4 or more of 112**, and passes are not lower at **z ≤ −2**, both
+  overall and in cells C and D (the pacing cells) taken alone. **Otherwise C stays out**, and the result is recorded
+  for the next version.
+
+### What each outcome leads to
+
+- **J3 + J4 binding bars pass**: v4 is proposed for freezing as `agent_v4.py`, with C in or out by JC; its race
+  readout is registered before any submission. Freezing and submitting are decisions outside this build.
+- **The 102 bar fails**: the per-cell and per-basket read comes before any change; nothing is frozen.
+- **An order after a refused write or gate**: A1 or A2 has a path the fixtures missed; it is traced before anything
+  else.

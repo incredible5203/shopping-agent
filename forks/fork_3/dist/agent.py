@@ -1096,9 +1096,20 @@ def _v16_fit(obj, ident, number):
             vals = _v16_exact(block, pv[0])
             if not vals or not any((Cairn.holds_value(v, pv[1], pv[0]) for v in vals)):
                 return None
-        elif _v16_limit_state(block, need) != 'kept':
+        elif _v16_limit_state(block, need) != 'kept' and (not _shuns_ok(block, need)):
             return None
     return len(needs)
+
+
+def _shuns_ok(block, need):
+    prop, _, value = str(need).partition(':')
+    shun = re.fullmatch('\\s*(?:not|no|without|anything but|anything except|other than|except|excluding)\\s+(.+?)\\s*', value, re.I)
+    if not shun or not prop.strip():
+        return None
+    split = lambda text: set(re.sub('[,/;|]', ' ', _words(text)).split())
+    banned = split(shun.group(1))
+    named = [str(v) for k, v in block.items() if _names(_spelled(prop), _spelled(k)) and v not in (None, '', [], {}) and (not isinstance(v, bool))]
+    return bool(banned) and bool(named) and (not any((banned <= split(v) for v in named)))
 
 
 def _v16_measure_at(obj, ident):
@@ -8629,6 +8640,9 @@ class Cairn:
                 reply = self.act(self.roles['cart'], args)
                 if reply is None or self.finished:
                     break
+                if not self.cart_took(self.roles['cart'], args, reply.get('observation')):
+                    self.observe(self.roles['cart'], reply.get('observation'))
+                    return f'Not run yet. Cairn began to replace the {self.items[main_no - 1].name} set with a cheaper one, but the store did not take this cart change: ' + self.show(reply.get('observation'))
                 self.note_cart(self.roles['cart'], args)
                 self.observe(self.roles['cart'], reply.get('observation'))
                 done.append(_dump(args)[:100])
@@ -8741,7 +8755,7 @@ class Cairn:
             words = split(value)
             if not words:
                 return False
-            if not any((_names(_spelled(prop), _spelled(k)) and words <= split(str(v)) for k, v in block.items())):
+            if not any((_names(_spelled(prop), _spelled(k)) and words <= split(str(v)) for k, v in block.items())) and (not _shuns_ok(block, need)):
                 return False
         return True
 
@@ -8764,10 +8778,32 @@ class Cairn:
             for args in calls:
                 faults: list[str] = []
                 args = _shape(args, self.schemas.get(cart), 'args', faults)
-                if faults or self.act(cart, args) is None:
+                reply = None if faults else self.act(cart, args)
+                if reply is None or not self.cart_took(cart, args, reply.get('observation')):
                     return False
                 self.note_cart(cart, args)
         return True
+
+    def cart_took(self, name: str, args: dict[str, Any], seen: Any) -> bool:
+        inner = seen
+        for _ in range(3):
+            if isinstance(inner, dict) and (any((value and re.search(FAIL_KEY, str(key), re.I) for key, value in inner.items())) or list(inner.values()) == [False]):
+                return False
+            if not (isinstance(inner, dict) and len(inner) == 1 and isinstance(next(iter(inner.values())), dict)):
+                break
+            inner = next(iter(inner.values()))
+        spec = self.schemas.get(name, {}).get('properties') or {}
+        flat = []
+        for key, value in args.items():
+            for one in value if isinstance(value, list) else [value]:
+                flat.extend(one.items() if isinstance(one, dict) else [(key, one)])
+        if any((isinstance(v, int) and (not isinstance(v, bool)) and v <= 0 for _, v in flat)):
+            return True
+        if any((isinstance(v, str) and isinstance((spec.get(k) or {}).get('enum'), list) and v in spec[k]['enum'][1:] for k, v in flat)):
+            return True
+        named = [v for _, v in flat if isinstance(v, str) and v in self.rows]
+        text = _dump(seen)
+        return not named or all((i in text for i in named)) or not any((i in text for i in self.rows))
 
     def part_shelves(self) -> None:
         cat_key = self.category_key()
@@ -10613,6 +10649,9 @@ class Cairn:
             reply = self.act(cart, args)
             if reply is None or self.finished:
                 return ''
+            if not self.cart_took(cart, args, reply.get('observation')):
+                self.observe(cart, reply.get('observation'))
+                return ''
             self.note_cart(cart, args)
             self.observe(cart, reply.get('observation'))
             done.append(_dump(args))
@@ -11249,6 +11288,9 @@ class Cairn:
                         out.append((cid, 'Not run yet (no step used). ' + cheap + '\nCart now: ' + self.cart_text()))
                         continue
                     swapped = self.cheaper_set()
+                    if swapped.startswith('Not run yet'):
+                        out.append((cid, swapped + '\nCart now: ' + self.cart_text()))
+                        continue
                     if swapped:
                         self.queued.append(swapped)
                     if reread and HEAVY not in self.judges():
@@ -11510,6 +11552,7 @@ class Cairn:
         fresh = self.cart_view is not None and self.cart_seen_at >= self.cart_at
         holding = bool(self.cart_ids()) if fresh else bool(self.cart_lines)
         whole = True
+        go = True
         if holding and len(self.items) >= 2:
             whole = self.fill_short_cart() or not self.can_refuse()
             if whole and len(self.cart_ids()) >= 2:
@@ -11551,10 +11594,12 @@ class Cairn:
                     if V21_QTY_GUARD:
                         _v21_qty_guard(self, _v16_keep(self))
                     if self.left() >= 2:
-                        self.gate('order')
+                        go, said = self.gate('order')
+                        if not go and again:
+                            return said
                     if self.finished or self.left() <= 0:
                         return ''
-                    reply = self.act(buy, args)
+                    reply = self.act(buy, args) if go else None
                     if reply is not None and (not self.finished) and (not again):
                         self.__dict__['v21_buy_refused_at'] = self.step
                     if REVIEW_BUY and reply is not None and (not self.finished) and held_key in (self.__dict__.get('review_refusals') or {}):
@@ -11568,13 +11613,13 @@ class Cairn:
                         self.observe(buy, reply.get('observation'))
                         _v18_refusal_read(self, v18_fresh)
                         return 'the checkout was refused: ' + self.show(reply.get('observation'))
-        if refuse and REVIEW_BUY and (not self.finished):
+        if refuse and REVIEW_BUY and go and (not self.finished):
             bought, said = self.review_buy()
             if self.finished or self.left() <= 0:
                 return ''
             if bought and again:
                 return 'its order of the listings the decline review named did not go through: ' + said
-        if V16_STRICT_RESCUE and refuse and buy and (not self.finished):
+        if V16_STRICT_RESCUE and refuse and buy and go and (not self.finished):
             bought, said = _v16_rescue(self)
             if self.finished or self.left() <= 0:
                 return ''
@@ -11585,7 +11630,9 @@ class Cairn:
             args = _shape(self.quiet(refuse, dict(self.brief.get('refuse_args') or {})), self.schemas.get(refuse), 'args', faults)
             if not faults:
                 if self.left() >= 2:
-                    self.gate('end')
+                    go, said = self.gate('end')
+                    if not go and again:
+                        return said
                 if self.finished or self.left() <= 0:
                     return ''
                 v21_before = self.version
