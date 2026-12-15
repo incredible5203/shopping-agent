@@ -13,10 +13,9 @@ Kept by Anthony's builder session.
 **The starting point.** v20's bytes (`agent_v20.py`, `5bd97c54…`, 790,448 bytes). v20 is not submitted; v18 is the
 submitted version.
 
-**Status: built, judged offline, P2 and the event cells run, and the event bar B2's stop repaired in stage G (approved by
-the user); not frozen.** The final bytes are stage G's: `agent.py` 801,114 bytes, SHA-256
-`68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08`. Every offline bar, every P2 bar and every event bar
-passes on them. The freeze waits for the user's word.
+**Status: frozen** (December 15) as `agent_v21.py`, 801,114 bytes, SHA-256
+`68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08` (stage G's bytes). Every offline bar, every P2 bar and
+every event bar passes on them. Not reviewed; not submitted.
 
 ## What v21 changes, and why
 
@@ -289,9 +288,32 @@ ordering over it. In the replica, an order over the new limit is a basket-level 
 verdicts, so the goals counted at stage f included parts of orders the shopper had ruled out. In a race, both endings
 fail the task. No proven basket within the stated limit (four fifths of the total) existed in any of the five.
 
+## Frozen
+
+The bytes are frozen as `agent_v21.py` ([record](agent_v21.json); [out](analysis/v21-build/out/freeze.out), exit 0).
+- **The word** (translated): "Freeze v21."
+- **Label:** "U22 (v21: v20 with the v21 plan's B', A', C', D', F' and G, …)" (the record holds it whole).
+- **Build commit:** `bde32772a`, as the record gives it (HEAD at the freeze). The source bytes are stage G's, built in
+  `742347548`.
+- **Size:** 801,114 bytes.
+- **SHA-256:** `68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08`. `agent_v21.py`, `agent.py` and
+  `dist/agent.py` are equal.
+- **Gate report:** `dist/gate-v21.json`, rewritten by the freeze run, which passed again (`ok: true`, every list
+  empty, 371 compared).
+
+**The reviews should check above all:**
+1. Stage G's exception to "A never declines the cart it found" (a stated limit, nothing proven within it).
+2. `veto2` (C2's reader after R2) and its reading of a failed delivery.
+3. The two build defects the replay bars found and their repairs (B′'s held line, A′'s broken test).
+4. The replay instrument of phase I, which judged this build: roles learned and validated per world, the refusing
+   store, the retired refined rule.
+5. What the event cells can and cannot say (the fork_3 session's three limits; the replica keeps parts' verdicts under
+   a basket-level fault).
+
+**Submission.** It is not part of this build. v18 is the submitted version; v20 is not to be submitted. The decision is
+Kevin's as the fork's author, and the user's.
+
 ## Not yet done
 
-- **The freeze** of stage G's bytes (`68b81645…`), on the user's word: `agent_v21.py`, the version record, the README
-  row and AGENTS.md's record of the freeze.
 - **Then the reviews.** The submission is Kevin's and the user's.
 - **The spend line:** D-F2-1 at $37.3573 of $43 after P2, the event cells and the event cells again on stage G.
