@@ -9,7 +9,7 @@
 | Working source | `forks/fork_3/agent.py`. It is built from the original by [`make_f0.py`](analysis/v0-build/make_f0.py) and [`make_f1.py`](analysis/v0-build/make_f1.py), and gated with `python3 -I -B forks/fork_1/build_fork.py --line fork_3` |
 | Former paths | none |
 
-**Status (2026-12-14, about 19:40 UTC).**
+**Status (2026-12-15, about 00:55 UTC).**
 - **v0** is frozen as [`agent_v0.py`](agent_v0.py) ([record](agent_v0.json), [build log](build-log-agent-v0.md)) and
   races in race 54 as `me` on `ridge`/`hot1`.
   - Wesley's [v0 review](../../notes/xing-v2-vs-fork2-wesley-2026-12-14/fork3-v0-review.md) found that its plan call
@@ -26,7 +26,11 @@
   - The light decline review returned nothing on both baskets that reached it (the plan's defect again), and both
     were declined with an empty cart. Four and five goals came to 32 of 49, against v0's 33.
   - Cell B fell 4 against v0, 3 of them `unjudged` orders.
-  - The next step, effort "low" for the light decline review after a replay test, is the user's decision.
+- **v3** (v2 with the light decline review at effort "low"; `58bf45d2…`, built in `9b48e488a`) is built and its
+  offline gates pass ([build log](build-log-agent-v3.md)).
+  - The replay of every logged light decline review at "low" answered 45 of 45
+    ([v3-prep](analysis/v3-prep/README.md)). The user approved the one 20.27-second basket call as an exception.
+  - Judges 3 and 4 are registered and wait for the evaluation account to be refilled.
 
 ## Selection
 
