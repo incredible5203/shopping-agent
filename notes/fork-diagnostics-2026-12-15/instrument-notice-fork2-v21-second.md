@@ -86,3 +86,8 @@ budget up 8%.
 You may import `forks/fork_2/analysis/v21-instruments/fixture_store.py` without editing it. This session keeps its
 interface stable: `Store`, `install`, `episode`, `force_end`, `outcome` and `DELIVERY_FAIL`. A change to them would
 come with a notice in this folder first.
+
+**Addendum (December 15, phase X, `4a7ddc3bf`).** `Store` has one new optional argument, `refusal_shape` (default
+`'plain'`, the behaviour you may already use). With `'race'`, a checkout event's refusal is answered as races 51-54
+answer it (the store's success flag beside a `refusal` list). Nothing else in the interface changed, and its
+self-test still gives 10 of 10 and 24 of 24.
