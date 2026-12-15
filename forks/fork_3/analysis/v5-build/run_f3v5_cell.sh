@@ -6,12 +6,12 @@
 # usage: run_f3v5_cell.sh OUT_ROOT CELL SEED LIMIT_USD ARM ["TASK TASK ..."]     ARM: f3v5 | f3v5c
 set -u
 ROOT=/work/_tensor/oro/private/oro
-BUILD=__BUILD__
+BUILD=841ffd633c2d3bdb179ceeae763afb23a530636b
 OUT_ROOT=$1; CELL=$2; SEED=$3; LIMIT=$4; NAME=$5
 TASKS=${6:-}
 case "$NAME" in
-  f3v5)  P=forks/fork_3/agent.py; SHA=__SHA_V5__ ;;
-  f3v5c) P=forks/fork_3/analysis/v5-build/agent_v5c.py; SHA=__SHA_V5C__ ;;
+  f3v5)  P=forks/fork_3/agent.py; SHA=e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5 ;;
+  f3v5c) P=forks/fork_3/analysis/v5-build/agent_v5c.py; SHA=06af8831574aebb398a355239ec575af8e2a909da16593c56c84160146ddfb2c ;;
   *) echo "unknown arm $NAME"; exit 2 ;;
 esac
 case "$CELL" in
