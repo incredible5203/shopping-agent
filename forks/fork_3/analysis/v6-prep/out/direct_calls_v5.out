@@ -1,0 +1,17 @@
+'pack type: excluding multipacks'             {'pack_type': 'multipack'}          -> False
+'pack type: excluding multi-packs'            {'pack_type': 'multipack'}          -> True
+'pack type: excluding multipacks'             {'pack_type': 'multi-pack'}         -> True
+'pack type: excluding multi-packs'            {'pack_type': 'single'}             -> True
+'sleeve: not short'                           {'sleeve': 'short sleeve'}          -> False
+'sleeve: excluding short sleeved'             {'sleeve': 'short sleeve'}          -> True
+'sleeve length: excluding short sleeved'      {'sleeve length': 'short'}          -> True
+'bag closure: not zipper'                     {'bag closure': 'none'}             -> None
+V1 2 bowls then 1 cup, exact receipt         -> False
+V1 1 cup then 2 bowls, same receipt          -> True
+V1 1 bowl then 2 cups, short receipt (1 cup) -> True
+V2 unknown id, refusal text                  -> True
+V4 amount=price 12, qty 1, want 3            -> False
+V4 amount only, want 3 (price 12)           -> True
+remove 1, no schema (read as an addition), line at 2 -> True
+partial removal 3->2 with enum schema        -> False
+full removal, line gone, enum schema         -> True
