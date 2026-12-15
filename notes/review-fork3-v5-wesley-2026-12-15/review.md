@@ -388,6 +388,12 @@ The registration's R12-R14 cover the changes. R13 needs sharpening:
 
 R9 (orders after a refused write) and R12 (orders after a standing refusal) stay as registered.
 
+*Registered, December 15, about 13:30 UTC, on the user's instruction.* This proposal was added to the
+[race-55 registration](../../forks/fork_3/analysis/race55/preregistration-race55-v5.md) as a dated addendum, before
+any race-55 result. It has three parts (R13a V1 triggers, R13b removals of some units, R13c writes masked by V4) and
+readings against XING v2. They are computed by [`scripts/r13_readout.py`](scripts/r13_readout.py), dry-run on races
+51-54 (`out/r13_dryrun_race5*.out`).
+
 ## 9. V6: for the next version
 
 The order is by expected race effect per unit of work. Each item is for the builder to assess.

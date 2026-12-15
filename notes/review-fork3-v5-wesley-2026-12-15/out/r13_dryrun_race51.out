@@ -1,0 +1,17 @@
+R13 readout on harvest/race51-2026-12-12/raw; v5 check from private/oro/forks/fork_3/agent_v5.py
+
+sasu_v8 (sasu_v8): 180 runs
+   R13a: runs with a V1 write 33; runs with a trigger 19 on 12 tasks
+         triggered runs ended: {'ordered, not passed': 13, 'declined': 3, 'passed': 3}; declines that held a complete cart: 3
+         rewrites of the first trigger's listings, per triggered run: median 0, largest 1
+   R13b: removals of some units the store took 0; followed by another removal of the same listing 0
+   R13c: V1 writes taken because another number is read first 0
+
+train (train): 180 runs
+   R13a: runs with a V1 write 35; runs with a trigger 22 on 14 tasks
+         triggered runs ended: {'ordered, not passed': 16, 'declined': 4, 'passed': 2}; declines that held a complete cart: 4
+         rewrites of the first trigger's listings, per triggered run: median 0.0, largest 0
+   R13b: removals of some units the store took 0; followed by another removal of the same listing 0
+   R13c: V1 writes taken because another number is read first 0
+
+control sasu_v8 on the 15 triggered tasks: 5 passed of 30 runs; declined 9

@@ -1,0 +1,24 @@
+R13 readout on local-runs/wesley-2026-12-14/race53/raw; v5 check from private/oro/forks/fork_3/agent_v5.py
+
+XING (XING): 180 runs
+   R13a: runs with a V1 write 11; runs with a trigger 11 on 6 tasks
+         triggered runs ended: {'passed': 6, 'ordered, not passed': 5}; declines that held a complete cart: 0
+         rewrites of the first trigger's listings, per triggered run: median 0, largest 1
+   R13b: removals of some units the store took 1; followed by another removal of the same listing 0
+   R13c: V1 writes taken because another number is read first 0
+
+sasu_v8 (sasu_v8): 180 runs
+   R13a: runs with a V1 write 11; runs with a trigger 11 on 7 tasks
+         triggered runs ended: {'ordered, not passed': 10, 'passed': 1}; declines that held a complete cart: 0
+         rewrites of the first trigger's listings, per triggered run: median 0, largest 2
+   R13b: removals of some units the store took 1; followed by another removal of the same listing 0
+   R13c: V1 writes taken because another number is read first 0
+
+train (train): 180 runs
+   R13a: runs with a V1 write 9; runs with a trigger 9 on 8 tasks
+         triggered runs ended: {'declined': 2, 'ordered, not passed': 5, 'passed': 2}; declines that held a complete cart: 1
+         rewrites of the first trigger's listings, per triggered run: median 0, largest 1
+   R13b: removals of some units the store took 0; followed by another removal of the same listing 0
+   R13c: V1 writes taken because another number is read first 0
+
+control XING on the 10 triggered tasks: 6 passed of 20 runs; declined 4

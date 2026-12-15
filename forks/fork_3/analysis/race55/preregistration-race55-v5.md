@@ -48,3 +48,41 @@ deviation of about 3 to 5. The readings say what each outcome leads to, not what
 After the race's bodies are public: harvest v5, XING v2, fork_2 v18 and `sasu_v8` with the public routes; rebuild carts
 from the calls' arguments (the method of the fork_2 v21 notice, section 3); then v4's registered scripts and the
 readings above. The readings go into fork_3's README and the submission ledger.
+
+## Addendum (December 15, about 13:30 UTC, after v5's upload and before any race-55 result): R13 sharpened
+
+**Who and why.** Added by Wesley's session on the user's instruction (translated: "Reflect the R13 reinforcement in the
+race 55 readout"). The text above is unchanged. Race 55's qualifying closes at 19:00 UTC and its runs follow, so no
+race-55 result exists yet.
+
+**The source.** Two reviews of the frozen v5 found the same defect:
+- the [v5 review](../../../../notes/review-fork3-v5-wesley-2026-12-15/review.md), V1 and V4 (`3571de7b7`);
+- Kevin's v5 review, P1 (`8b25e5b70`).
+
+The defect: v5's receipt check takes the first count in a write's arguments as the count every written line must
+reach. So a write of several lines with the larger count first is called "not taken" although the store took it.
+- On race writes of races 50-54: 1,542 additions.
+- On v5's own code, through the fork's fixture: the cart record stays stale, and the wrap-up can decline a cart the
+  store holds correctly.
+
+**How R13 is read.** R13 as registered stays, and is read through the three parts below, all computed by
+[`r13_readout.py`](../../../../notes/review-fork3-v5-wesley-2026-12-15/scripts/r13_readout.py). The script is fixed
+now and was dry-run on races 51-54. On those races it reads other agents' runs as v5's check would have judged their
+writes.
+
+| Measure | How it is computed | Baseline (dry run) | Reading |
+|---|---|---|---|
+| **R13a. V1 triggers** | a write of two or more line objects (one listing id and one whole number each, all above zero, the first above a later one) whose answer lists every written listing at exactly its count, and which v5's check refuses. Per agent: runs with a trigger, and how they ended (passed; ordered, not passed; declined; stopped). A triggered decline **held a complete cart** when the last cart listing before the end holds every line of the last trigger at its count or more. Rewrites: later writes of the same set of listings | race 53: XING v2 11 triggered runs on 6 tasks, 6 passed, 5 ordered not passed, 0 declines holding a complete cart, rewrites median 0 (largest 1). race 51: `sasu_v8` 19 runs, 3 such declines; fork_2 v18 22 runs, 4 such declines. race 54: no trigger (its several-line world answers with a flag) ([dry runs](../../../../notes/review-fork3-v5-wesley-2026-12-15/out/)) | read v5 (`06b21289…`) against XING v2, each on its own triggered runs. **No trigger in v5's runs: "no opportunity"**, reported as such, not as "no failure". **V1 seen in a race:** v5 has a decline that held a complete cart after a trigger, and its share of such declines among triggered runs is above XING v2's. Those runs are traced before any other R13 reading. Passes on the triggered tasks: v5 against XING v2, paired by task (−5 to +5 not decided by one race). Rewrites per triggered run: reported |
+| **R13b. Removals of some units** | a removal told by a word in the arguments, of one listing, answered with that line still listed at a count above zero and below the run's previous count for it. v5 calls it refused and keeps its old count (V4). And whether the same run removes that listing again | race 53: XING v2 1 (0 again), `sasu_v8` 1 (0 again) | reported; any repeated removal after one is traced |
+| **R13c. V1 writes taken because another number is read first** | V1-shaped writes whose answer lines hold another number (a price, in race 52) before the written count in v5's count-like keys, so v5 takes them | race 52: XING v2 20, `sasu_v8` 29 | reported: writes where V4 masks V1. They would turn into R13a triggers if only V4 were fixed |
+
+**Not in the bodies.** v5's own messages to its model are not race data. That includes the checkout it turns away when
+its record shows an empty cart, and its stale ledger. R13a reads only their consequences: rewrites and endings.
+
+**How to run it**, after the registered harvest of race 55 (from `/work/_tensor/oro`):
+
+    python3 -I -B private/oro/notes/review-fork3-v5-wesley-2026-12-15/scripts/r13_readout.py \
+        private/oro/forks/fork_3/agent_v5.py RAW_DIR 06b21289,XING XING
+
+The script needs only the harvested folder (`race-selection.json`, `race/`, `feedback/`) and the frozen v5. It calls no
+model and no network.
