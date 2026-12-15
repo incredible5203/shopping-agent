@@ -12,6 +12,10 @@ bash $B/run_offline_v7.sh
 sed "s#AGENTS = (('v5', 'forks/fork_3/agent_v5.py'), ('v6', 'forks/fork_3/agent_v6.py'))#AGENTS = (('v5', 'forks/fork_3/agent_v5.py'), ('v6', 'forks/fork_3/agent_v6.py'), ('candidate', 'forks/fork_3/agent.py'))#" $W/scripts/x1_probe.py > $B/probes/x1_probe-on-v7.py
 grep -q "('candidate', 'forks/fork_3/agent.py')" $B/probes/x1_probe-on-v7.py || echo "x1_probe copy: AGENTS line not found"
 timeout 900 python3 -I -B $B/probes/x1_probe-on-v7.py > $O/x1_probe.out 2>&1; echo "x1 probe rc=$?"
+python3 -I -B $B/probes/make_v6review_probes_v7.py > /dev/null; mkdir -p $O/probes6
+for n in cart cart-pending cart-budget approval approval-retry approval-exclusions; do timeout 1800 python3 -I -B $B/probes/$n-v6review-on-v7.py > $O/probes6/$n.txt 2> $O/probes6/$n.err; echo "kevin v6-review $n rc=$?"; done
+python3 -I -B $B/checks/b_fixtures_check.py > $O/b_fixtures_check.out 2>&1; echo "B fixtures rc=$?"
+timeout 1800 python3 -I -B $W/scripts/c0_on_labels.py forks/fork_3/agent.py $L/f3v6-j5 > $O/c0_on_labels.out 2>&1; echo "c0 on labels rc=$?"
 timeout 600 python3 -I -B $W/scripts/c0_direct.py forks/fork_3/agent.py > $O/c0_direct.out 2>&1; echo "c0_direct rc=$?"
 PYTHONHASHSEED=0 timeout 5400 python3 -s -P -B $B/playback/playback_v7.py $SHA v5=$L/f3v5 v4=$L/f3v4 v6=$L/f3v6-j5 > $O/playback_v7.txt 2> $O/playback_v7.err; echo "playback rc=$?"
 (cd /work/_tensor/oro && timeout 3000 python3 -I -B private/oro/$B/race_check/receipt_race_check.py private/oro/forks/fork_3/agent.py private/oro/forks/fork_3/agent_v5.py > private/oro/$O/receipt_race_check.out 2> private/oro/$O/receipt_race_check.err); echo "race check rc=$?"

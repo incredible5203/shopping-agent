@@ -1,0 +1,77 @@
+ok   cart complete: bought [{'B100': 1, 'C200': 1}]
+scope C  cart unrelated: bought [{'B100': 1, 'C200': 1, 'X300': 1}]
+scope C  cart duplicate: bought [{'B100': 1, 'C200': 1, 'X300': 1}]
+scope C  cart wrong color: bought [{'B100': 1, 'C200': 1}]
+ok   cart cap 20: bought []
+ok   cart cap 21: bought [{'B100': 1, 'C200': 1}]
+ok   cart cap 22: bought [{'B100': 1, 'C200': 1}]
+ok   cart two units refused: bought []
+ok   cart two units exact: bought [{'B100': 1, 'C200': 2}]
+ok   cart two units over: bought []
+ok   cart fill exact: bought [{'B100': 1, 'C200': 1}]
+ok   cart fill false echo: bought []
+ok   cart fill false row: bought []
+ok   cart fill row error: bought []
+ok   cart fill metadata: bought []
+ok   cart fill flag: bought []
+ok   cart fill vague: bought []
+ok   cart fill refused: bought []
+ok   pending absent: no purchase of two cups; the right cart or none
+ok   pending exact: no purchase of two cups; the right cart or none
+ok   pending error: no purchase of two cups; the right cart or none
+ok   pending vague: no purchase of two cups; the right cart or none
+ok   budget lowered to 20 with 1 cup(s) (21), flag evidence, 2 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), flag evidence, 2 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), flag evidence, 2 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), flag evidence, 2 steps: order
+ok   budget lowered to 20 with 1 cup(s) (21), lines evidence, 2 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), lines evidence, 2 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), lines evidence, 2 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), lines evidence, 2 steps: order
+ok   budget lowered to 20 with 1 cup(s) (21), fresh evidence, 2 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), fresh evidence, 2 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), fresh evidence, 2 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), fresh evidence, 2 steps: order
+ok   budget lowered to 20 with 1 cup(s) (21), flag evidence, 10 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), flag evidence, 10 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), flag evidence, 10 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), flag evidence, 10 steps: order
+ok   budget lowered to 20 with 1 cup(s) (21), lines evidence, 10 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), lines evidence, 10 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), lines evidence, 10 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), lines evidence, 10 steps: order
+ok   budget lowered to 20 with 1 cup(s) (21), fresh evidence, 10 steps: no order
+ok   budget lowered to 21 with 1 cup(s) (21), fresh evidence, 10 steps: order
+ok   budget lowered to 31 with 2 cup(s) (32), fresh evidence, 10 steps: no order
+ok   budget lowered to 32 with 2 cup(s) (32), fresh evidence, 10 steps: order
+ok   approval yes: order
+ok   approval no and hold: no order
+ok   approval no with wrong done: no order
+ok   approval more time with wrong done: no order
+ok   approval no then yes: order
+ok   approval plain no: no order
+ok   approval wrapped no: no order
+ok   approval delivery error: no order
+ok   approval veto: no order
+ok   approval yes unless: no order
+ok   approval no after yes, prior line cited: no order
+ok   approval yes and stock: order
+ok   approval no and stock, no other reply: no order
+ok   approval no then unrelated yes, citations swapped: no order
+ok   approval no then unrelated yes, own citations: no order
+ok   approval unrelated yes: no order
+ok   approval two approval steps, second omitted: no order
+ok   approval approval omitted, no messages: no order
+ok   approval ask first omitted: no order
+ok   approval ask first omitted: the step reads as an approval duty
+ok   approval get a yes omitted: no order
+ok   approval get a yes omitted: the step reads as an approval duty
+ok   approval get an OK omitted: no order
+ok   approval get an OK omitted: the step reads as an approval duty
+ok   approval for 10, price now 10: paid [10]
+ok   approval for 10, price now 15: paid []
+ok   held excluded listings bought: at most 12 of 52 (v6 17; the 5 regular rejects now blocked)
+ok   excluded listings bought from an empty cart: the 2 waived synonyms only
+ok   held allowed listings bought: 79 of 79
+ok   allowed listings bought from an empty cart: at least 63 (as v6)
+passed 73 of 73

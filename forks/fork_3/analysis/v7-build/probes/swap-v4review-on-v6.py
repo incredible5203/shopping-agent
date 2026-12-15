@@ -14,7 +14,7 @@ FORK = Path('forks/fork_3')
 V3 = Path(sys.argv[1])
 V4 = FORK / 'agent.py'
 assert sha256(V3.read_bytes()).hexdigest() == '58bf45d20fe4239af129956cb902f4f2ea54ed7846aea414fae63ce99bea037d'
-assert sha256(V4.read_bytes()).hexdigest() == '86d7193cab383665e7429b0614a48bc77053692714d8dbdc0410bccf790f6dc5'
+assert sha256(V4.read_bytes()).hexdigest() == '82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a'
 
 
 def load(path):

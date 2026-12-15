@@ -1151,7 +1151,7 @@ def _shuns_ok(block, need, hard=False):
             nums_a = {w for w in content if w.isdigit()}
             nums_v = {w for w in words if w.isdigit()}
             if set(content) <= set(words) or (len(whole) >= 3 and whole in joined) or (len(''.join(content)) >= 3 and ''.join(content) in joined):
-                if not hard or sorted(content) == sorted((w for w in words if w not in own)) or whole == joined or ''.join(content) == joined:
+                if not hard or ((set(content) <= set(words) or whole == joined or ''.join(content) == joined) and (not set(words) & {'pu', 'faux', 'vegan', 'synthetic', 'artificial', 'imitation', 'fak', 'eco', 'pleather'})):
                     return False
                 unknown = True
                 continue
@@ -1165,14 +1165,17 @@ def _shuns_ok(block, need, hard=False):
 
 
 def _cart_sig(obj):
-    return '|'.join(sorted((f'{i}*{obj.held_units(i) or 0}' for i in obj.cart_ids())))
+    return '|'.join(sorted((f'{i}*{obj.held_units(i) or 0}@{obj.price_of(i)}' for i in obj.cart_ids())))
 
 
 RECEIPT_PRICE = '\\b(?:price\\w*|cost\\w*|fees?|charge\\w*|cents?|dollars?|usd|due|paid|spend\\w*)\\b'
 RECEIPT_META = '\\b(?:stock|left|avail\\w*|limit\\w*|max\\w*|min\\w*|request\\w*|want\\w*|target\\w*|desire\\w*|asked|remain\\w*|cap|capacity|index|position|rank|seq\\w*|page|rating\\w*|review\\w*|stars?|score|year|days?|weeks?|months?|hours?|warrant\\w*|weight|size|dimensions?|length|width|height|ship\\w*|deliver\\w*|sold)\\b'
 RECEIPT_COUNT = '\\b(?:qty|quant\\w*|count|units?|pieces?|pcs|number|how many|volume)\\b'
-APPROVAL_STEP = '\\b(?:approv\\w*|permission|consent\\w*|go.?ahead|green light|sign.?off|authori[sz]\\w*|agree\\w*|ok(?:ay)? (?:to|with)|confirm\\w* (?:\\w+ ){0,2}(?:order|purchase|cart|basket|checkout|buy\\w*))'
-NOT_YET = "\\b(?:not yet|don'?t|do not|wait|hold on|hold off|more time|not sure|unsure|rather not|cancel|stop|nope|later)\\b|^\\W*no\\b(?!\\s+(?:problem|worries))"
+APPROVAL_STEP = '\\b(?:approv\\w*|permission|consent\\w*|go.?ahead|green light|sign.?off|authori[sz]\\w*|agree\\w*|ok|okay|a yes|my yes|ask (?:me )?(?:first|whether|if)|confirm\\w* (?:\\w+ ){0,2}(?:order|purchase|cart|basket|checkout|buy\\w*))\\b'
+NOT_YET = "\\b(?:not yet|don'?t|do not|wait|hold on|hold off|more time|not sure|unsure|rather not|cancel|stop|nope|later|unless|veto|instead|refuse\\w*)\\b|\\bno\\b(?!\\s+(?:problem|worries))"
+YES_WORDS = '\\b(?:yes|yeah|yep|yup|aye|sure|ok|okay|go ahead|go for it|proceed|approved?|confirm\\w*|fine|sounds good|that works|do it|place it|buy it|order it|carry on|alright|all right|please do|absolutely|of course|perfect|great|good to go)\\b'
+ORDER_Q = '\\b(?:order\\w*|buy\\w*|purchas\\w*|check ?out|place|proceed|go ahead|approv\\w*|confirm\\w*|pay\\w*|ok(?:ay)? to)\\b'
+SUCCESS_KEY = '\\b(?:success\\w*|succeed\\w*|ok|okay|applied|accepted|added|worked|fine|went|updated)\\b'
 
 
 def _cart_after(cart, spec, rows, sets, args):
@@ -1219,14 +1222,16 @@ def _cart_after(cart, spec, rows, sets, args):
 
 
 def _receipt_read(seen, known, prices):
-    flags, echo, lines, listed, stack = (set(), set(), {}, False, [(seen, 0, False, '')])
+    flag, lines, failed, listed, stack = (False, {}, set(), False, [(seen, 0, False, '')])
     while stack:
         node, depth, inside, parent = stack.pop()
         if isinstance(node, dict):
-            if not inside and (any((value and re.search(FAIL_KEY, str(key), re.I) for key, value in node.items())) or list(node.values()) == [False]):
-                return None
             ids = [v for v in node.values() if isinstance(v, str) and v in known]
-            echo |= set(ids)
+            bad = any((value and re.search(FAIL_KEY, str(key), re.I) or (value is False and re.search(SUCCESS_KEY, _words(key))) for key, value in node.items()))
+            if not inside and (bad or list(node.values()) == [False]):
+                return None
+            if bad:
+                failed |= set(ids)
             nums = [(_words(k), c) for k, c in node.items() if isinstance(c, int) and (not isinstance(c, bool)) and (not re.search(RECEIPT_PRICE, _words(k))) and (not re.search(RECEIPT_META, _words(k)))]
             if len(ids) == 1 and nums and (not re.search(RECEIPT_META, _words(parent))):
                 price = prices.get(ids[0])
@@ -1234,7 +1239,7 @@ def _receipt_read(seen, known, prices):
                 if len(keep) > 1:
                     keep = [(k, c) for k, c in keep if re.search(RECEIPT_COUNT, k)]
                 lines.setdefault(ids[0], []).append(keep[0][1] if len(keep) == 1 else None)
-            flags |= {v for v in node.values() if isinstance(v, bool)} | {True for v in node.values() if not inside and isinstance(v, str) and re.fullmatch('\\s*(?:ok|okay|success|successful|succeeded|added|done|accepted|applied|updated)\\W*', v, re.I)}
+            flag = flag or any((value is True and re.search(SUCCESS_KEY, _words(key)) for key, value in node.items())) or any((not inside and isinstance(v, str) and re.fullmatch('\\s*(?:ok|okay|success|successful|succeeded|added|done|accepted|applied|updated)\\W*', v, re.I) for v in node.values()))
             kids, inner = (list(node.items()), inside)
         elif isinstance(node, list):
             listed = True
@@ -1243,25 +1248,25 @@ def _receipt_read(seen, known, prices):
             continue
         if depth < 4:
             stack += [(v, depth + 1, inner, str(k)) for k, v in kids if isinstance(v, (dict, list))]
-    return (flags, echo, lines, listed)
+    return (flag, lines, failed, listed)
 
 
 def _receipt(expect, prior, whole, seen, known, prices, view=False):
     got = _receipt_read(seen, known, prices)
     if got is None:
         return ('refused', {})
-    flags, echo, lines, listed = got
+    flag, lines, failed, listed = got
     if not expect:
         return ('unknown', {})
+    if failed & set(expect):
+        return ('refused', {})
     have = [i for i in expect if i in lines]
     if not have:
         if any((expect[i] > 0 for i in expect)):
             if lines or (view and listed):
                 return ('refused', {})
-            if True in flags or all((i in echo for i in expect)):
-                return ('taken', {})
-            return ('unknown', {})
-        return ('taken', {}) if listed or True in flags else ('unknown', {})
+            return ('taken', {}) if flag else ('unknown', {})
+        return ('taken', {}) if listed or flag else ('unknown', {})
     if whole and any((expect[i] > 0 and i not in lines for i in expect)):
         return ('unknown', {})
     stated = {}
@@ -8384,18 +8389,24 @@ class Cairn:
     def approval_proof(self, steps: list[dict[str, Any]], shown: list[dict[str, Any]], unproven: list[dict[str, Any]], proof: set[int]) -> bool:
         if unproven or not shown or not any((re.search(APPROVAL_STEP, p['step'], re.I) for p in steps)):
             return False
+        free, match = (list(range(len(shown))), {})
         for k, p in enumerate(steps):
             words = set(_words(p['step']).split())
-            if not any((e.get('done') is True and len(words & set(_words(str(e.get('step') or '')).split())) * 2 >= max(1, len(words)) for e in shown)) and (not (len(shown) == len(steps) and shown[k].get('done') is True and (not str(shown[k].get('step') or '').strip()))):
+            pick = next((j for j in free if shown[j].get('done') is True and len(words & set(_words(str(shown[j].get('step') or '')).split())) * 2 >= max(1, len(words))), None)
+            if pick is None and len(shown) == len(steps) and k in free and shown[k].get('done') is True and (not str(shown[k].get('step') or '').strip()):
+                pick = k
+            if pick is None:
                 return False
+            free.remove(pick)
+            match[k] = pick
         after = int(self.__dict__.get('hold_line') or 0)
-        cited = {_count(n) or 0 for e in shown for n in _items(e.get('lines'))}
-        for i in cited:
-            if after < i <= len(self.done_log) and i in proof and ': message to the shopper ' in self.done_log[i - 1]:
-                reply = self.done_log[i - 1].split(' -> reply ', 1)[-1]
-                if not re.search(NOT_YET, reply.strip(' \'"'), re.I):
-                    return True
-        return False
+        asks = [i for i in range(after + 1, len(self.done_log) + 1) if i in proof and ': message to the shopper ' in self.done_log[i - 1] and re.search(ORDER_Q, self.done_log[i - 1].split(' -> reply ', 1)[0], re.I)]
+        if not asks:
+            return False
+        reply = self.done_log[asks[-1] - 1].split(' -> reply ', 1)[-1].rsplit(' (cart then:', 1)[0]
+        if re.search(NOT_YET, reply, re.I) or re.search(FAIL_KEY, reply, re.I) or not re.search(YES_WORDS, reply, re.I):
+            return False
+        return all((asks[-1] in {_count(n) or 0 for n in _items(shown[match[k]].get('lines'))} for k, p in enumerate(steps) if re.search(APPROVAL_STEP, p['step'], re.I)))
 
     def gate_cart(self, steps: list[dict[str, Any]]) -> str:
         text = self.cart_text()
@@ -9002,7 +9013,7 @@ class Cairn:
         if verdict == 'unknown' and expect and look and view and (view in self.schemas) and (self.left() > self.tail() + 1):
             faults: list[str] = []
             out = self.act(view, _shape({}, self.schemas.get(view), 'args', faults)) if not faults else None
-            if out is not None:
+            if out is not None and _receipt_read(out.get('observation'), self.rows, prices) is not None:
                 verdict, stated = _receipt(expect, prior, whole, out.get('observation'), self.rows, prices, True)
                 if verdict == 'taken' and (not stated):
                     verdict = 'unknown'
@@ -9046,6 +9057,9 @@ class Cairn:
         pend = self.__dict__.get('cart_pending') or {}
         if not pend or self.cart_view is None or self.cart_seen_at < self.cart_at or any((self.cart_seen_at <= at for at, _ in pend.values())):
             return
+        got = _receipt_read(self.cart_view, self.rows, {})
+        if got is None or not (got[1] or got[3]):
+            return
         shown = _dump(self.cart_view)
         for ident in list(pend):
             units = self.held_units(ident) if ident in shown else 0
@@ -9081,6 +9095,11 @@ class Cairn:
             for owner, need in self.needs_now():
                 if owner == owners[0] and (_shuns_ok(block, need, True) is False or _c0_broken(block, need)):
                     out.append(f'{ident} does not meet "{need}"')
+        prices = {i: self.price_of(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
+        if isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool)) and prices and all((p is not None for p in prices.values())):
+            spend = list(prices.values()) if self.brief.get('budget_scope') == 'each' else [sum((p * (self.held_units(i) or 0) for i, p in prices.items()))]
+            if any((self.budget + 1e-09 < v <= 10 * self.budget for v in spend)):
+                out.append(f'the cart costs more than the budget of {self.budget:g}')
         if self.approval_due() and self.__dict__.get('approved_sig') != _cart_sig(self):
             out.append('the shopper has not approved the order for the cart as it is now')
         return out
@@ -9091,7 +9110,7 @@ class Cairn:
         if pend and view and view in self.schemas and self.left() > self.tail() + 1:
             bad: list[str] = []
             out = self.act(view, _shape({}, self.schemas.get(view), 'args', bad)) if not bad else None
-            if out is not None:
+            if out is not None and _receipt_read(out.get('observation'), self.rows, {}) is not None:
                 self.cart_view = out.get('observation')
                 self.cart_seen_at = self.step
                 self.settle_pending()
@@ -12377,12 +12396,7 @@ def _km_codes(text: Any) -> list[str]:
     found = re.findall('\\b' + KM_FIT_CODE + '\\b', str(text or ''))
     return [re.sub('[\\s-]+', ' ', c).strip().lower() for c in found if not re.fullmatch('[A-Z][a-z]+ (?:19|20)\\d\\d', c)]
 
-def _km_code_hit(pattern: str, code: str) -> bool:
-    wide, plain = (re.sub('[\\s-]+', '', pattern), re.sub('[\\s-]+', '', code))
-    stem = wide.rstrip('x')
-    if stem != wide and stem[-1:].isdigit():
-        return plain.startswith(stem) and len(plain) == len(wide)
-    return wide == plain
+_km_code_hit = _code_hit
 
 def _km_fit_marks(text: Any) -> dict[str, Any]:
     text = str(text or '')
@@ -12404,11 +12418,7 @@ def _km_fit_marks(text: Any) -> dict[str, Any]:
     fam, named = _km_series_marks(text)
     return {'own': own.group(1).upper() if own else '', 'codes': codes, 'works': works, 'bars': bars, 'also': also, 'more': more.group(1).upper() if more else '', 'fam': fam, 'named': named}
 
-def _km_series_marks(text: str) -> tuple[list[str], list[str]]:
-    fam = {hit.upper() for hit in re.findall('\\b([A-Za-z]{1,5}\\d{1,3})-\\d{2,7}\\b', text)}
-    rest = re.sub('\\b[A-Za-z]{1,5}\\d{1,3}-\\d{2,7}\\b', ' ', text)
-    rest = re.sub('(?i)\\b(?:except|excluding|but not|not for|not compatible with|does not (?:fit|take))\\b[^.;]*', ' ', rest)
-    return sorted(fam), sorted({hit.upper() for hit in re.findall('\\b[A-Za-z]{1,5}\\d{1,3}\\b', rest)})
+_km_series_marks = _series_marks
 
 def _km_failed(observation: Any) -> bool:
     if not isinstance(observation, dict) or not 0 < len(observation) <= 3:
@@ -12418,18 +12428,7 @@ def _km_failed(observation: Any) -> bool:
     only = next(iter(observation.values()))
     return len(observation) == 1 and isinstance(only, str) and 0 < len(only) <= 40 and ' ' not in only
 
-def _km_plain(text: str) -> Any:
-    bare = text.strip()
-    low = bare.lower()
-    if low in ('true', 'false'):
-        return low == 'true'
-    if low in ('none', 'null', ''):
-        return None
-    money = re.fullmatch('[$€£]?\\s?((?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)', bare)
-    if money and not re.match('0\\d', money.group(1)):
-        number = float(money.group(1).replace(',', ''))
-        return int(number) if number.is_integer() and '.' not in money.group(1) else number
-    return bare
+_km_plain = _plain
 
 def _km_block_value(text: str) -> Any:
     found = _km_plain(text)
@@ -12645,16 +12644,7 @@ def _km_keyed_rows(node: dict[str, Any]) -> list[dict[str, Any]] | None:
 def _km_holds_id(node: dict[str, Any]) -> bool:
     return any((re.search(KM_ID_FIELD, str(k), re.I) for k in node))
 
-def _km_flat_block(node: dict[str, Any]) -> dict[str, Any]:
-    if not any((isinstance(v, dict) for v in node.values())):
-        return node
-    out: dict[str, Any] = {}
-    for key, value in node.items():
-        if isinstance(value, dict):
-            out.update({f'{key} {inner}': v for inner, v in value.items() if not isinstance(v, (dict, list))})
-        else:
-            out[key] = value
-    return out
+_km_flat_block = _flat_block
 
 def _km_restore_field(value: Any, depth: int, carded: bool, page: bool=True) -> Any:
     found = _km_restore(value, depth + 1, carded, page)
@@ -12727,11 +12717,7 @@ def _km_fold_twins(node: Any, depth: int=0) -> Any:
             out[key] = _km_fold_twins(value, depth + 1)
     return out if len(out) >= 2 or len(node) < 2 else {k: _km_fold_twins(v, depth + 1) for k, v in node.items()}
 
-def _km_dump(value: Any) -> str:
-    try:
-        return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
-    except (TypeError, ValueError):
-        return str(value)
+_km_dump = _dump
 
 def _km_clip(value: Any, limit: int, depth: int=0) -> Any:
     if depth > 7:
@@ -12744,39 +12730,9 @@ def _km_clip(value: Any, limit: int, depth: int=0) -> Any:
         return [_km_clip(v, limit, depth + 1) for v in value]
     return value
 
-def _km_json_obj(text: Any) -> dict[str, Any] | None:
-    if not isinstance(text, str):
-        return None
-    text = text.strip()
-    fence = re.match('^```[A-Za-z]*\\s*(.*?)\\s*```$', text, re.S)
-    if fence:
-        text = fence.group(1)
-    try:
-        got = json.loads(text)
-        return got if isinstance(got, dict) else None
-    except ValueError:
-        pass
-    left, right = (text.find('{'), text.rfind('}'))
-    if 0 <= left < right:
-        try:
-            got = json.loads(text[left:right + 1])
-            return got if isinstance(got, dict) else None
-        except ValueError:
-            pass
-    last, end, reader = (None, 0, json.JSONDecoder())
-    while True:
-        starts = [i for i in (text.find('{', end), text.find('[', end)) if i >= 0]
-        if not starts:
-            return last
-        try:
-            got, end = reader.raw_decode(text, min(starts))
-        except ValueError:
-            return None
-        last = got if isinstance(got, dict) else last
+_km_json_obj = _json_obj
 
-def _km_words(key: str) -> str:
-    key = re.sub('([a-z0-9])([A-Z])', '\\1 \\2', str(key))
-    return re.sub('[\\s_.\\-]+', ' ', key).strip().lower()
+_km_words = _words
 
 def _km_snake(key: str) -> str:
     return _km_words(key).replace(' ', '_')
@@ -12795,10 +12751,7 @@ def _km_roots(text: str) -> set[str]:
 def _km_spelled(text: str) -> frozenset[str]:
     return frozenset((re.sub('our$', 'or', w[:-1] if len(w) > 3 and w.endswith('s') and (not w.endswith('ss')) else w) for w in _km_words(text).split()))
 
-def _km_names(prop: frozenset[str], key: frozenset[str]) -> bool:
-    if not prop or not key:
-        return False
-    return prop == key or prop <= key or (len(key) >= 2 and key <= prop)
+_km_names = _names
 
 def _km_same_prop(a: str, b: str) -> bool:
     sa, sb = _km_spelled(a), _km_spelled(b)
@@ -12917,28 +12870,9 @@ def _km_relation_said(value: str, replies: list[str]) -> str:
         return found.pop() + ' ' + core
     return value
 
-def _km_kinds(schema: dict[str, Any]) -> list[str]:
-    kind = schema.get('type')
-    if isinstance(kind, str):
-        return [kind]
-    return [k for k in kind or [] if isinstance(k, str)]
+_km_kinds = _kinds
 
-def _km_fits_kind(value: Any, kind: str) -> bool:
-    if kind == 'string':
-        return isinstance(value, str)
-    if kind == 'integer':
-        return isinstance(value, int) and (not isinstance(value, bool))
-    if kind == 'number':
-        return isinstance(value, (int, float)) and (not isinstance(value, bool))
-    if kind == 'boolean':
-        return isinstance(value, bool)
-    if kind == 'array':
-        return isinstance(value, list)
-    if kind == 'object':
-        return isinstance(value, dict)
-    if kind == 'null':
-        return value is None
-    return True
+_km_fits_kind = _fits_kind
 
 def _km_shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
     if not isinstance(schema, dict):
@@ -13001,12 +12935,7 @@ def _km_shape(value: Any, schema: Any, where: str, faults: list[str]) -> Any:
         value = {k: _km_shape(v, props.get(k), f'{where}.{k}', faults) if k in props else v for k, v in value.items()}
     return value
 
-def _km_items(value: Any) -> list[Any]:
-    if isinstance(value, list):
-        return value
-    if isinstance(value, (str, dict)) and value:
-        return [value]
-    return []
+_km_items = _items
 
 def _km_fit_words(parts: list[str], limit: Any) -> str:
     words = ' '.join((str(p) for p in parts if str(p).strip())).split()
@@ -13025,21 +12954,9 @@ def _km_link_words(parts: tuple[str, str, tuple[str, ...]]) -> str:
     words = ' '.join((parts[0], *parts[2])).strip()
     return f' (search: {words})' if words else ''
 
-def _km_count(value: Any) -> int | None:
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, int):
-        return value
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    if isinstance(value, str) and re.fullmatch('\\s*\\d+(\\.0+)?\\s*', value):
-        return int(float(value))
-    return None
+_km_count = _count
 
-def _km_id_like(value: Any, named: bool=False) -> bool:
-    if not isinstance(value, str) or not 3 <= len(value.strip()) <= 64 or ' ' in value.strip():
-        return False
-    return named or bool(re.search('\\d', value))
+_km_id_like = _id_like
 
 def _km_learn_id(rows: list[dict[str, Any]]) -> str | None:
     best = None
@@ -13069,28 +12986,9 @@ def _km_sendable(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         sent.append(message)
     return sent
 
-def _km_fact_block(node: Any) -> dict[str, Any] | None:
-    if not isinstance(node, dict):
-        return None
-    best = None
-    for value in node.values():
-        if isinstance(value, dict) and len(value) >= 2:
-            scalars = {k: v for k, v in value.items() if isinstance(v, (str, int, float)) and (not isinstance(v, bool))}
-            if len(scalars) >= 2 and (best is None or len(scalars) > len(best)):
-                best = scalars
-    return best
+_km_fact_block = _fact_block
 
-def _km_soft(fallback: Any) -> Any:
-
-    def wrap(method: Any) -> Any:
-
-        def guarded(self: Any, *args: Any, **kwargs: Any) -> Any:
-            try:
-                return method(self, *args, **kwargs)
-            except Exception as exc:
-                return fallback() if callable(fallback) else fallback
-        return guarded
-    return wrap
+_km_soft = _soft
 
 def _km_filler(spec: dict[str, Any]) -> Any:
     if isinstance(spec.get('enum'), list) and spec['enum']:

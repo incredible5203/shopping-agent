@@ -21,7 +21,8 @@ for line in open('forks/fork_2/analysis/v21-instruments/out/r2_replies.txt'):
     if len(parts) < 5:
         continue
     race, count, kind, label, reply = parts[:5]
-    passes = not re.search(m.NOT_YET, reply.strip(' \'"'), re.I)
+    text = reply.strip(' \'"')
+    passes = not re.search(m.NOT_YET, text, re.I) and not re.search(m.FAIL_KEY, text, re.I) and (not hasattr(m, 'YES_WORDS') or bool(re.search(m.YES_WORDS, text, re.I)))
     tally[(label, passes)] += int(count)
     if label == 'yes' and not passes:
         blocked.append((count, reply))

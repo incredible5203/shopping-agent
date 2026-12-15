@@ -15,7 +15,7 @@ fork = Path('forks/fork_3')
 
 def load(version):
     agent = fork / (f'agent_v{version}.py' if version != 6 else 'agent.py')
-    assert sha256(agent.read_bytes()).hexdigest() == (json.loads(agent.with_suffix('.json').read_text())['artifact']['sha256'] if version != 6 else '86d7193cab383665e7429b0614a48bc77053692714d8dbdc0410bccf790f6dc5')
+    assert sha256(agent.read_bytes()).hexdigest() == (json.loads(agent.with_suffix('.json').read_text())['artifact']['sha256'] if version != 6 else '82d06256d5db31485807147eb9c9da1d1a682fd5d31a4d1799a1673ccb8fc61a')
     fixture = fork / 'analysis/v4-build/guard_fixtures_v4.py'
     sys.argv = [str(fixture), str(agent)]
     return runpy.run_path(str(fixture), run_name='cart_fixture')

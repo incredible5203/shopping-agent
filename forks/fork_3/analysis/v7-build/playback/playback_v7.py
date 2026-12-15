@@ -12,7 +12,7 @@ Coverage on the candidate, counted per episode: the exclusion test's verdicts, t
 other, refused, unknown), C0's blocks, the gate's results, and whether an approval duty was seen.
 
 usage (from private/oro): python3 -I -B forks/fork_3/analysis/v6-build/playback/playback_v6.py CANDIDATE_SHA256 v5=RUN_ROOT [v4=RUN_ROOT] [v6=RUN_ROOT]
-PLAYBACK_CELLS=K4,K5 limits the cells. An episode above the ceiling prints its last call's estimate at admission and its bill
+PLAYBACK_CELLS=K4,K5 limits the cells; PLAYBACK_CAND=PATH puts another file in the candidate's place (its SHA-256 is still checked). An episode above the ceiling prints its last call's estimate at admission and its bill
 (J5's ceiling bar).
 """
 from collections import Counter
@@ -41,7 +41,7 @@ ONLY = os.environ.get('PLAYBACK_CELLS', '').split(',') if os.environ.get('PLAYBA
 SOURCES = {'v4': (fork / 'agent_v4.py', 'cc58443e38c2aeb04ab8c16e40a24b23357275cd1d69e8f9c52a15b2d78debed'),
            'v5': (fork / 'agent_v5.py', 'e035879610416604dfb0538a5ee4e5998e8ce0aef539ddbe36a5284433f501f5'),
            'v6': (fork / 'agent_v6.py', 'a08512e5ed012e94ac81fba9d846eee48474a2b50d54966916d2698686380913'),
-           'cand': (fork / 'agent.py', cand_sha)}
+           'cand': (Path(os.environ.get('PLAYBACK_CAND') or fork / 'agent.py'), cand_sha)}
 agents, proxy = {}, None
 for v in sorted(set(specs) | {'cand'}):
     source, digest = SOURCES[v]
