@@ -275,6 +275,7 @@ The alternative is listed in section 7.
 | The shared replica: a new opt-in variant `checkout_events` under section 2's protocol, and the notice to the fork_3 session now | **approved** (the user: "Leave the notice"). The notice: [instrument-notice-fork2-v21.md](../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21.md) |
 | P1, P2, and the spend line | the user's word at each phase; limits at 2.5× or a raise to about $45 (open) |
 | Who carries out phase I | **Anthony's builder session** (the user: "carry out phase I"; AGENTS.md "Roles") |
+| The event bar B2's stop (an order over a limit the shopper stated) | **Repair in v21, approved** (the user, December 15: "I approve the repair in v21. Go ahead"): the end path reads the figure a budget refusal states; a basket the shopper refused with a stated limit is not ordered again over it, and with no proven basket within it the order is declined (an exception to "A never declines the cart it found", for this case only); fixtures added first; the v21 event cells on six-goal baskets run again (about $0.50) |
 | Who builds v21 | **Anthony's builder session** (the user, December 15: "This session carries out the v21 build too"; AGENTS.md "Roles") |
 | The submission of any version | Kevin as the fork's author, and the user |
 

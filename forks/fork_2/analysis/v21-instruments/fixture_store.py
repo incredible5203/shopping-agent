@@ -15,6 +15,8 @@ What it adds to checks/finish.py's store (whose listings, tools and episode set-
     the ceiling); ('price', item, price) the listing's price rises; ('drop', text) a requirement is dropped (the reply
     carries the text, nothing else changes); `refusal_shape='race'` answers an event's refusal as races 51-54 do (the
     store's success flag beside a `refusal` list) instead of the plain {'status': 'refused', 'reason': ...};
+    `budget_holds=False` makes a budget event speak only, so a later checkout above the new limit is accepted, as the
+    races accept a second checkout (R3); the order is then judged against the limit by the fixture;
   - shopper replies: `replies`, given in order to message_customer; DELIVERY_FAIL gives the error a failed message
     gets; the messages sent are counted;
   - a model: `model(kind_text) -> reply text or None`, None giving a 503, so each fixture scripts the light and heavy
@@ -51,7 +53,7 @@ TRACE_KINDS = ('end_counts_fixed', 'count_fix', 'cart_refused', 'end_faults', 'p
 
 
 class Store:
-    def __init__(self, listings, ceiling=None, refuse_writes=(), events=(), replies=(), refusal_shape='plain'):
+    def __init__(self, listings, ceiling=None, refuse_writes=(), events=(), replies=(), refusal_shape='plain', budget_holds=True):
         self.listings = {l['item_id']: dict(l) for l in listings}
         self.cart, self.step, self.ended = {}, 0, None
         self.ceiling = ceiling
@@ -62,6 +64,7 @@ class Store:
         self.calls, self.messages = [], []
         self.armed = False   # refusals and events apply only once the episode is set up (episode() arms the store)
         self.refusal_shape = refusal_shape   # 'plain' {'status': 'refused', ...}; 'race': the races' success flag + refusal list
+        self.budget_holds = budget_holds     # False: a budget event only speaks, and a later checkout is accepted (races 51-54)
 
     def cart_state(self):
         lines = [{'item_id': i, 'quantity': n, 'price': self.listings[i]['price']} for i, n in self.cart.items() if n > 0]
@@ -103,7 +106,7 @@ class Store:
                 kind = event[0]
                 if kind == 'stock':
                     self.listings[event[1]]['in_stock'] = False
-                elif kind == 'budget':
+                elif kind == 'budget' and self.budget_holds:
                     self.ceiling = event[1]
                 elif kind == 'price':
                     self.listings[event[1]]['price'] = event[2]

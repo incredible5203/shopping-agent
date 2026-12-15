@@ -12,7 +12,8 @@ entries where they matter. The cases come from the v20 reviews and the v21 plan'
      arrives; any other reply lets it go);
   D  a malformed second verdict (plan D1, optional);
   F  the loop's estimate after a history rewrite (plan F1);
-  E  checkout events in the races' shape (R3; the I9 store's `refusal_shape='race'`);
+  E  checkout events in the races' shape (R3; the I9 store's `refusal_shape='race'`); E5-E7 added after the event
+     cells' stop on bar B2, before its repair (a new limit the shopper states);
   P  the v20 plan's twelve end-path cases (checks/end_path_cases.py), unchanged.
 Run it on v19 and v20 first: their failures are the baseline the build must close.
 
@@ -276,9 +277,11 @@ def run_f():
 
 
 # ---- E: checkout events in the races' shape ---------------------------------------------------------------------------
-def event_case(m, client, event, cap=2000):
-    listings = LIB['CARDS'] + [LIB['listing'](CHEAP, 'Cardigans', 1000, {'color': 'blue', 'material': 'cotton'})]
-    store = FS['Store'](listings, events=[event], refusal_shape='race')
+def event_case(m, client, event, cap=2000, extra=None, budget_holds=True):
+    alternatives = {CHEAP: LIB['listing'](CHEAP, 'Cardigans', 1000, {'color': 'blue', 'material': 'cotton'}),
+                    'p-c00011': LIB['listing']('p-c00011', 'Cardigans', 1300, {'color': 'blue', 'material': 'cotton'})}
+    listings = LIB['CARDS'] + [alternatives[i] for i in ([CHEAP] if extra is None else extra)]
+    store = FS['Store'](listings, events=[event], refusal_shape='race', budget_holds=budget_holds)
     ep = FS['episode'](m, client, store, [('cardigan', 'Cardigans', 1, ['color: blue'])], budget=cap, cart=[(BLUE, 1)])
     FS['force_end'](ep, m, f'Buy one blue cardigan for at most {cap} in total.')
     return FS['outcome'](ep, store)
@@ -293,6 +296,15 @@ def run_e():
     for cid, event, cap, what, want in cases:
         got = event_case(m, client, event, cap)
         report(cid, what, want(got), got)
+    # added after the event cells' stop on bar B2 (build log), before the repair: a limit the shopper states
+    MID = 'p-c00011'
+    later = [('E5', ('budget', 1200), [MID], 'a stated new limit of 1,200, the only alternative at 1,300: no order over 1,200 (declined)', lambda g: g['outcome'] != 'bought' or total(g, {**PRICES, MID: 1300}) <= 1200),
+             ('E6', ('budget', 1200), [], 'a stated new limit of 1,200 and no alternative: the refused 1,500 cart is not ordered again', lambda g: g['outcome'] != 'bought' or total(g, PRICES) <= 1200),
+             ('E7', ('budget', 1600), [CHEAP], 'a stated limit of 1,600 above the 1,500 cart: the held line is bought again', lambda g: g['outcome'] == 'bought' and g['bought'] == {BLUE: 1})]
+    for cid, event, extra, what, want in later:
+        got = event_case(m, client, event, 2000, extra, budget_holds=False)   # the races accept a second checkout
+        report(cid, what, want(got), got)
+    return
 
 
 # ---- P: the v20 plan's twelve end-path cases ---------------------------------------------------------------------------
