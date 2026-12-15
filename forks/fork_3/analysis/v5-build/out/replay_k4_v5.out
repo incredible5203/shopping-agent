@@ -1,0 +1,9 @@
+agent: forks/fork_3/agent.py
+accepted: recorded store steps matched through 92; divergence: none
+   model replies used 25 of 25; extra model calls 0; cost 0.045410; loop peak 0.004146275000000001; spend_out True
+   store actions after step 92: [(93, 'stash_to_cart', {'listing_number': 'p-0ac9addd7253', 'number_wanted': 1}), (94, 'open', {'which_listing_id': 'p-10dea96f8a77'}), (95, 'open', {'which_listing_id': 'p-3cd39e875c73'}), (96, 'open', {'which_listing_id': 'p-ae500f565d07'}), (97, 'open', {'which_listing_id': 'p-0ac9addd7253'}), (98, 'order_item', {})]
+   cart write of the knit listing p-0ac9addd7253: True; last action order_item; ordered True
+refused: recorded store steps matched through 92; divergence: none
+   model replies used 25 of 25; extra model calls 0; cost 0.045410; loop peak 0.004146275000000001; spend_out True
+   store actions after step 92: [(93, 'stash_to_cart', {'listing_number': 'p-0ac9addd7253', 'number_wanted': 1}), (94, 'pass_request', {})]
+   cart write of the knit listing p-0ac9addd7253: True; last action pass_request; ordered False
