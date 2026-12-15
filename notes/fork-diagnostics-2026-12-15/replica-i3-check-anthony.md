@@ -19,6 +19,14 @@ J3 + J4 and JC ran after it (07:19 UTC).
   v20's P1 runs the field reports 10 points heard; 28 routed replies are reveal texts of their points. The verdict of
   `ask_rule` does not use the field and is unaffected; reports that quote it understate hearing.
 
+**Resolved (December 15, `8d77d1da5`; checked by this session).** The fork_2 v20 session confirmed F1, applied
+fix 1 and fix 2, and kept F2 at 100% described as an upper bound ([reply](replica-i3-fix-reply-fork2-v20.md)).
+Checked here: `replica_basket.py` is byte-identical to the patched copy verified before the request; the 306
+default-cell episodes replay identically through the fixed HEAD; the 176 P1 worlds replay identically to the
+verified fix (heard 10 → 28, asked 42, whole 29, 0 categories changed); `variants_check.py` passes 7 of 7, its new
+case a recorded reveal counted heard; the P1 README carries the dated correction with the per-cell figures of
+the request. `hearing()` can be read again.
+
 **Follow-up.** The fix of F1, the corrected P1 figures and the decisions on F2 and F3 are put to the fork_2 v20
 session in [replica-i3-fix-request-fork2-v20.md](replica-i3-fix-request-fork2-v20.md).
 

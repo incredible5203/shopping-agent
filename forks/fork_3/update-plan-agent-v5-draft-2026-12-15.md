@@ -27,8 +27,9 @@ A1, A2 and B ([build log](build-log-agent-v4.md)). Its race 55 upload is the use
 - **The repaired variants exist and work on one-item worlds** ([I3 check](../../notes/fork-diagnostics-2026-12-15/replica-i3-check-anthony.md)):
   `list_names` stops the "or" artifact; `pacing_half` refuses a list about half the time; `no_pacing` removes pacing.
   Default cells are unchanged by them.
-- **The replica's `hearing()` undercounts** (F1 of that check; [fix request](../../notes/fork-diagnostics-2026-12-15/replica-i3-fix-request-fork2-v20.md)
-  to the fork_2 v20 session). Until it is fixed, fork_3 reads hearing from the reply texts.
+- **The replica's `hearing()` undercounted** (F1 of that check) and **is fixed** (`8d77d1da5`, checked by this
+  session): it now counts a recorded reveal. It serves the basket cells under `ask_rule`; JC2's one-item cells read
+  hearing from the reply texts, as JC did, so the two judges compare.
 
 ## 1. C, re-tested on cells closer to a race (JC2)
 
@@ -81,7 +82,7 @@ heard and passes are weighted 0.6 on P½ + D′ together and 0.4 on N.
    "Review assessment" (confirmed, partially supported, rejected or unresolved) before it enters this plan.
 2. **Race 55's readout of v4** (R1-R10, [registered](analysis/race55/preregistration-race55-v4.md)), if v4 races
    there; race 55 completes in the night of December 15 to 16.
-3. **The fork_2 v20 session's answer** on the replica's F1-F3.
+3. ~~The fork_2 v20 session's answer on the replica's F1-F3.~~ Received and checked (`8d77d1da5`).
 
 ## 4. To complete after the reviews
 
