@@ -1,7 +1,7 @@
-# fork_2 update plan: agent v20 (draft, revised December 15, 2026)
+# fork_2 update plan: agent v20 (approved December 15, 2026)
 
-Anthony's builder session. **Status: a draft for the user's approval, revised after the free preparation. Nothing is
-built.**
+Anthony's builder session. **Status: approved by the user (December 15), after the free preparation. P1 (the
+repaired cells' baselines and F's trial) comes next; nothing is built.**
 
 **History.**
 1. **The first draft:** `890f4d152`.
@@ -302,8 +302,8 @@ follows that decision.**
 
 | Item | Decision |
 |---|---|
-| This revision (A+B, C, D; F behind the user's decision and its trial; E out; G after P1) | open: the user |
-| F, the loop's estimate, and its wording in AGENTS.md | open: the user |
-| P1 and P2, the raise of D-F2-1, and the key | open: the user |
+| This revision (A+B, C, D; F behind the user's decision and its trial; E out; G after P1) | **approved** (the user, December 15: "I approve the revised plan") |
+| F, the loop's estimate | **introduced if it passes its trial** (the user: "F is introduced if it passes its trial"). Its trial and bars: [analysis/v20-prep/f-trial/README.md](analysis/v20-prep/f-trial/README.md). AGENTS.md's wording follows the result |
+| P1 and P2, the raise of D-F2-1, and the key | **paid runs allowed** (the user: "Paid runs are allowed"). D-F2-1 is raised to $43, as proposed. The key is the one the user registered for the v19 paid step |
 | Who builds v20 | open: the user (Anthony's session built v19 and did this preparation) |
 | The submission of any version | Kevin as the fork's author, and the user |
