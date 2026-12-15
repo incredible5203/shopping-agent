@@ -210,3 +210,16 @@ instrument.
 **The reading.** Two runs of the same bytes on sixteen baskets differ by about five goals, so these are not a
 measured gain. The direction is the one the end-path changes aim at: on `KL6`, two baskets are whole against none,
 and no basket is declined, against two.
+
+### The refined rule: approved
+
+**The user's decision** (translated, after asking for this session's recommendation): "I approve the refined rule.
+Freeze v20."
+- **The rule, recorded as a departure decided after the data.** In the race replays, an order of a line that the
+  run's own observations showed out of stock or unorderable fails at the store. It cannot rescue a failing run, and
+  it still harms a passing run.
+- **The traced runs** are in [out/replay_bar_trace.out](analysis/v20-build/out/replay_bar_trace.out).
+- **The reading under it** ([out](analysis/v20-build/out/judge_replays_corrected_refined.out)): every end-path net
+  bar passes in races 49-53, in both modes and at both step counts. The other replay bars passed as registered.
+- **For the reviews:** check this departure in particular. A stricter form is possible: the replay's store could
+  refuse such orders itself, and the endings could be judged again.

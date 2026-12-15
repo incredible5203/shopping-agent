@@ -315,5 +315,7 @@ follows that decision.**
 | This revision (A+B, C, D; F behind the user's decision and its trial; E out; G after P1) | **approved** (the user, December 15: "I approve the revised plan") |
 | F, the loop's estimate | **introduced if it passes its trial** (the user: "F is introduced if it passes its trial"). **It passed** ([f-trial/README.md](analysis/v20-prep/f-trial/README.md)), so it joins v20. AGENTS.md's rule 3 needs no new wording |
 | P1 and P2, the raise of D-F2-1, and the key | **paid runs allowed** (the user: "Paid runs are allowed"). D-F2-1 is raised to $43, as proposed. The key is the one the user registered for the v19 paid step. **P1 done: $4.1054; the ledger stands at $30.5107 of $43** |
-| Who builds v20 | open: the user (Anthony's session built v19 and did this preparation) |
+| Who builds v20 | **Anthony's builder session** (the user, December 15; AGENTS.md `2446c6271`) |
+| The race replays' stop (two lost rescues on lines that went out of stock) | **The user approved a correction, then the refined rule:** an order of a line the run saw go out of stock or unorderable cannot rescue, and still harms a passing run ([build log](build-log-agent-v20.md)) |
+| Freeze | **The user: "Freeze v20."** |
 | The submission of any version | Kevin as the fork's author, and the user |
