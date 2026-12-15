@@ -1,0 +1,20 @@
+race 54: 4140 bodies; success keys added: none
+  world w-08976aa5bd58: validated; view my_items, edit set_to_cart {'add': 'sum', 'take': 'units'}; views met 0.9912 of 1028
+  world w-583a30c71cc5: validated; view summaryBag, edit itemAdd {'add': 'sum', 'take': 'units'}; views met 0.9972 of 1413
+  world w-d79724be2b95: validated; view BagList, edit engine ; views met 1.0 of 1118
+  role changed: explore_aisle: cart_view -> search
+  role changed: itemAdd: None -> cart
+  role changed: line_up_listings: cart -> compare
+  role changed: locate_listings: cart_view -> search
+  role changed: my_items: None -> cart_view
+  role changed: open_page: cart -> open
+  role changed: set_to_cart: None -> cart
+  checkout replies of CheckoutItem: {'refused': 123, 'accepted': 1012}
+  checkout replies of buy_selection: {'accepted': 786, 'refused': 10, 'unknown': 13}
+  checkout replies of orderBuy: {'refused': 226, 'accepted': 745, 'unknown': 6}
+  placed runs 2543: accepted checkout found before 2543, after 2543
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C5 Wesley's roles for ['explore_aisle', 'itemAdd', 'line_up_listings', 'locate_listings', 'my_items', 'open_page', 'set_to_cart']: equal; final carts equal to his 1531, differ 0

@@ -1,0 +1,14 @@
+race 53: 3600 bodies; success keys added: ['is_accepted']
+  world w-0ce5e4072945: validated; view bag_items, edit hold_to_cart {'add': 'set', 'take': 'units'}; views met 1.0 of 1093
+  world w-3c4469463556: validated; view bagItems, edit engine ; views met 1.0 of 1080
+  world w-ee5000788d43: whole; view None, edit None ; views met None of 0
+  role changed: hold_to_cart: None -> cart
+  checkout replies of WrapUpTask: {'accepted': 967, 'refused': 35, 'unknown': 7}
+  checkout replies of buy_item: {'accepted': 849, 'refused': 101}
+  checkout replies of checkoutNow: {'accepted': 862, 'refused': 93, 'unknown': 6}
+  placed runs 2678: accepted checkout found before 1816, after 2678
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C5 Wesley's roles for ['hold_to_cart']: equal; final carts equal to his 849, differ 0

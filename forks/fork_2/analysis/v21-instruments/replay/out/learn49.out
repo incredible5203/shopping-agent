@@ -1,0 +1,13 @@
+race 49: 2340 bodies; success keys added: none
+  world w-0e005e1ce82b: validated; view summaryBag, edit stashToBasket {'add': 'set', 'take': 'units'}; views met 1.0 of 785
+  world w-823bc041ccd4: validated; view ItemsBag, edit AddToCart {'add': 'sum', 'take': 'units'}; views met 1.0 of 792
+  world w-9f10cef41426: validated; view BagList, edit engine ; views met 0.9708 of 2019
+  checkout replies of BuySelection: {'accepted': 664, 'refused': 2}
+  checkout replies of CheckoutNow: {'refused': 55, 'accepted': 647}
+  checkout replies of orderNow: {'accepted': 485, 'refused': 69}
+  placed runs 1796: accepted checkout found before 1796, after 1796
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C4 table roles unchanged (changed: none); final carts equal to the engine's (differ: 0)

@@ -1,0 +1,13 @@
+race 50: 2520 bodies; success keys added: none
+  world w-211220fc0605: validated; view listBag, edit engine ; views met 0.9864 of 2353
+  world w-9cae654f0769: validated; view my_items_summary, edit engine ; views met 0.9988 of 804
+  world w-fd20e8e53ab7: validated; view bagItems, edit addToCart {'add': 'set', 'take': 'units'}; views met 1.0 of 1046
+  checkout replies of finalizeNow: {'accepted': 710, 'refused': 139, 'unknown': 1}
+  checkout replies of finalizeOrder: {'refused': 346, 'accepted': 654}
+  checkout replies of finalize_order: {'accepted': 748, 'refused': 157, 'unknown': 1}
+  placed runs 2112: accepted checkout found before 2112, after 2112
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C4 table roles unchanged (changed: none); final carts equal to the engine's (differ: 0)

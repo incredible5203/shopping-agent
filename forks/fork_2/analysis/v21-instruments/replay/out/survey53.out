@@ -1,0 +1,36 @@
+race 53: 3600 bodies
+
+world w-0ce5e4072945
+   hunt_items               role search     calls  31224  args {'free_q:str': 31214, 'next_token:str': 14823, 'free_q:id': 10}
+   weigh_options            role compare    calls  14120  args {'refs_set:list': 14120}
+   show_item                role open       calls   7903  args {'item:id': 7896, 'item:str': 7}
+   hold_to_cart             role None       calls   3991  args {'amount_total:int': 3991, 'id_code:id': 3991}
+   message_shopper          role ask        calls   3254  args {'text:str': 3254}
+   list_range               role search     calls   1237  args {'group:str': 1237, 'next_continue_from:str': 709}
+   bag_items                role cart_view  calls   1093  args {}
+   buy_item                 role buy        calls    950  args {}
+   refuse_order             role refuse     calls    378  args {}
+   checkout by buy_item: placed runs 849, found by final_buy 849; keys true in its replies {'worked': 849}
+
+world w-3c4469463556
+   seekItems                role search     calls  34511  args {'qString:str': 34511, 'rowFirst:int': 15957}
+   specsOfProduct           role open       calls  25688  args {'itemIdNumber:id': 25670, 'itemIdNumber:str': 18}
+   examineOffer             role open       calls   6207  args {'whichItemId:id': 6206, 'whichItemId:str': 1}
+   set                      role cart       calls   5206  args {'change:str': 5206, 'itemIdCode:id': 5203, 'unitsTotal:int': 4964, 'itemIdCode:str': 3}  few values {'change': ['append', 'remove'], 'itemIdCode': ['p-032b1113cfde5', 'p-30758c0f772', 'p-65b81569a0e']}
+   matchUpItems             role compare    calls   2508  args {'codes:list': 2508}
+   messageBuyer             role ask        calls   2389  args {'msgText:str': 2389}
+   bagItems                 role cart_view  calls   1080  args {}
+   checkoutNow              role buy        calls    961  args {}
+   standDown                role refuse     calls    329  args {}
+   remainingNow             role None       calls      3  args {}
+   checkout by checkoutNow: placed runs 862, found by final_buy 0; keys true in its replies {'is_accepted': 862}
+
+world w-ee5000788d43
+   SeekListings             role search     calls  27562  args {'Way:str': 27562, 'QInput:str': 21827, 'BookmarkKey:str': 13597, 'PriceCap:int': 8689, 'ProductAisle:str': 7180}  few values {'Way': ['facets', 'text']}
+   PropertiesData           role open       calls  26525  args {'ListingId:id': 26517, 'ListingId:str': 8}  few values {'ListingId': ['p-5e29b0f4130', 'p-66bacb2dc33']}
+   OpenPage                 role open       calls   3788  args {'WhichItemId:id': 3785, 'WhichItemId:str': 3}
+   SetToCart                role cart       calls   3590  args {'BasketLines:list': 3590}
+   SayShopper               role ask        calls   2383  args {'MsgBody:str': 2383}
+   WrapUpTask               role mixed      calls   1229  args {'By:str': 1229}  few values {'By': ['abstain', 'order']}
+   UsageSummary             role None       calls     21  args {}
+   checkout by WrapUpTask: placed runs 967, found by final_buy 967; keys true in its replies {'fine_flag': 967}

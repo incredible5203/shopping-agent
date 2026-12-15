@@ -1,0 +1,36 @@
+race 54: 4140 bodies
+
+world w-08976aa5bd58
+   locate_listings          role cart_view  calls  44193  args {'needle:str': 44159, 'from_row_at:int': 27824, 'needle:id': 33}
+   line_up_listings         role cart       calls  16278  args {'picked_listings:list': 16278}
+   open_page                role cart       calls   6468  args {'item_id_ref:id': 6460, 'item_id_ref:str': 8}
+   set_to_cart              role None       calls   5033  args {'edit_kind:str': 5033, 'target_listing:id': 5032, 'line_how_many:int': 4930, 'target_listing:str': 1}  few values {'edit_kind': ['insert', 'release']}
+   explore_aisle            role cart_view  calls   3196  args {'department:str': 3196, 'row_skip:int': 3185}
+   message_buyer            role ask        calls   2747  args {'text_text:str': 2747}
+   my_items                 role None       calls   1028  args {}
+   buy_selection            role buy        calls    809  args {}
+   stand_down               role refuse     calls    550  args {}
+   checkout by buy_selection: placed runs 786, found by final_buy 786; keys true in its replies {'accepted': 786}
+
+world w-583a30c71cc5
+   itemsHunt                role search     calls  42860  args {'keywordsString:str': 42810, 'nextNext:str': 24112, 'keywordsString:id': 50}
+   listingsWeigh            role compare    calls  14232  args {'targetRefs:list': 14232}
+   itemShow                 role open       calls   6622  args {'idKey:id': 6614, 'idKey:str': 8}
+   list                     role search     calls   5624  args {'kind:str': 5624, 'markerToken:str': 4499}
+   itemAdd                  role None       calls   5157  args {'lineStep:str': 5157, 'product:id': 5156, 'amount:int': 5151, 'product:str': 1}  few values {'lineStep': ['add', 'delete']}
+   buyerAsk                 role ask        calls   4106  args {'words:str': 4106}
+   summaryBag               role cart_view  calls   1413  args {}
+   orderBuy                 role buy        calls    977  args {}
+   standDown                role refuse     calls    567  args {'noteNote:str': 297}
+   checkout by orderBuy: placed runs 745, found by final_buy 745; keys true in its replies {'went_through': 745}
+
+world w-d79724be2b95
+   SeekItems                role search     calls  29823  args {'SearchWay:str': 29823, 'Text:str': 26809, 'FirstAt:int': 12971, 'Kind:str': 10079, 'CostLimit:int': 5835}  few values {'SearchWay': ['match', 'search']}
+   WeighListings            role compare    calls  18152  args {'Codes:list': 18152}
+   OpenPage                 role open       calls   8468  args {'ListingIdKey:id': 8465, 'ListingIdKey:str': 3}  few values {'ListingIdKey': ['p-17f83295ef4', 'p-79a96755e48', 'p-87075']}
+   SayUser                  role ask        calls   4127  args {'ChatMsg:str': 4127}
+   HoldToBasket             role cart       calls   1842  args {'BasketLines:list': 1842}
+   CheckoutItem             role buy        calls   1135  args {}
+   BagList                  role cart_view  calls   1118  args {}
+   RefuseRequest            role refuse     calls    330  args {}
+   checkout by CheckoutItem: placed runs 1012, found by final_buy 1012; keys true in its replies {'was_applied': 1012}

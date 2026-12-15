@@ -1,0 +1,13 @@
+race 51: 4320 bodies; success keys added: none
+  world w-4b2b46dc392f: validated; view itemsBag, edit engine ; views met 0.9981 of 1033
+  world w-6000c8c0d806: validated; view MyItemsSummary, edit engine ; views met 1.0 of 694
+  world w-796213a6028e: validated; view bagList, edit engine ; views met 0.9993 of 1342
+  checkout replies of OrderItem: {'accepted': 811, 'refused': 185}
+  checkout replies of buy: {'accepted': 1096, 'refused': 130, 'unknown': 1}
+  checkout replies of buyItem: {'accepted': 1193, 'refused': 14, 'unknown': 2}
+  placed runs 3100: accepted checkout found before 3100, after 3100
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C4 table roles unchanged (changed: none); final carts equal to the engine's (differ: 0)

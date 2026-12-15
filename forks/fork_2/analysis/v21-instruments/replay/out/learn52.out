@@ -1,0 +1,13 @@
+race 52: 4140 bodies; success keys added: none
+  world w-0a1d70c91597: validated; view SummaryMyItems, edit engine ; views met 0.9989 of 877
+  world w-8e8aeb57598c: whole; view None, edit None ; views met None of 0
+  world w-b8a5cf662217: validated; view summary_my_items, edit engine ; views met 1.0 of 1232
+  checkout replies of TaskWrapUp: {'accepted': 1075, 'refused': 169, 'unknown': 7}
+  checkout replies of order_end: {'accepted': 1168, 'refused': 168}
+  checkout replies of order_item: {'accepted': 1205, 'refused': 204}
+  placed runs 3448: accepted checkout found before 3448, after 3448
+checks
+   PASS  C1 every placed run's accepted checkout is found
+   PASS  C2 no placed run ends on an unknown checkout reply
+   PASS  C3 every world scored (not scored: none)
+   PASS  C4 table roles unchanged (changed: none); final carts equal to the engine's (differ: 0)
