@@ -1,7 +1,7 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
 Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
-notice and carry out phase I"). Phase I is under way in this session. Nothing is built, and no paid step runs before
+notice and carry out phase I"). Phase I is done (`08efcc4d8`; [analysis/v21-instruments/README.md](analysis/v21-instruments/README.md)); I10 waits for the fork_3 session's check before any paid use. Nothing is built, and no paid step runs before
 the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
