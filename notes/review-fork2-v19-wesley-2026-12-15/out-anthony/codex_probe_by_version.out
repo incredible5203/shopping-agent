@@ -1,0 +1,91 @@
+== forks/fork_2/agent_v19.py
+  verdict unread  stands=False kept=False judged_again=True
+  verdict empty   stands=True kept=True judged_again=False
+  verdict read    stands=True kept=True judged_again=False
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  wrong color            ended=('bought', {'p-c00002': 1}) store_calls=['cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=False light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['starved', 'short_cart_refused', 'forced_refuse'] model_calls=0 state=True light_refusals=1
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['starved', 'forced_buy'] model_calls=0 state=True light_refusals=1
+== forks/fork_2/agent_v18.py
+  verdict unread  stands=True kept=True judged_again=False
+  verdict empty   stands=True kept=True judged_again=False
+  verdict read    stands=True kept=True judged_again=False
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  wrong color            ended=('bought', {'p-c00002': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=absent light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['short_cart_refused', 'forced_refuse'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+== forks/fork_2/agent_v17.py
+  verdict unread  not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict empty   not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict read    not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  wrong color            ended=('bought', {'p-c00002': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=absent light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['short_cart_refused', 'forced_refuse'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+== forks/fork_2/agent_v13.py
+  verdict unread  not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict empty   not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict read    not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  wrong color            ended=('bought', {'p-c00002': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=absent light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['short_cart_refused', 'forced_refuse'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+== forks/fork_2/agent_v8.py
+  verdict unread  not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict empty   not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict read    not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  wrong color            ended=('bought', {'p-c00002': 0, 'p-c00001': 1}) store_calls=['cart_set', 'cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=absent light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['short_cart_refused', 'forced_refuse'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+== forks/fork_2/agent_v0.py
+  verdict unread  not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict empty   not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict read    not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v19-wesley-2026-12-15/scripts-anthony/codex_probe_by_version.py", line 81, in <module>
+    one(sys.argv[1][6:])
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v19-wesley-2026-12-15/scripts-anthony/codex_probe_by_version.py", line 70, in one
+    finish(name, cards, [('cardigan', 'Cardigans', qty, ['color: blue'])], cap, {start: 1} if start else {},
+  File "/work/_tensor/oro/private/oro/notes/review-fork2-v19-wesley-2026-12-15/scripts-anthony/codex_probe_by_version.py", line 55, in finish
+    ep.in_rate[module.LIGHT] = 1e-3
+    ^^^^^^^^^^
+AttributeError: 'Loom' object has no attribute 'in_rate'
+== forks/fork_2/agent_v12.py
+  verdict unread  not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict empty   not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  verdict read    not applicable ('Loom' object has no attribute 'review_named'; the heavy review's rights came with v18)
+  correct                ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  wrong color            ended=('bought', {'p-c00002': 0, 'p-c00001': 1}) store_calls=['cart_set', 'cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  over budget            ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  short                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  empty                  ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  approval               ended=('bought', {'p-c00001': 1}) store_calls=['cart_set', 'checkout'] events=['gate', 'gate_unproven', 'gate', 'forced_buy'] model_calls=2 state=absent light_refusals=0
+  joint held None        ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00001    ended=('declined', {}) store_calls=['cart_set', 'end_without_buying'] events=['short_cart_refused', 'forced_refuse'] model_calls=0 state=absent light_refusals=42
+  joint held p-c00009    ended=('bought', {'p-c00009': 1, 'p-h00002': 1}) store_calls=['cart_set', 'cart_set', 'checkout'] events=['forced_buy'] model_calls=0 state=absent light_refusals=42
