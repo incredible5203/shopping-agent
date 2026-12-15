@@ -1,0 +1,16 @@
+prompts 41 (by goals {1: 39, 3: 1, 5: 1}; logged finish {'stop': 39, 'length': 2}); calls to make 45; the most they can cost $0.32; limit $0.50
+calls made 45; spent $0.0829; log /work/_tensor/oro/local-runs/kevin-2026-12-15/audit-replay/replay.jsonl
+
+baskets: calls 6; a usable review 6; finish {'stop': 6}; seconds median 16.1, largest 20.3; cost median $0.0031, largest $0.0037; thinking tokens median 3363
+   K3-f3v2-s0:t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0#14                   finish stop, 13.18 s, $0.0027, decision something, fits ['p-150ab7d1f288', 'p-47ad4ce4c539', 'p-b015bb8aa16a', 'p-c91432291428'], open 1; logged at high: length
+   K3-f3v2-s0:t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0#14                   finish stop, 15.8 s, $0.0030, decision something, fits ['p-150ab7d1f288', 'p-47ad4ce4c539', 'p-b015bb8aa16a', 'p-c91432291428'], open 1; logged at high: length
+   K3-f3v2-s0:t-a38af7fbd2+t-a9bf915ffc+t-cfa0144fb0#14                   finish stop, 16.89 s, $0.0031, decision something, fits ['p-150ab7d1f288', 'p-47ad4ce4c539', 'p-c91432291428', 'p-ee2d81c62052'], open 1; logged at high: length
+   K5-f3v2-s0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1 finish stop, 20.27 s, $0.0037, decision something, fits ['p-1855bddc55b0', 'p-288e7e6d9393', 'p-87876ea803e8', 'p-9d7e80858d7c'], open 6; logged at high: length
+   K5-f3v2-s0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1 finish stop, 13.75 s, $0.0029, decision something, fits ['p-1855bddc55b0', 'p-288e7e6d9393', 'p-87876ea803e8', 'p-9d7e80858d7c'], open 6; logged at high: length
+   K5-f3v2-s0:t-b47de9595e+t-b834e3e526+t-cfa0144fb0+t-dea5de2a48+t-e0ee1 finish stop, 16.4 s, $0.0032, decision something, fits ['p-1855bddc55b0', 'p-288e7e6d9393', 'p-87876ea803e8', 'p-9d7e80858d7c'], open 6; logged at high: length
+
+one item: calls 39; a usable review 39; finish {'stop': 39}; seconds median 6.4, largest 8.9; cost median $0.0016, largest $0.0021; thinking tokens median 1213
+   against the logged review at high (39 pairs): same decision 33 of 39; fits ids, mean Jaccard 100%; open ids, mean Jaccard 83%
+   decisions at low {'something': 11, 'nothing': 28}; at high {'something': 9, 'nothing': 30}
+
+the measure of chance: pairs of logged 'high' reviews of identical requests: 0
