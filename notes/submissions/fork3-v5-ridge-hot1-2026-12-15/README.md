@@ -1,8 +1,27 @@
-# fork_3 v5 on ridge/hot1: check and staging for race 55 (December 15, 2026)
+# fork_3 v5 on ridge/hot1: accepted and eligible; it races in race 55 (December 15, 2026)
+
+## The submission (recorded at 11:52 UTC)
+
+| | |
+|---|---|
+| Receipt | version **`06b21289-8008-77b2-8000-49da91954453`**, agent **`me`** (its version 2), submitted **2026-12-15 11:46:32 UTC** by the user; next submission allowed about **2026-12-16 05:46 UTC** (18 hours) |
+| A second submit | the user's paste of 11:48 UTC shows the same command refused with "Cooldown active. Please wait 64659 seconds": 141 seconds after the accepted upload, so the cooldown is this version's. It shows the CLI saw `forks/fork_3/agent_v5.py (890,562 bytes)` and `connected=openrouter, default=openrouter`. **The accepted upload's own output was not pasted**; that it carried the same file is inferred from the timing and the paste, and is to be confirmed from the user's terminal |
+| Server status, 11:52 UTC | **`ELIGIBLE`**, final score **0.85** (2 of 2 qualifying successes), **active qualifier**. Code hidden until 2026-12-20 11:46:32 UTC |
+| Race | **Race 55**: `me` v2 is among its qualifiers (`SCORED`, 0.85), beside XING v2 (incumbent) and fork_2 v18 (`train` v5). Qualifying closes at 19:00 UTC |
+
+**Qualifying** (`/v1/public/agent-versions/{id}/problems`): 51 of 60 passed (0.8333 and 0.8667 on the two validators).
+Failed: `t-20fcb00ff0` (dining set) twice, `t-3254025544` (cola, pack type) twice, `t-fc0b16b797` (glasses,
+decline-correct) twice, `t-a9bf915ffc` (sweatshirt, sleeves "not short"), `t-fa3dff6e42`, `t-3553587b35` once each. The
+known weaknesses (the interview's reach and the cart judge), not v5's changes.
+
+**Now.** No local paid run on the account behind the run keys while race 55 runs. After the race: the registered
+readout ([`preregistration-race55-v5.md`](../../../forks/fork_3/analysis/race55/preregistration-race55-v5.md)).
+
+## The check before the upload
 
 This is the check and recommendation required by
 [AGENTS.md, "Submission wallet and hotkey: check, then recommend"](../../../AGENTS.md#submission-wallet-and-hotkey-check-then-recommend-user-december-9-2026),
-together with the fork track's binding checks and the staging. **No upload was made by this session.**
+together with the fork track's binding checks and the staging, as written before the upload. **This session made no upload.**
 
 **The user's decision** (translated): "When v5 is complete, submit v5 to race 55." The upload needs the wallet's
 signature, so the user runs it (section 7).
