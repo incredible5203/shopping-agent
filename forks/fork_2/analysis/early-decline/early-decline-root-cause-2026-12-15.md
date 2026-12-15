@@ -2,8 +2,12 @@
 
 **Written.** December 15, 2026, by the builder session of fork_2 (v19-v21), on the user's instruction (translated:
 "I approve the record corrections. Start with the analysis of the cause of the early declines"). No paid call was
-made. Two requests to ORO's public API were sent later, with the user's approval (translated: "I approve the
-EVAL_PROBLEM_LOGS request. Proceed"); section 8 gives their answers. Every figure comes from:
+made at first. Later, with the user's approval:
+- four requests were sent to ORO's public API (translated: "I approve the EVAL_PROBLEM_LOGS request. Proceed", then
+  "I approve the public problem-list query"); section 8 gives their answers;
+- a paid test was run ("I also approve the paid evaluation"); section 9 registers it.
+
+Every other figure comes from:
 - the recorded race bodies of races 50-54;
 - the recorded local runs on the replica;
 - the sources.
@@ -24,8 +28,10 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 - [local_endings.py](local_endings.py) ([out](out/local_endings.out)): the replica's traces;
 - [code_compare.py](code_compare.py) ([out](out/code_compare.out)): the lines, rules and prompts of the source, v17,
   v18 and v21;
-- [fetch_problem_logs.py](fetch_problem_logs.py) ([out](out/fetch_problem_logs.out)): the request for our own
-  race-episode logs (section 8).
+- [fetch_problem_logs.py](fetch_problem_logs.py) ([out](out/fetch_problem_logs.out)) and
+  [fetch_problems.py](fetch_problems.py) ([out](out/fetch_problems.out)): the requests to ORO's public API
+  (section 8);
+- [run_cell_ed.sh](run_cell_ed.sh) and [run_wave.sh](run_wave.sh): the paid test (section 9).
 
 ## In brief
 
@@ -94,9 +100,10 @@ Statements are marked **MEASURED** or **INFERRED**. Scripts and outputs are in t
 10. **Next** ([section 8](#8-next)):
     - **Done: our own race-episode logs are not served.** The user approved the request. ORO answered 404, "Problem
       logs not found", for two early declines, one on each validator.
-    - **Next free probe, which needs the user's go-ahead:** the per-problem execution time and model-call counts of
-      the public problems endpoint, if it now fills them.
-    - **Otherwise, a paid one:** a replica with race-sized observations.
+    - **Done: the public problem lists carry no time or calls.** The user approved both requests. The endpoint now
+      lists the current suite's 30 qualifying problems, with no validator results.
+    - **Running: the paid test on race-sized prompts,** approved by the user and registered before the run
+      ([section 9](#9-the-paid-test-on-race-sized-prompts-registered-before-the-run)).
 
 ## 1. Who ends early, and how (MEASURED)
 
@@ -279,20 +286,17 @@ opened (Wesley's race-53 decline-reach readout).
      A wrong pairing would return the same 404, so the pairing stays unconfirmed.
    - **Not tried, outside the approval:** the endpoint says qualifying-phase logs are available at once, but those
      are other tasks.
-2. **Free; needs the user's go-ahead for one or two network calls.** `GET /v1/public/agent-versions/{id}/problems`
-   for `train` (v18) and the source in race 54:
-   - **Why:** each problem's `validator_results` has fields for the sandbox execution time in seconds and the number
-     of model calls.
-   - **What they would show:**
-     - a starved loop waits until 150 seconds, so it would show up as runs of 150-180 seconds;
-     - the clock would show up as runs near 300 seconds;
-     - the soft clause would need about 50 or more calls.
-   - **The risk:** in the harvest of 03:52 UTC these fields were empty for every agent, and they may stay empty.
-3. **Paid; if probe 2 shows nothing.** Run baskets of 3-6 items with race-sized observations through an opt-in
-   variant of the shared replica, under the shared protocol (a notice first, then fork_3's check):
-   - **The arms:** v18, v21 (with F′) and the source.
-   - **The measures:** starved endings and early declines.
-   - **The cost:** about 120 baskets at about $0.03 each, $3-4 of the $5.64 left in ledger D-F2-1.
+2. **Done (December 15, 16:42 UTC, approved by the user): the public problem lists carry no time or calls.**
+   - **The request:** `GET /v1/public/agent-versions/{id}/problems`, once for `train` (v18) and once for the source
+     ([fetch_problems.py](fetch_problems.py), [out](out/fetch_problems.out)).
+   - **Why it was tried:** each problem's `validator_results` has fields for the sandbox execution time in seconds
+     and the number of model calls.
+   - **The answer:** HTTP 200 for both, but the list now holds the current suite's 30 qualifying problems (category
+     `world`), not race 54's 90. No problem has validator results.
+   - **No other source:** the run items carry the task, the episode, the steps and the verdict, but no time, cost
+     or call count.
+3. **Paid, running (approved by the user):** replica baskets with race-sized observations
+   ([section 9](#9-the-paid-test-on-race-sized-prompts-registered-before-the-run)). No shared file is changed.
 
 **Repair directions for a next version, whatever the probes show:**
 - **Keep v21's F′** (the cached-prefix estimate of the loop's call).
@@ -300,6 +304,53 @@ opened (Wesley's race-53 decline-reach readout).
   once and the completion runs with the steps and money left. No 10-second waits.
 - **The estimate's rate per kind of call,** not the highest rate the episode has seen.
 - **The priority stays low** (section 7). The clock rules and decline holds are the source's and are not the subject.
+
+## 9. The paid test on race-sized prompts (registered before the run)
+
+**Approved.** By the user (translated: "I approve the public problem-list query. Proceed. I also approve the paid
+evaluation"). Registered here and committed before the first paid call.
+
+**Why.** Section 6's most likely cause makes three predictions on race-sized prompts:
+- v18's check starves the loop;
+- v21's F′ does so less;
+- the source, which has no check, never does.
+
+The replica's baskets have about half the race's observation size (section 5), which would explain why the check
+seldom starves the loop there.
+
+**The design.**
+- **Race-sized prompts:** add the replica's existing opt-in variant `page_size_8` (eight listings a page, as in race
+  33) to the basket cells' `race48_contract,subject_shopper`. On the replica's recorded cells this makes a search step
+  4.0-4.4k characters instead of 2.1-2.3k, the size of race 54's. No shared file is changed. The cells are defined in
+  [run_cell_ed.sh](run_cell_ed.sh) and the wave in [run_wave.sh](run_wave.sh).
+- **Checked without a model call:** a run with the runner's `--dry` built the six-item world with page size 8 and the
+  race-48 contract, and v18's episodes ran without an error.
+- **The arms:**
+  - v18, `9ea1bde8…`, the version that raced in race 54;
+  - v21, `68b81645…`, with F′;
+  - the source, `5f958d10…`, the public bytes.
+- **The cells:**
+  - KW6, six-item baskets, seeds 0-3: 16 baskets an arm;
+  - KW4, four-item baskets, seeds 0-1: 12 baskets an arm;
+  - 84 baskets in all.
+- **The limits:** each run is capped at $0.28 (the fork's arms, KW6), $0.30 (the fork's arms, KW4) or $0.36 (the
+  source). The caps add up to $5.60, inside the $5.64 left in ledger D-F2-1.
+- **The measures,** read from the agent's traces by [local_endings.py](local_endings.py)'s rules, for each arm:
+  - early declines by cause (starved, the model's own, other);
+  - refused loop calls;
+  - loop calls, cost, the clock at the end and goals met.
+
+**Registered expectations.** The most likely cause holds if all three are met:
+- **E1:** v18 has at least 2 starved endings in its 28 baskets. A starved ending is a refused call, then `finish`
+  declines.
+- **E2:** v21 has fewer starved endings than v18.
+- **E3:** the source has no starved ending, since it has no check. Any early decline of the source is the model's own.
+
+**The reading, registered.**
+- **If v18 has no starved ending (0 of 28):** the money explanation loses its support on race-sized prompts, and the
+  model's own decline becomes the likelier cause.
+- **If E1 holds and E2 fails:** F′ does not repair it, and the starved state of section 8's repair directions comes
+  first.
 
 ## Limits
 
