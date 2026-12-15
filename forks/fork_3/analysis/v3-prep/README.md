@@ -60,3 +60,21 @@ summary from the log without a call.
   nothing.
 - **Accepting the 20.27 seconds would be a departure from the registered rule.** It would be recorded as one. Only
   then would v3 (v2 with the decline review at effort "low") be built.
+
+## The user's decision (December 15, 2026, about 00:40 UTC)
+
+**The question.** The user asked whether the time over the line is the limit at which the validator rejects
+(translated).
+
+**The answer given.** It is not.
+- The 20-second line is this test's own registered reading.
+- **The validator's limit is 300 seconds a task.** See `public/oro/docs/miner-guide.md`, lines 102-104, and
+  `SANDBOX_PROBLEM_TIMEOUT` (default 300) in `public/oro/subnet/validator/config.py`. A task over it is stopped with
+  the end reason `timeout`.
+- **No limit is set on a single model call.**
+- **The review at "low" shortens a basket episode:** 13-20 seconds with an answer, against 34-35 seconds with
+  nothing at "high".
+
+**The decision** (translated): "I approve the exception. Proceed with the v3 build."
+- The 20.27 seconds of one basket call is accepted as a departure from the registered reading, recorded here.
+- The change goes into v3.

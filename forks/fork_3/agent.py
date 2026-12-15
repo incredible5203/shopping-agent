@@ -12,6 +12,7 @@ SONNET_EFFORT = 'medium'
 HAIKU_EFFORT = 'high'
 HAIKU_ROOM = 8000
 PLAN_EFFORT = 'low'
+REVIEW_EFFORT = 'low'
 SPARE = 'openai/gpt-6-luna'
 LOOP_CALLS = 42
 ALL_CALLS = 60
@@ -5345,7 +5346,7 @@ class Cairn:
         if self.__dict__.get('effort_now') and model == HEAVY and (not self.__dict__.get('effort_off')):
             body['reasoning'] = {'effort': self.__dict__['effort_now'], 'exclude': True}
         elif model == LIGHT and HAIKU_EFFORT and (not self.__dict__.get('effort_off')) and _v15_effort_due(self, tools):
-            body['reasoning'] = {'effort': _v14_effort(self, tools), 'exclude': True}
+            body['reasoning'] = {'effort': REVIEW_EFFORT if _spend_kind(messages) == 'review' else _v14_effort(self, tools), 'exclude': True}
         if self.clock() > LATE_STOP:
             return (None, 0)
         client = _llm_within(self.model_room())
