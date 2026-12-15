@@ -1,0 +1,28 @@
+49 {'R6': 1, 'affected runs': 3, 'finish input changed': 0, 'raw predicate': 3, 'runs': 2340, 'signals': 3, 'writes': 7479}
+50 {'R6': 5, 'affected runs': 27, 'finish input changed': 0, 'raw predicate': 5, 'runs': 2520, 'signals': 31, 'writes': 6368}
+51 {'R6': 5, 'affected runs': 3, 'finish input changed': 0, 'raw predicate': 5, 'runs': 4320, 'signals': 5, 'writes': 6567}
+52 {'R6': 0, 'affected runs': 3, 'finish input changed': 0, 'raw predicate': 1, 'runs': 4140, 'signals': 4, 'writes': 9026}
+53 {'R6': 0, 'affected runs': 3, 'finish input changed': 0, 'raw predicate': 0, 'runs': 3600, 'signals': 3, 'writes': 12787}
+Applied despite signal 54 30bf3768 29 {'amount': 1, 'lineStep': 'add', 'product': 'p-02347c9f7e9'} {'failure_message': 'MISSING_ITEM'}
+Changed finish input 54 30bf3768 declined False
+Applied despite signal 54 3549b270 20 {'amount': 3, 'lineStep': 'add', 'product': 'p-023700be0773'} {'failure_message': 'LIMIT'}
+Applied despite signal 54 93c8146e 39 {'edit_kind': 'insert', 'line_how_many': 2, 'target_listing': 'p-5bf43eafec20'} {'failure': 'BEYOND_CAP'}
+Applied despite signal 54 9e85841f 40 {'edit_kind': 'insert', 'line_how_many': 2, 'target_listing': 'p-8faf0b5dee2b'} {'failure': 'BEYOND_CAP'}
+Applied despite signal 54 d54c361b 44 {'edit_kind': 'insert', 'line_how_many': 1, 'target_listing': 'p-48f91747d8e'} {'failure': 'GONE'}
+Applied despite signal 54 ddb0ea90 20 {'amount': 3, 'lineStep': 'add', 'product': 'p-023700be0773'} {'failure_message': 'LIMIT'}
+54 {'R6': 0, 'affected runs': 7, 'finish input changed': 1, 'immediate changed': 6, 'raw predicate': 6, 'runs': 4140, 'signals': 7, 'writes': 12032}
+All {'R6': 11, 'affected runs': 46, 'finish input changed': 1, 'immediate changed': 6, 'raw predicate': 20, 'runs': 21060, 'signals': 53, 'writes': 54259}
+Race, tool, complete inner reply, R6 refused, raw v21 predicate refused, calls
+49 StashItem {"call_failure": "E40"} False True 2
+49 StashItem {"error": "invalid_arguments"} True True 1
+50 stashToCart {"error": "invalid_arguments"} True True 5
+50 stashToCart {"issue_text": "E77"} False False 26
+51 selectionAdd {"error": "invalid_arguments"} True True 5
+52 hold_item {"fault_text": "NO_SUCH_ID"} False True 1
+52 stash_to_basket {"complaint": "E12"} False False 3
+53 set {"problem_text": "Product absent from catalog."} False False 3
+54 HoldToBasket {"call_issue": "E65"} False False 1
+54 itemAdd {"failure_message": "LIMIT"} False True 2
+54 itemAdd {"failure_message": "MISSING_ITEM"} False True 1
+54 set_to_cart {"failure": "BEYOND_CAP"} False True 2
+54 set_to_cart {"failure": "GONE"} False True 1

@@ -1,0 +1,53 @@
+race 49: checkout keys added none; placed runs found 1796 of 1796; unknown last checkouts 0; search file 1222396 bytes; search-inferred needs 318; needs by status {'located': 38, 'no pass': 52}
+   world w-0e005e1ce82b: validated; view summaryBag (item_amount), edit stashToBasket; views met 1.0 of 785; tasks with searches 30
+   world w-823bc041ccd4: validated; view ItemsBag (count_total), edit AddToCart; views met 1.0 of 792; tasks with searches 30
+   world w-9f10cef41426: validated; view BagList (item_amount), edit engine; views met 0.9708 of 2019; tasks with searches 30
+   roles set by the check: {'AddToCart': 'cart', 'BagList': 'cart_view', 'ItemsBag': 'cart_view', 'stashToBasket': 'cart', 'summaryBag': 'cart_view'}
+race 50: checkout keys added none; placed runs found 2112 of 2112; unknown last checkouts 0; search file 918235 bytes; search-inferred needs 277; needs by status {'located': 53, 'no pass': 37}
+   world w-211220fc0605: validated; view listBag (amount_total), edit engine; views met 0.9864 of 2353; tasks with searches 30
+   world w-9cae654f0769: validated; view my_items_summary (item_count), edit engine; views met 0.9988 of 804; tasks with searches 30
+   world w-fd20e8e53ab7: validated; view bagItems (count), edit addToCart; views met 1.0 of 1046; tasks with searches 30
+   roles set by the check: {'addToCart': 'cart', 'bagItems': 'cart_view', 'listBag': 'cart_view', 'my_items_summary': 'cart_view'}
+race 51: checkout keys added none; placed runs found 3100 of 3100; unknown last checkouts 0; search file 1404482 bytes; search-inferred needs 228; needs by status {'located': 49, 'no pass': 41}
+   world w-4b2b46dc392f: validated; view itemsBag (pieces), edit engine; views met 0.9981 of 1033; tasks with searches 30
+   world w-6000c8c0d806: validated; view MyItemsSummary (number), edit engine; views met 1.0 of 694; tasks with searches 30
+   world w-796213a6028e: validated; view bagList (qty_total), edit engine; views met 0.9993 of 1342; tasks with searches 30
+   roles set by the check: {'MyItemsSummary': 'cart_view', 'bagList': 'cart_view', 'itemsBag': 'cart_view'}
+race 52: checkout keys added none; placed runs found 3448 of 3448; unknown last checkouts 0; search file 1836770 bytes; search-inferred needs 247; needs by status {'located': 61, 'no pass': 29}
+   world w-0a1d70c91597: validated; view SummaryMyItems (qty_total), edit engine; views met 0.9989 of 877; tasks with searches 30
+   world w-8e8aeb57598c: whole; view None (None), edit None; views met None of 0; tasks with searches 30
+   world w-b8a5cf662217: validated; view summary_my_items (item_pieces), edit engine; views met 1.0 of 1232; tasks with searches 30
+   roles set by the check: {'SummaryMyItems': 'cart_view', 'summary_my_items': 'cart_view'}
+race 53: checkout keys added ['is_accepted']; placed runs found 2678 of 2678; unknown last checkouts 0; search file 1762974 bytes; search-inferred needs 319; needs by status {'located': 41, 'no pass': 49}
+   world w-0ce5e4072945: validated; view bag_items (amount_total), edit hold_to_cart; views met 1.0 of 1093; tasks with searches 30
+   world w-3c4469463556: validated; view bagItems (count), edit engine; views met 1.0 of 1080; tasks with searches 30
+   world w-ee5000788d43: whole; view None (None), edit None; views met None of 0; tasks with searches 30
+   roles set by the check: {'bagItems': 'cart_view', 'bag_items': 'cart_view', 'hold_to_cart': 'cart'}
+race 54: checkout keys added none; placed runs found 2543 of 2543; unknown last checkouts 0; search file 2358370 bytes; search-inferred needs 358; needs by status {'no pass': 51, 'located': 39}
+   world w-08976aa5bd58: validated; view my_items (number), edit set_to_cart; views met 0.9912 of 1028; tasks with searches 30
+   world w-583a30c71cc5: validated; view summaryBag (amount_held), edit itemAdd; views met 0.9972 of 1413; tasks with searches 30
+   world w-d79724be2b95: validated; view BagList (units), edit engine; views met 1.0 of 1118; tasks with searches 30
+   roles set by the check: {'BagList': 'cart_view', 'explore_aisle': 'search', 'itemAdd': 'cart', 'line_up_listings': 'compare', 'locate_listings': 'search', 'my_items': 'cart_view', 'open_page': 'open', 'set_to_cart': 'cart', 'summaryBag': 'cart_view'}
+result: PASS
+Recomputed v19 vs v21 36 comparisons, exact match
+Recomputed v20 vs v21 36 comparisons, exact match
+Changed label 49 cart ('t-126df47c1b', 'silver', 0) ('bought', ['p-4c81540bf560', 'p-96651363bc07']) ('bought', ['p-4c81540bf560']) accepted IDs ['p-4c81540bf560']
+Changed label 49 cart ('t-db59b4543a', 'cruz', 1) ('bought', ['p-589396a8b624', 'p-feba5f99e927']) ('bought', ['p-589396a8b624']) accepted IDs ['p-589396a8b624']
+Race 49 cart 2340 changed 3 net v20/v21 [79, 81] v21 filled-only rescues 0
+Changed label 49 _task ('t-126df47c1b', 'silver', 0) ('bought', ['p-4c81540bf560', 'p-96651363bc07']) ('bought', ['p-4c81540bf560']) accepted IDs ['p-4c81540bf560']
+Changed label 49 _task ('t-db59b4543a', 'cruz', 1) ('bought', ['p-589396a8b624', 'p-feba5f99e927']) ('bought', ['p-589396a8b624']) accepted IDs ['p-589396a8b624']
+Race 49 _task 2340 changed 7 net v20/v21 [65, 67] v21 filled-only rescues 0
+Race 50 cart 2520 changed 0 net v20/v21 [103, 103] v21 filled-only rescues 0
+Race 50 _task 2520 changed 0 net v20/v21 [97, 97] v21 filled-only rescues 0
+Race 51 cart 4320 changed 0 net v20/v21 [126, 126] v21 filled-only rescues 0
+Race 51 _task 4320 changed 2 net v20/v21 [107, 107] v21 filled-only rescues 0
+Race 52 cart 4140 changed 6 net v20/v21 [126, 126] v21 filled-only rescues 0
+Race 52 _task 4140 changed 0 net v20/v21 [93, 93] v21 filled-only rescues 0
+Race 53 cart 3600 changed 38 net v20/v21 [235, 235] v21 filled-only rescues 0
+Race 53 _task 3600 changed 1 net v20/v21 [206, 206] v21 filled-only rescues 0
+Race 54 cart 4140 changed 1 net v20/v21 [167, 167] v21 filled-only rescues 0
+Race 54 _task 4140 changed 2 net v20/v21 [134, 134] v21 filled-only rescues 0
+Fresh race 49 v20 cart 2340 all saved states reproduced
+Fresh race 49 v20 _task 2340 all saved states reproduced
+Fresh race 49 v21 cart 2340 all saved states reproduced
+Fresh race 49 v21 _task 2340 all saved states reproduced

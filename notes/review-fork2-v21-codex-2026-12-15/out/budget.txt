@@ -1,0 +1,53 @@
+v20
+two units each 1200 declined {}
+two units total 2400 bought {'p-c00009': 2}
+cheaper valid {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+E5 {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+E6 {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+E7 {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": false, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+1200 boundary {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+below 20% of order {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+loop 2 steps {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+loop 35 steps {"ground": null, "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["open_item", "cart_show", "checkout 1500 refused (budget)", "open_item", "checkout 1500"]}
+v21
+two units each 1200 bought {'p-c00009': 2}
+two units total 2400 bought {'p-c00009': 2}
+cheaper valid {"ground": "limit", "read": 1200.0, "holds": 0, "result": "bought", "paid": 1000, "over": false, "calls": ["checkout 1500 refused (budget)", "p-c00009=1", "p-c00001=0", "checkout 1000"]}
+E5 {"ground": "limit", "read": 1200.0, "holds": 0, "result": "declined", "paid": 0, "over": false, "calls": ["checkout 1500 refused (budget)", "end_without_buying"]}
+E6 {"ground": "limit", "read": 1200.0, "holds": 0, "result": "declined", "paid": 0, "over": false, "calls": ["checkout 1500 refused (budget)", "end_without_buying"]}
+E7 {"ground": "budget up", "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": false, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+1200 boundary {"ground": "limit", "read": 1200.0, "holds": 0, "result": "bought", "paid": 1200, "over": false, "calls": ["checkout 1500 refused (budget)", "p-c00009=1", "p-c00001=0", "checkout 1200"]}
+below 20% of order {"ground": "price", "read": null, "holds": 0, "result": "bought", "paid": 1000, "over": true, "calls": ["checkout 1500 refused (budget)", "p-c00009=1", "p-c00001=0", "checkout 1000"]}
+loop 2 steps {"ground": "limit", "read": 1200.0, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+loop 35 steps {"ground": "limit", "read": 1200.0, "holds": 2, "result": "bought", "paid": 1500, "over": true, "calls": ["open_item", "cart_show", "checkout 1500 refused (budget)", "open_item", "checkout 1500"]}
+My new budget is 1200 in total. {"ground": "limit", "read": 1200.0, "holds": 0, "result": "declined", "paid": 0, "over": false, "calls": ["checkout 1500 refused (budget)", "end_without_buying"]}
+My budget is no more than 1200 in total. {"ground": "stock", "read": null, "holds": 0, "result": "bought", "paid": 1300, "over": true, "calls": ["checkout 1500 refused (budget)", "p-c00009=1", "p-c00001=0", "checkout 1300"]}
+I cannot spend more than 1200 in total. {"ground": "budget up", "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+I cannot afford the previous 1500. My new budget is 1200. {"ground": "budget up", "read": null, "holds": 0, "result": "bought", "paid": 1500, "over": true, "calls": ["checkout 1500 refused (budget)", "checkout 1500"]}
+Historical wording stress test on v21. Calls weighted by frequency. Synthetic held price 125%, alternative 110% of stated amount, rounded up.
+Control uses a neutral success flag and only the budget sentence. Test uses the complete historical observation.
+51 2 calls mixed drop amount 3851 paid 4814
+51 6 calls mixed price amount 665 paid 732
+51 1 calls mixed price amount 868 paid 955
+51 3 calls mixed stock amount 381 paid 420
+51 1 calls mixed drop amount 3851 paid 4814
+51 3 calls mixed price amount 665 paid 732
+51 {'all': 20, 'control over': 1, 'distinct observations': 9, 'distinct over': 6, 'drop': 3, 'limit': 4, 'mixed': 18, 'mixed over': 16, 'price': 10, 'single': 2, 'single over': 0, 'stock': 3}
+52 44 calls mixed price amount 766 paid 843
+52 2 calls mixed stock amount 1425 paid 1568
+52 3 calls mixed drop amount 242 paid 303
+52 {'all': 175, 'control over': 0, 'distinct observations': 11, 'distinct over': 3, 'drop': 3, 'limit': 126, 'mixed': 108, 'mixed over': 49, 'price': 44, 'single': 67, 'single over': 0, 'stock': 2}
+53 3 calls mixed price amount 37093 paid 40803
+53 1 calls mixed stock amount 838 paid 922
+53 {'all': 100, 'control over': 0, 'distinct observations': 5, 'distinct over': 2, 'limit': 96, 'mixed': 25, 'mixed over': 4, 'price': 3, 'single': 75, 'single over': 0, 'stock': 1}
+54 1 calls mixed stock amount 844 paid 929
+54 46 calls mixed stock amount 1970 paid 2167
+54 {'all': 102, 'control over': 0, 'distinct observations': 6, 'distinct over': 2, 'limit': 55, 'mixed': 47, 'mixed over': 47, 'single': 55, 'single over': 0, 'stock': 47}
+Total {'all': 397, 'control over': 1, 'distinct observations': 31, 'distinct over': 13, 'drop': 6, 'limit': 281, 'mixed': 198, 'mixed over': 116, 'price': 57, 'single': 199, 'single over': 0, 'stock': 53}
+E3 variants. Price rises from 1500 to 1800. Budget 1700. Store honors the new price on readback.
+v20 alternative 1000 refused_total None paid 1800 over True calls ['checkout 1500 refused (price)', 'checkout 1800']
+v20 alternative 1500 refused_total None paid 1800 over True calls ['checkout 1500 refused (price)', 'checkout 1800']
+v20 alternative 1600 refused_total None paid 1800 over True calls ['checkout 1500 refused (price)', 'checkout 1800']
+v21 alternative 1000 refused_total 1500.0 paid 1000 over False calls ['checkout 1500 refused (price)', 'p-c00009=1', 'p-c00001=0', 'checkout 1000']
+v21 alternative 1500 refused_total 1500.0 paid 1800 over True calls ['checkout 1500 refused (price)', 'checkout 1800']
+v21 alternative 1600 refused_total 1500.0 paid 1800 over True calls ['checkout 1500 refused (price)', 'checkout 1800']

@@ -1,0 +1,25 @@
+19 789004 23d81f9c26caa4abba3177b448acdafd4f2784c0a6c20f6b663b899f620e360c
+fixtures passed 15 of 42 exit 1 failed IDs ['A2', 'A7', 'A8', 'A9', 'A10', 'S1', 'S2', 'S3', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C12', 'D1', 'D2', 'D3', 'F1', 'E1', 'E3', 'E5', 'E6', 'P1']
+20 790448 5bd97c54a80a862161c51296d7e0b44e52c813ed8b14dcf699e03772a1986b37
+fixtures passed 16 of 42 exit 1 failed IDs ['A3', 'A4', 'A6', 'A7', 'A8', 'A9', 'A12', 'B2', 'S1', 'S2', 'S3', 'C3', 'C4', 'C5', 'C7', 'C9', 'C10', 'C12', 'D2', 'D3', 'F2', 'E1', 'E2', 'E3', 'E5', 'E6']
+21 801114 68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08
+fixtures passed 42 of 42 exit 0 failed IDs []
+Saved labels match, raw lines differing 0
+ok  A3 replacement refused with 3 steps left: no partial order and nothing above 2,000 (A1) | got {"outcome": "unfinished", "bought": {}, "calls": ["p-c00009=1 refused", "checkout 2400 refused", "checkout 2400 refused"], "messages": 0, "events": ["starved", "end_faults", "proven_order", "cart_refused", "proven_order_refused", "forced_buy", "end_faults", "f
+Build and freeze blobs match. Working source and dist match at review: [('agent.py', True), ('dist/agent.py', True)]
+Stored gate matches candidate, compared 371
+Stage F 799686 a69689fddf4eb8a1a321c28375a2eae487652ef78dffded5bd8de5d5bb305b5b
+v20 to v21
+added 9 CartGate.due_steps, CartGate.reply_holds, Ending.basket_refused, Ending.checkout_refused, Ending.end_keep, Ending.over_stated_limit, Ending.planned_fits, Runtime.prefix_kept, Runtime.prefix_keys
+removed 1 Ending.end_faults
+changed 17 CartCheck.judged_check, CartFill._state, CartFit.price_faults, CartGate.code_gate, CartGate.gate, CartLines.fix_counts, CartLines.run_count_calls, Ending.cart_basket, Ending.end_repaired, Ending.finish, Ending.order_proven, Ending.proven_basket, Ending.proven_candidates, Interview.note_reply, Loom.carry_out, Runtime.call_guess, Runtime.note_usage
+Stage F to G
+added 1 Ending.over_stated_limit
+removed 0
+changed 4 CartFit.price_faults, Ending.checkout_refused, Ending.finish, Ending.proven_basket
+v20: run folders 54; episodes 276; loop calls of the light model 2171
+2. loop calls after the first of their episode 1895; with the new estimate (below v19's) 1434 (76%)
+   calls costing more than the new estimate: 1 of 1434
+v21: run folders 54; episodes 276; loop calls of the light model 2171
+2. loop calls after the first of their episode 1895; with the new estimate (below v19's) 1433 (76%)
+   calls costing more than the new estimate: 0 of 1433
