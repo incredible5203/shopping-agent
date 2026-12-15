@@ -1,7 +1,8 @@
 # fork_2 update plan: agent v21 (draft, December 15, 2026)
 
-Anthony's builder session. **Status: a draft for the user's decision. Nothing is built, no instrument is changed and
-no paid step is planned to run before the user's word.**
+Anthony's builder session. **Status: approved by the user (December 15; translated: "I approve the plan. Leave the
+notice and carry out phase I"). Phase I is under way in this session. Nothing is built, and no paid step runs before
+the user's word.** Draft: `7475fcabb`.
 
 **The instruction** (translated): "I approve the record corrections. Write the v21 plan draft. Shouldn't the
 instrument repairs come first? The fork_3 session uses the instruments too, so there must be no conflict or
@@ -251,11 +252,14 @@ The alternative is listed in section 7.
 
 | Item | Proposal |
 |---|---|
-| This draft: instruments first (I), then the analyses (R) and the fixtures (X), then the build | approve |
-| The base | v20's bytes (alternative: v19's bytes with the repaired changes re-applied) |
-| A's principle | "A never declines the cart it found, and never orders a cart it broke" (amends v20's "never declines") |
-| C2: positive consent where consent is asked | approve, with R2's reader and bar |
-| The shared replica: a new opt-in variant `checkout_events` under section 2's protocol, and the notice to the fork_3 session now | approve |
-| P1, P2, and the spend line | the user's word at each phase; limits at 2.5× or a raise to about $45 |
-| Who carries out phase I and the build | the user's decision (AGENTS.md "Roles") |
+| This draft: instruments first (I), then the analyses (R) and the fixtures (X), then the build | **approved** (the user: "I approve the plan") |
+| The base | **v20's bytes**, as proposed (approved with the plan) |
+| A's principle | **"A never declines the cart it found, and never orders a cart it broke"** (approved with the plan) |
+| C2: positive consent where consent is asked | **approved with the plan,** with R2's reader and bar |
+| The shared replica: a new opt-in variant `checkout_events` under section 2's protocol, and the notice to the fork_3 session now | **approved** (the user: "Leave the notice"). The notice: [instrument-notice-fork2-v21.md](../../notes/fork-diagnostics-2026-12-15/instrument-notice-fork2-v21.md) |
+| P1, P2, and the spend line | the user's word at each phase; limits at 2.5× or a raise to about $45 (open) |
+| Who carries out phase I | **Anthony's builder session** (the user: "carry out phase I"; AGENTS.md "Roles"). The build is not yet assigned |
 | The submission of any version | Kevin as the fork's author, and the user |
+
+**One order change inside the approved plan.** I10's rates and grounds come from R3 (section 1.6). So R3 runs within
+phase I, before I10, and the rest of phase R follows phase I as planned.
