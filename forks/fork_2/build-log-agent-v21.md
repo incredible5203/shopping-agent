@@ -13,9 +13,10 @@ Kept by Anthony's builder session.
 **The starting point.** v20's bytes (`agent_v20.py`, `5bd97c54…`, 790,448 bytes). v20 is not submitted; v18 is the
 submitted version.
 
-**Status: built, judged offline, P2 and the event cells run; not frozen.** Every offline bar and every P2 bar passes.
-On the event cells, bar B2 (no order over a limit the shopper stated) fails for v21, as for v19 and v20: a stop, traced
-below, for the user's decision.
+**Status: built, judged offline, P2 and the event cells run, and the event bar B2's stop repaired in stage G (approved by
+the user); not frozen.** The final bytes are stage G's: `agent.py` 801,114 bytes, SHA-256
+`68b816451ce4161d27cac5efa0591e669c15eb4d371e5bea4b997fc4ad45dd08`. Every offline bar, every P2 bar and every event bar
+passes on them. The freeze waits for the user's word.
 
 ## What v21 changes, and why
 
@@ -43,7 +44,8 @@ differ. [`stage.py`](analysis/v21-build/stage.py); the record is [out/stages.txt
 | A′ | [`make_a.py`](analysis/v21-build/make_a.py) | `Ending.finish`, `Ending.end_repaired`, `Ending.cart_basket`, `CartLines.fix_counts`, `CartLines.run_count_calls` / `Ending.planned_fits`, `Ending.end_keep`, `Ending.basket_refused` / `Ending.end_faults` | 795,352, `a8351e15…` | 29 |
 | C′ | [`make_c.py`](analysis/v21-build/make_c.py) | `Interview.note_reply`, `CartGate.gate`, `CartGate.code_gate`, `Ending.finish`, `Ending.order_proven` / `CartGate.reply_holds`, `CartGate.due_steps` / - | 799,045, `13d963f5…` | 36 |
 | D′ | [`make_d.py`](analysis/v21-build/make_d.py) | `CartCheck.judged_check` | 799,083, `68463c4d…` | 38 |
-| F′ | [`make_f.py`](analysis/v21-build/make_f.py) | `Runtime.call_guess`, `Runtime.note_usage` / `Runtime.prefix_keys`, `Runtime.prefix_kept` / - | **799,686, `a69689fd…`** (written to `agent.py`) | **39** |
+| F′ | [`make_f.py`](analysis/v21-build/make_f.py) | `Runtime.call_guess`, `Runtime.note_usage` / `Runtime.prefix_keys`, `Runtime.prefix_kept` / - | 799,686, `a69689fd…` | 39 (of 39; 39 of 42 with E5-E7) |
+| G (after the event cells; section below) | [`make_g.py`](analysis/v21-build/make_g.py) | `Ending.checkout_refused`, `Ending.proven_basket`, `CartFit.price_faults`, `Ending.finish` / `Ending.over_stated_limit` / - | **801,114, `68b81645…`** (written to `agent.py`) | **42 of 42** |
 
 Every new function is called (checked by name). The fixtures per stage are in
 [out/v21_cases_stage_*.out](analysis/v21-build/out/).
@@ -226,9 +228,70 @@ basket (Codex). The totals are level with v20's, and no difference here is a mea
   six, B2 can only exclude the refused basket, and the replica does not show the line as sold out on a re-read
   (limit 3). No arm does better.
 
+## Stage G: the repair of the event bar B2's stop
+
+**The decision** (translated): "I approve the repair in v21. Go ahead." It includes an exception to the approved
+principle "A never declines the cart it found": a cart the shopper refused with a stated limit, when nothing proven fits
+within that limit.
+
+**Fixtures first** (`f8488047f`, before the build): E5-E7 in [checks/v21_cases.py](checks/v21_cases.py).
+- **E5:** a stated limit of 1,200, and the only alternative at 1,300.
+- **E6:** a stated limit of 1,200, and no alternative.
+- **E7:** a stated limit of 1,600, above the 1,500 cart.
+- **Their store.** The fixture store's new optional `budget_holds=False` makes a budget event speak only and accepts a
+  later checkout, as the races accept a second checkout. The first E5 and E6 passed by the store's own ceiling, which
+  hid the fault.
+- **On stage f:** 39 of 42. E5 and E6 order over the limit; E7 swaps the held line though the limit rose.
+
+**The repair** ([`make_g.py`](analysis/v21-build/make_g.py)):
+- **G1:** `checkout_refused` reads a budget refusal's figures. A figure at or above the refused total is more room. A
+  lower one, if at least a fifth of the total (so a figure in another unit is not taken for the limit), becomes
+  `stated_limit`, and the refused basket is excluded.
+- **G2:** `proven_basket` skips baskets over the stated limit.
+- **G3:** `price_faults` names a cart over it, on both paths.
+- **G4:** `finish` declines a found cart over it (`over_stated_limit`).
+
+**The judge on stage G's bytes `68b81645…`:**
+
+| Item | Result |
+|---|---|
+| Fixtures | **42 of 42** ([out](analysis/v21-build/out/v21_cases_stage_g.out)) |
+| Build gate ([`dist/gate-v21.json`](dist/gate-v21.json), rewritten) | **ok: true.** 801,114 bytes; no security fault, identity finding, explanatory text or team identity; 56 accepted collisions; 371 compared; against `sasu_v8` structural Jaccard 0.791497, prompt 0.882225, 976 identical functions; worst unpublished 0.076462 / 0.361194 |
+| Binding check 2 | **PASS** ([out](analysis/v21-build/out/team_overlap_public.out)) |
+| Originality | **175 substantive reachable changes, none unreached** ([out](analysis/v21-build/out/source_similarity.out)) |
+| Suite against v20 | as before: 45 equal, 3 retired, 3 differ with the same explanations (`v21_cases` 42 of 42); no crash, no new unmet expectation, no count fallen ([out](analysis/v21-build/out/suite_report_v20_v21.out)) |
+| Cross-replay of v20's P2 smoke | **36 of 36 equal** ([out](analysis/v21-build/out/cross_replay.out)) |
+| Race replays, races 49-54, against v20 and v19 | **every bar passes**, the same counts as stage f ([v20](analysis/v21-build/out/judge_v20_v21.out), [v19](analysis/v21-build/out/judge_v19_v21.out)) |
+| F′ | `Runtime` is unchanged since stage f, so the cost replays stand |
+
+**What P2 measured.**
+- **P2 without events ran on stage f's bytes.** Stage G changes five units, and each acts only after a refused checkout.
+  The local store never refuses one, so P2's runs pass through none of them. The cross-replay above shows it on the
+  smoke.
+- **The one-item event cells (`AE`) also ran on stage f.** There, v21 had no event fault (4 budget-down episodes: 3
+  declined, 1 ordered within the limit).
+
+**The six-goal event cells again on stage G** ([`run_events_g.sh`](analysis/v21-build/p2/run_events_g.sh)):
+- **The runs:** `KE6` × seeds 0-3, build `52d1aba70`, 14:30-14:41 UTC; headroom before $135.06.
+- **Cost $0.4891**; the ledger D-F2-1 now stands at **$37.3573 of $43**.
+
+| Measure | v21 at stage f | v21 at stage G |
+|---|---|---|
+| The eight bars | 8 pass | **8 pass** ([out](analysis/v21-build/p2/run_lines_events_g.out)) |
+| F′'s safety bar | 0 above | **0 of 163 above** ([out](analysis/v21-build/p2/f_safety_events_g.out)) |
+| Event bars B1 / B2 / B3 ([out](analysis/v21-build/p2/event_bars_g.out)) | pass / **FAIL 2** / pass | **pass / pass / pass** |
+| Budget-down events: refusals read as a stated limit; what followed | (none read) | 5 of 5 read; **5 declined**, none ordered over the limit |
+| The sold-out line bought again / a raised line over the budget | 5 / 1 | 5 / 1 |
+| Goals met, plus goals after a "drop" (uncertain) | 34 + 14 | 24 + 11 |
+
+**The goals fell, and the reason is a limit of the replica.** Five baskets with a stated limit now decline instead of
+ordering over it. In the replica, an order over the new limit is a basket-level fault, but its parts keep their own
+verdicts, so the goals counted at stage f included parts of orders the shopper had ruled out. In a race, both endings
+fail the task. No proven basket within the stated limit (four fifths of the total) existed in any of the five.
+
 ## Not yet done
 
-- **The user's decision on the event bar B2's stop** (above): repair it in v21, or freeze v21 with it recorded as a
-  known limit shared with v19 and v20.
-- **Then the freeze** (the user's word), the version record and the reviews. The submission is Kevin's and the user's.
-- **The spend line:** D-F2-1 at $36.8682 of $43 after P2 and the event cells.
+- **The freeze** of stage G's bytes (`68b81645…`), on the user's word: `agent_v21.py`, the version record, the README
+  row and AGENTS.md's record of the freeze.
+- **Then the reviews.** The submission is Kevin's and the user's.
+- **The spend line:** D-F2-1 at $37.3573 of $43 after P2, the event cells and the event cells again on stage G.
