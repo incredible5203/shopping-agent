@@ -129,3 +129,42 @@ R4 replay's $0.503).
 
 v5 without C is frozen; its readout is registered (`f7901670c`); the hotkey check and the staging follow in
 [the ledger](../../notes/submissions/fork3-v5-ridge-hot1-2026-12-15/README.md).
+
+## Corrections after the v5 reviews (December 15, 2026, about 13:45 UTC)
+
+Added after Kevin's Codex review (`8b25e5b70`) and Wesley's review (`3571de7b7`). The assessment is
+[`assessment-anthony-fork_3-v5-reviews.md`](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v5-reviews.md).
+The text above is kept as written.
+
+1. **A false pass in `checks_v5.py`.**
+   - The case "acknowledged one of two" asserted only that v5 wrote twice (`len(writes) >= 2`).
+   - Its recorded trace ([`out/probes/cart.jsonl`](analysis/v5-build/out/probes/cart.jsonl)) shows v5 wrote `C200 ×2`
+     twice, recorded `C200: 2`, and **bought `C200: 1`**.
+   - Under an assertion on the purchased map the offline checks are **68 of 69**, not 69 of 69.
+   - The line "no purchase of an incomplete or uncertain cart" in the offline-checks table does not hold for this case
+     (Kevin P1-2).
+2. **The registered race check of A2′ was not run before the freeze.**
+   - The plan (section 2) registered it: refuse the 9 refusals, take the other 40,805 race writes.
+   - Run by both reviews, it shows v5 refusing **1,542 store-taken additions**. Every one is a several-line write with
+     a smaller count after the first. The cause is that `want` is the first count in the arguments (Wesley V1, Kevin
+     P1-1).
+   - It also shows two refusals taken at once, because they name no known listing (V2).
+   - So the offline table's "the race's four included" holds only for the fixture's known ids. It does not hold for
+     the race writes.
+3. **"0 of 755" is limited to the label of Wesley's wording script** (content-word overlap). Hyphenated and compound
+   wordings still accept the excluded listing: `excluding multi-packs` 41 of 41 multipacks; `excluding short sleeved`
+   (Kevin P1-4).
+4. **"The receipt check never refused a write the replica took"** is true only because the replica's cart tools write
+   one line per call. The judges exercised none of A2′'s, A1′'s or B′'s failure paths:
+   - 0 gate prompts;
+   - 241 one-line receipt checks, all taken;
+   - 758 exclusion calls, all unknown (Kevin P2-1).
+5. **The ceiling bar was read against the last call's bill, not its estimate as registered.** The outcome holds:
+   excess $0.0031425, estimate $0.0188, bill $0.0225006 (Kevin P2-2).
+6. **R4 is out by its registered bar, not by a shown harm.** The replay had no control, so 35% and 32% agreement do
+   not show worse decisions (Wesley V3). The v5 decision stands, because the bar was fixed before the replay. A re-test
+   runs the control first.
+7. **Also confirmed:**
+   - a price named `amount` is read as a line's count (V4), which masks V1 in race 52's `hold_item`;
+   - a removal of some units is read as refused (V4);
+   - any gate step followed by "no call" clears a hold (Kevin P1-3; Wesley's A1′ gap 3).

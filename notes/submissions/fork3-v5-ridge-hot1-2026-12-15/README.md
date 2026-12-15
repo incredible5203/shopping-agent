@@ -111,6 +111,15 @@ carries it; nothing is shared beyond public code.
 6. **What v5 fixes and what it does not.** v5 removes the three defects the v4 reviews confirmed (B, A1, A2). Its
    level on the replica is v4's (107 against 108 of 153, within the noise); the interview's reach, the line's main
    gap, is unchanged (C stayed out by JC2).
+   - *Dated note, December 15, about 13:45 UTC, after both v5 reviews
+     ([assessment](../../fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v5-reviews.md)).* This caution
+     overstated the fixes.
+     - A2′ adds a defect: v5 refuses a correct several-line cart write when a later line's count is below the first's.
+       That is 1,542 of 40,814 store-taken race additions (V1). In the other order, it takes a short cart.
+     - A1′ still clears a refusal after any gate step followed by "no call".
+     - B′ still accepts excluded listings on hyphenated or compound wordings.
+     - None of these occurred in v5's 153 judged episodes, which had no such opportunity.
+     - Race 55's exposure depends on its worlds. R13 (with its addendum) reads it.
 
 ## 7. Upload (the user runs it; never record keys)
 
