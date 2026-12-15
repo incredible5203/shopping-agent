@@ -5,7 +5,8 @@ and CE1 (about $1). Include the recommended O1 (JC3, about $4)." The plan is
 [`update-plan-agent-v6-2026-12-15.md`](update-plan-agent-v6-2026-12-15.md) (revised after Kevin's and Wesley's plan
 reviews; [assessment](../../notes/fork-diagnostics-2026-12-15/assessment-anthony-fork_3-v6-plan-reviews.md)).
 
-**Status.** Built; offline checks in progress (this log is filled as they are read). No paid call yet.
+**Status.** Built (`a08512e5…`); every offline check passes, C3's label bar waived by the user. Paid judges started
+(December 15, about 17:00 UTC, the user: "Start the paid judges now", before race 55's runs).
 
 ## The build
 
@@ -73,7 +74,7 @@ the limit). [`make_v6.py`](analysis/v6-build/make_v6.py) run on v5's bytes in a 
 | Kevin's v6-plan probes, C0 ([out](analysis/v6-build/out/probes/plan-probes.txt)) | **counts:** 1 or 3 cups held for 2, the repair refused, so no purchase; 2 held, orders. **Approval required:** "I need more time" first, no purchase; Yes orders; No declines. **The gate's own write of 2 cups after an approval of 1:** recorded; approval void; no purchase. A stock check after approval: orders. **A held excluded multipack:** replaced by the single and ordered; a held single orders. `{qty 1, stock 2}` and `{qty 1, requested 2}` for 2: not taken |
 | Kevin's v5-review probes on v6 ([receipts](analysis/v6-build/out/probes/receipts.jsonl), [retry](analysis/v6-build/out/probes/retry.jsonl), [approval](analysis/v6-build/out/probes/approval.jsonl), [exclusions](analysis/v6-build/out/probes/exclusions.jsonl)) | **receipts:** correct carts ordered in both line orders (v5 declined or stopped); a capped short cart not bought in either order (v4 and v5 bought it short in one), the store's counts recorded. **retry:** no double add in any case; an unclear write with no cart view: no purchase; with a view: the right order; a flag after a capped write: no purchase. **approval:** all seven cases right (No then "more time", and No then a stock check: no purchase). **exclusions:** the single and the long sleeve chosen under every wording; six-packs declined (v5 bought one) |
 | Wesley's whole-cart probe ([out](analysis/v6-build/out/probes/whole_cart_probe.out)) | the cart taken in both line orders; the wrap-up and the model's own checkout order the right cart |
-| C3 on the independent labels ([out](analysis/v6-build/out/c3_labels_check.out)) | excluded accepted **2 of 52** (v5: 21); allowed accepted 73 of 79 (92%, bar 75%). **The two are "full sleeve" against "no long sleeves"**, a synonym the words cannot show. **The bar "0 accepts of an excluded listing" fails by these two:** reported to the user |
+| C3 on the independent labels ([out](analysis/v6-build/out/c3_labels_check.out)) | excluded accepted **2 of 52** (v5: 21); allowed accepted 73 of 79 (92%, bar 75%). **The two are "full sleeve" against "no long sleeves"**, a synonym the words cannot show. **The bar "0 accepts of an excluded listing" fails by these two.** *Waived by the user* (December 15, about 17:00 UTC, translated: "I approve the exemption from the C3 bar."); the limit is stated wherever C3 is read |
 | C3 on Kevin's Cola listings ([out](analysis/v6-build/out/c3_cola_check.out)) | under all three wordings: multipacks 0 of 41, six-packs 0 of 3, consistent singles 26 of 26 (bar 24); the 3 singles stating 12 or 24 pieces accepted (reported) |
 | C3 on Wesley's catalogue wordings ([out](analysis/v6-build/out/exclusion_wordings_v6.out)) | with the excluded thing accepted **0 of 755**; without it 2,541 of 2,557 (bar 2,500) |
 | C3 on the qualifying labels ([out](analysis/v6-build/out/exclusion_on_labels_v6.out)) | as v4 and v5: 11 correct, 3 not correct |
