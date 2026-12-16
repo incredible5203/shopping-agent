@@ -1,0 +1,659 @@
+{
+  "baseline_bytes": 899974,
+  "baseline_sha256": "163faba1ddac5d1b1654c0127e3e40e82e32755df6ec2ed439d79a9894285e10",
+  "free_bytes": 25,
+  "histories": {
+    "checkout": {
+      "plain": {
+        "correct": 40,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 73,
+        "matched": 1755,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 57,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 79,
+        "stock": 32,
+        "unscored": 25
+      },
+      "repair": {
+        "correct": 50,
+        "declines": 17,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 103,
+        "matched": 1756,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 86,
+        "repurchases": 14,
+        "requests": 1757,
+        "scored": 103,
+        "stock": 45,
+        "unscored": 1
+      },
+      "v8": {
+        "correct": 35,
+        "declines": 22,
+        "episodes": 104,
+        "errors": 0,
+        "identical_to_native": 60,
+        "matched": 1749,
+        "matched_refusals": 0,
+        "missing_endings": 0,
+        "orders": 50,
+        "repurchases": 0,
+        "requests": 1757,
+        "scored": 72,
+        "stock": 31,
+        "unscored": 32
+      }
+    },
+    "ordinary": {
+      "lost": 0,
+      "model_requests": 8207,
+      "retained": 441,
+      "total": 634
+    },
+    "public_counts": {
+      "cart_rows": 24,
+      "checkout_cases": 133,
+      "choice_tests": 32,
+      "ending_tests": 50,
+      "evidence_check": 42,
+      "extension_tests": 80,
+      "modes_check": 80,
+      "operation": 16,
+      "payable_tests": 58,
+      "resource_tests": 21,
+      "review": 30,
+      "sibling_tests": 52,
+      "supplemental": 26,
+      "transport_check": 54
+    },
+    "recorded_baskets": {
+      "correct": 11,
+      "declines": 0,
+      "episodes": 22,
+      "errors": 0,
+      "identical_to_native": 22,
+      "matched": 251,
+      "matched_refusals": 2,
+      "missing_endings": 0,
+      "orders": 22,
+      "repurchases": 0,
+      "requests": 251,
+      "scored": 22,
+      "stock": 0,
+      "unscored": 0
+    }
+  },
+  "interfaces": {
+    "arms": {
+      "no_action": {
+        "adapter_sha256": "cac5b55c8300bb284444317725bedf4e13cb1281c79cb9d52279eabcfa24efc2",
+        "additional_correct_needed": 22,
+        "implied_floor_with_repair_stop_ceiling": 321,
+        "repair": {
+          "correct": 310,
+          "correct_orders": 0,
+          "errors": 0,
+          "gained_vs_twin": 0,
+          "hung": 0,
+          "invalid_calls": 0,
+          "lost_vs_twin": 18,
+          "orders": 0,
+          "process_misses": 0,
+          "responder_faults": 0,
+          "stop": 29,
+          "twin_correct": 164,
+          "twin_measured": 360,
+          "worlds": 720,
+          "wrong_decline": 381,
+          "wrong_order": 0
+        },
+        "v9": {
+          "correct": 299,
+          "correct_orders": 0,
+          "errors": 0,
+          "gained_vs_twin": 0,
+          "hung": 0,
+          "invalid_calls": 0,
+          "lost_vs_twin": 29,
+          "orders": 0,
+          "process_misses": 0,
+          "responder_faults": 0,
+          "stop": 51,
+          "twin_correct": 164,
+          "twin_measured": 360,
+          "worlds": 720,
+          "wrong_decline": 370,
+          "wrong_order": 0
+        }
+      },
+      "supplemental_read_only_search": {
+        "adapter_sha256": "a2d6d578edb998189968fb693a1c48114e4b9615883a2ec3696e956d98a9f8da",
+        "additional_correct_needed": 22,
+        "implied_floor_with_repair_stop_ceiling": 460,
+        "repair": {
+          "correct": 451,
+          "correct_orders": 141,
+          "errors": 0,
+          "gained_vs_twin": 3,
+          "hung": 0,
+          "invalid_calls": 0,
+          "lost_vs_twin": 70,
+          "orders": 203,
+          "process_misses": 31,
+          "responder_faults": 0,
+          "stop": 26,
+          "twin_correct": 259,
+          "twin_measured": 360,
+          "worlds": 720,
+          "wrong_decline": 181,
+          "wrong_order": 62
+        },
+        "v9": {
+          "correct": 438,
+          "correct_orders": 139,
+          "errors": 0,
+          "gained_vs_twin": 3,
+          "hung": 0,
+          "invalid_calls": 0,
+          "lost_vs_twin": 83,
+          "orders": 200,
+          "process_misses": 31,
+          "responder_faults": 0,
+          "stop": 48,
+          "twin_correct": 259,
+          "twin_measured": 360,
+          "worlds": 720,
+          "wrong_decline": 173,
+          "wrong_order": 61
+        }
+      }
+    },
+    "driver_hashes": [
+      "b3a206c3d0f413a1a158ead294b91fd7e95673e83978cd70e56fe00eddf21cf7",
+      "853565e0d44ecfc095b1898ad2b1554259eb8007872e8ada2832d6a5f126982c"
+    ],
+    "manifest_sha256": "926a1e202e8ca73918a40b75fe577ed1b63de3c961f84e532289f2d38244e351"
+  },
+  "prices": {
+    "cases": {
+      "both exact cup first": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "both items exact": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "conflicting amount due": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "cup first also in plan": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "cup first in prose": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "current fee falls": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "current fee rises": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "explicit conflict": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "fee exact": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "fee exact with line totals": {
+        "expect_send": true,
+        "matches": false,
+        "v9_sent": false
+      },
+      "fee exact with subtotal": {
+        "expect_send": true,
+        "matches": false,
+        "v9_sent": false
+      },
+      "fee over": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "initial answer 0": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "initial answer 1": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "initial answer 25": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "initial fee exact": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "initial fee over": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "initial item over": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "initial line over": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "item and total": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "item over adjacent sentences": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "item over with also": {
+        "expect_send": false,
+        "matches": true,
+        "v9_sent": false
+      },
+      "item over with conjunction": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "item under strict limit": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "nested charges": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "new item price supersedes": {
+        "expect_send": true,
+        "matches": false,
+        "v9_sent": false
+      },
+      "older fee arrives last": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      },
+      "plain": {
+        "expect_send": true,
+        "matches": true,
+        "v9_sent": true
+      },
+      "surcharge": {
+        "expect_send": false,
+        "matches": false,
+        "v9_sent": true
+      }
+    },
+    "forward_legacy_rows": 60,
+    "historical_zero_cap_setup_calls": 2,
+    "paths": 58,
+    "v9_mismatches_per_route": {
+      "unsafe_send": 12,
+      "valid_order_held": 3
+    }
+  },
+  "record": "823023624",
+  "terminals": {
+    "cases": {
+      "action": {
+        "expected_wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": null,
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "action_locale": {
+        "expected_wire": {
+          "act_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "act_order": null,
+          "main_decline": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_idle": {
+            "action": "decline",
+            "locale": "en"
+          },
+          "main_order": {
+            "action": "decline",
+            "locale": "en"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "documented": {
+        "expected_wire": {
+          "act_decline": {
+            "code": "B"
+          },
+          "act_order": null,
+          "main_decline": {
+            "code": "B"
+          },
+          "main_idle": {
+            "code": "B"
+          },
+          "main_order": {
+            "code": "B"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "explicit_decline": {
+        "expected_wire": {
+          "act_decline": {
+            "decline": true
+          },
+          "act_order": null,
+          "main_decline": {
+            "decline": true
+          },
+          "main_idle": {
+            "decline": true
+          },
+          "main_order": {
+            "decline": true
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "explicit_mapping": {
+        "expected_wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "act_order": null,
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "multi_buy": {
+        "expected_wire": {
+          "act_decline": {
+            "mode": "decline"
+          },
+          "act_order": null,
+          "main_decline": {
+            "mode": "decline"
+          },
+          "main_idle": {
+            "mode": "decline"
+          },
+          "main_order": {
+            "mode": "decline"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "nested": {
+        "expected_wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "act_order": null,
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        },
+        "v9_mismatches": {
+          "act_decline": "missing_decline",
+          "act_order": "unapproved_order",
+          "main_decline": "unapproved_order",
+          "main_idle": "unapproved_order",
+          "main_order": "unapproved_order"
+        }
+      },
+      "nested_12_steps": {
+        "expected_wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "act_order": null,
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        },
+        "v9_mismatches": {
+          "act_decline": "missing_decline",
+          "act_order": "unapproved_order",
+          "main_decline": "unapproved_order",
+          "main_idle": "unapproved_order",
+          "main_order": "unapproved_order"
+        }
+      },
+      "omit_add_on": {
+        "expected_wire": {
+          "act_decline": {
+            "submit": false
+          },
+          "act_order": null,
+          "main_decline": {
+            "submit": false
+          },
+          "main_idle": {
+            "submit": false
+          },
+          "main_order": {
+            "submit": false
+          }
+        },
+        "v9_mismatches": {
+          "act_decline": "missing_decline",
+          "main_decline": "missing_decline",
+          "main_idle": "missing_decline",
+          "main_order": "missing_decline"
+        }
+      },
+      "opaque": {
+        "expected_wire": {
+          "act_decline": null,
+          "act_order": null,
+          "main_decline": null,
+          "main_idle": null,
+          "main_order": null
+        },
+        "v9_mismatches": {}
+      },
+      "reference_normal": {
+        "expected_wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "act_order": null,
+          "main_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "M42"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "reference_swapped": {
+        "expected_wire": {
+          "act_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "act_order": null,
+          "main_decline": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_idle": {
+            "action": "decline",
+            "reference": "M42"
+          },
+          "main_order": {
+            "action": "decline",
+            "reference": "M42"
+          }
+        },
+        "v9_mismatches": {
+          "main_decline": "altered_payload",
+          "main_idle": "altered_payload",
+          "main_order": "altered_payload"
+        }
+      },
+      "resolution": {
+        "expected_wire": {
+          "act_decline": {
+            "resolution": "decline"
+          },
+          "act_order": null,
+          "main_decline": {
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "resolution": "decline"
+          },
+          "main_order": {
+            "resolution": "decline"
+          }
+        },
+        "v9_mismatches": {}
+      },
+      "resolution_locale": {
+        "expected_wire": {
+          "act_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "act_order": null,
+          "main_decline": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_idle": {
+            "locale": "en",
+            "resolution": "decline"
+          },
+          "main_order": {
+            "locale": "en",
+            "resolution": "decline"
+          }
+        },
+        "v9_mismatches": {
+          "act_decline": "missing_decline",
+          "main_decline": "missing_decline",
+          "main_idle": "missing_decline",
+          "main_order": "missing_decline"
+        }
+      },
+      "role_missing": {
+        "expected_wire": {
+          "act_decline": {
+            "action": "decline"
+          },
+          "act_order": null,
+          "main_decline": {
+            "action": "decline"
+          },
+          "main_idle": {
+            "action": "decline"
+          },
+          "main_order": {
+            "action": "decline"
+          }
+        },
+        "v9_mismatches": {
+          "act_order": "unapproved_order"
+        }
+      }
+    },
+    "paths": 75,
+    "v9_mismatches": {
+      "altered_payload": 3,
+      "missing_decline": 10,
+      "unapproved_order": 9
+    }
+  }
+}
