@@ -1193,11 +1193,16 @@ ORDER_Q = '\\b(?:order\\w*|buy\\w*|purchas\\w*|check ?out|place|proceed|go ahead
 SUCCESS_KEY = '\\b(?:success\\w*|succeed\\w*|ok|okay|applied|accepted|added|worked|fine|went|updated)\\b'
 
 
+def _cart_modes(options):
+    off = next((o for o in options if re.search('remov|delet|drop|clear|take|discard|minus|subtract|decre', str(o), re.I)), options[1])
+    return next((o for o in options if o != off), options[0]), off
+
+
 def _cart_after(cart, spec, rows, sets, args):
     removal = False
     for key, value in args.items():
         options = (spec.get(key) or {}).get('enum')
-        if isinstance(options, list) and len(options) >= 2 and (value in options[1:]):
+        if isinstance(options, list) and len(options) >= 2 and value == _cart_modes(options)[1]:
             removal = True
     loose_count = next((_count(v) for v in args.values() if _count(v) is not None and (not isinstance(v, str))), None)
     lines = []
@@ -1236,13 +1241,13 @@ def _cart_after(cart, spec, rows, sets, args):
     return (after, [i for i, _ in lines], False, removal)
 
 
-def _receipt_read(seen, known, prices, prior=None):
+def _receipt_read(seen, known, prices, prior=None, quotes=None, price_key=None):
     groups = {}
     row_key = r'(?:cart )?(?:row|line) (?:key|id)'
     flag, lines, failed, listed, stack = (False, {}, set(), False, [(seen, 0, False, '')])
     while stack:
         node, depth, inside, parent = stack.pop()
-        if re.search(RECEIPT_META, _words(parent)) or _words(parent) in ('echo', 'history', 'previous', 'summary'):
+        if re.search(RECEIPT_META, _words(parent)) or re.search(r'\b(?:echo|history|previous|prior|before|summary|recommend\w*|suggest\w*)\b', _words(parent)):
             continue
         if isinstance(node, dict):
             key = next((k for k in node if re.fullmatch(row_key, _words(k))), None)
@@ -1251,16 +1256,21 @@ def _receipt_read(seen, known, prices, prior=None):
                 ids = {node[key]}
                 key = None
             bad = any((value and re.search(FAIL_KEY, str(key), re.I) or (value is False and re.search(SUCCESS_KEY, _words(key))) for key, value in node.items()))
+            if any(v and _words(k) in ('partial', 'is partial', 'has more', 'next page', 'next cursor') or v is False and _words(k) in ('complete', 'is complete') for k, v in node.items()):
+                return False, {}, set(), False
             if not inside and (bad or list(node.values()) == [False]):
                 return None
             if bad:
-                failed |= set(ids)
+                failed.update(ids)
+                continue
             nums = [(_words(k), c) for k, c in node.items() if k != key and _words(k) not in ("subtotal", "tax", "total price", "line total") and isinstance(c, int) and (not isinstance(c, bool)) and (not re.search(RECEIPT_PRICE, _words(k))) and (not re.search(RECEIPT_META, _words(k)))]
             if len(ids) > 1 and nums:
                 for ident in ids:
                     lines.setdefault(ident, []).append(None)
             if len(ids) == 1 and nums:
                 ident = ids.pop()
+                if quotes is not None and price_key and price_key in node:
+                    quotes.setdefault(ident, []).append(node[price_key])
                 price = prices.get(ident)
                 keep = [(k, c) for k, c in nums if re.search(RECEIPT_COUNT, k) or not (isinstance(price, (int, float)) and c in (price, round(price * 100)))]
                 if len(keep) > 1:
@@ -1291,6 +1301,10 @@ def _receipt_read(seen, known, prices, prior=None):
                 if last in (counts[0], sum(counts)):
                     units = last
         lines.setdefault(ident, []).append(units)
+    if listed and not failed and isinstance(seen, dict) and seen.get('complete') is True:
+        shown = _dump(seen)
+        for i in prices:
+            lines.setdefault(i, [None if _dump(i) in shown else 0])
     return (flag, lines, failed, bool(listed))
 
 
@@ -1301,12 +1315,11 @@ def _receipt(expect, prior, whole, seen, known, prices, view=False):
     flag, lines, failed, listed = got
     if not expect:
         return ('unknown', {})
-    if failed & set(expect):
-        return ('refused', {})
-    have = [i for i in expect if i in lines]
-    if len(have) < len(expect):
-        if view or isinstance(seen, dict) and any(v and _words(k) in ('partial', 'is partial', 'has more', 'next page', 'next cursor') for k, v in seen.items()):
-            return ('unknown', {})
+    if failed & (expect.keys() | lines.keys()):
+        return ('refused' if not lines and expect.keys() <= failed else 'unknown', {})
+    have = expect.keys() & lines.keys()
+    if view and len(have) < len(expect):
+        return ('unknown', {})
     if not have:
         if any((expect[i] > 0 for i in expect)):
             if lines:
@@ -5773,6 +5786,8 @@ class Cairn:
         became: dict[int, int] = {}
         for old, item in enumerate(self.items, 1):
             twin = next((m for m in merged if item.shelf.strip() and m.qty == item.qty and _words(m.shelf) == _words(item.shelf) and (not any((_words(a.split(':')[0]) == _words(b.split(':')[0]) and _words(a.partition(':')[2]) != _words(b.partition(':')[2]) for a in m.musts for b in item.musts)))), None)
+            if twin and set(item.musts) != set(twin.musts) and re.search(r'\b(?:separate|another|different)\b', self.request, re.I):
+                twin = None
             if twin and _words(twin.name) != _words(item.name) and all(_words(g.name) in _words(self.request) for g in (item, twin)):
                 twin = None
             if twin is None:
@@ -9068,6 +9083,8 @@ class Cairn:
             out = self.act(view, _shape({}, self.schemas.get(view), 'args', faults)) if not faults else None
             if out is not None and _receipt_read(out.get('observation'), self.rows, prices) is not None:
                 verdict, stated = _receipt(expect, prior, whole, out.get('observation'), self.rows, prices, True)
+                if verdict in ('taken', 'other'):
+                    self.cart_prices(out.get('observation'), stated)
                 if verdict == 'taken' and (not stated):
                     verdict = 'unknown'
         tally = self.__dict__.setdefault('receipts', {})
@@ -9111,6 +9128,21 @@ class Cairn:
             else:
                 self.cart_lines.pop(ident, None)
 
+    def cart_prices(self, view, confirmed):
+        quotes = {}
+        _receipt_read(view, self.rows, {}, quotes=quotes, price_key=self.price_key)
+        for i in confirmed:
+            values = quotes.get(i)
+            if values:
+                value = values[0] if all(v == values[0] for v in values) else None
+                if value == self.rows[i].get(self.price_key):
+                    continue
+                self.rows[i][self.price_key] = value
+                if i in self.full:
+                    self.full[i][self.price_key] = value
+                if self.__dict__.get('budget_said'):
+                    _dollar_check(self, i)
+
     def settle_pending(self) -> None:
         at = self.cart_seen_at
         if self.cart_view is None or at < self.cart_at or at <= self.__dict__.get('view_applied', -2):
@@ -9122,6 +9154,7 @@ class Cairn:
         got = _receipt_read(self.cart_view, self.rows, prices, prior)
         if got is None:
             return
+        confirmed = []
         for ident, counts in got[1].items():
             if ident in got[2] or ident in pend and at <= pend[ident][0]:
                 continue
@@ -9129,11 +9162,14 @@ class Cairn:
                 pend.setdefault(ident, (at, None))
                 continue
             if counts[0]:
+                confirmed.append(ident)
                 self.cart_lines[ident] = counts[0]
             else:
                 self.cart_lines.pop(ident, None)
             pend.pop(ident, None)
             (self.__dict__.get('cart_short') or {}).pop(ident, None)
+
+        self.cart_prices(self.cart_view, confirmed)
 
     def approval_due(self) -> bool:
         return any((p['when'] == 'order' and p['messages'] > 0 and re.search(APPROVAL_STEP, p['step'], re.I) for p in self.process))
@@ -9160,9 +9196,12 @@ class Cairn:
                 if owner == owners[0] and (_shuns_ok(block, need, True) is False or _c0_broken(block, need)):
                     out.append(f'{ident} does not meet "{need}"')
         prices = {i: self.price_of(i) for i in self.cart_ids() if (self.held_units(i) or 0) > 0}
-        if isinstance(self.budget, (int, float)) and (not isinstance(self.budget, bool)) and prices and all((p is not None for p in prices.values())):
+        capped = type(self.budget) in (int, float)
+        if capped and None in prices.values():
+            out.append('verify the current cart prices before checkout')
+        elif capped and prices:
             spend = list(prices.values()) if self.brief.get('budget_scope') == 'each' else [sum((p * (self.held_units(i) or 0) for i, p in prices.items()))]
-            if any((self.budget + 1e-09 < v <= 10 * self.budget for v in spend)):
+            if any((self.budget + 1e-09 < v for v in spend)):
                 out.append(f'the cart costs more than the budget of {self.budget:g}')
         if self.approval_due() and self.__dict__.get('approved_sig') != _cart_sig(self):
             out.append('the shopper has not approved the order for the cart as it is now')
@@ -9263,13 +9302,49 @@ class Cairn:
         prices = {i: self.price_of(i) for i in ids}
         if isinstance(self.budget, (int, float)) and all((p is not None for p in prices.values())):
             if self.brief.get('budget_scope') == 'each':
-                over = [i for i in ids if self.budget < prices[i] <= 10 * self.budget]
+                over = [i for i in ids if self.budget < prices[i]]
                 faults += [f'{i} costs {prices[i]:g}, over the {self.budget:g} limit for each item' for i in over]
             else:
                 total = sum((prices[i] * self.held_units(i) for i in ids))
-                if self.budget + 1e-09 < total <= 10 * self.budget:
+                if self.budget + 1e-09 < total:
                     faults.append(f'the total is {total:g}, over the budget of {self.budget:g}')
         return faults
+
+    def combined_units(self, n, peers):
+        item = self.items[n - 1]
+        name = _words(item.name)
+        pattern = r'(?:(?:me|the) )?(two|three|four|five|[1-9]\d?) (?:(?:units?|copies) of (?:the )?same |identical |matching )((?:[a-z]+ ){0,2})' + re.escape(name) + r's?\b'
+        counts = set()
+        for sentence in re.split(r'[.;!?\n]', self.request):
+            if re.search(r'\b(?:actually|instead|make that|change that to|only|just|cancel|correction)\b', _words(sentence)):
+                counts.clear()
+            order = re.match(r'^(?:please |i )?(?:buy|get|order|need|want) (.+)', _words(sentence))
+            if not order or re.search(r"\b(?:not|never|no|if|unless|instead|except|without|avoid|don.t|used to)\b", order[1]):
+                continue
+            for part in re.split(r', ?| (?:and|plus) ', order[1]):
+                hit = re.match(pattern, part)
+                if hit:
+                    variants = [m for m, g in enumerate(self.items, 1) if _words(g.name) == name and _roots(hit[2]) <= _roots(' '.join(g.musts + g.told))]
+                    if n in variants and set(variants) <= set(peers):
+                        counts.add(int(hit[1]) if hit[1].isdigit() else ('two','three','four','five').index(hit[1]) + 2)
+        return counts.pop() if len(counts) == 1 else item.qty
+
+    def split_allowed(self, item, count):
+        text = self.request.lower()
+        if re.search(r"\b(?:not|never|don.t|no|unless|only if|same listing|single listing)\b[^.?!;]*\b(?:split|listings?)\b|\b(?:same|single) listing\b", text):
+            return False
+        if re.search(r'[.;!?\n]\s*(?:only if|unless|provided that)\b', text):
+            return False
+        for sentence in re.split(r'[.;!?\n]', text):
+            clause = _words(sentence)
+            split = re.fullmatch(r'(?:please |you (?:may|can) )?split (.+?) (?:across|between) (?:different |multiple |two )?listings', clause)
+            if split and not re.search(r'\b(?:if|unless|except|when|only|provided)\b', split[1]):
+                subject = _roots(split[1]) - {'two', 'three', 'four', 'five', 'unit', 'them', 'these', 'those'}
+                if not subject or subject <= _roots(' '.join([item.name] + item.musts + item.told)):
+                    return True
+            if count == 2 and re.fullmatch(r'(?:please )?(?:buy|get|order) one ' + re.escape(_words(item.name)) + r' from each of two listings', clause):
+                return True
+        return False
 
     def order_check(self):
         fixes, issues = [], []
@@ -9297,9 +9372,15 @@ class Cairn:
                 matches = [n for n in goals if n in matches or any(same(n, m) for m in matches)]
                 if len(matches) > 1:
                     fields = {(_words(k), _words(v)) for d in (self.full.get(i) or self.rows.get(i) or {}).values() if isinstance(d, dict) for k, v in d.items()}
+                    wants = {n: {(_words(k), _words(v)) for m, need in self.needs_now() if m == n for k, _, v in [need.partition(':')] if v} for n in matches}
+                    discriminators = {k for k, v in fields if len({b for a, b in set().union(*wants.values()) if a == k}) > 1}
+                    compatible = [n for n in matches if all(k not in discriminators or (k, v) in fields for k, v in wants[n])]
+                    if not compatible:
+                        issues.append(((i,), 0, 'unrelated product ' + i))
+                    else:
+                        matches = compatible
                     def supports(n):
-                        wants = [(_words(k), _words(v)) for m, need in self.needs_now() if m == n for k, _, v in [need.partition(':')] if v]
-                        return bool(wants) and (all(w in fields for w in wants) or self.states_needs(i, n))
+                        return bool(wants[n]) and (wants[n] <= fields or self.states_needs(i, n))
                     exact = [n for n in matches if supports(n)]
                     if len(exact) == 1 and all(any(m == n for m, _ in self.needs_now()) for n in matches):
                         matches = exact
@@ -9317,13 +9398,11 @@ class Cairn:
             if len(peers) > 1 or merged > 1:
                 for m in peers[1:]:
                     requested[m] = 0
-                pattern = r'\b(?:buy|get|order|need|want|and|plus) (two|three|four|five|[1-9]\d?) (?:(?:units?|copies) of (?:the )?same |identical |matching )(?:[a-z]+ ){0,2}' + re.escape(_words(item.name)) + r's?\b'
-                found = re.findall(pattern, _words(self.request))
-                if len(set(found)) == 1 and all(goals[m].qty == 1 for m in peers):
-                    requested[n] = int(found[0]) if found[0].isdigit() else ('two','three','four','five').index(found[0]) + 2
+                if all(goals[m].qty == 1 for m in peers):
+                    requested[n] = self.combined_units(n, peers)
             lines = placed[n]
             if len(lines) > 1:
-                if sum(held[i] for i in lines) == requested[n] and sum(q > 1 for q in requested.values()) == 1 and re.search(r'\byou (?:may|can) split [^.;!?]{0,40}across (?:different |multiple )?listings\b', self.request, re.I):
+                if sum(held[i] for i in lines) == requested[n] and sum(q > 1 for q in requested.values()) == 1 and self.split_allowed(item, requested[n]):
                     splits += len(lines) - 1
                     continue
                 issues.append((tuple(lines), n, 'keep one listing for ' + item.name))
@@ -9339,9 +9418,11 @@ class Cairn:
             known = {n for n, g in goals.items() if any(_words(r.get(key) or '') == _words(g.shelf or g.name) for r in self.rows.values())}
             if labels[i] and len(known) == len(goals) and all(placed.values()) and excess > 0 and not any(len(m) > 1 for m in owner.values()):
                 fixes.append((i, units, 0))
-            elif labels[i] and len(known) == len(goals) and len(goals) > 1 and re.search(r'category|aisle|shelf', _words(key)):
+            elif labels[i] and len(known) == len(goals) and re.search(r'category|aisle|shelf', _words(key)):
                 issues.append(((i,), 0, 'unrelated product ' + i))
-            elif len(goals) == 1 and len(held) == 1 and units != total:
+            elif len(goals) == 1 and len(held) == 1 and units < total:
+                issues.append(((i,), 0, 'unrelated product ' + i))
+            elif len(goals) == 1 and len(held) == 1 and units > total:
                 fixes.append((i, units, total))
             elif units > 1 and excess > 0 and len(held) == len(goals) and all(q == 1 for q in requested.values()):
                 fixes.append((i, units, 1))
@@ -9369,9 +9450,7 @@ class Cairn:
             if self.cart_sets(name):
                 calls.append({target: ident, count: want})
             elif mode:
-                options = [str(o) for o in props[mode]['enum']]
-                off = next((o for o in options if re.search('remov|delet|drop|clear|take', o, re.I)), options[1])
-                on = next((o for o in options if o != off), options[0])
+                on, off = _cart_modes(props[mode]['enum'])
                 calls.append({target: ident, mode: off if have > want else on, count: abs(have - want)})
             else:
                 return []
@@ -11045,7 +11124,7 @@ class Cairn:
         for ident in drop:
             have = self.cart_lines.get(ident, 1)
             if mode:
-                calls.append({target: ident, mode: props[mode]['enum'][1], **({count: have} if count else {})})
+                calls.append({target: ident, mode: _cart_modes(props[mode]['enum'])[1], **({count: have} if count else {})})
             elif count and self.cart_sets(name):
                 calls.append({target: ident, count: 0})
             elif count and isinstance(props[count].get('minimum'), int) and (props[count]['minimum'] <= -have):
@@ -11060,7 +11139,7 @@ class Cairn:
                 return None
             if ident in (self.__dict__.get('cart_pending') or {}) and (not self.cart_sets(name)):
                 return None
-            calls.append({target: ident, **({mode: props[mode]['enum'][0]} if mode else {}), **({count: want} if count else {})})
+            calls.append({target: ident, **({mode: _cart_modes(props[mode]['enum'])[0]} if mode else {}), **({count: want} if count else {})})
         return calls
 
     def complete_cart(self) -> str:
@@ -11431,7 +11510,7 @@ class Cairn:
     def whole_removal(self, name: str, args: dict[str, Any]) -> dict[str, Any]:
         spec = self.schemas.get(name, {}).get('properties') or {}
         count = next((k for k, v in spec.items() if isinstance(v, dict) and 'integer' in _kinds(v)), None)
-        removal = any((isinstance((spec.get(k) or {}).get('enum'), list) and v in spec[k]['enum'][1:] for k, v in args.items()))
+        removal = any((isinstance((spec.get(k) or {}).get('enum'), list) and len(spec[k]['enum']) > 1 and v == _cart_modes(spec[k]['enum'])[1] for k, v in args.items()))
         ident = next((v for v in args.values() if isinstance(v, str) and v in self.cart_lines), None)
         return {**args, count: min(self.cart_lines[ident], spec[count].get('maximum', self.cart_lines[ident]))} if count and removal and ident and count not in args else args
 
@@ -13772,13 +13851,6 @@ class KmAsk:
             value = float(figure.group(1).replace(',', '')) if figure else None
         return float(value) if isinstance(value, (int, float)) and (not isinstance(value, bool)) else None
 
-    def buyable(self, ident: str) -> bool:
-        if self.sold_out(ident):
-            return False
-        value = (self.rows.get(ident) or {}).get(self.stock_key) if self.stock_key else None
-        if isinstance(value, str) and re.search(KM_STOCK_OUT, value.strip(), re.I):
-            return False
-        return not (value is False or (isinstance(value, (int, float)) and (not isinstance(value, bool)) and (value <= 0)))
 
     def read_shape(self, name: str, observation: Any) -> dict[str, Any] | None:
         if name in self.shapes:
@@ -13973,33 +14045,6 @@ class KmAsk:
                 return group
         return []
 
-    def cap_modes(self, tool: str) -> dict[tuple[str, tuple[tuple[str, Any], ...]], bool]:
-        props = (self.schemas.get(tool) or {}).get('properties') or {}
-        cat_key = self.category_key()
-        out: dict[tuple[str, tuple[tuple[str, Any], ...]], bool] = {}
-        prices: dict[str, list[float]] = {}
-        for ident, row in self.rows.items():
-            price = self.price_of(ident)
-            if price is not None:
-                prices.setdefault(str(row.get(cat_key) or '').strip().lower() if cat_key else '', []).append(price)
-        for mark, (name, args) in self.read_args.items():
-            if name != tool:
-                continue
-            rows = [i for i, _ in self.records_in(self.read_calls.get(mark))]
-            shown = [self.price_of(i) for i in rows]
-            if not rows or None in shown:
-                continue
-            mode = tuple(sorted(((k, v) for k, v in args.items() if isinstance(props.get(k), dict) and isinstance(props[k].get('enum'), list) and isinstance(v, (str, int, float)))))
-            labels = {str((self.rows.get(i) or {}).get(cat_key) or '').strip().lower() for i in rows} if cat_key else set()
-            for key, value in args.items():
-                if key not in props or isinstance(value, bool) or not isinstance(value, (int, float)):
-                    continue
-                pool = [p for label in labels for p in prices.get(label, [])]
-                if max(shown) > value:
-                    out[(key, mode)] = False
-                elif out.get((key, mode)) is not False and pool and (sum((p <= value for p in pool)) / len(pool)) ** len(rows) < KM_CAP_CHANCE:
-                    out[(key, mode)] = True
-        return out
 
     def read_on(self, tool: str, args: dict[str, Any], page: tuple[int, int, str, Any], keep: int) -> list[Any]:
         read, value = ([], page[3])
@@ -14016,21 +14061,6 @@ class KmAsk:
             value = after[3] if after else None
         return read
 
-    def title_key(self) -> str | None:
-        cat_key = self.category_key()
-        totals: dict[str, list[Any]] = {}
-        for row in self.rows.values():
-            for key, value in row.items():
-                if key != cat_key and isinstance(value, str) and len(value) <= KM_TITLE_CHARS:
-                    slot = totals.setdefault(key, [0, 0, 0, set()])
-                    slot[0] += len(value.split())
-                    slot[1] += 1
-                    slot[2] += len(value)
-                    slot[3].add(value)
-        kept = [(slot[2] / slot[1], key, len(slot[3])) for key, slot in totals.items() if slot[1] * 5 >= len(self.rows) * 4 and slot[0] >= slot[1] * 2 and len(slot[3]) * 2 >= slot[1]]
-        most = max((distinct for _, _, distinct in kept), default=0)
-        ranked = [(mean, key) for mean, key, distinct in kept if distinct * 10 >= most * 9]
-        return min(ranked)[1] if ranked else None
 
 
     def note_read(self, name: str, args: dict[str, Any], seen: Any) -> None:
@@ -14090,28 +14120,6 @@ class KmAsk:
                         self.observe(tool, reply.get('observation'))
                         self.compare_ok = max(self.compare_ok, len(self.records_in(reply.get('observation'))))
 
-    def widen_singly(self) -> None:
-        tool = self.facts_tool()
-        target = self.single_target(tool)
-        if not tool or not target:
-            return
-        wanted = {w for _, need in self.needs_now() for w in re.findall('[a-z0-9]{3,}', need.split(':', 1)[-1].lower())}
-        each = KM_WIDEN_EACH if len(self.items) <= 2 else 4
-        lanes: list[list[str]] = []
-        heads: list[int] = []
-        for ids in self.item_groups():
-            opened = sum((1 for i in ids if i in self.full))
-            pool = [i for i in ids if i not in self.full and self.buyable(i)]
-            if self.brief.get('pick') == 'cheapest':
-                pool.sort(key=lambda i: self.price_of(i) if self.price_of(i) is not None else float('inf'))
-            pool.sort(key=lambda i: -len(wanted & set(re.findall('[a-z0-9]{3,}', _km_dump(self.rows.get(i) or {}).lower()))))
-            lanes.append(pool[:max(0, each - opened)])
-            heads.append(max(0, 4 - opened))
-        first = [lane[k] for k in range(4) for lane, head in zip(lanes, heads) if k < min(head, len(lane))]
-        more = [lane[k] for k in range(each) for lane, head in zip(lanes, heads) if head <= k < len(lane)]
-        cap = max(5, 2 * len(lanes) + 2)
-        read = self.fill_facts(first[:cap][:8], _v18_widen_keep(self, 22))
-        self.fill_facts((first[cap:] + more)[:max(0, 10 - len(read))], _v18_widen_keep(self, 30))
 
     def message_args(self, text: str) -> dict[str, Any] | None:
         name = self.roles.get('ask')
@@ -15806,27 +15814,7 @@ class KmAsk:
         if same and number:
             self.ref_found.add(number)
 
-    def shop_rows(self, about: str, ids: list[str]) -> list[str]:
-        not_names = self.not_maker_keys()
-        low = about.lower()
-        out = []
-        for ident in ids:
-            row = self.rows.get(ident) or {}
-            names = [str(v).strip() for k, v in row.items() if isinstance(v, str) and 2 < len(v.strip()) <= 40 and k not in not_names and v.strip().lower() not in KM_NO_NAME]
-            if ident not in self.opened and any((re.search('(?<![a-z0-9])' + re.escape(n.lower()) + '(?![a-z0-9])', low) for n in names)):
-                out.append(ident)
-        return out
 
-    def opened_shop(self, about: str) -> list[str]:
-        not_names = self.not_maker_keys()
-        low = about.lower()
-        out = []
-        for ident in sorted(self.opened):
-            row = self.rows.get(ident) or {}
-            names = [str(v).strip() for k, v in row.items() if isinstance(v, str) and 2 < len(v.strip()) <= 40 and k not in not_names and v.strip().lower() not in KM_NO_NAME]
-            if any((re.search('(?<![a-z0-9])' + re.escape(n.lower()) + '(?![a-z0-9])', low) for n in names)):
-                out.append(ident)
-        return out
 
     def of_shop(self, ident: str, shop: str) -> bool:
         low = ' '.join(re.sub("'s\\b", '', shop.lower()).split())
@@ -16158,7 +16146,7 @@ class KmAsk:
 
 
 
-for _name in ('left', 'clock', 'rushed', 'msgs_free', 'page_tools', 'facts_tool', 'compare_facts', 'compare_bare', 'gate_due', 'labels', 'category_key', 'twins', 'records_in', 'note_view', 'note_facts', 'observe', 'needs_now', 'item_ids', 'page_read', 'not_maker_keys', 'sold_out', 'compare_room', 'cart_mark', 'single_target', 'call_mark', 'query_is_new', 'home_label', 'records_of_item', 'spoken', 'compare_target'):
+for _name in ('left', 'clock', 'rushed', 'msgs_free', 'page_tools', 'facts_tool', 'compare_facts', 'compare_bare', 'gate_due', 'labels', 'category_key', 'twins', 'records_in', 'note_view', 'note_facts', 'observe', 'needs_now', 'item_ids', 'page_read', 'not_maker_keys', 'sold_out', 'compare_room', 'cart_mark', 'single_target', 'call_mark', 'query_is_new', 'home_label', 'records_of_item', 'spoken', 'compare_target', 'cap_modes', 'widen_singly', 'title_key', 'shop_rows', 'opened_shop', 'buyable'):
     setattr(KmAsk, _name, Cairn.__dict__[_name])
 
 def agent_main(problem_data: dict[str, Any]) -> list[dict[str, Any]]:
