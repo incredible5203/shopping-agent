@@ -30,7 +30,14 @@ and [development build at `97b8f55bf`](build-log-agent-v22-cart-evidence.md).
 The agent now verifies current quotes on cart writes and rechecks the
 eligibility and advantage of recommended replacements. All four recorded
 cart controls dispatched at their verified totals. Both baskets still
-missed product requirements. The candidate remains unfrozen.
+missed product requirements.
+
+**Hold `97b8f55bf` for repairs.** The [preservation review](analysis/v22-plan/cart-evidence-preservation-review.md)
+found an over-limit dispatch, a lost affordable dispatch and missing
+eligible alternatives in local comparisons. The [confirmed plan](update-plan-agent-v22-cart-evidence-2026-12-16.md)
+retains the receipt and cache improvements, scopes price checks to the
+applicable lines and separates review visibility from purchase vetoes.
+No new paid run, freeze or submission took place.
 
 ## Unpublished code: a `sasu_v8` copy (not used)
 
